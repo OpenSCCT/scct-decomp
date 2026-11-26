@@ -3,6 +3,8 @@
 // pointer, then virtual slot 41 of the object at offset 0x64 with its eight arguments and 0.
 // The class, method and member names are invented; the offset and the bytes are the binary's.
 
+#include "campaign_leaf_1798d0.h"
+
 class UnkType_10a798d0_Observer
 {
 public:
@@ -87,17 +89,6 @@ public:
     virtual void VirtualSlot39();
     virtual void VirtualSlot40();
     virtual void VirtualSlot41(int A, int B, int C, int D, int E, int F, int G, int H, int I);
-};
-
-class UnkType_10a798d0
-{
-public:
-    unsigned char unk_0[0x64];
-    UnkType_10a798d0_Target* unk_64;
-    unsigned char unk_68[0x184 - 0x68];
-    UnkType_10a798d0_Observer* unk_184;
-
-    void Unk_10a798d0(int A, int B, int C, int D, int E, int F, int G, int H);
 };
 
 // UnkType_10a798d0::Unk_10a798d0

@@ -4381,7 +4381,7 @@
     },
     "match": {
       "bytes_sha256": "e4ccdab18ce4afe9240240ebcd77116357553f784af057a839a94bc18421b0fb",
-      "inputs_sha256": "c0c5039831aeb40fb4affe3764ad35610d92f072a3445e9da9077a195b000ca1"
+      "inputs_sha256": "bcfe7e7496f15417c085b853faf2f95ab448fa01e0a9512d6398c9b32e4fad95"
     }
   },
   {
@@ -4653,6 +4653,37 @@
     "match": {
       "bytes_sha256": "e3795d9a45af4bc6630c483bcb5eaa25b96ec7499046a181c942f2ae8db359d1",
       "inputs_sha256": "249fdb79660994834a016ba7f0d3b9c6c329129c937e22bfcc981fe4e8851cef"
+    }
+  },
+  {
+    "id": "campaign-forwarder-3ea7c0",
+    "offset": 4106176,
+    "size": 5,
+    "rebuilt_symbol": "?Unk_10cea7c0@UnkType_10cea000@@QAEXAAVUnkType_10cea000_Archive@@@Z",
+    "description": "Tail-calls the existing same-class archive method at VA 0x10cea000 with the same receiver and archive argument.",
+    "inputs": [
+      "src/campaign_leaf_3ea000.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3ea000.obj src/campaign_leaf_3ea000.cpp",
+    "link_bindings": {
+      "?Unk_10cea000@UnkType_10cea000@@QAEXAAVUnkType_10cea000_Archive@@@Z": {
+        "va": 281976832,
+        "basis": "The retail E9 at file offset 0x3ea7c0 jumps to VA 0x10cea000, which is the matched target method or exact copy."
+      }
+    },
+    "identification": "Function at VA 0x10cea7c0. Tail-calls the existing same-class archive method at VA 0x10cea000 with the same receiver and archive argument.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "0d8bf797a685329eea947866a32d91b270c7e3e412a484a46bca0269e293c3bd",
+      "inputs_sha256": "a937921b0b5609f634f35e7a38d8098cba1b4f390c79cefbcb25d31bce014386"
     }
   },
   {

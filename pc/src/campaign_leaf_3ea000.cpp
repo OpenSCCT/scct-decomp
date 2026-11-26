@@ -26,6 +26,7 @@ class UnkType_10cea000
 public:
     void Unk_10ce4280(UnkType_10cea000_Archive& Ar);
     void Unk_10cea000(UnkType_10cea000_Archive& Ar);
+    void Unk_10cea7c0(UnkType_10cea000_Archive& Ar);
 
     unsigned char unk_0[0x34];
     short unk_34;
@@ -51,4 +52,10 @@ void UnkType_10cea000::Unk_10cea000(UnkType_10cea000_Archive& Ar)
         unk_44 = 0;
         unk_4c = 0;
     }
+}
+
+// UnkType_10cea000::Unk_10cea7c0
+void UnkType_10cea000::Unk_10cea7c0(UnkType_10cea000_Archive& Ar)
+{
+    Unk_10cea000(Ar);
 }

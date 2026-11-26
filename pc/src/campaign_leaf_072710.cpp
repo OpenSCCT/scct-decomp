@@ -45,6 +45,7 @@ class UnkType_10972710
 {
 public:
     void Unk_10972710(UnkType_109724f0_Archive& Archive);
+    void Unk_10a6c5b0(UnkType_109724f0_Archive& Archive);
     void Unk_10cd9030(UnkType_109724f0_Archive& Archive);
 
 private:
@@ -59,4 +60,10 @@ void UnkType_10972710::Unk_10972710(UnkType_109724f0_Archive& Archive)
 {
     Unk_10cd9030(Archive);
     Unk_109724f0(Archive, unk_28) << unk_44;
+}
+
+// UnkType_10972710::Unk_10a6c5b0
+void UnkType_10972710::Unk_10a6c5b0(UnkType_109724f0_Archive& Archive)
+{
+    Unk_10972710(Archive);
 }
