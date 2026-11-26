@@ -246,6 +246,47 @@
     }
   },
   {
+    "id": "campaign-leaf-3503a0",
+    "offset": 3474336,
+    "size": 235,
+    "rebuilt_symbol": "?Unk_10c503a0@UnkType_10c503a0@@QAEXXZ",
+    "inputs": [
+      "src/campaign_leaf_3503a0.cpp",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/unreal_containers.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_3503a0.obj src/campaign_leaf_3503a0.cpp",
+    "identification": "Method at VA 0x10c503a0: finds the first entry of the array at 0x2c of the object at 0x44 of the object at 0x38 of the object at 0x7c that has an object at 0x190; saves that object's state at 0x160 in its 0x14c and stores in it the inverse and the value of flag 1 at 0x404, the float at 0xc4 over the float at 0x400 clamped to 0..1 (0 when the divisor is not above 1.1920929e-7), and two zeroes. The class, member and method names are invented; Clamp is the engine's, and the offsets and the constants are the binary's.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "__real@34000000": {
+        "va": 286100580,
+        "basis": "Absolute operand at +0x44 of ?Unk_10c503a0@UnkType_10c503a0@@QAEXXZ; the retail operand gives VA 0x110d8c64."
+      },
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Absolute operand at +0x5d of ?Unk_10c503a0@UnkType_10c503a0@@QAEXXZ; the retail operand gives VA 0x110b8220."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Absolute operand at +0xd6 of ?Unk_10c503a0@UnkType_10c503a0@@QAEXXZ; the retail operand gives VA 0x110ba240."
+      }
+    },
+    "match": {
+      "bytes_sha256": "2f6e777cb680ba5f9763f67812f67bd08e5176882f9ac19e3e936ce111c370e6",
+      "inputs_sha256": "98fe6479aafa30f3d64fe6eac1bc64ecebe7d668fc9bdc3f4513795996a3ec07"
+    }
+  },
+  {
     "id": "array-resize-3506f0",
     "size": 37,
     "offset": 3475184,
@@ -7431,6 +7472,90 @@
     }
   },
   {
+    "id": "campaign-leaf-35a370",
+    "offset": 3515248,
+    "size": 226,
+    "rebuilt_symbol": "?Unk_10c5a370@UnkType_10c5a370@@QAEXMH@Z",
+    "inputs": [
+      "src/campaign_leaf_35a370.cpp",
+      "src/unreal_math.h",
+      "src/unreal_types.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_35a370.obj src/campaign_leaf_35a370.cpp",
+    "identification": "Method at VA 0x10c5a370: counts the timer at 0x584 down by DeltaTime; when it runs out, toggles flag 2 at 0x588 and restarts it at 1 plus twice the free function at VA 0x10ccac40, and, when the value at 0x5a4 is negative and the flag is now set, moves the value at 0x5a0 away from the middle of 0x59c..0x598 by half that range plus a random part of it from the free function at VA 0x10ccac00, clamped to the range. Its second argument is not read. The class, member, method, parameter and local names are invented; Clamp is the engine's, and the offsets, the constants and the addresses are the binary's.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Absolute operand at +0x15 of ?Unk_10c5a370@UnkType_10c5a370@@QAEXMH@Z; the retail operand gives VA 0x110b8220."
+      },
+      "?Unk_10ccac40@@YAMXZ": {
+        "va": 281848896,
+        "basis": "Call or jump at +0x3c of ?Unk_10c5a370@UnkType_10c5a370@@QAEXMH@Z; the retail operand gives VA 0x10ccac40 (file offset 0x3cac40), a function entry in the function map."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Absolute operand at +0x4c of ?Unk_10c5a370@UnkType_10c5a370@@QAEXMH@Z; the retail operand gives VA 0x110ba240."
+      },
+      "?Unk_10ccac00@@YAHXZ": {
+        "va": 281848832,
+        "basis": "Call or jump at +0x7b of ?Unk_10c5a370@UnkType_10c5a370@@QAEXMH@Z; the retail operand gives VA 0x10ccac00 (file offset 0x3cac00), a function entry in the function map."
+      },
+      "__real@3f000000": {
+        "va": 285985376,
+        "basis": "Absolute operand at +0xab of ?Unk_10c5a370@UnkType_10c5a370@@QAEXMH@Z; the retail operand gives VA 0x110bca60."
+      }
+    },
+    "match": {
+      "bytes_sha256": "5da6ddec6c68e91fe74a8180c50a6896b4440121e370bdda53e9ca8c3a9f6308",
+      "inputs_sha256": "8205b98fa123b5af4110cf0866dd044acd20194b5aa318ea02ea19aac8d1b74a"
+    }
+  },
+  {
+    "id": "campaign-leaf-35a460",
+    "offset": 3515488,
+    "size": 194,
+    "rebuilt_symbol": "?Unk_10c5a460@UnkType_10c5a460@@QAEXMABUFRotator@@AAU2@@Z",
+    "inputs": [
+      "src/campaign_leaf_35a460.cpp",
+      "src/unreal_math.h",
+      "src/unreal_types.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_35a460.obj src/campaign_leaf_35a460.cpp",
+    "identification": "Method at VA 0x10c5a460: when flag 2 at 0x588 is set, copies Source to Result and moves its pitch toward the pitch at 0x5a0 by the rate at 0x47c times DeltaTime times 0.1, stopping on it, then clamps it to the pitches at 0x59c and 0x598; otherwise stores the value at 0x4b0 as Result's pitch. The class, member, method and parameter names are invented; FRotator and Clamp are the engine's, and the offsets and the constant are the binary's.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "__real@3dcccccd": {
+        "va": 285969056,
+        "basis": "Absolute operand at +0x46 of ?Unk_10c5a460@UnkType_10c5a460@@QAEXMABUFRotator@@AAU2@@Z; the retail operand gives VA 0x110b8aa0."
+      },
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Call or jump at +0x4d of ?Unk_10c5a460@UnkType_10c5a460@@QAEXMABUFRotator@@AAU2@@Z; the retail operand gives VA 0x10f31654 (file offset 0x631654), a function entry in the function map."
+      }
+    },
+    "match": {
+      "bytes_sha256": "29daf7ef306e682e0436adcf6715be42a1662c5bea1b4f799e15fa62f40aef75",
+      "inputs_sha256": "7b3dbfa2ab1baa2d00e0bbedb68d3871158bb7ec0885aea874454d91de655506"
+    }
+  },
+  {
     "id": "campaign-leaf-35a680",
     "offset": 3516032,
     "size": 63,
@@ -7683,6 +7808,42 @@
     "match": {
       "bytes_sha256": "da8c1a6f5f4b172c4660ed48ee10da89cf7f647a106222cada88113ad5175acd",
       "inputs_sha256": "0d708d07f687d367b4c4d638aa21e33f82bf2cc9c86fe8237d243146c41d34fd"
+    }
+  },
+  {
+    "id": "campaign-leaf-35b580",
+    "offset": 3519872,
+    "size": 56,
+    "rebuilt_symbol": "?Unk_10c5b580@UnkType_10c5b580@@QAEXXZ",
+    "inputs": [
+      "src/campaign_leaf_35b580.cpp",
+      "src/unreal_math.h",
+      "src/unreal_types.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_35b580.obj src/campaign_leaf_35b580.cpp",
+    "identification": "Method at VA 0x10c5b580: calls the method at VA 0x10c58fc0, divides the float at 0x538 by two pi (multiplying by the float reciprocal) and copies the vector at 0xe8 to 0x548. The class, member and method names are invented; the offsets, the constant and the address are the binary's.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?Unk_10c58fc0@UnkType_10c5b580@@QAEXXZ": {
+        "va": 281382848,
+        "basis": "Call or jump at +0x4 of ?Unk_10c5b580@UnkType_10c5b580@@QAEXXZ; the retail operand gives VA 0x10c58fc0 (file offset 0x358fc0), a function entry in the function map."
+      },
+      "__real@3e22f983": {
+        "va": 286271472,
+        "basis": "Absolute operand at +0x10 of ?Unk_10c5b580@UnkType_10c5b580@@QAEXXZ; the retail operand gives VA 0x111027f0."
+      }
+    },
+    "match": {
+      "bytes_sha256": "582e2e4752936a2c2d50afd92a3ef0c086823cf57b297d0c47f179f7d24be20f",
+      "inputs_sha256": "74422bea049be0cedf38e7525ceff5901921378f1c438a7aaca873f18def96c3"
     }
   },
   {
