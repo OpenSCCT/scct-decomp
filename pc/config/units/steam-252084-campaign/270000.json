@@ -837,7 +837,7 @@
     },
     "match": {
       "bytes_sha256": "5baacae96b4fc770cc681e3a4c8520b4e71b42821a59e4dd984c40bdb90f7464",
-      "inputs_sha256": "4061fd5b9ffe6e3c26a828580b10ccfb2cdc3a4562d526e416ac1f4ca8cc4352"
+      "inputs_sha256": "eb035681abb8935514c860a438eac83acfa3777143ed23a9d6306c5af9a2fc72"
     }
   },
   {
@@ -869,6 +869,62 @@
     "match": {
       "bytes_sha256": "1f48a975ee6a4c2723a2481bf5ca68a33246b20a232c8a04bde7e6782de63c35",
       "inputs_sha256": "c9949e57da05820cad84ee9d64b7f2a35f646616b2aa97050176d6719bfa35ef"
+    }
+  },
+  {
+    "id": "campaign-leaf-275770",
+    "offset": 2578288,
+    "size": 88,
+    "rebuilt_symbol": "??1UnkType_10b75770@@UAE@XZ",
+    "inputs": [
+      "src/campaign_leaf_275770.cpp",
+      "src/campaign_global_1122e72c.h",
+      "src/campaign_global_1122e730.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_275770.obj src/campaign_leaf_275770.cpp",
+    "identification": "Destructor at VA 0x10b75770 of a class with three base subobjects (vtables at VA 0x110e7480, 0x110e7468 and 0x110e745c): when the byte at 0x3c is set, calls the method at VA 0x10b65820 and virtual slot 14 (vtable offset 0x38) of the object the global at VA 0x1122e72c points to; then drops the count at VA 0x1122e730 and, when it reaches zero, deletes that object and clears the pointer; the first base class's destructor at VA 0x10b65af0 runs last. The class, member and method names are invented; the offsets, the slot and the addresses are the binary's.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "??_7UnkType_10b75770@@6BUnkType_10b75770_Base@@@": {
+        "va": 286160000,
+        "basis": "A class vtable at VA 0x110e7480 (file offset 0x7e7480), named by the DIR32 operand at +0xa of ??1UnkType_10b75770@@UAE@XZ; its first entry points into code."
+      },
+      "??_7UnkType_10b75770@@6BUnkType_10b75770_Second@@@": {
+        "va": 286159976,
+        "basis": "A class vtable at VA 0x110e7468 (file offset 0x7e7468), named by the DIR32 operand at +0x11 of ??1UnkType_10b75770@@UAE@XZ; its first entry points into code."
+      },
+      "??_7UnkType_10b75770@@6BUnkType_10b75770_Third@@@": {
+        "va": 286159964,
+        "basis": "A class vtable at VA 0x110e745c (file offset 0x7e745c), named by the DIR32 operand at +0x18 of ??1UnkType_10b75770@@UAE@XZ; its first entry points into code."
+      },
+      "?Unk_10b65820@UnkType_10b75770_Base@@QAEXXZ": {
+        "va": 280385568,
+        "basis": "Call or jump at +0x1f of ??1UnkType_10b75770@@UAE@XZ; the retail operand gives VA 0x10b65820 (file offset 0x265820), a function entry in the function map."
+      },
+      "?GUnk_1122e72c@@3PAVUnkType_1122e72c@@A": {
+        "va": 287500076,
+        "basis": "Absolute operand at +0x25 of ??1UnkType_10b75770@@UAE@XZ; the retail operand gives VA 0x1122e72c."
+      },
+      "?GUnk_1122e730@@3HA": {
+        "va": 287500080,
+        "basis": "Absolute operand at +0x30 of ??1UnkType_10b75770@@UAE@XZ; the retail operand gives VA 0x1122e730."
+      },
+      "??1UnkType_10b75770_Base@@UAE@XZ": {
+        "va": 280386288,
+        "basis": "Call or jump at +0x54 of ??1UnkType_10b75770@@UAE@XZ; the retail operand gives VA 0x10b65af0 (file offset 0x265af0), a function entry in the function map."
+      }
+    },
+    "match": {
+      "bytes_sha256": "995d7b5e4779035c1d2501b5185b837a6f1e60591e4da917343eb2454b010d23",
+      "inputs_sha256": "c17d4f4dd7b9d0d2845a7a42dbd98e2c8edc3823b6816dfdc1bfbb0a3b96ecbc"
     }
   },
   {
