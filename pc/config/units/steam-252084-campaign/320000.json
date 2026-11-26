@@ -6980,5 +6980,45 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     }
+  },
+  {
+    "id": "campaign-leaf-32f460",
+    "offset": 3339360,
+    "size": 163,
+    "rebuilt_symbol": "?Unk_10c2f460@UnkType_10c2f460@@QAEXPAVUnkType_10c2f460_Entry@@PAVUnkType_10c2f460_Target@@H@Z",
+    "inputs": [
+      "src/campaign_leaf_32f460.cpp",
+      "src/unreal_math.h",
+      "src/unreal_types.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_32f460.obj src/campaign_leaf_32f460.cpp",
+    "identification": "Method at VA 0x10c2f460: stores at 0x96c of Target the float at 0x5c of Entry times its float at 0x60 plus half the float at 0x75c of the object at 0x78 of the object at 0x4c, clamped to 0..its float at 0x58; then adds that float at 0x75c to the float at 0x60 and, once it passes the float at 0x58, stops it there, sets flag 1 at 0x8, clears flag 8 at 0x748 of Target and, when flag 1 at 0x74 of Entry is set, calls the method at VA 0x109d5310 of the object at 0x64 of Target with 15 and 0. Its third argument is not read. The class, member, method and parameter names are invented; Clamp is the engine's, and the offsets, the constants and the address are the binary's.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "__real@3f000000": {
+        "va": 285985376,
+        "basis": "Absolute operand at +0x15 of ?Unk_10c2f460@UnkType_10c2f460@@QAEXPAVUnkType_10c2f460_Entry@@PAVUnkType_10c2f460_Target@@H@Z; the retail operand gives VA 0x110bca60."
+      },
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Absolute operand at +0x22 of ?Unk_10c2f460@UnkType_10c2f460@@QAEXPAVUnkType_10c2f460_Entry@@PAVUnkType_10c2f460_Target@@H@Z; the retail operand gives VA 0x110b8220."
+      },
+      "?Unk_109d5310@UnkType_10c2f460_Notify@@QAEXHH@Z": {
+        "va": 278745872,
+        "basis": "Call or jump at +0x9b of ?Unk_10c2f460@UnkType_10c2f460@@QAEXPAVUnkType_10c2f460_Entry@@PAVUnkType_10c2f460_Target@@H@Z; the retail operand gives VA 0x109d5310 (file offset 0xd5310), a function entry in the function map."
+      }
+    },
+    "match": {
+      "bytes_sha256": "5d0e612e128fd239690a37652c6a081ca1057dae6d0d14ebca82eedf5ddd115a",
+      "inputs_sha256": "3bb1f11cce5eb8b46e58749b6d4c113edd1632023a6065387eb028aedd434ec2"
+    }
   }
 ]
