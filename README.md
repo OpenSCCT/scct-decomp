@@ -40,7 +40,7 @@ scattered declarations or a compiler-steering trick is `MATCH-PENDING`: open wor
 <!-- rules:begin -->
 | Build and program | Bytes matched | Verified | Verified under the rules | `MATCH-PENDING` |
 | --- | ---: | ---: | ---: | ---: |
-| Steam 252084 · Campaign and co-op | 1,221,248 | 1,184,163 | 363,872 | 843,666 |
+| Steam 252084 · Campaign and co-op | 1,222,234 | 1,185,149 | 364,858 | 843,666 |
 | Steam 252084 · Versus | 537,482 | 477,149 | 25,176 | 492,464 |
 | PAL 1.01 · Online program | 8 | 0 | 0 | 0 |
 <!-- rules:end -->
