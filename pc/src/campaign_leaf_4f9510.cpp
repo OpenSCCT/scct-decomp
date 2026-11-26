@@ -1,14 +1,7 @@
 // campaign_leaf_4f9510.cpp -- constructor at VA 0x10df9510: constructs the member at offset 4 with
 // the constructor at VA 0x10df4270, then clears the byte at offset 0. All names are invented.
 
-class UnkType_10df4270
-{
-public:
-    UnkType_10df4270();
-
-private:
-    int unk_00;
-};
+#include "campaign_type_10df4270.h"
 
 class UnkType_10df9510
 {
