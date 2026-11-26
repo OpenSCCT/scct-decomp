@@ -67,6 +67,37 @@
     }
   },
   {
+    "id": "campaign-copy-080060",
+    "offset": 524384,
+    "size": 38,
+    "rebuilt_symbol": "?Unk_109b7a30@UnkType_109b7a30@@QAEXH@Z",
+    "inputs": [
+      "src/campaign_leaf_0b7a30.cpp",
+      "src/campaign_global_111c88a0.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0b7a30.obj src/campaign_leaf_0b7a30.cpp",
+    "identification": "At VA 0x10980060, the complete 38-byte body clears the count at this+0x04, frees the pointer at this+0x00 through allocator virtual slot 2 when non-null, then clears the pointer. It is byte-identical to verified campaign-leaf-0b7a30. Ghidra reported no direct incoming code or data references to this entry; indirect dispatch is not established. Owner and method identity remain unknown.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?GUnk_111c88a0@@3PAVUnkType_111c88a0@@A": {
+        "va": 287082656,
+        "basis": "Absolute operand at +0x12 of the exact 38-byte body at file offset 0x80060; the retail operand gives VA 0x111c88a0."
+      }
+    },
+    "match": {
+      "bytes_sha256": "c60a9b4979d3783d353cb75141f5f21270c269f8f4a2cb5a9e5a13963b71c1e5",
+      "inputs_sha256": "62489d5545a8d9d6b4aa452407d535fd6e87e027b86b5aa318253e48081670c8"
+    }
+  },
+  {
     "id": "fixed-archive-size-080110",
     "size": 30,
     "offset": 524560,
