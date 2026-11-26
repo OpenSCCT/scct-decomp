@@ -13,6 +13,8 @@ int __cdecl steam_wcsncmp(const WideChar *left, const WideChar *right, unsigned 
 int __cdecl steam_vsnprintf(char *dest, unsigned count, const char *format, ArgumentList args);
 long steam_wtol(const WideChar *text);
 long steam_atol(const unsigned char *text);
+long __cdecl steam_alias_10f3296f(const WideChar *text);
+long __cdecl steam_alias_10f34f3b(const unsigned char *text);
 
 unsigned __cdecl steam_alias_10ccadc0(const WideChar *text)
 {
@@ -54,17 +56,27 @@ int __cdecl steam_alias_10ccaef0(const WideChar *left, const WideChar *right, un
     return steam_wcsncmp(left, right, limit);
 }
 
+long __cdecl steam_alias_10ccaea0(const WideChar *text)
+{
+    return steam_alias_10f3296f(text);
+}
+
 int __cdecl steam_alias_10dffbb0(char *dest, unsigned count, const char *format, ArgumentList args)
 {
     return steam_vsnprintf(dest, count, format, args);
 }
 
-long steam_alias_10f3296f(const WideChar *text)
+__declspec(noinline) long steam_alias_10f3296f(const WideChar *text)
 {
     return steam_wtol(text);
 }
 
-long steam_alias_10f34f3b(const unsigned char *text)
+__declspec(noinline) long steam_alias_10f34f3b(const unsigned char *text)
 {
     return steam_atol(text);
+}
+
+long steam_alias_10dffdd0(const unsigned char *text)
+{
+    return steam_alias_10f34f3b(text);
 }

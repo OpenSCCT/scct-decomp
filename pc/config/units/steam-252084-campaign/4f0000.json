@@ -8311,7 +8311,7 @@
     },
     "match": {
       "bytes_sha256": "b7fe3714a056d400670eafd3b9cc40e216c63e2c65faca98cbd6fc6e36572bcd",
-      "inputs_sha256": "e736e80d64c9a27963f83a5f847df708ea517d7c3a26dc57f6dc6df08e9c6715"
+      "inputs_sha256": "102586ac766cb660399d1df369924d8aa1d4cc3ba043f4fe899f28b5a61a88d8"
     }
   },
   {
@@ -8336,6 +8336,36 @@
     "match": {
       "bytes_sha256": "cb0e9f217a764eb2b5965f6bdc347ed5d343e969847cd2a8507e541b10a53add",
       "inputs_sha256": "5374c63fe8ff2d50a77309ce5193573851d810a62d02bb6cf5a616bb43a6028b"
+    }
+  },
+  {
+    "id": "campaign-leaf-4ffdd0",
+    "offset": 5242320,
+    "size": 5,
+    "rebuilt_symbol": "_steam_alias_10dffdd0",
+    "inputs": [
+      "src/campaign_crt_forwarders.c"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_crt_forwarders.obj src/campaign_crt_forwarders.c",
+    "link_bindings": {
+      "_steam_alias_10f34f3b": {
+        "va": 284380987,
+        "basis": "Direct jump at +0x1 of VA 0x10dffdd0 resolves to VA 0x10f34f3b, the already matched the matched steam_atol forwarding entry."
+      }
+    },
+    "identification": "Forwarder at VA 0x10dffdd0 that tail-jumps to the already matched function at VA 0x10f34f3b.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "8de718404dd84764eb093e7fa2183e658296a827d67114da8d84c6702b7d9587",
+      "inputs_sha256": "6020775de8988082384f57e8995c02e68fbf0829a62679e5edb1e8012f70de09"
     }
   },
   {
