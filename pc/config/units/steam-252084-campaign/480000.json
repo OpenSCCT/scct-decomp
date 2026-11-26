@@ -387,6 +387,46 @@
     }
   },
   {
+    "id": "campaign-leaf-4808f0",
+    "offset": 4720880,
+    "size": 92,
+    "rebuilt_symbol": "?Unk_10d808f0@UnkType_10d808f0@@QAEXUUnkType_1131b1ec_Key@@@Z",
+    "inputs": [
+      "src/campaign_leaf_4808f0.cpp",
+      "src/campaign_global_1131b1e8.h",
+      "src/campaign_global_1131b1ec.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_4808f0.obj src/campaign_leaf_4808f0.cpp",
+    "identification": "Thiscall method at VA 0x10d808f0 that does not use this; picks the handler slot for the id from 0x10d98f30 (0x1131b1ec for id 0, else the array at 0x1131b1e8) and passes the 4-byte key it was given to the handler's virtual slot 3. Class, method and parameter names invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?Unk_10d98f30@@YAIXZ": {
+        "va": 282693424,
+        "basis": "Call or jump at +0x1 of ?Unk_10d808f0@UnkType_10d808f0@@QAEXUUnkType_1131b1ec_Key@@@Z; the retail operand gives VA 0x10d98f30 (file offset 0x498f30), a function entry in the function map."
+      },
+      "?GUnk_1131b1ec@@3PAXA": {
+        "va": 288469484,
+        "basis": "Absolute operand at +0xa of the compiled method; the retail operand gives VA 0x1131b1ec. The source casts the opaque global pointer to the handler type locally."
+      },
+      "?GUnk_1131b1e8@@3PAPAXA": {
+        "va": 288469480,
+        "basis": "Absolute operand at +0x12 of the compiled method; the retail operand gives VA 0x1131b1e8. The source casts the opaque handler array slot to the handler type locally."
+      }
+    },
+    "match": {
+      "bytes_sha256": "f0bfae47bd5a8ddb8db505797de98f7e90e0cf8c24d84555138460b5596f950f",
+      "inputs_sha256": "3adbbf9ff8169787bdba5562b76b46517e9d81d2052b3b98eecee8343b7f2ba2"
+    }
+  },
+  {
     "id": "campaign-leaf-480a10",
     "offset": 4721168,
     "size": 27,
@@ -2063,6 +2103,61 @@
     "match": {
       "bytes_sha256": "4b8f2de962c5a3391443675d67c7fb117dd7cd3a54fafbd27cc74ef98fa9c480",
       "inputs_sha256": "45c5698a024192cc2dd61b31628469b49016fd1c0b6735479afbb26c1abec2b6"
+    }
+  },
+  {
+    "id": "campaign-leaf-483ac0",
+    "offset": 4733632,
+    "size": 87,
+    "rebuilt_symbol": "?Unk_10d83ac0@@YAPAVUnkType_1131b198_Entry@@I@Z",
+    "inputs": [
+      "src/campaign_leaf_483ac0.cpp",
+      "src/campaign_global_1131b198.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_483ac0.obj src/campaign_leaf_483ac0.cpp",
+    "identification": "Cdecl function at VA 0x10d83ac0 (ObjDup/DOClassesTable.h, from the wide file name it passes to operator new); creates the table at 0x1131b198 on first use, looks up a class id through 0x10db3c90 and logs 'DOClass for class ID %x cannot be found.' when absent. Function, class and parameter names invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?GUnk_1131b198@@3PAVUnkType_1131b198@@A": {
+        "va": 288469400,
+        "basis": "Absolute operand at +0x1 of ?Unk_10d83ac0@@YAPAVUnkType_1131b198_Entry@@I@Z; the retail operand gives VA 0x1131b198."
+      },
+      "??_C@_1DG@BKELAPKG@?$AA?4?$AA?4?$AA?2?$AAO?$AAb?$AAj?$AAD?$AAu?$AAp?$AA?1?$AAD?$AAO?$AAC?$AAl?$AAa?$AAs?$AAs?$AAe?$AAs?$AAT@": {
+        "va": 286508548,
+        "basis": "Absolute operand at +0xc of ?Unk_10d83ac0@@YAPAVUnkType_1131b198_Entry@@I@Z; the retail operand gives VA 0x1113c604."
+      },
+      "??2@YAPAXIPBGH@Z": {
+        "va": 282622768,
+        "basis": "Call or jump at +0x13 of ?Unk_10d83ac0@@YAPAVUnkType_1131b198_Entry@@I@Z; the retail operand gives VA 0x10d87b30 (file offset 0x487b30), a function entry in the function map."
+      },
+      "??0UnkType_1131b198@@QAE@XZ": {
+        "va": 282802944,
+        "basis": "Call or jump at +0x21 of ?Unk_10d83ac0@@YAPAVUnkType_1131b198_Entry@@I@Z; the retail operand gives VA 0x10db3b00 (file offset 0x4b3b00), a function entry in the function map."
+      },
+      "?Unk_10db3c90@UnkType_1131b198@@QAEPAVUnkType_1131b198_Entry@@I@Z": {
+        "va": 282803344,
+        "basis": "Call or jump at +0x38 of ?Unk_10d83ac0@@YAPAVUnkType_1131b198_Entry@@I@Z; the retail operand gives VA 0x10db3c90 (file offset 0x4b3c90), a function entry in the function map."
+      },
+      "??_C@_1FC@ENJOCMFN@?$AAD?$AAO?$AAC?$AAl?$AAa?$AAs?$AAs?$AA?5?$AAf?$AAo?$AAr?$AA?5?$AAc?$AAl?$AAa?$AAs?$AAs?$AA?5?$AAI?$AAD@": {
+        "va": 286509128,
+        "basis": "Absolute operand at +0x44 of ?Unk_10d83ac0@@YAPAVUnkType_1131b198_Entry@@I@Z; the retail operand gives VA 0x1113c848."
+      },
+      "?Unk_10d97ba0@@YAXHPBGZZ": {
+        "va": 282688416,
+        "basis": "Call or jump at +0x4b of ?Unk_10d83ac0@@YAPAVUnkType_1131b198_Entry@@I@Z; the retail operand gives VA 0x10d97ba0 (file offset 0x497ba0), a function entry in the function map."
+      }
+    },
+    "match": {
+      "bytes_sha256": "bfc57d1b8950b8c355f3639fbae0f38e5b80986446be356bd8af9ea4c04981be",
+      "inputs_sha256": "3aabd2cc514f634cee7bec180ae36cc5f471b9ade9639c4be3ad5de9e78010e3"
     }
   },
   {
