@@ -6830,5 +6830,36 @@
       "bytes_sha256": "82c24d198e6dd233173df63bb315f258dfb43ccde7be6e86f888dba264c3c20c",
       "inputs_sha256": "72f46cd83ad4b48964dcbc22ec0de90390c5f1dcd4cae93d00e5bc7d3116eacc"
     }
+  },
+  {
+    "id": "campaign-copy-1dfc00",
+    "offset": 1965056,
+    "size": 38,
+    "rebuilt_symbol": "?Unk_109b7a30@UnkType_109b7a30@@QAEXH@Z",
+    "inputs": [
+      "src/campaign_leaf_0b7a30.cpp",
+      "src/campaign_global_111c88a0.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_0b7a30.obj src/campaign_leaf_0b7a30.cpp",
+    "identification": "At VA 0x10adfc00, the complete 38-byte body loads the pointer at this+0, clears the count at this+4, calls virtual slot 2 of the allocator at VA 0x111c88a0 to free the pointer when it is non-null, then clears the pointer. It is byte-identical to verified campaign-leaf-0b7a30. Function VA 0x10ae0d50 calls it at 0x10ae0d86 with zero for its unused 4-byte stack argument. Target type and method identity remain unknown.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?GUnk_111c88a0@@3PAVUnkType_111c88a0@@A": {
+        "va": 287082656,
+        "basis": "Absolute operand at +0x12 of the exact 38-byte body at file offset 0x1dfc00; the retail operand gives VA 0x111c88a0."
+      }
+    },
+    "match": {
+      "bytes_sha256": "c60a9b4979d3783d353cb75141f5f21270c269f8f4a2cb5a9e5a13963b71c1e5",
+      "inputs_sha256": "eafcdfb045c7f47e9e8ae466098112b690362bdac3be8b3d3f14453a790103ec"
+    }
   }
 ]
