@@ -27,6 +27,7 @@ public:
     Values<FString> Strings;
     TArray<FStatsData> Stats[8];
     struct FMovingAverage {
+        ~FMovingAverage();
         INT WriteIndex, Window, Count;
         DWORD Unknown0c;
         TArray<DWORD> Samples;
@@ -38,6 +39,7 @@ public:
     INT RegisterStats(EStatsType Type, EStatsDataType DataType, FString Description,
                       FString SectionDescription, EStatsUnit Unit);
 };
+
 extern FStats GStats;
 
 #endif

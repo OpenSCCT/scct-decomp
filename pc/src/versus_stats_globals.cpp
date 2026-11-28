@@ -4,6 +4,19 @@
 #include "versus_pawn_action_events.h"
 #include "versus_engine_stats.h"
 
+// TArray<FStats::FMovingAverage>::Remove
+template<>
+__declspec(noinline) void TArray<FStats::FMovingAverage>::Remove(INT Index, INT Count)
+{
+    DestructItems(Index, Count);
+    FArray::Remove(Index, Count, sizeof(FStats::FMovingAverage));
+}
+
+// FStats::FMovingAverage::~FMovingAverage
+__declspec(noinline) FStats::FMovingAverage::~FMovingAverage()
+{
+}
+
 extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 
 // FEngineStats::FEngineStats

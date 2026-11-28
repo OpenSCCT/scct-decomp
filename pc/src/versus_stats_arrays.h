@@ -11,25 +11,35 @@ public:
     void *Data;
     INT ArrayNum, ArrayMax;
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray() { if (Data) GMalloc->Free(Data); }
+    ~FArray() {
+        if (Data) {
+            GMalloc->Free(Data);
+            Data = 0;
+        }
+        ArrayNum = ArrayMax = 0;
+    }
     void Remove(INT Index, INT Count, INT ElementSize);
     INT Add(INT Count, INT ElementSize);
     INT __stdcall AddZeroed(INT ElementSize, INT Count);
 };
 
 template<class T> class TArray : public FArray {
-public:
-    ~TArray() {
-        for (INT i = 0; i < ArrayNum; ++i)
+    void DestructItems(INT Index, INT Count) {
+        for (INT i = Index; i < Index + Count; ++i)
             (*this)(i).~T();
-        FArray::Remove(0, ArrayNum, sizeof(T));
+    }
+
+public:
+    ~TArray() { Remove(0, ArrayNum); }
+    void Remove(INT Index, INT Count = 1) {
+        DestructItems(Index, Count);
+        FArray::Remove(Index, Count, sizeof(T));
     }
     INT Num() const { return ArrayNum; }
     const T &operator()(INT i) const { return ((const T *)Data)[i]; }
     T &operator()(INT i) { return ((T *)Data)[i]; }
     void Empty() {
-        for (INT i = 0; i < ArrayNum; ++i)
-            (*this)(i).~T();
+        DestructItems(0, ArrayNum);
         ArrayNum = 0;
         if (Data) {
             GMalloc->Free(Data);
