@@ -66,6 +66,7 @@ public:
 class MgmTextKeyframe : public MgmRectKeyframe {
 public:
     DWORD Color;
+    BYTE Unknown18[0x34 - 0x18];
 };
 
 struct MgmAxisPair {

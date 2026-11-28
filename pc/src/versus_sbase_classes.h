@@ -14,7 +14,9 @@
 // Native registration gives SBase.SPlayerController a size of 0xc70.
 class ASPlayerController : public APlayerController {
 public:
-    BYTE  unk_604[0x794 - 0x604];
+    BYTE  unk_604[0x774 - 0x604];
+    class ASBasePawn *SBPawn;
+    BYTE  unk_778[0x794 - 0x778];
     class ASInteractionManager *IManager;
     BYTE  unk_798[0xb10 - 0x798];
     FLOAT unk_b10;              // CheckGEForWallJump reads this trace parameter.
@@ -115,7 +117,15 @@ class ASGadMultiMinesLauncher : public ASGadget {
 public:
     virtual ~ASGadMultiMinesLauncher();
 
-    BYTE unk_350[0xd8];
+    BYTE NbIT;
+    UClass *MineClass[3];
+    AActor *HitActor;
+    FVector HitLocation, HitNormal;
+    FString MineName[5], SpawnText[4];
+    INT CanUse[5];
+    FLOAT fMaxOppositeWallDistance[3];
+    INT iCurrentMineType, iNbMineMax;
+    FString TextTooManyMineInMap, TextCanSpawnMine;
 };
 
 // SBase.SGadMultiPresDetectorLauncher: 0x428 bytes, 78 virtual functions

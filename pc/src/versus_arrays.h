@@ -49,6 +49,7 @@ public:
 
 class FString : public TArray<TCHAR> {
 public:
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
     INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
     ~FString();
     FString &operator=(const FString &Other);

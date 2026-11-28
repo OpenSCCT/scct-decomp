@@ -5,6 +5,7 @@
 #include "unreal_types.h"
 
 #ifdef SCCT_VERSUS
+#ifndef VERSUS_ARRAYS_H
 
 // The untyped storage of every dynamic array.
 class FArray {
@@ -38,6 +39,8 @@ public:
     FString &operator=(const FString &Other);
     static FString __cdecl Printf(const TCHAR *Fmt, ...);
 };
+
+#endif // VERSUS_ARRAYS_H
 
 #else // Campaign
 

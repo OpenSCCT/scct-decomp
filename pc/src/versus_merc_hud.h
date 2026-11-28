@@ -43,7 +43,7 @@ public:
 
     virtual void InitResources();
     virtual void CloseScreen();
-    virtual void MercHudSlot32();
+    virtual void UpdateMineChoices();
     virtual bool UpdateShutdown();
     virtual bool UpdatePerturbation();
     virtual void UpdateReticule();
