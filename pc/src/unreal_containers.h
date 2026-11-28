@@ -35,6 +35,9 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : GEmptyString; }
     FString() {}
     FString(const FString &Other);
+    FString(const ANSICHAR *In);
+    UBOOL operator==(const FString &Other) const;
+    UBOOL operator!=(const FString &Other) const;
     ~FString();
     FString &operator=(const FString &Other);
     static FString __cdecl Printf(const TCHAR *Fmt, ...);

@@ -9,7 +9,10 @@ public:
     APlayerController *PlayerOwner;
     BYTE Unknown3e4[0x418 - 0x3e4];
     FLOAT TimetobeginPerturb;
-    BYTE Unknown41c[0x498 - 0x41c];
+    BYTE Unknown41c[0x42c - 0x41c];
+    FLOAT LeftArrowTime, RightArrowTime, TopArrowTime, BottomArrowTime;
+    FLOAT ForwardArrowTime, BackwardArrowTime;
+    BYTE Unknown444[0x498 - 0x444];
     BITFIELD bPerturbation : 1;
     BITFIELD Unknown498_1 : 5;
     BITFIELD bHideHUD : 1;

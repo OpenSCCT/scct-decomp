@@ -36,7 +36,9 @@ public:
 
     BYTE unk_3c4[0x598 - 0x3c4];
     class AGameReplicationInfo *GameReplicationInfo;
-    BYTE unk_59c[0x604 - 0x59c];
+    BYTE unk_59c[0x5d0 - 0x59c];
+    FLOAT fDateLastShootedPawn;
+    BYTE unk_5d4[0x604 - 0x5d4];
 };
 
 // Engine.Pawn: 0x4b0 bytes, 84 virtual functions

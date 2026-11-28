@@ -5,10 +5,20 @@
 
 #include "versus_hud_types.h"
 
+struct FStackedMessage {
+    FString Message;
+    FLOAT StartedTime;
+    INT StayInStackTime;
+    BYTE prio;
+
+    void SetMessage(const FString &NewMessage) { Message = NewMessage; }
+};
+
 // SBase.SHud registers 0x898 bytes. Its three reflected arrays occur consecutively.
 class ASHud : public AHUD {
 public:
-    BYTE Unknown49c[0x500 - 0x49c];
+    BYTE Unknown49c[0x4e8 - 0x49c];
+    FStackedMessage ReticuleMessage;
     TArray<AActor *> ActorToDraw;
     TArray<class UTexRotator *> TexRotObj;
     TArray<ASAlarm *> AlarmsList;
@@ -16,7 +26,9 @@ public:
     class USound *Snd_HudPerturbation;
     BYTE Unknown580[0x5b8 - 0x580];
     FString sTutoMap;
-    BYTE Unknown5c4[0x790 - 0x5c4];
+    BYTE Unknown5c4[0x6a0 - 0x5c4];
+    FVector SpotReticule;
+    BYTE Unknown6ac[0x790 - 0x6ac];
     FLOAT HudPerturbationLength;
     BYTE Unknown794[0x818 - 0x794];
     INT TimeStopProj;
@@ -27,10 +39,7 @@ public:
     BITFIELD bProjection : 1;
     BITFIELD bNeigeDisp : 1;
 
-    void eventStopHudPerturbation()
-    {
-        ProcessEvent(FindFunctionChecked(NAME_StopHudPerturbation, 0), 0, 0);
-    }
+    void eventStopHudPerturbation();
 
     UBOOL eventIsInSticky();
     INT FindActiveAlarm();

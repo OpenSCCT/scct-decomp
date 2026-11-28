@@ -86,6 +86,7 @@ public:
     BYTE                  unk_144[0x1a0 - 0x144];
     class ALevelInfo     *Level;
     class ULevel         *XLevel;
+    ULevel *GetLevel() const { return XLevel; }
     BYTE                  unk_1a8[0x1c4 - 0x1a8];
     TArray<UnkType_4>     unk_1c4;
     BYTE                  unk_1d0[0x4];

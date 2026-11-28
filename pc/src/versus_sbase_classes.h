@@ -20,7 +20,11 @@ public:
     class ASInteractionManager *IManager;
     BYTE  unk_798[0xb10 - 0x798];
     FLOAT unk_b10;              // CheckGEForWallJump reads this trace parameter.
-    BYTE  unk_b14[0xc40 - 0xb14];
+    BYTE  unk_b14[0xc38 - 0xb14];
+    BITFIELD unk_c38_low : 19;
+    BITFIELD bNoReticule : 1;
+    BITFIELD unk_c38_high : 12;
+    BYTE unk_c3c[4];
     // Final word of the 72 consecutive BoolProperties in SBase.SPlayerController.
     BITFIELD MuteInitialized : 1;
     BITFIELD bForceReplicationForSpecTarget : 1;
@@ -161,7 +165,10 @@ class ASWeapon : public AInventory {
 public:
     virtual ~ASWeapon();
 
-    BYTE unk_338[0x44];
+    BYTE unk_338[0x36c - 0x338];
+    FLOAT MaxDispersion;
+    FLOAT MinDispersion;
+    BYTE unk_374[0x37c - 0x374];
 };
 
 // SBase.SWeaponDefense: 0x438 bytes, 78 virtual functions
@@ -479,7 +486,9 @@ public:
     ASGadget             *MyGadget; // list head followed by FindGadgetType and AddGadget
     BYTE                  unk_a8c[4];
     ASGadget             *SelectedGadget;
-    BYTE                  unk_a94[0xb18 - 0xa94];
+    BYTE                  unk_a94[0xab4 - 0xa94];
+    BYTE                  WeaponLoaded;
+    BYTE                  unk_ab5[0xb18 - 0xab5];
     INT aNbChargesGad_Mate_A0, aNbChargesGad_Mate_A1, aNbChargesGad_Mate_A2, aNbChargesGad_Mate_A3;
     INT aIDGad_Mate_A0, aIDGad_Mate_A1, aIDGad_Mate_A2, aIDGad_Mate_A3;
     ASBasePawn *aBackPackOwner_A;
@@ -629,7 +638,8 @@ public:
     BYTE    unk_350[0x10];
     FString unk_360;
     FString unk_36c;
-    BYTE    unk_378[0x28];
+    BYTE    unk_378[0x39c - 0x378];
+    BITFIELD bInUse : 1;
 };
 
 // SBase.SGoggleBeam: 0x308 bytes, 78 virtual functions
@@ -807,7 +817,9 @@ public:
     BYTE  unk_b60[0x0c];
     FLOAT unk_b6c;
     FLOAT unk_b70;
-    BYTE  unk_b74[0x0c];
+    BYTE  unk_b74[4];
+    ASGadTorcheLaser *TorcheLaser;
+    BYTE  unk_b7c[4];
 };
 
 // SBase.SPhosphoEmitter: 0x37c bytes, 81 virtual functions
