@@ -1,11 +1,6 @@
 #include "versus_spy_hud.h"
 #include "versus_mgm_bindings.h"
 
-static inline void BindMgmChild(MgmChild *&Child, MgmArea *Area, const ANSICHAR *Name)
-{
-    Child = FindMgmChild(Area, Name);
-}
-
 void SpyHud::InitResources()
 {
     Energy = FindMgmArea(Package, "A_JaugeEnergie");

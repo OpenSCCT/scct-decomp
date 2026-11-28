@@ -7,6 +7,9 @@
 
 class MgmArea;
 class MgmChild;
+class APlayerController;
+class AHUD;
+struct MgmTextContent;
 class USound;
 class MgmPackage;
 class ASPlayerController;
@@ -85,6 +88,24 @@ public:
     virtual void InitResources();
     virtual void CloseScreen();
     virtual void UpdateSpectatorTarget();
+
+    APlayerController *Controller;
+    AHUD *Hud;
+    MgmArea *Spectator;
+    MgmChild *NoRespawn, *RespawnCountdown, *RespawnTime;
+    MgmChild *TeamLives, *NumTeamLives, *Watching, *Deaths, *NumDeaths;
+    TCHAR RespawnLabel[10], ObjectivesLabel[10], TeamLivesLabel[10];
+    TCHAR RemainingTimeLabel[10], DeathsLabel[10], WatchedPlayerLabel[30];
+    TCHAR TipLabel[1024];
+    MgmChild *TipElements[3];
+    MgmChild *SpyLivesSuddenDeath, *MercLivesSuddenDeath;
+    MgmArea *ConnectedPlayers;
+    MgmChild *PlayerChildren[4], *ObjectiveChildren[4], *LivesChildren[4];
+    MgmTextContent *PlayerText[4], *ObjectiveText[4], *LivesText[4];
+    TCHAR ObjectiveLabels[4][10], LivesLabels[4][10];
+    MgmChild *SpyIcons[4], *MercIcons[4], *SpectatorIcons[4];
+    BYTE Tutorial;
+    INT TipNumber;
 };
 
 class MercInteractionHudPage : public MgmInteractionPage {

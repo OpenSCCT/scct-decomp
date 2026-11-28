@@ -121,7 +121,9 @@ public:
     FString unk_3b8;
     BYTE    unk_3c4[4];
     ATeamInfo *Team;
-    BYTE    unk_3cc[0x450 - 0x3cc];
+    BYTE    unk_3cc[0x3f0 - 0x3cc];
+    INT     iTipNumber;
+    BYTE    unk_3f4[0x450 - 0x3f4];
 };
 
 #endif
