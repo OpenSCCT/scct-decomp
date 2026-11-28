@@ -4,7 +4,7 @@
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 
-void appBitsCpy(BYTE *Dest, INT DestBit, const BYTE *Src, INT SrcBit, INT CountBits)
+void appBitsCpy(BYTE *Dest, INT DestBit, BYTE *Src, INT SrcBit, INT CountBits)
 {
     if (!CountBits)
         return;
