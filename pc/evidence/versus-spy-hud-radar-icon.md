@@ -1,0 +1,5 @@
+# Spy HUD radar icons
+
+The constructor for the Hud.mgm page P_HudATT installs vtable 0x10be0e00. Slot 25 points to 0x10b2d320. Its caller at 0x10b2d410 passes an actor location by value, the sine and cosine of the compass angle, a team selector and the icon index. The selected icon, height indicators and optional arrow are the same child arrays initialized by the common player HUD. Slot 24 positions them. The Spy HUD accepts two teammate slots and four enemy slots.
+
+The body ends at file offset 0x22d40d after RET 0x1c. Three NOP bytes follow before the separately referenced radar updater at 0x22d410. VC7.0 13.00.9466 with /O2 /Gy emits the 237 instruction bytes and three NOP bytes as one 240-byte COFF function section. VC7.1 13.10.3052 with /O2 /Gy emits only the 237 instruction bytes. With either compiler, /O1 emits 222 bytes with a frame pointer and /Od emits 285 bytes with out-of-line array accesses. The retail LINK padding experiment in versus-mgm-screen-listener.md distinguishes compiler-emitted NOP padding from the linker's 0xcc padding. The receipt covers the 237 instruction bytes.
