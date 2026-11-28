@@ -487,6 +487,7 @@ public:
     BITFIELD bWeaponTransit : 1;
     BITFIELD unk_af0_30 : 2;
     BITFIELD bSpyBulletOn : 1;
+    BITFIELD bDetectedByHBS : 1;
     BYTE unk_af8[0xb60 - 0xaf8];
 
     virtual void Crouch(UBOOL bClientSimulation);
