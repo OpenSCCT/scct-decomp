@@ -12,7 +12,7 @@ The Versus Rich header identifies Visual C++ 13.00.9466. That compiler reproduce
 | --- | --- |
 | VC7.0 /O2 /Gy /EHs /GF- | All 439 instructions and the 13 alignment NOPs |
 | VC7.0 /Ox /Gy /EHs /GF- | Same instruction and alignment sequences |
-| VC7.0 /O1 /Gy /EHs /GF- | 413 instructions |
+| VC7.0 /O1 /Gy /EHs /GF- | 410 instructions |
 | VC7.0 /O2 /Gy /GX /GF- | 437 instructions with different exception-state stores |
 | VC7.0 /O2 /Gy /EHs /G5 /GF- | Different scheduling |
 | VC7.0 /O2 /Gy /EHs /Oy- /GF- | 453 instructions |
