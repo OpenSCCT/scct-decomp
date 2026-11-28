@@ -4636,7 +4636,8 @@
       "src/versus_mgm_lookups.cpp",
       "src/versus_mgm.h",
       "src/versus_build.h",
-      "src/unreal_types.h"
+      "src/unreal_types.h",
+      "src/versus_mgm_inline_lookups.h"
     ],
     "system_headers": {
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
@@ -5041,6 +5042,967 @@
         "/O2"
       ],
       "basis": "evidence/versus-merc-hud-effects.md"
+    }
+  },
+  {
+    "id": "versus-merc-hud-update-backpack",
+    "offset": 2264000,
+    "size": 7539,
+    "rebuilt_symbol": "?UpdateBackpack@MercHud@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "inputs": [
+      "src/versus_merc_hud_backpack.cpp",
+      "src/unreal_actor.h",
+      "src/unreal_class.h",
+      "src/unreal_containers.h",
+      "src/unreal_field.h",
+      "src/unreal_interaction.h",
+      "src/unreal_math.h",
+      "src/unreal_name.h",
+      "src/unreal_object.h",
+      "src/unreal_pawn.h",
+      "src/unreal_types.h",
+      "src/versus_build.h",
+      "src/versus_canvas.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_commandlet.h",
+      "src/versus_core_classes.h",
+      "src/versus_cubemap.h",
+      "src/versus_engine_classes.h",
+      "src/versus_game_replication_info.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_info.h",
+      "src/versus_ipdrv_classes.h",
+      "src/versus_ltcg.h",
+      "src/versus_material.h",
+      "src/versus_matrix_types.h",
+      "src/versus_merc_hud.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_hud_context.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_mgm_inline_lookups.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_page_stack.h",
+      "src/versus_net_channel.h",
+      "src/versus_persistent_data_types.h",
+      "src/versus_plane.h",
+      "src/versus_player_camera.h",
+      "src/versus_projector_material.h",
+      "src/versus_sbase_classes.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_shadow_bitmap_material.h",
+      "src/versus_softbody.h",
+      "src/versus_spy_hud.h",
+      "src/versus_stock_class_objects.h",
+      "src/versus_texture_format.h"
+    ],
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_merc_hud_backpack.obj src/versus_merc_hud_backpack.cpp",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L18579": {
+        "va": 280770728,
+        "basis": "The VC7 handler for this method has 17 exception states for its temporary FStrings; each calls the stock FString destructor."
+      },
+      "$SG15327": {
+        "va": 281239588,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15333": {
+        "va": 281239596,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15339": {
+        "va": 281239604,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15345": {
+        "va": 281239612,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15352": {
+        "va": 281239620,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15358": {
+        "va": 281239628,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15364": {
+        "va": 281239636,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15370": {
+        "va": 281239644,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15373": {
+        "va": 281239652,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self4'."
+      },
+      "$SG15374": {
+        "va": 281239660,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
+      },
+      "$SG15377": {
+        "va": 281239668,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self3'."
+      },
+      "$SG15378": {
+        "va": 281239676,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
+      },
+      "$SG15381": {
+        "va": 281239684,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
+      },
+      "$SG15382": {
+        "va": 281239692,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15384": {
+        "va": 281239700,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self1'."
+      },
+      "$SG15385": {
+        "va": 281239708,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
+      },
+      "$SG15386": {
+        "va": 281239716,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
+      },
+      "$SG15387": {
+        "va": 281239724,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15389": {
+        "va": 281239732,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self1'."
+      },
+      "$SG15390": {
+        "va": 281239740,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
+      },
+      "$SG15391": {
+        "va": 281239748,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self3'."
+      },
+      "$SG15392": {
+        "va": 281239756,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
+      },
+      "$SG15393": {
+        "va": 281239764,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15394": {
+        "va": 281239772,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
+      },
+      "$SG15396": {
+        "va": 281239780,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self1'."
+      },
+      "$SG15397": {
+        "va": 281239788,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
+      },
+      "$SG15398": {
+        "va": 281239796,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self3'."
+      },
+      "$SG15399": {
+        "va": 281239804,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self4'."
+      },
+      "$SG15400": {
+        "va": 281239812,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
+      },
+      "$SG15401": {
+        "va": 281239820,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15402": {
+        "va": 281239828,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
+      },
+      "$SG15403": {
+        "va": 281239836,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
+      },
+      "$SG15452": {
+        "va": 281239844,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15459": {
+        "va": 281239852,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self4'."
+      },
+      "$SG15460": {
+        "va": 281239860,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
+      },
+      "$SG15463": {
+        "va": 281239868,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self3'."
+      },
+      "$SG15464": {
+        "va": 281239876,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
+      },
+      "$SG15467": {
+        "va": 281239884,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
+      },
+      "$SG15468": {
+        "va": 281239892,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15470": {
+        "va": 281239900,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self1'."
+      },
+      "$SG15471": {
+        "va": 281239908,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
+      },
+      "$SG15472": {
+        "va": 281239916,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
+      },
+      "$SG15473": {
+        "va": 281239924,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15475": {
+        "va": 281239932,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self1'."
+      },
+      "$SG15476": {
+        "va": 281239940,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
+      },
+      "$SG15477": {
+        "va": 281239948,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self3'."
+      },
+      "$SG15478": {
+        "va": 281239956,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
+      },
+      "$SG15479": {
+        "va": 281239964,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15480": {
+        "va": 281239972,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
+      },
+      "$SG15482": {
+        "va": 281239980,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self1'."
+      },
+      "$SG15483": {
+        "va": 281239988,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
+      },
+      "$SG15484": {
+        "va": 281239996,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self3'."
+      },
+      "$SG15485": {
+        "va": 281240004,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'self4'."
+      },
+      "$SG15486": {
+        "va": 281240012,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
+      },
+      "$SG15487": {
+        "va": 281240020,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15488": {
+        "va": 281240028,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
+      },
+      "$SG15489": {
+        "va": 281240036,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
+      },
+      "$SG15494": {
+        "va": 281240044,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15504": {
+        "va": 281240052,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15514": {
+        "va": 281240060,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15524": {
+        "va": 281240068,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15533": {
+        "va": 281240076,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend4'."
+      },
+      "$SG15534": {
+        "va": 281240084,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
+      },
+      "$SG15537": {
+        "va": 281240092,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend3'."
+      },
+      "$SG15538": {
+        "va": 281240100,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
+      },
+      "$SG15541": {
+        "va": 281240108,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
+      },
+      "$SG15542": {
+        "va": 281240116,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15544": {
+        "va": 281240124,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend1'."
+      },
+      "$SG15545": {
+        "va": 281240132,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
+      },
+      "$SG15546": {
+        "va": 281240140,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
+      },
+      "$SG15547": {
+        "va": 281240148,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15549": {
+        "va": 281240156,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend1'."
+      },
+      "$SG15550": {
+        "va": 281240164,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
+      },
+      "$SG15551": {
+        "va": 281240172,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend3'."
+      },
+      "$SG15552": {
+        "va": 281240180,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
+      },
+      "$SG15553": {
+        "va": 281240188,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15554": {
+        "va": 281240196,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
+      },
+      "$SG15556": {
+        "va": 281240204,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend1'."
+      },
+      "$SG15557": {
+        "va": 281240212,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
+      },
+      "$SG15558": {
+        "va": 281240220,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend3'."
+      },
+      "$SG15559": {
+        "va": 281240228,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend4'."
+      },
+      "$SG15560": {
+        "va": 281240236,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
+      },
+      "$SG15561": {
+        "va": 281240244,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15562": {
+        "va": 281240252,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
+      },
+      "$SG15563": {
+        "va": 281240260,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
+      },
+      "$SG15568": {
+        "va": 281240268,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15578": {
+        "va": 281240276,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15588": {
+        "va": 281240284,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15598": {
+        "va": 281240292,
+        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
+      },
+      "$SG15607": {
+        "va": 281240300,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend4'."
+      },
+      "$SG15608": {
+        "va": 281240308,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
+      },
+      "$SG15611": {
+        "va": 281240316,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend3'."
+      },
+      "$SG15612": {
+        "va": 281240324,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
+      },
+      "$SG15615": {
+        "va": 281240332,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
+      },
+      "$SG15616": {
+        "va": 281240340,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15618": {
+        "va": 281240348,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend1'."
+      },
+      "$SG15619": {
+        "va": 281240356,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
+      },
+      "$SG15620": {
+        "va": 281240364,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
+      },
+      "$SG15621": {
+        "va": 281240372,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15623": {
+        "va": 281240380,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend1'."
+      },
+      "$SG15624": {
+        "va": 281240388,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
+      },
+      "$SG15625": {
+        "va": 281240396,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend3'."
+      },
+      "$SG15626": {
+        "va": 281240404,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
+      },
+      "$SG15627": {
+        "va": 281240412,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15628": {
+        "va": 281240420,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
+      },
+      "$SG15630": {
+        "va": 281240428,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend1'."
+      },
+      "$SG15631": {
+        "va": 281240436,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
+      },
+      "$SG15632": {
+        "va": 281240444,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend3'."
+      },
+      "$SG15633": {
+        "va": 281240452,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'friend4'."
+      },
+      "$SG15634": {
+        "va": 281240460,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
+      },
+      "$SG15635": {
+        "va": 281240468,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
+      },
+      "$SG15636": {
+        "va": 281240476,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
+      },
+      "$SG15637": {
+        "va": 281240484,
+        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "The stock FString destructor releases each formatting temporary."
+      },
+      "??4FString@@QAEAAV0@ABV0@@Z": {
+        "va": 277891072,
+        "basis": "The stock FString copy-assignment operator copies each formatted count into its panel label."
+      },
+      "?ASBackPackInteraction_PrivateStaticClass@@3VUClass@@A": {
+        "va": 281654544,
+        "basis": "The native class registration for SBase.SBackPackInteraction."
+      },
+      "?ASGadBackPack_PrivateStaticClass@@3VUClass@@A": {
+        "va": 281648384,
+        "basis": "The native class registration for SBase.SGadBackPack."
+      },
+      "?FindChild@MgmArea@@QAEPAVMgmChild@@VMgmId@@@Z": {
+        "va": 280644464,
+        "basis": "The independently verified MgmArea::FindChild searches the area child list for that MGM identifier."
+      },
+      "?FindMaterial@MgmPackage@@QAEPAVMgmMaterial@@VMgmId@@@Z": {
+        "va": 280646352,
+        "basis": "The verified MgmPackage::FindMaterial searches the Options package for a gadget icon."
+      },
+      "?GEmptyString@@3QBGB": {
+        "va": 281086248,
+        "basis": "The shared empty UTF-16 string returned when an FString has no elements."
+      },
+      "?GetMgmGameReplicationInfo@@YAPAVAGameReplicationInfo@@XZ": {
+        "va": 280163824,
+        "basis": "The verified GetMgmGameReplicationInfo accessor reads the viewport player’s game replication info."
+      },
+      "?GetUniqueIDByClass@ASGadget@@QAEHXZ": {
+        "va": 279587008,
+        "basis": "ASGadget::GetUniqueIDByClass returns the gadget ID used in both teammates’ four replicated inventory fields."
+      },
+      "?IsA@UObject@@QBEKPAVUClass@@@Z": {
+        "va": 278473536,
+        "basis": "The UObject class ancestry test, used with both registered item classes."
+      },
+      "?MgmNameId@@YA?AVMgmId@@PBD@Z": {
+        "va": 280651584,
+        "basis": "MGM lowercases each widget or material name and returns its CRC identifier."
+      },
+      "?Printf@FString@@SA?AV1@PBGZZ": {
+        "va": 277945120,
+        "basis": "The independently verified FString::Printf body formats the nonnegative charge count."
+      },
+      "?SetVisible@MgmArea@@QAEXEE@Z": {
+        "va": 280643968,
+        "basis": "The verified MgmArea::SetVisible method applies visibility to a panel and its children."
+      },
+      "?appToAnsi@@YAPADPBGPAD@Z": {
+        "va": 277954848,
+        "basis": "The appToAnsi conversion used with the class default gadget icon name."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "The x86 FS exception-list offset is zero."
+      }
+    },
+    "coff_private_strings": {
+      "$SG15327": {
+        "utf16": 6
+      },
+      "$SG15333": {
+        "utf16": 6
+      },
+      "$SG15339": {
+        "utf16": 6
+      },
+      "$SG15345": {
+        "utf16": 6
+      },
+      "$SG15352": {
+        "utf16": 6
+      },
+      "$SG15358": {
+        "utf16": 6
+      },
+      "$SG15364": {
+        "utf16": 6
+      },
+      "$SG15370": {
+        "utf16": 6
+      },
+      "$SG15373": {
+        "ascii": 6
+      },
+      "$SG15374": {
+        "ascii": 5
+      },
+      "$SG15377": {
+        "ascii": 6
+      },
+      "$SG15378": {
+        "ascii": 5
+      },
+      "$SG15381": {
+        "ascii": 6
+      },
+      "$SG15382": {
+        "ascii": 5
+      },
+      "$SG15384": {
+        "ascii": 6
+      },
+      "$SG15385": {
+        "ascii": 6
+      },
+      "$SG15386": {
+        "ascii": 5
+      },
+      "$SG15387": {
+        "ascii": 5
+      },
+      "$SG15389": {
+        "ascii": 6
+      },
+      "$SG15390": {
+        "ascii": 6
+      },
+      "$SG15391": {
+        "ascii": 6
+      },
+      "$SG15392": {
+        "ascii": 5
+      },
+      "$SG15393": {
+        "ascii": 5
+      },
+      "$SG15394": {
+        "ascii": 5
+      },
+      "$SG15396": {
+        "ascii": 6
+      },
+      "$SG15397": {
+        "ascii": 6
+      },
+      "$SG15398": {
+        "ascii": 6
+      },
+      "$SG15399": {
+        "ascii": 6
+      },
+      "$SG15400": {
+        "ascii": 5
+      },
+      "$SG15401": {
+        "ascii": 5
+      },
+      "$SG15402": {
+        "ascii": 5
+      },
+      "$SG15403": {
+        "ascii": 5
+      },
+      "$SG15452": {
+        "utf16": 6
+      },
+      "$SG15459": {
+        "ascii": 6
+      },
+      "$SG15460": {
+        "ascii": 5
+      },
+      "$SG15463": {
+        "ascii": 6
+      },
+      "$SG15464": {
+        "ascii": 5
+      },
+      "$SG15467": {
+        "ascii": 6
+      },
+      "$SG15468": {
+        "ascii": 5
+      },
+      "$SG15470": {
+        "ascii": 6
+      },
+      "$SG15471": {
+        "ascii": 6
+      },
+      "$SG15472": {
+        "ascii": 5
+      },
+      "$SG15473": {
+        "ascii": 5
+      },
+      "$SG15475": {
+        "ascii": 6
+      },
+      "$SG15476": {
+        "ascii": 6
+      },
+      "$SG15477": {
+        "ascii": 6
+      },
+      "$SG15478": {
+        "ascii": 5
+      },
+      "$SG15479": {
+        "ascii": 5
+      },
+      "$SG15480": {
+        "ascii": 5
+      },
+      "$SG15482": {
+        "ascii": 6
+      },
+      "$SG15483": {
+        "ascii": 6
+      },
+      "$SG15484": {
+        "ascii": 6
+      },
+      "$SG15485": {
+        "ascii": 6
+      },
+      "$SG15486": {
+        "ascii": 5
+      },
+      "$SG15487": {
+        "ascii": 5
+      },
+      "$SG15488": {
+        "ascii": 5
+      },
+      "$SG15489": {
+        "ascii": 5
+      },
+      "$SG15494": {
+        "utf16": 6
+      },
+      "$SG15504": {
+        "utf16": 6
+      },
+      "$SG15514": {
+        "utf16": 6
+      },
+      "$SG15524": {
+        "utf16": 6
+      },
+      "$SG15533": {
+        "ascii": 8
+      },
+      "$SG15534": {
+        "ascii": 5
+      },
+      "$SG15537": {
+        "ascii": 8
+      },
+      "$SG15538": {
+        "ascii": 5
+      },
+      "$SG15541": {
+        "ascii": 8
+      },
+      "$SG15542": {
+        "ascii": 5
+      },
+      "$SG15544": {
+        "ascii": 8
+      },
+      "$SG15545": {
+        "ascii": 8
+      },
+      "$SG15546": {
+        "ascii": 5
+      },
+      "$SG15547": {
+        "ascii": 5
+      },
+      "$SG15549": {
+        "ascii": 8
+      },
+      "$SG15550": {
+        "ascii": 8
+      },
+      "$SG15551": {
+        "ascii": 8
+      },
+      "$SG15552": {
+        "ascii": 5
+      },
+      "$SG15553": {
+        "ascii": 5
+      },
+      "$SG15554": {
+        "ascii": 5
+      },
+      "$SG15556": {
+        "ascii": 8
+      },
+      "$SG15557": {
+        "ascii": 8
+      },
+      "$SG15558": {
+        "ascii": 8
+      },
+      "$SG15559": {
+        "ascii": 8
+      },
+      "$SG15560": {
+        "ascii": 5
+      },
+      "$SG15561": {
+        "ascii": 5
+      },
+      "$SG15562": {
+        "ascii": 5
+      },
+      "$SG15563": {
+        "ascii": 5
+      },
+      "$SG15568": {
+        "utf16": 6
+      },
+      "$SG15578": {
+        "utf16": 6
+      },
+      "$SG15588": {
+        "utf16": 6
+      },
+      "$SG15598": {
+        "utf16": 6
+      },
+      "$SG15607": {
+        "ascii": 8
+      },
+      "$SG15608": {
+        "ascii": 5
+      },
+      "$SG15611": {
+        "ascii": 8
+      },
+      "$SG15612": {
+        "ascii": 5
+      },
+      "$SG15615": {
+        "ascii": 8
+      },
+      "$SG15616": {
+        "ascii": 5
+      },
+      "$SG15618": {
+        "ascii": 8
+      },
+      "$SG15619": {
+        "ascii": 8
+      },
+      "$SG15620": {
+        "ascii": 5
+      },
+      "$SG15621": {
+        "ascii": 5
+      },
+      "$SG15623": {
+        "ascii": 8
+      },
+      "$SG15624": {
+        "ascii": 8
+      },
+      "$SG15625": {
+        "ascii": 8
+      },
+      "$SG15626": {
+        "ascii": 5
+      },
+      "$SG15627": {
+        "ascii": 5
+      },
+      "$SG15628": {
+        "ascii": 5
+      },
+      "$SG15630": {
+        "ascii": 8
+      },
+      "$SG15631": {
+        "ascii": 8
+      },
+      "$SG15632": {
+        "ascii": 8
+      },
+      "$SG15633": {
+        "ascii": 8
+      },
+      "$SG15634": {
+        "ascii": 5
+      },
+      "$SG15635": {
+        "ascii": 5
+      },
+      "$SG15636": {
+        "ascii": 5
+      },
+      "$SG15637": {
+        "ascii": 5
+      }
+    },
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "identification": "Descriptive method name for MercHud slot 39 in the P_HudDEF vtable at 0x10BE0D48. The method checks the registered SBackPackInteraction and SGadBackPack classes and updates the self and two teammate panels using their reflected charge and gadget-ID fields.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GF-"
+      ],
+      "basis": "evidence/versus-merc-hud-backpack.md"
+    },
+    "match": {
+      "bytes_sha256": "5e2148c47ba86db094441609be04d26d27c11f7463ac389cc2f26906a3426347",
+      "inputs_sha256": "572997e650081fa985889e74fad986f161a7fbbc71066283ffdd94dfcae0c4e4"
     }
   },
   {
@@ -8124,967 +9086,6 @@
     "match": {
       "bytes_sha256": "25482c3946f6958e4870f237fc55fd68f0141965312c0df5b2542696216ca947",
       "inputs_sha256": "564043e01a705eb3c07d8f7051410c34ff083e9b4fb101f44601bc54d9d561bf"
-    }
-  },
-  {
-    "id": "versus-merc-hud-update-backpack",
-    "offset": 2264000,
-    "size": 7539,
-    "rebuilt_symbol": "?UpdateBackpack@MercHud@@UAEXXZ",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "inputs": [
-      "src/versus_merc_hud_backpack.cpp",
-      "src/unreal_actor.h",
-      "src/unreal_class.h",
-      "src/unreal_containers.h",
-      "src/unreal_field.h",
-      "src/unreal_interaction.h",
-      "src/unreal_math.h",
-      "src/unreal_name.h",
-      "src/unreal_object.h",
-      "src/unreal_pawn.h",
-      "src/unreal_types.h",
-      "src/versus_build.h",
-      "src/versus_canvas.h",
-      "src/versus_canvas_materials.h",
-      "src/versus_canvas_matrix.h",
-      "src/versus_commandlet.h",
-      "src/versus_core_classes.h",
-      "src/versus_cubemap.h",
-      "src/versus_engine_classes.h",
-      "src/versus_game_replication_info.h",
-      "src/versus_global_temp_objects.h",
-      "src/versus_info.h",
-      "src/versus_ipdrv_classes.h",
-      "src/versus_ltcg.h",
-      "src/versus_material.h",
-      "src/versus_matrix_types.h",
-      "src/versus_merc_hud.h",
-      "src/versus_mgm.h",
-      "src/versus_mgm_content.h",
-      "src/versus_mgm_hud_context.h",
-      "src/versus_mgm_hud_pages.h",
-      "src/versus_mgm_inline_lookups.h",
-      "src/versus_mgm_interpolator.h",
-      "src/versus_mgm_keyframes.h",
-      "src/versus_mgm_page_stack.h",
-      "src/versus_net_channel.h",
-      "src/versus_persistent_data_types.h",
-      "src/versus_plane.h",
-      "src/versus_player_camera.h",
-      "src/versus_projector_material.h",
-      "src/versus_sbase_classes.h",
-      "src/versus_sbase_interaction_types.h",
-      "src/versus_scene_level_types.h",
-      "src/versus_shadow_bitmap_material.h",
-      "src/versus_softbody.h",
-      "src/versus_spy_hud.h",
-      "src/versus_stock_class_objects.h",
-      "src/versus_texture_format.h"
-    ],
-    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_merc_hud_backpack.obj src/versus_merc_hud_backpack.cpp",
-    "coff_alignment": 16,
-    "link_bindings": {
-      "$L18579": {
-        "va": 280770728,
-        "basis": "The VC7 handler for this method has 17 exception states for its temporary FStrings; each calls the stock FString destructor."
-      },
-      "$SG15327": {
-        "va": 281239588,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15333": {
-        "va": 281239596,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15339": {
-        "va": 281239604,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15345": {
-        "va": 281239612,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15352": {
-        "va": 281239620,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15358": {
-        "va": 281239628,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15364": {
-        "va": 281239636,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15370": {
-        "va": 281239644,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15373": {
-        "va": 281239652,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self4'."
-      },
-      "$SG15374": {
-        "va": 281239660,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
-      },
-      "$SG15377": {
-        "va": 281239668,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self3'."
-      },
-      "$SG15378": {
-        "va": 281239676,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
-      },
-      "$SG15381": {
-        "va": 281239684,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
-      },
-      "$SG15382": {
-        "va": 281239692,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15384": {
-        "va": 281239700,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self1'."
-      },
-      "$SG15385": {
-        "va": 281239708,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
-      },
-      "$SG15386": {
-        "va": 281239716,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
-      },
-      "$SG15387": {
-        "va": 281239724,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15389": {
-        "va": 281239732,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self1'."
-      },
-      "$SG15390": {
-        "va": 281239740,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
-      },
-      "$SG15391": {
-        "va": 281239748,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self3'."
-      },
-      "$SG15392": {
-        "va": 281239756,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
-      },
-      "$SG15393": {
-        "va": 281239764,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15394": {
-        "va": 281239772,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
-      },
-      "$SG15396": {
-        "va": 281239780,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self1'."
-      },
-      "$SG15397": {
-        "va": 281239788,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
-      },
-      "$SG15398": {
-        "va": 281239796,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self3'."
-      },
-      "$SG15399": {
-        "va": 281239804,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self4'."
-      },
-      "$SG15400": {
-        "va": 281239812,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
-      },
-      "$SG15401": {
-        "va": 281239820,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15402": {
-        "va": 281239828,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
-      },
-      "$SG15403": {
-        "va": 281239836,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
-      },
-      "$SG15452": {
-        "va": 281239844,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15459": {
-        "va": 281239852,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self4'."
-      },
-      "$SG15460": {
-        "va": 281239860,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
-      },
-      "$SG15463": {
-        "va": 281239868,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self3'."
-      },
-      "$SG15464": {
-        "va": 281239876,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
-      },
-      "$SG15467": {
-        "va": 281239884,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
-      },
-      "$SG15468": {
-        "va": 281239892,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15470": {
-        "va": 281239900,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self1'."
-      },
-      "$SG15471": {
-        "va": 281239908,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
-      },
-      "$SG15472": {
-        "va": 281239916,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
-      },
-      "$SG15473": {
-        "va": 281239924,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15475": {
-        "va": 281239932,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self1'."
-      },
-      "$SG15476": {
-        "va": 281239940,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
-      },
-      "$SG15477": {
-        "va": 281239948,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self3'."
-      },
-      "$SG15478": {
-        "va": 281239956,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
-      },
-      "$SG15479": {
-        "va": 281239964,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15480": {
-        "va": 281239972,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
-      },
-      "$SG15482": {
-        "va": 281239980,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self1'."
-      },
-      "$SG15483": {
-        "va": 281239988,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self2'."
-      },
-      "$SG15484": {
-        "va": 281239996,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self3'."
-      },
-      "$SG15485": {
-        "va": 281240004,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'self4'."
-      },
-      "$SG15486": {
-        "va": 281240012,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
-      },
-      "$SG15487": {
-        "va": 281240020,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15488": {
-        "va": 281240028,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
-      },
-      "$SG15489": {
-        "va": 281240036,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
-      },
-      "$SG15494": {
-        "va": 281240044,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15504": {
-        "va": 281240052,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15514": {
-        "va": 281240060,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15524": {
-        "va": 281240068,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15533": {
-        "va": 281240076,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend4'."
-      },
-      "$SG15534": {
-        "va": 281240084,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
-      },
-      "$SG15537": {
-        "va": 281240092,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend3'."
-      },
-      "$SG15538": {
-        "va": 281240100,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
-      },
-      "$SG15541": {
-        "va": 281240108,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
-      },
-      "$SG15542": {
-        "va": 281240116,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15544": {
-        "va": 281240124,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend1'."
-      },
-      "$SG15545": {
-        "va": 281240132,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
-      },
-      "$SG15546": {
-        "va": 281240140,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
-      },
-      "$SG15547": {
-        "va": 281240148,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15549": {
-        "va": 281240156,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend1'."
-      },
-      "$SG15550": {
-        "va": 281240164,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
-      },
-      "$SG15551": {
-        "va": 281240172,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend3'."
-      },
-      "$SG15552": {
-        "va": 281240180,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
-      },
-      "$SG15553": {
-        "va": 281240188,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15554": {
-        "va": 281240196,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
-      },
-      "$SG15556": {
-        "va": 281240204,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend1'."
-      },
-      "$SG15557": {
-        "va": 281240212,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
-      },
-      "$SG15558": {
-        "va": 281240220,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend3'."
-      },
-      "$SG15559": {
-        "va": 281240228,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend4'."
-      },
-      "$SG15560": {
-        "va": 281240236,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
-      },
-      "$SG15561": {
-        "va": 281240244,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15562": {
-        "va": 281240252,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
-      },
-      "$SG15563": {
-        "va": 281240260,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
-      },
-      "$SG15568": {
-        "va": 281240268,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15578": {
-        "va": 281240276,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15588": {
-        "va": 281240284,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15598": {
-        "va": 281240292,
-        "basis": "The complete UTF-16 charge format at this retail reference is '%i'."
-      },
-      "$SG15607": {
-        "va": 281240300,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend4'."
-      },
-      "$SG15608": {
-        "va": 281240308,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
-      },
-      "$SG15611": {
-        "va": 281240316,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend3'."
-      },
-      "$SG15612": {
-        "va": 281240324,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
-      },
-      "$SG15615": {
-        "va": 281240332,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
-      },
-      "$SG15616": {
-        "va": 281240340,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15618": {
-        "va": 281240348,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend1'."
-      },
-      "$SG15619": {
-        "va": 281240356,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
-      },
-      "$SG15620": {
-        "va": 281240364,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
-      },
-      "$SG15621": {
-        "va": 281240372,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15623": {
-        "va": 281240380,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend1'."
-      },
-      "$SG15624": {
-        "va": 281240388,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
-      },
-      "$SG15625": {
-        "va": 281240396,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend3'."
-      },
-      "$SG15626": {
-        "va": 281240404,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
-      },
-      "$SG15627": {
-        "va": 281240412,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15628": {
-        "va": 281240420,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
-      },
-      "$SG15630": {
-        "va": 281240428,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend1'."
-      },
-      "$SG15631": {
-        "va": 281240436,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend2'."
-      },
-      "$SG15632": {
-        "va": 281240444,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend3'."
-      },
-      "$SG15633": {
-        "va": 281240452,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'friend4'."
-      },
-      "$SG15634": {
-        "va": 281240460,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico1'."
-      },
-      "$SG15635": {
-        "va": 281240468,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico2'."
-      },
-      "$SG15636": {
-        "va": 281240476,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico3'."
-      },
-      "$SG15637": {
-        "va": 281240484,
-        "basis": "The complete ASCII MGM child name at this retail reference is 'Ico4'."
-      },
-      "??1FString@@QAE@XZ": {
-        "va": 277891248,
-        "basis": "The stock FString destructor releases each formatting temporary."
-      },
-      "??4FString@@QAEAAV0@ABV0@@Z": {
-        "va": 277891072,
-        "basis": "The stock FString copy-assignment operator copies each formatted count into its panel label."
-      },
-      "?ASBackPackInteraction_PrivateStaticClass@@3VUClass@@A": {
-        "va": 281654544,
-        "basis": "The native class registration for SBase.SBackPackInteraction."
-      },
-      "?ASGadBackPack_PrivateStaticClass@@3VUClass@@A": {
-        "va": 281648384,
-        "basis": "The native class registration for SBase.SGadBackPack."
-      },
-      "?FindChild@MgmArea@@QAEPAVMgmChild@@VMgmId@@@Z": {
-        "va": 280644464,
-        "basis": "The independently verified MgmArea::FindChild searches the area child list for that MGM identifier."
-      },
-      "?FindMaterial@MgmPackage@@QAEPAVMgmMaterial@@VMgmId@@@Z": {
-        "va": 280646352,
-        "basis": "The verified MgmPackage::FindMaterial searches the Options package for a gadget icon."
-      },
-      "?GEmptyString@@3QBGB": {
-        "va": 281086248,
-        "basis": "The shared empty UTF-16 string returned when an FString has no elements."
-      },
-      "?GetMgmGameReplicationInfo@@YAPAVAGameReplicationInfo@@XZ": {
-        "va": 280163824,
-        "basis": "The verified GetMgmGameReplicationInfo accessor reads the viewport player’s game replication info."
-      },
-      "?GetUniqueIDByClass@ASGadget@@QAEHXZ": {
-        "va": 279587008,
-        "basis": "ASGadget::GetUniqueIDByClass returns the gadget ID used in both teammates’ four replicated inventory fields."
-      },
-      "?IsA@UObject@@QBEKPAVUClass@@@Z": {
-        "va": 278473536,
-        "basis": "The UObject class ancestry test, used with both registered item classes."
-      },
-      "?MgmNameId@@YA?AVMgmId@@PBD@Z": {
-        "va": 280651584,
-        "basis": "MGM lowercases each widget or material name and returns its CRC identifier."
-      },
-      "?Printf@FString@@SA?AV1@PBGZZ": {
-        "va": 277945120,
-        "basis": "The independently verified FString::Printf body formats the nonnegative charge count."
-      },
-      "?SetVisible@MgmArea@@QAEXEE@Z": {
-        "va": 280643968,
-        "basis": "The verified MgmArea::SetVisible method applies visibility to a panel and its children."
-      },
-      "?appToAnsi@@YAPADPBGPAD@Z": {
-        "va": 277954848,
-        "basis": "The appToAnsi conversion used with the class default gadget icon name."
-      },
-      "__except_list": {
-        "va": 0,
-        "basis": "The x86 FS exception-list offset is zero."
-      }
-    },
-    "coff_private_strings": {
-      "$SG15327": {
-        "utf16": 6
-      },
-      "$SG15333": {
-        "utf16": 6
-      },
-      "$SG15339": {
-        "utf16": 6
-      },
-      "$SG15345": {
-        "utf16": 6
-      },
-      "$SG15352": {
-        "utf16": 6
-      },
-      "$SG15358": {
-        "utf16": 6
-      },
-      "$SG15364": {
-        "utf16": 6
-      },
-      "$SG15370": {
-        "utf16": 6
-      },
-      "$SG15373": {
-        "ascii": 6
-      },
-      "$SG15374": {
-        "ascii": 5
-      },
-      "$SG15377": {
-        "ascii": 6
-      },
-      "$SG15378": {
-        "ascii": 5
-      },
-      "$SG15381": {
-        "ascii": 6
-      },
-      "$SG15382": {
-        "ascii": 5
-      },
-      "$SG15384": {
-        "ascii": 6
-      },
-      "$SG15385": {
-        "ascii": 6
-      },
-      "$SG15386": {
-        "ascii": 5
-      },
-      "$SG15387": {
-        "ascii": 5
-      },
-      "$SG15389": {
-        "ascii": 6
-      },
-      "$SG15390": {
-        "ascii": 6
-      },
-      "$SG15391": {
-        "ascii": 6
-      },
-      "$SG15392": {
-        "ascii": 5
-      },
-      "$SG15393": {
-        "ascii": 5
-      },
-      "$SG15394": {
-        "ascii": 5
-      },
-      "$SG15396": {
-        "ascii": 6
-      },
-      "$SG15397": {
-        "ascii": 6
-      },
-      "$SG15398": {
-        "ascii": 6
-      },
-      "$SG15399": {
-        "ascii": 6
-      },
-      "$SG15400": {
-        "ascii": 5
-      },
-      "$SG15401": {
-        "ascii": 5
-      },
-      "$SG15402": {
-        "ascii": 5
-      },
-      "$SG15403": {
-        "ascii": 5
-      },
-      "$SG15452": {
-        "utf16": 6
-      },
-      "$SG15459": {
-        "ascii": 6
-      },
-      "$SG15460": {
-        "ascii": 5
-      },
-      "$SG15463": {
-        "ascii": 6
-      },
-      "$SG15464": {
-        "ascii": 5
-      },
-      "$SG15467": {
-        "ascii": 6
-      },
-      "$SG15468": {
-        "ascii": 5
-      },
-      "$SG15470": {
-        "ascii": 6
-      },
-      "$SG15471": {
-        "ascii": 6
-      },
-      "$SG15472": {
-        "ascii": 5
-      },
-      "$SG15473": {
-        "ascii": 5
-      },
-      "$SG15475": {
-        "ascii": 6
-      },
-      "$SG15476": {
-        "ascii": 6
-      },
-      "$SG15477": {
-        "ascii": 6
-      },
-      "$SG15478": {
-        "ascii": 5
-      },
-      "$SG15479": {
-        "ascii": 5
-      },
-      "$SG15480": {
-        "ascii": 5
-      },
-      "$SG15482": {
-        "ascii": 6
-      },
-      "$SG15483": {
-        "ascii": 6
-      },
-      "$SG15484": {
-        "ascii": 6
-      },
-      "$SG15485": {
-        "ascii": 6
-      },
-      "$SG15486": {
-        "ascii": 5
-      },
-      "$SG15487": {
-        "ascii": 5
-      },
-      "$SG15488": {
-        "ascii": 5
-      },
-      "$SG15489": {
-        "ascii": 5
-      },
-      "$SG15494": {
-        "utf16": 6
-      },
-      "$SG15504": {
-        "utf16": 6
-      },
-      "$SG15514": {
-        "utf16": 6
-      },
-      "$SG15524": {
-        "utf16": 6
-      },
-      "$SG15533": {
-        "ascii": 8
-      },
-      "$SG15534": {
-        "ascii": 5
-      },
-      "$SG15537": {
-        "ascii": 8
-      },
-      "$SG15538": {
-        "ascii": 5
-      },
-      "$SG15541": {
-        "ascii": 8
-      },
-      "$SG15542": {
-        "ascii": 5
-      },
-      "$SG15544": {
-        "ascii": 8
-      },
-      "$SG15545": {
-        "ascii": 8
-      },
-      "$SG15546": {
-        "ascii": 5
-      },
-      "$SG15547": {
-        "ascii": 5
-      },
-      "$SG15549": {
-        "ascii": 8
-      },
-      "$SG15550": {
-        "ascii": 8
-      },
-      "$SG15551": {
-        "ascii": 8
-      },
-      "$SG15552": {
-        "ascii": 5
-      },
-      "$SG15553": {
-        "ascii": 5
-      },
-      "$SG15554": {
-        "ascii": 5
-      },
-      "$SG15556": {
-        "ascii": 8
-      },
-      "$SG15557": {
-        "ascii": 8
-      },
-      "$SG15558": {
-        "ascii": 8
-      },
-      "$SG15559": {
-        "ascii": 8
-      },
-      "$SG15560": {
-        "ascii": 5
-      },
-      "$SG15561": {
-        "ascii": 5
-      },
-      "$SG15562": {
-        "ascii": 5
-      },
-      "$SG15563": {
-        "ascii": 5
-      },
-      "$SG15568": {
-        "utf16": 6
-      },
-      "$SG15578": {
-        "utf16": 6
-      },
-      "$SG15588": {
-        "utf16": 6
-      },
-      "$SG15598": {
-        "utf16": 6
-      },
-      "$SG15607": {
-        "ascii": 8
-      },
-      "$SG15608": {
-        "ascii": 5
-      },
-      "$SG15611": {
-        "ascii": 8
-      },
-      "$SG15612": {
-        "ascii": 5
-      },
-      "$SG15615": {
-        "ascii": 8
-      },
-      "$SG15616": {
-        "ascii": 5
-      },
-      "$SG15618": {
-        "ascii": 8
-      },
-      "$SG15619": {
-        "ascii": 8
-      },
-      "$SG15620": {
-        "ascii": 5
-      },
-      "$SG15621": {
-        "ascii": 5
-      },
-      "$SG15623": {
-        "ascii": 8
-      },
-      "$SG15624": {
-        "ascii": 8
-      },
-      "$SG15625": {
-        "ascii": 8
-      },
-      "$SG15626": {
-        "ascii": 5
-      },
-      "$SG15627": {
-        "ascii": 5
-      },
-      "$SG15628": {
-        "ascii": 5
-      },
-      "$SG15630": {
-        "ascii": 8
-      },
-      "$SG15631": {
-        "ascii": 8
-      },
-      "$SG15632": {
-        "ascii": 8
-      },
-      "$SG15633": {
-        "ascii": 8
-      },
-      "$SG15634": {
-        "ascii": 5
-      },
-      "$SG15635": {
-        "ascii": 5
-      },
-      "$SG15636": {
-        "ascii": 5
-      },
-      "$SG15637": {
-        "ascii": 5
-      }
-    },
-    "system_headers": {
-      "climits": "b2ead912c14ebed582f664281a3423d8121a3adf21912b98f117654d12ef6772",
-      "cstddef": "c94d771b379f14d03c59382fee71b15cef796eb2af3e57f6deb8cd96c57a1b97",
-      "cstdio": "217dfce71df7a323ab083f6d4d0a48dfff433829a5db6569ee185fa725216559",
-      "cstdlib": "30501747a298758692b46929da2e564267db17b6e508d7cdf3df21db1ae2937d",
-      "cstring": "dd88c7ab8e119940c8b8f33de97db135cac842211b6e5b38b56a33c6630acd6d",
-      "cwchar": "61ba898e7ecd8d55911a216f2b646f60dd0129d6c0da06e8bfa97eb1587f27d9",
-      "eh.h": "2eb8dab28f9cbc62a817040780a0fd503d28101b96c182a65e00b57311bd431b",
-      "exception": "a2bb7818f4d3117f06e55ec7bd8bf8a2dce69a634f6dab806d858cb5633482ad",
-      "iosfwd": "f2f635b6973f3cdba439baa5cc0d693deb4bb74d833f2e7b837b7b1f1fec4c40",
-      "iterator": "a73671f52d09a3ddff060dda99a7f7deb150442e608d3cc91fa737d9aca4981f",
-      "limits.h": "8104bad5bcc01dea0f1e4fa6c6a88ffedfd698fe0ac4fce0127ca8fba8f38414",
-      "memory": "666f4e934d13c25a38a2680c9ed965fdc28f2e9321e94307ab57838d93c4b3c2",
-      "new": "8a6c49269a967a7585d357ab60811aadf3312e8b4ff1a1883ca76fce57e0e1e1",
-      "stddef.h": "cf9f45a16c327bbfc8f969d986901b8ea920d7a453ebe3c0f5025340d9d656ae",
-      "stdexcept": "d98a3c65fb72eea7862f989d6740c04b21190c0ee5736a9411e1dce68845b090",
-      "stdio.h": "a98351be2d430c0c8f8e1052bc5c582b5b6842844c53f1266b5e093bf69845b0",
-      "stdlib.h": "54932368bd473eebf853db9e4d83507a6fbd6ccca530e1f7fb8223465417a176",
-      "string.h": "838ab315ee7dd5fb1f4c2b0e9077d7ba3d52c3a10fb8ea55ba88e5c6bd2b0cb6",
-      "use_ansi.h": "13a6093c7c935c7d9b85dfd35ba60db1bc9602f89ed1cb5797763de8a1d938f1",
-      "utility": "a37324a138e9e23f8807176982cc219d31fe56e325d04663a5b90d65f8cf4e21",
-      "vector": "d6bca84ff5762ff5f90f4a329b98701c61483c1dfa585208e33695901a06f6b1",
-      "wchar.h": "4d165570938bcf92649266e29f8cd9a6572b607eba0d806c6a2bc691aa0b6a5a",
-      "xmemory": "054a6248abd60ec3e131e6b0211583257dcd5e951f0d50b446385c7ed2008634",
-      "xstddef": "d81ca04984e0f95c0be457fc30277d1ade2d6afe065d89f721b3530ab41cd7c3",
-      "xstring": "4875e99547b0cb6bc2469ea42bcc6289c020aeed2413ba0ba0112a49c6ae6f88",
-      "xutility": "ba1cebeb62bdf9611dd7740b3545e2765f3793e3d198b54fad5e8313783262ca",
-      "yvals.h": "25f51059c45f3dc7707fad00c1d2c6bff81b5a3948f703effbebb86149500d35"
-    },
-    "identification": "Descriptive method name for MercHud slot 39 in the P_HudDEF vtable at 0x10BE0D48. The method checks the registered SBackPackInteraction and SGadBackPack classes and updates the self and two teammate panels using their reflected charge and gadget-ID fields.",
-    "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/GF-"
-      ],
-      "basis": "evidence/versus-merc-hud-backpack.md"
-    },
-    "match": {
-      "bytes_sha256": "5e2148c47ba86db094441609be04d26d27c11f7463ac389cc2f26906a3426347",
-      "inputs_sha256": "d462999b9468b61c63391a62c8835c327774737f36da855f80f0a43d21274575"
     }
   },
   {

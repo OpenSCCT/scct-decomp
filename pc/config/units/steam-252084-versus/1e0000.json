@@ -6199,6 +6199,10 @@
       "??1ATeamInfo@@UAE@XZ": {
         "va": 278578512,
         "basis": "Retail operand of the complete function."
+      },
+      "??$LtcgArrayDestructor@PAVUClass@@@@YGXPAV?$TArrayLtcg@PAVUClass@@@@@Z": {
+        "va": 279428912,
+        "basis": "ASTeamInfo destroys its reflected ClassInventory at +0x354 with the same four-byte element array destructor used by its other pointer arrays. The backpack HUD indexes the inventory entries as UClass pointers and reads the class default object."
       }
     },
     "identification": "ASTeamInfo::~ASTeamInfo at RVA 0x1ef380 of the Versus executable. It installs the vtable at RVA 0x2fc3f0 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the members at 0x364 (TArrayLtcg<UnkType_4>, destructor RVA 0x17bf30), 0x354 (TArrayLtcg<UnkType_4>, destructor RVA 0x17bf30), 0x348 (TArray<FString>, destructor RVA 0xc5f0), 0x33c (TArrayLtcg<UnkType_4>, destructor RVA 0x17bf30), 0x330 (TArray<FString>, destructor RVA 0xc5f0), 0x324 (TArray<UnkType_4>, destructor RVA 0x1ef20) and calls the ATeamInfo destructor at RVA 0xac550. Name: the UClass registration at RVA 0x1ed369 registers SBase.STeamInfo (hardcoded name table), 0x378 bytes, with the placement constructor at RVA 0x1ef330, which installs this vtable. FAKEMATCH, open: the TArrayLtcg members stand for TArray<T> members whose destructors the link-time code generation gave a stack `this`; see src/versus_ltcg.h.",
