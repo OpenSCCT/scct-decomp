@@ -26,9 +26,12 @@ public:
     ~TArray();
 };
 
+extern const TCHAR GEmptyString[];
+
 // A dynamic string: an array of TCHAR that includes the terminating zero.
 class FString : public TArray<TCHAR> {
 public:
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : GEmptyString; }
     FString() {}
     FString(const FString &Other);
     ~FString();

@@ -54,6 +54,8 @@ public:
     T  *Data;
     INT ArrayNum;
     INT ArrayMax;
+    T &operator()(INT Index) { return Data[Index]; }
+    INT Num() const { return ArrayNum; }
     ~TArrayLtcg();
 };
 

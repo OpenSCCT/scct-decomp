@@ -63,6 +63,11 @@ public:
     MgmImageRegion Region;
 };
 
+class MgmTextKeyframe : public MgmRectKeyframe {
+public:
+    DWORD Color;
+};
+
 struct MgmAxisPair {
     FLOAT X, Y;
 };

@@ -14,7 +14,9 @@
 // Native registration gives SBase.SPlayerController a size of 0xc70.
 class ASPlayerController : public APlayerController {
 public:
-    BYTE  unk_604[0xb10 - 0x604];
+    BYTE  unk_604[0x794 - 0x604];
+    class ASInteractionManager *IManager;
+    BYTE  unk_798[0xb10 - 0x798];
     FLOAT unk_b10;              // CheckGEForWallJump reads this trace parameter.
     BYTE  unk_b14[0xc40 - 0xb14];
     // Final word of the 72 consecutive BoolProperties in SBase.SPlayerController.
@@ -180,7 +182,7 @@ class ASMateInteraction : public ASInteractObject {
 public:
     virtual ~ASMateInteraction();
 
-    BYTE unk_364[0x4];
+    class ASBasePawn *Mate;
 };
 
 // SBase.SRemoveSpyBulletInteraction: 0x368 bytes, 80 virtual functions
@@ -210,7 +212,8 @@ class ASGadBackPack : public ASGadget {
 public:
     virtual ~ASGadBackPack();
 
-    BYTE    unk_350[0x14];
+    BYTE    unk_350[4];
+    INT     aNbChargesGad_Self[4];
     FString unk_364;
     BYTE    unk_370[0xc];
 };
@@ -464,7 +467,15 @@ public:
     BYTE                  unk_748[0xa84 - 0x748];
     ASWeapon             *MyWeapon; // script-correlated field; native class check uses +0xa84
     ASGadget             *MyGadget; // list head followed by FindGadgetType and AddGadget
-    BYTE                  unk_a8c[0xb60 - 0xa8c];
+    BYTE                  unk_a8c[4];
+    ASGadget             *SelectedGadget;
+    BYTE                  unk_a94[0xb18 - 0xa94];
+    INT aNbChargesGad_Mate_A0, aNbChargesGad_Mate_A1, aNbChargesGad_Mate_A2, aNbChargesGad_Mate_A3;
+    INT aIDGad_Mate_A0, aIDGad_Mate_A1, aIDGad_Mate_A2, aIDGad_Mate_A3;
+    ASBasePawn *aBackPackOwner_A;
+    INT aNbChargesGad_Mate_B0, aNbChargesGad_Mate_B1, aNbChargesGad_Mate_B2, aNbChargesGad_Mate_B3;
+    INT aIDGad_Mate_B0, aIDGad_Mate_B1, aIDGad_Mate_B2, aIDGad_Mate_B3;
+    ASBasePawn *aBackPackOwner_B;
 
     DECLARE_NATIVE(execExecuteAction)
     void ExecuteAction(INT A0);
@@ -1036,10 +1047,11 @@ public:
     TArray<FString>       unk_330;
     TArrayLtcg<UnkType_4> unk_33c;
     TArray<FString>       unk_348;
-    TArrayLtcg<UnkType_4> unk_354;
+    TArrayLtcg<UClass *>  ClassInventory;
     BYTE                  unk_360[0x4];
     TArrayLtcg<UnkType_4> unk_364;
-    BYTE                  unk_370[0x8];
+    INT                   iNBGadgets;
+    BYTE                  unk_374[4];
 };
 
 // SBase.SFlashGen: 0x328 bytes, 78 virtual functions

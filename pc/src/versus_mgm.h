@@ -65,6 +65,8 @@ public:
     MgmImageRegion &GetBounds(MgmImageRegion &Bounds) const;
     MgmId GetId() const;
     MgmChild *FindChild(MgmId Id);
+    MgmChild *GetChild(MgmId Id);
+    MgmChild *GetChild(const ANSICHAR *Name);
     void SetVisible(BYTE Value, BYTE IncludeChildren);
 };
 
@@ -84,6 +86,7 @@ public:
     BYTE Unknown14[4];
     MgmMaterial **Materials, **MaterialsEnd, **MaterialsCapacity;
     MgmMaterial *FindMaterial(MgmId Id);
+    MgmMaterial *GetMaterial(const ANSICHAR *Name);
     MgmArea *FindArea(MgmId Id);
 };
 

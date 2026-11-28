@@ -13,7 +13,7 @@ struct FMoverLockInfo {
 class ASInteractObject : public AActor {
 public:
     virtual ~ASInteractObject();
-    virtual UBOOL VirtualSlot78(void *Argument);
+    virtual UBOOL CanUse(class ASPlayerController *Controller);
     virtual void VirtualSlot79();
 
     BYTE    unk_2f8[8];
@@ -21,7 +21,7 @@ public:
     FString unk_304;
     BYTE    unk_310[0x1c];
     BYTE    unk_32c[0x2c];
-    DWORD   unk_358;
+    BITFIELD bHasFocus : 1;
     BYTE    unk_35c[0x8];
 
     void execDoTouch(FFrame &Stack, void *const Result);

@@ -16,7 +16,8 @@ public:
     BYTE              unk_88[0xc];
     TArray<UnkType_8> unk_94;
     TArray<UnkType_4> unk_a0;
-    TArray<BYTE>      unk_ac;
+    TArray<BYTE>      Defaults;
+    UObject *GetDefaultObject() const { return static_cast<UObject *>(Defaults.Data); }
     BYTE              unk_b8[0x10];
     FString           unk_c8;
     TArray<UnkType_C> unk_d4;

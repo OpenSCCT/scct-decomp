@@ -1,7 +1,7 @@
 #ifndef VERSUS_SPY_HUD_H
 #define VERSUS_SPY_HUD_H
 
-#ifndef VERSUS_STATS_ARRAYS_H
+#if !defined(VERSUS_STATS_ARRAYS_H) && !defined(UNREAL_CONTAINERS_H)
 #include "versus_arrays.h"
 #endif
 #include "versus_mgm_hud_pages.h"

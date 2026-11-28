@@ -23,7 +23,9 @@ public:
     APawn  *Pawn;                 // +0x2fc; registered Engine.Controller hierarchy
     BYTE    unk_300[0x74];
     FString unk_374;
-    BYTE    unk_380[0x44];
+    BYTE    unk_380[8];
+    class APlayerReplicationInfo *PlayerReplicationInfo;
+    BYTE    unk_38c[0x3c4 - 0x38c];
 };
 
 // Engine.PlayerController: 0x604 bytes, 84 virtual functions
@@ -32,7 +34,9 @@ public:
     virtual ~APlayerController();
     virtual void VirtualSlot83();
 
-    BYTE unk_3c4[0x240];
+    BYTE unk_3c4[0x598 - 0x3c4];
+    class AGameReplicationInfo *GameReplicationInfo;
+    BYTE unk_59c[0x604 - 0x59c];
 };
 
 // Engine.Pawn: 0x4b0 bytes, 84 virtual functions

@@ -34,12 +34,13 @@ struct MgmImageContent : MgmContent {
 
 struct MgmTextContent : MgmContent {
     BYTE Unknown08[4];
-    TCHAR *Text;
+    const TCHAR *Text;
     BYTE Unknown10[5];
     BYTE Flags;
 
+    MgmTextKeyframe *GetTextKeyframe() const { return static_cast<MgmTextKeyframe *>(Keyframe); }
     enum { PreserveTextOnReset = 2 };
-    void SetExternalText(TCHAR *Buffer)
+    void SetExternalText(const TCHAR *Buffer)
     {
         Text = Buffer;
         Flags &= ~PreserveTextOnReset;
