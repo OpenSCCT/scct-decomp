@@ -3109,15 +3109,30 @@
     "offset": 2254560,
     "size": 39,
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_mgm_area_timeline.obj src/versus_mgm_area_timeline.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_merc_hud_effects.obj src/versus_merc_hud_effects.cpp",
     "inputs": [
-      "src/versus_mgm_area_timeline.cpp",
+      "src/versus_merc_hud_effects.cpp",
+      "src/versus_merc_hud.h",
+      "src/versus_spy_hud.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h",
+      "src/versus_mgm_hud_pages.h",
       "src/versus_mgm.h",
       "src/versus_build.h",
-      "src/unreal_types.h",
       "src/versus_mgm_content.h",
       "src/versus_mgm_keyframes.h",
-      "src/versus_mgm_interpolator.h"
+      "src/versus_mgm_interpolator.h",
+      "src/versus_pawn_action_events.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_hud_objective_types.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_hud_types.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_mgm_audio.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_native_class_init.h"
     ],
     "rebuilt_symbol": "?SetFrame@MgmArea@@QAEXHE@Z",
     "identification": "MgmArea::SetFrame. Called with frame 70 by MgmPlayerHud::UpdateClock and with frame zero by the alarm clock. It converts the frame index times the area’s milliseconds per frame into seconds before calling SetTime.",
@@ -3134,7 +3149,7 @@
     },
     "match": {
       "bytes_sha256": "d512f4f69aabcadd912771ccb9cea73e5e404ac45c79efb4f06e1067a305623b",
-      "inputs_sha256": "6a0986170bff3866c2c71e024a4fd176a593ad8bd3bb3245ed34f9976e6d796e"
+      "inputs_sha256": "1433866ac74afb7d3d75a6dcfe4e3775aec6b1d0ee325ee311be3878e5b9153c"
     },
     "system_headers": {
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
@@ -3680,7 +3695,8 @@
       "src/versus_mgm_hud_pages.h",
       "src/versus_mgm_page_stack.h",
       "src/versus_mgm_keyframes.h",
-      "src/versus_mgm_interpolator.h"
+      "src/versus_mgm_interpolator.h",
+      "src/versus_mgm_audio.h"
     ],
     "rebuilt_symbol": "?PlaySound@MgmScreen@@QAEXPAVUSound@@@Z",
     "identification": "MgmScreen::PlaySound. Four retail callers pass their screen as the member receiver and supply a game sound, including two selected-gadget audio fields at 0x22d8d1 and 0x22d9e2. It follows the canonical menu viewport, actor, level, engine and audio subsystem chain. The previously matched UGUIController::PlaySound calls the same native PlaySound virtual (+0x70) with the same nonspatial origin, unit volume and pitch, radius 4096 and SF_No3D. The shipped editor identifies UUNIAudioSubsystem::PlaySound by name.",
@@ -3697,7 +3713,7 @@
     },
     "match": {
       "bytes_sha256": "010c8d4d6d803f422479a939e5eb45046c8d967f9badc2ea847c41dfa42d10b1",
-      "inputs_sha256": "b6542017c1ab2f1f693820335268900b8852647a3d47ff0b5ea673e5bcc6537e"
+      "inputs_sha256": "6a6644a3677d7d81abe0f1cb5e8d3d3a99a6fa93fedf2984d1cb057bbb20a0e5"
     },
     "system_headers": {
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
@@ -3952,7 +3968,7 @@
     },
     "match": {
       "bytes_sha256": "7ab6299566023870c8951b06fb1687fc53690839f1e69fb7d9dac3441bec1aec",
-      "inputs_sha256": "8c2629cc534b0441ad7c78e92e787a616926045e5f006e48d9b03dd81362db46"
+      "inputs_sha256": "6d859a4c1fc004af65e7912ce017637aa1f5f3019b1e569da1a8073f57015e0a"
     },
     "system_headers": {
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
@@ -4130,6 +4146,198 @@
     "match": {
       "bytes_sha256": "d86290c480f22f92ba2c40425c9050488ae259efb3bded52823e9845c52b33fe",
       "inputs_sha256": "487bb726b8a5cfb2b968fd29498e340959fb6cdf90c6e1d30e1e20e2927362f6"
+    }
+  },
+  {
+    "id": "versus-merc-hud-update-shutdown",
+    "offset": 2278448,
+    "size": 445,
+    "rebuilt_symbol": "?UpdateShutdown@MercHud@@UAE_NXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "inputs": [
+      "src/versus_merc_hud_effects.cpp",
+      "src/versus_merc_hud.h",
+      "src/versus_spy_hud.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_mgm.h",
+      "src/versus_build.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_pawn_action_events.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_hud_objective_types.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_hud_types.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_mgm_audio.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_native_class_init.h"
+    ],
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_merc_hud_effects.obj src/versus_merc_hud_effects.cpp",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GetFrame@MgmArea@@QBEHXZ": {
+        "va": 280643744,
+        "basis": "Returns the nearest frame from the area time and milliseconds per frame, independently matched by MgmArea::GetFrame."
+      },
+      "?SetPlaying@MgmArea@@QAEXE@Z": {
+        "va": 280644064,
+        "basis": "Propagates the MGM playing flag to child contents, independently verified by the MgmArea::SetPlaying receipt."
+      },
+      "?SetTime@MgmArea@@QAEXME@Z": {
+        "va": 280644128,
+        "basis": "Stores seconds and evaluates every child at that time. The standalone MgmArea::SetTime receipt identifies this target."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "The CRT x87 float-to-integer helper converts the double ULevel::TimeSeconds sampled at shutdown start and release."
+      },
+      "__real@3a83126f": {
+        "va": 281086536,
+        "basis": "The IEEE binary32 value 0.001 converts milliseconds to seconds, as in MgmArea::SetFrame. The linker validates the four retail data bytes."
+      }
+    },
+    "identification": "MercHud::UpdateShutdown. Slot 33 of the Merc HUD vtable at 0x10be0d48 follows the Engine.HUD bShutDown bit, drives frames 10 and 40 through the named MGM functions, and clears the bit after 12 seconds. The loop backedge at 0x10b2c5b0 targets 0x10b2c520 inside this function.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-merc-hud-effects.md"
+    },
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "match": {
+      "bytes_sha256": "ef6a7ce020c443f61ccde737fde06088a542260d887f6bf10ad8b75c3e464828",
+      "inputs_sha256": "33d6e4c8cadb2d3fb007f9d39a62d8f7c6d073d54744fe0b7cad276471d23c0d"
+    }
+  },
+  {
+    "id": "versus-merc-hud-update-perturbation",
+    "offset": 2278896,
+    "size": 357,
+    "rebuilt_symbol": "?UpdatePerturbation@MercHud@@UAE_NXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "inputs": [
+      "src/versus_merc_hud_effects.cpp",
+      "src/versus_merc_hud.h",
+      "src/versus_spy_hud.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_mgm.h",
+      "src/versus_build.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_pawn_action_events.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_hud_objective_types.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_hud_types.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_mgm_audio.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_native_class_init.h"
+    ],
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_merc_hud_effects.obj src/versus_merc_hud_effects.cpp",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "UObject::FindFunctionChecked, as in the nearby verified ASPlayerController::eventGetObjectivesLeft wrapper. Lookup passes the hardcoded StopHudPerturbation FName and global flag zero."
+      },
+      "?PlaySound@MgmScreen@@QAEXPAVUSound@@@Z": {
+        "va": 280127776,
+        "basis": "MgmScreen::PlaySound is independently matched at this address and forwards the supplied USound to the viewport audio subsystem."
+      },
+      "?SetPlaying@MgmArea@@QAEXE@Z": {
+        "va": 280644064,
+        "basis": "Propagates the MGM playing flag to child contents, independently verified by the MgmArea::SetPlaying receipt."
+      },
+      "?SetTime@MgmArea@@QAEXME@Z": {
+        "va": 280644128,
+        "basis": "Stores seconds and evaluates every child at that time. The standalone MgmArea::SetTime receipt identifies this target."
+      },
+      "__real@3a83126f": {
+        "va": 281086536,
+        "basis": "The IEEE binary32 value 0.001 converts milliseconds to seconds, as in MgmArea::SetFrame. The linker validates the four retail data bytes."
+      }
+    },
+    "identification": "MercHud::UpdatePerturbation. Slot 34 of the Merc HUD vtable at 0x10be0d48 follows Engine.HUD.bPerturbation, animates frame 60, and plays SBase.SHud.Snd_HudPerturbation. Its expiry calls the hardcoded StopHudPerturbation event and its cleanup calls UAudioSubsystem virtual slot 29 to stop the same sound.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-merc-hud-effects.md"
+    },
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "match": {
+      "bytes_sha256": "3d8c9b27d88260f0ad6d3dd3ed2689a9d9fb06ee79c38d3dbbeebeb2c190b6fe",
+      "inputs_sha256": "72a73e0f6549a908674cbe75dda6a7433ac0bda439fc69627ef835ac8b360aef"
     }
   },
   {
@@ -5101,7 +5309,7 @@
     },
     "match": {
       "bytes_sha256": "bd8a8440ffea233e38f57e2608c622f432d91ee0656ea5564ac8cd63c36a0596",
-      "inputs_sha256": "5c3b132a4dcd6a11aca3e8fc61a35f7e6046293bd79d98a7f726229c3e4ed5f3"
+      "inputs_sha256": "e35b9e91e7492e081576f6f2a217a41513186bf72e18f67aaef1b070ce5ed69c"
     },
     "system_headers": {
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",

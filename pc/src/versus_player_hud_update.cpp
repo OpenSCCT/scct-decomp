@@ -2,11 +2,6 @@
 #include "versus_pawn_action_events.h"
 #include "versus_game_replication_info.h"
 
-struct MgmAreaContent : MgmContent {
-    BYTE UnknownBeforeArea[0x10 - sizeof(MgmContent)];
-    MgmArea *Area;
-};
-
 bool MgmPlayerHud::UpdateScreen(INT Message, INT Argument)
 {
     UpdateGauge();

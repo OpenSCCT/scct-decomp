@@ -63,8 +63,3 @@ MgmImageRegion &MgmArea::GetBounds(MgmImageRegion &Bounds) const
     }
     return Bounds;
 }
-
-void MgmArea::SetFrame(INT Frame, BYTE Update)
-{
-    SetTime(MillisecondsPerFrame * Frame * 0.001f, Update);
-}

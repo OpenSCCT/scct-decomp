@@ -38,7 +38,9 @@ public:
 class ULevel : public ULevelBase {
 public:
     UModel *Model;
-    BYTE unk_140[0x4ae0 - 0x140];
+    BYTE unk_140[0x190 - 0x140];
+    DOUBLE TimeSeconds;
+    BYTE unk_198[0x4ae0 - 0x198];
     INT unk_4ae0;
     BYTE unk_4ae4[0x4af0 - 0x4ae4];
 

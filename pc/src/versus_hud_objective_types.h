@@ -12,9 +12,18 @@ public:
     TArray<AActor *> ActorToDraw;
     TArray<class UTexRotator *> TexRotObj;
     TArray<ASAlarm *> AlarmsList;
-    BYTE Unknown524[0x5b8 - 0x524];
+    BYTE Unknown524[0x57c - 0x524];
+    class USound *Snd_HudPerturbation;
+    BYTE Unknown580[0x5b8 - 0x580];
     FString sTutoMap;
-    BYTE Unknown5c4[0x898 - 0x5c4];
+    BYTE Unknown5c4[0x790 - 0x5c4];
+    FLOAT HudPerturbationLength;
+    BYTE Unknown794[0x898 - 0x794];
+
+    void eventStopHudPerturbation()
+    {
+        ProcessEvent(FindFunctionChecked(NAME_StopHudPerturbation, 0), 0, 0);
+    }
 
     INT FindActiveAlarm();
 };

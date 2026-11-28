@@ -16,6 +16,13 @@ struct MgmContent {
     virtual void SetTime(FLOAT Seconds);
 };
 
+class MgmArea;
+
+struct MgmAreaContent : MgmContent {
+    BYTE UnknownBeforeArea[0x10 - sizeof(MgmContent)];
+    MgmArea *Area;
+};
+
 struct MgmImageContent : MgmContent {
     MgmImage *GetImage() const { return static_cast<MgmImage *>(Keyframe); }
 };

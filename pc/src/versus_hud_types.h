@@ -7,7 +7,12 @@ public:
     void eventPostRender(class UCanvas *Canvas);
     BYTE Unknown2f8[0x3e0 - 0x2f8];
     APlayerController *PlayerOwner;
-    BYTE Unknown3e4[0x49c - 0x3e4];
+    BYTE Unknown3e4[0x418 - 0x3e4];
+    FLOAT TimetobeginPerturb;
+    BYTE Unknown41c[0x498 - 0x41c];
+    BITFIELD bPerturbation : 1;
+    BITFIELD Unknown498_1 : 6;
+    BITFIELD bShutDown : 1;
 };
 
 #endif
