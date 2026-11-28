@@ -3,8 +3,11 @@
 
 #include "versus_level_trace_vector.h"
 
+FVector operator*(FLOAT Scale, const FVector &V);
+
 struct FRotator {
     INT Pitch, Yaw, Roll;
+    FVector Vector();
 };
 
 #endif

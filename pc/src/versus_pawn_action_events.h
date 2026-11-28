@@ -81,6 +81,7 @@ public:
         DWORD Flags, UObject *Template, FOutputDevice *Error, UObject *Ptr, UObject *SubobjectRoot);
     static UObject *StaticFindObject(class UClass *ObjectClass, UObject *InOuter, FName Package,
                                      FName Group, FName ObjectName, UBOOL ExactClass);
+    FName GetFName() const { return Name; }
     const TCHAR *GetName() const;
     UBOOL IsA(class UClass *SomeBase) const;
     UBOOL IsInState(FName StateName) const;
@@ -279,6 +280,7 @@ public:
     UBOOL eventCanInteract();
     INT eventGetObjectivesLeft();
     void eventClientStopRM(INT TheAction);
+    BYTE CheckIfCanInteractWithMate(AActor *&MateFound, UBOOL ForHud);
     BYTE unk_604[0x794 - 0x604];
     class ASInteractionManager *IManager;
     BYTE unk_798[0xc70 - 0x798];
@@ -458,7 +460,10 @@ public:
     BYTE unk_ada;
     BYTE SPawnType;
     BYTE unk_adc[0xaf0 - 0xadc];
-    BITFIELD unk_af0_0 : 4;
+    BITFIELD bReadyForShortLadder : 1;
+    BITFIELD bReadyForHoistClimb : 1;
+    BITFIELD bCanBeGrabbed : 1;
+    BITFIELD bForceSpied : 1;
     BITFIELD bQuickGadgetHasBegun : 1;
     BITFIELD unk_af0_5 : 1;
     BITFIELD bStickyShocking : 1;
@@ -505,6 +510,8 @@ public:
     void SetFenceAnimations();
     void SetHorizontalPipeAnimations();
     void SetProneHorizontalPipeAnimations();
+    UBOOL CheckIfCanStartSHL(FVector &Location, FVector &Direction, FVector &ZipP1, FVector &ZipP2, UBOOL IgnorePawn);
+    BYTE FindHoistClimbType(void *Ledge, FVector Start, FVector Direction, UBOOL IgnorePawn, UBOOL QuickCheckBarrier);
     void PlayRollAnimation();
     void PlayRollUpAnimation();
     void PlayAnimBlendingWithC0(INT Channel, FName Sequence, FLOAT BlendTime, FLOAT Rate);
@@ -548,6 +555,7 @@ public:
 class UState : public UStruct {
 public:
     BYTE unk_68[0x80 - 0x68];
+    UState *GetSuperState() const { return (UState *)SuperField; }
     FFieldHash FieldHash;
 };
 
@@ -567,5 +575,13 @@ struct FStateFrame : public FFrame {
     BYTE unk_1c[0x28 - 0x1c];
     INT LatentAction;
 };
+
+inline UBOOL UObject::IsInState(FName StateName) const
+{
+    for (UState *State = StateFrame ? StateFrame->StateNode : 0; State; State = State->GetSuperState())
+        if (State->GetFName() == StateName)
+            return 1;
+    return 0;
+}
 
 #endif

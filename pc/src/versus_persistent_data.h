@@ -10,6 +10,7 @@ public:
     UBOOL eventCurLevelIsTutorial(INT &NumTut, INT &NumTeam);
 
     USPlayerProfile *PlayerProfile;
+    UBOOL eventCurLevelIsTutorial(INT &Tutorial, INT &Team);
 };
 
 USPersistentData *GetMgmPersistentData();

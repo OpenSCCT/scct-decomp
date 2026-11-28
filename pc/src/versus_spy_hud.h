@@ -141,6 +141,7 @@ public:
     virtual void UpdateCoopMove();
     virtual void UpdateSpeed();
     virtual void UpdateHeartbeatSensor();
+    void ShowCoopMove(INT Slot);
 
     class StickyCameraHudPage *StickyCameraPage;
     MgmArea *Energy;
