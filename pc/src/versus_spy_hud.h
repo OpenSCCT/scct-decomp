@@ -14,6 +14,7 @@ class MgmPlayerHud : public MgmHudPage {
 public:
     virtual bool UpdateScreen(INT Message, INT Argument);
     virtual void InitResources();
+    virtual void CloseScreen();
     virtual void PlayerHudSlot15();
     virtual void UpdateGauge();
     virtual void UpdateGadget();
@@ -35,7 +36,7 @@ public:
 
     ASPlayerController *Controller;
     ASHud *Hud;
-    BYTE Unknownbc[0xc0 - 0xbc];
+    class APawn *Pawn;
     DWORD Status[3];
     MgmArea *Gauge;
     MgmImageRegion *GaugeBar;
