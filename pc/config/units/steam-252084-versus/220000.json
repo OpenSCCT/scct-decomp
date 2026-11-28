@@ -4006,7 +4006,7 @@
     },
     "match": {
       "bytes_sha256": "010c8d4d6d803f422479a939e5eb45046c8d967f9badc2ea847c41dfa42d10b1",
-      "inputs_sha256": "6a6644a3677d7d81abe0f1cb5e8d3d3a99a6fa93fedf2984d1cb057bbb20a0e5"
+      "inputs_sha256": "9776389e88d433b8da9e3410a1174d56f9f140104652dbd5e49751b6dc30624f"
     },
     "system_headers": {
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
@@ -4261,7 +4261,7 @@
     },
     "match": {
       "bytes_sha256": "4ec1d2ce3d7d7eacd31b6153886febbc15d62f4fb03ad8694647e26616456ac1",
-      "inputs_sha256": "fabfa4dfb5fec94b4f83db539da8fb260e10ebf055e701160132b328d820e0e3"
+      "inputs_sha256": "51c4532b408b1e900a7a662fd855f2b57ac5bd08be685eb58397053dd4d06c2c"
     }
   },
   {
@@ -4486,6 +4486,68 @@
     }
   },
   {
+    "id": "versus-merc-hud-close-screen",
+    "offset": 2257104,
+    "size": 5,
+    "rebuilt_symbol": "?CloseScreen@MercHud@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "inputs": [
+      "src/versus_player_hud_close.cpp",
+      "src/versus_merc_hud.h",
+      "src/versus_spy_hud.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_mgm.h",
+      "src/versus_build.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h"
+    ],
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_player_hud_close.obj src/versus_player_hud_close.cpp",
+    "link_bindings": {
+      "?CloseScreen@MgmPlayerHud@@UAEXXZ": {
+        "va": 280166480,
+        "basis": "Slot 7 of the MgmPlayerHud base vtable. It disables player HUD mode and calls its base CloseScreen."
+      }
+    },
+    "identification": "The MercHud and SpyHud vtables at 0x10be0d48 and 0x10be0e00 both point here in CloseScreen slot 7. The tail jump names the same slot in their MgmPlayerHud base vtable at 0x10be0fa0.",
+    "coff_alignment": 16,
+    "system_headers": {
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f"
+    },
+    "match": {
+      "bytes_sha256": "0e7fda9e9b4c6d0929f33ea76fb867f67b00e31230fc6a7c0979326d71aaa79f",
+      "inputs_sha256": "33c87858e2c9b36a677805dec667b112e6f21f4889f38abb6f280a42b2c6d2a0"
+    }
+  },
+  {
     "id": "versus-mgm-find-material-by-name",
     "offset": 2257248,
     "size": 33,
@@ -4619,6 +4681,266 @@
         "/O2"
       ],
       "basis": "evidence/versus-merc-hud-alert.md"
+    }
+  },
+  {
+    "id": "versus-merc-hud-update-stick-shock",
+    "offset": 2261440,
+    "size": 240,
+    "rebuilt_symbol": "?UpdateStickShock@MercHud@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "inputs": [
+      "src/versus_merc_hud_effects.cpp",
+      "src/versus_merc_hud.h",
+      "src/versus_spy_hud.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_mgm.h",
+      "src/versus_build.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_pawn_action_events.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_hud_objective_types.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_hud_types.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_mgm_audio.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_native_class_init.h"
+    ],
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_merc_hud_effects.obj src/versus_merc_hud_effects.cpp",
+    "link_bindings": {
+      "?SetVisible@MgmArea@@QAEXEE@Z": {
+        "va": 280643968,
+        "basis": "MgmArea sets Visible and optionally propagates the flag to children."
+      },
+      "__real@3a83126f": {
+        "va": 281086536,
+        "basis": "Single-precision 0.001 converts milliseconds to seconds in MgmArea::SetFrame."
+      },
+      "?SetTime@MgmArea@@QAEXME@Z": {
+        "va": 280644128,
+        "basis": "MgmArea seeks and updates its children at the supplied time."
+      },
+      "?SetPlaying@MgmArea@@QAEXE@Z": {
+        "va": 280644064,
+        "basis": "MgmArea changes Playing and propagates playback to its child contents."
+      }
+    },
+    "identification": "MercHud virtual slot 41. The MercHud resource initializer binds the two areas used here to stick-shock animations. The pawn flags select which animation to start.",
+    "system_headers": {
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f"
+    },
+    "match": {
+      "bytes_sha256": "8a1b50fd65234cf6e511b292caa52482a2ccc770dfe84f493e5a88cbe606273e",
+      "inputs_sha256": "110171b2872543abec2f9271532977461a2f613da0606349a399a5031fa4020a"
+    }
+  },
+  {
+    "id": "versus-merc-hud-update-extinguisher",
+    "offset": 2261680,
+    "size": 320,
+    "rebuilt_symbol": "?UpdateExtinguisher@MercHud@@UAE_NXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "inputs": [
+      "src/versus_merc_hud_effects.cpp",
+      "src/versus_merc_hud.h",
+      "src/versus_spy_hud.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_mgm.h",
+      "src/versus_build.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_pawn_action_events.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_hud_objective_types.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_hud_types.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_mgm_audio.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_native_class_init.h"
+    ],
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_merc_hud_effects.obj src/versus_merc_hud_effects.cpp",
+    "link_bindings": {
+      "?SetVisible@MgmArea@@QAEXEE@Z": {
+        "va": 280643968,
+        "basis": "MgmArea sets Visible and optionally propagates the flag to children."
+      },
+      "?SetTime@MgmArea@@QAEXME@Z": {
+        "va": 280644128,
+        "basis": "MgmArea seeks and updates its children at the supplied time."
+      },
+      "?SetPlaying@MgmArea@@QAEXE@Z": {
+        "va": 280644064,
+        "basis": "MgmArea changes Playing and propagates playback to its child contents."
+      },
+      "?GetFrame@MgmArea@@QBEHXZ": {
+        "va": 280643744,
+        "basis": "MgmArea converts its current time into the nearest animation frame."
+      },
+      "?SetFrame@MgmArea@@QAEXHE@Z": {
+        "va": 280127200,
+        "basis": "MgmArea converts a frame index to seconds with its milliseconds-per-frame value."
+      },
+      "__real@3a83126f": {
+        "va": 281086536,
+        "basis": "Single-precision 0.001 converts milliseconds to seconds in MgmArea::SetFrame."
+      }
+    },
+    "identification": "MercHud virtual slot 42. The resource initializer binds the extinguisher and gas mask areas; the update compares the extinguisher start time and duration against the current level time.",
+    "system_headers": {
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f"
+    },
+    "match": {
+      "bytes_sha256": "4b6180fcd82ce2163327d79eb86bd33491b63961dd297d9359332d7fa862a58c",
+      "inputs_sha256": "baac75c54382bc6359de38e211ee022d60143d03b257f55b5258c58bdfd81528"
+    }
+  },
+  {
+    "id": "versus-merc-hud-update-movement",
+    "offset": 2262000,
+    "size": 144,
+    "rebuilt_symbol": "?UpdateMovement@MercHud@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "inputs": [
+      "src/versus_merc_hud_effects.cpp",
+      "src/versus_merc_hud.h",
+      "src/versus_spy_hud.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_mgm.h",
+      "src/versus_build.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_pawn_action_events.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_hud_objective_types.h",
+      "src/versus_sbase_interaction_types.h",
+      "src/versus_hud_types.h",
+      "src/versus_scene_level_types.h",
+      "src/versus_info.h",
+      "src/versus_mgm_audio.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_native_class_init.h"
+    ],
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_merc_hud_effects.obj src/versus_merc_hud_effects.cpp",
+    "link_bindings": {
+      "?GetFrame@MgmArea@@QBEHXZ": {
+        "va": 280643744,
+        "basis": "MgmArea converts its current time into the nearest animation frame."
+      },
+      "__real@3a83126f": {
+        "va": 281086536,
+        "basis": "Single-precision 0.001 converts milliseconds to seconds in MgmArea::SetFrame."
+      },
+      "?SetTime@MgmArea@@QAEXME@Z": {
+        "va": 280644128,
+        "basis": "MgmArea seeks and updates its children at the supplied time."
+      },
+      "?SetPlaying@MgmArea@@QAEXE@Z": {
+        "va": 280644064,
+        "basis": "MgmArea changes Playing and propagates playback to its child contents."
+      }
+    },
+    "identification": "MercHud virtual slot 43. The page resource bound as MoveMerc selects its standing and crouched animations from the APawn.bIsCrouched bit.",
+    "system_headers": {
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f"
+    },
+    "match": {
+      "bytes_sha256": "491bd7fe112cbc532524bf29c41c525f1cc22d3cb91485c6e51982c567cedd1d",
+      "inputs_sha256": "d4d28fa69eae8c4e9652211cc97ce209773610330926f7b3a54d3654bb99c249"
     }
   },
   {
@@ -4908,7 +5230,7 @@
     },
     "match": {
       "bytes_sha256": "4f06e1c802dd55e200d190ef7be2985ef17d5a0972f9312c62687c469755d915",
-      "inputs_sha256": "9528045c3633cfcfce6283de1f541834d0d21be7adc03d0bdf478b48d679d966"
+      "inputs_sha256": "8e01939f10235c8be1aa3d60797872e7db325fbf7b7cf3f2abd064bd29bc2d7f"
     }
   },
   {
@@ -5846,7 +6168,7 @@
     },
     "match": {
       "bytes_sha256": "bd8a8440ffea233e38f57e2608c622f432d91ee0656ea5564ac8cd63c36a0596",
-      "inputs_sha256": "4d4781fb441bac8d8afc3595295d35dd1ab58a3fe3ba8f79552a54cf81943fd8"
+      "inputs_sha256": "50ec9e27bb9d9f129e2023207df350d99d0baab040ceb4ba65043c98ff113ab8"
     },
     "system_headers": {
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
@@ -5938,7 +6260,7 @@
     },
     "match": {
       "bytes_sha256": "4fc71a4838717bb68e46b45e63a1c5167ea70279af058c75e8e707d7ada21ca4",
-      "inputs_sha256": "c8dcac53b770111d110e035446750547d68a5e0e4bfc184a3dc08e6a735a2308"
+      "inputs_sha256": "f5638a5fb4c398c904e3185e82ef1ec215a350f5913289da346a30fa028e7f77"
     }
   },
   {

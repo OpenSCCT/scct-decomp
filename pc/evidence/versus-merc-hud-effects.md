@@ -27,3 +27,13 @@ The VC7.0 compiler emits the retail loop alignment and uses the audio subsystem 
 ## Retail referents
 
 Engine.u's HUD property chain places `TimetobeginPerturb` after `StrDistanceUnit` and `bPerturbation` through `bShutDown` in the first eight bits of the HUD flag word. SBase.u's SHud chain places `Snd_HudPerturbation` immediately after `Snd_Extinct_Splash` and `HudPerturbationLength` immediately before `HudShutDownLength`. Slot 34 uses the corresponding +0x418, +0x498, +0x57C and +0x790 offsets. It sends the registered FName 236962 (`StopHudPerturbation`) through UObject's FindFunctionChecked and ProcessEvent methods, and passes the same sound object to MgmScreen::PlaySound and UAudioSubsystem::StopSound. Slot 33 uses ULevel's double-precision TimeSeconds at +0x190. Both routines convert frame indices to MGM seconds using the same single-precision 0.001 constant as the nearby standalone MgmArea::SetFrame.
+
+## Stick shock, extinguisher and movement
+
+Merc HUD vtable slots 41, 42 and 43 point to 0x10B281C0, 0x10B282B0 and 0x10B283F0. The resource initializer binds both stick-shock areas, the extinguisher and the Merc movement indicator. The primary update calls these slots on the same page instance.
+
+The SBasePawn property chain in the retail SBase.u places `bStickyShockedInTheHead` four bits after `bStickyShocking`. The method tests those two bits in the word at +0xAF0. The SHud property chain places `TimeStopProj` at +0x818 and `TimeSnowToStay` at +0x824, accounting for the five entries in `fTimeBloodSplash` and the eight in `Sfx_KillAfterTimeIsOver`. Its packed booleans start at +0x894. The extinguisher tests bits 1 and 2, `bProjection` and `bNeigeDisp`. Its expiration test compares the sum of the two integer fields to the level's double-precision clock. The movement indicator tests `APawn::bIsCrouched` and restarts its animation at frame 10 or 0.
+
+VC7.0 13.00.9466 with either `/O2 /Gy` or `/Ox /Gy` reproduces the three complete contributions, respectively 240, 320 and 144 bytes. The size-optimized control emits 163, 258 and 107 bytes. Adding `/G5` changes all three instruction streams.
+
+Merc and Spy share the CloseScreen entry at 0x10B270D0 in slot 7 of vtables 0x10BE0D48 and 0x10BE0E00. Both derived methods compile to the five-byte jump to the corresponding MgmPlayerHud slot at 0x10B30050. The verifier checks the eleven compiler-emitted alignment bytes against retail as well.

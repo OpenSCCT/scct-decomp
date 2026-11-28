@@ -68,3 +68,69 @@ bool MercHud::UpdatePerturbation()
     }
     return false;
 }
+
+void MercHud::UpdateStickShock()
+{
+    if (static_cast<ASBasePawn *>(Pawn)->bStickyShocking) {
+        if (static_cast<ASBasePawn *>(Pawn)->bStickyShockedInTheHead) {
+            if (!StickShock->Visible) {
+                StickShock->SetVisible(1, 1);
+                StickShock->SetFrame(60, 1);
+                StickShock->SetPlaying(1);
+            }
+        } else if (!StickShock2->Visible) {
+            StickShock2->SetVisible(1, 1);
+            StickShock2->SetFrame(60, 1);
+            StickShock2->SetPlaying(1);
+        }
+    } else {
+        if (StickShock->Visible)
+            StickShock->SetVisible(0, 1);
+        if (StickShock2->Visible)
+            StickShock2->SetVisible(0, 1);
+    }
+}
+
+bool MercHud::UpdateExtinguisher()
+{
+    if (Hud->bProjection) {
+        if (!Extinguisher->Visible) {
+            Extinguisher->SetVisible(1, 1);
+            Extinguisher->SetFrame(0, 1);
+            Extinguisher->SetPlaying(1);
+        }
+        return true;
+    }
+    if (Hud->bNeigeDisp) {
+        if (Hud->TimeStopProj + Hud->TimeSnowToStay < Controller->XLevel->TimeSeconds) {
+            if (!Extinguisher->Playing && Extinguisher->GetFrame() <= 12) {
+                Extinguisher->SetFrame(13, 1);
+                Extinguisher->SetPlaying(1);
+            }
+        } else {
+            if (LastProjectionStop != Hud->TimeStopProj) {
+                if (GasMask->Visible && GasMaskActive)
+                    GasMaskActive = false;
+                LastProjectionStop = Hud->TimeStopProj;
+            }
+            Extinguisher->SetFrame(12, 1);
+        }
+        return true;
+    }
+    Extinguisher->SetVisible(0, 1);
+    Extinguisher->SetPlaying(0);
+    return false;
+}
+
+void MercHud::UpdateMovement()
+{
+    if (Pawn->bIsCrouched) {
+        if (!MoveMerc->Playing && MoveMerc->GetFrame() <= 10) {
+            MoveMerc->SetFrame(10, 1);
+            MoveMerc->SetPlaying(1);
+        }
+    } else if (!MoveMerc->Playing && (MoveMerc->GetFrame() >= 14 || !MoveMerc->GetFrame())) {
+        MoveMerc->SetFrame(0, 1);
+        MoveMerc->SetPlaying(1);
+    }
+}

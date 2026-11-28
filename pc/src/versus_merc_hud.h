@@ -38,7 +38,7 @@ public:
     bool GasMaskActive;
     MgmHudBackpack Backpack[3];
     MgmArea *Droplets, *StickShock2, *StickShock, *Extinguisher;
-    INT ExtinguisherStart;
+    INT LastProjectionStop;
     MgmArea *MoveMerc, *Flash;
 
     virtual void InitResources();

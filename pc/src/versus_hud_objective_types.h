@@ -18,7 +18,14 @@ public:
     FString sTutoMap;
     BYTE Unknown5c4[0x790 - 0x5c4];
     FLOAT HudPerturbationLength;
-    BYTE Unknown794[0x898 - 0x794];
+    BYTE Unknown794[0x818 - 0x794];
+    INT TimeStopProj;
+    BYTE Unknown81c[0x824 - 0x81c];
+    INT TimeSnowToStay;
+    BYTE Unknown828[0x894 - 0x828];
+    BITFIELD bSplashBloodStart : 1;
+    BITFIELD bProjection : 1;
+    BITFIELD bNeigeDisp : 1;
 
     void eventStopHudPerturbation()
     {

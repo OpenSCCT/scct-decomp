@@ -457,7 +457,9 @@ public:
     BITFIELD bQuickGadgetHasBegun : 1;
     BITFIELD unk_af0_5 : 1;
     BITFIELD bStickyShocking : 1;
-    BITFIELD unk_af0_7 : 7;
+    BITFIELD unk_af0_7 : 3;
+    BITFIELD bStickyShockedInTheHead : 1;
+    BITFIELD unk_af0_11 : 3;
     BITFIELD bLyingOnGround : 1;
     BITFIELD bNoRunAnimation : 1;
     BITFIELD unk_af0_16 : 3;
