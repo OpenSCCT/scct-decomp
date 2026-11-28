@@ -17,7 +17,7 @@ public:
     virtual bool UpdateScreen(INT Message, INT Argument);
     virtual void InitResources();
     virtual void CloseScreen();
-    virtual void PlayerHudSlot15();
+    virtual void CloseInteractionPage();
     virtual void UpdateGauge();
     virtual void UpdateGadget();
     virtual void UpdateClock();
@@ -39,7 +39,9 @@ public:
     ASPlayerController *Controller;
     ASHud *Hud;
     class APawn *Pawn;
-    DWORD Status[3];
+    MgmHudPage *BinocularPage;
+    MgmInteractionPage *InteractionPage;
+    SpectatorHudPage *SpectatorPage;
     MgmArea *Gauge;
     MgmImageRegion *GaugeBar;
     MgmImageRegion *GaugeLeft;
@@ -133,7 +135,14 @@ public:
 
     virtual bool UpdateRadarIcon(FVector Location, FLOAT Sine, FLOAT Cosine, INT Team, INT Index);
 
-    DWORD EnergyState;
+    virtual bool UpdateScreen(INT Message, INT Argument);
+    virtual void UpdateStickyCameraMenu();
+    virtual void UpdateEnergyGauge();
+    virtual void UpdateCoopMove();
+    virtual void UpdateSpeed();
+    virtual void UpdateHeartbeatSensor();
+
+    class StickyCameraHudPage *StickyCameraPage;
     MgmArea *Energy;
     MgmImageRegion *EnergyGauge, *EnergyLeft, *EnergyRight;
     FLOAT EnergyGaugeHeight, EnergyReferenceValue;

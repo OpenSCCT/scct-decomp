@@ -32,6 +32,7 @@ public:
         ProcessEvent(FindFunctionChecked(NAME_StopHudPerturbation, 0), 0, 0);
     }
 
+    UBOOL eventIsInSticky();
     INT FindActiveAlarm();
 };
 

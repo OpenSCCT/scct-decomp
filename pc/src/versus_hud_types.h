@@ -11,7 +11,8 @@ public:
     FLOAT TimetobeginPerturb;
     BYTE Unknown41c[0x498 - 0x41c];
     BITFIELD bPerturbation : 1;
-    BITFIELD Unknown498_1 : 6;
+    BITFIELD Unknown498_1 : 5;
+    BITFIELD bHideHUD : 1;
     BITFIELD bShutDown : 1;
 };
 

@@ -61,10 +61,10 @@ void SpyHud::InitResources()
     HideMgmChild(Speak, "Element4");
 
     BindMgmArea(Speed, Package, "A_Spy_Speed");
-    Status[0] = 0;
-    EnergyState = 0;
-    Status[1] = 0;
-    Status[2] = 0;
+    BinocularPage = 0;
+    StickyCameraPage = 0;
+    InteractionPage = 0;
+    SpectatorPage = 0;
     SpeedActive = 0;
     MgmPlayerHud::InitResources();
 }

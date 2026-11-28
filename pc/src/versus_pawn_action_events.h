@@ -83,6 +83,7 @@ public:
                                      FName Group, FName ObjectName, UBOOL ExactClass);
     const TCHAR *GetName() const;
     UBOOL IsA(class UClass *SomeBase) const;
+    UBOOL IsInState(FName StateName) const;
     UObject *FindInStateOrClass(FName InName, INT Global);
     UFunction *FindFunctionChecked(FName InName, INT Global);
     INT Index;
@@ -274,9 +275,13 @@ public:
 
 class ASPlayerController : public APlayerController {
 public:
+    UBOOL eventIsSpectating();
+    UBOOL eventCanInteract();
     INT eventGetObjectivesLeft();
     void eventClientStopRM(INT TheAction);
-    BYTE unk_604[0xc70 - 0x604];
+    BYTE unk_604[0x794 - 0x604];
+    class ASInteractionManager *IManager;
+    BYTE unk_798[0xc70 - 0x798];
 };
 
 class APawn : public AActor {

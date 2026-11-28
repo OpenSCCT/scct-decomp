@@ -889,19 +889,7 @@ public:
     BYTE unk_2f8[0x48];
 };
 
-// Engine.MagmaInteraction: 0x38 bytes, 34 virtual functions
-class UMagmaInteraction : public UInteraction {
-public:
-    virtual ~UMagmaInteraction();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-
-    BYTE unk_34[0x4];
-};
+#include "versus_magma_interaction.h"
 
 // Engine.FlicFlocEmitter: 0x424 bytes, 33 virtual functions
 class UFlicFlocEmitter : public USpriteEmitter {

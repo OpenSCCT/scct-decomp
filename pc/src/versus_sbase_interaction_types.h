@@ -69,4 +69,25 @@ public:
     BITFIELD bAlarmOn : 1, bLocalAlarmOn : 1;
 };
 
+// SBase.SInteractionManager: 0x340 bytes, 78 virtual functions
+class ASInteractionManager : public AActor {
+public:
+    virtual ~ASInteractionManager();
+
+    void Unk_10abf400(INT Index, ASInteractObject *Item);
+    void Unk_10abf4c0(ASInteractObject *Item);
+    UBOOL Unk_10abee10();
+    UBOOL Unk_10abeed0();
+    bool HasUsableInteractions();
+
+    void execHasUsableInteractions(struct FFrame &Stack, void *const Result);
+    void execSelectFirstViewAbleItem(struct FFrame &Stack, void *const Result);
+    void execSelectNextItem(struct FFrame &Stack, void *const Result);
+
+    ASInteractObject *InteractionList[15];
+    INT                InteractionCount;
+    INT                CurrentInteractionIndex;
+    DWORD              unk_33c;
+};
+
 #endif

@@ -31,6 +31,7 @@ public:
     virtual bool ScreenEvent10(INT, INT, INT);
     virtual void ScreenEvent11(INT);
 
+    BYTE IsPageVisible() const;
     void PlaySound(USound *Sound);
     MgmChild *FindChild(const FString &Name);
 
@@ -116,6 +117,8 @@ public:
 class SpyInteractionHudPage : public MgmInteractionPage {
 public:
     SpyInteractionHudPage();
+
+    BYTE UnknownB4[0xbc - 0xb4];
 };
 
 #endif

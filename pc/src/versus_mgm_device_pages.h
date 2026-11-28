@@ -24,6 +24,7 @@ public:
     MgmArea *Background;
     APlayerController *Controller;
     USPlayerProfile *PlayerProfile;
+    BYTE UnknownC4[0x1f0 - 0xc4];
 };
 
 class SpyBinocularHudPage : public MgmHudPage {
