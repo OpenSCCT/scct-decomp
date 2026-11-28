@@ -12548,6 +12548,88 @@
     }
   },
   {
+    "id": "versus-mgm-static-listener-constructor",
+    "offset": 2293232,
+    "size": 37,
+    "inputs": [
+      "src/versus_mgm_screen_listener.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??0MgmScreenListener_22fdf0@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/versus_mgm_screen_listener.obj src/versus_mgm_screen_listener.cpp",
+    "identification": "The startup helper calls this constructor on static object 0x10c74e2c. It initializes the 12-byte reference-counted base and the event interface at offset 12.",
+    "link_bindings": {
+      "??_7MgmListenerInterface_1509e0@@6B@": {
+        "va": 281031428,
+        "basis": "The compact event interface restores this vtable on construction and destruction. Its own scalar deleting destructor at 0x10a509e0 writes the same table."
+      },
+      "??_7MgmScreenListener_22fdf0@@6BMgmReferenceCounted_2266c0@@@": {
+        "va": 280891168,
+        "basis": "The complete constructor installs this primary listener vtable with the callback in slot five."
+      },
+      "??_7MgmScreenListener_22fdf0@@6BMgmListenerInterface_1509e0@@@": {
+        "va": 280891160,
+        "basis": "The complete constructor installs this final secondary vtable at receiver offset 12."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1"
+      ],
+      "basis": "evidence/versus-mgm-screen-listener.md"
+    },
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "4200336620011f0d0b32512db0c849739118d77c51d0ef9773df786410135cbd",
+      "inputs_sha256": "1ce2969d09e8a6a4d8645d38be443d6001226d8c9a3126a60c2352a58a7cc4a2"
+    }
+  },
+  {
+    "id": "versus-mgm-static-listener-destructor",
+    "offset": 2293280,
+    "size": 21,
+    "inputs": [
+      "src/versus_mgm_screen_listener.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??1MgmScreenListener_22fdf0@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/versus_mgm_screen_listener.obj src/versus_mgm_screen_listener.cpp",
+    "identification": "The primary deleting destructor and the registered exit handler both call this body. It reinstalls the intermediate and base event tables and finally the primary reference-counted table.",
+    "link_bindings": {
+      "??_7MgmListenerBase_22fdf0@@6BMgmListenerInterface_1509e0@@@": {
+        "va": 280891152,
+        "basis": "The destructor enters the intermediate listener secondary table before restoring the interface base vtable."
+      },
+      "??_7MgmListenerInterface_1509e0@@6B@": {
+        "va": 281031428,
+        "basis": "The compact event interface restores this vtable on construction and destruction. Its own scalar deleting destructor at 0x10a509e0 writes the same table."
+      },
+      "??_7MgmReferenceCounted_2266c0@@6B@": {
+        "va": 280890256,
+        "basis": "The last store in the destructor restores the primary reference-counted base vtable. The scalar deleting destructor at 0x10b266c0 stores that same table."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1"
+      ],
+      "basis": "evidence/versus-mgm-screen-listener.md"
+    },
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "67b2c85a4b34edfb999a3bc58f5488e62877a30765c1c1311118409dbf352a80",
+      "inputs_sha256": "44b4ff24177d18c838095359d972906aeac5764d0ea6c42304bc05ac168eb745"
+    }
+  },
+  {
     "id": "versus-mgm-listener-close-screen",
     "offset": 2293312,
     "size": 10,
@@ -12558,59 +12640,121 @@
     ],
     "rebuilt_symbol": "?VirtualSlot5@MgmScreenListener_22fdf0@@UAE_NH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_screen_listener.obj src/versus_mgm_screen_listener.cpp",
+    "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/versus_mgm_screen_listener.obj src/versus_mgm_screen_listener.cpp",
     "identification": "Slot 5 of the primary listener table at 0x10be0f20 directly contains the entry. A return popping one word ends the callback before six alignment NOPs.",
     "link_bindings": {
       "?CloseMgmScreen@@YA_NXZ": {
         "va": 280127936,
-        "basis": "The sole direct call enters the screen-stack pop routine, which closes the active screen via its virtual slot 7."
+        "basis": "Existing MGM menu-stack close routine at file offset 0x2269c0."
       }
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/Ob1"
       ],
       "basis": "evidence/versus-mgm-screen-listener.md"
     },
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "684afd798b73203ce7a7fa038de6f63818611233dbab81ae8103b9c35dbc186f",
-      "inputs_sha256": "209ebebd04228f2237c815c9a14f1d36a11ccbf066bde210fe60041f88e1d400"
+      "inputs_sha256": "f275fad6a31e379dbc7576513f965e42f2407d05f8297eedad7eaccded1f38f7"
     }
   },
   {
     "id": "table-scalar-delete-22fe50",
-    "size": 30,
     "offset": 2293328,
+    "size": 30,
     "inputs": [
-      "src/table_scalar_delete.c"
+      "src/versus_mgm_screen_listener.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
     ],
-    "rebuilt_symbol": "@delete_object@8",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/table_scalar_delete.obj src/table_scalar_delete.c",
+    "rebuilt_symbol": "??_GMgmScreenListener_22fdf0@@UAEPAXI@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/versus_mgm_screen_listener.obj src/versus_mgm_screen_listener.cpp",
+    "identification": "Slot zero in the primary static listener vtable calls the complete destructor and conditionally releases the same object according to the scalar delete flag.",
     "link_bindings": {
-      "@destroy_object@4": {
+      "??1MgmScreenListener_22fdf0@@UAE@XZ": {
         "va": 280165920,
-        "basis": "Indexed retail object destructor or storage release called directly by this method-table entry."
+        "basis": "The independently reproduced 21-byte complete destructor for this listener."
       },
-      "_release_storage": {
+      "??3@YAXPAX@Z": {
         "va": 279251072,
-        "basis": "Indexed retail object destructor or storage release called directly by this method-table entry."
+        "basis": "Original deallocation routine at file offset 0x150880 after the common destructor path."
       }
     },
-    "identification": "Method table references RVA 0x22fe50, which calls the destructor at RVA 0x22fe20 and, when deletion flag 1 is set, releases the same pointer through RVA 0x150880.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1"
+      ],
+      "basis": "evidence/versus-mgm-screen-listener.md"
+    },
+    "coff_alignment": 16,
     "match": {
       "bytes_sha256": "aa134b0e7a5df48dd1907e7cc61b516d6a0543ba5b599b9b86e53019da61e5e8",
-      "inputs_sha256": "4fce65dd2d05d548aabc513236995549d3e217e5d5b1db5eafc6d3f22fd721b6"
+      "inputs_sha256": "4532873474c0db227726a0637b1b0e7b19c68a6b6f62b75965117d430af861c7"
+    }
+  },
+  {
+    "id": "versus-mgm-listener-secondary-delete",
+    "offset": 2293360,
+    "size": 8,
+    "inputs": [
+      "src/versus_mgm_screen_listener.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??_EMgmScreenListener_22fdf0@@WM@AEPAXI@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Ob1 /GL /c /Folocal/versus_mgm_screen_listener.obj src/versus_mgm_screen_listener.cpp",
+    "identification": "Slot zero of both secondary listener tables adjusts the receiver by twelve and branches to the primary scalar deleting destructor. The period linker resolves the vector-deleting weak alias and scalar entry to a single address.",
+    "link_bindings": {
+      "??_GMgmScreenListener_22fdf0@@UAEPAXI@Z": {
+        "va": 280165968,
+        "basis": "The same original link resolves the adjustor to its scalar deleting-destructor body. The primary listener table independently points at that 30-byte entry."
+      }
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/Ob1"
       ],
-      "basis": "evidence/versus-vc71-o2.md"
+      "basis": "evidence/versus-mgm-screen-listener.md"
+    },
+    "ltcg_link": {
+      "roots": [
+        "??0MgmScreenListener_22fdf0@@QAE@XZ",
+        "??1MgmScreenListener_22fdf0@@UAE@XZ",
+        "?VirtualSlot5@MgmScreenListener_22fdf0@@UAE_NH@Z",
+        "??_GMgmScreenListener_22fdf0@@UAEPAXI@Z",
+        "??_EMgmScreenListener_22fdf0@@WM@AEPAXI@Z"
+      ],
+      "stubs": [
+        "?CloseMgmScreen@@YA_NXZ",
+        "__purecall",
+        "??3@YAXPAX@Z"
+      ],
+      "rebuilt_offset": 1328,
+      "rebuilt_address": 268439856,
+      "fields": [
+        [
+          4,
+          "rel32",
+          "??_GMgmScreenListener_22fdf0@@UAEPAXI@Z"
+        ]
+      ],
+      "symbols": {
+        "??_GMgmScreenListener_22fdf0@@UAEPAXI@Z": 268439776
+      }
+    },
+    "match": {
+      "bytes_sha256": "280dea420e0827bff0f3810c80fa30598d3e8ae742c07daa8636e03842c7648d",
+      "inputs_sha256": "777c91e3b35450622f31d4a1d6521f369e99945bf9de5700e030fbf658241ddc"
     }
   }
 ]
