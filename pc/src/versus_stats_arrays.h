@@ -59,6 +59,7 @@ class FString : public TArray<TCHAR> {
 public:
     FString() {}
     FString(const TCHAR *In);
+    FString(const ANSICHAR *In);
     ~FString();
     FString &operator=(const FString &Other);
     FString &operator=(const TCHAR *Other);

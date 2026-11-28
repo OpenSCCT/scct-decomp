@@ -84,16 +84,7 @@ FString &FString::operator=(const FString &Other)
     return *this;
 }
 
-FString::~FString()
-{
-    ArrayNum = 0;
-    if (Data)
-    {
-        GMalloc->Free(Data);
-        Data = 0;
-        ArrayMax = 0;
-    }
-}
+#include "versus_fstring_destructor.inl"
 
 FString &FString::operator+=(const TCHAR *Str)
 {

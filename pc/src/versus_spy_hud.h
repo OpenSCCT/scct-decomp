@@ -1,7 +1,9 @@
 #ifndef VERSUS_SPY_HUD_H
 #define VERSUS_SPY_HUD_H
 
+#ifndef VERSUS_STATS_ARRAYS_H
 #include "versus_arrays.h"
+#endif
 #include "versus_mgm_hud_pages.h"
 #include "versus_mgm.h"
 #include "versus_mgm_content.h"
