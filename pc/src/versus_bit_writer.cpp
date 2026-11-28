@@ -1,17 +1,5 @@
 // FBitWriter's bounded-integer serialization.
-#include "versus_build.h"
-#include "versus_archive.h"
-#include "versus_arrays.h"
-
-class FBitWriter : public FArchive {
-public:
-    virtual void Serialize(void *Data, INT Count);
-    virtual void SerializeBits(void *Data, INT CountBits);
-    virtual void SerializeInt(DWORD &Value, DWORD MaxValue);
-
-    TArray<BYTE> Buffer;
-    _WORD Num, Max;
-};
+#include "versus_bit_archives.h"
 
 BYTE GShift[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
 BYTE appCeilLogTwo(DWORD Arg);

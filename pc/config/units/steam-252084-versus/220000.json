@@ -1,5 +1,135 @@
 [
   {
+    "id": "versus-bit-writer-serialize-bits",
+    "offset": 2230544,
+    "size": 112,
+    "rebuilt_symbol": "?SerializeBits@FBitWriter@@UAEXPAXH@Z",
+    "inputs": [
+      "src/versus_bit_copy.cpp",
+      "src/versus_bit_archives.h",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h",
+      "src/versus_app_memzero.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_bit_copy.obj src/versus_bit_copy.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?SerializeBits@FBitReader@@UAEXPAXH@Z",
+        "?SerializeBits@FBitWriter@@UAEXPAXH@Z",
+        "?Serialize@FBitWriter@@UAEXPAXH@Z"
+      ],
+      "stubs": [
+        "?appMemcpy@@YAPAXPAXPBXH@Z"
+      ],
+      "fields": [
+        [
+          54,
+          "abs",
+          "?GShift@@3PAEA"
+        ],
+        [
+          84,
+          "rel32",
+          "?appBitsCpy@@YAXPAEHPBEHH@Z"
+        ]
+      ],
+      "symbols": {
+        "?GShift@@3PAEA": 268447744,
+        "?appBitsCpy@@YAXPAEHPBEHH@Z": 268439552
+      },
+      "rebuilt_address": 268440304,
+      "rebuilt_offset": 1776
+    },
+    "ltcg_callees": [
+      "versus-bit-writer-serialize-int"
+    ],
+    "link_bindings": {
+      "?GShift@@3PAEA": {
+        "va": 281284744,
+        "basis": "The writable eight-byte table supplies a one-bit mask indexed by the low three bits of the stream position."
+      },
+      "?appBitsCpy@@YAXPAEHPBEHH@Z": {
+        "va": 280102112,
+        "basis": "The common bit-copy routine is the direct call target in both writer overrides and the reader bit override. The retail calls pass destination and source bit offsets in ECX and EAX."
+      }
+    },
+    "identification": "FBitWriter::SerializeBits, slot 2 of the retail FBitWriter tables at 0x10c04700 and 0x10c04760. Its bit-copy call, capacity check and 16-bit output position agree with the adjacent writer methods.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "40136459f31d7e11a4b099cf96985cb5e17b19884083efb52770840e2405fdce",
+      "inputs_sha256": "009f8c8ada84694d868c5fe0eaeeb1407b1741d5c292ee74518b4e26f2ec6730"
+    }
+  },
+  {
+    "id": "versus-bit-writer-serialize",
+    "offset": 2230656,
+    "size": 67,
+    "rebuilt_symbol": "?Serialize@FBitWriter@@UAEXPAXH@Z",
+    "inputs": [
+      "src/versus_bit_copy.cpp",
+      "src/versus_bit_archives.h",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h",
+      "src/versus_app_memzero.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_bit_copy.obj src/versus_bit_copy.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?SerializeBits@FBitReader@@UAEXPAXH@Z",
+        "?SerializeBits@FBitWriter@@UAEXPAXH@Z",
+        "?Serialize@FBitWriter@@UAEXPAXH@Z"
+      ],
+      "stubs": [
+        "?appMemcpy@@YAPAXPAXPBXH@Z"
+      ],
+      "fields": [
+        [
+          39,
+          "rel32",
+          "?appBitsCpy@@YAXPAEHPBEHH@Z"
+        ]
+      ],
+      "symbols": {
+        "?appBitsCpy@@YAXPAEHPBEHH@Z": 268439552
+      },
+      "rebuilt_address": 268440416,
+      "rebuilt_offset": 1888
+    },
+    "ltcg_callees": [
+      "versus-bit-writer-serialize-int"
+    ],
+    "link_bindings": {
+      "?appBitsCpy@@YAXPAEHPBEHH@Z": {
+        "va": 280102112,
+        "basis": "The common bit-copy routine is the direct call target in both writer overrides and the reader bit override. The retail calls pass destination and source bit offsets in ECX and EAX."
+      }
+    },
+    "identification": "FBitWriter::Serialize, slot 1 of the retail FBitWriter tables at 0x10c04700 and 0x10c04760. Its bit-copy call, capacity check and 16-bit output position agree with the adjacent writer methods.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "37749823473e7eaed5861a882e0594c66ea95f179a7cbf87472540a818bdc359",
+      "inputs_sha256": "0e19d44dff8ed651401426c2ce5d6887c3cc44a59c5102574209f025d0dd7ae9"
+    }
+  },
+  {
     "id": "versus-bit-writer-serialize-int",
     "offset": 2230736,
     "size": 125,
@@ -10,7 +140,8 @@
       "src/versus_build.h",
       "src/versus_archive.h",
       "src/versus_arrays.h",
-      "src/unreal_types.h"
+      "src/unreal_types.h",
+      "src/versus_bit_archives.h"
     ],
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_bit_writer.obj src/versus_bit_writer.cpp",
     "ltcg_link": {
@@ -60,7 +191,77 @@
     },
     "match": {
       "bytes_sha256": "156537d174367c28a76ab0b65386eef282ce155540a418d56ce9ca5785c5cadb",
-      "inputs_sha256": "ac15e7eb0484871baaf92bf509acd5952e09d929d863affffbd653e59f15219c"
+      "inputs_sha256": "6d4aa6e2b1f9d8e00cbb9454c69ebbb61dd0cad921f5aed37dd8a3e515bbcb59"
+    }
+  },
+  {
+    "id": "versus-bit-reader-serialize-bits",
+    "offset": 2231488,
+    "size": 180,
+    "rebuilt_symbol": "?SerializeBits@FBitReader@@UAEXPAXH@Z",
+    "inputs": [
+      "src/versus_bit_copy.cpp",
+      "src/versus_bit_archives.h",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h",
+      "src/versus_app_memzero.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_bit_copy.obj src/versus_bit_copy.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?SerializeBits@FBitReader@@UAEXPAXH@Z",
+        "?SerializeBits@FBitWriter@@UAEXPAXH@Z",
+        "?Serialize@FBitWriter@@UAEXPAXH@Z"
+      ],
+      "stubs": [
+        "?appMemcpy@@YAPAXPAXPBXH@Z"
+      ],
+      "fields": [
+        [
+          92,
+          "abs",
+          "?GShift@@3PAEA"
+        ],
+        [
+          135,
+          "rel32",
+          "?appBitsCpy@@YAXPAEHPBEHH@Z"
+        ]
+      ],
+      "symbols": {
+        "?GShift@@3PAEA": 268447744,
+        "?appBitsCpy@@YAXPAEHPBEHH@Z": 268439552
+      },
+      "rebuilt_address": 268440496,
+      "rebuilt_offset": 1968
+    },
+    "ltcg_callees": [
+      "versus-bit-writer-serialize-int"
+    ],
+    "link_bindings": {
+      "?GShift@@3PAEA": {
+        "va": 281284744,
+        "basis": "The writable eight-byte table supplies a one-bit mask indexed by the low three bits of the stream position."
+      },
+      "?appBitsCpy@@YAXPAEHPBEHH@Z": {
+        "va": 280102112,
+        "basis": "The common bit-copy routine is the direct call target in both writer overrides and the reader bit override. The retail calls pass destination and source bit offsets in ECX and EAX."
+      }
+    },
+    "identification": "FBitReader::SerializeBits, slot 2 of the retail FBitReader tables at 0x10c046a0 and 0x10c047c0. The reader clears the destination, copies the requested bits and advances its 16-bit position.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "c8cd36af29f562b9b7076bd80ff1da37399949f4cc8359e0390f507f572abf2c",
+      "inputs_sha256": "1640f6901b1d7e96829f087424551e54dbed132ec116646c53a73d458b1f9a52"
     }
   },
   {
@@ -74,7 +275,8 @@
       "src/versus_build.h",
       "src/versus_archive.h",
       "src/versus_arrays.h",
-      "src/unreal_types.h"
+      "src/unreal_types.h",
+      "src/versus_bit_archives.h"
     ],
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_bit_reader.obj src/versus_bit_reader.cpp",
     "ltcg_link": {
@@ -114,7 +316,7 @@
     },
     "match": {
       "bytes_sha256": "6f205fac2a4ce7850407b4adb2523e6376b5627ccd23b8db835f5f8c62db83b3",
-      "inputs_sha256": "abbc637f329ba4654bcecf31bd88589e9f7db7041868f26ded4d70bd0408a37f"
+      "inputs_sha256": "28c3a25ad559316a13ff64fc6270a50cf763e3964eecf499dd6d315322778705"
     }
   },
   {
@@ -128,7 +330,8 @@
       "src/versus_build.h",
       "src/versus_archive.h",
       "src/versus_arrays.h",
-      "src/unreal_types.h"
+      "src/unreal_types.h",
+      "src/versus_bit_archives.h"
     ],
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_bit_reader.obj src/versus_bit_reader.cpp",
     "ltcg_link": {
@@ -155,7 +358,7 @@
     },
     "match": {
       "bytes_sha256": "9d76b6dfb23a84945db9dd01f85b7074ca6efdda7d3f34f26c846178d2fedf1d",
-      "inputs_sha256": "c2470aa993fe4622f4443d883bb1a18e5b1a18bed7eb26311d0bdc3b2e01eff8"
+      "inputs_sha256": "485f72477ba6e363126468ab598bc39e8061966d23dde32bbfb54711e7893d59"
     }
   },
   {

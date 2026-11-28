@@ -1,19 +1,5 @@
 // FBitReader's byte and bounded-integer serialization.
-#include "versus_build.h"
-#include "versus_archive.h"
-#include "versus_arrays.h"
-
-class FBitReader : public FArchive {
-public:
-    virtual void Serialize(void *Data, INT Count);
-    virtual void SerializeBits(void *Data, INT CountBits);
-    virtual void SerializeInt(DWORD &Value, DWORD MaxValue);
-
-    TArray<BYTE> Buffer;
-    _WORD Num, Pos;
-};
-
-extern BYTE GShift[8];
+#include "versus_bit_archives.h"
 
 // FBitReader::Serialize
 void FBitReader::Serialize(void *Data, INT Count)
