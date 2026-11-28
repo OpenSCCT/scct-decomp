@@ -7,6 +7,8 @@ class USPlayerProfile;
 
 class USPersistentData : public UPersistentData {
 public:
+    UBOOL eventCurLevelIsTutorial(INT &NumTut, INT &NumTeam);
+
     USPlayerProfile *PlayerProfile;
 };
 

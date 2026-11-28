@@ -173,31 +173,6 @@ public:
 
 #include "versus_game_replication_info.h"
 
-// Engine.PlayerReplicationInfo: 0x450 bytes, 78 virtual functions
-class APlayerReplicationInfo : public AReplicationInfo {
-public:
-    virtual ~APlayerReplicationInfo();
-
-    FString unk_2f8;
-    FString unk_304;
-    FString unk_310;
-    FString unk_31c;
-    FString unk_328;
-    FString unk_334;
-    FString unk_340;
-    FString unk_34c;
-    FString unk_358;
-    FString unk_364;
-    FString unk_370;
-    FString unk_37c;
-    FString unk_388;
-    FString unk_394;
-    FString unk_3a0;
-    FString unk_3ac;
-    FString unk_3b8;
-    BYTE    unk_3c4[0x8c];
-};
-
 // Engine.InternetInfo: 0x2f8 bytes, 78 virtual functions
 class AInternetInfo : public AInfo {
 public:
