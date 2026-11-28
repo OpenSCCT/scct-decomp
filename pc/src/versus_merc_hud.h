@@ -48,7 +48,7 @@ public:
     virtual bool UpdatePerturbation();
     virtual void UpdateReticule();
     virtual void MercHudSlot36();
-    virtual void MercHudSlot37();
+    virtual void SetAlertVisible(BYTE Visible);
     virtual void MercHudSlot38();
     virtual void UpdateBackpack();
     virtual void MercHudSlot40();
