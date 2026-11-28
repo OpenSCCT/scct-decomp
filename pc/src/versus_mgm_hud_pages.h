@@ -8,7 +8,7 @@
 class MgmArea;
 class MgmChild;
 class APlayerController;
-class AHUD;
+class ASHud;
 struct MgmTextContent;
 class USound;
 class MgmPackage;
@@ -88,10 +88,10 @@ public:
     virtual bool UpdateScreen(INT, INT);
     virtual void InitResources();
     virtual void CloseScreen();
-    virtual void UpdateSpectatorTarget();
+    virtual void UpdateConnectedPlayers();
 
     APlayerController *Controller;
-    AHUD *Hud;
+    ASHud *Hud;
     MgmArea *Spectator;
     MgmChild *NoRespawn, *RespawnCountdown, *RespawnTime;
     MgmChild *TeamLives, *NumTeamLives, *Watching, *Deaths, *NumDeaths;

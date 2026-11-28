@@ -38,6 +38,8 @@ public:
     BITFIELD bSplashBloodStart : 1;
     BITFIELD bProjection : 1;
     BITFIELD bNeigeDisp : 1;
+    BITFIELD bDEBUGLOGFILE : 1, bReticuleFlash : 1, bSound1minute : 1, bSound30seconds : 1;
+    BITFIELD bSound10seconds : 1, bComputeStrLen : 1, ShowFriendInvite : 1, bShowConnectedPlayers : 1;
 
     void eventStopHudPerturbation();
 

@@ -104,7 +104,7 @@ public:
 
     FString unk_2f8;
     FString unk_304;
-    FString unk_310;
+    FString PlayerName;
     FString unk_31c;
     FString unk_328;
     FString unk_334;
@@ -121,9 +121,19 @@ public:
     FString unk_3b8;
     BYTE    unk_3c4[4];
     ATeamInfo *Team;
-    BYTE    unk_3cc[0x3f0 - 0x3cc];
+    BYTE    unk_3cc[0x3e4 - 0x3cc];
+    INT     iNbObjectivesTaken;
+    BYTE    unk_3e8[4];
+    INT     NumLives;
     INT     iTipNumber;
-    BYTE    unk_3f4[0x450 - 0x3f4];
+    BYTE    unk_3f4[0x414 - 0x3f4];
+    INT     Kills;
+    BYTE    unk_418[0x448 - 0x418];
+    BITFIELD IsChatting : 1, bAdmin : 1, bIsSpectator : 1, bOnlySpectator : 1;
+    BITFIELD bWaitingPlayer : 1, bReadyToPlay : 1, bOutOfLives : 1, bWelcomed : 1;
+    BITFIELD bReceivedPing : 1, bHasFlag : 1, bOnlineVoiceMuted : 1, bOnLiveVoiceHasMutedMe : 1;
+    BITFIELD bVoiceBanned : 1, bReadyToPlayAgain : 1, bIAmServer : 1;
+    BYTE    unk_44c[4];
 };
 
 #endif
