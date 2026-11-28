@@ -5682,6 +5682,38 @@
     }
   },
   {
+    "id": "versus-mgm-listener-close-screen",
+    "offset": 2293312,
+    "size": 10,
+    "inputs": [
+      "src/versus_mgm_screen_listener.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot5@MgmScreenListener_22fdf0@@UAE_NH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_screen_listener.obj src/versus_mgm_screen_listener.cpp",
+    "identification": "Slot 5 of the primary listener table at 0x10be0f20 directly contains the entry. A return popping one word ends the callback before six alignment NOPs.",
+    "link_bindings": {
+      "?CloseMgmScreen@@YA_NXZ": {
+        "va": 280127936,
+        "basis": "The sole direct call enters the screen-stack pop routine, which closes the active screen via its virtual slot 7."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-mgm-screen-listener.md"
+    },
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "684afd798b73203ce7a7fa038de6f63818611233dbab81ae8103b9c35dbc186f",
+      "inputs_sha256": "209ebebd04228f2237c815c9a14f1d36a11ccbf066bde210fe60041f88e1d400"
+    }
+  },
+  {
     "id": "table-scalar-delete-22fe50",
     "size": 30,
     "offset": 2293328,
