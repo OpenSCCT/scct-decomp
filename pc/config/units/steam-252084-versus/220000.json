@@ -1,5 +1,69 @@
 [
   {
+    "id": "versus-bit-writer-serialize-int",
+    "offset": 2230736,
+    "size": 125,
+    "rebuilt_symbol": "?SerializeInt@FBitWriter@@UAEXAAKK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "inputs": [
+      "src/versus_bit_writer.cpp",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h"
+    ],
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_bit_writer.obj src/versus_bit_writer.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?SerializeInt@FBitWriter@@UAEXAAKK@Z"
+      ],
+      "stubs": [],
+      "fields": [
+        [
+          13,
+          "rel32",
+          "?appCeilLogTwo@@YAEK@Z"
+        ],
+        [
+          81,
+          "abs",
+          "?GShift@@3PAEA"
+        ]
+      ],
+      "symbols": {
+        "?appCeilLogTwo@@YAEK@Z": 268439712,
+        "?GShift@@3PAEA": 268447744
+      },
+      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1024
+    },
+    "ltcg_callees": [
+      "versus-vd-567e0"
+    ],
+    "link_bindings": {
+      "?appCeilLogTwo@@YAEK@Z": {
+        "va": 277946448,
+        "basis": "Calls appCeilLogTwo to compute the maximum number of bits this value can use."
+      },
+      "?GShift@@3PAEA": {
+        "va": 281284744,
+        "basis": "Eight writable one-bit masks indexed by the output bit position modulo eight."
+      }
+    },
+    "identification": "FBitWriter::SerializeInt. Both writer vtables at VA 0x10c04700 and 0x10c04760 point to this implementation in FArchive slot 3. The serializer passes MaxValue in EDX to appCeilLogTwo. The linked helper independently matches all 74 bytes, and the eight rebuilt GShift bytes equal the writable retail table. VC7.0 /GL reproduces the routine with /O2 or /Ox.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "156537d174367c28a76ab0b65386eef282ce155540a418d56ce9ca5785c5cadb",
+      "inputs_sha256": "ac15e7eb0484871baaf92bf509acd5952e09d929d863affffbd653e59f15219c"
+    }
+  },
+  {
     "id": "windows-dispatch-dispatchmessagew",
     "size": 37,
     "offset": 2231888,
