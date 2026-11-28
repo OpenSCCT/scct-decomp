@@ -41,10 +41,6 @@ public:
     ASBasePawn *SBPawn;
 };
 
-struct MgmTextKeyframe : public MgmRectKeyframe {
-    DWORD Color;
-};
-
 static inline TCHAR *MenuText(FString &String)
 {
     return String.Num() ? static_cast<TCHAR *>(String.Data) : const_cast<TCHAR *>(L"");

@@ -868,7 +868,7 @@ public:
 
     FString unk_2f8;
     FString unk_304;
-    FString unk_310;
+    FString MagmaIconName;
     FString unk_31c;
     BYTE    unk_328[0x10];
 };

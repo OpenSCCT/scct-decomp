@@ -195,9 +195,9 @@ void MercHud::InitResources()
     MoveMerc = FindMgmArea(Package, "Move_Merc");
     Flash = FindMgmArea(Package, "A_Flash");
     Flash->SetVisible(0, 1);
-    Status[0] = 0;
+    BinocularPage = 0;
     HudState = 0;
-    Status[1] = 0;
-    Status[2] = 0;
+    InteractionPage = 0;
+    SpectatorPage = 0;
     MgmPlayerHud::InitResources();
 }

@@ -21,3 +21,7 @@ instructions with both speed optimization settings. Both compilers
 produce different instruction sequences with `/O1`. These tests support
 the speed-optimized recipe while leaving the original compiler build
 for this function unresolved.
+
+The VC7.0 /O2 /Gy /GF control without /GL emits a 992-byte section and
+calls localization out of line. The retail body is 1,034 bytes and
+expands that helper at both sites.
