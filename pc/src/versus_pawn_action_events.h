@@ -350,7 +350,9 @@ public:
     ASBasePawn *m_AttackedBy;
     BYTE unk_634[0x644 - 0x634];
     INT rRotAfterRM;
-    BYTE unk_648[0x718 - 0x648];
+    BYTE unk_648[0x6c0 - 0x648];
+    class ASFlag *CarriedFlag;
+    BYTE unk_6c4[0x718 - 0x6c4];
     BYTE IK_Type;
     BYTE unk_719[2];
     BYTE IK_TypeBeforeDamage;
@@ -448,7 +450,8 @@ public:
     class ASWeapon *MyWeapon;
     BYTE unk_a88[0xa9c - 0xa88];
     INT ClientSmoothFlags;
-    BYTE unk_aa0[0xaac - 0xaa0];
+    BYTE unk_aa0[0xaa8 - 0xaa0];
+    FLOAT iTeamSpying;
     FLOAT fTimeOfFeetLedge;
     BYTE unk_ab0[2];
     BYTE ZoneConfig;
@@ -483,7 +486,8 @@ public:
     BITFIELD unk_af0_27 : 2;
     BITFIELD bWeaponTransit : 1;
     BITFIELD unk_af0_30 : 2;
-    BYTE unk_af4[0xb60 - 0xaf4];
+    BITFIELD bSpyBulletOn : 1;
+    BYTE unk_af8[0xb60 - 0xaf8];
 
     virtual void Crouch(UBOOL bClientSimulation);
     void eventStartCrouch(FLOAT HeightAdjust);

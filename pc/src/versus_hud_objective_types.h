@@ -22,7 +22,11 @@ public:
     TArray<AActor *> ActorToDraw;
     TArray<class UTexRotator *> TexRotObj;
     TArray<ASAlarm *> AlarmsList;
-    BYTE Unknown524[0x57c - 0x524];
+    TArray<ASObjectiveTrigger *> ObjectivesList;
+    TArray<FVector> MalfunctionGamePlayObjects;
+    BYTE Unknown53c[0x54c - 0x53c];
+    class ASBasePawn *P;
+    BYTE Unknown550[0x57c - 0x550];
     class USound *Snd_HudPerturbation;
     BYTE Unknown580[0x5b8 - 0x580];
     FString sTutoMap;

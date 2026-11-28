@@ -39,30 +39,7 @@ public:
     DECLARE_NATIVE(execCheckCeilingForLadder)
 };
 
-// SBase.SBasicGamePlayObject: 0x344 bytes, 78 virtual functions
-class ASBasicGamePlayObject : public AActor {
-public:
-    virtual ~ASBasicGamePlayObject();
-
-    BYTE    unk_2f8[0x10];
-    FString unk_308;
-    BYTE    unk_314[0x30];
-};
-
-// SBase.SGamePlayObject: 0x3c4 bytes, 78 virtual functions
-class ASGamePlayObject : public ASBasicGamePlayObject {
-public:
-    virtual ~ASGamePlayObject();
-
-    BYTE                   unk_344[0x14];
-    TArrayLtcg<UnkType_18> unk_358;
-    TArrayLtcg<UnkType_18> unk_364;
-    TArrayLtcg<UnkType_4>  unk_370;
-    BYTE                   unk_37c[0x4];
-    TArray<BYTE>           unk_380;
-    TArrayLtcg<UnkType_4>  unk_38c;
-    BYTE                   unk_398[0x2c];
-};
+#include "versus_sbase_interaction_types.h"
 
 // SBase.SVitre: 0x3c4 bytes, 78 virtual functions
 class ASVitre : public ASGamePlayObject {
@@ -70,7 +47,6 @@ public:
     virtual ~ASVitre();
 };
 
-#include "versus_sbase_interaction_types.h"
 
 // SBase.SMineProxInteraction: 0x364 bytes, 80 virtual functions
 class ASMineProxInteraction : public ASInteractObject {
@@ -506,17 +482,6 @@ public:
     virtual ~ASBloodSplat();
 
     BYTE unk_47c[0xc];
-};
-
-// SBase.SObjectiveTrigger: 0x3e8 bytes, 80 virtual functions
-class ASObjectiveTrigger : public ASGamePlayObject {
-public:
-    virtual ~ASObjectiveTrigger();
-    virtual void VirtualSlot78();
-    virtual void VirtualSlot79();
-
-    FString unk_3c4;
-    BYTE    unk_3d0[0x18];
 };
 
 // SBase.SBombTargetObjectiveTrigger: 0x3f4 bytes, 80 virtual functions

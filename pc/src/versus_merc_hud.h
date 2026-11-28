@@ -43,6 +43,7 @@ public:
 
     virtual void InitResources();
     virtual void CloseScreen();
+    virtual void UpdateRadar();
     virtual bool UpdateRadarIcon(FVector Location, FLOAT Sine, FLOAT Cosine, INT Team, INT Index);
     virtual void UpdateMineChoices();
     virtual bool UpdateShutdown();

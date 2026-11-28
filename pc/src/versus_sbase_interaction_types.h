@@ -1,6 +1,52 @@
 #ifndef VERSUS_SBASE_INTERACTION_TYPES_H
 #define VERSUS_SBASE_INTERACTION_TYPES_H
 
+// SBase.SBasicGamePlayObject: 0x344 bytes, 78 virtual functions
+class ASBasicGamePlayObject : public AActor {
+public:
+    virtual ~ASBasicGamePlayObject();
+
+    BYTE    unk_2f8[0x10];
+    FString unk_308;
+    BYTE    unk_314[0x30];
+};
+
+// SBase.SGamePlayObject: 0x3c4 bytes, 78 virtual functions
+class ASGamePlayObject : public ASBasicGamePlayObject {
+public:
+    virtual ~ASGamePlayObject();
+
+    BYTE                   unk_344[0x14];
+#ifdef VERSUS_LTCG_H
+    TArrayLtcg<UnkType_18> unk_358;
+    TArrayLtcg<UnkType_18> unk_364;
+    TArrayLtcg<UnkType_4>  unk_370;
+#else
+    TArray<struct FSpawnInfo> SpawnableObjects;
+    TArray<struct FDamagedMesh> DamagedMeshes;
+    TArray<class ASTriggerLight *> ObjectLights;
+#endif
+    BYTE                   unk_37c[0x4];
+    TArray<BYTE>           unk_380;
+#ifdef VERSUS_LTCG_H
+    TArrayLtcg<UnkType_4>  unk_38c;
+#else
+    TArray<AActor *> DestroyOnEventFrom;
+#endif
+    BYTE                   unk_398[0x2c];
+};
+
+// SBase.SObjectiveTrigger: 0x3e8 bytes, 80 virtual functions
+class ASObjectiveTrigger : public ASGamePlayObject {
+public:
+    virtual ~ASObjectiveTrigger();
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+
+    FString unk_3c4;
+    BYTE    unk_3d0[0x18];
+};
+
 class UClass;
 struct FFrame;
 

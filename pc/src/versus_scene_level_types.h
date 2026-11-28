@@ -28,7 +28,9 @@ class ULevelBase : public UObject, public FNetworkNotify {
 public:
     virtual INT NotifyAcceptingConnection();
     TTransArray<AActor *> Actors;
-    BYTE unk_3c[0xec - 0x3c];
+    BYTE unk_3c[0x5c - 0x3c];
+    TArray<AActor *> Pawns;
+    BYTE unk_68[0xec - 0x68];
     class UNetDriver *NetDriver;
     class UEngine *Engine;
     BYTE unk_f4[0x13c - 0xf4];
