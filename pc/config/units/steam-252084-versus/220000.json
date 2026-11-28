@@ -64,6 +64,101 @@
     }
   },
   {
+    "id": "versus-bit-reader-serialize-int",
+    "offset": 2231680,
+    "size": 124,
+    "rebuilt_symbol": "?SerializeInt@FBitReader@@UAEXAAKK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "inputs": [
+      "src/versus_bit_reader.cpp",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h"
+    ],
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_bit_reader.obj src/versus_bit_reader.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?SerializeInt@FBitReader@@UAEXAAKK@Z"
+      ],
+      "stubs": [],
+      "fields": [
+        [
+          54,
+          "abs",
+          "?GShift@@3PAEA"
+        ]
+      ],
+      "symbols": {
+        "?GShift@@3PAEA": 268447744
+      },
+      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1024
+    },
+    "link_bindings": {
+      "?GShift@@3PAEA": {
+        "va": 281284744,
+        "basis": "Eight one-bit masks selected by the read cursor modulo eight."
+      }
+    },
+    "ltcg_callees": [
+      "versus-bit-writer-serialize-int"
+    ],
+    "identification": "FBitReader archive override. The retail FBitReader tables at VA 0x10c046a0 and 0x10c047c0 name the same implementation.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "6f205fac2a4ce7850407b4adb2523e6376b5627ccd23b8db835f5f8c62db83b3",
+      "inputs_sha256": "abbc637f329ba4654bcecf31bd88589e9f7db7041868f26ded4d70bd0408a37f"
+    }
+  },
+  {
+    "id": "versus-bit-reader-serialize",
+    "offset": 2231872,
+    "size": 16,
+    "rebuilt_symbol": "?Serialize@FBitReader@@UAEXPAXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "inputs": [
+      "src/versus_bit_reader.cpp",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h"
+    ],
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_bit_reader.obj src/versus_bit_reader.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?Serialize@FBitReader@@UAEXPAXH@Z"
+      ],
+      "stubs": [],
+      "fields": [],
+      "symbols": {},
+      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1024
+    },
+    "link_bindings": {},
+    "ltcg_callees": [
+      "versus-bit-writer-serialize-int"
+    ],
+    "identification": "FBitReader archive override. The retail FBitReader tables at VA 0x10c046a0 and 0x10c047c0 name the same implementation.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "9d76b6dfb23a84945db9dd01f85b7074ca6efdda7d3f34f26c846178d2fedf1d",
+      "inputs_sha256": "c2470aa993fe4622f4443d883bb1a18e5b1a18bed7eb26311d0bdc3b2e01eff8"
+    }
+  },
+  {
     "id": "windows-dispatch-dispatchmessagew",
     "size": 37,
     "offset": 2231888,
@@ -2677,6 +2772,37 @@
     "match": {
       "bytes_sha256": "5893748c0388f934f5f4a69f62973f677556be16ed1e4fb902fe11a7d9cb0b89",
       "inputs_sha256": "d5b2023b10cc69da21f4d93eccc2c023afcacd01e098e691b4a986c9af53317a"
+    }
+  },
+  {
+    "id": "versus-d3dx-zcfree-223bb1",
+    "size": 11,
+    "offset": 2243505,
+    "inputs": [
+      "src/versus_d3dx_zutil.cpp",
+      "src/versus_d3dx_zlib.h"
+    ],
+    "rebuilt_symbol": "_zcfree",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Oi /Gy /c /Folocal/versus_d3dx_zutil.obj src/versus_d3dx_zutil.cpp",
+    "identification": "D3DX zlib free callback. The signed DirectX 8.1 SDK member and the deflate and inflate initializer references independently identify this routine.",
+    "link_bindings": {
+      "_free": {
+        "va": 280507978,
+        "basis": "The retail PE import directory names MSVCR70.dll!free and its executable import thunk receives the address argument."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "original_compiler": "Microsoft C/C++ 13.00.9176 frontend and 13.00.9178 backend for x86",
+      "flags": [
+        "/O1"
+      ],
+      "basis": "evidence/versus-d3dx8-zlib-compression.md"
+    },
+    "match": {
+      "bytes_sha256": "7056d6fe49666f22f33921d2de87afeff3bbe072b46d1d6492444c09e1cb1178",
+      "inputs_sha256": "0886145e84612bb03912c9b4700723d522928ff665c0122856ff7dab95403774"
     }
   },
   {
