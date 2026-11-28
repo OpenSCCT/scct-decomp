@@ -1,8 +1,9 @@
 // appBitsCpy -- copy a bit field while preserving the neighboring destination bits.
 #include "versus_bit_archives.h"
 #include "versus_app_memzero.h"
+#include "versus_min_max.h"
 
-void *appMemcpy(void *Dest, const void *Src, INT Count);
+void appMemcpy(void *Dest, const void *Src, INT Count);
 
 void appBitsCpy(BYTE *Dest, INT DestBit, BYTE *Src, INT SrcBit, INT CountBits)
 {
@@ -20,6 +21,7 @@ void appBitsCpy(BYTE *Dest, INT DestBit, BYTE *Src, INT SrcBit, INT CountBits)
         SrcBit += CopiedBits;
     }
 
+    // A field of up to eight bits can span two bytes at either end.
     if (CountBits <= 8) {
         INT DestIndex = DestBit / 8;
         INT SrcIndex = SrcBit / 8;
@@ -41,32 +43,29 @@ void appBitsCpy(BYTE *Dest, INT DestBit, BYTE *Src, INT SrcBit, INT CountBits)
             Dest[DestIndex] = (Dest[DestIndex] & ~Mask) | ((Accu << DestShift) & Mask);
         } else {
             Dest[DestIndex] = (Dest[DestIndex] & ~FirstMask) | ((Accu << DestShift) & FirstMask);
-            Dest[LastDestIndex] = (Dest[LastDestIndex] & LastMask) | ((Accu >> (8 - DestShift)) & ~LastMask);
+            Dest[LastDestIndex] = (Dest[LastDestIndex] & LastMask)
+                | ((Accu >> (8 - DestShift)) & ~LastMask);
         }
     } else {
+        // Slide the accumulator one byte at a time between the two edge masks.
         DWORD DestIndex = DestBit / 8;
-        INT DestShift = DestBit & 7;
-        DWORD FirstMask = 0xff << DestShift;
-        INT LastDestBit = DestBit + CountBits;
-        DWORD LastMask = 0xff << (LastDestBit & 7);
-
+        DWORD FirstMask = 0xff << (DestBit & 7);
+        DWORD LastMask = 0xff << ((DestBit + CountBits) & 7);
         DWORD SrcIndex = SrcBit / 8;
-        INT SrcShift = SrcBit & 7;
-        INT Shift = DestShift - SrcShift;
-        INT LastSrcBit = SrcBit + CountBits;
-        INT DestCount = LastDestBit / 8 - DestIndex;
-        INT SrcCount = LastSrcBit / 8 - SrcIndex;
-        INT Count = DestCount;
+        INT Shift = (DestBit & 7) - (SrcBit & 7);
+        INT DestCount = (DestBit + CountBits) / 8 - DestIndex;
+        INT SrcEndBit = SrcBit + CountBits;
+        INT SrcCount = SrcEndBit / 8 - SrcIndex;
+        DWORD ByteCount;
         DWORD Accu;
+
         if (Shift >= 0) {
-            if (Count < SrcCount)
-                Count = SrcCount;
+            ByteCount = Max(DestCount, SrcCount);
             Accu = Src[SrcIndex] << Shift;
             Shift += 8;
         } else {
             Shift += 8;
-            if (Count < SrcCount - 1)
-                Count = SrcCount - 1;
+            ByteCount = Max(DestCount, SrcCount - 1);
             Accu = Src[SrcIndex++] << Shift;
             Shift += 8;
             Accu = (Accu + (Src[SrcIndex] << Shift)) >> 8;
@@ -74,12 +73,12 @@ void appBitsCpy(BYTE *Dest, INT DestBit, BYTE *Src, INT SrcBit, INT CountBits)
         Dest[DestIndex] = (Dest[DestIndex] & ~FirstMask) | (Accu & FirstMask);
         ++SrcIndex;
         ++DestIndex;
-        for (DWORD Index = 1; Index < Count; ++Index) {
-            Accu = (Accu + (Src[SrcIndex++] << Shift)) >> 8;
+        for (DWORD Remaining = ByteCount; Remaining > 1; --Remaining) {
+            Accu = ((Src[SrcIndex++] << Shift) + Accu) >> 8;
             Dest[DestIndex++] = (BYTE)Accu;
         }
         if (LastMask != 0xff) {
-            if ((DWORD)(LastSrcBit - 1) / 8 == SrcIndex)
+            if ((DWORD)(SrcEndBit - 1) / 8 == SrcIndex)
                 Accu = (Accu + (Src[SrcIndex] << Shift)) >> 8;
             else
                 Accu >>= 8;

@@ -1,5 +1,66 @@
 [
   {
+    "id": "versus-app-bits-cpy",
+    "offset": 2229472,
+    "size": 709,
+    "rebuilt_symbol": "?appBitsCpy@@YAXPAEH0HH@Z",
+    "inputs": [
+      "src/versus_bit_copy.cpp",
+      "src/versus_bit_archives.h",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h",
+      "src/versus_app_memzero.h",
+      "src/versus_min_max.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_bit_copy.obj src/versus_bit_copy.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?SerializeBits@FBitReader@@UAEXPAXH@Z",
+        "?SerializeBits@FBitWriter@@UAEXPAXH@Z",
+        "?Serialize@FBitWriter@@UAEXPAXH@Z"
+      ],
+      "stubs": [
+        "?appMemcpy@@YAXPAXPBXH@Z"
+      ],
+      "fields": [
+        [
+          92,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ]
+      ],
+      "symbols": {
+        "?appMemcpy@@YAXPAXPBXH@Z": 268442944
+      },
+      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1024
+    },
+    "ltcg_callees": [
+      "versus-bit-writer-serialize-int"
+    ],
+    "link_bindings": {
+      "?appMemcpy@@YAXPAXPBXH@Z": {
+        "va": 277889184,
+        "basis": "The aligned full-byte prefix calls the engine memory copier with its destination, source and signed byte count. The fallback and SIMD paths in the retail callee return without setting EAX to the destination."
+      }
+    },
+    "identification": "appBitsCpy__FPUciPUcii in the sibling CodeWarrior symbols gives the five parameter types. All three retail bit-reader and bit-writer callers invoke this routine with destination and source bit indices in ECX and EAX. The routine copies byte-aligned runs through appMemcpy and preserves the neighboring destination bits at each unaligned edge.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "457e5593c1dc829bd37c03ebac656d2c8cbff080dcd1ec6f4c3fede2c4d435de",
+      "inputs_sha256": "d735b02f9db7e73a65e3954d8b0d1461cee497e6ac98c1923d5c5697a42d0f54"
+    }
+  },
+  {
     "id": "versus-bit-writer-serialize-bits",
     "offset": 2230544,
     "size": 112,
@@ -11,7 +72,8 @@
       "src/versus_archive.h",
       "src/versus_arrays.h",
       "src/unreal_types.h",
-      "src/versus_app_memzero.h"
+      "src/versus_app_memzero.h",
+      "src/versus_min_max.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_bit_copy.obj src/versus_bit_copy.cpp",
@@ -22,7 +84,7 @@
         "?Serialize@FBitWriter@@UAEXPAXH@Z"
       ],
       "stubs": [
-        "?appMemcpy@@YAPAXPAXPBXH@Z"
+        "?appMemcpy@@YAXPAXPBXH@Z"
       ],
       "fields": [
         [
@@ -40,8 +102,8 @@
         "?GShift@@3PAEA": 268447744,
         "?appBitsCpy@@YAXPAEH0HH@Z": 268439552
       },
-      "rebuilt_address": 268440304,
-      "rebuilt_offset": 1776
+      "rebuilt_address": 268440272,
+      "rebuilt_offset": 1744
     },
     "ltcg_callees": [
       "versus-bit-writer-serialize-int"
@@ -66,7 +128,7 @@
     },
     "match": {
       "bytes_sha256": "40136459f31d7e11a4b099cf96985cb5e17b19884083efb52770840e2405fdce",
-      "inputs_sha256": "898c466374f83a18bb475118f2d6d628129d6bb24c10b24db6697e00d558415b"
+      "inputs_sha256": "1c7b809fffc0ae6cbae39e4af3f8ea38c048a2157fada423311b12997f5cf6e5"
     }
   },
   {
@@ -81,7 +143,8 @@
       "src/versus_archive.h",
       "src/versus_arrays.h",
       "src/unreal_types.h",
-      "src/versus_app_memzero.h"
+      "src/versus_app_memzero.h",
+      "src/versus_min_max.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_bit_copy.obj src/versus_bit_copy.cpp",
@@ -92,7 +155,7 @@
         "?Serialize@FBitWriter@@UAEXPAXH@Z"
       ],
       "stubs": [
-        "?appMemcpy@@YAPAXPAXPBXH@Z"
+        "?appMemcpy@@YAXPAXPBXH@Z"
       ],
       "fields": [
         [
@@ -104,8 +167,8 @@
       "symbols": {
         "?appBitsCpy@@YAXPAEH0HH@Z": 268439552
       },
-      "rebuilt_address": 268440416,
-      "rebuilt_offset": 1888
+      "rebuilt_address": 268440384,
+      "rebuilt_offset": 1856
     },
     "ltcg_callees": [
       "versus-bit-writer-serialize-int"
@@ -126,7 +189,7 @@
     },
     "match": {
       "bytes_sha256": "37749823473e7eaed5861a882e0594c66ea95f179a7cbf87472540a818bdc359",
-      "inputs_sha256": "afabe9eb351c954c0a74670c0d7ce7d7db00d558eeae537780ac7b6b3a8e4668"
+      "inputs_sha256": "8567c249e3fb36ad6e56aeba3a50428fa5d8c139d7532ffbdfe1e904a3c998b6"
     }
   },
   {
@@ -206,7 +269,8 @@
       "src/versus_archive.h",
       "src/versus_arrays.h",
       "src/unreal_types.h",
-      "src/versus_app_memzero.h"
+      "src/versus_app_memzero.h",
+      "src/versus_min_max.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_bit_copy.obj src/versus_bit_copy.cpp",
@@ -217,7 +281,7 @@
         "?Serialize@FBitWriter@@UAEXPAXH@Z"
       ],
       "stubs": [
-        "?appMemcpy@@YAPAXPAXPBXH@Z"
+        "?appMemcpy@@YAXPAXPBXH@Z"
       ],
       "fields": [
         [
@@ -235,8 +299,8 @@
         "?GShift@@3PAEA": 268447744,
         "?appBitsCpy@@YAXPAEH0HH@Z": 268439552
       },
-      "rebuilt_address": 268440496,
-      "rebuilt_offset": 1968
+      "rebuilt_address": 268440464,
+      "rebuilt_offset": 1936
     },
     "ltcg_callees": [
       "versus-bit-writer-serialize-int"
@@ -261,7 +325,7 @@
     },
     "match": {
       "bytes_sha256": "c8cd36af29f562b9b7076bd80ff1da37399949f4cc8359e0390f507f572abf2c",
-      "inputs_sha256": "b449d20571701dcb9f5606ecaf9c633e195715a929db4777d3c5b1e4377f12d5"
+      "inputs_sha256": "a91ee2bd47ec863630317d3928fb2ebb5b76b0ed200437e5fca94261911db2d6"
     }
   },
   {
