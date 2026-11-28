@@ -2914,6 +2914,108 @@
     }
   },
   {
+    "id": "versus-d3dx-deflate-fast-222921",
+    "offset": 2238753,
+    "size": 686,
+    "rebuilt_symbol": "?deflate_fast@D3DX@@YA?AW4block_state@1@PAUdeflate_state@1@H@Z",
+    "link_bindings": {
+      "?fill_window@D3DX@@YAXPAUdeflate_state@1@@Z": {
+        "va": 280110747,
+        "basis": "Fills the sliding window with more input from the stream. The signed deflate.obj names this direct call."
+      },
+      "?longest_match@D3DX@@YAIPAUdeflate_state@1@I@Z": {
+        "va": 280110419,
+        "basis": "Traverses the preceding hash chain to find an LZ77 match. The signed deflate.obj names this direct call."
+      },
+      "?_length_code@D3DX@@3QBEB": {
+        "va": 280888712,
+        "basis": "The signed trees.obj defines the 256-byte map from match length minus three to a Huffman length code."
+      },
+      "?_dist_code@D3DX@@3QBEB": {
+        "va": 280888200,
+        "basis": "The signed trees.obj defines the 512-byte Huffman distance code map."
+      },
+      "?_tr_flush_block@D3DX@@YAXPAUdeflate_state@1@PADKH@Z": {
+        "va": 280121528,
+        "basis": "Writes a stored or compressed block via the Huffman tree encoder. The signed deflate.obj names this direct call."
+      },
+      "?flush_pending@D3DX@@YAXPAUz_stream_s@1@@Z": {
+        "va": 280109494,
+        "basis": "Copies pending encoded bytes to the stream output. The signed deflate.obj names this direct call."
+      }
+    },
+    "inputs": [
+      "src/versus_d3dx_deflate.cpp",
+      "src/versus_d3dx_zlib.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Oi /Gy /c /Folocal/versus_d3dx_deflate.obj src/versus_d3dx_deflate.cpp",
+    "identification": "zlib deflate_fast identified by the release DirectX 8.1 SDK deflate.obj. Its complete linked section equals the original retail routine.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "original_compiler": "Microsoft C/C++ 13.00.9176 frontend and 13.00.9178 backend for x86",
+      "flags": [
+        "/O1"
+      ],
+      "basis": "evidence/versus-d3dx8-zlib-compression.md"
+    },
+    "match": {
+      "bytes_sha256": "8a04202bac346bd0e189b8a9f3c4e96dae6125f1fe9a405660f569bcf3447a70",
+      "inputs_sha256": "2fc4ea2a0b1a931076782dc5729862f11c8848fcb4d63792558a395591871426"
+    }
+  },
+  {
+    "id": "versus-d3dx-deflate-slow-222bcf",
+    "offset": 2239439,
+    "size": 892,
+    "rebuilt_symbol": "?deflate_slow@D3DX@@YA?AW4block_state@1@PAUdeflate_state@1@H@Z",
+    "link_bindings": {
+      "?fill_window@D3DX@@YAXPAUdeflate_state@1@@Z": {
+        "va": 280110747,
+        "basis": "Fills the sliding window with more input from the stream. The signed deflate.obj names this direct call."
+      },
+      "?longest_match@D3DX@@YAIPAUdeflate_state@1@I@Z": {
+        "va": 280110419,
+        "basis": "Traverses the preceding hash chain to find an LZ77 match. The signed deflate.obj names this direct call."
+      },
+      "?_length_code@D3DX@@3QBEB": {
+        "va": 280888712,
+        "basis": "The signed trees.obj defines the 256-byte map from match length minus three to a Huffman length code."
+      },
+      "?_dist_code@D3DX@@3QBEB": {
+        "va": 280888200,
+        "basis": "The signed trees.obj defines the 512-byte Huffman distance code map."
+      },
+      "?_tr_flush_block@D3DX@@YAXPAUdeflate_state@1@PADKH@Z": {
+        "va": 280121528,
+        "basis": "Writes a stored or compressed block via the Huffman tree encoder. The signed deflate.obj names this direct call."
+      },
+      "?flush_pending@D3DX@@YAXPAUz_stream_s@1@@Z": {
+        "va": 280109494,
+        "basis": "Copies pending encoded bytes to the stream output. The signed deflate.obj names this direct call."
+      }
+    },
+    "inputs": [
+      "src/versus_d3dx_deflate.cpp",
+      "src/versus_d3dx_zlib.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Oi /Gy /c /Folocal/versus_d3dx_deflate.obj src/versus_d3dx_deflate.cpp",
+    "identification": "zlib deflate_slow identified by the release DirectX 8.1 SDK deflate.obj. Its complete linked section equals the original retail routine.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "original_compiler": "Microsoft C/C++ 13.00.9176 frontend and 13.00.9178 backend for x86",
+      "flags": [
+        "/O1"
+      ],
+      "basis": "evidence/versus-d3dx8-zlib-compression.md"
+    },
+    "match": {
+      "bytes_sha256": "67f3b9a14a3942d03a4d394e190b8972fc0617d21b99b0052531afdc40e84c54",
+      "inputs_sha256": "067fc19fbbd6f7cfea917db1b01d56766de965157bed81ab8068d00d261d2070"
+    }
+  },
+  {
     "id": "versus-d3dx-inflate-blocks-reset-2231c1",
     "size": 107,
     "offset": 2240961,
@@ -3005,7 +3107,7 @@
     },
     "match": {
       "bytes_sha256": "7056d6fe49666f22f33921d2de87afeff3bbe072b46d1d6492444c09e1cb1178",
-      "inputs_sha256": "0886145e84612bb03912c9b4700723d522928ff665c0122856ff7dab95403774"
+      "inputs_sha256": "8a67176efb246eb5d998ca8ab85ae2a484a30abe00cb4abefa02e61fd3582004"
     }
   },
   {
