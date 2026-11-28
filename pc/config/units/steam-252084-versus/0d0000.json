@@ -1,5 +1,60 @@
 [
   {
+    "id": "versus-engine-stats-constructor",
+    "offset": 901824,
+    "size": 28,
+    "inputs": [
+      "src/versus_stats_globals.cpp",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/versus_build.h",
+      "src/versus_engine_stats.h",
+      "src/versus_malloc.h",
+      "src/versus_name.h",
+      "src/versus_name_table.h",
+      "src/versus_pawn_action_events.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_stats_data.h"
+    ],
+    "rebuilt_symbol": "??0FEngineStats@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_stats_globals.obj src/versus_stats_globals.cpp",
+    "identification": "FEngineStats::FEngineStats. The retail C++ initializer at VA 0x10bd9d50 passes GEngineStats (0x10cbf770) in EDX and registers its shutdown function with atexit. The constructor clears the three words of ActorIndices and fills the 161 integer indices from FirstStat to the end with -1.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?GEngineStats@@3VFEngineStats@@A"
+      ],
+      "stubs": [
+        "?Remove@FArray@@QAEXHHH@Z",
+        "??1FString@@QAE@XZ",
+        "??_M@YGXPAXIHP6EX0@Z@Z",
+        "_atexit",
+        "??_L@YGXPAXIHP6EX0@Z1@Z",
+        "??3@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1056,
+      "rebuilt_address": 268439584,
+      "fields": [],
+      "symbols": {}
+    },
+    "match": {
+      "bytes_sha256": "afc08efc639b63c0a5e61f32093041b2895a4a05985a9f4de228274c98b14df8",
+      "inputs_sha256": "3c7f9928b90d1b0f33014712d0b48dd41c98c8047feb8deeb9491e66f16bfa5b"
+    }
+  },
+  {
     "id": "versus-engine-stats-init",
     "offset": 901856,
     "size": 11368,
@@ -6732,7 +6787,7 @@
     },
     "match": {
       "bytes_sha256": "7cc98e350d57c2f0a6827325628098d349eef0a7194f55b804c4d9ce9ee79e67",
-      "inputs_sha256": "6c983aaadff14c376da49eeedb7cfba12e979dd049940872d22d081557769f41"
+      "inputs_sha256": "c177f4564eaec26f789da22488f16438a4e6a2999e288b4feec81a366f6493c5"
     }
   },
   {

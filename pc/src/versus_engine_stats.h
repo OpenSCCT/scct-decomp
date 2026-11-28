@@ -56,10 +56,12 @@ template<class Key, class Value> void TMap<Key, Value>::Rehash()
 
 class FEngineStats {
 public:
+    FEngineStats();
+
     TArray<INT> ActorIndices;
     // FBspLightDrawList::Render keys the map by Light->Actor.
     TMap<UObject *, INT> *BspDynamicLightCounts;
-    INT FirstStat;  // The editor constructor fills the following stat indices with -1.
+    INT FirstStat;
     INT FrameTime;
     INT FrameRender;
     INT BSPRender;
