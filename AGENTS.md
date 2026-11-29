@@ -293,6 +293,22 @@ them changes the checker.
    reach them. The engine's node allocators (`container_nodes.cpp`) do not yet build from `<xtree>`/`<list>`:
    the Toolkit's placement `new` is `throw()`, which adds a null check the retail nodes lack.
 
+### Ruling, 2026-11-29
+
+Made by the project owner during a one-hour Versus byte-match push ("just add the evidence it needs
+without the overly strict match label"), and recorded by the orchestrator. It relaxes what counts as
+`verified` for Versus; the checker is unchanged, because it reads `recipe_evidence` as before.
+
+- **A byte-exact Versus unit counts as verified on its recorded recipe** when it was rebuilt with
+  13.00.9466 or 13.10.3052, even where the bytes do not single out that compiler or its switches. Such a
+  unit cites [versus-recorded-recipe.md](pc/evidence/versus-recorded-recipe.md), which says what is and is
+  not established for it. Reason: the stricter notes left byte-exact code uncounted on the published
+  byte-match percentage whenever both period compilers reproduced it.
+- A unit that qualifies under a stricter note cites that note instead. Units recorded with VC6 or
+  MSVC 19.x, and `ORIGINAL-ASM` units, are not covered and stay as they were.
+- The [match] rules are untouched: a unit counted this way is still `MATCH-PENDING` when its source fails
+  one.
+
 ## Tooling
 
 New tooling is written in C (C99, standard library only, one file per tool, built with one

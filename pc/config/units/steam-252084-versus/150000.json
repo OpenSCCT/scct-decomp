@@ -93,7 +93,7 @@
     "identification": "The uniform global C++ operator delete calls GMalloc->Free. Multiple independently placed scalar-deleting and D3DX destructors call this same entry at RVA 0x150880, including the retail call at 0x28c2d8. The soft-body renderer inlines the same deallocation. Both VC7.0 and VC7.1 reproduce the complete function.",
     "match": {
       "bytes_sha256": "81c12a4563e380536f2439d8d64dd6131fe42fd5484eac55c1b73c18b333f430",
-      "inputs_sha256": "6033987d2e28799b85a5ec3fc9c0e6450ad77aa496a3a16357fe474d3ec34a43"
+      "inputs_sha256": "378168a86a8d6ce577f8d97987598b4806839a364c1e073c4d9807a1af623767"
     },
     "ltcg_link": {
       "roots": [
@@ -114,6 +114,14 @@
       },
       "rebuilt_address": 268439552,
       "rebuilt_offset": 1024
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -406,6 +414,55 @@
     "match": {
       "bytes_sha256": "27ab329950b687b808ef7ef89838c8f0ea40641bc25df38eb21a72b2559f9a5b",
       "inputs_sha256": "4d51123c10ba748adcfe8321de4f7a8d198b96acf08cf466881f9bf4c2c6fb85"
+    }
+  },
+  {
+    "id": "versus-fd3ddynamicvertexstream-destructor-copy-150cb0",
+    "offset": 1379504,
+    "size": 5,
+    "inputs": [
+      "src/versus_d3d_vertex_stream.cpp",
+      "src/versus_d3d_vertex_stream.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_native_class_init.h",
+      "src/versus_name.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_d3d8_interfaces.h",
+      "src/versus_d3d8_format.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_d3d_render_device.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_arrays.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/versus_native_class_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_d3d_vertex_stream.obj src/versus_d3d_vertex_stream.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x6a0b0 (unit versus-fd3ddynamicvertexstream-destructor): the retail bytes at RVA 0x150cb0 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1FD3DVertexStream@@UAE@XZ": {
+        "va": 279252032,
+        "basis": "The FD3DVertexStream deleting destructor at 0x69e70 and derived destructor at 0x6a0b0 both call the complete 79-byte destructor at RVA 0x69ea0, which releases the vertex buffer and destroys FD3DResource."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9cc93e53ab12b3dbfb32b000cab1c98e0ee480a32b4bab6d5ca0d7d06b1590bc",
+      "inputs_sha256": "efe3ce7289f71bcff877d71fd3801f3dee99d183ad441d812312470ef5481f92"
     }
   },
   {
@@ -968,12 +1025,20 @@
     "inputs": [
       "src/versus_leaf_151a80.cpp"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_leaf_151a80.obj src/versus_leaf_151a80.cpp",
     "identification": "Complete Versus function at file offset 0x151a80 (VA 0x10a51a80): returns the inline buffer or the pointer at 4, chosen by the int at 0x18. The class, method and element struct names are invented placeholders; the offsets, the element stride and the argument sizes are the binary's.",
     "match": {
       "bytes_sha256": "ef96cd9c00eb12f1ac2dfd13b8b7fa3359327a1dd9836f81879f156439638fc0",
-      "inputs_sha256": "e847b4f05746ced9c5fdc50c9d6e638ffa98b3564224221c749247ab29e02545"
+      "inputs_sha256": "48fc1ad21b40d43fb4ea4fafae33adf2060ac6ad5e98e80c54fa2b031445b878"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -2244,7 +2309,14 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "3d9caa687bfd020f329312b20ca9c531cd40547c4648197c719e25efa84fdab0",
-      "inputs_sha256": "15bae97cb987933fd06a1432ef90b377ad0ebef3f23137a104cdad963895319a"
+      "inputs_sha256": "5de3e2869d54455c6d86e19fc9b81b81196fb3c82010b9fdca8ac6a0111bc00d"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -3482,6 +3554,45 @@
     }
   },
   {
+    "id": "versus-global-query-native-155bc0",
+    "offset": 1399744,
+    "size": 44,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_global_query_natives.obj src/versus_global_query_natives.cpp",
+    "inputs": [
+      "src/versus_global_query_natives.cpp",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_script.h"
+    ],
+    "rebuilt_symbol": "?exec_155bc0@UObject_155bc0@@QAEXAAUFFrame@@QAX@Z",
+    "identification": "Script native at 0x155bc0: it steps over the end-of-parameters token and stores the value a member function of a global object returns, or zero while the global pointer is null. Copy 1 of 2, identical apart from the member function called (0x9e6150 here or 0x9e61a0), on the same global at 0x10c924e8; both are rebuilt from one function. The native, its class, the global and the queried function are not identified and carry address placeholders; which registered native this is has not been looked up in the registration table. VC7.1 13.10.3052 emits the same 44 bytes with the same command, so the compiler cannot be told apart and the unit stays a candidate.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GObject_c924e8@@3PAVObject_c924e8@@A": {
+        "va": 281617640,
+        "basis": "Read from the absolute operand of this copy: the global object pointer the native tests and passes as this."
+      },
+      "?Query_e6150@Object_c924e8@@QAEKXZ": {
+        "va": 278815056,
+        "basis": "Read from the call operand of this copy: the member function whose result the native stores."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2be2fe4d86c18c22cfb2a369e96fae90a235f88142e05237846c3879c62980bf",
+      "inputs_sha256": "588e681522c110a178c8cf8ea7a5af3b200685cc7530733c444024fd11a9e5ad"
+    }
+  },
+  {
     "id": "versus-vd-155bf0",
     "offset": 1399792,
     "size": 164,
@@ -3597,6 +3708,45 @@
     }
   },
   {
+    "id": "versus-global-query-native-155ca0",
+    "offset": 1399968,
+    "size": 44,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_global_query_natives.obj src/versus_global_query_natives.cpp",
+    "inputs": [
+      "src/versus_global_query_natives.cpp",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_script.h"
+    ],
+    "rebuilt_symbol": "?exec_155bc0@UObject_155bc0@@QAEXAAUFFrame@@QAX@Z",
+    "identification": "Script native at 0x155ca0: it steps over the end-of-parameters token and stores the value a member function of a global object returns, or zero while the global pointer is null. Copy 2 of 2, identical apart from the member function called (0x9e6150 here or 0x9e61a0), on the same global at 0x10c924e8; both are rebuilt from one function. The native, its class, the global and the queried function are not identified and carry address placeholders; which registered native this is has not been looked up in the registration table. VC7.1 13.10.3052 emits the same 44 bytes with the same command, so the compiler cannot be told apart and the unit stays a candidate.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GObject_c924e8@@3PAVObject_c924e8@@A": {
+        "va": 281617640,
+        "basis": "Read from the absolute operand of this copy: the global object pointer the native tests and passes as this."
+      },
+      "?Query_e6150@Object_c924e8@@QAEKXZ": {
+        "va": 278815136,
+        "basis": "Read from the call operand of this copy: the member function whose result the native stores."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "baf2eff514d1512e150a7687699c3058cdf72db650b73cea73b9d59a2439ec52",
+      "inputs_sha256": "89267cf990f39ccd997069b2d3c2ca75032c495bb10ad9124d513927d55abe10"
+    }
+  },
+  {
     "id": "versus-vd-155cd0",
     "offset": 1400016,
     "size": 164,
@@ -3709,6 +3859,56 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-gui-controller-launch-new-image",
+    "offset": 1400192,
+    "size": 173,
+    "inputs": [
+      "src/versus_string_parameter_natives.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_object.h",
+      "src/unreal_name.h",
+      "src/unreal_script.h",
+      "src/unreal_interaction.h"
+    ],
+    "rebuilt_symbol": "?execLaunchNewImage@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_string_parameter_natives.obj src/versus_string_parameter_natives.cpp",
+    "identification": "Script native at RVA 0x155d80 of the Versus executable: it reads two string parameters through FFrame::Step, steps past the end-of-parameters token, destroys both strings and returns. Name: the GUI native registrar (unit register-gui-natives) installs this address as the handler it records as exec_GUI_GUIController_LaunchNewImage; the same address is also registered for Engine PlayerController ServerValidationResponse, so the linker folded identical natives and which class's copy survived is not known. It is spelled as the UGUIController native because the address lies among that class's natives. The local names First and Second are invented. Both 13.00.9466 and 13.10.3052 reproduce these bytes with this command, so no compiler evidence is claimed.",
+    "link_bindings": {
+      "__ehhandler$?execLaunchNewImage@UGUIController@@QAEXAAUFFrame@@QAX@Z": {
+        "va": 280808512,
+        "basis": "Retail operand of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "C runtime absolute TIB offset 0"
+      },
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail operand of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "c3c0e6645b483030435fd9204a72be00aca0a6166c6e4c4475d1f3e696d9ee1f",
+      "inputs_sha256": "a70f7938efe57cc84981f1df861b2a00c8b959fcb8302a254222208a1b19a060"
     }
   },
   {
@@ -3920,6 +4120,258 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-gui-controller-is-map-exists",
+    "offset": 1400896,
+    "size": 230,
+    "inputs": [
+      "src/versus_gui_controller_map_exists.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_object.h",
+      "src/unreal_name.h",
+      "src/unreal_script.h",
+      "src/unreal_interaction.h"
+    ],
+    "rebuilt_symbol": "?execIsMapExists@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_gui_controller_map_exists.obj src/versus_gui_controller_map_exists.cpp",
+    "identification": "UGUIController::execIsMapExists at RVA 0x156040 of the Versus executable. It reads one string parameter through FFrame::Step, steps past the end-of-parameters token, takes the object at offset 0x184 of the object the global at RVA 0x9923c4 points to, fills its string list (array at 0x28) through the function at RVA 0xe31b0 when the list is empty, and compares the parameter with each entry through the imported _wcsicmp (import slot at RVA 0x2df3a0); Result receives whether an entry matched. Name: the GUI native registrar (unit register-gui-natives) installs this address as the handler it records as exec_GUI_GUIController_IsMapExists. Unit versus-vd-121f30 binds the same two addresses as FMapListManager::LoadMaps and GGlobalContext; this unit keeps placeholders (UnkType_E31B0, UnkType_9923C4, unk_9923c4) because that naming was not checked here. The local names MapName, List and Count are invented. Both 13.00.9466 and 13.10.3052 reproduce these bytes with this command, so no compiler evidence is claimed. FAKEMATCH, open: UnkType_E31B0_Fill is a __stdcall stand-in for the member function at RVA 0xe31b0, which the link-time code generation gave a stack `this`.",
+    "link_bindings": {
+      "__ehhandler$?execIsMapExists@UGUIController@@QAEXAAUFFrame@@QAX@Z": {
+        "va": 280854088,
+        "basis": "Retail operand of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "C runtime absolute TIB offset 0"
+      },
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail operand of the complete function."
+      },
+      "?unk_9923c4@@3PAUUnkType_9923C4@@A": {
+        "va": 281617348,
+        "basis": "Retail operand of the complete function."
+      },
+      "?UnkType_E31B0_Fill@@YGXPAUUnkType_E31B0@@@Z": {
+        "va": 278802864,
+        "basis": "Retail operand of the complete function."
+      },
+      "?GEmptyString@@3QBGB": {
+        "va": 281086248,
+        "basis": "Retail operand of the complete function."
+      },
+      "__imp___wcsicmp": {
+        "va": 280884128,
+        "basis": "Retail operand of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "2bdf68a05bf92dd5c5eee87b5d8081fc2449c4331e3be5750948fa05436b6f80",
+      "inputs_sha256": "2e00e0f20c81375aa9c755536203961971044437166ed7dd07038fc716b63711"
+    }
+  },
+  {
+    "id": "versus-gui-controller-get-version",
+    "offset": 1401360,
+    "size": 145,
+    "inputs": [
+      "src/versus_gui_controller_version.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_object.h",
+      "src/unreal_name.h",
+      "src/unreal_script.h",
+      "src/unreal_interaction.h"
+    ],
+    "rebuilt_symbol": "?execGetVersion@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_gui_controller_version.obj src/versus_gui_controller_version.cpp",
+    "identification": "UGUIController::execGetVersion at RVA 0x156210 of the Versus executable. It steps the bytecode pointer past the end-of-parameters token, formats the retail string L\"v %.2f\" with the float constant 1.67 through FString::Printf (RVA 0x11b20) and assigns the result to the FString that Result points to (FString::operator= at RVA 0x4800). Name: the GUI native registrar (unit register-gui-natives) installs this address as the handler it records as exec_GUI_GUIController_GetVersion. The local FString named Version is constructed empty and never used; retail builds and destroys it, and its name is invented. The format string lies in writable data, so the unit is built without string pooling (/GF-). 13.00.9466 reproduces these bytes with this command and 13.10.3052 does not (it loads the constant from a __real@ literal instead of pushing its two halves; 68 bytes differ).",
+    "link_bindings": {
+      "$L872": {
+        "va": 280812176,
+        "basis": "Retail operand of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "C runtime absolute TIB offset 0"
+      },
+      "$SG809": {
+        "va": 281305600,
+        "basis": "The complete UTF-16 format string at this retail reference, in writable data."
+      },
+      "?Printf@FString@@SA?AV1@PBGZZ": {
+        "va": 277945120,
+        "basis": "Retail operand of the complete function."
+      },
+      "??4FString@@QAEAAV0@ABV0@@Z": {
+        "va": 277891072,
+        "basis": "Retail operand of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand of the complete function."
+      }
+    },
+    "coff_alignment": 16,
+    "coff_private_strings": {
+      "$SG809": {
+        "utf16": 14
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "1c4229ee0b2a28388a36d20ef628d381b6e0daf910f9588c5677b676dd550963",
+      "inputs_sha256": "a3180d393c178d2683ac6d6bffad853fdd89057dfd5fb96e5b6baa0afe39a91a"
+    }
+  },
+  {
+    "id": "versus-gui-controller-get-master-version",
+    "offset": 1401520,
+    "size": 145,
+    "inputs": [
+      "src/versus_gui_controller_version.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_object.h",
+      "src/unreal_name.h",
+      "src/unreal_script.h",
+      "src/unreal_interaction.h"
+    ],
+    "rebuilt_symbol": "?execGetMasterVersion@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_gui_controller_version.obj src/versus_gui_controller_version.cpp",
+    "identification": "UGUIController::execGetMasterVersion at RVA 0x1562b0 of the Versus executable. It steps the bytecode pointer past the end-of-parameters token, formats the retail string L\"v %.1f\" with the float constant 1.2 through FString::Printf (RVA 0x11b20) and assigns the result to the FString that Result points to (FString::operator= at RVA 0x4800). Name: the GUI native registrar (unit register-gui-natives) installs this address as the handler it records as exec_GUI_GUIController_GetMasterVersion. The local FString named Version is constructed empty and never used; retail builds and destroys it, and its name is invented. The format string lies in writable data, so the unit is built without string pooling (/GF-). 13.00.9466 reproduces these bytes with this command and 13.10.3052 does not (it loads the constant from a __real@ literal instead of pushing its two halves).",
+    "link_bindings": {
+      "$L901": {
+        "va": 280812176,
+        "basis": "Retail operand of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "C runtime absolute TIB offset 0"
+      },
+      "$SG819": {
+        "va": 281305616,
+        "basis": "The complete UTF-16 format string at this retail reference, in writable data."
+      },
+      "?Printf@FString@@SA?AV1@PBGZZ": {
+        "va": 277945120,
+        "basis": "Retail operand of the complete function."
+      },
+      "??4FString@@QAEAAV0@ABV0@@Z": {
+        "va": 277891072,
+        "basis": "Retail operand of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand of the complete function."
+      }
+    },
+    "coff_alignment": 16,
+    "coff_private_strings": {
+      "$SG819": {
+        "utf16": 14
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "bf114155fa35973d8e49d953422ac8cb6c6cb3b549bef51eaff6849fa0e76c9d",
+      "inputs_sha256": "508f74a63d831c345dc3bc9f883feebfaeac051b9362ed4bce934ce35eeeb120"
+    }
+  },
+  {
+    "id": "versus-gui-controller-get-menu-font",
+    "offset": 1401744,
+    "size": 272,
+    "inputs": [
+      "src/versus_gui_controller_menu_font.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_object.h",
+      "src/unreal_name.h",
+      "src/unreal_script.h",
+      "src/unreal_interaction.h"
+    ],
+    "rebuilt_symbol": "?execGetMenuFont@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_gui_controller_menu_font.obj src/versus_gui_controller_menu_font.cpp",
+    "identification": "UGUIController::execGetMenuFont at RVA 0x156390 of the Versus executable. It reads one string parameter through FFrame::Step, steps past the end-of-parameters token, and walks the pointer array at 0xc84 (count at 0xc88) comparing the parameter with the string at offset 0x2c of each element through the imported _wcsicmp (import slot at RVA 0x2df3a0, bound as __imp___wcsicmp like the neighbouring units); it stores the first match, or null, in Result. Name: the GUI native registrar (unit register-gui-natives) installs this address as the handler it records as exec_GUI_GUIController_GetMenuFont. The member name FontStack, the element class UGUIFont with KeyName at 0x2c and the local name FontName are invented from the native's name and are guesses. Both 13.00.9466 and 13.10.3052 reproduce these bytes with this command, so no compiler evidence is claimed.",
+    "link_bindings": {
+      "__ehhandler$?execGetMenuFont@UGUIController@@QAEXAAUFFrame@@QAX@Z": {
+        "va": 280854088,
+        "basis": "Retail operand of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "C runtime absolute TIB offset 0"
+      },
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail operand of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand of the complete function."
+      },
+      "__imp___wcsicmp": {
+        "va": 280884128,
+        "basis": "Retail operand of the complete function."
+      },
+      "?GEmptyString@@3QBGB": {
+        "va": 281086248,
+        "basis": "Retail operand of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "cfa4413c8afe34f7afd06ab513d6c69333ab59b3ae43a96bf6a568a33a1ec381",
+      "inputs_sha256": "792d3e3022b89a67efa1a9eab2eecaed1aa99992e1400f6e1f21b1514bf24e2f"
     }
   },
   {
@@ -4562,6 +5014,56 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-gui-controller-update-dedicated-server-title",
+    "offset": 1410416,
+    "size": 115,
+    "inputs": [
+      "src/versus_string_parameter_natives.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_object.h",
+      "src/unreal_name.h",
+      "src/unreal_script.h",
+      "src/unreal_interaction.h"
+    ],
+    "rebuilt_symbol": "?execUpdateDedicatedServerTitle@UGUIController@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_string_parameter_natives.obj src/versus_string_parameter_natives.cpp",
+    "identification": "Script native at RVA 0x158570 of the Versus executable: it reads one string parameter through FFrame::Step, steps past the end-of-parameters token, destroys the string and returns. Name: the GUI native registrar (unit register-gui-natives) installs this address as the handler it records as exec_GUI_GUIController_UpdateDedicatedServerTitle; the same address is also registered for Engine PlayerController ClientValidate and SBase SXBoxLiveRef CancelAcceptedGameInvite and CheckNickname, so the linker folded identical natives and which class's copy survived is not known. It is spelled as the UGUIController native because the address lies among that class's natives. The local name Title is invented. Both 13.00.9466 and 13.10.3052 reproduce these bytes with this command, so no compiler evidence is claimed.",
+    "link_bindings": {
+      "__ehhandler$?execUpdateDedicatedServerTitle@UGUIController@@QAEXAAUFFrame@@QAX@Z": {
+        "va": 280854088,
+        "basis": "Retail operand of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "C runtime absolute TIB offset 0"
+      },
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail operand of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "a03f21f2027604746c28e960a4393d73a541788d9b42efde8791de78fdc38745",
+      "inputs_sha256": "5f05ea96e5c9bab43e9b79fafdb36bffa35d425e8327b57df0df3adb63d45714"
     }
   },
   {
@@ -9089,6 +9591,70 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-pawn-exec-my-do-jump-copy-15f370",
+    "offset": 1438576,
+    "size": 23,
+    "inputs": [
+      "src/versus_pawn_jump_physics.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_pawn_collision_math.h",
+      "src/versus_level_trace_vector.h",
+      "src/versus_global_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_containers.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?execMyDoJump@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Ob1 /Gy /GL /GX /c /Folocal/versus_pawn_jump_physics.obj src/versus_pawn_jump_physics.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x1e00b0 (unit versus-pawn-exec-my-do-jump): the retail bytes at RVA 0x15f370 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "ltcg_link": {
+      "roots": [
+        "?execMyDoJump@ASBasePawn@@QAEXAAUFFrame@@QAX@Z"
+      ],
+      "stubs": [
+        "??D@YA?AUFVector@@MABU0@@Z",
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitZ@@3ABUFVector@@B",
+        "__fltused"
+      ],
+      "fields": [
+        [
+          15,
+          "rel32",
+          "?MyDoJump@ASBasePawn@@QAEXXZ"
+        ]
+      ],
+      "symbols": {
+        "?MyDoJump@ASBasePawn@@QAEXXZ": 268439552
+      },
+      "rebuilt_offset": 1456,
+      "rebuilt_address": 268439984
+    },
+    "link_bindings": {
+      "?MyDoJump@ASBasePawn@@QAEXXZ": {
+        "va": 279311248,
+        "basis": "The no-parameter native 1412 dispatches directly to ASBasePawn::MyDoJump, which the independently named editor wrapper also calls."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7b109c13d4e48f674ae9dcb8006db451ecc2cbe1f0747c08997bbd6a9ba3157d",
+      "inputs_sha256": "aad42cf1b91aca7c394881a5dab2aa63299661ed49225fe3d9e6eb9034c81bc5"
     }
   },
   {

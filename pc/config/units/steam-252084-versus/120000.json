@@ -224,6 +224,55 @@
     }
   },
   {
+    "id": "versus-fd3ddynamicvertexstream-destructor-copy-121d60",
+    "offset": 1187168,
+    "size": 5,
+    "inputs": [
+      "src/versus_d3d_vertex_stream.cpp",
+      "src/versus_d3d_vertex_stream.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_native_class_init.h",
+      "src/versus_name.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_d3d8_interfaces.h",
+      "src/versus_d3d8_format.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_d3d_render_device.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_arrays.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/versus_native_class_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_d3d_vertex_stream.obj src/versus_d3d_vertex_stream.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x6a0b0 (unit versus-fd3ddynamicvertexstream-destructor): the retail bytes at RVA 0x121d60 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1FD3DVertexStream@@UAE@XZ": {
+        "va": 277964176,
+        "basis": "The FD3DVertexStream deleting destructor at 0x69e70 and derived destructor at 0x6a0b0 both call the complete 79-byte destructor at RVA 0x69ea0, which releases the vertex buffer and destroys FD3DResource."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8cc720d7dc5564362db973dc00c089561b74f16f2923774e0c9b5dec5030f4a6",
+      "inputs_sha256": "d4e0c9671d9c74ba51b2958e731c048ac8dba2f0246f27a13a77f5ad0f064133"
+    }
+  },
+  {
     "id": "versus-vd-121d70",
     "offset": 1187184,
     "size": 227,
@@ -3174,9 +3223,17 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /c /Folocal/versus_latent_movement.obj src/versus_latent_movement.c",
     "identification": "Retail registration at RVA 0x093ee5 assigns GNatives[301] to RVA 0x123440. The class and function name Actor.FinishInterpolation agree with the project inventory at this native index. The complete body ends before alignment.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "aea0636d7aeab2ab38b2da130679941aba7e1cf8656d4179f3b10d274a0e955b",
-      "inputs_sha256": "f39f463fa764a69e95664a3bc679db26ac6df6b34c5097a4de7845fb62b76ef7"
+      "inputs_sha256": "f0d6ef2769dde572cb244c690c8b8bee8ead8fd9f3b7c7ced379d84c8e1e5ab4"
     }
   },
   {
@@ -3275,9 +3332,17 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_actor_playback.obj src/versus_actor_playback.c",
     "identification": "Retail registration at RVA 0x09470f assigns GNatives[259] to RVA 0x123610. The project inventory identifies slot 259 as Actor.PlayAnim. The body ends at its return before alignment.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "0f7cb0d4d64e0b228a58a78433fce207b610d01b4225143632e5946aa464c860",
-      "inputs_sha256": "17480f9f5d64fa970cf7bb330e6b223dd1a47b70295aed032c314fd5e8ea6298"
+      "inputs_sha256": "60dd2419448f5a6259f4eadf8ba466d96624991b30284e4d86939bc533250df6"
     }
   },
   {
@@ -4471,9 +4536,18 @@
         "basis": "The immediate channel update function used by this native and by ASBasePawn::ExecuteAction."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/GL"
+      ]
+    },
     "match": {
       "bytes_sha256": "bceecf67db4ddc0ff278ed3ae89f5d74799bdd8262796564355da32a0c2eeedf",
-      "inputs_sha256": "070a0596e50cb2f05843191b39b0df1c17a7c72f5ffacde206a48771aae5d635"
+      "inputs_sha256": "dd15d5cfb03ddc3b0ee9dc938ca6efe045ec0fe2b996e3504f658d83c3dad19d"
     }
   },
   {
@@ -4529,9 +4603,17 @@
       }
     },
     "identification": "Retail registration at RVA 0x094444 assigns GNatives[1093] to RVA 0x124530. The project inventory names slot 1093 Actor.GetNotifyChannel. Its complete body ends before the next alignment boundary.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "c59d8e0bdcf4bde5e9d78b6af766fbc4080e64f690a4a184cb44abb651da17ef",
-      "inputs_sha256": "22d2b841e9a9e0bd657b8776c8d1703c5decd0344dc58a8ab179a6b237c0561d"
+      "inputs_sha256": "13a95b56d0194d64f20faaa866bff87db555b9a24d9d7045c12e42de353676ef"
     }
   },
   {
@@ -7230,9 +7312,18 @@
         "basis": "Stock signed truncation helper called for x87 real-to-integer coordinate conversion."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/G6"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "7bf73ae208f35c51fe4ff77d3df23fd931115d023ee6482578e87a4ea46b2378",
-      "inputs_sha256": "e4dc55e070f9be6bb20ecc05f43fe3a93cd470240951aa15070b9cca463d4288"
+      "inputs_sha256": "97c9e7f44c010d346fc80bf6dad38b54aba2dd40b98670962b9f436cc4b440cc"
     }
   },
   {
@@ -7277,7 +7368,7 @@
       "src/versus_session_state.c"
     ],
     "rebuilt_symbol": "@exec_Engine_Actor_EnterLAN@16",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_session_state.obj src/versus_session_state.c",
     "identification": "Versus script handler Engine_Actor_EnterLAN at RVA 0x1265c0. Native slot 1070 registration at RVA 0x94e5d stores the address of the complete routine.",
     "link_bindings": {
@@ -7288,7 +7379,15 @@
     },
     "match": {
       "bytes_sha256": "c070f1cef234c6108906287ed7841a71bf01dadce7b03d5f9584ee719364e9a1",
-      "inputs_sha256": "eddf9011ebfff127bf8c5966ac38bcd40bf3a2d3153b4a039b72b44d0f92310d"
+      "inputs_sha256": "f12c11de404ddb6183f362544f7dc2e8a390f44e2a42c2fab58f6b844c4b5356"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -7299,7 +7398,7 @@
       "src/versus_session_state.c"
     ],
     "rebuilt_symbol": "@exec_Engine_Actor_LeaveLAN@16",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_session_state.obj src/versus_session_state.c",
     "identification": "Versus script handler Engine_Actor_LeaveLAN at RVA 0x1265e0. Native slot 1071 registration at RVA 0x94e26 stores the address of the complete routine.",
     "link_bindings": {
@@ -7310,7 +7409,15 @@
     },
     "match": {
       "bytes_sha256": "2fb60b68707098fc7dcaf0aaad82c216f46a9d7693352bd5c284a41e4e1cd265",
-      "inputs_sha256": "dc23fabecb7e0661ae5aa14ed8d7ba4d6ef6cb9fdd62335cacdd7e052ee70d62"
+      "inputs_sha256": "995b008281fdc5b7ee4cc429d0e0e9b02f83b6977b77da261853e421433a84e6"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -7322,12 +7429,20 @@
       "src/versus_vm_platform.c",
       "src/versus_native_registration.h"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vm_platform.obj src/versus_vm_platform.c",
     "identification": "Steam assigns native slot 1072 (Engine.Actor.LaunchContext) to VA 0x10a26600 at VA 0x10994def. The ECX receiver precedes the stack frame and result arguments; the handler consumes the end-of-arguments byte at frame offset 0x0c.",
     "match": {
       "bytes_sha256": "ee73bcf6a71a75d54e016186249d900282ff60946bfbc7de69a87cfb14e2381a",
-      "inputs_sha256": "476a58a20498c4d92819fb79bd931e1435ea5357bda0b3e3b873905c9274d8b2"
+      "inputs_sha256": "8fcad096abcbdba46c42b208a5b5d08512cbebef03d6d26ac72fb3cb3e1a0a36"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -7338,12 +7453,20 @@
       "src/versus_session_state.c"
     ],
     "rebuilt_symbol": "@exec_SBase_SLANServerLink_Init@16",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_session_state.obj src/versus_session_state.c",
     "identification": "Versus script handler SBase_SLANServerLink_Init at RVA 0x126620. Native slot 1341 registration at RVA 0x18be84 stores the address of the complete routine.",
     "match": {
       "bytes_sha256": "f3035b265a1252c5d16896c93511706befc8b8ea6d89ba5b86cd50f39525af1b",
-      "inputs_sha256": "2bbf003aa682487288670e5220ff86aa31d7410af51486ae698aa4d61cd006d4"
+      "inputs_sha256": "9e8d0e5938f7f6ad6e2949b17bb8f35b293210de20d4e37c672fb35df1cec2db"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -7423,7 +7546,15 @@
     "identification": "Engine.Actor.EnablePB is native index 1700 in the Versus engine registration and its complete handler occupies RVA 0x126720-0x12675e.",
     "match": {
       "bytes_sha256": "81c43006a38c41460a7288f0680fc5941ca16426bdfa52c99f38d7456700b9e9",
-      "inputs_sha256": "1c5679743ca37a9be2c75ef09b34a78d0a26df1cc6960204b5a8c19652130ade"
+      "inputs_sha256": "d2dbd62c5f284826b5d473f7e38c569b5a77bb0b7255331c888d24b19c5aacec"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -9223,6 +9354,116 @@
     }
   },
   {
+    "id": "versus-engine-actor-childactors",
+    "offset": 1213552,
+    "size": 411,
+    "inputs": [
+      "src/versus_actor_child_actors.cpp"
+    ],
+    "rebuilt_symbol": "?execChildActors@AActor@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_actor_child_actors_vc70_ltcg_o2gygl.obj src/versus_actor_child_actors.cpp",
+    "identification": "Complete Versus function at RVA 0x128470 (0x128470-0x12860b, with three bytes of loop alignment inside). The Engine native registration table binds it as Engine.Actor.ChildActors, which gives the class and function name. It reads a class and an actor out parameter, then runs the script iterator body once for each level actor of that class whose owner chain reaches this actor. Member names Owner and XLevel are the Engine.Actor script property names; IsOwnedBy, the iterator macros and the local names are invented after the sibling iterator unit versus-vd-127a40.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?GPropAddr@@3PAEA": {
+        "va": 281512860,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?GPropObject@@3PAVUObject@@A": {
+        "va": 281512868,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?GProperty@@3PAVUProperty@@A": {
+        "va": 281512804,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?PrivateStaticClass@AActor@@2VUClass@@A": {
+        "va": 281825960,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_128470@@YAXPAX@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
+        "?PrivateStaticClass@AActor@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          41,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          67,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          77,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          83,
+          "abs",
+          "?GPropObject@@3PAVUObject@@A"
+        ],
+        [
+          92,
+          "abs",
+          "?GProperty@@3PAVUProperty@@A"
+        ],
+        [
+          103,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          150,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          337,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ]
+      ],
+      "symbols": {
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268440017,
+        "?GPropAddr@@3PAEA": 268440018,
+        "?GPropObject@@3PAVUObject@@A": 268440019,
+        "?GProperty@@3PAVUProperty@@A": 268440020,
+        "?PrivateStaticClass@AActor@@2VUClass@@A": 268440021
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "03f4c775dd2b44b1758d4f786cdef392cd298cbd2a1b903146131d66cb452205",
+      "inputs_sha256": "309bb506205e1bd0a213a86d98bf4bce1f5a2f1973bdbd14afebe3da1076f1b2"
+    }
+  },
+  {
     "id": "versus-vd-129470",
     "offset": 1217648,
     "size": 178,
@@ -10108,7 +10349,14 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "9778ca41e35fb8ad7a53711240432b0485a944d55c0517a31fe48a78f4e7cbb3",
-      "inputs_sha256": "282fa0b51595b268ad7e94d4b8dc7c11f0a33a355c225bfeec047bd749638edc"
+      "inputs_sha256": "f255bff442cb3689b50593b9fe2fdb4390ade6aecbe93a270ebd3423f28c788b"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -12194,9 +12442,18 @@
         "?eventPostTouch@AActor@@QAEXPAV1@@Z": 268439552
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/GL"
+      ]
+    },
     "match": {
       "bytes_sha256": "646c1ff7319abc6b9a5f1ef274af31dc9ebd59d94ae1b7185bbd0847e348e58b",
-      "inputs_sha256": "8c8d078eb7d142c09ce92f232b9ebf060be076d143a508d71f0b51a76fd5ac12"
+      "inputs_sha256": "a0580430098565d8f98f70e1f2debffa149a9149e9ffa34adf086d8b0902f3c7"
     }
   },
   {

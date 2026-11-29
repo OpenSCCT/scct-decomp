@@ -16,9 +16,17 @@
         "basis": "Retail session state referenced by the registered handler."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "9fd72259f18d0b212ab21e02b3c1bf0b74773b1e9023bd86f243003fbc99bf3e",
-      "inputs_sha256": "83d5608e6b77d3442952e7cac540fa985ac859d4c7b2ea53a3d157e306e5db12"
+      "inputs_sha256": "af11b160ffb3528bc0349eda395a018d3bf6462bb984090345dd3da3af2cd8e4"
     }
   },
   {
@@ -29,7 +37,7 @@
       "src/versus_session_state.c"
     ],
     "rebuilt_symbol": "@exec_SBase_SPlayerController_refuseClientsConnections@16",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_session_state.obj src/versus_session_state.c",
     "identification": "Versus script handler SBase_SPlayerController_refuseClientsConnections at RVA 0x1b15e0. Native slot 1666 registration at RVA 0x18aa1b stores the address of the complete routine.",
     "link_bindings": {
@@ -40,7 +48,15 @@
     },
     "match": {
       "bytes_sha256": "6bae5f1fc722b85287d69b9d258cb58b65544815e8782e6004f53bcbd73504bb",
-      "inputs_sha256": "4023e288541ec3c3629fa0876ec14d6bfcf1a2a0136897039a4dffc0f0d94c81"
+      "inputs_sha256": "b5d492a6fb93a5655ce398d48b8a34d53b7832fd04e19ccb43a976ff8bbbbd36"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -81,7 +97,7 @@
       "src/versus_session_state.c"
     ],
     "rebuilt_symbol": "@exec_SBase_SPlayerController_resetClientPending@16",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_session_state.obj src/versus_session_state.c",
     "identification": "Versus script handler SBase_SPlayerController_resetClientPending at RVA 0x1b1650. Native slot 1702 registration at RVA 0x18a976 stores the address of the complete routine.",
     "link_bindings": {
@@ -92,7 +108,1486 @@
     },
     "match": {
       "bytes_sha256": "37edee6bd87db6c6f8b3f53e3d6d9b014d31682272319d9b3add8bbf22ebe265",
-      "inputs_sha256": "52cb8ddb66dbacfb5e50aba603986a33da8f98f09e55ed70012509fa54ddb76e"
+      "inputs_sha256": "108bb9ee5c2418bd413c2ff57b8947362f7a128eca8fbe488755822ff1be2188"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    }
+  },
+  {
+    "id": "versus-script-event-player-are-ready-1b26f0",
+    "offset": 1779440,
+    "size": 40,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventPlayerAreReady@UnkType_10ab26f0@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for PlayerAreReady. It passes hardcoded name 507040 (PlayerAreReady in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1b0e0e (function 0x1b0b20); the object arrives in ESI and the parameter in EAX. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab26f0, named after the retail address, which is not an original name. guess: the single four-byte parameter is an INT; its name param_1 is a placeholder. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1472,
+      "rebuilt_address": 268440000,
+      "fields": [
+        [
+          26,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0e3176d107f20c58f034d992ecabca991a8d9996846d08fb258903d01ee3f3ec",
+      "inputs_sha256": "eadf76dba12494fa9b0f0eba16e25edeaf5de71568ccc699749ce3f6cc8f492a"
+    }
+  },
+  {
+    "id": "versus-script-event-travel-finished-1b2720",
+    "offset": 1779488,
+    "size": 48,
+    "inputs": [
+      "src/versus_script_event_parameter_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventtravelFinished@UnkType_10ab2720@@QAEXHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_parameter_thunks.obj src/versus_script_event_parameter_thunks.cpp",
+    "identification": "Script event thunk for travelFinished. It fills a parameter block of INT, INT, passes hardcoded name 513625 (travelFinished in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1b0dd0 (function 0x1b0b20); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2720, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchScriptEventParameters is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEventParameters@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1264,
+      "rebuilt_address": 268439792,
+      "fields": [
+        [
+          32,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440896
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ef7555b80d8824ce7ab80a441ba50189744d53b54f91b0be1bb86a5b0a153d86",
+      "inputs_sha256": "375ffaafe1534c187cdc4723fccd67cfdbf8add5201911a2c4f410989e5bd4f9"
+    }
+  },
+  {
+    "id": "versus-script-event-switch-mode-1b27d0",
+    "offset": 1779664,
+    "size": 44,
+    "inputs": [
+      "src/versus_script_event_mixed_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventSwitchMode@UnkType_10ab27d0@@QAEXVFName@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_mixed_thunks.obj src/versus_script_event_mixed_thunks.cpp",
+    "identification": "Script event thunk for SwitchMode. It fills a parameter block of FName, passes hardcoded name 679253 (SwitchMode in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1b0abc (function 0x1b0990); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab27d0, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchMixedScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchMixedScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1VFName@@2M@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1440,
+      "rebuilt_address": 268439968,
+      "fields": [
+        [
+          29,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440832
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "92dc8226f12ff437a9ee46299d3f16dd8bd70d09cdb6994009eff6f72bca9526",
+      "inputs_sha256": "a7b140a12fd234f65df9b45d38edce4415acf770fe84b0c0809ec1ce243901f4"
+    }
+  },
+  {
+    "id": "versus-script-event-change-state-1b2800",
+    "offset": 1779712,
+    "size": 62,
+    "inputs": [
+      "src/versus_script_event_mixed_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventChangeState@UnkType_10ab2800@@QAEXVFName@@0H@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_mixed_thunks.obj src/versus_script_event_mixed_thunks.cpp",
+    "identification": "Script event thunk for ChangeState. It fills a parameter block of FName, FName, INT, passes hardcoded name 176893 (ChangeState in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1b04a2 (function 0x1b01e0); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2800, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchMixedScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchMixedScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1VFName@@2M@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1488,
+      "rebuilt_address": 268440016,
+      "fields": [
+        [
+          44,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440832
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ab238e066d5cf3d04ef33ce5d0a5d21b9c1f38fe3b8994b19a47426049f9f110",
+      "inputs_sha256": "6b031e75053bcaa7f5b7a5c4252c7d74b2dd0e7277ea74cd030adc7b10094dff"
+    }
+  },
+  {
+    "id": "versus-script-event-send-zip-p-to-server-1b2840",
+    "offset": 1779776,
+    "size": 31,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventSendZipPToServer@UnkType_10ab2840@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for SendZipPToServer. It passes hardcoded name 949273 (SendZipPToServer in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with no parameter block. Retail call sites: 0x1adf40 (function 0x1adc30); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2840, named after the retail address, which is not an original name. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1520,
+      "rebuilt_address": 268440048,
+      "fields": [
+        [
+          18,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "4d07d27c26e970f82ad479314e6e1b9de90876927fbda1d22dfc6f7caaf97264",
+      "inputs_sha256": "a7d1838f9e93ea1d56b8af8eb475d46d5910de183c67adba19bb53d6ad04bddc"
+    }
+  },
+  {
+    "id": "versus-script-event-script-my-server-move-with-p-c-rot-1b2860",
+    "offset": 1779808,
+    "size": 114,
+    "inputs": [
+      "src/versus_script_event_move_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventScriptMyServerMoveWithPCRot@UnkType_10ab2860@@QAEXMMMMMEMEM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_move_thunks.obj src/versus_script_event_move_thunks.cpp",
+    "identification": "Script event thunk for ScriptMyServerMoveWithPCRot. It fills a parameter block of FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, BYTE, FLOAT, BYTE, FLOAT, passes hardcoded name 70763 (ScriptMyServerMoveWithPCRot in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1ad4f5 (function 0x1ad000); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2860, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchMoveScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchMoveScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1VFName@@2M@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          96,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440064
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "eb549f51fa7182e309b8bd99bf443cdfee25f4a81bf7f0d4d314c50219d17ce3",
+      "inputs_sha256": "b11974cf0befa606b56f968ad4c6ab26feaf605ea0a7e3e2ca916c4ad6d2d47b"
+    }
+  },
+  {
+    "id": "versus-script-event-script-my-server-move-1b28e0",
+    "offset": 1779936,
+    "size": 138,
+    "inputs": [
+      "src/versus_script_event_move_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventScriptMyServerMove@UnkType_10ab28e0@@QAEXMMMMMMMMEMEM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_move_thunks.obj src/versus_script_event_move_thunks.cpp",
+    "identification": "Script event thunk for ScriptMyServerMove. It fills a parameter block of FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, BYTE, FLOAT, BYTE, FLOAT, passes hardcoded name 70757 (ScriptMyServerMove in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1ad48a (function 0x1ad000); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab28e0, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchMoveScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchMoveScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1VFName@@2M@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1152,
+      "rebuilt_address": 268439680,
+      "fields": [
+        [
+          120,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440064
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "44f19d4a33e59754b6f2590c526dd192e23fd58c9e6055e7d856699f201e23f9",
+      "inputs_sha256": "6cf2106db18d7bddaaa724292171a472c1501e7414b99c198d0d59ad3f4a740d"
+    }
+  },
+  {
+    "id": "versus-script-event-script-my-short-server-move-1b2970",
+    "offset": 1780080,
+    "size": 114,
+    "inputs": [
+      "src/versus_script_event_move_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventScriptMyShortServerMove@UnkType_10ab2970@@QAEXMMMMMEMEM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_move_thunks.obj src/versus_script_event_move_thunks.cpp",
+    "identification": "Script event thunk for ScriptMyShortServerMove. It fills a parameter block of FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, BYTE, FLOAT, BYTE, FLOAT, passes hardcoded name 70762 (ScriptMyShortServerMove in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1ad3fa (function 0x1ad000); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2970, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchMoveScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchMoveScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1VFName@@2M@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1296,
+      "rebuilt_address": 268439824,
+      "fields": [
+        [
+          96,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440064
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d016538017889cb0ff8eb9f5e576a69c62b58d89af317ab57cb02730661fc0d2",
+      "inputs_sha256": "7b2b2bad5184ea3bc99f1f8bd272adb9768739cd74399b309749d825e8a16626"
+    }
+  },
+  {
+    "id": "versus-script-event-script-unreliable-replicate-big-server-move-1b2ad0",
+    "offset": 1780432,
+    "size": 61,
+    "inputs": [
+      "src/versus_script_event_struct_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventScriptUnreliableReplicateBigServerMove@UnkType_10ab2ad0@@QAEXUUnkType_10ab2ad0_Parameter@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_struct_thunks.obj src/versus_script_event_struct_thunks.cpp",
+    "identification": "Script event thunk for ScriptUnreliableReplicateBigServerMove. It fills a parameter block of UnkType_10ab2ad0_Parameter, passes hardcoded name 582016 (ScriptUnreliableReplicateBigServerMove in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1ad029 (function 0x1ad000); the object arrives in EBX. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2ad0, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchStructScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchStructScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEMUUnkType_10ab2ad0_Parameter@@UUnkType_10ae73e0_Parameter@@@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          41,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440320
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7fb30a6448dfbca7bf140c5908cf5dd4b3c0bbece61e198c0887a1fbbab166a4",
+      "inputs_sha256": "e8d04c36d4a8dfd4d7a2e575e51600192e83cac8cc9fd344e0d402d5953d5dcf"
+    }
+  },
+  {
+    "id": "versus-script-event-script-my-client-adjust-position-1b2b10",
+    "offset": 1780496,
+    "size": 106,
+    "inputs": [
+      "src/versus_script_event_block_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventScriptMyClientAdjustPosition@UnkType_10ab2b10@@QAEXMMMMMMMM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_block_thunks.obj src/versus_script_event_block_thunks.cpp",
+    "identification": "Script event thunk for ScriptMyClientAdjustPosition. It fills a parameter block of FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, passes hardcoded name 70753 (ScriptMyClientAdjustPosition in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1ace13 (function 0x1ac4a0), 0x1af2c2 (function 0x1aec30); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2b10, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchBlockScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchBlockScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEM@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1376,
+      "rebuilt_address": 268439904,
+      "fields": [
+        [
+          88,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440304
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0e979ad88c94c7cca7728f6e9590eb5786d7acae084a4ed338ad6db43f2ac97e",
+      "inputs_sha256": "af8721dfa1159c4f82d556fb0f2073a70c981873acfa83a9c2477ed0d72aa349"
+    }
+  },
+  {
+    "id": "versus-script-event-script-my-short-client-adjust-position-1b2b80",
+    "offset": 1780608,
+    "size": 82,
+    "inputs": [
+      "src/versus_script_event_block_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventScriptMyShortClientAdjustPosition@UnkType_10ab2b80@@QAEXMMMMM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_block_thunks.obj src/versus_script_event_block_thunks.cpp",
+    "identification": "Script event thunk for ScriptMyShortClientAdjustPosition. It fills a parameter block of FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, passes hardcoded name 70749 (ScriptMyShortClientAdjustPosition in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1acde4 (function 0x1ac4a0), 0x1af29f (function 0x1aec30); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2b80, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchBlockScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchBlockScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEM@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1488,
+      "rebuilt_address": 268440016,
+      "fields": [
+        [
+          64,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440304
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "80a7e91fd176a82db78e2ba0b3fcc1445f1ac4622509c10ea2955e8ed87aa801",
+      "inputs_sha256": "14cd3040f5b88579a4f3779c4e127e609b2a134b1d6e6f15b53c3d0b6e3e34ac"
+    }
+  },
+  {
+    "id": "versus-script-event-reinit-pawn-because-of-divergences-1b2be0",
+    "offset": 1780704,
+    "size": 31,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventReinitPawnBecauseOfDivergences@UnkType_10ab2be0@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for ReinitPawnBecauseOfDivergences. It passes hardcoded name 523294 (ReinitPawnBecauseOfDivergences in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with no parameter block. Retail call sites: 0x1ace55 (function 0x1ac4a0), 0x1acea6 (function 0x1ac4a0), 0x1af301 (function 0x1aec30), 0x1af34f (function 0x1aec30); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2be0, named after the retail address, which is not an original name. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1552,
+      "rebuilt_address": 268440080,
+      "fields": [
+        [
+          18,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0b22a4c9359b5109e3cab5e1754b889a03f7b73ca239b218b3c760b71ade6172",
+      "inputs_sha256": "a13d4ad8000abeb03ef25c246d6e0bece40c970879c9523af97508c2ccbb79af"
+    }
+  },
+  {
+    "id": "versus-script-event-hand-over-hand-1b2c00",
+    "offset": 1780736,
+    "size": 31,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventHandOverHand@UnkType_10ab2c00@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for HandOverHand. It passes hardcoded name 8378 (HandOverHand in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with no parameter block. Retail call sites: 0x1a919d (function 0x1a8f90), 0x1d1b18 (function 0x1d10c0), 0x1d2084 (function 0x1d10c0); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2c00, named after the retail address, which is not an original name. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1584,
+      "rebuilt_address": 268440112,
+      "fields": [
+        [
+          18,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "02a6ce7c099e629c0e29e7015d94e010da8576230240aed595f2c792001b518a",
+      "inputs_sha256": "312a2023a26fec36699e98a31e2b265b5570a639a1b8df331c141f931f2ced6b"
+    }
+  },
+  {
+    "id": "versus-script-event-feet-ledge-1b2c20",
+    "offset": 1780768,
+    "size": 31,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventFeetLedge@UnkType_10ab2c20@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for FeetLedge. It passes hardcoded name 8375 (FeetLedge in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with no parameter block. Retail call sites: 0x1a8f74 (function 0x1a8b00); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2c20, named after the retail address, which is not an original name. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1616,
+      "rebuilt_address": 268440144,
+      "fields": [
+        [
+          18,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "51427d55efad9b2b992521e8c7b82f73bd6b61fb32eed356c7cc4ef6cd19eab1",
+      "inputs_sha256": "423b73a2a87fa5832e29fecd95c976e16c34a2be5f520ec64d6091c808efd117"
+    }
+  },
+  {
+    "id": "versus-script-event-top-ladder-1b2c40",
+    "offset": 1780800,
+    "size": 31,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventTopLadder@UnkType_10ab2c40@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for TopLadder. It passes hardcoded name 8374 (TopLadder in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with no parameter block. Retail call sites: 0x1a89c3 (function 0x1a8640); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2c40, named after the retail address, which is not an original name. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1648,
+      "rebuilt_address": 268440176,
+      "fields": [
+        [
+          18,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d6c458ac11c1b4b3b7d3f58093551f4319320bf771c21b208c13d6deb851bbe1",
+      "inputs_sha256": "5dcda71cc61e1820ba7c9de5cbf3e2ca45a9a668fc4e3ee6146f3ffe2908c0af"
+    }
+  },
+  {
+    "id": "versus-script-event-top-pipe-1b2c60",
+    "offset": 1780832,
+    "size": 40,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventTopPipe@UnkType_10ab2c60@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for TopPipe. It passes hardcoded name 8372 (TopPipe in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1a8624 (function 0x1a8080), 0x1caa37 (function 0x1c9400), 0x1d1bec (function 0x1d10c0); the object arrives in ESI and the parameter in EAX. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2c60, named after the retail address, which is not an original name. guess: the single four-byte parameter is an INT; its name param_1 is a placeholder. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1680,
+      "rebuilt_address": 268440208,
+      "fields": [
+        [
+          26,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3ca6f30a45505631648c167b438a2767be5730cf002627c6d8ba74243e857620",
+      "inputs_sha256": "9a4f7665a52265c9faa1613f4b6ce3b2a9ada2f2393fdc82c3b4a6a7cbcbd25c"
+    }
+  },
+  {
+    "id": "versus-script-event-narrow-ladder-1b2c90",
+    "offset": 1780880,
+    "size": 31,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventNarrowLadder@UnkType_10ab2c90@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for NarrowLadder. It passes hardcoded name 8371 (NarrowLadder in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with no parameter block. Retail call sites: 0x1a7a40 (function 0x1a7650); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2c90, named after the retail address, which is not an original name. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1728,
+      "rebuilt_address": 268440256,
+      "fields": [
+        [
+          18,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ba871667da97423505218447d03f7e4c09c03c8313c2b013b8e783753e31d582",
+      "inputs_sha256": "26fdfbf79b4fd79e71d08770cbbc34ff1ed7e75da64cfdf439b861db36021a4d"
+    }
+  },
+  {
+    "id": "versus-script-event-pipe-1b2cb0",
+    "offset": 1780912,
+    "size": 90,
+    "inputs": [
+      "src/versus_script_event_parameter_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventPipe@UnkType_10ab2cb0@@QAEXUFVector@@0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_parameter_thunks.obj src/versus_script_event_parameter_thunks.cpp",
+    "identification": "Script event thunk for Pipe. It fills a parameter block of FVector, FVector, passes hardcoded name 8370 (Pipe in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1a761b (function 0x1a7360), 0x1d103d (function 0x1cff50); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2cb0, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchScriptEventParameters is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEventParameters@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1312,
+      "rebuilt_address": 268439840,
+      "fields": [
+        [
+          72,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440896
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7fe7c87c0b140f45a1f3668a6f428435d5346cc1f774da1520dc5eed0c7bc0c6",
+      "inputs_sha256": "941ab71ca59320993b4e507ca5d6733f0c34ddde8174c369b5b2437713f32805"
+    }
+  },
+  {
+    "id": "versus-script-event-zip-line-1b2d10",
+    "offset": 1781008,
+    "size": 90,
+    "inputs": [
+      "src/versus_script_event_parameter_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventZipLine@UnkType_10ab2d10@@QAEXUFVector@@0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_parameter_thunks.obj src/versus_script_event_parameter_thunks.cpp",
+    "identification": "Script event thunk for ZipLine. It fills a parameter block of FVector, FVector, passes hardcoded name 8369 (ZipLine in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1a7334 (function 0x1a7140), 0x1d06f6 (function 0x1cff50), 0x1d19fd (function 0x1d10c0); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2d10, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchScriptEventParameters is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEventParameters@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1408,
+      "rebuilt_address": 268439936,
+      "fields": [
+        [
+          72,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440896
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9a4d4bee6cb1204b707b7e221505dd04f42fb24e87dbf3a50cb1e01e5506d158",
+      "inputs_sha256": "90eb41c73c928ebb8aec000f0c08a2034d179f80b070b4d23bc92487d57bdbe0"
+    }
+  },
+  {
+    "id": "versus-script-event-fence-top-1b2d70",
+    "offset": 1781104,
+    "size": 90,
+    "inputs": [
+      "src/versus_script_event_parameter_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventFenceTop@UnkType_10ab2d70@@QAEXUFVector@@0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_parameter_thunks.obj src/versus_script_event_parameter_thunks.cpp",
+    "identification": "Script event thunk for FenceTop. It fills a parameter block of FVector, FVector, passes hardcoded name 8368 (FenceTop in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1a5367 (function 0x1a4ff0); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2d70, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchScriptEventParameters is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEventParameters@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1504,
+      "rebuilt_address": 268440032,
+      "fields": [
+        [
+          72,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440896
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "130a21cd189e1b967bc7bce84e0139fbee67d70a398a77c4bd760f701b3c59ff",
+      "inputs_sha256": "fd11f4d72e05975743e94be9cf37480fb5ea61831962e2b7467060141078a023"
+    }
+  },
+  {
+    "id": "versus-script-event-ledge-1b2dd0",
+    "offset": 1781200,
+    "size": 31,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventLedge@UnkType_10ab2dd0@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for Ledge. It passes hardcoded name 8364 (Ledge in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with no parameter block. Retail call sites: 0x1a4fb1 (function 0x1a4420), 0x1d1d11 (function 0x1d10c0); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2dd0, named after the retail address, which is not an original name. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1760,
+      "rebuilt_address": 268440288,
+      "fields": [
+        [
+          18,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "559d7ccf487df69e3b3954ec4a81a6cceb7d0c1caaa412a63579c85f693de91a",
+      "inputs_sha256": "ba9f2d3d9775dbbb86130c0c7e076d751a41c0c74c2ee793065739e73b8fc4c9"
+    }
+  },
+  {
+    "id": "versus-script-event-waist-ledge-1b2df0",
+    "offset": 1781232,
+    "size": 40,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventWaistLedge@UnkType_10ab2df0@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for WaistLedge. It passes hardcoded name 8376 (WaistLedge in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1a4b8f (function 0x1a4420), 0x1a4ce1 (function 0x1a4420); the object arrives in ESI and the parameter in EAX. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2df0, named after the retail address, which is not an original name. guess: the single four-byte parameter is an INT; its name param_1 is a placeholder. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1792,
+      "rebuilt_address": 268440320,
+      "fields": [
+        [
+          26,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "cc3cad3f050602071d83cd2b08579ba985fcb1dd55df467da407eed0b7d34f8d",
+      "inputs_sha256": "21f3f6396e1809a4ed7630bb570962a07bf4ad546349ff4fcf9e21288f75e953"
+    }
+  },
+  {
+    "id": "versus-script-event-auto-feet-ledge-1b2e20",
+    "offset": 1781280,
+    "size": 31,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventAutoFeetLedge@UnkType_10ab2e20@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for AutoFeetLedge. It passes hardcoded name 8381 (AutoFeetLedge in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with no parameter block. Retail call sites: 0x1a48ac (function 0x1a4420); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab2e20, named after the retail address, which is not an original name. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1840,
+      "rebuilt_address": 268440368,
+      "fields": [
+        [
+          18,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ce27449929a971a79e803f1cf6248bc806b750e0a42032bc697f6202a708b5e8",
+      "inputs_sha256": "1355bd6667cf15d4251011bb713c0ab4d7f38406beb8e44e8237779c6186afd1"
+    }
+  },
+  {
+    "id": "sbase-lan-client-link-exec-get-games-in-a-row-playing",
+    "offset": 1781600,
+    "size": 112,
+    "rebuilt_symbol": "@execGetbGamesInARowPlaying@16",
+    "identification": "The matched registration unit register-sbase-natives stores VA 0x10ab2f60 in native slot 1869 as SBase.SLANClientLink.GetbGamesInARowPlaying (bound there as @exec_SBase_SLANClientLink_GetbGamesInARowPlaying@16); package, class and function names come from that table. The handler evaluates one integer operand, consumes the end-of-arguments byte and, when the operand is below the count at receiver offset 0x32c, returns the integer at offset 0x10 of the 0xa8-byte entry with that index in the table whose pointer is at VA 0x10c9cf4c; otherwise it returns 0. LanGame, LanClientLink, their member names and the helper name step are invented; that the member at 0x10 is the flag the function is named after is a guess. The unit is 112 bytes: the 104-byte function and the eight nop bytes that follow it up to VA 0x10ab2fd0, which 13.00.9466 emits as part of its own section. Microsoft C/C++ 13.10.3052 with the same command reproduces the 104 function bytes, so this unit does not determine the compiler and carries no recipe evidence.",
+    "inputs": [
+      "src/versus_sbase_lan_client_games.c",
+      "src/versus_native_registration.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_sbase_lan_client_games.obj src/versus_sbase_lan_client_games.c",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "488d008f6051ece7e2bb35c10741a339d91ad319c29e0a426762cc8cb2531b67",
+      "inputs_sha256": "b0dc2252544c8d3abf73bdcf9c24a5effb3c9b55bf165736217772ed359a428a"
+    }
+  },
+  {
+    "id": "versus-sbase-slanclientlink-gettimelimit",
+    "offset": 1781712,
+    "size": 104,
+    "rebuilt_symbol": "?execgetTimeLimit@ASLANClientLink@@QAEXAAUFFrame@@QAX@Z",
+    "identification": "The matched registration unit register-sbase-natives binds VA 0x10ab2fd0 as @exec_SBase_SLANClientLink_getTimeLimit@16: package SBase, class SLANClientLink and function getTimeLimit come from the retail native registration table, and versus_sbase_classes.h records the class as ASLANClientLink. The handler reads one integer parameter and steps over the end-of-parameters byte. If the parameter is below the count at this+0x32c it stores the value at +8 of that entry of the 0xa8-byte table the global at VA 0x10c9cf4c points to, otherwise zero. The count, the table and its entry type are not identified and carry offset placeholders; the parameter name Index is invented. Both returns and the alignment bytes after the last delimit the compared range.",
+    "inputs": [
+      "src/versus_lan_client_link_time_limit.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_lan_client_link_time_limit.obj src/versus_lan_client_link_time_limit.cpp",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail native table indexed by each decoded expression byte."
+      },
+      "?unk_39cf4c@@3PAUUnkType_39CF4C@@A": {
+        "va": 281661260,
+        "basis": "Global pointer the handler loads as the base of the indexed table."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "82f65b1c1e43a6cf6699b21bd60665bed38102d5c72ea1bde3ab2fab03b1fe32",
+      "inputs_sha256": "5b4f81f98db79211c442089b08fad6d56352d7caadfa8c2253ec40c3fb9f228e"
+    }
+  },
+  {
+    "id": "versus-script-event-event-s-l-a-n-client-link-1b4370",
+    "offset": 1786736,
+    "size": 40,
+    "inputs": [
+      "src/versus_script_event_parameter_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventEventSLANClientLink@UnkType_10ab4370@@QAEXE@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_parameter_thunks.obj src/versus_script_event_parameter_thunks.cpp",
+    "identification": "Script event thunk for EventSLANClientLink. It fills a parameter block of BYTE, passes hardcoded name 65644 (EventSLANClientLink in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1b3cae (function 0x1b39c0), 0x1b3cc2 (function 0x1b39c0), 0x1b3d1f (function 0x1b39c0); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab4370, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchScriptEventParameters is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEventParameters@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1600,
+      "rebuilt_address": 268440128,
+      "fields": [
+        [
+          26,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440896
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "79a0748f1cda455e1326a7361a0baff8ef22c26081a4524c6905b7d8f08173bf",
+      "inputs_sha256": "5a15c12c01b527d99614d58fa9bc48e43479173e9987feaec161940ccf4912e0"
+    }
+  },
+  {
+    "id": "versus-script-event-detected-pawn-1b5820",
+    "offset": 1792032,
+    "size": 40,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventDetectedPawn@UnkType_10ab5820@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for DetectedPawn. It passes hardcoded name 350875 (DetectedPawn in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1b5318 (function 0x1b5140); the object arrives in ESI and the parameter in EAX. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab5820, named after the retail address, which is not an original name. guess: the single four-byte parameter is an INT; its name param_1 is a placeholder. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1872,
+      "rebuilt_address": 268440400,
+      "fields": [
+        [
+          26,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "850e7010601c681d649d877e750087842c8284d8e8086c8ab12cced7772e3ce1",
+      "inputs_sha256": "68eb35a512e23ea400b3dff9ee0071d4f455d6a567d615673535b59ff0010b70"
     }
   },
   {
@@ -103,12 +1598,397 @@
       "src/versus_session_state.c"
     ],
     "rebuilt_symbol": "@exec_SBase_SRJ45Checker_isRJ45Plugged@16",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_session_state.obj src/versus_session_state.c",
     "identification": "Versus script handler SBase_SRJ45Checker_isRJ45Plugged at RVA 0x1b7720. Native slot 1790 registration at RVA 0x18a52a stores the address of the complete routine.",
     "match": {
       "bytes_sha256": "333a470b9c24b78a356407b22944b60a8da3a816c37bc14d30f7dd92b9fb51a3",
-      "inputs_sha256": "88edcb8c04783fc223b0049663dd0686dffa9ee1ee122dfeb727c148a9dfa687"
+      "inputs_sha256": "197e34694e5b9a9f2124f29b95f58f53616d8f38ceb78be65fd8732d8f9431c5"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    }
+  },
+  {
+    "id": "versus-weapon-attaque-get-optimized-rep-list",
+    "offset": 1800000,
+    "size": 289,
+    "inputs": [
+      "src/versus_replistb_weapon_attaque.cpp",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/versus_build.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_info.h",
+      "src/versus_net_channel.h",
+      "src/versus_pawn_action_events.h",
+      "src/versus_player_replication_info.h",
+      "src/versus_property.h",
+      "src/versus_replistb_weapon_attaque.h"
+    ],
+    "rebuilt_symbol": "?GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_replistb_weapon_attaque.obj src/versus_replistb_weapon_attaque.cpp",
+    "identification": "Complete 289-byte function at RVA 0x1b7740 of the GetOptimizedRepList shape. Each of its two property lookups passes the registered SWeaponAttaque class object (retail 0x10c9c348) as Outer, so the function is identified as that class's GetOptimizedRepList override; the class name is the one other units already bind to that object, and the vtable slot was not read. It first calls the function at RVA 0x19ee70 directly; that function passes the registered SWeapon class object to its own lookups, so it is named ASWeapon::GetOptimizedRepList and ASWeapon is written as the base. Member names are the hardcoded property FNames the lookups pass; offsets and widths are the ones the function compares. Role gates the list. All two lookups are inlined, so the body does not by itself show link-time code generation; the unit uses the /GL link recipe that APlayerReplicationInfo::GetOptimizedRepList needs, because the members of this function family that call the out-of-line FindObjectFast<UProperty> use its link-time calling convention. The static cache and guard names are the compiler's names for the reconstructed source's function-local statics.",
+    "link_bindings": {
+      "__ehhandler$?GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 280849228,
+        "basis": "Direct base-class call to the function at RVA 0x19ee70, which passes the registered SWeapon class object to its own property lookups."
+      },
+      "?GetOptimizedRepList@ASWeapon@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 279572080,
+        "basis": "Direct base-class call to the function at RVA 0x19ee70, which passes the registered SWeapon class object to its own property lookups."
+      },
+      "?$S1@?7??GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": {
+        "va": 282400868,
+        "basis": "Direct base-class call to the function at RVA 0x19ee70, which passes the registered SWeapon class object to its own property lookups."
+      },
+      "?PrivateStaticClass@ASWeaponAttaque@@2VUClass@@A": {
+        "va": 281658184,
+        "basis": "The registered SWeaponAttaque class object, bound under the class's name by the units that already refer to it. Every lookup uses it as Outer."
+      },
+      "?PrivateStaticClass@UProperty@@2VUClass@@A": {
+        "va": 281839120,
+        "basis": "The Core.Property registered UClass selects the reflected type for the inlined property lookups."
+      },
+      "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": {
+        "va": 277968672,
+        "basis": "The published UObject::StaticFindObject receives UProperty::StaticClass, SWeaponAttaque::StaticClass, two NAME_None values, the hardcoded property name and false."
+      },
+      "?Property_MuzzleCount@?7??GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400864,
+        "basis": "Direct base-class call to the function at RVA 0x19ee70, which passes the registered SWeapon class object to its own property lookups."
+      },
+      "?Property_bLaserOn@?L@??GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400860,
+        "basis": "Direct base-class call to the function at RVA 0x19ee70, which passes the registered SWeapon class object to its own property lookups."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@UProperty@@2VUClass@@A",
+        "?PrivateStaticClass@ASWeaponAttaque@@2VUClass@@A",
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z",
+        "?GetOptimizedRepList@ASWeapon@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          13,
+          "abs",
+          "__ehhandler$?GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          54,
+          "rel32",
+          "?GetOptimizedRepList@ASWeapon@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          89,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          98,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          117,
+          "abs",
+          "?PrivateStaticClass@ASWeaponAttaque@@2VUClass@@A"
+        ],
+        [
+          122,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          135,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          143,
+          "abs",
+          "?Property_MuzzleCount@?7??GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          157,
+          "abs",
+          "?Property_MuzzleCount@?7??GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          189,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          204,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          222,
+          "abs",
+          "?PrivateStaticClass@ASWeaponAttaque@@2VUClass@@A"
+        ],
+        [
+          227,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          240,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          248,
+          "abs",
+          "?Property_bLaserOn@?L@??GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          254,
+          "abs",
+          "?Property_bLaserOn@?L@??GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268439900,
+        "?GetOptimizedRepList@ASWeapon@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268439859,
+        "?$S1@?7??GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": 268447752,
+        "?PrivateStaticClass@ASWeaponAttaque@@2VUClass@@A": 268439857,
+        "?PrivateStaticClass@UProperty@@2VUClass@@A": 268439856,
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268439858,
+        "?Property_MuzzleCount@?7??GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447748,
+        "?Property_bLaserOn@?L@??GetOptimizedRepList@ASWeaponAttaque@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447744
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8ad86b40c3218ade5366e737e86d7e08b080b02df5dc3e9d19eb8441f2cb4a00",
+      "inputs_sha256": "c52dafa3ce722fd148a7f295027fdd17b42a75c25eeca7c1c75d7b5b31463744"
+    }
+  },
+  {
+    "id": "versus-script-event-event-server-sound-1b8390",
+    "offset": 1803152,
+    "size": 52,
+    "inputs": [
+      "src/versus_script_event_parameter_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventEventServerSound@UnkType_10ab8390@@QAEXHEH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_parameter_thunks.obj src/versus_script_event_parameter_thunks.cpp",
+    "identification": "Script event thunk for EventServerSound. It fills a parameter block of INT, BYTE, INT, passes hardcoded name 183000 (EventServerSound in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1b7ac3 (function 0x1b7870); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab8390, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchScriptEventParameters is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEventParameters@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1648,
+      "rebuilt_address": 268440176,
+      "fields": [
+        [
+          36,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440896
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d5816b097216f0a4f6fddbe98529667e06d9d77077d92aaf2661c02985408f00",
+      "inputs_sha256": "dc332f5d1a6eb3e49223bc89d0ae951feb0afd4d57e44699e6b7ed3a13c795f7"
+    }
+  },
+  {
+    "id": "versus-sbase-sflagdropzoneinteraction-canuse",
+    "offset": 1808112,
+    "size": 77,
+    "rebuilt_symbol": "?execCanUse@ASFlagDropZoneInteraction@@QAEXAAUFFrame@@QAX@Z",
+    "identification": "The matched registration unit register-sbase-natives binds VA 0x10ab96f0 as @exec_SBase_SFlagDropZoneInteraction_CanUse@16: package SBase, class SFlagDropZoneInteraction and function CanUse come from the retail native registration table, and the class registration gives the A prefix used in versus_sbase_classes.h. The handler reads one four-byte parameter, steps over the end-of-parameters byte and stores the result of the receiver's virtual function at vtable offset 0x138. That virtual function's name and the parameter's type are not known: VirtualSlot78 and the UObject parameter are placeholders, and the 78 slots before it are declared only to place it. The return and the alignment bytes after it delimit the compared range.",
+    "inputs": [
+      "src/versus_flag_drop_zone_can_use.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_flag_drop_zone_can_use.obj src/versus_flag_drop_zone_can_use.cpp",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail native table indexed by each decoded expression byte."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "c24bfd45b0d0fe4532316bb8075e7ea67c7c29eefbc0c34e2861237264d86e1f",
+      "inputs_sha256": "5d3e08dd9b919076adbeebec429c67bd04212c65e9972c831d7b4dfe219946f8"
+    }
+  },
+  {
+    "id": "versus-script-event-check-drop-zone-1b97b0",
+    "offset": 1808304,
+    "size": 56,
+    "inputs": [
+      "src/versus_script_event_parameter_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventCheckDropZone@UnkType_10ab97b0@@QAEHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_parameter_thunks.obj src/versus_script_event_parameter_thunks.cpp",
+    "identification": "Script event thunk for CheckDropZone. It fills a parameter block of INT and a INT result that it clears first and returns, passes hardcoded name 1192685 (CheckDropZone in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1fa33a (function 0x1f8c00); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab97b0, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchScriptEventParameters is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEventParameters@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1712,
+      "rebuilt_address": 268440240,
+      "fields": [
+        [
+          36,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440896
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "cc2b80ca0dbb83089b37260cc7e58551ab445a429c3a0aa612316d212333434c",
+      "inputs_sha256": "5abcc9e547ec5e9aab51f709b685646cbc8d8778d624be00166aaa9d743b9b2f"
+    }
+  },
+  {
+    "id": "versus-script-event-replicate-mate-1b9a70",
+    "offset": 1809008,
+    "size": 40,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventReplicateMate@UnkType_10ab9a70@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for ReplicateMate. It passes hardcoded name 1057691 (ReplicateMate in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1b9a53 (function 0x1b97f0), 0x1bcd97 (function 0x1bc944), 0x1c1fba (function 0x1c1d70), 0x1e8297 (function 0x1e8050); the object arrives in ESI and the parameter in EAX. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ab9a70, named after the retail address, which is not an original name. guess: the single four-byte parameter is an INT; its name param_1 is a placeholder. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1920,
+      "rebuilt_address": 268440448,
+      "fields": [
+        [
+          26,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "94c4ad7dc5227e5726130c7773029fe372eb62e855f335be121b7c4a1a69fe9d",
+      "inputs_sha256": "754b197ed817d5f4f8cd8f9ddb013b8e505cfaded43cc87acbefa8335ca11ffd"
     }
   },
   {
@@ -178,6 +2058,238 @@
     "match": {
       "bytes_sha256": "049f9c0bbd829b29ef81783f15eec266b8824f3cf4969ae848ea1f70103ab6f8",
       "inputs_sha256": "4003dcea4168325ee51ec649685324ccec795940f4fab7778e5872a82f994af9"
+    }
+  },
+  {
+    "id": "versus-heartbeat-sensor-check-for-pawn",
+    "offset": 1822944,
+    "size": 411,
+    "inputs": [
+      "src/versus_heartbeat_sensor_check.cpp",
+      "src/versus_build.h"
+    ],
+    "rebuilt_symbol": "?execCheckForPawn@ASGadHeartBeatSensor@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_heartbeat_sensor_check.obj src/versus_heartbeat_sensor_check.cpp",
+    "identification": "Complete Versus function at RVA 0x1bd0e0: the script native SBase.SGadHeartBeatSensor.CheckForPawn. The SBase native registration table (unit register-sbase-natives) stores this address under that package, class and function name; the spelling ASGadHeartBeatSensor::execCheckForPawn follows the engine's exec<Name> convention for the registered class. FRotator::Vector (unit versus-vd-41330) and FVector::SafeNormalInPlace (unit versus-vd-140e00, a neutral invented name) are named as their matched units record them. Members are named by offset and the UnkType_10abd0e0_* type names are placeholders: the classes of the holder, the scanned actors and the list are not identified.",
+    "link_bindings": {
+      "?Vector@FRotator@@QAE?AUFVector@@XZ": {
+        "va": 278139696,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?SafeNormalInPlace@FVector@@QAE?AU1@XZ": {
+        "va": 279186944,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_1bd0e0@@YAXPAUFVector@@0@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?Vector@FRotator@@QAE?AUFVector@@XZ",
+        "__fltused",
+        "__imp_?GZeroVector@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1152,
+      "rebuilt_address": 268439680,
+      "fields": [
+        [
+          266,
+          "rel32",
+          "?Vector@FRotator@@QAE?AUFVector@@XZ"
+        ],
+        [
+          281,
+          "rel32",
+          "?SafeNormalInPlace@FVector@@QAE?AU1@XZ"
+        ]
+      ],
+      "symbols": {
+        "?Vector@FRotator@@QAE?AUFVector@@XZ": 268440209,
+        "?SafeNormalInPlace@FVector@@QAE?AU1@XZ": 268439552
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "93a146565b064fa74c57fe8951be6a753583ffba0d1b0b8fb5a9150ee49ae598",
+      "inputs_sha256": "cf3307fcee6cc07f48224bad0a05ccd5094dc88db57a0ead181d6302b2285c1a"
+    }
+  },
+  {
+    "id": "versus-script-event-remove-from-hud-1bd980",
+    "offset": 1825152,
+    "size": 31,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventRemoveFromHud@UnkType_10abd980@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for RemoveFromHud. It passes hardcoded name 379673 (RemoveFromHud in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with no parameter block. Retail call sites: 0x1bd6f8 (function 0x1bd2d0); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10abd980, named after the retail address, which is not an original name. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1968,
+      "rebuilt_address": 268440496,
+      "fields": [
+        [
+          18,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7750414aaf9934da3345c84a81ddda0b2646dc921b19b990c4d3a7aeb051a710",
+      "inputs_sha256": "56e6a7b5a814b7a8a0fe5639a5f7782f4983161f5179b18feb5881f5088e8dfe"
+    }
+  },
+  {
+    "id": "versus-script-event-add-on-hud-1bd9a0",
+    "offset": 1825184,
+    "size": 31,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventAddOnHud@UnkType_10abd9a0@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for AddOnHud. It passes hardcoded name 379672 (AddOnHud in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with no parameter block. Retail call sites: 0x1bd664 (function 0x1bd2d0); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10abd9a0, named after the retail address, which is not an original name. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 2000,
+      "rebuilt_address": 268440528,
+      "fields": [
+        [
+          18,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3bd14363c4695b90257fd41561cf854cfd06f1a413bc5f1cdeb4835233f4c427",
+      "inputs_sha256": "dfab24f65f71bbb500f46ea9e9fb2277c2cd43b13f081009bd11229d5c786bb8"
+    }
+  },
+  {
+    "id": "versus-script-event-change-presence-detected-1bd9c0",
+    "offset": 1825216,
+    "size": 40,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventChangePresenceDetected@UnkType_10abd9c0@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for ChangePresenceDetected. It passes hardcoded name 1282852 (ChangePresenceDetected in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1bd5b6 (function 0x1bd2d0); the object arrives in ESI and the parameter in EAX. The owning class is not identified: the source declares the event on the placeholder type UnkType_10abd9c0, named after the retail address, which is not an original name. guess: the single four-byte parameter is an INT; its name param_1 is a placeholder. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 2032,
+      "rebuilt_address": 268440560,
+      "fields": [
+        [
+          26,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "69c1dcf195bb6028835b90ddffc6ff9ba8caaed95108e829f5f9095483ef0617",
+      "inputs_sha256": "f1daf5f7b9ae646144251e43f1aedd576aa6dde69581878047b8b08d338aba26"
     }
   },
   {
@@ -288,12 +2400,335 @@
     "inputs": [
       "src/versus_leaf_1bfab0.cpp"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_leaf_1bfab0.obj src/versus_leaf_1bfab0.cpp",
     "identification": "Complete Versus function at file offset 0x1bfab0 (VA 0x10abfab0): walks the link at 0x104 from the object and tests for a target. The class, method and element struct names are invented placeholders; the offsets, the element stride and the argument sizes are the binary's.",
     "match": {
       "bytes_sha256": "cd2c65a8a31da419b2bcf0f44be30465d79ca519adeabccb4aef9f574dd0996d",
-      "inputs_sha256": "0bff13a3d9c096a8089112d5cd2c09149970a72da6e05eb075b8eae8a31f4495"
+      "inputs_sha256": "71f38c6c6f8f387d0954396802cbbbb5c67b2ed479fe7a74a6766116db56a58e"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    }
+  },
+  {
+    "id": "versus-sticky-cam-get-optimized-rep-list",
+    "offset": 1833696,
+    "size": 181,
+    "inputs": [
+      "src/versus_replistc_sticky_cam.cpp",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/versus_build.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_info.h",
+      "src/versus_net_channel.h",
+      "src/versus_pawn_action_events.h",
+      "src/versus_player_replication_info.h",
+      "src/versus_property.h",
+      "src/versus_replistc_cam_network.h"
+    ],
+    "rebuilt_symbol": "?GetOptimizedRepList@ASStickyCam@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_replistc_sticky_cam.obj src/versus_replistc_sticky_cam.cpp",
+    "identification": "Complete 181-byte function at RVA 0x1bfae0 of the GetOptimizedRepList shape. Each of its one property lookups passes the registered SStickyCam class object (retail 0x10c9a7f0) as Outer, so the function is identified as that class's GetOptimizedRepList override; the class name is the one other units already bind to that object, and the vtable slot was not read. It first calls the function at RVA 0x192de0 directly; that function passes the registered SOrientableObject class object to its own lookups, so it is named ASOrientableObject::GetOptimizedRepList and ASOrientableObject is written as the base. Member names are the hardcoded property FNames the lookups pass; offsets and widths are the ones the function compares. Role gates the list. All one lookups are inlined, so the body does not by itself show link-time code generation; the unit uses the /GL link recipe that APlayerReplicationInfo::GetOptimizedRepList needs, because the members of this function family that call the out-of-line FindObjectFast<UProperty> use its link-time calling convention. The static cache and guard names are the compiler's names for the reconstructed source's function-local statics.",
+    "link_bindings": {
+      "__ehhandler$?GetOptimizedRepList@ASStickyCam@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 280849022,
+        "basis": "The entry installs this CRT frame handler. Its FuncInfo covers the static UProperty caches and the FString comparison operands."
+      },
+      "?GetOptimizedRepList@ASOrientableObject@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 279522784,
+        "basis": "Direct base-class call to the function at RVA 0x192de0, which passes the registered SOrientableObject class object to its own property lookups."
+      },
+      "?$S1@?7??GetOptimizedRepList@ASStickyCam@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": {
+        "va": 282400812,
+        "basis": "The compiler tests and sets one bit per function-local static pointer in this writable guard word."
+      },
+      "?PrivateStaticClass@ASStickyCam@@2VUClass@@A": {
+        "va": 281651184,
+        "basis": "The registered SStickyCam class object, bound under the class's name by the units that already refer to it. Every lookup uses it as Outer."
+      },
+      "?PrivateStaticClass@UProperty@@2VUClass@@A": {
+        "va": 281839120,
+        "basis": "The Core.Property registered UClass selects the reflected type for the inlined property lookups."
+      },
+      "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": {
+        "va": 277968672,
+        "basis": "The published UObject::StaticFindObject receives UProperty::StaticClass, SStickyCam::StaticClass, two NAME_None values, the hardcoded property name and false."
+      },
+      "?Property_Smoke_NbDoses@?7??GetOptimizedRepList@ASStickyCam@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400808,
+        "basis": "Writable cache for SStickyCam.Smoke_NbDoses. Its lookup receives NAME_Smoke_NbDoses (0xdf6c9) and stores the UProperty here."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?GetOptimizedRepList@ASStickyCam@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@UProperty@@2VUClass@@A",
+        "?PrivateStaticClass@ASStickyCam@@2VUClass@@A",
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z",
+        "?GetOptimizedRepList@ASOrientableObject@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          13,
+          "abs",
+          "__ehhandler$?GetOptimizedRepList@ASStickyCam@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          54,
+          "rel32",
+          "?GetOptimizedRepList@ASOrientableObject@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          85,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@ASStickyCam@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          100,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@ASStickyCam@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          118,
+          "abs",
+          "?PrivateStaticClass@ASStickyCam@@2VUClass@@A"
+        ],
+        [
+          123,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          132,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          140,
+          "abs",
+          "?Property_Smoke_NbDoses@?7??GetOptimizedRepList@ASStickyCam@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          146,
+          "abs",
+          "?Property_Smoke_NbDoses@?7??GetOptimizedRepList@ASStickyCam@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?GetOptimizedRepList@ASStickyCam@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268439774,
+        "?GetOptimizedRepList@ASOrientableObject@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268439747,
+        "?$S1@?7??GetOptimizedRepList@ASStickyCam@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": 268447748,
+        "?PrivateStaticClass@ASStickyCam@@2VUClass@@A": 268439745,
+        "?PrivateStaticClass@UProperty@@2VUClass@@A": 268439744,
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268439746,
+        "?Property_Smoke_NbDoses@?7??GetOptimizedRepList@ASStickyCam@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447744
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "148ac28380726c5779a5cc291244f16a8953bfae5d81b6b588c382b6be053aab",
+      "inputs_sha256": "6c00ea98cb192a2e621855d8f5af6a096fdac0ceec7b16f44a8c7998a33f1259"
+    }
+  },
+  {
+    "id": "versus-mission-get-optimized-rep-list",
+    "offset": 1834640,
+    "size": 286,
+    "inputs": [
+      "src/versus_replistb_mission.cpp",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/versus_build.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_info.h",
+      "src/versus_net_channel.h",
+      "src/versus_pawn_action_events.h",
+      "src/versus_player_replication_info.h",
+      "src/versus_property.h",
+      "src/versus_replist_objective.h",
+      "src/versus_replistb_mission.h"
+    ],
+    "rebuilt_symbol": "?GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_replistb_mission.obj src/versus_replistb_mission.cpp",
+    "identification": "Complete 286-byte function at RVA 0x1bfe90 of the GetOptimizedRepList shape. Each of its two property lookups passes the registered SMission class object (retail 0x10c9a5c0) as Outer, so the function is identified as that class's GetOptimizedRepList override; the class name is the one other units already bind to that object, and the vtable slot was not read. It first calls ASObjective::GetOptimizedRepList at RVA 0x19f100 directly, so that class is written as the base. Member names are the hardcoded property FNames the lookups pass; offsets and widths are the ones the function compares. Role gates the list. All two lookups are inlined, so the body does not by itself show link-time code generation; the unit uses the /GL link recipe that APlayerReplicationInfo::GetOptimizedRepList needs, because the members of this function family that call the out-of-line FindObjectFast<UProperty> use its link-time calling convention. The static cache and guard names are the compiler's names for the reconstructed source's function-local statics.",
+    "link_bindings": {
+      "__ehhandler$?GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 280844220,
+        "basis": "The entry installs this CRT frame handler. Its FuncInfo covers the static UProperty caches and the FString comparison operands."
+      },
+      "?GetOptimizedRepList@ASObjective@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 279572736,
+        "basis": "Direct base-class call to ASObjective::GetOptimizedRepList at RVA 0x19f100, the unit versus-objective-get-optimized-rep-list."
+      },
+      "?$S1@?7??GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": {
+        "va": 282400060,
+        "basis": "The compiler tests and sets one bit per function-local static pointer in this writable guard word."
+      },
+      "?PrivateStaticClass@ASMission@@2VUClass@@A": {
+        "va": 281650624,
+        "basis": "The registered SMission class object, bound under the class's name by the units that already refer to it. Every lookup uses it as Outer."
+      },
+      "?PrivateStaticClass@UProperty@@2VUClass@@A": {
+        "va": 281839120,
+        "basis": "The Core.Property registered UClass selects the reflected type for the inlined property lookups."
+      },
+      "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": {
+        "va": 277968672,
+        "basis": "The published UObject::StaticFindObject receives UProperty::StaticClass, SMission::StaticClass, two NAME_None values, the hardcoded property name and false."
+      },
+      "?Property_ObjectivesLeft@?7??GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400056,
+        "basis": "Writable cache for SMission.ObjectivesLeft. Its lookup receives NAME_ObjectivesLeft (0x2ca49) and stores the UProperty here."
+      },
+      "?Property_TotalObjectivesLeft@?L@??GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400052,
+        "basis": "Writable cache for SMission.TotalObjectivesLeft. Its lookup receives NAME_TotalObjectivesLeft (0xc3c11) and stores the UProperty here."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@UProperty@@2VUClass@@A",
+        "?PrivateStaticClass@ASMission@@2VUClass@@A",
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z",
+        "?GetOptimizedRepList@ASObjective@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          13,
+          "abs",
+          "__ehhandler$?GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          54,
+          "rel32",
+          "?GetOptimizedRepList@ASObjective@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          89,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          98,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          117,
+          "abs",
+          "?PrivateStaticClass@ASMission@@2VUClass@@A"
+        ],
+        [
+          122,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          135,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          143,
+          "abs",
+          "?Property_ObjectivesLeft@?7??GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          157,
+          "abs",
+          "?Property_ObjectivesLeft@?7??GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          186,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          201,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          219,
+          "abs",
+          "?PrivateStaticClass@ASMission@@2VUClass@@A"
+        ],
+        [
+          224,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          237,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          245,
+          "abs",
+          "?Property_TotalObjectivesLeft@?L@??GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          251,
+          "abs",
+          "?Property_TotalObjectivesLeft@?L@??GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268439884,
+        "?GetOptimizedRepList@ASObjective@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268439843,
+        "?$S1@?7??GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": 268447752,
+        "?PrivateStaticClass@ASMission@@2VUClass@@A": 268439841,
+        "?PrivateStaticClass@UProperty@@2VUClass@@A": 268439840,
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268439842,
+        "?Property_ObjectivesLeft@?7??GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447748,
+        "?Property_TotalObjectivesLeft@?L@??GetOptimizedRepList@ASMission@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447744
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5fbd502d5aff051f88e38623ccf7872bae210e50848533c91a7c07a6df7b9b5f",
+      "inputs_sha256": "c130e55ad974d27d25fd0be89c5c2056b41dd846582f9608b23d8867bcc28c17"
     }
   }
 ]

@@ -1,5 +1,701 @@
 [
   {
+    "id": "versus-script-event-notify-taken-1c03b0",
+    "offset": 1835952,
+    "size": 48,
+    "inputs": [
+      "src/versus_script_event_parameter_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventNotifyTaken@UnkType_10ac03b0@@QAEXHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_parameter_thunks.obj src/versus_script_event_parameter_thunks.cpp",
+    "identification": "Script event thunk for NotifyTaken. It fills a parameter block of INT, INT, passes hardcoded name 182835 (NotifyTaken in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1c00b0 (function 0x1bffb0); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ac03b0, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchScriptEventParameters is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEventParameters@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1776,
+      "rebuilt_address": 268440304,
+      "fields": [
+        [
+          32,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440896
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c27cd5f6826bfb03a5b7631e7674e406e80fb05ec72075f95b68e671bbcd58e6",
+      "inputs_sha256": "62d519b68c858f2778a63521508d1a157e3cb8ba885710b2bd33dc7791d0cd33"
+    }
+  },
+  {
+    "id": "versus-script-event-do-broadcast-localized-message-1c03e0",
+    "offset": 1836000,
+    "size": 40,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventDoBroadcastLocalizedMessage@UnkType_10ac03e0@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for DoBroadcastLocalizedMessage. It passes hardcoded name 182858 (DoBroadcastLocalizedMessage in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1c009b (function 0x1bffb0); the object arrives in ESI and the parameter in EAX. The owning class is not identified: the source declares the event on the placeholder type UnkType_10ac03e0, named after the retail address, which is not an original name. guess: the single four-byte parameter is an INT; its name param_1 is a placeholder. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 2080,
+      "rebuilt_address": 268440608,
+      "fields": [
+        [
+          26,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "902bb5606bad921eead628609c45a816dfb3a3f37e9186c3fc01e8408b987599",
+      "inputs_sha256": "e7fafc95d12a1d6ed6452de657c2a6c2caf98f1bb0cf64872396be7f77512023"
+    }
+  },
+  {
+    "id": "versus-sbase-smotiontrackingvision-drawhud",
+    "offset": 1836048,
+    "size": 88,
+    "rebuilt_symbol": "?execDrawHUD@ASMotionTrackingVision@@QAEXAAUFFrame@@QAX@Z",
+    "identification": "The matched registration unit register-sbase-natives binds VA 0x10ac0410 as @exec_SBase_SMotionTrackingVision_DrawHUD@16: package SBase, class SMotionTrackingVision and function DrawHUD come from the retail native registration table, and the class registration gives the A prefix used in versus_sbase_classes.h. The handler reads one object parameter, steps over the end-of-parameters byte and calls the function at VA 0x10a31fb0 on it, which versus_simple_natives.cpp identifies as UCanvas::RenderMotionTracking from the Engine.Canvas native of that name. The three arguments are a value at +0x52c of the object at this+0x304, the receiver itself, and a value at +0x3b0 of the object at this+0x1a0: those members and their classes are not identified and carry offset placeholders, and the middle parameter's pointer type is read from this call only. The return and the alignment bytes after it delimit the compared range.",
+    "inputs": [
+      "src/versus_motion_tracking_draw_hud.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_motion_tracking_draw_hud.obj src/versus_motion_tracking_draw_hud.cpp",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail native table indexed by each decoded expression byte."
+      },
+      "?RenderMotionTracking@UCanvas@@QAEXHPAVASMotionTrackingVision@@H@Z": {
+        "va": 279125936,
+        "basis": "Target of the handler's direct call; the same retail function the Engine.Canvas RenderMotionTracking native calls."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "eb72574cc72d23953cfc31e289a37ec22a8b0b30236be0ec60ad18b680af6461",
+      "inputs_sha256": "723a4909813d37f21604f0a355a70d6f6c39cb07d8c6f0c97aa38d9afc3cf023"
+    }
+  },
+  {
+    "id": "versus-fd3ddynamicvertexstream-destructor-copy-1c1d70",
+    "offset": 1842544,
+    "size": 5,
+    "inputs": [
+      "src/versus_d3d_vertex_stream.cpp",
+      "src/versus_d3d_vertex_stream.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_native_class_init.h",
+      "src/versus_name.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_d3d8_interfaces.h",
+      "src/versus_d3d8_format.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_d3d_render_device.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_arrays.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/versus_native_class_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_d3d_vertex_stream.obj src/versus_d3d_vertex_stream.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x6a0b0 (unit versus-fd3ddynamicvertexstream-destructor): the retail bytes at RVA 0x1c1d70 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1FD3DVertexStream@@UAE@XZ": {
+        "va": 279930864,
+        "basis": "The FD3DVertexStream deleting destructor at 0x69e70 and derived destructor at 0x6a0b0 both call the complete 79-byte destructor at RVA 0x69ea0, which releases the vertex buffer and destroys FD3DResource."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "4ebf742f981e370e908aaedb2f5187a5012fae5525cc805f525e1c8762afd605",
+      "inputs_sha256": "242ae48876453ce04b247453983a7bf01068b84894156173384e38cee8d7dd38"
+    }
+  },
+  {
+    "id": "versus-sbase-pawn-compress-actions",
+    "offset": 1843168,
+    "size": 136,
+    "inputs": [
+      "src/versus_sbase_pawn_compress_actions.cpp"
+    ],
+    "rebuilt_symbol": "?CompressActions@ASBasePawn@@QAEXAAH0HHHHHHE@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_compress_actions.obj src/versus_sbase_pawn_compress_actions.cpp",
+    "identification": "The function ASBasePawn::execCompressActions (RVA 0x1c20e0, the script native SBasePawn.CompressActions) calls with its nine parameters. It packs six 9-bit values and one 3-bit value into the two words of a bit-field structure and stores them through its two out parameters. The name CompressActions is taken from the script native that calls it; the structure, member and parameter names are invented.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "_Driver_1c20e0"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "ca878456cb61cec9b181e66eeb0b20bb670426fa9698a40e72605d61e1d4a27b",
+      "inputs_sha256": "f4599729367c3cf79242d581af5b02a6ab8c3ff9cc7b4c24cc5c88c4b63d4df4"
+    }
+  },
+  {
+    "id": "versus-sbase-pawn-uncompress-actions",
+    "offset": 1843312,
+    "size": 110,
+    "inputs": [
+      "src/versus_sbase_pawn_uncompress_actions.cpp"
+    ],
+    "rebuilt_symbol": "?UnCompressActions@ASBasePawn@@QAEXHHAAH00000AAE@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_uncompress_actions.obj src/versus_sbase_pawn_uncompress_actions.cpp",
+    "identification": "The function ASBasePawn::execUnCompressActions (RVA 0x1c2290, the script native SBasePawn.UnCompressActions) calls with its nine parameters. It unpacks six 9-bit values and one 3-bit value from the two words of a bit-field structure and stores them through its seven out parameters. The name UnCompressActions is taken from the script native that calls it; the structure, member and parameter names are invented. MATCH-PENDING: the source keeps the function out of line with #pragma auto_inline(off), marked FAKEMATCH; what keeps it out of line in the original is not recovered.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "_Driver_1c2290"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c9f354010bf4e8e30e04ea1ec98f80608833274fe1111ef5598e412d35b5cfc7",
+      "inputs_sha256": "1d8d34879ba5ecd38a08192fdffc0589c61990c56330ce676023d7b7d15f208c"
+    }
+  },
+  {
+    "id": "versus-sbase-pawn-exec-compress-actions",
+    "offset": 1843424,
+    "size": 430,
+    "inputs": [
+      "src/versus_sbase_pawn_compress_actions.cpp"
+    ],
+    "rebuilt_symbol": "?execCompressActions@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_compress_actions.obj src/versus_sbase_pawn_compress_actions.cpp",
+    "identification": "ASBasePawn::execCompressActions, the handler of the script native SBasePawn.CompressActions: the SBase native registration unit register-sbase-natives binds this address as @exec_SBase_SBasePawn_CompressActions@16, so the package, class and function names come from the registration table. It reads two out integers, six integers and a byte through GNatives, marks each addressed out property with the virtual at +0x54 (NetDirty in versus_vd3_item_0198.cpp), steps over the end-of-parameters token and calls the packer at RVA 0x1c1fe0 with this on the stack and three of the values in ecx, edx and eax. The class prefix A follows the engine's actor naming; the parameter names are invented.",
+    "link_bindings": {
+      "?GPropAddr@@3PAEA": {
+        "va": 281512860,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "The published Versus native dispatch table, indexed by each parameter token."
+      },
+      "?GPropObject@@3PAVUObject@@A": {
+        "va": 281512868,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?GProperty@@3PAVUProperty@@A": {
+        "va": 281512804,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?CompressActions@ASBasePawn@@QAEXAAH0HHHHHHE@Z": {
+        "va": 279715808,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "_Driver_1c20e0"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A"
+      ],
+      "rebuilt_offset": 1168,
+      "rebuilt_address": 268439696,
+      "fields": [
+        [
+          42,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          49,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          55,
+          "abs",
+          "?GPropObject@@3PAVUObject@@A"
+        ],
+        [
+          64,
+          "abs",
+          "?GProperty@@3PAVUProperty@@A"
+        ],
+        [
+          76,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          110,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          120,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          126,
+          "abs",
+          "?GPropObject@@3PAVUObject@@A"
+        ],
+        [
+          135,
+          "abs",
+          "?GProperty@@3PAVUProperty@@A"
+        ],
+        [
+          147,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          185,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          215,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          245,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          275,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          305,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          335,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          365,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          416,
+          "rel32",
+          "?CompressActions@ASBasePawn@@QAEXAAH0HHHHHHE@Z"
+        ]
+      ],
+      "symbols": {
+        "?GPropAddr@@3PAEA": 268440178,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268440177,
+        "?GPropObject@@3PAVUObject@@A": 268440179,
+        "?GProperty@@3PAVUProperty@@A": 268440180,
+        "?CompressActions@ASBasePawn@@QAEXAAH0HHHHHHE@Z": 268439552
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "cb8e2c929cd24e02ae168f3667c66e22ba28c02afabdab713e8a775b17271472",
+      "inputs_sha256": "bbd053cba80a035bbb0522f845224bceb6c8ff13392129cac4a6a05b73221bfd"
+    }
+  },
+  {
+    "id": "versus-sbase-pawn-exec-uncompress-actions",
+    "offset": 1843856,
+    "size": 668,
+    "inputs": [
+      "src/versus_sbase_pawn_uncompress_actions.cpp"
+    ],
+    "rebuilt_symbol": "?execUnCompressActions@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_uncompress_actions.obj src/versus_sbase_pawn_uncompress_actions.cpp",
+    "identification": "ASBasePawn::execUnCompressActions, the handler of the script native SBasePawn.UnCompressActions: the SBase native registration unit register-sbase-natives binds this address as @exec_SBase_SBasePawn_UnCompressActions@16, so the package, class and function names come from the registration table. It reads two integers, six out integers and an out byte through GNatives, marks each addressed out property with the virtual at +0x54 (NetDirty in versus_vd3_item_0198.cpp), steps over the end-of-parameters token and calls the unpacker at RVA 0x1c2070 with this on the stack and the two words in ecx and eax. The class prefix A follows the engine's actor naming; the parameter names are invented. MATCH-PENDING: the unpacker it calls is kept out of line in the source with #pragma auto_inline(off), marked FAKEMATCH.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "The published Versus native dispatch table, indexed by each parameter token."
+      },
+      "?GPropAddr@@3PAEA": {
+        "va": 281512860,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?GPropObject@@3PAVUObject@@A": {
+        "va": 281512868,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?GProperty@@3PAVUProperty@@A": {
+        "va": 281512804,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?UnCompressActions@ASBasePawn@@QAEXHHAAH00000AAE@Z": {
+        "va": 279715952,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "_Driver_1c2290"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A"
+      ],
+      "rebuilt_offset": 1136,
+      "rebuilt_address": 268439664,
+      "fields": [
+        [
+          43,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          73,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          102,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          109,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          115,
+          "abs",
+          "?GPropObject@@3PAVUObject@@A"
+        ],
+        [
+          124,
+          "abs",
+          "?GProperty@@3PAVUProperty@@A"
+        ],
+        [
+          135,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          182,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          189,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          195,
+          "abs",
+          "?GPropObject@@3PAVUObject@@A"
+        ],
+        [
+          204,
+          "abs",
+          "?GProperty@@3PAVUProperty@@A"
+        ],
+        [
+          215,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          262,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          269,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          275,
+          "abs",
+          "?GPropObject@@3PAVUObject@@A"
+        ],
+        [
+          284,
+          "abs",
+          "?GProperty@@3PAVUProperty@@A"
+        ],
+        [
+          295,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          342,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          349,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          355,
+          "abs",
+          "?GPropObject@@3PAVUObject@@A"
+        ],
+        [
+          364,
+          "abs",
+          "?GProperty@@3PAVUProperty@@A"
+        ],
+        [
+          375,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          422,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          429,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          435,
+          "abs",
+          "?GPropObject@@3PAVUObject@@A"
+        ],
+        [
+          444,
+          "abs",
+          "?GProperty@@3PAVUProperty@@A"
+        ],
+        [
+          455,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          491,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          501,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          507,
+          "abs",
+          "?GPropObject@@3PAVUObject@@A"
+        ],
+        [
+          516,
+          "abs",
+          "?GProperty@@3PAVUProperty@@A"
+        ],
+        [
+          528,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          562,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          572,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          578,
+          "abs",
+          "?GPropObject@@3PAVUObject@@A"
+        ],
+        [
+          587,
+          "abs",
+          "?GProperty@@3PAVUProperty@@A"
+        ],
+        [
+          598,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          654,
+          "rel32",
+          "?UnCompressActions@ASBasePawn@@QAEXHHAAH00000AAE@Z"
+        ]
+      ],
+      "symbols": {
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268440385,
+        "?GPropAddr@@3PAEA": 268440386,
+        "?GPropObject@@3PAVUObject@@A": 268440387,
+        "?GProperty@@3PAVUProperty@@A": 268440388,
+        "?UnCompressActions@ASBasePawn@@QAEXHHAAH00000AAE@Z": 268439552
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d791e554802be208930b8a49a19d4b6ebc2fad9931d01a8ced8d88922c20e1f8",
+      "inputs_sha256": "b4cd8161f46d20e7eb1eecfc7fc4c6f27c4b8e299541e0c62a38728874fae49b"
+    }
+  },
+  {
     "id": "versus-pawn-reset-walking-channels",
     "offset": 1845456,
     "size": 264,
@@ -129,9 +825,19 @@
         "basis": "The channel update reads this single-precision blend magnitude, checked in both images."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/GL",
+        "/GX"
+      ]
+    },
     "match": {
       "bytes_sha256": "b4edc2550c58143691e39ea97c993e2f88ce545c7175bf461fc14562bf7e6ec7",
-      "inputs_sha256": "3708b66a80a772ef1f7746f07e8718e6c06b2e177f1959a810d1bdef7ee3a8b0"
+      "inputs_sha256": "1da028cd71af6152f4fceeff7b4f5d8e90659e2cead24d10b9d658bc1ce6f5aa"
     }
   },
   {
@@ -344,9 +1050,70 @@
         "basis": "The channel update reads this single-precision blend magnitude, checked in both images."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/GL",
+        "/GX"
+      ]
+    },
     "match": {
       "bytes_sha256": "1b30fb90deab16796a46eceb364d20d9b350092efc205975689045117e6198c6",
-      "inputs_sha256": "9c29a669c4dda7295f576af6c5afaadeec46e114af971cdaa90dfa6c871e83ed"
+      "inputs_sha256": "fb53a03f6ef5f8a92cf3c473b3cfd452479b2b268cdfff98f48e2034232fbf27"
+    }
+  },
+  {
+    "id": "versus-pawn-unk-1cb2b0",
+    "offset": 1880752,
+    "size": 123,
+    "inputs": [
+      "src/versus_pawn_unk_1cb2b0.cpp"
+    ],
+    "rebuilt_symbol": "?sub_1cb2b0@APawn@@QAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_unk_1cb2b0.obj src/versus_pawn_unk_1cb2b0.cpp",
+    "ltcg_callees": [
+      "versus-vd-131300"
+    ],
+    "ltcg_link": {
+      "roots": [
+        "?sub_1cb2b0@APawn@@QAEXM@Z"
+      ],
+      "stubs": [],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          114,
+          "rel32",
+          "?eventUnnamed_157@UObject@@QAEXM@Z"
+        ]
+      ],
+      "symbols": {
+        "?eventUnnamed_157@UObject@@QAEXM@Z": 268439680
+      }
+    },
+    "identification": "Complete Versus function at RVA 0x1cb2b0, a __thiscall method with one stack argument. While flag 0x20000000 of the word at +0x2f0 is clear, bit 0 of the byte at +0x4ae is set and the pointer at +0x1bc is set, it passes the argument to the virtual function at vtable +0x14c. It then copies the byte at +0x2d8 to +0x4a6, the integer at +0xe4 as a float to +0x478 and the vector at +0x98 to +0x34c, and, when flag 0x100000 of the word at +0x4a8 is set, passes the argument to the script event thunk at RVA 0x131300 (the receipted unit versus-vd-131300, whose record names this call site at RVA 0x1cb321) with the receiver in ESI, the link-time convention of that callee. The receiver class APawn is a guess from the pawn flag words at +0x4a8; no export, registration or string names this function. The method name sub_1cb2b0, VirtualSlot<n> and the unk_<offset> members are placeholders; eventUnnamed_157 is the callee unit's own placeholder name.",
+    "link_bindings": {
+      "?eventUnnamed_157@UObject@@QAEXM@Z": {
+        "va": 279122688,
+        "basis": "Retail call target at RVA 0x1cb321: the receipted script event thunk at RVA 0x131300."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0fc865aa5c38540f4f959ee06ee1db7e4378ca3daebd52a300639a46ebd91682",
+      "inputs_sha256": "03a9264f36a3497d3939b05409df8a501d1f63fc050e7713d27b9afe5141e607"
     }
   },
   {
@@ -365,7 +1132,7 @@
     ],
     "rebuilt_symbol": "?Crouch@ASBasePawn@@UAEXK@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Ob1 /Gy /GL /c /Folocal/versus_pawn_crouch.obj src/versus_pawn_crouch.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_crouch.obj src/versus_pawn_crouch.cpp",
     "ltcg_callees": [
       "versus-vd-90300",
       "versus-object-find-function"
@@ -430,7 +1197,98 @@
     },
     "match": {
       "bytes_sha256": "541dce8783c18bb0b45a0800d02f8febe65ae1bcc88c0254f2393915dfb3add0",
-      "inputs_sha256": "b4455b7da68efbc16ed8c6143d2f16c84cbbc23916f324ef49152c5f2f814ca8"
+      "inputs_sha256": "89406d172c38581f4ddaa37f74069f0faf33d329482ecb1de1b490fec2711dcb"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    }
+  },
+  {
+    "id": "versus-pawn-reset-collision-to-default",
+    "offset": 1886960,
+    "size": 286,
+    "inputs": [
+      "src/versus_pawn_default_collision.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_pawn_collision_math.h",
+      "src/versus_level_trace_vector.h",
+      "src/versus_level_trace_types.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_containers.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?ResetCollisionToDefault@ASBasePawnDefaultCollision@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_default_collision.obj src/versus_pawn_default_collision.cpp",
+    "identification": "ASBasePawn::ExecuteAction (0x1d6840) holds all three retail call sites, each with its own this in ESI. The function sets initSlowReplication and, unless the pawn is a simulated proxy, restores the class default PrePivot and collision size, moves the pawn by the height difference with bCollideWorld cleared for the move, and zeroes both zone configuration bytes; it always clears bIsCrouched. The member names are those the shared pawn header declares; the records of the receipted UnZipSpeed and SetColAfterPipe4 units give their sources. ResetCollisionToDefault is a descriptive name, not an original one. The name ULevel::MoveActor for the routine at RVA 0x11b780 is a guess from its arguments (actor, delta vector, rotation, hit result and five zero flags) and its place after FarMoveActor; that routine is not matched or independently identified. The source declares the method in a stand-in class derived from ASBasePawn, marked FAKEMATCH, because the header that declares ASBasePawn could not be edited by this lane.",
+    "ltcg_callees": [
+      "versus-vd-90300"
+    ],
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ResetCollisionToDefault@@YAXPAVASBasePawnDefaultCollision@@H@Z"
+      ],
+      "stubs": [
+        "??0FCheckResult@@QAE@MPAU0@@Z",
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z",
+        "__fltused"
+      ],
+      "fields": [
+        [
+          113,
+          "rel32",
+          "?SetCollisionSize@AActor@@QAEXMM@Z"
+        ],
+        [
+          129,
+          "rel32",
+          "??0FCheckResult@@QAE@MPAU0@@Z"
+        ],
+        [
+          217,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ]
+      ],
+      "symbols": {
+        "?SetCollisionSize@AActor@@QAEXMM@Z": 268439888,
+        "??0FCheckResult@@QAE@MPAU0@@Z": 268440144,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268440145
+      },
+      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1024
+    },
+    "link_bindings": {
+      "?SetCollisionSize@AActor@@QAEXMM@Z": {
+        "va": 278463232,
+        "basis": "Direct call to the complete SetCollisionSize routine at retail RVA 0x90300."
+      },
+      "??0FCheckResult@@QAE@MPAU0@@Z": {
+        "va": 278472624,
+        "basis": "Direct call to the complete 0FCheckResult routine at retail RVA 0x927b0."
+      },
+      "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": {
+        "va": 279033728,
+        "basis": "Direct call to the routine at retail RVA 0x11b780. The name ULevel::MoveActor is a guess from the argument pattern and the routine's place after FarMoveActor."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "dabecc2df7a16096173be20de74bcd15bf80425dc2e5a7ffd3ebd00f6423ea5a",
+      "inputs_sha256": "5fc61f4d6b8d4736843b6d97e7282c921e7b30f8b2a1f024940b72e77aec8b96"
     }
   },
   {
@@ -486,7 +1344,87 @@
     },
     "match": {
       "bytes_sha256": "fd1d58eb729e21de36df46dc42725e289ad5a76da8d91330c960734680d5390d",
-      "inputs_sha256": "0dec8e38be07f22ebcb404dd103d3789d3e964a7e673dfe2066fada8e20ea675"
+      "inputs_sha256": "b8d60942722a72f55669eae2e7865f7f6d1ad8402f1936061f64fc061ce6b714"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-pawn-set-zip-speed",
+    "offset": 1887808,
+    "size": 274,
+    "inputs": [
+      "src/versus_pawn_zip_speed_collision.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_pawn_collision_math.h",
+      "src/versus_level_trace_vector.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_containers.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?SetZipSpeed@ASBasePawnZipSpeedCollision@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_zip_speed_collision.obj src/versus_pawn_zip_speed_collision.cpp",
+    "identification": "ASBasePawn::ExecuteAction (0x1d6840) is the only retail caller, at 0x1da107, with its own this in ESI. The function is the counterpart of the receipted ASBasePawn::UnZipSpeed at 0x1ccf60: it returns when CollisionHeight already equals ZipHeight or the pawn is a simulated proxy; otherwise it sets initSlowReplication, resizes the collision to CrouchRadius and ZipHeight, moves the pawn by the height difference with ULevel::FarMoveActor, restores the class default PrePivot lowered by that difference, sets bIsZipSpeed and sets both zone configuration bytes to 2. The member names are those the shared pawn header declares; the records of the receipted UnZipSpeed and SetColAfterPipe4 units give their sources. SetZipSpeed is a descriptive name, not an original one. The source declares the method in a stand-in class derived from ASBasePawn, marked FAKEMATCH, because the header that declares ASBasePawn could not be edited by this lane.",
+    "ltcg_callees": [
+      "versus-vd-90300"
+    ],
+    "ltcg_link": {
+      "roots": [
+        "?Driver_SetZipSpeed@@YAXPAVASBasePawnZipSpeedCollision@@H@Z"
+      ],
+      "stubs": [
+        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z",
+        "__fltused"
+      ],
+      "fields": [
+        [
+          122,
+          "rel32",
+          "?SetCollisionSize@AActor@@QAEXMM@Z"
+        ],
+        [
+          193,
+          "rel32",
+          "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z"
+        ]
+      ],
+      "symbols": {
+        "?SetCollisionSize@AActor@@QAEXMM@Z": 268439888,
+        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": 268440144
+      },
+      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1024
+    },
+    "link_bindings": {
+      "?SetCollisionSize@AActor@@QAEXMM@Z": {
+        "va": 278463232,
+        "basis": "Direct call to the complete SetCollisionSize routine at retail RVA 0x90300."
+      },
+      "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": {
+        "va": 279033008,
+        "basis": "Direct call to the complete FarMoveActor routine at retail RVA 0x11b4b0."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "f6deab9193ff9005029d39215bd3fed1075824c871148d8df8387929a5c88ded",
+      "inputs_sha256": "8d278e7fdd6a5eedfab169a9de3c037ab1f81d955d59377426100e6c55590ae9"
     }
   },
   {
@@ -580,7 +1518,7 @@
     },
     "match": {
       "bytes_sha256": "5e62bd19cd98e60eb199f526016897c8fe945acee6964cbe9d5dfce810f78db0",
-      "inputs_sha256": "76c8b93290791d34fa6b1ff3dffd1cc2128efb09513fe1a8dd4e75d3e7dea050"
+      "inputs_sha256": "ade38e3dc000e403e97c46bcce0aad9753cb0839cebfe4af8c6eedd6212e4dfc"
     }
   },
   {
@@ -674,7 +1612,78 @@
     },
     "match": {
       "bytes_sha256": "ef3174e2dbfe8e984df44453e1703d11dd08fab0b5db38f101b127bed1aae371",
-      "inputs_sha256": "f743779052e5ce49c82070e7394195766102267652d673952ce50beba356a479"
+      "inputs_sha256": "9139312db39804175f2310e9f2da6fc77b19de4e79f803b9f68e0a9bbf1d24c6"
+    }
+  },
+  {
+    "id": "versus-pawn-set-col-for-pipe4",
+    "offset": 1888864,
+    "size": 248,
+    "inputs": [
+      "src/versus_pawn_pipe4_collision.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_pawn_collision_math.h",
+      "src/versus_level_trace_vector.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_containers.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?SetColForPipe4@ASBasePawnPipe4Collision@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_pipe4_collision.obj src/versus_pawn_pipe4_collision.cpp",
+    "identification": "ASBasePawn::ExecuteAction (0x1d6840) is the only retail caller, at 0x1dcfcf, with its own this in ESI. The function is the counterpart of the receipted ASBasePawn::SetColAfterPipe4 at 0x1cd0d0: it returns when bIsPipe4Decal is already set or the pawn is a simulated proxy, sets bIsPipe4Decal, and when CollisionHeight differs from Pipe4Height it sets initSlowReplication, resizes the collision to Pipe4Height, moves the pawn by the height difference with ULevel::FarMoveActor, restores the class default PrePivot, lowers PrePivot.Z by the FLOAT at +0xa74 and sets both zone configuration bytes to 3. The member names are those the shared pawn header declares; the record of the receipted SetColAfterPipe4 unit gives their sources. The FLOAT at +0xa74 is not identified and is read through the header's unk_a74 range. SetColForPipe4 is a descriptive name, not an original one. The source declares the method in a stand-in class derived from ASBasePawn, marked FAKEMATCH, because the header that declares ASBasePawn could not be edited by this lane.",
+    "ltcg_callees": [
+      "versus-vd-90300"
+    ],
+    "ltcg_link": {
+      "roots": [
+        "?Driver_SetColForPipe4@@YAXPAVASBasePawnPipe4Collision@@H@Z"
+      ],
+      "stubs": [
+        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z",
+        "__fltused"
+      ],
+      "fields": [
+        [
+          115,
+          "rel32",
+          "?SetCollisionSize@AActor@@QAEXMM@Z"
+        ],
+        [
+          172,
+          "rel32",
+          "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z"
+        ]
+      ],
+      "symbols": {
+        "?SetCollisionSize@AActor@@QAEXMM@Z": 268439856,
+        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": 268440112
+      },
+      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1024
+    },
+    "link_bindings": {
+      "?SetCollisionSize@AActor@@QAEXMM@Z": {
+        "va": 278463232,
+        "basis": "Direct call to the complete SetCollisionSize routine at retail RVA 0x90300."
+      },
+      "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": {
+        "va": 279033008,
+        "basis": "Direct call to the complete FarMoveActor routine at retail RVA 0x11b4b0."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "6488522b9ed581485121b782be4a9fa878aac3e12fa8cbd975cae474e96c47a6",
+      "inputs_sha256": "9864f745933447660d56e3481bc1bbd59a15f2ce51c5f1230808347c81fcb591"
     }
   },
   {
@@ -730,7 +1739,16 @@
     },
     "match": {
       "bytes_sha256": "131ea6e95455d85711e5fa1b5a2a76a18f50347674bab2d5a3d99b824bfeba23",
-      "inputs_sha256": "c427b5c6f2199a508c27bcab9408cceb4d945f1a3a2f4afc9b9fa147d61f1c4e"
+      "inputs_sha256": "f1301bab246135f4e4c0bfd061516baaa328e06b1a70c83dee9f3493d6bef98c"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   }
 ]

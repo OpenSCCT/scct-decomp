@@ -197,9 +197,18 @@
         "??0FMatrix@@QAE@ABUFPlane@@000@Z": 268439552
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob0",
+        "/GL"
+      ]
+    },
     "match": {
       "bytes_sha256": "8b3a97981cc4d29984703685c400a065a3edad19639936ef161a8dd5c4524633",
-      "inputs_sha256": "580ff9eec970ef4727ffcfff7a8131c431207290bd596ba2a657db8aca9decca"
+      "inputs_sha256": "e5ebe5100c70af98ff289c4c9029ec718f005cae74ff0fafb8b6cb0c16c80160"
     }
   },
   {
@@ -246,9 +255,18 @@
         "??0FMatrix@@QAE@ABUFPlane@@000@Z": 268439552
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob0",
+        "/GL"
+      ]
+    },
     "match": {
       "bytes_sha256": "711f9c574acd39283ce2f9ff8e75f57c5dc4d9100e5a9004d1e6ee14050f1f92",
-      "inputs_sha256": "03bf60d42ca028e63c60503a522b5198d0c13f6694e6972729728be3cfccb4af"
+      "inputs_sha256": "544370add8412055de12538137f3f9711dee78fcbaab68081dbddd2f44d56bba"
     }
   },
   {
@@ -329,7 +347,7 @@
     },
     "match": {
       "bytes_sha256": "b37aa9efb547b315786abf0754023c88d6069cf38b3dca4ed7305a6f19d07862",
-      "inputs_sha256": "8c4a951de9ebee8da8a8d5a650fbc6e63f0e0d234425747f2d252eb431d4bd50"
+      "inputs_sha256": "e2d980bb1f671cd45439506fb5cb3188075923461e82ae1443610262d18161d0"
     }
   },
   {
@@ -657,9 +675,18 @@
         "?UpdateOldNotifies@FMeshAnimSeq@@QAEXPAVUObject@@@Z": 268439552
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/GL"
+      ]
+    },
     "match": {
       "bytes_sha256": "fe385d82fbcb6e3f0cadeb2ff5bea9d0669e68033dd5e27df3c5312cf7837ffc",
-      "inputs_sha256": "ddc779b09875fb0b8183441376f2323c5cef9b9e4e3a73f8558fd9545c04ee64"
+      "inputs_sha256": "67b2a7075bfb98e7351c7484ba096cc2a93f6fdfa7b983951606693110e9be35"
     }
   },
   {
@@ -683,7 +710,14 @@
     "identification": "This nonvirtual lookup calls GetMesh once at slot 32, then walks the same +0x118 array of 44-byte FMeshAnimSeq records as UVertMeshInstance slot 41. The method compares each record's leading FName with the argument and returns the matching entry or null. UVertMesh::PostLoad independently locates this array at +0x118. The owning instance type is inferred from these matching access paths; the standalone method spelling is descriptive. VC7.0 and VC7.1 match all body bytes in this context.",
     "match": {
       "bytes_sha256": "1a9eba58e95bd4d8473ad7ead645017b98001090c4dd5796df6d516e894662dd",
-      "inputs_sha256": "bdb060c947db6515295303464e216d35e7ab8e7a3acd6598582422bbd54764dd"
+      "inputs_sha256": "092bf8552c86b27b7476b6eaa61c3990fb619a3bde6bdbac61156f405b32a2e6"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -707,7 +741,14 @@
     "identification": "Registered UVertMeshInstance vtable slot 41 at RVA 0x30a8d4. Engine package registration 0xa226c supplies placement constructor 0xa3760 and FName index 0x2a9d5 (VertMeshInstance). The constructor stores the vtable at 0xa37b2. The method calls GetMesh at slot 32 and compares the supplied FName against each FMeshAnimSeq.Name in UVertMesh.AnimSeqs at +0x118, returning the matching entry. The neighboring slot-39 count and slot-40 indexed lookup use the same array. The method spelling is descriptive. VC7.0 and VC7.1 match all body bytes in this context.",
     "match": {
       "bytes_sha256": "910cf35d37b76c4f5e80a4a6b96ef20b78db85c8347a514a4f7e22f1afe85174",
-      "inputs_sha256": "f4ab7c8882b3e11629ed337ea50a5d6bfd47539d43ffaca27e6b8bc30bd141ed"
+      "inputs_sha256": "b80fe16bcca08beb827d425c67a33b98f0539194f7b2f65475bac200a9b51c9c"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -1123,9 +1164,19 @@
         "basis": "FMeshAnimSeq::Groups at +4 contains four-byte FNames. Its array destructor is also folded with other four-byte trivial array types."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
     "match": {
       "bytes_sha256": "426fe95e3f24b3e2b9aa398d02c751ecfefc82a56e4778c02f764dc0ac06afff",
-      "inputs_sha256": "13500f46dbd0fd04fafdb5d0b2ebe4cc1c57c9349ed69ed10ff1c516aeb6b522"
+      "inputs_sha256": "d73b2021e0fd1071b4742997cc0cbe50f859c06e0205f808f9b15a036c8b79d8"
     }
   },
   {
@@ -1457,7 +1508,89 @@
     },
     "match": {
       "bytes_sha256": "1f6abaaea764b3cab29e6e12a36a51c7cd3e7cfb0176be3b4d4d9891ef5020ee",
-      "inputs_sha256": "dd9130e069dfc22b7a44414e708931af1297317ae1e4cba6c67a8c38c5035ff7"
+      "inputs_sha256": "774f3d1d469d798325d1bf08fbb1dfbb5348c071772453111e8706bad03b84be"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-vd-86220",
+    "offset": 549408,
+    "size": 8,
+    "inputs": [
+      "src/versus_vd2_item_0110.cpp",
+      "src/versus_name.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??1FUnnamedEntry_14@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Ob1 /Gy /GX /GL /c /Folocal/versus_vd2_item_0110_vc70_ltcg_o2ob1gygxgl.obj src/versus_vd2_item_0110.cpp",
+    "identification": "Another copy of the Versus function at RVA 0xa3370 (unit versus-vd-a3370): the retail bytes at RVA 0x86220 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "link_bindings": {
+      "??1FString@@QAE@XZ": {
+        "va": 277923040,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_1d130@@YAXPAVUnnamedClass_1d130@@@Z"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FName_Available@@3V?$TArray@H@@A",
+        "?FName_NameHash@@3PAPAUFNameEntry@@A",
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
+        "?GCRCTable@@3PAKA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GUniqueNameCounter@@3HA",
+        "?GUnnamedList_10cc9ea4@@3V?$TArray@H@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?appSprintf@@YAHPAGPBGZZ",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp___wcsicmp",
+        "__imp__wcscat",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy"
+      ],
+      "rebuilt_offset": 1056,
+      "rebuilt_address": 268439584,
+      "fields": [
+        [
+          4,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "??1FString@@QAE@XZ": 268439920
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "762c7d74957df7153c6820a3f23433b28618e34238abb770551972bb6b3aeb52",
+      "inputs_sha256": "81a3c7c7df06c1385db4dd13debc67a99a5c1897e40f7b7c9c09fc543d0249fd"
     }
   },
   {
@@ -1692,9 +1825,18 @@
         "basis": "Shared GMalloc singleton, invoked through FMalloc::Free on the remaining allocation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "0d688b4b51295cc8d443c5c61f6d9b64fab0eb906095817420a2fab4bfae5a49",
-      "inputs_sha256": "f5580b946c3992d3c362270b0bb917025ef8f7ab6d3ae2a882c5fff79b815a45"
+      "inputs_sha256": "e675aeac984e68b4f40ac05a6402d50b4985794c566f02df98e0f2d6561aac0e"
     }
   },
   {
@@ -1706,7 +1848,7 @@
     ],
     "rebuilt_symbol": "??HUnnamedBox_86830@@QBE?AU0@ABU0@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Ob1 /Gy /GX /GL /c /Folocal/versus_vd4_item_0317_vc70_ltcg_o2ob1gygxgl.obj src/versus_vd4_item_0317.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd4_item_0317_vc70_ltcg_o2ob1gygxgl.obj src/versus_vd4_item_0317.cpp",
     "identification": "Complete Versus function at RVA 0x867c0. No call or stored address reaches it; its compiled body occurs once in the image.",
     "link_bindings": {
       "??YUnnamedBox_86830@@QAEAAU0@ABU0@@Z": {
@@ -1749,7 +1891,16 @@
     },
     "match": {
       "bytes_sha256": "0ef022e6b1fc17c04fceb2b1ac4b27e87de4af97cfbb07b1a2f59991b008cdfa",
-      "inputs_sha256": "8878b6bc313c121609ef015fcdb8af9078d7f5ef2bd6dbc39f6c45b8935e8945"
+      "inputs_sha256": "82aa90ff48d0c0e3e85050194631bd46b1d4c15f1ecfbccba1994d2f0ab6d9eb"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
     }
   },
   {
@@ -1852,9 +2003,19 @@
         "??6@YAAAVFArchive@@AAV0@AAUUnnamedRecord_869e0@@@Z": 268439584
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/GX",
+        "/GL"
+      ]
+    },
     "match": {
       "bytes_sha256": "9555a07a4e047716b15431f7dc681301af093d71fc679ca2b4c90a6ae7ed07b2",
-      "inputs_sha256": "959a4dbf910a4569994cdde562dc141f8341cd3bbf2be46e7a5f031c9ea085fe"
+      "inputs_sha256": "e5345c048ad9605e4cc49d1aa45891be7f1d5f2f3b5e9e5614fa6e9ce0d1a756"
     }
   },
   {
@@ -2298,6 +2459,55 @@
     }
   },
   {
+    "id": "versus-fd3ddynamicvertexstream-destructor-copy-86db0",
+    "offset": 552368,
+    "size": 5,
+    "inputs": [
+      "src/versus_d3d_vertex_stream.cpp",
+      "src/versus_d3d_vertex_stream.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_native_class_init.h",
+      "src/versus_name.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_d3d8_interfaces.h",
+      "src/versus_d3d8_format.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_d3d_render_device.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_arrays.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/versus_native_class_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_d3d_vertex_stream.obj src/versus_d3d_vertex_stream.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x6a0b0 (unit versus-fd3ddynamicvertexstream-destructor): the retail bytes at RVA 0x86db0 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1FD3DVertexStream@@UAE@XZ": {
+        "va": 278892592,
+        "basis": "The FD3DVertexStream deleting destructor at 0x69e70 and derived destructor at 0x6a0b0 both call the complete 79-byte destructor at RVA 0x69ea0, which releases the vertex buffer and destroys FD3DResource."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "1cad99626ea2d04fab5e88521ce4f617142605f88f29d05c6eb4176ffebff86b",
+      "inputs_sha256": "a96f2b3bfbe6038c4c25bb085015281078b71dbcdd76f08447e19a651a8d5066"
+    }
+  },
+  {
     "id": "versus-viewport-render-target-cache-id",
     "offset": 552432,
     "size": 7,
@@ -2317,12 +2527,119 @@
       "src/versus_build.h",
       "src/versus_texture_format.h"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_viewport_render_target.obj src/versus_viewport_render_target.cpp",
     "identification": "The viewport constructs its dedicated render-target subtype at +0xe4 and installs vtable 0x10c03a90. The concrete class spelling is descriptive. Slot zero returns the QWORD at target +8. The viewport constructor writes this ID at 0x10abb6 and 0x10abbc. The same code address occupies seven retail vtables and counts once.",
     "match": {
       "bytes_sha256": "f8cc610e96661a7cacc1abcc71503689f5019106569e57d1c87f4cec6c282cb8",
-      "inputs_sha256": "2dced244422c412c57ddfc22e5e6a0ba50cdea8681fc09a90ae465c368516539"
+      "inputs_sha256": "3a30cbe6eaa1cfcaa7dabdc5e245731efac61cfdbf20250adba09de550be9301"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    }
+  },
+  {
+    "id": "versus-vd-884e0",
+    "offset": 558304,
+    "size": 92,
+    "inputs": [
+      "src/versus_vd5_item_0108.cpp"
+    ],
+    "rebuilt_symbol": "??0UnnamedClass_b29a0@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd5_item_0108_vc70_ltcg_o2gygl.obj src/versus_vd5_item_0108.cpp",
+    "identification": "Another copy of the Versus function at RVA 0xb29a0 (unit versus-vd-b29a0): the retail bytes at RVA 0x884e0 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "link_bindings": {
+      "?UnnamedClass_b29a0_NextSerial@@3_KA": {
+        "va": 281635120,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "__fltused": {
+        "va": 281635124,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "??_7UnnamedClass_b29a0@@6B@": {
+        "va": 281066736,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "__allmul": {
+        "va": 280509424,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_b29a0@@YAXPAVUnnamedClass_b29a0@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?SlerpQuat_Delta@@3MB",
+        "?SlerpQuat_Linear@@3MB",
+        "?SlerpQuat_Small@@3MB",
+        "?UnnamedClass_b29a0_NextSerial@@3_KA",
+        "?VirtualSlot0@UnnamedClass_b29a0@@UAEXXZ",
+        "__CIacos",
+        "__allmul",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          3,
+          "abs",
+          "?UnnamedClass_b29a0_NextSerial@@3_KA"
+        ],
+        [
+          10,
+          "abs",
+          "__fltused"
+        ],
+        [
+          24,
+          "abs",
+          "??_7UnnamedClass_b29a0@@6B@"
+        ],
+        [
+          51,
+          "rel32",
+          "__allmul"
+        ],
+        [
+          71,
+          "abs",
+          "__fltused"
+        ],
+        [
+          78,
+          "abs",
+          "?UnnamedClass_b29a0_NextSerial@@3_KA"
+        ]
+      ],
+      "symbols": {
+        "?UnnamedClass_b29a0_NextSerial@@3_KA": 268439701,
+        "__fltused": 268439705,
+        "??_7UnnamedClass_b29a0@@6B@": 268443648,
+        "__allmul": 268439704
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "9190e01f86fc6a2bb00bfbcd8d06992c09b812802a601ee38ed270333684ec69",
+      "inputs_sha256": "7074cff0f9aa054b0d1b37dad0a736266b6961fbbd2d04e1f7284b1751c9215f"
     }
   },
   {
@@ -2339,7 +2656,2210 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "5a3dd16da7d20724263c3c1d06990f0376a8208fdbaacf42fc85f2583b22a805",
-      "inputs_sha256": "17b03e1a7ae07053e081d4628342579acf146d363441d6447a00b56177c48fb7"
+      "inputs_sha256": "d469be14971430a4a4000f4694ad97a4ebeed189952b13ab16ff529c2326500e"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-level-info-get-optimized-rep-list",
+    "offset": 570432,
+    "size": 671,
+    "inputs": [
+      "src/versus_level_replication_list.cpp",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/versus_build.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_info.h",
+      "src/versus_level_replication_info.h",
+      "src/versus_net_channel.h",
+      "src/versus_pawn_action_events.h",
+      "src/versus_player_replication_info.h",
+      "src/versus_property.h"
+    ],
+    "rebuilt_symbol": "?GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_level_replication_list.obj src/versus_level_replication_list.cpp",
+    "identification": "Complete 671-byte function at RVA 0x8b440, directly before APlayerReplicationInfo::GetOptimizedRepList and of the same shape. Each of its five property lookups passes the registered Engine.LevelInfo class (retail 0x10cc55f0, bound as ALevelInfo::PrivateStaticClass by the class registration unit) as Outer, so the function is identified as that class's GetOptimizedRepList override; the vtable slot was not read. It first calls the function at RVA 0x8ebd0 directly with the same five arguments; naming that AZoneInfo::GetOptimizedRepList is a guess from LevelInfo's script super class. Member names are the hardcoded property FNames the lookups pass; offsets and widths are the ones the function compares, TimeDilation is typed by its 32-bit integer compare and Pauser is typed UObject* because its script type was not checked. Role gates the list. The flag at 0x2ec bit 2 that gates Pauser, TimeDilation, NbPointsAttack and NbPointsDefense is unnamed in the shared actor header: bNetDirty is a guess and appears only in a comment. GEActivationMask follows outside that test. All five lookups are inlined, so the body does not by itself show link-time code generation; the unit uses the /GL link recipe of the neighbouring APlayerReplicationInfo::GetOptimizedRepList, which calls a link-time convention. The static cache and guard names are the compiler's names for the reconstructed source's function-local statics.",
+    "link_bindings": {
+      "__ehhandler$?GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 280842918,
+        "basis": "The entry installs this CRT frame handler. Its FuncInfo covers the static UProperty caches and the FString comparison operands."
+      },
+      "?GetOptimizedRepList@AZoneInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 278457296,
+        "basis": "Direct base-class call to the function at RVA 0x8ebd0. Its name is a guess: AZoneInfo::GetOptimizedRepList, from LevelInfo's script super class; the class registration was not read."
+      },
+      "?$S1@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": {
+        "va": 282399668,
+        "basis": "The compiler tests and sets one bit per function-local static pointer in this writable guard word."
+      },
+      "?PrivateStaticClass@ALevelInfo@@2VUClass@@A": {
+        "va": 281826800,
+        "basis": "The Engine.LevelInfo registration constructs this UClass. Every lookup uses it as Outer."
+      },
+      "?PrivateStaticClass@UProperty@@2VUClass@@A": {
+        "va": 281839120,
+        "basis": "The Core.Property registered UClass selects the reflected type for the inlined property lookups."
+      },
+      "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": {
+        "va": 277968672,
+        "basis": "The published UObject::StaticFindObject receives UProperty::StaticClass, LevelInfo::StaticClass, two NAME_None values, the hardcoded property name and false."
+      },
+      "?Property_Pauser@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282399664,
+        "basis": "Writable cache for LevelInfo.Pauser. Its lookup receives NAME_Pauser (0xc1b) and stores the UProperty here."
+      },
+      "?Property_TimeDilation@?O@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282399660,
+        "basis": "Writable cache for LevelInfo.TimeDilation. Its lookup receives NAME_TimeDilation (0xc08) and stores the UProperty here."
+      },
+      "?Property_NbPointsAttack@?BB@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282399656,
+        "basis": "Writable cache for LevelInfo.NbPointsAttack. Its lookup receives NAME_NbPointsAttack (0xc6e) and stores the UProperty here."
+      },
+      "?Property_NbPointsDefense@?BE@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282399652,
+        "basis": "Writable cache for LevelInfo.NbPointsDefense. Its lookup receives NAME_NbPointsDefense (0xc6f) and stores the UProperty here."
+      },
+      "?Property_GEActivationMask@?BH@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282399648,
+        "basis": "Writable cache for LevelInfo.GEActivationMask. Its lookup receives NAME_GEActivationMask (0xc1050) and stores the UProperty here."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@UProperty@@2VUClass@@A",
+        "?PrivateStaticClass@ALevelInfo@@2VUClass@@A",
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z",
+        "?GetOptimizedRepList@AZoneInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$?GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          60,
+          "rel32",
+          "?GetOptimizedRepList@AZoneInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          152,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          161,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          178,
+          "abs",
+          "?PrivateStaticClass@ALevelInfo@@2VUClass@@A"
+        ],
+        [
+          183,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          192,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          200,
+          "abs",
+          "?Property_Pauser@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          209,
+          "abs",
+          "?Property_Pauser@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          260,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          269,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          288,
+          "abs",
+          "?PrivateStaticClass@ALevelInfo@@2VUClass@@A"
+        ],
+        [
+          293,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          306,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          314,
+          "abs",
+          "?Property_TimeDilation@?O@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          323,
+          "abs",
+          "?Property_TimeDilation@?O@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          356,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          365,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          384,
+          "abs",
+          "?PrivateStaticClass@ALevelInfo@@2VUClass@@A"
+        ],
+        [
+          389,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          402,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          410,
+          "abs",
+          "?Property_NbPointsAttack@?BB@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          419,
+          "abs",
+          "?Property_NbPointsAttack@?BB@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          452,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          467,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          485,
+          "abs",
+          "?PrivateStaticClass@ALevelInfo@@2VUClass@@A"
+        ],
+        [
+          490,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          503,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          511,
+          "abs",
+          "?Property_NbPointsDefense@?BE@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          520,
+          "abs",
+          "?Property_NbPointsDefense@?BE@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          569,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          584,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          602,
+          "abs",
+          "?PrivateStaticClass@ALevelInfo@@2VUClass@@A"
+        ],
+        [
+          607,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          620,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          628,
+          "abs",
+          "?Property_GEActivationMask@?BH@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          634,
+          "abs",
+          "?Property_GEActivationMask@?BH@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268440310,
+        "?GetOptimizedRepList@AZoneInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268440227,
+        "?$S1@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": 268447764,
+        "?PrivateStaticClass@ALevelInfo@@2VUClass@@A": 268440225,
+        "?PrivateStaticClass@UProperty@@2VUClass@@A": 268440224,
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268440226,
+        "?Property_Pauser@?L@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447760,
+        "?Property_TimeDilation@?O@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447756,
+        "?Property_NbPointsAttack@?BB@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447752,
+        "?Property_NbPointsDefense@?BE@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447748,
+        "?Property_GEActivationMask@?BH@??GetOptimizedRepList@ALevelInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447744
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "fdd5f624419a083e92e022ee2eb4fa73ac87141596d59ac6a2203ba1015087db",
+      "inputs_sha256": "a998b4528724330d32621074919cfffc7db3189c91d4ef21c27d03577d2d27b6"
+    }
+  },
+  {
+    "id": "versus-player-replication-info-get-optimized-rep-list",
+    "offset": 571136,
+    "size": 4970,
+    "inputs": [
+      "src/versus_player_replication_list.cpp",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/versus_build.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_info.h",
+      "src/versus_net_channel.h",
+      "src/versus_pawn_action_events.h",
+      "src/versus_player_replication_info.h",
+      "src/versus_property.h"
+    ],
+    "rebuilt_symbol": "?GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_player_replication_list.obj src/versus_player_replication_list.cpp",
+    "identification": "Complete 4,970-byte function at RVA 0x8b700, directly before AGameReplicationInfo::GetOptimizedRepList and of the same shape. Each of its 44 property lookups passes the registered Engine.PlayerReplicationInfo class (retail 0x10cc6770) as Outer, so the function is identified as that class's GetOptimizedRepList override; the vtable slot was not read. It opens with the inlined AReplicationInfo guard on bSkipActorPropertyReplication and the AActor base call. Member names are the hardcoded property FNames the lookups pass; offsets and widths are the ones the function compares, and the three object references are typed UObject* because their script types were not checked. Role gates the list. The flag at 0x2ec bit 2 that gates everything after the four Minimap members, and the flag at 0x2f4 bit 0 that gates Ping, are unnamed in the shared actor header: bNetDirty and bNetOwner are guesses and appear only in comments. bNetInitial gates StartTime. The Ping and StartTime lookups, one conditional deeper than the rest, call the out-of-line FindObjectFast<UProperty> at RVA 0x92280 with its last argument in EAX, a link-time calling convention, so the unit is rebuilt through a /GL link; the other 42 lookups are inlined. The static cache and guard names are the compiler's names for the reconstructed source's function-local statics.",
+    "link_bindings": {
+      "__ehhandler$?GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 280847732,
+        "basis": "The entry installs this CRT frame handler. Its FuncInfo covers the 44 static UProperty caches and two FString comparisons."
+      },
+      "?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 278431248,
+        "basis": "AActor vtable RVA 0x30bbb8 slot 23 points to this base implementation. AReplicationInfo delegates here when bSkipActorPropertyReplication is clear."
+      },
+      "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": {
+        "va": 282400704,
+        "basis": "The compiler tests and sets one bit per function-local static pointer in this writable guard word."
+      },
+      "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A": {
+        "va": 281831280,
+        "basis": "The Engine.PlayerReplicationInfo registration constructs this UClass. Every lookup uses it as Outer."
+      },
+      "?PrivateStaticClass@UProperty@@2VUClass@@A": {
+        "va": 281839120,
+        "basis": "The Core.Property registered UClass selects the reflected type for the inlined property lookups."
+      },
+      "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": {
+        "va": 277968672,
+        "basis": "The published UObject::StaticFindObject receives UProperty::StaticClass, PlayerReplicationInfo::StaticClass, two NAME_None values, the hardcoded property name and false."
+      },
+      "?Property_MinimapX@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400700,
+        "basis": "Writable cache for PlayerReplicationInfo.MinimapX. Its lookup receives NAME_MinimapX (0x12efbb) and stores the UProperty here."
+      },
+      "?Property_MinimapY@?L@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400696,
+        "basis": "Writable cache for PlayerReplicationInfo.MinimapY. Its lookup receives NAME_MinimapY (0x12efbc) and stores the UProperty here."
+      },
+      "?Property_MinimapZ@?O@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400692,
+        "basis": "Writable cache for PlayerReplicationInfo.MinimapZ. Its lookup receives NAME_MinimapZ (0x12efbd) and stores the UProperty here."
+      },
+      "?Property_MinimapYaw@?BB@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400688,
+        "basis": "Writable cache for PlayerReplicationInfo.MinimapYaw. Its lookup receives NAME_MinimapYaw (0x12efbe) and stores the UProperty here."
+      },
+      "?Property_Score@?BH@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400684,
+        "basis": "Writable cache for PlayerReplicationInfo.Score. Its lookup receives NAME_Score (0xb30) and stores the UProperty here."
+      },
+      "?Property_Deaths@?BK@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400680,
+        "basis": "Writable cache for PlayerReplicationInfo.Deaths. Its lookup receives NAME_Deaths (0xb98) and stores the UProperty here."
+      },
+      "?Property_iNbObjectivesTaken@?BN@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400676,
+        "basis": "Writable cache for PlayerReplicationInfo.iNbObjectivesTaken. Its lookup receives NAME_iNbObjectivesTaken (0xb9a) and stores the UProperty here."
+      },
+      "?Property_Kills@?CA@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400672,
+        "basis": "Writable cache for PlayerReplicationInfo.Kills. Its lookup receives NAME_Kills (0x6b134) and stores the UProperty here."
+      },
+      "?Property_bHasFlag@?CD@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400668,
+        "basis": "Writable cache for PlayerReplicationInfo.bHasFlag. Its lookup receives NAME_bHasFlag (0xbae) and stores the UProperty here."
+      },
+      "?Property_OnlineIDLow@?CG@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400664,
+        "basis": "Writable cache for PlayerReplicationInfo.OnlineIDLow. Its lookup receives NAME_OnlineIDLow (0xb9d) and stores the UProperty here."
+      },
+      "?Property_OnlineIDHigh@?CJ@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400660,
+        "basis": "Writable cache for PlayerReplicationInfo.OnlineIDHigh. Its lookup receives NAME_OnlineIDHigh (0xb9e) and stores the UProperty here."
+      },
+      "?Property_OnlineFlags@?CM@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400656,
+        "basis": "Writable cache for PlayerReplicationInfo.OnlineFlags. Its lookup receives NAME_OnlineFlags (0xb9f) and stores the UProperty here."
+      },
+      "?Property_NumLives@?CP@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400652,
+        "basis": "Writable cache for PlayerReplicationInfo.NumLives. Its lookup receives NAME_NumLives (0x6b5c8) and stores the UProperty here."
+      },
+      "?Property_IsChatting@?DC@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400648,
+        "basis": "Writable cache for PlayerReplicationInfo.IsChatting. Its lookup receives NAME_IsChatting (0xba5) and stores the UProperty here."
+      },
+      "?Property_allowVoiceChat@?DF@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400644,
+        "basis": "Writable cache for PlayerReplicationInfo.allowVoiceChat. Its lookup receives NAME_allowVoiceChat (0xfb154) and stores the UProperty here."
+      },
+      "?Property_voiceChatQuality@?DI@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400640,
+        "basis": "Writable cache for PlayerReplicationInfo.voiceChatQuality. Its lookup receives NAME_voiceChatQuality (0xfb176) and stores the UProperty here."
+      },
+      "?Property_GlobalScore@?DL@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400636,
+        "basis": "Writable cache for PlayerReplicationInfo.GlobalScore. Its lookup receives NAME_GlobalScore (0xf88ef) and stores the UProperty here."
+      },
+      "?Property_GlobalLevel@?DO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400632,
+        "basis": "Writable cache for PlayerReplicationInfo.GlobalLevel. Its lookup receives NAME_GlobalLevel (0xa6ed4) and stores the UProperty here."
+      },
+      "?Property_GlobalFinishedGamesRatio@?EB@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400628,
+        "basis": "Writable cache for PlayerReplicationInfo.GlobalFinishedGamesRatio. Its lookup receives NAME_GlobalFinishedGamesRatio (0xa6ed5) and stores the UProperty here."
+      },
+      "?Property_GlobalSpyScore@?EE@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400624,
+        "basis": "Writable cache for PlayerReplicationInfo.GlobalSpyScore. Its lookup receives NAME_GlobalSpyScore (0xf88f0) and stores the UProperty here."
+      },
+      "?Property_GlobalSenScore@?EH@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400620,
+        "basis": "Writable cache for PlayerReplicationInfo.GlobalSenScore. Its lookup receives NAME_GlobalSenScore (0xf88f1) and stores the UProperty here."
+      },
+      "?Property_selGadgets@?EK@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400616,
+        "basis": "Writable cache for PlayerReplicationInfo.selGadgets. Its lookup receives NAME_selGadgets (0x134a26) and stores the UProperty here."
+      },
+      "?Property_bReadyToPlayAgain@?EN@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400612,
+        "basis": "Writable cache for PlayerReplicationInfo.bReadyToPlayAgain. Its lookup receives NAME_bReadyToPlayAgain (0xbb0) and stores the UProperty here."
+      },
+      "?Property_bIAmServer@?FA@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400608,
+        "basis": "Writable cache for PlayerReplicationInfo.bIAmServer. Its lookup receives NAME_bIAmServer (0xbb1) and stores the UProperty here."
+      },
+      "?Property_bIAmClient@?FD@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400604,
+        "basis": "Writable cache for PlayerReplicationInfo.bIAmClient. Its lookup receives NAME_bIAmClient (0x7ac4d) and stores the UProperty here."
+      },
+      "?Property_bVoiceBanned@?FG@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400600,
+        "basis": "Writable cache for PlayerReplicationInfo.bVoiceBanned. Its lookup receives NAME_bVoiceBanned (0x7c541) and stores the UProperty here."
+      },
+      "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z": {
+        "va": 278471296,
+        "basis": "The out-of-line FindObjectFast<UProperty> at RVA 0x92280, which link-time code generation gives its last argument in EAX. The Ping and StartTime lookups call it."
+      },
+      "?Property_Ping@?FM@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400596,
+        "basis": "Writable cache for PlayerReplicationInfo.Ping. Its lookup receives NAME_Ping (0xb2f) and stores the UProperty here."
+      },
+      "?Property_PlayerVolume@?FP@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400592,
+        "basis": "Writable cache for PlayerReplicationInfo.PlayerVolume. Its lookup receives NAME_PlayerVolume (0xb96) and stores the UProperty here."
+      },
+      "?Property_PlayerZone@?GC@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400588,
+        "basis": "Writable cache for PlayerReplicationInfo.PlayerZone. Its lookup receives NAME_PlayerZone (0xb97) and stores the UProperty here."
+      },
+      "??0FString@@QAE@ABV0@@Z": {
+        "va": 277890624,
+        "basis": "The published FString copy constructor constructs the two by-value FString comparison operands."
+      },
+      "?NEQ@@YAKVFString@@0PAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 278474432,
+        "basis": "The FString comparison at RVA 0x92ec0 takes both strings by value. Four caller-side copy constructions cover PlayerName and CharacterName."
+      },
+      "?Property_PlayerName@?GF@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400584,
+        "basis": "Writable cache for PlayerReplicationInfo.PlayerName. Its lookup receives NAME_PlayerName (0xb2e) and stores the UProperty here."
+      },
+      "?Property_PlayerID@?GI@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400580,
+        "basis": "Writable cache for PlayerReplicationInfo.PlayerID. Its lookup receives NAME_PlayerID (0xb2d) and stores the UProperty here."
+      },
+      "?Property_Team@?GL@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400576,
+        "basis": "Writable cache for PlayerReplicationInfo.Team. Its lookup receives NAME_Team (0xb80) and stores the UProperty here."
+      },
+      "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": {
+        "va": 282400572,
+        "basis": "The compiler tests and sets one bit per function-local static pointer in this writable guard word."
+      },
+      "?Property_TeamID@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400568,
+        "basis": "Writable cache for PlayerReplicationInfo.TeamID. Its lookup receives NAME_TeamID (0xba0) and stores the UProperty here."
+      },
+      "?Property_VoiceType@?HB@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400564,
+        "basis": "Writable cache for PlayerReplicationInfo.VoiceType. Its lookup receives NAME_VoiceType (0xb94) and stores the UProperty here."
+      },
+      "?Property_bAdmin@?HE@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400560,
+        "basis": "Writable cache for PlayerReplicationInfo.bAdmin. Its lookup receives NAME_bAdmin (0xba6) and stores the UProperty here."
+      },
+      "?Property_bIsSpectator@?HH@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400556,
+        "basis": "Writable cache for PlayerReplicationInfo.bIsSpectator. Its lookup receives NAME_bIsSpectator (0xba7) and stores the UProperty here."
+      },
+      "?Property_bOnlySpectator@?HK@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400552,
+        "basis": "Writable cache for PlayerReplicationInfo.bOnlySpectator. Its lookup receives NAME_bOnlySpectator (0xba8) and stores the UProperty here."
+      },
+      "?Property_bWaitingPlayer@?HN@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400548,
+        "basis": "Writable cache for PlayerReplicationInfo.bWaitingPlayer. Its lookup receives NAME_bWaitingPlayer (0xba9) and stores the UProperty here."
+      },
+      "?Property_bReadyToPlay@?IA@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400544,
+        "basis": "Writable cache for PlayerReplicationInfo.bReadyToPlay. Its lookup receives NAME_bReadyToPlay (0xbaa) and stores the UProperty here."
+      },
+      "?Property_bOutOfLives@?ID@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400540,
+        "basis": "Writable cache for PlayerReplicationInfo.bOutOfLives. Its lookup receives NAME_bOutOfLives (0xbab) and stores the UProperty here."
+      },
+      "?Property_CharacterName@?IG@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400536,
+        "basis": "Writable cache for PlayerReplicationInfo.CharacterName. Its lookup receives NAME_CharacterName (0xb89) and stores the UProperty here."
+      },
+      "?Property_MyMeshNum@?IJ@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400532,
+        "basis": "Writable cache for PlayerReplicationInfo.MyMeshNum. Its lookup receives NAME_MyMeshNum (0xba3) and stores the UProperty here."
+      },
+      "?Property_bWelcomed@?IM@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400528,
+        "basis": "Writable cache for PlayerReplicationInfo.bWelcomed. Its lookup receives NAME_bWelcomed (0x74c8b) and stores the UProperty here."
+      },
+      "?Property_StartTime@?JC@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400524,
+        "basis": "Writable cache for PlayerReplicationInfo.StartTime. Its lookup receives NAME_StartTime (0xba4) and stores the UProperty here."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@UProperty@@2VUClass@@A",
+        "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A",
+        "?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z",
+        "??1FString@@QAE@XZ",
+        "?NEQ@@YAKVFString@@0PAVUPackageMap@@PAVUActorChannel@@@Z",
+        "??0FString@@QAE@ABV0@@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$?GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          69,
+          "rel32",
+          "?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          115,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          124,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          143,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          148,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          157,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          165,
+          "abs",
+          "?Property_MinimapX@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          174,
+          "abs",
+          "?Property_MinimapX@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          212,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          221,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          239,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          244,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          257,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          265,
+          "abs",
+          "?Property_MinimapY@?L@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          275,
+          "abs",
+          "?Property_MinimapY@?L@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          308,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          317,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          336,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          341,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          350,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          358,
+          "abs",
+          "?Property_MinimapZ@?O@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          368,
+          "abs",
+          "?Property_MinimapZ@?O@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          401,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          410,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          429,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          434,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          447,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          455,
+          "abs",
+          "?Property_MinimapYaw@?BB@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          464,
+          "abs",
+          "?Property_MinimapYaw@?BB@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          510,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          519,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          538,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          543,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          556,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          564,
+          "abs",
+          "?Property_Score@?BH@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          574,
+          "abs",
+          "?Property_Score@?BH@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          607,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          616,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          635,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          640,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          653,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          661,
+          "abs",
+          "?Property_Deaths@?BK@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          671,
+          "abs",
+          "?Property_Deaths@?BK@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          704,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          713,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          732,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          737,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          750,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          758,
+          "abs",
+          "?Property_iNbObjectivesTaken@?BN@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          767,
+          "abs",
+          "?Property_iNbObjectivesTaken@?BN@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          799,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          809,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          831,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          836,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          849,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          857,
+          "abs",
+          "?Property_Kills@?CA@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          867,
+          "abs",
+          "?Property_Kills@?CA@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          914,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          926,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          944,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          949,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          962,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          970,
+          "abs",
+          "?Property_bHasFlag@?CD@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          979,
+          "abs",
+          "?Property_bHasFlag@?CD@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1011,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1022,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1040,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          1045,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          1058,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          1066,
+          "abs",
+          "?Property_OnlineIDLow@?CG@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1076,
+          "abs",
+          "?Property_OnlineIDLow@?CG@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1114,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1126,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1144,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          1149,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          1162,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          1170,
+          "abs",
+          "?Property_OnlineIDHigh@?CJ@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1179,
+          "abs",
+          "?Property_OnlineIDHigh@?CJ@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1217,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1229,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1247,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          1252,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          1265,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          1273,
+          "abs",
+          "?Property_OnlineFlags@?CM@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1283,
+          "abs",
+          "?Property_OnlineFlags@?CM@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1321,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1333,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1351,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          1356,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          1369,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          1377,
+          "abs",
+          "?Property_NumLives@?CP@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1386,
+          "abs",
+          "?Property_NumLives@?CP@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1429,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1441,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1459,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          1464,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          1477,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          1485,
+          "abs",
+          "?Property_IsChatting@?DC@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1495,
+          "abs",
+          "?Property_IsChatting@?DC@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1534,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1553,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1571,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          1576,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          1589,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          1597,
+          "abs",
+          "?Property_allowVoiceChat@?DF@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1607,
+          "abs",
+          "?Property_allowVoiceChat@?DF@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1639,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1657,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1675,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          1680,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          1693,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          1701,
+          "abs",
+          "?Property_voiceChatQuality@?DI@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1710,
+          "abs",
+          "?Property_voiceChatQuality@?DI@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1743,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1760,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1778,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          1783,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          1796,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          1804,
+          "abs",
+          "?Property_GlobalScore@?DL@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1814,
+          "abs",
+          "?Property_GlobalScore@?DL@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1846,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1857,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1875,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          1880,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          1893,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          1901,
+          "abs",
+          "?Property_GlobalLevel@?DO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1911,
+          "abs",
+          "?Property_GlobalLevel@?DO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1944,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1961,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1979,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          1984,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          1997,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          2005,
+          "abs",
+          "?Property_GlobalFinishedGamesRatio@?EB@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2014,
+          "abs",
+          "?Property_GlobalFinishedGamesRatio@?EB@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2047,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2064,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2082,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          2087,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          2100,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          2108,
+          "abs",
+          "?Property_GlobalSpyScore@?EE@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2118,
+          "abs",
+          "?Property_GlobalSpyScore@?EE@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2151,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2168,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2186,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          2191,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          2204,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          2212,
+          "abs",
+          "?Property_GlobalSenScore@?EH@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2222,
+          "abs",
+          "?Property_GlobalSenScore@?EH@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2255,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2272,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2290,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          2295,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          2308,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          2316,
+          "abs",
+          "?Property_selGadgets@?EK@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2325,
+          "abs",
+          "?Property_selGadgets@?EK@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2361,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2378,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2396,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          2401,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          2414,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          2422,
+          "abs",
+          "?Property_bReadyToPlayAgain@?EN@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2432,
+          "abs",
+          "?Property_bReadyToPlayAgain@?EN@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2468,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2485,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2503,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          2508,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          2521,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          2529,
+          "abs",
+          "?Property_bIAmServer@?FA@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2539,
+          "abs",
+          "?Property_bIAmServer@?FA@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2574,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2591,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2609,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          2614,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          2627,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          2635,
+          "abs",
+          "?Property_bIAmClient@?FD@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2644,
+          "abs",
+          "?Property_bIAmClient@?FD@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2680,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2697,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2715,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          2720,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          2733,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          2741,
+          "abs",
+          "?Property_bVoiceBanned@?FG@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2751,
+          "abs",
+          "?Property_bVoiceBanned@?FG@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2793,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2812,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2848,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          2863,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          2871,
+          "abs",
+          "?Property_Ping@?FM@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2881,
+          "abs",
+          "?Property_Ping@?FM@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          2955,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2972,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          2990,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          2995,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          3008,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          3016,
+          "abs",
+          "?Property_PlayerVolume@?FP@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3026,
+          "abs",
+          "?Property_PlayerVolume@?FP@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3100,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3117,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3135,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          3140,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          3153,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          3161,
+          "abs",
+          "?Property_PlayerZone@?GC@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3171,
+          "abs",
+          "?Property_PlayerZone@?GC@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3215,
+          "rel32",
+          "??0FString@@QAE@ABV0@@Z"
+        ],
+        [
+          3248,
+          "rel32",
+          "??0FString@@QAE@ABV0@@Z"
+        ],
+        [
+          3257,
+          "rel32",
+          "?NEQ@@YAKVFString@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          3270,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3287,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3305,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          3310,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          3323,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          3331,
+          "abs",
+          "?Property_PlayerName@?GF@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3340,
+          "abs",
+          "?Property_PlayerName@?GF@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3369,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3386,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3404,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          3409,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          3422,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          3430,
+          "abs",
+          "?Property_PlayerID@?GI@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3439,
+          "abs",
+          "?Property_PlayerID@?GI@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3512,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3526,
+          "abs",
+          "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3544,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          3549,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          3562,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          3570,
+          "abs",
+          "?Property_Team@?GL@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3580,
+          "abs",
+          "?Property_Team@?GL@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3617,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3626,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3645,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          3650,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          3663,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          3671,
+          "abs",
+          "?Property_TeamID@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3680,
+          "abs",
+          "?Property_TeamID@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3754,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3763,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3782,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          3787,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          3800,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          3808,
+          "abs",
+          "?Property_VoiceType@?HB@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3818,
+          "abs",
+          "?Property_VoiceType@?HB@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3858,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3867,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3886,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          3891,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          3904,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          3912,
+          "abs",
+          "?Property_bAdmin@?HE@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3921,
+          "abs",
+          "?Property_bAdmin@?HE@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          3960,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3969,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          3988,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          3993,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          4006,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          4014,
+          "abs",
+          "?Property_bIsSpectator@?HH@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4024,
+          "abs",
+          "?Property_bIsSpectator@?HH@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4064,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4073,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4092,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          4097,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          4110,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          4118,
+          "abs",
+          "?Property_bOnlySpectator@?HK@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4128,
+          "abs",
+          "?Property_bOnlySpectator@?HK@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4168,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4177,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4196,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          4201,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          4214,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          4222,
+          "abs",
+          "?Property_bWaitingPlayer@?HN@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4231,
+          "abs",
+          "?Property_bWaitingPlayer@?HN@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4270,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4279,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4298,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          4303,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          4316,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          4324,
+          "abs",
+          "?Property_bReadyToPlay@?IA@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4334,
+          "abs",
+          "?Property_bReadyToPlay@?IA@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4373,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4383,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4405,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          4410,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          4423,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          4431,
+          "abs",
+          "?Property_bOutOfLives@?ID@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4441,
+          "abs",
+          "?Property_bOutOfLives@?ID@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4485,
+          "rel32",
+          "??0FString@@QAE@ABV0@@Z"
+        ],
+        [
+          4518,
+          "rel32",
+          "??0FString@@QAE@ABV0@@Z"
+        ],
+        [
+          4527,
+          "rel32",
+          "?NEQ@@YAKVFString@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          4540,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4557,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4575,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          4580,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          4593,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          4601,
+          "abs",
+          "?Property_CharacterName@?IG@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4611,
+          "abs",
+          "?Property_CharacterName@?IG@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4640,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4657,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4675,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          4680,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          4693,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          4701,
+          "abs",
+          "?Property_MyMeshNum@?IJ@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4711,
+          "abs",
+          "?Property_MyMeshNum@?IJ@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4742,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4759,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4777,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          4782,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          4795,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          4803,
+          "abs",
+          "?Property_bWelcomed@?IM@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4813,
+          "abs",
+          "?Property_bWelcomed@?IM@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4852,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4869,
+          "abs",
+          "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          4905,
+          "abs",
+          "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A"
+        ],
+        [
+          4920,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          4928,
+          "abs",
+          "?Property_StartTime@?JC@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          4934,
+          "abs",
+          "?Property_StartTime@?JC@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268445284,
+        "?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268444578,
+        "?$S1@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": 268452020,
+        "?PrivateStaticClass@APlayerReplicationInfo@@2VUClass@@A": 268444577,
+        "?PrivateStaticClass@UProperty@@2VUClass@@A": 268444576,
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268444579,
+        "?Property_MinimapX@?7??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268452016,
+        "?Property_MinimapY@?L@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268452012,
+        "?Property_MinimapZ@?O@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268452008,
+        "?Property_MinimapYaw@?BB@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268452004,
+        "?Property_Score@?BH@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268452000,
+        "?Property_Deaths@?BK@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451996,
+        "?Property_iNbObjectivesTaken@?BN@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451992,
+        "?Property_Kills@?CA@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451988,
+        "?Property_bHasFlag@?CD@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451984,
+        "?Property_OnlineIDLow@?CG@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451980,
+        "?Property_OnlineIDHigh@?CJ@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451976,
+        "?Property_OnlineFlags@?CM@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451972,
+        "?Property_NumLives@?CP@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451968,
+        "?Property_IsChatting@?DC@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451964,
+        "?Property_allowVoiceChat@?DF@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451960,
+        "?Property_voiceChatQuality@?DI@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451956,
+        "?Property_GlobalScore@?DL@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451952,
+        "?Property_GlobalLevel@?DO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451948,
+        "?Property_GlobalFinishedGamesRatio@?EB@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451944,
+        "?Property_GlobalSpyScore@?EE@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451940,
+        "?Property_GlobalSenScore@?EH@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451936,
+        "?Property_selGadgets@?EK@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451932,
+        "?Property_bReadyToPlayAgain@?EN@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451928,
+        "?Property_bIAmServer@?FA@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451924,
+        "?Property_bIAmClient@?FD@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451920,
+        "?Property_bVoiceBanned@?FG@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451916,
+        "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z": 268444528,
+        "?Property_Ping@?FM@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451912,
+        "?Property_PlayerVolume@?FP@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451908,
+        "?Property_PlayerZone@?GC@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451904,
+        "??0FString@@QAE@ABV0@@Z": 268444582,
+        "?NEQ@@YAKVFString@@0PAVUPackageMap@@PAVUActorChannel@@@Z": 268444581,
+        "?Property_PlayerName@?GF@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451900,
+        "?Property_PlayerID@?GI@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451896,
+        "?Property_Team@?GL@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451892,
+        "?$S2@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": 268451888,
+        "?Property_TeamID@?GO@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451884,
+        "?Property_VoiceType@?HB@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451880,
+        "?Property_bAdmin@?HE@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451876,
+        "?Property_bIsSpectator@?HH@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451872,
+        "?Property_bOnlySpectator@?HK@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451868,
+        "?Property_bWaitingPlayer@?HN@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451864,
+        "?Property_bReadyToPlay@?IA@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451860,
+        "?Property_bOutOfLives@?ID@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451856,
+        "?Property_CharacterName@?IG@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451852,
+        "?Property_MyMeshNum@?IJ@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451848,
+        "?Property_bWelcomed@?IM@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451844,
+        "?Property_StartTime@?JC@??GetOptimizedRepList@APlayerReplicationInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268451840
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "917eb7aee0516976a7f5d77c4d66ab20d9c901ccec2166cb28d4943fe24008f2",
+      "inputs_sha256": "cda4b789f86f0d62f6abfac947b182129b8f174a8e66485fec575c18e47f3dd9"
     }
   },
   {
@@ -2625,7 +5145,592 @@
     },
     "match": {
       "bytes_sha256": "43e8ade0cd6fd745d1ab514e83e6ac24604d264a1b5ba9639f2510a77860a3fa",
-      "inputs_sha256": "87cdfc3c4b4a329e9358a66aa966255b798904de5f39ec8c131e0baa1cce374b"
+      "inputs_sha256": "a9ad3f81234ab89d3011938d20501f97e96f10d447b9f110f42489d372ed9d14"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-team-info-get-optimized-rep-list",
+    "offset": 582352,
+    "size": 1101,
+    "inputs": [
+      "src/versus_team_replication_list.cpp",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/versus_build.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_info.h",
+      "src/versus_net_channel.h",
+      "src/versus_pawn_action_events.h",
+      "src/versus_player_replication_info.h",
+      "src/versus_property.h",
+      "src/versus_team_replication_info.h"
+    ],
+    "rebuilt_symbol": "?GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_team_replication_list.obj src/versus_team_replication_list.cpp",
+    "identification": "Complete 1,101-byte function at RVA 0x8e2d0, directly after AGameReplicationInfo::GetOptimizedRepList and of the same shape. Each of its eight property lookups passes the registered Engine.TeamInfo class (retail 0x10cc7260) as Outer, so the function is identified as that class's GetOptimizedRepList override; the vtable slot was not read. It opens with the inlined AReplicationInfo guard on bSkipActorPropertyReplication and the AActor base call. Member names are the hardcoded property FNames the lookups pass; offsets and widths are the ones the function compares, the two colours are typed by their 32-bit compare, and the two object references are typed UObject* because their script types were not checked. Role gates the list. The flag at 0x2ec bit 2 that gates Score, HomeBase and Size is unnamed in the shared actor header: bNetDirty is a guess and appears only in a comment. bNetInitial gates the other five members. All eight lookups are inlined, so the body does not by itself show link-time code generation; the unit uses the /GL link recipe of the neighbouring APlayerReplicationInfo::GetOptimizedRepList, which calls a link-time convention. The static cache and guard names are the compiler's names for the reconstructed source's function-local statics.",
+    "link_bindings": {
+      "__ehhandler$?GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 280846122,
+        "basis": "The entry installs this CRT frame handler. Its FuncInfo covers the static UProperty caches and the FString comparison operands."
+      },
+      "?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 278431248,
+        "basis": "AActor vtable RVA 0x30bbb8 slot 23 points to this base implementation. AReplicationInfo delegates here when bSkipActorPropertyReplication is clear."
+      },
+      "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": {
+        "va": 282400296,
+        "basis": "The compiler tests and sets one bit per function-local static pointer in this writable guard word."
+      },
+      "?PrivateStaticClass@ATeamInfo@@2VUClass@@A": {
+        "va": 281834080,
+        "basis": "The Engine.TeamInfo registration constructs this UClass. Every lookup uses it as Outer."
+      },
+      "?PrivateStaticClass@UProperty@@2VUClass@@A": {
+        "va": 281839120,
+        "basis": "The Core.Property registered UClass selects the reflected type for the inlined property lookups."
+      },
+      "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": {
+        "va": 277968672,
+        "basis": "The published UObject::StaticFindObject receives UProperty::StaticClass, TeamInfo::StaticClass, two NAME_None values, the hardcoded property name and false."
+      },
+      "?Property_Score@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400292,
+        "basis": "Writable cache for TeamInfo.Score. Its lookup receives NAME_Score (0xb30) and stores the UProperty here."
+      },
+      "?Property_HomeBase@?O@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400288,
+        "basis": "Writable cache for TeamInfo.HomeBase. Its lookup receives NAME_HomeBase (0xb53) and stores the UProperty here."
+      },
+      "?Property_Size@?BB@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400284,
+        "basis": "Writable cache for TeamInfo.Size. Its lookup receives NAME_Size (0x1308ec) and stores the UProperty here."
+      },
+      "??0FString@@QAE@ABV0@@Z": {
+        "va": 277890624,
+        "basis": "The published FString copy constructor constructs the by-value FString comparison operands."
+      },
+      "?NEQ@@YAKVFString@@0PAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 278474432,
+        "basis": "The FString comparison at RVA 0x92ec0 takes both strings by value."
+      },
+      "?Property_TeamName@?BH@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400280,
+        "basis": "Writable cache for TeamInfo.TeamName. Its lookup receives NAME_TeamName (0xb4e) and stores the UProperty here."
+      },
+      "?Property_TeamIndex@?BK@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400276,
+        "basis": "Writable cache for TeamInfo.TeamIndex. Its lookup receives NAME_TeamIndex (0xb50) and stores the UProperty here."
+      },
+      "?Property_TeamIcon@?BN@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400272,
+        "basis": "Writable cache for TeamInfo.TeamIcon. Its lookup receives NAME_TeamIcon (0xb56) and stores the UProperty here."
+      },
+      "?Property_TeamColor@?CA@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400268,
+        "basis": "Writable cache for TeamInfo.TeamColor. Its lookup receives NAME_TeamColor (0xb51) and stores the UProperty here."
+      },
+      "?Property_AltTeamColor@?CD@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282400264,
+        "basis": "Writable cache for TeamInfo.AltTeamColor. Its lookup receives NAME_AltTeamColor (0xb52) and stores the UProperty here."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@UProperty@@2VUClass@@A",
+        "?PrivateStaticClass@ATeamInfo@@2VUClass@@A",
+        "?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z",
+        "??1FString@@QAE@XZ",
+        "?NEQ@@YAKVFString@@0PAVUPackageMap@@PAVUActorChannel@@@Z",
+        "??0FString@@QAE@ABV0@@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$?GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          67,
+          "rel32",
+          "?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          125,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          134,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          153,
+          "abs",
+          "?PrivateStaticClass@ATeamInfo@@2VUClass@@A"
+        ],
+        [
+          158,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          167,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          179,
+          "abs",
+          "?Property_Score@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          189,
+          "abs",
+          "?Property_Score@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          259,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          268,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          287,
+          "abs",
+          "?PrivateStaticClass@ATeamInfo@@2VUClass@@A"
+        ],
+        [
+          292,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          305,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          313,
+          "abs",
+          "?Property_HomeBase@?O@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          323,
+          "abs",
+          "?Property_HomeBase@?O@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          364,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          373,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          392,
+          "abs",
+          "?PrivateStaticClass@ATeamInfo@@2VUClass@@A"
+        ],
+        [
+          397,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          410,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          418,
+          "abs",
+          "?Property_Size@?BB@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          428,
+          "abs",
+          "?Property_Size@?BB@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          494,
+          "rel32",
+          "??0FString@@QAE@ABV0@@Z"
+        ],
+        [
+          523,
+          "rel32",
+          "??0FString@@QAE@ABV0@@Z"
+        ],
+        [
+          532,
+          "rel32",
+          "?NEQ@@YAKVFString@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          545,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          554,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          573,
+          "abs",
+          "?PrivateStaticClass@ATeamInfo@@2VUClass@@A"
+        ],
+        [
+          578,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          591,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          599,
+          "abs",
+          "?Property_TeamName@?BH@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          609,
+          "abs",
+          "?Property_TeamName@?BH@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          646,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          661,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          679,
+          "abs",
+          "?PrivateStaticClass@ATeamInfo@@2VUClass@@A"
+        ],
+        [
+          684,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          697,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          705,
+          "abs",
+          "?Property_TeamIndex@?BK@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          715,
+          "abs",
+          "?Property_TeamIndex@?BK@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          789,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          804,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          822,
+          "abs",
+          "?PrivateStaticClass@ATeamInfo@@2VUClass@@A"
+        ],
+        [
+          827,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          840,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          848,
+          "abs",
+          "?Property_TeamIcon@?BN@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          858,
+          "abs",
+          "?Property_TeamIcon@?BN@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          901,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          910,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          929,
+          "abs",
+          "?PrivateStaticClass@ATeamInfo@@2VUClass@@A"
+        ],
+        [
+          934,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          947,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          955,
+          "abs",
+          "?Property_TeamColor@?CA@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          965,
+          "abs",
+          "?Property_TeamColor@?CA@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          994,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1009,
+          "abs",
+          "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA"
+        ],
+        [
+          1027,
+          "abs",
+          "?PrivateStaticClass@ATeamInfo@@2VUClass@@A"
+        ],
+        [
+          1032,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          1045,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          1053,
+          "abs",
+          "?Property_AltTeamColor@?CD@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ],
+        [
+          1059,
+          "abs",
+          "?Property_AltTeamColor@?CD@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268440794,
+        "?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268440658,
+        "?$S1@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": 268447776,
+        "?PrivateStaticClass@ATeamInfo@@2VUClass@@A": 268440657,
+        "?PrivateStaticClass@UProperty@@2VUClass@@A": 268440656,
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268440659,
+        "?Property_Score@?L@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447772,
+        "?Property_HomeBase@?O@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447768,
+        "?Property_Size@?BB@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447764,
+        "??0FString@@QAE@ABV0@@Z": 268440662,
+        "?NEQ@@YAKVFString@@0PAVUPackageMap@@PAVUActorChannel@@@Z": 268440661,
+        "?Property_TeamName@?BH@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447760,
+        "?Property_TeamIndex@?BK@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447756,
+        "?Property_TeamIcon@?BN@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447752,
+        "?Property_TeamColor@?CA@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447748,
+        "?Property_AltTeamColor@?CD@??GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447744
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0d9257854e7d2e424c5ce09ae40d259c1ce975e576097089714961cd54962b87",
+      "inputs_sha256": "01df30dd95c11f9c0568434ba1d1caa2bce556b68ed0fe70bfa413228b78aef5"
+    }
+  },
+  {
+    "id": "versus-bullet-impact-get-optimized-rep-list",
+    "offset": 584272,
+    "size": 184,
+    "inputs": [
+      "src/versus_bullet_impact_replication.cpp",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/versus_build.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_impact_replication.h",
+      "src/versus_property.h"
+    ],
+    "rebuilt_symbol": "?GetOptimizedRepList@ASBulletImpact@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_bullet_impact_replication.obj src/versus_bullet_impact_replication.cpp",
+    "identification": "Slot 23 of the registered ASBulletImpact vtable at RVA 0x305b50 selects this complete 184-byte override. It calls AActor::GetOptimizedRepList at RVA 0x88610 directly, then, while Role at +0x2de is ROLE_Authority (4), compares bit 12 of the flags at +0x2e8 with the Recent copy and appends the cached UProperty RepIndex at +0x56. The lookup passes the registered Engine.Actor class and the hardcoded name bHidden (0x7f6), which names the bit. The class name comes from the existing destructor record that installs the same vtable; GetOptimizedRepList, the DOREP shape and the argument names follow the AGameReplicationInfo unit at 0x8ca70. VC7.0 /O2 /Gy /GX and VC7.1 /O2 /Gy /GX both reproduce the 184 bytes; VC7.0 also emits the eight alignment NOPs that follow. versus_impact_replication.h repeats the Versus AActor declaration to name bHidden, because the shared header leaves that bit unnamed.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__except_list": {
+        "va": 0,
+        "basis": "The Win32 exception registration chain uses FS:[0]."
+      },
+      "$L5141": {
+        "va": 280842734,
+        "basis": "The entry installs this CRT frame handler. Its FuncInfo covers the one static UProperty cache."
+      },
+      "?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 278431248,
+        "basis": "AActor vtable RVA 0x30bbb8 slot 23 points to this base implementation, called here at RVA 0x8ea85."
+      },
+      "?$S1@?7??GetOptimizedRepList@ASBulletImpact@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": {
+        "va": 282399620,
+        "basis": "The compiler tests and sets bit 0 of this writable guard for the one function-local static pointer."
+      },
+      "?PrivateStaticClass@AActor@@2VUClass@@A": {
+        "va": 281825960,
+        "basis": "The Engine.Actor registered UClass at RVA 0x3c52a8, the Outer of every property lookup in AActor::GetOptimizedRepList at RVA 0x88610."
+      },
+      "?PrivateStaticClass@UProperty@@2VUClass@@A": {
+        "va": 281839120,
+        "basis": "The Core.Property registered UClass selects the reflected type for the property lookup."
+      },
+      "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": {
+        "va": 277968672,
+        "basis": "The published UObject::StaticFindObject receives UProperty::StaticClass, AActor::StaticClass, two NAME_None values, NAME_bHidden and false."
+      },
+      "?Property_bHidden@?7??GetOptimizedRepList@ASBulletImpact@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282399616,
+        "basis": "Writable cache for Actor.bHidden. The lookup at RVA 0x8ead6 receives NAME_bHidden (0x7f6) and stores its UProperty here."
+      }
+    },
+    "match": {
+      "bytes_sha256": "5ae8e5b278efda9503855e8b9a6bfb3188bd1977f33db2870e42e7c20e8c0528",
+      "inputs_sha256": "d95e2c5ee423536716d9abebfb53410f669f40de00275879bb5355e018656362"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-impact-effect-base-get-optimized-rep-list",
+    "offset": 584464,
+    "size": 184,
+    "inputs": [
+      "src/versus_impact_effect_replication.cpp",
+      "src/unreal_containers.h",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/versus_build.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_impact_replication.h",
+      "src/versus_property.h"
+    ],
+    "rebuilt_symbol": "?GetOptimizedRepList@ASImpactEffectBase@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_impact_effect_replication.obj src/versus_impact_effect_replication.cpp",
+    "identification": "Slot 23 of the registered ASImpactEffectBase vtable at RVA 0x305a18 selects this complete 184-byte override; the ASImpactEffectShocker (RVA 0x2f4818) and ASImpactEffectShockerMetal (RVA 0x2f4950) vtables share it. It calls AActor::GetOptimizedRepList at RVA 0x88610 directly, then, while Role at +0x2de is ROLE_Authority (4), compares bit 12 of the flags at +0x2e8 with the Recent copy and appends the cached UProperty RepIndex at +0x56. The lookup passes the registered Engine.Actor class and the hardcoded name bHidden (0x7f6), which names the bit. The class name comes from the existing destructor record that installs the same vtable; GetOptimizedRepList, the DOREP shape and the argument names follow the AGameReplicationInfo unit at 0x8ca70. VC7.0 /O2 /Gy /GX and VC7.1 /O2 /Gy /GX both reproduce the 184 bytes; VC7.0 also emits the eight alignment NOPs that follow. versus_impact_replication.h repeats the Versus AActor declaration to name bHidden, because the shared header leaves that bit unnamed.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__except_list": {
+        "va": 0,
+        "basis": "The Win32 exception registration chain uses FS:[0]."
+      },
+      "$L5141": {
+        "va": 280842702,
+        "basis": "The entry installs this CRT frame handler. Its FuncInfo covers the one static UProperty cache."
+      },
+      "?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 278431248,
+        "basis": "AActor vtable RVA 0x30bbb8 slot 23 points to this base implementation, called here at RVA 0x8eb45."
+      },
+      "?$S1@?7??GetOptimizedRepList@ASImpactEffectBase@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": {
+        "va": 282399612,
+        "basis": "The compiler tests and sets bit 0 of this writable guard for the one function-local static pointer."
+      },
+      "?PrivateStaticClass@AActor@@2VUClass@@A": {
+        "va": 281825960,
+        "basis": "The Engine.Actor registered UClass at RVA 0x3c52a8, the Outer of every property lookup in AActor::GetOptimizedRepList at RVA 0x88610."
+      },
+      "?PrivateStaticClass@UProperty@@2VUClass@@A": {
+        "va": 281839120,
+        "basis": "The Core.Property registered UClass selects the reflected type for the property lookup."
+      },
+      "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": {
+        "va": 277968672,
+        "basis": "The published UObject::StaticFindObject receives UProperty::StaticClass, AActor::StaticClass, two NAME_None values, NAME_bHidden and false."
+      },
+      "?Property_bHidden@?7??GetOptimizedRepList@ASImpactEffectBase@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": {
+        "va": 282399608,
+        "basis": "Writable cache for Actor.bHidden. The lookup at RVA 0x8eb96 receives NAME_bHidden (0x7f6) and stores its UProperty here."
+      }
+    },
+    "match": {
+      "bytes_sha256": "1216d1bd9d306a0f2b076ba62ec6ce9616d0b8b2706480c664783b48f4804fba",
+      "inputs_sha256": "48beef3d52d6edd5d8367b1005c1643a11d1f672e2e5a1d34867f50f6e8a1d26"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -2996,9 +6101,18 @@
         "?Lookup@UnnamedHelper_1bc@@QAEPAVUnnamedTarget@@PAVAActor@@@Z": 268439665
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/GL"
+      ]
+    },
     "match": {
       "bytes_sha256": "7fb7401ce2004f4c1cd92bf72d7af82f58e2ea2f5570d9dce61741903101fd83",
-      "inputs_sha256": "9e2954b5dd1d1db963985ddfed6e918fc63ff682b338d4ddf2d45a540c41f98e"
+      "inputs_sha256": "d36a5c8c307dc70bfc3a6d45e6ae90c4d350b3f8e7a2992885e3791129b0d20c"
     }
   },
   {
@@ -3015,7 +6129,14 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "138b296d85f57569f315e53271901485434ca9cfd1982d3d9b013bc355c2dd15",
-      "inputs_sha256": "e2823fc4ca128e5041a392cfa3406351176f5d56c91f9b5d6045e7a147a57cfc"
+      "inputs_sha256": "40cd688e655f7b9836cacde9b9c4ff6822c114fbf011e9d1447d60bf6dd31b03"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -3076,6 +6197,104 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-fd3ddynamicvertexstream-destructor-copy-8f190",
+    "offset": 586128,
+    "size": 5,
+    "inputs": [
+      "src/versus_d3d_vertex_stream.cpp",
+      "src/versus_d3d_vertex_stream.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_native_class_init.h",
+      "src/versus_name.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_d3d8_interfaces.h",
+      "src/versus_d3d8_format.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_d3d_render_device.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_arrays.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/versus_native_class_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_d3d_vertex_stream.obj src/versus_d3d_vertex_stream.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x6a0b0 (unit versus-fd3ddynamicvertexstream-destructor): the retail bytes at RVA 0x8f190 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1FD3DVertexStream@@UAE@XZ": {
+        "va": 278458416,
+        "basis": "The FD3DVertexStream deleting destructor at 0x69e70 and derived destructor at 0x6a0b0 both call the complete 79-byte destructor at RVA 0x69ea0, which releases the vertex buffer and destroys FD3DResource."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "53c43881250608a75548e4451ccaeefaec6ac15584d465b0f8244292af1600d6",
+      "inputs_sha256": "623045266a3d43f4889353722ced3002b96a562732aad98890057e25f8aa33b2"
+    }
+  },
+  {
+    "id": "versus-fd3ddynamicvertexstream-destructor-copy-8f1a0",
+    "offset": 586144,
+    "size": 5,
+    "inputs": [
+      "src/versus_d3d_vertex_stream.cpp",
+      "src/versus_d3d_vertex_stream.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_native_class_init.h",
+      "src/versus_name.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_d3d8_interfaces.h",
+      "src/versus_d3d8_format.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_d3d_render_device.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_arrays.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/versus_native_class_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_d3d_vertex_stream.obj src/versus_d3d_vertex_stream.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x6a0b0 (unit versus-fd3ddynamicvertexstream-destructor): the retail bytes at RVA 0x8f1a0 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1FD3DVertexStream@@UAE@XZ": {
+        "va": 278458800,
+        "basis": "The FD3DVertexStream deleting destructor at 0x69e70 and derived destructor at 0x6a0b0 both call the complete 79-byte destructor at RVA 0x69ea0, which releases the vertex buffer and destroys FD3DResource."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ec7d2aa54ab353ae3e298f2752ca2bce4eae1ebdb8c1ddeefde03cd044576859",
+      "inputs_sha256": "14bf1e6870480ac44ba4628621db8ee17f4d93a2a11a0f8c7a0fa2276aab0fda"
     }
   },
   {
@@ -3337,9 +6556,18 @@
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268439650
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/GL"
+      ]
+    },
     "match": {
       "bytes_sha256": "7e6fc788a85e15e4a0c55225797921babfc2fc7e26b1b47f419d2662912af23e",
-      "inputs_sha256": "eea2aa379e9133281eb10c633e198ff26f4e313b06940d25e2b5dbd39d879726"
+      "inputs_sha256": "a412e12dbf2e4664c446950b5616fdf4c4d7f4f74544611e92679ebba9926e0c"
     }
   },
   {
@@ -3425,7 +6653,7 @@
     },
     "match": {
       "bytes_sha256": "1dc32527ca9451682cc5c651b1af90100169a72de59c73f5d673a00eb6537179",
-      "inputs_sha256": "2b9fafa7f60c062ed7597c67fbff856f913009a6fe43837af5034df2dfe9d3f3"
+      "inputs_sha256": "808e92284084ea5030d3ba50f52f473976770667a154756dfaa9a557a015f26b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",

@@ -252,6 +252,55 @@
     }
   },
   {
+    "id": "versus-fd3ddynamicvertexstream-destructor-copy-2a06c0",
+    "offset": 2754240,
+    "size": 5,
+    "inputs": [
+      "src/versus_d3d_vertex_stream.cpp",
+      "src/versus_d3d_vertex_stream.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_native_class_init.h",
+      "src/versus_name.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_d3d8_interfaces.h",
+      "src/versus_d3d8_format.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_d3d_render_device.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_arrays.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/versus_native_class_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_d3d_vertex_stream.obj src/versus_d3d_vertex_stream.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x6a0b0 (unit versus-fd3ddynamicvertexstream-destructor): the retail bytes at RVA 0x2a06c0 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1FD3DVertexStream@@UAE@XZ": {
+        "va": 280645264,
+        "basis": "The FD3DVertexStream deleting destructor at 0x69e70 and derived destructor at 0x6a0b0 both call the complete 79-byte destructor at RVA 0x69ea0, which releases the vertex buffer and destroys FD3DResource."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ec9b7d0f42e493f0fde5b78a7953cfbf4c26df1e920c01749963628574d25959",
+      "inputs_sha256": "43dd3f1b3445a71d1c3de122c391adc9ebc1f1a46720d53252b658a1fba6ef1e"
+    }
+  },
+  {
     "id": "rotate-left-2a0710",
     "size": 85,
     "offset": 2754320,
@@ -302,6 +351,40 @@
     }
   },
   {
+    "id": "versus-twin-tree-family-plain-2a0c10",
+    "size": 183,
+    "offset": 2755600,
+    "inputs": [
+      "src/campaign_tree_family_plain.cpp"
+    ],
+    "rebuilt_symbol": "?Erase@?$Tree@V?$MapTraits@HUFItem_48a6c0@@U?$Less@H@stl@@$0A@@stl@@VTContainerAllocator@@@stl@@QAE?AVIterator@12@V312@0@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/campaign_tree_family_plain.obj src/campaign_tree_family_plain.cpp",
+    "link_bindings": {
+      "?EraseSubtree@?$Tree@V?$MapTraits@HUFItem_48a6c0@@U?$Less@H@stl@@$0A@@stl@@VTContainerAllocator@@@stl@@IAEXPAUNode@12@@Z": {
+        "va": 280628112,
+        "basis": "Retail allocator, helper or global referenced by the complete function."
+      },
+      "?Erase@?$Tree@V?$MapTraits@HUFItem_48a6c0@@U?$Less@H@stl@@$0A@@stl@@VTContainerAllocator@@@stl@@QAE?AVIterator@12@V312@@Z": {
+        "va": 280627360,
+        "basis": "Retail allocator, helper or global referenced by the complete function."
+      }
+    },
+    "identification": "Another copy of the Campaign function at RVA 0x48a6c0 (unit campaign-tree-family-plain-48a6c0): the retail bytes at RVA 0x2a0c10 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "438fbdb15637a3e9d5b4fccb0b342cec8932beb5108afc58cd62e072d059ae22",
+      "inputs_sha256": "12b4c582c7885f672c0d0c33d554bd97ba719be83526e13e4831b17436dc605b"
+    }
+  },
+  {
     "id": "table-scalar-delete-2a10b0",
     "size": 30,
     "offset": 2756784,
@@ -333,6 +416,90 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "string-map-erase-range-2a11d0",
+    "offset": 2757072,
+    "size": 183,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_string_map_erase.obj src/versus_mgm_string_map_erase.cpp",
+    "inputs": [
+      "src/versus_mgm_string_map_erase.cpp",
+      "src/versus_build.h"
+    ],
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "rebuilt_symbol": "?erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z",
+    "identification": "VC7.0 std::_Tree<...>::erase(iterator, iterator) at 0x2a11d0 in the Magma menu code, the range erase of a std::map whose nodes hold a 32-byte value, a std::string key with a four-byte mapped value. The period xtree header gives the whole body: a full-range erase clears the tree through _Erase and resets the head node, otherwise the nodes are erased one at a time with the inlined iterator increment. Copy 1 of 2, identical apart from the two call displacements. The mapped type is not identified: the unit instantiates the tree of std::map<std::string, MgmArea *>, a guess that fixes only the four-byte size the code depends on. VC7.1 13.10.3052 emits the same 183 bytes with the same command, so the compiler cannot be told apart and the unit stays a candidate.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?_Erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@@std@@@2@$0A@@std@@@2@@Z": {
+        "va": 280629360,
+        "basis": "Read from the first call operand of this copy: the recursive subtree erase of the same tree instantiation, which is not matched yet."
+      },
+      "?erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z": {
+        "va": 280628576,
+        "basis": "Read from the second call operand of this copy: the single-node erase of the same tree instantiation, which is not matched yet."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "66e2ab3cc626576bf0b97627a8b8ad284a63b1e57dbda6daff4482ca818a4ac4",
+      "inputs_sha256": "56ee9ba4b6f60b6ef2ba896a4f2a9700641f72b788d5ee7d352edbedef9d3a75"
     }
   },
   {
@@ -401,6 +568,55 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-fd3ddynamicvertexstream-destructor-copy-2a13e0",
+    "offset": 2757600,
+    "size": 5,
+    "inputs": [
+      "src/versus_d3d_vertex_stream.cpp",
+      "src/versus_d3d_vertex_stream.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_native_class_init.h",
+      "src/versus_name.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_d3d8_interfaces.h",
+      "src/versus_d3d8_format.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_d3d_render_device.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_arrays.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/versus_native_class_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_d3d_vertex_stream.obj src/versus_d3d_vertex_stream.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x6a0b0 (unit versus-fd3ddynamicvertexstream-destructor): the retail bytes at RVA 0x2a13e0 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1FD3DVertexStream@@UAE@XZ": {
+        "va": 280630000,
+        "basis": "The FD3DVertexStream deleting destructor at 0x69e70 and derived destructor at 0x6a0b0 both call the complete 79-byte destructor at RVA 0x69ea0, which releases the vertex buffer and destroys FD3DResource."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "93ebcf39841c9d0138f238540df73573dcd227bac1d74f5c3d20df4515d5d0b5",
+      "inputs_sha256": "9f55b0190467a2c3f990241f8fa9901ee3662388b31dbad9bc0248a01bd742e8"
     }
   },
   {
@@ -545,6 +761,101 @@
     }
   },
   {
+    "id": "vector-push-back-2a1f90",
+    "offset": 2760592,
+    "size": 102,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_vector_push_back.obj src/versus_mgm_vector_push_back.cpp",
+    "inputs": [
+      "src/versus_mgm_vector_push_back.cpp",
+      "src/versus_build.h",
+      "src/versus_shared_object.h"
+    ],
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "rebuilt_symbol": "?push_back@?$vector@VMgmSharedReference@@V?$allocator@VMgmSharedReference@@@std@@@std@@QAEXABVMgmSharedReference@@@Z",
+    "identification": "VC7.0 std::vector<T>::push_back for a four-byte class element, at 0x2a1f90 in the Magma menu code. The period vector header gives the whole body: while capacity remains it fills one element at the end through the out-of-line uninitialized fill and advances the end pointer, otherwise it calls _Insert_n with the end iterator. Copy 1 of 9 of this member, identical apart from the two call displacements; the call operands of this copy give its fill and _Insert_n. The copies whose fill is the recorded vector-fill-references-2a1ad0 hold counted references to shared objects; the element type of the others is known only as a four-byte class. Every copy is rebuilt from one instantiation, std::vector<MgmSharedReference>, whose class name is invented. VC7.1 13.10.3052 with the same command emits 97 different bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?_Uninit_fill_n@std@@YAXPAVMgmSharedReference@@IABV2@AAV?$allocator@VMgmSharedReference@@@1@U_Nonscalar_ptr_iterator_tag@1@@Z": {
+        "va": 280632016,
+        "basis": "Read from the first call operand of this copy: the recorded uninitialized fill of four-byte elements that the period vector header reaches through _Ufill."
+      },
+      "?_Insert_n@?$vector@VMgmSharedReference@@V?$allocator@VMgmSharedReference@@@std@@@std@@IAEXV?$_Ptrit@VMgmSharedReference@@HPAV1@AAV1@PAV1@AAV1@@2@IABVMgmSharedReference@@@Z": {
+        "va": 280632096,
+        "basis": "Read from the second call operand of this copy: the exception-framed _Insert_n member of the same vector instantiation, which is not matched yet."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "f699f2dc4d0aaea94b6294673d0cc4e8fe926bedd0164ef575d73cfe41dd9042",
+      "inputs_sha256": "7a2f74e28dde80d21aad6b981a5d1b5335f3fdc8465ad88911d35f8a30ea02db"
+    }
+  },
+  {
+    "id": "versus-twin-leaf-2a2070",
+    "offset": 2760816,
+    "size": 20,
+    "rebuilt_symbol": "?Unk_10d3b3c0@UnkType_10d3b3c0@@QAEHH@Z",
+    "inputs": [
+      "src/campaign_leaf_43b3c0.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_43b3c0.obj src/campaign_leaf_43b3c0.cpp",
+    "identification": "Another copy of the Campaign function at RVA 0x43b3c0 (unit campaign-leaf-43b3c0): the retail bytes at RVA 0x2a2070 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "link_bindings": {
+      "?Unk_10a0f390@UnkType_10a0f390@@QAEHHHH@Z": {
+        "va": 279256432,
+        "basis": "Call or jump at +0xd of ?Unk_10d3b3c0@UnkType_10d3b3c0@@QAEHH@Z; the retail operand gives VA 0x10a0f390 (file offset 0x10f390), a function entry in the function map."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "b2556967562a58a43bf4be1cb34fd2860ee88e119b7a9d208945c675c8bac89a",
+      "inputs_sha256": "5f2139b4788934765d8a80ad39fbc0f57922885f1981ad6b93d51ff85761b366"
+    }
+  },
+  {
     "id": "versus-mgm-interpolator-destructor",
     "rebuilt_symbol": "??1MgmInterpolator@@QAE@XZ",
     "inputs": [
@@ -568,9 +879,17 @@
         "basis": "The previously rebuilt engine-buffer release passes the table allocation to GMalloc->Free."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1"
+      ]
+    },
     "match": {
       "bytes_sha256": "35e3eb58278411a3fc59c9563857f8206d737feefa138672457cf3b1e3bf27c7",
-      "inputs_sha256": "70605e34979e594131f18e1bd2dbbf3e16e08c29c1c3e78655308b4579bcb189"
+      "inputs_sha256": "0226e426d810fa04ece4688cc2442803cfc087b279e8f3ab3fa46277be278c1c"
     }
   },
   {
@@ -609,9 +928,17 @@
         "basis": "The float constant 1.0 complements the reversed circular curve."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1"
+      ]
+    },
     "match": {
       "bytes_sha256": "ccb3b8968d6dc30482a4acd84ac89e2d8c1217128fbb61157fb5dd69ef78902e",
-      "inputs_sha256": "d3618c8f8f6cda23fa0d98b5981523dd4088297a1c030419b0cabe6257bb2489"
+      "inputs_sha256": "32a4baa50838995edf922151e0c7bbbe98e23edabb7b61258575b254550dd41b"
     }
   },
   {
@@ -631,9 +958,17 @@
     "offset": 2761984,
     "size": 18,
     "identification": "Looks up the chosen curve and sample of the MGM interpolator. The HUD gauge accesses CircleDecel, mode 6 in the INTERPOLATION string array. The native MGM keyframe scalar interpolation uses the same lookup for nonlinear modes.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "021382f5e2ea23d8c5954c26f0c71b7124188b9b1a719701159aca4b88877731",
-      "inputs_sha256": "39856bbf56c99dd89822dcdb7a1cf34a17af65a10081a800731be226746124b0"
+      "inputs_sha256": "6a761108d3486157cbe1e91d85a83b70eafbb893669889b953c012c0ca3377f9"
     }
   },
   {
@@ -664,9 +999,17 @@
         "basis": "The independently matched typed MGM interpolation table lookup."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1"
+      ]
+    },
     "match": {
       "bytes_sha256": "79b7c582e8204a1511e3ff8e73d66d2a2ab96094b186ed144da0598457735f55",
-      "inputs_sha256": "aa09b0f68ac8f8cc2d201a34afa0fecfe458534f9654f63af8dd2a0fb28980da"
+      "inputs_sha256": "965ec02fbf357684b0ce9cc12b39c2bac8e790c00150c2eee486b1c9e9c364ce"
     }
   },
   {
@@ -693,9 +1036,337 @@
         "basis": "Builds the six sampled curves for this MGM interpolation object."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1"
+      ]
+    },
     "match": {
       "bytes_sha256": "71cd1163b757355eabec440ecc7de847ccd62e2cd88d5ebc64c96265a3e39da1",
-      "inputs_sha256": "3b1b70f794e8928cd107c41d4a9de39e2ad7468d9299713eb6f6bdccdf2c88b6"
+      "inputs_sha256": "092ddc88df1c4943b3862a1d51e72590350199cbad99b5cd72d37abd6bbf0ee1"
+    }
+  },
+  {
+    "id": "versus-mgm-object-create-2a2610",
+    "offset": 2762256,
+    "size": 89,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mgm_object_factories.obj src/versus_mgm_object_factories.cpp",
+    "inputs": [
+      "src/versus_mgm_object_factories.cpp",
+      "src/versus_mgm_allocator.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?CreateMgmObject_2a2610@@YAPAVMgmObject_2b75c0@@XZ",
+    "identification": "Creation function at 0x2a2610 in the Magma menu code: it takes eight bytes from the MGM heap through the inline operator new of versus_mgm_allocator.h, default-constructs the object and returns it, or returns null when the allocation fails; its exception frame releases the allocation if the constructor throws. Copy 1 of 3, identical apart from the constructor called and the frame handler; each copy creates a different eight-byte class, and all are rebuilt from one function. The class and function names are address placeholders: only the size and the default constructor of the class are known. VC7.1 13.10.3052 with the same command emits 88 bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L354": {
+        "va": 280798299,
+        "basis": "The compiler-private frame handler of this copy, read from the operand of the second push of the function; it loads the FuncInfo of this copy and jumps to __CxxFrameHandler."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "The x86 C runtime defines __except_list as the absolute zero offset of the thread exception chain read and written through FS."
+      },
+      "_allocate_engine_buffer": {
+        "va": 279251040,
+        "basis": "The separately matched two-argument engine allocator that the inline MGM operator new forwards to; the first call operand of this copy addresses it."
+      },
+      "??0MgmObject_2b75c0@@QAE@XZ": {
+        "va": 280720832,
+        "basis": "Read from the second call operand of this copy: the default constructor of the class this copy creates."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "572c3397dbbcd445bd4190a40180fd81c14fd478fb4d13590c882bfe283bbfed",
+      "inputs_sha256": "5c07e34f9c8f40c7f37566572419830b9387a064c08c0d0305f18d729b162d08"
+    }
+  },
+  {
+    "id": "versus-mgm-object-create-2a2730",
+    "offset": 2762544,
+    "size": 89,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mgm_object_factories.obj src/versus_mgm_object_factories.cpp",
+    "inputs": [
+      "src/versus_mgm_object_factories.cpp",
+      "src/versus_mgm_allocator.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?CreateMgmObject_2a2610@@YAPAVMgmObject_2b75c0@@XZ",
+    "identification": "Creation function at 0x2a2730 in the Magma menu code: it takes eight bytes from the MGM heap through the inline operator new of versus_mgm_allocator.h, default-constructs the object and returns it, or returns null when the allocation fails; its exception frame releases the allocation if the constructor throws. Copy 2 of 3, identical apart from the constructor called and the frame handler; each copy creates a different eight-byte class, and all are rebuilt from one function. The class and function names are address placeholders: only the size and the default constructor of the class are known. VC7.1 13.10.3052 with the same command emits 88 bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L354": {
+        "va": 280798331,
+        "basis": "The compiler-private frame handler of this copy, read from the operand of the second push of the function; it loads the FuncInfo of this copy and jumps to __CxxFrameHandler."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "The x86 C runtime defines __except_list as the absolute zero offset of the thread exception chain read and written through FS."
+      },
+      "_allocate_engine_buffer": {
+        "va": 279251040,
+        "basis": "The separately matched two-argument engine allocator that the inline MGM operator new forwards to; the first call operand of this copy addresses it."
+      },
+      "??0MgmObject_2b75c0@@QAE@XZ": {
+        "va": 280721232,
+        "basis": "Read from the second call operand of this copy: the default constructor of the class this copy creates."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "c30691eecc92d20466e0229872878eb46e3e7f661e80011899a1d0d9996f6d8b",
+      "inputs_sha256": "b946f12c3a309037a888c6fa063265150682c6b02b819be350e26ef15b8c608d"
+    }
+  },
+  {
+    "id": "versus-mgm-object-create-2a2790",
+    "offset": 2762640,
+    "size": 89,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mgm_object_factories.obj src/versus_mgm_object_factories.cpp",
+    "inputs": [
+      "src/versus_mgm_object_factories.cpp",
+      "src/versus_mgm_allocator.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?CreateMgmObject_2a2610@@YAPAVMgmObject_2b75c0@@XZ",
+    "identification": "Creation function at 0x2a2790 in the Magma menu code: it takes eight bytes from the MGM heap through the inline operator new of versus_mgm_allocator.h, default-constructs the object and returns it, or returns null when the allocation fails; its exception frame releases the allocation if the constructor throws. Copy 3 of 3, identical apart from the constructor called and the frame handler; each copy creates a different eight-byte class, and all are rebuilt from one function. The class and function names are address placeholders: only the size and the default constructor of the class are known. VC7.1 13.10.3052 with the same command emits 88 bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L354": {
+        "va": 280798331,
+        "basis": "The compiler-private frame handler of this copy, read from the operand of the second push of the function; it loads the FuncInfo of this copy and jumps to __CxxFrameHandler."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "The x86 C runtime defines __except_list as the absolute zero offset of the thread exception chain read and written through FS."
+      },
+      "_allocate_engine_buffer": {
+        "va": 279251040,
+        "basis": "The separately matched two-argument engine allocator that the inline MGM operator new forwards to; the first call operand of this copy addresses it."
+      },
+      "??0MgmObject_2b75c0@@QAE@XZ": {
+        "va": 280721312,
+        "basis": "Read from the second call operand of this copy: the default constructor of the class this copy creates."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "f15c3cfbd6a26ac64ed76d97e0c3938583ab03079f9c79c13f5ba01877b117c9",
+      "inputs_sha256": "f597e87207ebd2894fc321dbfe9d6e3ed13e98a2466439163078d5db049b0ee5"
+    }
+  },
+  {
+    "id": "versus-mgm-object-constructor-2a2920",
+    "offset": 2763040,
+    "size": 69,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mgm_object_constructors.obj src/versus_mgm_object_constructors.cpp",
+    "inputs": [
+      "src/versus_mgm_object_constructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??0MgmObject_2a2920@@QAE@XZ",
+    "identification": "Constructor at 0x2a2920 of a 24-byte MGM object, the class that the matched creation functions at 0x2a29c0 and 0x2a2a20 allocate: after its inlined parent constructor it stores the class vtable and default-constructs the member at offset 4, with an exception state that destroys the parent if that constructor throws. Copy 1 of 2, identical apart from the vtable, the member constructor and the frame handler; each copy constructs a different class, and both are rebuilt from one. The class, parent and member names are address placeholders: no evidence names them, and the shape of the parent (a vtable and a destructor of its own) is inferred from the exception state. VC7.1 13.10.3052 emits the same 69 bytes with the same command, so the compiler cannot be told apart and the unit stays a candidate.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L365": {
+        "va": 280798392,
+        "basis": "The compiler-private frame handler of this copy, read from the operand of the second push of the function; it loads the FuncInfo of this copy and jumps to __CxxFrameHandler."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "The x86 C runtime defines __except_list as the absolute zero offset of the thread exception chain read and written through FS."
+      },
+      "??_7MgmObject_2a2920@@6B@": {
+        "va": 280956372,
+        "basis": "Read from the store to the start of the object in this copy: the vtable of the class this copy constructs."
+      },
+      "??0MgmMember_2a27f0@@QAE@XZ": {
+        "va": 280635376,
+        "basis": "Read from the call operand of this copy: the default constructor of the member at offset 4."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "61cebcdf37ba037972fe3f35e9fc847e8cf102461693a7b2f93fb5793596c50d",
+      "inputs_sha256": "022e87b9790cd6ba424630cabbd241fbb851cb6b9830ef094088c95e7740d61c"
+    }
+  },
+  {
+    "id": "versus-mgm-object-constructor-2a2970",
+    "offset": 2763120,
+    "size": 69,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mgm_object_constructors.obj src/versus_mgm_object_constructors.cpp",
+    "inputs": [
+      "src/versus_mgm_object_constructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??0MgmObject_2a2920@@QAE@XZ",
+    "identification": "Constructor at 0x2a2970 of a 24-byte MGM object, the class that the matched creation functions at 0x2a29c0 and 0x2a2a20 allocate: after its inlined parent constructor it stores the class vtable and default-constructs the member at offset 4, with an exception state that destroys the parent if that constructor throws. Copy 2 of 2, identical apart from the vtable, the member constructor and the frame handler; each copy constructs a different class, and both are rebuilt from one. The class, parent and member names are address placeholders: no evidence names them, and the shape of the parent (a vtable and a destructor of its own) is inferred from the exception state. VC7.1 13.10.3052 emits the same 69 bytes with the same command, so the compiler cannot be told apart and the unit stays a candidate.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L365": {
+        "va": 280798392,
+        "basis": "The compiler-private frame handler of this copy, read from the operand of the second push of the function; it loads the FuncInfo of this copy and jumps to __CxxFrameHandler."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "The x86 C runtime defines __except_list as the absolute zero offset of the thread exception chain read and written through FS."
+      },
+      "??_7MgmObject_2a2920@@6B@": {
+        "va": 280956388,
+        "basis": "Read from the store to the start of the object in this copy: the vtable of the class this copy constructs."
+      },
+      "??0MgmMember_2a27f0@@QAE@XZ": {
+        "va": 280635376,
+        "basis": "Read from the call operand of this copy: the default constructor of the member at offset 4."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a05cf392be0f01efc4b32b6925ffcdca44fb17868df6f9a89ebcf6cdee8e5e26",
+      "inputs_sha256": "cad7cdd7b2db9b651d714faf00cbeb03506b3c13a0e9acf7faddd0698a6672c9"
+    }
+  },
+  {
+    "id": "versus-mgm-object-create-2a29c0",
+    "offset": 2763200,
+    "size": 89,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mgm_object_factories.obj src/versus_mgm_object_factories.cpp",
+    "inputs": [
+      "src/versus_mgm_object_factories.cpp",
+      "src/versus_mgm_allocator.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?CreateMgmObject_2a29c0@@YAPAVMgmObject_2a2920@@XZ",
+    "identification": "Creation function at 0x2a29c0 in the Magma menu code: it takes 24 bytes from the MGM heap through the inline operator new of versus_mgm_allocator.h, default-constructs the object and returns it, or returns null when the allocation fails; its exception frame releases the allocation if the constructor throws. Copy 1 of 2, identical apart from the constructor called and the frame handler; each copy creates a different 24-byte class, and all are rebuilt from one function. The class and function names are address placeholders: only the size and the default constructor of the class are known. VC7.1 13.10.3052 with the same command emits 88 bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L372": {
+        "va": 280798331,
+        "basis": "The compiler-private frame handler of this copy, read from the operand of the second push of the function; it loads the FuncInfo of this copy and jumps to __CxxFrameHandler."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "The x86 C runtime defines __except_list as the absolute zero offset of the thread exception chain read and written through FS."
+      },
+      "_allocate_engine_buffer": {
+        "va": 279251040,
+        "basis": "The separately matched two-argument engine allocator that the inline MGM operator new forwards to; the first call operand of this copy addresses it."
+      },
+      "??0MgmObject_2a2920@@QAE@XZ": {
+        "va": 280635680,
+        "basis": "Read from the second call operand of this copy: the default constructor of the class this copy creates."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "8eb41cd02a7167ebc49bd5f6c7a9ff0beacc242ce5b310f9f73bc653cd86037d",
+      "inputs_sha256": "379620e28a5460c94f313c3bc8ae9628080b2d6fec2b97e2376411822c660aaa"
+    }
+  },
+  {
+    "id": "versus-mgm-object-create-2a2a20",
+    "offset": 2763296,
+    "size": 89,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mgm_object_factories.obj src/versus_mgm_object_factories.cpp",
+    "inputs": [
+      "src/versus_mgm_object_factories.cpp",
+      "src/versus_mgm_allocator.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?CreateMgmObject_2a29c0@@YAPAVMgmObject_2a2920@@XZ",
+    "identification": "Creation function at 0x2a2a20 in the Magma menu code: it takes 24 bytes from the MGM heap through the inline operator new of versus_mgm_allocator.h, default-constructs the object and returns it, or returns null when the allocation fails; its exception frame releases the allocation if the constructor throws. Copy 2 of 2, identical apart from the constructor called and the frame handler; each copy creates a different 24-byte class, and all are rebuilt from one function. The class and function names are address placeholders: only the size and the default constructor of the class are known. VC7.1 13.10.3052 with the same command emits 88 bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L372": {
+        "va": 280798331,
+        "basis": "The compiler-private frame handler of this copy, read from the operand of the second push of the function; it loads the FuncInfo of this copy and jumps to __CxxFrameHandler."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "The x86 C runtime defines __except_list as the absolute zero offset of the thread exception chain read and written through FS."
+      },
+      "_allocate_engine_buffer": {
+        "va": 279251040,
+        "basis": "The separately matched two-argument engine allocator that the inline MGM operator new forwards to; the first call operand of this copy addresses it."
+      },
+      "??0MgmObject_2a2920@@QAE@XZ": {
+        "va": 280635760,
+        "basis": "Read from the second call operand of this copy: the default constructor of the class this copy creates."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "75e1cce9f1073943c9b2f0dbbe947d47ff6db0aac6044b0b611d6231ab53307b",
+      "inputs_sha256": "83095fd049d9e8a6b895a89c4e6e02d09409116f29e7dd4b0db480a282fcc5b8"
     }
   },
   {
@@ -730,6 +1401,51 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-mgm-object-destructor-2a2aa0",
+    "offset": 2763424,
+    "size": 67,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mgm_object_destructors.obj src/versus_mgm_object_destructors.cpp",
+    "inputs": [
+      "src/versus_mgm_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??1MgmObject_2a2aa0@@UAE@XZ",
+    "identification": "Compiler-written destructor at 0x2a2aa0 of an MGM object class that declares none: it destroys the member at offset 4 through the destructor at 0x2a0cd0 and then runs the inlined parent destructor, which leaves the parent vtable at 0x10c03304. No vtable of the class itself is stored, which is how the compiler writes an implicit destructor. Copy 1 of 2, identical apart from the frame handler: two classes with the same member type and parent, rebuilt from one. The class, member and parent names are address placeholders; the source of the unit is the class definition, and the constructor defined beside it only makes the compiler emit the destructor. VC7.1 13.10.3052 emits the same 67 bytes with the same command, so the compiler cannot be told apart and the unit stays a candidate.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L384": {
+        "va": 280798392,
+        "basis": "The compiler-private frame handler of this copy, read from the operand of the second push of the function; it loads the FuncInfo of this copy and jumps to __CxxFrameHandler."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "The x86 C runtime defines __except_list as the absolute zero offset of the thread exception chain read and written through FS."
+      },
+      "??1MgmMember_2a0cd0@@QAE@XZ": {
+        "va": 280628432,
+        "basis": "Read from the call operand of this copy: the destructor of the member at offset 4, at 0x2a0cd0 in both copies. It is not matched yet."
+      },
+      "??_7MgmObjectBase_c03304@@6B@": {
+        "va": 281031428,
+        "basis": "Read from the store at the end of this copy: the vtable that the inlined parent destructor leaves in the object."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8492d07156bc7c4544e3d2e50d8453e3dc6c0c2ddbbd45e3e6006339953cf936",
+      "inputs_sha256": "f5300bd347891f585865a9353f4349017f956e1650d7b30ad9905ffe423c19e2"
     }
   },
   {
@@ -788,6 +1504,55 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-fd3ddynamicvertexstream-destructor-copy-2a2cf0",
+    "offset": 2764016,
+    "size": 5,
+    "inputs": [
+      "src/versus_d3d_vertex_stream.cpp",
+      "src/versus_d3d_vertex_stream.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_native_class_init.h",
+      "src/versus_name.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_d3d8_interfaces.h",
+      "src/versus_d3d8_format.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_d3d_render_device.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_arrays.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/versus_native_class_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_d3d_vertex_stream.obj src/versus_d3d_vertex_stream.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x6a0b0 (unit versus-fd3ddynamicvertexstream-destructor): the retail bytes at RVA 0x2a2cf0 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1FD3DVertexStream@@UAE@XZ": {
+        "va": 279251072,
+        "basis": "The FD3DVertexStream deleting destructor at 0x69e70 and derived destructor at 0x6a0b0 both call the complete 79-byte destructor at RVA 0x69ea0, which releases the vertex buffer and destroys FD3DResource."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "58903d505db010c221342b7a9142e02723c8094eb51a8ee59021f84fe4c98754",
+      "inputs_sha256": "33b058a6e53a777a783d3b9a6b34a9e2b24e30a2afce3e0b22dfa00218da5db6"
     }
   },
   {
@@ -855,9 +1620,17 @@
         "basis": "Shared read-only channel scale multiplied on push and divided on pop."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "fb17382bd7500a90e6d84176500e81aaa2c3dae4bf4b1802ea1fd96b973f42af",
-      "inputs_sha256": "4ede66cb783c54d98385d6691b1b8c875a1db770fe5248b04704541267b00259"
+      "inputs_sha256": "f336455deca24723193acf15b3dacefc34fd20d12ac3f406a04f1bd5475f7b0b"
     }
   },
   {
@@ -1286,7 +2059,14 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "910514b9a897c9fa3aaad3f6bc9c7014b7cd2392012ca676ec0b173b711e14f2",
-      "inputs_sha256": "0f9d8c500767e8d45f6ff7105fd18ae0cbef71a681df5d9841e6c8b78ff8d4c0"
+      "inputs_sha256": "8d1dae913666fca6542b31d8a9dd3b22a59037613c4e412b64a6827d2addaace"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -1313,7 +2093,14 @@
     },
     "match": {
       "bytes_sha256": "49581a9c358df9505bcb1b072a33cbcd38d34faae31b30a069673bfca3de5503",
-      "inputs_sha256": "3e88a37f073df48321dd81f207f783a348debb514bbbdc5d290196f2f9f65e0c"
+      "inputs_sha256": "4fef9648426243017661fe98b29a618661e87aa8e559a6fdcf24ba0b42b1058b"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -1353,9 +2140,40 @@
         "basis": "The 4294967296.0f object implements unsigned DWORD to float conversion on x87."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
     "match": {
       "bytes_sha256": "2bf1a06449711ef4af656d9418c5ffa26fd302f8103dac205656badc431b5c18",
-      "inputs_sha256": "4ebc82f3ffdb534fb6eb2c4eba1f2172ae4b010d3acd28e612e7c7b3b59059cb"
+      "inputs_sha256": "e7779e8833ee6cd3f906a23c23b8116416fbd9834b56cdcad005c5303cb00d59"
+    }
+  },
+  {
+    "id": "versus-twin-leaf-2a4810",
+    "offset": 2770960,
+    "size": 99,
+    "rebuilt_symbol": "?Unk_10d281c0@UnkType_10d281c0@@QAEXABV1@0@Z",
+    "inputs": [
+      "src/campaign_leaf_4281c0.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_4281c0.obj src/campaign_leaf_4281c0.cpp",
+    "identification": "Another copy of the Campaign function at RVA 0x4281c0 (unit campaign-leaf-4281c0): the retail bytes at RVA 0x2a4810 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "529dcd4e8254924937107b039e25a1bb7466b1de7ba07452a84aef997e833176",
+      "inputs_sha256": "ee9fef82d5d869d25c9b2b9671466400f4210e9d409c0316f853603106a843b1"
     }
   },
   {
@@ -1372,10 +2190,6 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/versus_mgm_ids.obj src/versus_mgm_ids.cpp",
     "identification": "The MGM area child search calls this getter to return the child ID at +0x24 by value. MSVC returns its four-byte class using a hidden destination, which distinguishes this member from a source-level out parameter.",
-    "match": {
-      "bytes_sha256": "882927cd2d4bab506455a07314226c5d31f3136be456d6b2f0cb52820be5ad56",
-      "inputs_sha256": "d3734305594392b49e0a95eb0af4dee1950d4d0d543bbdcb1f414d12e2445556"
-    },
     "system_headers": {
       "climits": "e573a4ff5dfa556f6fc680e5eb1a31e470e4e954aa957430852b742da0232d67",
       "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
@@ -1404,6 +2218,19 @@
       "xstring": "bd665998b999042dc6771736c928c50e484de29ffcd6c05bf9b1f1492602b28e",
       "xutility": "9d09818488b177bc21962c8f0838ad34a28e1d4989eb28a71039c92ade160bd8",
       "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "882927cd2d4bab506455a07314226c5d31f3136be456d6b2f0cb52820be5ad56",
+      "inputs_sha256": "ed6a4c0344910aa5ab8a065b1c757da6bb25041174b2f2753ecc2958e0d6e6d7"
     }
   },
   {
@@ -1466,10 +2293,6 @@
         "basis": "MSVC x86 converts the final floating-point frame position to an integer through its CRT helper."
       }
     },
-    "match": {
-      "bytes_sha256": "4df29f50af34b2ce5761fc7fd8f93f590a05536edcc948461fbbd2a9e1d6644c",
-      "inputs_sha256": "b8b23243760fd8f33e17ef33ff3fa7f09b9af00b9fef737c7c610cf734634d0e"
-    },
     "system_headers": {
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
       "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
@@ -1498,6 +2321,18 @@
       "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
       "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
       "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "4df29f50af34b2ce5761fc7fd8f93f590a05536edcc948461fbbd2a9e1d6644c",
+      "inputs_sha256": "59e35db8173e800ba5986178383c976300ed4b92fbb806cb55c0bfa1e54bd73b"
     }
   },
   {
@@ -1517,10 +2352,6 @@
     ],
     "rebuilt_symbol": "?SetVisible@MgmArea@@QAEXEE@Z",
     "identification": "MgmArea::SetVisible. Stores its visibility at +0x3d and optionally propagates it to each MgmChild’s +4 visibility field. The measured player, spy and spectator HUD resource methods use this same area operation. Both the prior C reconstruction and this typed member reproduce every measured byte with VC7.0 13.00.9466 and VC7.1 13.10.3052 /O2 /Gy. VC7.0 also reproduces the retail alignment padding. These instructions do not identify the original compiler.",
-    "match": {
-      "bytes_sha256": "1ee5447ff6747700b7f0c172ae487764ffc826aee825e4a6d3b85f03c7ab9419",
-      "inputs_sha256": "8e923f00418d5c9dbf9f4e7d8c6972318ab1de2edd3b55b9c3bffcd7d0dfaa74"
-    },
     "system_headers": {
       "climits": "e573a4ff5dfa556f6fc680e5eb1a31e470e4e954aa957430852b742da0232d67",
       "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
@@ -1549,6 +2380,18 @@
       "xstring": "bd665998b999042dc6771736c928c50e484de29ffcd6c05bf9b1f1492602b28e",
       "xutility": "9d09818488b177bc21962c8f0838ad34a28e1d4989eb28a71039c92ade160bd8",
       "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "1ee5447ff6747700b7f0c172ae487764ffc826aee825e4a6d3b85f03c7ab9419",
+      "inputs_sha256": "83a6fbb2c8e60a32702594234d83f95c521decff0ffe97bc605ebbd6a34e3615"
     }
   },
   {
@@ -1559,7 +2402,7 @@
       "src/versus_component_timing.c"
     ],
     "rebuilt_symbol": "@run_children@4",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_component_timing.obj src/versus_component_timing.c",
     "identification": "Complete indexed Versus method at RVA 0x2a49b0. Calls the child update method for every child when the component is enabled. The same original C source rebuilds all measured instructions with both VC7.0 13.00.9466 and VC7.1 13.10.3052 /O2 /Gy. VC7.0’s complete alignment tail also matches the following retail NOPs; the compiler discriminator used by the earlier attribution does not distinguish this function.",
     "link_bindings": {
@@ -1570,7 +2413,15 @@
     },
     "match": {
       "bytes_sha256": "b52150c24c572b740db854007400f4cf35c0f267dac927501bd06c5c64979754",
-      "inputs_sha256": "bdc06cd0da019233f813243e3123f9c91c58aefd249663561fcbe58949391ccb"
+      "inputs_sha256": "612690b3b9900f4109e6bdabc951e0b8f3e62a95d3b4ebc06809286916911046"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -1590,10 +2441,6 @@
     ],
     "rebuilt_symbol": "?SetPlaying@MgmArea@@QAEXE@Z",
     "identification": "MgmArea::SetPlaying. Stores its playback state at +0x3c if it changed and forwards the changed state to virtual slot 5 of every child content. MgmPlayerHud::UpdateClock calls it when the final minute begins. Both the prior C reconstruction and this typed member reproduce every measured byte with VC7.0 13.00.9466 and VC7.1 13.10.3052 /O2 /Gy. VC7.0 also reproduces the retail alignment padding. These instructions do not identify the original compiler.",
-    "match": {
-      "bytes_sha256": "780a2ee40c76ff663d570e22f98c8edd787f6581ff336db1a9f47fb562bb8c57",
-      "inputs_sha256": "2a81ffc948ad8b70f17afc8ae7b87a789f95f037c4f989c411d3cd26d15b9d74"
-    },
     "system_headers": {
       "climits": "e573a4ff5dfa556f6fc680e5eb1a31e470e4e954aa957430852b742da0232d67",
       "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
@@ -1622,6 +2469,18 @@
       "xstring": "bd665998b999042dc6771736c928c50e484de29ffcd6c05bf9b1f1492602b28e",
       "xutility": "9d09818488b177bc21962c8f0838ad34a28e1d4989eb28a71039c92ade160bd8",
       "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "780a2ee40c76ff663d570e22f98c8edd787f6581ff336db1a9f47fb562bb8c57",
+      "inputs_sha256": "df740259f5b0933073a0e624f30b033f6a6bbb6bbf3738816e478671afcc4b95"
     }
   },
   {
@@ -1648,10 +2507,6 @@
         "basis": "Evaluates the child keys then calls content vtable slot 7 with the requested playback position."
       }
     },
-    "match": {
-      "bytes_sha256": "957d55839b848d4883109d08a44160d1175c879961a7ab6508e73f12daeeae74",
-      "inputs_sha256": "173f29cfa829a84517b778780992aa0a7998fde807098083472c00d94ce58d87"
-    },
     "system_headers": {
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
       "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
@@ -1680,6 +2535,18 @@
       "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
       "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
       "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "957d55839b848d4883109d08a44160d1175c879961a7ab6508e73f12daeeae74",
+      "inputs_sha256": "247f05447546b4a1a3b53640212911044a9775faeab04a69e258e3781befc55f"
     }
   },
   {
@@ -1706,10 +2573,6 @@
         "basis": "Evaluates the child keys then calls the content tick with the timeline position and delta."
       }
     },
-    "match": {
-      "bytes_sha256": "9ae825f6ada528eb3951cf4ef0b2295f35830538d2c8da9edcc78db8d08f60b1",
-      "inputs_sha256": "ffebb149ff5e03adc63cb13931be9d140df8d526ab5079dd1b7063192d767135"
-    },
     "system_headers": {
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
       "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
@@ -1738,6 +2601,18 @@
       "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
       "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
       "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9ae825f6ada528eb3951cf4ef0b2295f35830538d2c8da9edcc78db8d08f60b1",
+      "inputs_sha256": "cbd990789ae28c0d19bc4f9f1f2d0f57fe3d42e08fc92bee39f89825e6be295c"
     }
   },
   {
@@ -1758,10 +2633,6 @@
     "rebuilt_symbol": "?GetBounds@MgmArea@@QBEAAUMgmImageRegion@@AAU2@@Z",
     "identification": "MgmArea::GetBounds. At 0x230a63 and 0x230abf the HUD supplies an eight-byte rectangle to this function. It obtains each child content’s bounds at virtual slot 4 and accumulates the minimum left/top and maximum right/bottom signed coordinates. The return value points to the caller’s output region.",
     "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "fa49b646e7f85e9ad816250c45b13cc61df24c36ccacf749c558d56f326361b5",
-      "inputs_sha256": "9471592fd1fc7bfd1a5bb32fca98b078353edfb42ec3a638518e0fff3e1df652"
-    },
     "system_headers": {
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
       "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
@@ -1790,6 +2661,18 @@
       "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
       "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
       "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "fa49b646e7f85e9ad816250c45b13cc61df24c36ccacf749c558d56f326361b5",
+      "inputs_sha256": "0f90d939902fedf36bb6f0ce61b726243ba7d8599d91d1e4c06bf78069417b4a"
     }
   },
   {
@@ -1812,10 +2695,6 @@
         "va": 280643712,
         "basis": "The MGM area child search calls this getter to return the child ID at +0x24 by value. MSVC returns its four-byte class using a hidden destination, which distinguishes this member from a source-level out parameter."
       }
-    },
-    "match": {
-      "bytes_sha256": "dc2828f54e4de1cad62123478353dc5e3893aad13e5d72c397275b11d0e3b16c",
-      "inputs_sha256": "a03a9463e5b61d88c60a614b70cef977d356da24ec35f18d576fadae56a126ee"
     },
     "system_headers": {
       "climits": "e573a4ff5dfa556f6fc680e5eb1a31e470e4e954aa957430852b742da0232d67",
@@ -1845,6 +2724,74 @@
       "xstring": "bd665998b999042dc6771736c928c50e484de29ffcd6c05bf9b1f1492602b28e",
       "xutility": "9d09818488b177bc21962c8f0838ad34a28e1d4989eb28a71039c92ade160bd8",
       "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "dc2828f54e4de1cad62123478353dc5e3893aad13e5d72c397275b11d0e3b16c",
+      "inputs_sha256": "510becd4511c47dd7baf1923e37db72876c4bba7c52541230ca26daffdddd220"
+    }
+  },
+  {
+    "id": "vector-copy-backward-4-2a4bb0",
+    "offset": 2771888,
+    "size": 40,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_vector_push_back.obj src/versus_mgm_vector_push_back.cpp",
+    "inputs": [
+      "src/versus_mgm_vector_push_back.cpp",
+      "src/versus_build.h",
+      "src/versus_shared_object.h"
+    ],
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "rebuilt_symbol": "?copy_backward@std@@YA?AV?$_Ptrit@VMgmSharedReference@@HPAV1@AAV1@PAV1@AAV1@@1@V21@00@Z",
+    "identification": "VC7.0 std::copy_backward for a vector iterator over a four-byte class element, at 0x2a4bb0 in the Magma menu code: the period algorithm header copies the range from its end with the plain member assignment of the element and returns the destination iterator through the hidden result. It stands before the _Insert_n at 0x2a4be0 that the matched push_back copy at 0x2a5010 calls, so it belongs to that vector, whose element type is known only as a four-byte class with a plain copy. The unit rebuilds it from the std::vector<MgmSharedReference> instantiation of the push_back units, whose class name is invented and whose assignment is the implicit one. VC7.1 13.10.3052 with the same command emits a different, 34-byte function.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "0929c86f6d5331fa7c5cede0e9a3f7fa06140779fcae0cee85b21e1ff2fc0408",
+      "inputs_sha256": "6ab8c52d1e8f361d0b3349481403d7d2dd502f9010969938444441c9ec0a6b95"
     }
   },
   {
@@ -1882,6 +2829,71 @@
     }
   },
   {
+    "id": "vector-push-back-2a5010",
+    "offset": 2773008,
+    "size": 102,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_vector_push_back.obj src/versus_mgm_vector_push_back.cpp",
+    "inputs": [
+      "src/versus_mgm_vector_push_back.cpp",
+      "src/versus_build.h",
+      "src/versus_shared_object.h"
+    ],
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "rebuilt_symbol": "?push_back@?$vector@VMgmSharedReference@@V?$allocator@VMgmSharedReference@@@std@@@std@@QAEXABVMgmSharedReference@@@Z",
+    "identification": "VC7.0 std::vector<T>::push_back for a four-byte class element, at 0x2a5010 in the Magma menu code. The period vector header gives the whole body: while capacity remains it fills one element at the end through the out-of-line uninitialized fill and advances the end pointer, otherwise it calls _Insert_n with the end iterator. Copy 2 of 9 of this member, identical apart from the two call displacements; the call operands of this copy give its fill and _Insert_n. The copies whose fill is the recorded vector-fill-references-2a1ad0 hold counted references to shared objects; the element type of the others is known only as a four-byte class. Every copy is rebuilt from one instantiation, std::vector<MgmSharedReference>, whose class name is invented. VC7.1 13.10.3052 with the same command emits 97 different bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?_Uninit_fill_n@std@@YAXPAVMgmSharedReference@@IABV2@AAV?$allocator@VMgmSharedReference@@@1@U_Nonscalar_ptr_iterator_tag@1@@Z": {
+        "va": 280672320,
+        "basis": "Read from the first call operand of this copy: the recorded uninitialized fill of four-byte elements that the period vector header reaches through _Ufill."
+      },
+      "?_Insert_n@?$vector@VMgmSharedReference@@V?$allocator@VMgmSharedReference@@@std@@@std@@IAEXV?$_Ptrit@VMgmSharedReference@@HPAV1@AAV1@PAV1@AAV1@@2@IABVMgmSharedReference@@@Z": {
+        "va": 280644576,
+        "basis": "Read from the second call operand of this copy: the exception-framed _Insert_n member of the same vector instantiation, which is not matched yet."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "7ebd8c62039f0ce00de1e971739714ff11686a1cb20c0687d21015b6a483d2ab",
+      "inputs_sha256": "5b17e74a441d943077f25b60498b012b33ede17e945bb63ddfbaaa76f674ff02"
+    }
+  },
+  {
     "id": "versus-leaf-2a5090",
     "offset": 2773136,
     "size": 12,
@@ -1895,10 +2907,6 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/versus_mgm_ids.obj src/versus_mgm_ids.cpp",
     "identification": "The MGM package lookup calls this getter for each area or page, returning the ID stored at +0x20 by value. P_HudATT and A_JaugeEnergie match the IDs in the shipped Hud.mgm package.",
-    "match": {
-      "bytes_sha256": "9a634b06cf67a6a46d9d1999aa003d3390bc89406ef199d448c5c6d66568e1e9",
-      "inputs_sha256": "6ba8c8995cd2bf4a692fcfd288a462f83b91fc6bc64b0f010c9abae5734f8e06"
-    },
     "system_headers": {
       "climits": "e573a4ff5dfa556f6fc680e5eb1a31e470e4e954aa957430852b742da0232d67",
       "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
@@ -1927,6 +2935,19 @@
       "xstring": "bd665998b999042dc6771736c928c50e484de29ffcd6c05bf9b1f1492602b28e",
       "xutility": "9d09818488b177bc21962c8f0838ad34a28e1d4989eb28a71039c92ade160bd8",
       "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "9a634b06cf67a6a46d9d1999aa003d3390bc89406ef199d448c5c6d66568e1e9",
+      "inputs_sha256": "16480ff57cdd21e9ebe1086cec3c0a7780af7abb1b337314dba764d14e5bd89b"
     }
   },
   {
@@ -2049,10 +3070,6 @@
         "basis": "The MGM package lookup calls this getter for each area or page, returning the ID stored at +0x20 by value. P_HudATT and A_JaugeEnergie match the IDs in the shipped Hud.mgm package."
       }
     },
-    "match": {
-      "bytes_sha256": "6a5ade839ade50cf52d1019af1cbd4528a77775053394938f92369b8f4004ecf",
-      "inputs_sha256": "3c9883215f33029916e4a6cf1534a7d8c85179e39fd3efe483a99427c7613515"
-    },
     "system_headers": {
       "climits": "e573a4ff5dfa556f6fc680e5eb1a31e470e4e954aa957430852b742da0232d67",
       "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
@@ -2081,6 +3098,19 @@
       "xstring": "bd665998b999042dc6771736c928c50e484de29ffcd6c05bf9b1f1492602b28e",
       "xutility": "9d09818488b177bc21962c8f0838ad34a28e1d4989eb28a71039c92ade160bd8",
       "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "6a5ade839ade50cf52d1019af1cbd4528a77775053394938f92369b8f4004ecf",
+      "inputs_sha256": "758f6e6ba4248f6d7b45c29975838b109f0b1b92a21f70cb4959502ae721cd89"
     }
   },
   {
@@ -2136,7 +3166,14 @@
     },
     "match": {
       "bytes_sha256": "5a65dc8d308dfee8ae716024000227a97ea412700a82c68bf17657d5a22e3e55",
-      "inputs_sha256": "6cf824b2062bf2b37ffa969ce9bc39340a82301956439bc81ed36cadd40584ff"
+      "inputs_sha256": "e5dcea9638579c34272f95a1af522e4da2406f98a8b28b766b0df436667d586a"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -2170,6 +3207,74 @@
     }
   },
   {
+    "id": "versus-mgm-page-stack-vector-copy-copy-2a53d0",
+    "offset": 2773968,
+    "size": 40,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /MD /EHs /c /Folocal/versus_mgm_page_stack.obj src/versus_mgm_page_stack.cpp",
+    "inputs": [
+      "src/versus_mgm_page_stack.cpp",
+      "src/versus_mgm_allocator.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_page_stack.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h"
+    ],
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "rebuilt_symbol": "?_Ucopy@?$vector@UMgmPageStackEntry@@V?$allocator@UMgmPageStackEntry@@@std@@@std@@IAEPAUMgmPageStackEntry@@V?$_Ptrit@UMgmPageStackEntry@@HPAU1@AAU1@PAU1@AAU1@@2@0PAU3@@Z",
+    "identification": "Another copy of the Versus function at RVA 0x29f860 (unit versus-mgm-page-stack-vector-copy): the retail bytes at RVA 0x2a53d0 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?_Uninit_copy@std@@YAPAUMgmPageStackEntry@@V?$_Ptrit@UMgmPageStackEntry@@HPAU1@AAU1@PAU1@AAU1@@1@0PAU2@AAV?$allocator@UMgmPageStackEntry@@@1@U_Nonscalar_ptr_iterator_tag@1@@Z": {
+        "va": 280690016,
+        "basis": "The existing complete 43-byte construct-range-2a9140 unit copies eight-byte elements to uninitialized storage; this period std::vector instantiation supplies the exact typed specialization."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "eb71ce6bc0624d020c509fbb300eccf0d8c3277979378eb6bc9df5163cd9ff3f",
+      "inputs_sha256": "ec4cfa2f53c97d6ca4cd16f89b790b0c8932104ae1fc3fa94907a893eef1a239"
+    }
+  },
+  {
     "id": "entry-storage-2a5730",
     "offset": 2774832,
     "size": 42,
@@ -2197,6 +3302,239 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "string-map-find-2a5760",
+    "offset": 2774880,
+    "size": 103,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_string_map_erase.obj src/versus_mgm_string_map_erase.cpp",
+    "inputs": [
+      "src/versus_mgm_string_map_erase.cpp",
+      "src/versus_build.h"
+    ],
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "rebuilt_symbol": "?find@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+    "identification": "VC7.0 std::_Tree<...>::find at 0x2a5760 in the Magma menu code, the key lookup of a std::map with a std::string key and a four-byte mapped value. The period xtree header gives the whole body: the lower bound of the key, then one inlined std::string comparison that turns a greater node into end(). It is rebuilt from the tree of std::map<std::string, MgmArea *> that the range erase units instantiate; the mapped type is a guess that fixes only its four-byte size. The const and non-const members compile to the same bytes, so which of the two this address holds is not known. VC7.1 13.10.3052 emits the same 103 bytes with the same command, so the compiler cannot be told apart and the unit stays a candidate.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?_Lbound@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@@std@@@2@$0A@@std@@@std@@IBEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@@std@@@2@$0A@@std@@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z": {
+        "va": 280646464,
+        "basis": "Read from the first call operand: the lower-bound search of the same tree instantiation, which is not matched yet."
+      },
+      "?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z": {
+        "va": 280646000,
+        "basis": "Read from the second call operand: the std::string comparison that orders the keys, which is not matched yet."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c77c25a0f2d661e058deb77079325b9da2549888a449b00c0240645476d2cb8c",
+      "inputs_sha256": "9cc132a0895f9267a1601414bb8fad7dde872b87bcd7299716e2dd153af36c63"
+    }
+  },
+  {
+    "id": "vector-push-back-2a57d0",
+    "offset": 2774992,
+    "size": 102,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_vector_push_back.obj src/versus_mgm_vector_push_back.cpp",
+    "inputs": [
+      "src/versus_mgm_vector_push_back.cpp",
+      "src/versus_build.h",
+      "src/versus_shared_object.h"
+    ],
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "rebuilt_symbol": "?push_back@?$vector@VMgmSharedReference@@V?$allocator@VMgmSharedReference@@@std@@@std@@QAEXABVMgmSharedReference@@@Z",
+    "identification": "VC7.0 std::vector<T>::push_back for a four-byte class element, at 0x2a57d0 in the Magma menu code. The period vector header gives the whole body: while capacity remains it fills one element at the end through the out-of-line uninitialized fill and advances the end pointer, otherwise it calls _Insert_n with the end iterator. Copy 3 of 9 of this member, identical apart from the two call displacements; the call operands of this copy give its fill and _Insert_n. The copies whose fill is the recorded vector-fill-references-2a1ad0 hold counted references to shared objects; the element type of the others is known only as a four-byte class. Every copy is rebuilt from one instantiation, std::vector<MgmSharedReference>, whose class name is invented. VC7.1 13.10.3052 with the same command emits 97 different bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?_Uninit_fill_n@std@@YAXPAVMgmSharedReference@@IABV2@AAV?$allocator@VMgmSharedReference@@@1@U_Nonscalar_ptr_iterator_tag@1@@Z": {
+        "va": 280672320,
+        "basis": "Read from the first call operand of this copy: the recorded uninitialized fill of four-byte elements that the period vector header reaches through _Ufill."
+      },
+      "?_Insert_n@?$vector@VMgmSharedReference@@V?$allocator@VMgmSharedReference@@@std@@@std@@IAEXV?$_Ptrit@VMgmSharedReference@@HPAV1@AAV1@PAV1@AAV1@@2@IABVMgmSharedReference@@@Z": {
+        "va": 280646720,
+        "basis": "Read from the second call operand of this copy: the exception-framed _Insert_n member of the same vector instantiation, which is not matched yet."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "48459ff34ac847373bc2c7371c7fe44ee0711d360e51323cc1ac725663a6b312",
+      "inputs_sha256": "abb95ae6d446c843cede63d9263fd39460a4c254ef01cdd8bdef374cdd8e1315"
+    }
+  },
+  {
+    "id": "string-map-erase-range-2a5d00",
+    "offset": 2776320,
+    "size": 183,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_string_map_erase.obj src/versus_mgm_string_map_erase.cpp",
+    "inputs": [
+      "src/versus_mgm_string_map_erase.cpp",
+      "src/versus_build.h"
+    ],
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "rebuilt_symbol": "?erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z",
+    "identification": "VC7.0 std::_Tree<...>::erase(iterator, iterator) at 0x2a5d00 in the Magma menu code, the range erase of a std::map whose nodes hold a 32-byte value, a std::string key with a four-byte mapped value. The period xtree header gives the whole body: a full-range erase clears the tree through _Erase and resets the head node, otherwise the nodes are erased one at a time with the inlined iterator increment. Copy 2 of 2, identical apart from the two call displacements. The mapped type is not identified: the unit instantiates the tree of std::map<std::string, MgmArea *>, a guess that fixes only the four-byte size the code depends on. VC7.1 13.10.3052 emits the same 183 bytes with the same command, so the compiler cannot be told apart and the unit stays a candidate.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?_Erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@@std@@@2@$0A@@std@@@2@@Z": {
+        "va": 280648544,
+        "basis": "Read from the first call operand of this copy: the recursive subtree erase of the same tree instantiation, which is not matched yet."
+      },
+      "?erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVMgmArea@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z": {
+        "va": 280647744,
+        "basis": "Read from the second call operand of this copy: the single-node erase of the same tree instantiation, which is not matched yet."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "62648859b090898e9edc20fee07096dd20286c57fcea07bf547d4fb6a4dceb71",
+      "inputs_sha256": "b589d9c737c7b459396834e24e6ebb3626c17e039821c97b9e8de091af6aeb73"
     }
   },
   {
@@ -2675,6 +4013,74 @@
     }
   },
   {
+    "id": "versus-mgm-page-stack-vector-copy-copy-2a7190",
+    "offset": 2781584,
+    "size": 40,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /MD /EHs /c /Folocal/versus_mgm_page_stack.obj src/versus_mgm_page_stack.cpp",
+    "inputs": [
+      "src/versus_mgm_page_stack.cpp",
+      "src/versus_mgm_allocator.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_page_stack.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h"
+    ],
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "rebuilt_symbol": "?_Ucopy@?$vector@UMgmPageStackEntry@@V?$allocator@UMgmPageStackEntry@@@std@@@std@@IAEPAUMgmPageStackEntry@@V?$_Ptrit@UMgmPageStackEntry@@HPAU1@AAU1@PAU1@AAU1@@2@0PAU3@@Z",
+    "identification": "Another copy of the Versus function at RVA 0x29f860 (unit versus-mgm-page-stack-vector-copy): the retail bytes at RVA 0x2a7190 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?_Uninit_copy@std@@YAPAUMgmPageStackEntry@@V?$_Ptrit@UMgmPageStackEntry@@HPAU1@AAU1@PAU1@AAU1@@1@0PAU2@AAV?$allocator@UMgmPageStackEntry@@@1@U_Nonscalar_ptr_iterator_tag@1@@Z": {
+        "va": 280631904,
+        "basis": "The existing complete 43-byte construct-range-2a9140 unit copies eight-byte elements to uninitialized storage; this period std::vector instantiation supplies the exact typed specialization."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "707db4dee1edf30e055c77e42e8f240359faa94ba4e7d4fd470bed98224a2652",
+      "inputs_sha256": "871c32abef9d9defca3c84d9a51b10c6f6cb65d7afaf5d2737a55ee4a04da10d"
+    }
+  },
+  {
     "id": "vector-fill-end-4-2a71c0",
     "size": 39,
     "offset": 2781632,
@@ -2702,6 +4108,71 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "vector-push-back-2a7640",
+    "offset": 2782784,
+    "size": 102,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_vector_push_back.obj src/versus_mgm_vector_push_back.cpp",
+    "inputs": [
+      "src/versus_mgm_vector_push_back.cpp",
+      "src/versus_build.h",
+      "src/versus_shared_object.h"
+    ],
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "rebuilt_symbol": "?push_back@?$vector@VMgmSharedReference@@V?$allocator@VMgmSharedReference@@@std@@@std@@QAEXABVMgmSharedReference@@@Z",
+    "identification": "VC7.0 std::vector<T>::push_back for a four-byte class element, at 0x2a7640 in the Magma menu code. The period vector header gives the whole body: while capacity remains it fills one element at the end through the out-of-line uninitialized fill and advances the end pointer, otherwise it calls _Insert_n with the end iterator. Copy 4 of 9 of this member, identical apart from the two call displacements; the call operands of this copy give its fill and _Insert_n. The copies whose fill is the recorded vector-fill-references-2a1ad0 hold counted references to shared objects; the element type of the others is known only as a four-byte class. Every copy is rebuilt from one instantiation, std::vector<MgmSharedReference>, whose class name is invented. VC7.1 13.10.3052 with the same command emits 97 different bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?_Uninit_fill_n@std@@YAXPAVMgmSharedReference@@IABV2@AAV?$allocator@VMgmSharedReference@@@1@U_Nonscalar_ptr_iterator_tag@1@@Z": {
+        "va": 280632016,
+        "basis": "Read from the first call operand of this copy: the recorded uninitialized fill of four-byte elements that the period vector header reaches through _Ufill."
+      },
+      "?_Insert_n@?$vector@VMgmSharedReference@@V?$allocator@VMgmSharedReference@@@std@@@std@@IAEXV?$_Ptrit@VMgmSharedReference@@HPAV1@AAV1@PAV1@AAV1@@2@IABVMgmSharedReference@@@Z": {
+        "va": 280654320,
+        "basis": "Read from the second call operand of this copy: the exception-framed _Insert_n member of the same vector instantiation, which is not matched yet."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "a7556334b4e4dcc1e44142d9052fcb93b412dfd43c54c5e244bc8f2b2932e24b",
+      "inputs_sha256": "e3220e9cb475403c0d1f87c623623d894371e58c8d3ab80bfbf116363c0bb5dc"
     }
   },
   {
@@ -3281,6 +4752,71 @@
     }
   },
   {
+    "id": "vector-push-back-2a8380",
+    "offset": 2786176,
+    "size": 102,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_vector_push_back.obj src/versus_mgm_vector_push_back.cpp",
+    "inputs": [
+      "src/versus_mgm_vector_push_back.cpp",
+      "src/versus_build.h",
+      "src/versus_shared_object.h"
+    ],
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "rebuilt_symbol": "?push_back@?$vector@VMgmSharedReference@@V?$allocator@VMgmSharedReference@@@std@@@std@@QAEXABVMgmSharedReference@@@Z",
+    "identification": "VC7.0 std::vector<T>::push_back for a four-byte class element, at 0x2a8380 in the Magma menu code. The period vector header gives the whole body: while capacity remains it fills one element at the end through the out-of-line uninitialized fill and advances the end pointer, otherwise it calls _Insert_n with the end iterator. Copy 5 of 9 of this member, identical apart from the two call displacements; the call operands of this copy give its fill and _Insert_n. The copies whose fill is the recorded vector-fill-references-2a1ad0 hold counted references to shared objects; the element type of the others is known only as a four-byte class. Every copy is rebuilt from one instantiation, std::vector<MgmSharedReference>, whose class name is invented. VC7.1 13.10.3052 with the same command emits 97 different bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?_Uninit_fill_n@std@@YAXPAVMgmSharedReference@@IABV2@AAV?$allocator@VMgmSharedReference@@@1@U_Nonscalar_ptr_iterator_tag@1@@Z": {
+        "va": 280632016,
+        "basis": "Read from the first call operand of this copy: the recorded uninitialized fill of four-byte elements that the period vector header reaches through _Ufill."
+      },
+      "?_Insert_n@?$vector@VMgmSharedReference@@V?$allocator@VMgmSharedReference@@@std@@@std@@IAEXV?$_Ptrit@VMgmSharedReference@@HPAV1@AAV1@PAV1@AAV1@@2@IABVMgmSharedReference@@@Z": {
+        "va": 280657680,
+        "basis": "Read from the second call operand of this copy: the exception-framed _Insert_n member of the same vector instantiation, which is not matched yet."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "9ba4b34c8fe9b75314601f367e7e6d5bf0cc7240cb84944a906596fe0952e8a9",
+      "inputs_sha256": "7a8aa699a17e5856ffdf29d7039c0a8620cb8094b1352e58ee27646c224891a4"
+    }
+  },
+  {
     "id": "table-scalar-delete-2a85c0",
     "size": 30,
     "offset": 2786752,
@@ -3784,6 +5320,74 @@
     }
   },
   {
+    "id": "versus-mgm-page-stack-vector-copy-copy-2aa3a0",
+    "offset": 2794400,
+    "size": 40,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /MD /EHs /c /Folocal/versus_mgm_page_stack.obj src/versus_mgm_page_stack.cpp",
+    "inputs": [
+      "src/versus_mgm_page_stack.cpp",
+      "src/versus_mgm_allocator.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_page_stack.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h"
+    ],
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "rebuilt_symbol": "?_Ucopy@?$vector@UMgmPageStackEntry@@V?$allocator@UMgmPageStackEntry@@@std@@@std@@IAEPAUMgmPageStackEntry@@V?$_Ptrit@UMgmPageStackEntry@@HPAU1@AAU1@PAU1@AAU1@@2@0PAU3@@Z",
+    "identification": "Another copy of the Versus function at RVA 0x29f860 (unit versus-mgm-page-stack-vector-copy): the retail bytes at RVA 0x2aa3a0 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?_Uninit_copy@std@@YAPAUMgmPageStackEntry@@V?$_Ptrit@UMgmPageStackEntry@@HPAU1@AAU1@PAU1@AAU1@@1@0PAU2@AAV?$allocator@UMgmPageStackEntry@@@1@U_Nonscalar_ptr_iterator_tag@1@@Z": {
+        "va": 280666512,
+        "basis": "The existing complete 43-byte construct-range-2a9140 unit copies eight-byte elements to uninitialized storage; this period std::vector instantiation supplies the exact typed specialization."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/MD",
+        "/EHs"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f3619b0d3c7319c6bafa2ebef0444ed5e220ac85872811089b99aad2390e5fed",
+      "inputs_sha256": "f9ee2e78f2c1c92d35c90859c878c5f379af3d9f4e99c395b41a7e060a5a0ad9"
+    }
+  },
+  {
     "id": "entry-storage-2aa3d0",
     "offset": 2794448,
     "size": 35,
@@ -3878,6 +5482,55 @@
     }
   },
   {
+    "id": "versus-fd3ddynamicvertexstream-destructor-copy-2aa790",
+    "offset": 2795408,
+    "size": 5,
+    "inputs": [
+      "src/versus_d3d_vertex_stream.cpp",
+      "src/versus_d3d_vertex_stream.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_native_class_init.h",
+      "src/versus_name.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_d3d8_interfaces.h",
+      "src/versus_d3d8_format.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_d3d_render_device.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_arrays.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/versus_native_class_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_d3d_vertex_stream.obj src/versus_d3d_vertex_stream.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x6a0b0 (unit versus-fd3ddynamicvertexstream-destructor): the retail bytes at RVA 0x2aa790 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1FD3DVertexStream@@UAE@XZ": {
+        "va": 280667136,
+        "basis": "The FD3DVertexStream deleting destructor at 0x69e70 and derived destructor at 0x6a0b0 both call the complete 79-byte destructor at RVA 0x69ea0, which releases the vertex buffer and destroys FD3DResource."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "250110ca50e5dad71ab68d7eb34d41f5434e212c164c3cfa2695d5ac3bd45695",
+      "inputs_sha256": "b517f897b77483262102f6068ead6a86d980c52ffa3bd1f9ae95a3d56ce86ff7"
+    }
+  },
+  {
     "id": "table-scalar-delete-2aa9c0",
     "size": 30,
     "offset": 2795968,
@@ -3946,6 +5599,30 @@
     }
   },
   {
+    "id": "versus-twin-leaf-2aac40",
+    "offset": 2796608,
+    "size": 28,
+    "rebuilt_symbol": "?Unk_10d65510@UnkType_10d65510@@QAEXXZ",
+    "inputs": [
+      "src/campaign_leaf_465510.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_465510.obj src/campaign_leaf_465510.cpp",
+    "identification": "Another copy of the Campaign function at RVA 0x465510 (unit campaign-leaf-465510): the retail bytes at RVA 0x2aac40 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "779c3c2d06c11cdf2a18695522f41436723f267a9f56b54944152c98d017ecf2",
+      "inputs_sha256": "33414c1d044c4b2e701fbd33f3d21374f19a0460bf60deb6e50076e39d8f1f03"
+    }
+  },
+  {
     "id": "versus-leaf-2aac60",
     "offset": 2796640,
     "size": 10,
@@ -3953,12 +5630,20 @@
     "inputs": [
       "src/versus_leaf_2aac60.cpp"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_leaf_2aac60.obj src/versus_leaf_2aac60.cpp",
     "identification": "Complete Versus function at file offset 0x2aac60 (VA 0x10baac60): a one-line member access or constant result (see the header comment). The class, method and element struct names are invented placeholders; the offsets, the element stride and the argument sizes are the binary's.",
     "match": {
       "bytes_sha256": "11de8273cdc487ac7680adc9517fe5d0f9abde453e28bb873f3c49aca3dac8c9",
-      "inputs_sha256": "0ed95e81be2f5add7e583ec8d2c7bed3fe38cb5e9a8439bd52ed614295b22a94"
+      "inputs_sha256": "27a290f659316cce491da55648898fdc2db27fcd91f8a900d4dc36d596561abc"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -4067,7 +5752,14 @@
     },
     "match": {
       "bytes_sha256": "613e2757c820f89396d62a878d923a7a04eb789eccff971c291afa81c8cf3159",
-      "inputs_sha256": "8397094e0dc67166887a69560a50908ba1017e76a890218582eb569952b92aa8"
+      "inputs_sha256": "984296ab1d9fbfbe864b18f244d6dfbe17eff4019566bf759f3035b583f0f891"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -4130,7 +5822,14 @@
     },
     "match": {
       "bytes_sha256": "a6b15449a6b31f4325b765b286b65c5c0d371cd670cd16b576ee03e5e75a7a3d",
-      "inputs_sha256": "704e0c523a71aaad8ea837597f1606897bb7fc1205a63ed64763666c3e185b38"
+      "inputs_sha256": "5d5abffe5228732a9ec969ccab46e5bc9c5ee090bb7da29b585e84fe6073cd69"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -4193,7 +5892,14 @@
     },
     "match": {
       "bytes_sha256": "1fdea78722dca71d0a9411cd11852023aca6f425c68f5cdc61c09f05d0ff1ba2",
-      "inputs_sha256": "796edf6f3cb174c11aaaa4f96852e98b7aaf8f4c783f2ff4af8f835c2b04323a"
+      "inputs_sha256": "df6b4d49443e4cfb5454019475c5767138be892eb752e4ff841e453839e49cee"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -4410,6 +6116,71 @@
     }
   },
   {
+    "id": "vector-push-back-2abd90",
+    "offset": 2801040,
+    "size": 102,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_vector_push_back.obj src/versus_mgm_vector_push_back.cpp",
+    "inputs": [
+      "src/versus_mgm_vector_push_back.cpp",
+      "src/versus_build.h",
+      "src/versus_shared_object.h"
+    ],
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "rebuilt_symbol": "?push_back@?$vector@VMgmSharedReference@@V?$allocator@VMgmSharedReference@@@std@@@std@@QAEXABVMgmSharedReference@@@Z",
+    "identification": "VC7.0 std::vector<T>::push_back for a four-byte class element, at 0x2abd90 in the Magma menu code. The period vector header gives the whole body: while capacity remains it fills one element at the end through the out-of-line uninitialized fill and advances the end pointer, otherwise it calls _Insert_n with the end iterator. Copy 6 of 9 of this member, identical apart from the two call displacements; the call operands of this copy give its fill and _Insert_n. The copies whose fill is the recorded vector-fill-references-2a1ad0 hold counted references to shared objects; the element type of the others is known only as a four-byte class. Every copy is rebuilt from one instantiation, std::vector<MgmSharedReference>, whose class name is invented. VC7.1 13.10.3052 with the same command emits 97 different bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?_Uninit_fill_n@std@@YAXPAVMgmSharedReference@@IABV2@AAV?$allocator@VMgmSharedReference@@@1@U_Nonscalar_ptr_iterator_tag@1@@Z": {
+        "va": 280672320,
+        "basis": "Read from the first call operand of this copy: the recorded uninitialized fill of four-byte elements that the period vector header reaches through _Ufill."
+      },
+      "?_Insert_n@?$vector@VMgmSharedReference@@V?$allocator@VMgmSharedReference@@@std@@@std@@IAEXV?$_Ptrit@VMgmSharedReference@@HPAV1@AAV1@PAV1@AAV1@@2@IABVMgmSharedReference@@@Z": {
+        "va": 280672448,
+        "basis": "Read from the second call operand of this copy: the exception-framed _Insert_n member of the same vector instantiation, which is not matched yet."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "266544289afd9e3d8f431af54e99a3183bcf4edac3c9e7a4e27cf23d75157077",
+      "inputs_sha256": "34fbee03bdfa3ecffd572b37815d3bed4b9359a3b85d202617a2aeec922bf78e"
+    }
+  },
+  {
     "id": "visitor-method-2abe20",
     "size": 15,
     "offset": 2801184,
@@ -4431,6 +6202,71 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "vector-push-back-2ac160",
+    "offset": 2802016,
+    "size": 102,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_vector_push_back.obj src/versus_mgm_vector_push_back.cpp",
+    "inputs": [
+      "src/versus_mgm_vector_push_back.cpp",
+      "src/versus_build.h",
+      "src/versus_shared_object.h"
+    ],
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "rebuilt_symbol": "?push_back@?$vector@VMgmSharedReference@@V?$allocator@VMgmSharedReference@@@std@@@std@@QAEXABVMgmSharedReference@@@Z",
+    "identification": "VC7.0 std::vector<T>::push_back for a four-byte class element, at 0x2ac160 in the Magma menu code. The period vector header gives the whole body: while capacity remains it fills one element at the end through the out-of-line uninitialized fill and advances the end pointer, otherwise it calls _Insert_n with the end iterator. Copy 7 of 9 of this member, identical apart from the two call displacements; the call operands of this copy give its fill and _Insert_n. The copies whose fill is the recorded vector-fill-references-2a1ad0 hold counted references to shared objects; the element type of the others is known only as a four-byte class. Every copy is rebuilt from one instantiation, std::vector<MgmSharedReference>, whose class name is invented. VC7.1 13.10.3052 with the same command emits 97 different bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?_Uninit_fill_n@std@@YAXPAVMgmSharedReference@@IABV2@AAV?$allocator@VMgmSharedReference@@@1@U_Nonscalar_ptr_iterator_tag@1@@Z": {
+        "va": 280672320,
+        "basis": "Read from the first call operand of this copy: the recorded uninitialized fill of four-byte elements that the period vector header reaches through _Ufill."
+      },
+      "?_Insert_n@?$vector@VMgmSharedReference@@V?$allocator@VMgmSharedReference@@@std@@@std@@IAEXV?$_Ptrit@VMgmSharedReference@@HPAV1@AAV1@PAV1@AAV1@@2@IABVMgmSharedReference@@@Z": {
+        "va": 280673968,
+        "basis": "Read from the second call operand of this copy: the exception-framed _Insert_n member of the same vector instantiation, which is not matched yet."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "35864f7bf31de5d93ef92aa268d2315d163b76c6c68326847180bb4e012fd65d",
+      "inputs_sha256": "aab97dcb2749982f60f1be55dceba1642871f152bec94e3cc107f7b0463476af"
     }
   },
   {
@@ -4465,6 +6301,55 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-fd3ddynamicvertexstream-destructor-copy-2ac300",
+    "offset": 2802432,
+    "size": 5,
+    "inputs": [
+      "src/versus_d3d_vertex_stream.cpp",
+      "src/versus_d3d_vertex_stream.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_native_class_init.h",
+      "src/versus_name.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_d3d8_interfaces.h",
+      "src/versus_d3d8_format.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_d3d_render_device.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_arrays.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/versus_native_class_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_d3d_vertex_stream.obj src/versus_d3d_vertex_stream.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x6a0b0 (unit versus-fd3ddynamicvertexstream-destructor): the retail bytes at RVA 0x2ac300 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1FD3DVertexStream@@UAE@XZ": {
+        "va": 280674768,
+        "basis": "The FD3DVertexStream deleting destructor at 0x69e70 and derived destructor at 0x6a0b0 both call the complete 79-byte destructor at RVA 0x69ea0, which releases the vertex buffer and destroys FD3DResource."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c725f1ffc4866dc8e56464e46807229df68ddc4f8841e92cc1332f3533a4c976",
+      "inputs_sha256": "b9bce879337658dc1945cd8b2e565a68849bcc12f9ea41fc81fecbc40fa21275"
     }
   },
   {
@@ -4710,6 +6595,36 @@
     }
   },
   {
+    "id": "versus-twin-leaf-2ad6a0",
+    "offset": 2807456,
+    "size": 16,
+    "rebuilt_symbol": "?Unk_10d5f720@UnkType_10d5f720@@QAEXH@Z",
+    "inputs": [
+      "src/campaign_leaf_45f720.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_45f720.obj src/campaign_leaf_45f720.cpp",
+    "identification": "Another copy of the Campaign function at RVA 0x45f720 (unit campaign-leaf-45f720): the retail bytes at RVA 0x2ad6a0 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "link_bindings": {
+      "?Unk_10d5f5f0@UnkType_10d5f720@@QAEXM@Z": {
+        "va": 280679696,
+        "basis": "Call or jump at +0x9 of ?Unk_10d5f720@UnkType_10d5f720@@QAEXH@Z; the retail operand gives VA 0x10d5f5f0 (file offset 0x45f5f0), a function entry in the function map."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "5ed6b0b61cc871244e41d81652ec2ee28ec3c84a684a99394dcaa3beb387b6c8",
+      "inputs_sha256": "70cf53c3b39516b7a9511a59b32fcf87ffa1fcedf3f6150696175d622818dda9"
+    }
+  },
+  {
     "id": "table-scalar-delete-2ae450",
     "size": 30,
     "offset": 2810960,
@@ -4775,12 +6690,20 @@
     "inputs": [
       "src/versus_leaf_2ae580.cpp"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_leaf_2ae580.obj src/versus_leaf_2ae580.cpp",
     "identification": "Complete Versus function at file offset 0x2ae580 (VA 0x10bae580), 26 bytes: stores the dword at +4 or its address through the out-argument, by the count at +0x18, and returns the out-argument. Class and method names are invented; the bytes are the binary's.",
     "match": {
       "bytes_sha256": "7b4403ff96d08ab4f7f848cf28d54b0d5ee330e9e2b5276c2b86f0db12cf2a2f",
-      "inputs_sha256": "56adbd02af0c69bdbd2090b7fc3f50043aa13726e2cc4ed6c6b5e065dc9e7146"
+      "inputs_sha256": "049f7f3359ae2dc7474974ff70eea0f43c756cee7087f14e95f2270e544a4220"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -4849,12 +6772,20 @@
     "inputs": [
       "src/versus_leaf_2af650.cpp"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_leaf_2af650.obj src/versus_leaf_2af650.cpp",
     "identification": "Complete Versus function at file offset 0x2af650 (VA 0x10baf650): a copy, an initialiser or a guarded clear (see the header comment). The class, method and element struct names are invented placeholders; the offsets, the element stride and the argument sizes are the binary's.",
     "match": {
       "bytes_sha256": "42f8fa1e935e4cae43f7e2e1e9d8ef5dfee1ba1babae4dd7b015903e08382fb8",
-      "inputs_sha256": "33184218a0a525ac8f2fbabd2d5d7607f5ad12c05c1953c0dafd87439dd51597"
+      "inputs_sha256": "f5e3c27d620256384517a44f7f876874610b204207e8673bd7d359e54efdf0d9"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -4938,6 +6869,89 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-twin-leaf-2afd90",
+    "offset": 2817424,
+    "size": 25,
+    "rebuilt_symbol": "??0UnkType_10d64950@@QAE@H@Z",
+    "inputs": [
+      "src/campaign_leaf_464950.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_464950.obj src/campaign_leaf_464950.cpp",
+    "identification": "Another copy of the Campaign function at RVA 0x464950 (unit campaign-leaf-464950): the retail bytes at RVA 0x2afd90 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "link_bindings": {
+      "??0UnkType_10d63c30@@QAE@H@Z": {
+        "va": 280691216,
+        "basis": "Call or jump at +0x9 of ??0UnkType_10d64950@@QAE@H@Z; the retail operand gives VA 0x10d63c30 (file offset 0x463c30), a function entry in the function map."
+      },
+      "??_7UnkType_10d64950@@6B@": {
+        "va": 280958684,
+        "basis": "Absolute operand at +0xf of ??0UnkType_10d64950@@QAE@H@Z; the retail operand gives VA 0x1113b810."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "e016b96f8529495991fd5bd3f9485ace302af007410c72eeec1c871f2b1011ad",
+      "inputs_sha256": "f1c88ff8af3e6f16d342b6cf5fca712bb9c1039d12c0a361a10baedf79634846"
+    }
+  },
+  {
+    "id": "versus-fd3ddynamicvertexstream-destructor-copy-2afdb0",
+    "offset": 2817456,
+    "size": 5,
+    "inputs": [
+      "src/versus_d3d_vertex_stream.cpp",
+      "src/versus_d3d_vertex_stream.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_native_class_init.h",
+      "src/versus_name.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_d3d8_interfaces.h",
+      "src/versus_d3d8_format.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_d3d_render_device.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_arrays.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/versus_native_class_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_d3d_vertex_stream.obj src/versus_d3d_vertex_stream.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x6a0b0 (unit versus-fd3ddynamicvertexstream-destructor): the retail bytes at RVA 0x2afdb0 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1FD3DVertexStream@@UAE@XZ": {
+        "va": 280659088,
+        "basis": "The FD3DVertexStream deleting destructor at 0x69e70 and derived destructor at 0x6a0b0 both call the complete 79-byte destructor at RVA 0x69ea0, which releases the vertex buffer and destroys FD3DResource."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "cf1f8bb52374e8876f6546ef3214b8bcfb759f9ca27852982f056e359f05d187",
+      "inputs_sha256": "5c59f6666407daf7a0541fbc60f3d144be00c5771624c69a10c1df1402e820a1"
     }
   },
   {

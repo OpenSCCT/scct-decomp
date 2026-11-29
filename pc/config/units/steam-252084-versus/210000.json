@@ -7,12 +7,20 @@
     "inputs": [
       "src/versus_leaf_210140.cpp"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_leaf_210140.obj src/versus_leaf_210140.cpp",
     "identification": "Complete Versus function at file offset 0x210140 (VA 0x10b10140): a small accessor or test on the object (see the header comment). The class, method and element struct names are invented placeholders; the offsets, the element stride and the argument sizes are the binary's.",
     "match": {
       "bytes_sha256": "a3f0d7d5786762bfd4ae7d0124471bed820faf1f0c746b27a7c794529efd424a",
-      "inputs_sha256": "77cad0eadc52fde6d5462b58e8b8f9c99b85e7632c3c25bcf548897cdc6fd4ac"
+      "inputs_sha256": "e0919b2a1b7894e1e8eb6214a6f50d426b4298a68bb34e873b8dc4e4a23e89f2"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -23,12 +31,20 @@
     "inputs": [
       "src/versus_leaf_210580.cpp"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_leaf_210580.obj src/versus_leaf_210580.cpp",
     "identification": "Complete Versus function at file offset 0x210580 (VA 0x10b10580): a small accessor or test on the object (see the header comment). The class, method and element struct names are invented placeholders; the offsets, the element stride and the argument sizes are the binary's.",
     "match": {
       "bytes_sha256": "cc682aea94295d8563d9ac37ac69e669136f2fd1cb4ef5f7afbc606bd04a1a45",
-      "inputs_sha256": "41579c21b6d3d1944b982c3a621b24b264573c611fbb003e5a053e6557cc2912"
+      "inputs_sha256": "51c4731a67d02d23953adcc1ba76f7f46001937fe1baa7c5de7adcf6e45add6e"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -66,6 +82,85 @@
     }
   },
   {
+    "id": "versus-twin-leaf-212950",
+    "offset": 2173264,
+    "size": 24,
+    "rebuilt_symbol": "?Unk_10bf1c10@UnkType_10bf1c10@@QAEHHH@Z",
+    "inputs": [
+      "src/campaign_leaf_2f1c10.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_leaf_2f1c10.obj src/campaign_leaf_2f1c10.cpp",
+    "identification": "Another copy of the Campaign function at RVA 0x2f1c10 (unit campaign-leaf-2f1c10): the retail bytes at RVA 0x212950 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "link_bindings": {
+      "?Unk_10bee910@UnkType_10bf1c10@@QAEHHH@Z": {
+        "va": 278801072,
+        "basis": "Call or jump at +0xb of ?Unk_10bf1c10@UnkType_10bf1c10@@QAEHHH@Z; the retail operand gives VA 0x10bee910 (file offset 0x2ee910), a function entry in the function map."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "621f241d5f8e2cba07505e46f1d7c6626b11a5b0e37eaf90883cdfdbc1f2369e",
+      "inputs_sha256": "8a251e667cbfdf36fc6d2e82a83f5dc1232d8a8b756b2ae9dd9bfb7a3f875eba"
+    }
+  },
+  {
+    "id": "versus-fd3ddynamicvertexstream-destructor-copy-212a40",
+    "offset": 2173504,
+    "size": 5,
+    "inputs": [
+      "src/versus_d3d_vertex_stream.cpp",
+      "src/versus_d3d_vertex_stream.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_native_class_init.h",
+      "src/versus_name.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_d3d8_interfaces.h",
+      "src/versus_d3d8_format.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_d3d_render_device.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_arrays.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/versus_native_class_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??1FD3DDynamicVertexStream@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_d3d_vertex_stream.obj src/versus_d3d_vertex_stream.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x6a0b0 (unit versus-fd3ddynamicvertexstream-destructor): the retail bytes at RVA 0x212a40 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1FD3DVertexStream@@UAE@XZ": {
+        "va": 278798640,
+        "basis": "The FD3DVertexStream deleting destructor at 0x69e70 and derived destructor at 0x6a0b0 both call the complete 79-byte destructor at RVA 0x69ea0, which releases the vertex buffer and destroys FD3DResource."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "fc4a255da4629b7ad72e532777d4a0fddad4cc2b90f3d30b6c170d9e641da12f",
+      "inputs_sha256": "5bd4058304f8ab2be7ec6008cf30db1647b3c3baa5619fc7ae3f16da0ae74767"
+    }
+  },
+  {
     "id": "versus-leaf-212b60",
     "offset": 2173792,
     "size": 7,
@@ -73,12 +168,125 @@
     "inputs": [
       "src/versus_leaf_212b60.cpp"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_leaf_212b60.obj src/versus_leaf_212b60.cpp",
     "identification": "Complete Versus function at file offset 0x212b60 (VA 0x10b12b60): a small accessor or test on the object (see the header comment). The class, method and element struct names are invented placeholders; the offsets, the element stride and the argument sizes are the binary's.",
     "match": {
       "bytes_sha256": "5971358e279d6f61bf08d9c953c05059ffbb0d0ecc822600818bc1136f65e308",
-      "inputs_sha256": "409d9862d4303b6829d6cfd306838d477ab3c60bdabf4391d4c154f46e0a6863"
+      "inputs_sha256": "47319b0d1e10686a73cd9dc51873d6336e324060ba549ebd1f7ec0f3acd27b09"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    }
+  },
+  {
+    "id": "versus-ucommandlet-internal-constructor-copy-212b90",
+    "offset": 2173840,
+    "size": 63,
+    "inputs": [
+      "src/versus_commandlet_polys_placement.cpp",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_poly.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_commandlet_polys_placement.obj src/versus_commandlet_polys_placement.cpp",
+    "rebuilt_symbol": "?InternalConstructor@UCommandlet@@SAXPAX@Z",
+    "identification": "Another copy of the Versus function at RVA 0x3e3a0 (unit versus-ucommandlet-internal-constructor): the retail bytes at RVA 0x212b90 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "ltcg_link": {
+      "roots": [
+        "?InternalConstructor@UServerCommandlet@@SAXPAX@Z",
+        "?InternalConstructor@UPolys@@SAXPAX@Z",
+        "?InternalConstructor@UCommandlet@@SAXPAX@Z",
+        "??1UPolys@@UAE@XZ",
+        "??1FArray@@QAE@XZ"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "??1UCommandlet@@UAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??1UServerCommandlet@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "??_L@YGXPAXIHP6EX0@Z1@Z",
+        "??_M@YGXPAXIHP6EX0@Z@Z",
+        "?AddRef@FUnknown@@UAGKXZ",
+        "?Destroy@UObject@@UAEXXZ",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Main@UCommandlet@@UAEHPBG@Z",
+        "?Main@UServerCommandlet@@UAEHPBG@Z",
+        "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
+        "?Realloc@FArray@@QAEXH@Z",
+        "?Release@FUnknown@@UAGKXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?VirtualSlot10@UObject@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot12@UObject@@UAEXXZ",
+        "?VirtualSlot13@UObject@@UAEXXZ",
+        "?VirtualSlot14@UObject@@UAEXXZ",
+        "?VirtualSlot15@UObject@@UAEXXZ",
+        "?VirtualSlot16@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot18@UObject@@UAEXXZ",
+        "?VirtualSlot19@UObject@@UAEXXZ",
+        "?VirtualSlot20@UObject@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?VirtualSlot8@UObject@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1280,
+      "rebuilt_address": 268439808,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$?InternalConstructor@UCommandlet@@SAXPAX@Z"
+        ],
+        [
+          44,
+          "rel32",
+          "??0UCommandlet@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?InternalConstructor@UCommandlet@@SAXPAX@Z": 268440609,
+        "??0UCommandlet@@QAE@XZ": 268439632
+      }
+    },
+    "link_bindings": {
+      "__ehhandler$?InternalConstructor@UCommandlet@@SAXPAX@Z": {
+        "va": 280842561,
+        "basis": "Function-specific x86 unwind frame. The state transitions and actions match the registered placement callback in the locked image."
+      },
+      "??0UCommandlet@@QAE@XZ": {
+        "va": 280031536,
+        "basis": "The previously receipted UCommandlet base constructor, also emitted by this translation unit."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "edcf56e254ab25a57a6b0583a69622afc232399dfa42adb7c08587cbd764d097",
+      "inputs_sha256": "c0aea07cf34ac4f75112b84fdfd90e6c2f7fb767bae9e002ca28de60dff548e2"
     }
   },
   {
@@ -152,7 +360,14 @@
     "identification": "Native WinDrv class registration. The 3 calls to the UClass constructor at RVA 0x3d670 register WindowsClient (name 198), WindowsViewport (name 18), PCSaveGameDevice (name 202). The FName::StaticInit name table and the constructor operands identify the class, package, superclass, Within class and both callbacks. VC7.0 and VC7.1 each reproduce the complete body.",
     "match": {
       "bytes_sha256": "8338e228b53573a347536a29a7c6ad6b3d1ccbd7896f3987790becea67dc423d",
-      "inputs_sha256": "4a9d76c58027777a205e34a510fe27ea454b14b8e68110f563588af83f70f758"
+      "inputs_sha256": "f0066a3dbd6f48cead22938edc708b306d5caedd9346bcaccf747801c7b14c7f"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -194,7 +409,14 @@
     "identification": "Native Window class registration. The 1 call to the UClass constructor at RVA 0x3d670 registers WindowManager (name 16). The FName::StaticInit name table and the constructor operands identify the class, package, superclass, Within class and both callbacks. VC7.0 and VC7.1 each reproduce the complete body.",
     "match": {
       "bytes_sha256": "1c2521e8cec06a1b6e207fdb14a6c7511eb392a7f91c755584c6a957159815a8",
-      "inputs_sha256": "e4f361e56341f4df278069dafb114b10ef07e4160d87d6699dc2679692c2d3dd"
+      "inputs_sha256": "cbfb3a9780915fd4c0350b131d36efbfb8617d2335acdacae64b0891ef5d7f3c"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -349,7 +571,15 @@
     "identification": "The Window package registrar binds this placement callback for its stock WindowManager UClass object. It initializes the supplied storage with UWindowManager::UWindowManager, whose compiler-produced vtable also appears in the published destructor.",
     "match": {
       "bytes_sha256": "3dd3fdee7dfca4c79dd020635f72604785a0bec1e5dfb23e7cd04cdfe33534ef",
-      "inputs_sha256": "547523bf478bd7ccc9a80e8c26765f9c86292a6418aef3f76e31efa5ee43a011"
+      "inputs_sha256": "5c382e02eeaaf6ce7c42f42653f6d89946863215d4163fe7450992a99101bc43"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -2819,7 +3049,15 @@
     "identification": "UWindowManager::UWindowManager. Its placement callback at 0x212d50 is named by the Window package registrar. The constructor installs the known 23-slot vtable, registers 24 control classes and 18 window classes, creates the shared brushes and fonts, then registers the two Windows messages. The editor guard names UWindowManager::UWindowManager at 0x10f85e45.",
     "match": {
       "bytes_sha256": "ae7e938fa99263de3c81f714c8c3c9e51b6cd8d071c3f1b7b44a119e13a3c4ae",
-      "inputs_sha256": "0615ec843166727f85da2b2b9401a4d4dbc6aca1612b65a184df07697ace148f"
+      "inputs_sha256": "cff16badb62bd80cc7a4dfcc12a8e047de188b1d2065134e8409ffdc9de3a644"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -3049,7 +3287,1127 @@
     "identification": "InitWindowing, named by its shipped editor guard. It allocates the registered UWindowManager class from the transient package, invokes its constructor, stores the result in GWindowManager, and adds it to the UObject root set through FArray::Add.",
     "match": {
       "bytes_sha256": "e1e44aa574d454be1eed6d889af24b4562c3c241f9fb72e3330044b4299d0187",
-      "inputs_sha256": "82e2b713a377dca47d58d0f6d1e850196fc871cfcb7f828481c72aa73b659bc3"
+      "inputs_sha256": "ee72cf9fce4f7047cfc2ad377b0f12b5d3739867bc6090662cf8f91a5633f596"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-window-focus-lost-notify",
+    "offset": 2180256,
+    "size": 58,
+    "inputs": [
+      "src/versus_window_message_dispatch.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?WindowLostFocus@@YAXPAUHWND__@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_message_dispatch.obj src/versus_window_message_dispatch.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?WndProc@WWindow@@UAEJIIJ@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?CloseWindow@WWindow@@UAEKXZ",
+        "?VirtualSlot8@WControl@@UAEJIIJ@Z",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?VirtualSlot45@WDragInterceptor@@UAEXKUFPoint@@@Z",
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z",
+        "?VirtualSlot16@WProperties@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?GClient@@3PAVUClient@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?ModalCount@WWindow@@2HA",
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__imp_?CallWindowProcX@@YGJP6GJPAUHWND__@@IIJ@Z0IIJ@Z",
+        "__imp_?DialogBoxParamX@@YGHPAUHINSTANCE__@@PBGPAUHWND__@@P6GH2IIJ@ZJ@Z",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__DestroyWindow@4",
+        "__imp__GetCurrentProcessId@0",
+        "__imp__GetForegroundWindow@0",
+        "__imp__GetWindowThreadProcessId@8",
+        "__imp__InvalidateRect@12",
+        "__imp__IsIconic@4",
+        "__imp__IsWindow@4",
+        "__imp__ShowWindow@8"
+      ],
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
+      "fields": [
+        [
+          3,
+          "abs",
+          "?GClient@@3PAVUClient@@A"
+        ],
+        [
+          17,
+          "abs",
+          "__imp__GetForegroundWindow@0"
+        ],
+        [
+          29,
+          "abs",
+          "__imp__GetWindowThreadProcessId@8"
+        ],
+        [
+          35,
+          "abs",
+          "__imp__GetCurrentProcessId@0"
+        ],
+        [
+          47,
+          "abs",
+          "?GClient@@3PAVUClient@@A"
+        ]
+      ],
+      "symbols": {
+        "?GClient@@3PAVUClient@@A": 268442756,
+        "__imp__GetForegroundWindow@0": 268442771,
+        "__imp__GetWindowThreadProcessId@8": 268442772,
+        "__imp__GetCurrentProcessId@0": 268442770
+      }
+    },
+    "identification": "Helper the window procedure calls for WM_KILLFOCUS with the window in EAX, a link-time convention. When GClient exists it takes the foreground window if no window is given, and calls the GClient virtual function at offset 0x64 when that window belongs to another process. The name is invented; what the notification means is a guess.",
+    "link_bindings": {
+      "?GClient@@3PAVUClient@@A": {
+        "va": 281617500,
+        "basis": "GClient at VA 0x10c9245c, as existing receipts bind it."
+      },
+      "__imp__GetForegroundWindow@0": {
+        "va": 280884336,
+        "basis": "USER32 GetForegroundWindow, named by the retail import table for the slot at VA 0x10bdf470."
+      },
+      "__imp__GetWindowThreadProcessId@8": {
+        "va": 280884352,
+        "basis": "USER32 GetWindowThreadProcessId, named by the retail import table for the slot at VA 0x10bdf480."
+      },
+      "__imp__GetCurrentProcessId@0": {
+        "va": 280883384,
+        "basis": "KERNEL32 GetCurrentProcessId, named by the retail import table for the slot at VA 0x10bdf0b8."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "bd46ab00218c10e44000d78db4592fbc1ab2557ed5035c165e4b7871863316d0",
+      "inputs_sha256": "ae306444bd698e0246eeda73f4b13a50963c0e8a9102b03f5acefaf488577e79"
+    }
+  },
+  {
+    "id": "versus-window-focus-gained-notify",
+    "offset": 2180320,
+    "size": 47,
+    "inputs": [
+      "src/versus_window_message_dispatch.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?WindowGainedFocus@@YAXPAUHWND__@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_message_dispatch.obj src/versus_window_message_dispatch.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?WndProc@WWindow@@UAEJIIJ@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?CloseWindow@WWindow@@UAEKXZ",
+        "?VirtualSlot8@WControl@@UAEJIIJ@Z",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?VirtualSlot45@WDragInterceptor@@UAEXKUFPoint@@@Z",
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z",
+        "?VirtualSlot16@WProperties@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?GClient@@3PAVUClient@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?ModalCount@WWindow@@2HA",
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__imp_?CallWindowProcX@@YGJP6GJPAUHWND__@@IIJ@Z0IIJ@Z",
+        "__imp_?DialogBoxParamX@@YGHPAUHINSTANCE__@@PBGPAUHWND__@@P6GH2IIJ@ZJ@Z",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__DestroyWindow@4",
+        "__imp__GetCurrentProcessId@0",
+        "__imp__GetForegroundWindow@0",
+        "__imp__GetWindowThreadProcessId@8",
+        "__imp__InvalidateRect@12",
+        "__imp__IsIconic@4",
+        "__imp__IsWindow@4",
+        "__imp__ShowWindow@8"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          2,
+          "abs",
+          "?GClient@@3PAVUClient@@A"
+        ],
+        [
+          18,
+          "abs",
+          "__imp__GetWindowThreadProcessId@8"
+        ],
+        [
+          24,
+          "abs",
+          "__imp__GetCurrentProcessId@0"
+        ],
+        [
+          36,
+          "abs",
+          "?GClient@@3PAVUClient@@A"
+        ]
+      ],
+      "symbols": {
+        "?GClient@@3PAVUClient@@A": 268442756,
+        "__imp__GetWindowThreadProcessId@8": 268442772,
+        "__imp__GetCurrentProcessId@0": 268442770
+      }
+    },
+    "identification": "Helper the window procedure calls for WM_SETFOCUS with the window in ECX, a link-time convention. When GClient exists it calls the GClient virtual function at offset 0x60 when the window belongs to another process. The name is invented; what the notification means is a guess.",
+    "link_bindings": {
+      "?GClient@@3PAVUClient@@A": {
+        "va": 281617500,
+        "basis": "GClient at VA 0x10c9245c, as existing receipts bind it."
+      },
+      "__imp__GetWindowThreadProcessId@8": {
+        "va": 280884352,
+        "basis": "USER32 GetWindowThreadProcessId, named by the retail import table for the slot at VA 0x10bdf480."
+      },
+      "__imp__GetCurrentProcessId@0": {
+        "va": 280883384,
+        "basis": "KERNEL32 GetCurrentProcessId, named by the retail import table for the slot at VA 0x10bdf0b8."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "d95055aaf4c6023720d2e4c68566f093d1dc2edc5c89cb94d165d57c5ac33e74",
+      "inputs_sha256": "5bf3880f5cdf1eac0674ba8463cf68965927e1b082cbf9112fb4a8f94c70172d"
+    }
+  },
+  {
+    "id": "versus-window-show",
+    "offset": 2181472,
+    "size": 66,
+    "inputs": [
+      "src/versus_window_message_dispatch.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?Show@WWindow@@UAEXK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_message_dispatch.obj src/versus_window_message_dispatch.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?WndProc@WWindow@@UAEJIIJ@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?CloseWindow@WWindow@@UAEKXZ",
+        "?VirtualSlot8@WControl@@UAEJIIJ@Z",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?VirtualSlot45@WDragInterceptor@@UAEXKUFPoint@@@Z",
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z",
+        "?VirtualSlot16@WProperties@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?GClient@@3PAVUClient@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?ModalCount@WWindow@@2HA",
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__imp_?CallWindowProcX@@YGJP6GJPAUHWND__@@IIJ@Z0IIJ@Z",
+        "__imp_?DialogBoxParamX@@YGHPAUHINSTANCE__@@PBGPAUHWND__@@P6GH2IIJ@ZJ@Z",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__DestroyWindow@4",
+        "__imp__GetCurrentProcessId@0",
+        "__imp__GetForegroundWindow@0",
+        "__imp__GetWindowThreadProcessId@8",
+        "__imp__InvalidateRect@12",
+        "__imp__IsIconic@4",
+        "__imp__IsWindow@4",
+        "__imp__ShowWindow@8"
+      ],
+      "rebuilt_offset": 1136,
+      "rebuilt_address": 268439664,
+      "fields": [
+        [
+          20,
+          "abs",
+          "__imp__IsIconic@4"
+        ],
+        [
+          41,
+          "abs",
+          "__imp__ShowWindow@8"
+        ],
+        [
+          58,
+          "abs",
+          "__imp__ShowWindow@8"
+        ]
+      ],
+      "symbols": {
+        "__imp__IsIconic@4": 268442774,
+        "__imp__ShowWindow@8": 268442776
+      }
+    },
+    "identification": "Entry 2 of the vtables that hold the window procedure in entry 7, with this in ECX and one argument. It stores the argument at offset 0x2c and calls ShowWindow on the window handle: SW_HIDE for zero, otherwise SW_RESTORE when IsIconic reports a minimised window and SW_SHOW when not. The name Show is invented from that.",
+    "link_bindings": {
+      "__imp__IsIconic@4": {
+        "va": 280884472,
+        "basis": "USER32 IsIconic, named by the retail import table for the slot at VA 0x10bdf4f8."
+      },
+      "__imp__ShowWindow@8": {
+        "va": 280884488,
+        "basis": "USER32 ShowWindow, named by the retail import table for the slot at VA 0x10bdf508."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "6039613527867e2c7337ff98010f8ad819fc1078e48a96b0f8cf3deb24698bad",
+      "inputs_sha256": "6b4696b5f8c9ce514994f8917c506af7086cbcba0387e09f403e9632085464ff"
+    }
+  },
+  {
+    "id": "versus-window-message-dispatch",
+    "offset": 2181664,
+    "size": 2439,
+    "inputs": [
+      "src/versus_window_message_dispatch.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?WndProc@WWindow@@UAEJIIJ@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_message_dispatch.obj src/versus_window_message_dispatch.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?WndProc@WWindow@@UAEJIIJ@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?CloseWindow@WWindow@@UAEKXZ",
+        "?VirtualSlot8@WControl@@UAEJIIJ@Z",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?VirtualSlot45@WDragInterceptor@@UAEXKUFPoint@@@Z",
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z",
+        "?VirtualSlot16@WProperties@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?GClient@@3PAVUClient@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?ModalCount@WWindow@@2HA",
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__imp_?CallWindowProcX@@YGJP6GJPAUHWND__@@IIJ@Z0IIJ@Z",
+        "__imp_?DialogBoxParamX@@YGHPAUHINSTANCE__@@PBGPAUHWND__@@P6GH2IIJ@ZJ@Z",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__DestroyWindow@4",
+        "__imp__GetCurrentProcessId@0",
+        "__imp__GetForegroundWindow@0",
+        "__imp__GetWindowThreadProcessId@8",
+        "__imp__InvalidateRect@12",
+        "__imp__IsIconic@4",
+        "__imp__IsWindow@4",
+        "__imp__ShowWindow@8"
+      ],
+      "rebuilt_offset": 1216,
+      "rebuilt_address": 268439744,
+      "fields": [
+        [
+          6,
+          "abs",
+          "__ehhandler$?WndProc@WWindow@@UAEJIIJ@Z"
+        ],
+        [
+          159,
+          "abs",
+          "?ModalCount@WWindow@@2HA"
+        ],
+        [
+          179,
+          "abs",
+          "?AppActive@?BE@??WndProc@WWindow@@UAEJIIJ@Z@4KA"
+        ],
+        [
+          194,
+          "abs",
+          "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z"
+        ],
+        [
+          239,
+          "abs",
+          "?AppActive@?BE@??WndProc@WWindow@@UAEJIIJ@Z@4KA"
+        ],
+        [
+          820,
+          "rel32",
+          "?WindowGainedFocus@@YAXPAUHWND__@@@Z"
+        ],
+        [
+          930,
+          "rel32",
+          "?WindowLostFocus@@YAXPAUHWND__@@@Z"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?WndProc@WWindow@@UAEJIIJ@Z": 268442784,
+        "?ModalCount@WWindow@@2HA": 268442759,
+        "?AppActive@?BE@??WndProc@WWindow@@UAEJIIJ@Z@4KA": 268447760,
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": 268442768,
+        "?WindowGainedFocus@@YAXPAUHWND__@@@Z": 268439552,
+        "?WindowLostFocus@@YAXPAUHWND__@@@Z": 268439600
+      }
+    },
+    "identification": "The window procedure of WWindow; the class and the function are identified by structure, the name WndProc is the conventional one and is not confirmed by a string. It is entry 7 of the vtables of the window classes that versus_window_registration.cpp registers, directly before the default procedure that it calls at vtable offset 0x20, and it takes a message, wParam and lParam with this in ECX. It records the two parameters, forwards key and button messages to a snoop object, activates captions with the application, then tests the message against 43 Windows message numbers in turn and calls one virtual function for each before the default procedure at vtable offset 0x20. A thrown const TCHAR * returns 0; the six bytes of that handler at file offset 0x2153a7 are a separate entry of the function map and are not part of this unit. Member, global and helper names are invented from use; the virtual functions keep their slot numbers.",
+    "link_bindings": {
+      "__ehhandler$?WndProc@WWindow@@UAEJIIJ@Z": {
+        "va": 280803824,
+        "basis": "The frame handler stub the function registers, at VA 0x10bcb9f0. It loads the exception tables at VA 0x10c1da84, whose one handler catches a const TCHAR * at file offset 0x2153a7."
+      },
+      "?ModalCount@WWindow@@2HA": {
+        "va": 281615492,
+        "basis": "The counter at VA 0x10c91c84 that the dispatcher tests before its application-activation handling. The name is invented."
+      },
+      "?AppActive@?BE@??WndProc@WWindow@@UAEJIIJ@Z@4KA": {
+        "va": 281849032,
+        "basis": "The flag at VA 0x10ccacc8 that only this function uses: written from the WM_ACTIVATEAPP wParam and read for WM_NCACTIVATE. A function static; the name is invented."
+      },
+      "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": {
+        "va": 281496652,
+        "basis": "The SendMessageX import pointer at VA 0x10c74c4c, bound under this name by existing receipts."
+      },
+      "?WindowGainedFocus@@YAXPAUHWND__@@@Z": {
+        "va": 280052960,
+        "basis": "The focus helper at file offset 0x2144e0, a unit of this source. The name is invented."
+      },
+      "?WindowLostFocus@@YAXPAUHWND__@@@Z": {
+        "va": 280052896,
+        "basis": "The focus helper at file offset 0x2144a0, a unit of this source. The name is invented."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "a90f5ce51b85e5efcb3815d20cd0dd3435c70d3d1151c14f9b16cdcfa25416ec",
+      "inputs_sha256": "57ee576751891d1d0aed6764a1440ff69e7b00efc9c2035ab1a2b2b042b37f1b"
+    }
+  },
+  {
+    "id": "versus-window-get-text",
+    "offset": 2184176,
+    "size": 89,
+    "inputs": [
+      "src/versus_window_message_dispatch.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?GetText@WWindow@@UAE?AVFString@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_message_dispatch.obj src/versus_window_message_dispatch.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?WndProc@WWindow@@UAEJIIJ@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?CloseWindow@WWindow@@UAEKXZ",
+        "?VirtualSlot8@WControl@@UAEJIIJ@Z",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?VirtualSlot45@WDragInterceptor@@UAEXKUFPoint@@@Z",
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z",
+        "?VirtualSlot16@WProperties@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?GClient@@3PAVUClient@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?ModalCount@WWindow@@2HA",
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__imp_?CallWindowProcX@@YGJP6GJPAUHWND__@@IIJ@Z0IIJ@Z",
+        "__imp_?DialogBoxParamX@@YGHPAUHINSTANCE__@@PBGPAUHWND__@@P6GH2IIJ@ZJ@Z",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__DestroyWindow@4",
+        "__imp__GetCurrentProcessId@0",
+        "__imp__GetForegroundWindow@0",
+        "__imp__GetWindowThreadProcessId@8",
+        "__imp__InvalidateRect@12",
+        "__imp__IsIconic@4",
+        "__imp__IsWindow@4",
+        "__imp__ShowWindow@8"
+      ],
+      "rebuilt_offset": 3664,
+      "rebuilt_address": 268442192,
+      "fields": [
+        [
+          43,
+          "rel32",
+          "__alloca_probe"
+        ],
+        [
+          60,
+          "abs",
+          "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z"
+        ],
+        [
+          71,
+          "rel32",
+          "??0FString@@QAE@PBG@Z"
+        ]
+      ],
+      "symbols": {
+        "__alloca_probe": 268442764,
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": 268442768,
+        "??0FString@@QAE@PBG@Z": 268442752
+      }
+    },
+    "identification": "Entry 10 of the WWindow vtable, with this in ECX; it returns an FString through a hidden argument. It asks the virtual function at vtable offset 0x30 for a length, reserves that many wide characters and a terminator on the stack, fills them with WM_GETTEXT through SendMessageX and constructs the result from them. The name GetText is invented from the message.",
+    "link_bindings": {
+      "__alloca_probe": {
+        "va": 280509024,
+        "basis": "The stack probe at VA 0x10b83a60, which existing receipts bind as __chkstk; __alloca_probe is the same entry."
+      },
+      "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": {
+        "va": 281496652,
+        "basis": "The SendMessageX import pointer at VA 0x10c74c4c, bound under this name by existing receipts."
+      },
+      "??0FString@@QAE@PBG@Z": {
+        "va": 277890752,
+        "basis": "The FString constructor from a wide string at VA 0x109046c0, as existing receipts bind it."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "76c351142a73396f4e5f94d701fe1d5e5a075ca74798d3840a01e5a2971ccee1",
+      "inputs_sha256": "05b11d7fee020e1f01895dc9be42c63a9ace293b7fed54784de8af785fca4831"
+    }
+  },
+  {
+    "id": "versus-window-set-text",
+    "offset": 2184272,
+    "size": 46,
+    "inputs": [
+      "src/versus_window_message_dispatch.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?SetText@WWindow@@UAEXPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_message_dispatch.obj src/versus_window_message_dispatch.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?WndProc@WWindow@@UAEJIIJ@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?CloseWindow@WWindow@@UAEKXZ",
+        "?VirtualSlot8@WControl@@UAEJIIJ@Z",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?VirtualSlot45@WDragInterceptor@@UAEXKUFPoint@@@Z",
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z",
+        "?VirtualSlot16@WProperties@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?GClient@@3PAVUClient@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?ModalCount@WWindow@@2HA",
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__imp_?CallWindowProcX@@YGJP6GJPAUHWND__@@IIJ@Z0IIJ@Z",
+        "__imp_?DialogBoxParamX@@YGHPAUHINSTANCE__@@PBGPAUHWND__@@P6GH2IIJ@ZJ@Z",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__DestroyWindow@4",
+        "__imp__GetCurrentProcessId@0",
+        "__imp__GetForegroundWindow@0",
+        "__imp__GetWindowThreadProcessId@8",
+        "__imp__InvalidateRect@12",
+        "__imp__IsIconic@4",
+        "__imp__IsWindow@4",
+        "__imp__ShowWindow@8"
+      ],
+      "rebuilt_offset": 3760,
+      "rebuilt_address": 268442288,
+      "fields": [
+        [
+          12,
+          "abs",
+          "__imp__IsWindow@4"
+        ],
+        [
+          34,
+          "abs",
+          "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z"
+        ]
+      ],
+      "symbols": {
+        "__imp__IsWindow@4": 268442775,
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": 268442768
+      }
+    },
+    "identification": "Entry 11 of the WWindow vtable, with this in ECX and one argument. While IsWindow accepts the handle it sends WM_SETTEXT with the argument through SendMessageX. The frame pointer and the stack restore are those of a function that calls _alloca on a path the Unicode build never takes, the ANSI half of the wide-or-ANSI call pair of the package. The name SetText is invented from the message.",
+    "link_bindings": {
+      "__imp__IsWindow@4": {
+        "va": 280884412,
+        "basis": "USER32 IsWindow, named by the retail import table for the slot at VA 0x10bdf4bc."
+      },
+      "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": {
+        "va": 281496652,
+        "basis": "The SendMessageX import pointer at VA 0x10c74c4c, bound under this name by existing receipts."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "fbe04739bbb4b78d1359439232cfcbc02ddeb683f66f57252dc15b21e64965d0",
+      "inputs_sha256": "c135cf9913dbc14587b275672833a3f7aa541b32fe4f09013dcd3a83ce2ec908"
+    }
+  },
+  {
+    "id": "versus-window-close",
+    "offset": 2184368,
+    "size": 65,
+    "inputs": [
+      "src/versus_window_message_dispatch.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?CloseWindow@WWindow@@UAEKXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_message_dispatch.obj src/versus_window_message_dispatch.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?WndProc@WWindow@@UAEJIIJ@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?CloseWindow@WWindow@@UAEKXZ",
+        "?VirtualSlot8@WControl@@UAEJIIJ@Z",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?VirtualSlot45@WDragInterceptor@@UAEXKUFPoint@@@Z",
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z",
+        "?VirtualSlot16@WProperties@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?GClient@@3PAVUClient@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?ModalCount@WWindow@@2HA",
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__imp_?CallWindowProcX@@YGJP6GJPAUHWND__@@IIJ@Z0IIJ@Z",
+        "__imp_?DialogBoxParamX@@YGHPAUHINSTANCE__@@PBGPAUHWND__@@P6GH2IIJ@ZJ@Z",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__DestroyWindow@4",
+        "__imp__GetCurrentProcessId@0",
+        "__imp__GetForegroundWindow@0",
+        "__imp__GetWindowThreadProcessId@8",
+        "__imp__InvalidateRect@12",
+        "__imp__IsIconic@4",
+        "__imp__IsWindow@4",
+        "__imp__ShowWindow@8"
+      ],
+      "rebuilt_offset": 3808,
+      "rebuilt_address": 268442336,
+      "fields": [
+        [
+          29,
+          "abs",
+          "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z"
+        ],
+        [
+          47,
+          "abs",
+          "__imp__DestroyWindow@4"
+        ]
+      ],
+      "symbols": {
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": 268442768,
+        "__imp__DestroyWindow@4": 268442769
+      }
+    },
+    "identification": "Entry 55 of the WWindow vtable, the function the window procedure calls for WM_CLOSE, with this in ECX and no argument; it returns 1. A window with bit 1 of the flags at offset 0x10 set sends WM_MDIDESTROY for its handle to the window at offset 0x14; any other window with a handle destroys it with DestroyWindow and clears it. The name CloseWindow and the member names are invented from that.",
+    "link_bindings": {
+      "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": {
+        "va": 281496652,
+        "basis": "The SendMessageX import pointer at VA 0x10c74c4c, bound under this name by existing receipts."
+      },
+      "__imp__DestroyWindow@4": {
+        "va": 280884524,
+        "basis": "USER32 DestroyWindow, named by the retail import table for the slot at VA 0x10bdf52c."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "b34b70351a4409edfb6b606c5e3eba881fc19ecaaf7dabe8c38078609497657b",
+      "inputs_sha256": "dfb2a341ebae15757c01361afdcfed854f1df5dfc7120d7049c9514d380754e1"
+    }
+  },
+  {
+    "id": "versus-control-default-procedure",
+    "offset": 2185696,
+    "size": 59,
+    "inputs": [
+      "src/versus_window_message_dispatch.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot8@WControl@@UAEJIIJ@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_message_dispatch.obj src/versus_window_message_dispatch.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?WndProc@WWindow@@UAEJIIJ@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?CloseWindow@WWindow@@UAEKXZ",
+        "?VirtualSlot8@WControl@@UAEJIIJ@Z",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?VirtualSlot45@WDragInterceptor@@UAEXKUFPoint@@@Z",
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z",
+        "?VirtualSlot16@WProperties@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?GClient@@3PAVUClient@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?ModalCount@WWindow@@2HA",
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__imp_?CallWindowProcX@@YGJP6GJPAUHWND__@@IIJ@Z0IIJ@Z",
+        "__imp_?DialogBoxParamX@@YGHPAUHINSTANCE__@@PBGPAUHWND__@@P6GH2IIJ@ZJ@Z",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__DestroyWindow@4",
+        "__imp__GetCurrentProcessId@0",
+        "__imp__GetForegroundWindow@0",
+        "__imp__GetWindowThreadProcessId@8",
+        "__imp__InvalidateRect@12",
+        "__imp__IsIconic@4",
+        "__imp__IsWindow@4",
+        "__imp__ShowWindow@8"
+      ],
+      "rebuilt_offset": 3888,
+      "rebuilt_address": 268442416,
+      "fields": [
+        [
+          9,
+          "abs",
+          "__imp__IsWindow@4"
+        ],
+        [
+          42,
+          "abs",
+          "__imp_?CallWindowProcX@@YGJP6GJPAUHWND__@@IIJ@Z0IIJ@Z"
+        ]
+      ],
+      "symbols": {
+        "__imp__IsWindow@4": 268442775,
+        "__imp_?CallWindowProcX@@YGJP6GJPAUHWND__@@IIJ@Z0IIJ@Z": 268442766
+      }
+    },
+    "identification": "Entry 8 of ten vtables that hold the WWindow window procedure in entry 7, the entry that procedure calls last; the vtables of WWindow itself hold another function there. While IsWindow accepts the handle it passes the message to the procedure stored at offset 0x3c through the CallWindowProcX import pointer, and returns 1 otherwise. The class name WControl comes from versus_window_registration.cpp, where that class keeps the original procedure of each system window class; that this function belongs to it is a guess from the member it reads. The member name is invented and the function keeps its slot number.",
+    "link_bindings": {
+      "__imp__IsWindow@4": {
+        "va": 280884412,
+        "basis": "USER32 IsWindow, named by the retail import table for the slot at VA 0x10bdf4bc."
+      },
+      "__imp_?CallWindowProcX@@YGJP6GJPAUHWND__@@IIJ@Z0IIJ@Z": {
+        "va": 281496544,
+        "basis": "The import pointer at VA 0x10c74be0, which an existing receipt binds as the CallWindowProcW dispatch slot. The name CallWindowProcX is invented after SendMessageX."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "9516779ceea93d1d319731218c1f89f1989535661d178d3304228dc5be459a27",
+      "inputs_sha256": "ee5cf30f595dd695b29a2b8d5fa28ed01ed1a64e24e3263a46c30d8600d49dcc"
+    }
+  },
+  {
+    "id": "versus-dialog-run-modal",
+    "offset": 2189344,
+    "size": 86,
+    "inputs": [
+      "src/versus_window_message_dispatch.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_message_dispatch.obj src/versus_window_message_dispatch.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?WndProc@WWindow@@UAEJIIJ@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?CloseWindow@WWindow@@UAEKXZ",
+        "?VirtualSlot8@WControl@@UAEJIIJ@Z",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?VirtualSlot45@WDragInterceptor@@UAEXKUFPoint@@@Z",
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z",
+        "?VirtualSlot16@WProperties@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?GClient@@3PAVUClient@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?ModalCount@WWindow@@2HA",
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__imp_?CallWindowProcX@@YGJP6GJPAUHWND__@@IIJ@Z0IIJ@Z",
+        "__imp_?DialogBoxParamX@@YGHPAUHINSTANCE__@@PBGPAUHWND__@@P6GH2IIJ@ZJ@Z",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__DestroyWindow@4",
+        "__imp__GetCurrentProcessId@0",
+        "__imp__GetForegroundWindow@0",
+        "__imp__GetWindowThreadProcessId@8",
+        "__imp__InvalidateRect@12",
+        "__imp__IsIconic@4",
+        "__imp__IsWindow@4",
+        "__imp__ShowWindow@8"
+      ],
+      "rebuilt_offset": 4064,
+      "rebuilt_address": 268442592,
+      "fields": [
+        [
+          8,
+          "abs",
+          "?GWindows@@3V?$TArray@PAVWWindow@@@@A"
+        ],
+        [
+          13,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          19,
+          "abs",
+          "?GWindows@@3V?$TArray@PAVWWindow@@@@A"
+        ],
+        [
+          25,
+          "abs",
+          "?ModalCount@WWindow@@2HA"
+        ],
+        [
+          40,
+          "abs",
+          "?ModalCount@WWindow@@2HA"
+        ],
+        [
+          59,
+          "abs",
+          "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z"
+        ],
+        [
+          72,
+          "abs",
+          "__imp_?DialogBoxParamX@@YGHPAUHINSTANCE__@@PBGPAUHWND__@@P6GH2IIJ@ZJ@Z"
+        ],
+        [
+          78,
+          "abs",
+          "?ModalCount@WWindow@@2HA"
+        ]
+      ],
+      "symbols": {
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A": 268442758,
+        "?Add@FArray@@QAEHHH@Z": 268442755,
+        "?ModalCount@WWindow@@2HA": 268442759,
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z": 268442760,
+        "__imp_?DialogBoxParamX@@YGHPAUHINSTANCE__@@PBGPAUHWND__@@P6GH2IIJ@ZJ@Z": 268442767
+      }
+    },
+    "identification": "Entry 58 of a vtable that holds the WWindow window procedure in entry 7, with this in ECX and one argument. It adds the window to the array at VA 0x10c9776c through the receipted FArray::Add, raises the counter the window procedure tests, and calls the import pointer at VA 0x10c74bf4 with the argument, the 16-bit identifier at offset 0xc as a resource number, the handle of the window at offset 0x14 or null, WWindow::StaticProc and this; it lowers the counter and returns the result. Those are the arguments of DialogBoxParam, so the pointer is named DialogBoxParamX after SendMessageX; that name, GWindows and the class name WDialog are invented or guessed, and the function keeps its slot number.",
+    "link_bindings": {
+      "?GWindows@@3V?$TArray@PAVWWindow@@@@A": {
+        "va": 281638764,
+        "basis": "The array of window pointers at VA 0x10c9776c that the function appends this to. The name is invented."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "The receipted FArray::Add at VA 0x109044e0, as existing receipts bind it."
+      },
+      "?ModalCount@WWindow@@2HA": {
+        "va": 281615492,
+        "basis": "The counter at VA 0x10c91c84 that the dispatcher tests before its application-activation handling. The name is invented."
+      },
+      "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z": {
+        "va": 280053008,
+        "basis": "WWindow::StaticProc at VA 0x10b14510, the procedure versus_window_registration.cpp registers for every window class."
+      },
+      "__imp_?DialogBoxParamX@@YGHPAUHINSTANCE__@@PBGPAUHWND__@@P6GH2IIJ@ZJ@Z": {
+        "va": 281496564,
+        "basis": "The import pointer at VA 0x10c74bf4, called with the five arguments of DialogBoxParam. The name is invented after SendMessageX."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "1aa77db7a4600ef2fafc16bd463e9a439deb1f8f4c27619fd55f17ef3032137d",
+      "inputs_sha256": "950ddc3e842878fb7a2f87c938838ae6074c105f8057a73d80c300b63153d19f"
+    }
+  },
+  {
+    "id": "versus-drag-window-mouse-move",
+    "offset": 2190912,
+    "size": 99,
+    "inputs": [
+      "src/versus_window_message_dispatch.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot45@WDragInterceptor@@UAEXKUFPoint@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_message_dispatch.obj src/versus_window_message_dispatch.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?WndProc@WWindow@@UAEJIIJ@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?CloseWindow@WWindow@@UAEKXZ",
+        "?VirtualSlot8@WControl@@UAEJIIJ@Z",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?VirtualSlot45@WDragInterceptor@@UAEXKUFPoint@@@Z",
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z",
+        "?VirtualSlot16@WProperties@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?GClient@@3PAVUClient@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?ModalCount@WWindow@@2HA",
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__imp_?CallWindowProcX@@YGJP6GJPAUHWND__@@IIJ@Z0IIJ@Z",
+        "__imp_?DialogBoxParamX@@YGHPAUHINSTANCE__@@PBGPAUHWND__@@P6GH2IIJ@ZJ@Z",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__DestroyWindow@4",
+        "__imp__GetCurrentProcessId@0",
+        "__imp__GetForegroundWindow@0",
+        "__imp__GetWindowThreadProcessId@8",
+        "__imp__InvalidateRect@12",
+        "__imp__IsIconic@4",
+        "__imp__IsWindow@4",
+        "__imp__ShowWindow@8"
+      ],
+      "rebuilt_offset": 3952,
+      "rebuilt_address": 268442480,
+      "fields": [],
+      "symbols": {}
+    },
+    "identification": "Entry 45 of a vtable that holds the WWindow window procedure in entry 7; the window procedure calls that entry for WM_MOUSEMOVE with wParam and the two halves of lParam. Between two calls of its own virtual function at offset 0xec it moves each of two positions at offset 0x4c by the difference between the new point and the one kept at offset 0x3c, limited to the bounds at offsets 0x64 and 0x6c, for each index at offset 0x44 that is not -1, and then keeps the new point. That the class is WDragInterceptor, one of the classes versus_window_registration.cpp registers, is a guess from this behaviour; the member names are invented and the function keeps its slot number.",
+    "link_bindings": {},
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "3d01aa0dff548eb59e771e1cc9b39cdf523746ce0c14b1d9eb841cc3490f360e",
+      "inputs_sha256": "945a810e37e0ac18ca535ea27f79266f7f57692e35337c061a9418e91b15e316"
     }
   },
   {
@@ -3074,6 +4432,95 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-properties-window-size",
+    "offset": 2209696,
+    "size": 60,
+    "inputs": [
+      "src/versus_window_message_dispatch.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot16@WProperties@@UAEXKHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_message_dispatch.obj src/versus_window_message_dispatch.cpp",
+    "ltcg_link": {
+      "roots": [
+        "?WndProc@WWindow@@UAEJIIJ@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?CloseWindow@WWindow@@UAEKXZ",
+        "?VirtualSlot8@WControl@@UAEJIIJ@Z",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?VirtualSlot45@WDragInterceptor@@UAEXKUFPoint@@@Z",
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z",
+        "?VirtualSlot16@WProperties@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?GClient@@3PAVUClient@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?ModalCount@WWindow@@2HA",
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__imp_?CallWindowProcX@@YGJP6GJPAUHWND__@@IIJ@Z0IIJ@Z",
+        "__imp_?DialogBoxParamX@@YGHPAUHINSTANCE__@@PBGPAUHWND__@@P6GH2IIJ@ZJ@Z",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__DestroyWindow@4",
+        "__imp__GetCurrentProcessId@0",
+        "__imp__GetForegroundWindow@0",
+        "__imp__GetWindowThreadProcessId@8",
+        "__imp__InvalidateRect@12",
+        "__imp__IsIconic@4",
+        "__imp__IsWindow@4",
+        "__imp__ShowWindow@8"
+      ],
+      "rebuilt_offset": 4160,
+      "rebuilt_address": 268442688,
+      "fields": [
+        [
+          30,
+          "abs",
+          "__imp__InvalidateRect@12"
+        ]
+      ],
+      "symbols": {
+        "__imp__InvalidateRect@12": 268442773
+      }
+    },
+    "identification": "Entry 16 of a vtable that holds the WWindow window procedure in entry 7; the window procedure calls that entry for WM_SIZE with wParam and the two halves of lParam. When the window handle at offset 0x48 is set it calls its own virtual function at offset 0xf4 with 0, InvalidateRect on that handle with no rectangle and no erase, the virtual function at offset 0xf0, and the one at 0xf4 again with 1. That the class is WProperties, one of the classes versus_window_registration.cpp registers, is a guess from the sibling function at file offset 0x21bc90, which sends list box messages to the same handle; the member name is invented and the function keeps its slot number.",
+    "link_bindings": {
+      "__imp__InvalidateRect@12": {
+        "va": 280884424,
+        "basis": "USER32 InvalidateRect, named by the retail import table for the slot at VA 0x10bdf4c8."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "ca0e410ce38f766cacd4add724bfaf258264f4b9c67c7dc3969f31ab92e32c32",
+      "inputs_sha256": "956107e738bd80b456d93bac8fa057e25df83713ba37c7e41470f6557a41078a"
     }
   },
   {
@@ -3217,6 +4664,97 @@
     }
   },
   {
+    "id": "versus-vd-21ee70",
+    "offset": 2223728,
+    "size": 94,
+    "inputs": [
+      "src/versus_vd3r_item_0013.cpp"
+    ],
+    "rebuilt_symbol": "??1UnnamedRecord_5150@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd3r_item_0013_vc70_ltcg_o2gygxgl.obj src/versus_vd3r_item_0013.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x5150 (unit versus-vd-5150): the retail bytes at RVA 0x21ee70 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "link_bindings": {
+      "__ehhandler$??1UnnamedRecord_5150@@QAE@XZ": {
+        "va": 280834696,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "??_7UnnamedRecord_5150@@6B@": {
+        "va": 280961856,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "__imp_?Shutdown@UnnamedRecord_5150@@UAEXXZ": {
+        "va": 280961876,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "??1UnnamedRecordRoot_2146b0@@QAE@XZ": {
+        "va": 280053424,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_5150@@YAXPAVUnnamedRecord_5150@@@Z"
+      ],
+      "stubs": [
+        "??1UnnamedRecordRoot_2146b0@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?DeletingDestructor@UnnamedRecord_5150@@UAEPAXI@Z",
+        "?Shutdown@UnnamedRecord_5150@@UAEXXZ",
+        "?Slot0@UnnamedRecord_5150@@UAEXXZ",
+        "?Slot2@UnnamedRecord_5150@@UAEXXZ",
+        "?Slot3@UnnamedRecord_5150@@UAEXXZ",
+        "?Slot4@UnnamedRecord_5150@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp_?Shutdown@UnnamedRecord_5150@@UAEXXZ"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          9,
+          "abs",
+          "__ehhandler$??1UnnamedRecord_5150@@QAE@XZ"
+        ],
+        [
+          28,
+          "abs",
+          "??_7UnnamedRecord_5150@@6B@"
+        ],
+        [
+          57,
+          "abs",
+          "__imp_?Shutdown@UnnamedRecord_5150@@UAEXXZ"
+        ],
+        [
+          72,
+          "rel32",
+          "??1UnnamedRecordRoot_2146b0@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$??1UnnamedRecord_5150@@QAE@XZ": 268439688,
+        "??_7UnnamedRecord_5150@@6B@": 268443648,
+        "__imp_?Shutdown@UnnamedRecord_5150@@UAEXXZ": 268439674,
+        "??1UnnamedRecordRoot_2146b0@@QAE@XZ": 268439664
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "1727510830d678d85146308e1c7b73f58a415eebd73520cd606ea029997cb644",
+      "inputs_sha256": "d945dd51c3b89d16fb1b6cbed67a5814ab38b7eebe85bafdc2e0911e3b03924f"
+    }
+  },
+  {
     "id": "delete-record-21f140",
     "offset": 2224448,
     "size": 34,
@@ -3287,6 +4825,101 @@
     }
   },
   {
+    "id": "versus-vd-21f2a0",
+    "offset": 2224800,
+    "size": 93,
+    "inputs": [
+      "src/versus_vd3r_item_0011.cpp"
+    ],
+    "rebuilt_symbol": "??1UnnamedClass_4f90@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd3r_item_0011_vc70_ltcg_o2gygxgl.obj src/versus_vd3r_item_0011.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x4f90 (unit versus-vd-4f90): the retail bytes at RVA 0x21f2a0 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "link_bindings": {
+      "__ehhandler$??1UnnamedClass_4f90@@UAE@XZ": {
+        "va": 280816602,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "??_7UnnamedClass_4f90@@6B@": {
+        "va": 280961408,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "__imp_?ReleaseSlot@UnnamedClass_4f90@@QAEXXZ": {
+        "va": 280961428,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "??1UnnamedBase_4e70@@UAE@XZ": {
+        "va": 280058224,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_4f90@@YAXPAUUnnamedClass_4f90@@0PAUUnnamedBase_4e70@@@Z"
+      ],
+      "stubs": [
+        "??1UnnamedRoot_4e70@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GUnnamedDefaultOuter_4ed0@@3PAXA",
+        "?Release@UnnamedRoot_4e70@@UAEXXZ",
+        "?Slot0@UnnamedDelegate_4ed0@@UAEXXZ",
+        "?Slot0@UnnamedRoot_4e70@@UAEXXZ",
+        "?Slot2@UnnamedRoot_4e70@@UAEXXZ",
+        "?Slot3@UnnamedRoot_4e70@@UAEXXZ",
+        "?Slot4@UnnamedRoot_4e70@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp_?ReleaseSlot@UnnamedBase_4e70@@QAEXXZ",
+        "__imp_?ReleaseSlot@UnnamedClass_4f90@@QAEXXZ"
+      ],
+      "rebuilt_offset": 1200,
+      "rebuilt_address": 268439728,
+      "fields": [
+        [
+          9,
+          "abs",
+          "__ehhandler$??1UnnamedClass_4f90@@UAE@XZ"
+        ],
+        [
+          28,
+          "abs",
+          "??_7UnnamedClass_4f90@@6B@"
+        ],
+        [
+          57,
+          "abs",
+          "__imp_?ReleaseSlot@UnnamedClass_4f90@@QAEXXZ"
+        ],
+        [
+          71,
+          "rel32",
+          "??1UnnamedBase_4e70@@UAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$??1UnnamedClass_4f90@@UAE@XZ": 268439914,
+        "??_7UnnamedClass_4f90@@6B@": 268443648,
+        "__imp_?ReleaseSlot@UnnamedClass_4f90@@QAEXXZ": 268439870,
+        "??1UnnamedBase_4e70@@UAE@XZ": 268439600
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "53766c518cd2f3f0c3624eaf55dae86fe2d7114e6f1a83e40b1da829f95ac9d8",
+      "inputs_sha256": "09bc9cdef2cbd49b33b259e788fed4a85939be2b155bbcff35f9b366a3015530"
+    }
+  },
+  {
     "id": "delete-record-21f320",
     "offset": 2224928,
     "size": 34,
@@ -3319,6 +4952,101 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-vd-21f350",
+    "offset": 2224976,
+    "size": 93,
+    "inputs": [
+      "src/versus_vd3r_item_0011.cpp"
+    ],
+    "rebuilt_symbol": "??1UnnamedClass_4f90@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd3r_item_0011_vc70_ltcg_o2gygxgl.obj src/versus_vd3r_item_0011.cpp",
+    "identification": "Another copy of the Versus function at RVA 0x4f90 (unit versus-vd-4f90): the retail bytes at RVA 0x21f350 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "link_bindings": {
+      "__ehhandler$??1UnnamedClass_4f90@@UAE@XZ": {
+        "va": 280816602,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "??_7UnnamedClass_4f90@@6B@": {
+        "va": 280961176,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "__imp_?ReleaseSlot@UnnamedClass_4f90@@QAEXXZ": {
+        "va": 280961196,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "??1UnnamedBase_4e70@@UAE@XZ": {
+        "va": 280058224,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_4f90@@YAXPAUUnnamedClass_4f90@@0PAUUnnamedBase_4e70@@@Z"
+      ],
+      "stubs": [
+        "??1UnnamedRoot_4e70@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GUnnamedDefaultOuter_4ed0@@3PAXA",
+        "?Release@UnnamedRoot_4e70@@UAEXXZ",
+        "?Slot0@UnnamedDelegate_4ed0@@UAEXXZ",
+        "?Slot0@UnnamedRoot_4e70@@UAEXXZ",
+        "?Slot2@UnnamedRoot_4e70@@UAEXXZ",
+        "?Slot3@UnnamedRoot_4e70@@UAEXXZ",
+        "?Slot4@UnnamedRoot_4e70@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp_?ReleaseSlot@UnnamedBase_4e70@@QAEXXZ",
+        "__imp_?ReleaseSlot@UnnamedClass_4f90@@QAEXXZ"
+      ],
+      "rebuilt_offset": 1200,
+      "rebuilt_address": 268439728,
+      "fields": [
+        [
+          9,
+          "abs",
+          "__ehhandler$??1UnnamedClass_4f90@@UAE@XZ"
+        ],
+        [
+          28,
+          "abs",
+          "??_7UnnamedClass_4f90@@6B@"
+        ],
+        [
+          57,
+          "abs",
+          "__imp_?ReleaseSlot@UnnamedClass_4f90@@QAEXXZ"
+        ],
+        [
+          71,
+          "rel32",
+          "??1UnnamedBase_4e70@@UAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$??1UnnamedClass_4f90@@UAE@XZ": 268439914,
+        "??_7UnnamedClass_4f90@@6B@": 268443648,
+        "__imp_?ReleaseSlot@UnnamedClass_4f90@@QAEXXZ": 268439870,
+        "??1UnnamedBase_4e70@@UAE@XZ": 268439600
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "f2433c01a9f5044c254d19ae5bcca85a69b56a6910b0181de7e380b035cc00a1",
+      "inputs_sha256": "5d9a8a065049ea63d093e952fabec3a8b725a212e6d9de01670b14f892165b29"
     }
   }
 ]

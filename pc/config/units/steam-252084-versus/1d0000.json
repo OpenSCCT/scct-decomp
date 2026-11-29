@@ -1,5 +1,267 @@
 [
   {
+    "id": "versus-pawn-notify-bump",
+    "offset": 1926528,
+    "size": 93,
+    "inputs": [
+      "src/versus_pawn_notify_bump.cpp",
+      "src/versus_vd6_item_0389.cpp"
+    ],
+    "rebuilt_symbol": "?NotifyBump@APawn@@QAEXPAVAActor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_notify_bump.obj src/versus_pawn_notify_bump.cpp",
+    "ltcg_context": [
+      {
+        "id": "pawn-notify-bump-controller-event",
+        "inputs": [
+          "src/versus_vd6_item_0389.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Ob1 /Gy /GL /c /Folocal/versus_vd6_item_0389_ob1.obj src/versus_vd6_item_0389.cpp"
+      }
+    ],
+    "ltcg_link": {
+      "roots": [
+        "?NotifyBump@APawn@@QAEXPAVAActor@@@Z",
+        "?Driver_11dbf0@@YAXPAVAController@@PAVAActor@@@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@UFName@@K@Z",
+        "?Sink@@YAXH@Z",
+        "__allshl",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          21,
+          "rel32",
+          "?eventNotifyBump@AController@@QAEKPAVAActor@@@Z"
+        ],
+        [
+          75,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@UFName@@K@Z"
+        ]
+      ],
+      "symbols": {
+        "?eventNotifyBump@AController@@QAEKPAVAActor@@@Z": 268439648,
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@UFName@@K@Z": 268439792
+      }
+    },
+    "identification": "Complete Versus function at RVA 0x1d6580, a __thiscall method with one stack argument. It reads the AController pointer at +0x38c of its receiver and, when that is set, calls AController::eventNotifyBump (the receipted unit versus-vd-11dbf0, whose record names this call site at RVA 0x1d6594) with the receiver in ESI, the link-time convention of that callee. When there is no controller or the event returns zero it fires the script event whose hardcoded name index is 315, Bump in the Versus name table, guarded by the probe mask bit 15 of the state frame, through FindFunctionChecked and the ProcessEvent slot at vtable +0x10. The names NotifyBump, eventBump and the owning class APawn are inferred from the two events and from the controller member; no export, registration or string names this function, so they are recorded as inferred, not original. The member name Controller follows its type. The context object compiles the callee's source with /Ob1 so that the link keeps the call to eventNotifyBump out of line, as retail has it; with the callee's recorded /O2 the two-object link inlines it.",
+    "link_bindings": {
+      "?eventNotifyBump@AController@@QAEKPAVAActor@@@Z": {
+        "va": 279043056,
+        "basis": "Retail call target at RVA 0x1d6594: the receipted AController::eventNotifyBump at RVA 0x11dbf0."
+      },
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@UFName@@K@Z": {
+        "va": 277964848,
+        "basis": "Retail call target at RVA 0x1d65ca: the UObject function lookup at RVA 0x16830 that the receipted event units bind under this name."
+      }
+    },
+    "match": {
+      "bytes_sha256": "fc19d453f090ef0b04077f464086d53efb2fe9f8d2f32c5282edc0e5ee86b6c7",
+      "inputs_sha256": "07df95cdf1b85a66bd991b5ba917b7df2483086301ae1a666ca90fb39c048376"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    }
+  },
+  {
+    "id": "versus-pawn-unk-1d65e0",
+    "offset": 1926624,
+    "size": 446,
+    "inputs": [
+      "src/versus_pawn_unk_1d65e0.cpp"
+    ],
+    "rebuilt_symbol": "?sub_1d65e0@ASBasePawn@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_unk_1d65e0.obj src/versus_pawn_unk_1d65e0.cpp",
+    "identification": "Complete Versus function at RVA 0x1d65e0, a __thiscall method without arguments. It returns at once while the byte at +0x2de is below 3. A non-zero vector at +0x4c8 is copied to +0x8c and reset from the zero-vector reference. Then, when the vector at +0x4bc is non-zero or the integer at +0x644 is set, it turns the actor with ULevel::MoveActor on the level at +0x1a4 (zero delta, yaw from +0x388, plus +0x644 while flag 0x800 of the word at +0xaf0 is clear) and places it with ULevel::FarMoveActor at the vector at +0x37c, plus the pending vector in the flag-clear case, and clears flag 0x800. The receiver class ASBasePawn follows from the flag word at +0xaf0, which ASBasePawn::ExecuteAction (RVA 0x1d6840, called by native 1411) also sets and clears; no export, registration or string names this function. The method name sub_1d65e0 and the unk_<offset> members are placeholders. XLevel is named after its type, the receiver of the two ULevel calls; the callee and global names are the ones existing receipts bind at the same addresses. Which members belong to AActor, APawn or ASBasePawn is not recovered.",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "The float constant 0 that the components of both pending vectors are compared with."
+      },
+      "?GMath_Zero@@3ABUFVector@@B": {
+        "va": 281849024,
+        "basis": "The zero-vector reference slot at VA 0x10ccacc0, beside GMath_UnitZ; existing receipts bind it under this name. It resets the first pending vector and is the delta of both moves."
+      },
+      "??0FCheckResult@@QAE@MPAU0@@Z": {
+        "va": 278472624,
+        "basis": "Retail call target: the receipted FCheckResult constructor at RVA 0x927b0, called with the time 1 and no next result."
+      },
+      "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": {
+        "va": 279033728,
+        "basis": "Retail call target at RVA 0x11b780; existing receipts bind ULevel::MoveActor there. The receiver is the level pointer at +0x1a4."
+      },
+      "?IsZero@FVector@@QBEKXZ": {
+        "va": 278136736,
+        "basis": "Retail call target at RVA 0x407a0: the out-of-line zero test of a vector, bound as FVector::IsZero by an existing receipt."
+      },
+      "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": {
+        "va": 279033008,
+        "basis": "Retail call target: the receipted ULevel::FarMoveActor at RVA 0x11b4b0."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?sub_1d65e0@ASBasePawn@@QAEXXZ"
+      ],
+      "stubs": [
+        "??0FCheckResult@@QAE@MPAU0@@Z",
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z",
+        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z",
+        "?IsZero@FVector@@QBEKXZ",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          33,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          51,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          67,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          103,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          137,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          155,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          171,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          220,
+          "rel32",
+          "??0FCheckResult@@QAE@MPAU0@@Z"
+        ],
+        [
+          254,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          280,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          287,
+          "rel32",
+          "?IsZero@FVector@@QBEKXZ"
+        ],
+        [
+          350,
+          "rel32",
+          "??0FCheckResult@@QAE@MPAU0@@Z"
+        ],
+        [
+          385,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          401,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          425,
+          "rel32",
+          "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z"
+        ]
+      ],
+      "symbols": {
+        "??0FCheckResult@@QAE@MPAU0@@Z": 268440000,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268440001,
+        "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": 268440002,
+        "?IsZero@FVector@@QBEKXZ": 268440003,
+        "?GMath_Zero@@3ABUFVector@@B": 268440004,
+        "__real@00000000": 268443648
+      },
+      "constants": {
+        "__real@00000000": 4
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "cd3ecbac8037d67b23fe17b0bc350cf864dc4dab2006c387535c2a89f802c134",
+      "inputs_sha256": "007f0ee03e7d8fa5ac4d7ecfe5e35f397096321b71f2e0216a34dd8653662e4c"
+    }
+  },
+  {
+    "id": "versus-pawn-unk-1d67a0",
+    "offset": 1927072,
+    "size": 82,
+    "inputs": [
+      "src/versus_pawn_unk_1d67a0.cpp"
+    ],
+    "rebuilt_symbol": "?sub_1d67a0@ASBasePawn@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_unk_1d67a0.obj src/versus_pawn_unk_1d67a0.cpp",
+    "identification": "Complete Versus function at RVA 0x1d67a0. Its only direct caller, at RVA 0x1b0eef, passes the receiver in EAX, a link-time calling convention. When the counter at +0x73c is positive the function copies the value at +0x3b0 of the object at +0x1a0 into +0x750 and stores to +0x744 either the value at +0x740, when the AController at +0x38c is set and its byte at +0x2dd is not 3, or the counter itself. It then copies +0x740 to +0x748 and clears the counter. The receiver class ASBasePawn is a guess from the neighbouring pawn functions (RVA 0x1d6580 reads the same AController pointer at +0x38c, and ASBasePawn::execExecuteAction follows at RVA 0x1d6800); no export, registration or string names this function. The method name sub_1d67a0, the unk_<offset> members and UnkType_1a0 are placeholders, not original names.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_1d67a0@@YAXPAVASBasePawn@@H@Z"
+      ],
+      "stubs": [],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "16fe3e68b42a8ff8defa29e918cf8533e52854f74efd289071786801dfd7d552",
+      "inputs_sha256": "7f21cf05ebf83a60fabeb477f4f3ed51a03d0cb7981667490689356e49dd84b7"
+    }
+  },
+  {
     "id": "versus-simple-natives-1d6800",
     "size": 64,
     "offset": 1927168,
@@ -58,9 +320,18 @@
       }
     },
     "identification": "Complete indexed Versus function at RVA 0x1d6800, registered as UnrealScript native 1411; the Versus editor names native 1411 ASBasePawn_execExecuteAction. It reads 1 parameters and calls the ASBasePawn method at RVA 0x1d6840.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "0dee109942fddb6657b8a96a5480b4adfb40c8cfe26a6d7490bdc760afaad8bb",
-      "inputs_sha256": "9ad3980737957c85e8672e9cdc9381989e9be8d91b7873dea937454187403197"
+      "inputs_sha256": "038fd40116dbb72886cd36dbd542f18b4928d2cc4cc8239a2bd56c067cdd1751"
     }
   },
   {
@@ -120,9 +391,18 @@
         "basis": "The crouched branch indexes this six-entry jump table by death direction. All six entries point to their corresponding branches within the function."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/GL"
+      ]
+    },
     "match": {
       "bytes_sha256": "3fa8c88fd9dd8561fc7350972312e026772f30af90bbce40a437486aa639edd1",
-      "inputs_sha256": "1ab8b4ceefe0d295cd3fe72284941b25efd893258ea5bed5173e6229d15834ae"
+      "inputs_sha256": "6618d5eaab70a320ccf0cdfc3ccb5faada361e33e5cdf277e8c0275a7cb9857f"
     }
   },
   {
@@ -143,7 +423,7 @@
       "src/versus_hardcoded_names.inl"
     ],
     "rebuilt_symbol": "?PlayDamageAnimation@ASBasePawn@@QAEXH@Z",
-    "build_command": "cl /nologo /O2 /Ob1 /Gy /GL /GX /c /Folocal/versus_pawn_damage_animation.obj src/versus_pawn_damage_animation.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_pawn_damage_animation.obj src/versus_pawn_damage_animation.cpp",
     "ltcg_callees": [
       "versus-pawn-set-ledge-animations",
       "versus-skeletal-apply-blend-params",
@@ -315,7 +595,16 @@
     },
     "match": {
       "bytes_sha256": "12e3df191dcf66ce28f026ac51b2c249a515e09d6a8658195f9d239bb9d2ffb5",
-      "inputs_sha256": "2baafa436ea44f278d820e740a9f49f050644250fc7f5119b9c393f21175303e"
+      "inputs_sha256": "d4f67a27cbeae582555e860c6fc6d0cfe9b7ae7a40a31bdca9155ba7d5a09b18"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
     }
   },
   {
@@ -335,7 +624,7 @@
       "src/versus_hardcoded_names.inl"
     ],
     "rebuilt_symbol": "?PlayJumpAnimation@ASBasePawn@@QAEXH@Z",
-    "build_command": "cl /nologo /O2 /Ob1 /Gy /GL /GX /c /Folocal/versus_pawn_jump_animation.obj src/versus_pawn_jump_animation.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_pawn_jump_animation.obj src/versus_pawn_jump_animation.cpp",
     "ltcg_callees": [
       "versus-pawn-set-ledge-animations"
     ],
@@ -390,7 +679,16 @@
     },
     "match": {
       "bytes_sha256": "d6fedd32a5efbacdd35b0364c4e8bac34c7c09c118d4c2b1b779e2b7bede82da",
-      "inputs_sha256": "d05334ce4e7a0c36520e8a902fd4710d749d6c38206489e7a82cfc8f99bafd21"
+      "inputs_sha256": "69afe574d95ef1a14753284959efd3e1e751d5a547875ee0252beed553fb0542"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
     }
   },
   {

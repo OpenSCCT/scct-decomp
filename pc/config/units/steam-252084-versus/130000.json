@@ -91,7 +91,14 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "e476550133112266dcda6b3369a7dbc94a75cc85e4d6e8e83c0fa96753e3fa84",
-      "inputs_sha256": "9965eb2c471a5cc000a184ad368f16ac0aa405d30a1a6b695fbefe0c56ca0323"
+      "inputs_sha256": "a40de994041252807e66ef3d645e3d7b47716494a37aa1217664d88098553544"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -327,6 +334,62 @@
     }
   },
   {
+    "id": "versus-script-event-monitored-pawn-alert-1312e0",
+    "offset": 1250016,
+    "size": 31,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventMonitoredPawnAlert@UnkType_10a312e0@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for MonitoredPawnAlert. It passes hardcoded name 3705 (MonitoredPawnAlert in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with no parameter block. Retail call sites: 0x1301c8 (function 0x12fd00); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10a312e0, named after the retail address, which is not an original name. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
+      "fields": [
+        [
+          18,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "24d17c1d819b1aff53e5319536713790c23b6b8b3b492772060ce280a8bed244",
+      "inputs_sha256": "efca57772d73f17f852ec0219374cfe8d46e038874c54f15c97aa925cf587558"
+    }
+  },
+  {
     "id": "versus-vd-131300",
     "offset": 1250048,
     "size": 66,
@@ -380,6 +443,62 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-script-event-player-sees-me-131350",
+    "offset": 1250128,
+    "size": 40,
+    "inputs": [
+      "src/versus_script_event_thunks.cpp",
+      "src/versus_pawn_action_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_containers.h"
+    ],
+    "rebuilt_symbol": "?eventPlayerSeesMe@UnkType_10a31350@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_script_event_thunks.obj src/versus_script_event_thunks.cpp",
+    "identification": "Script event thunk for PlayerSeesMe. It passes hardcoded name 4597 (PlayerSeesMe in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x12fb3c (function 0x12f870); the object arrives in ESI and the parameter in EAX. The owning class is not identified: the source declares the event on the placeholder type UnkType_10a31350, named after the retail address, which is not an original name. guess: the single four-byte parameter is an INT; its name param_1 is a placeholder. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Complete UObject script-function lookup at RVA 0x16830 (unit versus-object-find-function). The rel32 call in the retail thunk resolves to it."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+      ],
+      "rebuilt_offset": 1104,
+      "rebuilt_address": 268439632,
+      "fields": [
+        [
+          26,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ada82640457c31dc7fce6e18dfcecbaa1bbcc170114abaa133c1d8ebf78da58f",
+      "inputs_sha256": "f3a6572dbca405e163d5a10727040980cd9f8800a080d447e283704112a4222a"
     }
   },
   {
@@ -3887,7 +4006,7 @@
     },
     "match": {
       "bytes_sha256": "d42b977bec1f7f201c552d0182b93364d72e723409402b8fab5eee17078e80f7",
-      "inputs_sha256": "a3ad4a4f30ddb05fcd9d96ad08ae890e63d032ab4f1a4e3796249ff57505cbae"
+      "inputs_sha256": "26b96869160938852d38d2b262920a4abf8c0339386651475f52fd56363b2e1a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -4799,7 +4918,7 @@
     },
     "match": {
       "bytes_sha256": "7b01b816be151f0c92c808c7c2c7e5df348394393e239ac4565d38a8dc674ea7",
-      "inputs_sha256": "04db5db0b91b1b726025540ed26673ad252413180b39e4e3da1c3e5a1f7f81ed"
+      "inputs_sha256": "5e3b2d487a0066fbc710c1bd7ada9c51db073b0cf5e9f2502884006c669289c2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -4961,7 +5080,7 @@
     },
     "match": {
       "bytes_sha256": "ad490c60554abdd83223533352c26ac8371075655e72ade1c3ea6e63a6b40745",
-      "inputs_sha256": "9bfdba1ae3fd8b5887302e1a82fd949cd59ad1a865fa62e6407f17dcb21b3a33"
+      "inputs_sha256": "367e7acf2bd5af410a0826323185b3fb82f684513986242f61e5d009ca654dd8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -5147,7 +5266,7 @@
     },
     "match": {
       "bytes_sha256": "f187370aa83ff6fa3a28ccc837830441a8fde2d79757d2203c046abb7d8795c1",
-      "inputs_sha256": "72fceb314e4e88883007d9b5ea0de5a52ae557e35a5ff304dbb6dae554f122c4"
+      "inputs_sha256": "9df722ade713ad0b6f6164edc63f303649e5a226e80d25d70de4f27057394a50"
     }
   },
   {
@@ -5476,7 +5595,7 @@
     },
     "match": {
       "bytes_sha256": "e9ea54bd50e0a7d369db6b43950e47b820e5e3905729efe13989d264d632f180",
-      "inputs_sha256": "f2f90bc4fed107df90a6554f81d36bf2e5ee2164603c9d8b662f3d5c5bdd0552"
+      "inputs_sha256": "61eccbf347d6c63cf84d8c892f1174edba86f2ee1dee313137cbf34d0494934d"
     }
   },
   {
@@ -5587,7 +5706,7 @@
     },
     "match": {
       "bytes_sha256": "283b96c5210056b9f952cf690fe16dab06d06f4778e538025b0b693a069b69db",
-      "inputs_sha256": "d14dcf22bb931e754e7f5329e75a9038bd7dfcfc05d619a3c0f4378fdde71716"
+      "inputs_sha256": "b48eac863552db9698317cecd4d2c20c661cadbec06cdb0366cc44250f44dca8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",

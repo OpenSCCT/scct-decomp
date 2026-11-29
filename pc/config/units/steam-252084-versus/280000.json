@@ -7,12 +7,20 @@
     "inputs": [
       "src/versus_leaf_281f90.cpp"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_leaf_281f90.obj src/versus_leaf_281f90.cpp",
     "identification": "Complete Versus function at file offset 0x281f90 (VA 0x10b81f90), 25 bytes: clears four dwords and sets the float at +0x10 to 1.0 through a pointer argument. Class and method names are invented; the bytes are the binary's.",
     "match": {
       "bytes_sha256": "aba62c651afbc610aac0a8434c63eccfb5f02500d14a5432963c10b18abaf52b",
-      "inputs_sha256": "4446e53b90c3c52241ead18a8480d67462bdfc0eea2a24a1e03ff5427edb28e1"
+      "inputs_sha256": "4a3d7aa82e7d7d158dc0750ba19fe32dc50aafa1e90df6ddf1e093a09bdeb5b2"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -32,9 +40,17 @@
       "src/crt_atexit.c"
     ],
     "build_command": "cl /nologo /Gy /O1 /c /Folocal/crt_atexit.obj src/crt_atexit.c",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "9956a247573966813726e63bed94c3b5a88c47839aa1c6e0769f26f4cb070331",
-      "inputs_sha256": "60eaff9aaa6762a30afcea26d8bcf3c35f34133994370f157f37475b1448e2c3"
+      "inputs_sha256": "470e729f34b4f2c701664568a61f8227db04edd5b95989d726f8b289a3832123"
     }
   },
   {
@@ -48,9 +64,17 @@
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_leaf_283d2a.obj src/versus_leaf_283d2a.cpp",
     "identification": "Complete Versus function at file offset 0x283d2a (VA 0x10b83d2a): a one-line member access or constant result (see the header comment). The class, method and element struct names are invented placeholders; the offsets, the element stride and the argument sizes are the binary's.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
-      "inputs_sha256": "9c31ae54f8ae32bf8aaaf74655924fa06ab1de0e9d9bf88e75da7ceed98156e9"
+      "inputs_sha256": "add419f7d17d4d15c4cfd1342044b6ac1d2ce0c1312b473d9bcadc049bd64628"
     }
   },
   {
@@ -232,9 +256,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!GetClipboardData. The pointer at RVA 0x374c0c initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "2dd6fd2a35be73dcdfba92f93073efd59f8c131b0f9c85e47029a5502b9d5874",
-      "inputs_sha256": "f5bfebbd01b3a7034cb987cec4c048bcd2975c8028d974002a02cd42988e7b9d"
+      "inputs_sha256": "b099278b5f9a5c4377f98625bf94090622e00de944a0c11772586ecb77844067"
     }
   },
   {
@@ -278,9 +310,17 @@
       }
     },
     "identification": "Retail resolver requests kernel32.dll!GetVersionExW. The pointer at RVA 0x374ba8 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "8d26d8a4f62b08177564142c664c3a10c7efc29e4d71f67cdcbbbb999f5ac7d8",
-      "inputs_sha256": "51b09a4bd076716ecef7891025ba1427e59b3553dcd2a94655fdb6ec30fbc225"
+      "inputs_sha256": "7c4aea1cd4e0d58c048f1e60381668186de6fa2b84ecfe40a2373d6ea64fe054"
     }
   },
   {
@@ -324,9 +364,17 @@
       }
     },
     "identification": "The wrapper resolves kernel32.dll!LoadLibraryExW. Its initialized slot at RVA 0x374bb4 points back to RVA 0x2841a9, and the final indirect jump uses the same slot.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "2172a33cdb9591b7c14d9c08b83ca0b44c88c1192fac31e0a8539c9e864649bc",
-      "inputs_sha256": "14033b3a48dffe4624a3317ce1c8a96fef430b0a43d8e1ea301edec7b9763b57"
+      "inputs_sha256": "44c4e7f314a66818a2e08706ae529d49764c3b27f7ca0952122d1322c5e80697"
     }
   },
   {
@@ -370,9 +418,17 @@
       }
     },
     "identification": "Retail resolver requests kernel32.dll!GetProcAddress. The pointer at RVA 0x374ba0 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "b857f928f3509ad8ba1d218f8573559a277d51a1382d4dd68301e48c84c7f643",
-      "inputs_sha256": "4777fc483422fa5f0b23cd46cfbc1f0773364e3e499e96c741d8d4330436abad"
+      "inputs_sha256": "34b1d059087024fb0e6d07ffe6c5523a569bfb05d885a50ded29012f492f34b7"
     }
   },
   {
@@ -462,9 +518,17 @@
       }
     },
     "identification": "Retail resolver requests kernel32.dll!GetComputerNameW. The pointer at RVA 0x374b8c initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "8ebcddf67510de6f16e60eae46d13cc6480666a62bacb511ed7a397a4f8ae497",
-      "inputs_sha256": "8fe8765009c0dc98468812b61f9693913bcb733102a80554b28d1c17412b9340"
+      "inputs_sha256": "cd6c6d899f58aa1bcaa461842d7fc73471c5d2b1c70d41c3ff930831889fcef3"
     }
   },
   {
@@ -508,9 +572,17 @@
       }
     },
     "identification": "The wrapper resolves advapi32.dll!GetUserNameW. Its initialized slot at RVA 0x374b40 points back to RVA 0x28423d, and the final indirect jump uses the same slot.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "41f741d11d66a694118da9a1990d2553ca4442b45bfea6eefa53f57553451475",
-      "inputs_sha256": "8f4e45bc6b745a4ecc35f8e449343c74d8b465ed1d75ecdca67b23a771f4c76f"
+      "inputs_sha256": "2b196be6eaf4d63394f1cda0a20ac6c634ff20bec3b0f403e42acaf099d1ff0c"
     }
   },
   {
@@ -600,9 +672,17 @@
       }
     },
     "identification": "The wrapper resolves advapi32.dll!RegCreateKeyW. Its initialized slot at RVA 0x374b44 points back to RVA 0x284287, and the final indirect jump uses the same slot.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "5c22e01438e618ff048083aee148b0d26ed86013c30d9e784c982ec6632c8e9d",
-      "inputs_sha256": "188031082d6078f8c3eb9734ac4462ac3b32fe4d8a9af4e59ef4ec4bbba096df"
+      "inputs_sha256": "bbf6168a1a309ebbb94d6ead0a38d4c18d1aded43158efd1d7526d5fcd79585c"
     }
   },
   {
@@ -692,9 +772,17 @@
       }
     },
     "identification": "The wrapper resolves advapi32.dll!RegOpenKeyW. Its initialized slot at RVA 0x374b48 points back to RVA 0x2842d1, and the final indirect jump uses the same slot.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "1839d931432cdd8c3299044f39102aaf8ca191917ac64d59b0099462211a19d9",
-      "inputs_sha256": "a7a0fa1cb2f0413a3993e6a5f41cf81ab6fef6eef3e9a8141626a742412e6faa"
+      "inputs_sha256": "011034e2ae3a5c4a97334133baedefd7d6161201c049de5ccec22dc9d53c8d9b"
     }
   },
   {
@@ -738,9 +826,17 @@
       }
     },
     "identification": "Retail resolver requests shell32.dll!FindExecutableW. The pointer at RVA 0x374bd4 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "9c358de844be6f0e0ebd911fc74a142b9c84a96f75a9ec3c279ad2cc79de5965",
-      "inputs_sha256": "573344ff57250bf25d7131a682006d89238e1e0a66df60fbf8b6610de73ab1f2"
+      "inputs_sha256": "7994ea5b4cf2c45fca79fa26c2fb750689902a448f7b5c4f960393be7b95207c"
     }
   },
   {
@@ -784,9 +880,17 @@
       }
     },
     "identification": "Retail resolver requests kernel32.dll!CreateEventW. The pointer at RVA 0x374b64 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "d95a8cfa1ca0ad59f906cd791d29adcd97511a0e97de8a15b2ed011c78cec789",
-      "inputs_sha256": "a72e4f674dce8820dc362855796e4f6a77c55930ddf0a671df57db2d1d001947"
+      "inputs_sha256": "f31f10681f743516865e67f1af853d0b01a9717c72518af6ad1ade1da5b3d9eb"
     }
   },
   {
@@ -830,9 +934,17 @@
       }
     },
     "identification": "Retail resolver requests kernel32.dll!FindResourceW. The pointer at RVA 0x374b84 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "ca4c41cc02f92bd21212ba5a3fc5c2d07fc0194ee2041031dbcd8063ff48eab7",
-      "inputs_sha256": "e6fdb3117966b6662b6fc432e2f55ca77afc9be92cfb831e2a71c86aa299f28d"
+      "inputs_sha256": "b88d1d404a81982826a12d8d6e99cfc9d99213d515bd7c47a2d9e9c1dae1cc5c"
     }
   },
   {
@@ -876,9 +988,17 @@
       }
     },
     "identification": "Retail resolver requests kernel32.dll!FindResourceExW. The pointer at RVA 0x374b80 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "9b95fce6b8a80ecdec416f3a267dbd61d3f87606ef06a7b29fbf31046a8d2baa",
-      "inputs_sha256": "6e540435bc5d0f6e6246612cf17f98bc236e54589ae6b0e808cfb12a498daaf2"
+      "inputs_sha256": "c07100c840e5330bd8c3681de938bad2a86ddeef7bacae4cf5afcc435c137b24"
     }
   },
   {
@@ -922,9 +1042,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!LoadCursorW. The pointer at RVA 0x374c20 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "b9fed2b7caae8ced188507c71dfed0ec8a4ac8de34f757bc1ce67440ca63e9c7",
-      "inputs_sha256": "3879f5037f7971af2d0f761872e73f6fa8a8890c49e06c4fb9cd197fc16f21ac"
+      "inputs_sha256": "8b8f30f8fa934bd20561411e5ba79d2dd19049b5cb39b6e430193ace7b49281a"
     }
   },
   {
@@ -968,9 +1096,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!SetWindowLongW. The pointer at RVA 0x374c60 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "01123cd938049fd11b8e40f46bf81253c9a4424dad66417d2c794a559ab7a824",
-      "inputs_sha256": "5606844d0f86061c7128b6e547d8e3e329c843172cfbb5b7f5652e307e27e95f"
+      "inputs_sha256": "bf7232629f215feb044d6619dbd6b0dfe36eb43ddcffd44e0250b8f4d2b75ed4"
     }
   },
   {
@@ -1014,9 +1150,17 @@
       }
     },
     "identification": "The wrapper resolves user32.dll!SetWindowLongA. Its initialized slot at RVA 0x374c5c points back to RVA 0x2843d4, and the final indirect jump uses the same slot.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "3e5e925e4c85aea383b00b8934cc98ed2a06737dae080d86b0d529130314fae9",
-      "inputs_sha256": "33f4e9e7d1c854ba5ca22d8064fc49e132ea77f46b115e006ef33cc0f4026b1e"
+      "inputs_sha256": "68b9fb3c8887f3980e438bce32e2061e41e46f6b76cf369670a70c03c9e615ae"
     }
   },
   {
@@ -1060,9 +1204,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!PostMessageW. The pointer at RVA 0x374c38 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "6c549f212eaf28b1ea764afc91ba628c4c8cf9b0a41fce0dda90ab0f9a7358ff",
-      "inputs_sha256": "408371ff68fdab723ea3f03a8a991eeeac16e194d81fc2913fc59c4c1958c6c4"
+      "inputs_sha256": "f6e223990c0078fbd6d05fed14a73648141cbff28c75bdea7139b0797487e66f"
     }
   },
   {
@@ -1106,9 +1258,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!GetKeyNameTextW. The pointer at RVA 0x374c10 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "634fe734cf8b20d24b56692477601a5c6b28302a0c617811f139f33752ca49e4",
-      "inputs_sha256": "5a2e0d34800dc2a8f32879302e922c2f1ce0448f95eda416311736d58ca621b4"
+      "inputs_sha256": "65b8a2947aaaa7bac66efa87795cc5768695f1b7124f86d7921cca7ee63addea"
     }
   },
   {
@@ -1152,9 +1312,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!MapVirtualKeyW. The pointer at RVA 0x374c2c initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "cf4604578d91b453adfeae501cebfdb935b3eb7b467d5d7f74167b4c81aab39a",
-      "inputs_sha256": "47ba53685159afd6545944e7058b9bf77bc93238745856d3ba19de1b90775ce8"
+      "inputs_sha256": "0f4bcba1d9241c87a7512d31c7a49585b22f452ee29a8c8035fbc1d05569b479"
     }
   },
   {
@@ -1198,9 +1366,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!DefWindowProcW. The pointer at RVA 0x374bf0 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "d644f9bbb429d2c17c4211350e7733a7c5a125806a2f25655d7e0043707fd521",
-      "inputs_sha256": "7ad253d50cb9375b4b705abd85fc0836609118bb43551f9b8f01849e5d182328"
+      "inputs_sha256": "d4738b9cd19ad835ec1fe77eeffbbfacdd2dea77d19ee59aa407036bb4310a8a"
     }
   },
   {
@@ -1244,9 +1420,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!GetWindowLongW. The pointer at RVA 0x374c1c initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "2cf289b080318e543b02d82c6459d4720c5026efe75db8bc11bbea1a6dd71bbc",
-      "inputs_sha256": "38d3a9b7d982789f992596d45edce6b7278bb541fa6fe3f06bbcfc04338f9095"
+      "inputs_sha256": "910e5d2ad70b0b9580ad40d5271864d26727e5c50cc294ee01a3a1faa6e989e8"
     }
   },
   {
@@ -1290,9 +1474,17 @@
       }
     },
     "identification": "The wrapper resolves user32.dll!GetWindowLongA. Its initialized slot at RVA 0x374c18 points back to RVA 0x2844b2, and the final indirect jump uses the same slot.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "5efc4bd2e59db5bee22345a14e413f53fb785c3281e95ea4484d85d3f7d16b45",
-      "inputs_sha256": "b72f229f4e2c6f7baa19b3475c4536090bd9b62f8465687eb3ce06038953b3e0"
+      "inputs_sha256": "4c5ed9e427dafb75286d42162d8c3c5b91564556e8c0a0086fa406982cc9ce9d"
     }
   },
   {
@@ -1336,9 +1528,17 @@
       }
     },
     "identification": "Retail resolver requests kernel32.dll!GlobalAddAtomW. The pointer at RVA 0x374bb0 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "e8af8f3f4ed948663abd197effee761ab359bfe7f6b13ce3e1405995b4a71e0b",
-      "inputs_sha256": "6b6e2052078c45209e018813b10a3da1e35412d3c519006f165860dadda17c02"
+      "inputs_sha256": "f4ec6d73d1cfb0bf8913852da674d3438610899511e2327bb635f94c71765411"
     }
   },
   {
@@ -1382,9 +1582,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!SystemParametersInfoW. The pointer at RVA 0x374c64 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "9682e7699d33d14eac64150b1742c1f8e1a286df45f66ae75bfdaaada753d3d0",
-      "inputs_sha256": "ddaf879998851d582fd9b0cbb1e0418da0eb513cd079a52f8def43ed26591fa6"
+      "inputs_sha256": "aace7f7fc1a7fdadbc040ca36a44157d5eb74ef0d97508e5a0bab9e62ade6ba8"
     }
   },
   {
@@ -1428,9 +1636,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!EnableWindow. The pointer at RVA 0x374c04 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "77d489aabad2b9939a1e0defd8dfcfbf880100eeed7da54492710738ba0dbd12",
-      "inputs_sha256": "f34eb5d56de7c22132b3eb44065a1efc42016476979a14930ae0fd3563cb2e90"
+      "inputs_sha256": "8200cdbf9057ce54d8e4da5a04275db3cd2258a7f64e0e63e17fd42632098aa7"
     }
   },
   {
@@ -1566,9 +1782,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!SetMenuItemInfoW. The pointer at RVA 0x374c50 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "3b89f36984b05a3be715cb6bd631c343f45b86e7ad757b5eb8f5f001096e01bb",
-      "inputs_sha256": "96ff3b9be8daa0cf0717a0712724af83849b07203afd69ca94312ddc86af7c2a"
+      "inputs_sha256": "65c3ea04f284cc5fc9169e8843c711f34c76c4efea150d385c83f161f130d4bc"
     }
   },
   {
@@ -1704,9 +1928,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!DefMDIChildProcW. The pointer at RVA 0x374bec initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "5e0953c74cc4e04ec2dc2f4ccef158c53568e1fff42fc305efab381f0c339720",
-      "inputs_sha256": "bd8116a4f9527c7a16d9e13bcedc504f33224f64d5c93c336552e003a58bfcfb"
+      "inputs_sha256": "c0d4319d3edbae2a9d7ba969137fcd90f18420f7c3cd324ffb34b6c3e2b1b3d1"
     }
   },
   {
@@ -1750,9 +1982,17 @@
       }
     },
     "identification": "Retail resolver requests kernel32.dll!GetModuleHandleW. The pointer at RVA 0x374b9c initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "a0157b038abb6b78deed792fa898fcda12cfa755e325f4f63888a98219f09830",
-      "inputs_sha256": "503335e87ac0ccfc01133a6309c59f2724f93fc445f8292fec3e6de57cddc1e6"
+      "inputs_sha256": "758be4615644054972aa2fd0d9c5bbfeadb128b1625aa543429ea3368795b31e"
     }
   },
   {
@@ -1796,9 +2036,17 @@
       }
     },
     "identification": "Retail resolver requests kernel32.dll!LoadLibraryW. The pointer at RVA 0x374bb8 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "8a25e5dbc0226833d6cf8ae47a5de3b0139f8abd8eccf233157e6dfb16c84417",
-      "inputs_sha256": "a6cdca8d3aaa6ae5e229867f72b1ebbb090e7fad6e3d2544851ae71705c5e900"
+      "inputs_sha256": "d9318967d62ab487d595de7ba790dc330fdf292c08eb8e380b43abacf984ff5e"
     }
   },
   {
@@ -1842,9 +2090,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!LoadMenuW. The pointer at RVA 0x374c28 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "c8145fb97ea627aa7d1a06fc25c1c2bb5140931eeff446d00c233ad9064fa950",
-      "inputs_sha256": "b577a9176106551ac656b1e3f77ea5c0b21a8cdd30556619007f46014fa99b64"
+      "inputs_sha256": "c03308cada68b536afe91543443f30758bf506aa5daf071e3c40c357606b2e0d"
     }
   },
   {
@@ -1888,9 +2144,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!RegisterClassExW. The pointer at RVA 0x374c3c initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "40d5cd117270a9ee2e79e26c76fbb1c430ea825a0b55dfa4d3b8ea1d743e1b4d",
-      "inputs_sha256": "8d81d28e37885ac4c17135f037ec00232d68c59cb072d6fc320abee9095d23ea"
+      "inputs_sha256": "101990d35c44d9ac4c96ecf6a43fff3d21a9bf05d7a84a62ceeac54d29024edc"
     }
   },
   {
@@ -1934,9 +2198,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!GetClassInfoExW. The pointer at RVA 0x374c08 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "2809dd14ec1eeef21dc2338be9f48b0a8cb17e2a1317a311085ff853b38ca0cc",
-      "inputs_sha256": "512311e9d63d3cfe562596d94bcd0fc4a22d65d86193060365958cb8ef6896af"
+      "inputs_sha256": "d1410d116441c166fd393835b90406eb5f60c84cafa535426d6fe77fae7999df"
     }
   },
   {
@@ -1980,9 +2252,17 @@
       }
     },
     "identification": "Retail resolver requests user32.dll!GetMenuItemInfoW. The pointer at RVA 0x374c14 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "d0ac815b2444c4c7585a202bfd49e44ee56af57f0ba797e0a22658d6e6b5212c",
-      "inputs_sha256": "8ad2e4be3b549ed29a91b126aef487e792be6e80278d175bf9cf3e6da126a9ee"
+      "inputs_sha256": "e9a037a0c102695e74bc96cf4245855456127509add19cbf4399bac81822c8b4"
     }
   },
   {
@@ -2072,9 +2352,17 @@
       }
     },
     "identification": "Retail resolver requests gdi32.dll!GetTextExtentPoint32W. The pointer at RVA 0x374b54 initially points to this wrapper and receives the resolved implementation.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "de54d7a3941e72ff564778502ca87e1d6060d817f4196c922cb3df96f41f684c",
-      "inputs_sha256": "6247201587d12923fb6906282159bf9e942dbd586f54beee360b9046ead65b30"
+      "inputs_sha256": "b392e7f5bbaed96bbc51d085b36c484a9d48a840667f39373fb4d26658bd9d60"
     }
   },
   {
@@ -4583,9 +4871,17 @@
         "basis": "Retail .rdata wide-string constant returned by the arm for code 0x80004003 at RVA 0x2848b7."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O1"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "66a9a9367384a2f143c3cf6087093e2168641cc44b77629dc2073253f2de33dd",
-      "inputs_sha256": "d97cd1ac7286b39601aa2082ecaa65d8cbfe32fe1c18d4d6dff6cab42053c7c2"
+      "inputs_sha256": "cb74bea518a9f7061d4d86b9346b3e177df6975f6238420099da514cf1b3647d"
     }
   },
   {
@@ -6336,9 +6632,16 @@
         "basis": "The parallel scalar table at 0x33c0a4 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "91792d0e2dd4f7953b096d196ad73ef0e347b6d88b450c0c99435621b52d88a2",
-      "inputs_sha256": "aac31ba89307b791038ab9d6814f7ae8e7bc091c53587cfa94b5697f76a920c8"
+      "inputs_sha256": "802873b31f44068c3530edc66a098dbff9974a7df5939315bb130daa2f2c4c50"
     }
   },
   {
@@ -6366,9 +6669,16 @@
         "basis": "The parallel scalar table at 0x33c11c names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "d208db358f476952106a254ab0d1e49698dc96624e90e1b9226c7ce690f42bfc",
-      "inputs_sha256": "0db5197cab2e77e1ed04ec0a7479afc2ee176b93f01f342ea4add6c40aff9cfd"
+      "inputs_sha256": "87ab3e5e222fb78feab586ecf543451e5ac8e0664839da29e660bfbfe79ffad7"
     }
   },
   {
@@ -6396,9 +6706,16 @@
         "basis": "The parallel scalar table at 0x33c120 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "6f3550f52c0d3679b85eea971e080cae4b3f1ca22937014de205f530f15a666e",
-      "inputs_sha256": "7f9d2075d29875ec025a36ebcfa4f761847e47b5a3d52005d089a57a78f0b771"
+      "inputs_sha256": "a64a0e761a4f02a6bacdd4234f4d92aefb83ab93ef02cf620c0c5a9b4c7e49a6"
     }
   },
   {
@@ -6523,9 +6840,16 @@
         "basis": "The parallel scalar table at 0x33c124 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "e3f87e56049824511b030d82ebb1fa5fe3fba3430378fed963074405313453ea",
-      "inputs_sha256": "f90e3e324b632eb23253d732e8c75b8e703a10656383124ebe077fd6ecc59a5a"
+      "inputs_sha256": "3496a6483c708cb541af9db4e1d67398e7b9f9394bdb013cda061cb24479d0a2"
     }
   },
   {
@@ -6553,9 +6877,16 @@
         "basis": "The parallel scalar table at 0x33c128 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "4ed1c403c60e7e8d210af661bd375bf9877d9141d320d3972d9da8f757c2bfe8",
-      "inputs_sha256": "578eb165c874e2abd9238cbefe2491dbf25b18ae4c184e28ecf8efa963812cc1"
+      "inputs_sha256": "2cd7e18157052e87bbc16e1d7d8c00ab251640d19046f596d6330ee49a7045cc"
     }
   },
   {
@@ -6583,9 +6914,16 @@
         "basis": "The parallel scalar table at 0x33c12c names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "26c9683c9f8333c7497e3d4d0a5d6d3d71e52ef6b739c6d3d88b56ee2936aed0",
-      "inputs_sha256": "e09271a8d849592da8ecf314604b3f734a3154776e3822e0c61d798fadd2fbf9"
+      "inputs_sha256": "73f387a64f47a1c2f33cd8715bf5bc8a3d0eb336c4c67440c2ee09d6e5fefd41"
     }
   },
   {
@@ -6613,9 +6951,16 @@
         "basis": "The parallel scalar table at 0x33c064 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "83a0c83289bc3f79b8ecca14a1f7309896ce5908c95fba128b598e49259af709",
-      "inputs_sha256": "878c82a6fa671704fc773d9de90458334a01270b895cd02609d8316410255d1c"
+      "inputs_sha256": "359617a63ec8e364b093c600784fc2dcfa8a0f0c29145cd5d388529357951f5a"
     }
   },
   {
@@ -6643,9 +6988,16 @@
         "basis": "The parallel scalar table at 0x33c078 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "9d794b1376ba7c2235c4e10d3477c1e3f4db289cc98d72fc744e310f7ba229db",
-      "inputs_sha256": "83ffb57059f7bc6ae15cf50847c70dd24f23a3f00d3b36a7139a4e8155213f66"
+      "inputs_sha256": "7e0f522014805e7d46b0469d1970026be96510a8bf4bca51cdb77157d2146176"
     }
   },
   {
@@ -6775,9 +7127,16 @@
         "basis": "The parallel scalar table at 0x33c0a0 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "9c3af04f30f39e54f90d3f675ad42f8c8c30ebe39985aa80d41cb31cbd50818f",
-      "inputs_sha256": "e89f6ae3eef532593398254d8ca7e1547c9cbdc8d26440bc9901008769fa4c28"
+      "inputs_sha256": "365060e17f2813c2c08647291a8c1ddcb0d10178d6aa41ee89502f582ea0801c"
     }
   },
   {
@@ -6805,9 +7164,16 @@
         "basis": "The parallel scalar table at 0x33c130 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "26ea7fd4b64e2978f9ae41c91d83835d288b7cd2176aa7624c8e46d5224ea657",
-      "inputs_sha256": "df8a67aca9569d1bfab224f4820f56213f18698a24f50c20c053b194703dfc1c"
+      "inputs_sha256": "d9dce25571774457cd04f6a894cc00dec061002b2e5693b19969c87b5f55f940"
     }
   },
   {
@@ -6835,9 +7201,16 @@
         "basis": "The parallel scalar table at 0x33c134 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "bb2a417bc3b853b84e63c3f1e39cc79887e03306fbbef0d301f53394beff4098",
-      "inputs_sha256": "aac18c43842d936551159a330009336293c28dd91704bfcac4027f418c9d7682"
+      "inputs_sha256": "d2173824b461c18218fb428b45c84b0957701f50535a9722fc9fdc76b4ac40f9"
     }
   },
   {
@@ -6865,9 +7238,16 @@
         "basis": "The parallel scalar table at 0x33c138 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "db92bf822984a24a4731a30a53a5c1cdbdc0e9cade54d6a4436d598e557607ad",
-      "inputs_sha256": "8212d4f63529a5e042efda5f5b4f1c6b2ea16ed3c679d77930067b61161770c4"
+      "inputs_sha256": "5da78f63fc48dcb93898c88bd2342b48153d20a450168fb44c95edd379f18fe1"
     }
   },
   {
@@ -6895,9 +7275,16 @@
         "basis": "The parallel scalar table at 0x33c068 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "b7249807e48354a4544263983d7244cb9dd64f8a677c4e96864b7466236ee3fd",
-      "inputs_sha256": "c1fa1b5a44d36eff1ffcc827255de005de6ec5b773c8bf3c240d5362e4f2f60b"
+      "inputs_sha256": "0e6fbb155cf8c36e03a57d79d7ea6837aa94b64deb16e705e78b1de94d75d8d0"
     }
   },
   {
@@ -6925,9 +7312,16 @@
         "basis": "The parallel scalar table at 0x33c08c names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "155f3b88e2a4f3648762e61f4565a03fe6014f1f3cbd98f68dfd0392dd32703b",
-      "inputs_sha256": "678127fc87c9009db7a2648ab85e2f4a56ebd3a48ee547f4a0b41d6d2083b6d9"
+      "inputs_sha256": "dc301296cbdf3d8234350d170af1b589c11a56f33619f09dc6850a51859d657f"
     }
   },
   {
@@ -6955,9 +7349,16 @@
         "basis": "The parallel scalar table at 0x33c06c names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "0935e498f67671390bd3b7af2191cf7570b2418149fc56b0490290bf4f6e4dcf",
-      "inputs_sha256": "00e899ad10072ee95f50c5cdf0febab67cf6e251e0d556d38ab216e8b46cf590"
+      "inputs_sha256": "5b20f4b363e50223a8daac05c3ab44a38017d37239217f9081dbca4382704e71"
     }
   },
   {
@@ -6985,9 +7386,16 @@
         "basis": "The parallel scalar table at 0x33c0f4 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "1ed7925e4b84179326c33f1d287b2cf9628f43bce36f9ce3e62d7af11de601dd",
-      "inputs_sha256": "f75ce2e53a2868271b1cc0fd3e760752086732d72dd353787e1cbde5c1f0c91c"
+      "inputs_sha256": "aea4155b68d3f2c631f65aaa5f17e642c4a434620c526d4d01aca9aee901019b"
     }
   },
   {
@@ -7015,9 +7423,16 @@
         "basis": "The parallel scalar table at 0x33c070 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "7aa4db50af31f627cb4537133565b903d7c911711145c125fec0e76ae8fb6c83",
-      "inputs_sha256": "d35ef024b0622ed801953a2aa2062e0d2181fd7cb7d5c2695f7fde4ece8c8085"
+      "inputs_sha256": "201d94be1fe8704a92305b2d3942adb5f3e4a222c934454d3ec5fde15d879ecc"
     }
   },
   {
@@ -7045,9 +7460,16 @@
         "basis": "The parallel scalar table at 0x33c0a8 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "7e9fbd6367191072a164b65291b4656f1f925fb6cbd841aa9b1b5e2b5a56b81a",
-      "inputs_sha256": "7dfa74199b35e6dc19c11cd293e6ebf104554931c360af609acbcc9a5c5e57a4"
+      "inputs_sha256": "c6c428a8731c874fdf0dd382b15640f9143cbf9f32830fd34bd153c203bc4c6d"
     }
   },
   {
@@ -7075,9 +7497,16 @@
         "basis": "The parallel scalar table at 0x33c0e4 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "2fb6de30ed365293e0164dcf2ff93ac1b49746f4b9e63a7160a2417fa10ffffd",
-      "inputs_sha256": "1b5c3fa34bbfb234be682ff35892ddc035229875966090dd04f25789281ee32f"
+      "inputs_sha256": "20aa82b081a002b0d69ded210d6953e263fa5d0badc6c28308c47cda314513a7"
     }
   },
   {
@@ -7105,9 +7534,16 @@
         "basis": "The parallel scalar table at 0x33c0c8 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "0ec4224e3c106f4d970a33b1ae0421c22ac2159d51f52cf73c8be145f6323fad",
-      "inputs_sha256": "615905baff5b05205556806763ff8d60ae0b5363661fe9bb0fe4faf4ca9186d4"
+      "inputs_sha256": "df84e6cb7ddcd647c4f1e3a42e021e0ba8a5c2a0f304e24b1a58a9727afa7482"
     }
   },
   {
@@ -7135,9 +7571,16 @@
         "basis": "The parallel scalar table at 0x33c0d8 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "78b05868bc260d46de9d5644342a5362409994f9fd8f38364f8b6872d58c827c",
-      "inputs_sha256": "35cf6cdeebbca27611679f5ce988be6d2efdc8ec33618594c23ea9512f527d2f"
+      "inputs_sha256": "d337c8e2ae3d1a10f1fd85a584433e377ebd3b106fd15bff36ae21e162a36bda"
     }
   },
   {
@@ -7165,9 +7608,16 @@
         "basis": "The parallel scalar table at 0x33c0dc names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "3299b5eb124f674c46c35a07844141a8d4a058276f714ce3e156e4a82fc294d9",
-      "inputs_sha256": "c8a5ece45fdbae166af6121314e2df38a7107b902821c81fb0451fe4837fc8d7"
+      "inputs_sha256": "5b3fb772559c62824b53679d088a471888d015ca3cfd91b213874e85bd4ff923"
     }
   },
   {
@@ -7195,9 +7645,16 @@
         "basis": "The parallel scalar table at 0x33c0e0 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "47cb364ea68a62d53bb40bd19481260db4266be1cbe271401f315ca500c13951",
-      "inputs_sha256": "88c2ab13138668db27bf7d29e0031c44fcdc5ebdd3df5241529038dbaffd79db"
+      "inputs_sha256": "b68b1a7f95ff33990604d00cce07d85ee61a18c7dd04731ca7b20d282bcb33b7"
     }
   },
   {
@@ -7225,9 +7682,16 @@
         "basis": "The parallel scalar table at 0x33c108 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "0b9716b3a921de961cee9c4f2d9576f5962ea3818fb4efab8f646ee34b06035b",
-      "inputs_sha256": "34552f3f4d246bfc7e7a91e8b6d6d38ec5b617304efc7fffb16217b03d2a59e4"
+      "inputs_sha256": "50e481d553ffcd90f7725dc29466e95f0b943ee2c6461c49fe84db2c96eacee5"
     }
   },
   {
@@ -7255,9 +7719,16 @@
         "basis": "The parallel scalar table at 0x33c0f8 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "ceeef0e4e5093f1a0b4d8e9ec07ae3e34b6b910fd17557a607b09dc6471ea259",
-      "inputs_sha256": "45ac10225c58f41494e41448090f8de96a47c71b73bff5725e8cbf4088951591"
+      "inputs_sha256": "3a750bbddf348abf2704ee858b61665633fb80dc606f8f98c75821d0a537c7d0"
     }
   },
   {
@@ -7364,9 +7835,16 @@
         "basis": "The parallel scalar table at 0x33c104 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "61e472e41f876f3e013b6ade7b7467ec6f3e84b8b68110c3cc0dbc275a226772",
-      "inputs_sha256": "a19ab62ad6a352f010c70e27a73aaf7b9a061c98bb09badca397931af0699071"
+      "inputs_sha256": "c274beace520f624623c412beafcfe9deccc375f8839852bb5c0ab397f8cfda4"
     }
   },
   {
@@ -7472,9 +7950,16 @@
         "basis": "The parallel scalar table at 0x33c0bc names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "6c658074baf70d3c3a2f81e2ac13e8ba82e2e678c016e09adaa6726b56391ecf",
-      "inputs_sha256": "e345569b12b41bff2a42d659e02e0f65c24e5692774b5d1483fa32bb0259af44"
+      "inputs_sha256": "96729503e3275d06192468423b66b4a56ef1346c1ec0c313f9904eb4b398a7e9"
     }
   },
   {
@@ -7502,9 +7987,16 @@
         "basis": "The parallel scalar table at 0x33c0c0 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "a33fc2457e97fe897827952f888e24ba07dbc71b5a0639ec103a1235db07b360",
-      "inputs_sha256": "accd43ecc8318b0ad8e25404a9b004569514caee8f428b989a9a1503c6620fdb"
+      "inputs_sha256": "6718bfbb425bd31163770f580a672a5dd67b6acd09ebb1aae6583e9fd5a2a4ca"
     }
   },
   {
@@ -7532,9 +8024,16 @@
         "basis": "The parallel scalar table at 0x33c0d4 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "9cd368b272f708991b90250d5a7895b1885fcec36f05ddc5a24e2557a44368d2",
-      "inputs_sha256": "f2d0002ef96d541368dc2c6c9ccc16da808d4c2939fa9f658901a867103f152e"
+      "inputs_sha256": "333f337bf4cc71e97af174ada3457b618880789416ab9e17f6c3f1e4e8b42ca9"
     }
   },
   {
@@ -7562,9 +8061,16 @@
         "basis": "The parallel scalar table at 0x33c0c4 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "0e6a334f0331d5e844dedc48852be2fbb7ee0e2678375c5c1db78fc74f4f364c",
-      "inputs_sha256": "1d3a032c6f0675dfc052effeb0b1e1135ecd1701acfb286fb0e8a440da534beb"
+      "inputs_sha256": "cf72506e6898f953a0bd7c51fe247f5d6e9c5ba7d831426337a59503bcf359e5"
     }
   },
   {
@@ -7592,9 +8098,16 @@
         "basis": "The parallel scalar table at 0x33c0ac names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "395e6b50d3cbc8eb526d8282e9e2ebd799a9ed114f37df3716c6bd9004073770",
-      "inputs_sha256": "f2dd6f39f9424e6f1af29c085b67b893941737fa89c2f405c469405801bdb721"
+      "inputs_sha256": "688b0118986b94f38f2997d032044172567773d950cf77248138eb36220a71fe"
     }
   },
   {
@@ -7622,9 +8135,16 @@
         "basis": "The parallel scalar table at 0x33c110 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "8d60df0d523bd25eed442dcb8a3f754e41ab4a2111747579d1a43a7769b5d8d3",
-      "inputs_sha256": "88ba17e4518916fcd35d0484cecf46df856333c510032d0b154aab347a330314"
+      "inputs_sha256": "b4895dd14a2740e3d9246d33c4178076c5fd3118e3b368ba5e24f4c92d50d6a1"
     }
   },
   {
@@ -7652,9 +8172,16 @@
         "basis": "The parallel scalar table at 0x33c0ec names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "e44cac273d623bf06efae5d00670f53b3a22ba0fd511e639a391a394b0e66341",
-      "inputs_sha256": "c51fd2c9469f741d652224e0fb1bd09a97fb1030fd722a3a6a1669150f79171d"
+      "inputs_sha256": "f88466fee27773f40fb86b31cd7168ed82378aebb21b8f041260edccb6f4190c"
     }
   },
   {
@@ -7682,9 +8209,16 @@
         "basis": "The parallel scalar table at 0x33c10c names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "ed3208b61543978af79d1657699a07a84f02d5b8488bba4e1d1fcaa3fd2ace9d",
-      "inputs_sha256": "7c3d328ba6350312826958d44606d27a991d342225b84a33448d66655898bf1e"
+      "inputs_sha256": "a8756ff1f5aa24adbb08e1c84b20d54f1904fb4304e3633f84b3d6a882fbd114"
     }
   },
   {
@@ -7760,9 +8294,16 @@
         "basis": "The parallel scalar table at 0x33c0f0 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "63d2db3be8dd0151e3651aa9ae72aa262073632845f4fdccb8910d25eff6ff1a",
-      "inputs_sha256": "a1d61f5f82a8d6fc198c84c4bfd8db10980815c8441f410c046e4001d2b1034c"
+      "inputs_sha256": "e46ade5099bd23ad6aa462bb013a7307fbd1f8113372143971c3239f81dda57d"
     }
   },
   {
@@ -7790,9 +8331,16 @@
         "basis": "The parallel scalar table at 0x33c0b4 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "04173128621c53802c92f4f5305ba9ce68019ac0e5abdc5eb70210fed2e1ddd4",
-      "inputs_sha256": "3e6275335a15e15177d1fe079d31e7797fbc79c42a36279a3a64d572837207f6"
+      "inputs_sha256": "31cce0abb6369c66fbb0851a1555d21872af625615a2e1383f302cc9b0fdff90"
     }
   },
   {
@@ -7820,9 +8368,16 @@
         "basis": "The parallel scalar table at 0x33c0b8 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "a21992a3f5cf43d19b0615513ceccb3d2f45791f39780da6d8a64108434d4d7a",
-      "inputs_sha256": "5429b60deb36380efcd7a0cd8e9f87273dea7dc64f3316ff892aa1417bec3009"
+      "inputs_sha256": "28a5ea0b2f87194c9d8c63670aa0d86f14f6bf86ecc70b34af355c535170db33"
     }
   },
   {
@@ -7850,9 +8405,16 @@
         "basis": "The parallel scalar table at 0x33c090 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "623fb7180a630f796a7090b7f5315532d4bd112caa7e8b597504f3bedd31250c",
-      "inputs_sha256": "742a68c7d2540cf8e8fa44facccbd1540bceaa82f08398aa4892c17bd03b1934"
+      "inputs_sha256": "ba227120a6e6458c804d0b473d80a68c438ca11ed6c0b4dde2152bbf2538ff7e"
     }
   },
   {
@@ -7880,9 +8442,16 @@
         "basis": "The parallel scalar table at 0x33c094 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "36bf4a3a394c0dd25b012f09047c51dfa4a0a5b9759454d3e7e5c780697e3b74",
-      "inputs_sha256": "711b37078a0ac79690b6b7d66b5131999a1679dca65cb3b495b2a914740a5ecf"
+      "inputs_sha256": "2028dcd34e58db160cd76fd38730ed5ada3b4fa5db18f35f47048ee1ddf5c8be"
     }
   },
   {
@@ -7910,9 +8479,16 @@
         "basis": "The parallel scalar table at 0x33c0e8 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "3d24c6d33a1f15acd32130811e1e2b0b676f7b1e9cb2972af86498229c6a2e09",
-      "inputs_sha256": "feaa074887993e9709747b4177150d4e54694b1c3c41b1d851338e5fd8ca8a88"
+      "inputs_sha256": "8177da70f05d93a2948be1da86f378312b2e350ea41a5aa396c3487da15e50ff"
     }
   },
   {
@@ -7940,9 +8516,16 @@
         "basis": "The parallel scalar table at 0x33c118 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "73eb791cc93ab1a4b4bee0b1f6ebb248560c6859c3ca4166fd4eed261e089248",
-      "inputs_sha256": "5631a741da1f990c4f64e8c5d6719415ff259cda309ee0d2a3cd63848ae30757"
+      "inputs_sha256": "823038e676dc79440e8818c75f73fcdf3fbdb97f4b8f12ef569f7c3d6b72e1aa"
     }
   },
   {
@@ -7970,9 +8553,16 @@
         "basis": "The parallel scalar table at 0x33c060 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "c3205be8e8a8444d8f395338b3e5565e3f1dcfecad62843217963032cdf6c2c8",
-      "inputs_sha256": "3e09b3c25d5a6210a28c780e41f247fbd3cab890145ea919e55c03cdaadc35b6"
+      "inputs_sha256": "b61035c4ba35a5da3f8f7bced3fb9805a18d14650eafe4e001c82aabd92f7774"
     }
   },
   {
@@ -8000,9 +8590,16 @@
         "basis": "The parallel scalar table at 0x33c084 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "97f14e2945fc74b944c290f9b821fe9a9858fe743b3a710fbf2795aa12f98579",
-      "inputs_sha256": "d3bbed95fd99af617abe3827cc175f1b1d04f1f3aff94c5c49c88fb6e4562630"
+      "inputs_sha256": "0b8f2192757b2a44bba8013529e85b6dede18fafa809a8fc4e416f60b07a1ce0"
     }
   },
   {
@@ -8030,9 +8627,16 @@
         "basis": "The parallel scalar table at 0x33c074 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "2a6271b67fdf07cee276492f47e2a8df7d48da14ac03a32ed1d316a180abfd3b",
-      "inputs_sha256": "04f39f4df9f147b4a6c7a3cf0b0b690b8f9232fc2f2c9832dd62e97db673f946"
+      "inputs_sha256": "af7bacbcc1a6f294bb2e6ef923d75597d797abefeb54eff38b38e30714f6a4d3"
     }
   },
   {
@@ -8060,9 +8664,16 @@
         "basis": "The parallel scalar table at 0x33c07c names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "adbb50f1596312df33e13abdced0fbb3860656ff94d6251296e34dbe08917299",
-      "inputs_sha256": "1dde71fe0933395f10dfa99833515e8affe862b76092d54b4ffbd421940d86be"
+      "inputs_sha256": "a14381707052c20392a98562454b71b9181104d28e7c5ad6d7a647e4e009a517"
     }
   },
   {
@@ -8090,9 +8701,16 @@
         "basis": "The parallel scalar table at 0x33c088 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "6ba043b2102cf0677a4f79970b277780bda500061a8f2b41008ede33791fd4d2",
-      "inputs_sha256": "a1689ef702baa137103d77316ea5e8be524afe9ec2c58f730ec43f2266588496"
+      "inputs_sha256": "a73acb9323361e772f7643200c83a00b79c4d1b85ea97e277a36942e8f780fd7"
     }
   },
   {
@@ -8120,9 +8738,16 @@
         "basis": "The parallel scalar table at 0x33c098 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "9b141eaf3f25a38c509ebeedfb2a00080ac06153ed9325643b5be222a41b27c0",
-      "inputs_sha256": "4a438513d17c0487319adb3050a7eaaca16fbb1cd0c0e1f95a3d3e29f4bc8034"
+      "inputs_sha256": "371543f28d9ba3119eeba78f60026b967dfb47095bfd4d64c2773a12e4473a35"
     }
   },
   {
@@ -8150,9 +8775,16 @@
         "basis": "The parallel scalar table at 0x33c09c names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "4321231b5bf2535d6ce3a1044b2c3d5164c0690aea1663f6c436312e1bceda2b",
-      "inputs_sha256": "3222a9b6aeecaca3f4a500dc9413654ab4dcab41145b5f98f6ffb92ad29a597d"
+      "inputs_sha256": "f7d331ebf48547ff4b78db765bf23cfd626d25929c0f7a65ba17008da5c9c8b4"
     }
   },
   {
@@ -8180,9 +8812,16 @@
         "basis": "The parallel scalar table at 0x33c0b0 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "774ab271b92f5f7d43ef676826933bad84849a48ee1c220c0396fda96c2eab07",
-      "inputs_sha256": "00c2d9ff2aad8300d1322a31c72a58f61173d3cb80eef37534851d465080518f"
+      "inputs_sha256": "e622e95f210222410e1ae6b2fc486b70b3bb7f11250e83c8d68f2a40f8775648"
     }
   },
   {
@@ -8210,9 +8849,16 @@
         "basis": "The parallel scalar table at 0x33c100 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "ddc775833d77c85646a2f672ca79d29ac4224fed298882cde577e7e1e3d14fe4",
-      "inputs_sha256": "d3e363084f7b08d00f982d08448ebd93c1d6489fb1d54ba15aad03fb1a848bd8"
+      "inputs_sha256": "8d3a0df48fd595309ca58883a11577d2e894ab122e86558884960d00f22aa330"
     }
   },
   {
@@ -8240,9 +8886,16 @@
         "basis": "The parallel scalar table at 0x33c0fc names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "24522532e034a2a06ab4fb7013d97fe03f83a4e50be5f24ae847d58dd57c34cf",
-      "inputs_sha256": "d5df2135e6a00e8de28ff05fdd65c492e2bf17e20c55898038e98ec97742e70b"
+      "inputs_sha256": "e7da74b758c82daefe24c46f6fa0ef4d543a6555f69c79a0e90b23862b5c3a0a"
     }
   },
   {
@@ -8270,9 +8923,16 @@
         "basis": "The parallel scalar table at 0x33c0cc names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "e2cd2bb5ccd4766f7b14c2cb77b7c2810c071dff94dbdffb7f182aadfb4eea71",
-      "inputs_sha256": "b5ca39a6411af3fc6647875794086e19a3e17adafa52bddfb2ac05d32754b709"
+      "inputs_sha256": "62b8eb0e186c4cb273bf54e3f71b1542b20bae84d1a980b768a9375eeb5b2986"
     }
   },
   {
@@ -8300,9 +8960,16 @@
         "basis": "The parallel scalar table at 0x33c0d0 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "25528a9839fdb75d63a2ae4a6213fa111dede6e50949ca7201fe2b94577b669e",
-      "inputs_sha256": "56adb5bd55c9f1328cfff5a8711e32adb60f3f39150186b3500cbca1eaed046f"
+      "inputs_sha256": "5c5cf5b7064a409b3474c2477fefe2721619b76145bca5b207bb126018d1c69c"
     }
   },
   {
@@ -8330,9 +8997,16 @@
         "basis": "The parallel scalar table at 0x33c114 names the fallback. The retail initializer transfers control directly to this implementation."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "04b8e5629a2a616fc834bfa0e772d7d46210b32d83b19c70636b4cfa3a6b1e63",
-      "inputs_sha256": "9da7732649359eb841cb6118f6bd2528e9a6e4542455aee53691ef994476fee6"
+      "inputs_sha256": "9b253b949e2e124f0753f14d18b4eb24708fbb46f627eeb07ba50154eca42185"
     }
   },
   {
@@ -8432,9 +9106,16 @@
         "basis": "The release object names _asm_isMMX and its entire relocation-free 37-byte section matches at file offset 0x28ceed."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "33ab0b335193e7c08122d5e55aefd977797375160ece63675fc288a93a9b2282",
-      "inputs_sha256": "bf1f0de087357f770eb121b2bc7c7c6902b8592885b309e02c2ea40f905e989e"
+      "inputs_sha256": "9002f6d667988729ef192cc97ada538b4ee5ba569cc50927866bf426ea3fcee2"
     }
   },
   {
@@ -8500,9 +9181,16 @@
         "basis": "The image imports IsProcessorFeaturePresent from KERNEL32.dll through this slot; the selector queries features 7 and 6."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "7b9cd10997a49022dd403c909716c66cd9d3dab0aeaba3109c874ffa6768bad2",
-      "inputs_sha256": "5b94771b798bbd7c73730b4c0f71aefb94ad2cace09bcdbf946b4fcb9cfa780e"
+      "inputs_sha256": "459d297d09d265c0b5268b2f4447141c6370c15ceead8b84bf9a97d27b6125d2"
     }
   },
   {
@@ -9273,9 +9961,16 @@
         "basis": "The retail sse installer stores sse_D3DXVec4Transform in the corresponding typed dispatch slot. The DirectX 8.1 binary identifies the implementation by its decorated symbol."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "1afba474630ae35c48c39fe03280ca52a2ce6a49ffc278baf876a7595d2b78bc",
-      "inputs_sha256": "81b223577f768899d7101237b3b6d1e4fbe80000f46debe94d04b7a4c0484b23"
+      "inputs_sha256": "b1c6e33b6a9ef4bea2e6990da602e4f4188dc079b15af19166cf063d41d57c4d"
     }
   },
   {
@@ -9440,9 +10135,42 @@
         "basis": "The retail sse2 installer stores sse_D3DXVec4Normalize in the corresponding typed dispatch slot. The DirectX 8.1 binary identifies the implementation by its decorated symbol."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
     "match": {
       "bytes_sha256": "92f4d0430cd8948e36dde41b05f595cc7f9e93815540e0184fefccd744417b21",
-      "inputs_sha256": "cf82e86785700bea2e52768e1c3ec4662468685c3c09bba1a80dae3ee2f77a74"
+      "inputs_sha256": "ac81dfb6481309adf5d33ea4214bfc85c3c41b18a72f1d31476eff0609f47258"
+    }
+  },
+  {
+    "id": "versus-d3dx-get-feature-flags-28d730",
+    "offset": 2676528,
+    "size": 213,
+    "inputs": [
+      "src/versus_d3dx_get_feature_flags.cpp"
+    ],
+    "rebuilt_symbol": "?get_feature_flags@@YAIXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_d3dx_get_feature_flags.obj src/versus_d3dx_get_feature_flags.cpp",
+    "identification": "The retail 3DNow! table installer calls this routine first, and the DirectX 8.1 release d3dx8.lib names it get_feature_flags by its decorated symbol (see versus-d3dx-x3d-init-fast-table-28d805). It runs CPUID and compares the vendor string with AuthenticAMD, a string the function holds. A compiler-built frame with two string locals surrounds one hand-written CPUID sequence that ends by jumping to the next instruction, so the source is a C++ function with one __asm block. The local and label names are invented.",
+    "link_bindings": {
+      "??_C@_0N@GFHLKNJN@UnknownVendr?$AA@": {
+        "va": 280937488,
+        "basis": "The retail image holds the 13-byte string UnknownVendr at this address, which the function copies into its vendor buffer."
+      },
+      "??_C@_0N@FFJGBINN@AuthenticAMD?$AA@": {
+        "va": 280937472,
+        "basis": "The retail image holds the 13-byte string AuthenticAMD at this address, which the function copies into its comparison buffer."
+      }
+    },
+    "match": {
+      "bytes_sha256": "4ef56b6c0da24864bff88e422ab3b81b33203b5468b12269137fada01d26c119",
+      "inputs_sha256": "af3e55a820e40452a2203b572e37a8dac52ec0650af4209faae2dd7f2e02318d"
     }
   },
   {
@@ -9727,6 +10455,180 @@
     "match": {
       "bytes_sha256": "7d2c5b52ac6893de67bc57a041c7a6a8b95934e9e00c6e1666b717bf92b76922",
       "inputs_sha256": "180083d82e8d29e9a5b025d5bc2880ecfca523b47d96f365b415c75325f9d3c7"
+    }
+  },
+  {
+    "id": "versus-d3dx-x86-vec2-transform-28da2b",
+    "offset": 2677291,
+    "size": 105,
+    "inputs": [
+      "src/versus_d3dx_x86_vector_transform.cpp",
+      "src/d3dx_math_cpu_implementations.h",
+      "src/d3dx_fast_table.h",
+      "src/d3dx_math_types.h",
+      "src/d3d8_viewport.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?x86_D3DXVec2Transform@@YGPAUD3DXVECTOR4@@PAU1@PBUD3DXVECTOR2@@PBUD3DXMATRIX@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_d3dx_x86_vector_transform.obj src/versus_d3dx_x86_vector_transform.cpp",
+    "identification": "The retail x86 table installer stores this address in a dispatch slot, and the DirectX 8.1 release d3dx8.lib names the implementation x86_D3DXVec2Transform by its decorated symbol (see versus-d3dx-x86-init-fast-table-28de87). The body is hand-scheduled x87 code in a frameless routine that reloads the result pointer from the stack while ecx still holds it; the size-optimized C versions of the same operations are separate units. The original is assembly (ORIGINAL-ASM). The source is a naked function whose __asm block holds the retail instructions.",
+    "match": {
+      "bytes_sha256": "f0aedbc843d5238c7e83d1e7469715ac8befb94e989f78280bbfea95da5346ac",
+      "inputs_sha256": "dd176dc2209cf03633f3342a4dc84ef3d46f1d99cca60d96459996a92493df33"
+    }
+  },
+  {
+    "id": "versus-d3dx-x86-vec2-transform-normal-28da94",
+    "offset": 2677396,
+    "size": 53,
+    "inputs": [
+      "src/versus_d3dx_x86_vector_transform.cpp",
+      "src/d3dx_math_cpu_implementations.h",
+      "src/d3dx_fast_table.h",
+      "src/d3dx_math_types.h",
+      "src/d3d8_viewport.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?x86_D3DXVec2TransformNormal@@YGPAUD3DXVECTOR2@@PAU1@PBU1@PBUD3DXMATRIX@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_d3dx_x86_vector_transform.obj src/versus_d3dx_x86_vector_transform.cpp",
+    "identification": "The retail x86 table installer stores this address in a dispatch slot, and the DirectX 8.1 release d3dx8.lib names the implementation x86_D3DXVec2TransformNormal by its decorated symbol (see versus-d3dx-x86-init-fast-table-28de87). The body is hand-scheduled x87 code in a frameless routine that reloads the result pointer from the stack while ecx still holds it; the size-optimized C versions of the same operations are separate units. The original is assembly (ORIGINAL-ASM). The source is a naked function whose __asm block holds the retail instructions.",
+    "match": {
+      "bytes_sha256": "825b455c144e7dd2e779c3c337fd8eecb21543580239e8ced0ab34abb4f2223e",
+      "inputs_sha256": "b1403f67090e9bc6be843b65a1c404fb9109e2cfa72d8ccec2f8f1ea82588792"
+    }
+  },
+  {
+    "id": "versus-d3dx-x86-vec3-transform-28dac9",
+    "offset": 2677449,
+    "size": 139,
+    "inputs": [
+      "src/versus_d3dx_x86_vector_transform.cpp",
+      "src/d3dx_math_cpu_implementations.h",
+      "src/d3dx_fast_table.h",
+      "src/d3dx_math_types.h",
+      "src/d3d8_viewport.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?x86_D3DXVec3Transform@@YGPAUD3DXVECTOR4@@PAU1@PBUD3DXVECTOR3@@PBUD3DXMATRIX@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_d3dx_x86_vector_transform.obj src/versus_d3dx_x86_vector_transform.cpp",
+    "identification": "The retail x86 table installer stores this address in a dispatch slot, and the DirectX 8.1 release d3dx8.lib names the implementation x86_D3DXVec3Transform by its decorated symbol (see versus-d3dx-x86-init-fast-table-28de87). The body is hand-scheduled x87 code in a frameless routine that reloads the result pointer from the stack while ecx still holds it; the size-optimized C versions of the same operations are separate units. The original is assembly (ORIGINAL-ASM). The source is a naked function whose __asm block holds the retail instructions.",
+    "match": {
+      "bytes_sha256": "7cb3e78dce201353fae9a1ead4f6393fc05a7b862f199e37b7ed2d7c47de6465",
+      "inputs_sha256": "2c9f6f6a9d48ad433947d0e86b04077a270226b28403ab2fd4233a46835426fe"
+    }
+  },
+  {
+    "id": "versus-d3dx-x86-vec3-transform-normal-28db54",
+    "offset": 2677588,
+    "size": 95,
+    "inputs": [
+      "src/versus_d3dx_x86_vector_transform.cpp",
+      "src/d3dx_math_cpu_implementations.h",
+      "src/d3dx_fast_table.h",
+      "src/d3dx_math_types.h",
+      "src/d3d8_viewport.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?x86_D3DXVec3TransformNormal@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_d3dx_x86_vector_transform.obj src/versus_d3dx_x86_vector_transform.cpp",
+    "identification": "The retail x86 table installer stores this address in a dispatch slot, and the DirectX 8.1 release d3dx8.lib names the implementation x86_D3DXVec3TransformNormal by its decorated symbol (see versus-d3dx-x86-init-fast-table-28de87). The body is hand-scheduled x87 code in a frameless routine that reloads the result pointer from the stack while ecx still holds it; the size-optimized C versions of the same operations are separate units. The original is assembly (ORIGINAL-ASM). The source is a naked function whose __asm block holds the retail instructions.",
+    "match": {
+      "bytes_sha256": "b91d66da66baa5048ca7c1f09fd8763ec7e8396094cf465b7eb0811eeae50be9",
+      "inputs_sha256": "94ac5ab0c0d33f9d0a1575d73b4dd9a38f80168291e2b58772702171df3ade32"
+    }
+  },
+  {
+    "id": "versus-d3dx-x86-vec4-transform-28dbb3",
+    "offset": 2677683,
+    "size": 153,
+    "inputs": [
+      "src/versus_d3dx_x86_vector_transform.cpp",
+      "src/d3dx_math_cpu_implementations.h",
+      "src/d3dx_fast_table.h",
+      "src/d3dx_math_types.h",
+      "src/d3d8_viewport.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?x86_D3DXVec4Transform@@YGPAUD3DXVECTOR4@@PAU1@PBU1@PBUD3DXMATRIX@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_d3dx_x86_vector_transform.obj src/versus_d3dx_x86_vector_transform.cpp",
+    "identification": "The retail x86 table installer stores this address in a dispatch slot, and the DirectX 8.1 release d3dx8.lib names the implementation x86_D3DXVec4Transform by its decorated symbol (see versus-d3dx-x86-init-fast-table-28de87). The body is hand-scheduled x87 code in a frameless routine that reloads the result pointer from the stack while ecx still holds it; the size-optimized C versions of the same operations are separate units. The original is assembly (ORIGINAL-ASM). The source is a naked function whose __asm block holds the retail instructions.",
+    "match": {
+      "bytes_sha256": "9c8ef8f1b2207d973324d8d7fe2e793cfc3d486a931a5a18ac75cb75817beb9b",
+      "inputs_sha256": "a49f0bd9deb25f5f624b3035354c71027089ec62446c35fde68f9cd411fb0a77"
+    }
+  },
+  {
+    "id": "versus-d3dx-x86-vec3-normalize-28dc4c",
+    "offset": 2677836,
+    "size": 202,
+    "inputs": [
+      "src/versus_d3dx_x86_vec3_normalize.cpp",
+      "src/d3dx_math_cpu_implementations.h",
+      "src/d3dx_fast_table.h",
+      "src/d3dx_math_types.h",
+      "src/d3d8_viewport.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?x86_D3DXVec3Normalize@@YGPAUD3DXVECTOR3@@PAU1@PBU1@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_d3dx_x86_vec3_normalize.obj src/versus_d3dx_x86_vec3_normalize.cpp",
+    "identification": "The retail x86 table installer stores this address in a dispatch slot, and the DirectX 8.1 release d3dx8.lib names the implementation x86_D3DXVec3Normalize by its decorated symbol (see versus-d3dx-x86-init-fast-table-28de87). A compiler-built frame with two stack locals surrounds hand-scheduled x87 and integer code that ends by jumping to the next instruction, so the source is a C++ function whose body is one __asm block. The local, label and table names are invented or placeholders.",
+    "link_bindings": {
+      "_unk_10c3c900": {
+        "va": 281266432,
+        "basis": "The retail fmul and fadd operands address this reciprocal square root table of the D3DX math routines, at entry offsets 0 and 4. Its name is a placeholder."
+      }
+    },
+    "match": {
+      "bytes_sha256": "fd7d93d1736c313db73286f67d467530d24e8363621d019228e129628c96fded",
+      "inputs_sha256": "23e419f81127befdebb6d7bbaade6d8dfec117ce0d83f1a34debb4face192550"
+    }
+  },
+  {
+    "id": "versus-d3dx-x86-matrix-multiply-28dd16",
+    "offset": 2678038,
+    "size": 227,
+    "inputs": [
+      "src/versus_d3dx_x86_matrix_multiply.cpp",
+      "src/d3dx_math_cpu_implementations.h",
+      "src/d3dx_fast_table.h",
+      "src/d3dx_math_types.h",
+      "src/d3d8_viewport.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?x86_D3DXMatrixMultiply@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_d3dx_x86_matrix_multiply.obj src/versus_d3dx_x86_matrix_multiply.cpp",
+    "identification": "The retail x86 table installer stores this address in a dispatch slot, and the DirectX 8.1 release d3dx8.lib names the implementation x86_D3DXMatrixMultiply by its decorated symbol (see versus-d3dx-x86-init-fast-table-28de87). A compiler-built frame and aliasing checks surround hand-scheduled x87 loops (fxch and ffree scheduling the compiler does not emit), so the source is a C++ function with the loops in __asm blocks. The local and label names are invented.",
+    "match": {
+      "bytes_sha256": "7045ca54660b7851e8281e7e4e478343850b97b2f370d8d3b08cfe34e15b2463",
+      "inputs_sha256": "2bd1e1a870961dab0cd0e5cf8720fe3aec5830a1ce34a731ca35e02d7cb6d658"
+    }
+  },
+  {
+    "id": "versus-d3dx-x86-matrix-multiply-transpose-28ddf9",
+    "offset": 2678265,
+    "size": 142,
+    "inputs": [
+      "src/versus_d3dx_x86_matrix_multiply.cpp",
+      "src/d3dx_math_cpu_implementations.h",
+      "src/d3dx_fast_table.h",
+      "src/d3dx_math_types.h",
+      "src/d3d8_viewport.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?x86_D3DXMatrixMultiplyTranspose@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_d3dx_x86_matrix_multiply.obj src/versus_d3dx_x86_matrix_multiply.cpp",
+    "identification": "The retail x86 table installer stores this address in a dispatch slot, and the DirectX 8.1 release d3dx8.lib names the implementation x86_D3DXMatrixMultiplyTranspose by its decorated symbol (see versus-d3dx-x86-init-fast-table-28de87). A compiler-built frame and aliasing checks surround hand-scheduled x87 loops (fxch and ffree scheduling the compiler does not emit), so the source is a C++ function with the loops in __asm blocks. The local and label names are invented.",
+    "match": {
+      "bytes_sha256": "e5015a4bdcb4bb9f212da051f1511f8d4faef276e7c551d1e3e3654dbc57c060",
+      "inputs_sha256": "fb08eb4ba73b85c7bed01f0e0af5d3499b6d3e353286bbff3c1f4c33fd12f6cb"
     }
   },
   {

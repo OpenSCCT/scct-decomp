@@ -224,7 +224,7 @@
     },
     "match": {
       "bytes_sha256": "835dacc2c91ee3e9582cbd5c5f15184da5f7380336b0831d8b2cd2ff2f01e347",
-      "inputs_sha256": "386c493ff10421ae21239f1eceb8c2d8d3a1ac234ba097ceba183c659788a3da"
+      "inputs_sha256": "673df4f71a9876555e6177edc3d47c0c531bffd24de1e1f0be615c74f24ef846"
     },
     "ltcg_callees": [
       "versus-uintproperty-link"
@@ -518,6 +518,100 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-object-string-destructor-605d0",
+    "offset": 394704,
+    "size": 129,
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_multibase_object_destructors.obj src/versus_multibase_object_destructors.cpp",
+    "inputs": [
+      "src/versus_multibase_object_destructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_containers.h",
+      "src/unreal_math.h"
+    ],
+    "rebuilt_symbol": "??1UObject_c0d198@@UAE@XZ",
+    "identification": "Destructor at 0x605d0 of an object class with a second base (one vtable pointer at 0x28) and a string member at 0x34: it stores both vtables, runs the inlined UObject::ConditionalDestroy, destroys the string and calls the parent destructor. Copy 2 of 2, identical apart from the two vtables, the parent destructor and the frame handler: the copy at 0x157f0 derives from UObject, the copy at 0x605d0 from USubsystem. The classes are not identified: both copies are rebuilt from one placeholder class, UObject_c0d198, named after the vtable address of the first copy. Microsoft C/C++ 13.00.9466 emits the same 129 bytes with the same command, so the compiler cannot be told apart and the unit stays a candidate.",
+    "link_bindings": {
+      "__ehhandler$??1UObject_c0d198@@UAE@XZ": {
+        "va": 280808211,
+        "basis": "The frame handler of this copy, read from the operand of the second push of the function; it loads the FuncInfo of this copy and jumps to __CxxFrameHandler."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "The x86 C runtime defines __except_list as the absolute zero offset of the thread exception chain read and written through FS."
+      },
+      "??_7UObject_c0d198@@6BUObject@@@": {
+        "va": 281068184,
+        "basis": "Read from the vtable stores of this copy: one of the vtables of the class this copy destroys. The devirtualized Destroy call reads the slot at 0x24 of the primary table."
+      },
+      "??_7UObject_c0d198@@6BFObjectBase_c0d18c@@@": {
+        "va": 281068348,
+        "basis": "Read from the vtable stores of this copy: one of the vtables of the class this copy destroys. The devirtualized Destroy call reads the slot at 0x24 of the primary table."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "FString::~FString at 0x48b0, the matched destructor that the call operand of this copy addresses."
+      },
+      "??1UObject@@UAE@XZ": {
+        "va": 277924544,
+        "basis": "Read from the last call operand of this copy: the destructor of the parent class. For the copy at 0x157f0 it is the matched UObject::~UObject at 0x15ee0; the copy at 0x605d0 calls the matched USubsystem::~USubsystem at 0xcac0."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "85cff3a09500d41b0637bf65a8b7c99b94464919d1067d51966b3a76042e5fe1",
+      "inputs_sha256": "a453ffd4f2acbde78f457a71082fd38e0b36d9f194c090ff258b50c6af6dfd3b"
+    }
+  },
+  {
+    "id": "versus-state-record-60660-constructor",
+    "offset": 394848,
+    "size": 604,
+    "inputs": [
+      "src/versus_state_record_60660.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_app_memzero.h",
+      "src/versus_state_record_60660.h",
+      "src/unreal_math.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h"
+    ],
+    "rebuilt_symbol": "??0UnnamedStateRecord_60660@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_state_record_60660.obj src/versus_state_record_60660.cpp",
+    "identification": "Complete Versus function at RVA 0x60660: a constructor (this in ECX, returned in EAX) that sets the members of a 0x55c-byte record, copies GIdentityMatrix (VA 0x10cc9560) into three members and clears five byte blocks through the inline appMemzero, whose assembly core is in the bytes. The class is not identified; it sits beside UD3DRenderDevice's deleting destructor. Invented names: UnnamedStateRecord_60660 and its unk_<offset> members; GIdentityMatrix is the name the matrix units already bind at this address.",
+    "link_bindings": {
+      "?GIdentityMatrix@@3UFMatrix@@A": {
+        "va": 281843040,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      }
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "c880194e3f1c3bb1bc02784aab6f3bdeedd05800c03d5523350401072926e8a4",
+      "inputs_sha256": "6c4ab6fb562295885b57effe03a9be363170a7784502111288e80fd12bc03b52"
     }
   },
   {
@@ -1188,9 +1282,18 @@
         "?FD3DCacheTextureTag@@3QBGB": 24
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
     "match": {
       "bytes_sha256": "c7190581431c4a602e8193533764547e849bbbec0755bbda454237fcfbd90151",
-      "inputs_sha256": "9a0fce5d71a2986034e2538367158d301ab8d736cee5134b2720155d045fc848"
+      "inputs_sha256": "63798ea3122c45e54d64eb07a73250c51c7b9f84236e5a3ab76d7dfa6de50f5a"
     }
   },
   {
@@ -1970,12 +2073,20 @@
     "inputs": [
       "src/versus_leaf_068f30.cpp"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_leaf_068f30.obj src/versus_leaf_068f30.cpp",
     "identification": "Complete Versus function at file offset 0x68f30 (VA 0x10968f30), 3 bytes: returns its object pointer. Class and method names are invented; the bytes come from the binary.",
     "match": {
       "bytes_sha256": "58367ffa2a0179375018fa0f5c26da24391e42ebe0ed8fdda35a21fc7bdc396f",
-      "inputs_sha256": "bd2ea5f9cf32048ee7dc70b0d7f827d8c49f6170b0054caf90a38bf9879a22e9"
+      "inputs_sha256": "d668fdd79af66fe76d3ff59faa815ad78959e8e6da8a9af1257ddeb83c61f626"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -2348,7 +2459,15 @@
     },
     "match": {
       "bytes_sha256": "d4b4969a71849c77347c73ba3acd3fc29271443d05f73ee0f1179d9313baa278",
-      "inputs_sha256": "431e2c2ea4e8141c5eb303c5a97633393eb97da2552b46cb2a3fd494d7fc307b"
+      "inputs_sha256": "a245370fdb13471002fc05ff3b6d236c2cb80489a42b723528059de1fd9993ac"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -2421,9 +2540,19 @@
       "rebuilt_offset": 1056,
       "rebuilt_address": 268439584
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX",
+        "/Ob1"
+      ]
+    },
     "match": {
       "bytes_sha256": "f41fc0b752c57106d7315ca7bb24d40953d4381c0f03d62680b51d83d327d77e",
-      "inputs_sha256": "8d0010d8d14f2953e907d6155c81badf1f7503a519d832d13f65551fa5ac2c6d"
+      "inputs_sha256": "a7bceba47980c26a5e680412e6addcf9844e73cece11ea2c24574a03d1a9f40b"
     }
   },
   {
@@ -2543,7 +2672,16 @@
     },
     "match": {
       "bytes_sha256": "5e776aa059f372aacd1b689b71380cac16bcb4b76cb7ef4b82ce04b424dbbcb7",
-      "inputs_sha256": "081df9df937df3dfe3d17e6ee147ed5a4755915388cb33919ee15c1f74b44418"
+      "inputs_sha256": "57999b7d63d816609c6e7fb5e4dc7ca28500c4d93849c9e6c92d6c4316cb510a"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -2771,7 +2909,15 @@
     },
     "match": {
       "bytes_sha256": "0caafc773f8f7f111cd3dcd73e7a6885bc8679d63e1354ef63e97ea193639daf",
-      "inputs_sha256": "f16b1fa7f70d058462f687fe66507dd906b09186776d7c5b86271d98a2b769cd"
+      "inputs_sha256": "969a3763ce1b45ed0e1c9714dfb842cb70aaa9b3f69e8dcf220987a1da519266"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -2832,7 +2978,15 @@
     },
     "match": {
       "bytes_sha256": "5aef1abd5d591242c25a1c20a63fbfff308172db803a3c46e3659b09aeeca4c5",
-      "inputs_sha256": "fc67fe2d3213e30ff850427571b684368502fd31a7b045c7c5d1d2c349f40065"
+      "inputs_sha256": "2ad6a77bfd04a9325f740224d56b0ecf3176d563e4318125a9c18f212b268839"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -3836,7 +3990,15 @@
     },
     "match": {
       "bytes_sha256": "81711d6026cdd764472a032ecbe1bb5045c0d5ff0926ba5451d63c76f0ccaf56",
-      "inputs_sha256": "c890e37138b8c22b40623efa1b02575b405832b14bb3a28a1f707a69728becfe"
+      "inputs_sha256": "2212e0096d948c2958419014e955802d55117ed3290ea64b9e87d1e76e53cbbc"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -3903,9 +4065,19 @@
       "symbols": {}
     },
     "link_bindings": {},
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX",
+        "/Ob1"
+      ]
+    },
     "match": {
       "bytes_sha256": "9336ec2e98def7651b130a8385f7f24a9d4cb069c97ebcf042f21088e5273191",
-      "inputs_sha256": "488c58950f316187430e1771a7e95b5d528542288f0d0f6483b91dc5daa28421"
+      "inputs_sha256": "ca5932da0ae737faa15a83441feaf5d85cc67576bc3b55f02c270f9918a3d95b"
     }
   },
   {
@@ -3988,9 +4160,19 @@
         "basis": "The compiler and retail switch dispatch both select this 13-entry jump table. Each target lands at the same in-function offset after rebasing."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX",
+        "/Ob1"
+      ]
+    },
     "match": {
       "bytes_sha256": "96433aebda76003619e8981d4cbcdff9030ef6ebadddf8ced5f69d7045469837",
-      "inputs_sha256": "46d85ca367387e577d942ba99be197a2f4c5c2b2a659e2bedf4901f8d3eb182c"
+      "inputs_sha256": "3c913b021e163ecb1b87b7e9a5b46f4f38c3e6f0da3619340d1dfdbb06843cc6"
     }
   },
   {
@@ -4086,9 +4268,19 @@
         "basis": "The compiler and retail switch dispatch both select this 6-entry jump table. Each target lands at the same in-function offset after rebasing."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX",
+        "/Ob1"
+      ]
+    },
     "match": {
       "bytes_sha256": "0b0dcd3b2a8185d98f2fa8e7c1076958b3b499d4e6fa8de6ccb80cfa85c265bf",
-      "inputs_sha256": "57fd4a1b955e690d1b9a3c4a5d3004b3348225f50e12792b5f96e474f299b3ac"
+      "inputs_sha256": "9580cfcd9336a61dade8ca32e3016c7a54515cda31b683c7cd480fa1c05b173a"
     }
   },
   {
@@ -4188,7 +4380,255 @@
     },
     "match": {
       "bytes_sha256": "66b4be3ae1d2e3be297183f26547cd066bc1ee53fa6b7c223841051cb73a6aa0",
-      "inputs_sha256": "6da8a36a6882622721554672218c63216c1a06978a5a6f9448ed24e2697ae8cc"
+      "inputs_sha256": "30da0bea8637e1c5eace82b6018e92c340f90ce99882b7ae0c8f922be9dd3e2f"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-d3d-deferred-state-init",
+    "offset": 440304,
+    "size": 2522,
+    "inputs": [
+      "src/versus_d3d_deferred_state_init.cpp",
+      "src/versus_build.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?Init@FD3DDeferredState@@QAEXPAVUD3DRenderDevice@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_deferred_state_init.obj src/versus_d3d_deferred_state_init.cpp",
+    "identification": "Complete Versus function at RVA 0x6b7f0, called directly once, at RVA 0x5d983, with the render device and the address of its member at +0x2fb58 on the stack. It stores the device pointer at +0, sets every render state, transform, texture stage state, texture, stream and index buffer of the IDirect3DDevice8 at device +0x46a4 to a fixed value, records each value in the state block at +0x8dc and copies that block (0x8d8 bytes) over the block at +4. The published unit versus-vd-6c1d0 at the next address flushes the same two blocks, so this is the initialiser of that render-state cache; the vtable offsets and state ordinals are those of the Direct3D 8 interface. The class and member names follow versus-vd-6c1d0. The method name Init is invented by this lane; unk_4130 and unk_4658 are device members named by offset. The two zero fills are the inline assembly helper of versus_app_memzero.h.",
+    "link_bindings": {
+      "?Identity@FMatrix@@2U1@A": {
+        "va": 281843040,
+        "basis": "Absolute operand of every SetTransform argument and every 64-byte matrix copy source in the retail function; the same matrix global that versus-vd-7bde0 binds."
+      },
+      "?appMemcpy@@YAXPAXPBXH@Z": {
+        "va": 277889184,
+        "basis": "Direct call target with a destination, a source and a byte count on the stack and a 12-byte caller cleanup; the copy function that the neighbouring units bind."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Direct call target after each fld of the device float at +0x4130; the compiler's float-to-integer helper."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_6b7f0@@YAXPAVFD3DDeferredState@@PAVUD3DRenderDevice@@@Z"
+      ],
+      "stubs": [
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "?Identity@FMatrix@@2U1@A",
+        "__ftol2",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          987,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1012,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1018,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ],
+        [
+          1040,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1066,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1072,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ],
+        [
+          1094,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1119,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1125,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ],
+        [
+          1147,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1173,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1179,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ],
+        [
+          1201,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1226,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1232,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ],
+        [
+          1254,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1280,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1286,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ],
+        [
+          1308,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1333,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1339,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ],
+        [
+          1361,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1387,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1393,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ],
+        [
+          1415,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1440,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1446,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ],
+        [
+          1468,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1494,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1500,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ],
+        [
+          1522,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1550,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          1556,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ],
+        [
+          2061,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          2093,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          2505,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ]
+      ],
+      "symbols": {
+        "?Identity@FMatrix@@2U1@A": 268442097,
+        "?appMemcpy@@YAXPAXPBXH@Z": 268442096,
+        "__ftol2": 268442098
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "1797d8db9ee6e029db582bb0ab63be5e54a3eda6f7afe9eb84be517261a7aac3",
+      "inputs_sha256": "12ba120cac026c426ffaba8150df26d5bd22ab7a794fe8d8f97b5caa1b28ec1c"
     }
   },
   {

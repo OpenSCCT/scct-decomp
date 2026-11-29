@@ -203,7 +203,15 @@
     },
     "match": {
       "bytes_sha256": "750a8e650301c15cd19afb0afbed11bf81a3165b856022f96a6471d43f51fcb7",
-      "inputs_sha256": "44939d0a9c8801e348fc5dff3c4921300b1add3beb13e391c8c9f1373bb938d2"
+      "inputs_sha256": "3ec45353f3b06bcb280009b5db899641f113fa810a05b2200c36559aafb47d9f"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -295,7 +303,15 @@
     },
     "match": {
       "bytes_sha256": "42016189acb1240d56c43be54f2cd2c7eb72b25c34324293cc8c04018c0db9a2",
-      "inputs_sha256": "e00e46c986009f49e04a1d18d5168e559e10d56adacda3a2b4d344eade02b928"
+      "inputs_sha256": "dce1bdf2a9c72372c6743d4cdb8c7950fff1a5dc4dad1de3b04a5d1841a99bcc"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -387,7 +403,15 @@
     },
     "match": {
       "bytes_sha256": "239058bc8baf9fb382b97e8468e77291bb9fca74df6153e7f6a45f7884802596",
-      "inputs_sha256": "a47ac0d70c173614fe9ed6ffa27154b998c8d1ef2ba25f9f7261f34230eebbcb"
+      "inputs_sha256": "d20dcbf018efa6c96a5ac193e75ec123b572eeef1c4251b53da893dc8b3294ed"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -479,7 +503,15 @@
     },
     "match": {
       "bytes_sha256": "e5c50ebd037d273b5459058f51f515e2c22c79485c7be23855f5abcef4d97d49",
-      "inputs_sha256": "521b94ffb5bd14376b9bd72afabfe5f35740b97570a93466ddb2a5cd80cce0e1"
+      "inputs_sha256": "935b1976c68f152bca6e664bed620eb1d40762ccb9237d96e1d6027441052797"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -545,7 +577,16 @@
     },
     "match": {
       "bytes_sha256": "c54ba565c59c9e293f76a1b928f32737fc1f18a6f5bfdfa17e7de8b47a3485a4",
-      "inputs_sha256": "3f14704045bf45cfad416e69b5823594aa822fbab287c743aefc47cbc7aed54c"
+      "inputs_sha256": "e1fc1d967496c4447233838fe5ecd4ac719e174ff349390c56e289fc1732df1a"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -641,7 +682,217 @@
     ],
     "match": {
       "bytes_sha256": "6f6a1aa2aef769edafc91e1607f45d172ae9d4c844c53db67a498efcbe5960c0",
-      "inputs_sha256": "d08ac6bece9c286d7b039ce1ac3a60d6393f657848e70a723ce3047bb4934ef7"
+      "inputs_sha256": "e03c3efe12bcdef5b01551ac39a991783f32e827181271871066abd3db061598"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-canvas-exec-strlen",
+    "offset": 1052064,
+    "size": 412,
+    "inputs": [
+      "src/versus_canvas_exec_strlen.cpp"
+    ],
+    "rebuilt_symbol": "?execStrLen@UCanvas@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_canvas_exec_strlen.obj src/versus_canvas_exec_strlen.cpp",
+    "identification": "Complete Versus function at RVA 0x100da0. The Engine native registration table (unit register-engine-natives) binds this address as Engine.Canvas.StrLen, which gives the class and the native's name. It reads a string and two float out parameters, measures the string through UCanvas::WrappedPrint (RVA 0x100590) with the draw flag clear and the clip size scaled from 640x480, and restores the pen position. The member names are those of versus_canvas.h; the local names and the name of the inline measuring wrapper WrappedStrLen are invented.",
+    "link_bindings": {
+      "__ehhandler$?execStrLen@UCanvas@@QAEXAAUFFrame@@QAX@Z": {
+        "va": 280854088,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?GPropAddr@@3PAEA": {
+        "va": 281512860,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?GPropObject@@3PAVUObject@@A": {
+        "va": 281512868,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?GProperty@@3PAVUProperty@@A": {
+        "va": 281512804,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "The same float-to-integer helper that the UCanvas::WrappedPrint receipt binds."
+      },
+      "?EmptyString@@3QBGB": {
+        "va": 281086248,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "__real@3b088889": {
+        "va": 281086808,
+        "basis": "Retail F32 constant 1/480 read by the complete function."
+      },
+      "__real@3acccccd": {
+        "va": 281087360,
+        "basis": "Retail F32 constant 1/640 read by the complete function."
+      },
+      "?WrappedPrint@UCanvas@@QAEXKAAH0PAVUFont@@MMKPAG@Z": {
+        "va": 278922640,
+        "basis": "The matched UCanvas::WrappedPrint unit at RVA 0x100590."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_100da0@@YAXPAP8UObject@@AEXAAUFFrame@@QAX@Z@Z"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "?EmptyString@@3QBGB",
+        "?Escape@@YAXPAX@Z",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$?execStrLen@UCanvas@@QAEXAAUFFrame@@QAX@Z"
+        ],
+        [
+          74,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          103,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          110,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          116,
+          "abs",
+          "?GPropObject@@3PAVUObject@@A"
+        ],
+        [
+          125,
+          "abs",
+          "?GProperty@@3PAVUProperty@@A"
+        ],
+        [
+          136,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          187,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          194,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          200,
+          "abs",
+          "?GPropObject@@3PAVUObject@@A"
+        ],
+        [
+          209,
+          "abs",
+          "?GProperty@@3PAVUProperty@@A"
+        ],
+        [
+          221,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          244,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          256,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          281,
+          "abs",
+          "?EmptyString@@3QBGB"
+        ],
+        [
+          293,
+          "abs",
+          "__real@3b088889"
+        ],
+        [
+          312,
+          "abs",
+          "__real@3acccccd"
+        ],
+        [
+          339,
+          "rel32",
+          "?WrappedPrint@UCanvas@@QAEXKAAH0PAVUFont@@MMKPAG@Z"
+        ],
+        [
+          387,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?execStrLen@UCanvas@@QAEXAAUFFrame@@QAX@Z": 268442232,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268442211,
+        "?GPropAddr@@3PAEA": 268442212,
+        "?GPropObject@@3PAVUObject@@A": 268442213,
+        "?GProperty@@3PAVUProperty@@A": 268442214,
+        "__ftol2": 268442221,
+        "?EmptyString@@3QBGB": 268442209,
+        "__real@3b088889": 268443660,
+        "__real@3acccccd": 268443656,
+        "?WrappedPrint@UCanvas@@QAEXKAAH0PAVUFont@@MMKPAG@Z": 268440400,
+        "??1FString@@QAE@XZ": 268442208
+      }
+    },
+    "ltcg_callees": [
+      "versus-canvas-wrapped-print"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "49040c3b8f3569b53265cacedbef5449c35b20b149bbd36e440e044da51bc412",
+      "inputs_sha256": "cd6bad5ffd7d99e4a03767fc22a8d0c9fe6ea86e229c75ab425f425761c922b8"
     }
   },
   {
@@ -1729,7 +1980,16 @@
     },
     "match": {
       "bytes_sha256": "54aff6f5fb11da91a40643d95e71f0ef4837bb18d39136b8f16789ae16b256fd",
-      "inputs_sha256": "904f2b5cf83f65d62a9236de3e031f0c1b8819b2f1c3b24418150cb1a6210266"
+      "inputs_sha256": "8b9fb4efaff998b040389eb8e5ec48815ff6e6c001435fb7b77340f73d2a6596"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -2024,7 +2284,7 @@
     ],
     "match": {
       "bytes_sha256": "ace6cfec820cda907605a46cd07a578e92b130d1f34849bb44ccd939569359b7",
-      "inputs_sha256": "31c79a31a52267548e490218233d282bf329ac75fe5e6508d93bdd341639bc45"
+      "inputs_sha256": "7ca0444c9206a1cf4fb0769e2ba9e36b7d675bd39fff16ca3c4c3c16534db50e"
     }
   },
   {
@@ -2483,7 +2743,7 @@
     },
     "match": {
       "bytes_sha256": "af495dd1433519a1ca836b17f383a9c5f795fe8a6ae34939a7423eb94f502777",
-      "inputs_sha256": "008c7d45ae835eaa4dcffd09522f0c392f3fcae7603e424038f4660a88e1ff24"
+      "inputs_sha256": "56bc833c5bd44f33bceb8bc95a3ff936ceadde22b2ef47d990fe4d7daf06fa05"
     }
   },
   {
@@ -3119,7 +3379,7 @@
     ],
     "rebuilt_symbol": "?VFunc16@AERainVolume@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Ob1 /Gy /GL /c /Folocal/versus_vd5_item_0303_vc70_ltcg_o2ob1gygl.obj src/versus_vd5_item_0303.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd5_item_0303_vc70_ltcg_o2ob1gygl.obj src/versus_vd5_item_0303.cpp",
     "identification": "Complete Versus function at RVA 0x104cd0. No direct call reaches it; its address is stored in the retail .rdata section at RVA 0x303c80 (a virtual method or function table).",
     "link_bindings": {
       "?VFunc16@AActor@@UAEXXZ": {
@@ -3223,7 +3483,15 @@
     },
     "match": {
       "bytes_sha256": "9b9fd493c992f76c24ed691ed9862579db67a11c5966a75701bc21b08c4f81f6",
-      "inputs_sha256": "0185f5014b2a19e9e48714f13ff9e09093580dae89b6e2d556a929d166a1d30f"
+      "inputs_sha256": "16dd03823f86b5ebea08f021d81a00119685f4b465e9cb3d3ad18e1a9bf55070"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
     }
   },
   {
@@ -3235,7 +3503,7 @@
     ],
     "rebuilt_symbol": "?VFunc8@AERainVolume@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Ob1 /Gy /GL /c /Folocal/versus_vd5_item_0303_vc70_ltcg_o2ob1gygl.obj src/versus_vd5_item_0303.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd5_item_0303_vc70_ltcg_o2ob1gygl.obj src/versus_vd5_item_0303.cpp",
     "identification": "Complete Versus function at RVA 0x104d10. No direct call reaches it; its address is stored in the retail .rdata section at RVA 0x303c60 (a virtual method or function table).",
     "link_bindings": {
       "?VFunc8@AActor@@UAEXXZ": {
@@ -3329,7 +3597,15 @@
     },
     "match": {
       "bytes_sha256": "8d4c63e2a706004d5290127353cb457a41e096d9ee565f7cee8a2fd3dce0ce50",
-      "inputs_sha256": "446e81315dcbd090ef2f0c58aa786a90b6a3ffb0e095a616bc99d2aff4fd1a9e"
+      "inputs_sha256": "63d2fe0eddafb96f1ac5c6dfa0da505a2ca1708c907dfbff3f9a8adc6b7cc4fe"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
     }
   },
   {
@@ -3423,9 +3699,18 @@
         "?RenderRainVolume_104d70@@YGXPAVAActor@@PAUFLevelSceneNode@@PAVFRenderInterface@@@Z": 268439832
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/GL"
+      ]
+    },
     "match": {
       "bytes_sha256": "e236bff0e29e523dd9b364c82e4b0b082a7685d61457d28c38ad9937a6697b23",
-      "inputs_sha256": "8f6a9bf5d98ced114b64f43c87281b0f7aa08c6e042434e80fb1fc952c52530a"
+      "inputs_sha256": "f357a0ebea8c7364383145583d5f59763e8e06b685afb79bd3b7018aaa6df542"
     }
   },
   {
@@ -6473,6 +6758,115 @@
     }
   },
   {
+    "id": "versus-vd-10a250",
+    "offset": 1090128,
+    "size": 84,
+    "inputs": [
+      "src/versus_vd4_item_0366.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??0FRenderResource_A2F40@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd4_item_0366_vc70_ltcg_o2gygl.obj src/versus_vd4_item_0366.cpp",
+    "identification": "Another copy of the Versus function at RVA 0xa2f40 (unit versus-vd-a2f40): the retail bytes at RVA 0x10a250 equal that unit's bytes once call displacements and absolute address operands are masked, and the same source rebuilds both. Names are as in the twin; each link binding keeps the twin's symbol and takes its address from the operand in this copy's retail bytes.",
+    "link_bindings": {
+      "?GCacheIdCounter@@3_KA": {
+        "va": 281635120,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "?VirtualSlot3@UObject@@UAEXXZ": {
+        "va": 281635124,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "??_7FRenderResource_A2F40@@6B@": {
+        "va": 281033560,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      },
+      "__allmul": {
+        "va": 280509424,
+        "basis": "Retail function, table, global or constant referenced by the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_a2f40@@YAXPAX@Z"
+      ],
+      "stubs": [
+        "??1FRainMember74@@QAE@XZ",
+        "??1UPrimitive@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Destroy@UObject@@UAEXXZ",
+        "?DestroyRainMember58@@YGXPAUFRainMember58@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GCacheIdCounter@@3_KA",
+        "?GetCacheIdSlot@FRenderResource_A2F40@@UAEHXZ",
+        "?VirtualSlot1@UObject@@UAEXXZ",
+        "?VirtualSlot2@UObject@@UAEXXZ",
+        "?VirtualSlot3@UObject@@UAEXXZ",
+        "?VirtualSlot4@UObject@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?VirtualSlot8@UObject@@UAEXXZ",
+        "__allmul"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          3,
+          "abs",
+          "?GCacheIdCounter@@3_KA"
+        ],
+        [
+          11,
+          "abs",
+          "?VirtualSlot3@UObject@@UAEXXZ"
+        ],
+        [
+          26,
+          "abs",
+          "??_7FRenderResource_A2F40@@6B@"
+        ],
+        [
+          41,
+          "rel32",
+          "__allmul"
+        ],
+        [
+          59,
+          "abs",
+          "?VirtualSlot3@UObject@@UAEXXZ"
+        ],
+        [
+          70,
+          "abs",
+          "?GCacheIdCounter@@3_KA"
+        ]
+      ],
+      "symbols": {
+        "?GCacheIdCounter@@3_KA": 268439702,
+        "?VirtualSlot3@UObject@@UAEXXZ": 268439706,
+        "??_7FRenderResource_A2F40@@6B@": 268443648,
+        "__allmul": 268439712
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "96352a8ae8521474ef06d159c064225413079697131b45fa2859d972597d48fa",
+      "inputs_sha256": "7716dc56116eb40bcaac147a0c422e9535bc093ef9013077aaa46811cae676b6"
+    }
+  },
+  {
     "id": "versus-sha1-double-digest-width",
     "offset": 1090224,
     "size": 6,
@@ -7231,7 +7625,7 @@
     },
     "match": {
       "bytes_sha256": "122162cf0b2f83280809dcfc116e427014bd4bc2997accc7327ba4667d312034",
-      "inputs_sha256": "f512c8bf592f17ad6e75f0f635054471ab5be5bf1d1e1aee58aee01233bf839c"
+      "inputs_sha256": "05f0884f27610b6f13b6fdee718177e8d6aa26e010a53d96580c09f3ffc3345f"
     },
     "ltcg_callees": [
       "versus-uintproperty-link"
@@ -7837,7 +8231,7 @@
     "identification": "The camera and player render passes and Canvas.DrawPortal all call this viewport member. Canvas.DrawFirstPerson stores its Actor at viewport +0x18c, and DrawPendingView consumes it using an FActorSceneNode. The shipped editor constructor at 0x110a1b00 establishes the class and renderer. Engine.u names the RendMap, bCaptureRemanence, RemanenceBlendFactor and pThermalTexture_A properties. DrawPendingView is the descriptive project name. The complete body includes its single-state unwind record and its named actor vtable and slot. VC7.1, size optimization, no LTCG and no C++ EH each diverge.",
     "match": {
       "bytes_sha256": "56b03283576dac894f2b8ccd2dbde66451ee6f37657bc7cb505e3536e85414c4",
-      "inputs_sha256": "35544823c61a6d326f394238b68262def45d461e904d5117d7074ca7a34f9f18"
+      "inputs_sha256": "97baf32193714c256f14f7d48143a60620992c8c0bcbb0b6d0b064bd14e61749"
     }
   },
   {
@@ -8069,12 +8463,20 @@
       "src/versus_build.h",
       "src/versus_texture_format.h"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_viewport_render_target.obj src/versus_viewport_render_target.cpp",
     "identification": "The viewport constructs its dedicated render-target subtype at +0xe4 and installs vtable 0x10c03a90. The concrete class spelling is descriptive. Slot seven follows the target owner pointer at +4 and returns the viewport SizeX at +0xa0. Shipped editor slot seven at 0x1109c400 reads the same members.",
     "match": {
       "bytes_sha256": "bfa08d657b209487b93916aacc228f716ed5388192eae8f5b2baa1c0384b8d64",
-      "inputs_sha256": "3daaa3bd68dce2cc59c0b24335d57b76de99933c01df551078a666f72a57e896"
+      "inputs_sha256": "aefc6f3ef1e157f408ce2a5837aebe67f86c45a78778537f5b43e35cd64b9090"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -8097,12 +8499,20 @@
       "src/versus_build.h",
       "src/versus_texture_format.h"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_viewport_render_target.obj src/versus_viewport_render_target.cpp",
     "identification": "The viewport constructs its dedicated render-target subtype at +0xe4 and installs vtable 0x10c03a90. The concrete class spelling is descriptive. Slot eight follows the target owner pointer at +4 and returns the viewport SizeY at +0xa4. Shipped editor slot eight at 0x1109c410 reads the same members.",
     "match": {
       "bytes_sha256": "57e42896b98a545937c497dedc0f45fbd6955685f525b4c9c2b36741bf7e0ce1",
-      "inputs_sha256": "f6ff7dc377cda71f4c3487f49a36f579d34b7c700c6b472877b184a81ea3d59f"
+      "inputs_sha256": "ca0ebd23ce120d318209ac9efd66bc3329a1f70b7cba9a3843c85b3b49c71c4e"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -8125,12 +8535,20 @@
       "src/versus_build.h",
       "src/versus_texture_format.h"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_viewport_render_target.obj src/versus_viewport_render_target.cpp",
     "identification": "The viewport constructs its dedicated render-target subtype at +0xe4 and installs vtable 0x10c03a90. The concrete class spelling is descriptive. Slot eleven maps the viewport color depth at +0xb8 to TEXF_RGB16 (2) for two bytes per pixel and TEXF_RGBA8 (5) otherwise. The shipped editor slot at 0x1109c420 performs the identical test and conversion.",
     "match": {
       "bytes_sha256": "ffdbb15e8b0a9761f05c2fca9f9fc0d52e528a69a82d2162cf2ffc16e23e9593",
-      "inputs_sha256": "d998e7f31c78de17689971ab6784768f82ddec8e30ee702cb8c14ebfd8c337bc"
+      "inputs_sha256": "48e57fbd38e32848971af7dc28f2af1c6e7fde57fe9e040c576732e414e0b8f8"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -8199,7 +8617,7 @@
     },
     "match": {
       "bytes_sha256": "9f9b962c3c2a9e470830bac73b9b2d651dd3c030f083b1d376592666d4685c80",
-      "inputs_sha256": "226a4d98d0f07ddb6ad6a4c7af7d8bcbcd7a03e0b3cba88627a1fa6d88e5f7b0"
+      "inputs_sha256": "6c758153ce26765af4b66c99b8389ba0673817e71febefb5fc9988cf4e30b01f"
     }
   },
   {
@@ -8695,7 +9113,14 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "a6f59513feca239e5ed4777008ac0531d28426fc6e4085ba145442ce65fb36a1",
-      "inputs_sha256": "3ff7506049de922cd13128b867a0cdea47b1d01371abe2d2c3d1faf5ee69c40c"
+      "inputs_sha256": "b6871769e065f4fc969ae7082b525cda69d2815dffbea0f622e6059127048a0e"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/versus-vc70-switches.md"
     }
   },
   {
@@ -9897,9 +10322,18 @@
         "?WriteInt@FBitWriter@@QAEXKK@Z": 268439616
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/Ob1",
+        "/GL"
+      ]
+    },
     "match": {
       "bytes_sha256": "ad332418009428464c8e4658712bef774153de16dfbd1f24ec6f9f9379f86f16",
-      "inputs_sha256": "b3ab505431de4af5deb079ff2496ce64ebe903f4374be332792afb0e014b7653"
+      "inputs_sha256": "1252751ac157ffd3ef3745cbfb1ae86f70196ff0d0c623c77685c3fa50c28d43"
     }
   },
   {
@@ -10209,9 +10643,17 @@
         "basis": "Retail session state referenced by the registered handler."
       }
     },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
     "match": {
       "bytes_sha256": "737bc20f3da7815c5d0566dcf3e20f8e72a6aeb3fb289dc0026dce5f6de53814",
-      "inputs_sha256": "894f16d20fd9790e4dbc8b7413d98558cd4a1c62b16ed300f1e93a42853dd59f"
+      "inputs_sha256": "5301c1c31ddb87d1b4fe0e4ab03aa04847af8e67c843b2a135454ef3a3e461c1"
     }
   },
   {
