@@ -10392,5 +10392,35 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     }
+  },
+  {
+    "id": "campaign-this-pointer-helper-1a0d30",
+    "offset": 1707312,
+    "size": 8,
+    "rebuilt_symbol": "?Unk_10aa0d30@UnkType_10aa0d30@@QAEXXZ",
+    "inputs": [
+      "src/campaign_this_pointer_helpers.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_this_pointer_helpers.obj src/campaign_this_pointer_helpers.cpp",
+    "identification": "At file offset 0x1a0d30 (VA 0x10aa0d30), this passes the receiver to the cdecl helper at VA 0x1095d860, then returns. The class and method identity are unknown.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?UnkTarget_1095d860@@YAXPAVUnkType_10aa0d30@@@Z": {
+        "va": 278255712,
+        "basis": "The E8 at +0x1 resolves to the mapped helper entry at VA 0x1095d860."
+      }
+    },
+    "match": {
+      "bytes_sha256": "5870af84e23f05bce2b09b6e2fe911dfc2f4678713033b944524d45ef3960055",
+      "inputs_sha256": "f5fe7e0c0f4715d1d4dd87ad93a157659607d754bd44e6c6c4ac5e01def2bf9a"
+    }
   }
 ]

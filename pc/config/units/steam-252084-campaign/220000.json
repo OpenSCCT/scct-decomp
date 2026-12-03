@@ -4576,5 +4576,35 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     }
+  },
+  {
+    "id": "campaign-wide-this-adjustor-2218a0",
+    "offset": 2234528,
+    "size": 11,
+    "rebuilt_symbol": "?Unk_10b218a0@UnkType_10b218a0@@QAEXXZ",
+    "inputs": [
+      "src/campaign_large_this_adjustor_thunks.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_large_this_adjustor_thunks.obj src/campaign_large_this_adjustor_thunks.cpp",
+    "identification": "At file offset 0x2218a0 (VA 0x10b218a0), this advances the receiver by 0xfc4 and tail-jumps to VA 0x10b3ce90. This is a compiler-style this-adjustor thunk; class and method identity are unknown.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?UnkTarget@UnkType_10b3ce90@@QAEXXZ": {
+        "va": 280219280,
+        "basis": "The E9 at +0x6 resolves to the mapped function entry at VA 0x10b3ce90."
+      }
+    },
+    "match": {
+      "bytes_sha256": "a022bf6c1977a12a6b66d3505ec74c96ea6935f1a44d89b31eb341796e03ca1b",
+      "inputs_sha256": "bb4513857eaa623034f3ce77f9c8ea7fd96a29db55f7ffb975f902eaf845e666"
+    }
   }
 ]

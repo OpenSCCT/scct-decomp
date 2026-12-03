@@ -900,5 +900,35 @@
       "bytes_sha256": "7aee2324625fdb2d4f51bde05ccf06ad3647ce95357f0d42ef337e3c25ef4cc5",
       "inputs_sha256": "62a1d7f8c2928b235dedc8b40310280b31c9a700327137194c400c7880f58ad7"
     }
+  },
+  {
+    "id": "campaign-conditional-forwarder-672787",
+    "offset": 6760327,
+    "size": 11,
+    "rebuilt_symbol": "?Unk_10f72787@UnkType_10f72787@@QAEXXZ",
+    "inputs": [
+      "src/campaign_conditional_forwarders.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_conditional_forwarders.obj src/campaign_conditional_forwarders.cpp",
+    "identification": "At file offset 0x672787 (VA 0x10f72787), this tail-jumps to VA 0x10f72746 when the word at this+0 is not -1, and returns otherwise.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?UnkTarget@UnkType_10f72746@@QAEXXZ": {
+        "va": 284632902,
+        "basis": "The E9 at +0x5 resolves to the mapped method entry at VA 0x10f72746."
+      }
+    },
+    "match": {
+      "bytes_sha256": "4a76235a366dd0b6ecf5af0cd9f1ec551c3eb3d7f5c6324b4e4ba3c092da6332",
+      "inputs_sha256": "944da52aa9004259df93f6c26298a1dfa41cd2f41e38e2f3146de752493c1767"
+    }
   }
 ]

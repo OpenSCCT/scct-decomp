@@ -12504,5 +12504,39 @@
       "bytes_sha256": "12de963d664bcb8ad54dc066f03dadb2b9ea7954b676f491570265d59cbc3c1c",
       "inputs_sha256": "a42f77cb51a1890e296aa32fb9cb4b5c41628aa5a62ea0946c889cdc0a11a31a"
     }
+  },
+  {
+    "id": "campaign-global-store-forwarder-085a40",
+    "offset": 547392,
+    "size": 15,
+    "rebuilt_symbol": "?Unk_10985a40@UnkType_10985a40@@QAEXXZ",
+    "inputs": [
+      "src/campaign_global_store_forwarders.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/campaign_global_store_forwarders.obj src/campaign_global_store_forwarders.cpp",
+    "identification": "At file offset 0x085a40 (VA 0x10985a40), this clears the global at VA 0x111f681c, then tail-jumps to the method at VA 0x10cd8ea0. Class and method identity are unknown.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "_UnkGlobal_111f681c": {
+        "va": 287270940,
+        "basis": "Absolute operand at +0x2 of the C7 global store at file offset 0x085a40; the retail operand gives VA 0x111f681c."
+      },
+      "?UnkTarget@UnkType_10985a40@@QAEXXZ": {
+        "va": 281906848,
+        "basis": "The E9 at +0x0a resolves to the mapped method entry at VA 0x10cd8ea0."
+      }
+    },
+    "match": {
+      "bytes_sha256": "ca5ac0ed4307906bd742d3a4fc536843fc4703af815a2beb013babb6bc746441",
+      "inputs_sha256": "6efcaa8edcfbc6f5451a87bf831b0491b8371d58abb8f9fabf44f0bcb19edefa"
+    }
   }
 ]
