@@ -1,4 +1,4 @@
-// versus_unnamed_facade_target_23e480.cpp -- forwarders of the object behind an unnamed facade to its parts
+// versus_unnamed_facade_target_23e480.cpp -- forwarders of a facade's object to its parts
 #include "versus_build.h"
 #include "versus_unnamed_facade_23c900.h"
 

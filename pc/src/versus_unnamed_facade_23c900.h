@@ -1,4 +1,4 @@
-// versus_unnamed_facade_23c900.h -- an unnamed facade, the object it forwards to, and that object's parts
+// versus_unnamed_facade_23c900.h -- an unnamed facade, the object behind it and its parts
 #ifndef VERSUS_UNNAMED_FACADE_23C900_H
 #define VERSUS_UNNAMED_FACADE_23C900_H
 
