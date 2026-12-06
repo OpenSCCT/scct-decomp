@@ -1929,5 +1929,35 @@
       ],
       "basis": "evidence/versus-vc71-o2.md"
     }
+  },
+  {
+    "id": "versus-member-pointer-forwarder-2084c0",
+    "offset": 2131136,
+    "size": 11,
+    "rebuilt_symbol": "?Unk_10b084c0@UnkType_10b084c0@@QAEXXZ",
+    "inputs": [
+      "src/versus_member_pointer_forwarders.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/versus_member_pointer_forwarders.obj src/versus_member_pointer_forwarders.cpp",
+    "identification": "At file offset 0x2084c0 (VA 0x10b084c0), this loads the object pointer at this+0x150 and tail-jumps to the function at VA 0x10b08ff0 with that object as receiver. The class and method names are invented; the argument list of the target is not known and does not affect these bytes.",
+    "link_bindings": {
+      "?UnkTarget@UnkTarget_10b08ff0@@QAEXXZ": {
+        "va": 280006640,
+        "basis": "The E9 at +0x6 resolves to VA 0x10b08ff0 (file offset 0x208ff0), a function entry in the function map."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "02cbe5d4e3aefcac7086d34836cdbc0ba4b3f6cd0bb4dc7471b3246794f43272",
+      "inputs_sha256": "114d03990c4a012bddc8c4dcad2852b1a51154d1ff5ebb6472243f5b08ee87b5"
+    }
   }
 ]
