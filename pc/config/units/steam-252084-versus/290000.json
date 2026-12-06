@@ -2578,6 +2578,30 @@
     }
   },
   {
+    "id": "versus-small-leaf-29b6d0",
+    "offset": 2733776,
+    "size": 24,
+    "rebuilt_symbol": "?Unk_10b9b6d0@@YGHH@Z",
+    "inputs": [
+      "src/versus_small_leaf_functions.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_small_leaf_functions.obj src/versus_small_leaf_functions.cpp",
+    "identification": "Complete Versus function at file offset 0x29b6d0 (VA 0x10b9b6d0): returns 1 when its stdcall argument is even. It makes no call and names no global. The names are invented placeholders.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "93c558f17773b8ab5bc55b79ed1d8a645c60e4a385676833f49f5028e72d2b44",
+      "inputs_sha256": "46e92a8ea495d057595e3c880be79071699d91e7af2c32751f23314bb531a7e7"
+    }
+  },
+  {
     "id": "same-winding-indexed-29b6f0",
     "size": 75,
     "offset": 2733808,
@@ -4041,6 +4065,40 @@
     }
   },
   {
+    "id": "versus-derived-destructor-29ef50",
+    "offset": 2748240,
+    "size": 11,
+    "rebuilt_symbol": "??1UnkType_10b9ef50@@UAE@XZ",
+    "inputs": [
+      "src/versus_derived_destructors.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_derived_destructors.obj src/versus_derived_destructors.cpp",
+    "identification": "Complete Versus function at file offset 0x29ef50 (VA 0x10b9ef50), 11 bytes: it stores the table at VA 0x10bf0c38 in the receiver and tail-jumps to the function at VA 0x10b9eea0. Reading it as a derived class's destructor is a guess from this shape alone; the class names are placeholders.",
+    "link_bindings": {
+      "??_7UnkType_10b9ef50@@6B@": {
+        "va": 280955960,
+        "basis": "Absolute operand at +0x2 of the C7 store; the retail operand gives VA 0x10bf0c38, in .rdata."
+      },
+      "??1UnkBaseType_10b9eea0@@UAE@XZ": {
+        "va": 280620704,
+        "basis": "The E9 at +0x6 resolves to the mapped function entry at VA 0x10b9eea0 (file offset 0x29eea0)."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "847786b91b0c8b18ddf95a4e276a403cc9ea8e9f10ad4564bd4acffeea9a8e80",
+      "inputs_sha256": "996ee4e14c6decb5fca5bb9cbbafedf05b55b8faf78bab5e1659132fd38d7107"
+    }
+  },
+  {
     "id": "std-logic-error-copy-constructor-29f1c0",
     "offset": 2748864,
     "size": 89,
@@ -4870,6 +4928,40 @@
     }
   },
   {
+    "id": "versus-derived-destructor-29fe20",
+    "offset": 2752032,
+    "size": 11,
+    "rebuilt_symbol": "??1UnkType_10b9fe20@@UAE@XZ",
+    "inputs": [
+      "src/versus_derived_destructors.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_derived_destructors.obj src/versus_derived_destructors.cpp",
+    "identification": "Complete Versus function at file offset 0x29fe20 (VA 0x10b9fe20), 11 bytes: it stores the table at VA 0x10bf0c7c in the receiver and tail-jumps to the function at VA 0x10b9eea0. Reading it as a derived class's destructor is a guess from this shape alone; the class names are placeholders.",
+    "link_bindings": {
+      "??_7UnkType_10b9fe20@@6B@": {
+        "va": 280956028,
+        "basis": "Absolute operand at +0x2 of the C7 store; the retail operand gives VA 0x10bf0c7c, in .rdata."
+      },
+      "??1UnkBaseType_10b9eea0@@UAE@XZ": {
+        "va": 280620704,
+        "basis": "The E9 at +0x6 resolves to the mapped function entry at VA 0x10b9eea0 (file offset 0x29eea0)."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "8e3444afa2d40c21f88ec369f83611e91dd5a5b7c8ff4ef0a754d1709c7932f4",
+      "inputs_sha256": "6cedf8a349abb263d57b49a37916a4daf0b4bdb525780a519f766d751572f924"
+    }
+  },
+  {
     "id": "versus-mgm-keyframe-set-rotation",
     "rebuilt_symbol": "?SetRotation@MgmKeyframe@@UAEXM@Z",
     "inputs": [
@@ -5223,30 +5315,6 @@
       "flags": [
         "/O2"
       ]
-    }
-  },
-  {
-    "id": "versus-small-leaf-29b6d0",
-    "offset": 2733776,
-    "size": 24,
-    "rebuilt_symbol": "?Unk_10b9b6d0@@YGHH@Z",
-    "inputs": [
-      "src/versus_small_leaf_functions.cpp"
-    ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_small_leaf_functions.obj src/versus_small_leaf_functions.cpp",
-    "identification": "Complete Versus function at file offset 0x29b6d0 (VA 0x10b9b6d0): returns 1 when its stdcall argument is even. It makes no call and names no global. The names are invented placeholders.",
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
-    },
-    "match": {
-      "bytes_sha256": "93c558f17773b8ab5bc55b79ed1d8a645c60e4a385676833f49f5028e72d2b44",
-      "inputs_sha256": "46e92a8ea495d057595e3c880be79071699d91e7af2c32751f23314bb531a7e7"
     }
   }
 ]

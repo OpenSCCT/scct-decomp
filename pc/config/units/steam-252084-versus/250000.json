@@ -903,6 +903,23 @@
     }
   },
   {
+    "id": "versus-small-leaf-256a70",
+    "offset": 2452080,
+    "size": 26,
+    "rebuilt_symbol": "?Unk_10b56a70@UnkType_10b56a70@@QAEXXZ",
+    "inputs": [
+      "src/versus_ubi_small_leaf_functions.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_ubi_small_leaf_functions.obj src/versus_ubi_small_leaf_functions.cpp",
+    "identification": "Complete Versus function at file offset 0x256a70 (VA 0x10b56a70): adds one to the 64-bit count at +0x10 of the object at this+4 when that pointer is not null. It makes no call and names no global. The names are invented placeholders.",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "ba7a2122cc5d67712f78b9224a652ac1c4e4e63f8489004a6dc90552d5f88ef6",
+      "inputs_sha256": "3ae6a1fd0e6715df4ee2c03a50cb4de755824739af1fd8efd58cce84a23b970e"
+    }
+  },
+  {
     "id": "delete-record-256a90",
     "offset": 2452112,
     "size": 27,
@@ -1808,6 +1825,40 @@
     }
   },
   {
+    "id": "versus-derived-destructor-25a280",
+    "offset": 2466432,
+    "size": 11,
+    "rebuilt_symbol": "??1UnkType_10b5a280@@UAE@XZ",
+    "inputs": [
+      "src/versus_derived_destructors.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_derived_destructors.obj src/versus_derived_destructors.cpp",
+    "identification": "Complete Versus function at file offset 0x25a280 (VA 0x10b5a280), 11 bytes: it stores the table at VA 0x10be19bc in the receiver and tail-jumps to the function at VA 0x10b5a560. Reading it as a derived class's destructor is a guess from this shape alone; the class names are placeholders.",
+    "link_bindings": {
+      "??_7UnkType_10b5a280@@6B@": {
+        "va": 280893884,
+        "basis": "Absolute operand at +0x2 of the C7 store; the retail operand gives VA 0x10be19bc, in .rdata."
+      },
+      "??1UnkBaseType_10b5a560@@UAE@XZ": {
+        "va": 280339808,
+        "basis": "The E9 at +0x6 resolves to the mapped function entry at VA 0x10b5a560 (file offset 0x25a560)."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "4b76345aa2e0b3c965bc77ffef98c4edaf8aee2abaf001e2c398317d10005680",
+      "inputs_sha256": "b2dede9aebdf645550fb76d9d64a73c0ac0972417b36b73c698349f37b3b82fb"
+    }
+  },
+  {
     "id": "versus-twin-leaf-25a790",
     "offset": 2467728,
     "size": 22,
@@ -2052,6 +2103,40 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-small-leaf-25af30",
+    "offset": 2469680,
+    "size": 28,
+    "rebuilt_symbol": "?Unk_10b5af30@UnkType_10b5af30@@QAEHXZ",
+    "inputs": [
+      "src/versus_ubi_small_leaf_functions.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_ubi_small_leaf_functions.obj src/versus_ubi_small_leaf_functions.cpp",
+    "identification": "Complete Versus function at file offset 0x25af30 (VA 0x10b5af30): returns the count of 24-byte elements between the pointers at this+0x20 and this+0x24. It makes no call and names no global. The names are invented placeholders.",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "ce019748d6e1dca641c2330e0584635de02a354c07f064bd9798d7119839ae03",
+      "inputs_sha256": "80196ee0aa037422fec9b88321828a03d6b35b55edb48d1e617062260010b0bd"
+    }
+  },
+  {
+    "id": "versus-small-leaf-25af90",
+    "offset": 2469776,
+    "size": 25,
+    "rebuilt_symbol": "?Unk_10b5af90@UnkType_10b5af30@@QAEHXZ",
+    "inputs": [
+      "src/versus_ubi_small_leaf_functions.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_ubi_small_leaf_functions.obj src/versus_ubi_small_leaf_functions.cpp",
+    "identification": "Complete Versus function at file offset 0x25af90 (VA 0x10b5af90): advances the element pointer at this+0x40 by one 24-byte element, or returns 5 when it equals the pointer at this+0x24. It makes no call and names no global. The names are invented placeholders.",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "71d2ad4c1d55e76877204dcfdb876c2d1ac6ebfc6e73ea184e8bcb2027894803",
+      "inputs_sha256": "bae1afea5cd81dc2de08ba7548c4a608f4c6690031f60d1742b74f6ce12923f1"
     }
   },
   {
@@ -3986,57 +4071,6 @@
     "match": {
       "bytes_sha256": "09fa78ba7b9b6cdc7c27a08baf1f12eaf706e4365547c2d3740fd4b50f374021",
       "inputs_sha256": "93ea0e8598b19933d1eeb097edebbe46ca88167f657c46eb7174c736a7f127ea"
-    }
-  },
-  {
-    "id": "versus-small-leaf-25af30",
-    "offset": 2469680,
-    "size": 28,
-    "rebuilt_symbol": "?Unk_10b5af30@UnkType_10b5af30@@QAEHXZ",
-    "inputs": [
-      "src/versus_ubi_small_leaf_functions.cpp"
-    ],
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_ubi_small_leaf_functions.obj src/versus_ubi_small_leaf_functions.cpp",
-    "identification": "Complete Versus function at file offset 0x25af30 (VA 0x10b5af30): returns the count of 24-byte elements between the pointers at this+0x20 and this+0x24. It makes no call and names no global. The names are invented placeholders.",
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "ce019748d6e1dca641c2330e0584635de02a354c07f064bd9798d7119839ae03",
-      "inputs_sha256": "80196ee0aa037422fec9b88321828a03d6b35b55edb48d1e617062260010b0bd"
-    }
-  },
-  {
-    "id": "versus-small-leaf-25af90",
-    "offset": 2469776,
-    "size": 25,
-    "rebuilt_symbol": "?Unk_10b5af90@UnkType_10b5af30@@QAEHXZ",
-    "inputs": [
-      "src/versus_ubi_small_leaf_functions.cpp"
-    ],
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_ubi_small_leaf_functions.obj src/versus_ubi_small_leaf_functions.cpp",
-    "identification": "Complete Versus function at file offset 0x25af90 (VA 0x10b5af90): advances the element pointer at this+0x40 by one 24-byte element, or returns 5 when it equals the pointer at this+0x24. It makes no call and names no global. The names are invented placeholders.",
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "71d2ad4c1d55e76877204dcfdb876c2d1ac6ebfc6e73ea184e8bcb2027894803",
-      "inputs_sha256": "bae1afea5cd81dc2de08ba7548c4a608f4c6690031f60d1742b74f6ce12923f1"
-    }
-  },
-  {
-    "id": "versus-small-leaf-256a70",
-    "offset": 2452080,
-    "size": 26,
-    "rebuilt_symbol": "?Unk_10b56a70@UnkType_10b56a70@@QAEXXZ",
-    "inputs": [
-      "src/versus_ubi_small_leaf_functions.cpp"
-    ],
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_ubi_small_leaf_functions.obj src/versus_ubi_small_leaf_functions.cpp",
-    "identification": "Complete Versus function at file offset 0x256a70 (VA 0x10b56a70): adds one to the 64-bit count at +0x10 of the object at this+4 when that pointer is not null. It makes no call and names no global. The names are invented placeholders.",
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "ba7a2122cc5d67712f78b9224a652ac1c4e4e63f8489004a6dc90552d5f88ef6",
-      "inputs_sha256": "3ae6a1fd0e6715df4ee2c03a50cb4de755824739af1fd8efd58cce84a23b970e"
     }
   }
 ]
