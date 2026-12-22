@@ -1551,6 +1551,57 @@
     }
   },
   {
+    "id": "versus-object-table-get",
+    "offset": 19360,
+    "size": 6,
+    "inputs": [
+      "src/versus_object_table_place.cpp"
+    ],
+    "rebuilt_symbol": "?GetObjectArray@@YAPAV?$TArray@PAVUObject@@@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_object_table_place_70l.obj src/versus_object_table_place.cpp",
+    "identification": "The accessor of the table of all objects and the plain constructor of the object iterators, which stores the table and an index. Both names are invented from their use in the iterator at 0xe5a10.",
+    "link_bindings": {
+      "?GObjObjects@@3V?$TArray@PAVUObject@@@@A": {
+        "va": 281845376,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Place@@YAXPAV?$TArray@PAVUObject@@@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GObjObjects@@3V?$TArray@PAVUObject@@@@A"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          1,
+          "abs",
+          "?GObjObjects@@3V?$TArray@PAVUObject@@@@A"
+        ]
+      ],
+      "symbols": {
+        "?GObjObjects@@3V?$TArray@PAVUObject@@@@A": 268439665
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "09d75d5fad7891273eee2f6bb0ea2d566da1237d8d2f6aaafa52521568c1115b",
+      "inputs_sha256": "7c499693e1648711bf3314406fe7995790bc2c9f22ac78b9250209c177008123"
+    }
+  },
+  {
     "id": "versus-vd-4bc0",
     "offset": 19392,
     "size": 40,
@@ -9978,935 +10029,6 @@
     }
   },
   {
-    "id": "versus-exec-hook-exec",
-    "offset": 29696,
-    "size": 2122,
-    "inputs": [
-      "src/versus_exec_hook.cpp",
-      "src/versus_build.h",
-      "src/versus_exec_hook_link.cpp",
-      "src/versus_exec_hook_alloc.cpp"
-    ],
-    "rebuilt_symbol": "?Exec@FExecHook@@UAEKPBGAAVFOutputDevice@@@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_exec_hook_70lgx.obj src/versus_exec_hook.cpp",
-    "identification": "The launcher's console command handler: SHOWLOG, TakeFocus, EditDefault, EditActor, CopyToClipboard, HideLog and Preferences. It is slot 0 of the vtable at 0x10c0e3f4. The commands and messages are retail strings; the class name FExecHook and the engine, viewport and actor classes are inferred from use. Two marked FAKEMATCH: one allocation uses a tagged operator new, and the linked context's FDist has a call retail's does not.",
-    "link_bindings": {
-      "__ehhandler$?Exec@FExecHook@@UAEKPBGAAVFOutputDevice@@@Z": {
-        "va": 280849993,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1BA@BPPFJLNE@?$AAS?$AAH?$AAO?$AAW?$AAL?$AAO?$AAG?$AA?$AA@": {
-        "va": 281085152,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?ParseCommand@@YAKPAPBGPBG@Z": {
-        "va": 277947872,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A": {
-        "va": 281845376,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??E?$TObjectIterator@VUEngine@@@@QAEAAV0@XZ": {
-        "va": 277923872,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?GLogWindow@@3PAVWLog@@A": {
-        "va": 281615496,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?GLog@@3PAVFOutputDevice@@A": {
-        "va": 281483940,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1BM@HJBDBOKD@?$AAE?$AAN?$AAD?$AAF?$AAU?$AAL?$AAL?$AAS?$AAC?$AAR?$AAE?$AAE?$AAN?$AA?$AA@": {
-        "va": 281085124,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "__imp__SetFocus@4": {
-        "va": 280884512,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?ScrollCaret@WEdit@@QAEXXZ": {
-        "va": 280048640,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1BE@ILDHMEGC@?$AAT?$AAa?$AAk?$AAe?$AAF?$AAo?$AAc?$AAu?$AAs?$AA?$AA@": {
-        "va": 281085104,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "__imp__SetForegroundWindow@4": {
-        "va": 280884516,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1BI@ONGJNCDA@?$AAE?$AAd?$AAi?$AAt?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AA?$AA@": {
-        "va": 281085080,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?PrivateStaticClass@UClass@@2V1@A": {
-        "va": 281844504,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1O@KNMJNDLF@?$AAC?$AAl?$AAa?$AAs?$AAs?$AA?$DN?$AA?$AA@": {
-        "va": 281085064,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?ParseObject@@YAKPBG0PAVUClass@@AAPAVUObject@@PAV2@@Z": {
-        "va": 277947008,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??2@YAPAXI@Z": {
-        "va": 277889760,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_11LOCGONAA@?$AA?$AA@": {
-        "va": 281086248,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1BE@JEFKLKDE@?$AAE?$AAd?$AAi?$AAt?$AAA?$AAc?$AAt?$AAo?$AAr?$AA?$AA@": {
-        "va": 281085044,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??0FName@@QAE@PBGW4EFindName@@@Z": {
-        "va": 278003568,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??0WObjectProperties@@QAE@UFName@@PAVUStruct@@PBGPAVWWindow@@K@Z": {
-        "va": 277897344,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?OpenWindow@WProperties@@QAEXPAUHWND__@@@Z": {
-        "va": 280082016,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1BM@JAMPLGJF@?$AAM?$AAi?$AAs?$AAs?$AAi?$AAn?$AAg?$AA?5?$AAc?$AAl?$AAa?$AAs?$AAs?$AA?$AA@": {
-        "va": 281085016,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?Logf@FOutputDevice@@QAAXPBGZZ": {
-        "va": 277944528,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1BC@NDCMJIDA@?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AAs?$AA?$AA@": {
-        "va": 281084996,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??0?$TObjectIterator@VAActor@@@@QAE@XZ": {
-        "va": 277923664,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?FDist@@YAMABUFVector@@0@Z": {
-        "va": 277892128,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "__real@0000000000000000": {
-        "va": 281086752,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?IsA@UObject@@QAEKPAVUClass@@@Z": {
-        "va": 277892032,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??E?$TObjectIterator@VAActor@@@@QAEAAV0@XZ": {
-        "va": 277923696,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1M@HCMLDJMP@?$AAN?$AAa?$AAm?$AAe?$AA?$DN?$AA?$AA@": {
-        "va": 281084984,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?Parse@@YAKPBG0AAUFName@@@Z": {
-        "va": 277947152,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": {
-        "va": 281845340,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 281492464,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": {
-        "va": 281086424,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1CC@CLJFGPDM@?$AAT?$AAa?$AAr?$AAg?$AAe?$AAt?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAf?$AAo?$AAu?$AAn?$AAd?$AA?$AA@": {
-        "va": 281084948,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1CA@PGJCANBE@?$AAC?$AAo?$AAp?$AAy?$AAT?$AAo?$AAC?$AAl?$AAi?$AAp?$AAb?$AAo?$AAa?$AAr?$AAd?$AA?$AA@": {
-        "va": 281084916,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??0?$TObjectIterator@VUEngine@@@@QAE@XZ": {
-        "va": 277923632,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??0FStringOutputDevice@@QAE@PBG@Z": {
-        "va": 277891920,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_17NNCJGHMD@?$AAT?$AA3?$AAD?$AA?$AA@": {
-        "va": 281084908,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?ExportToOutputDevice@UExporter@@SAXPAVUObject@@PAV1@AAVFOutputDevice@@PBGH@Z": {
-        "va": 278197360,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appClipboardCopy@@YAXPBG@Z": {
-        "va": 277929024,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??1FString@@QAE@XZ": {
-        "va": 277891248,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1CA@MNGIINOA@?$AAA?$AAc?$AAt?$AAo?$AAr?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAf?$AAo?$AAu?$AAn?$AAd?$AA?$AA@": {
-        "va": 281084876,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1BA@FBFJJAKC@?$AAH?$AAi?$AAd?$AAe?$AAL?$AAo?$AAg?$AA?$AA@": {
-        "va": 281084860,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1BI@GFNHOICE@?$AAP?$AAr?$AAe?$AAf?$AAe?$AAr?$AAe?$AAn?$AAc?$AAe?$AAs?$AA?$AA@": {
-        "va": 281084836,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_C@_1CC@POKKDCIC@?$AAA?$AAd?$AAv?$AAa?$AAn?$AAc?$AAe?$AAd?$AA?5?$AAO?$AAp?$AAt?$AAi?$AAo?$AAn?$AAs?$AA?$AA@": {
-        "va": 281084800,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??0WConfigProperties@@QAE@UFName@@PBG@Z": {
-        "va": 277898176,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
-    "ltcg_link": {
-      "roots": [
-        "?Driver_ExecHook@@YAXXZ"
-      ],
-      "stubs": [
-        "??0FString@@QAE@ABV0@@Z",
-        "??0FString@@QAE@PBG@Z",
-        "??0FStringOutputDevice@@QAE@PBG@Z",
-        "??1FString@@QAE@XZ",
-        "??1WConfigProperties@@UAE@XZ",
-        "??1WItemBox@@UAE@XZ",
-        "??1WListBox@@UAE@XZ",
-        "??1WObjectProperties@@UAE@XZ",
-        "??1WProperties@@UAE@XZ",
-        "??1WPropertiesBase@@UAE@XZ",
-        "??1WWindow@@UAE@XZ",
-        "??3@YAXPAX@Z",
-        "??HFString@@QBE?AV0@PBG@Z",
-        "?Add@FArray@@QAEHHH@Z",
-        "?Available@FName@@2V?$TArray@H@@A",
-        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
-        "?DoDestroy@WWindow@@UAEXXZ",
-        "?DriverClassA@@3VUClass@@A",
-        "?DriverClassB@@3VUClass@@A",
-        "?EmptyFStringText@@3QBGB",
-        "?Escape@@YAXK@Z",
-        "?Escape@@YAXPAX@Z",
-        "?Exec@FExec@@UAEKPBGAAVFOutputDevice@@@Z",
-        "?Exec@Viewport@ParserLink@@QAEKPBGAAVFOutputDevice@2@@Z",
-        "?ExecCommand@ParserLink@@3QBGB",
-        "?ExecMacro@Viewport@ParserLink@@QAEXPBGAAVFOutputDevice@2@@Z",
-        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
-        "?FindExporter@UExporter@@SAPAV1@PAVUObject@@PBG@Z",
-        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
-        "?GCRCTable@@3PAKA",
-        "?GCmdLine@@3PAGA",
-        "?GConfig@@3PAVFConfigCache@@A",
-        "?GLog@@3PAVFOutputDevice@@A",
-        "?GLogWindow@@3PAVWLog@@A",
-        "?GMalloc@@3PAVFMalloc@@A",
-        "?GObjHash@UObject@@2PAPAV1@A",
-        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
-        "?GWarn@@3PAVFOutputDevice@@A",
-        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
-        "?GetPathName@UObject@@QBEPBGPAV1@PAG@Z",
-        "?Initialized@FName@@2KA",
-        "?IsA@UObject@@QAEKPAVUClass@@@Z",
-        "?IsA@UObject@@QBEKPAVUClass@@@Z",
-        "?NameHash@FName@@2PAPAUFNameEntry@@A",
-        "?NameTable@@3PAPAUFNameEntry@@A",
-        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
-        "?NotifyDestroy@FNotifyHook@@UAEXPAX@Z",
-        "?OnDoubleClick@WProperties@@QAEXXZ",
-        "?OnSelectionChange@WProperties@@QAEXXZ",
-        "?PackageClass_ResolveName@@3VUClass@@A",
-        "?PathResult@@3PAGA",
-        "?PrivateStaticClass@AActor@@2VUClass@@A",
-        "?PrivateStaticClass@UClass@@2V1@A",
-        "?PrivateStaticClass@UEngine@@2VUClass@@A",
-        "?PropertiesWindows@@3V?$TArray@PAVWProperties@@@@A",
-        "?Remove@FArray@@QAEXHHH@Z",
-        "?Slot2@WWindow@@UAEXXZ",
-        "?Slot3@WWindow@@UAEXXZ",
-        "?Slot4@WWindow@@UAEXXZ",
-        "?SnoopSlot0@FControlSnoop@@UAEXXZ",
-        "?SnoopSlot1@FControlSnoop@@UAEXXZ",
-        "?SnoopSlot2@FControlSnoop@@UAEXXZ",
-        "?SnoopSlot3@FControlSnoop@@UAEXXZ",
-        "?SuperProc@WListBox@@2P6GJPAUHWND__@@IIJ@ZA",
-        "?Text_CR@@3QBGB",
-        "?Text_Comma@@3QBGB",
-        "?Text_Empty@@3QBGB",
-        "?Text_FArrayTag@@3QBGB",
-        "?Text_FStringTag@@3QBGB",
-        "?Text_LF@@3QBGB",
-        "?Text_NameNumber@@3QBGB",
-        "?Text_None@@3QBGB",
-        "?Text_Quote@@3QBGB",
-        "?Text_Space@@3QBGB",
-        "?Text_Tab@@3QBGB",
-        "?TreeSlot0@FTreeItemBase@@UAEXXZ",
-        "?TreeSlot1@FTreeItemBase@@UAEXXZ",
-        "?TreeSlot2@FTreeItemBase@@UAEXXZ",
-        "?TreeSlot3@FTreeItemBase@@UAEXXZ",
-        "?TreeSlot4@FTreeItemBase@@UAEXXZ",
-        "?Unused@FCommandTarget@@UAEXXZ",
-        "?VerifyPosition@WWindow@@QAEXXZ",
-        "?appFailAssert@@YAXXZ",
-        "?appMemcpy@@YAPAXPAXPBXH@Z",
-        "?appSprintf@@YAHPAGPBGZZ",
-        "?hInstanceWindow@@3PAUHINSTANCE__@@A",
-        "?winGetSizeANSI@@YAHPBG@Z",
-        "?winToANSI@@YAPADPADPBGH@Z",
-        "___CxxFrameHandler",
-        "__chkstk",
-        "__except_list",
-        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
-        "__imp__CloseClipboard@0",
-        "__imp__CreateWindowExA@48",
-        "__imp__CreateWindowExW@48",
-        "__imp__EmptyClipboard@0",
-        "__imp__GetActiveWindow@0",
-        "__imp__GetStockObject@4",
-        "__imp__GlobalAlloc@8",
-        "__imp__OpenClipboard@4",
-        "__imp__SetClipboardData@8",
-        "__imp__SetFocus@4",
-        "__imp__SetForegroundWindow@4",
-        "__imp___vsnwprintf",
-        "__imp___wcsicmp",
-        "__imp___wcsnicmp",
-        "__imp___wtoi",
-        "__imp__memmove",
-        "__imp__wcschr",
-        "__imp__wcscpy",
-        "__imp__wcslen",
-        "__imp__wcsncpy",
-        "__imp__wcsstr",
-        "__imp__wcstoul"
-      ],
-      "rebuilt_offset": 1040,
-      "rebuilt_address": 268439568,
-      "fields": [
-        [
-          9,
-          "abs",
-          "__ehhandler$?Exec@FExecHook@@UAEKPBGAAVFOutputDevice@@@Z"
-        ],
-        [
-          34,
-          "abs",
-          "??_C@_1BA@BPPFJLNE@?$AAS?$AAH?$AAO?$AAW?$AAL?$AAO?$AAG?$AA?$AA@"
-        ],
-        [
-          44,
-          "rel32",
-          "?ParseCommand@@YAKPAPBGPBG@Z"
-        ],
-        [
-          64,
-          "abs",
-          "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A"
-        ],
-        [
-          77,
-          "rel32",
-          "??E?$TObjectIterator@VUEngine@@@@QAEAAV0@XZ"
-        ],
-        [
-          115,
-          "abs",
-          "?GLogWindow@@3PAVWLog@@A"
-        ],
-        [
-          135,
-          "abs",
-          "?GLog@@3PAVFOutputDevice@@A"
-        ],
-        [
-          141,
-          "abs",
-          "??_C@_1BM@HJBDBOKD@?$AAE?$AAN?$AAD?$AAF?$AAU?$AAL?$AAL?$AAS?$AAC?$AAR?$AAE?$AAE?$AAN?$AA?$AA@"
-        ],
-        [
-          149,
-          "abs",
-          "?GLogWindow@@3PAVWLog@@A"
-        ],
-        [
-          161,
-          "abs",
-          "?GLogWindow@@3PAVWLog@@A"
-        ],
-        [
-          171,
-          "abs",
-          "__imp__SetFocus@4"
-        ],
-        [
-          176,
-          "abs",
-          "?GLogWindow@@3PAVWLog@@A"
-        ],
-        [
-          184,
-          "rel32",
-          "?ScrollCaret@WEdit@@QAEXXZ"
-        ],
-        [
-          214,
-          "abs",
-          "??_C@_1BE@ILDHMEGC@?$AAT?$AAa?$AAk?$AAe?$AAF?$AAo?$AAc?$AAu?$AAs?$AA?$AA@"
-        ],
-        [
-          222,
-          "rel32",
-          "?ParseCommand@@YAKPAPBGPBG@Z"
-        ],
-        [
-          238,
-          "abs",
-          "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A"
-        ],
-        [
-          251,
-          "rel32",
-          "??E?$TObjectIterator@VUEngine@@@@QAEAAV0@XZ"
-        ],
-        [
-          303,
-          "abs",
-          "__imp__SetForegroundWindow@4"
-        ],
-        [
-          333,
-          "abs",
-          "??_C@_1BI@ONGJNCDA@?$AAE?$AAd?$AAi?$AAt?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AA?$AA@"
-        ],
-        [
-          341,
-          "rel32",
-          "?ParseCommand@@YAKPAPBGPBG@Z"
-        ],
-        [
-          361,
-          "abs",
-          "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A"
-        ],
-        [
-          374,
-          "rel32",
-          "??E?$TObjectIterator@VUEngine@@@@QAEAAV0@XZ"
-        ],
-        [
-          401,
-          "abs",
-          "?PrivateStaticClass@UClass@@2V1@A"
-        ],
-        [
-          411,
-          "abs",
-          "??_C@_1O@KNMJNDLF@?$AAC?$AAl?$AAa?$AAs?$AAs?$AA?$DN?$AA?$AA@"
-        ],
-        [
-          416,
-          "rel32",
-          "?ParseObject@@YAKPBG0PAVUClass@@AAPAVUObject@@PAV2@@Z"
-        ],
-        [
-          474,
-          "rel32",
-          "??2@YAPAXI@Z"
-        ],
-        [
-          502,
-          "abs",
-          "??_C@_11LOCGONAA@?$AA?$AA@"
-        ],
-        [
-          518,
-          "abs",
-          "??_C@_1BE@JEFKLKDE@?$AAE?$AAd?$AAi?$AAt?$AAA?$AAc?$AAt?$AAo?$AAr?$AA?$AA@"
-        ],
-        [
-          523,
-          "rel32",
-          "??0FName@@QAE@PBGW4EFindName@@@Z"
-        ],
-        [
-          531,
-          "rel32",
-          "??0WObjectProperties@@QAE@UFName@@PAVUStruct@@PBGPAVWWindow@@K@Z"
-        ],
-        [
-          579,
-          "rel32",
-          "?OpenWindow@WProperties@@QAEXPAUHWND__@@@Z"
-        ],
-        [
-          643,
-          "abs",
-          "??_C@_1BM@JAMPLGJF@?$AAM?$AAi?$AAs?$AAs?$AAi?$AAn?$AAg?$AA?5?$AAc?$AAl?$AAa?$AAs?$AAs?$AA?$AA@"
-        ],
-        [
-          651,
-          "rel32",
-          "?Logf@FOutputDevice@@QAAXPBGZZ"
-        ],
-        [
-          684,
-          "abs",
-          "??_C@_1BE@JEFKLKDE@?$AAE?$AAd?$AAi?$AAt?$AAA?$AAc?$AAt?$AAo?$AAr?$AA?$AA@"
-        ],
-        [
-          692,
-          "rel32",
-          "?ParseCommand@@YAKPAPBGPBG@Z"
-        ],
-        [
-          712,
-          "abs",
-          "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A"
-        ],
-        [
-          725,
-          "rel32",
-          "??E?$TObjectIterator@VUEngine@@@@QAEAAV0@XZ"
-        ],
-        [
-          756,
-          "abs",
-          "?PrivateStaticClass@UClass@@2V1@A"
-        ],
-        [
-          766,
-          "abs",
-          "??_C@_1O@KNMJNDLF@?$AAC?$AAl?$AAa?$AAs?$AAs?$AA?$DN?$AA?$AA@"
-        ],
-        [
-          771,
-          "rel32",
-          "?ParseObject@@YAKPBG0PAVUClass@@AAPAVUObject@@PAV2@@Z"
-        ],
-        [
-          787,
-          "abs",
-          "??_C@_1BC@NDCMJIDA@?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AAs?$AA?$AA@"
-        ],
-        [
-          795,
-          "rel32",
-          "?ParseCommand@@YAKPAPBGPBG@Z"
-        ],
-        [
-          867,
-          "rel32",
-          "??0?$TObjectIterator@VAActor@@@@QAE@XZ"
-        ],
-        [
-          918,
-          "rel32",
-          "?FDist@@YAMABUFVector@@0@Z"
-        ],
-        [
-          926,
-          "abs",
-          "__real@0000000000000000"
-        ],
-        [
-          980,
-          "rel32",
-          "?IsA@UObject@@QAEKPAVUClass@@@Z"
-        ],
-        [
-          1020,
-          "rel32",
-          "??E?$TObjectIterator@VAActor@@@@QAEAAV0@XZ"
-        ],
-        [
-          1055,
-          "abs",
-          "??_C@_1M@HCMLDJMP@?$AAN?$AAa?$AAm?$AAe?$AA?$DN?$AA?$AA@"
-        ],
-        [
-          1060,
-          "rel32",
-          "?Parse@@YAKPBG0AAUFName@@@Z"
-        ],
-        [
-          1076,
-          "rel32",
-          "??0?$TObjectIterator@VAActor@@@@QAE@XZ"
-        ],
-        [
-          1101,
-          "abs",
-          "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A"
-        ],
-        [
-          1144,
-          "rel32",
-          "??E?$TObjectIterator@VAActor@@@@QAEAAV0@XZ"
-        ],
-        [
-          1188,
-          "abs",
-          "?GMalloc@@3PAVFMalloc@@A"
-        ],
-        [
-          1195,
-          "abs",
-          "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@"
-        ],
-        [
-          1227,
-          "abs",
-          "??_C@_11LOCGONAA@?$AA?$AA@"
-        ],
-        [
-          1243,
-          "abs",
-          "??_C@_1BE@JEFKLKDE@?$AAE?$AAd?$AAi?$AAt?$AAA?$AAc?$AAt?$AAo?$AAr?$AA?$AA@"
-        ],
-        [
-          1248,
-          "rel32",
-          "??0FName@@QAE@PBGW4EFindName@@@Z"
-        ],
-        [
-          1256,
-          "rel32",
-          "??0WObjectProperties@@QAE@UFName@@PAVUStruct@@PBGPAVWWindow@@K@Z"
-        ],
-        [
-          1308,
-          "rel32",
-          "?OpenWindow@WProperties@@QAEXPAUHWND__@@@Z"
-        ],
-        [
-          1352,
-          "abs",
-          "??_C@_1CC@CLJFGPDM@?$AAT?$AAa?$AAr?$AAg?$AAe?$AAt?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAf?$AAo?$AAu?$AAn?$AAd?$AA?$AA@"
-        ],
-        [
-          1362,
-          "abs",
-          "??_C@_1CA@PGJCANBE@?$AAC?$AAo?$AAp?$AAy?$AAT?$AAo?$AAC?$AAl?$AAi?$AAp?$AAb?$AAo?$AAa?$AAr?$AAd?$AA?$AA@"
-        ],
-        [
-          1370,
-          "rel32",
-          "?ParseCommand@@YAKPAPBGPBG@Z"
-        ],
-        [
-          1387,
-          "rel32",
-          "??0?$TObjectIterator@VUEngine@@@@QAE@XZ"
-        ],
-        [
-          1414,
-          "abs",
-          "?PrivateStaticClass@UClass@@2V1@A"
-        ],
-        [
-          1424,
-          "abs",
-          "??_C@_1O@KNMJNDLF@?$AAC?$AAl?$AAa?$AAs?$AAs?$AA?$DN?$AA?$AA@"
-        ],
-        [
-          1429,
-          "rel32",
-          "?ParseObject@@YAKPBG0PAVUClass@@AAPAVUObject@@PAV2@@Z"
-        ],
-        [
-          1445,
-          "abs",
-          "??_C@_1BC@NDCMJIDA@?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AAs?$AA?$AA@"
-        ],
-        [
-          1461,
-          "rel32",
-          "?ParseCommand@@YAKPAPBGPBG@Z"
-        ],
-        [
-          1535,
-          "rel32",
-          "??0?$TObjectIterator@VAActor@@@@QAE@XZ"
-        ],
-        [
-          1580,
-          "rel32",
-          "?FDist@@YAMABUFVector@@0@Z"
-        ],
-        [
-          1588,
-          "abs",
-          "__real@0000000000000000"
-        ],
-        [
-          1642,
-          "rel32",
-          "?IsA@UObject@@QAEKPAVUClass@@@Z"
-        ],
-        [
-          1682,
-          "rel32",
-          "??E?$TObjectIterator@VAActor@@@@QAEAAV0@XZ"
-        ],
-        [
-          1714,
-          "abs",
-          "??_C@_11LOCGONAA@?$AA?$AA@"
-        ],
-        [
-          1723,
-          "rel32",
-          "??0FStringOutputDevice@@QAE@PBG@Z"
-        ],
-        [
-          1738,
-          "abs",
-          "??_C@_17NNCJGHMD@?$AAT?$AA3?$AAD?$AA?$AA@"
-        ],
-        [
-          1754,
-          "rel32",
-          "?ExportToOutputDevice@UExporter@@SAXPAVUObject@@PAV1@AAVFOutputDevice@@PBGH@Z"
-        ],
-        [
-          1774,
-          "abs",
-          "??_C@_11LOCGONAA@?$AA?$AA@"
-        ],
-        [
-          1779,
-          "rel32",
-          "?appClipboardCopy@@YAXPBG@Z"
-        ],
-        [
-          1796,
-          "rel32",
-          "??1FString@@QAE@XZ"
-        ],
-        [
-          1806,
-          "abs",
-          "??_C@_1CA@MNGIINOA@?$AAA?$AAc?$AAt?$AAo?$AAr?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAf?$AAo?$AAu?$AAn?$AAd?$AA?$AA@"
-        ],
-        [
-          1816,
-          "abs",
-          "??_C@_1BA@FBFJJAKC@?$AAH?$AAi?$AAd?$AAe?$AAL?$AAo?$AAg?$AA?$AA@"
-        ],
-        [
-          1824,
-          "rel32",
-          "?ParseCommand@@YAKPAPBGPBG@Z"
-        ],
-        [
-          1834,
-          "abs",
-          "?GLogWindow@@3PAVWLog@@A"
-        ],
-        [
-          1859,
-          "abs",
-          "??_C@_1BI@GFNHOICE@?$AAP?$AAr?$AAe?$AAf?$AAe?$AAr?$AAe?$AAn?$AAc?$AAe?$AAs?$AA?$AA@"
-        ],
-        [
-          1867,
-          "rel32",
-          "?ParseCommand@@YAKPAPBGPBG@Z"
-        ],
-        [
-          1884,
-          "rel32",
-          "??0?$TObjectIterator@VUEngine@@@@QAE@XZ"
-        ],
-        [
-          1930,
-          "abs",
-          "?GLog@@3PAVFOutputDevice@@A"
-        ],
-        [
-          1942,
-          "abs",
-          "??_C@_1BM@HJBDBOKD@?$AAE?$AAN?$AAD?$AAF?$AAU?$AAL?$AAL?$AAS?$AAC?$AAR?$AAE?$AAE?$AAN?$AA?$AA@"
-        ],
-        [
-          1961,
-          "rel32",
-          "??2@YAPAXI@Z"
-        ],
-        [
-          1987,
-          "abs",
-          "??_C@_1CC@POKKDCIC@?$AAA?$AAd?$AAv?$AAa?$AAn?$AAc?$AAe?$AAd?$AA?5?$AAO?$AAp?$AAt?$AAi?$AAo?$AAn?$AAs?$AA?$AA@"
-        ],
-        [
-          2001,
-          "abs",
-          "??_C@_1BI@GFNHOICE@?$AAP?$AAr?$AAe?$AAf?$AAe?$AAr?$AAe?$AAn?$AAc?$AAe?$AAs?$AA?$AA@"
-        ],
-        [
-          2006,
-          "rel32",
-          "??0FName@@QAE@PBGW4EFindName@@@Z"
-        ],
-        [
-          2012,
-          "rel32",
-          "??0WConfigProperties@@QAE@UFName@@PBG@Z"
-        ],
-        [
-          2030,
-          "abs",
-          "?GLogWindow@@3PAVWLog@@A"
-        ],
-        [
-          2057,
-          "rel32",
-          "?OpenWindow@WProperties@@QAEXPAUHWND__@@@Z"
-        ],
-        [
-          2091,
-          "abs",
-          "__imp__SetFocus@4"
-        ]
-      ],
-      "symbols": {
-        "__ehhandler$?Exec@FExecHook@@UAEKPBGAAVFOutputDevice@@@Z": 268450589,
-        "??_C@_1BA@BPPFJLNE@?$AAS?$AAH?$AAO?$AAW?$AAL?$AAO?$AAG?$AA?$AA@": 268452812,
-        "?ParseCommand@@YAKPAPBGPBG@Z": 268442176,
-        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A": 268450004,
-        "??E?$TObjectIterator@VUEngine@@@@QAEAAV0@XZ": 268441888,
-        "?GLogWindow@@3PAVWLog@@A": 268450001,
-        "?GLog@@3PAVFOutputDevice@@A": 268450000,
-        "??_C@_1BM@HJBDBOKD@?$AAE?$AAN?$AAD?$AAF?$AAU?$AAL?$AAL?$AAS?$AAC?$AAR?$AAE?$AAE?$AAN?$AA?$AA@": 268452784,
-        "__imp__SetFocus@4": 268450069,
-        "?ScrollCaret@WEdit@@QAEXXZ": 268449008,
-        "??_C@_1BE@ILDHMEGC@?$AAT?$AAa?$AAk?$AAe?$AAF?$AAo?$AAc?$AAu?$AAs?$AA?$AA@": 268452764,
-        "__imp__SetForegroundWindow@4": 268450070,
-        "??_C@_1BI@ONGJNCDA@?$AAE?$AAd?$AAi?$AAt?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AA?$AA@": 268452740,
-        "?PrivateStaticClass@UClass@@2V1@A": 268450020,
-        "??_C@_1O@KNMJNDLF@?$AAC?$AAl?$AAa?$AAs?$AAs?$AA?$DN?$AA?$AA@": 268452724,
-        "?ParseObject@@YAKPBG0PAVUClass@@AAPAVUObject@@PAV2@@Z": 268445072,
-        "??2@YAPAXI@Z": 268448976,
-        "??_C@_11LOCGONAA@?$AA?$AA@": 268452828,
-        "??_C@_1BE@JEFKLKDE@?$AAE?$AAd?$AAi?$AAt?$AAA?$AAc?$AAt?$AAo?$AAr?$AA?$AA@": 268452704,
-        "??0FName@@QAE@PBGW4EFindName@@@Z": 268443056,
-        "??0WObjectProperties@@QAE@UFName@@PAVUStruct@@PBGPAVWWindow@@K@Z": 268447488,
-        "?OpenWindow@WProperties@@QAEXPAUHWND__@@@Z": 268448496,
-        "??_C@_1BM@JAMPLGJF@?$AAM?$AAi?$AAs?$AAs?$AAi?$AAn?$AAg?$AA?5?$AAc?$AAl?$AAa?$AAs?$AAs?$AA?$AA@": 268452676,
-        "?Logf@FOutputDevice@@QAAXPBGZZ": 268448784,
-        "??_C@_1BC@NDCMJIDA@?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AAs?$AA?$AA@": 268452656,
-        "??0?$TObjectIterator@VAActor@@@@QAE@XZ": 268441792,
-        "?FDist@@YAMABUFVector@@0@Z": 268449120,
-        "__real@0000000000000000": 268452832,
-        "?IsA@UObject@@QAEKPAVUClass@@@Z": 268450009,
-        "??E?$TObjectIterator@VAActor@@@@QAEAAV0@XZ": 268441824,
-        "??_C@_1M@HCMLDJMP@?$AAN?$AAa?$AAm?$AAe?$AA?$DN?$AA?$AA@": 268452644,
-        "?Parse@@YAKPBG0AAUFName@@@Z": 268445216,
-        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": 268449994,
-        "?GMalloc@@3PAVFMalloc@@A": 268450002,
-        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 268452636,
-        "??_C@_1CC@CLJFGPDM@?$AAT?$AAa?$AAr?$AAg?$AAe?$AAt?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAf?$AAo?$AAu?$AAn?$AAd?$AA?$AA@": 268452600,
-        "??_C@_1CA@PGJCANBE@?$AAC?$AAo?$AAp?$AAy?$AAT?$AAo?$AAC?$AAl?$AAi?$AAp?$AAb?$AAo?$AAa?$AAr?$AAd?$AA?$AA@": 268452568,
-        "??0?$TObjectIterator@VUEngine@@@@QAE@XZ": 268441760,
-        "??0FStringOutputDevice@@QAE@PBG@Z": 268449970,
-        "??_C@_17NNCJGHMD@?$AAT?$AA3?$AAD?$AA?$AA@": 268452560,
-        "?ExportToOutputDevice@UExporter@@SAXPAVUObject@@PAV1@AAVFOutputDevice@@PBGH@Z": 268449296,
-        "?appClipboardCopy@@YAXPBG@Z": 268449216,
-        "??1FString@@QAE@XZ": 268449971,
-        "??_C@_1CA@MNGIINOA@?$AAA?$AAc?$AAt?$AAo?$AAr?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAf?$AAo?$AAu?$AAn?$AAd?$AA?$AA@": 268452528,
-        "??_C@_1BA@FBFJJAKC@?$AAH?$AAi?$AAd?$AAe?$AAL?$AAo?$AAg?$AA?$AA@": 268452512,
-        "??_C@_1BI@GFNHOICE@?$AAP?$AAr?$AAe?$AAf?$AAe?$AAr?$AAe?$AAn?$AAc?$AAe?$AAs?$AA?$AA@": 268452488,
-        "??_C@_1CC@POKKDCIC@?$AAA?$AAd?$AAv?$AAa?$AAn?$AAc?$AAe?$AAd?$AA?5?$AAO?$AAp?$AAt?$AAi?$AAo?$AAn?$AAs?$AA?$AA@": 268452452,
-        "??0WConfigProperties@@QAE@UFName@@PBG@Z": 268447664
-      },
-      "constants": {
-        "??_C@_1BA@BPPFJLNE@?$AAS?$AAH?$AAO?$AAW?$AAL?$AAO?$AAG?$AA?$AA@": 16,
-        "??_C@_1BM@HJBDBOKD@?$AAE?$AAN?$AAD?$AAF?$AAU?$AAL?$AAL?$AAS?$AAC?$AAR?$AAE?$AAE?$AAN?$AA?$AA@": 28,
-        "??_C@_1BE@ILDHMEGC@?$AAT?$AAa?$AAk?$AAe?$AAF?$AAo?$AAc?$AAu?$AAs?$AA?$AA@": 20,
-        "??_C@_1BI@ONGJNCDA@?$AAE?$AAd?$AAi?$AAt?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AA?$AA@": 24,
-        "??_C@_1O@KNMJNDLF@?$AAC?$AAl?$AAa?$AAs?$AAs?$AA?$DN?$AA?$AA@": 14,
-        "??_C@_11LOCGONAA@?$AA?$AA@": 2,
-        "??_C@_1BE@JEFKLKDE@?$AAE?$AAd?$AAi?$AAt?$AAA?$AAc?$AAt?$AAo?$AAr?$AA?$AA@": 20,
-        "??_C@_1BM@JAMPLGJF@?$AAM?$AAi?$AAs?$AAs?$AAi?$AAn?$AAg?$AA?5?$AAc?$AAl?$AAa?$AAs?$AAs?$AA?$AA@": 28,
-        "??_C@_1BC@NDCMJIDA@?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AAs?$AA?$AA@": 18,
-        "__real@0000000000000000": 8,
-        "??_C@_1M@HCMLDJMP@?$AAN?$AAa?$AAm?$AAe?$AA?$DN?$AA?$AA@": 12,
-        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 8,
-        "??_C@_1CC@CLJFGPDM@?$AAT?$AAa?$AAr?$AAg?$AAe?$AAt?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAf?$AAo?$AAu?$AAn?$AAd?$AA?$AA@": 34,
-        "??_C@_1CA@PGJCANBE@?$AAC?$AAo?$AAp?$AAy?$AAT?$AAo?$AAC?$AAl?$AAi?$AAp?$AAb?$AAo?$AAa?$AAr?$AAd?$AA?$AA@": 32,
-        "??_C@_17NNCJGHMD@?$AAT?$AA3?$AAD?$AA?$AA@": 8,
-        "??_C@_1CA@MNGIINOA@?$AAA?$AAc?$AAt?$AAo?$AAr?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAf?$AAo?$AAu?$AAn?$AAd?$AA?$AA@": 32,
-        "??_C@_1BA@FBFJJAKC@?$AAH?$AAi?$AAd?$AAe?$AAL?$AAo?$AAg?$AA?$AA@": 16,
-        "??_C@_1BI@GFNHOICE@?$AAP?$AAr?$AAe?$AAf?$AAe?$AAr?$AAe?$AAn?$AAc?$AAe?$AAs?$AA?$AA@": 24,
-        "??_C@_1CC@POKKDCIC@?$AAA?$AAd?$AAv?$AAa?$AAn?$AAc?$AAe?$AAd?$AA?5?$AAO?$AAp?$AAt?$AAi?$AAo?$AAn?$AAs?$AA?$AA@": 34
-      }
-    },
-    "ltcg_callees": [
-      "versus-parse-command",
-      "versus-vd-121c0",
-      "versus-wobjectproperties-constructor",
-      "versus-property-window-open",
-      "versus-outputdevice-logf-text",
-      "versus-window-edit-scroll-caret"
-    ],
-    "ltcg_context": [
-      {
-        "id": "ctx-versus-exec-hook-link",
-        "inputs": [
-          "src/versus_exec_hook_link.cpp",
-          "src/versus_build.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_exec_hook_link_ctx.obj src/versus_exec_hook_link.cpp"
-      },
-      {
-        "id": "ctx-versus-exec-hook-alloc",
-        "inputs": [
-          "src/versus_exec_hook_alloc.cpp",
-          "src/versus_build.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_exec_hook_alloc_ctx.obj src/versus_exec_hook_alloc.cpp"
-      }
-    ],
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GL",
-        "/GX"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "55037b3a589ca6d4857d38dd19fec01480a3c0aab9dba2b085e9b5f89751d78a",
-      "inputs_sha256": "6cb3d930fbd401d8d765dd0788374db574cb5dc596da91744ddae14323c7e30b"
-    }
-  },
-  {
     "id": "versus-fstring-output-device-destructor",
     "offset": 31824,
     "size": 19,
@@ -18710,6 +17832,44 @@
     }
   },
   {
+    "id": "versus-object-iterator-base-init",
+    "offset": 50944,
+    "size": 6,
+    "inputs": [
+      "src/versus_object_table_place.cpp"
+    ],
+    "rebuilt_symbol": "?Init@FObjectIteratorBase@@QAEXPAV?$TArray@PAVUObject@@@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_object_table_place_70l.obj src/versus_object_table_place.cpp",
+    "identification": "The accessor of the table of all objects and the plain constructor of the object iterators, which stores the table and an index. Both names are invented from their use in the iterator at 0xe5a10.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Place@@YAXPAV?$TArray@PAVUObject@@@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GObjObjects@@3V?$TArray@PAVUObject@@@@A"
+      ],
+      "rebuilt_offset": 1040,
+      "rebuilt_address": 268439568,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "187b2f9b24201e43fe47aed9102bb55a5d330dbc1620c3e12946fbfe2a45191d",
+      "inputs_sha256": "c9aaf2603256ea2f8c55f36c41c25f3189d87daa7f2accd46d4a803fb06ebd57"
+    }
+  },
+  {
     "id": "versus-object-iterator-valid",
     "offset": 50960,
     "size": 18,
@@ -23520,7 +22680,7 @@
       "src/versus_app_clean_cache.cpp",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_cache_array_users.cpp"
+      "src/versus_package_file_search_users.cpp"
     ],
     "rebuilt_symbol": "?appCleanFileCache@@YAXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -23602,6 +22762,7 @@
       ],
       "stubs": [
         "??0FString@@QAE@ABV0@@Z",
+        "??1?$TArray@G@@QAE@XZ",
         "??1FString@@QAE@XZ",
         "??3@YAXPAX@Z",
         "??4FString@@QAEAAV0@ABV0@@Z",
@@ -23626,8 +22787,8 @@
         "__imp__difftime",
         "__imp__time"
       ],
-      "rebuilt_offset": 1056,
-      "rebuilt_address": 268439584,
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
       "fields": [
         [
           8,
@@ -23841,23 +23002,23 @@
         ]
       ],
       "symbols": {
-        "?GSys@@3PAVUSystem@@A": 268441194,
-        "__ehhandler$?appCleanFileCache@@YAXXZ": 268441360,
+        "?GSys@@3PAVUSystem@@A": 268441211,
+        "__ehhandler$?appCleanFileCache@@YAXXZ": 268441376,
         "??_C@_11LOCGONAA@?$AA?$AA@": 268447844,
         "__real@3ee845c8a0ce5129+0x102c": 268447796,
-        "?Printf@FString@@SA?AV1@PBGZZ": 268441197,
-        "?GFileManager@@3PAVFFileManager@@A": 268441192,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268441214,
+        "?GFileManager@@3PAVFFileManager@@A": 268441209,
         "__real@3ee845c8a0ce5129+0x1040": 268447816,
-        "??4FString@@QAEAAV0@ABV0@@Z": 268441187,
-        "??1FString@@QAE@XZ": 268441185,
-        "??1?$TArray@VFString@@@@QAE@XZ": 268440448,
+        "??4FString@@QAEAAV0@ABV0@@Z": 268441204,
+        "??1FString@@QAE@XZ": 268441202,
+        "??1?$TArray@VFString@@@@QAE@XZ": 268440464,
         "__real@3ee845c8a0ce5129+0x104c": 268447828,
-        "??DFString@@QBE?AV0@PBG@Z": 268440768,
-        "??HFString@@QBE?AV0@ABV0@@Z": 268441188,
+        "??DFString@@QBE?AV0@PBG@Z": 268440784,
+        "??HFString@@QBE?AV0@ABV0@@Z": 268441205,
         "__real@3ee845c8a0ce5129+0x1050": 268447832,
-        "?GetFileAgeDays@@YAHPBG@Z": 268440640,
-        "?Remove@FArray@@QAEXHHH@Z": 268441198,
-        "?GMalloc@@3PAVFMalloc@@A": 268441193
+        "?GetFileAgeDays@@YAHPBG@Z": 268440656,
+        "?Remove@FArray@@QAEXHHH@Z": 268441215,
+        "?GMalloc@@3PAVFMalloc@@A": 268441210
       },
       "writable_strings": {
         "__real@3ee845c8a0ce5129+0x102c": 18,
@@ -23872,11 +23033,13 @@
     ],
     "ltcg_context": [
       {
-        "id": "ctx-versus-cache-array-users",
+        "id": "ctx-versus-package-file-search-users",
         "inputs": [
-          "src/versus_cache_array_users.cpp"
+          "src/versus_package_file_search_users.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_cache_array_users_ctx.obj src/versus_cache_array_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_package_file_search_users_ctx.obj src/versus_package_file_search_users.cpp"
       }
     ],
     "recipe_evidence": {
@@ -23891,7 +23054,7 @@
     },
     "match": {
       "bytes_sha256": "4521943b416128d62e981022d098755752bfc4794686ad32ae91c35765f58d94",
-      "inputs_sha256": "702e930305099a6ea18ff2b61c877fe52a2dd5e44d9ba9a758c789d2ffbf2080"
+      "inputs_sha256": "684ef6dd99a48d4d59b71adb567d80c2d6ac751aaa5c574f8c590a9c99006b6d"
     }
   },
   {
@@ -26311,14 +25474,15 @@
     "size": 898,
     "inputs": [
       "src/versus_config_section_text.cpp",
-      "src/versus_config_text.h",
+      "src/versus_config_text_append.h",
       "src/versus_build.h",
-      "src/unreal_types.h"
+      "src/unreal_types.h",
+      "src/versus_config_text_append_users.cpp"
     ],
     "rebuilt_symbol": "?WriteToText@FConfigFile@@QAEXAAVFString@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_config_section_text_70lx.obj src/versus_config_section_text.cpp",
-    "identification": "Appends every section and its values to a text, from the format strings; the only caller is the slot of the configuration cache that does this for one file. The name is descriptive. FAKEMATCH: the second and third append and their temporaries go through stand-ins.",
+    "identification": "Appends every section and its values to a text, from the format strings; the only caller is the slot of the configuration cache that does this for one file. The name is descriptive. The compiled-out assertions are inferred from which calls the link expanded; their tests are invented.",
     "link_bindings": {
       "__ehhandler$?WriteToText@FConfigFile@@QAEXAAVFString@@@Z": {
         "va": 280815976,
@@ -26356,10 +25520,6 @@
         "va": 281496212,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?Printf@FStringExpanded@@SA?AV1@PBGZZ": {
-        "va": 277945120,
-        "basis": "Retail operand at the same position of the complete function."
-      },
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
         "basis": "Retail operand at the same position of the complete function."
@@ -26386,23 +25546,22 @@
         "?Driver_fd50@@YAXXZ"
       ],
       "stubs": [
-        "??1FString@@QAE@XZ",
-        "?Add@FArray@@QAEHHH@Z",
+        "??3@YAXPAX@Z",
         "?Escape@@YAXPAX@Z",
+        "?FailAssert@@YAXPBD@Z",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GetFile@@YAPAVFConfigFile@@XZ",
         "?GetText@@YAAAVFString@@XZ",
         "?LineTerminator@@3QBGB",
         "?Printf@FString@@SA?AV1@PBGZZ",
-        "?Printf@FStringExpanded@@SA?AV1@PBGZZ",
         "?Remove@FArray@@QAEXHHH@Z",
         "___CxxFrameHandler",
         "__except_list",
         "__imp__wcscpy",
         "__imp__wcslen"
       ],
-      "rebuilt_offset": 1168,
-      "rebuilt_address": 268439696,
+      "rebuilt_offset": 1296,
+      "rebuilt_address": 268439824,
       "fields": [
         [
           3,
@@ -26467,7 +25626,7 @@
         [
           277,
           "rel32",
-          "?Printf@FStringExpanded@@SA?AV1@PBGZZ"
+          "?Printf@FString@@SA?AV1@PBGZZ"
         ],
         [
           318,
@@ -26522,7 +25681,7 @@
         [
           583,
           "rel32",
-          "?Printf@FStringExpanded@@SA?AV1@PBGZZ"
+          "?Printf@FString@@SA?AV1@PBGZZ"
         ],
         [
           624,
@@ -26571,21 +25730,20 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?WriteToText@FConfigFile@@QAEXAAVFString@@@Z": 268440912,
+        "__ehhandler$?WriteToText@FConfigFile@@QAEXAAVFString@@@Z": 268441032,
         "??_C@_11LOCGONAA@?$AA?$AA@": 268443720,
         "??_C@_1O@MGJLPBJG@?$AA?$FL?$AA?$CF?$AAs?$AA?$FN?$AA?$AN?$AA?6?$AA?$AA@": 268443664,
-        "?Printf@FString@@SA?AV1@PBGZZ": 268440775,
-        "__imp__wcslen": 268440781,
-        "?Add@FArray@@QAEHHH@Z": 268440769,
-        "__imp__wcscpy": 268440780,
-        "??1FString@@QAE@XZ": 268440768,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268440903,
+        "__imp__wcslen": 268440908,
+        "?Add@FArray@@QAEHHH@Z": 268439600,
+        "__imp__wcscpy": 268440907,
+        "??1FString@@QAE@XZ": 268439712,
         "??_C@_1BA@DKCCBOOI@?$AA?$CF?$AAs?$AA?$DN?$AA?$CF?$AAs?$AA?$AN?$AA?6?$AA?$AA@": 268443648,
-        "?Printf@FStringExpanded@@SA?AV1@PBGZZ": 268440776,
-        "?GMalloc@@3PAVFMalloc@@A": 268440771,
+        "?GMalloc@@3PAVFMalloc@@A": 268440899,
         "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": 268443696,
         "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": 268443680,
-        "?Remove@FArray@@QAEXHHH@Z": 268440777,
-        "?LineTerminator@@3QBGB": 268440774
+        "?Remove@FArray@@QAEXHHH@Z": 268440904,
+        "?LineTerminator@@3QBGB": 268440902
       },
       "constants": {
         "??_C@_11LOCGONAA@?$AA?$AA@": 2,
@@ -26597,6 +25755,15 @@
         "??_C@_1BA@DKCCBOOI@?$AA?$CF?$AAs?$AA?$DN?$AA?$CF?$AAs?$AA?$AN?$AA?6?$AA?$AA@": 16
       }
     },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-config-text-append-users",
+        "inputs": [
+          "src/versus_config_text_append_users.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_config_text_append_users_ctx.obj src/versus_config_text_append_users.cpp"
+      }
+    ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -26608,7 +25775,7 @@
     },
     "match": {
       "bytes_sha256": "868109c0f94560fe9733db06b95603fdec10e7965e22e4a23fc3b72b709fb953",
-      "inputs_sha256": "98ef08f3e5ef8d70c03a80389d1e1a3c73d2c3f689516e70f2d559c0d11448fc"
+      "inputs_sha256": "a5b08c9140cd606b848761e9994b0cd17d5bef64522993eafae93eaa31351925"
     }
   }
 ]

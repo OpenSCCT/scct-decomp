@@ -12098,6 +12098,106 @@
     }
   },
   {
+    "id": "versus-model-gather-leaves",
+    "offset": 1082144,
+    "size": 673,
+    "inputs": [
+      "src/versus_model_leaf_gather.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GatherLeaves@@YAXPAVUModel@@HABVFVector@@1AAV?$TArray@H@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_model_leaf_gather_70lx.obj src/versus_model_leaf_gather.cpp",
+    "identification": "Walks the BSP from a root node with an explicit stack and appends every leaf reached by a box (centre and extent); near-cubic boxes are tested as a sphere. Called only by UModel::GetBoxLeaves 0x1085d0, whose unit already names it GatherLeaves; the name and the stack array's name are invented.",
+    "link_bindings": {
+      "?GLeafNodeStack@@3V?$TArray@H@@A+0x4": {
+        "va": 281791952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GLeafNodeStack@@3V?$TArray@H@@A": {
+        "va": 281791948,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_GatherLeaves@@YAXPAVUModel@@PBVFVector@@PAV?$TArray@H@@@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?GLeafNodeStack@@3V?$TArray@H@@A",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          2,
+          "abs",
+          "?GLeafNodeStack@@3V?$TArray@H@@A+0x4"
+        ],
+        [
+          36,
+          "abs",
+          "?GLeafNodeStack@@3V?$TArray@H@@A"
+        ],
+        [
+          41,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          47,
+          "abs",
+          "?GLeafNodeStack@@3V?$TArray@H@@A"
+        ],
+        [
+          306,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          371,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          574,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          643,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ]
+      ],
+      "symbols": {
+        "?GLeafNodeStack@@3V?$TArray@H@@A+0x4": 268440309,
+        "?GLeafNodeStack@@3V?$TArray@H@@A": 268440305,
+        "?Add@FArray@@QAEHHH@Z": 268440304
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8751a442edaecbfd80f1cd56e48d8cfaae7416f79bf7516fe086b6b3dd8a9ff3",
+      "inputs_sha256": "0d6df5fa548f8cd451697d0143fb8c50f0cdf587ceef3bcdc3744941b564a431"
+    }
+  },
+  {
     "id": "versus-vd-1085d0",
     "offset": 1082832,
     "size": 111,

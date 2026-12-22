@@ -23,7 +23,9 @@ struct FName
     FName(INT InIndex) : Index(InIndex) {}
 };
 
-// Memory allocator / stack (UnMem.h).
+// Memory allocator and stack. The layout follows the retail code of FreeChunks (0x57830)
+// and AllocateNewChunk (0x577c0).
+// No evidence is on file for the names of the types and their members.
 class FMalloc
 {
 public:
@@ -84,18 +86,18 @@ public:
     {
         Mem = &InMem;
         Top = Mem->Top;
-        SavedChunk = Mem->TopChunk;
+        MarkedChunk = Mem->TopChunk;
     }
     void Pop()
     {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
+        if (MarkedChunk != Mem->TopChunk)
+            Mem->FreeChunks(MarkedChunk);
         Mem->Top = Top;
     }
 private:
     FMemStack *Mem;
     BYTE *Top;
-    FTaggedMemory *SavedChunk;
+    FTaggedMemory *MarkedChunk;
 };
 
 class AActor;
@@ -374,10 +376,10 @@ void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 {
     while (TopChunk != NewTopChunk)
     {
-        FTaggedMemory *RemoveChunk = TopChunk;
+        FTaggedMemory *Released = TopChunk;
         TopChunk = TopChunk->Next;
-        RemoveChunk->Next = FMemStack_UnusedChunks;
-        FMemStack_UnusedChunks = RemoveChunk;
+        Released->Next = FMemStack_UnusedChunks;
+        FMemStack_UnusedChunks = Released;
     }
     if (TopChunk)
     {
