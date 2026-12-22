@@ -83,6 +83,10 @@ public:
     void eventTouch(AActor *Other, FVector HitLocation, FVector HitNormal);
     void eventUnTouch(AActor *Other);
     void eventUnTouchInline(AActor *Other);
+    void eventDetach(AActor *Other);
+    void eventAttach(AActor *Other);
+    void eventBaseChange();
+    void UpdateRelativeRotation();
     UBOOL HasUnsortedMaterials();
     AActor *SpawnTagged(UClass *SpawnClass, AActor *SpawnOwner, FName SpawnTag,
                         FVector SpawnLocation, FRotator SpawnRotation);

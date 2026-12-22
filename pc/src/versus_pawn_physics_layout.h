@@ -1067,6 +1067,9 @@ public:
 // SBase.SBasePawn: 0xb60 bytes
 class ASBasePawn : public APawn {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
     virtual void NotifyAnimEnd(INT Channel);
     virtual void performPhysics(FLOAT DeltaTime);
     void moveSmooth(const FVector &Delta);
@@ -1075,6 +1078,7 @@ public:
     INT ChooseDeathDirection(INT Direction);
     INT CheckFence(FVector &Normal, AActor **Wall, const FVector &Position, FVector *HitLocation);
     void eventEndCrouch(FLOAT HeightAdjust);
+    void physZipLine(FLOAT DeltaTime, INT Iterations);
     void physReposition(FLOAT DeltaTime);
     void placeOnVandammePos();
     void execClientDistantMoveSmooth(FFrame &Stack, RESULT_DECL);
@@ -1566,6 +1570,9 @@ public:
 class AController : public AActor {
 public:
     void eventTopSynchro();
+    void eventNoGE();
+    void eventDropAttack(ASBasePawn *PawnToAttack);
+    UBOOL eventNotifyHitWall(FVector HitNormal, AActor *Wall);
     virtual void VirtualSlot78();
     virtual void VirtualSlot79();
     virtual void VirtualSlot80();

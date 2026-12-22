@@ -210,7 +210,9 @@ struct FNamedBone {
 class UPrimitive : public UObject {
 public:
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual UBOOL LineCheck(FCheckResult &Result, AActor *Owner, const FVector &End,
+                            const FVector &Start, const FVector &Extent, DWORD ExtraNodeFlags,
+                            DWORD TraceFlags);              // 0x10f320
     virtual void SetActor(AActor *Owner);
     virtual void VirtualSlot25();
     virtual void VirtualSlot26();
@@ -243,6 +245,9 @@ class FStaticLODModel;
 class USkeletalMesh : public ULodMesh {
 public:
     static UClass PrivateStaticClass;
+    virtual UBOOL LineCheck(FCheckResult &Result, AActor *Owner, const FVector &End,
+                            const FVector &Start, const FVector &Extent, DWORD ExtraNodeFlags,
+                            DWORD TraceFlags);              // 0xb5050
 
     BYTE unk_f4[0x19c - 0xf4];
     TArray<FMeshBone> RefSkeleton;

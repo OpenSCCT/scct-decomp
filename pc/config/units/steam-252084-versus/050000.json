@@ -2905,6 +2905,62 @@
     }
   },
   {
+    "id": "versus-sarray-add-zeroed",
+    "offset": 343584,
+    "size": 90,
+    "inputs": [
+      "src/versus_sarray_add_zeroed.cpp",
+      "src/versus_build.h",
+      "src/versus_malloc.h",
+      "src/unreal_types.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?AddZeroed@FSArray@@QAEHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sarray_add_zeroed_70l.obj src/versus_sarray_add_zeroed.cpp",
+    "identification": "FSArray::AddZeroed: adds items to the compact array of the script code and clears them with the assembly appMemzero. The name is the counterpart of FArray::AddZeroed; FSArray comes from the allocation tag of its Add.",
+    "link_bindings": {
+      "?Add@FSArray@@QAEHHH@Z": {
+        "va": 278115808,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_AddZeroed@@YAXPAVFSArray@@PAH@Z"
+      ],
+      "stubs": [
+        "?FSArrayAddTag@@3QBGB",
+        "?FSArrayTag@@3QBGB",
+        "?GMalloc@@3PAVFMalloc@@A"
+      ],
+      "rebuilt_offset": 1104,
+      "rebuilt_address": 268439632,
+      "fields": [
+        [
+          19,
+          "rel32",
+          "?Add@FSArray@@QAEHHH@Z"
+        ]
+      ],
+      "symbols": {
+        "?Add@FSArray@@QAEHHH@Z": 268439552
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c41aa3f0cabf0d5aaf50fb987bbd81d286a630a9d785661cfc9388d86129bf1e",
+      "inputs_sha256": "c436e3ec68fd1744e0dc454f8a6eeb97e83fe39b22dab58357da32d285e9f45c"
+    }
+  },
+  {
     "id": "versus-vd-53e80",
     "offset": 343680,
     "size": 52,
@@ -2959,6 +3015,156 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-read-token",
+    "offset": 343744,
+    "size": 640,
+    "inputs": [
+      "src/versus_read_token.cpp",
+      "src/versus_build.h",
+      "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/unreal_types.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_output_device.h"
+    ],
+    "rebuilt_symbol": "?ReadToken@@YAPBGPBGPAGHK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_read_token_70lx.obj src/versus_read_token.cpp",
+    "identification": "ReadToken: the token reader of the property text parsers. Named by its own warning, 'ReadToken: Bad quoted string'.",
+    "link_bindings": {
+      "?CopyMarker@@YAPBGPBGPAGAAHH@Z": {
+        "va": 278216320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GWarn@@3PAVFOutputDevice@@A": {
+        "va": 281626300,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1DK@JBLFOLCO@?$AAR?$AAe?$AAa?$AAd?$AAT?$AAo?$AAk?$AAe?$AAn?$AA?3?$AA?5?$AAB?$AAa?$AAd?$AA?5?$AAq?$AAu?$AAo?$AAt?$AAe@": {
+        "va": 281351932,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Logf@FOutputDevice@@QAAXW4EName@@PBGZZ": {
+        "va": 277944400,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ReadToken@@YAXPBGPAGHK@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?GWarn@@3PAVFOutputDevice@@A",
+        "?Initialized@FName@@2KA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "__chkstk",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1088,
+      "rebuilt_address": 268439616,
+      "fields": [
+        [
+          42,
+          "rel32",
+          "?CopyMarker@@YAPBGPBGPAGAAHH@Z"
+        ],
+        [
+          372,
+          "abs",
+          "?GWarn@@3PAVFOutputDevice@@A"
+        ],
+        [
+          377,
+          "abs",
+          "??_C@_1DK@JBLFOLCO@?$AAR?$AAe?$AAa?$AAd?$AAT?$AAo?$AAk?$AAe?$AAn?$AA?3?$AA?5?$AAB?$AAa?$AAd?$AA?5?$AAq?$AAu?$AAo?$AAt?$AAe@"
+        ],
+        [
+          387,
+          "rel32",
+          "?Logf@FOutputDevice@@QAAXW4EName@@PBGZZ"
+        ],
+        [
+          466,
+          "rel32",
+          "?CopyMarker@@YAPBGPBGPAGAAHH@Z"
+        ],
+        [
+          618,
+          "rel32",
+          "?CopyMarker@@YAPBGPBGPAGAAHH@Z"
+        ]
+      ],
+      "symbols": {
+        "?CopyMarker@@YAPBGPBGPAGAAHH@Z": 268439552,
+        "?GWarn@@3PAVFOutputDevice@@A": 268440830,
+        "??_C@_1DK@JBLFOLCO@?$AAR?$AAe?$AAa?$AAd?$AAT?$AAo?$AAk?$AAe?$AAn?$AA?3?$AA?5?$AAB?$AAa?$AAd?$AA?5?$AAq?$AAu?$AAo?$AAt?$AAe@": 268443704,
+        "?Logf@FOutputDevice@@QAAXW4EName@@PBGZZ": 268440336
+      },
+      "writable_strings": {
+        "??_C@_1DK@JBLFOLCO@?$AAR?$AAe?$AAa?$AAd?$AAT?$AAo?$AAk?$AAe?$AAn?$AA?3?$AA?5?$AAB?$AAa?$AAd?$AA?5?$AAq?$AAu?$AAo?$AAt?$AAe@": 58
+      }
+    },
+    "ltcg_callees": [
+      "versus-outputdevice-logf-event"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "239fe36da2742e19df06ac64730b8978e52057e0188febcdc8a9e08ddfc72025",
+      "inputs_sha256": "8aa72553c1d68b9ff9708eb8b7aeed5c890eb095d76872d7f894b6da66681e81"
     }
   },
   {
@@ -4682,6 +4888,42 @@
     }
   },
   {
+    "id": "versus-bool-property-net-serialize-item",
+    "offset": 347904,
+    "size": 82,
+    "inputs": [
+      "src/versus_property_net_text.cpp",
+      "src/versus_property_text.h",
+      "src/versus_build.h",
+      "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/unreal_types.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_property.h",
+      "src/versus_archive.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?NetSerializeItem@UBoolProperty@@UBEKAAVFArchive@@PAVUPackageMap@@PAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_property_net_text_70.obj src/versus_property_net_text.cpp",
+    "identification": "Members of the script property classes, by vtable slot (NetSerializeItem slot 31, ImportText slot 33) and class layout (BitMask, PropertyClass, Inner and Count at 0x58): one-bit network value, object reference through the package map, and parsing of a parenthesised fixed array.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5f4f70b928cc3f89cea9d101da2bbf47acb3fca8c804652c3d8b1fbc6860e807",
+      "inputs_sha256": "165dbfb701f13b0682aa5a5956875c4e2367c76789839420700e5191cb2610e6"
+    }
+  },
+  {
     "id": "versus-leaf-054f60",
     "offset": 348000,
     "size": 32,
@@ -5131,6 +5373,42 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-object-property-net-serialize-item",
+    "offset": 348736,
+    "size": 30,
+    "inputs": [
+      "src/versus_property_net_text.cpp",
+      "src/versus_property_text.h",
+      "src/versus_build.h",
+      "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/unreal_types.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_property.h",
+      "src/versus_archive.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?NetSerializeItem@UObjectProperty@@UBEKAAVFArchive@@PAVUPackageMap@@PAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_property_net_text_70.obj src/versus_property_net_text.cpp",
+    "identification": "Members of the script property classes, by vtable slot (NetSerializeItem slot 31, ImportText slot 33) and class layout (BitMask, PropertyClass, Inner and Count at 0x58): one-bit network value, object reference through the package map, and parsing of a parenthesised fixed array.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "bf089b2f057f88d7cbf30237711123e192c13ead2a00f16b31f8340d9e09cb9b",
+      "inputs_sha256": "4a5e15697fe0aa33f6fed44e4538f83682121f175694a83419839bd0f6125c33"
     }
   },
   {
@@ -5914,6 +6192,107 @@
     }
   },
   {
+    "id": "versus-str-property-serialize-item",
+    "offset": 350192,
+    "size": 18,
+    "inputs": [
+      "src/versus_string_property_serialize.cpp",
+      "src/versus_property_text.h",
+      "src/versus_build.h",
+      "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/unreal_types.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_property.h",
+      "src/versus_archive.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?SerializeItem@UStrProperty@@UBEXAAVFArchive@@PAXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_string_property_serialize_70lx.obj src/versus_string_property_serialize.cpp",
+    "identification": "UStrProperty::SerializeItem, vtable slot 30: serializes the FString value.",
+    "link_bindings": {
+      "??6@YAAAVFArchive@@AAV0@AAVFString@@@Z": {
+        "va": 277945216,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?SerializeItem@UStrProperty@@UBEXAAVFArchive@@PAXH@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "??_L@YGXPAXIHP6EX0@Z1@Z",
+        "??_M@YGXPAXIHP6EX0@Z@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?Realloc@FReallocArray@@QAEXH@Z",
+        "?Register@UObject@@UAEXXZ",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?V01@UObject@@UAEXXZ",
+        "?V02@UObject@@UAEXXZ",
+        "?V03@UObject@@UAEXXZ",
+        "?V04@UObject@@UAEXXZ",
+        "?V05@UObject@@UAEXXZ",
+        "?V06@UObject@@UAEXXZ",
+        "?V07@UObject@@UAEXXZ",
+        "?V08@UObject@@UAEXXZ",
+        "?V09@UObject@@UAEXXZ",
+        "?V10@UObject@@UAEXXZ",
+        "?V11@UObject@@UAEXXZ",
+        "?V12@UObject@@UAEXXZ",
+        "?V13@UObject@@UAEXXZ",
+        "?V14@UObject@@UAEXXZ",
+        "?V15@UObject@@UAEXXZ",
+        "?V16@UObject@@UAEXXZ",
+        "?V17@UObject@@UAEXXZ",
+        "?V18@UObject@@UAEXXZ",
+        "?V21@UObject@@UAEXXZ",
+        "?eventMain@UCommandlet@@QAEHABVFString@@@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          10,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAVFString@@@Z"
+        ]
+      ],
+      "symbols": {
+        "??6@YAAAVFArchive@@AAV0@AAVFString@@@Z": 268439584
+      }
+    },
+    "ltcg_callees": [
+      "versus-fstring-serialize"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ec77709355120983cd31af71f41784a7b61a4e17ec590c3376742953a7622b54",
+      "inputs_sha256": "65bba8a44bf2c1dd733b10ae71ce483a74c0aaebfa5801e5498e250e0ee0b841"
+    }
+  },
+  {
     "id": "versus-fd3ddynamicvertexstream-destructor-copy-55810",
     "offset": 350224,
     "size": 5,
@@ -6001,6 +6380,156 @@
     "match": {
       "bytes_sha256": "6c002e9600c89edfed20e3c038d9ec9925301776604c33706da56ae8f54cb882",
       "inputs_sha256": "6b2620d7ead12b185fce44ec9d3bcd8a96002f89381eb650b897f41b944314bc"
+    }
+  },
+  {
+    "id": "versus-str-property-import-text",
+    "offset": 350336,
+    "size": 109,
+    "inputs": [
+      "src/versus_string_property_import.cpp",
+      "src/versus_property_text.h",
+      "src/versus_build.h",
+      "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/unreal_types.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_property.h",
+      "src/versus_archive.h",
+      "src/versus_app_memzero.h",
+      "src/versus_read_token.cpp",
+      "src/versus_output_device.h"
+    ],
+    "rebuilt_symbol": "?ImportText@UStrProperty@@UBEPBGPBGPAEH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_string_property_import_70lx.obj src/versus_string_property_import.cpp",
+    "identification": "UStrProperty::ImportText, vtable slot 33: takes the whole text, or one token of it when the value is delimited.",
+    "link_bindings": {
+      "__chkstk": {
+        "va": 280509024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadToken@@YAPBGPBGPAGHK@Z": {
+        "va": 278216384,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4FString@@QAEAAV0@PBG@Z": {
+        "va": 277890896,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?ImportText@UStrProperty@@UBEPBGPBGPAEH@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?GWarn@@3PAVFOutputDevice@@A",
+        "?Initialized@FName@@2KA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "__chkstk",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          6,
+          "rel32",
+          "__chkstk"
+        ],
+        [
+          54,
+          "rel32",
+          "?ReadToken@@YAPBGPBGPAGHK@Z"
+        ],
+        [
+          91,
+          "rel32",
+          "??4FString@@QAEAAV0@PBG@Z"
+        ]
+      ],
+      "symbols": {
+        "__chkstk": 268441057,
+        "?ReadToken@@YAPBGPBGPAGHK@Z": 268440384,
+        "??4FString@@QAEAAV0@PBG@Z": 268440032
+      }
+    },
+    "ltcg_callees": [
+      "versus-outputdevice-logf-event"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-read-token",
+        "inputs": [
+          "src/versus_read_token.cpp",
+          "src/versus_build.h",
+          "src/versus_native_class_init.h",
+          "src/versus_native_class_types.h",
+          "src/versus_name.h",
+          "src/unreal_types.h",
+          "src/versus_registration_arrays.h",
+          "src/versus_malloc.h",
+          "src/versus_arrays.h",
+          "src/versus_output_device.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_read_token_ctx.obj src/versus_read_token.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6d50ceccac9d086bb3f09867edce297c5c7e819f1552b1b64bf8ab2d5f65b166",
+      "inputs_sha256": "0ad7bb877d54aaac2b533ac6528ae5c54d76f64a662c5ac0392644c71243904c"
     }
   },
   {
@@ -6256,6 +6785,42 @@
     "match": {
       "bytes_sha256": "83c79802db4ccd96548ffd1cb0e3df4cf737f49d60d2bb8180d784a635412ffa",
       "inputs_sha256": "4435178d7218da89195938e3b15df5daf1151069f90ed05e25a56cc7eb179157"
+    }
+  },
+  {
+    "id": "versus-fixed-array-property-import-text",
+    "offset": 351104,
+    "size": 194,
+    "inputs": [
+      "src/versus_property_net_text.cpp",
+      "src/versus_property_text.h",
+      "src/versus_build.h",
+      "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/unreal_types.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_property.h",
+      "src/versus_archive.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?ImportText@UFixedArrayProperty@@UBEPBGPBGPAEH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_property_net_text_70.obj src/versus_property_net_text.cpp",
+    "identification": "Members of the script property classes, by vtable slot (NetSerializeItem slot 31, ImportText slot 33) and class layout (BitMask, PropertyClass, Inner and Count at 0x58): one-bit network value, object reference through the package map, and parsing of a parenthesised fixed array.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "130c8882f19b98fa07d603cc26346aab7842df314f56fd86097c5a54dc58818f",
+      "inputs_sha256": "0016636d0bf0d25e107ec932cc68d3cca7ff186351006746b50330fe139e2c95"
     }
   },
   {
@@ -6571,6 +7136,42 @@
     }
   },
   {
+    "id": "versus-array-property-identical",
+    "offset": 351792,
+    "size": 233,
+    "inputs": [
+      "src/versus_array_property_text.cpp",
+      "src/versus_property_text.h",
+      "src/versus_build.h",
+      "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/unreal_types.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_property.h",
+      "src/versus_archive.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?Identical@UArrayProperty@@UBEKPBX0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_array_property_text_70.obj src/versus_array_property_text.cpp",
+    "identification": "UArrayProperty members by vtable slot (Identical 29, ExportTextItem 32, ImportText 33): compare, print and parse a dynamic array, kept as FSArray or FArray by a property flag; the element property is at 0x58.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "1ed999d1fcdb4f8318ade486bab04d6bb8f07f3a7f3769f41e11008d58b03a88",
+      "inputs_sha256": "55aa715bae7f6c1e39fe7de1b2669270db8a96f0cc518e27d3a85a304ea98e12"
+    }
+  },
+  {
     "id": "versus-vd-55f20",
     "offset": 352032,
     "size": 239,
@@ -6699,6 +7300,102 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-array-property-export-text",
+    "offset": 352272,
+    "size": 205,
+    "inputs": [
+      "src/versus_array_property_text.cpp",
+      "src/versus_property_text.h",
+      "src/versus_build.h",
+      "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/unreal_types.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_property.h",
+      "src/versus_archive.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?ExportTextItem@UArrayProperty@@UBEXPAGPAE1H@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_array_property_text_70.obj src/versus_array_property_text.cpp",
+    "identification": "UArrayProperty members by vtable slot (Identical 29, ExportTextItem 32, ImportText 33): compare, print and parse a dynamic array, kept as FSArray or FArray by a property flag; the element property is at 0x58.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp__wcslen": {
+        "va": 280884148,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ee8244e1859731b5ef3245fba63ff768e18301de5a362141f983b7a577f91205",
+      "inputs_sha256": "1c7ac84a3951fe3d7334aca5e1dc8df8fa38484c1f5681d6911b895d15f06e1a"
+    }
+  },
+  {
+    "id": "versus-array-property-import-text",
+    "offset": 352480,
+    "size": 469,
+    "inputs": [
+      "src/versus_array_property_text.cpp",
+      "src/versus_property_text.h",
+      "src/versus_build.h",
+      "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/unreal_types.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_property.h",
+      "src/versus_archive.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?ImportText@UArrayProperty@@UBEPBGPBGPAEH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_array_property_text_70.obj src/versus_array_property_text.cpp",
+    "identification": "UArrayProperty members by vtable slot (Identical 29, ExportTextItem 32, ImportText 33): compare, print and parse a dynamic array, kept as FSArray or FArray by a property flag; the element property is at 0x58.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FSArrayAddTag@@3QBGB": {
+        "va": 281495776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FSArrayTag@@3QBGB": {
+        "va": 281481352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2951156e6a62b2bc4ac92d04859500f37e46576671476883070e0ec570f6fe13",
+      "inputs_sha256": "8694c971a4bbab9210b49832694c5e87f4d0785f0691bd04511d1a63c183dace"
     }
   },
   {

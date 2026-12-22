@@ -1,0 +1,72 @@
+// versus_ubi_client_player_info.cpp -- the service tells what it knows of a player
+//
+// Class, method and constant names are ours. The events are numbered: nothing names them.
+#include "versus_ubi_client_events.h"
+#include "versus_app_from_ansi.h"
+#include "versus_ubi_array_zero.h"
+
+#define PLAYER_NAME_LENGTH 0x10
+
+// FUbiClient::PlayerInfoChanged
+void FUbiClient::PlayerInfoChanged(const ANSICHAR *Name, const FUbiPlayerInfo *Info, INT Size)
+{
+    for (INT i = 0; i < Players.Num(); i++) {
+        if (appStricmp(Players(i).Name, appFromAnsi(Name, 0)) == 0) {
+            Players(i).AuthId = Info->AuthId;
+            Players(i).Addresses[0].Address = Info->Addresses[0].Address;
+            Players(i).Addresses[0].Port = Info->Addresses[0].Port;
+            Players(i).Addresses[1].Address = Info->Addresses[1].Address;
+            Players(i).Addresses[1].Port = Info->Addresses[1].Port;
+            Players(i).Addresses[2].Address = Info->Addresses[2].Address;
+            Players(i).Addresses[2].Port = Info->Addresses[2].Port;
+            return;
+        }
+    }
+}
+
+// FUbiClient::PlayerFound: a negative number names a group, any other a room.
+void FUbiClient::PlayerFound(const ANSICHAR *Name, INT GroupId, INT LobbyId)
+{
+    if (!GroupId)
+        return;
+    INT Index = -1;
+    for (INT i = 0; i < Friends.Num(); i++) {
+        if (_stricmp(Name, appToAnsi(Friends(i).Name, 0)) == 0) {
+            Index = i;
+            break;
+        }
+    }
+    if (Index == -1) {
+        FArray *List = &Friends;
+        INT New = List->Add(1, sizeof(FUbiFriend));
+        List->ZeroItems(New, 1, sizeof(FUbiFriend));
+        Index = New;
+        appStrncpy(Friends(Index).Name, appFromAnsi(Name, 0), PLAYER_NAME_LENGTH);
+        bEvents[3] = 1;
+    }
+    if (GroupId > 0) {
+        Friends(Index).GroupId = LobbyId;
+        Stats.unk_8[1] = GroupId;
+    } else {
+        Friends(Index).RoomId = GroupId;
+        Stats.unk_8[0] = GroupId;
+    }
+    Stats.unk_8[2] = LobbyId;
+    appStrncpy(Stats.PlayerName, appFromAnsi(Name, 0), PLAYER_NAME_LENGTH);
+    if (GroupId < 0) {
+        if (Room.unk_410 && LobbyId != Room.RoomId)
+            Owner->NotifyOnLineEvent(0x20);
+        else
+            UnkFunc_10b3cb10(GroupId, LobbyId, 0x40);
+    }
+}
+
+// Scaffolding for the link, not part of the unit.
+FUbiClient *Driver_NewClient(UGameServiceSubsystem *Service)
+{
+    return new FUbiClient(Service);
+}
+FMalloc **Driver_MallocAddress()
+{
+    return &GMalloc;
+}

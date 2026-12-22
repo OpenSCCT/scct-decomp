@@ -4058,7 +4058,7 @@
     },
     "match": {
       "bytes_sha256": "d0640817dadc0e96442aefa5b509f2eda9be6f780d2c2c9790042cad9b8281ea",
-      "inputs_sha256": "0c80398459f4fb318a5cae8658f50448d1cb395b4ca1e9c7a0ec6d3c9b325cb1"
+      "inputs_sha256": "9d1c7ed5c9bb32a4cb71c029f5af3cd6880c1c3ad163d5a73fbc68ff34008beb"
     }
   },
   {
@@ -4155,7 +4155,101 @@
     },
     "match": {
       "bytes_sha256": "44889e306bf527ce19a537cc13c5c42dcc425cddfb40fabaf7073a6f9515bdff",
-      "inputs_sha256": "306e19eb66f7ddf4a5d6c035273deaa0bab7ef7718534defd309243580168c3d"
+      "inputs_sha256": "f8834bf9b531930a78000ac4192b7863a2b391eb7a6163e667cabc3c52dfeed7"
+    }
+  },
+  {
+    "id": "versus-sbase-pawn-update-left-part",
+    "offset": 1982672,
+    "size": 66,
+    "inputs": [
+      "src/versus_sbase_pawn_action_helpers.cpp",
+      "src/versus_sbase_pawn_moves.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_mesh_instance_types.h",
+      "src/versus_sbase_pawn_actions.h",
+      "src/versus_sbase_pawn_action_helper_users.cpp"
+    ],
+    "rebuilt_symbol": "?UpdateLeftPart@ASBasePawn@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_sbase_pawn_action_helpers_70lob1.obj src/versus_sbase_pawn_action_helpers.cpp",
+    "identification": "Reads the frame of animation channel 4 and sets bIsLeftPart (member name from the SBasePawn script class) when it lies between 0.1 and 0.6. Called from ASBasePawn::ExecuteAction. The method name is invented.",
+    "link_bindings": {
+      "__real@3dcccccd": {
+        "va": 281086440,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f19999a": {
+        "va": 281086476,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_UpdateLeftPart@@YAXPAVASBasePawn@@0@Z",
+        "?Driver_StartActionRootMotion@@YAXPAVASBasePawn@@UFVector@@M@Z",
+        "?Driver_FindGadgetOfClass@@YAPAVASGadget@@PAVASBasePawn@@PAVUClass@@@Z"
+      ],
+      "stubs": [
+        "?CheckLedgeGrab@ASBasePawn@@QAEHE@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMath_UnitZPtr@@3PBUFVector@@B",
+        "?GetTopOwner@@YAPAVAActor@@PAV1@@Z",
+        "?PrivateStaticClass@ASGadget@@2VUClass@@A",
+        "?eventClientStopRM@ASPlayerController@@QAEXH@Z",
+        "__ftol2"
+      ],
+      "rebuilt_offset": 1168,
+      "rebuilt_address": 268439696,
+      "fields": [
+        [
+          18,
+          "abs",
+          "__real@3dcccccd"
+        ],
+        [
+          31,
+          "abs",
+          "__real@3f19999a"
+        ]
+      ],
+      "symbols": {
+        "__real@3dcccccd": 268443652,
+        "__real@3f19999a": 268443648
+      },
+      "constants": {
+        "__real@3dcccccd": 4,
+        "__real@3f19999a": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-sbase-pawn-action-helper-users",
+        "inputs": [
+          "src/versus_sbase_pawn_action_helper_users.cpp",
+          "src/versus_sbase_pawn_moves.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_sbase_pawn_actions.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_sbase_pawn_action_helper_users_ctx.obj src/versus_sbase_pawn_action_helper_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "dbf687e422d57b9392506a30395820f1cf8962d3fe6df2c1064e00e50cd668e8",
+      "inputs_sha256": "9a464a20b2cca94e055a6e401b4558146c5523bfcb62e70651923c6ef7ae5fb1"
     }
   },
   {
@@ -4180,6 +4274,73 @@
     "match": {
       "bytes_sha256": "7ad5da9f268907d147492389a9c68be24376d84a37bfd19b94dc282bc7cf136b",
       "inputs_sha256": "06d5aa1201a4d8aad660cadcb8f4e905119700e2b2b411e4c72e9d654a1ba7af"
+    }
+  },
+  {
+    "id": "versus-sbase-pawn-find-gadget-of-class",
+    "offset": 1982864,
+    "size": 34,
+    "inputs": [
+      "src/versus_sbase_pawn_action_helpers.cpp",
+      "src/versus_sbase_pawn_moves.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_mesh_instance_types.h",
+      "src/versus_sbase_pawn_actions.h",
+      "src/versus_sbase_pawn_action_helper_users.cpp"
+    ],
+    "rebuilt_symbol": "?FindGadgetOfClass@ASBasePawn@@QAEPAVASGadget@@PAVUClass@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_sbase_pawn_action_helpers_70lob1.obj src/versus_sbase_pawn_action_helpers.cpp",
+    "identification": "Walks the pawn's MyGadget list (member name from the SBasePawn and SGadget script classes) for a gadget of exactly the given class; the native FindGadgetType at 0x1e4120 inlines the same loop. The method name is invented.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_UpdateLeftPart@@YAXPAVASBasePawn@@0@Z",
+        "?Driver_StartActionRootMotion@@YAXPAVASBasePawn@@UFVector@@M@Z",
+        "?Driver_FindGadgetOfClass@@YAPAVASGadget@@PAVASBasePawn@@PAVUClass@@@Z"
+      ],
+      "stubs": [
+        "?CheckLedgeGrab@ASBasePawn@@QAEHE@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMath_UnitZPtr@@3PBUFVector@@B",
+        "?GetTopOwner@@YAPAVAActor@@PAV1@@Z",
+        "?PrivateStaticClass@ASGadget@@2VUClass@@A",
+        "?eventClientStopRM@ASPlayerController@@QAEXH@Z",
+        "__ftol2"
+      ],
+      "rebuilt_offset": 1248,
+      "rebuilt_address": 268439776,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-sbase-pawn-action-helper-users",
+        "inputs": [
+          "src/versus_sbase_pawn_action_helper_users.cpp",
+          "src/versus_sbase_pawn_moves.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_sbase_pawn_actions.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_sbase_pawn_action_helper_users_ctx.obj src/versus_sbase_pawn_action_helper_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "1819fdb9a6ae009648f66202f53f7f84238a208aa3133616d399c926e5c6094d",
+      "inputs_sha256": "5fd08718e880a39cb0b1e5110268a02943b7822c707dda1a92f495258f26dbe5"
     }
   },
   {
@@ -4272,7 +4433,65 @@
     },
     "match": {
       "bytes_sha256": "68ef67dc3cc56e9dab2dac875507328c855c8196393c35cff546c081e34e9c4d",
-      "inputs_sha256": "77c6936521f158041076275a7e5dbaabe70ea3d929b408273aad5f646ed310cc"
+      "inputs_sha256": "a318c7e47eb8e796db779c7108a919b686fd0b83d7c16a6123896713b525c5c1"
+    }
+  },
+  {
+    "id": "versus-sbase-pawn-is-blocked-by",
+    "offset": 1986384,
+    "size": 175,
+    "inputs": [
+      "src/versus_sbase_pawn_natives.cpp",
+      "src/versus_sbase_items_helpers.h",
+      "src/versus_sbase_items_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot26@ASBasePawn@@UAEKPAVAActor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_natives_70l.obj src/versus_sbase_pawn_natives.cpp",
+    "identification": "Script natives of SBasePawn, named by the native registration table; 0x1e4f50 is vtable slot 26 of the three pawn classes, its purpose is read from the collision flags it tests",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?VirtualSlot26@ASBasePawn@@UAEKPAVAActor@@@Z",
+        "?execFindHoistClimbType@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execCheckIfCanStartSHL@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execDetectedByMarqueurSpy@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execFinishReloadAnimation@ASBasePawn@@QAEXAAUFFrame@@QAX@Z"
+      ],
+      "stubs": [
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?CheckIfCanStartSHL@ASBasePawn@@QAEKAAUFVector@@000K@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?FindHoistClimbType@ASBasePawn@@QAEEPAVFGeometricElement@@UFVector@@1KK@Z",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
+        "?PrivateStaticClass@ASWeaponDefenseDummy_Shotgun@@2VUClass@@A",
+        "?PrivateStaticClass@ASWeaponDefense_Shotgun@@2VUClass@@A",
+        "__fltused",
+        "__imp_?GMath_UnitZ@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ecd1716c33b6fc58c2ed3adf76308bdfb47797394d9b860741499e229c7ffb8c",
+      "inputs_sha256": "0aedd649233f434ec07f494ee4edbf3e1e9106a4a860211f127848d776515fc0"
     }
   },
   {
@@ -4340,6 +4559,478 @@
     "match": {
       "bytes_sha256": "6abb553773aad2611ac81f7f4020012bea903571aa8bb8dde24f4f6259f6878a",
       "inputs_sha256": "5d8af83c2a955e507c05701a094ddcabd20b5e0a28e0bde00a7385d3a2a639af"
+    }
+  },
+  {
+    "id": "versus-sbase-pawn-exec-find-hoist-climb-type",
+    "offset": 1986896,
+    "size": 262,
+    "inputs": [
+      "src/versus_sbase_pawn_natives.cpp",
+      "src/versus_sbase_items_helpers.h",
+      "src/versus_sbase_items_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?execFindHoistClimbType@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_natives_70l.obj src/versus_sbase_pawn_natives.cpp",
+    "identification": "Script natives of SBasePawn, named by the native registration table; 0x1e4f50 is vtable slot 26 of the three pawn classes, its purpose is read from the collision flags it tests",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath@@3UFGlobalMath@@A": {
+        "va": 281848832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": {
+        "va": 278139296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp_?GMath_UnitZ@@3UFVector@@B": {
+        "va": 281849020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@4394599a": {
+        "va": 281088208,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindHoistClimbType@ASBasePawn@@QAEEPAVFGeometricElement@@UFVector@@1KK@Z": {
+        "va": 279862096,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?VirtualSlot26@ASBasePawn@@UAEKPAVAActor@@@Z",
+        "?execFindHoistClimbType@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execCheckIfCanStartSHL@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execDetectedByMarqueurSpy@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execFinishReloadAnimation@ASBasePawn@@QAEXAAUFFrame@@QAX@Z"
+      ],
+      "stubs": [
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?CheckIfCanStartSHL@ASBasePawn@@QAEKAAUFVector@@000K@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?FindHoistClimbType@ASBasePawn@@QAEEPAVFGeometricElement@@UFVector@@1KK@Z",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
+        "?PrivateStaticClass@ASWeaponDefenseDummy_Shotgun@@2VUClass@@A",
+        "?PrivateStaticClass@ASWeaponDefense_Shotgun@@2VUClass@@A",
+        "__fltused",
+        "__imp_?GMath_UnitZ@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1200,
+      "rebuilt_address": 268439728,
+      "fields": [
+        [
+          41,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          75,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          95,
+          "abs",
+          "?GMath@@3UFGlobalMath@@A"
+        ],
+        [
+          100,
+          "rel32",
+          "??KFCoords@@QBE?AU0@ABUFRotator@@@Z"
+        ],
+        [
+          167,
+          "abs",
+          "__imp_?GMath_UnitZ@@3UFVector@@B"
+        ],
+        [
+          176,
+          "abs",
+          "__real@4394599a"
+        ],
+        [
+          185,
+          "abs",
+          "__real@4394599a"
+        ],
+        [
+          199,
+          "abs",
+          "__real@4394599a"
+        ],
+        [
+          244,
+          "rel32",
+          "?FindHoistClimbType@ASBasePawn@@QAEEPAVFGeometricElement@@UFVector@@1KK@Z"
+        ]
+      ],
+      "symbols": {
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268440869,
+        "?GMath@@3UFGlobalMath@@A": 268440868,
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268440864,
+        "__imp_?GMath_UnitZ@@3UFVector@@B": 268440876,
+        "__real@4394599a": 268443648,
+        "?FindHoistClimbType@ASBasePawn@@QAEEPAVFGeometricElement@@UFVector@@1KK@Z": 268440867
+      },
+      "constants": {
+        "__real@4394599a": 4
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6cd9e914ace72155cea529c9ea5d0ed7c697f72abca8bc5cf3dbe4c1f8e14c48",
+      "inputs_sha256": "5d039a243381f9f8d22844bc105c66c3c1b6ae05a5d9a3b028ad33420b0da61a"
+    }
+  },
+  {
+    "id": "versus-sbase-pawn-exec-check-if-can-start-shl",
+    "offset": 1994736,
+    "size": 197,
+    "inputs": [
+      "src/versus_sbase_pawn_natives.cpp",
+      "src/versus_sbase_items_helpers.h",
+      "src/versus_sbase_items_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?execCheckIfCanStartSHL@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_natives_70l.obj src/versus_sbase_pawn_natives.cpp",
+    "identification": "Script natives of SBasePawn, named by the native registration table; 0x1e4f50 is vtable slot 26 of the three pawn classes, its purpose is read from the collision flags it tests",
+    "link_bindings": {
+      "?GPropAddr@@3PAEA": {
+        "va": 281512860,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GPropObject@@3PAVUObject@@A": {
+        "va": 281512868,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GProperty@@3PAVUProperty@@A": {
+        "va": 281512804,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckIfCanStartSHL@ASBasePawn@@QAEKAAUFVector@@000K@Z": {
+        "va": 279866688,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?VirtualSlot26@ASBasePawn@@UAEKPAVAActor@@@Z",
+        "?execFindHoistClimbType@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execCheckIfCanStartSHL@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execDetectedByMarqueurSpy@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execFinishReloadAnimation@ASBasePawn@@QAEXAAUFFrame@@QAX@Z"
+      ],
+      "stubs": [
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?CheckIfCanStartSHL@ASBasePawn@@QAEKAAUFVector@@000K@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?FindHoistClimbType@ASBasePawn@@QAEEPAVFGeometricElement@@UFVector@@1KK@Z",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
+        "?PrivateStaticClass@ASWeaponDefenseDummy_Shotgun@@2VUClass@@A",
+        "?PrivateStaticClass@ASWeaponDefense_Shotgun@@2VUClass@@A",
+        "__fltused",
+        "__imp_?GMath_UnitZ@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1472,
+      "rebuilt_address": 268440000,
+      "fields": [
+        [
+          33,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          44,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          50,
+          "abs",
+          "?GPropObject@@3PAVUObject@@A"
+        ],
+        [
+          59,
+          "abs",
+          "?GProperty@@3PAVUProperty@@A"
+        ],
+        [
+          70,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          102,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          116,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          122,
+          "abs",
+          "?GPropObject@@3PAVUObject@@A"
+        ],
+        [
+          131,
+          "abs",
+          "?GProperty@@3PAVUProperty@@A"
+        ],
+        [
+          142,
+          "abs",
+          "?GPropAddr@@3PAEA"
+        ],
+        [
+          178,
+          "rel32",
+          "?CheckIfCanStartSHL@ASBasePawn@@QAEKAAUFVector@@000K@Z"
+        ]
+      ],
+      "symbols": {
+        "?GPropAddr@@3PAEA": 268440870,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268440869,
+        "?GPropObject@@3PAVUObject@@A": 268440871,
+        "?GProperty@@3PAVUProperty@@A": 268440872,
+        "?CheckIfCanStartSHL@ASBasePawn@@QAEKAAUFVector@@000K@Z": 268440865
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0582f77841d3a4b98607ab7a689d50278945255b80b4f7c83b693d54ff4fe1c5",
+      "inputs_sha256": "b2f65a60a77e409283a5660fc9ef81dd631f6d2ac4398bca656fbe2307d7b098"
+    }
+  },
+  {
+    "id": "versus-sbase-pawn-exec-detected-by-marqueur-spy",
+    "offset": 1994944,
+    "size": 491,
+    "inputs": [
+      "src/versus_sbase_pawn_natives.cpp",
+      "src/versus_sbase_items_helpers.h",
+      "src/versus_sbase_items_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?execDetectedByMarqueurSpy@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_natives_70l.obj src/versus_sbase_pawn_natives.cpp",
+    "identification": "Script natives of SBasePawn, named by the native registration table; 0x1e4f50 is vtable slot 26 of the three pawn classes, its purpose is read from the collision flags it tests",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?VirtualSlot26@ASBasePawn@@UAEKPAVAActor@@@Z",
+        "?execFindHoistClimbType@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execCheckIfCanStartSHL@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execDetectedByMarqueurSpy@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execFinishReloadAnimation@ASBasePawn@@QAEXAAUFFrame@@QAX@Z"
+      ],
+      "stubs": [
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?CheckIfCanStartSHL@ASBasePawn@@QAEKAAUFVector@@000K@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?FindHoistClimbType@ASBasePawn@@QAEEPAVFGeometricElement@@UFVector@@1KK@Z",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
+        "?PrivateStaticClass@ASWeaponDefenseDummy_Shotgun@@2VUClass@@A",
+        "?PrivateStaticClass@ASWeaponDefense_Shotgun@@2VUClass@@A",
+        "__fltused",
+        "__imp_?GMath_UnitZ@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1680,
+      "rebuilt_address": 268440208,
+      "fields": [
+        [
+          41,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          75,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          241,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ],
+        [
+          447,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268440869,
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440866
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2676d6a4509cc9b9838d0298904cc6d39e02d220b8bc1348d20ecf605d60a680",
+      "inputs_sha256": "669c971ba717a7c56779699afea0a6fe9b1a7d312fa0753ca5de7a537a06b4cf"
+    }
+  },
+  {
+    "id": "versus-sbase-pawn-exec-finish-reload-animation",
+    "offset": 1995440,
+    "size": 145,
+    "inputs": [
+      "src/versus_sbase_pawn_natives.cpp",
+      "src/versus_sbase_items_helpers.h",
+      "src/versus_sbase_items_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?execFinishReloadAnimation@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_natives_70l.obj src/versus_sbase_pawn_natives.cpp",
+    "identification": "Script natives of SBasePawn, named by the native registration table; 0x1e4f50 is vtable slot 26 of the three pawn classes, its purpose is read from the collision flags it tests",
+    "link_bindings": {
+      "?PrivateStaticClass@ASWeaponDefense_Shotgun@@2VUClass@@A": {
+        "va": 281655664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ASWeaponDefense_Shotgun@@2VUClass@@A+0x10c": {
+        "va": 281655932,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ASWeaponDefenseDummy_Shotgun@@2VUClass@@A": {
+        "va": 281655944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ASWeaponDefenseDummy_Shotgun@@2VUClass@@A+0x10c": {
+        "va": 281656212,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?VirtualSlot26@ASBasePawn@@UAEKPAVAActor@@@Z",
+        "?execFindHoistClimbType@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execCheckIfCanStartSHL@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execDetectedByMarqueurSpy@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
+        "?execFinishReloadAnimation@ASBasePawn@@QAEXAAUFFrame@@QAX@Z"
+      ],
+      "stubs": [
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?CheckIfCanStartSHL@ASBasePawn@@QAEKAAUFVector@@000K@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?FindHoistClimbType@ASBasePawn@@QAEEPAVFGeometricElement@@UFVector@@1KK@Z",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GPropAddr@@3PAEA",
+        "?GPropObject@@3PAVUObject@@A",
+        "?GProperty@@3PAVUProperty@@A",
+        "?PrivateStaticClass@ASWeaponDefenseDummy_Shotgun@@2VUClass@@A",
+        "?PrivateStaticClass@ASWeaponDefense_Shotgun@@2VUClass@@A",
+        "__fltused",
+        "__imp_?GMath_UnitZ@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 2176,
+      "rebuilt_address": 268440704,
+      "fields": [
+        [
+          21,
+          "abs",
+          "?PrivateStaticClass@ASWeaponDefense_Shotgun@@2VUClass@@A"
+        ],
+        [
+          37,
+          "abs",
+          "?PrivateStaticClass@ASWeaponDefense_Shotgun@@2VUClass@@A+0x10c"
+        ],
+        [
+          90,
+          "abs",
+          "?PrivateStaticClass@ASWeaponDefenseDummy_Shotgun@@2VUClass@@A"
+        ],
+        [
+          106,
+          "abs",
+          "?PrivateStaticClass@ASWeaponDefenseDummy_Shotgun@@2VUClass@@A+0x10c"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@ASWeaponDefense_Shotgun@@2VUClass@@A": 268440874,
+        "?PrivateStaticClass@ASWeaponDefense_Shotgun@@2VUClass@@A+0x10c": 268441142,
+        "?PrivateStaticClass@ASWeaponDefenseDummy_Shotgun@@2VUClass@@A": 268440873,
+        "?PrivateStaticClass@ASWeaponDefenseDummy_Shotgun@@2VUClass@@A+0x10c": 268441141
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "30aa09eb2ca2d5fa216334c82d1c15ea64f56a90b7bff40b105deafd9a4438be",
+      "inputs_sha256": "99fe560f542b6ec5812163594330a3fefbea75ba5eadde8c68ef252ec0942ffd"
     }
   },
   {
@@ -5609,7 +6300,7 @@
     },
     "match": {
       "bytes_sha256": "e841df5b358628a7be0dcfb9939fa61c09dcc5552683e91429ce3910b1d44345",
-      "inputs_sha256": "03adc577a10b1339c75d7d02161e21478acbfa2fca8d940bb74b6e189d63c51d"
+      "inputs_sha256": "df2eeb8bc6fd8d610b4e6c137384dddf5295f1fd8f800c8a30e449433e15cd4d"
     }
   },
   {
@@ -5721,7 +6412,7 @@
     },
     "match": {
       "bytes_sha256": "45ea3806f284267b05cee3da2c9b428f8bb67b45f384aa992392fe719ce7fd21",
-      "inputs_sha256": "b749396e51d8140aab220564342e7e96760de4a11651609fb14c3e8c0967c8b0"
+      "inputs_sha256": "b4ced8b726205ab1633f760db4faf1ee8a3bdfe15a3def282b4fdd7f309619fc"
     }
   },
   {
@@ -5791,7 +6482,7 @@
     },
     "match": {
       "bytes_sha256": "c20fc992769af5dd7576e84309925790824ffd460cf085c329a54be3d6847c13",
-      "inputs_sha256": "872dee2960ce70268e7a6e7ebaee256620dadf4c5fe10d826fb9589efebff11f"
+      "inputs_sha256": "1b6d36cabc0fdfd6100209ac75ccc85e5c6315882c94c64a1c32e5cc2106ca92"
     }
   },
   {
@@ -5935,7 +6626,7 @@
     },
     "match": {
       "bytes_sha256": "beb4234b847a1671ff0329b1a9d115f0d9c13928e7bcca2890c9ef0bc6445361",
-      "inputs_sha256": "4b7d4063d3dbf92b7d5ecbef86bdb1646c2ba6e05d8ff66b6129264fa6837e03"
+      "inputs_sha256": "4eb9c7139df337e4d2c9c55a4cf6c90b6729cb558cfab20af07d22c1358b2362"
     }
   },
   {
@@ -6132,7 +6823,7 @@
     },
     "match": {
       "bytes_sha256": "6054b59eed60bbd12c717c5e1f24ec6c8a2ed119893190d57f136986d7dc896e",
-      "inputs_sha256": "ab7c81ca887a6ec109ac5eae7e687610060ca6f9130f544e50f2817ffb20e723"
+      "inputs_sha256": "8e872900d0e7245e8fe3b7ec63ba66f3278b6ebfe1e0f56090147168c917d97a"
     }
   },
   {
@@ -6641,7 +7332,7 @@
     },
     "match": {
       "bytes_sha256": "c040b7994ef62a373d6efa1956bef59a3c9322f337d13fc44d4cf80e685ae6f5",
-      "inputs_sha256": "2080f52a784d6e3ef833589a996cd4af25c4061cfe1682f35c4015a34f1a1999"
+      "inputs_sha256": "5f35bd5c30b52cbd10755f6c1da983bb9b7488394e456869f56dfe8530ae2948"
     }
   },
   {
@@ -6726,7 +7417,7 @@
     },
     "match": {
       "bytes_sha256": "07735409e9156ecf9b282d7ee360855e93e7981865b46e02c85c8720706aa855",
-      "inputs_sha256": "c977244b2ac7638de14a246b4662424298e53afc4e040d7f835156d63d66cfde"
+      "inputs_sha256": "abbfd96fe250411f00c876ae954db82a2140e61b60b5c73cd3f54dd10e3d761b"
     }
   },
   {
@@ -6942,7 +7633,7 @@
     },
     "match": {
       "bytes_sha256": "f3047ca580ba184a4267b39eb5d2c27107ec58396bcec08c2a587c41e172fd19",
-      "inputs_sha256": "cd4ac723e2fc15c19000d6fd5b4da5bdb0a92ed534094206d1cc559f60308357"
+      "inputs_sha256": "411d575ce11c6752b8aa34fda19e7559940b893f2151ccb0aebd2873ecded96d"
     }
   },
   {
@@ -7388,7 +8079,7 @@
     },
     "match": {
       "bytes_sha256": "77fd320aba6bc47000b28e58fab0d2bfd5733381064fd02866736b70aa34338e",
-      "inputs_sha256": "dcbd9ee05c778a315d67f020c27591dd2149621d04cd8c120ce63b81a8152a3c"
+      "inputs_sha256": "7d04f880485dab9282d3657abd207ff8abd5a1e12476ee00e270adad1f0c3694"
     }
   },
   {
@@ -7522,7 +8213,7 @@
     },
     "match": {
       "bytes_sha256": "a17b8a23faac79a87a844f9a1dcd59d705933a134c7d002bea55aed580528645",
-      "inputs_sha256": "28b40cfd7d511a85a8060b63ba263b808b08420f9b7e68b580581b871ac9b6d2"
+      "inputs_sha256": "4727ad19d11534ededb9dce8ce48c58e1c11e6c67f9178cb4bd826e43d21f96d"
     }
   },
   {
@@ -7561,7 +8252,7 @@
     },
     "match": {
       "bytes_sha256": "3c86dab73744af5eda6d0fe299d7bb926154606e5d4cb7594ce18577ea484766",
-      "inputs_sha256": "60929189cafac213d1ab8f23e1892f102af57ea58bd49e90ba06ad4b725d93bc"
+      "inputs_sha256": "b7a714798640a65274e7dd93b3ade1b42c01989b0908ce82ea124dec2c5d3fc6"
     }
   },
   {
@@ -7599,7 +8290,7 @@
     },
     "match": {
       "bytes_sha256": "2313113d37fffb12762c60a4b329c3e47c1d152caeb370f1c46b2e0d6c28c2e4",
-      "inputs_sha256": "674da2b53593e8e78a0e5a9a579897c29b19ddfd03d757664442a17fd8eb2a12"
+      "inputs_sha256": "1c57a9923257d438a37e08c7df1acccfafa77003240bd1c91df9b5bcb99ca33d"
     }
   },
   {
@@ -7663,7 +8354,7 @@
     },
     "match": {
       "bytes_sha256": "a603086cb0fa2f49b9dbe7a7267df767252c226033486bcb76381c068a5fd253",
-      "inputs_sha256": "eb157e12efef917e0fa8e59892d1a58d5e0c517bb00964d02968984065162797"
+      "inputs_sha256": "9ffdc9b5dbb48e0ee6eb198c16dce8989ad8745e7b251262b7dc9af2ac208e5a"
     }
   },
   {
@@ -7815,7 +8506,7 @@
     },
     "match": {
       "bytes_sha256": "f30cad3fb3bdf083ce8907ea3f66bbee717836d25f45c0a9b48483b9c1966e42",
-      "inputs_sha256": "9ef4c7c73c2a6f6f6e0996f721e8f360da4b48e1a98497ab7544878449fa315d"
+      "inputs_sha256": "febe5bc1274b9d271acf9b3f59a7ec6443cc2e62783abcefa7f9d2505d10d11d"
     }
   },
   {
@@ -7924,7 +8615,7 @@
     },
     "match": {
       "bytes_sha256": "25d9bf7f6ed888c475b0c5a390942d1791528965128f33d21c89c7835dd99f3d",
-      "inputs_sha256": "601efabb7d3f3024b44bbcfb1fc3ce99e69b4ce6b618bedd30628db23f3a7878"
+      "inputs_sha256": "6a76abe4ad810079d9b259070e09067d895cf314e97e751ef737a747e117b439"
     }
   },
   {
@@ -8036,7 +8727,7 @@
     },
     "match": {
       "bytes_sha256": "e295f2be5c6d08533fc4df7678fd1fdac06a9d80b6bb70ca6c312982e4240291",
-      "inputs_sha256": "6aad7b8012fcd0d6a496792f2b10e257d696340c30ba2c5d988d99272763bd40"
+      "inputs_sha256": "1c6f19624a05c92a2716f7b2b8e4adb73afb01e9730e8ea6077c71cc61969f5b"
     }
   },
   {
@@ -8133,7 +8824,7 @@
     },
     "match": {
       "bytes_sha256": "5167cb5aa45e1c6b2f48b2fc25b232ac80b3fc6beb2274cf6af9f290610d0fe0",
-      "inputs_sha256": "a91e4697b081460da146417cc33a42062cbe2332d5d43bbac7bf11264e23193c"
+      "inputs_sha256": "6189306ebc2e93eaceb7b797bb885601d0780cd9aa8978947b42ef24820e818c"
     }
   },
   {
@@ -8437,7 +9128,7 @@
     },
     "match": {
       "bytes_sha256": "343e477b1d983711233e958629ce2e293cf31b420036ddb316220d77098a1113",
-      "inputs_sha256": "80a7752550721450ff1b9794ab309128768b342bd0d9f67a6230598846d0216c"
+      "inputs_sha256": "fd7608a613c20c2618ab79fdbca8acbccfbebb029b0b98228c5abe69f66137ff"
     }
   },
   {
@@ -8472,7 +9163,7 @@
     },
     "match": {
       "bytes_sha256": "2528fbe140beacb681c8c9c691911d467995051e6cc2ffd78c57b11833246fe2",
-      "inputs_sha256": "9875bffd2adb823e2852ae06430335081225af3c04f9ac9e7180994030689121"
+      "inputs_sha256": "de83d1722eddc19974cd2438e6baeea4cda0253e3e64405d48d00f14a59b526a"
     }
   },
   {

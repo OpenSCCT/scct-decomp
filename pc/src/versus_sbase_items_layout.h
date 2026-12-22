@@ -64,21 +64,38 @@ template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 #define VERSUS_VECTOR_CALL
 #endif
 
-// Set by a unit where the same holds for the other operators and the lengths.
-#ifndef VERSUS_VECTOR_CALL_ALL
-#define VERSUS_VECTOR_CALL_ALL
-#endif
-
 struct FVector {
     FLOAT X, Y, Z;
 
     FVector() {}
     FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    VERSUS_VECTOR_CALL_ALL
+#ifdef VERSUS_VECTOR_CALLS   // set where retail calls the out-of-line copies
+    FVector operator+(const FVector &V) const;
+    FVector operator-(const FVector &V) const;
+    FVector operator/=(FLOAT Scale);
+    friend FVector operator*(FLOAT Scale, const FVector &V);
+    FLOAT Size() const;
+    FLOAT SizeSquared() const;
+#else
     FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
     VERSUS_VECTOR_CALL
     FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
+    FVector operator/=(FLOAT Scale)
+    {
+        FLOAT Inverse = 1.0f / Scale;
+        X *= Inverse;
+        Y *= Inverse;
+        Z *= Inverse;
+        return *this;
+    }
+    friend FVector operator*(FLOAT Scale, const FVector &V)
+    {
+        return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
+    }
+    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
+    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
+#endif
     FVector operator-() const { return FVector(-X, -Y, -Z); }
     FVector operator+=(const FVector &V)
     {
@@ -88,26 +105,8 @@ struct FVector {
         return *this;
     }
     FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    VERSUS_VECTOR_CALL_ALL
-    FVector operator/=(FLOAT Scale)
-    {
-        FLOAT Inverse = 1.0f / Scale;
-        X *= Inverse;
-        Y *= Inverse;
-        Z *= Inverse;
-        return *this;
-    }
-    VERSUS_VECTOR_CALL_ALL
-    friend FVector operator*(FLOAT Scale, const FVector &V)
-    {
-        return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
-    }
     FLOAT Size2D() const { return (FLOAT)sqrt(X * X + Y * Y); }
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    VERSUS_VECTOR_CALL_ALL
-    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
-    VERSUS_VECTOR_CALL_ALL
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
     UBOOL Normalize();
     UBOOL IsZero() const;
     FVector SafeNormal() const;

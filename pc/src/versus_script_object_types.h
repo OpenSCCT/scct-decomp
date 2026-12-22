@@ -29,6 +29,8 @@ struct FBox {
 };
 
 struct FMatrix {
+    FMatrix operator*(const FMatrix &Other) const;
+
     FLOAT M[4][4];
 };
 

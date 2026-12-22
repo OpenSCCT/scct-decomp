@@ -82,6 +82,35 @@ __declspec(noinline) FCoords FCoords::operator*(const FRotator &Rot) const
     return FCoords(*this) *= Rot;
 }
 
+__declspec(noinline) void ClosestPointOnSegment(FVector &OutClosest, const FVector &Point,
+                                               const FVector &Start, const FVector &End)
+{
+    FVector StartToPoint = Point - Start;
+    FVector Segment = End - Start;
+    FLOAT Dot = Segment | StartToPoint;
+    if (Dot > 0.f) {
+        FLOAT LengthSquared = Segment.SizeSquared();
+        if (Dot >= LengthSquared) {
+            OutClosest = End;
+        } else {
+            OutClosest = Segment * (Dot / LengthSquared) + Start;
+        }
+    } else {
+        OutClosest = Start;
+    }
+}
+
+__declspec(noinline) FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point,
+                                          const FVector &LinePoint, const FVector &Origin)
+{
+    FVector Offset = Point - Origin;
+    FVector Line = LinePoint - Origin;
+    FVector Projected = Line * ((Line | Offset) / Line.SizeSquared());
+    OutClosest = Projected + Origin;
+    Offset -= Projected;
+    return Offset.Size();
+}
+
 // A node of the search tree.
 class FGeometricNode {
 public:

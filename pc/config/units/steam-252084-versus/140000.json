@@ -3223,6 +3223,106 @@
     }
   },
   {
+    "id": "versus-vertex-pool-constructor",
+    "offset": 1336912,
+    "size": 108,
+    "inputs": [
+      "src/versus_vertex_pool.cpp"
+    ],
+    "rebuilt_symbol": "??0FVertexPool@@QAE@HPAV0@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vertex_pool_70l.obj src/versus_vertex_pool.cpp",
+    "identification": "FVertexPool constructor: takes the next cache id, keeps its size and links itself in front of the pool list; the class name comes from the L\"VertexPool\" allocation tag in its caller 0x146750, member names follow the recorded unit of 0x146750",
+    "link_bindings": {
+      "?GCacheIdCounter@@3_KA": {
+        "va": 281635120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GCacheIdCounter@@3_KA+0x4": {
+        "va": 281635124,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FVertexPool@@6B@": {
+        "va": 281031996,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__allmul": {
+        "va": 280509424,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_146750@@YAPAVFVertexPool@@PAVFVertexStream@@@Z"
+      ],
+      "stubs": [
+        "?GCacheIdCounter@@3_KA",
+        "?GFirstVertexPool@@3PAVFVertexPool@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GVertexPoolTag@@3QBGB",
+        "?GetCacheId@FVertexPool@@UAE_KXZ",
+        "?GetSize@FVertexPool@@UAEHXZ",
+        "?GetStride@FVertexPool@@UAEHXZ",
+        "__allmul",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          3,
+          "abs",
+          "?GCacheIdCounter@@3_KA"
+        ],
+        [
+          10,
+          "abs",
+          "?GCacheIdCounter@@3_KA+0x4"
+        ],
+        [
+          25,
+          "abs",
+          "??_7FVertexPool@@6B@"
+        ],
+        [
+          30,
+          "rel32",
+          "__allmul"
+        ],
+        [
+          61,
+          "abs",
+          "?GCacheIdCounter@@3_KA+0x4"
+        ],
+        [
+          68,
+          "abs",
+          "?GCacheIdCounter@@3_KA"
+        ]
+      ],
+      "symbols": {
+        "?GCacheIdCounter@@3_KA": 268439888,
+        "?GCacheIdCounter@@3_KA+0x4": 268439892,
+        "__allmul": 268439895
+      },
+      "exported_vtables": [
+        "??_7FVertexPool@@6B@"
+      ]
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "855ffb13d4bca2906beeab15c618e54365ebd04c795223e5dc458f7acf99a054",
+      "inputs_sha256": "67343aa7e8a1bd60a7ee723b95922bc9acb997dd940be81554fc1224c23cc31c"
+    }
+  },
+  {
     "id": "versus-node-chain-deletion-146700",
     "size": 48,
     "offset": 1337088,
@@ -3258,6 +3358,52 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-vertex-pool-get-revision",
+    "offset": 1337136,
+    "size": 21,
+    "inputs": [
+      "src/versus_vertex_pool.cpp"
+    ],
+    "rebuilt_symbol": "?GetRevision@FVertexPool@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vertex_pool_70l.obj src/versus_vertex_pool.cpp",
+    "identification": "FVertexPool constructor and its GetRevision override (vtable slot 1); the class name comes from the L\"VertexPool\" allocation tag in its caller 0x146750, the GetRevision and member names are invented or follow the recorded unit of 0x146750",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_146750@@YAPAVFVertexPool@@PAVFVertexStream@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GCacheIdCounter@@3_KA",
+        "?GFirstVertexPool@@3PAVFVertexPool@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GVertexPoolTag@@3QBGB",
+        "?GetCacheId@FVertexPool@@UAE_KXZ",
+        "?GetSize@FVertexPool@@UAEHXZ",
+        "?GetStride@FVertexPool@@UAEHXZ",
+        "__allmul",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1136,
+      "rebuilt_address": 268439664,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6e302e9e44058023dfc74c826459a31ba62be2c6f2f72343b408cc4840a2407e",
+      "inputs_sha256": "bd1016d1691cb4dd5d722d9602f6be894536a6042abc455af72ccb4856df2828"
     }
   },
   {
@@ -6801,6 +6947,30 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-counted-object-release",
+    "offset": 1359952,
+    "size": 20,
+    "inputs": [
+      "src/versus_counted_object_release.cpp"
+    ],
+    "rebuilt_symbol": "?Release@FCountedObject@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_counted_object_release_70.obj src/versus_counted_object_release.cpp",
+    "identification": "drops one reference of a counted object and deletes it with the last one; class and function names are invented, the virtual destructor at slot 0 and the counter at +4 come from the bytes",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "07ded7fc20d41cd726f1c79411517ad79be8c861fa7ddf8870c61ff4ca56c92c",
+      "inputs_sha256": "4c35e907674a5075b1a658dd9773a16d80842cb6c05c3280844bef08f64375ec"
     }
   },
   {

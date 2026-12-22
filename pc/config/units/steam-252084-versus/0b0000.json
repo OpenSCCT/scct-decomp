@@ -736,6 +736,45 @@
     }
   },
   {
+    "id": "versus-beam-emitter-initialize",
+    "offset": 723040,
+    "size": 147,
+    "inputs": [
+      "src/versus_beam_emitter_setup.cpp",
+      "src/versus_beam_emitter_types.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h"
+    ],
+    "rebuilt_symbol": "?Initialize@UBeamEmitter@@UAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_beam_emitter_setup_70.obj src/versus_beam_emitter_setup.cpp",
+    "identification": "UBeamEmitter vtable slot 22: sizes the vertex, index and point arrays for the rotating sheets and the noise points. Class and members are from the script class; the method name matches UParticleEmitter::Initialize, the base slot it calls.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?Initialize@UParticleEmitter@@UAEXH@Z": {
+        "va": 278892368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8a89a245a53d173793b459d935bdabee1d130eaee475ea57c3f1c839c3e506f4",
+      "inputs_sha256": "7318b328029f6c6c71952cdb86e6e40cfd99d6a6ac5e528e796990fb8c6947e3"
+    }
+  },
+  {
     "id": "versus-vd-b0900",
     "offset": 723200,
     "size": 95,
@@ -767,6 +806,125 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-beam-emitter-hit-actors",
+    "offset": 723296,
+    "size": 238,
+    "inputs": [
+      "src/versus_beam_emitter_setup.cpp",
+      "src/versus_beam_emitter_types.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h"
+    ],
+    "rebuilt_symbol": "?UpdateActorHitList@UBeamEmitter@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_beam_emitter_setup_70.obj src/versus_beam_emitter_setup.cpp",
+    "identification": "UBeamEmitter vtable slot 32: finds for each beam end point the level's actor with the end point's tag. Members are from the script class; the method name is invented.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e8ac9c7b735bf432fb56847ae754e5407b21f8e1787fd5a141b5f9c61367b2fb",
+      "inputs_sha256": "815f99bed91fe1cbf0fed4a4148c15b66b4b8637106ca5fb674962750659a632"
+    }
+  },
+  {
+    "id": "versus-beam-emitter-scale",
+    "offset": 723536,
+    "size": 344,
+    "inputs": [
+      "src/versus_beam_emitter_setup.cpp",
+      "src/versus_beam_emitter_types.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/versus_particle_emitter_scale.cpp",
+      "src/versus_particle_emitter_natives.h",
+      "src/versus_arrays.h",
+      "src/versus_min_max.h",
+      "src/unreal_script.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot25@UBeamEmitter@@UAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_beam_emitter_setup_70lob1.obj src/versus_beam_emitter_setup.cpp",
+    "identification": "UBeamEmitter vtable slot 25: scales the end point offsets, the distance range and the noise ranges after the base class. Members are from the script class; the slot keeps its placeholder name.",
+    "link_bindings": {
+      "?VirtualSlot25@UParticleEmitter@@UAEXM@Z": {
+        "va": 278892688,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?VirtualSlot25@UBeamEmitter@@UAEXM@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Initialize@UParticleEmitter@@UAEXH@Z"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          6,
+          "rel32",
+          "?VirtualSlot25@UParticleEmitter@@UAEXM@Z"
+        ]
+      ],
+      "symbols": {
+        "?VirtualSlot25@UParticleEmitter@@UAEXM@Z": 268439904
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-particle-emitter-scale",
+        "inputs": [
+          "src/versus_particle_emitter_scale.cpp",
+          "src/versus_build.h",
+          "src/versus_particle_emitter_natives.h",
+          "src/unreal_object.h",
+          "src/unreal_types.h",
+          "src/unreal_name.h",
+          "src/versus_arrays.h",
+          "src/versus_min_max.h",
+          "src/unreal_script.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_particle_emitter_scale_ctx.obj src/versus_particle_emitter_scale.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "02b7ba29e04fca223c9f78a425a5a206d5d5b46644bd6159724b5a09568758dd",
+      "inputs_sha256": "166bf875f33002493adde58b5bf1d79d11076693ae65038dc2e16795c8449f21"
     }
   },
   {
@@ -2526,6 +2684,450 @@
     }
   },
   {
+    "id": "versus-skeletal-mesh-serialize",
+    "offset": 740464,
+    "size": 816,
+    "inputs": [
+      "src/versus_skeletal_mesh_serialize.cpp",
+      "src/versus_skeletal_mesh_archive_types.h",
+      "src/versus_skeletal_archive_types.h",
+      "src/versus_build.h",
+      "src/unreal_name.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_lazy_archive.h",
+      "src/versus_archive.h",
+      "src/versus_mesh_animation_channels.h",
+      "src/versus_skeletal_mesh_archive_link.cpp",
+      "src/versus_element_array_archive.inl",
+      "src/versus_skeletal_archive_link.cpp",
+      "src/versus_compact_index.inl",
+      "src/versus_skeletal_mesh_archive_users.cpp"
+    ],
+    "rebuilt_symbol": "?Serialize@USkeletalMesh@@UAEXAAVFArchive@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_skeletal_mesh_serialize_70lxob1.obj src/versus_skeletal_mesh_serialize.cpp",
+    "identification": "vtable slot 1 of USkeletalMesh; serializes its reference skeleton, detail levels and collision primitives",
+    "link_bindings": {
+      "__ehhandler$?Serialize@USkeletalMesh@@UAEXAAVFArchive@@@Z": {
+        "va": 280830540,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Serialize@ULodMesh@@UAEXAAVFArchive@@@Z": {
+        "va": 278589648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFVector@@@@@Z": {
+        "va": 278424496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFMeshBone@@@@@Z": {
+        "va": 278663648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFBoneWeightList@@@@@Z": {
+        "va": 278663984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFWordPair@@@@@Z": {
+        "va": 278664224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TArray@VFName@@@@@Z": {
+        "va": 278003072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFCoords@@@@@Z": {
+        "va": 278664416,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFCollisionPoint@@@@@Z": {
+        "va": 278664576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFCollisionCapsule@@@@@Z": {
+        "va": 278664864,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFCollisionSphere@@@@@Z": {
+        "va": 278665040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFMeshRecord_5c@@@@@Z": {
+        "va": 278423824,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TArray@G@@@Z": {
+        "va": 278501136,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$TArray@G@@QAE@XZ": {
+        "va": 277923040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$TArray@UFMeshRecord_5c@@@@QAE@XZ": {
+        "va": 278544976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GLazyLoad@@3KA": {
+        "va": 281635108,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFStaticLODModel@@@@@Z": {
+        "va": 278665344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@UFVector@@@@@Z": {
+        "va": 278673184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@UFMeshWedge@@@@@Z": {
+        "va": 278672656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@K@@@Z": {
+        "va": 278665552,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@UFElement_8@@@@@Z": {
+        "va": 278672160,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@G@@@Z": {
+        "va": 278666048,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFPackedRecord_10@@@@@Z": {
+        "va": 278666544,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAV?$TSimpleArray@UFCoords@@@@@Z": {
+        "va": 278666720,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_MeshSerialize@@YAXPAVUSkeletalMesh@@AAVFArchive@@@Z"
+      ],
+      "stubs": [
+        "??0FBoneWeightList@@QAE@XZ",
+        "??0FStaticLODModel@@QAE@XZ",
+        "??1FBoneWeightList@@QAE@XZ",
+        "??1FMeshRecord_5c@@QAE@XZ",
+        "??1FStaticLODModel@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?ArrayArchiveTag@@3QBGB",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GLazyLoad@@3KA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GUglyHackFlags@@3KA",
+        "?Realloc@FArray@@QAEXH@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Serialize@ULodMesh@@UAEXAAVFArchive@@@Z",
+        "?VirtualSlot0@FRawIndexBuffer@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
+      "fields": [
+        [
+          9,
+          "abs",
+          "__ehhandler$?Serialize@USkeletalMesh@@UAEXAAVFArchive@@@Z"
+        ],
+        [
+          36,
+          "rel32",
+          "?Serialize@ULodMesh@@UAEXAAVFArchive@@@Z"
+        ],
+        [
+          49,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFVector@@@@@Z"
+        ],
+        [
+          62,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFMeshBone@@@@@Z"
+        ],
+        [
+          108,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFBoneWeightList@@@@@Z"
+        ],
+        [
+          124,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFWordPair@@@@@Z"
+        ],
+        [
+          137,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@VFName@@@@@Z"
+        ],
+        [
+          150,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@VFName@@@@@Z"
+        ],
+        [
+          163,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFCoords@@@@@Z"
+        ],
+        [
+          183,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFCollisionPoint@@@@@Z"
+        ],
+        [
+          196,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFCollisionCapsule@@@@@Z"
+        ],
+        [
+          210,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFCollisionSphere@@@@@Z"
+        ],
+        [
+          268,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFMeshRecord_5c@@@@@Z"
+        ],
+        [
+          278,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFMeshRecord_5c@@@@@Z"
+        ],
+        [
+          311,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@G@@@Z"
+        ],
+        [
+          325,
+          "rel32",
+          "??1?$TArray@G@@QAE@XZ"
+        ],
+        [
+          340,
+          "rel32",
+          "??1?$TArray@UFMeshRecord_5c@@@@QAE@XZ"
+        ],
+        [
+          358,
+          "rel32",
+          "??1?$TArray@UFMeshRecord_5c@@@@QAE@XZ"
+        ],
+        [
+          374,
+          "abs",
+          "?GLazyLoad@@3KA"
+        ],
+        [
+          387,
+          "abs",
+          "?GLazyLoad@@3KA"
+        ],
+        [
+          396,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFStaticLODModel@@@@@Z"
+        ],
+        [
+          426,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@UFVector@@@@@Z"
+        ],
+        [
+          439,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@UFMeshWedge@@@@@Z"
+        ],
+        [
+          452,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@K@@@Z"
+        ],
+        [
+          465,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@UFElement_8@@@@@Z"
+        ],
+        [
+          478,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@G@@@Z"
+        ],
+        [
+          491,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@G@@@Z"
+        ],
+        [
+          497,
+          "abs",
+          "?GLazyLoad@@3KA"
+        ],
+        [
+          521,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFPackedRecord_10@@@@@Z"
+        ],
+        [
+          547,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@G@@@Z"
+        ],
+        [
+          577,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFMeshRecord_5c@@@@@Z"
+        ],
+        [
+          606,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@G@@@Z"
+        ],
+        [
+          636,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFMeshRecord_5c@@@@@Z"
+        ],
+        [
+          665,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@G@@@Z"
+        ],
+        [
+          695,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFMeshRecord_5c@@@@@Z"
+        ],
+        [
+          724,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@G@@@Z"
+        ],
+        [
+          754,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFMeshRecord_5c@@@@@Z"
+        ],
+        [
+          768,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TSimpleArray@UFCoords@@@@@Z"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?Serialize@USkeletalMesh@@UAEXAAVFArchive@@@Z": 268449916,
+        "?Serialize@ULodMesh@@UAEXAAVFArchive@@@Z": 268449807,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFVector@@@@@Z": 268449312,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFMeshBone@@@@@Z": 268445776,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFBoneWeightList@@@@@Z": 268446112,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFWordPair@@@@@Z": 268446352,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TArray@VFName@@@@@Z": 268446544,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFCoords@@@@@Z": 268449632,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFCollisionPoint@@@@@Z": 268446704,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFCollisionCapsule@@@@@Z": 268446992,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFCollisionSphere@@@@@Z": 268447168,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFMeshRecord_5c@@@@@Z": 268447472,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TArray@G@@@Z": 268444272,
+        "??1?$TArray@G@@QAE@XZ": 268440480,
+        "??1?$TArray@UFMeshRecord_5c@@@@QAE@XZ": 268440592,
+        "?GLazyLoad@@3KA": 268449802,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFStaticLODModel@@@@@Z": 268447664,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@UFVector@@@@@Z": 268440816,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@UFMeshWedge@@@@@Z": 268441312,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@K@@@Z": 268441840,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@UFElement_8@@@@@Z": 268442336,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@G@@@Z": 268442832,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TArray@UFPackedRecord_10@@@@@Z": 268447872,
+        "??6@YAAAVFArchive@@AAV0@AAV?$TSimpleArray@UFCoords@@@@@Z": 268444656
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-skeletal-mesh-archive-link",
+        "inputs": [
+          "src/versus_skeletal_mesh_archive_link.cpp",
+          "src/versus_skeletal_mesh_archive_types.h",
+          "src/versus_skeletal_archive_types.h",
+          "src/versus_build.h",
+          "src/unreal_name.h",
+          "src/unreal_types.h",
+          "src/unreal_math.h",
+          "src/versus_static_mesh_arrays.h",
+          "src/versus_array_storage.h",
+          "src/versus_lazy_archive.h",
+          "src/versus_archive.h",
+          "src/versus_mesh_animation_channels.h",
+          "src/versus_element_array_archive.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_skeletal_mesh_archive_link_ctx.obj src/versus_skeletal_mesh_archive_link.cpp"
+      },
+      {
+        "id": "ctx-versus-skeletal-archive-link",
+        "inputs": [
+          "src/versus_skeletal_archive_link.cpp",
+          "src/versus_skeletal_archive_types.h",
+          "src/versus_build.h",
+          "src/unreal_name.h",
+          "src/unreal_types.h",
+          "src/unreal_math.h",
+          "src/versus_static_mesh_arrays.h",
+          "src/versus_array_storage.h",
+          "src/versus_lazy_archive.h",
+          "src/versus_archive.h",
+          "src/versus_mesh_animation_channels.h",
+          "src/versus_compact_index.inl",
+          "src/versus_element_array_archive.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_skeletal_archive_link_ctx.obj src/versus_skeletal_archive_link.cpp"
+      },
+      {
+        "id": "ctx-versus-skeletal-mesh-archive-users",
+        "inputs": [
+          "src/versus_skeletal_mesh_archive_users.cpp",
+          "src/versus_skeletal_mesh_archive_types.h",
+          "src/versus_skeletal_archive_types.h",
+          "src/versus_build.h",
+          "src/unreal_name.h",
+          "src/unreal_types.h",
+          "src/unreal_math.h",
+          "src/versus_static_mesh_arrays.h",
+          "src/versus_array_storage.h",
+          "src/versus_lazy_archive.h",
+          "src/versus_archive.h",
+          "src/versus_mesh_animation_channels.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /Ob1 /c /Folocal/versus_skeletal_mesh_archive_users_ctx.obj src/versus_skeletal_mesh_archive_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "1efc332f18e4d3ac2f98d64ef251b68379baa4ac795580d8ec8e0f62461785ba",
+      "inputs_sha256": "36d09aa14f38b3eb8fe6250ebede9c6a50f594972963dc040ca123a5926f46e6"
+    }
+  },
+  {
     "id": "versus-skeletal-mesh-post-load",
     "offset": 741280,
     "size": 152,
@@ -2677,6 +3279,278 @@
     "match": {
       "bytes_sha256": "5c543313ce9c192b661b6463497d96abf7c7472772a0c6236199ae1a87a0bdae",
       "inputs_sha256": "df08cb1d278644c1db6b09c702174dede40edd85a7c234d2dcd5ac1e2c9743b8"
+    }
+  },
+  {
+    "id": "versus-skeletal-mesh-line-check",
+    "offset": 741456,
+    "size": 1181,
+    "inputs": [
+      "src/versus_skeletal_line_check.cpp",
+      "src/versus_skeletal_pose_types.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/versus_skeletal_bone_coords.cpp",
+      "src/versus_coords_copy_link.cpp",
+      "src/versus_skeletal_math_link.cpp",
+      "src/versus_skeletal_pose_users.cpp",
+      "src/versus_segment_distance_link.cpp",
+      "src/versus_vd5_item_0016.cpp",
+      "src/versus_segment_cylinder_link.cpp",
+      "src/versus_vd4_item_0213.cpp",
+      "src/versus_segment_point_link.cpp",
+      "src/versus_vd4_item_0211.cpp"
+    ],
+    "rebuilt_symbol": "?LineCheck@USkeletalMesh@@UAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@22KK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_skeletal_line_check_70lob1.obj src/versus_skeletal_line_check.cpp",
+    "identification": "vtable slot 14 of USkeletalMesh; tests the collision capsules and spheres its serializer loads, then falls back to UPrimitive::LineCheck",
+    "link_bindings": {
+      "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": {
+        "va": 278787296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateCollisionPoints@USkeletalMesh@@QAEXPAV1@PAVUSkeletalMeshInstance@@@Z": {
+        "va": 278615280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SegmentSegmentDist@@YAMABUFVector@@000@Z": {
+        "va": 278209776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SegmentHitsCylinder_53930@@YAKABUFVector@@000MAAM@Z": {
+        "va": 278214960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ClosestPointOnSegment@@YAXAAUFVector@@ABU1@11@Z": {
+        "va": 278211344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SafeNormal@FVector@@QBE?AU1@XZ": {
+        "va": 278203696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PointSegmentDist@@YAMABUFVector@@00@Z": {
+        "va": 278209136,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LineSphereIntersection@@YAKABUFVector@@00MAAM@Z": {
+        "va": 278211840,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5": {
+        "va": 281087392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LineCheck@UPrimitive@@UAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@22KK@Z": {
+        "va": 278983456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_LineCheck@@YAXPAVUSkeletalMesh@@AAUFCheckResult@@PAVAActor@@PAUFVector@@@Z"
+      ],
+      "stubs": [
+        "??XFCoords@@QAEAAU0@ABU0@@Z",
+        "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
+        "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FSheerSnap@@YAMM@Z",
+        "?GFrameCounter@@3_JA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3ABUFVector@@B",
+        "?GMath_UnitY@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?GZeroVector@@3UFVector@@A",
+        "?LineCheck@UPrimitive@@UAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@22KK@Z",
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
+        "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
+        "?Sink@@YAXM@Z",
+        "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
+        "__imp_?GBoxStartMin@@3UFVector@@B",
+        "__imp_?GZeroVector@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          69,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          82,
+          "rel32",
+          "?UpdateCollisionPoints@USkeletalMesh@@QAEXPAV1@PAVUSkeletalMeshInstance@@@Z"
+        ],
+        [
+          222,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          330,
+          "rel32",
+          "?SegmentSegmentDist@@YAMABUFVector@@000@Z"
+        ],
+        [
+          373,
+          "rel32",
+          "?SegmentHitsCylinder_53930@@YAKABUFVector@@000MAAM@Z"
+        ],
+        [
+          532,
+          "rel32",
+          "?ClosestPointOnSegment@@YAXAAUFVector@@ABU1@11@Z"
+        ],
+        [
+          593,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          713,
+          "rel32",
+          "?PointSegmentDist@@YAMABUFVector@@00@Z"
+        ],
+        [
+          744,
+          "rel32",
+          "?LineSphereIntersection@@YAKABUFVector@@00MAAM@Z"
+        ],
+        [
+          943,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          998,
+          "abs",
+          "__real@3f8020c5"
+        ],
+        [
+          1164,
+          "rel32",
+          "?LineCheck@UPrimitive@@UAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@22KK@Z"
+        ]
+      ],
+      "symbols": {
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268446495,
+        "?UpdateCollisionPoints@USkeletalMesh@@QAEXPAV1@PAVUSkeletalMeshInstance@@@Z": 268441216,
+        "__real@00000000": 268447744,
+        "?SegmentSegmentDist@@YAMABUFVector@@000@Z": 268442048,
+        "?SegmentHitsCylinder_53930@@YAKABUFVector@@000MAAM@Z": 268443616,
+        "?ClosestPointOnSegment@@YAXAAUFVector@@ABU1@11@Z": 268445648,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268440816,
+        "?PointSegmentDist@@YAMABUFVector@@00@Z": 268446256,
+        "?LineSphereIntersection@@YAKABUFVector@@00MAAM@Z": 268445920,
+        "__real@3f8020c5": 268447784,
+        "?LineCheck@UPrimitive@@UAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@22KK@Z": 268446494
+      },
+      "constants": {
+        "__real@00000000": 4,
+        "__real@3f8020c5": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-50d30"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-skeletal-bone-coords",
+        "inputs": [
+          "src/versus_skeletal_bone_coords.cpp",
+          "src/versus_skeletal_pose_types.h",
+          "src/versus_build.h",
+          "src/unreal_object.h",
+          "src/unreal_types.h",
+          "src/unreal_name.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_skeletal_bone_coords_ctx.obj src/versus_skeletal_bone_coords.cpp"
+      },
+      {
+        "id": "ctx-versus-coords-copy-link",
+        "inputs": [
+          "src/versus_coords_copy_link.cpp",
+          "src/versus_skeletal_pose_types.h",
+          "src/versus_build.h",
+          "src/unreal_object.h",
+          "src/unreal_types.h",
+          "src/unreal_name.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_coords_copy_link_ctx.obj src/versus_coords_copy_link.cpp"
+      },
+      {
+        "id": "ctx-versus-skeletal-math-link",
+        "inputs": [
+          "src/versus_skeletal_math_link.cpp",
+          "src/versus_skeletal_pose_types.h",
+          "src/versus_build.h",
+          "src/unreal_object.h",
+          "src/unreal_types.h",
+          "src/unreal_name.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_skeletal_math_link_ctx.obj src/versus_skeletal_math_link.cpp"
+      },
+      {
+        "id": "ctx-versus-skeletal-pose-users",
+        "inputs": [
+          "src/versus_skeletal_pose_users.cpp",
+          "src/versus_skeletal_pose_types.h",
+          "src/versus_build.h",
+          "src/unreal_object.h",
+          "src/unreal_types.h",
+          "src/unreal_name.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/versus_skeletal_pose_users_ctx.obj src/versus_skeletal_pose_users.cpp"
+      },
+      {
+        "id": "ctx-versus-segment-distance-link",
+        "inputs": [
+          "src/versus_segment_distance_link.cpp",
+          "src/versus_vd5_item_0016.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_segment_distance_link_ctx.obj src/versus_segment_distance_link.cpp"
+      },
+      {
+        "id": "ctx-versus-segment-cylinder-link",
+        "inputs": [
+          "src/versus_segment_cylinder_link.cpp",
+          "src/versus_vd4_item_0213.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_segment_cylinder_link_ctx.obj src/versus_segment_cylinder_link.cpp"
+      },
+      {
+        "id": "ctx-versus-segment-point-link",
+        "inputs": [
+          "src/versus_segment_point_link.cpp",
+          "src/versus_vd4_item_0211.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_segment_point_link_ctx.obj src/versus_segment_point_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e9d42fd1c58b9d198b67879930b5ff6bb353be8de03c5b8d3d9cfe05a4e39c54",
+      "inputs_sha256": "8a8ca947488664e4b76d8da320be6c60d843ed1d1c8c54b2046c30fb016c462b"
     }
   },
   {
@@ -2857,7 +3731,7 @@
     },
     "match": {
       "bytes_sha256": "1132a3c06c02c6813efd507d6e81734c2a56ba446af62734ffd85e1c24e2049a",
-      "inputs_sha256": "eaef440dfdf2a98887c5541bfef8708e1d8d35efe457dc3b5441f25a8d17ba15"
+      "inputs_sha256": "2c917559a62594abff773216a1ca894936f50620ce38aab6e0b2ba6b0114a66c"
     }
   },
   {
@@ -3990,7 +4864,7 @@
     },
     "match": {
       "bytes_sha256": "a1d7ac688da73d2ad876034ba937a3e1d0065114ee3b434f019e44b9ce1147cb",
-      "inputs_sha256": "499e4e9fa53a5d11af906de5400edadca010ad4634e893dee3d9158e24874f4f"
+      "inputs_sha256": "a0dbb6cd88912680d37bb8abae12d2fdab021aaf3157562018c4589375f4778a"
     }
   },
   {
@@ -4097,7 +4971,7 @@
     },
     "match": {
       "bytes_sha256": "8470614e703cc8ffbed716650d18c6a84fbe992f007f1ffde373d1d030466d48",
-      "inputs_sha256": "0a2f2178daf3345d6cd75cf08e2bbc49a9c33d9b7808c9ba13bdbf2b0907e581"
+      "inputs_sha256": "0b0929ede2439218e09986b4c63a655efe27d626eeff3fc06072f659df0095cf"
     }
   },
   {
@@ -4218,7 +5092,7 @@
     },
     "match": {
       "bytes_sha256": "2931edd44b87db2933cd3695b6018a42e6388e98490e2893e3a00c45b66a569c",
-      "inputs_sha256": "77094536c60708b93a06f9e43de7d5b197855115d78beb3a0267c57166875852"
+      "inputs_sha256": "8753975399c5ed784731749af1f288eda48d7ec6453ec752406e1496e74cf6fa"
     }
   },
   {
@@ -4338,7 +5212,7 @@
     },
     "match": {
       "bytes_sha256": "2f2bee52628d1ceace4b65e5600a9f757464c9943fb72778a46ae09221f71538",
-      "inputs_sha256": "cae80da48a7d52fd02a5bab9f4320cbd9c020fdd80f528a0e612d3169b9e2a38"
+      "inputs_sha256": "39d6030360d0eabf73d6da7ba5144345fd9fd89ad9fc9ba369e0424d940dbcd9"
     }
   },
   {
@@ -5864,7 +6738,7 @@
     },
     "match": {
       "bytes_sha256": "50745e6f1b38edaaa3dc7b18a9dfeba6a3ee40e61d80aa2450bf1a7fd9161151",
-      "inputs_sha256": "62753eb3d084754a2a24aca46c8ecba429bfd93e28fddd9beebad4a97d9d1bf8"
+      "inputs_sha256": "7fe320d5494112b2e481bbc502b4d142b3a642be06ba0ff92c8fed9ebdf789a8"
     }
   },
   {
@@ -6344,6 +7218,119 @@
     }
   },
   {
+    "id": "versus-skeletal-get-bone-lines",
+    "offset": 753920,
+    "size": 428,
+    "inputs": [
+      "src/versus_skeletal_bone_lines.cpp",
+      "src/versus_skeletal_pose_types.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/versus_segment_point_link.cpp",
+      "src/versus_vd4_item_0211.cpp"
+    ],
+    "rebuilt_symbol": "?GetBoneLines@USkeletalMeshInstance@@QAEHPAVAActor@@HAAV?$TArray@UFVector@@@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_skeletal_bone_lines_70lob1.obj src/versus_skeletal_bone_lines.cpp",
+    "identification": "USkeletalMeshInstance method; poses the bones through GetFrame, then writes each bone's origin and direction",
+    "link_bindings": {
+      "?Empty@FArray@@QAEXHH@Z": {
+        "va": 277890384,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Normalize@FVector@@QAEKXZ": {
+        "va": 278198176,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_UnitX@@3ABUFVector@@B": {
+        "va": 281849028,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_BoneLines@@YAXPAVUSkeletalMeshInstance@@PAVAActor@@PAVFLevelSceneNode@@AAV?$TArray@UFVector@@@@@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3ABUFVector@@B"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          130,
+          "rel32",
+          "?Empty@FArray@@QAEXHH@Z"
+        ],
+        [
+          140,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          320,
+          "rel32",
+          "?Normalize@FVector@@QAEKXZ"
+        ],
+        [
+          330,
+          "abs",
+          "?GMath_UnitX@@3ABUFVector@@B"
+        ],
+        [
+          402,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "?Empty@FArray@@QAEXHH@Z": 268440161,
+        "?Add@FArray@@QAEHHH@Z": 268440160,
+        "?Normalize@FVector@@QAEKXZ": 268440064,
+        "?GMath_UnitX@@3ABUFVector@@B": 268440165,
+        "?GMalloc@@3PAVFMalloc@@A": 268440163
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-segment-point-link",
+        "inputs": [
+          "src/versus_segment_point_link.cpp",
+          "src/versus_vd4_item_0211.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_segment_point_link_ctx.obj src/versus_segment_point_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "54ea67b80e375c6000fd9900c7cdc0b47560cbe9348790005ca6bad6dc77bca8",
+      "inputs_sha256": "8cdde746dfeb8e6e10535d4c9367f34622a3216530b63acfd398dca34bed15bb"
+    }
+  },
+  {
     "id": "versus-skeletal-lock-root-motion",
     "offset": 754352,
     "size": 588,
@@ -6521,7 +7508,7 @@
     },
     "match": {
       "bytes_sha256": "38fc49e9a447f5a8cdb11caab463e069a8dc2892564e31960833e5d08ee79bed",
-      "inputs_sha256": "3c0e3d7ee185207be7ded6ca78bb8b01f2d348aae58e631395011bf8a9358e3e"
+      "inputs_sha256": "1b39ce6aa6c6405f0160c091846b6f5012314acd87db77ab27a4506bf670b0d9"
     }
   },
   {
@@ -6585,7 +7572,7 @@
     },
     "match": {
       "bytes_sha256": "5bacbb410279e40d2ea16242f55104070ef23887c755807b169efe3e170bd7fe",
-      "inputs_sha256": "60430c401a4b65ec6ecbb57320eb8180cbfba564ec925ab02494b2878f2e8ba8"
+      "inputs_sha256": "2c913b1f6c062a55259eba55de224eb9fcfdbccb2917806f05cc0cc343c6a06c"
     }
   },
   {

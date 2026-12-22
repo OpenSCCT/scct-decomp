@@ -1000,6 +1000,83 @@
     }
   },
   {
+    "id": "versus-actor-channel-close",
+    "offset": 919488,
+    "size": 17,
+    "inputs": [
+      "src/versus_channel_close.cpp",
+      "src/versus_out_bunch_link.cpp"
+    ],
+    "rebuilt_symbol": "?Close@UActorChannel@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_channel_close_70lxob1.obj src/versus_channel_close.cpp",
+    "identification": "Close is the first virtual UChannel adds to UObject: it sends an empty reliable bunch with the close flag; the actor channel's override also clears Actor. Names follow the vtable role",
+    "link_bindings": {
+      "?Close@UChannel@@UAEXXZ": {
+        "va": 278789008,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ChannelClose@@YAXPAVUChannel@@PAVUActorChannel@@@Z"
+      ],
+      "stubs": [
+        "??0FBitWriter@@QAE@H@Z",
+        "??1?$TArray@E@@QAE@XZ",
+        "??1FArray@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FArrayTag@@3QBGB",
+        "?FOutBunchTag@@3QBGB",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Pop@FBitWriterMark@@QAGXAAVFBitWriter@@@Z",
+        "?SendRawBunch@UNetConnection@@QAGHAAVFOutBunch@@K@Z",
+        "?Serialize@FArchive@@UAEXPAXH@Z",
+        "?SerializeBits@FArchive@@UAEXPAXH@Z",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1168,
+      "rebuilt_address": 268439696,
+      "fields": [
+        [
+          4,
+          "rel32",
+          "?Close@UChannel@@UAEXXZ"
+        ]
+      ],
+      "symbols": {
+        "?Close@UChannel@@UAEXXZ": 268439552
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-out-bunch-link",
+        "inputs": [
+          "src/versus_out_bunch_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_out_bunch_link_ctx.obj src/versus_out_bunch_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9298d3e17a67b729dfe2ded4ac9d66ba058fefddc826f9377e82c7a24024a268",
+      "inputs_sha256": "7605129e1dfa9b06801374e8bfe855bd31f2d7adc5020d625431358d060d8fbd"
+    }
+  },
+  {
     "id": "versus-vd-e07e0",
     "offset": 919520,
     "size": 178,
@@ -1103,6 +1180,70 @@
     }
   },
   {
+    "id": "versus-actor-channel-received-nak",
+    "offset": 919712,
+    "size": 110,
+    "inputs": [
+      "src/versus_actor_channel_received_nak.cpp"
+    ],
+    "rebuilt_symbol": "?ReceivedNak@UActorChannel@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_actor_channel_received_nak_70l.obj src/versus_actor_channel_received_nak.cpp",
+    "identification": "UActorChannel virtual that calls the base class with the packet id and puts the properties sent in that packet back in the dirty list; name from that role",
+    "link_bindings": {
+      "?ReceivedNak@UChannel@@QAEXH@Z": {
+        "va": 278791424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddUniqueItem@?$TArray@H@@QAEHABH@Z": {
+        "va": 278698928,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ActorChannelNak@@YAXPAVUActorChannel@@0H@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?FArrayAddTag@@3QBGB",
+        "?FArrayTag@@3QBGB",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?ReceivedNak@UChannel@@QAEXH@Z"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          10,
+          "rel32",
+          "?ReceivedNak@UChannel@@QAEXH@Z"
+        ],
+        [
+          87,
+          "rel32",
+          "?AddUniqueItem@?$TArray@H@@QAEHABH@Z"
+        ]
+      ],
+      "symbols": {
+        "?ReceivedNak@UChannel@@QAEXH@Z": 268439860,
+        "?AddUniqueItem@?$TArray@H@@QAEHABH@Z": 268439728
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b5a83f4a6082bc449919b3a8c47cd62edd8560a34d04467f9c2cf4c16d201c12",
+      "inputs_sha256": "5327fc9fff65f81793c6b41ee4adbc3abeddcff7117797d993b847d1ac9fd1c7"
+    }
+  },
+  {
     "id": "versus-vd-e1a90",
     "offset": 924304,
     "size": 107,
@@ -1187,6 +1328,57 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-cast-actor",
+    "offset": 924416,
+    "size": 34,
+    "inputs": [
+      "src/versus_cast_actor.cpp"
+    ],
+    "rebuilt_symbol": "?Cast@?$@VAActor@@@@YAPAVAActor@@PAVUObject@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_cast_actor_70l.obj src/versus_cast_actor.cpp",
+    "identification": "Cast to AActor: walks the class chain to AActor's PrivateStaticClass",
+    "link_bindings": {
+      "?PrivateStaticClass@AActor@@2VUClass@@A": {
+        "va": 281825960,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_CastActor@@YAXPAVUObject@@0@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?PrivateStaticClass@AActor@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
+      "fields": [
+        [
+          18,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@AActor@@2VUClass@@A": 268439649
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "195265595cb1be6790033fc4ac226ea6c32208f0566fb85bd2b94e782a2c89f4",
+      "inputs_sha256": "1e07475a91d3733c6c02133897b8e2fb337f6175f2687a8b90d2669f046ae34d"
     }
   },
   {
@@ -1829,6 +2021,30 @@
     }
   },
   {
+    "id": "versus-soft-body-actor-slot70",
+    "offset": 925504,
+    "size": 21,
+    "inputs": [
+      "src/versus_soft_body_remove_attach.cpp"
+    ],
+    "rebuilt_symbol": "?ActorSlot70@AESBPatchActor@@QAEXHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_soft_body_remove_attach_70.obj src/versus_soft_body_remove_attach.cpp",
+    "identification": "0xe20a0 is registered as the native ESoftBodyActor.RemoveAttach; 0xe1f40 is vtable slot 70 of the same actors and forwards to the soft body, its name is invented",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "596a10ff9f09ea62e0a2ff0e72fd4eebe9d98c9ddc00ea86a7be8d8293495b87",
+      "inputs_sha256": "81cd08bfb30fa782896b1df13f197c6e7da09c44baf156beb3c5e90a7dd32d01"
+    }
+  },
+  {
     "id": "versus-vd-e1f60",
     "offset": 925536,
     "size": 48,
@@ -1979,6 +2195,40 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-soft-body-exec-remove-attach",
+    "offset": 925856,
+    "size": 134,
+    "inputs": [
+      "src/versus_soft_body_remove_attach.cpp"
+    ],
+    "rebuilt_symbol": "?execRemoveAttach@AESoftBodyActor@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_soft_body_remove_attach_70.obj src/versus_soft_body_remove_attach.cpp",
+    "identification": "0xe20a0 is registered as the native ESoftBodyActor.RemoveAttach; 0xe1f40 is vtable slot 70 of the same actors and forwards to the soft body, its name is invented",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "aaa8eb7fbbc7113474ea992634d4c7927968a0e97758ea2f80382bec084dace0",
+      "inputs_sha256": "63d1c43148c6495f89d6c10a7c7d47c3478b338868a5c16d1a4f60186e45cb2b"
     }
   },
   {
@@ -3318,6 +3568,68 @@
     }
   },
   {
+    "id": "versus-texture-iterator-construct",
+    "offset": 929632,
+    "size": 23,
+    "inputs": [
+      "src/versus_texture_iterator.cpp"
+    ],
+    "rebuilt_symbol": "??0?$TObjectIterator@VUTexture@@@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_texture_iterator_70l.obj src/versus_texture_iterator.cpp",
+    "identification": "constructor of the object iterator that UClient::Flush uses on every texture; its operator++ at 0xe2f80 is recorded",
+    "link_bindings": {
+      "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A": {
+        "va": 281845376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??E?$TObjectIterator@VUTexture@@@@QAEAAV0@XZ": {
+        "va": 278802304,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_TextureIterator@@YAXXZ"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?PrivateStaticClass@UTexture@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1104,
+      "rebuilt_address": 268439632,
+      "fields": [
+        [
+          4,
+          "abs",
+          "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A"
+        ],
+        [
+          16,
+          "rel32",
+          "??E?$TObjectIterator@VUTexture@@@@QAEAAV0@XZ"
+        ]
+      ],
+      "symbols": {
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A": 268439729,
+        "??E?$TObjectIterator@VUTexture@@@@QAEAAV0@XZ": 268439664
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9dae8686da07c3ef64393bb1fd6b897faeacacb1b119c5a7f8528c204bc44b91",
+      "inputs_sha256": "0ecd67e1b37de8c1542576ee0a30069e9ff438557ab21c54dd6873d8e1e6b46f"
+    }
+  },
+  {
     "id": "versus-vd-e2f80",
     "offset": 929664,
     "size": 51,
@@ -3753,6 +4065,257 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-demo-match-to-front",
+    "offset": 931344,
+    "size": 554,
+    "inputs": [
+      "src/versus_vd9_item_0194.cpp"
+    ],
+    "rebuilt_symbol": "?MoveMatchToFront@UnnamedClass_e3610@@QAEHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd9_item_0194_70lx.obj src/versus_vd9_item_0194.cpp",
+    "identification": "moves a two digit match code to the front of a list; class and name are placeholders",
+    "link_bindings": {
+      "__ehhandler$?MoveMatchToFront@UnnamedClass_e3610@@QAEHHH@Z": {
+        "va": 280813032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19DPFABCEP@?$AA?$CF?$AA0?$AA2?$AAi?$AA?$AA@": {
+        "va": 281320920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Printf@FString@@SA?AV1@PBGZZ": {
+        "va": 277945120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Right@FString@@QBE?AV1@H@Z": {
+        "va": 278135568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 281086248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19MELCOMGA@?$AA?$DP?$AAE?$AAR?$AAR?$AA?$AA@": {
+        "va": 281320932,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__wcscmp": {
+        "va": 280884132,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Left@FString@@QBE?AV1@H@Z": {
+        "va": 277936080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@ABV0@@Z": {
+        "va": 277890624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4FString@@QAEAAV0@ABV0@@Z": {
+        "va": 277891072,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_e38f0@@YAXPAX@Z",
+        "?Driver_e3950@@YAXPAXPAVUnnamedOwner_e3950@@E@Z",
+        "?Driver_e3610@@YAXPAVUnnamedClass_e3610@@HH@Z",
+        "?Driver_e3840@@YAXPAX@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??1FString@@QAE@XZ",
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "?Destroy@UBitmapMaterial@@UAEXXZ",
+        "?Escape@@YAXPAX@Z",
+        "?GEngine@@3PAVUEngine@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GetCacheId@FRenderResource@@UAE_KXZ",
+        "?GetRenderInterface_Grey@@3VFSolidColorTexture@@A",
+        "?GetRenderInterface_Guard@@3KA",
+        "?Printf@FString@@SA?AV1@PBGZZ",
+        "?Right@FString@@QBE?AV1@H@Z",
+        "?Slot0@UnnamedBase_e3950@@UAEXXZ",
+        "?Slot0@UnnamedClass_e3950@@UAEXXZ",
+        "?Slot0@UnnamedInner_e3950@@UAEXXZ",
+        "?UnnamedVector_e3950@@3PAUFVector@@A",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__fltused",
+        "__imp__wcscmp",
+        "__imp__wcsncpy"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$?MoveMatchToFront@UnnamedClass_e3610@@QAEHHH@Z"
+        ],
+        [
+          37,
+          "abs",
+          "??_C@_19DPFABCEP@?$AA?$CF?$AA0?$AA2?$AAi?$AA?$AA@"
+        ],
+        [
+          43,
+          "rel32",
+          "?Printf@FString@@SA?AV1@PBGZZ"
+        ],
+        [
+          119,
+          "rel32",
+          "?Right@FString@@QBE?AV1@H@Z"
+        ],
+        [
+          135,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          140,
+          "abs",
+          "??_C@_19MELCOMGA@?$AA?$DP?$AAE?$AAR?$AAR?$AA?$AA@"
+        ],
+        [
+          147,
+          "abs",
+          "__imp__wcscmp"
+        ],
+        [
+          167,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          205,
+          "rel32",
+          "?Left@FString@@QBE?AV1@H@Z"
+        ],
+        [
+          224,
+          "rel32",
+          "?Right@FString@@QBE?AV1@H@Z"
+        ],
+        [
+          241,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          257,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          265,
+          "abs",
+          "__imp__wcscmp"
+        ],
+        [
+          285,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          299,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          334,
+          "rel32",
+          "?Right@FString@@QBE?AV1@H@Z"
+        ],
+        [
+          351,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          367,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          375,
+          "abs",
+          "__imp__wcscmp"
+        ],
+        [
+          395,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          455,
+          "rel32",
+          "??0FString@@QAE@ABV0@@Z"
+        ],
+        [
+          479,
+          "rel32",
+          "??4FString@@QAEAAV0@ABV0@@Z"
+        ],
+        [
+          494,
+          "rel32",
+          "??4FString@@QAEAAV0@ABV0@@Z"
+        ],
+        [
+          511,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          528,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?MoveMatchToFront@UnnamedClass_e3610@@QAEHHH@Z": 268441160,
+        "??_C@_19DPFABCEP@?$AA?$CF?$AA0?$AA2?$AAi?$AA?$AA@": 268443700,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268441082,
+        "?Right@FString@@QBE?AV1@H@Z": 268441083,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268443712,
+        "??_C@_19MELCOMGA@?$AA?$DP?$AAE?$AAR?$AAR?$AA?$AA@": 268443688,
+        "__imp__wcscmp": 268441091,
+        "??1FString@@QAE@XZ": 268441073,
+        "?Left@FString@@QBE?AV1@H@Z": 268440704,
+        "??0FString@@QAE@ABV0@@Z": 268441072,
+        "??4FString@@QAEAAV0@ABV0@@Z": 268441074
+      },
+      "constants": {
+        "??_C@_11LOCGONAA@?$AA?$AA@": 2
+      },
+      "writable_strings": {
+        "??_C@_19DPFABCEP@?$AA?$CF?$AA0?$AA2?$AAi?$AA?$AA@": 10,
+        "??_C@_19MELCOMGA@?$AA?$DP?$AAE?$AAR?$AAR?$AA?$AA@": 10
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "aa2fe67df96591bade3a9c21950bbdcce3d1a26aa751a63e8b53e5d5969c3c97",
+      "inputs_sha256": "bff46a2622cfe1674f84ad8e718ddc67bca801281866cbd4e1e6fad59e090d7f"
     }
   },
   {
@@ -5653,6 +6216,30 @@
     }
   },
   {
+    "id": "versus-save-game-device-init",
+    "offset": 941440,
+    "size": 50,
+    "inputs": [
+      "src/versus_save_game_device_init.cpp"
+    ],
+    "rebuilt_symbol": "?Init@USaveGameDevice@@UAEXPAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_save_game_device_init_70.obj src/versus_save_game_device_init.cpp",
+    "identification": "vtable slot 14 past UObject's of the PC save game device's base: keeps the owner and marks the seven operations idle; names invented",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ee554112c601cdb2eba07c137be91ca6fafb5c9ebbe9f5fd53b8d9864bbc1b5d",
+      "inputs_sha256": "4f50c3f593388830712b1b66ac5c49baed3d26dc6e7cd5711116a3ec36b3465d"
+    }
+  },
+  {
     "id": "versus-vd-e5e40",
     "offset": 941632,
     "size": 70,
@@ -6181,6 +6768,65 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-subsystem-derived-destructor-e6240",
+    "offset": 942656,
+    "size": 171,
+    "inputs": [
+      "src/versus_vd5_item_0205.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h"
+    ],
+    "rebuilt_symbol": "??1UnnamedClass304338@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_vd5_item_0205_70x.obj src/versus_vd5_item_0205.cpp",
+    "identification": "destructor of a USubsystem derived class; class name is a placeholder",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L524": {
+        "va": 280819799,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UnnamedClass304338@@6BUnnamedClass30D7D8@@@": {
+        "va": 281035576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UnnamedClass304338@@6BFUnnamedInterface3043AC@@@": {
+        "va": 281035692,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$TArray@VFString@@@@QAE@XZ": {
+        "va": 277923312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1UnnamedClass30D7D8@@UAE@XZ": {
+        "va": 277924544,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5774105aa39665663e2d6ff1cd79c2e0d92a1dc6338527cd0f30f160986bc960",
+      "inputs_sha256": "2830e9eef3f1aead390dacc7e5c978df07a389679ab2d9a1a3a9daffc9132a85"
     }
   },
   {
@@ -9845,7 +10491,7 @@
     },
     "match": {
       "bytes_sha256": "842d8566dc29062a20701373e38cb460583bcbbc9518ae65b906e964598b4fcd",
-      "inputs_sha256": "1a3c51da60c0039265359b78ce99ea74a116a6b04413ae42aebc27436ec9ced6"
+      "inputs_sha256": "b81f8ebd5471a64ec775d06ff76216a77f6d3a4d04992d7598388bc78be3a1f0"
     }
   },
   {
@@ -9904,7 +10550,7 @@
     },
     "match": {
       "bytes_sha256": "7c93d8f26f36e96147f55173e733c0ef50ba5af907ee65901fe1dd74f4dd6103",
-      "inputs_sha256": "a8e875406aebbeca74e32dfc081599eb376100e63ea89e0211685e2807b713d1"
+      "inputs_sha256": "914fc98a5d46985053c993a733b047339b28d7f5e7bde0dbd537a03d1d3f152b"
     }
   },
   {
@@ -9963,7 +10609,7 @@
     },
     "match": {
       "bytes_sha256": "ec5c1e276ffd8bf33c58e242f14bb7d96005a8d17ece518bc69468951bd9b633",
-      "inputs_sha256": "7d6a0deed54c14df7e4057c6d0532dcf990eb5d04d4d75a93719715b09cb9d36"
+      "inputs_sha256": "36b3e28aff452e719f915f8f8e18fc264215aa9bdacb3e597952e05df89c78e5"
     }
   },
   {

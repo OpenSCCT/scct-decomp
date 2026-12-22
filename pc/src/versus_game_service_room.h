@@ -36,7 +36,7 @@ struct FRoomInfo {
     BYTE unk_24[0x2c - 0x24];
     INT unk_2c;                            // 0x2c
     BYTE unk_30[0x3c - 0x30];
-    ANSICHAR Name[0x40];                   // 0x3c
+    ANSICHAR MapName[0x40];                // 0x3c
     FUbiAddress LocalAddresses[3];         // 0x7c
     FUbiAddress HostAddress;               // 0xc4
     BYTE unk_dc[0xe0 - 0xdc];
@@ -47,7 +47,7 @@ struct FRoomInfo {
     BYTE unk_ec[0xf4 - 0xec];
     INT bDedicated;                        // 0xf4: the host takes a place without playing
     BYTE unk_f8[0x100 - 0xf8];
-    TCHAR MapName[0x21];                   // 0x100
+    TCHAR Name[0x21];                      // 0x100
     TCHAR HostName[0x21];                  // 0x142
     TCHAR AddressText[0x81];               // 0x184
     TCHAR LocalAddressText[0x81];          // 0x286

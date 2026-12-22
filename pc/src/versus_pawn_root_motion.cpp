@@ -89,7 +89,8 @@ void ASBasePawn::physRootMotion(FLOAT DeltaTime)
                 GetLevel()->MoveActor(this, FVector(vDeltaMove.X, vDeltaMove.Y, 0.f),
                                       Rotation + DeltaRotation, Hit);
             else
-                GetLevel()->MoveActor(this, FVector(vDeltaMove.X, vDeltaMove.Y, 0.f), Rotation, Hit);
+                GetLevel()->MoveActor(this, FVector(vDeltaMove.X, vDeltaMove.Y, 0.f), Rotation,
+                                      Hit);
             break;
         }
     } else {

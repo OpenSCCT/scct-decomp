@@ -97,10 +97,17 @@ struct FRotator {
 
 struct FPlane : public FVector {
     FLOAT W;
+
+    FPlane() {}
+    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
+    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
 };
 
 struct FMatrix {
     FLOAT M[4][4];
+
+    FPlane TransformFPlane(const FPlane &P) const;
+    FVector TransformFVector(const FVector &V) const;
 };
 
 struct FColor {
@@ -138,6 +145,7 @@ public:
 
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
     ~FArray();
+    INT Add(INT Count, INT ElementSize);
     void Insert(INT Index, INT Count, INT ElementSize);
     void Remove(INT Index, INT Count, INT ElementSize);
 };
@@ -148,6 +156,12 @@ public:
     ~TArray();
     T &operator()(INT Index) { return ((T *)Data)[Index]; }
     INT Num() const { return ArrayNum; }
+    INT AddItem(const T &Item)
+    {
+        INT NewIndex = FArray::Add(1, sizeof(T));
+        (*this)(NewIndex) = Item;
+        return NewIndex;
+    }
     void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
     void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
 };
@@ -1761,7 +1775,8 @@ public:
 // Engine.PlayerController: 0x604 bytes
 class APlayerController : public AController {
 public:
-    virtual void VirtualSlot83();
+    virtual void PlayerCalcView(AActor *&ViewActor, FVector &CameraLocation,
+                                FRotator &CameraRotation, UBOOL bUnused);
     DECLARE_NATIVE(execStartFadeEffect)
 
     FMatrix RenderWorldToCamera;
@@ -2881,6 +2896,8 @@ struct FCheckResult {
     FCheckResult(FLOAT InTime, FCheckResult *InNext);
 };
 
+class UEngine;
+
 class ULevel : public UObject {
 public:
     AActor *SpawnActor(UClass *Class, FName InName, const FVector &Location,
@@ -2897,7 +2914,9 @@ public:
     TArray<AActor *> Actors;
     BYTE             unk_38[0x5c - 0x38];
     TArray<AActor *> DynamicActors;     // name invented
-    BYTE             unk_68[0x190 - 0x68];
+    BYTE             unk_68[0xf0 - 0x68];
+    UEngine         *Engine;
+    BYTE             unk_f4[0x190 - 0xf4];
     DOUBLE           TimeSeconds;
 };
 

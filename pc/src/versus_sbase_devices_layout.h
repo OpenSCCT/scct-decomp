@@ -48,7 +48,7 @@ enum EName {
 };
 
 // An index into the global name table.
-class FName {
+struct FName {
 public:
     INT Index;
 
@@ -101,6 +101,11 @@ struct FVector {
         Y *= Inverse;
         Z *= Inverse;
         return *this;
+    }
+    FVector operator/(FLOAT Scale) const
+    {
+        FLOAT Inverse = 1.0f / Scale;
+        return FVector(X * Inverse, Y * Inverse, Z * Inverse);
     }
     friend FVector operator*(FLOAT Scale, const FVector &V)
     {
@@ -581,6 +586,8 @@ public:
     void SetDrawType(BYTE NewDrawType);
     void SetDrawScale(FLOAT NewScale);
     void SetStaticMesh(UStaticMesh *NewStaticMesh);
+    void BeginTouch(AActor *Other, const FVector &HitLocation, const FVector &HitNormal);
+    void EndTouch(AActor *Other, UBOOL bNoNotify);
     void SetCollision(UBOOL bNewCollideActors, UBOOL bNewBlockActors, UBOOL bNewBlockPlayers);
     UBOOL AttachToBone(AActor *Attachment, FName BoneName);
     ULevel *GetLevel() const { return XLevel; }
@@ -601,7 +608,7 @@ public:
                                      UPackageMap *Map, UActorChannel *Channel);
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
+    virtual UBOOL IsBlockedBy(const AActor *Other) const;
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
     virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);

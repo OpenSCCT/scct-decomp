@@ -17,9 +17,10 @@ inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);
 }
+void operator delete(void *Object);
 inline void operator delete(void *Object, const TCHAR *Tag)
 {
-    GMalloc->Free(Object);
+    operator delete(Object);
 }
 
 // FTreeItem::AddButton: another button left of those the item has, as wide as its text.

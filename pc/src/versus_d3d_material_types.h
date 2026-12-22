@@ -335,6 +335,7 @@ struct FModifierInfo {
     UMaterial *Opacity;                 // 0x7c
     UBOOL OpacityOverrideTexModifier;   // 0x80
 
+    FModifierInfo();
     void Scale(FLOAT Amount);
 };
 
@@ -379,12 +380,17 @@ public:
     void SetStageEnvironment(UBitmapMaterial *Material, FD3DStageState *Stage);
     void SetStageSpecular(UBitmapMaterial *Material, FD3DStageState *Stage, UBOOL Masked,
         UBOOL Unlit);
+    void SetStageVertexColor(FD3DStageState *Stage, UVertexColor *Material);
+    void SetStageMask(UBitmapMaterial *Material, FD3DStageState *Stage);
+    void SetStageMaskModulate(UBitmapMaterial *Material, FD3DStageState *Stage);
+    void SetStageMaskedSpecular(UBitmapMaterial *Material, FD3DStageState *Stage);
     void SetFramebufferBlending(FModifierInfo *ModifierInfo);
     void SetDetailStage(UBitmapMaterial *Material, INT &PassIndex, INT &StageIndex,
         INT &ExtraStages, FModifierInfo ModifierInfo, UBOOL CheckBlending);
     UBOOL SetMaterialStages(UMaterial *Material, INT &PassIndex, INT &StageIndex,
         INT &ExtraStages, FModifierInfo ModifierInfo, UBOOL InvertAlpha, UBOOL Modulate);
     UBOOL SetBitmapMaterial(UMaterial *Material, FModifierInfo ModifierInfo);
+    UBOOL SetShaderMaterial(UShader *Shader, FModifierInfo ModifierInfo);
     UBOOL SetLitSpecularMaterial(ULitSpecularMaterial *Material, FModifierInfo ModifierInfo);
     UBOOL SetParticleMaterial(UParticleMaterial *ParticleMaterial, FModifierInfo ModifierInfo);
 

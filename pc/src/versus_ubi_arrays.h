@@ -44,6 +44,15 @@ public:
     }
     void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
     void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
+    // Removes every item and keeps the storage.
+    void Reset()
+    {
+        for (INT i = 0; i < ArrayNum; i++) {
+            T *Item = &(*this)(i);
+            Item->~T();
+        }
+        ArrayNum = 0;
+    }
     INT AddItem(const T &Item)
     {
         INT Index = FArray::Add(1, sizeof(T));
@@ -60,6 +69,7 @@ public:
     FString(const ANSICHAR *In);
     ~FString();
     FString &operator=(const FString &Other);
+    FString &operator=(const TCHAR *Other);
     static FString __cdecl Printf(const TCHAR *Format, ...);
     FString &operator+=(const TCHAR *Str);
     void Empty();

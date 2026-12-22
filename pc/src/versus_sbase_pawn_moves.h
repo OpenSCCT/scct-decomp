@@ -71,20 +71,17 @@ struct FVector {
     FVector() {}
     FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
+#ifdef VERSUS_VECTOR_CALLS   // set where retail calls the out-of-line copies
+    FVector operator+(const FVector &V) const;
+    FVector operator-(const FVector &V) const;
+    FVector operator/=(FLOAT Scale);
+    friend FVector operator*(FLOAT Scale, const FVector &V);
+    FLOAT Size() const;
+    FLOAT SizeSquared() const;
+#else
     FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
     VERSUS_VECTOR_CALL
     FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    UBOOL operator==(const FVector &V) const { return X == V.X && Y == V.Y && Z == V.Z; }
-    UBOOL operator!=(const FVector &V) const { return X != V.X || Y != V.Y || Z != V.Z; }
-    FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
     FVector operator/=(FLOAT Scale)
     {
         FLOAT Inverse = 1.0f / Scale;
@@ -97,10 +94,22 @@ struct FVector {
     {
         return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
     }
-    FLOAT Size2D() const { return (FLOAT)sqrt(X * X + Y * Y); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
     FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
+#endif
+    FVector operator-() const { return FVector(-X, -Y, -Z); }
+    UBOOL operator==(const FVector &V) const { return X == V.X && Y == V.Y && Z == V.Z; }
+    UBOOL operator!=(const FVector &V) const { return X != V.X || Y != V.Y || Z != V.Z; }
+    FVector operator+=(const FVector &V)
+    {
+        X += V.X;
+        Y += V.Y;
+        Z += V.Z;
+        return *this;
+    }
+    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
+    FLOAT Size2D() const { return (FLOAT)sqrt(X * X + Y * Y); }
+    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
     UBOOL Normalize();
     UBOOL IsZero() const;
     FVector SafeNormal() const;
@@ -140,6 +149,7 @@ struct FCoords {
     FCoords &operator*=(const FCoords &Coords);
     FCoords operator*(const FCoords &Coords) const;
     FCoords operator*(const FRotator &R) const;
+    FCoords &operator/=(const FRotator &R);
     FCoords operator/(const FRotator &R) const;
     FRotator OrthoRotation() const;
 };
@@ -594,6 +604,33 @@ struct FActorNetChannel {
     UActorChannel *NetChannel;
 };
 
+// The kinds of climbable geometry, as FGeometricElement::GetKind returns them. Names invented.
+enum { GEO_PipeH = 4, GEO_Ledge = 8, GEO_Pipe = 0x20, GEO_Fence = 0x40 };
+
+// A piece of climbable geometry: a ledge, a pipe, a ladder. As in versus_pawn_modes_layout.h,
+// names invented.
+class FGeometricElement {
+public:
+    INT     unk_4;
+    DWORD   Flags;
+    INT     unk_c;
+    BYTE    unk_10;
+    FVector Start;
+    FVector End;
+
+    virtual void VirtualSlot0();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
+    virtual void VirtualSlot3();
+    virtual void VirtualSlot4();
+    virtual void VirtualSlot5();
+    virtual void VirtualSlot6();
+    virtual INT GetKind();
+};
+
+// The distance of a point to a segment; T is where along the segment the nearest point lies.
+FLOAT PointSegmentDist(const FVector &Start, const FVector &End, const FVector &Point, FLOAT &T);
+
 // Engine.Actor: 0x2f8 bytes
 // The enumerated values the units below use, with the packages' names.
 enum { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy, ROLE_Authority };
@@ -920,6 +957,9 @@ public:
     BITFIELD bCoronaUsesOrientation : 1;
 };
 
+// The outermost owner of an actor when that is a player controller, 0 otherwise.
+AActor *GetTopOwner(AActor *Actor);     // name invented
+
 // Engine.Pawn: 0x4b0 bytes
 class APawn : public AActor {
 public:
@@ -1117,7 +1157,6 @@ public:
                    INT Iterations);                                     // name invented
     void UpdateLeftPart();                                              // name invented
     ASGadget *FindGadgetOfClass(UClass *GadgetClass);                    // name invented
-    void SetWalkAnimation(INT Action);                                   // name invented
     void StartWakeRootMotion();                                         // name invented
     void PlayWakeAnimation();                                           // name invented
     void PlayLandAnimation(INT Action);                                 // name invented
@@ -1697,7 +1736,7 @@ public:
 
     virtual void VirtualSlot78();
     virtual void VirtualSlot79();
-    virtual void VirtualSlot80();
+    virtual UBOOL IsLocalPlayerController();   // name invented
     virtual void VirtualSlot81();
     virtual void VirtualSlot82();
     void eventOtherTeamCantHearMe();
@@ -2392,20 +2431,37 @@ public:
 };
 
 // The result of a trace against the level.
-struct FCheckResult {
-    FCheckResult *Next;
-    AActor       *Actor;
-    FVector       Location;
-    FVector       Normal;
-    UObject      *Primitive;
-    FLOAT         Time;
-    INT           Item;
-    UObject      *Material;
-    UBOOL         bNonBlocking;
-    BYTE          unk_34[0x4];
+struct FIteratorList {
+    FIteratorList *Next;
+
+    FIteratorList() {}
+    FIteratorList(FIteratorList *InNext) : Next(InNext) {}
+};
+
+struct FIteratorActorList : public FIteratorList {
+    AActor *Actor;
+
+    FIteratorActorList() {}
+    FIteratorActorList(FIteratorList *InNext, AActor *InActor)
+        : FIteratorList(InNext), Actor(InActor) {}
+};
+
+struct FCheckResult : public FIteratorActorList {
+    FVector  Location;
+    FVector  Normal;
+    UObject *Primitive;
+    FLOAT    Time;
+    INT      Item;
+    UObject *Material;
+    INT      unk_30;
+    INT      unk_34;
 
     FCheckResult() {}
-    FCheckResult(FLOAT InTime, FCheckResult *InNext);
+    FCheckResult(FLOAT InTime, FCheckResult *InNext = 0)
+        : FIteratorActorList(InNext, 0), Location(GMath_Zero), Normal(GMath_Zero), Primitive(0),
+          Time(InTime), Item(-1), Material(0), unk_34(0)
+    {
+    }
 };
 
 // The class sizes the packages record.

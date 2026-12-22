@@ -8,9 +8,10 @@ inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);
 }
+void operator delete(void *Object);
 inline void operator delete(void *Object, const TCHAR *Tag)
 {
-    GMalloc->Free(Object);
+    operator delete(Object);
 }
 
 // FRect::operator+, a unit of versus_rect_add.cpp. The compiler expands it here.
@@ -32,7 +33,9 @@ void FNewObjectItem::OnItemSetFocus()
     HolderControl = new(NewTag) WLabel(&OwnerProperties->List);
     HolderControl->Snoop = static_cast<FControlSnoop *>(this);
     HolderControl->OpenWindow(0);
-    FRect HolderRect = FRect(Max(Rect.Min.X, Rect.Max.X - 20), Rect.Min.Y, Rect.Max.X, Rect.Max.Y) + FRect(0, 0, 0, 1);
+    FRect HolderRect =
+        FRect(Max(Rect.Min.X, Rect.Max.X - 20), Rect.Min.Y, Rect.Max.X, Rect.Max.Y)
+        + FRect(0, 0, 0, 1);
     HolderControl->MoveWindow(HolderRect, 0);
 
     FRect ComboRect = Rect + FRect(-2, -6, -2, 0);

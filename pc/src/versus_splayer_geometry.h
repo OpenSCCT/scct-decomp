@@ -147,6 +147,10 @@ struct FRotator {
 
     FRotator() {}
     FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
+    FRotator operator-(const FRotator &R) const
+    {
+        return FRotator(Pitch - R.Pitch, Yaw - R.Yaw, Roll - R.Roll);
+    }
     FVector Vector();
 };
 
@@ -1636,9 +1640,10 @@ public:
     void CheckTopLadder(class FGeometricElement *Element, const FVector &Center, FLOAT Radius);
     void CheckFeetLedge(class FGeometricElement *Element, const FVector &Center, FLOAT Radius);
     bool CheckBackFeetLedge(class FGeometricElement *Element, const FVector &Center, FLOAT Radius);
-    void PlayerInput(FLOAT DeltaTime);
+    FLOAT eventGetSpeedMode();
+    void ReadAxes(FLOAT DeltaTime);
     // The turn with each angle between -0x8000 and 0x7fff. Name invented.
-    FRotator SignedTurn(INT Pitch, INT Yaw, INT Roll);
+    FRotator SignedTurn(FRotator Turn);
 
     BYTE GrabReleaseMethode;
     BYTE LocToRelease;
@@ -2040,6 +2045,11 @@ enum {
 };
 
 // The result of a trace against the level.
+// CHECK_RESULT_INLINE does for the constructor what GEOMETRY_INLINE does for the turning math.
+#ifndef CHECK_RESULT_INLINE
+#define CHECK_RESULT_INLINE
+#endif
+
 struct FCheckResult {
     FCheckResult *Next;
     AActor       *Actor;
@@ -2053,7 +2063,7 @@ struct FCheckResult {
     INT           unk_34;
 
     FCheckResult() {}
-    FCheckResult(FLOAT InTime, FCheckResult *InNext = 0)
+    CHECK_RESULT_INLINE FCheckResult(FLOAT InTime, FCheckResult *InNext = 0)
         : Next(InNext), Actor(0), Location(GMath_Zero), Normal(GMath_Zero), Primitive(0),
           Time(InTime), Item(-1), Material(0), unk_34(0)
     {}

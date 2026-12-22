@@ -99,6 +99,7 @@ struct FVector {
     FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
     UBOOL IsZero() const;
+    UBOOL Normalize();
     FVector SafeNormal() const;
     FVector SafeNormalInPlace();
     FRotator Rotation();

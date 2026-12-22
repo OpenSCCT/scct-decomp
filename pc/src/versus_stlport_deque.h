@@ -428,8 +428,6 @@ namespace _STL {
             MapSize.deallocate( *Node, iterator::BufferSize );
         }
         if ( Start.Node != Finish.Node ) {
-            destroy( Start.Cur, Start.Last );
-            destroy( Finish.First, Finish.Cur );
             MapSize.deallocate( Finish.First, iterator::BufferSize );
         } else {
             destroy( Start.Cur, Finish.Cur );

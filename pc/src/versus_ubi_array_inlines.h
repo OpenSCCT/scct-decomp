@@ -6,7 +6,7 @@
 #define VERSUS_UBI_ARRAY_INLINES_H
 
 #include "versus_ubi_arrays.h"
-#include "versus_app_memzero.h"
+#include "versus_ubi_array_zero.h"
 
 #define ARRAY_SLACK(Num) ((Num) + 3 * (Num) / 8 + 32)
 
@@ -22,12 +22,6 @@ inline INT FArray::Add(INT Count, INT ElementSize)
             Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
     }
     return Index;
-}
-
-// FArray::ZeroItems: clears items just added; the name is ours.
-inline void FArray::ZeroItems(INT Index, INT Count, INT ElementSize)
-{
-    appMemzero((BYTE *)Data + Index * ElementSize, Count * ElementSize);
 }
 
 // FArray::AddZeroed

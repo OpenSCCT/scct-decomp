@@ -116,6 +116,8 @@ public:
     class UViewport *Viewport;
     class FCanvasUtil *pCanvasUtil;
 
+    void DrawRoundedTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U, FLOAT V,
+        FLOAT UL, FLOAT VL);
     UMaterial *GetStyleMaterial(UMaterial *Material);
 
     void WrappedPrint(DWORD Draw, INT &XL, INT &YL, UFont *InFont, FLOAT ScaleX, FLOAT ScaleY,
@@ -123,6 +125,8 @@ public:
     void StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL, const TCHAR *Text);
     INT DrawGlyphLine(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT X, INT Y, const TCHAR *Text,
         UBOOL Clip);
+    INT DrawJustifiedLine(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT X, INT Y, INT Width,
+        UBOOL Coded, const TCHAR *Text, UBOOL Clip);
     void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U, FLOAT V,
         FLOAT UL, FLOAT VL, FLOAT Z, FColor Color);
 

@@ -80,6 +80,7 @@ struct FVector {
     }
     FVector operator/(FLOAT Scale) const;
     FVector operator/=(FLOAT V);
+    FVector operator-=(const FVector &V);
     FVector operator+=(const FVector &V)
     {
         X += V.X;
@@ -107,6 +108,10 @@ struct FRotator {
     FRotator() {}
     FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
     FVector Vector();
+    UBOOL operator!=(const FRotator &R) const
+    {
+        return Pitch != R.Pitch || Yaw != R.Yaw || Roll != R.Roll;
+    }
     FRotator operator+(const FRotator &R) const
     {
         return FRotator(Pitch + R.Pitch, Yaw + R.Yaw, Roll + R.Roll);
@@ -168,6 +173,11 @@ inline FVector FVector::TransformPointBy(const FCoords &Coords) const
     return Temp;
 }
 
+template<class T> inline T Clamp(const T X, const T Low, const T High)
+{
+    return X < Low ? Low : X < High ? X : High;
+}
+
 // The untyped storage of every dynamic array.
 class FArray {
 public:
@@ -212,7 +222,7 @@ public:
     virtual ~UObject();
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result);
     virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
+    virtual void ProcessState(FLOAT DeltaTime);
     virtual void VirtualSlot7();
     virtual void VirtualSlot8();
     virtual void Destroy();
@@ -242,6 +252,7 @@ public:
     UClass *GetClass() const { return Class; }
     UBOOL IsA(UClass *SomeBase) const;
     UBOOL IsInState(FName StateName) const;
+    UBOOL IsProbing(FName ProbeName) const;
     UObject *FindInStateOrClass(FName InName, INT Global);
     UFunction *FindFunctionChecked(FName InName, INT Global);
     static UObject *StaticFindObject(UClass *ObjectClass, UObject *Outer, FName Package, FName Group,
@@ -292,7 +303,9 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
     DWORD ClassCastFlags;
-    BYTE  unk_8c[0x10c - 0x8c];
+    BYTE  unk_8c[0xac - 0x8c];
+    UObject *ClassDefaultObject;
+    BYTE  unk_b0[0x10c - 0xb0];
     DWORD Prime;                // name invented
     DWORD PrimeProduct;           // name invented
 };
@@ -323,10 +336,13 @@ struct FFrame {
 };
 
 // The frame of an object that runs state code.
+#pragma pack(push, 4)
 struct FStateFrame : public FFrame {
     BYTE    unk_14[0x4];
     UState *StateNode;
+    unsigned __int64 ProbeMask;
 };
+#pragma pack(pop)
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
 #define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
@@ -564,6 +580,14 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
     ULevel *GetLevel() const { return XLevel; }
     FRotator GetViewRotation();
+    void UpdateTimers(FLOAT DeltaTime);
+    AActor *GetTopOwner()
+    {
+        AActor *Top = this;
+        while (Top->Owner)
+            Top = Top->Owner;
+        return Top;
+    }
     void SetCollision(UBOOL bNewCollideActors, UBOOL bNewBlockActors, UBOOL bNewBlockPlayers);
 
     virtual void VirtualSlot22();
@@ -1026,6 +1050,9 @@ public:
     virtual void startNewPhysics(FLOAT DeltaTime, INT Iterations);
 
     // One movement mode each. The script names the modes; these names are formed from them.
+    void moveSmooth(const FVector &Delta);          // name invented
+    void ExecuteAction(INT Action);
+    void ReinitBecauseOfDivergences();
     void physFlying(FLOAT DeltaTime, INT Iterations);
     void physRootMotion(FLOAT DeltaTime);
     void physOnPipe(FLOAT DeltaTime);
@@ -1417,6 +1444,7 @@ public:
     virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
                                      UPackageMap *Map, UActorChannel *Channel);
     DECLARE_NATIVE(execCanUse)
+    INT GetUniqueIDByClass();
     DECLARE_NATIVE(execSelectNext)
     DECLARE_NATIVE(execSelectNextPadUp)
     DECLARE_NATIVE(execDecCharge)
@@ -1448,6 +1476,7 @@ public:
 // SBase.SGadTorcheLaser: 0x3a0 bytes
 class ASGadTorcheLaser : public ASGadget {
 public:
+    static UClass PrivateStaticClass;
     DECLARE_NATIVE(execNativeReplaceLaserLocal)
     DECLARE_NATIVE(execNativeReplaceLaserDistant)
     DECLARE_NATIVE(execNativeTickTorcheLaser)
@@ -1725,7 +1754,7 @@ class AController : public AActor {
 public:
     virtual void VirtualSlot78();
     virtual void VirtualSlot79();
-    virtual void VirtualSlot80();
+    virtual UBOOL LocalPlayerController();
     virtual void VirtualSlot81();
     virtual void VirtualSlot82();
 
@@ -1789,6 +1818,7 @@ public:
 // Engine.PlayerController: 0x604 bytes
 class APlayerController : public AController {
 public:
+    static UClass PrivateStaticClass;
     virtual void VirtualSlot83();
     DECLARE_NATIVE(execStartFadeEffect)
 
@@ -2591,10 +2621,10 @@ struct FCheckResult {
     FLOAT         Time;
     INT           Item;
     UObject      *Material;
-    BYTE          unk_30[0x4];
+    INT           unk_30;
     UBOOL         bNonBlocking;         // name invented
 
-    FCheckResult() {}
+    FCheckResult() : Material(0), unk_30(0), bNonBlocking(0) {}
     FCheckResult(FLOAT InTime, FCheckResult *InNext = 0);
 };
 
