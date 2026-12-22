@@ -117,6 +117,80 @@
     }
   },
   {
+    "id": "versus-vector-find-best-axis-vectors",
+    "offset": 327952,
+    "size": 269,
+    "inputs": [
+      "src/versus_vector_best_axes.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?FindBestAxisVectors@FVector@@QBEXAAU1@0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vector_best_axes_70l.obj src/versus_vector_best_axes.cpp",
+    "identification": "FVector::FindBestAxisVectors: two perpendicular axes for a vector; the known name of 0x50110 in the shared symbol list.",
+    "link_bindings": {
+      "?GMath_UnitX@@3ABUFVector@@B": {
+        "va": 281849028,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_UnitZ@@3ABUFVector@@B": {
+        "va": 281849020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SafeNormal@FVector@@QBE?AU1@XZ": {
+        "va": 278203696,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_FindBestAxisVectors@@YAXPBUFVector@@PAU1@1@Z"
+      ],
+      "stubs": [
+        "?GMath_UnitX@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3ABUFVector@@B",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1136,
+      "rebuilt_address": 268439664,
+      "fields": [
+        [
+          40,
+          "abs",
+          "?GMath_UnitX@@3ABUFVector@@B"
+        ],
+        [
+          68,
+          "abs",
+          "?GMath_UnitZ@@3ABUFVector@@B"
+        ],
+        [
+          173,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ]
+      ],
+      "symbols": {
+        "?GMath_UnitX@@3ABUFVector@@B": 268439968,
+        "?GMath_UnitZ@@3ABUFVector@@B": 268439969,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268439552
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0c8ba6f9070edf1a0b7a5b8900adf1a168a466293b276778a91f97412deaac06",
+      "inputs_sha256": "8e6fa33bdddfbbab721bca1e25b2068f1a50724f869f4f6fe653351a717a8d01"
+    }
+  },
+  {
     "id": "versus-coords-inverse",
     "offset": 328224,
     "size": 414,
@@ -982,6 +1056,106 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-quads-intersect",
+    "offset": 332240,
+    "size": 1451,
+    "inputs": [
+      "src/versus_quads_intersect.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?QuadsIntersect@@YAKPBUFVector@@0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_quads_intersect_70l.obj src/versus_quads_intersect.cpp",
+    "identification": "Whether two flat quadrilaterals touch, tested by separating axes: each plane against the other quad, then the cross products of the edges. The name is invented; its caller 0x51780 builds the two arrays of four points.",
+    "link_bindings": {
+      "?ProjectPoints_510f0@@YAXABUFVector@@PBU1@AAM2@Z": {
+        "va": 278204656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@358637bd": {
+        "va": 281086960,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?QuadsIntersect@@YAKPBUFVector@@0@Z"
+      ],
+      "stubs": [
+        "__fltused"
+      ],
+      "rebuilt_offset": 1248,
+      "rebuilt_address": 268439776,
+      "fields": [
+        [
+          256,
+          "rel32",
+          "?ProjectPoints_510f0@@YAXABUFVector@@PBU1@AAM2@Z"
+        ],
+        [
+          680,
+          "abs",
+          "__real@358637bd"
+        ],
+        [
+          746,
+          "rel32",
+          "?ProjectPoints_510f0@@YAXABUFVector@@PBU1@AAM2@Z"
+        ],
+        [
+          921,
+          "rel32",
+          "?ProjectPoints_510f0@@YAXABUFVector@@PBU1@AAM2@Z"
+        ],
+        [
+          945,
+          "rel32",
+          "?ProjectPoints_510f0@@YAXABUFVector@@PBU1@AAM2@Z"
+        ],
+        [
+          1154,
+          "rel32",
+          "?ProjectPoints_510f0@@YAXABUFVector@@PBU1@AAM2@Z"
+        ],
+        [
+          1173,
+          "rel32",
+          "?ProjectPoints_510f0@@YAXABUFVector@@PBU1@AAM2@Z"
+        ],
+        [
+          1348,
+          "rel32",
+          "?ProjectPoints_510f0@@YAXABUFVector@@PBU1@AAM2@Z"
+        ],
+        [
+          1367,
+          "rel32",
+          "?ProjectPoints_510f0@@YAXABUFVector@@PBU1@AAM2@Z"
+        ]
+      ],
+      "symbols": {
+        "?ProjectPoints_510f0@@YAXABUFVector@@PBU1@AAM2@Z": 268439552,
+        "__real@358637bd": 268443648
+      },
+      "constants": {
+        "__real@358637bd": 4
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f2d5869ef3c425226882462417ea0ecda72e509a0bac0568db42cdf61b9826e6",
+      "inputs_sha256": "5b0328f13e6ae816e4a62e6a52911f8461c875c38a1cbb902de16b9093ec1435"
     }
   },
   {

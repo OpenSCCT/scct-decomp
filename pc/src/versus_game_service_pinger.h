@@ -32,6 +32,7 @@ public:
     void Send(SOCKET InSocket, INT Index);
     void Restart();
     void Stop();
+    void RemoveAllRooms();
 
     TArray<FPingEntry> Entries;
     INT Current;

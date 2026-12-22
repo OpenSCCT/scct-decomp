@@ -90,6 +90,7 @@ public:
                                      FName Group, FName ObjectName, UBOOL ExactClass);
     UFunction *FindFunctionChecked(FName InName, UBOOL Global = 0);
     UBOOL IsA(UClass *SomeBase) const;
+    UBOOL IsValid();
     UBOOL IsProbing(FName ProbeName) const
     {
         return ProbeName.GetIndex() < 300 || ProbeName.GetIndex() >= 364 || !StateFrame

@@ -53,6 +53,8 @@ struct tagDRAWTEXTPARAMS;
 #define DEFAULT_GUI_FONT 17
 #define TRANSPARENT 1
 #define DT_WINDOW_TEXT 0x8024       // end ellipsis, vertical centre, single line
+#define WS_EX_TOOLWINDOW 0x0080
+#define WS_EX_CLIENTEDGE 0x0200
 #define CW_USEDEFAULT ((INT)0x80000000)
 
 extern "C" {
@@ -137,6 +139,7 @@ struct FRect {
     operator RECT *() const { return (RECT *)this; }
     INT Width() const { return Max.X - Min.X; }
     INT Height() const { return Max.Y - Min.Y; }
+    FRect operator+(const FRect &R) const;
     FRect Inner(FPoint P) const { return FRect(Min + P, Max - P); }
 };
 
@@ -193,6 +196,11 @@ public:
     INT unk_2c[3];
     INT unk_38;
 
+    WWindow(WWindow *InOwnerWindow = 0, FName InPersistentName = NAME_None)
+        : hWnd(0), PersistentName(InPersistentName), ControlId(0), TopControlId(0x2000),
+          Destroyed(0), MdiChild(0), OwnerWindow(InOwnerWindow), NotifyHook(0), Snoop(0), unk_38(0)
+    {
+    }
     operator HWND() const { return hWnd; }
 
     virtual ~WWindow();
@@ -325,6 +333,13 @@ public:
     FDelegate unk_7c;
     INT unk_88;
 
+    void OpenWindow(DWORD Style)
+    {
+        unk_88 = 0;
+        PerformCreateWindowEx(WS_EX_CLIENTEDGE, 0, Style, 0, 0, 0, 0, *OwnerWindow,
+            (HMENU)ControlId, hInstanceWindow);
+        SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
+    }
     INT GetCount() { return SendMessageX(*this, LB_GETCOUNT, 0, 0); }
     INT GetCurrent() { return SendMessageX(*this, LB_GETCARETINDEX, 0, 0); }
     INT FindItem(FTreeItem *Item) { return SendMessageX(*this, LB_FINDSTRING, -1, (LONG)Item); }
@@ -365,6 +380,38 @@ public:
     virtual void ForceRefresh();
     virtual void BeginSplitterDrag();
     virtual void OnDestroy();
+};
+
+// Follows the mouse while a splitter is dragged.
+class WDragInterceptor : public WWindow {
+public:
+    FPoint OldMouseLocation;
+    FPoint DragIntervals;
+    FPoint DragPos;
+    FPoint DragStart;
+    FPoint DrawWidth;
+    FRect DragClamp;
+    UBOOL Success;
+
+    WDragInterceptor(WWindow *InOwner, FPoint InDragIntervals, FRect InDragClamp,
+        FPoint InDrawWidth)
+        : WWindow(InOwner), DragIntervals(InDragIntervals), DragPos(0, 0),
+          DrawWidth(InDrawWidth), DragClamp(InDragClamp), Success(1)
+    {
+    }
+    virtual void VirtualSlot13();
+};
+
+// The window that shows a set of properties.
+class WProperties : public WPropertiesBase {
+public:
+    INT unk_d4[7];
+    WDragInterceptor *DragInterceptor;
+    INT DividerWidth;
+
+    virtual void DoDestroy();
+    void OpenWindow(HWND ParentWindow);
+    void OnFinishSplitterDrag(WDragInterceptor *Drag, UBOOL bSuccess);
 };
 
 class FTreeItemBase : public FCommandTarget {

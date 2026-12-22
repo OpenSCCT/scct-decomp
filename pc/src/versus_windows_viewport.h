@@ -78,8 +78,30 @@ __declspec(dllimport) BOOL __stdcall PostMessageW(HWND Window, UINT Message, UIN
     LONG lParam);
 }
 
+struct FPoint {
+    INT X, Y;
+    FPoint() {}
+    FPoint(INT InX, INT InY) : X(InX), Y(InY) {}
+    FPoint &operator+=(const FPoint &Other)
+    {
+        X += Other.X;
+        Y += Other.Y;
+        return *this;
+    }
+    FPoint operator+(const FPoint &Other) const { return FPoint(*this) += Other; }
+};
+struct FRect {
+    FPoint Min, Max;
+    FRect() {}
+    FRect(INT X0, INT Y0, INT X1, INT Y1) : Min(X0, Y0), Max(X1, Y1) {}
+    FRect(FPoint InMin, FPoint InMax) : Min(InMin), Max(InMax) {}
+    operator RECT *() const { return (RECT *)this; }
+    FPoint Size() const { return FPoint(Max.X - Min.X, Max.Y - Min.Y); }
+};
+
 struct FVector {
     FLOAT X, Y, Z;
+    FVector() {}
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
 };
 
@@ -274,7 +296,19 @@ public:
     _WORD ControlId, TopControlId;
     BITFIELD Destroyed : 1;
     BITFIELD MdiChild : 1;
+    WWindow *OwnerWindow;
+    class FNotifyHook *NotifyHook;
+    DWORD unk_1c;
+    TArray<WWindow *> Controls;
+    UBOOL bShown;
+    UINT LastwParam;
+    LONG LastlParam;
+    LONG unk_38;
 
+    WWindow(FName InPersistentName = NAME_None, WWindow *InOwnerWindow = 0)
+        : hWnd(0), PersistentName(InPersistentName), ControlId(0), TopControlId(0x2000),
+          Destroyed(0), MdiChild(0), OwnerWindow(InOwnerWindow), NotifyHook(0), unk_1c(0),
+          unk_38(0) {}
     // Destroys the window once: marks it, then calls its destroy function.
     void ConditionalDestroy()
     {
@@ -283,6 +317,8 @@ public:
             MaybeDestroy();
         }
     }
+    FRect GetWindowRect(UBOOL bConvert = 1);
+    void MoveWindow(FRect R, UBOOL bRepaint);
     static WNDPROC RegisterWindowClass(const TCHAR *Name, UINT Style);
 };
 
@@ -326,6 +362,7 @@ public:
 // Engine.Viewport: 0x190 bytes
 class UViewport : public UPlayer {
 public:
+    UViewport();
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
@@ -374,7 +411,7 @@ public:
     INT Field_c8;
     BYTE unk_cc[4];
     FVector MousePosition;
-    UBOOL bRenderDeviceReady;
+    UBOOL bFullscreenOnly;
     BYTE unk_e0[0x138 - 0xe0];
     BYTE *ScreenPointer;
     INT ScreenStride;
@@ -432,13 +469,16 @@ struct FDeviceObjectData {
     DWORD unk_c;
     DWORD unk_10;
 };
+// Called for each object of a device, and for each device; both return whether to go on.
+typedef BOOL (__stdcall *FInputObjectCallback)(const void *Object, void *Context);
+typedef BOOL (__stdcall *FInputDeviceCallback)(const void *Device, void *Context);
 class FInputDevice {
 public:
     virtual LONG __stdcall QueryInterface(const FGuid &Id, void **Result);
     virtual DWORD __stdcall AddRef();
     virtual DWORD __stdcall Release();
-    virtual LONG __stdcall VirtualSlot3();
-    virtual LONG __stdcall VirtualSlot4();
+    virtual LONG __stdcall GetCapabilities(struct FInputCapabilities *Capabilities);
+    virtual LONG __stdcall EnumObjects(FInputObjectCallback Callback, void *Context, DWORD Flags);
     virtual LONG __stdcall VirtualSlot5();
     virtual LONG __stdcall SetProperty(const FGuid &Id, const struct FInputProperty *Property);
     virtual LONG __stdcall Acquire();
@@ -468,6 +508,8 @@ public:
     virtual DWORD __stdcall AddRef();
     virtual DWORD __stdcall Release();
     virtual LONG __stdcall CreateDevice(const FGuid &Id, FInputDevice **Device, void *Outer);
+    virtual LONG __stdcall EnumDevices(DWORD Type, FInputDeviceCallback Callback, void *Context,
+        DWORD Flags);
 };
 
 class UWindowsViewport : public UViewport {
@@ -501,20 +543,26 @@ public:
     UBOOL bInputContext;
     INT PovKey;
     POINT SavedCursor;
-    RECT SavedWindowRect;
+    FRect SavedWindowRect;
     INT SavedCaps;
+    HCURSOR Cursors[7];
 
     void SetTopness();
     UBOOL CauseInputEvent(INT Key, INT Action, FLOAT Delta);
     void SetDisplaySize();
     void ToggleFullscreen();
     UClient *GetOuterUClient() const { return (UClient *)Outer; }
+    class UWindowsClient *GetOuterUWindowsClient() const { return (UWindowsClient *)Outer; }
 
     static FInputInterface *DirectInput;
     static FInputDevice *Mouse;
     static FInputDevice *Joystick;
-    static BYTE JoystickKeys[];
+    static BYTE JoystickKeys[255];
+    static struct FInputCapabilities JoystickCapabilities;
+    static BOOL __stdcall EnumJoysticks(const void *Device, void *Context);
+    static BOOL __stdcall EnumJoystickAxes(const void *Object, void *Context);
     static UClass PrivateStaticClass;
+    void *operator new(unsigned int Size, void *Place) { return Place; }
     void *operator new(unsigned int Size, UObject *Outer, FName Name, DWORD Flags = 0)
     {
         return StaticAllocateObject(&PrivateStaticClass, Outer, Name, Flags, 0, GError, 0, 0);

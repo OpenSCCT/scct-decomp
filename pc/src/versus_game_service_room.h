@@ -11,6 +11,13 @@
 
 // An internet address as text and as numbers.
 struct FUbiAddress {
+    void Clear()
+    {
+        Address = 0;
+        Port = 0xffff;
+        Text[0] = 0;
+    }
+
     ANSICHAR Text[0x10];
     DWORD Address;                 // network byte order
     _WORD Port;                    // network byte order in a room, host order elsewhere
@@ -32,9 +39,19 @@ struct FRoomInfo {
     FUbiAddress HostAddress;               // 0xc4
     BYTE unk_dc[0xe0 - 0xdc];
     INT bLocked;                           // 0xe0
-    BYTE unk_e4[0x100 - 0xe4];
-    TCHAR MapName[1];                      // 0x100: longer; its end is not known
-    BYTE unk_102[0x410 - 0x102];
+    signed char Reliability;               // 0xe4: percent, or -1
+    BYTE unk_e5[0xe8 - 0xe5];
+    INT Quality;                           // 0xe8: percent
+    BYTE unk_ec[0xf4 - 0xec];
+    INT bDedicated;                        // 0xf4: the host takes a place without playing
+    BYTE unk_f8[0x100 - 0xf8];
+    TCHAR MapName[0x21];                   // 0x100
+    TCHAR HostName[0x21];                  // 0x142
+    TCHAR AddressText[0x81];               // 0x184
+    TCHAR LocalAddressText[0x81];          // 0x286
+    INT Port;                              // 0x388
+    TCHAR Game[0x21];                      // 0x38c
+    TCHAR Version[0x21];                   // 0x3ce
     BYTE unk_410;                          // 0x410
     BYTE unk_411[0x414 - 0x411];
 };

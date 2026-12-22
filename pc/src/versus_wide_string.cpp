@@ -87,7 +87,8 @@ HINSTANCE FindStringModule(UINT Id, _WORD Language)
     HINSTANCE Module = GResourceModules.GetModule(Index);
     Index++;
     while (Module && !String) {
-        HRSRC Resource = FindResourceExW(Module, STRING_TABLE, RESOURCE_ID((Id >> 4) + 1), Language);
+        HRSRC Resource = FindResourceExW(Module, STRING_TABLE, RESOURCE_ID((Id >> 4) + 1),
+            Language);
         if (Resource) {
             String = GetResourceString(Module, Resource, Id);
             if (String)

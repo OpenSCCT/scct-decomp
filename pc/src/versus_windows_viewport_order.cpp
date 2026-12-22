@@ -28,10 +28,10 @@ UBOOL UWindowsViewport::CauseInputEvent(INT Key, INT Action, FLOAT Delta)
 void UWindowsViewport::SetDisplaySize()
 {
     UClient *Client = GetOuterUClient();
-    if (RenDev && (BlitFlags & 0x90) && !bRenderDeviceReady)
+    if (RenDev && (BlitFlags & 0x90) && !bFullscreenOnly)
         RenDev->SetRes(this, Client->WindowedViewportX, Client->WindowedViewportY, 0, 0, 1);
     else if (RenDev && (BlitFlags & 0x80))
-        RenDev->SetRes(this, -1, -1, bRenderDeviceReady, 0, 1);
+        RenDev->SetRes(this, -1, -1, bFullscreenOnly, 0, 1);
     UpdateWindowFrame();
 }
 

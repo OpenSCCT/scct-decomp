@@ -17,6 +17,9 @@ class UClass;
 class UFunction;
 class UProperty;
 class UPackageMap;
+class UActorChannel;
+struct FPropertyRetirement;
+enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
 class FArchive;
 struct FFrame;
 struct FStateFrame;
@@ -36,13 +39,9 @@ extern UProperty *GProperty;
 
 // Hardcoded names, by their index in the name table.
 enum EName {
-    NAME_None                             = 0,
-    NAME_s_IntroCinematic                 = 406,
-    NAME_ErrorEventLAN                    = 5137,
-    NAME_Triggering                       = 221572,
-    NAME_ServerDecCharge                  = 236939,
-    NAME_Ev_AddRemoveObjectiveOnClientHud = 236948,
-    NAME_ServerAddCharge                  = 343629
+#define REGISTER_NAME(Symbol, Index, Flags, Text) NAME_##Symbol = Index,
+#include "versus_hardcoded_names.inl"
+#undef REGISTER_NAME
 };
 
 // An index into the global name table.
@@ -56,13 +55,27 @@ public:
     UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
 };
 
+template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
+template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
+template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
+
 struct FVector {
     FLOAT X, Y, Z;
 
     FVector() {}
+#ifndef E33_NOCOPY
+    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
+#endif
+#ifdef E33_ASSIGN
+    FVector &operator=(const FVector &V) { X = V.X; Y = V.Y; Z = V.Z; return *this; }
+#endif
+#ifdef E33_PLUS
+    FVector operator+=(const FVector &V) { X += V.X; Y += V.Y; Z += V.Z; return *this; }
+#endif
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
     FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
     FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
+    FVector operator-() const { return FVector(-X, -Y, -Z); }
     FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
     FLOAT Size() const { return (FLOAT)appSqrt(X * X + Y * Y + Z * Z); }
@@ -108,7 +121,7 @@ struct FGlobalMath {
     FCoords UnitCoords;
 };
 extern FGlobalMath GMath;
-extern const FVector &GMath_Zero;   // the zero vector
+__declspec(dllimport) extern const FVector GMath_Zero;   // the zero vector
 
 inline FVector FRotator::Vector() { return (GMath.UnitCoords / *this).XAxis; }
 
@@ -120,6 +133,9 @@ public:
     INT   ArrayMax;
 
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
+    ~FArray();
+    void Insert(INT Index, INT Count, INT ElementSize);
+    void Remove(INT Index, INT Count, INT ElementSize);
 };
 
 // A dynamic array of T.
@@ -128,6 +144,8 @@ public:
     ~TArray();
     T &operator()(INT Index) { return ((T *)Data)[Index]; }
     INT Num() const { return ArrayNum; }
+    void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
+    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
 };
 
 // A dynamic string: an array of TCHAR that includes the terminating zero.
@@ -159,14 +177,13 @@ public:
     virtual void VirtualSlot11();
     virtual void VirtualSlot12();
     virtual void VirtualSlot13();
-    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
-                                     UPackageMap *Map, class UActorChannel *Channel);
+    virtual void VirtualSlot14();
     virtual void VirtualSlot15();
     virtual void VirtualSlot16();
     virtual void VirtualSlot17();
     virtual void VirtualSlot18();
     virtual void VirtualSlot19();
-    virtual UBOOL Tick(FLOAT DeltaTime, INT TickType);
+    virtual void VirtualSlot20();
     virtual void NetDirty(UProperty *Property);
 
     INT          Index;
@@ -180,9 +197,12 @@ public:
 
     FName GetFName() const { return Name; }
     UClass *GetClass() const { return Class; }
+    UBOOL IsA(UClass *SomeBase) const;
     UBOOL IsInState(FName StateName) const;
     UObject *FindInStateOrClass(FName InName, INT Global);
     UFunction *FindFunctionChecked(FName InName, INT Global);
+    static UObject *StaticFindObject(UClass *ObjectClass, UObject *Outer, FName Package, FName Group,
+                                     FName ObjectName, UBOOL ExactClass);
 };
 
 class UField : public UObject {
@@ -221,16 +241,24 @@ public:
     FFieldHash FieldHash;
 };
 
-enum { CLASS_IsAUFunction = 0x80000 };  // name invented
+enum { CLASS_NativeReplication = 0x800, CLASS_IsAUFunction = 0x80000 };  // second name invented
 
 class UClass : public UState {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
     DWORD ClassCastFlags;
-    BYTE  unk_8c[0x114 - 0x8c];
+    BYTE  unk_8c[0x10c - 0x8c];
+    DWORD Prime;                // name invented
+    DWORD PrimeProduct;           // name invented
 };
 
 class UProperty : public UField {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
     BYTE  unk_30[0x56 - 0x30];
     _WORD RepIndex;
 };
@@ -488,14 +516,20 @@ struct FActorNetChannel {
 // Engine.Actor: 0x2f8 bytes
 class AActor : public UObject {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+    ULevel *GetLevel() const { return XLevel; }
+    FRotator GetViewRotation();
+
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
     virtual void VirtualSlot26();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
+    virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
     virtual void VirtualSlot30();
     virtual void VirtualSlot31();
     virtual void VirtualSlot32();
@@ -790,6 +824,9 @@ public:
 // Engine.Pawn: 0x4b0 bytes
 class APawn : public AActor {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
     virtual void VirtualSlot78();
     virtual void VirtualSlot79();
     virtual void VirtualSlot80();
@@ -1290,6 +1327,11 @@ public:
 // Engine.Inventory: 0x338 bytes
 class AInventory : public AActor {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+
     FString ItemName;
     FString ItemLongName;
     FString MagmaIconName;
@@ -1304,7 +1346,9 @@ public:
 class ASGadget : public AInventory {
 public:
     static UClass PrivateStaticClass;
-
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
     DECLARE_NATIVE(execCanUse)
     DECLARE_NATIVE(execSelectNext)
     DECLARE_NATIVE(execSelectNextPadUp)
@@ -1341,7 +1385,7 @@ public:
     DECLARE_NATIVE(execNativeReplaceLaserDistant)
     DECLARE_NATIVE(execNativeTickTorcheLaser)
     void ReplaceLaserLocal();
-    void SetCoronaColor(FLOAT Scale);   // name invented
+    void UpdateLaserSound(FLOAT Scale); // name invented
 
     USound *SndUse;
     ASLaserBeam *LaserBeam;
@@ -1391,6 +1435,9 @@ public:
 // SBase.SCoronaLight: 0x30c bytes
 class ASCoronaLight : public ALight {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
 };
 
 // Engine.Effects: 0x2f8 bytes
@@ -1676,6 +1723,7 @@ public:
 class APlayerController : public AController {
 public:
     virtual void VirtualSlot83();
+    DECLARE_NATIVE(execStartFadeEffect)
 
     FMatrix RenderWorldToCamera;
     FVector FixedLocation;
@@ -2217,10 +2265,11 @@ public:
 // SBase.SObjective: 0x35c bytes
 class ASObjective : public AActor {
 public:
-    virtual void VirtualSlot78();
+    virtual void Desactivate();
     DECLARE_NATIVE(execNotifyTriggering)
+    void Reset();
+    void ScheduleReset(INT Time);
     void eventEv_AddRemoveObjectiveOnClientHud(UBOOL bAdd);
-    void Activate();
 
     TArray<ASObjectiveTrigger *> Triggers;
     TArray<AZoneInfo *> TriggersERVisibilityZones;
@@ -2307,9 +2356,12 @@ public:
 // SBase.SInteractObject: 0x364 bytes
 class ASInteractObject : public AActor {
 public:
-    virtual void VirtualSlot78();
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+    virtual UBOOL CanUse(ASPlayerController *TheController);
     virtual void VirtualSlot79();
-    UBOOL CanInteract(ASPlayerController *PC); // name invented
 
     FLOAT ItRadius;
     FLOAT ItHeight;
@@ -2332,9 +2384,14 @@ public:
 // SBase.SObjectiveTrigger: 0x3e8 bytes
 class ASObjectiveTrigger : public ASGamePlayObject {
 public:
-    virtual void Activate();    // slot 78, name invented
-    virtual void VirtualSlot79();
-    void eventTriggering(ASBasePawn *Pawn);
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+    virtual void Desactivate();
+    virtual INT GetProgress();  // name invented
+    void eventTriggering(UBOOL Status);
+    void eventDoReset();
 
     FString TriggerName;
     ASObjective *Objective;
@@ -2352,9 +2409,13 @@ public:
 // SBase.SBombTargetObjectiveTrigger: 0x3f4 bytes
 class ASBombTargetObjectiveTrigger : public ASObjectiveTrigger {
 public:
-    virtual void Activate();
-    INT GetProgress();          // slot 70, name invented
-    virtual UBOOL Tick(FLOAT DeltaTime, INT TickType);
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+    virtual void Desactivate();
+    virtual INT GetProgress();
+    virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
 
     UMaterial *AbsentSkin;
     INT i;
@@ -2365,6 +2426,12 @@ public:
 // SBase.SComputerInteraction: 0x374 bytes
 class ASComputerInteraction : public ASInteractObject {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+    virtual UBOOL CanUse(ASPlayerController *TheController);
+
     ASObjectiveTrigger *ObjectiveTrigger;
     FString AccessDenied;
 };
@@ -2372,12 +2439,56 @@ public:
 // SBase.SBombTargetInteraction: 0x374 bytes
 class ASBombTargetInteraction : public ASInteractObject {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+
     FString DescriptionRemove;
     BITFIELD bRemove : 1;
 };
 
+// SBase.SWeapon: 0x37c bytes
+class ASWeapon : public AInventory {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+
+    INT Ammo;
+    INT MaxAmmo;
+    INT PercentDamageRefillable;
+    INT BaseDamage;
+    INT BaseMomentum;
+    INT ShootingRange;
+    INT WeaponJump;
+    BYTE MyDamageType;
+    USound *FireSingleShotSound;
+    USound *ReloadSound;
+    USound *EmptySound;
+    USound *BulletSound;
+    AController *Controller;
+    FLOAT MaxDispersion;
+    FLOAT MinDispersion;
+    FLOAT DispersionActuelle;
+    ASBasePawn *SBPawn;
+};
+
+// SBase.SGoggleBeam: 0x308 bytes
+class ASGoggleBeam : public AActor {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+
+    INT CurrentMode;
+    FRotator offset;
+};
+
 // The enumerated values the units below use, with the packages' names.
-enum { ROLE_Authority = 4 };
+enum { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy, ROLE_Authority };
 enum { PHYS_Walking = 1 };
 enum { SA_ROLLING = 130, SA_ROLL_LAND = 132 };
 
@@ -2423,5 +2534,7 @@ typedef char SizeOfASObjectiveTrigger[sizeof(ASObjectiveTrigger) == 0x3e8 ? 1 : 
 typedef char SizeOfASBombTargetObjectiveTrigger[sizeof(ASBombTargetObjectiveTrigger) == 0x3f4 ? 1 : -1];
 typedef char SizeOfASComputerInteraction[sizeof(ASComputerInteraction) == 0x374 ? 1 : -1];
 typedef char SizeOfASBombTargetInteraction[sizeof(ASBombTargetInteraction) == 0x374 ? 1 : -1];
+typedef char SizeOfASWeapon[sizeof(ASWeapon) == 0x37c ? 1 : -1];
+typedef char SizeOfASGoggleBeam[sizeof(ASGoggleBeam) == 0x308 ? 1 : -1];
 
 #endif // VERSUS_SBASE_ACTOR_LAYOUT_H

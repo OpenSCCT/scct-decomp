@@ -18,8 +18,8 @@ inline UBOOL appIsDigit(TCHAR Char) { return Char >= '0' && Char <= '9'; }
 
 extern INT GUniqueNameCount;    // name invented; at 0x10c92588
 
-// MakeUniqueObjectName, name invented
-FName MakeUniqueObjectName(UClass *Class)
+// MakeUniqueObjectName, name invented; the object's owner is not looked at
+FName MakeUniqueObjectName(UObject *Outer, UClass *Class)
 {
     // The class's name without the digits at its end.
     TCHAR BaseName[NAME_SIZE];
@@ -43,6 +43,6 @@ FName MakeUniqueObjectName(UClass *Class)
 void Escape(void *);
 void Driver_MakeUniqueObjectName(UClass *Class)
 {
-    FName Name = MakeUniqueObjectName(Class);
+    FName Name = MakeUniqueObjectName(Class->GetOuter(), Class);
     Escape(&Name);
 }

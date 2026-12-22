@@ -24,7 +24,7 @@ __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, unsigned int Count);
 }
 
-enum EName { NAME_None = 0, NAME_Log = 588 };
+enum EName { NAME_None = 0, NAME_Color = 90, NAME_InitialState = 526, NAME_Log = 588 };
 
 struct FNameEntry {
     INT Index;
@@ -53,9 +53,10 @@ public:
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
     ~FArray()
     {
-        if (Data)
+        if (Data) {
             GMalloc->Free(Data);
-        Data = 0;
+            Data = 0;
+        }
         ArrayNum = ArrayMax = 0;
     }
     INT Add(INT Count, INT ElementSize);
@@ -73,11 +74,18 @@ public:
 template <class T> class TArray : public FArray {
 public:
     TArray() {}
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
+    ~TArray() { Remove(0, ArrayNum); }
     T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
     const T &operator()(INT Index) const { return static_cast<const T *>(Data)[Index]; }
     T &Last() { return static_cast<T *>(Data)[ArrayNum - 1]; }
     INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
+    using FArray::Remove;
+    void Remove(INT Index, INT Count)
+    {
+        for (INT i = Index; i < Index + Count; i++)
+            (&(*this)(i))->~T();
+        FArray::Remove(Index, Count, sizeof(T));
+    }
     INT AddItem(const T &Item)
     {
         INT Index = Add();

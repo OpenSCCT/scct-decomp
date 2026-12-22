@@ -1,0 +1,91 @@
+// versus_gameservice_friends.cpp -- answering and inviting the game service's friends
+#include "versus_gameservice.h"
+
+#define TEXT_LEAVE_MATCH_FIRST 0x6a
+
+// The room a friend is invited to.
+struct FGameServiceInvitation {
+    INT      unk_0;
+    INT      unk_4;
+    INT      unk_8;
+    INT      PasswordLength;
+    ANSICHAR Password[0x70];
+};
+
+// UGameServiceSubsystem::GetGroupInfo: asks for the room of an invitation.
+void UGameServiceSubsystem::GetGroupInfo(INT Index)
+{
+    Client->unk_4c4 = -1;
+    Client->unk_4fc = Client->Invites(Index).unk_0;
+    Client->unk_4f8 = Client->Invites(Index).unk_4;
+    Client->unk_4f4 = Client->Invites(Index).unk_8;
+    Client->unk_500 = Index;
+    if (Client->unk_c4c && Client->unk_844 != Client->unk_4fc)
+        NotifyOnLineEvent(TEXT_LEAVE_MATCH_FIRST);
+    else
+        Client->UnkFunc_10b3cb10(Client->Invites(Index).unk_8, Client->Invites(Index).unk_0, 0x40);
+}
+
+// UGameServiceSubsystem::SendInvitationToAFriend: invites a friend to the room and its password.
+void UGameServiceSubsystem::SendInvitationToAFriend(INT Index)
+{
+    if (Index > -1 && Index < Client->Friends.Num()) {
+        const ANSICHAR *Name = appToAnsi(Client->Friends(Index).Name, 0);
+        Client->UnkFunc_10b3cc20(Client->unk_83c, Client->GetLobbyId(), Name);
+        ANSICHAR Password[0x80];
+        FGameServiceInvitation Invitation;
+        Invitation.unk_0 = Client->unk_844;
+        Invitation.unk_4 = Client->unk_840;
+        Invitation.unk_8 = Client->unk_83c;
+        INT Size = 0x10;
+        Client->GetGamePassword(Password);
+        Invitation.PasswordLength = strlen(Password);
+        if (Invitation.PasswordLength > 0) {
+            memcpy(Invitation.Password, Password, Invitation.PasswordLength + 1);
+            Size += Invitation.PasswordLength + 1;
+        }
+        Client->UnkFunc_10b3ca60(appToAnsi(Client->Friends(Index).Name, 0), &Invitation, Size);
+    }
+}
+
+// UGameServiceSubsystem::RemoveFriend
+void UGameServiceSubsystem::RemoveFriend(FString Name)
+{
+    Client->UnkFunc_10b3c9e0(appToAnsi(*Name, 0), "", 0);
+    INT Friend = -1;
+    for (INT i = 0; i < Client->unk_638.Num(); i++)
+        if (appStricmp(Client->unk_638(i).Name, *Name) == 0) {
+            Friend = i;
+            break;
+        }
+    if (Friend > -1)
+        Client->unk_638.Remove(Friend);
+}
+
+// UGameServiceSubsystem::VirtualSlot158: accepts the player at this place as a friend.
+void UGameServiceSubsystem::VirtualSlot158(INT Index)
+{
+    if (Index >= 0 && Index < Client->Friends.Num()) {
+        const TCHAR *Name = Client->Friends(Index).Name;
+        Client->UnkFunc_10b3c9f0(appToAnsi(Name, 0));
+        INT Friend = -1;
+        for (INT i = 0; i < Client->unk_638.Num(); i++)
+            if (appStricmp(Client->unk_638(i).Name, Name) == 0) {
+                Friend = i;
+                break;
+            }
+        if (Friend == -1) {
+            INT Added = Client->unk_638.AddZeroed();
+            appStrcpy(Client->unk_638(Added).Name, Name);
+        }
+    }
+}
+
+// Scaffolding for the link, not part of the unit.
+void Driver_Friends(UGameServiceSubsystem *Service, FString *Texts, INT Index)
+{
+    Service->UGameServiceSubsystem::GetGroupInfo(Index);
+    Service->UGameServiceSubsystem::SendInvitationToAFriend(Index);
+    Service->UGameServiceSubsystem::RemoveFriend(Texts[0]);
+    Service->UGameServiceSubsystem::VirtualSlot158(Index);
+}

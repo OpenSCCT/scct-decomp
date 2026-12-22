@@ -40,7 +40,7 @@ public:
     virtual void VirtualSlot44();
     virtual UBOOL IsOverlapping(AActor *Other, FCheckResult *Hit = 0);
     virtual void VirtualSlot46();
-    virtual void SetBase(AActor *NewBase, FVector NewFloor = FVector(0, 0, 1), UBOOL bNotifyActor = 1);
+    virtual void SetBase(AActor *NewBase, const FVector &NewFloor, UBOOL bNotifyActor = 1);
     virtual void NotifyAnimEnd(INT Channel);
     virtual void UpdateAnimation(FLOAT DeltaSeconds);
     virtual void FinishAnim();

@@ -78,8 +78,7 @@ public:
     __forceinline INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
     void Remove(INT Index)
     {
-        T *Element = &(*this)(Index);
-        memmove(Element, Element + 1, (ArrayNum - Index - 1) * sizeof(T));
+        memmove(&(*this)(Index), &(*this)(Index + 1), (ArrayNum - Index - 1) * sizeof(T));
         if (--ArrayNum == 0) {
             GMalloc->Free(Data);
             Data = 0;
@@ -188,6 +187,32 @@ public:
 
 class UViewport : public UObject {
 public:
+    virtual ~UViewport();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+    virtual void *GetWindow();          // slot 45, invented name
+
     BYTE               unk_28[0x8];
     APlayerController *Actor;           // +0x30
 };
@@ -222,7 +247,8 @@ public:
     virtual FLOAT GetDuration();        // slot 22
 
     TLazyArray<BYTE> Data;              // +0x28, the wave file
-    BYTE  unk_40[0x1c];
+    BYTE  unk_40[0x18];
+    FLOAT Duration;                     // +0x58, seconds
     INT   Handle;                       // +0x5c, 1 + the sample or stream index
     DWORD Flags;                        // +0x60, SOUND_ values
     FLOAT Volume;                       // +0x64
@@ -373,13 +399,15 @@ struct FSoundSource {
 
 enum ESourceState {
     SOURCESTATE_Stopped = 0,
-    SOURCESTATE_Playing = 2
+    SOURCESTATE_Playing = 2,
+    SOURCESTATE_Paused = 3
 };
 
 enum ESourceFlags {
     SOURCE_Loop = 2,
     SOURCE_Stream = 4,                  // played through a stream, not through Buffer
-    SOURCE_Music = 8                    // follows the music volume
+    SOURCE_Music = 8,                   // follows the music volume
+    SOURCE_Unpositioned = 0x10          // has no place in the level
 };
 
 // A sound whose samples are in memory: 0x28 bytes. Its first members describe a wave file.
@@ -402,10 +430,11 @@ struct FSoundSample {
 struct FSoundStream {
     IDirectSoundBuffer *Buffer;
     INT                 FileIndex;      // +0x4
-    BYTE                unk_8[0x4];
+    DWORD               Flags;          // +0x8, SOURCE_ values
     INT                 bPlaying;       // +0xc
     INT                 State;          // +0x10, ESourceState
-    BYTE                unk_14[0x8];
+    INT                 unk_14;
+    BYTE                unk_18[0x4];
     INT                 bReserved;      // +0x1c
     void               *unk_20;
     INT                 Frequency;      // +0x24
@@ -448,11 +477,20 @@ public:
     UBOOL EnableEAX(UBOOL bEnable);
     void SetRolloffFactor(FLOAT Factor);
     void SetEffect(UI3DL2Listener *Effect);
+    UBOOL HasBusyStreams()
+    {
+        for (INT i = 0; i < Streams.Num(); i++) {
+            if (Streams(i).bReserved)
+                return 1;
+        }
+        return 0;
+    }
     UBOOL LoadSound(USound *Sound);
     void UnloadSound(USound *Sound);
     void SetVolume(FSoundSource *Source, FLOAT Volume);
     void SetPitch(FSoundSource *Source, FLOAT Pitch);
     void SetOcclusion(FSoundSource *Source, const FSoundOcclusion *Occlusion, FLOAT Volume);
+    UBOOL CreateSource(FSoundSource *Source);
     void PlaySource(FSoundSource *Source);
     void StopSource(FSoundSource *Source);
     UBOOL IsFinished(FSoundSource *Source);
@@ -460,6 +498,13 @@ public:
     INT OpenStream(USound *Sound);
     INT AllocateStream();
     void CloseUnusedStreams();
+    void PauseSource(FSoundSource *Source)
+    {
+        if (Source->Flags & SOURCE_Stream)
+            Streams(Source->Sound->Handle - 1).State = SOURCESTATE_Paused;
+        else
+            Source->Buffer->Stop();
+    }
     void ChangeVoiceChatter(BYTE Id, UBOOL bAdd);
     void EnterVoiceChat(UViewport *Viewport);
     void MuteVoiceChatter(BYTE Id, UBOOL bMute);
@@ -528,7 +573,7 @@ public:
     virtual void MuteVoiceChatter(BYTE Id, UBOOL bMute);
     virtual UBOOL IsVoiceChatter(BYTE Id);                          // slot 40, invented name
     virtual void OpenOwnVoice(UBOOL bOpen);                         // slot 41, invented name
-    virtual void VirtualSlot42();
+    virtual void SetVoiceMask(INT Mask);                            // slot 42, invented name
     virtual BYTE GetVoiceMask();
     virtual void VirtualSlot44();
     virtual UBOOL IsVoiceToSpeakers();
@@ -548,13 +593,14 @@ public:
     virtual void SetVoiceVolume(FLOAT Volume);
     virtual UBOOL IsEAXEnabled();
     virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
+    virtual void SetZoom(FLOAT Zoom);                               // slot 62, invented name
+    virtual void SetWeirdSounds(FLOAT Amount);                      // slot 63, invented name
     virtual void VirtualSlot64();
     virtual void VirtualSlot65();
     virtual void VirtualSlot66();
     virtual void VirtualSlot67();
     virtual void Mute();                                            // slot 68, invented name
+    virtual void FadeOut();                                         // slot 69, invented name
 };
 
 class UUNIAudioSubsystem : public UAudioSubsystem {
@@ -585,6 +631,8 @@ public:
     UBOOL StartSound(AActor *Actor, INT Id, USound *Sound, const FVector &Location, FLOAT Volume,
                      FLOAT Radius, FLOAT Pitch, DWORD Flags, FLOAT unk_20, FLOAT unk_24,
                      INT unk_28, FSoundSequence *Sequence);
+    void SetEAX(UBOOL bEnable);
+    void Restart(UBOOL bInUseEAX, UBOOL bInUseHardware);
     void UpdateMusicVolume();
     void StopSource(INT Index);
 
@@ -593,7 +641,8 @@ public:
     FVector          ListenerLocation;  // +0x44, guess
     BYTE             unk_50[0x4];
     USound          *CurrentMusic;      // +0x54
-    BYTE             unk_58[0x10];
+    UI3DL2Listener  *Effect;            // +0x58, guess
+    BYTE             unk_5c[0xc];
     TArray<AActor *> unk_68;
     FSurfaceSound    Surfaces[11];      // +0x74, guess: one for each surface type
     BYTE             unk_f8[0x8];
@@ -615,7 +664,8 @@ public:
     UBOOL            UseHardwareMixing;
     UBOOL            DisablePitch;
     UBOOL            LowQualitySound;
-    BYTE             unk_1a4[0x3c];
+    INT              MusicSource;       // +0x1a4, 1 + the source that plays the music, or 0
+    BYTE             unk_1a8[0x38];
 };
 
 #endif

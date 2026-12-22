@@ -52,12 +52,24 @@ struct FSplitPoint {
     FSplitPoint(FLOAT InPosition, INT InCount) : Position(InPosition), Count(InCount) {}
 };
 
+// An array of pointers that can free what they point to.
+template<class T> class TPointerArray : public TArray<T *> {
+public:
+    // FAKEMATCH: the original's way of keeping an exception frame out of the caller, which is not
+    // known; throw() has the same effect.
+    void DeleteAll() throw()
+    {
+        for (INT i = 0; i < Num(); i++)
+            delete (*this)(i);
+    }
+};
+
 // The places along one axis at which the number of elements changes.
 class FAxisProfile {
 public:
     FGeometricBuildNode *Node;
     INT Axis;
-    TArray<FSplitPoint *> Points;
+    TPointerArray<FSplitPoint> Points;
 
     FAxisProfile(FGeometricBuildNode *InNode, INT InAxis);
     ~FAxisProfile();

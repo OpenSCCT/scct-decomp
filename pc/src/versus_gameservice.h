@@ -53,13 +53,13 @@ inline void *appRealloc(void *Original, DWORD Count, const TCHAR *Tag)
 // The engine's names for the string routines of the C library
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 inline INT appStrcmp(const TCHAR *A, const TCHAR *B) { return wcscmp(A, B); }
-inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
 inline void appStrncpy(TCHAR *Dest, const TCHAR *Src, INT Count)
 {
     wcsncpy(Dest, Src, Count);
     Dest[Count - 1] = 0;
 }
 
+inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
 ANSICHAR *__cdecl appToAnsi(const TCHAR *Src, ANSICHAR *Dest);
 TCHAR *__cdecl appFromAnsi(const ANSICHAR *Src, TCHAR *Dest);
 DOUBLE __cdecl appSeconds();
@@ -74,6 +74,11 @@ public:
     INT   ArrayMax;
 
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
+    ~FArray()
+    {
+        if (Data)
+            GMalloc->Free(Data);
+    }
     INT Add(INT Count, INT ElementSize);
     INT AddZeroed(INT ElementSize, INT Count);
     void Insert(INT Index, INT Count, INT ElementSize);
@@ -105,6 +110,12 @@ public:
     INT Num() const { return ArrayNum; }
     T &operator()(INT Index) { return ((T *)Data)[Index]; }
     const T &operator()(INT Index) const { return ((T *)Data)[Index]; }
+    void Insert(INT Index, INT Count = 1) { FArray::Insert(Index, Count, sizeof(T)); }
+    void InsertItem(INT Index, const T &Item)
+    {
+        FArray::Insert(Index, 1, sizeof(T));
+        (*this)(Index) = Item;
+    }
     void Remove(INT Index, INT Count = 1);
     INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
     void Reset();
@@ -627,22 +638,12 @@ public:
         return CurrentLobby < Lobbies->Num() ? (*Lobbies)(CurrentLobby).unk_4 : 0;
     }
 
-    // The place in the friend list of the player with this name, or -1.
-    INT FindFriend(const FString &Name)
+    // The share of the last matches the player finished, or -1 while there are fewer than ten.
+    INT GetFinishedPercent()
     {
-        for (INT i = 0; i < unk_638.Num(); i++)
-            if (appStricmp(unk_638(i).Name, *Name) == 0)
-                return i;
-        return -1;
-    }
-
-    // The place in the list of ignored players of the player with this name, or -1.
-    INT FindIgnored(const FString &Name)
-    {
-        for (INT i = 0; i < BlackList.Num(); i++)
-            if (appStricmp(BlackList(i).Name, *Name) == 0)
-                return i;
-        return -1;
+        INT Started = unk_cb4;
+        INT Finished = Started - unk_cb8;
+        return Started >= 10 ? Finished * 100 / Started : -1;
     }
 
     void RemoveInvite(INT Index)
@@ -761,9 +762,11 @@ public:
     virtual void VirtualSlot49();
     virtual void LeaveLobby();
     virtual void VirtualSlot51();
-    virtual INT MatchQuery(FString A, INT B, INT C, INT D, INT E, INT F, INT G, FString H, INT I,
-                           INT J, INT K, INT L, INT M, INT N, INT O, INT P, INT Q);
-    virtual void VirtualSlot53();
+    virtual INT MatchQuery(FString MapName, INT GameModes, INT LadderGame, INT LowerLevel,
+                           INT UpperLevel, INT PlayerLevel, INT LobbyIndex, FString ServerName,
+                           INT Private, INT unk_1, INT unk_2, INT bAnyVersion, INT bFull,
+                           INT bCheckBlackList, INT Alternate, INT Tutor, INT PlayerTime);
+    virtual INT MatchQueryGetNumMatch(INT LobbyIndex);
     virtual FString GetMatchMapPublicName(INT Index, INT Unused);
     virtual FString GetMatchServerName(INT Index, INT Unused);
     virtual FString GetMatchMapName(INT Index, INT Unused);
@@ -941,8 +944,10 @@ public:
     virtual INT AddAccount(const FString &Name, const FString &Password, INT bLogin);
     virtual void SetAccountFlag(INT Index, INT bSet);
     virtual void LeaveLobby();
-    virtual INT MatchQuery(FString A, INT B, INT C, INT D, INT E, INT F, INT G, FString H, INT I,
-                           INT J, INT K, INT L, INT M, INT N, INT O, INT P, INT Q);
+    virtual INT MatchQuery(FString MapName, INT GameModes, INT LadderGame, INT LowerLevel,
+                           INT UpperLevel, INT PlayerLevel, INT LobbyIndex, FString ServerName,
+                           INT Private, INT unk_1, INT unk_2, INT bAnyVersion, INT bFull,
+                           INT bCheckBlackList, INT Alternate, INT Tutor, INT PlayerTime);
     virtual FString GetMatchMapPublicName(INT Index, INT Unused);
     virtual FString GetMatchServerName(INT Index, INT Unused);
     virtual FString GetMatchMapName(INT Index, INT Unused);
@@ -1010,8 +1015,10 @@ public:
     void AddResult(APlayerReplicationInfo *PRI, BYTE bLeft);
     void SetPlayerGadgets(APlayerReplicationInfo *PRI);
     void SendLadderStats();
+    void SetLadderColumns(INT Team);
     void SendMatchResults();
     void RequestLadderScores();
+    INT GetLevelBracket(INT Level);
     INT SendResults(BYTE bAborted);
     INT SendGroup(const INT *Values, INT Count, INT Kind);
     void SendSession();

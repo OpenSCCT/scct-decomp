@@ -113,7 +113,7 @@ namespace _STL {
 
         T& front()
         {
-            return *begin();
+            return Header.Data->Next->Value;
         }
 
         node* create_node( const T& Value );

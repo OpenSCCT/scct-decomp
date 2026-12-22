@@ -63,6 +63,71 @@
     }
   },
   {
+    "id": "versus-actor-view-rotation",
+    "offset": 1185840,
+    "size": 77,
+    "inputs": [
+      "src/versus_actor_view_rotation.cpp",
+      "src/versus_sbase_actor_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?GetViewRotation@AActor@@QAE?AUFRotator@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_view_rotation_70lx.obj src/versus_actor_view_rotation.cpp",
+    "identification": "Returns the rotation of a pawn's controller, or the actor's own rotation; it takes no name from evidence, so GetViewRotation is invented",
+    "link_bindings": {
+      "?PrivateStaticClass@APawn@@2VUClass@@A": {
+        "va": 281810280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@APawn@@2VUClass@@A+0x10c": {
+        "va": 281810548,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_GetViewRotation@@YAXPAPAVAActor@@PAUFRotator@@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@APawn@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          4,
+          "abs",
+          "?PrivateStaticClass@APawn@@2VUClass@@A"
+        ],
+        [
+          20,
+          "abs",
+          "?PrivateStaticClass@APawn@@2VUClass@@A+0x10c"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@APawn@@2VUClass@@A": 268439808,
+        "?PrivateStaticClass@APawn@@2VUClass@@A+0x10c": 268440076
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0322dd6e03c3e639948edcca465a5bdd4990178c9c100d3fe80e4fffa58766d5",
+      "inputs_sha256": "5989e2ddf51c83a4fb3e3a295acdf5a651edb782587087e49c1fe431d5a2dc84"
+    }
+  },
+  {
     "id": "versus-vd-1218e0",
     "offset": 1186016,
     "size": 54,
@@ -2897,6 +2962,62 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-level-find-local-player",
+    "offset": 1191520,
+    "size": 115,
+    "inputs": [
+      "src/versus_level_local_player.cpp",
+      "src/versus_sbase_actor_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_level_local_player_70lgx.obj src/versus_level_local_player.cpp",
+    "identification": "Finds the player controller whose Player is a UViewport and stores it in LevelInfo.LocalPlayerController; the member name is the script package's, the function name is invented",
+    "link_bindings": {
+      "?PrivateStaticClass@UViewport@@2VUClass@@A": {
+        "va": 281790768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_FindLocalPlayerController@@YAXPAVALevelInfo@@@Z",
+        "?Driver_FindLocalPlayerController2@@YAXPAPAVALevelInfo@@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@UViewport@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          81,
+          "abs",
+          "?PrivateStaticClass@UViewport@@2VUClass@@A"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@UViewport@@2VUClass@@A": 268439728
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6793e24c8935b21e8a58c23c9871a17cf19d78add53efd53c9bd904fe6fad37e",
+      "inputs_sha256": "4efba83a8351426734d1a81d0ddf4fbfe23b8f208afebbe6cad488e1bb9b0e50"
     }
   },
   {

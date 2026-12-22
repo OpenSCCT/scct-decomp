@@ -276,6 +276,7 @@ public:
     LONG LastlParam;
     LONG unk_38;
 
+    operator HWND() const { return hWnd; }
     // Destroys the window once: marks it, then calls its destroy function.
     void MaybeDestroy()
     {

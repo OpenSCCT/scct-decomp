@@ -144,6 +144,8 @@ public:
 
 class UBoolProperty : public UProperty {
 public:
+    DWORD BitMask;
+
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
@@ -152,6 +154,18 @@ class UByteProperty : public UProperty {
 public:
     UEnum *Enum;
 
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+};
+
+class UIntProperty : public UProperty {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+};
+
+class UFloatProperty : public UProperty {
+public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };

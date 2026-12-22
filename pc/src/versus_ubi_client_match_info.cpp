@@ -8,10 +8,9 @@
 BYTE FUbiClient::StartThread()
 {
     EnterCriticalSection(&ThreadSection);
-    FUbiThread *Worker = &Thread;
-    Worker->SetSuspended(0);
-    Worker->Close();
-    bThreadRunning = Worker->Create(0, 0) >= 0;
+    SetSuspended(0);
+    Close();
+    bThreadRunning = Create(0, 0) >= 0;
     LeaveCriticalSection(&ThreadSection);
     return bThreadRunning;
 }
@@ -20,10 +19,9 @@ BYTE FUbiClient::StartThread()
 void FUbiClient::StopThread()
 {
     EnterCriticalSection(&ThreadSection);
-    FUbiThread *Worker = &Thread;
-    Worker->SignalStop();
-    Worker->WaitForStop(3000);
-    Worker->Close();
+    SignalStop();
+    WaitForStop(3000);
+    Close();
     bThreadRunning = 0;
     LeaveCriticalSection(&ThreadSection);
 }

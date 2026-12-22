@@ -22,7 +22,7 @@ public:
     FString Host;                   // +0x0c
     INT     Port;                   // +0x18
     FString Map;                    // +0x1c
-    BYTE    unk_28[0x4c - 0x28];
+    BYTE    unk_28[0x44 - 0x28];
 
     FURL(const TCHAR *Filename = 0);
     FURL(const FURL &Other);
@@ -50,7 +50,7 @@ public:
     BYTE             unk_30[0x6c - 0x30];
     EConnectionState State;         // +0x6c
     FURL             URL;           // +0x70
-    INT              unk_bc;
+    BYTE             unk_b4[0xc0 - 0xb4];
     INT              MaxPacket;     // +0xc0
     INT              PacketOverhead;    // +0xc4
     BYTE             unk_c8[0x49e0 - 0xc8];

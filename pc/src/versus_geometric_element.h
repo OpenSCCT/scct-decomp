@@ -182,7 +182,8 @@ public:
 class FHandOverHandElement : public FLedgeElement {
 public:
 #ifdef GEOMETRIC_ELEMENT_FROM_POINTS
-    FHandOverHandElement(const FVector &InStart, const FVector &InEnd) : FLedgeElement(InStart, InEnd) {}
+    FHandOverHandElement(const FVector &InStart, const FVector &InEnd)
+        : FLedgeElement(InStart, InEnd) {}
 #endif
 
     virtual INT GetKind();
