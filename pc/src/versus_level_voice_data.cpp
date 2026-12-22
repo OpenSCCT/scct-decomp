@@ -32,19 +32,31 @@ public:
     UnnamedNetOwner *NetDriver;
 };
 
+// Passes a message on to the players. guess: the last parameter is the connection it came from.
+inline INT ForwardVoice(UnnamedNetOwner *Driver, const BYTE *Data, INT Count,
+                        UnnamedClass_10ea50 *Sender)
+{
+    return Driver->UnkFunc_109ef430(Data, Count, (UnkConnection *)Sender);
+}
+
+// Hands a message to the server, when there is a connection to one.
+inline INT AppendVoice(UnnamedClass_10ea50 *Connection, const BYTE *Data, INT Count)
+{
+    if (Connection)
+        return Connection->AppendString(Data, Count);
+    return 0;
+}
+
 // ULevel::SendVoiceData
 // A client hands the data to its server connection; the server passes it on to the players.
 INT ULevel::SendVoiceData(const BYTE *Data, INT Count)
 {
     UnnamedNetOwner *Driver = NetDriver;
-    if (Driver) {
-        if (!Driver->ServerConnection)
-            return Driver->UnkFunc_109ef430(Data, Count, 0);
-        UnnamedClass_10ea50 *Connection = NetDriver->ServerConnection;
-        if (Connection)
-            return Connection->AppendString(Data, Count);
-    }
-    return 0;
+    if (!Driver)
+        return 0;
+    if (!Driver->ServerConnection)
+        return ForwardVoice(NetDriver, Data, Count, NetDriver->ServerConnection);
+    return AppendVoice(NetDriver->ServerConnection, Data, Count);
 }
 
 // ULevel::ReceiveVoiceData

@@ -6,6 +6,9 @@ struct FName;
 
 #include "versus_sbase_flash_grenade.h"
 
+// The same global as GMath_UnitZ, whose address something in the program takes.
+extern const FVector *GMathUnitZ;
+
 enum { PHYS_None = 0 };
 enum { SPAWNOFFENSE, SPAWNDEFENSE };
 enum { TRACE_FlashBlocks = 0x80086 };       // name invented
@@ -36,9 +39,9 @@ void ASProjFlashBang::Explode(const FVector &HitLocation, const FVector &HitNorm
     Parms.Damage = 0;
     Parms.Momentum = GMath_Zero;
     Parms.InstigatedBy = Instigator;
-    Parms.HitLocation = Location;
     Parms.DamageType = DAMAGE_Flash;
     Parms.PillTag = 0;
+    Parms.HitLocation = Location;
     Parms.PercentDamageRefillable = PercentDamageRefillable;
 
     while (i < GetLevel()->NetworkActors.Num()) {
@@ -48,8 +51,8 @@ void ASProjFlashBang::Explode(const FVector &HitLocation, const FVector &HitNorm
         ASPlayerController *Controller = (ASPlayerController *)Actor;
         if (Controller->SPawnType != SPAWNDEFENSE || !Controller->SBPawn)
             continue;
-        ASBasePawn *Pawn = Controller->SBPawn;
-        if ((Pawn->Location - Location).Size() < Range) {
+        if ((Controller->SBPawn->Location - Location).Size() < Range) {
+            ASBasePawn *Pawn = Controller->SBPawn;
             FVector Eye = Pawn->Location + GMath_UnitZ * Pawn->EyeHeight + Pawn->WalkBob;
             FCoords Coords = GMath.UnitCoords / Pawn->Rotation;
             FVector Direction = (Location - Eye).SafeNormalInPlace();
@@ -96,7 +99,7 @@ void ASProjFlashBang::ProcessTouch(AActor *Other, const FVector &HitLocation,
     if (IsKindOf(Other, APawn::StaticClass())) {
         if (Role == ROLE_Authority) {
             bBounce = 0;
-            SetPhysics(PHYS_None, 0, GMath_UnitZ);
+            SetPhysics(PHYS_None, 0, *GMathUnitZ);
             FVector Direction = Velocity.SafeNormal();
             Explode(Location - Direction * 100.0f, GMath_Zero);
         } else {
@@ -109,10 +112,9 @@ void ASProjFlashBang::ProcessTouch(AActor *Other, const FVector &HitLocation,
 
 // Scaffolding for the link, not part of the unit.
 void Escape(const void *);
-extern const FVector *GMathZero;
 void Driver_FlashGrenade(ASProjFlashBang *Grenade, FVector *V)
 {
-    Escape(&GMathZero);
+    Escape(&GMathUnitZ);
     Escape(&GMath);
     Grenade->ASProjFlashBang::Explode(V[0], V[1]);
     Grenade->ASProjFlashBang::HitWall(V[0], Grenade);

@@ -86,7 +86,7 @@ public:
     ~FString();
     FString &operator=(const FString &Other);
     FString &operator=(const TCHAR *Text);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
+    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
     INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
 };
 
@@ -186,9 +186,7 @@ struct FPackageInfo {
 
 class UPackageMap : public UObject {
 public:
-    // FAKEMATCH: the original is an ordinary member (0x5a260), which the link passes `this` on the
-    // stack.
-    void Copy(const UPackageMap &Other);
+    void Copy(const UPackageMap &Other);    // 0x5a260
 
     TArray<FPackageInfo> List;      // +0x28
 };

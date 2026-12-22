@@ -152,6 +152,22 @@ int clConfigFile::GetNumber( const char* Section, const char* Key, int Default )
     return Default;
 }
 
+// clConfigFile::Set: puts a value in a section, which is made when it is not there.
+void clConfigFile::Set( const char* Section, const char* Key, const char* Value )
+{
+    iterator Found = find( Section );
+
+    if ( Found != end() ) {
+        ( *Found ).second->Set( Key, Value );
+    } else {
+        clSection* Created = new clSection( Section, Count );
+
+        Count++;
+        Created->Set( Key, Value );
+        ( *this )[Section] = Created;
+    }
+}
+
 // clConfigFile::ParseSection: takes the name out of a line such as "[Name]".
 bool clConfigFile::ParseSection( const char* Line, char* Name )
 {

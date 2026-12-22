@@ -2707,4 +2707,16 @@ typedef char SizeOfASOrientableObject[sizeof(ASOrientableObject) == 0x3a8 ? 1 : 
 typedef char SizeOfASStickyCam[sizeof(ASStickyCam) == 0x3c0 ? 1 : -1];
 typedef char SizeOfASCamNetwork[sizeof(ASCamNetwork) == 0x438 ? 1 : -1];
 
+// Watches the pawn, or the controller itself without one, once what it watched is gone. Name
+// invented.
+__forceinline void ASPlayerController::ValidateViewTarget()
+{
+    if (!Pawn || !ViewTarget || ViewTarget->bDeleteMe) {
+        if (Pawn && !Pawn->bDeleteMe)
+            SetViewTarget(Pawn);
+        else
+            SetViewTarget(this);
+    }
+}
+
 #endif // VERSUS_SPLAYER_MOVES_H

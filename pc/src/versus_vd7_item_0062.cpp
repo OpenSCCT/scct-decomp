@@ -1,5 +1,5 @@
 // Work item w4_0062: Versus RVA 0x135da0-0x136234 (VC7.0 /GL, linked /LTCG).
-// Unreal Engine 2 antiportal visibility helpers (UnRenderVisibility.cpp):
+// Antiportal visibility helpers:
 //   0x135da0  BuildAntiPortalVolume
 //   0x136100  AddAntiPortals (neutral function/class names)
 
@@ -27,7 +27,9 @@ extern const TCHAR MemChunk_Tag[];
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-// FMemStack (UE2 Core/UnMem.h).
+// Memory stack. The layout follows the retail code of FreeChunks (0x57830)
+// and AllocateNewChunk (0x577c0).
+// No evidence is on file for the names of the types and their members.
 struct FTaggedMemory
 {
     FTaggedMemory *Next;
@@ -73,7 +75,7 @@ template <class T> inline T *New(FMemStack &Mem, INT Count = 1, INT Align = DEFA
     return (T *)Mem.PushBytes(Count * sizeof(T), Align);
 }
 
-// FArray / TArray (UE2 Core/UnTemplate.h).
+// Array: data pointer, element count and capacity.
 class FArray
 {
 public:
@@ -90,7 +92,7 @@ public:
     const T &operator()(INT i) const { return ((const T *)Data)[i]; }
 };
 
-// Math types (UE2 Core/UnMath.h).
+// Math types.
 struct FMatrix;
 
 struct FVector
@@ -153,7 +155,7 @@ struct FBox
     __declspec(noinline) void GetCenterAndExtents(FVector &Center, FVector &Extents) const;
 };
 
-// Convex volume (UE2 UnMath.h / UnRenderVisibility.h).
+// Convex volume: its bounding planes and their number. No evidence is on file for these names.
 struct FConvexVolume
 {
     FPlane BoundingPlanes[32];

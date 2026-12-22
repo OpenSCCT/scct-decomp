@@ -4609,6 +4609,37 @@
     }
   },
   {
+    "id": "versus-window-button-notification",
+    "offset": 2174800,
+    "size": 141,
+    "inputs": [
+      "src/versus_window_control_notifications.cpp",
+      "src/versus_window_control_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot9@WButton@@UAEKIIJ@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_window_control_notifications_70x.obj src/versus_window_control_notifications.cpp",
+    "identification": "Slot 9 of WButton and WTrackBar calls a delegate for each notification. Class names come from the registered window classes, the slot from the vtable. The function name is invented from what it does.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "80e258608e90c1650de4896e27edd09b03566b90f9c2fe4ce4c521c26ee74413",
+      "inputs_sha256": "83553f5def5323656e761ee0d56722b4e6486c92b35158496a8d39618ead82a3"
+    }
+  },
+  {
     "id": "versus-window-cool-button-on-destroy",
     "offset": 2174944,
     "size": 23,
@@ -8786,6 +8817,81 @@
     }
   },
   {
+    "id": "versus-window-static-procedure",
+    "offset": 2180368,
+    "size": 274,
+    "inputs": [
+      "src/versus_window_static_procedure.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_window_static_procedure_70xgf.obj src/versus_window_static_procedure.cpp",
+    "identification": "The window procedure the package registers for its classes: finds the WWindow of a handle. Its name was already used by the registration units.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GWindows@@3V?$TArray@PAVWWindow@@@@A": {
+        "va": 281638764,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?$S1@?4??StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z@4IA": {
+        "va": 282383972,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG1044": {
+        "va": 281289368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__RegisterWindowMessageW@4": {
+        "va": 281496640,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AutoPlayMessage@?4??StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z@4IA": {
+        "va": 282383968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__SetWindowLongW@12": {
+        "va": 281496672,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__GetWindowLongW@8": {
+        "va": 281496604,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GIsCriticalError@@3KA": {
+        "va": 281635072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__DefWindowProcW@16": {
+        "va": 281496560,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_private_strings": {
+      "$SG1044": {
+        "utf16": 40
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e04b458f7899ee6d7df5dda77661403e1eaf5c9a22d0c9bcd8b67d58c5040dce",
+      "inputs_sha256": "ef812f104f73bc92d91fd96e18f5fe9c96f5e1af325a5e05593ba0e78ff05c59"
+    }
+  },
+  {
     "id": "versus-window-register-class",
     "offset": 2180656,
     "size": 128,
@@ -9492,6 +9598,34 @@
     "match": {
       "bytes_sha256": "6039613527867e2c7337ff98010f8ad819fc1078e48a96b0f8cf3deb24698bad",
       "inputs_sha256": "48374707342ef699672c0cbf42867d3a40ca99ace7d04378bacbbe446f02b834"
+    }
+  },
+  {
+    "id": "versus-window-serialize",
+    "offset": 2181552,
+    "size": 18,
+    "inputs": [
+      "src/versus_window_serialize.cpp",
+      "src/versus_property_items.h",
+      "src/versus_property_core.h",
+      "src/versus_property_classes.h"
+    ],
+    "rebuilt_symbol": "?Serialize@WWindow@@UAEXAAVFArchive@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_window_serialize_70x.obj src/versus_window_serialize.cpp",
+    "identification": "WWindow slot 3: hands the window's name to the archive.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a90607f4b4b0deebfd36c3e9dd44f69183c5dceaee8402f88073efe29be06e80",
+      "inputs_sha256": "bd0a43409ea4a686bec0ff18d08b3f05a7ffc6bbf6bdbbd7ccab38d8f6482d43"
     }
   },
   {
@@ -11020,6 +11154,578 @@
     }
   },
   {
+    "id": "versus-window-edit-terminal-char",
+    "offset": 2185872,
+    "size": 48,
+    "inputs": [
+      "src/versus_window_terminal_commands.cpp",
+      "src/versus_window_control_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot22@WEditTerminal@@UAEXG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/versus_window_terminal_commands_70lgf.obj src/versus_window_terminal_commands.cpp",
+    "identification": "The command line of WTerminal and of its edit box, whose handlers throw NoRoute to stop the message. Class names come from the registered window classes, the slot from the vtable. The function name is invented from what it does.",
+    "link_bindings": {
+      "__TI2PAG": {
+        "va": 281139568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CT??_R0PAG@84+0xfb8": {
+        "va": 281289904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CxxThrowException@8": {
+        "va": 280509206,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Paste@WTerminal@@UAEXXZ",
+        "?TypeChar@WTerminal@@UAEXG@Z",
+        "?VirtualSlot22@WEditTerminal@@UAEXG@Z",
+        "?OnRightButtonDown@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot26@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot28@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot16@WTerminal@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?Initialized@FName@@2KA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?PerformCreateWindowEx@WWindow@@QAEXKPBGKHHHHPAUHWND__@@PAUHMENU__@@PAUHINSTANCE__@@@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?appClipboardPaste@@YA?AVFString@@XZ",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?hInstance@@3PAXA",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "__CxxThrowException@8",
+        "__chkstk",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__GetStockObject@4",
+        "__imp__MoveWindow@24",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1088,
+      "rebuilt_address": 268439616,
+      "fields": [
+        [
+          23,
+          "abs",
+          "__TI2PAG"
+        ],
+        [
+          36,
+          "abs",
+          "__CT??_R0PAG@84+0xfb8"
+        ],
+        [
+          41,
+          "rel32",
+          "__CxxThrowException@8"
+        ]
+      ],
+      "symbols": {
+        "__TI2PAG": 268443664,
+        "__CT??_R0PAG@84+0xfb8": 268447744,
+        "__CxxThrowException@8": 268441223
+      },
+      "writable_strings": {
+        "__CT??_R0PAG@84+0xfb8": 16
+      }
+    },
+    "ltcg_callees": [
+      "versus-window-edit-replace-selection",
+      "versus-outputdevice-log"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7ad5c3cd5b1d36d5b9d76b5f1c4e0f41f922c073500c8451e762d65a02d1bd9e",
+      "inputs_sha256": "c2a8ef547d8bd9d84f5d0f3a13da332f8f8f745de64fe9b2c42e68864688d0d5"
+    }
+  },
+  {
+    "id": "versus-window-edit-terminal-right-button",
+    "offset": 2185920,
+    "size": 24,
+    "inputs": [
+      "src/versus_window_terminal_commands.cpp",
+      "src/versus_window_control_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?OnRightButtonDown@WEditTerminal@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/versus_window_terminal_commands_70lgf.obj src/versus_window_terminal_commands.cpp",
+    "identification": "The command line of WTerminal and of its edit box, whose handlers throw NoRoute to stop the message. Class names come from the registered window classes, the slot from the vtable. The function name is invented from what it does.",
+    "link_bindings": {
+      "__TI2PAG": {
+        "va": 281139568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CT??_R0PAG@84+0xfc8": {
+        "va": 281289920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CxxThrowException@8": {
+        "va": 280509206,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Paste@WTerminal@@UAEXXZ",
+        "?TypeChar@WTerminal@@UAEXG@Z",
+        "?VirtualSlot22@WEditTerminal@@UAEXG@Z",
+        "?OnRightButtonDown@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot26@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot28@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot16@WTerminal@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?Initialized@FName@@2KA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?PerformCreateWindowEx@WWindow@@QAEXKPBGKHHHHPAUHWND__@@PAUHMENU__@@PAUHINSTANCE__@@@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?appClipboardPaste@@YA?AVFString@@XZ",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?hInstance@@3PAXA",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "__CxxThrowException@8",
+        "__chkstk",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__GetStockObject@4",
+        "__imp__MoveWindow@24",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1136,
+      "rebuilt_address": 268439664,
+      "fields": [
+        [
+          2,
+          "abs",
+          "__TI2PAG"
+        ],
+        [
+          15,
+          "abs",
+          "__CT??_R0PAG@84+0xfc8"
+        ],
+        [
+          20,
+          "rel32",
+          "__CxxThrowException@8"
+        ]
+      ],
+      "symbols": {
+        "__TI2PAG": 268443664,
+        "__CT??_R0PAG@84+0xfc8": 268447760,
+        "__CxxThrowException@8": 268441223
+      },
+      "writable_strings": {
+        "__CT??_R0PAG@84+0xfc8": 16
+      }
+    },
+    "ltcg_callees": [
+      "versus-window-edit-replace-selection",
+      "versus-outputdevice-log"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ba6a821bf54840fb95f40acb9b6c72eb4dc2e840914fc69eecd25fecbd80af3c",
+      "inputs_sha256": "125a70ed90e696d27ce000067fcdffcb4422c3549e51f47a9d018e849afc4a55"
+    }
+  },
+  {
+    "id": "versus-window-edit-terminal-paste",
+    "offset": 2185952,
+    "size": 35,
+    "inputs": [
+      "src/versus_window_terminal_commands.cpp",
+      "src/versus_window_control_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot26@WEditTerminal@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/versus_window_terminal_commands_70lgf.obj src/versus_window_terminal_commands.cpp",
+    "identification": "The command line of WTerminal and of its edit box, whose handlers throw NoRoute to stop the message. Class names come from the registered window classes, the slot from the vtable. The function name is invented from what it does.",
+    "link_bindings": {
+      "__TI2PAG": {
+        "va": 281139568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CT??_R0PAG@84+0xfd8": {
+        "va": 281289936,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CxxThrowException@8": {
+        "va": 280509206,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Paste@WTerminal@@UAEXXZ",
+        "?TypeChar@WTerminal@@UAEXG@Z",
+        "?VirtualSlot22@WEditTerminal@@UAEXG@Z",
+        "?OnRightButtonDown@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot26@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot28@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot16@WTerminal@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?Initialized@FName@@2KA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?PerformCreateWindowEx@WWindow@@QAEXKPBGKHHHHPAUHWND__@@PAUHMENU__@@PAUHINSTANCE__@@@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?appClipboardPaste@@YA?AVFString@@XZ",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?hInstance@@3PAXA",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "__CxxThrowException@8",
+        "__chkstk",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__GetStockObject@4",
+        "__imp__MoveWindow@24",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1168,
+      "rebuilt_address": 268439696,
+      "fields": [
+        [
+          13,
+          "abs",
+          "__TI2PAG"
+        ],
+        [
+          26,
+          "abs",
+          "__CT??_R0PAG@84+0xfd8"
+        ],
+        [
+          31,
+          "rel32",
+          "__CxxThrowException@8"
+        ]
+      ],
+      "symbols": {
+        "__TI2PAG": 268443664,
+        "__CT??_R0PAG@84+0xfd8": 268447776,
+        "__CxxThrowException@8": 268441223
+      },
+      "writable_strings": {
+        "__CT??_R0PAG@84+0xfd8": 16
+      }
+    },
+    "ltcg_callees": [
+      "versus-window-edit-replace-selection",
+      "versus-outputdevice-log"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "28730090abaf677dad3ee73826df246044ae1d7b59fb2a9e72dad5676d7684b8",
+      "inputs_sha256": "cff48dae57eacf5248fc4a056bc64833c36a73f8dedbb4f48b090a36b7c32301"
+    }
+  },
+  {
+    "id": "versus-window-edit-terminal-undo",
+    "offset": 2186000,
+    "size": 24,
+    "inputs": [
+      "src/versus_window_terminal_commands.cpp",
+      "src/versus_window_control_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot28@WEditTerminal@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/versus_window_terminal_commands_70lgf.obj src/versus_window_terminal_commands.cpp",
+    "identification": "The command line of WTerminal and of its edit box, whose handlers throw NoRoute to stop the message. Class names come from the registered window classes, the slot from the vtable. The function name is invented from what it does.",
+    "link_bindings": {
+      "__TI2PAG": {
+        "va": 281139568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CT??_R0PAG@84+0xfe8": {
+        "va": 281289952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CxxThrowException@8": {
+        "va": 280509206,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Paste@WTerminal@@UAEXXZ",
+        "?TypeChar@WTerminal@@UAEXG@Z",
+        "?VirtualSlot22@WEditTerminal@@UAEXG@Z",
+        "?OnRightButtonDown@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot26@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot28@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot16@WTerminal@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?Initialized@FName@@2KA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?PerformCreateWindowEx@WWindow@@QAEXKPBGKHHHHPAUHWND__@@PAUHMENU__@@PAUHINSTANCE__@@@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?appClipboardPaste@@YA?AVFString@@XZ",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?hInstance@@3PAXA",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "__CxxThrowException@8",
+        "__chkstk",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__GetStockObject@4",
+        "__imp__MoveWindow@24",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1216,
+      "rebuilt_address": 268439744,
+      "fields": [
+        [
+          2,
+          "abs",
+          "__TI2PAG"
+        ],
+        [
+          15,
+          "abs",
+          "__CT??_R0PAG@84+0xfe8"
+        ],
+        [
+          20,
+          "rel32",
+          "__CxxThrowException@8"
+        ]
+      ],
+      "symbols": {
+        "__TI2PAG": 268443664,
+        "__CT??_R0PAG@84+0xfe8": 268447792,
+        "__CxxThrowException@8": 268441223
+      },
+      "writable_strings": {
+        "__CT??_R0PAG@84+0xfe8": 16
+      }
+    },
+    "ltcg_callees": [
+      "versus-window-edit-replace-selection",
+      "versus-outputdevice-log"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "383c40172a791a9a163e72ae6dcfeb0f40be009cf8d1f8277eb71580d4870ac3",
+      "inputs_sha256": "74cd8e2e2145e0995ff5e8574e8390b608a39d78eaee5ff37e0c391b01b6992c"
+    }
+  },
+  {
     "id": "versus-window-terminal-serialize",
     "offset": 2186032,
     "size": 570,
@@ -11216,6 +11922,273 @@
     "match": {
       "bytes_sha256": "474cd0a5332c893c3413474c2b78f29c94ba7a8ec1c46c6c63eca70caf506018",
       "inputs_sha256": "56a5f7810eeb51cf901e51687adc5faa87a25f70f6e8b609d8946492cd929078"
+    }
+  },
+  {
+    "id": "versus-window-terminal-create",
+    "offset": 2186624,
+    "size": 113,
+    "inputs": [
+      "src/versus_window_terminal_commands.cpp",
+      "src/versus_window_control_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot34@WTerminal@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/versus_window_terminal_commands_70lgf.obj src/versus_window_terminal_commands.cpp",
+    "identification": "WTerminal slot 34 makes its edit box when the window is created. Class names come from the registered window classes, the slot from the vtable. The function name is invented from what it does.",
+    "link_bindings": {
+      "?hInstance@@3PAXA": {
+        "va": 281512784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PerformCreateWindowEx@WWindow@@QAEXKPBGKHHHHPAUHWND__@@PAUHMENU__@@PAUHINSTANCE__@@@Z": {
+        "va": 280057328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__GetStockObject@4": {
+        "va": 280883308,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": {
+        "va": 281496652,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?VirtualSlot34@WTerminal@@UAEXXZ"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GConfig@@3PAVFConfigCache@@A",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?Log@FOutputDevice@@QAEXPBG@Z",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?ReplaceSelection@WEdit@@QAEXPBG@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Colon_1@@3QBGB",
+        "?Text_Colon_2@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Dot_1@@3QBGB",
+        "?Text_Dot_2@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Slash_1@@3QBGB",
+        "?Text_Slash_2@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?UnnamedIntToString_11f50_Buffer@@3PAGA",
+        "?appClipboardPaste@@YA?AVFString@@XZ",
+        "?hInstance@@3PAXA",
+        "?hInstanceWindow@@3PAUHINSTANCE__@@A",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "__CxxThrowException@8",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__ClientToScreen@8",
+        "__imp__CreateWindowExA@48",
+        "__imp__CreateWindowExW@48",
+        "__imp__GetCursorPos@4",
+        "__imp__GetStockObject@4",
+        "__imp__GetSystemMetrics@4",
+        "__imp__GetWindowRect@8",
+        "__imp__MoveWindow@24",
+        "__imp__ScreenToClient@8",
+        "__imp__SetWindowPos@28",
+        "__imp___itow",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          1,
+          "abs",
+          "?hInstance@@3PAXA"
+        ],
+        [
+          48,
+          "rel32",
+          "?PerformCreateWindowEx@WWindow@@QAEXKPBGKHHHHPAUHWND__@@PAUHMENU__@@PAUHINSTANCE__@@@Z"
+        ],
+        [
+          54,
+          "abs",
+          "__imp__GetStockObject@4"
+        ],
+        [
+          73,
+          "abs",
+          "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z"
+        ]
+      ],
+      "symbols": {
+        "?hInstance@@3PAXA": 268441817,
+        "?PerformCreateWindowEx@WWindow@@QAEXKPBGKHHHHPAUHWND__@@PAUHMENU__@@PAUHINSTANCE__@@@Z": 268439680,
+        "__imp__GetStockObject@4": 268441827,
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": 268441822
+      }
+    },
+    "ltcg_callees": [
+      "versus-window-perform-create"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2aec8389e6d77f96b8ba8e608dfde35f2dc467a637675986075a34885c772030",
+      "inputs_sha256": "0af27398c08f16bb6ec7ba31853ee7cf80686fef67b02a62b4bef0c746a8d07f"
+    }
+  },
+  {
+    "id": "versus-window-terminal-resize",
+    "offset": 2186768,
+    "size": 52,
+    "inputs": [
+      "src/versus_window_terminal_commands.cpp",
+      "src/versus_window_control_events.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?VirtualSlot16@WTerminal@@UAEXKHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/versus_window_terminal_commands_70lgf.obj src/versus_window_terminal_commands.cpp",
+    "identification": "The command line of WTerminal and of its edit box, whose handlers throw NoRoute to stop the message. Class names come from the registered window classes, the slot from the vtable. The function name is invented from what it does.",
+    "link_bindings": {
+      "__imp__MoveWindow@24": {
+        "va": 280884420,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": {
+        "va": 281496652,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Paste@WTerminal@@UAEXXZ",
+        "?TypeChar@WTerminal@@UAEXG@Z",
+        "?VirtualSlot22@WEditTerminal@@UAEXG@Z",
+        "?OnRightButtonDown@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot26@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot28@WEditTerminal@@UAEXXZ",
+        "?VirtualSlot16@WTerminal@@UAEXKHH@Z"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?Initialized@FName@@2KA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?PerformCreateWindowEx@WWindow@@QAEXKPBGKHHHHPAUHWND__@@PAUHMENU__@@PAUHINSTANCE__@@@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?appClipboardPaste@@YA?AVFString@@XZ",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?hInstance@@3PAXA",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "__CxxThrowException@8",
+        "__chkstk",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__GetStockObject@4",
+        "__imp__MoveWindow@24",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1248,
+      "rebuilt_address": 268439776,
+      "fields": [
+        [
+          25,
+          "abs",
+          "__imp__MoveWindow@24"
+        ],
+        [
+          44,
+          "abs",
+          "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z"
+        ]
+      ],
+      "symbols": {
+        "__imp__MoveWindow@24": 268441227,
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": 268441225
+      }
+    },
+    "ltcg_callees": [
+      "versus-window-edit-replace-selection",
+      "versus-outputdevice-log"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b521fa7ce432592383b95e5e2867910d1d63523be8c893e4781faece000f71db",
+      "inputs_sha256": "582bc5ddeee5d34b04aa1cccef17230fd9119c6d77a2dda4a622e99c26d5c4d8"
     }
   },
   {
@@ -21249,6 +22222,177 @@
     }
   },
   {
+    "id": "versus-category-item-get-caption",
+    "offset": 2206768,
+    "size": 44,
+    "inputs": [
+      "src/versus_category_item.cpp",
+      "src/versus_property_items.h",
+      "src/versus_property_core.h",
+      "src/versus_property_classes.h",
+      "src/versus_core_link.cpp",
+      "src/versus_core_fstring_link.cpp",
+      "src/versus_string_users.cpp"
+    ],
+    "rebuilt_symbol": "?GetCaption@FCategoryItem@@UAE?AVFString@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_category_item_70lgxgf.obj src/versus_category_item.cpp",
+    "identification": "Virtual function of FCategoryItem (vtable slots 22 and 33 of the class): a line for each property of the category, and the category's name as caption; function names are ours.",
+    "link_bindings": {
+      "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 281845340,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@PBG@Z": {
+        "va": 277890752,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_CategoryItem@@YAXPAVFCategoryItem@@PAVFString@@@Z"
+      ],
+      "stubs": [
+        "??1FTreeItem@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?AcceptFlags@FTreeItem@@UAEKK@Z",
+        "?AddButton@FTreeItem@@UAEXPBGVFDelegate@@@Z",
+        "?Advance@FPropertyItem@@UAEXXZ",
+        "?Collapse@FTreeItem@@UAEXXZ",
+        "?Draw@FPropertyItem@@UAEXPAUHDC__@@@Z",
+        "?Draw@FTreeItemBase@@UAEXPAUHDC__@@@Z",
+        "?DrawTreeLines@FTreeItem@@UAEXPAUHDC__@@UFRect@@K@Z",
+        "?EmptyFStringText@@3QBGB",
+        "?Escape@@YAXPAX@Z",
+        "?Expand@FPropertyItem@@UAEXXZ",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GetBackgroundBrush@FTreeItem@@UAEPAUHBRUSH__@@K@Z",
+        "?GetBase@FPropertyItem@@UAEPAEPAE@Z",
+        "?GetBase@FTreeItem@@UAEPAEPAE@Z",
+        "?GetCaption@FPropertyItem@@UAE?AVFString@@XZ",
+        "?GetCaption@FTreeItem@@UAE?AVFString@@XZ",
+        "?GetContents@FPropertyItem@@UAEPAEPAE@Z",
+        "?GetContents@FTreeItem@@UAEPAEPAE@Z",
+        "?GetExpanderRect@FTreeItem@@UAE?AUFRect@@XZ",
+        "?GetHeight@FTreeItemBase@@UAEHXZ",
+        "?GetIndentPixels@FTreeItem@@UAEHK@Z",
+        "?GetParentObject@FTreeItem@@UAEPAVUObject@@XZ",
+        "?GetReadAddress@FTreeItem@@UAEPAEPAV1@K@Z",
+        "?GetRect@FTreeItem@@UAE?AUFRect@@XZ",
+        "?GetSelected@FTreeItem@@UAEKXZ",
+        "?GetStates@FTreeItem@@UAEXAAV?$TArray@VFName@@@@@Z",
+        "?GetTextColor@FTreeItem@@UAEKK@Z",
+        "?IsProperty@FTreeItemBase@@UAEKXZ",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?NotifyChange@FTreeItem@@UAEXXZ",
+        "?OnItemDoubleClick@FTreeItem@@UAEXXZ",
+        "?OnItemHelp@FTreeItem@@UAEXXZ",
+        "?OnItemKillFocus@FPropertyItem@@UAEXK@Z",
+        "?OnItemKillFocus@FTreeItem@@UAEXK@Z",
+        "?OnItemLeftMouseDown@FPropertyItem@@UAEXUFPoint@@@Z",
+        "?OnItemLeftMouseDown@FTreeItem@@UAEXUFPoint@@@Z",
+        "?OnItemRightMouseDown@FTreeItem@@UAEXUFPoint@@@Z",
+        "?OnItemSetFocus@FPropertyItem@@UAEXXZ",
+        "?OnItemSetFocus@FTreeItem@@UAEXXZ",
+        "?PrivateStaticClass@UArrayProperty@@2VUClass@@A",
+        "?PrivateStaticClass@UObjectProperty@@2VUClass@@A",
+        "?PrivateStaticClass@UStructProperty@@2VUClass@@A",
+        "?ReceiveFromControl@FPropertyItem@@UAEXXZ",
+        "?Redraw@FTreeItem@@UAEXXZ",
+        "?SendToControl@FPropertyItem@@UAEXXZ",
+        "?Serialize@FPropertyItem@@UAEXAAVFArchive@@@Z",
+        "?Serialize@FTreeItem@@UAEXAAVFArchive@@@Z",
+        "?SetCursor@FPropertyItem@@UAEKXZ",
+        "?SetCursor@FTreeItem@@UAEKXZ",
+        "?SetFocusToItem@FPropertyItem@@UAEXXZ",
+        "?SetFocusToItem@FTreeItem@@UAEXXZ",
+        "?SetProperty@FTreeItem@@UAEXPAV1@PBG@Z",
+        "?SetSelected@FTreeItemBase@@UAEXK@Z",
+        "?SetValue@FTreeItem@@UAEXPBG@Z",
+        "?SnoopChar@FControlSnoop@@UAEXPAVWWindow@@H@Z",
+        "?SnoopChar@FPropertyItem@@UAEXPAVWWindow@@H@Z",
+        "?SnoopChar@FTreeItem@@UAEXPAVWWindow@@H@Z",
+        "?SnoopKeyDown@FControlSnoop@@UAEXPAVWWindow@@H@Z",
+        "?SnoopKeyDown@FTreeItem@@UAEXPAVWWindow@@H@Z",
+        "?SnoopLeftMouseDown@FControlSnoop@@UAEXPAVWWindow@@UFPoint@@@Z",
+        "?SnoopRightMouseDown@FControlSnoop@@UAEXPAVWWindow@@UFPoint@@@Z",
+        "?SortIndex@FTreeItem@@UAE_KXZ",
+        "?ToggleExpansion@FTreeItem@@UAEXXZ",
+        "?Unused@FCommandTarget@@UAEXXZ",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "___CxxFrameHandler",
+        "__chkstk",
+        "__except_list",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp__memmove",
+        "__imp__wcscpy",
+        "__imp__wcslen"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          6,
+          "abs",
+          "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A"
+        ],
+        [
+          33,
+          "rel32",
+          "??0FString@@QAE@PBG@Z"
+        ]
+      ],
+      "symbols": {
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268442558,
+        "??0FString@@QAE@PBG@Z": 268442208
+      }
+    },
+    "ltcg_callees": [
+      "versus-property-field-iterator-advance",
+      "versus-tree-item-expand",
+      "versus-property-item-constructor"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-core-link",
+        "inputs": [
+          "src/versus_core_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_core_link_ctx.obj src/versus_core_link.cpp"
+      },
+      {
+        "id": "ctx-versus-core-fstring-link",
+        "inputs": [
+          "src/versus_core_fstring_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/versus_core_fstring_link_ctx.obj src/versus_core_fstring_link.cpp"
+      },
+      {
+        "id": "ctx-versus-string-users",
+        "inputs": [
+          "src/versus_string_users.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_string_users_ctx.obj src/versus_string_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "de422e0cdf9e6911c2186b254571646e1c6ddaed6dd00868d6a11da6b2b2b378",
+      "inputs_sha256": "1f30f66059a0ff69cf365c9f3856fc4bf26593309bd66dfd630415b737a71637"
+    }
+  },
+  {
     "id": "versus-category-item-expand",
     "offset": 2206816,
     "size": 192,
@@ -22058,57 +23202,6 @@
     "match": {
       "bytes_sha256": "268e9996a562edaeb7f876ca106a145e9aa85b045fc678dbbcfc1dcf54c45bc2",
       "inputs_sha256": "996d5b14b2dea55f011ca3e404322ce33ad5a418992472b6be927d0da8133329"
-    }
-  },
-  {
-    "id": "versus-new-object-item-ok",
-    "offset": 2208128,
-    "size": 125,
-    "inputs": [
-      "src/versus_new_object_item.cpp",
-      "src/versus_property_items.h",
-      "src/versus_property_core.h",
-      "src/versus_property_classes.h"
-    ],
-    "rebuilt_symbol": "?OnComboSelectionEndOk@FNewObjectItem@@QAEXXZ",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_new_object_item_70gxgf.obj src/versus_new_object_item.cpp",
-    "identification": "class choice of the new-object line; the names are ours; class role from its vtable and from the strings it uses",
-    "coff_alignment": 16,
-    "link_bindings": {
-      "$L2913": {
-        "va": 280854088,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "__except_list": {
-        "va": 0,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??4FString@@QAEAAV0@ABV0@@Z": {
-        "va": 277891072,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??1FString@@QAE@XZ": {
-        "va": 277891248,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?GLastNewObjectClass@@3VFString@@A": {
-        "va": 281638752,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/GF-"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "d231e81f3995e8f3976b896485b3d16df598f2cbf53d06506fc8b22865c946c2",
-      "inputs_sha256": "4d956e8b8015e43745aa383dfceab4ab888899bb20ac29b8c6cdbf9950bb8491"
     }
   },
   {

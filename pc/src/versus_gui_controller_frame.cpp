@@ -289,9 +289,10 @@ UBOOL UGUIController::NativeKeyEvent(BYTE &iKey, BYTE &State, FLOAT Delta)
             MousePressed(0);
             return 1;
         } else if (State == 2) {
-            if (!bIgnoreNextRelease)
+            if (!bIgnoreNextRelease) {
                 MousePressed(1);
-            return 1;
+                return 1;
+            }
         } else if (State == 3) {
             if (!bIgnoreNextRelease)
                 MouseReleased();

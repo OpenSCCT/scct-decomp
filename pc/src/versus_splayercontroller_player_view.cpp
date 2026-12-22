@@ -10,18 +10,6 @@ public:
     void UpdateLaser();
 };
 
-// Watches the pawn, or the controller itself without one, once what it watched is gone. Name
-// invented.
-__forceinline void ASPlayerController::ValidateViewTarget()
-{
-    if (!Pawn || !ViewTarget || ViewTarget->bDeleteMe) {
-        if (Pawn && !Pawn->bDeleteMe)
-            SetViewTarget(Pawn);
-        else
-            SetViewTarget(this);
-    }
-}
-
 // ASPlayerController::GetPlayerView: picks the view for the state the controller is in, then moves
 // the lasers of the attackers' weapons once for each frame. Name invented.
 void ASPlayerController::GetPlayerView(AActor *&OutActor, FVector &OutLocation,

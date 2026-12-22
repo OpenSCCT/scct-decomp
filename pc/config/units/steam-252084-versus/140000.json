@@ -10578,6 +10578,755 @@
     }
   },
   {
+    "id": "versus-bsp-draw-list-add-lit-node",
+    "offset": 1370608,
+    "size": 2731,
+    "inputs": [
+      "src/versus_bsp_lit_node.cpp",
+      "src/versus_bsp_lit_node_types.h",
+      "src/versus_mem_stack.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_scene_list.h",
+      "src/versus_projector_batch.h",
+      "src/versus_projector_render_info.h",
+      "src/versus_poly.h",
+      "src/versus_bsp_lit_node_link.cpp",
+      "src/versus_polygon_splitting_link.cpp",
+      "src/versus_level_trace_vector.h",
+      "src/versus_plane.h",
+      "src/versus_polygon_splitting.inl"
+    ],
+    "rebuilt_symbol": "?AddLitNode@FBspDrawList@@QAEXHPAPAVFDynamicLight@@HPAPAVFProjectorRenderInfo@@HPAVFLevelSceneNode@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_bsp_lit_node_70lx.obj src/versus_bsp_lit_node.cpp",
+    "identification": "Adds a BSP node to the draw list of its section, to a list for each dynamic light that reaches it, and to the projector batches (static projector polygons, then the node's polygon clipped to the frustum of each projector of the frame). The name FBspDrawList::AddLitNode is invented from this role; callers are the BSP node walk 0x13a490 and the translucent pass 0x13bc40.",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSceneMem@@3VFMemStack@@A": {
+        "va": 281492652,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSceneMem@@3VFMemStack@@A+0x4": {
+        "va": 281492656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": {
+        "va": 278230976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FBspLightDrawList@@QAE@ABVFBspNodeList@@PAVFDynamicLight@@@Z": {
+        "va": 279242336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Render@FProjectorRenderInfo@@QAEKN@Z": {
+        "va": 278521104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FStaticProjectorInfo@@QAE@XZ": {
+        "va": 278462432,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GProjectorList@@3PAU?$TList@PAVFProjectorRenderBatch@@@@A": {
+        "va": 281590788,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FStaticProjectorPrimitive@@6B@": {
+        "va": 281065864,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FBspStaticProjectorPrimitive@@6B@": {
+        "va": 281031636,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FProjectorPrimitiveList@@QAEXPAVFProjectorPrimitive@@@Z": {
+        "va": 278518400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_Zero@@3ABUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Split@FPoly@@QAEHABUFVector@@0H@Z": {
+        "va": 278820080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UTexture@@2VUClass@@A": {
+        "va": 281794760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UShader@@2VUClass@@A": {
+        "va": 281817000,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UFinalBlend@@2VUClass@@A": {
+        "va": 281822320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FProjectorPolygonStream@@6B@": {
+        "va": 281031628,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_14e9f0@@YAXPAVFBspDrawList@@HPAPAVFDynamicLight@@HPAPAVFProjectorRenderInfo@@HPAVFLevelSceneNode@@@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@G@@QAE@XZ",
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?A22@AActor@@UAEXXZ",
+        "?A23@AActor@@UAEXXZ",
+        "?A24@AActor@@UAEXXZ",
+        "?A25@AActor@@UAEXXZ",
+        "?A26@AActor@@UAEXXZ",
+        "?A27@AActor@@UAEXXZ",
+        "?A28@AActor@@UAEXXZ",
+        "?A29@AActor@@UAEXXZ",
+        "?A30@AActor@@UAEXXZ",
+        "?A31@AActor@@UAEXXZ",
+        "?A32@AActor@@UAEXXZ",
+        "?A33@AActor@@UAEXXZ",
+        "?A34@AActor@@UAEXXZ",
+        "?A35@AActor@@UAEXXZ",
+        "?A36@AActor@@UAEXXZ",
+        "?A37@AActor@@UAEXXZ",
+        "?A38@AActor@@UAEXXZ",
+        "?A39@AActor@@UAEXXZ",
+        "?A40@AActor@@UAEXXZ",
+        "?A41@AActor@@UAEXXZ",
+        "?A42@AActor@@UAEXXZ",
+        "?A43@AActor@@UAEXXZ",
+        "?A45@AActor@@UAEXXZ",
+        "?A46@AActor@@UAEXXZ",
+        "?A47@AActor@@UAEXXZ",
+        "?A48@AActor@@UAEXXZ",
+        "?A49@AActor@@UAEXXZ",
+        "?A50@AActor@@UAEXXZ",
+        "?A51@AActor@@UAEXXZ",
+        "?A52@AActor@@UAEXXZ",
+        "?A53@AActor@@UAEXXZ",
+        "?A54@AActor@@UAEXXZ",
+        "?A55@AActor@@UAEXXZ",
+        "?A56@AActor@@UAEXXZ",
+        "?A57@AActor@@UAEXXZ",
+        "?A58@AActor@@UAEXXZ",
+        "?A59@AActor@@UAEXXZ",
+        "?A60@AActor@@UAEXXZ",
+        "?A61@AActor@@UAEXXZ",
+        "?A62@AActor@@UAEXXZ",
+        "?A63@AActor@@UAEXXZ",
+        "?A64@AActor@@UAEXXZ",
+        "?A65@AActor@@UAEXXZ",
+        "?A66@AActor@@UAEXXZ",
+        "?A67@AActor@@UAEXXZ",
+        "?A68@AActor@@UAEXXZ",
+        "?A69@AActor@@UAEXXZ",
+        "?A70@AActor@@UAEXXZ",
+        "?A71@AActor@@UAEXXZ",
+        "?A72@AActor@@UAEXXZ",
+        "?A73@AActor@@UAEXXZ",
+        "?A74@AActor@@UAEXXZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXP8AActor@@AEXAAUFFrame@@QAX@Z@Z",
+        "?Escape@@YAXP8AHUD@@AEXAAUFFrame@@QAX@Z@Z",
+        "?Escape@@YAXP8AVolume@@AEXAAUFFrame@@QAX@Z@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FArrayAddTag@@3QBGB",
+        "?FArrayTag@@3QBGB",
+        "?Flush@FLineBatcher@@QAEXK@Z",
+        "?GCacheId@@3_KA",
+        "?GClient@@3PAVUClient@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GetIndices@FBspStaticProjectorPrimitive@@UAEXPAGG@Z",
+        "?GetPrimitive@AActor@@UAEPAVUPrimitive@@XZ",
+        "?MemChunk_Tag@@3QBGB",
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UShader@@2VUClass@@A",
+        "?PrivateStaticClass@UTexture@@2VUClass@@A",
+        "?PrivateStaticClass@UViewport@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?SinCos@FGlobalMath@@QBEXHPAM0@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "?TransformFVector4@FMatrix@@QBE?AUFVector4@@ABU2@@Z",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "?UseMatrix@@YAXABUFMatrix@@@Z",
+        "?V00@FVertexStream@@UAEXXZ",
+        "?V00@UObject@@UAEXXZ",
+        "?V01@FVertexStream@@UAEXXZ",
+        "?V01@UObject@@UAEXXZ",
+        "?V02@FVertexStream@@UAEXXZ",
+        "?V02@UObject@@UAEXXZ",
+        "?V03@FVertexStream@@UAEXXZ",
+        "?V03@UObject@@UAEXXZ",
+        "?V04@UObject@@UAEXXZ",
+        "?V05@UObject@@UAEXXZ",
+        "?V06@UObject@@UAEXXZ",
+        "?V07@UObject@@UAEXXZ",
+        "?V08@UObject@@UAEXXZ",
+        "?V09@UObject@@UAEXXZ",
+        "?V10@UObject@@UAEXXZ",
+        "?V11@UObject@@UAEXXZ",
+        "?V12@UObject@@UAEXXZ",
+        "?V13@UObject@@UAEXXZ",
+        "?V14@UObject@@UAEXXZ",
+        "?V15@UObject@@UAEXXZ",
+        "?V16@UObject@@UAEXXZ",
+        "?V17@UObject@@UAEXXZ",
+        "?V18@UObject@@UAEXXZ",
+        "?V19@UObject@@UAEXXZ",
+        "?V20@UObject@@UAEXXZ",
+        "?V21@UObject@@UAEXXZ",
+        "?VolumeEncompassesHelper@@YAKPAVAVolume@@PAUFVector@@@Z",
+        "___CxxFrameHandler",
+        "__allmul",
+        "__except_list",
+        "__ftol2",
+        "__imp__floor",
+        "__purecall",
+        "_atexit"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          228,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          276,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          403,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          478,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          484,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0x4"
+        ],
+        [
+          501,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          513,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          518,
+          "rel32",
+          "?AllocateNewChunk@FMemStack@@QAEPAEH@Z"
+        ],
+        [
+          523,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          549,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          566,
+          "rel32",
+          "??0FBspLightDrawList@@QAE@ABVFBspNodeList@@PAVFDynamicLight@@@Z"
+        ],
+        [
+          572,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          591,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0x4"
+        ],
+        [
+          608,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          620,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          625,
+          "rel32",
+          "?AllocateNewChunk@FMemStack@@QAEPAEH@Z"
+        ],
+        [
+          630,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          649,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          832,
+          "rel32",
+          "?Render@FProjectorRenderInfo@@QAEKN@Z"
+        ],
+        [
+          852,
+          "rel32",
+          "??1FStaticProjectorInfo@@QAE@XZ"
+        ],
+        [
+          858,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          876,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          951,
+          "abs",
+          "?GProjectorList@@3PAU?$TList@PAVFProjectorRenderBatch@@@@A"
+        ],
+        [
+          1035,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1041,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0x4"
+        ],
+        [
+          1058,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1070,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1075,
+          "rel32",
+          "?AllocateNewChunk@FMemStack@@QAEPAEH@Z"
+        ],
+        [
+          1080,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1095,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1189,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1201,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0x4"
+        ],
+        [
+          1218,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1230,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1235,
+          "rel32",
+          "?AllocateNewChunk@FMemStack@@QAEPAEH@Z"
+        ],
+        [
+          1240,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1255,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1265,
+          "abs",
+          "?GProjectorList@@3PAU?$TList@PAVFProjectorRenderBatch@@@@A"
+        ],
+        [
+          1275,
+          "abs",
+          "?GProjectorList@@3PAU?$TList@PAVFProjectorRenderBatch@@@@A"
+        ],
+        [
+          1283,
+          "abs",
+          "?GProjectorList@@3PAU?$TList@PAVFProjectorRenderBatch@@@@A"
+        ],
+        [
+          1288,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1294,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0x4"
+        ],
+        [
+          1311,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1323,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1328,
+          "rel32",
+          "?AllocateNewChunk@FMemStack@@QAEPAEH@Z"
+        ],
+        [
+          1333,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1348,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1358,
+          "abs",
+          "??_7FStaticProjectorPrimitive@@6B@"
+        ],
+        [
+          1379,
+          "abs",
+          "??_7FBspStaticProjectorPrimitive@@6B@"
+        ],
+        [
+          1403,
+          "rel32",
+          "?Add@FProjectorPrimitiveList@@QAEXPAVFProjectorPrimitive@@@Z"
+        ],
+        [
+          1534,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          1795,
+          "rel32",
+          "?Split@FPoly@@QAEHABUFVector@@0H@Z"
+        ],
+        [
+          1906,
+          "abs",
+          "?PrivateStaticClass@UTexture@@2VUClass@@A"
+        ],
+        [
+          1943,
+          "abs",
+          "?PrivateStaticClass@UShader@@2VUClass@@A"
+        ],
+        [
+          1970,
+          "abs",
+          "?PrivateStaticClass@UFinalBlend@@2VUClass@@A"
+        ],
+        [
+          2023,
+          "abs",
+          "?GProjectorList@@3PAU?$TList@PAVFProjectorRenderBatch@@@@A"
+        ],
+        [
+          2119,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2125,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0x4"
+        ],
+        [
+          2142,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2154,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2159,
+          "rel32",
+          "?AllocateNewChunk@FMemStack@@QAEPAEH@Z"
+        ],
+        [
+          2164,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2179,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2268,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2280,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0x4"
+        ],
+        [
+          2301,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2313,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2318,
+          "rel32",
+          "?AllocateNewChunk@FMemStack@@QAEPAEH@Z"
+        ],
+        [
+          2323,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2338,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2350,
+          "abs",
+          "?GProjectorList@@3PAU?$TList@PAVFProjectorRenderBatch@@@@A"
+        ],
+        [
+          2360,
+          "abs",
+          "?GProjectorList@@3PAU?$TList@PAVFProjectorRenderBatch@@@@A"
+        ],
+        [
+          2368,
+          "abs",
+          "?GProjectorList@@3PAU?$TList@PAVFProjectorRenderBatch@@@@A"
+        ],
+        [
+          2382,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2388,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0x4"
+        ],
+        [
+          2411,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2421,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2426,
+          "rel32",
+          "?AllocateNewChunk@FMemStack@@QAEPAEH@Z"
+        ],
+        [
+          2432,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2446,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2502,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2508,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0x4"
+        ],
+        [
+          2525,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2537,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2542,
+          "rel32",
+          "?AllocateNewChunk@FMemStack@@QAEPAEH@Z"
+        ],
+        [
+          2547,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2562,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          2634,
+          "abs",
+          "??_7FProjectorPolygonStream@@6B@"
+        ],
+        [
+          2662,
+          "rel32",
+          "?Add@FProjectorPrimitiveList@@QAEXPAVFProjectorPrimitive@@@Z"
+        ]
+      ],
+      "symbols": {
+        "__real@00000000": 268447792,
+        "?GSceneMem@@3VFMemStack@@A": 268451844,
+        "?GSceneMem@@3VFMemStack@@A+0x4": 268451848,
+        "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": 268445472,
+        "??0FBspLightDrawList@@QAE@ABVFBspNodeList@@PAVFDynamicLight@@@Z": 268445728,
+        "?Render@FProjectorRenderInfo@@QAEKN@Z": 268442688,
+        "??1FStaticProjectorInfo@@QAE@XZ": 268444240,
+        "?GMalloc@@3PAVFMalloc@@A": 268447136,
+        "?Remove@FArray@@QAEXHHH@Z": 268447148,
+        "?GProjectorList@@3PAU?$TList@PAVFProjectorRenderBatch@@@@A": 268451860,
+        "?Add@FProjectorPrimitiveList@@QAEXPAVFProjectorPrimitive@@@Z": 268444560,
+        "?GMath_Zero@@3ABUFVector@@B": 268447138,
+        "?Split@FPoly@@QAEHABUFVector@@0H@Z": 268446688,
+        "?PrivateStaticClass@UTexture@@2VUClass@@A": 268447146,
+        "?PrivateStaticClass@UShader@@2VUClass@@A": 268447145,
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A": 268447144
+      },
+      "constants": {
+        "__real@00000000": 4
+      },
+      "exported_vtables": [
+        "??_7FBspStaticProjectorPrimitive@@6B@",
+        "??_7FProjectorPolygonStream@@6B@",
+        "??_7FStaticProjectorPrimitive@@6B@"
+      ]
+    },
+    "ltcg_callees": [
+      "versus-vd-9e510",
+      "versus-vd-8ffe0",
+      "versus-projector-primitive-list-add"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-bsp-lit-node-link",
+        "inputs": [
+          "src/versus_bsp_lit_node_link.cpp",
+          "src/versus_bsp_lit_node_types.h",
+          "src/versus_mem_stack.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_scene_list.h",
+          "src/versus_projector_batch.h",
+          "src/versus_projector_render_info.h",
+          "src/versus_poly.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_bsp_lit_node_link_ctx.obj src/versus_bsp_lit_node_link.cpp"
+      },
+      {
+        "id": "ctx-versus-polygon-splitting-link",
+        "inputs": [
+          "src/versus_polygon_splitting_link.cpp",
+          "src/versus_level_trace_vector.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_plane.h",
+          "src/versus_poly.h",
+          "src/versus_polygon_splitting.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_polygon_splitting_link_ctx.obj src/versus_polygon_splitting_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "01a09698a4a9af1814b15817c35b4192d129aae0e5414193f29c91694c5f0e36",
+      "inputs_sha256": "e63961cfc818354017bf8c29601033a26c8e3c8b984652d5f810bca74f313ea7"
+    }
+  },
+  {
     "id": "versus-vd-14f4a0",
     "offset": 1373344,
     "size": 86,

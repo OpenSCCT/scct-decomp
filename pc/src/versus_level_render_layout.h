@@ -1,6 +1,7 @@
-// versus_level_render_layout.h -- the per-frame state of the level renderer and the render data that
-// its passes read, on top of versus_actor_render_layout.h. Script member names come from the retail
-// packages. The other names follow versus_level_render_state.h and versus_projector_render_info.h.
+// versus_level_render_layout.h -- the per-frame state of the level renderer and the render data
+// that its passes read, on top of versus_actor_render_layout.h. Script member names come from the
+// retail packages. The other names follow versus_level_render_state.h and
+// versus_projector_render_info.h.
 #ifndef VERSUS_LEVEL_RENDER_LAYOUT_H
 #define VERSUS_LEVEL_RENDER_LAYOUT_H
 
@@ -14,7 +15,8 @@ inline FLOAT appAbs(FLOAT Value)
     return Value;
 }
 
-// Eight corners and six bounding planes: the volume that a view, a spot light or a projector covers.
+// Eight corners and six bounding planes: the volume that a view, a spot light or a projector
+// covers.
 struct FViewFrustum {
     FVector Vertices[8];
     FPlane Planes[6];

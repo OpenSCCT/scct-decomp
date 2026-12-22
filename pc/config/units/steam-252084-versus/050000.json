@@ -1539,6 +1539,179 @@
     }
   },
   {
+    "id": "versus-frustums-intersect",
+    "offset": 333936,
+    "size": 1354,
+    "inputs": [
+      "src/versus_frustums_intersect.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?Intersects@FViewFrustum@@QBEKABU1@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_frustums_intersect_70l.obj src/versus_frustums_intersect.cpp",
+    "identification": "Two recorded callers test a light's volume against the view's with it. It rejects apart spheres, counts the corners of each volume outside the other's planes and then tests every pair of faces with the quadrilateral test at 0x51780. The class name follows versus_level_render_layout.h.",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FrustumFaces@@3QAY03$$CBHA+0x8": {
+        "va": 281495688,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?QuadsIntersect_51780@@YAKABUFVector@@0000000@Z": {
+        "va": 278206336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FrustumFaces@@3QAY03$$CBHA+0x68": {
+        "va": 281495784,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_51870@@YAKPBUFViewFrustum@@@Z"
+      ],
+      "stubs": [
+        "?FrustumFaces@@3QAY03$$CBHA"
+      ],
+      "rebuilt_offset": 1264,
+      "rebuilt_address": 268439792,
+      "fields": [
+        [
+          169,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          225,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          283,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          341,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          399,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          457,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          515,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          573,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          681,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          748,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          806,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          864,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          922,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          980,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1038,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1096,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1171,
+          "abs",
+          "?FrustumFaces@@3QAY03$$CBHA+0x8"
+        ],
+        [
+          1236,
+          "abs",
+          "?FrustumFaces@@3QAY03$$CBHA+0x8"
+        ],
+        [
+          1298,
+          "rel32",
+          "?QuadsIntersect_51780@@YAKABUFVector@@0000000@Z"
+        ],
+        [
+          1318,
+          "abs",
+          "?FrustumFaces@@3QAY03$$CBHA+0x68"
+        ],
+        [
+          1332,
+          "abs",
+          "?FrustumFaces@@3QAY03$$CBHA+0x68"
+        ]
+      ],
+      "symbols": {
+        "__real@00000000": 268443648,
+        "?FrustumFaces@@3QAY03$$CBHA+0x8": 268442888,
+        "?QuadsIntersect_51780@@YAKABUFVector@@0000000@Z": 268439552,
+        "?FrustumFaces@@3QAY03$$CBHA+0x68": 268442984
+      },
+      "constants": {
+        "__real@00000000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-quads-intersect"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f7448ca2876eede9202e0956f1b5a9456cf19dd13d513b2f9d3561241e218350",
+      "inputs_sha256": "ca7de929908593a7edeb6b3d9a5a36c7468622a00aab06ef2cb53ed4101e98c4"
+    }
+  },
+  {
     "id": "versus-vd-51dc0",
     "offset": 335296,
     "size": 563,
@@ -2804,6 +2977,245 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-find-perpendicular-axes",
+    "offset": 340864,
+    "size": 219,
+    "inputs": [
+      "src/versus_cylinder_hit_times.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?FindPerpendicularAxes@@YAXAAUFVector@@0ABU1@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_cylinder_hit_times_70l.obj src/versus_cylinder_hit_times.cpp",
+    "identification": "The recorded function at 0x53930 passes it a line, a cylinder axis and a radius and keeps the smallest time it returns; it solves the wall and the two cap spheres in turn. It gets its two side axes from 0x53380. The names are invented.",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_53460@@YAKPBUFVector@@MPAM@Z"
+      ],
+      "stubs": [
+        "?GMath_Zero@@3ABUFVector@@B",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1136,
+      "rebuilt_address": 268439664,
+      "fields": [
+        [
+          7,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          25,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          74,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          125,
+          "abs",
+          "__real@3f800000"
+        ]
+      ],
+      "symbols": {
+        "__real@00000000": 268443648,
+        "__real@3f800000": 268443652
+      },
+      "constants": {
+        "__real@00000000": 4,
+        "__real@3f800000": 4
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "16041181408d6e0df881fd3f19310287db05cec7b105e8c1c9c828cc49da1d53",
+      "inputs_sha256": "0a84c64cca72bd685e282ef3ccb32933ad3e25141c71ed7b87251aaa4b9bc4cb"
+    }
+  },
+  {
+    "id": "versus-line-cylinder-times",
+    "offset": 341088,
+    "size": 1232,
+    "inputs": [
+      "src/versus_cylinder_hit_times.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?LineCylinderTimes@@YAHPAMABUFVector@@111M@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_cylinder_hit_times_70l.obj src/versus_cylinder_hit_times.cpp",
+    "identification": "The recorded function at 0x53930 passes it a line, a cylinder axis and a radius and keeps the smallest time it returns; it solves the wall and the two cap spheres in turn. It gets its two side axes from 0x53380. The names are invented.",
+    "link_bindings": {
+      "?SafeNormal@FVector@@QBE?AU1@XZ": {
+        "va": 278203696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindPerpendicularAxes@@YAXAAUFVector@@0ABU1@@Z": {
+        "va": 278213504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_53460@@YAKPBUFVector@@MPAM@Z"
+      ],
+      "stubs": [
+        "?GMath_Zero@@3ABUFVector@@B",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1360,
+      "rebuilt_address": 268439888,
+      "fields": [
+        [
+          72,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          109,
+          "rel32",
+          "?FindPerpendicularAxes@@YAXAAUFVector@@0ABU1@@Z"
+        ],
+        [
+          238,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          275,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          391,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          410,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          443,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          600,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          619,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          642,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          674,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          745,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          821,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          912,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          945,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          996,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1029,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1092,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1166,
+          "abs",
+          "__real@00000000"
+        ]
+      ],
+      "symbols": {
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268439552,
+        "?FindPerpendicularAxes@@YAXAAUFVector@@0ABU1@@Z": 268439664,
+        "__real@3f800000": 268443652,
+        "__real@00000000": 268443648
+      },
+      "constants": {
+        "__real@3f800000": 4,
+        "__real@00000000": 4
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c3ad3016683065fecbd6e08eba93f5014a654467de8cc3494cd8caa9fdde18e4",
+      "inputs_sha256": "8c56a71af16a82d321779a7f7cafe929cbe296307cfdeb9916a6d8b294eb1a42"
     }
   },
   {

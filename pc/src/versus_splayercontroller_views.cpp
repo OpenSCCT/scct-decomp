@@ -7,30 +7,6 @@ public:
     FVector CameraOffset;
 };
 
-// The rotation that looks along a direction, in 65536 parts of a circle. Name invented.
-inline FRotator GetRotation(const FVector &Direction)
-{
-    FRotator Rotation;
-    Rotation.Yaw = (INT)((FLOAT)atan2(Direction.Y, Direction.X) * 10430.219f);
-    Rotation.Pitch = (INT)((FLOAT)atan2(Direction.Z, appSqrt(Direction.X * Direction.X
-                                                             + Direction.Y * Direction.Y))
-                           * 10430.219f);
-    Rotation.Roll = 0;
-    return Rotation;
-}
-
-// Watches the pawn, or the controller itself without one, once what it watched is gone. Name
-// invented.
-__forceinline void ASPlayerController::ValidateViewTarget()
-{
-    if (!Pawn || !ViewTarget || ViewTarget->bDeleteMe) {
-        if (Pawn && !Pawn->bDeleteMe)
-            SetViewTarget(Pawn);
-        else
-            SetViewTarget(this);
-    }
-}
-
 // ASPlayerController::GetBaseView: the view of the camera that follows the pawn. Name invented.
 void ASPlayerController::GetBaseView(AActor *&OutActor, FVector &OutLocation,
                                      FRotator &OutRotation, UBOOL bUpdate)
@@ -47,31 +23,6 @@ void ASPlayerController::GetBaseView(AActor *&OutActor, FVector &OutLocation,
         }
     }
     m_camera->m_PrevPosition = OutLocation;
-    vCamLocation = OutLocation;
-    rCamRotation = OutRotation;
-}
-
-// ASPlayerController::GetApproachCamView: the view while the camera flies to the sticky camera or
-// network camera the pawn uses. Name invented.
-void ASPlayerController::GetApproachCamView(AActor *&OutActor, FVector &OutLocation,
-                                            FRotator &OutRotation, UBOOL bUpdate)
-{
-    ValidateViewTarget();
-    OutActor = ViewTarget;
-    if (((ASBasePawn *)Pawn)->UsedObject) {
-        OutRotation = GetRotation(Pawn->Location - ((ASBasePawn *)Pawn)->UsedObject->Location);
-        FCoords Axes = GMath.UnitCoords / Rotation;
-        OutLocation = ((ASBasePawn *)Pawn)->UsedObject->Location + Axes.XAxis * 30.f;
-        FLOAT Step = Clamp<FLOAT>((m_camera->m_PrevPosition - OutLocation).Size(), 0.f,
-                                  Level->m_dT * 2000.f);
-        OutLocation = m_camera->m_PrevPosition
-                      - (m_camera->m_PrevPosition - OutLocation).SafeNormal() * Step;
-        m_camera->m_PrevPosition = OutLocation;
-        if ((OutLocation - ((ASBasePawn *)Pawn)->UsedObject->Location).Size() < 80.f)
-            eventChangeState(NAME_s_UseObject_StickyCam, NAME_None, 1);
-    } else {
-        GetBaseView(OutActor, OutLocation, OutRotation, bUpdate);
-    }
     vCamLocation = OutLocation;
     rCamRotation = OutRotation;
 }
@@ -149,8 +100,7 @@ void Driver_Views(ASPlayerController *Player, AActor **Actors, FVector *Location
                   FRotator *Rotations, UBOOL *Flags)
 {
     Player->GetBaseView(Actors[0], Locations[0], Rotations[0], Flags[0]);
-    Player->GetApproachCamView(Actors[1], Locations[1], Rotations[1], Flags[1]);
-    Player->GetUsedCamView(Actors[2], Locations[2], Rotations[2], Flags[2]);
-    Player->GetMiradorView(Actors[3], Locations[3], Rotations[3], Flags[3]);
-    Player->GetSpectatorView(Actors[4], Locations[4], Rotations[4], Flags[4]);
+    Player->GetUsedCamView(Actors[1], Locations[1], Rotations[1], Flags[1]);
+    Player->GetMiradorView(Actors[2], Locations[2], Rotations[2], Flags[2]);
+    Player->GetSpectatorView(Actors[3], Locations[3], Rotations[3], Flags[3]);
 }

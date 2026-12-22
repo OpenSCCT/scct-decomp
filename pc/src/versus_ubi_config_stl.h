@@ -1579,7 +1579,7 @@ namespace _STL {
 
         T& operator[]( const K& Key )
         {
-            iterator Found = lower_bound( Key );
+            iterator Found( lower_bound( Key ) );
 
             if ( Found == end() || Compare()( Key, ( *Found ).first ) ) {
                 Found = insert( Found, value_type( Key, T() ) );

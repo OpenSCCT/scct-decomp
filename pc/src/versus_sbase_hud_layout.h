@@ -3359,7 +3359,7 @@ public:
     void HudAtt(class UCanvas *Canvas);
     void UnkFunc_10afb090(class UCanvas *Canvas);
     void UnkFunc_10af8c00(class UCanvas *Canvas, UBOOL unk_2);
-    void UnkFunc_10af76c0(INT Step);
+    void SwitchHudPart(INT Order);        // name invented
     void eventStopHudShutDown();
 
     BYTE Sfx_Type[8];
