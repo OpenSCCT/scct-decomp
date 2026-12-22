@@ -489,13 +489,15 @@ public:
     INT FrameCounter;                               // 0x4698
     BYTE unk_469c[0x46a4 - 0x469c];
     IDirect3DDevice8PixelShaders *Direct3DDevice8;  // 0x46a4
-    BYTE unk_46a8[0x2fb58 - 0x46a8];
+    DWORD BackBufferWidth;                          // 0x46a8
+    DWORD BackBufferHeight;                         // 0x46ac
+    BYTE unk_46b0[0x2fb58 - 0x46b0];
     FD3DDeferredState DeferredState;                // 0x2fb58
     BYTE unk_30d20[0x30e1c - 0x30d20];
     IDirect3DSurface8 *unk_30e1c;                   // 0x30e1c
     IDirect3DSurface8 *unk_30e20;                   // 0x30e20
     IDirect3DTexture8 *unk_30e24;                   // 0x30e24
-    BYTE unk_30e28[4];
+    IDirect3DSurface8 *unk_30e28;                   // 0x30e28
     IDirect3DSurface8 *unk_30e2c;                   // 0x30e2c
     IDirect3DTexture8 *unk_30e30[11];               // 0x30e30
     IDirect3DTexture8 *unk_30e5c;                   // 0x30e5c
@@ -512,6 +514,8 @@ public:
     DWORD GlowCombineShader;                        // 0x30f98
     DWORD unk_30f9c;                                // 0x30f9c
     DWORD unk_30fa0;                                // 0x30fa0
+    BYTE unk_30fa4[0x30fb8 - 0x30fa4];
+    DWORD unk_30fb8;                                // 0x30fb8
 };
 
 struct FD3DVertexShader {
@@ -708,6 +712,8 @@ public:
         IDirect3DTexture8 *Source1, IDirect3DTexture8 *Source2, IDirect3DTexture8 *Source3,
         const FScreenRect *DestRect, const FScreenRect *Rect0, const FScreenRect *Rect1,
         const FScreenRect *Rect2, const FScreenRect *Rect3, BYTE Additive);
+    void DrawToTexture(IDirect3DTexture8 *Dest, IDirect3DTexture8 *Source);
+    void GlowHeat(INT SizeX, INT SizeY);
     void Glow(INT Mode, IDirect3DTexture8 *Source, IDirect3DTexture8 **OutTexture,
         FTextureRect *OutRect, FLOAT Alpha, const FPlane *Color);
 

@@ -7735,7 +7735,7 @@
     },
     "match": {
       "bytes_sha256": "c202a22cf636c5df79036a2c637f79ff692b925409b4400fefe748ca52e548c4",
-      "inputs_sha256": "63303ea3563ce8f426f040a14898afc9b2c07f41c68328c81044aec11bca170f"
+      "inputs_sha256": "4f49a9535331f2f3d13b86d53c38aa87c8b1e1beddca31fb7f92ee5f77711e2a"
     }
   },
   {
@@ -7845,7 +7845,7 @@
     },
     "match": {
       "bytes_sha256": "e194861e8d0b9f3e859e6f2383c0d1a5843eda632178a537bd138f9d6f8e2d9a",
-      "inputs_sha256": "b0ff6084a18766acbb0268b749498dd28978bbc05a39f045e0818cd4b402f5ff"
+      "inputs_sha256": "d0ecef00efa6b9d4226c6fd46fc4e63a2d04ae27934514593d569dcdce9781b0"
     }
   },
   {
@@ -7943,7 +7943,7 @@
     },
     "match": {
       "bytes_sha256": "47dfe8a217cf8c682bd6e2036e7f5444f3ac0d2a59e6d752878a0802ac439440",
-      "inputs_sha256": "c971694a32df6b762b058b0caf0f2a80166896fb3b8568aa0d52f4445cf99659"
+      "inputs_sha256": "97214f1000f604d70b695349b3765bcfe1fc1fbb978e3341c48e337c048b20a2"
     }
   },
   {
@@ -8183,6 +8183,94 @@
     }
   },
   {
+    "id": "versus-static-mesh-batch-compare-triangles",
+    "offset": 1356640,
+    "size": 13,
+    "inputs": [
+      "src/versus_static_mesh_batch_sorted.cpp",
+      "src/versus_static_mesh_batch_streams.h",
+      "src/versus_render_streams.h",
+      "src/versus_render_resource.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_shader_declaration.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_mem_mark.h",
+      "src/versus_mem_stack.h",
+      "src/versus_app_round_to_int.h",
+      "src/versus_static_mesh_batch_link.cpp",
+      "src/versus_scene_render_memory.cpp"
+    ],
+    "rebuilt_symbol": "?CompareBatchTriangles@@YAHPBUFBatchSortedTriangle@@0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_static_mesh_batch_sorted_70l.obj src/versus_static_mesh_batch_sorted.cpp",
+    "identification": "Indices of the translucent elements of a static mesh batch: slot 3 of the FStaticMeshBatchSortedIndexBuffer vtable, with its qsort comparison. Elements near the view point have their triangles sorted back to front. The class and slot names follow the file of the recorded constructor; the comparison and triangle names are invented.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_14b3e0@@YAXPAX@Z"
+      ],
+      "stubs": [
+        "?CreateDynamicActor@@YAPAUFDynamicActor@@PAVAActor@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?MemChunk_Tag@@3QBGB",
+        "?RebuildDynamicActor@@YGXPAVAActor@@@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "__imp__qsort",
+        "__purecall",
+        "_atexit"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-static-mesh-batch-link",
+        "inputs": [
+          "src/versus_static_mesh_batch_link.cpp",
+          "src/versus_static_mesh_batch_streams.h",
+          "src/versus_render_streams.h",
+          "src/versus_render_resource.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_shader_declaration.h",
+          "src/versus_static_mesh_arrays.h",
+          "src/versus_array_storage.h",
+          "src/versus_mem_mark.h",
+          "src/versus_mem_stack.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_static_mesh_batch_link_ctx.obj src/versus_static_mesh_batch_link.cpp"
+      },
+      {
+        "id": "ctx-versus-scene-render-memory",
+        "inputs": [
+          "src/versus_scene_render_memory.cpp",
+          "src/versus_mem_stack.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_scene_render_memory_ctx.obj src/versus_scene_render_memory.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f88304c5d51b6e8c7114371194de8ccbe56ccc31e500a335c6e49e15ddfaef98",
+      "inputs_sha256": "476325d079b799c38b1972356d5faa91faeef867cc768d58786dfef152757dab"
+    }
+  },
+  {
     "id": "versus-vd-14b370",
     "offset": 1356656,
     "size": 92,
@@ -8263,6 +8351,449 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-static-mesh-batch-get-sorted-contents",
+    "offset": 1356768,
+    "size": 1311,
+    "inputs": [
+      "src/versus_static_mesh_batch_sorted.cpp",
+      "src/versus_static_mesh_batch_streams.h",
+      "src/versus_render_streams.h",
+      "src/versus_render_resource.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_shader_declaration.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_mem_mark.h",
+      "src/versus_mem_stack.h",
+      "src/versus_app_round_to_int.h",
+      "src/versus_static_mesh_batch_link.cpp",
+      "src/versus_scene_render_memory.cpp"
+    ],
+    "rebuilt_symbol": "?GetContents@FStaticMeshBatchSortedIndexBuffer@@UAEXPAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_static_mesh_batch_sorted_70l.obj src/versus_static_mesh_batch_sorted.cpp",
+    "identification": "Indices of the translucent elements of a static mesh batch: slot 3 of the FStaticMeshBatchSortedIndexBuffer vtable, with its qsort comparison. Elements near the view point have their triangles sorted back to front. The class and slot names follow the file of the recorded constructor; the comparison and triangle names are invented.",
+    "link_bindings": {
+      "?GetActorRenderData@AActor@@QAEPAUFDynamicActor@@XZ": {
+        "va": 278465680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@4c800000": {
+        "va": 281088500,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSceneMem@@3VFMemStack@@A+0xc": {
+        "va": 281492664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSceneMem@@3VFMemStack@@A": {
+        "va": 281492652,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": {
+        "va": 278199904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSceneMem@@3VFMemStack@@A+0x4": {
+        "va": 281492656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": {
+        "va": 278230976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CompareBatchTriangles@@YAHPBUFBatchSortedTriangle@@0@Z": {
+        "va": 279229280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__qsort": {
+        "va": 280883892,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A": {
+        "va": 281617780,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_14b3e0@@YAXPAX@Z"
+      ],
+      "stubs": [
+        "?CreateDynamicActor@@YAPAUFDynamicActor@@PAVAActor@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?MemChunk_Tag@@3QBGB",
+        "?RebuildDynamicActor@@YGXPAVAActor@@@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "__imp__qsort",
+        "__purecall",
+        "_atexit"
+      ],
+      "rebuilt_offset": 1040,
+      "rebuilt_address": 268439568,
+      "fields": [
+        [
+          74,
+          "rel32",
+          "?GetActorRenderData@AActor@@QAEPAUFDynamicActor@@XZ"
+        ],
+        [
+          184,
+          "abs",
+          "__real@4c800000"
+        ],
+        [
+          207,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0xc"
+        ],
+        [
+          213,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          268,
+          "rel32",
+          "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+        ],
+        [
+          279,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          346,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0x4"
+        ],
+        [
+          365,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          375,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          380,
+          "rel32",
+          "?AllocateNewChunk@FMemStack@@QAEPAEH@Z"
+        ],
+        [
+          386,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          409,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          755,
+          "abs",
+          "?CompareBatchTriangles@@YAHPBUFBatchSortedTriangle@@0@Z"
+        ],
+        [
+          765,
+          "abs",
+          "__imp__qsort"
+        ],
+        [
+          796,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          933,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0xc"
+        ],
+        [
+          947,
+          "abs",
+          "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A"
+        ],
+        [
+          964,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0xc"
+        ],
+        [
+          973,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0xc"
+        ],
+        [
+          981,
+          "abs",
+          "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A"
+        ],
+        [
+          996,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1011,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0x4"
+        ],
+        [
+          1016,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1027,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0x4"
+        ],
+        [
+          1040,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1058,
+          "abs",
+          "__real@00000000"
+        ]
+      ],
+      "symbols": {
+        "?GetActorRenderData@AActor@@QAEPAUFDynamicActor@@XZ": 268440976,
+        "__real@4c800000": 268443668,
+        "?GSceneMem@@3VFMemStack@@A+0xc": 268447760,
+        "?GSceneMem@@3VFMemStack@@A": 268447748,
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": 268441221,
+        "?GSceneMem@@3VFMemStack@@A+0x4": 268447752,
+        "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": 268441104,
+        "?CompareBatchTriangles@@YAHPBUFBatchSortedTriangle@@0@Z": 268439552,
+        "__imp__qsort": 268441223,
+        "__real@00000000": 268443664,
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A": 268441222
+      },
+      "constants": {
+        "__real@4c800000": 4,
+        "__real@00000000": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-static-mesh-batch-link",
+        "inputs": [
+          "src/versus_static_mesh_batch_link.cpp",
+          "src/versus_static_mesh_batch_streams.h",
+          "src/versus_render_streams.h",
+          "src/versus_render_resource.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_shader_declaration.h",
+          "src/versus_static_mesh_arrays.h",
+          "src/versus_array_storage.h",
+          "src/versus_mem_mark.h",
+          "src/versus_mem_stack.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_static_mesh_batch_link_ctx.obj src/versus_static_mesh_batch_link.cpp"
+      },
+      {
+        "id": "ctx-versus-scene-render-memory",
+        "inputs": [
+          "src/versus_scene_render_memory.cpp",
+          "src/versus_mem_stack.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_scene_render_memory_ctx.obj src/versus_scene_render_memory.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2fc8008d5f77f4eaf6147d9e4681a4ff214480202632f641682a0eae764e870f",
+      "inputs_sha256": "b4211c5efd58ed5d4efbb0f57fb8ff16891addf7b85ee93d18bd5515621e81f5"
+    }
+  },
+  {
+    "id": "versus-static-mesh-batch-list-render",
+    "offset": 1358080,
+    "size": 1865,
+    "inputs": [
+      "src/versus_static_mesh_batch_render.cpp",
+      "src/versus_static_mesh_batch_render.h",
+      "src/versus_static_mesh_render_types.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_mem_stack.h",
+      "src/versus_scene_list.h",
+      "src/versus_projector_render_info.h",
+      "src/versus_projector_primitives.h",
+      "src/versus_projector_batch.h",
+      "src/versus_app_memzero.h",
+      "src/versus_static_mesh_batch_render_link.cpp"
+    ],
+    "rebuilt_symbol": "?Render@FStaticMeshBatchList@@QAEXPAUFLevelSceneNode@@PAVFRenderInterface@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_static_mesh_batch_render_70l.obj src/versus_static_mesh_batch_render.cpp",
+    "identification": "Draws the static mesh sections a scene has collected into its batches, opaque batches first and then the translucent ones with sorted triangles, then empties the list. The list is the one 0x14e3f0 fills. Class names follow the recorded renderer of 0x14cea0; the method name is invented. Retail passes this on the stack because the method holds the inline-assembly zeroing loop.",
+    "link_bindings": {
+      "?GIdentityMatrix@@3UFMatrix@@A": {
+        "va": 281843040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_Zero@@3PBUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetLightingActor@AActor@@QAEPAV1@XZ": {
+        "va": 278422016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FStaticMeshBatchSortedIndexBuffer@@QAE@PAUFStaticMeshBatch@@PAHHUFVector@@@Z": {
+        "va": 279229296,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_14b900@@YAXPAUFStaticMeshBatchList@@PAUFLevelSceneNode@@PAVFRenderInterface@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GMath_Zero@@3PBUFVector@@B",
+        "?GetCacheId@FStaticMeshBatchSortedIndexBuffer@@UAE_KXZ",
+        "?GetContents@FStaticMeshBatchSortedIndexBuffer@@UAEXPAX@Z",
+        "?GetRevision@FStaticMeshBatchSortedIndexBuffer@@UAEHXZ",
+        "?GetSize@FStaticMeshBatchSortedIndexBuffer@@UAEHXZ",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1056,
+      "rebuilt_address": 268439584,
+      "fields": [
+        [
+          20,
+          "abs",
+          "?GIdentityMatrix@@3UFMatrix@@A"
+        ],
+        [
+          46,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          206,
+          "abs",
+          "?GMath_Zero@@3PBUFVector@@B"
+        ],
+        [
+          469,
+          "rel32",
+          "?GetLightingActor@AActor@@QAEPAV1@XZ"
+        ],
+        [
+          519,
+          "rel32",
+          "?GetLightingActor@AActor@@QAEPAV1@XZ"
+        ],
+        [
+          543,
+          "abs",
+          "?GMath_Zero@@3PBUFVector@@B"
+        ],
+        [
+          1029,
+          "rel32",
+          "??0FStaticMeshBatchSortedIndexBuffer@@QAE@PAUFStaticMeshBatch@@PAHHUFVector@@@Z"
+        ],
+        [
+          1087,
+          "abs",
+          "?GMath_Zero@@3PBUFVector@@B"
+        ],
+        [
+          1349,
+          "rel32",
+          "?GetLightingActor@AActor@@QAEPAV1@XZ"
+        ],
+        [
+          1399,
+          "rel32",
+          "?GetLightingActor@AActor@@QAEPAV1@XZ"
+        ],
+        [
+          1423,
+          "abs",
+          "?GMath_Zero@@3PBUFVector@@B"
+        ]
+      ],
+      "symbols": {
+        "?GIdentityMatrix@@3UFMatrix@@A": 268441601,
+        "__real@00000000": 268443664,
+        "?GMath_Zero@@3PBUFVector@@B": 268441602,
+        "?GetLightingActor@AActor@@QAEPAV1@XZ": 268439552,
+        "??0FStaticMeshBatchSortedIndexBuffer@@QAE@PAUFStaticMeshBatch@@PAHHUFVector@@@Z": 268441504
+      },
+      "constants": {
+        "__real@00000000": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-static-mesh-batch-render-link",
+        "inputs": [
+          "src/versus_static_mesh_batch_render_link.cpp",
+          "src/versus_static_mesh_batch_render.h",
+          "src/versus_static_mesh_render_types.h",
+          "src/versus_static_mesh_arrays.h",
+          "src/versus_array_storage.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_mem_stack.h",
+          "src/versus_scene_list.h",
+          "src/versus_projector_render_info.h",
+          "src/versus_projector_primitives.h",
+          "src/versus_projector_batch.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_static_mesh_batch_render_link_ctx.obj src/versus_static_mesh_batch_render_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d9a6db732ad832565befa18f0b510b0ec3efa1abc8a8665100d4a7cbea368d16",
+      "inputs_sha256": "c3f2b7efc5ebd5e6940f85d941632cd99a642e87912903d0eb283ecfbcbe76e0"
     }
   },
   {
@@ -9078,7 +9609,7 @@
     },
     "match": {
       "bytes_sha256": "2d90950886b86f4150796b2b04baf2016a371db0904cc9c1125237282ce3b69f",
-      "inputs_sha256": "d08e0b1a667e7cf5acf745175f23933cf66c805e27119057b41561c0b4059b49"
+      "inputs_sha256": "406552e7c0ef392c9442c5e49b97f84342baed78a8e7e78a17ef9facaad24a44"
     }
   },
   {
@@ -9147,7 +9678,7 @@
     },
     "match": {
       "bytes_sha256": "37df96a49e13d1318d4116f105f5d1e132bd1a530b4a6e965cdf7623484ef116",
-      "inputs_sha256": "9674d648ab580331e6eed47a5ef671467cdc6edd7a824b25884e663dc1e9e09e"
+      "inputs_sha256": "1502e4f387c3f5e323c6d05163ecbad079c04dd56cd675b172efbf6f34349e9a"
     }
   },
   {
@@ -9359,7 +9890,7 @@
     },
     "match": {
       "bytes_sha256": "f6ba909ec296e413186b001575538e2bb0a699305c9c0aaefa1e111706673558",
-      "inputs_sha256": "9f66e263c05b768755434c8d43ecf9892daa373558311fe1c3063a0633b5079b"
+      "inputs_sha256": "4ded88f424c8c7a398f742ecd7629d1d4b3d1d22d0cfca88e27b91d7470f0398"
     }
   },
   {

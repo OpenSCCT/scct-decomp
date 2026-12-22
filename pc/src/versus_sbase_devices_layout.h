@@ -208,6 +208,7 @@ void ClosestPointOnSegment(FVector &OutClosest, const FVector &Point, const FVec
 extern UObject *GObjTransientPkg;       // the package that is never saved
 
 extern const FVector &GMath_Zero;      // the zero vector
+extern const FVector &GMath_UnitZ;     // the vector up
 extern const FVector &GMath_UnitX;     // (1, 0, 0)
 
 inline FVector FRotator::Vector() { return (GMath.UnitCoords / *this).XAxis; }
@@ -696,7 +697,7 @@ public:
     virtual void VirtualSlot60();
     virtual void VirtualSlot61();
     virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
+    virtual void SetPhysics(BYTE NewPhysics, AActor *NewFloor, const FVector &NewFloorVector);
     virtual void physRootMotion(FLOAT DeltaTime);
     virtual void VirtualSlot65();
     virtual void VirtualSlot66();
@@ -705,7 +706,7 @@ public:
     virtual void VirtualSlot69();
     virtual void VirtualSlot70();
     virtual void VirtualSlot71();
-    virtual void SetPhysics(BYTE NewPhysics, AActor *NewFloor, const FVector &NewFloorVector);
+    virtual void VirtualSlot72();
     virtual void VirtualSlot73();
     virtual void VirtualSlot74();
     virtual void VirtualSlot75();
@@ -2504,13 +2505,27 @@ public:
     void __stdcall RemoveActor(AActor *Actor);
 };
 
+// A node of the world's BSP and the surface it lies in; only what the units read is named.
+struct FBspNode {
+    BYTE unk_00[0x2c];
+    INT  iSurf;
+    BYTE unk_30[0x5c - 0x30];
+};
+
+struct FBspSurf {
+    BYTE  unk_00[0x14];
+    DWORD PolyFlags;
+    BYTE  unk_18[0x2c - 0x18];
+};
+
 // Engine.Model
 class UModel : public UObject {
 public:
     BYTE  unk_28[0x54 - 0x28];
-    void *Nodes;            // name invented
-    INT   NumNodes;         // name invented
-    BYTE  unk_5c[0x104 - 0x5c];
+    TArray<FBspNode> Nodes;
+    BYTE  unk_60[0x94 - 0x60];
+    TArray<FBspSurf> Surfs;
+    BYTE  unk_a0[0x104 - 0xa0];
     BYTE  RootOutside;
 
     BYTE FastLineCheck(const FVector &End, const FVector &Start);
@@ -2534,7 +2549,9 @@ public:
     TTransArray<AActor *> Actors;
     BYTE             unk_3c[0x5c - 0x3c];
     TArray<AActor *> DynamicActors;     // name invented
-    BYTE             unk_68[0xf0 - 0x68];
+    BYTE             unk_68[0x6c - 0x68];
+    TArray<AActor *> NetworkActors;     // name invented
+    BYTE             unk_78[0xf0 - 0x78];
     UEngine         *Engine;
     BYTE             unk_f4[0x13c - 0xf4];
     UModel          *Model;             // the world's BSP

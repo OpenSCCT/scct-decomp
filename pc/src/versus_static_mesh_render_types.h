@@ -7,6 +7,8 @@
 #define VERSUS_STATIC_MESH_RENDER_TYPES_H
 
 #include "versus_static_mesh_arrays.h"
+
+struct FLevelSceneNode;
 #include "versus_mem_stack.h"
 #include "versus_scene_list.h"
 
@@ -36,6 +38,11 @@ struct FPlane : public FVector {
     FPlane() {}
     FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
     FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
+    FPlane(const FVector &V) : FVector(V), W(0.f) {}
+    FPlane operator-(const FPlane &V) const
+    {
+        return FPlane(X - V.X, Y - V.Y, Z - V.Z, W - V.W);
+    }
 };
 
 struct FSphere : public FPlane {
@@ -49,7 +56,9 @@ struct FMatrix {
     FPlane TransformFPlane(const FPlane &P) const;              // 0x4fe60
     FVector TransformFVector(const FVector &V) const
     {
-        return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f));
+        FVector Result;
+        Result = TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f));
+        return Result;
     }
 };
 
@@ -368,6 +377,7 @@ public:
 };
 
 struct FLevelSceneNode {
+public:
     virtual void VirtualSlot0();
 
     UMaterial *GetProjectorMaterial(FProjectorRenderInfo *Info, UMaterial *BaseMaterial); // 0xc5360

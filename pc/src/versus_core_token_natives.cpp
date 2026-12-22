@@ -133,17 +133,6 @@ void UObject::execBoolVariable(FFrame &Stack, RESULT_DECL)
         *(UBOOL *)Result = GPropAddr && (*(DWORD *)GPropAddr & Property->BitMask) ? 1 : 0;
 }
 
-// UObject::execNativeParm
-void UObject::execNativeParm(FFrame &Stack, RESULT_DECL)
-{
-    UProperty *Property = (UProperty *)Stack.ReadObject();
-    if (Result) {
-        GPropAddr = Stack.Locals + Property->Offset;
-        GPropObject = 0;
-        Property->CopyCompleteValue(Result, GPropAddr);
-    }
-}
-
 // UObject::execEndFunctionParms: an omitted parameter; the caller still has to read this token
 void UObject::execEndFunctionParms(FFrame &Stack, RESULT_DECL)
 {
@@ -262,7 +251,6 @@ void Driver_tokens(Native *Out)
     *Out++ = &UObject::execDynArrayInsert;
     *Out++ = &UObject::execDynArrayRemove;
     *Out++ = &UObject::execBoolVariable;
-    *Out++ = &UObject::execNativeParm;
     *Out++ = &UObject::execEndFunctionParms;
     *Out++ = &UObject::execSwitch;
     *Out++ = &UObject::execCase;

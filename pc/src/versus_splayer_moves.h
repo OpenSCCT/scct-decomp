@@ -2019,21 +2019,25 @@ public:
     void ReadAxes(FLOAT DeltaTime);
     void ServerMove(FLOAT TimeStamp, FVector InAccel, FVector ClientLoc, INT View,
                     BYTE DiversInfos, BYTE OldTimeDelta, INT OldAccel, BYTE bMove);     // name invented
-    void MoveOnServer(FLOAT DeltaTime, FVector NewAccel, BYTE bNewRun);  // name invented
+    void MoveOnServer(FLOAT DeltaTime, FVector NewAccel, BYTE bNewJump);  // name invented
     void SendMove(FLOAT TimeStamp, FLOAT DeltaTime, FVector &InAccel, FVector ClientLoc,
                   BYTE DiversInfos);                                     // name invented
     ASSavedMove *GetFreeMove();
     void UpdateVoiceChat();                                              // name invented
     void GetBaseView(AActor *&OutActor, FVector &OutLocation, FRotator &OutRotation,
                      UBOOL bUpdate);                                     // name invented
-    void GetKillerView(AActor *&OutActor, FVector &OutLocation, FRotator &OutRotation,
-                       UBOOL bUpdate);                                   // name invented
-    void GetWatchedView(AActor *&OutActor, FVector &OutLocation, FRotator &OutRotation,
-                        UBOOL bUpdate);                                  // name invented
-    void GetBombView(AActor *&OutActor, FVector &OutLocation, FRotator &OutRotation,
-                     UBOOL bUpdate);                                     // name invented
-    void GetTargetView(AActor *&OutActor, FVector &OutLocation, FRotator &OutRotation,
-                       UBOOL bUpdate);                                   // name invented
+    void GetApproachCamView(AActor *&OutActor, FVector &OutLocation, FRotator &OutRotation,
+                            UBOOL bUpdate);                                 // name invented
+    void GetUsedCamView(AActor *&OutActor, FVector &OutLocation, FRotator &OutRotation,
+                        UBOOL bUpdate);                                     // name invented
+    void GetMiradorView(AActor *&OutActor, FVector &OutLocation, FRotator &OutRotation,
+                        UBOOL bUpdate);                                     // name invented
+    void GetSpectatorView(AActor *&OutActor, FVector &OutLocation, FRotator &OutRotation,
+                          UBOOL bUpdate);                                   // name invented
+    void GetPlayerView(AActor *&OutActor, FVector &OutLocation, FRotator &OutRotation,
+                       UBOOL bUpdate);                                      // name invented
+    void ValidateViewTarget();                                               // name invented
+    void eventChangeState(FName NewState, FName NewLabel, UBOOL bForce);     // names invented
     void eventScriptMyServerMove(FLOAT TimeStamp, FVector InAccel, FVector ClientLoc, INT View,
                                  BYTE DiversInfos, UBOOL bSendOldMove, BYTE OldTimeDelta,
                                  INT OldAccel);

@@ -20,7 +20,7 @@ public:
     virtual void RemoveAll();
     virtual void EraseKey( K Key );
     virtual int EraseRange( iterator First, iterator Last );
-    virtual void Erase( iterator Position );
+    virtual iterator Erase( iterator Position );
 };
 
 // clPointerMap::EraseKey: removes the object with this key, if there is one.

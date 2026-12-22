@@ -1,6 +1,6 @@
 // versus_core_token_natives.h -- what the bytecode token natives of Core.Object read
 //
-// Shared by versus_core_token_natives.cpp and versus_core_token_casts.cpp. The layouts are the
+// Shared by the versus_core_token_*.cpp files. The layouts are the
 // ones the natives' own bytes show; members no native reads are named by offset.
 #ifndef VERSUS_CORE_TOKEN_NATIVES_H
 #define VERSUS_CORE_TOKEN_NATIVES_H
@@ -116,7 +116,7 @@ public:
 
     static UObject *StaticAllocateObject(UClass *ObjectClass, UObject *InOuter, FName InName,
                                          DWORD Flags, UObject *Template, FOutputDevice *Error,
-                                         INT unk_param_7, UObject *SubobjectRoot);
+                                         UObject *unk_param_7, UObject *SubobjectRoot);
 
     DECLARE_NATIVE(execLocalVariable)
     DECLARE_NATIVE(execDynArrayElement)
@@ -152,13 +152,21 @@ public:
     UField *Next;               // +0x2c
 };
 
+// The bytecode of a function or state: UClass's constructor clears a pointer and a count here.
+struct FScriptCode {        // name invented
+    BYTE *Data;
+    INT   Count;
+
+    BYTE &operator()(INT Index) { return Data[Index]; }
+};
+
 class UStruct : public UField {
 public:
     UField      *Children;          // +0x30
     INT          PropertiesSize;    // +0x34: bytes of one instance
     BYTE         unk_38[0x4];
-    TArray<BYTE> Script;            // +0x3c: the bytecode
-    BYTE         unk_48[0x80 - 0x48];
+    FScriptCode  Script;            // +0x3c
+    BYTE         unk_44[0x80 - 0x44];
     FFieldHash   FieldHash;         // +0x80
 };
 

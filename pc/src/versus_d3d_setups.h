@@ -178,8 +178,11 @@ public:
 class UClass : public UObject {
 public:
     UClass *SuperClass;                 // 0x28
+    BYTE unk_2c[0xac - 0x2c];
+    void *Defaults;                     // 0xac
 
     UClass *GetSuperClass() const { return SuperClass; }
+    UObject *GetDefaultObject() { return (UObject *)Defaults; }
 };
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
@@ -214,7 +217,7 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
+    virtual void VirtualSlot25(FLOAT TimeSeconds);              // 0x64
     virtual void VirtualSlot26();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
@@ -225,7 +228,22 @@ public:
     virtual UMaterial *CheckFallback();                         // 0x84
     virtual UBOOL VirtualSlot34();                              // 0x88
 
-    BYTE unk_28[0x24];
+    UMaterial *LinkedMaterial;          // 0x28
+    FLOAT SpecificScaleCoeff;           // 0x2c
+    INT bClimbable;                     // 0x30
+    INT bNoSplitJump;                   // 0x34
+    INT bNoStickyCam;                   // 0x38
+    UMaterial *FallbackMaterial;        // 0x3c
+    UMaterial *DefaultMaterial;         // 0x40
+    DWORD UseFallback : 1;              // 0x44
+    DWORD Validated : 1;
+    DWORD IsSpecificVersion : 1;
+    DWORD IsLinkInitialized : 1;
+    DWORD bEchelonLightThrough : 1;
+    DWORD bHideInEMFVision : 1;
+    DWORD bHideInThermalVision : 1;
+    BYTE SurfaceType;                   // 0x48
+    BYTE OcclusionType;                 // 0x49
 };
 
 class URenderedMaterial : public UMaterial {
@@ -1106,6 +1124,7 @@ public:
     FD3DMaterialState DefaultMaterialState;     // 0x2af14
     INT unk_2b344;                      // 0x2b344
     FD3DMaterialStateArray MaterialStates;      // 0x2b348
+    UBOOL unk_2b354;                    // 0x2b354
 };
 
 #endif

@@ -7305,6 +7305,63 @@
     }
   },
   {
+    "id": "versus-serialize-compressed-rotator",
+    "offset": 915520,
+    "size": 236,
+    "inputs": [
+      "src/versus_channel_compressed_movement.cpp",
+      "src/versus_actor_channel.h",
+      "src/versus_actor_channel_link.cpp"
+    ],
+    "rebuilt_symbol": "?SerializeCompressedRotator@@YAXAAVFArchive@@AAUFRotator@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_channel_compressed_movement_70l.obj src/versus_channel_compressed_movement.cpp",
+    "identification": "The first function writes each axis of a rotator as a flag and one byte. The second sends an actor's first location and rotation and copies them to the channel's last known values. Both are called while an actor channel writes or reads its first bunch. The names are invented.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ChannelMovement@@YAXAAVFArchive@@PAVAActor@@PAVUActorChannel@@K@Z"
+      ],
+      "stubs": [
+        "?CeilLogTable_12050@@3QBEB",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GScriptFunctionLookupEnabled@@3KA",
+        "?PrivateStaticClass@AActor@@2VUClass@@A",
+        "?PrivateStaticClass@APlayerController@@2VUClass@@A",
+        "?PrivateStaticClass@UClass@@2V1@A",
+        "__ftol2",
+        "__imp__floor"
+      ],
+      "rebuilt_offset": 1104,
+      "rebuilt_address": 268439632,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-actor-channel-link",
+        "inputs": [
+          "src/versus_actor_channel_link.cpp",
+          "src/versus_actor_channel.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_actor_channel_link_ctx.obj src/versus_actor_channel_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e811ddecaba585128bec02e80eb200cfd8993963e3bf4d497fe318efa7be5c84",
+      "inputs_sha256": "bc9059e72f112392deaec073e8f8cb9587cb651b4ce342984b5227a2114dd152"
+    }
+  },
+  {
     "id": "versus-serialize-compressed-vector",
     "offset": 915760,
     "size": 370,
@@ -7429,6 +7486,86 @@
     "match": {
       "bytes_sha256": "c2f17dacab579387ecafd7cbcbdcec4a6cc3cab129f4192ad043271118ced940",
       "inputs_sha256": "fd866c6e2beb4dd9d203b8415bdbc49dccd351349233409bf063f477ca0bba40"
+    }
+  },
+  {
+    "id": "versus-serialize-initial-movement",
+    "offset": 916144,
+    "size": 123,
+    "inputs": [
+      "src/versus_channel_compressed_movement.cpp",
+      "src/versus_actor_channel.h",
+      "src/versus_actor_channel_link.cpp"
+    ],
+    "rebuilt_symbol": "?SerializeInitialMovement@@YAXAAVFArchive@@PAVUActorChannel@@AAUFVector@@AAUFRotator@@K@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_channel_compressed_movement_70l.obj src/versus_channel_compressed_movement.cpp",
+    "identification": "The first function writes each axis of a rotator as a flag and one byte. The second sends an actor's first location and rotation and copies them to the channel's last known values. Both are called while an actor channel writes or reads its first bunch. The names are invented.",
+    "link_bindings": {
+      "?SerializeCompressedVector@@YAXAAVFArchive@@AAUFVector@@@Z": {
+        "va": 278788400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SerializeCompressedRotator@@YAXAAVFArchive@@AAUFRotator@@@Z": {
+        "va": 278788160,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ChannelMovement@@YAXAAVFArchive@@PAVAActor@@PAVUActorChannel@@K@Z"
+      ],
+      "stubs": [
+        "?CeilLogTable_12050@@3QBEB",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GScriptFunctionLookupEnabled@@3KA",
+        "?PrivateStaticClass@AActor@@2VUClass@@A",
+        "?PrivateStaticClass@APlayerController@@2VUClass@@A",
+        "?PrivateStaticClass@UClass@@2V1@A",
+        "__ftol2",
+        "__imp__floor"
+      ],
+      "rebuilt_offset": 1728,
+      "rebuilt_address": 268440256,
+      "fields": [
+        [
+          13,
+          "rel32",
+          "?SerializeCompressedVector@@YAXAAVFArchive@@AAUFVector@@@Z"
+        ],
+        [
+          73,
+          "rel32",
+          "?SerializeCompressedRotator@@YAXAAVFArchive@@AAUFRotator@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?SerializeCompressedVector@@YAXAAVFArchive@@AAUFVector@@@Z": 268439872,
+        "?SerializeCompressedRotator@@YAXAAVFArchive@@AAUFRotator@@@Z": 268439632
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-actor-channel-link",
+        "inputs": [
+          "src/versus_actor_channel_link.cpp",
+          "src/versus_actor_channel.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_actor_channel_link_ctx.obj src/versus_actor_channel_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a8010fb4a3202914fdf99c670aef3cd6e93f2a7ee11e0cf8ba62337089c4c57a",
+      "inputs_sha256": "702679f30ad9145de689620c59125899b04c2b2856341263ea5225485c3ae5eb"
     }
   },
   {

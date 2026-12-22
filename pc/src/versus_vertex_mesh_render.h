@@ -457,6 +457,9 @@ public:
 
 class UViewport : public UObject {
 public:
+    // Whether the player looks at the scene in the lit mode.
+    UBOOL IsLit() const { return Actor && Actor->RendMap == 5; }
+
     BYTE unk_28[0x30 - 0x28];
     APlayerController *Actor;                               // 0x30
     BYTE unk_34[0xa0 - 0x34];

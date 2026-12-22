@@ -55,9 +55,9 @@ __declspec(noinline) FConfigItem::FConfigItem(const FPreferencesInfo &InPrefs,
 
 // FObjectConfigItem::FObjectConfigItem
 __declspec(noinline) FObjectConfigItem::FObjectConfigItem(WPropertiesBase *InOwnerProperties,
-    FTreeItem *InParent, const TCHAR *InCaption, const TCHAR *InClassName, INT InUnk68,
-    UBOOL InImmediate)
+    FTreeItem *InParent, const TCHAR *InCaption, const TCHAR *InClassName,
+    UBOOL InImmediate, FName InCategory)
     : FPropertyItemBase(InOwnerProperties, InParent, InCaption, CPF_Config),
-      ClassName(InClassName), Immediate(InImmediate), Class(0), Failed(0), unk_68(InUnk68)
+      ClassName(InClassName), Category(InCategory), Class(0), Failed(0), Immediate(InImmediate)
 {
 }

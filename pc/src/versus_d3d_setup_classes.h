@@ -134,7 +134,6 @@ public:
 };
 
 // Hands the matrices and the vertex streams to the fixed function pipeline.
-// Hands the matrices to the device's fixed function pipeline.
 class FD3DFixedFunctionSetup : public FD3DMaterialSetup {
 public:
     virtual void SetTransform(FD3DRenderInterface *RI, INT Type, const FMatrix &Matrix);
@@ -144,14 +143,20 @@ public:
     void SetOpacityStage(FD3DRenderInterface *RI, UMaterial *Material, FD3DMaterialState *Pass);
 };
 
+// The same with a pass for every material. guess: a class of its own; the retail vtables would also
+// allow SetMaterial to be a member of FD3DFixedFunctionSetup.
+class FD3DMaterialPassSetup : public FD3DFixedFunctionSetup {
+public:
+    virtual void SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT *NumPasses);
+};
+
 // The same with the device's lights.
-class FD3DLitSetup : public FD3DFixedFunctionSetup {
+class FD3DLitSetup : public FD3DMaterialPassSetup {
 public:
     virtual void SetLight(FD3DRenderInterface *RI, INT Index, class FDynamicLight *Light);
     virtual void SetAmbientLight(FD3DRenderInterface *RI, FColor Color);
     virtual void EnableLighting(FD3DRenderInterface *RI, UBOOL UseDynamic, UBOOL UseStatic,
         FBaseTexture *Lightmap, UBOOL LightingOnly, FSphere LitSphere);
-    virtual void SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT *NumPasses);
 };
 
 // Hands the matrices to a vertex shader (vtable 0x30c088).
@@ -234,12 +239,15 @@ public:
     FLOAT unk_8;                        // 0x8
 };
 
-class FD3DSetup7c : public FD3DFixedFunctionSetup {
+class FD3DSetup7c : public FD3DMaterialPassSetup {
 public:
     virtual void Set(FD3DRenderInterface *RI);
     virtual void EnableLighting(FD3DRenderInterface *RI, UBOOL UseDynamic, UBOOL UseStatic,
         FBaseTexture *Lightmap, UBOOL LightingOnly, FSphere LitSphere);
     virtual void SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT *NumPasses);
+
+    class FDynamicLight *Light;         // 0x04
+    FMatrix WorldToLight;               // 0x08, name invented
 };
 
 class FD3DSetup2c : public FD3DFixedFunctionSetup {
@@ -275,12 +283,18 @@ class FD3DSetup68 : public FD3DFixedFunctionSetup {
 public:
     virtual void Set(FD3DRenderInterface *RI);
     virtual void SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT *NumPasses);
+
+    BYTE unk_4;                         // 0x04
+    BYTE unk_5;                         // 0x05
 };
 
 class FD3DSetup70 : public FD3DFixedFunctionSetup {
 public:
     virtual void Set(FD3DRenderInterface *RI);
     virtual void SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT *NumPasses);
+
+    BYTE unk_4;                         // 0x04
+    BYTE unk_5;                         // 0x05
 };
 
 #endif

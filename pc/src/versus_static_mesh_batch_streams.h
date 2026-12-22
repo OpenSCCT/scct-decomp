@@ -16,11 +16,6 @@
 template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 
-template <class T> inline T *New(FMemStack &Mem, INT Count)
-{
-    return (T *)Mem.PushBytes(Count * sizeof(T), 8);
-}
-
 struct FVector {
     FLOAT X, Y, Z;
 
@@ -36,6 +31,16 @@ struct FPlane : public FVector {
 
     FPlane() {}
     FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
+    FPlane(const FVector &V) : FVector(V), W(0.f) {}
+    FPlane operator-(FPlane V) const
+    {
+        FPlane Result;
+        Result.X = X - V.X;
+        Result.Y = Y - V.Y;
+        Result.Z = Z - V.Z;
+        Result.W = W - V.W;
+        return Result;
+    }
 };
 
 struct FMatrix {

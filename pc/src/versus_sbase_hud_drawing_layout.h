@@ -119,7 +119,7 @@ struct FPlane : public FVector {
 struct FMatrix {
     FLOAT M[4][4];
 
-    FPlane TransformFPlane(const FPlane &P) const;
+    FPlane TransformFPlane(const FPlane &P) const throw();     // assembly in retail
     FVector TransformFVector(const FVector &V) const;
 };
 
@@ -204,7 +204,12 @@ public:
         return NewIndex;
     }
     void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
+    void Remove(INT Index, INT Count = 1)
+    {
+        for (INT n = Index; n < Index + Count; n++)
+            (&(*this)(n))->~T();
+        FArray::Remove(Index, Count, sizeof(T));
+    }
     UBOOL FindItem(const T &Item, INT &Index) const
     {
         for (Index = 0; Index < ArrayNum; Index++)

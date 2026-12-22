@@ -5,6 +5,14 @@
 extern "C" long __cdecl time( long* Out );
 
 namespace _STL {
+    template <class T1, class T2>
+    inline pair<T1, T2> make_pair( const T1& First, const T2& Second )
+    {
+        return pair<T1, T2>( First, Second );
+    }
+}
+
+namespace _STL {
     // Rb_global::increment: the next node in order.
     template <class Dummy>
     Rb_tree_node_base* __cdecl Rb_global<Dummy>::increment( Rb_tree_node_base* Node )
@@ -41,9 +49,9 @@ bool LadderClient::AskService()
         clDataList Message;
 
         Data.Add( "ladderquery" );
-        Data.AddNumber( 0 );
-        Data.AddNumber( 0 );
-        Message.AddNumber( 1 );
+        Data.Add( 0 );
+        Data.Add( 0 );
+        Message.Add( 1 );
         Message.Add( Data );
         Router->Send( 0xcc, 1, Message );
     }
@@ -143,27 +151,27 @@ int LadderClient::SendRequest()
     if ( GetFlags( Request ) & 1 ) {
         Request->GetGroup( GroupName );
         Group.Add( GroupName );
-        Group.AddNumber( GetUnkC9( Request ) );
+        Group.Add( GetUnkC9( Request ) );
     }
     if ( GetFlags( Request ) & 2 ) {
         char** Blocks = GetTexts( Request );
 
         for ( i = 0; i < GetTextCount( Request ); i++ ) {
-            Texts.AddBinary( Blocks[i], 0x8c );
+            Texts.Add( Blocks[i], 0x8c );
         }
     }
     Filters.Add( Fields );
     Filters.Add( Group );
     Filters.Add( Texts );
-    Query.AddNumber( GetKind( Request ) );
+    Query.Add( GetKind( Request ) );
     switch ( GetKind( Request ) ) {
     case 0:
-        Range.AddNumber( GetFirst( Request ) );
-        Range.AddNumber( GetCount( Request ) );
+        Range.Add( GetFirst( Request ) );
+        Range.Add( GetCount( Request ) );
         break;
     case 1:
         Range.Add( GetPlayers( Request )[0] );
-        Range.AddNumber( GetCount( Request ) );
+        Range.Add( GetCount( Request ) );
         break;
     case 2:
     case 4: {
@@ -175,21 +183,21 @@ int LadderClient::SendRequest()
         break;
     }
     case 3:
-        Range.AddNumber( GetFirst( Request ) );
-        Range.AddNumber( GetCount( Request ) );
+        Range.Add( GetFirst( Request ) );
+        Range.Add( GetCount( Request ) );
         break;
     }
     Query.Add( Range );
-    Message.AddNumber( LastRequestId );
+    Message.Add( LastRequestId );
     Message.Add( Name );
-    Message.AddNumber( GetUnk2c( Request ) );
-    Message.AddNumber( GetUnk30( Request ) );
+    Message.Add( GetUnk2c( Request ) );
+    Message.Add( GetUnk30( Request ) );
     Message.Add( Query );
     Message.Add( Filters );
 
     clDataList* Data = new clDataList;
 
-    Data->AddNumber( 1 );
+    Data->Add( 1 );
     Data->Add( Message );
     if ( !IsState( StateReady ) ) {
         if ( IsState( StateStart ) ) {
@@ -207,6 +215,71 @@ int LadderClient::SendRequest()
         delete Data;
     }
     return LastRequestId;
+}
+
+// LadderClient::ReadAnswer: takes the next answer and keeps its entries under the number of the
+// request, which it gives back with the result.
+bool LadderClient::ReadAnswer( unsigned char* Result, int* Error, int* RequestId )
+{
+    clDataList Values;
+    clDataList Answer;
+    unsigned int Id = 0;
+
+    TakeMessage( MessageAnswer );
+    if ( Message == 0 ) {
+        return false;
+    }
+    if ( !ReadResult( MessageAnswer, Result, Error ) ) {
+        return false;
+    }
+    if ( !Message->Data->GetList( &Values, 1 ) ) {
+        return false;
+    }
+    if ( !Values.GetList( &Answer, 1 ) ) {
+        return false;
+    }
+    if ( !Values.GetNumber( (int*)&Id, 2 ) ) {
+        return false;
+    }
+
+    ExtAlloc::map<unsigned int, unsigned int, _STL::less<unsigned int> >::iterator Found =
+        Sent.find( Id );
+
+    if ( Sent.Tree.end() == Found ) {
+        return false;
+    }
+    *RequestId = ( *Found ).second;
+    Sent.erase( Found );
+    if ( *Result == ResultOk ) {
+        CLadderResults* Created = 0;
+        int Status = CLadderResults::Create( Answer, &Created );
+
+        if ( Status == CLadderResults::Done ) {
+            _STL::pair<unsigned int, CLadderResults*> Entry =
+                _STL::make_pair( (unsigned int)Created->GetId(), Created );
+
+            Results.Tree.insert_unique(
+                _STL::pair<const unsigned int, CLadderResults*>( Entry.first, Entry.second ) );
+            *RequestId = Created->GetId();
+        }
+        switch ( Status ) {
+        case CLadderResults::Done:
+            break;
+        case CLadderResults::BadMessage:
+            *Result = ResultFailed;
+            *Error = ErrorBadAnswer;
+            break;
+        case CLadderResults::Failed:
+            *Result = ResultFailed;
+            *Error = ErrorFailed;
+            break;
+        default:
+            *Result = ResultFailed;
+            *Error = 0;
+            break;
+        }
+    }
+    return true;
 }
 
 // LadderClient::NewRequest: starts a request for a ladder.
@@ -298,6 +371,46 @@ bool LadderClient::Next( unsigned int RequestId )
     case CLadderResults::Done:
         return true;
     case CLadderResults::NoEntry:
+        return false;
+    }
+    return true;
+}
+
+// LadderClient::GetNumber: a number of the current entry of an answer, by its name.
+bool LadderClient::GetNumber( unsigned int RequestId, const char* Name, int* Value )
+{
+    clPointerMap<unsigned int, CLadderResults*>::iterator Found = Results.find( RequestId );
+
+    if ( Results.end() == Found ) {
+        return false;
+    }
+    switch ( ( *Found ).second->GetNumber( clDataText( Name ), Value ) ) {
+    case CLadderResults::NotANumber:
+    case CLadderResults::NoEntry:
+    case CLadderResults::NoSuchName:
+        return false;
+    }
+    return true;
+}
+
+// LadderClient::GetText: a text of the current entry of an answer, by its name.
+bool LadderClient::GetText( unsigned int RequestId, const char* Name, char* Value )
+{
+    clPointerMap<unsigned int, CLadderResults*>::iterator Found = Results.Tree.find( RequestId );
+
+    if ( Results.end() == Found ) {
+        return false;
+    }
+
+    clDataText Text;
+
+    switch ( ( *Found ).second->GetText( clDataText( Name ), Text ) ) {
+    case CLadderResults::Done:
+        strncpy( Value, Text.c_str(), CLadderRequest::TextSize + 1 );
+        Value[CLadderRequest::TextSize] = 0;
+        break;
+    case CLadderResults::NoEntry:
+    case CLadderResults::NoSuchName:
         return false;
     }
     return true;

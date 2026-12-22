@@ -57,7 +57,7 @@ void FConfigItem::Expand()
             if (appStricmp(*NewPrefs(i).Class, L""))
                 AddChild(Children, new(L"FObjectConfigItem") FObjectConfigItem(OwnerProperties,
                     this, *NewPrefs(i).Caption, *NewPrefs(i).Class, NewPrefs(i).Immediate,
-                    NewPrefs(i).Category.Index));
+                    NewPrefs(i).Category));
             else
                 AddChild(Children, new(L"FConfigItem") FConfigItem(NewPrefs(i), OwnerProperties,
                     this));

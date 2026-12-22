@@ -6250,6 +6250,48 @@
     }
   },
   {
+    "id": "versus-character-map-find",
+    "offset": 1064912,
+    "size": 55,
+    "inputs": [
+      "src/versus_sbase_font_link.cpp",
+      "src/versus_sbase_hud_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?Find@FCharacterMap@@QAEPAGABG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_font_link_70lx.obj src/versus_sbase_font_link.cpp",
+    "identification": "The lookup in a font's character map that UFont::GetCharSize (0x191e30) calls; the map layout is UFont's TMap<TCHAR,TCHAR> at +0x40. The class name is invented.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_CharacterMap@@YAXPAUFCharacterMap@@PAG@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "80642e21e4d5e749a16285060ddc3f77563334ffb30ba72618dfd1f58d793f50",
+      "inputs_sha256": "1ca619029dec724cc5051c3803b71b7ceb3c5de24fdee15e5ba8d7a4c8097aa4"
+    }
+  },
+  {
     "id": "versus-canvas-style-material",
     "offset": 1064976,
     "size": 589,
@@ -13251,6 +13293,105 @@
     }
   },
   {
+    "id": "versus-model-vertex-stream-components",
+    "offset": 1090256,
+    "size": 57,
+    "inputs": [
+      "src/versus_model_vertex_stream.cpp",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_render_streams.h",
+      "src/versus_render_resource.h",
+      "src/versus_shader_declaration.h"
+    ],
+    "rebuilt_symbol": "?GetComponents@FModelVertexStream@@UAEHPAUFVertexComponent@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_model_vertex_stream_70.obj src/versus_model_vertex_stream.cpp",
+    "identification": "The vertex stream of a model's 40-byte vertices (vtable constructed at 0x10a250, serialized by 0x10a3d0): describes the components, copies the vertices out and returns a pointer to one of them, in the slots every vertex stream uses for that. Names are invented.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7669324512d97a183825400ed113072f4a3c4d5d117d52768341bd38d67c0002",
+      "inputs_sha256": "1a20a1f8e034f689177d52907c8c655cccf6e0df02b181653448a22696722f5f"
+    }
+  },
+  {
+    "id": "versus-model-vertex-stream-data",
+    "offset": 1090320,
+    "size": 30,
+    "inputs": [
+      "src/versus_model_vertex_stream.cpp",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_render_streams.h",
+      "src/versus_render_resource.h",
+      "src/versus_shader_declaration.h"
+    ],
+    "rebuilt_symbol": "?GetStreamData@FModelVertexStream@@UAEXPAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_model_vertex_stream_70.obj src/versus_model_vertex_stream.cpp",
+    "identification": "The vertex stream of a model's 40-byte vertices (vtable constructed at 0x10a250, serialized by 0x10a3d0): describes the components, copies the vertices out and returns a pointer to one of them, in the slots every vertex stream uses for that. Names are invented.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?appMemcpy@@YAXPAXPBXH@Z": {
+        "va": 277889184,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9b30fcc3a990275781140b69156805475823c12fd5571993545c444d64e5e169",
+      "inputs_sha256": "fa7e1a99da1d7c7a298b3319bd5a85432e90f4024237815c23b83437802743d1"
+    }
+  },
+  {
+    "id": "versus-model-vertex-stream-raw-data",
+    "offset": 1090352,
+    "size": 22,
+    "inputs": [
+      "src/versus_model_vertex_stream.cpp",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_render_streams.h",
+      "src/versus_render_resource.h",
+      "src/versus_shader_declaration.h"
+    ],
+    "rebuilt_symbol": "?GetRawStreamData@FModelVertexStream@@UAEXPAPAXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_model_vertex_stream_70.obj src/versus_model_vertex_stream.cpp",
+    "identification": "The vertex stream of a model's 40-byte vertices (vtable set at 0x10a250, serialized by 0x10a3d0): describes the components, copies the vertices out and returns a pointer to one of them, in the slots every vertex stream uses for that. Names are invented.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "68e1500b1ce5236444560ce69783880f75e6e8dd49c3f7d933cbe32c7ae0b8bb",
+      "inputs_sha256": "7a18749c3d201db3a2a3a8b9c464511d9528d4a63b1e570b38d5ea1134cccda9"
+    }
+  },
+  {
     "id": "versus-vd-10a350",
     "offset": 1090384,
     "size": 119,
@@ -16007,6 +16148,32 @@
     }
   },
   {
+    "id": "versus-convex-volume-box",
+    "offset": 1098464,
+    "size": 42,
+    "inputs": [
+      "src/versus_convex_volume_box.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetRenderBoundingBox@UConvexVolume@@UAE?AUFBox@@PBVAActor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_convex_volume_box_70.obj src/versus_convex_volume_box.cpp",
+    "identification": "Slot 24 of UConvexVolume's vtable (0x10c03940), GetRenderBoundingBox in versus_mesh_bounds.cpp; it returns the box at +0x68 that UConvexVolume::Serialize archives. The member name is invented.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "866f17ca49c1cb0a66806d3bc46f12f3ebf5d42f1c4eafed28beacb376de3f2f",
+      "inputs_sha256": "1b2afe8c9fb6752f2409077a66c8070b3c3ea98c7d1d465bad1f857a56b612bd"
+    }
+  },
+  {
     "id": "versus-map-key-code-10c310",
     "offset": 1098512,
     "size": 208,
@@ -16923,6 +17090,663 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-net-connection-constructor",
+    "offset": 1100128,
+    "size": 992,
+    "inputs": [
+      "src/versus_net_connection_members.cpp",
+      "src/versus_net_connection_types.h",
+      "src/versus_app_memzero.h",
+      "src/versus_net_connection_callees_link.cpp",
+      "src/versus_net_connection_pre_send_link.cpp",
+      "src/versus_core_link.cpp"
+    ],
+    "rebuilt_symbol": "??0UNetConnection@@QAE@PAVUNetDriver@@ABVFURL@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_net_connection_members_70lgx.obj src/versus_net_connection_members.cpp",
+    "identification": "UNetConnection, named by its symbols and vtable slots (10 Serialize, 27 SendAck, output device slot 0): construction, acknowledgements, sending a bunch and opening a channel; member names follow their roles",
+    "link_bindings": {
+      "__ehhandler$??0UNetConnection@@QAE@PAVUNetDriver@@ABVFURL@@@Z": {
+        "va": 280840826,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FUnknown@@6B@": {
+        "va": 281073512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UObject@@6B@": {
+        "va": 281073424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FOutputDevice@@6B@": {
+        "va": 281076728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FExec@@6B@": {
+        "va": 281077532,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UPlayer@@6BUObject@@@": {
+        "va": 281033680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UPlayer@@6BFOutputDevice@@@": {
+        "va": 281033776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UPlayer@@6BFExec@@@": {
+        "va": 281033784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UNetConnection@@6BUObject@@@": {
+        "va": 281032888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UNetConnection@@6BFOutputDevice@@@": {
+        "va": 281033012,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UNetConnection@@6BFExec@@@": {
+        "va": 281033020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FURL@@QAE@ABV0@@Z": {
+        "va": 278702512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FBitWriter@@QAE@H@Z": {
+        "va": 280102832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FOutBunch@@6B@": {
+        "va": 281036640,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UPlayer@@2VUClass@@A+0xac": {
+        "va": 281792412,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GError@@3PAVFOutputDevice@@A": {
+        "va": 281483944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UPackageMapLevel@@2VUClass@@A": {
+        "va": 281796720,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": {
+        "va": 277992320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0UPackageMap@@QAE@XZ": {
+        "va": 278129424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UPackageMapLevel@@6B@": {
+        "va": 281054720,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMovementCount@@3HA": {
+        "va": 281789920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateMovement@UNetConnection@@QAEXXZ": {
+        "va": 278972368,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_net_connection@@YAXPAVUNetConnection@@0PAVUNetDriver@@AAVFURL@@AAVFOutBunch@@PAXH@Z"
+      ],
+      "stubs": [
+        "??0?$TMap@PAVUObject@@H@@QAE@XZ",
+        "??0?$TMap@PAVUObject@@PAX@@QAE@XZ",
+        "??0FOutBunch@@QAE@ABV0@@Z",
+        "??0FString@@QAE@ABV0@@Z",
+        "??1?$TArray@G@@QAE@XZ",
+        "??1?$TArray@H@@QAE@XZ",
+        "??1?$TArray@UFPackageInfo@@@@QAE@XZ",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??1?$TMap@PAVUObject@@H@@QAE@XZ",
+        "??1?$TMap@PAVUObject@@PAX@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??1UNetConnection@@UAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??1UPackageMap@@UAE@XZ",
+        "??1UPlayer@@UAE@XZ",
+        "??4FOutBunch@@QAEAAV0@ABV0@@Z",
+        "??6FArchive@@UAEAAV0@AAPAVUObject@@@Z",
+        "??6FArchive@@UAEAAV0@AAVFName@@@Z",
+        "?AtEnd@FArchive@@UAEKXZ",
+        "?AttachLazyLoader@FArchive@@UAEXPAVFLazyLoader@@@Z",
+        "?CeilLogTable_12050@@3QBEB",
+        "?ChannelClasses@UChannel@@2PAPAVUClass@@A",
+        "?CountBytes@FArchive@@UAEXKK@Z",
+        "?Destroy@UNetConnection@@UAEXXZ",
+        "?Destroy@UObject@@UAEXXZ",
+        "?DetachLazyLoader@FArchive@@UAEXPAVFLazyLoader@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Exec@UNetConnection@@UAEKPBGAAVFOutputDevice@@@Z",
+        "?Exec@UPlayer@@UAEKPBGAAVFOutputDevice@@@Z",
+        "?FArray_ProtectedCstorTag@@3QBGB",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?Flush@FArchive@@UAEXXZ",
+        "?Flush@FOutputDevice@@UAEXXZ",
+        "?FlushNet@UNetConnection@@UAEXXZ",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMask@@3PAEA",
+        "?GMovementCount@@3HA",
+        "?GMovementSources@@3PAPAXA",
+        "?GObjTransientPkg@@3PAVUObject@@A",
+        "?GShift@@3PAEA",
+        "?GetInheritanceSuper@UStruct@@QAEPAV1@XZ",
+        "?InitOut@UNetConnection@@UAEXXZ",
+        "?LowLevelSend@UNetConnection@@UAEXPAXH@Z",
+        "?MapName@FArchive@@UAEHPAVFName@@@Z",
+        "?MapObject@FArchive@@UAEHPAVUObject@@@Z",
+        "?NetSerializeItem@UProperty@@UBEKAAVFArchive@@PAVUPackageMap@@PAX@Z",
+        "?PostLoad@UObject@@UAEXXZ",
+        "?Precache@FArchive@@UAEXH@Z",
+        "?Preload@FArchive@@UAEXPAVUObject@@@Z",
+        "?PrivateStaticClass@UPackageMapLevel@@2VUClass@@A",
+        "?PrivateStaticClass@UPlayer@@2VUClass@@A",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?Seek@FArchive@@UAEXH@Z",
+        "?Serialize@FArchive@@UAEXPAXH@Z",
+        "?Serialize@FBitReader@@UAEXPAXH@Z",
+        "?Serialize@FBitWriter@@UAEXPAXH@Z",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UPlayer@@UAEXPBGW4EName@@@Z",
+        "?SerializeBits@FArchive@@UAEXPAXH@Z",
+        "?SerializeBits@FBitReader@@UAEXPAXH@Z",
+        "?SerializeBits@FBitWriter@@UAEXPAXH@Z",
+        "?SerializeInt@FArchive@@UAEXAAKK@Z",
+        "?SerializeInt@FBitReader@@UAEXAAKK@Z",
+        "?SerializeInt@FBitWriter@@UAEXAAKK@Z",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?Tell@FArchive@@UAEHXZ",
+        "?Tick@UNetConnection@@UAEXXZ",
+        "?TotalSize@FArchive@@UAEHXZ",
+        "?UnpackMovementRecord@@YAXPAXH@Z",
+        "?V00@UObject@@UAEXXZ",
+        "?V01@UObject@@UAEXXZ",
+        "?V02@UObject@@UAEXXZ",
+        "?V03@UObject@@UAEXXZ",
+        "?V04@UObject@@UAEXXZ",
+        "?V05@UObject@@UAEXXZ",
+        "?V06@UObject@@UAEXXZ",
+        "?V07@UObject@@UAEXXZ",
+        "?V08@UObject@@UAEXXZ",
+        "?V09@UObject@@UAEXXZ",
+        "?V10@UObject@@UAEXXZ",
+        "?V11@UObject@@UAEXXZ",
+        "?V12@UObject@@UAEXXZ",
+        "?V13@UObject@@UAEXXZ",
+        "?V14@UObject@@UAEXXZ",
+        "?V15@UObject@@UAEXXZ",
+        "?V16@UObject@@UAEXXZ",
+        "?V17@UObject@@UAEXXZ",
+        "?V18@UObject@@UAEXXZ",
+        "?V19@UObject@@UAEXXZ",
+        "?V20@UObject@@UAEXXZ",
+        "?V21@UObject@@UAEXXZ",
+        "?V22@UObject@@UAEXXZ",
+        "?V23@UObject@@UAEXXZ",
+        "?V24@UObject@@UAEXXZ",
+        "?V25@UProperty@@UAEXXZ",
+        "?V26@UProperty@@UAEXXZ",
+        "?V27@UProperty@@UAEXXZ",
+        "?V28@UProperty@@UAEXXZ",
+        "?V29@UProperty@@UAEXXZ",
+        "?V30@UProperty@@UAEXXZ",
+        "?VirtualSlot0@FUnknown@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot12@UObject@@UAEXXZ",
+        "?VirtualSlot13@UObject@@UAEXXZ",
+        "?VirtualSlot14@UObject@@UAEXXZ",
+        "?VirtualSlot15@UObject@@UAEXXZ",
+        "?VirtualSlot16@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot18@UObject@@UAEXXZ",
+        "?VirtualSlot19@UObject@@UAEXXZ",
+        "?VirtualSlot1@FUnknown@@UAEXXZ",
+        "?VirtualSlot20@UObject@@UAEXXZ",
+        "?VirtualSlot21@UObject@@UAEXXZ",
+        "?VirtualSlot22@UNetConnection@@UAEXXZ",
+        "?VirtualSlot23@UNetConnection@@UAEXXZ",
+        "?VirtualSlot24@UNetConnection@@UAEXXZ",
+        "?VirtualSlot2@FUnknown@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__ftol2",
+        "__imp__floor",
+        "__imp__memmove",
+        "__imp__rand",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1376,
+      "rebuilt_address": 268439904,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$??0UNetConnection@@QAE@PAVUNetDriver@@ABVFURL@@@Z"
+        ],
+        [
+          28,
+          "abs",
+          "??_7FUnknown@@6B@"
+        ],
+        [
+          38,
+          "abs",
+          "??_7UObject@@6B@"
+        ],
+        [
+          49,
+          "abs",
+          "??_7FOutputDevice@@6B@"
+        ],
+        [
+          60,
+          "abs",
+          "??_7FExec@@6B@"
+        ],
+        [
+          70,
+          "abs",
+          "??_7UPlayer@@6BUObject@@@"
+        ],
+        [
+          82,
+          "abs",
+          "??_7UPlayer@@6BFOutputDevice@@@"
+        ],
+        [
+          95,
+          "abs",
+          "??_7UPlayer@@6BFExec@@@"
+        ],
+        [
+          105,
+          "abs",
+          "??_7UNetConnection@@6BUObject@@@"
+        ],
+        [
+          116,
+          "abs",
+          "??_7UNetConnection@@6BFOutputDevice@@@"
+        ],
+        [
+          127,
+          "abs",
+          "??_7UNetConnection@@6BFExec@@@"
+        ],
+        [
+          168,
+          "rel32",
+          "??0FURL@@QAE@ABV0@@Z"
+        ],
+        [
+          357,
+          "rel32",
+          "??0FBitWriter@@QAE@H@Z"
+        ],
+        [
+          363,
+          "abs",
+          "??_7FOutBunch@@6B@"
+        ],
+        [
+          473,
+          "rel32",
+          "??0FBitWriter@@QAE@H@Z"
+        ],
+        [
+          495,
+          "rel32",
+          "??0FBitWriter@@QAE@H@Z"
+        ],
+        [
+          632,
+          "abs",
+          "?PrivateStaticClass@UPlayer@@2VUClass@@A+0xac"
+        ],
+        [
+          643,
+          "abs",
+          "?PrivateStaticClass@UPlayer@@2VUClass@@A+0xac"
+        ],
+        [
+          690,
+          "abs",
+          "?GError@@3PAVFOutputDevice@@A"
+        ],
+        [
+          708,
+          "abs",
+          "?PrivateStaticClass@UPackageMapLevel@@2VUClass@@A"
+        ],
+        [
+          713,
+          "rel32",
+          "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z"
+        ],
+        [
+          728,
+          "rel32",
+          "??0UPackageMap@@QAE@XZ"
+        ],
+        [
+          734,
+          "abs",
+          "??_7UPackageMapLevel@@6B@"
+        ],
+        [
+          923,
+          "abs",
+          "?GMovementCount@@3HA"
+        ],
+        [
+          964,
+          "rel32",
+          "?UpdateMovement@UNetConnection@@QAEXXZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$??0UNetConnection@@QAE@PAVUNetDriver@@ABVFURL@@@Z": 268446330,
+        "??_7UPlayer@@6BUObject@@@": 268448112,
+        "??_7UPlayer@@6BFOutputDevice@@@": 268448100,
+        "??_7UPlayer@@6BFExec@@@": 268448096,
+        "??_7UNetConnection@@6BUObject@@@": 268448216,
+        "??_7UNetConnection@@6BFOutputDevice@@@": 268448204,
+        "??_7UNetConnection@@6BFExec@@@": 268448200,
+        "??0FURL@@QAE@ABV0@@Z": 268444448,
+        "??0FBitWriter@@QAE@H@Z": 268442528,
+        "?PrivateStaticClass@UPlayer@@2VUClass@@A+0xac": 268445951,
+        "?GError@@3PAVFOutputDevice@@A": 268445762,
+        "?PrivateStaticClass@UPackageMapLevel@@2VUClass@@A": 268445778,
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": 268445793,
+        "??0UPackageMap@@QAE@XZ": 268444720,
+        "?GMovementCount@@3HA": 268445765,
+        "?UpdateMovement@UNetConnection@@QAEXXZ": 268445088
+      },
+      "exported_vtables": [
+        "??_7FExec@@6B@",
+        "??_7FOutBunch@@6B@",
+        "??_7FOutputDevice@@6B@",
+        "??_7FUnknown@@6B@",
+        "??_7UObject@@6B@",
+        "??_7UPackageMapLevel@@6B@"
+      ]
+    },
+    "ltcg_callees": [
+      "versus-bit-writer-write-int"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-net-connection-callees-link",
+        "inputs": [
+          "src/versus_net_connection_callees_link.cpp",
+          "src/versus_net_connection_types.h",
+          "src/versus_app_memzero.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_net_connection_callees_link_ctx.obj src/versus_net_connection_callees_link.cpp"
+      },
+      {
+        "id": "ctx-versus-net-connection-pre-send-link",
+        "inputs": [
+          "src/versus_net_connection_pre_send_link.cpp",
+          "src/versus_net_connection_types.h",
+          "src/versus_app_memzero.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_net_connection_pre_send_link_ctx.obj src/versus_net_connection_pre_send_link.cpp"
+      },
+      {
+        "id": "ctx-versus-core-link",
+        "inputs": [
+          "src/versus_core_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_core_link_ctx.obj src/versus_core_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "346fc4a6c4d8ba3227755bfdcc80076117bb9f71e4221bebf13344084f74f569",
+      "inputs_sha256": "dc48734f20c2f2b34baa929ff54ada9d11dd9c82818c03146a7181a38975eaf6"
+    }
+  },
+  {
+    "id": "versus-net-connection-serialize",
+    "offset": 1101120,
+    "size": 60,
+    "inputs": [
+      "src/versus_net_connection_members.cpp",
+      "src/versus_net_connection_types.h",
+      "src/versus_app_memzero.h",
+      "src/versus_net_connection_callees_link.cpp",
+      "src/versus_net_connection_pre_send_link.cpp",
+      "src/versus_core_link.cpp"
+    ],
+    "rebuilt_symbol": "?Serialize@UNetConnection@@UAEXAAVFArchive@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_net_connection_members_70lgx.obj src/versus_net_connection_members.cpp",
+    "identification": "UNetConnection, named by its symbols and vtable slots (10 Serialize, 27 SendAck, output device slot 0): construction, acknowledgements, sending a bunch and opening a channel; member names follow their roles",
+    "link_bindings": {
+      "?Serialize@UObject@@UAEXAAVFArchive@@@Z": {
+        "va": 277962576,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_net_connection@@YAXPAVUNetConnection@@0PAVUNetDriver@@AAVFURL@@AAVFOutBunch@@PAXH@Z"
+      ],
+      "stubs": [
+        "??0?$TMap@PAVUObject@@H@@QAE@XZ",
+        "??0?$TMap@PAVUObject@@PAX@@QAE@XZ",
+        "??0FOutBunch@@QAE@ABV0@@Z",
+        "??0FString@@QAE@ABV0@@Z",
+        "??1?$TArray@G@@QAE@XZ",
+        "??1?$TArray@H@@QAE@XZ",
+        "??1?$TArray@UFPackageInfo@@@@QAE@XZ",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??1?$TMap@PAVUObject@@H@@QAE@XZ",
+        "??1?$TMap@PAVUObject@@PAX@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??1UNetConnection@@UAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??1UPackageMap@@UAE@XZ",
+        "??1UPlayer@@UAE@XZ",
+        "??4FOutBunch@@QAEAAV0@ABV0@@Z",
+        "??6FArchive@@UAEAAV0@AAPAVUObject@@@Z",
+        "??6FArchive@@UAEAAV0@AAVFName@@@Z",
+        "?AtEnd@FArchive@@UAEKXZ",
+        "?AttachLazyLoader@FArchive@@UAEXPAVFLazyLoader@@@Z",
+        "?CeilLogTable_12050@@3QBEB",
+        "?ChannelClasses@UChannel@@2PAPAVUClass@@A",
+        "?CountBytes@FArchive@@UAEXKK@Z",
+        "?Destroy@UNetConnection@@UAEXXZ",
+        "?Destroy@UObject@@UAEXXZ",
+        "?DetachLazyLoader@FArchive@@UAEXPAVFLazyLoader@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Exec@UNetConnection@@UAEKPBGAAVFOutputDevice@@@Z",
+        "?Exec@UPlayer@@UAEKPBGAAVFOutputDevice@@@Z",
+        "?FArray_ProtectedCstorTag@@3QBGB",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?Flush@FArchive@@UAEXXZ",
+        "?Flush@FOutputDevice@@UAEXXZ",
+        "?FlushNet@UNetConnection@@UAEXXZ",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMask@@3PAEA",
+        "?GMovementCount@@3HA",
+        "?GMovementSources@@3PAPAXA",
+        "?GObjTransientPkg@@3PAVUObject@@A",
+        "?GShift@@3PAEA",
+        "?GetInheritanceSuper@UStruct@@QAEPAV1@XZ",
+        "?InitOut@UNetConnection@@UAEXXZ",
+        "?LowLevelSend@UNetConnection@@UAEXPAXH@Z",
+        "?MapName@FArchive@@UAEHPAVFName@@@Z",
+        "?MapObject@FArchive@@UAEHPAVUObject@@@Z",
+        "?NetSerializeItem@UProperty@@UBEKAAVFArchive@@PAVUPackageMap@@PAX@Z",
+        "?PostLoad@UObject@@UAEXXZ",
+        "?Precache@FArchive@@UAEXH@Z",
+        "?Preload@FArchive@@UAEXPAVUObject@@@Z",
+        "?PrivateStaticClass@UPackageMapLevel@@2VUClass@@A",
+        "?PrivateStaticClass@UPlayer@@2VUClass@@A",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?Seek@FArchive@@UAEXH@Z",
+        "?Serialize@FArchive@@UAEXPAXH@Z",
+        "?Serialize@FBitReader@@UAEXPAXH@Z",
+        "?Serialize@FBitWriter@@UAEXPAXH@Z",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UPlayer@@UAEXPBGW4EName@@@Z",
+        "?SerializeBits@FArchive@@UAEXPAXH@Z",
+        "?SerializeBits@FBitReader@@UAEXPAXH@Z",
+        "?SerializeBits@FBitWriter@@UAEXPAXH@Z",
+        "?SerializeInt@FArchive@@UAEXAAKK@Z",
+        "?SerializeInt@FBitReader@@UAEXAAKK@Z",
+        "?SerializeInt@FBitWriter@@UAEXAAKK@Z",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?Tell@FArchive@@UAEHXZ",
+        "?Tick@UNetConnection@@UAEXXZ",
+        "?TotalSize@FArchive@@UAEHXZ",
+        "?UnpackMovementRecord@@YAXPAXH@Z",
+        "?V00@UObject@@UAEXXZ",
+        "?V01@UObject@@UAEXXZ",
+        "?V02@UObject@@UAEXXZ",
+        "?V03@UObject@@UAEXXZ",
+        "?V04@UObject@@UAEXXZ",
+        "?V05@UObject@@UAEXXZ",
+        "?V06@UObject@@UAEXXZ",
+        "?V07@UObject@@UAEXXZ",
+        "?V08@UObject@@UAEXXZ",
+        "?V09@UObject@@UAEXXZ",
+        "?V10@UObject@@UAEXXZ",
+        "?V11@UObject@@UAEXXZ",
+        "?V12@UObject@@UAEXXZ",
+        "?V13@UObject@@UAEXXZ",
+        "?V14@UObject@@UAEXXZ",
+        "?V15@UObject@@UAEXXZ",
+        "?V16@UObject@@UAEXXZ",
+        "?V17@UObject@@UAEXXZ",
+        "?V18@UObject@@UAEXXZ",
+        "?V19@UObject@@UAEXXZ",
+        "?V20@UObject@@UAEXXZ",
+        "?V21@UObject@@UAEXXZ",
+        "?V22@UObject@@UAEXXZ",
+        "?V23@UObject@@UAEXXZ",
+        "?V24@UObject@@UAEXXZ",
+        "?V25@UProperty@@UAEXXZ",
+        "?V26@UProperty@@UAEXXZ",
+        "?V27@UProperty@@UAEXXZ",
+        "?V28@UProperty@@UAEXXZ",
+        "?V29@UProperty@@UAEXXZ",
+        "?V30@UProperty@@UAEXXZ",
+        "?VirtualSlot0@FUnknown@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot12@UObject@@UAEXXZ",
+        "?VirtualSlot13@UObject@@UAEXXZ",
+        "?VirtualSlot14@UObject@@UAEXXZ",
+        "?VirtualSlot15@UObject@@UAEXXZ",
+        "?VirtualSlot16@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot18@UObject@@UAEXXZ",
+        "?VirtualSlot19@UObject@@UAEXXZ",
+        "?VirtualSlot1@FUnknown@@UAEXXZ",
+        "?VirtualSlot20@UObject@@UAEXXZ",
+        "?VirtualSlot21@UObject@@UAEXXZ",
+        "?VirtualSlot22@UNetConnection@@UAEXXZ",
+        "?VirtualSlot23@UNetConnection@@UAEXXZ",
+        "?VirtualSlot24@UNetConnection@@UAEXXZ",
+        "?VirtualSlot2@FUnknown@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__ftol2",
+        "__imp__floor",
+        "__imp__memmove",
+        "__imp__rand",
+        "__purecall"
+      ],
+      "rebuilt_offset": 2416,
+      "rebuilt_address": 268440944,
+      "fields": [
+        [
+          11,
+          "rel32",
+          "?Serialize@UObject@@UAEXAAVFArchive@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z": 268445785
+      }
+    },
+    "ltcg_callees": [
+      "versus-bit-writer-write-int"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-net-connection-callees-link",
+        "inputs": [
+          "src/versus_net_connection_callees_link.cpp",
+          "src/versus_net_connection_types.h",
+          "src/versus_app_memzero.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_net_connection_callees_link_ctx.obj src/versus_net_connection_callees_link.cpp"
+      },
+      {
+        "id": "ctx-versus-net-connection-pre-send-link",
+        "inputs": [
+          "src/versus_net_connection_pre_send_link.cpp",
+          "src/versus_net_connection_types.h",
+          "src/versus_app_memzero.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_net_connection_pre_send_link_ctx.obj src/versus_net_connection_pre_send_link.cpp"
+      },
+      {
+        "id": "ctx-versus-core-link",
+        "inputs": [
+          "src/versus_core_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_core_link_ctx.obj src/versus_core_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "44b758009f543df08cd4536c5e126e4f6f9da72fa4fd15d374d7ccfe45d04818",
+      "inputs_sha256": "6159e085bda631e4c8f254b97629c41fb972169f4b185abbcc8fdb56f5064cee"
     }
   },
   {
@@ -18418,6 +19242,526 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-net-connection-send-ack",
+    "offset": 1105984,
+    "size": 244,
+    "inputs": [
+      "src/versus_net_connection_members.cpp",
+      "src/versus_net_connection_types.h",
+      "src/versus_app_memzero.h",
+      "src/versus_net_connection_callees_link.cpp",
+      "src/versus_net_connection_pre_send_link.cpp",
+      "src/versus_core_link.cpp"
+    ],
+    "rebuilt_symbol": "?SendAck@UNetConnection@@UAEXHK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_net_connection_members_70lgx.obj src/versus_net_connection_members.cpp",
+    "identification": "UNetConnection, named by its symbols and vtable slots (10 Serialize, 27 SendAck, output device slot 0): construction, acknowledgements, sending a bunch and opening a channel; member names follow their roles",
+    "link_bindings": {
+      "?PurgeAcks@UNetConnection@@QAEXXZ": {
+        "va": 278978480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appCeilLogTwo@@YAEK@Z": {
+        "va": 277946448,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WriteInt@FBitWriter@@QAEXKK@Z": {
+        "va": 280103504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GShift@@3PAEA": {
+        "va": 281284744,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_net_connection@@YAXPAVUNetConnection@@0PAVUNetDriver@@AAVFURL@@AAVFOutBunch@@PAXH@Z"
+      ],
+      "stubs": [
+        "??0?$TMap@PAVUObject@@H@@QAE@XZ",
+        "??0?$TMap@PAVUObject@@PAX@@QAE@XZ",
+        "??0FOutBunch@@QAE@ABV0@@Z",
+        "??0FString@@QAE@ABV0@@Z",
+        "??1?$TArray@G@@QAE@XZ",
+        "??1?$TArray@H@@QAE@XZ",
+        "??1?$TArray@UFPackageInfo@@@@QAE@XZ",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??1?$TMap@PAVUObject@@H@@QAE@XZ",
+        "??1?$TMap@PAVUObject@@PAX@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??1UNetConnection@@UAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??1UPackageMap@@UAE@XZ",
+        "??1UPlayer@@UAE@XZ",
+        "??4FOutBunch@@QAEAAV0@ABV0@@Z",
+        "??6FArchive@@UAEAAV0@AAPAVUObject@@@Z",
+        "??6FArchive@@UAEAAV0@AAVFName@@@Z",
+        "?AtEnd@FArchive@@UAEKXZ",
+        "?AttachLazyLoader@FArchive@@UAEXPAVFLazyLoader@@@Z",
+        "?CeilLogTable_12050@@3QBEB",
+        "?ChannelClasses@UChannel@@2PAPAVUClass@@A",
+        "?CountBytes@FArchive@@UAEXKK@Z",
+        "?Destroy@UNetConnection@@UAEXXZ",
+        "?Destroy@UObject@@UAEXXZ",
+        "?DetachLazyLoader@FArchive@@UAEXPAVFLazyLoader@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Exec@UNetConnection@@UAEKPBGAAVFOutputDevice@@@Z",
+        "?Exec@UPlayer@@UAEKPBGAAVFOutputDevice@@@Z",
+        "?FArray_ProtectedCstorTag@@3QBGB",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?Flush@FArchive@@UAEXXZ",
+        "?Flush@FOutputDevice@@UAEXXZ",
+        "?FlushNet@UNetConnection@@UAEXXZ",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMask@@3PAEA",
+        "?GMovementCount@@3HA",
+        "?GMovementSources@@3PAPAXA",
+        "?GObjTransientPkg@@3PAVUObject@@A",
+        "?GShift@@3PAEA",
+        "?GetInheritanceSuper@UStruct@@QAEPAV1@XZ",
+        "?InitOut@UNetConnection@@UAEXXZ",
+        "?LowLevelSend@UNetConnection@@UAEXPAXH@Z",
+        "?MapName@FArchive@@UAEHPAVFName@@@Z",
+        "?MapObject@FArchive@@UAEHPAVUObject@@@Z",
+        "?NetSerializeItem@UProperty@@UBEKAAVFArchive@@PAVUPackageMap@@PAX@Z",
+        "?PostLoad@UObject@@UAEXXZ",
+        "?Precache@FArchive@@UAEXH@Z",
+        "?Preload@FArchive@@UAEXPAVUObject@@@Z",
+        "?PrivateStaticClass@UPackageMapLevel@@2VUClass@@A",
+        "?PrivateStaticClass@UPlayer@@2VUClass@@A",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?Seek@FArchive@@UAEXH@Z",
+        "?Serialize@FArchive@@UAEXPAXH@Z",
+        "?Serialize@FBitReader@@UAEXPAXH@Z",
+        "?Serialize@FBitWriter@@UAEXPAXH@Z",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UPlayer@@UAEXPBGW4EName@@@Z",
+        "?SerializeBits@FArchive@@UAEXPAXH@Z",
+        "?SerializeBits@FBitReader@@UAEXPAXH@Z",
+        "?SerializeBits@FBitWriter@@UAEXPAXH@Z",
+        "?SerializeInt@FArchive@@UAEXAAKK@Z",
+        "?SerializeInt@FBitReader@@UAEXAAKK@Z",
+        "?SerializeInt@FBitWriter@@UAEXAAKK@Z",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?Tell@FArchive@@UAEHXZ",
+        "?Tick@UNetConnection@@UAEXXZ",
+        "?TotalSize@FArchive@@UAEHXZ",
+        "?UnpackMovementRecord@@YAXPAXH@Z",
+        "?V00@UObject@@UAEXXZ",
+        "?V01@UObject@@UAEXXZ",
+        "?V02@UObject@@UAEXXZ",
+        "?V03@UObject@@UAEXXZ",
+        "?V04@UObject@@UAEXXZ",
+        "?V05@UObject@@UAEXXZ",
+        "?V06@UObject@@UAEXXZ",
+        "?V07@UObject@@UAEXXZ",
+        "?V08@UObject@@UAEXXZ",
+        "?V09@UObject@@UAEXXZ",
+        "?V10@UObject@@UAEXXZ",
+        "?V11@UObject@@UAEXXZ",
+        "?V12@UObject@@UAEXXZ",
+        "?V13@UObject@@UAEXXZ",
+        "?V14@UObject@@UAEXXZ",
+        "?V15@UObject@@UAEXXZ",
+        "?V16@UObject@@UAEXXZ",
+        "?V17@UObject@@UAEXXZ",
+        "?V18@UObject@@UAEXXZ",
+        "?V19@UObject@@UAEXXZ",
+        "?V20@UObject@@UAEXXZ",
+        "?V21@UObject@@UAEXXZ",
+        "?V22@UObject@@UAEXXZ",
+        "?V23@UObject@@UAEXXZ",
+        "?V24@UObject@@UAEXXZ",
+        "?V25@UProperty@@UAEXXZ",
+        "?V26@UProperty@@UAEXXZ",
+        "?V27@UProperty@@UAEXXZ",
+        "?V28@UProperty@@UAEXXZ",
+        "?V29@UProperty@@UAEXXZ",
+        "?V30@UProperty@@UAEXXZ",
+        "?VirtualSlot0@FUnknown@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot12@UObject@@UAEXXZ",
+        "?VirtualSlot13@UObject@@UAEXXZ",
+        "?VirtualSlot14@UObject@@UAEXXZ",
+        "?VirtualSlot15@UObject@@UAEXXZ",
+        "?VirtualSlot16@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot18@UObject@@UAEXXZ",
+        "?VirtualSlot19@UObject@@UAEXXZ",
+        "?VirtualSlot1@FUnknown@@UAEXXZ",
+        "?VirtualSlot20@UObject@@UAEXXZ",
+        "?VirtualSlot21@UObject@@UAEXXZ",
+        "?VirtualSlot22@UNetConnection@@UAEXXZ",
+        "?VirtualSlot23@UNetConnection@@UAEXXZ",
+        "?VirtualSlot24@UNetConnection@@UAEXXZ",
+        "?VirtualSlot2@FUnknown@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__ftol2",
+        "__imp__floor",
+        "__imp__memmove",
+        "__imp__rand",
+        "__purecall"
+      ],
+      "rebuilt_offset": 2512,
+      "rebuilt_address": 268441040,
+      "fields": [
+        [
+          34,
+          "rel32",
+          "?PurgeAcks@UNetConnection@@QAEXXZ"
+        ],
+        [
+          51,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          66,
+          "rel32",
+          "?appCeilLogTwo@@YAEK@Z"
+        ],
+        [
+          128,
+          "rel32",
+          "?WriteInt@FBitWriter@@QAEXKK@Z"
+        ],
+        [
+          174,
+          "abs",
+          "?GShift@@3PAEA"
+        ],
+        [
+          202,
+          "rel32",
+          "?WriteInt@FBitWriter@@QAEXKK@Z"
+        ]
+      ],
+      "symbols": {
+        "?PurgeAcks@UNetConnection@@QAEXXZ": 268444080,
+        "?Add@FArray@@QAEHHH@Z": 268445232,
+        "?appCeilLogTwo@@YAEK@Z": 268445648,
+        "?WriteInt@FBitWriter@@QAEXKK@Z": 268442928,
+        "?GShift@@3PAEA": 268445768
+      }
+    },
+    "ltcg_callees": [
+      "versus-bit-writer-write-int"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-net-connection-callees-link",
+        "inputs": [
+          "src/versus_net_connection_callees_link.cpp",
+          "src/versus_net_connection_types.h",
+          "src/versus_app_memzero.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_net_connection_callees_link_ctx.obj src/versus_net_connection_callees_link.cpp"
+      },
+      {
+        "id": "ctx-versus-net-connection-pre-send-link",
+        "inputs": [
+          "src/versus_net_connection_pre_send_link.cpp",
+          "src/versus_net_connection_types.h",
+          "src/versus_app_memzero.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_net_connection_pre_send_link_ctx.obj src/versus_net_connection_pre_send_link.cpp"
+      },
+      {
+        "id": "ctx-versus-core-link",
+        "inputs": [
+          "src/versus_core_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_core_link_ctx.obj src/versus_core_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0b991b9f89710e3a1ac6fb201170e7d4c09b3773700a21aae5b447e70224cd8b",
+      "inputs_sha256": "d459b180a0da07b080802507070cc28f038924c43c7b73eaf9597a993c4d3a3e"
+    }
+  },
+  {
+    "id": "versus-net-connection-send-raw-bunch",
+    "offset": 1106240,
+    "size": 777,
+    "inputs": [
+      "src/versus_net_connection_members.cpp",
+      "src/versus_net_connection_types.h",
+      "src/versus_app_memzero.h",
+      "src/versus_net_connection_callees_link.cpp",
+      "src/versus_net_connection_pre_send_link.cpp",
+      "src/versus_core_link.cpp"
+    ],
+    "rebuilt_symbol": "?SendRawBunch@UNetConnection@@QAEHAAVFOutBunch@@K@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_net_connection_members_70lgx.obj src/versus_net_connection_members.cpp",
+    "identification": "UNetConnection, named by its symbols and vtable slots (10 Serialize, 27 SendAck, output device slot 0): construction, acknowledgements, sending a bunch and opening a channel; member names follow their roles",
+    "link_bindings": {
+      "?GShift@@3PAEA": {
+        "va": 281284744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WriteInt@FBitWriter@@QAEXKK@Z": {
+        "va": 280103504,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_net_connection@@YAXPAVUNetConnection@@0PAVUNetDriver@@AAVFURL@@AAVFOutBunch@@PAXH@Z"
+      ],
+      "stubs": [
+        "??0?$TMap@PAVUObject@@H@@QAE@XZ",
+        "??0?$TMap@PAVUObject@@PAX@@QAE@XZ",
+        "??0FOutBunch@@QAE@ABV0@@Z",
+        "??0FString@@QAE@ABV0@@Z",
+        "??1?$TArray@G@@QAE@XZ",
+        "??1?$TArray@H@@QAE@XZ",
+        "??1?$TArray@UFPackageInfo@@@@QAE@XZ",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??1?$TMap@PAVUObject@@H@@QAE@XZ",
+        "??1?$TMap@PAVUObject@@PAX@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??1UNetConnection@@UAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??1UPackageMap@@UAE@XZ",
+        "??1UPlayer@@UAE@XZ",
+        "??4FOutBunch@@QAEAAV0@ABV0@@Z",
+        "??6FArchive@@UAEAAV0@AAPAVUObject@@@Z",
+        "??6FArchive@@UAEAAV0@AAVFName@@@Z",
+        "?AtEnd@FArchive@@UAEKXZ",
+        "?AttachLazyLoader@FArchive@@UAEXPAVFLazyLoader@@@Z",
+        "?CeilLogTable_12050@@3QBEB",
+        "?ChannelClasses@UChannel@@2PAPAVUClass@@A",
+        "?CountBytes@FArchive@@UAEXKK@Z",
+        "?Destroy@UNetConnection@@UAEXXZ",
+        "?Destroy@UObject@@UAEXXZ",
+        "?DetachLazyLoader@FArchive@@UAEXPAVFLazyLoader@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Exec@UNetConnection@@UAEKPBGAAVFOutputDevice@@@Z",
+        "?Exec@UPlayer@@UAEKPBGAAVFOutputDevice@@@Z",
+        "?FArray_ProtectedCstorTag@@3QBGB",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?Flush@FArchive@@UAEXXZ",
+        "?Flush@FOutputDevice@@UAEXXZ",
+        "?FlushNet@UNetConnection@@UAEXXZ",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMask@@3PAEA",
+        "?GMovementCount@@3HA",
+        "?GMovementSources@@3PAPAXA",
+        "?GObjTransientPkg@@3PAVUObject@@A",
+        "?GShift@@3PAEA",
+        "?GetInheritanceSuper@UStruct@@QAEPAV1@XZ",
+        "?InitOut@UNetConnection@@UAEXXZ",
+        "?LowLevelSend@UNetConnection@@UAEXPAXH@Z",
+        "?MapName@FArchive@@UAEHPAVFName@@@Z",
+        "?MapObject@FArchive@@UAEHPAVUObject@@@Z",
+        "?NetSerializeItem@UProperty@@UBEKAAVFArchive@@PAVUPackageMap@@PAX@Z",
+        "?PostLoad@UObject@@UAEXXZ",
+        "?Precache@FArchive@@UAEXH@Z",
+        "?Preload@FArchive@@UAEXPAVUObject@@@Z",
+        "?PrivateStaticClass@UPackageMapLevel@@2VUClass@@A",
+        "?PrivateStaticClass@UPlayer@@2VUClass@@A",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?Seek@FArchive@@UAEXH@Z",
+        "?Serialize@FArchive@@UAEXPAXH@Z",
+        "?Serialize@FBitReader@@UAEXPAXH@Z",
+        "?Serialize@FBitWriter@@UAEXPAXH@Z",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UPlayer@@UAEXPBGW4EName@@@Z",
+        "?SerializeBits@FArchive@@UAEXPAXH@Z",
+        "?SerializeBits@FBitReader@@UAEXPAXH@Z",
+        "?SerializeBits@FBitWriter@@UAEXPAXH@Z",
+        "?SerializeInt@FArchive@@UAEXAAKK@Z",
+        "?SerializeInt@FBitReader@@UAEXAAKK@Z",
+        "?SerializeInt@FBitWriter@@UAEXAAKK@Z",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?Tell@FArchive@@UAEHXZ",
+        "?Tick@UNetConnection@@UAEXXZ",
+        "?TotalSize@FArchive@@UAEHXZ",
+        "?UnpackMovementRecord@@YAXPAXH@Z",
+        "?V00@UObject@@UAEXXZ",
+        "?V01@UObject@@UAEXXZ",
+        "?V02@UObject@@UAEXXZ",
+        "?V03@UObject@@UAEXXZ",
+        "?V04@UObject@@UAEXXZ",
+        "?V05@UObject@@UAEXXZ",
+        "?V06@UObject@@UAEXXZ",
+        "?V07@UObject@@UAEXXZ",
+        "?V08@UObject@@UAEXXZ",
+        "?V09@UObject@@UAEXXZ",
+        "?V10@UObject@@UAEXXZ",
+        "?V11@UObject@@UAEXXZ",
+        "?V12@UObject@@UAEXXZ",
+        "?V13@UObject@@UAEXXZ",
+        "?V14@UObject@@UAEXXZ",
+        "?V15@UObject@@UAEXXZ",
+        "?V16@UObject@@UAEXXZ",
+        "?V17@UObject@@UAEXXZ",
+        "?V18@UObject@@UAEXXZ",
+        "?V19@UObject@@UAEXXZ",
+        "?V20@UObject@@UAEXXZ",
+        "?V21@UObject@@UAEXXZ",
+        "?V22@UObject@@UAEXXZ",
+        "?V23@UObject@@UAEXXZ",
+        "?V24@UObject@@UAEXXZ",
+        "?V25@UProperty@@UAEXXZ",
+        "?V26@UProperty@@UAEXXZ",
+        "?V27@UProperty@@UAEXXZ",
+        "?V28@UProperty@@UAEXXZ",
+        "?V29@UProperty@@UAEXXZ",
+        "?V30@UProperty@@UAEXXZ",
+        "?VirtualSlot0@FUnknown@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot12@UObject@@UAEXXZ",
+        "?VirtualSlot13@UObject@@UAEXXZ",
+        "?VirtualSlot14@UObject@@UAEXXZ",
+        "?VirtualSlot15@UObject@@UAEXXZ",
+        "?VirtualSlot16@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot18@UObject@@UAEXXZ",
+        "?VirtualSlot19@UObject@@UAEXXZ",
+        "?VirtualSlot1@FUnknown@@UAEXXZ",
+        "?VirtualSlot20@UObject@@UAEXXZ",
+        "?VirtualSlot21@UObject@@UAEXXZ",
+        "?VirtualSlot22@UNetConnection@@UAEXXZ",
+        "?VirtualSlot23@UNetConnection@@UAEXXZ",
+        "?VirtualSlot24@UNetConnection@@UAEXXZ",
+        "?VirtualSlot2@FUnknown@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "___CxxFrameHandler",
+        "__alloca_probe",
+        "__except_list",
+        "__ftol2",
+        "__imp__floor",
+        "__imp__memmove",
+        "__imp__rand",
+        "__purecall"
+      ],
+      "rebuilt_offset": 2768,
+      "rebuilt_address": 268441296,
+      "fields": [
+        [
+          189,
+          "abs",
+          "?GShift@@3PAEA"
+        ],
+        [
+          256,
+          "abs",
+          "?GShift@@3PAEA"
+        ],
+        [
+          312,
+          "abs",
+          "?GShift@@3PAEA"
+        ],
+        [
+          366,
+          "abs",
+          "?GShift@@3PAEA"
+        ],
+        [
+          397,
+          "rel32",
+          "?WriteInt@FBitWriter@@QAEXKK@Z"
+        ],
+        [
+          422,
+          "rel32",
+          "?WriteInt@FBitWriter@@QAEXKK@Z"
+        ],
+        [
+          453,
+          "rel32",
+          "?WriteInt@FBitWriter@@QAEXKK@Z"
+        ],
+        [
+          480,
+          "rel32",
+          "?WriteInt@FBitWriter@@QAEXKK@Z"
+        ],
+        [
+          559,
+          "rel32",
+          "?WriteInt@FBitWriter@@QAEXKK@Z"
+        ]
+      ],
+      "symbols": {
+        "?GShift@@3PAEA": 268445768,
+        "?WriteInt@FBitWriter@@QAEXKK@Z": 268442928
+      }
+    },
+    "ltcg_callees": [
+      "versus-bit-writer-write-int"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-net-connection-callees-link",
+        "inputs": [
+          "src/versus_net_connection_callees_link.cpp",
+          "src/versus_net_connection_types.h",
+          "src/versus_app_memzero.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_net_connection_callees_link_ctx.obj src/versus_net_connection_callees_link.cpp"
+      },
+      {
+        "id": "ctx-versus-net-connection-pre-send-link",
+        "inputs": [
+          "src/versus_net_connection_pre_send_link.cpp",
+          "src/versus_net_connection_types.h",
+          "src/versus_app_memzero.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_net_connection_pre_send_link_ctx.obj src/versus_net_connection_pre_send_link.cpp"
+      },
+      {
+        "id": "ctx-versus-core-link",
+        "inputs": [
+          "src/versus_core_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_core_link_ctx.obj src/versus_core_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f3ebdf6d121246587cd1fc30e58bd46c9ab010f06e09e6e66a895bdeced25388",
+      "inputs_sha256": "e330eb15e2396d89474ea137f6b501407235249501e27fbd8ff00e65d77ccea4"
     }
   },
   {

@@ -7,6 +7,9 @@
 
 extern "C" char* __cdecl strcpy( char* To, const char* From );
 
+// The empty text the library shares, at 0x374eec. The name is invented.
+extern char EmptyText[];
+
 namespace _STL {
     template <class T, class A>
     inline vector<T, A>::~vector()
@@ -141,7 +144,7 @@ bool LobbyClient::ReadAnswer17( unsigned char* Result, int* Error, char* Text, i
         return false;
     }
     if ( !Answer.GetText( Text, Index ) ) {
-        strcpy( Text, "" );
+        strcpy( Text, EmptyText );
     }
     return true;
 }
@@ -171,7 +174,7 @@ bool LobbyClient::ReadAnswer18( unsigned char* Result, int* Error, char* Text, i
         return false;
     }
     if ( !Answer.GetText( Text, Index ) ) {
-        strcpy( Text, "" );
+        strcpy( Text, EmptyText );
     }
     return true;
 }

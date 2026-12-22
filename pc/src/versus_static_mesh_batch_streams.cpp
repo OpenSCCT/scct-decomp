@@ -1,5 +1,5 @@
-// versus_static_mesh_batch_streams.cpp -- vertex layout, vertices and indices of a static mesh batch
-// (Versus 0x14ac20, 0x14ac80, 0x14b070).
+// versus_static_mesh_batch_streams.cpp -- vertex layout, vertices and indices of a static mesh
+// batch (Versus 0x14ac20, 0x14ac80, 0x14b070).
 #include "versus_static_mesh_batch_streams.h"
 
 // The component types and functions as the stream declarations store them (invented names).

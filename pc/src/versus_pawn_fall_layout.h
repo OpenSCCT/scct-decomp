@@ -255,7 +255,8 @@ public:
     UBOOL IsProbing(FName ProbeName) const;
     UObject *FindInStateOrClass(FName InName, INT Global);
     UFunction *FindFunctionChecked(FName InName, INT Global);
-    static UObject *StaticFindObject(UClass *ObjectClass, UObject *Outer, FName Package, FName Group,
+    static UObject *StaticFindObject(UClass *ObjectClass, UObject *Outer, FName Package,
+                                     FName Group,
                                      FName ObjectName, UBOOL ExactClass);
 };
 
@@ -2716,7 +2717,8 @@ typedef char SizeOfASBasicGamePlayObject[sizeof(ASBasicGamePlayObject) == 0x344 
 typedef char SizeOfASGamePlayObject[sizeof(ASGamePlayObject) == 0x3c4 ? 1 : -1];
 typedef char SizeOfASInteractObject[sizeof(ASInteractObject) == 0x364 ? 1 : -1];
 typedef char SizeOfASObjectiveTrigger[sizeof(ASObjectiveTrigger) == 0x3e8 ? 1 : -1];
-typedef char SizeOfASBombTargetObjectiveTrigger[sizeof(ASBombTargetObjectiveTrigger) == 0x3f4 ? 1 : -1];
+typedef char
+    SizeOfASBombTargetObjectiveTrigger[sizeof(ASBombTargetObjectiveTrigger) == 0x3f4 ? 1 : -1];
 typedef char SizeOfASComputerInteraction[sizeof(ASComputerInteraction) == 0x374 ? 1 : -1];
 typedef char SizeOfASBombTargetInteraction[sizeof(ASBombTargetInteraction) == 0x374 ? 1 : -1];
 typedef char SizeOfASWeapon[sizeof(ASWeapon) == 0x37c ? 1 : -1];

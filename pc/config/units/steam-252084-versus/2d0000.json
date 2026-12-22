@@ -13146,86 +13146,6 @@
     }
   },
   {
-    "id": "versus-linker-load-verify-unwind",
-    "offset": 2961456,
-    "size": 10,
-    "rebuilt_symbol": "__ehhandler$?Verify@ULinkerLoad@@QAEXXZ",
-    "inputs": [
-      "src/versus_linker_verify.cpp",
-      "src/versus_linker_tables.h",
-      "src/versus_linker_objects.h",
-      "src/versus_app_memzero.h"
-    ],
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_linker_verify_70lx.obj src/versus_linker_verify.cpp",
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/GL"
-      ]
-    },
-    "identification": "Unwind section of versus-linker-load-verify: the frame handler stub that function installs, at VA 0x10bd3030, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
-    "link_bindings": {
-      "__ehfuncinfo$?Verify@ULinkerLoad@@QAEXXZ": {
-        "va": 281197076,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "___CxxFrameHandler": {
-        "va": 280509012,
-        "basis": "Retail operand of the complete unwind section."
-      }
-    },
-    "ltcg_link": {
-      "roots": [
-        "?Driver_Verify@@YAXPAVULinkerLoad@@@Z"
-      ],
-      "stubs": [
-        "??0FString@@QAE@PBG@Z",
-        "??1FString@@QAE@XZ",
-        "??4FString@@QAEAAV0@ABV0@@Z",
-        "??HFString@@QBE?AV0@ABV0@@Z",
-        "??HFString@@QBE?AV0@PBG@Z",
-        "??_7type_info@@6B@",
-        "?Escape@@YAXPAX@Z",
-        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
-        "?GMalloc@@3PAVFMalloc@@A",
-        "?GObjLoaders@UObject@@2V?$TArray@PAVULinkerLoad@@@@A",
-        "?LinkerEmptyText@@3PAGA",
-        "?PrivateStaticClass@UPackage@@2VUClass@@A",
-        "?Remove@FArray@@QAEXHHH@Z",
-        "?VerifyImport@ULinkerLoad@@QAEXH@Z",
-        "__CxxThrowException@8",
-        "___CxxFrameHandler",
-        "__except_list"
-      ],
-      "rebuilt_offset": 1872,
-      "rebuilt_address": 268440400,
-      "fields": [
-        [
-          1,
-          "abs",
-          "__ehfuncinfo$?Verify@ULinkerLoad@@QAEXXZ"
-        ],
-        [
-          6,
-          "rel32",
-          "___CxxFrameHandler"
-        ]
-      ],
-      "symbols": {
-        "__ehfuncinfo$?Verify@ULinkerLoad@@QAEXXZ": 268443792,
-        "___CxxFrameHandler": 268440383
-      }
-    },
-    "match": {
-      "bytes_sha256": "aa17e1b53d4b8583991473d04d337ceae138525b5cd88d3652617996611d8633",
-      "inputs_sha256": "545ec1a53b82a44fb733ca7044d02f01e538ed663b9334c84d7b446bc83e388d"
-    }
-  },
-  {
     "id": "versus-more-object-destructors-3f450-unwind",
     "size": 18,
     "offset": 2961552,
@@ -14519,7 +14439,7 @@
     },
     "match": {
       "bytes_sha256": "56fac0720d2b82fba3a7cadf0f72f39e0bda9a39946d041408df1f19c1b379ac",
-      "inputs_sha256": "8553f705e1493e86dd4ae127478ed4e69e9a892916bdbc0578017aa03b9394a2"
+      "inputs_sha256": "f0b0497f5d013bc99355fab8db286543f740d7af0fcc0e9718705620b91532b9"
     }
   },
   {
@@ -32098,6 +32018,164 @@
     }
   },
   {
+    "id": "versus-vertex-mesh-instance-render-unwind",
+    "offset": 2975264,
+    "size": 54,
+    "rebuilt_symbol": "__ehhandler$?Render@UVertMeshInstance@@UAEXPAUFDynamicActor@@PAVFSceneNode@@PAU?$TList@PAUFDynamicLight@@@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@@Z",
+    "inputs": [
+      "src/versus_vertex_mesh_render.cpp",
+      "src/versus_vertex_mesh_render.h",
+      "src/versus_vertex_mesh_render_link.cpp",
+      "src/versus_vertex_mesh_sections.cpp",
+      "src/versus_vertex_mesh.h",
+      "src/versus_array_add_link.cpp",
+      "src/versus_vertex_mesh_array_link.cpp",
+      "src/versus_vertex_mesh_array_users.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vertex_mesh_render_70lx.obj src/versus_vertex_mesh_render.cpp",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-vertex-mesh-render-link",
+        "inputs": [
+          "src/versus_vertex_mesh_render_link.cpp",
+          "src/versus_vertex_mesh_render.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vertex_mesh_render_link_ctx.obj src/versus_vertex_mesh_render_link.cpp"
+      },
+      {
+        "id": "ctx-versus-vertex-mesh-sections",
+        "inputs": [
+          "src/versus_vertex_mesh_sections.cpp",
+          "src/versus_vertex_mesh.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vertex_mesh_sections_ctx.obj src/versus_vertex_mesh_sections.cpp"
+      },
+      {
+        "id": "ctx-versus-array-add-link",
+        "inputs": [
+          "src/versus_array_add_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_array_add_link_ctx.obj src/versus_array_add_link.cpp"
+      },
+      {
+        "id": "ctx-versus-vertex-mesh-array-link",
+        "inputs": [
+          "src/versus_vertex_mesh_array_link.cpp",
+          "src/versus_vertex_mesh_render.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vertex_mesh_array_link_ctx.obj src/versus_vertex_mesh_array_link.cpp"
+      },
+      {
+        "id": "ctx-versus-vertex-mesh-array-users",
+        "inputs": [
+          "src/versus_vertex_mesh_array_users.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_vertex_mesh_array_users_ctx.obj src/versus_vertex_mesh_array_users.cpp"
+      }
+    ],
+    "identification": "Unwind section of versus-vertex-mesh-instance-render: the frame handler stub that function installs, at VA 0x10bd664c, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "link_bindings": {
+      "??1FRawIndexBuffer@@QAE@XZ": {
+        "va": 278422048,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$TArray@H@@QAE@XZ": {
+        "va": 277999392,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1FArray@@QAE@XZ": {
+        "va": 277890512,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "__ehfuncinfo$?Render@UVertMeshInstance@@UAEXPAUFDynamicActor@@PAVFSceneNode@@PAU?$TList@PAUFDynamicLight@@@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@@Z": {
+        "va": 281211204,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Render@UVertMeshInstance@@UAEXPAUFDynamicActor@@PAVFSceneNode@@PAU?$TList@PAUFDynamicLight@@@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@@Z"
+      ],
+      "stubs": [
+        "??0FSmoothSection@@QAE@XZ",
+        "?Escape@@YAXPAX@Z",
+        "?GCacheIdCounter@@3_KA",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GetAbsMax@FVector@@QBEMXZ",
+        "?MeshGetInstance@UMesh@@UAEPAVUMeshInstance@@PBVAActor@@@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "?VirtualSlot0@FIndexBuffer@@UAEXXZ",
+        "?VirtualSlot0@FRawIndexBuffer@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__allmul",
+        "__except_list",
+        "__ftol2",
+        "__imp__floor",
+        "_memmove"
+      ],
+      "rebuilt_offset": 4384,
+      "rebuilt_address": 268442912,
+      "symbols": {
+        "??1FRawIndexBuffer@@QAE@XZ": 268441536,
+        "??1?$TArray@H@@QAE@XZ": 268441664,
+        "??1FArray@@QAE@XZ": 268439552,
+        "__ehfuncinfo$?Render@UVertMeshInstance@@UAEXPAUFDynamicActor@@PAVFSceneNode@@PAU?$TList@PAUFDynamicLight@@@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@@Z": 268443860,
+        "___CxxFrameHandler": 268442826
+      },
+      "fields": [
+        [
+          7,
+          "rel32",
+          "??1FRawIndexBuffer@@QAE@XZ"
+        ],
+        [
+          18,
+          "rel32",
+          "??1?$TArray@H@@QAE@XZ"
+        ],
+        [
+          29,
+          "rel32",
+          "??1FArray@@QAE@XZ"
+        ],
+        [
+          40,
+          "rel32",
+          "??1FArray@@QAE@XZ"
+        ],
+        [
+          45,
+          "abs",
+          "__ehfuncinfo$?Render@UVertMeshInstance@@UAEXPAUFDynamicActor@@PAVFSceneNode@@PAU?$TList@PAUFDynamicLight@@@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@@Z"
+        ],
+        [
+          50,
+          "rel32",
+          "___CxxFrameHandler"
+        ]
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f5b8ccb1ffcc3a23e8b1736bdaaa26177327941ff5e62386ef2e3ec5c1e40f30",
+      "inputs_sha256": "082a20d3ea7e67a508cd2898bb97f0d823c4ede22d0cdd7dcf5f8effc905654c"
+    }
+  },
+  {
     "id": "class-register-unwind",
     "offset": 2975456,
     "size": 18,
@@ -35284,7 +35362,7 @@
     },
     "match": {
       "bytes_sha256": "16f5338d270bd08cf10a50ba681f57522c42a85cf48d1a4bc8e16fe1dc64eae2",
-      "inputs_sha256": "615c4a085d9e21ce6a46d1e0cb79be474828a7fa9b596c0cdb680c11db70cade"
+      "inputs_sha256": "02237615f081f37faebf587f8d363dba2bbb1e53922432cfeed2fcf40400cb5d"
     }
   },
   {
@@ -39779,7 +39857,7 @@
     },
     "match": {
       "bytes_sha256": "19e7339aae21b6faa8288583b069c4fbc4b7eabc0f7418c6db27774dba5a26a3",
-      "inputs_sha256": "03b0bd745dc33ec259fca72c3d37b52d37315854b465372a606982793b24b4a7"
+      "inputs_sha256": "8ce1c12891cf3f8cc4ce4be3c5807c68f35bcbf6ed1c7441c0975461d8e42a2e"
     }
   },
   {
@@ -40702,6 +40780,239 @@
     "match": {
       "bytes_sha256": "faef9a7c70f570a8f6e904523de870905f3cb9d02238be3dad6fc2f0bc151ba7",
       "inputs_sha256": "2bcfb52e6b9d1101454a22cfc3f056e01051004a35670a361c3e85210678f5c7"
+    }
+  },
+  {
+    "id": "versus-game-engine-draw-unwind",
+    "offset": 2983136,
+    "size": 54,
+    "rebuilt_symbol": "__ehhandler$?Draw@UGameEngine@@UAEXPAVUViewport@@KPAEPAH@Z",
+    "inputs": [
+      "src/versus_game_engine_draw.cpp",
+      "src/versus_game_engine_draw_layout.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_game_engine_draw_link.cpp",
+      "src/versus_vd5_item_0342.cpp",
+      "src/versus_scene_render_memory.cpp",
+      "src/versus_mem_stack.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_global_math_sincos.cpp",
+      "src/unreal_math.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_game_engine_draw_70lx.obj src/versus_game_engine_draw.cpp",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "ltcg_callees": [
+      "versus-translation-matrix"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-game-engine-draw-link",
+        "inputs": [
+          "src/versus_game_engine_draw_link.cpp",
+          "src/versus_game_engine_draw_layout.h",
+          "src/versus_hardcoded_names.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_game_engine_draw_link_ctx.obj src/versus_game_engine_draw_link.cpp"
+      },
+      {
+        "id": "ctx-versus-vd5-item-0342",
+        "inputs": [
+          "src/versus_vd5_item_0342.cpp",
+          "src/versus_hardcoded_names.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd5_item_0342_ctx.obj src/versus_vd5_item_0342.cpp"
+      },
+      {
+        "id": "ctx-versus-scene-render-memory",
+        "inputs": [
+          "src/versus_scene_render_memory.cpp",
+          "src/versus_mem_stack.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_scene_render_memory_ctx.obj src/versus_scene_render_memory.cpp"
+      },
+      {
+        "id": "ctx-versus-global-math-sincos",
+        "inputs": [
+          "src/versus_global_math_sincos.cpp",
+          "src/versus_build.h",
+          "src/unreal_math.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_global_math_sincos_ctx.obj src/versus_global_math_sincos.cpp"
+      }
+    ],
+    "identification": "Unwind section of versus-game-engine-draw: the frame handler stub that function installs, at VA 0x10bd850c, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "link_bindings": {
+      "??1FPlayerSceneNode@@UAE@XZ": {
+        "va": 278841408,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "__ehfuncinfo$?Draw@UGameEngine@@UAEXPAVUViewport@@KPAEPAH@Z": {
+        "va": 281219848,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Draw@@YAXPAX@Z"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?BuildRenderData@ULevel@@QAGXXZ",
+        "?CheckLedgeGrab@ASBasePawn@@QAEHE@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FadeChannels@AActor@@QAEXHHM@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@K@Z",
+        "?GAxisThreshold@@3MB",
+        "?GDrawCounter@@3HA",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GIsRunning@@3KA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3ABUFVector@@B",
+        "?GMath_UnitY@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GScriptFunctionLookupEnabled@@3KA",
+        "?GetTopOwner@@YAPAVAPlayerController@@PAVAActor@@@Z",
+        "?MemChunk_Tag@@3QBGB",
+        "?PlayWalkingAction@ASBasePawn@@QAEXH@Z",
+        "?Printf@FString@@SA?AV1@PBGZZ",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Render@FCameraSceneNode@@UAEXPAVFRenderInterface@@K@Z",
+        "?Render@FLevelSceneNode@@UAEXPAVFRenderInterface@@K@Z",
+        "?Render@FPlayerSceneNode@@UAEXPAVFRenderInterface@@K@Z",
+        "?SetCollision@AActor@@QAEXKKK@Z",
+        "?TEXT_KeyTypeFormat1@@3QBGB",
+        "?TEXT_KeyTypeFormat2@@3QBGB",
+        "?TEXT_ProtectedCstor@@3QBGB",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "?UpdateMatrices@FCameraSceneNode@@QAGXXZ",
+        "?VirtualSlot0@UObject@@UAEXXZ",
+        "?VirtualSlot10@UObject@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot12@UObject@@UAEXXZ",
+        "?VirtualSlot13@UObject@@UAEXXZ",
+        "?VirtualSlot14@UObject@@UAEXXZ",
+        "?VirtualSlot15@UObject@@UAEXXZ",
+        "?VirtualSlot16@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot18@UObject@@UAEXXZ",
+        "?VirtualSlot19@UObject@@UAEXXZ",
+        "?VirtualSlot1@FSceneNode@@UAEXXZ",
+        "?VirtualSlot1@UObject@@UAEXXZ",
+        "?VirtualSlot20@UObject@@UAEXXZ",
+        "?VirtualSlot21@UObject@@UAEXXZ",
+        "?VirtualSlot22@UGameEngine@@UAEXXZ",
+        "?VirtualSlot24@UGameEngine@@UAEXXZ",
+        "?VirtualSlot25@UGameEngine@@UAEXXZ",
+        "?VirtualSlot26@UGameEngine@@UAEXXZ",
+        "?VirtualSlot27@UGameEngine@@UAEXXZ",
+        "?VirtualSlot28@UGameEngine@@UAEXXZ",
+        "?VirtualSlot29@UGameEngine@@UAEXXZ",
+        "?VirtualSlot2@UObject@@UAEXXZ",
+        "?VirtualSlot30@UGameEngine@@UAEXXZ",
+        "?VirtualSlot31@UGameEngine@@UAEXXZ",
+        "?VirtualSlot32@UGameEngine@@UAEXXZ",
+        "?VirtualSlot33@UGameEngine@@UAEXXZ",
+        "?VirtualSlot34@UGameEngine@@UAEXXZ",
+        "?VirtualSlot35@UGameEngine@@UAEXXZ",
+        "?VirtualSlot36@UGameEngine@@UAEXXZ",
+        "?VirtualSlot37@UGameEngine@@UAEXXZ",
+        "?VirtualSlot38@UGameEngine@@UAEXXZ",
+        "?VirtualSlot39@UGameEngine@@UAEXXZ",
+        "?VirtualSlot3@UObject@@UAEXXZ",
+        "?VirtualSlot40@UGameEngine@@UAEXXZ",
+        "?VirtualSlot41@UGameEngine@@UAEXXZ",
+        "?VirtualSlot42@UGameEngine@@UAEXXZ",
+        "?VirtualSlot43@UGameEngine@@UAEXXZ",
+        "?VirtualSlot44@UGameEngine@@UAEXXZ",
+        "?VirtualSlot45@UGameEngine@@UAEXXZ",
+        "?VirtualSlot46@UGameEngine@@UAEXXZ",
+        "?VirtualSlot47@UGameEngine@@UAEXXZ",
+        "?VirtualSlot48@UGameEngine@@UAEXXZ",
+        "?VirtualSlot49@UGameEngine@@UAEXXZ",
+        "?VirtualSlot50@UGameEngine@@UAEXXZ",
+        "?VirtualSlot51@UGameEngine@@UAEXXZ",
+        "?VirtualSlot52@UGameEngine@@UAEXXZ",
+        "?VirtualSlot53@UGameEngine@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?VirtualSlot8@UObject@@UAEXXZ",
+        "?VirtualSlot9@UObject@@UAEXXZ",
+        "?appSeconds@@YANXZ",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__ftol2",
+        "__purecall",
+        "_atexit"
+      ],
+      "rebuilt_offset": 11136,
+      "rebuilt_address": 268449664,
+      "symbols": {
+        "??1FPlayerSceneNode@@UAE@XZ": 268439632,
+        "__ehfuncinfo$?Draw@UGameEngine@@UAEXPAVUViewport@@KPAEPAH@Z": 268452416,
+        "___CxxFrameHandler": 268449515
+      },
+      "fields": [
+        [
+          7,
+          "rel32",
+          "??1FPlayerSceneNode@@UAE@XZ"
+        ],
+        [
+          18,
+          "rel32",
+          "??1FPlayerSceneNode@@UAE@XZ"
+        ],
+        [
+          29,
+          "rel32",
+          "??1FPlayerSceneNode@@UAE@XZ"
+        ],
+        [
+          40,
+          "rel32",
+          "??1FPlayerSceneNode@@UAE@XZ"
+        ],
+        [
+          45,
+          "abs",
+          "__ehfuncinfo$?Draw@UGameEngine@@UAEXPAVUViewport@@KPAEPAH@Z"
+        ],
+        [
+          50,
+          "rel32",
+          "___CxxFrameHandler"
+        ]
+      ]
+    },
+    "match": {
+      "bytes_sha256": "4ddefa8637f821eabc8970741a2a8b2dadc571bd961afe2391af239590615c34",
+      "inputs_sha256": "575b563475240a02d4798fbe79828226445606272aabbdfc0a3efeed1c3d849e"
     }
   },
   {

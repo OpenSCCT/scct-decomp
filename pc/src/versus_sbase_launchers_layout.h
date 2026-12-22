@@ -801,12 +801,12 @@ public:
     virtual void VirtualSlot69();
     virtual void VirtualSlot70();
     virtual void VirtualSlot71();
-    virtual void VirtualSlot72();
+    virtual void SetPhysics(BYTE NewPhysics, AActor *NewFloor, const FVector &NewFloorVector);
     virtual void VirtualSlot73();
     virtual void VirtualSlot74();
     virtual void VirtualSlot75();
     virtual void VirtualSlot76();
-    virtual void VirtualSlot77();
+    virtual void VirtualSlot77(FLOAT &Radius, FLOAT &Height);
 
     FMatrix HardRelMatrix;
     FVector OctreeBoxCenter;
@@ -1979,8 +1979,7 @@ public:
     void eventGoInSmoke(FLOAT _fTimeCough, FLOAT _fTimeStandUp, FLOAT _fTimeMoveHud,
                         FLOAT _brouillagevue);
     // What the arms found, by kind of element. Names invented.
-    UBOOL CheckLedge(class FGeometricElement *Element, class FGeometricElement *Second,
-                     const FVector &Center, FLOAT Radius);
+    UBOOL CheckLedge(class FGeometricElement *Element, class FGeometricElement *Second);
     UBOOL CheckZipLine(class FGeometricElement *Element, class FGeometricElement *Second,
                        const FVector &Center, FLOAT Radius);
     UBOOL CheckHandOverHand(class FGeometricElement *Element, class FGeometricElement *Second,
@@ -2819,6 +2818,9 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+    virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
     void FindLaserEnd();      // name invented
     void eventDetectedPawn(ASBasePawn *HitActor);
     DECLARE_NATIVE(execCheckPresence)
@@ -2846,6 +2848,14 @@ public:
 // SBase.SCamera: 0x3c0 bytes
 class ASCamera : public ASBasicGamePlayObject {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+    virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
+    virtual UBOOL IsNetRelevantFor(APlayerController *RealViewer, AActor *Viewer,
+                                   const FVector &SrcLocation);
     UBOOL CheckPresence();    // name invented
     DECLARE_NATIVE(execCheckPresence)
 
@@ -2917,6 +2927,12 @@ public:
 // SBase.SGadTorche: 0x374 bytes
 class ASGadTorche : public ASGadget {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+    virtual void VirtualSlot77(FLOAT &Radius, FLOAT &Height);
     DECLARE_NATIVE(execNativeTickTorche)
 
     FLOAT WantedNormalInfluence;
@@ -3040,6 +3056,9 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+    virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
     virtual void ProcessTouch(AActor *Other, const FVector &HitLocation, const FVector &HitNormal);
     virtual void HitWall(const FVector &HitNormal, AActor *Wall);
     DECLARE_NATIVE(execHitWall)

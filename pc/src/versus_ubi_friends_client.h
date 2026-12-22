@@ -40,7 +40,6 @@ public:
     bool ReadReply4c( unsigned char* Result, int* Error, char* Text );
     bool ReadMessage65( char* First, char* Second, char* Third );
     bool ReadReply58( unsigned char* Result, int* Error, char* Text );
-    bool ReadMessage5a( char* Text, char** Block, int* BlockSize );
     bool ReadReply5b( unsigned char* Result, int* Error, char* Text );
     bool ReadMessage4a( char* First, int* Number, char* Second, int* SecondNumber,
         int* ThirdNumber, char* Third );

@@ -68,7 +68,8 @@ UBOOL MoveActorBy(ULevel *Level, AActor *Actor, const FVector &Delta, const FRot
                   FCheckResult *Hit, UBOOL Flags);
 
 // FAKEMATCH: the original is ULevel::MoveActor, 0x11b780, which is 4328 bytes in retail. This body
-// tells the link that it reads the move and the rotation and that it keeps no address of the result.
+// tells the link that it reads the move and the rotation and that it keeps no address of the
+// result.
 __declspec(noinline) UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta,
                                              const FRotator &NewRotation, FCheckResult &Hit,
                                              UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases,

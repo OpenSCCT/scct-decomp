@@ -109,9 +109,17 @@ public:
 // A vector passed by value.
 // FAKEMATCH: the original is FVector, whose own copy constructor the shared header does not have.
 struct FVectorValue : public FVector {
+    FVectorValue() {}
     FVectorValue(FLOAT InX, FLOAT InY, FLOAT InZ) : FVector(InX, InY, InZ) {}
     FVectorValue(const FVector &V) { X = V.X; Y = V.Y; Z = V.Z; }
     FVectorValue(const FVectorValue &V) { X = V.X; Y = V.Y; Z = V.Z; }
+    FVectorValue &operator=(const FVector &V)
+    {
+        X = V.X;
+        Y = V.Y;
+        Z = V.Z;
+        return *this;
+    }
     FLOAT Size() const;                                     // RVA 0x40750
 };
 
@@ -301,6 +309,10 @@ public:
 // A list of sounds played one after the other: 0x34 bytes.
 #pragma pack(push, 4)
 struct FSoundSequence {
+    // FAKEMATCH: the original is the global operator new, RVA 0x42e0. The link expands it where
+    // UpdateRadius makes a view and calls it where StartSound makes a sequence.
+    static void *operator new(unsigned int Size);
+
     USound *Sound;
     INT     Index;
     INT     Repeats;
@@ -552,7 +564,7 @@ public:
     INT OpenStream(USound *Sound);
     INT AllocateStream();
     void CloseUnusedStreams();
-    void SetPosition(FSoundSource *Source, FVector Location)
+    void SetPosition(FSoundSource *Source, FVectorValue Location)
     {
         if (Source->Buffer3D)
             Source->Buffer3D->SetPosition(Location.X, Location.Y, Location.Z, DS3D_IMMEDIATE);

@@ -210,36 +210,6 @@ bool FriendsClient::ReadReply58( unsigned char* Result, int* Error, char* Text )
     return true;
 }
 
-// FriendsClient::ReadMessage5a: a text and a block, which the caller frees.
-bool FriendsClient::ReadMessage5a( char* Text, char** Block, int* BlockSize )
-{
-    clDataList Content;
-    clDataStr* String;
-
-    TakeMessage( 0x5a );
-    if ( !Message ) {
-        return false;
-    }
-    if ( Message->Type != 0x5a ) {
-        return false;
-    }
-    if ( !Message->Data->GetTextData( &String, 0 ) ) {
-        return false;
-    }
-    CopyText( Text, String->c_str() );
-    if ( !Message->Data->GetList( &Content, 1 ) ) {
-        return false;
-    }
-    if ( !Content.GetBytes( BlockSize, 4, 0 ) ) {
-        return false;
-    }
-    *Block = (char*)UbiAllocate( *BlockSize );
-    if ( !Content.GetBytes( *Block, *BlockSize, 1 ) ) {
-        return false;
-    }
-    return true;
-}
-
 // FriendsClient::ReadReply5b: a refusal repeats the text in its details.
 bool FriendsClient::ReadReply5b( unsigned char* Result, int* Error, char* Text )
 {
@@ -329,7 +299,7 @@ bool FriendsClient::ReadReply08( unsigned char* Result, int* Error, char* First,
             return false;
         }
         if ( !Details.GetText( Second, 2 ) ) {
-            UbiCopyText( Second, unk_10c74eec );
+            strcpy( Second, unk_10c74eec );
         }
     }
     return true;

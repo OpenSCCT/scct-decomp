@@ -298,8 +298,8 @@ BYTE FastLineCheckNode(INT iNode, FVector End, const FVector &Start, BYTE Outsid
 // UModel::FastLineCheck (retail 0x141ef0)
 __declspec(noinline) BYTE UModel::FastLineCheck(const FVector &End, const FVector &Start)
 {
-    GModelFastLineCheckNodes = Nodes;
-    if (NumNodes)
+    GModelFastLineCheckNodes = &Nodes(0);
+    if (Nodes.Num())
         return FastLineCheckNode(0, End, Start, RootOutside);
     return RootOutside;
 }

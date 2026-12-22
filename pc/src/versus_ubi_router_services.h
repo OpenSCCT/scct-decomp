@@ -6,7 +6,7 @@
 #ifndef VERSUS_UBI_ROUTER_SERVICES_H
 #define VERSUS_UBI_ROUTER_SERVICES_H
 
-#include "versus_ubi_service_data.h"
+#include "versus_ubi_message_data.h"
 
 // clPointerMap: a map from a key to an object it deletes. The overloads of Erase stand here in
 // the opposite order to the slots of the image: the compiler numbers a group of them backwards.

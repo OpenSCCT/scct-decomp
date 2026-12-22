@@ -78,7 +78,8 @@ public:
         BadMessage = 1,
         NotANumber = 4,
         NoEntry = 5,
-        NoSuchName = 6
+        NoSuchName = 6,
+        Failed = 7
     };
 
     virtual ~CLadderResults();
@@ -89,6 +90,8 @@ public:
     int Next();
     bool IsAtEnd();
     int GetId() const;
+    int GetNumber( const clDataText& Name, int* Value );
+    int GetText( const clDataText& Name, clDataText& Value );
 };
 
 // clLadderQueryCallbacks: what the game implements to hear from the ladder service.
@@ -108,7 +111,7 @@ public:
 class LadderClient : public ServiceClient {
 public:
     enum { MessageAnswer = 0x501 };
-    enum { ErrorDisconnected = 0x37 };
+    enum { ErrorDisconnected = 0x37, ErrorFailed = 0x3f, ErrorBadAnswer = 0x40 };
     enum { StateStart = 1, StateAsked = 2, StateReady = 3 };
 
     bool Connect();
