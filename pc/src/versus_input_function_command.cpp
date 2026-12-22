@@ -95,7 +95,7 @@ void Escape(const void *Value);
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_FunctionCommand(void *Mem, UStruct *Struct, const TCHAR *Text, UObject *Object)
 {
-    Escape(new(Mem) FFunctionCommand);
+    Escape(::new(Mem) FFunctionCommand);
     TFieldIterator<UProperty> It(Struct);
     TFieldIterator<UProperty> ItNext(Struct + 1);
     Escape(&It);

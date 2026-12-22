@@ -6,25 +6,25 @@ enum {
     KeyExchangeMessage = 0xdb
 };
 
-// UbiReliableLink::UbiReliableLink
-UbiReliableLink::UbiReliableLink( SrpLink* InLink, int InKeepAliveTime, int unk_arg3,
+// clSRPGSConnect::clSRPGSConnect
+clSRPGSConnect::clSRPGSConnect( clSRProtocol* InLink, int InKeepAliveTime, int unk_arg3,
     int unk_arg4, int InTimeout )
-    : UbiMessageLink( 0, 0, InKeepAliveTime, unk_arg3, unk_arg4, InTimeout )
+    : clConnectElem( 0, 0, InKeepAliveTime, unk_arg3, unk_arg4, InTimeout )
 {
     Link = InLink;
     Link->KeepAliveTime = InKeepAliveTime;
     Link->Timeout = InTimeout;
 }
 
-// UbiReliableLink::~UbiReliableLink
-UbiReliableLink::~UbiReliableLink()
+// clSRPGSConnect::~clSRPGSConnect
+clSRPGSConnect::~clSRPGSConnect()
 {
     ( Link->*Link->Close )();
     delete Link;
 }
 
-// UbiReliableLink::Tick: reads what arrived, sends what waits and runs the protocol.
-bool UbiReliableLink::Tick()
+// clSRPGSConnect::Tick: reads what arrived, sends what waits and runs the protocol.
+bool clSRPGSConnect::Tick()
 {
     if ( !ReceiveMessages() ) {
         Disconnect();
@@ -34,26 +34,26 @@ bool UbiReliableLink::Tick()
     return ( Link->*Link->Tick )();
 }
 
-// UbiReliableLink::Disconnect
-bool UbiReliableLink::Disconnect()
+// clSRPGSConnect::Disconnect
+bool clSRPGSConnect::Disconnect()
 {
     ( Link->*Link->Disconnect )();
     return true;
 }
 
-// UbiReliableLink::IsConnected
-bool UbiReliableLink::IsConnected()
+// clSRPGSConnect::IsConnected
+bool clSRPGSConnect::IsConnected()
 {
-    if ( Link->State == SrpLink::Connected ) {
+    if ( Link->State == clSRProtocol::Connected ) {
         return true;
     }
     return false;
 }
 
-// UbiReliableLink::ReadMessage: takes the oldest message, handling the key exchange itself.
-UbiMessage* UbiReliableLink::ReadMessage()
+// clSRPGSConnect::ReadMessage: takes the oldest message, handling the key exchange itself.
+clMessage* clSRPGSConnect::ReadMessage()
 {
-    UbiMessage* Message = Incoming.Take();
+    clMessage* Message = Incoming.Take();
 
     if ( Message != 0 && !Message->bInternal && Message->Type == KeyExchangeMessage ) {
         HandleKeyMessage( Message->unk_14 );
@@ -63,11 +63,11 @@ UbiMessage* UbiReliableLink::ReadMessage()
     return Message;
 }
 
-// UbiReliableLink::SendMessages: hands waiting messages to the protocol while it takes them.
-bool UbiReliableLink::SendMessages()
+// clSRPGSConnect::SendMessages: hands waiting messages to the protocol while it takes them.
+bool clSRPGSConnect::SendMessages()
 {
     while ( Outgoing.size() != 0 ) {
-        UbiPendingMessage* Message = Outgoing.front();
+        clSendElement* Message = Outgoing.front();
 
         if ( SendData( Message->Data, Message->Size ) == 0 ) {
             break;
@@ -78,15 +78,15 @@ bool UbiReliableLink::SendMessages()
     return true;
 }
 
-// UbiSrpMessageLink::UbiSrpMessageLink
-UbiSrpMessageLink::UbiSrpMessageLink( int KeepAliveTime, int unk_arg2, int unk_arg3,
+// clSRPGSClient::clSRPGSClient
+clSRPGSClient::clSRPGSClient( int KeepAliveTime, int unk_arg2, int unk_arg3,
     int Timeout )
-    : UbiReliableLink( new UbiSrpLink, KeepAliveTime, unk_arg2, unk_arg3, Timeout )
+    : clSRPGSConnect( new clSRPClient, KeepAliveTime, unk_arg2, unk_arg3, Timeout )
 {
 }
 
-// UbiSrpMessageLink::Connect: resolves the address and waits until the link is up.
-bool UbiSrpMessageLink::Connect( const char* Name, unsigned short Port, unsigned int Timeout )
+// clSRPGSClient::Connect: resolves the address and waits until the link is up.
+bool clSRPGSClient::Connect( const char* Name, unsigned short Port, unsigned int Timeout )
 {
     ResolveAddress( Name, &Address );
     if ( !Link->Connect( Address, Port, Timeout, 0 ) ) {

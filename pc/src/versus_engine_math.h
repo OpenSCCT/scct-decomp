@@ -57,12 +57,19 @@ struct FVector {
         Z *= Scale;
         return *this;
     }
+    FVector operator*=(const FVector &V)
+    {
+        X *= V.X;
+        Y *= V.Y;
+        Z *= V.Z;
+        return *this;
+    }
     FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
     UBOOL IsZero() const { return X == 0.f && Y == 0.f && Z == 0.f; }
     FVector SafeNormal() const;
-    inline FVector TransformVectorBy(const FCoords &Coords) const;
-    inline FVector TransformPointBy(const FCoords &Coords) const;
+    FVector TransformVectorBy(const FCoords &Coords) const;
+    FVector TransformPointBy(const FCoords &Coords) const;
 };
 
 inline FVector operator*(FLOAT Scale, const FVector &V)
@@ -130,14 +137,14 @@ struct FCoords {
 void ASMTransformPoint(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
-inline FVector FVector::TransformPointBy(const FCoords &Coords) const
+__forceinline FVector FVector::TransformPointBy(const FCoords &Coords) const
 {
     FVector Temp;
     ASMTransformPoint(Coords, *this, Temp);
     return Temp;
 }
 
-inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
+__forceinline FVector FVector::TransformVectorBy(const FCoords &Coords) const
 {
     FVector Temp;
     ASMTransformVector(Coords, *this, Temp);

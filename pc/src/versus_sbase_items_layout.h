@@ -10,7 +10,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 
-DOUBLE appSqrt(DOUBLE Value);
+extern "C" double __cdecl sqrt(double Value);
 
 class UObject;
 class UClass;
@@ -59,13 +59,25 @@ template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 
+// Set by a unit where retail's link left the subtraction out of line.
+#ifndef VERSUS_VECTOR_CALL
+#define VERSUS_VECTOR_CALL
+#endif
+
+// Set by a unit where the same holds for the other operators and the lengths.
+#ifndef VERSUS_VECTOR_CALL_ALL
+#define VERSUS_VECTOR_CALL_ALL
+#endif
+
 struct FVector {
     FLOAT X, Y, Z;
 
     FVector() {}
     FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
+    VERSUS_VECTOR_CALL_ALL
     FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
+    VERSUS_VECTOR_CALL
     FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
     FVector operator-() const { return FVector(-X, -Y, -Z); }
     FVector operator+=(const FVector &V)
@@ -76,8 +88,25 @@ struct FVector {
         return *this;
     }
     FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
+    VERSUS_VECTOR_CALL_ALL
+    FVector operator/=(FLOAT Scale)
+    {
+        FLOAT Inverse = 1.0f / Scale;
+        X *= Inverse;
+        Y *= Inverse;
+        Z *= Inverse;
+        return *this;
+    }
+    VERSUS_VECTOR_CALL_ALL
+    friend FVector operator*(FLOAT Scale, const FVector &V)
+    {
+        return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
+    }
+    FLOAT Size2D() const { return (FLOAT)sqrt(X * X + Y * Y); }
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT Size() const { return (FLOAT)appSqrt(X * X + Y * Y + Z * Z); }
+    VERSUS_VECTOR_CALL_ALL
+    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
+    VERSUS_VECTOR_CALL_ALL
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
     UBOOL Normalize();
     UBOOL IsZero() const;
@@ -1051,12 +1080,18 @@ public:
     DECLARE_NATIVE(execCheckIfCanStartSHL)
     DECLARE_NATIVE(execDetectedByMarqueurSpy)
     DECLARE_NATIVE(execFinishReloadAnimation)
+    BYTE FindReachableHoist(class FGeometricElement *Ledge, FVector Start, FVector Direction,
+                            UBOOL bThroughPawns);    // name invented
+    UBOOL FindSHLStart(class FGeometricElement *Ledge, FVector &Start, FVector &Direction,
+                       UBOOL bThroughPawns);    // name invented
+    void FindClimbables(class FGeometricElement *&Current, class FGeometricElement *&Next);
+    BYTE GetHoistType(FVector Start, FRotator Facing);    // name invented
     void StandUp();    // name invented
     void ReinitBecauseOfDivergences();
-    BYTE FindHoistClimbType(FVector *ClimbPoint, FVector Start, FVector Direction, INT ClimbType,
-                            INT Flags);
+    BYTE FindHoistClimbType(class FGeometricElement *Ledge, FVector Start, FVector Direction,
+                            UBOOL bThroughPawns, UBOOL bQuickCheck);
     UBOOL CheckIfCanStartSHL(FVector &Start, FVector &Direction, FVector &Out1, FVector &Out2,
-                             INT Flags);
+                             UBOOL bThroughPawns);
     void PlayWalkingAction(INT Action);
     void eventEvSetWeaponLoaded(INT num);
     void eventSetEMF();

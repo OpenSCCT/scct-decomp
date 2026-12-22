@@ -140,7 +140,7 @@ public:
 inline DWORD GetTypeHash(const FName &Name) { return Name.Index; }
 
 // A hash table from names to property offsets.
-class FKeyMap {
+class FKeyMapBase {
 public:
     struct TPair {
         TPair(const FName &InKey, const INT &InValue) : Key(InKey), Value(InValue) {}
@@ -150,15 +150,24 @@ public:
         INT Value;
     };
 
-    FKeyMap();
+    // The pairs own their memory, as an engine array does.
+    class TPairArray : public TArray<TPair> {
+    public:
+        TPairArray() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
+        ~TPairArray() { FArray::Remove(0, ArrayNum, sizeof(TPair)); }
+    };
+
+    FKeyMapBase();
     INT &Set(const FName &Key, const INT &Value);
     INT FindRef(const FName &Key);
     INT &Add(const FName &Key, const INT &Value);
     void Rehash();
 
-    TArray<TPair> Pairs;
+    TPairArray Pairs;
     INT *Hash;
     INT HashCount;
+};
+class FKeyMap : public FKeyMapBase {
 };
 extern FKeyMap *GButtonOffsets;
 extern FKeyMap *GAxisOffsets;

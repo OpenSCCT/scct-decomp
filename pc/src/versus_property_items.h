@@ -55,6 +55,11 @@ struct tagDRAWTEXTPARAMS;
 #define DT_WINDOW_TEXT 0x8024       // end ellipsis, vertical centre, single line
 #define WS_EX_TOOLWINDOW 0x0080
 #define WS_EX_CLIENTEDGE 0x0200
+#define WS_CHILD 0x40000000
+#define WS_VISIBLE 0x10000000
+#define WS_VSCROLL 0x00200000
+#define CBS_DROPDOWNLIST 0x0003
+#define CBS_SORT 0x0100
 #define CW_USEDEFAULT ((INT)0x80000000)
 
 extern "C" {
@@ -263,6 +268,11 @@ public:
 
     void PerformCreateWindowEx(DWORD ExStyle, const TCHAR *WindowName, DWORD Style, INT X, INT Y,
         INT Width, INT Height, HWND Parent, HMENU Menu, HINSTANCE Instance);
+    void MoveWindow(FRect Rect, UBOOL bRepaint)
+    {
+        ::MoveWindow(hWnd, Rect.Min.X, Rect.Min.Y, Rect.Width(), Rect.Height(), bRepaint);
+    }
+    static LONG __stdcall StaticProc(HWND Window, UINT Message, UINT wParam, LONG lParam);
 };
 
 class WControl : public WWindow {
@@ -276,6 +286,49 @@ public:
     static WNDPROC SuperProc;
     WLabel(WWindow *InOwner, INT InId = 0) : WControl(InOwner, InId, SuperProc) {}
     ~WLabel();
+
+    void OpenWindow(UBOOL bVisible)
+    {
+        WWindow *Parent = OwnerWindow;
+        PerformCreateWindowEx(WS_EX_CLIENTEDGE, 0, WS_CHILD | (bVisible ? WS_VISIBLE : 0), 0, 0,
+            0, 0, Parent->hWnd, (HMENU)ControlId, (HINSTANCE)hInstance);
+        SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
+    }
+};
+
+class WButton : public WControl {
+public:
+    FDelegate ClickDelegate;
+    FDelegate DoubleClickDelegate;
+    FDelegate PushDelegate;
+    FDelegate UnPushDelegate;
+    FDelegate SetFocusDelegate;
+    FDelegate KillFocusDelegate;
+    void *unk_88;
+    INT unk_8c;
+    INT unk_90;
+    static WNDPROC SuperProc;
+    WButton(WWindow *InOwner, INT InId = 0, FDelegate InClicked = FDelegate(),
+        WNDPROC InSuperProc = 0);
+    ~WButton();
+};
+
+// A button that draws its own frame.
+class WCoolButton : public WButton {
+public:
+    HANDLE unk_94;
+    DWORD FrameFlags;
+    WCoolButton(WWindow *InOwner, INT InId, FDelegate InClicked, DWORD InFrameFlags);
+    ~WCoolButton();
+
+    void OpenWindow(UBOOL bVisible, INT X, INT Y, INT Width, INT Height, const TCHAR *Text)
+    {
+        WWindow *Parent = OwnerWindow;
+        PerformCreateWindowEx(0, L"BUTTON", WS_CHILD | (bVisible ? WS_VISIBLE : 0), X, Y, Width,
+            Height, Parent->hWnd, (HMENU)ControlId, (HINSTANCE)hInstance);
+        SetText(Text);
+        SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
+    }
 };
 
 class WEdit : public WControl {
@@ -313,6 +366,14 @@ public:
     WComboBox(WWindow *InOwner, INT InId = 0, WNDPROC InSuperProc = 0);
     ~WComboBox();
 
+    void OpenWindow(UBOOL bVisible)
+    {
+        WWindow *Parent = OwnerWindow;
+        PerformCreateWindowEx(0, 0,
+            WS_CHILD | WS_VSCROLL | CBS_DROPDOWNLIST | CBS_SORT | (bVisible ? WS_VISIBLE : 0), 0,
+            0, 64, 384, Parent->hWnd, (HMENU)ControlId, (HINSTANCE)hInstance);
+        SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
+    }
     virtual void VirtualSlot57();
     virtual INT AddString(const TCHAR *Text);
     virtual FString GetString(INT Index);

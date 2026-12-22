@@ -32,8 +32,8 @@ __declspec(noinline) FConsoleCommand::FConsoleCommand(const TCHAR *InText)
     Text = InText;
 }
 
-// FKeyMap::FindRef (0xfef20)
-__declspec(noinline) INT FKeyMap::FindRef(const FName &Key)
+// FKeyMapBase::FindRef (0xfef20)
+__declspec(noinline) INT FKeyMapBase::FindRef(const FName &Key)
 {
     for (INT i = Hash[GetTypeHash(Key) & (HashCount - 1)]; i != -1; i = Pairs(i).HashNext) {
         TPair &Pair = Pairs(i);

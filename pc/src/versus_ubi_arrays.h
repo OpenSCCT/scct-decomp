@@ -20,6 +20,7 @@ public:
     INT AddZeroed(INT ElementSize, INT Count);
     void ZeroItems(INT Index, INT Count, INT ElementSize);
     void Insert(INT Index, INT Count, INT ElementSize);
+    void InsertZeroed(INT Index, INT Count, INT ElementSize);
     void Remove(INT Index, INT Count, INT ElementSize);
     void Empty(INT ElementSize, INT Slack);
 
@@ -59,6 +60,7 @@ public:
     FString(const ANSICHAR *In);
     ~FString();
     FString &operator=(const FString &Other);
+    static FString __cdecl Printf(const TCHAR *Format, ...);
     FString &operator+=(const TCHAR *Str);
     void Empty();
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }

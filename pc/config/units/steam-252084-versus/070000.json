@@ -1,5 +1,111 @@
 [
   {
+    "id": "versus-d3d-set-particle-material",
+    "offset": 463104,
+    "size": 2517,
+    "inputs": [
+      "src/versus_d3d_particle_material.cpp",
+      "src/versus_d3d_material_stages.h",
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h"
+    ],
+    "rebuilt_symbol": "?SetParticleMaterial@FD3DRenderInterface@@QAEHPAVUParticleMaterial@@UFModifierInfo@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_particle_material_70l.obj src/versus_d3d_particle_material.cpp",
+    "identification": "FD3DRenderInterface member that sets up a UParticleMaterial: the owner follows from its call of CacheTexture on the same object; member layout from the package's UnrealScript declarations; the member's name is invented",
+    "link_bindings": {
+      "$cases_0": {
+        "va": 278338264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CacheTexture@FD3DRenderInterface@@QAEPAVFD3DTexture@@PAVFBaseTexture@@@Z": {
+        "va": 278274288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_D3DXMatrixInverse@12": {
+        "va": 280527209,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_D3DXMatrixMultiply@12": {
+        "va": 280525956,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_SetParticleMaterial@@YAHPAVFD3DRenderInterface@@PAVUParticleMaterial@@ABUFModifierInfo@@@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@H@@QAE@XZ",
+        "??1FD3DResource@@UAE@XZ",
+        "??1FD3DTexture@@UAE@XZ",
+        "??2@YAPAXI@Z",
+        "??3@YAXPAX@Z",
+        "?AddZeroed@FArray@@QAGHHH@Z",
+        "?CalculateFootprint@FD3DTexture@@UAEHXZ",
+        "?ConvertDXT@UTexture@@QAE?AW4ETextureFormat@@HKKPAPAE@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "_D3DXMatrixInverse@12",
+        "_D3DXMatrixMultiply@12"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          108,
+          "abs",
+          "$cases_0"
+        ],
+        [
+          687,
+          "rel32",
+          "?CacheTexture@FD3DRenderInterface@@QAEPAVFD3DTexture@@PAVFBaseTexture@@@Z"
+        ],
+        [
+          1828,
+          "rel32",
+          "?CacheTexture@FD3DRenderInterface@@QAEPAVFD3DTexture@@PAVFBaseTexture@@@Z"
+        ],
+        [
+          2153,
+          "rel32",
+          "_D3DXMatrixInverse@12"
+        ],
+        [
+          2172,
+          "rel32",
+          "_D3DXMatrixMultiply@12"
+        ]
+      ],
+      "symbols": {
+        "$cases_0": 268442072,
+        "?CacheTexture@FD3DRenderInterface@@QAEPAVFD3DTexture@@PAVFBaseTexture@@@Z": 268445664,
+        "_D3DXMatrixInverse@12": 268446395,
+        "_D3DXMatrixMultiply@12": 268446396
+      },
+      "tables": {
+        "$cases_0": 7
+      }
+    },
+    "ltcg_callees": [
+      "versus-d3d-render-interface-cache-texture"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9f23c6b17fd55389b53ee5a3afda9292d4714e93757d6e0a69a9ec18a0a44fe3",
+      "inputs_sha256": "3ac096b26aee546ae25121fc140e52ae6596b53749c1aa0f909f29cc20a04567"
+    }
+  },
+  {
     "id": "versus-vd-71b00",
     "offset": 465664,
     "size": 98,
@@ -430,7 +536,8 @@
     "size": 737,
     "inputs": [
       "src/versus_d3d_material_lookup.cpp",
-      "src/versus_d3d_material_types.h"
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h"
     ],
     "rebuilt_symbol": "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -572,7 +679,7 @@
     },
     "match": {
       "bytes_sha256": "6925cdfd3656fc85c77abd36a01c87d1d99dff1cb1c8ac9c49ff501cbf8e9de9",
-      "inputs_sha256": "c02a12b6b18a0cc4ae28e103ba257c7a750a2e7eddd15f8f65344a4978952a90"
+      "inputs_sha256": "a1ebe2d8bd8a282761ff9b705fe39dba120627a62cbc31ebab9ec60ab785e5cd"
     }
   },
   {
@@ -581,7 +688,8 @@
     "size": 737,
     "inputs": [
       "src/versus_d3d_material_lookup.cpp",
-      "src/versus_d3d_material_types.h"
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h"
     ],
     "rebuilt_symbol": "?CheckMaterial@?$@VUVertexColor@@@@YAPAVUVertexColor@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -723,7 +831,7 @@
     },
     "match": {
       "bytes_sha256": "c2ffdea636d83d663cb59122fd644f6ca45f54611bd5e0e15b47e15a33d8752c",
-      "inputs_sha256": "a872fabdc10acbda668ff4d1b8db10bbdb359dcb202d0fc11dc8ed227b427623"
+      "inputs_sha256": "991a1092cb99dffab8109b60fd498aabc6f1ae6bae9cca8e7b75319444ca266f"
     }
   },
   {
@@ -732,7 +840,8 @@
     "size": 737,
     "inputs": [
       "src/versus_d3d_material_lookup.cpp",
-      "src/versus_d3d_material_types.h"
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h"
     ],
     "rebuilt_symbol": "?CheckMaterial@?$@VUCombiner@@@@YAPAVUCombiner@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -874,7 +983,7 @@
     },
     "match": {
       "bytes_sha256": "38306f3a01b6f3773c6546e08b15b7c1be076af2af3276edc6a95dad4aeaedf6",
-      "inputs_sha256": "d013c90f33af63fe4b9a34b2e774da8369d9275b6e24af89d2e10bcc123fa7e5"
+      "inputs_sha256": "32474f355c58afa67f85ae393c32edc67212a891a169ae50af6eed444c26b09e"
     }
   },
   {
@@ -883,7 +992,8 @@
     "size": 737,
     "inputs": [
       "src/versus_d3d_material_lookup.cpp",
-      "src/versus_d3d_material_types.h"
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h"
     ],
     "rebuilt_symbol": "?CheckMaterial@?$@VUConstantMaterial@@@@YAPAVUConstantMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1025,7 +1135,7 @@
     },
     "match": {
       "bytes_sha256": "01f3694b048965a5d94d6ec6d673fc28322343b70cec2ec27c6cf1597f7df6ae",
-      "inputs_sha256": "a120585552a0b13d68d765240598fc863f27d6c6605acd3c378695616f3a8762"
+      "inputs_sha256": "e0ea80eed9f40cd92fb9ebb5586c144dd7ef4f981fa9b2e89d3d9b56aef391a1"
     }
   },
   {
@@ -1034,7 +1144,8 @@
     "size": 737,
     "inputs": [
       "src/versus_d3d_material_lookup.cpp",
-      "src/versus_d3d_material_types.h"
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h"
     ],
     "rebuilt_symbol": "?CheckMaterial@?$@VUTexture@@@@YAPAVUTexture@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1176,7 +1287,7 @@
     },
     "match": {
       "bytes_sha256": "9ce8e265e7d78a4dd7d11ff160e3f2f2428cbaa60ac222315f0027d086bfcf53",
-      "inputs_sha256": "46d714bc89911af90cb1229b173a2830a6d677a19c2a8fa58d7cf9a12acd9c01"
+      "inputs_sha256": "5a3cacdf3ffb99b6587eef443f0a80db3424bf6583c8a691e9367c3190e4201c"
     }
   },
   {
@@ -1515,7 +1626,8 @@
     "size": 737,
     "inputs": [
       "src/versus_d3d_material_lookup.cpp",
-      "src/versus_d3d_material_types.h"
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h"
     ],
     "rebuilt_symbol": "?CheckMaterial@?$@VUParticleMaterial@@@@YAPAVUParticleMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1657,7 +1769,7 @@
     },
     "match": {
       "bytes_sha256": "fff5a8ea71854c368f02afb2dc0bb65721fdad25a0d3021e6de0973e43d94332",
-      "inputs_sha256": "b178ee28a730dfedad15549320802b438628abca109ff9c59cd9669b9e553f39"
+      "inputs_sha256": "2db7b3e6c12cbcc26b3bfc447f3c02c32ef320798686ef28810873ae1ff8e779"
     }
   },
   {

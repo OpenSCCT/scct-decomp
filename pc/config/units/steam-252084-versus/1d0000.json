@@ -1,5 +1,137 @@
 [
   {
+    "id": "versus-pawn-place-on-vandamme-pos",
+    "offset": 1910272,
+    "size": 333,
+    "inputs": [
+      "src/versus_pawn_place_on_reposition.cpp",
+      "src/versus_pawn_physics_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_level_checks_link.cpp",
+      "src/versus_level_checks_users.cpp"
+    ],
+    "rebuilt_symbol": "?placeOnVandammePos@ASBasePawn@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_place_on_reposition_70l.obj src/versus_pawn_place_on_reposition.cpp",
+    "identification": "moves the pawn the rest of the way to vVandammePos, facing vWallJumpDir, and stops it, unless bNoReposAtEnd asks once not to; the name is descriptive",
+    "link_bindings": {
+      "??0FCheckResult@@QAE@MPAU0@@Z": {
+        "va": 278472624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@4622f8e0": {
+        "va": 281087068,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": {
+        "va": 279033728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_ZeroPtr@@3PAUFVector@@A": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_PlaceOnVandammePos@@YAXPAVASBasePawn@@@Z"
+      ],
+      "stubs": [
+        "??0FCheckResult@@QAE@MPAU0@@Z",
+        "?ActorMoved@@YAXPAVAActor@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMath_ZeroPtr@@3PAUFVector@@A",
+        "__ftol2"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          133,
+          "rel32",
+          "??0FCheckResult@@QAE@MPAU0@@Z"
+        ],
+        [
+          179,
+          "abs",
+          "__real@4622f8e0"
+        ],
+        [
+          184,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          259,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          275,
+          "abs",
+          "?GMath_ZeroPtr@@3PAUFVector@@A"
+        ],
+        [
+          302,
+          "abs",
+          "?GMath_ZeroPtr@@3PAUFVector@@A"
+        ]
+      ],
+      "symbols": {
+        "??0FCheckResult@@QAE@MPAU0@@Z": 268440080,
+        "__real@4622f8e0": 268443652,
+        "__ftol2": 268440084,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268439920,
+        "?GMath_ZeroPtr@@3PAUFVector@@A": 268440083
+      },
+      "constants": {
+        "__real@4622f8e0": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-level-checks-link",
+        "inputs": [
+          "src/versus_level_checks_link.cpp",
+          "src/versus_pawn_physics_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_hardcoded_names.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_checks_link_ctx.obj src/versus_level_checks_link.cpp"
+      },
+      {
+        "id": "ctx-versus-level-checks-users",
+        "inputs": [
+          "src/versus_level_checks_users.cpp",
+          "src/versus_pawn_physics_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_hardcoded_names.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_checks_users_ctx.obj src/versus_level_checks_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7e47528b70dda2327450cd7bdd84706842c6fe8ae2bc52e7f7a90aa9b345ef24",
+      "inputs_sha256": "64cf8be136185abcd708fb2a5aed5ff4ec0a14e7e617d71239f9af8f4e2bd3c7"
+    }
+  },
+  {
     "id": "versus-pawn-notify-bump",
     "offset": 1926528,
     "size": 93,
@@ -332,6 +464,216 @@
     "match": {
       "bytes_sha256": "0dee109942fddb6657b8a96a5480b4adfb40c8cfe26a6d7490bdc760afaad8bb",
       "inputs_sha256": "038fd40116dbb72886cd36dbd542f18b4928d2cc4cc8239a2bd56c067cdd1751"
+    }
+  },
+  {
+    "id": "versus-sbase-pawn-wake-animation",
+    "offset": 1958448,
+    "size": 1547,
+    "inputs": [
+      "src/versus_sbase_pawn_wake_animation.cpp",
+      "src/versus_sbase_pawn_moves.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_mesh_instance_types.h",
+      "src/versus_skeletal_animation_types.h"
+    ],
+    "rebuilt_symbol": "?PlayWakeAnimation@ASBasePawn@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_pawn_wake_animation_70lx.obj src/versus_sbase_pawn_wake_animation.cpp",
+    "identification": "Chooses and plays the get-up sequence (AWake* and Wake* names of the SBasePawn script class) that matches the death sequence the pawn is lying in, with root motion for the falls on the back, and stores iLastWakeTime. Called from ASBasePawn::ExecuteAction. The method names are invented.",
+    "link_bindings": {
+      "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": {
+        "va": 278787296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_UnitZPtr@@3PBUFVector@@B": {
+        "va": 281849020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_ZeroPtr@@3PBUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_PlayWakeAnimation@@YAXPAVASBasePawn@@0@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GMath_UnitZPtr@@3PBUFVector@@B",
+        "?GMath_ZeroPtr@@3PBUFVector@@B",
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
+        "__fltused",
+        "__ftol2"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          20,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          657,
+          "abs",
+          "?GMath_UnitZPtr@@3PBUFVector@@B"
+        ],
+        [
+          678,
+          "abs",
+          "?GMath_UnitZPtr@@3PBUFVector@@B"
+        ],
+        [
+          714,
+          "abs",
+          "?GMath_ZeroPtr@@3PBUFVector@@B"
+        ],
+        [
+          765,
+          "abs",
+          "?GMath_UnitZPtr@@3PBUFVector@@B"
+        ],
+        [
+          781,
+          "abs",
+          "?GMath_UnitZPtr@@3PBUFVector@@B"
+        ],
+        [
+          817,
+          "abs",
+          "?GMath_ZeroPtr@@3PBUFVector@@B"
+        ],
+        [
+          893,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          922,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          948,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          965,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          984,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          998,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          1048,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          1073,
+          "abs",
+          "?GMath_UnitZPtr@@3PBUFVector@@B"
+        ],
+        [
+          1089,
+          "abs",
+          "?GMath_UnitZPtr@@3PBUFVector@@B"
+        ],
+        [
+          1138,
+          "abs",
+          "?GMath_ZeroPtr@@3PBUFVector@@B"
+        ],
+        [
+          1185,
+          "abs",
+          "?GMath_UnitZPtr@@3PBUFVector@@B"
+        ],
+        [
+          1201,
+          "abs",
+          "?GMath_UnitZPtr@@3PBUFVector@@B"
+        ],
+        [
+          1250,
+          "abs",
+          "?GMath_ZeroPtr@@3PBUFVector@@B"
+        ],
+        [
+          1297,
+          "abs",
+          "?GMath_UnitZPtr@@3PBUFVector@@B"
+        ],
+        [
+          1313,
+          "abs",
+          "?GMath_UnitZPtr@@3PBUFVector@@B"
+        ],
+        [
+          1362,
+          "abs",
+          "?GMath_ZeroPtr@@3PBUFVector@@B"
+        ],
+        [
+          1409,
+          "abs",
+          "?GMath_UnitZPtr@@3PBUFVector@@B"
+        ],
+        [
+          1425,
+          "abs",
+          "?GMath_UnitZPtr@@3PBUFVector@@B"
+        ],
+        [
+          1461,
+          "abs",
+          "?GMath_ZeroPtr@@3PBUFVector@@B"
+        ]
+      ],
+      "symbols": {
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268441155,
+        "?GMath_UnitZPtr@@3PBUFVector@@B": 268441153,
+        "?GMath_ZeroPtr@@3PBUFVector@@B": 268441154,
+        "__real@00000000": 268443648,
+        "__ftol2": 268441157
+      },
+      "constants": {
+        "__real@00000000": 4
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "47a116f0a552012496212130ba2b446b93cf8af45f2a7be839825d8a58f072d1",
+      "inputs_sha256": "68eee05ae15fea978399d40d35e8e5b1ae46833721d13d06b1f5adf9450925c0"
     }
   },
   {

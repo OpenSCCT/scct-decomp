@@ -2548,6 +2548,114 @@
     }
   },
   {
+    "id": "versus-extract-number-marker",
+    "offset": 72032,
+    "size": 92,
+    "inputs": [
+      "src/versus_number_marker.cpp",
+      "src/versus_core_misc.h"
+    ],
+    "rebuilt_symbol": "?ExtractNumberMarker_11960@@YAHPAG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_number_marker_70l.obj src/versus_number_marker.cpp",
+    "identification": "Takes a section-sign '(number)' marker out of a text in place and returns the number, 0 when the text has none. The behaviour is read from the code; the name is invented.",
+    "link_bindings": {
+      "??_C@_15CPKCPINL@?$AA?$KH?$AA?$CI?$AA?$AA@": {
+        "va": 281481344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__wcsstr": {
+        "va": 280884144,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__wcschr": {
+        "va": 280884140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp___wtoi": {
+        "va": 280884116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__wcslen": {
+        "va": 280884148,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__memmove": {
+        "va": 280884164,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Extract@@YAHPAG@Z"
+      ],
+      "stubs": [
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcslen",
+        "__imp__wcsstr"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          2,
+          "abs",
+          "??_C@_15CPKCPINL@?$AA?$KH?$AA?$CI?$AA?$AA@"
+        ],
+        [
+          9,
+          "abs",
+          "__imp__wcsstr"
+        ],
+        [
+          37,
+          "abs",
+          "__imp__wcschr"
+        ],
+        [
+          51,
+          "abs",
+          "__imp___wtoi"
+        ],
+        [
+          63,
+          "abs",
+          "__imp__wcslen"
+        ],
+        [
+          79,
+          "abs",
+          "__imp__memmove"
+        ]
+      ],
+      "symbols": {
+        "??_C@_15CPKCPINL@?$AA?$KH?$AA?$CI?$AA?$AA@": 268443648,
+        "__imp__wcsstr": 268439684,
+        "__imp__wcschr": 268439682,
+        "__imp___wtoi": 268439680,
+        "__imp__wcslen": 268439683,
+        "__imp__memmove": 268439681
+      },
+      "writable_strings": {
+        "??_C@_15CPKCPINL@?$AA?$KH?$AA?$CI?$AA?$AA@": 6
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6aac98d3b46629329ea8002350657ce9c633c116c4223e5b258adb50e2cad5c6",
+      "inputs_sha256": "631affb246748c13a561cfa779c45e19769e5b695a3fc1a15e6feb172add0fc9"
+    }
+  },
+  {
     "id": "versus-array-remove",
     "size": 167,
     "offset": 72128,
@@ -18495,6 +18603,108 @@
     }
   },
   {
+    "id": "linker-name-sort",
+    "offset": 112832,
+    "size": 60,
+    "inputs": [
+      "src/versus_object_save_order.cpp",
+      "src/versus_object_saving.h",
+      "src/versus_object_archive.h",
+      "src/versus_core_objects.h",
+      "src/versus_object_loading.h"
+    ],
+    "rebuilt_symbol": "?LinkerNameSort@@YAHPBX0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_object_save_order_70.obj src/versus_object_save_order.cpp",
+    "identification": "Orders a package table for qsort by how often the saved objects refer to each entry",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GTempSave@@3PAVULinkerSave@@A": {
+        "va": 281514192,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "649f515ab4f38c6f37cae28876fbd05d6d29cee550336c1de4c17218d98bc1c4",
+      "inputs_sha256": "57e5e16027db554deb9fced28ef98a347dbe0dd8221cc62cfc13422a6aeb00a0"
+    }
+  },
+  {
+    "id": "linker-import-sort",
+    "offset": 112896,
+    "size": 66,
+    "inputs": [
+      "src/versus_object_save_order.cpp",
+      "src/versus_object_saving.h",
+      "src/versus_object_archive.h",
+      "src/versus_core_objects.h",
+      "src/versus_object_loading.h"
+    ],
+    "rebuilt_symbol": "?LinkerImportSort@@YAHPBX0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_object_save_order_70.obj src/versus_object_save_order.cpp",
+    "identification": "Orders a package table for qsort by how often the saved objects refer to each entry",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GTempSave@@3PAVULinkerSave@@A": {
+        "va": 281514192,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "50152327aedaa35f5a50ec08106a7db85230df4e81509376ef055a86fd7e63e2",
+      "inputs_sha256": "ac2e17b9de9967f7e2aa44f8657a3ffca1183f1b20c1fe916f6524ad7b314fec"
+    }
+  },
+  {
+    "id": "linker-export-sort",
+    "offset": 112976,
+    "size": 66,
+    "inputs": [
+      "src/versus_object_save_order.cpp",
+      "src/versus_object_saving.h",
+      "src/versus_object_archive.h",
+      "src/versus_core_objects.h",
+      "src/versus_object_loading.h"
+    ],
+    "rebuilt_symbol": "?LinkerExportSort@@YAHPBX0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_object_save_order_70.obj src/versus_object_save_order.cpp",
+    "identification": "Orders a package table for qsort by how often the saved objects refer to each entry",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GTempSave@@3PAVULinkerSave@@A": {
+        "va": 281514192,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5813bc73418d30a8a4d14d4fde0d3e9c5b9c0680dcbf785912e2ec8ddecc9d9a",
+      "inputs_sha256": "f184972020784d87b009d78784a1603ae4aa38435df2581141558d000d895e1d"
+    }
+  },
+  {
     "id": "versus-vd-1b9a0",
     "offset": 113056,
     "size": 177,
@@ -18516,6 +18726,38 @@
     "match": {
       "bytes_sha256": "cba30fb6f6b8d33edd2d6a415517b73222d481b98c015e7e3b6ac4f7a72f1d41",
       "inputs_sha256": "ee3d783f540ff2e1808d920b73d85daba815d94d675a25d44287c9e62bad4619"
+    }
+  },
+  {
+    "id": "archive-save-tag-imports-name",
+    "offset": 113248,
+    "size": 57,
+    "inputs": [
+      "src/versus_object_tag_operators.cpp",
+      "src/versus_object_archive.h",
+      "src/versus_core_objects.h"
+    ],
+    "rebuilt_symbol": "??6FArchiveSaveTagImports@@UAEAAVFArchive@@AAVFName@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_object_tag_operators_70.obj src/versus_object_tag_operators.cpp",
+    "identification": "Marks a name for export and counts the package's reference to it",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 281845340,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "945891c378aa0a3e28824f5e00d0a5dbde81aaefe94187559d4ed6f370c1ccca",
+      "inputs_sha256": "ceaaa97b31817fd271314f36261067af6062a165ef10f34d3d7c8d34682a3aae"
     }
   },
   {
@@ -19983,6 +20225,74 @@
     "match": {
       "bytes_sha256": "4ba9c200c60b6b8aa2ed6e31c87a0850faa17dbfab5cc8fadc78786b41f7c10f",
       "inputs_sha256": "fc4f02d88b10a84a58246e13522135fc102eed9490c9f84842fc61d363264aee"
+    }
+  },
+  {
+    "id": "archive-tag-used-object",
+    "offset": 121232,
+    "size": 125,
+    "inputs": [
+      "src/versus_object_tag_operators.cpp",
+      "src/versus_object_archive.h",
+      "src/versus_core_objects.h"
+    ],
+    "rebuilt_symbol": "??6FArchiveTagUsed@@UAEAAVFArchive@@AAPAVUObject@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_object_tag_operators_70.obj src/versus_object_tag_operators.cpp",
+    "identification": "Clears the unreachable mark of a referenced object and follows it",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GSerializedCount@@3HA": {
+        "va": 281617916,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appMemcpy@@YAXPAXPBXH@Z": {
+        "va": 277889184,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f06d50ee1400d9b7137f625362d486e47e13051c1fd676fa99760bc5ee29b0a4",
+      "inputs_sha256": "dc693479b03c0341ba274e6fe8387293befe82f2148fb03beb2f4d73bcebe1dc"
+    }
+  },
+  {
+    "id": "archive-tag-used-name",
+    "offset": 121360,
+    "size": 24,
+    "inputs": [
+      "src/versus_object_tag_operators.cpp",
+      "src/versus_object_archive.h",
+      "src/versus_core_objects.h"
+    ],
+    "rebuilt_symbol": "??6FArchiveTagUsed@@UAEAAVFArchive@@AAVFName@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_object_tag_operators_70.obj src/versus_object_tag_operators.cpp",
+    "identification": "Clears the unreachable mark of a name",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 281845340,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "74037ab395ace87aa9035d36fb8240326c9b65504c6f85d19b72dd278ee91ee7",
+      "inputs_sha256": "9e9e985178f92b207725f8fdbe6369d7ca20b225f96582ec428fd376c6e223d8"
     }
   },
   {
@@ -22339,6 +22649,145 @@
     }
   },
   {
+    "id": "text-buffer-serialize-text",
+    "offset": 125328,
+    "size": 16,
+    "inputs": [
+      "src/versus_text_buffer.cpp",
+      "src/versus_text_buffer.h",
+      "src/versus_object_archive.h",
+      "src/versus_core_objects.h"
+    ],
+    "rebuilt_symbol": "?Serialize@UTextBuffer@@UAEXPBGW4EName@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_text_buffer_70.obj src/versus_text_buffer.cpp",
+    "identification": "Text buffer object and factory, from the class registration and the txt;Text files string",
+    "link_bindings": {
+      "??YFString@@QAEAAV0@PBG@Z": {
+        "va": 277891376,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8e005f2d2f2406b2219507b440f6fd759eec28cd961556c4d6dbc82311a9f311",
+      "inputs_sha256": "07b981586cde95da92f167542d0c213272743206f62237ce0795707a7927d87c"
+    }
+  },
+  {
+    "id": "text-buffer-serialize-archive",
+    "offset": 125344,
+    "size": 57,
+    "inputs": [
+      "src/versus_text_buffer_link.cpp",
+      "src/versus_text_buffer.h",
+      "src/versus_object_archive.h",
+      "src/versus_core_objects.h"
+    ],
+    "rebuilt_symbol": "?Serialize@UTextBuffer@@UAEXAAVFArchive@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_text_buffer_link_70l.obj src/versus_text_buffer_link.cpp",
+    "identification": "Text buffer serialization, vtable slot 10",
+    "link_bindings": {
+      "?Serialize@UObject@@UAEXAAVFArchive@@@Z": {
+        "va": 277962576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAVFString@@@Z": {
+        "va": 277945216,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Serialize@UTextBuffer@@UAEXAAVFArchive@@@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??0UTextBuffer@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "??4FString@@QAEAAV0@PBG@Z",
+        "??_L@YGXPAXIHP6EX0@Z1@Z",
+        "??_M@YGXPAXIHP6EX0@Z@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?PrivateStaticClass@UTextBuffer@@2VUClass@@A",
+        "?Realloc@FReallocArray@@QAEXH@Z",
+        "?Register@UObject@@UAEXXZ",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?Text_Empty@@3QBGB",
+        "?V01@UObject@@UAEXXZ",
+        "?V02@UObject@@UAEXXZ",
+        "?V03@UObject@@UAEXXZ",
+        "?V04@UObject@@UAEXXZ",
+        "?V05@UObject@@UAEXXZ",
+        "?V06@UObject@@UAEXXZ",
+        "?V07@UObject@@UAEXXZ",
+        "?V08@UObject@@UAEXXZ",
+        "?V09@UObject@@UAEXXZ",
+        "?V10@UObject@@UAEXXZ",
+        "?V11@UObject@@UAEXXZ",
+        "?V12@UObject@@UAEXXZ",
+        "?V13@UObject@@UAEXXZ",
+        "?V14@UObject@@UAEXXZ",
+        "?V15@UObject@@UAEXXZ",
+        "?V16@UObject@@UAEXXZ",
+        "?V17@UObject@@UAEXXZ",
+        "?V18@UObject@@UAEXXZ",
+        "?V21@UObject@@UAEXXZ",
+        "?eventMain@UCommandlet@@QAEHABVFString@@@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          11,
+          "rel32",
+          "?Serialize@UObject@@UAEXAAVFArchive@@@Z"
+        ],
+        [
+          47,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAVFString@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z": 268442001,
+        "??6@YAAAVFArchive@@AAV0@AAVFString@@@Z": 268439616
+      }
+    },
+    "ltcg_callees": [
+      "versus-fstring-serialize"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b89eb80c32855ade50c2e314c2cd435e55d782d92b1d107b266e604752058da6",
+      "inputs_sha256": "a06272d5a7b9c10d6440a0822516619e8990e5dae163deae82cdb712d6453ccf"
+    }
+  },
+  {
     "inputs": [
       "src/versus_client_properties.cpp",
       "src/unreal_types.h",
@@ -23012,6 +23461,188 @@
     "match": {
       "bytes_sha256": "fb7edf92b51d43fff678ce0daec6b41dadfe167ead3d46cea2f5caaabd8bef08",
       "inputs_sha256": "290cc6361d51efdde30eb83830366d025f648ff44a82358e27d3a7135a64e777"
+    }
+  },
+  {
+    "id": "text-buffer-factory-static-constructor",
+    "offset": 126320,
+    "size": 58,
+    "inputs": [
+      "src/versus_text_buffer.cpp",
+      "src/versus_text_buffer.h",
+      "src/versus_object_archive.h",
+      "src/versus_core_objects.h"
+    ],
+    "rebuilt_symbol": "?StaticConstructor@UTextBufferFactory@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_text_buffer_70gf.obj src/versus_text_buffer.cpp",
+    "identification": "Text buffer factory, from the class registration and the txt;Text files string",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?PrivateStaticClass@UTextBuffer@@2VUClass@@A": {
+        "va": 281845744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG1150": {
+        "va": 281481192,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@PBG@Z": {
+        "va": 277890752,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_private_strings": {
+      "$SG1150": {
+        "utf16": 30
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d1b0c4c8ed6c7d580358759817d26c9a5280251caf33461266af840550fe6af6",
+      "inputs_sha256": "f46ade8d5d19950955837b0927db6547259e414a5810a6fe6fa9a72e4066e180"
+    }
+  },
+  {
+    "id": "text-buffer-factory-create-text",
+    "offset": 126384,
+    "size": 86,
+    "inputs": [
+      "src/versus_text_buffer_link.cpp",
+      "src/versus_text_buffer.h",
+      "src/versus_object_archive.h",
+      "src/versus_core_objects.h"
+    ],
+    "rebuilt_symbol": "?FactoryCreateText@UTextBufferFactory@@QAEPAVUObject@@PAXPAVUClass@@PAV2@VFName@@K2PBGAAPBG4PAVFOutputDevice@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_text_buffer_link_70l.obj src/versus_text_buffer_link.cpp",
+    "identification": "Text buffer factory, builds a UTextBuffer from the text it is given",
+    "link_bindings": {
+      "?GError@@3PAVFOutputDevice@@A": {
+        "va": 281483944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UTextBuffer@@2VUClass@@A": {
+        "va": 281845744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": {
+        "va": 277992320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Text_Empty@@3QBGB": {
+        "va": 281617980,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0UTextBuffer@@QAE@PBG@Z": {
+        "va": 277997872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4FString@@QAEAAV0@PBG@Z": {
+        "va": 277890896,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?FactoryCreateText@UTextBufferFactory@@QAEPAVUObject@@PAXPAVUClass@@PAV2@VFName@@K2PBGAAPBG4PAVFOutputDevice@@@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "??6@YAAAVFArchive@@AAV0@AAVFString@@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?CacheDrivers@UObject@@SAXK@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjPreferences@UObject@@2V?$TArray@UFPreferencesInfo@@@@A",
+        "?PrivateStaticClass@UTextBuffer@@2VUClass@@A",
+        "?Scaffold_Spacer@@YAXXZ",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UTextBuffer@@UAEXPBGH@Z",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?Text_Empty@@3QBGB",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp___wcsicmp",
+        "__imp__wcslen",
+        "__purecall",
+        "_appMemcpy"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          1,
+          "abs",
+          "?GError@@3PAVFOutputDevice@@A"
+        ],
+        [
+          31,
+          "abs",
+          "?PrivateStaticClass@UTextBuffer@@2VUClass@@A"
+        ],
+        [
+          36,
+          "rel32",
+          "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z"
+        ],
+        [
+          48,
+          "abs",
+          "?Text_Empty@@3QBGB"
+        ],
+        [
+          54,
+          "rel32",
+          "??0UTextBuffer@@QAE@PBG@Z"
+        ],
+        [
+          74,
+          "rel32",
+          "??4FString@@QAEAAV0@PBG@Z"
+        ]
+      ],
+      "symbols": {
+        "?GError@@3PAVFOutputDevice@@A": 268440122,
+        "?PrivateStaticClass@UTextBuffer@@2VUClass@@A": 268440125,
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": 268440129,
+        "?Text_Empty@@3QBGB": 268440130,
+        "??0UTextBuffer@@QAE@PBG@Z": 268439664,
+        "??4FString@@QAEAAV0@PBG@Z": 268439904
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-1e930",
+      "versus-vd-4750"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c43adc655e10e7ca39abd4e0143f9c082788f392c48368db26e6e5d1fda58529",
+      "inputs_sha256": "c07a1397a13f92c0359bcfb97e7b98a91af8d4c4f86de593faf5ce46c5ac7b13"
     }
   },
   {

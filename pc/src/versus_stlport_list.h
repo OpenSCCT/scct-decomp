@@ -74,7 +74,12 @@ namespace _STL {
         ~list_base()
         {
             clear();
-            Header.deallocate( Header.Data, 1 );
+            put_node( Header.Data );
+        }
+
+        void put_node( node* Node )
+        {
+            Header.deallocate( Node, 1 );
         }
 
         void clear();

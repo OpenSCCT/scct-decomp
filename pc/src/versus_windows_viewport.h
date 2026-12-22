@@ -187,7 +187,7 @@ public:
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();
-    virtual UBOOL InputKey(UViewport *Viewport, INT Key, INT Character);
+    virtual UBOOL InputKey(UViewport *Viewport, INT Key, TCHAR Character);
     virtual UBOOL InputEvent(UViewport *Viewport, INT Key, INT Action, FLOAT Delta);
     virtual void Draw(UViewport *Viewport, UBOOL bBlit, BYTE *HitData, INT *HitSize);
     virtual void VirtualSlot33();

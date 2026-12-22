@@ -5,8 +5,6 @@
 
 #include "versus_srp_endpoint.h"
 
-class UbiKeyRing;
-
 // guess: the header each message starts with. The functions are recorded by address.
 int __stdcall GetMessageSize( const unsigned char* Header ) throw();
 int __stdcall GetMessageKind( const unsigned char* Header ) throw();
@@ -14,10 +12,14 @@ int __stdcall GetMessageKind( const unsigned char* Header ) throw();
 void __cdecl UbiDebugPrint( const char* Format, ... );
 void __stdcall ResolveAddress( const char* Name, unsigned int* Address );
 
-// guess: a message of the library. The names are invented.
-class UbiMessage : public virtual ExtAlloc::OverrideAllocOperators {
+// The names of the classes with virtual functions come from the type information of the image.
+// The names of their members are invented.
+
+class UbiKeyRing;
+
+class clMessage : public virtual ExtAlloc::OverrideAllocOperators {
 public:
-    virtual ~UbiMessage();
+    virtual ~clMessage();
     virtual void VirtualSlot1();
     virtual void VirtualSlot2();
     virtual void VirtualSlot3();
@@ -31,74 +33,80 @@ public:
     unsigned int unk_14;
 };
 
-class UbiPlainMessage : public UbiMessage {
+class clGSMessage : public clMessage {
 public:
-    UbiPlainMessage( UbiKeyRing* Keys );
+    clGSMessage( UbiKeyRing* Keys );
 };
 
-class UbiGameMessage : public UbiMessage {
+class clGameMessage : public clMessage {
 public:
-    UbiGameMessage( UbiKeyRing* Keys );
+    clGameMessage( UbiKeyRing* Keys );
 
     unsigned int unk_18;
 };
 
 // A message waiting to be sent, already encoded.
-struct UbiPendingMessage {
+class clSendElement {
+public:
     unsigned char unk_00[8];
     unsigned char* Data;
     int Size;
 };
 
-// guess: the list with STLport's size(), which walks the nodes. It stands apart from _STL::list
-// only because the shared header of the library's containers does not declare that member.
-template <class T>
-class TUbiCountedList : public _STL::list<T> {
-public:
-    size_t size() const
-    {
-        size_t Result = 0;
+namespace ExtAlloc {
+    // list: guess: size() is STLport's, which walks the nodes. It stands here because the
+    // shared header of the library's containers does not declare it.
+    template <class T>
+    class list : public _STL::list<T> {
+    public:
+        size_t size() const
+        {
+            size_t Result = 0;
 
-        for ( _STL::list_node<T>* Node = Header.Data->Next; Node != Header.Data;
-            Node = Node->Next ) {
-            ++Result;
+            for ( _STL::list_node<T>* Node = Header.Data->Next; Node != Header.Data;
+                Node = Node->Next ) {
+                ++Result;
+            }
+            return Result;
         }
-        return Result;
-    }
-};
+    };
+}
 
 template <class T>
-class TUbiMessageQueue : public TUbiCountedList<T*>, public virtual ExtAlloc::OverrideAllocOperators {
+class clPointerList : public ExtAlloc::list<T>, public virtual ExtAlloc::OverrideAllocOperators {
 public:
-    virtual ~TUbiMessageQueue();
+    virtual ~clPointerList();
     virtual void RemoveAll();
     virtual void RemoveFirst();
     virtual void RemoveLast();
+};
+
+class clSendMsgQueue : public clPointerList<clSendElement*> {
+public:
+    unsigned short Count;
+};
+
+class clRcvElement;
+
+class clRcvMsgQueue : public clPointerList<clRcvElement*> {
+public:
+    clMessage* Take();
+    bool Add( clMessage* Message );
 
     unsigned short Count;
 };
 
-class UbiSendQueue : public TUbiMessageQueue<UbiPendingMessage> {
-public:
-};
-
-class UbiReceiveQueue : public TUbiMessageQueue<UbiMessage> {
-public:
-    UbiMessage* Take();
-    bool Add( UbiMessage* Message );
-};
-
 // guess: the reliable protocol as the library's connections see it. It calls back into its own
-// class through the pointers to members it keeps. The names are invented.
-class SrpLink : public SrpConnection {
+// class through the pointers to members it keeps.
+class clSRProtocol : public SrpConnection {
 public:
     typedef bool ( SrpConnection::*Operation )();
     typedef int ( SrpConnection::*SendOperation )( const unsigned char* Data, int Size );
 
     enum { Connected = 4 };
 
-    SrpLink();
-    virtual ~SrpLink();
+    clSRProtocol();
+    virtual ~clSRProtocol();
     virtual bool Connect( unsigned int Address, unsigned short Port, unsigned int Timeout,
         int unk_arg4 );
     bool Read( unsigned char* Data, int Size, bool bPeek );
@@ -116,29 +124,29 @@ public:
     unsigned char unk_17c[0x248 - 0x17c];
 };
 
-class UbiSrpLink : public SrpLink {
+class clSRPClient : public clSRProtocol {
 public:
-    UbiSrpLink()
+    clSRPClient()
     {
     }
 
-    virtual ~UbiSrpLink();
+    virtual ~clSRPClient();
 };
 
-// guess: a connection that carries messages. The names are invented.
-class UbiMessageLink : public virtual ExtAlloc::OverrideAllocOperators {
+// guess: a connection that carries messages.
+class clConnectElem : public virtual ExtAlloc::OverrideAllocOperators {
 public:
-    UbiMessageLink( void* Socket, int unk_arg2, int unk_arg3, int unk_arg4, int unk_arg5,
+    clConnectElem( void* Socket, int unk_arg2, int unk_arg3, int unk_arg4, int unk_arg5,
         int unk_arg6 );
-    virtual ~UbiMessageLink();
+    virtual ~clConnectElem();
     virtual bool Connect( const char* Name, unsigned short Port, unsigned int Timeout ) = 0;
     virtual bool Disconnect();
-    virtual UbiMessage* ReadMessage();
+    virtual clMessage* ReadMessage();
     void HandleKeyMessage( int Kind );
 
     unsigned char unk_08[0x30 - 8];
-    UbiSendQueue Outgoing;
-    UbiReceiveQueue Incoming;
+    clSendMsgQueue Outgoing;
+    clRcvMsgQueue Incoming;
     UbiKeyRing* Keys;
     unsigned char unk_54[0x10];
     unsigned int Address;
@@ -146,13 +154,13 @@ public:
 };
 
 // guess: a message connection over a reliable link it owns.
-class UbiReliableLink : public UbiMessageLink {
+class clSRPGSConnect : public clConnectElem {
 public:
-    UbiReliableLink( SrpLink* InLink, int InKeepAliveTime, int unk_arg3, int unk_arg4,
+    clSRPGSConnect( clSRProtocol* InLink, int InKeepAliveTime, int unk_arg3, int unk_arg4,
         int InTimeout );
-    virtual ~UbiReliableLink();
+    virtual ~clSRPGSConnect();
     virtual bool Disconnect();
-    virtual UbiMessage* ReadMessage();
+    virtual clMessage* ReadMessage();
     bool Tick();
     bool IsConnected();
     bool SendMessages();
@@ -163,13 +171,13 @@ public:
         return ( Link->*Link->Send )( Data, Size );
     }
 
-    SrpLink* Link;
+    clSRProtocol* Link;
 };
 
-class UbiSrpMessageLink : public UbiReliableLink {
+class clSRPGSClient : public clSRPGSConnect {
 public:
-    UbiSrpMessageLink( int KeepAliveTime, int unk_arg2, int unk_arg3, int Timeout );
-    virtual ~UbiSrpMessageLink();
+    clSRPGSClient( int KeepAliveTime, int unk_arg2, int unk_arg3, int Timeout );
+    virtual ~clSRPGSClient();
     virtual bool Connect( const char* Name, unsigned short Port, unsigned int Timeout );
 };
 

@@ -10,7 +10,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 
-DOUBLE appSqrt(DOUBLE Value);
+extern "C" double __cdecl sqrt(double Value);
 
 class UObject;
 class UClass;
@@ -77,7 +77,7 @@ struct FVector {
     }
     FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT Size() const { return (FLOAT)appSqrt(X * X + Y * Y + Z * Z); }
+    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
     UBOOL IsZero() const;
     FVector SafeNormal() const;
@@ -996,6 +996,9 @@ public:
 // SBase.SBasePawn: 0xb60 bytes
 class ASBasePawn : public APawn {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
     FVector vGrabOffset;
     FVector vMoveAfterRM;
     FVector vSpeedAfterRM;

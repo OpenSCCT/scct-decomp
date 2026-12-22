@@ -9,7 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 
-DOUBLE appSqrt(DOUBLE Value);
+extern "C" double __cdecl sqrt(double Value);
 
 class UObject;
 class UClass;
@@ -76,9 +76,10 @@ struct FVector {
     }
     FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT Size() const { return (FLOAT)appSqrt(X * X + Y * Y + Z * Z); }
+    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
     UBOOL IsZero() const;
+    UBOOL Normalize();
     FVector SafeNormal() const;
     FVector SafeNormalInPlace();
     FRotator Rotation();
@@ -1008,6 +1009,9 @@ public:
     virtual void UpdateMovementAnimation(FLOAT DeltaTime);
     void StepAlongLedge(const FVector &Delta, FCheckResult &Hit);     // name invented
 
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
     FVector vGrabOffset;
     FVector vMoveAfterRM;
     FVector vSpeedAfterRM;
@@ -1689,7 +1693,9 @@ public:
 // Engine.Controller: 0x3c4 bytes
 class AController : public AActor {
 public:
-    virtual void VirtualSlot78();
+    virtual void CheckHearSound(AActor *SoundMaker, INT Id, USound *Sound,
+                                const FVector &Parameters, FLOAT Radius, UBOOL bAttenuate,
+                                UBOOL bUnused);
     virtual void VirtualSlot79();
     virtual void VirtualSlot80();
     virtual void VirtualSlot81();
@@ -1872,6 +1878,9 @@ public:
 // SBase.SPlayerController: 0xc70 bytes
 class ASPlayerController : public APlayerController {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
     BYTE GrabReleaseMethode;
     BYTE LocToRelease;
     BYTE FRDir;
@@ -2336,6 +2345,9 @@ public:
 // SBase.SBasicGamePlayObject: 0x344 bytes
 class ASBasicGamePlayObject : public AActor {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
     FName ChaffLockPreviousState;
     BYTE UsableBy;
     ASInteractObject *InteractionObj;
@@ -2776,7 +2788,9 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
     DECLARE_NATIVE(execExplosion)
+    void CheckMovingSpies();                    // name invented
     void Explosion();
+    void CallScriptFunc(UObject *Object, FName FunctionName, void *Parms);
 
     FVector refloc;
     UClass *ExplosionEffect;
@@ -2848,6 +2862,43 @@ public:
     FLOAT MinDetectedVelocity;
     FLOAT KeepLockTime;
     INT MaxDetectedDistance;
+};
+
+// The result of a trace against the level.
+struct FCheckResult {
+    FCheckResult *Next;
+    AActor       *Actor;
+    FVector       Location;
+    FVector       Normal;
+    UObject      *Primitive;
+    FLOAT         Time;
+    INT           Item;
+    UObject      *Material;
+    UBOOL         bNonBlocking;
+    BYTE          unk_34[0x4];
+
+    FCheckResult() {}
+    FCheckResult(FLOAT InTime, FCheckResult *InNext);
+};
+
+class ULevel : public UObject {
+public:
+    AActor *SpawnActor(UClass *Class, FName InName, const FVector &Location,
+                       const FRotator &Rotation, AActor *Template, UBOOL bNoCollisionFail,
+                       UBOOL bRemoteOwned, AActor *Owner, APawn *Instigator);
+    UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
+                          const FVector &Start, DWORD TraceFlags, const FVector &Extent);
+    UBOOL MoveActor(AActor *Actor, const FVector &Delta, const FRotator &NewRotation,
+                    FCheckResult &Hit, UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases,
+                    UBOOL bNoFail, UBOOL bUnk8);
+    UBOOL __stdcall DestroyActor(AActor *Actor, UBOOL bNetForce);
+
+    BYTE             unk_28[0x4];
+    TArray<AActor *> Actors;
+    BYTE             unk_38[0x5c - 0x38];
+    TArray<AActor *> DynamicActors;     // name invented
+    BYTE             unk_68[0x190 - 0x68];
+    DOUBLE           TimeSeconds;
 };
 
 // Whether Object is of a class or of one made from it. A class's product of

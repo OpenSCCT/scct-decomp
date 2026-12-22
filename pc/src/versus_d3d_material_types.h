@@ -12,19 +12,21 @@ typedef float FLOAT;
 typedef double DOUBLE;
 typedef unsigned char BYTE;
 
-struct FMatrix {
-    FLOAT M[4][4];
-
-    void operator*=(const FMatrix &Other);
-    UBOOL operator==(const FMatrix &Other) const;
-    static FMatrix Identity;
-};
-
 struct FPlane {
     FLOAT X, Y, Z, W;
 
     FPlane() {}
     FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
+};
+
+struct FMatrix {
+    FLOAT M[4][4];
+
+    FMatrix() {}
+    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
+    void operator*=(const FMatrix &Other);
+    UBOOL operator==(const FMatrix &Other) const;
+    static FMatrix Identity;
 };
 
 struct FColor {
@@ -152,7 +154,7 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
-    BYTE unk_64[0x3c];
+    BYTE unk_60[0x40];
     UMaterial *Detail;                  // 0xa0
     FLOAT DetailScale;                  // 0xa4
     BYTE unk_a8[0xc];
@@ -358,11 +360,34 @@ public:
     DOUBLE CurrentTime;                 // 0x130
 };
 
+#include "versus_d3d_material_state.h"
+
 class UD3DRenderDevice;
 struct FRenderState;
 
+// The names of the member functions but CacheTexture are invented.
 class FD3DRenderInterface {
 public:
+    FD3DTexture *CacheTexture(FBaseTexture *Texture);
+    void SetStageTexture(UBitmapMaterial *Material, FD3DStageState *Stage);
+    void SetStageTransform(FD3DStageState *Stage, FModifierInfo *ModifierInfo);
+    void SetStageLightmap(FD3DStageState *Stage, FD3DTexture *Lightmap);
+    void SetStageLightmapAlone(FD3DStageState *Stage, FD3DTexture *Lightmap, UBOOL StaticLighting);
+    void SetStageTextureFactor(FD3DStageState *Stage);
+    void SetStageDiffuseModulate(FD3DStageState *Stage, INT Unused);
+    void SetStageCurrentModulate(FD3DStageState *Stage, INT Unused);
+    void SetStageEnvironment(UBitmapMaterial *Material, FD3DStageState *Stage);
+    void SetStageSpecular(UBitmapMaterial *Material, FD3DStageState *Stage, UBOOL Masked,
+        UBOOL Unlit);
+    void SetFramebufferBlending(FModifierInfo *ModifierInfo);
+    void SetDetailStage(UBitmapMaterial *Material, INT &PassIndex, INT &StageIndex,
+        INT &ExtraStages, FModifierInfo ModifierInfo, UBOOL CheckBlending);
+    UBOOL SetMaterialStages(UMaterial *Material, INT &PassIndex, INT &StageIndex,
+        INT &ExtraStages, FModifierInfo ModifierInfo, UBOOL InvertAlpha, UBOOL Modulate);
+    UBOOL SetBitmapMaterial(UMaterial *Material, FModifierInfo ModifierInfo);
+    UBOOL SetLitSpecularMaterial(ULitSpecularMaterial *Material, FModifierInfo ModifierInfo);
+    UBOOL SetParticleMaterial(UParticleMaterial *ParticleMaterial, FModifierInfo ModifierInfo);
+
     BYTE unk_0[0xc];
     BYTE unk_c;                         // 0x0c
     BYTE unk_d[3];
@@ -373,6 +398,9 @@ public:
     UViewport *LockedViewport;          // 0x10c
     BYTE unk_110[0x2af10 - 0x110];
     FRenderState *CurrentState;         // 0x2af10
+    FD3DMaterialState DefaultMaterialState;     // 0x2af14
+    INT unk_2b344;                      // 0x2b344
+    FD3DMaterialStateArray MaterialStates;      // 0x2b348
 };
 
 #endif

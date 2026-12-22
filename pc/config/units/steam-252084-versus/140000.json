@@ -62,6 +62,585 @@
     }
   },
   {
+    "id": "versus-mem-stack-new-zeroed",
+    "offset": 1313104,
+    "size": 102,
+    "inputs": [
+      "src/versus_mem_stack_new_zeroed.cpp",
+      "src/versus_mem_stack.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?NewZeroed@?$@K@@YAPAKAAVFMemStack@@HH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_mem_stack_new_zeroed_70l.obj src/versus_mem_stack_new_zeroed.cpp",
+    "identification": "Zero-filled array of 4-byte elements from an FMemStack, used by the actor and light visibility code; the helper name follows its callers' use and the inline assembly clear is the engine's own appMemzero expansion",
+    "link_bindings": {
+      "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": {
+        "va": 278230976,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_NewZeroed@@YAXPAVFMemStack@@HH@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?MemChunk_Tag@@3QBGB",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "_atexit"
+      ],
+      "rebuilt_offset": 1088,
+      "rebuilt_address": 268439616,
+      "fields": [
+        [
+          45,
+          "rel32",
+          "?AllocateNewChunk@FMemStack@@QAEPAEH@Z"
+        ]
+      ],
+      "symbols": {
+        "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": 268439792
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-577c0"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e0ee2625ad38565ea7318e160f6bf15eee32d606e63b22e0ef6fab4755b306da",
+      "inputs_sha256": "99764e36310a774ef5b98a12300f3176f61af0a9eb2705bc7dfcc521ddd7a54b"
+    }
+  },
+  {
+    "id": "versus-view-frustum-set",
+    "offset": 1313216,
+    "size": 883,
+    "inputs": [
+      "src/versus_view_frustum.cpp",
+      "src/versus_view_frustum.h",
+      "src/versus_view_frustum_link.cpp",
+      "src/versus_matrix_determinant.inl",
+      "src/versus_matrix_inverse.inl"
+    ],
+    "rebuilt_symbol": "?Set@FViewFrustum@@QAEXABUFMatrix@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_view_frustum_70l.obj src/versus_view_frustum.cpp",
+    "identification": "Fills a view volume from a projection matrix: eight unprojected clip corners, the bounding sphere and six normalised planes; the structure and method names are invented",
+    "link_bindings": {
+      "__real@3f8020c5+0x1074": {
+        "va": 282398368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0xff4": {
+        "va": 282398240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0xff8": {
+        "va": 282398244,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0xffc": {
+        "va": 282398248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1000": {
+        "va": 282398252,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1004": {
+        "va": 282398256,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1008": {
+        "va": 282398260,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x100c": {
+        "va": 282398264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1010": {
+        "va": 282398268,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1014": {
+        "va": 282398272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1018": {
+        "va": 282398276,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x101c": {
+        "va": 282398280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1020": {
+        "va": 282398284,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1024": {
+        "va": 282398288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1028": {
+        "va": 282398292,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x102c": {
+        "va": 282398296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1030": {
+        "va": 282398300,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1034": {
+        "va": 282398304,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1038": {
+        "va": 282398308,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x103c": {
+        "va": 282398312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1040": {
+        "va": 282398316,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1044": {
+        "va": 282398320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1048": {
+        "va": 282398324,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x104c": {
+        "va": 282398328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1050": {
+        "va": 282398332,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1054": {
+        "va": 282398336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1058": {
+        "va": 282398340,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x105c": {
+        "va": 282398344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1060": {
+        "va": 282398348,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1064": {
+        "va": 282398352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1068": {
+        "va": 282398356,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x106c": {
+        "va": 282398360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8020c5+0x1070": {
+        "va": 282398364,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Inverse@FMatrix@@QBE?AU1@XZ": {
+        "va": 278215408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": {
+        "va": 278199904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FSphere@@QAE@PBUFVector@@H@Z": {
+        "va": 278203072,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ViewFrustum@@YAXPAUFViewFrustum@@PBUFMatrix@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "__imp_?GMath_UnitX@@3UFVector@@B",
+        "__imp_?GMath_Zero@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          2,
+          "abs",
+          "__real@3f8020c5+0x1074"
+        ],
+        [
+          38,
+          "abs",
+          "__real@3f8020c5+0x1074"
+        ],
+        [
+          44,
+          "abs",
+          "__real@3f8020c5+0xff4"
+        ],
+        [
+          54,
+          "abs",
+          "__real@3f8020c5+0xff8"
+        ],
+        [
+          64,
+          "abs",
+          "__real@3f8020c5+0xffc"
+        ],
+        [
+          74,
+          "abs",
+          "__real@3f8020c5+0x1000"
+        ],
+        [
+          84,
+          "abs",
+          "__real@3f8020c5+0x1004"
+        ],
+        [
+          94,
+          "abs",
+          "__real@3f8020c5+0x1008"
+        ],
+        [
+          104,
+          "abs",
+          "__real@3f8020c5+0x100c"
+        ],
+        [
+          114,
+          "abs",
+          "__real@3f8020c5+0x1010"
+        ],
+        [
+          124,
+          "abs",
+          "__real@3f8020c5+0x1014"
+        ],
+        [
+          134,
+          "abs",
+          "__real@3f8020c5+0x1018"
+        ],
+        [
+          144,
+          "abs",
+          "__real@3f8020c5+0x101c"
+        ],
+        [
+          154,
+          "abs",
+          "__real@3f8020c5+0x1020"
+        ],
+        [
+          164,
+          "abs",
+          "__real@3f8020c5+0x1024"
+        ],
+        [
+          174,
+          "abs",
+          "__real@3f8020c5+0x1028"
+        ],
+        [
+          184,
+          "abs",
+          "__real@3f8020c5+0x102c"
+        ],
+        [
+          194,
+          "abs",
+          "__real@3f8020c5+0x1030"
+        ],
+        [
+          204,
+          "abs",
+          "__real@3f8020c5+0x1034"
+        ],
+        [
+          214,
+          "abs",
+          "__real@3f8020c5+0x1038"
+        ],
+        [
+          224,
+          "abs",
+          "__real@3f8020c5+0x103c"
+        ],
+        [
+          234,
+          "abs",
+          "__real@3f8020c5+0x1040"
+        ],
+        [
+          244,
+          "abs",
+          "__real@3f8020c5+0x1044"
+        ],
+        [
+          254,
+          "abs",
+          "__real@3f8020c5+0x1048"
+        ],
+        [
+          264,
+          "abs",
+          "__real@3f8020c5+0x104c"
+        ],
+        [
+          274,
+          "abs",
+          "__real@3f8020c5+0x1050"
+        ],
+        [
+          284,
+          "abs",
+          "__real@3f8020c5+0x1054"
+        ],
+        [
+          294,
+          "abs",
+          "__real@3f8020c5+0x1058"
+        ],
+        [
+          304,
+          "abs",
+          "__real@3f8020c5+0x105c"
+        ],
+        [
+          314,
+          "abs",
+          "__real@3f8020c5+0x1060"
+        ],
+        [
+          324,
+          "abs",
+          "__real@3f8020c5+0x1064"
+        ],
+        [
+          334,
+          "abs",
+          "__real@3f8020c5+0x1068"
+        ],
+        [
+          344,
+          "abs",
+          "__real@3f8020c5+0x106c"
+        ],
+        [
+          354,
+          "abs",
+          "__real@3f8020c5+0x1070"
+        ],
+        [
+          384,
+          "rel32",
+          "?Inverse@FMatrix@@QBE?AU1@XZ"
+        ],
+        [
+          409,
+          "abs",
+          "__real@3f8020c5+0xff4"
+        ],
+        [
+          427,
+          "rel32",
+          "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+        ],
+        [
+          433,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          449,
+          "abs",
+          "__real@3f8020c5+0x1074"
+        ],
+        [
+          491,
+          "rel32",
+          "??0FSphere@@QAE@PBUFVector@@H@Z"
+        ],
+        [
+          838,
+          "abs",
+          "__real@3f800000"
+        ]
+      ],
+      "symbols": {
+        "__real@3f8020c5+0x1074": 268447872,
+        "__real@3f8020c5+0xff4": 268447744,
+        "__real@3f8020c5+0xff8": 268447748,
+        "__real@3f8020c5+0xffc": 268447752,
+        "__real@3f8020c5+0x1000": 268447756,
+        "__real@3f8020c5+0x1004": 268447760,
+        "__real@3f8020c5+0x1008": 268447764,
+        "__real@3f8020c5+0x100c": 268447768,
+        "__real@3f8020c5+0x1010": 268447772,
+        "__real@3f8020c5+0x1014": 268447776,
+        "__real@3f8020c5+0x1018": 268447780,
+        "__real@3f8020c5+0x101c": 268447784,
+        "__real@3f8020c5+0x1020": 268447788,
+        "__real@3f8020c5+0x1024": 268447792,
+        "__real@3f8020c5+0x1028": 268447796,
+        "__real@3f8020c5+0x102c": 268447800,
+        "__real@3f8020c5+0x1030": 268447804,
+        "__real@3f8020c5+0x1034": 268447808,
+        "__real@3f8020c5+0x1038": 268447812,
+        "__real@3f8020c5+0x103c": 268447816,
+        "__real@3f8020c5+0x1040": 268447820,
+        "__real@3f8020c5+0x1044": 268447824,
+        "__real@3f8020c5+0x1048": 268447828,
+        "__real@3f8020c5+0x104c": 268447832,
+        "__real@3f8020c5+0x1050": 268447836,
+        "__real@3f8020c5+0x1054": 268447840,
+        "__real@3f8020c5+0x1058": 268447844,
+        "__real@3f8020c5+0x105c": 268447848,
+        "__real@3f8020c5+0x1060": 268447852,
+        "__real@3f8020c5+0x1064": 268447856,
+        "__real@3f8020c5+0x1068": 268447860,
+        "__real@3f8020c5+0x106c": 268447864,
+        "__real@3f8020c5+0x1070": 268447868,
+        "?Inverse@FMatrix@@QBE?AU1@XZ": 268441552,
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": 268442370,
+        "__real@3f800000": 268443648,
+        "??0FSphere@@QAE@PBUFVector@@H@Z": 268440816
+      },
+      "constants": {
+        "__real@3f800000": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-view-frustum-link",
+        "inputs": [
+          "src/versus_view_frustum_link.cpp",
+          "src/versus_view_frustum.h",
+          "src/versus_matrix_determinant.inl",
+          "src/versus_matrix_inverse.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_view_frustum_link_ctx.obj src/versus_view_frustum_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b7fe11db8f4911cf701887078b3f50a29ef549d07cb6200114c74201cef2f8ae",
+      "inputs_sha256": "a338202464ebfd073cff4d795206cbecaea7d8bccc587e9f869ca418e90bb4a1"
+    }
+  },
+  {
+    "id": "versus-perspective-matrix-constructor",
+    "offset": 1314112,
+    "size": 192,
+    "inputs": [
+      "src/versus_perspective_matrix.cpp",
+      "src/versus_perspective_matrix.h"
+    ],
+    "rebuilt_symbol": "??0FPerspectiveMatrix@@QAE@MMMMM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_perspective_matrix_70l.obj src/versus_perspective_matrix.cpp",
+    "identification": "Perspective projection matrix constructor (half angle, width, height, near and far plane), called by the projection depth-bias helpers; the class name follows the matrix it builds",
+    "link_bindings": {
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FMatrix@@QAE@ABUFPlane@@000@Z": {
+        "va": 278199232,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_PerspectiveMatrix@@YAXMMMMM@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1136,
+      "rebuilt_address": 268439664,
+      "fields": [
+        [
+          157,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          180,
+          "rel32",
+          "??0FMatrix@@QAE@ABUFPlane@@000@Z"
+        ]
+      ],
+      "symbols": {
+        "__real@3f800000": 268443648,
+        "??0FMatrix@@QAE@ABUFPlane@@000@Z": 268439552
+      },
+      "constants": {
+        "__real@3f800000": 4
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "67a6a0b681db9d537f5e9686398588857159c71cf2c72e14a5206433ca6fe37e",
+      "inputs_sha256": "82420ca4e7d0ed5b6e35b4a6bbc097818191a211010ffc2622af13693cfc9878"
+    }
+  },
+  {
     "id": "versus-vd-140e00",
     "offset": 1314304,
     "size": 116,
@@ -311,6 +890,263 @@
     }
   },
   {
+    "id": "versus-model-hull-check-constructor",
+    "offset": 1315024,
+    "size": 180,
+    "inputs": [
+      "src/versus_model_hull_check.cpp",
+      "src/versus_model_hull_check.h",
+      "src/versus_model_hull_check_link.cpp"
+    ],
+    "rebuilt_symbol": "??0FModelHullCheck@@QAE@AAUFCheckResult@@PAVUModel@@PAVAActor@@UFVector@@K@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_model_hull_check_70l.obj src/versus_model_hull_check.cpp",
+    "identification": "UModel box and point collision against the BSP leaf hulls: hull setup from LeafHulls, the two tree filters, PointCheck (vtable slot 13 of UModel) and the coplanar hit-node lookup used by UModel::LineCheck; the check class and member names are invented from their role",
+    "link_bindings": {
+      "__imp_?GMath_UnitX@@3UFVector@@B": {
+        "va": 281849028,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp_?GMath_Zero@@3UFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LocalToWorld@AActor@@QBEAAUFMatrix@@AAU2@@Z": {
+        "va": 278521264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": {
+        "va": 279187072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GIdentityMatrix@@3UFMatrix@@A": {
+        "va": 281843040,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_HullCheck@@YAXAAUFCheckResult@@PAVUModel@@PAVAActor@@ABUFVector@@3KPAVFModelLineHullCheck@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "__ftol2",
+        "__imp_?GMath_UnitX@@3UFVector@@B",
+        "__imp_?GMath_Zero@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          46,
+          "abs",
+          "__imp_?GMath_UnitX@@3UFVector@@B"
+        ],
+        [
+          68,
+          "abs",
+          "__imp_?GMath_Zero@@3UFVector@@B"
+        ],
+        [
+          98,
+          "rel32",
+          "?LocalToWorld@AActor@@QBEAAUFMatrix@@AAU2@@Z"
+        ],
+        [
+          109,
+          "rel32",
+          "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ"
+        ],
+        [
+          152,
+          "abs",
+          "?GIdentityMatrix@@3UFMatrix@@A"
+        ]
+      ],
+      "symbols": {
+        "__imp_?GMath_UnitX@@3UFVector@@B": 268447382,
+        "__imp_?GMath_Zero@@3UFVector@@B": 268447383,
+        "?LocalToWorld@AActor@@QBEAAUFMatrix@@AAU2@@Z": 268445696,
+        "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": 268446896,
+        "?GIdentityMatrix@@3UFMatrix@@A": 268447377
+      }
+    },
+    "ltcg_callees": [
+      "versus-actor-local-to-world"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-model-hull-check-link",
+        "inputs": [
+          "src/versus_model_hull_check_link.cpp",
+          "src/versus_model_hull_check.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_model_hull_check_link_ctx.obj src/versus_model_hull_check_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b51894c94028b16c760759d5edb771c0b760b9fca46add8c733f9917662b3f22",
+      "inputs_sha256": "6c7c23ca27b961332120adeef70803ed9d3f7d05fb981875d187e804ce88aae1"
+    }
+  },
+  {
+    "id": "versus-model-hull-setup",
+    "offset": 1315216,
+    "size": 612,
+    "inputs": [
+      "src/versus_model_hull_check.cpp",
+      "src/versus_model_hull_check.h",
+      "src/versus_model_hull_check_link.cpp"
+    ],
+    "rebuilt_symbol": "?SetupHull@FModelHullCheck@@QAEXABUFBspNode@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_model_hull_check_70l.obj src/versus_model_hull_check.cpp",
+    "identification": "UModel box and point collision against the BSP leaf hulls: hull setup from LeafHulls, the two tree filters, PointCheck (vtable slot 13 of UModel) and the coplanar hit-node lookup used by UModel::LineCheck; the check class and member names are invented from their role",
+    "link_bindings": {
+      "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": {
+        "va": 279187312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp_?GMath_UnitX@@3UFVector@@B": {
+        "va": 281849028,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp_?GMath_Zero@@3UFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??YFBox@@QAEAAU0@ABUFVector@@@Z": {
+        "va": 278198304,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_HullCheck@@YAXAAUFCheckResult@@PAVUModel@@PAVAActor@@ABUFVector@@3KPAVFModelLineHullCheck@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "__ftol2",
+        "__imp_?GMath_UnitX@@3UFVector@@B",
+        "__imp_?GMath_Zero@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1216,
+      "rebuilt_address": 268439744,
+      "fields": [
+        [
+          157,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          271,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          293,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          318,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          341,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          366,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          389,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          485,
+          "abs",
+          "__imp_?GMath_UnitX@@3UFVector@@B"
+        ],
+        [
+          527,
+          "abs",
+          "__imp_?GMath_Zero@@3UFVector@@B"
+        ],
+        [
+          572,
+          "rel32",
+          "??YFBox@@QAEAAU0@ABUFVector@@@Z"
+        ],
+        [
+          585,
+          "rel32",
+          "??YFBox@@QAEAAU0@ABUFVector@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": 268446336,
+        "__real@00000000": 268447752,
+        "__imp_?GMath_UnitX@@3UFVector@@B": 268447382,
+        "__imp_?GMath_Zero@@3UFVector@@B": 268447383,
+        "??YFBox@@QAEAAU0@ABUFVector@@@Z": 268447136
+      },
+      "constants": {
+        "__real@00000000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-actor-local-to-world"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-model-hull-check-link",
+        "inputs": [
+          "src/versus_model_hull_check_link.cpp",
+          "src/versus_model_hull_check.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_model_hull_check_link_ctx.obj src/versus_model_hull_check_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9389e00d691155469e2a33784c7078db2d80b4b08a5a7d3eb988fe9a49fdc044",
+      "inputs_sha256": "97367cc85eaf9975ac8a62e1b0844bc24f9d4675a96a2d15e09832ce5419c348"
+    }
+  },
+  {
     "id": "versus-vd-141400",
     "offset": 1315840,
     "size": 93,
@@ -452,6 +1288,458 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-model-point-hull-filter",
+    "offset": 1316320,
+    "size": 1446,
+    "inputs": [
+      "src/versus_model_hull_check.cpp",
+      "src/versus_model_hull_check.h",
+      "src/versus_model_hull_check_link.cpp"
+    ],
+    "rebuilt_symbol": "?Filter@FModelPointHullCheck@@QAEKHHK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_model_hull_check_70l.obj src/versus_model_hull_check.cpp",
+    "identification": "UModel box and point collision against the BSP leaf hulls: hull setup from LeafHulls, the two tree filters, PointCheck (vtable slot 13 of UModel) and the coplanar hit-node lookup used by UModel::LineCheck; the check class and member names are invented from their role",
+    "link_bindings": {
+      "?SetupHull@FModelHullCheck@@QAEXABUFBspNode@@@Z": {
+        "va": 279187856,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z": {
+        "va": 279188576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3fb999999999999a": {
+        "va": 281086696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": {
+        "va": 279187312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8ccccd": {
+        "va": 281087496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": {
+        "va": 279187072,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_HullCheck@@YAXAAUFCheckResult@@PAVUModel@@PAVAActor@@ABUFVector@@3KPAVFModelLineHullCheck@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "__ftol2",
+        "__imp_?GMath_UnitX@@3UFVector@@B",
+        "__imp_?GMath_Zero@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 2320,
+      "rebuilt_address": 268440848,
+      "fields": [
+        [
+          80,
+          "rel32",
+          "?SetupHull@FModelHullCheck@@QAEXABUFBspNode@@@Z"
+        ],
+        [
+          133,
+          "rel32",
+          "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          174,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          213,
+          "rel32",
+          "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          235,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          274,
+          "rel32",
+          "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          293,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          332,
+          "rel32",
+          "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          351,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          390,
+          "rel32",
+          "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          409,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          448,
+          "rel32",
+          "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          467,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          506,
+          "rel32",
+          "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          579,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          641,
+          "abs",
+          "__real@3f8ccccd"
+        ],
+        [
+          659,
+          "abs",
+          "__real@3f8ccccd"
+        ],
+        [
+          668,
+          "abs",
+          "__real@3f8ccccd"
+        ],
+        [
+          981,
+          "rel32",
+          "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ"
+        ],
+        [
+          990,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1038,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          1047,
+          "rel32",
+          "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1069,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1115,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          1124,
+          "rel32",
+          "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1143,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1189,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          1198,
+          "rel32",
+          "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1217,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1263,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          1272,
+          "rel32",
+          "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1291,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1337,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          1346,
+          "rel32",
+          "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1361,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1407,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          1416,
+          "rel32",
+          "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?SetupHull@FModelHullCheck@@QAEXABUFBspNode@@@Z": 268439744,
+        "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z": 268440464,
+        "__real@3fb999999999999a": 268447776,
+        "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": 268446336,
+        "__real@3f8ccccd": 268447784,
+        "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": 268446896
+      },
+      "constants": {
+        "__real@3fb999999999999a": 8,
+        "__real@3f8ccccd": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-actor-local-to-world"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-model-hull-check-link",
+        "inputs": [
+          "src/versus_model_hull_check_link.cpp",
+          "src/versus_model_hull_check.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_model_hull_check_link_ctx.obj src/versus_model_hull_check_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a10d649138f1589691c3615eeb249f013155aa0815e3c480919e4e99763d7d94",
+      "inputs_sha256": "3d7af4bc0d96df9c262af10d50004a6c2f8989bb2529654a2c913382188c3b1a"
+    }
+  },
+  {
+    "id": "versus-model-point-check",
+    "offset": 1317776,
+    "size": 501,
+    "inputs": [
+      "src/versus_model_hull_check.cpp",
+      "src/versus_model_hull_check.h",
+      "src/versus_model_hull_check_link.cpp"
+    ],
+    "rebuilt_symbol": "?PointCheck@UModel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_model_hull_check_70l.obj src/versus_model_hull_check.cpp",
+    "identification": "UModel box and point collision against the BSP leaf hulls: hull setup from LeafHulls, the two tree filters, PointCheck (vtable slot 13 of UModel) and the coplanar hit-node lookup used by UModel::LineCheck; the check class and member names are invented from their role",
+    "link_bindings": {
+      "__imp_?GMath_Zero@@3UFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@4f800000": {
+        "va": 281086500,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FModelPointHullCheck@@QAE@AAUFCheckResult@@PAVUModel@@PAVAActor@@ABUFVector@@3M@Z": {
+        "va": 279188480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Filter@FModelPointHullCheck@@QAEKHHK@Z": {
+        "va": 279188960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LocalToWorld@AActor@@QBEAAUFMatrix@@AAU2@@Z": {
+        "va": 278521264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": {
+        "va": 279187072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GIdentityMatrix@@3UFMatrix@@A": {
+        "va": 281843040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": {
+        "va": 279187312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_HullCheck@@YAXAAUFCheckResult@@PAVUModel@@PAVAActor@@ABUFVector@@3KPAVFModelLineHullCheck@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "__ftol2",
+        "__imp_?GMath_UnitX@@3UFVector@@B",
+        "__imp_?GMath_Zero@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 3776,
+      "rebuilt_address": 268442304,
+      "fields": [
+        [
+          25,
+          "abs",
+          "__imp_?GMath_Zero@@3UFVector@@B"
+        ],
+        [
+          119,
+          "abs",
+          "__imp_?GMath_Zero@@3UFVector@@B"
+        ],
+        [
+          135,
+          "abs",
+          "__imp_?GMath_Zero@@3UFVector@@B"
+        ],
+        [
+          153,
+          "abs",
+          "__imp_?GMath_Zero@@3UFVector@@B"
+        ],
+        [
+          190,
+          "abs",
+          "__real@4f800000"
+        ],
+        [
+          211,
+          "rel32",
+          "??0FModelPointHullCheck@@QAE@AAUFCheckResult@@PAVUModel@@PAVAActor@@ABUFVector@@3M@Z"
+        ],
+        [
+          228,
+          "rel32",
+          "?Filter@FModelPointHullCheck@@QAEKHHK@Z"
+        ],
+        [
+          256,
+          "rel32",
+          "?LocalToWorld@AActor@@QBEAAUFMatrix@@AAU2@@Z"
+        ],
+        [
+          272,
+          "rel32",
+          "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ"
+        ],
+        [
+          286,
+          "abs",
+          "?GIdentityMatrix@@3UFMatrix@@A"
+        ],
+        [
+          352,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          388,
+          "abs",
+          "__real@00000000"
+        ]
+      ],
+      "symbols": {
+        "__imp_?GMath_Zero@@3UFVector@@B": 268447383,
+        "__real@4f800000": 268447788,
+        "??0FModelPointHullCheck@@QAE@AAUFCheckResult@@PAVUModel@@PAVAActor@@ABUFVector@@3M@Z": 268440368,
+        "?Filter@FModelPointHullCheck@@QAEKHHK@Z": 268440848,
+        "?LocalToWorld@AActor@@QBEAAUFMatrix@@AAU2@@Z": 268445696,
+        "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": 268446896,
+        "?GIdentityMatrix@@3UFMatrix@@A": 268447377,
+        "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": 268446336,
+        "__real@00000000": 268447752
+      },
+      "constants": {
+        "__real@4f800000": 4,
+        "__real@00000000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-actor-local-to-world"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-model-hull-check-link",
+        "inputs": [
+          "src/versus_model_hull_check_link.cpp",
+          "src/versus_model_hull_check.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_model_hull_check_link_ctx.obj src/versus_model_hull_check_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9c828bb0f032c481407b051028c49c7a85efc2655f0b30576aa95bd144305b45",
+      "inputs_sha256": "cfce711bfb6d0156f9c6940add696e8631b5bfcc9f77c90cc88a97db564cbb4c"
     }
   },
   {
@@ -815,6 +2103,414 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-model-line-hull-filter",
+    "offset": 1320480,
+    "size": 1913,
+    "inputs": [
+      "src/versus_model_hull_check.cpp",
+      "src/versus_model_hull_check.h",
+      "src/versus_model_hull_check_link.cpp"
+    ],
+    "rebuilt_symbol": "?Filter@FModelLineHullCheck@@QAEXHHHK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_model_hull_check_70l.obj src/versus_model_hull_check.cpp",
+    "identification": "UModel box and point collision against the BSP leaf hulls: hull setup from LeafHulls, the two tree filters, PointCheck (vtable slot 13 of UModel) and the coplanar hit-node lookup used by UModel::LineCheck; the check class and member names are invented from their role",
+    "link_bindings": {
+      "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": {
+        "va": 279187312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8ccccd": {
+        "va": 281087496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetupHull@FModelHullCheck@@QAEXABUFBspNode@@@Z": {
+        "va": 279187856,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp_?GMath_Zero@@3UFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z": {
+        "va": 279192704,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3fb999999999999a": {
+        "va": 281086696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": {
+        "va": 279187072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@bf800000": {
+        "va": 281086532,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_HullCheck@@YAXAAUFCheckResult@@PAVUModel@@PAVAActor@@ABUFVector@@3KPAVFModelLineHullCheck@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "__ftol2",
+        "__imp_?GMath_UnitX@@3UFVector@@B",
+        "__imp_?GMath_Zero@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 4704,
+      "rebuilt_address": 268443232,
+      "fields": [
+        [
+          74,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          148,
+          "abs",
+          "__real@3f8ccccd"
+        ],
+        [
+          157,
+          "abs",
+          "__real@3f8ccccd"
+        ],
+        [
+          166,
+          "abs",
+          "__real@3f8ccccd"
+        ],
+        [
+          712,
+          "rel32",
+          "?SetupHull@FModelHullCheck@@QAEXABUFBspNode@@@Z"
+        ],
+        [
+          740,
+          "abs",
+          "__imp_?GMath_Zero@@3UFVector@@B"
+        ],
+        [
+          804,
+          "rel32",
+          "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          845,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          884,
+          "rel32",
+          "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          906,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          945,
+          "rel32",
+          "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          964,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1003,
+          "rel32",
+          "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1022,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1061,
+          "rel32",
+          "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1080,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1119,
+          "rel32",
+          "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1138,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1177,
+          "rel32",
+          "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1212,
+          "rel32",
+          "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ"
+        ],
+        [
+          1221,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1269,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          1278,
+          "rel32",
+          "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1300,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1346,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          1355,
+          "rel32",
+          "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1374,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1420,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          1429,
+          "rel32",
+          "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1448,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1494,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          1503,
+          "rel32",
+          "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1522,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1568,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          1577,
+          "rel32",
+          "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1596,
+          "abs",
+          "__real@3fb999999999999a"
+        ],
+        [
+          1642,
+          "rel32",
+          "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z"
+        ],
+        [
+          1651,
+          "rel32",
+          "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z"
+        ],
+        [
+          1675,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          1721,
+          "abs",
+          "__real@00000000"
+        ]
+      ],
+      "symbols": {
+        "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": 268446336,
+        "__real@3f8ccccd": 268447784,
+        "?SetupHull@FModelHullCheck@@QAEXABUFBspNode@@@Z": 268439744,
+        "__imp_?GMath_Zero@@3UFVector@@B": 268447383,
+        "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z": 268442816,
+        "__real@3fb999999999999a": 268447776,
+        "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": 268446896,
+        "__real@bf800000": 268447768,
+        "__real@00000000": 268447752
+      },
+      "constants": {
+        "__real@3f8ccccd": 4,
+        "__real@3fb999999999999a": 8,
+        "__real@bf800000": 4,
+        "__real@00000000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-actor-local-to-world"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-model-hull-check-link",
+        "inputs": [
+          "src/versus_model_hull_check_link.cpp",
+          "src/versus_model_hull_check.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_model_hull_check_link_ctx.obj src/versus_model_hull_check_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "163682ade8557a058a3ff6c39c1fe7a08fdcef7aeafd5858deae076737a06b16",
+      "inputs_sha256": "0e0220d49819c2b6d246196f3571a1f88d98a33d6c2c6182f740446f4b3c0523"
+    }
+  },
+  {
+    "id": "versus-model-find-hit-node",
+    "offset": 1322400,
+    "size": 388,
+    "inputs": [
+      "src/versus_model_hull_check.cpp",
+      "src/versus_model_hull_check.h",
+      "src/versus_model_hull_check_link.cpp"
+    ],
+    "rebuilt_symbol": "?FindHitNode@@YAHPAVUModel@@ABUFVector@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_model_hull_check_70l.obj src/versus_model_hull_check.cpp",
+    "identification": "UModel box and point collision against the BSP leaf hulls: hull setup from LeafHulls, the two tree filters, PointCheck (vtable slot 13 of UModel) and the coplanar hit-node lookup used by UModel::LineCheck; the check class and member names are invented from their role",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_HullCheck@@YAXAAUFCheckResult@@PAVUModel@@PAVAActor@@ABUFVector@@3KPAVFModelLineHullCheck@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "__ftol2",
+        "__imp_?GMath_UnitX@@3UFVector@@B",
+        "__imp_?GMath_Zero@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 6624,
+      "rebuilt_address": 268445152,
+      "fields": [
+        [
+          73,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          266,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          281,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          294,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          307,
+          "abs",
+          "__real@00000000"
+        ]
+      ],
+      "symbols": {
+        "__real@00000000": 268447752
+      },
+      "constants": {
+        "__real@00000000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-actor-local-to-world"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-model-hull-check-link",
+        "inputs": [
+          "src/versus_model_hull_check_link.cpp",
+          "src/versus_model_hull_check.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_model_hull_check_link_ctx.obj src/versus_model_hull_check_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7667beb3038ff473c332f4dc8940308b524faa3f0073f39be0426014447a2a81",
+      "inputs_sha256": "9a65803dc83cdcc184a22496eb6efe6c451b42ba0404d4f1303292cb009410ae"
     }
   },
   {

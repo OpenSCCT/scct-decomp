@@ -172,10 +172,12 @@ public:
 
 // A lobby server of the service.
 struct FUbiLobby {
-    BYTE unk_0[0x4 - 0x0];
+    INT Number;                            // 0x0: from the start of its name
     INT GroupId;                           // 0x4
     INT LobbyId;                           // 0x8
-    BYTE unk_c[0x54 - 0xc];
+    INT NumPlayers;                        // 0xc
+    TCHAR Name[0x21];                      // 0x10
+    BYTE unk_52[0x54 - 0x52];
     FRoomList Rooms;                       // 0x54
 };
 
@@ -263,7 +265,7 @@ public:
     TCHAR PlayerName[0x10];        // 0x14
     BYTE unk_34[0x38 - 0x34];
     INT unk_38[3];                 // the room, the group and the lobby of the room asked for
-    BYTE unk_44[0x48 - 0x44];
+    INT Invite;                    // the invitation that named that room
 };
 
 // An address as the address service gives it, in host order.
@@ -408,7 +410,8 @@ public:
     INT CurrentAccount;                    // 0x40
     BYTE unk_44[0x48 - 0x44];
     TArray<FRoomInfo> Rooms;               // 0x48
-    BYTE unk_54[0x64 - 0x54];
+    class UPlayer *Player;                 // 0x54
+    FString TravelOptions;                 // 0x58
     FString NewName;                       // 0x64
     FString NewPassword;                   // 0x70
     BYTE unk_7c[0x88 - 0x7c];
@@ -765,6 +768,7 @@ public:
     void JoinLobby(INT Lobby);
     void LeaveRoom();
     INT FindLobby(INT LobbyId, INT GroupId);
+    void JoinMatch(INT Group, INT Lobby, INT Match, INT bKnown);
     void SendAddresses();
     void CreateRoom();
     void JoinRoom();
@@ -782,6 +786,16 @@ public:
         return CurrentLobby < Lobbies->Num() ? (*Lobbies)(CurrentLobby).LobbyId : 0;
     }
     void ClearLobbies();
+    void SwapLobbies()
+    {
+        if (Lobbies == &LobbiesA) {
+            Lobbies = &LobbiesB;
+            NextLobbies = &LobbiesA;
+        } else {
+            Lobbies = &LobbiesA;
+            NextLobbies = &LobbiesB;
+        }
+    }
     void StartLadderService()
     {
         if (!bUnkService4)
@@ -813,7 +827,11 @@ public:
     FUbiStats Stats;                       // 0x4bc
     FRoomList Rooms;                       // 0x504
     FRoomList FriendRooms;                 // 0x518
-    BYTE unk_52c[0x538 - 0x52c];
+    BYTE unk_52c;                          // 0x52c
+    BYTE unk_52d;                          // 0x52d
+    BYTE unk_52e[0x530 - 0x52e];
+    INT unk_530;                           // 0x530
+    INT unk_534;                           // 0x534
     BYTE MatchInfo[0x10];                  // 0x538: up to Owner, for the service: 0xe8 bytes
     INT HostLevel;                         // 0x548
     BYTE unk_54c[0x5e4 - 0x54c];

@@ -1,7 +1,7 @@
 // versus_url_link.cpp -- a URL's constructor and destructor, linked in as context
 //
 // The destructor is the function of the unit versus-vd-a7d70, which names no class. The
-// constructor only stands for retail's at RVA 0x133560: both take every argument on the stack.
+// constructor is a FAKEMATCH: it only stands for retail's at RVA 0x133560: both take every argument on the stack.
 // Never a unit of its own.
 #include "versus_core_objects.h"
 

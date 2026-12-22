@@ -553,6 +553,330 @@
     }
   },
   {
+    "id": "versus-player-cam-trace-from-target",
+    "offset": 1663424,
+    "size": 93,
+    "inputs": [
+      "src/versus_player_cam_trace.cpp",
+      "src/versus_player_cam_level.h",
+      "src/versus_sbase_actor_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?TraceFromTarget@ASPlayerCam@@QAE?AUFVector@@ABU2@00K@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_player_cam_trace_70lx.obj src/versus_player_cam_trace.cpp",
+    "identification": "Runs a line check from the camera's target pawn (m_sam) and returns the hit location or the end point; members come from SPlayerCam's script class, the name TraceFromTarget is invented",
+    "link_bindings": {
+      "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": {
+        "va": 279040512,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_TraceFromTarget@@YAXPAVASPlayerCam@@PAUFVector@@K@Z"
+      ],
+      "stubs": [
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          33,
+          "rel32",
+          "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z"
+        ]
+      ],
+      "symbols": {
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268439776
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c51f7fb241c74af80aeb2215d155be911478d252f44581787fde8711b15589c2",
+      "inputs_sha256": "2ec5921df5049fae78ee0d018f432d8bc25977156e1569c02e5f36dafa2e5a01"
+    }
+  },
+  {
+    "id": "versus-player-cam-exec-update-view",
+    "offset": 1663520,
+    "size": 82,
+    "inputs": [
+      "src/versus_player_cam_update.cpp",
+      "src/versus_player_cam_level.h",
+      "src/versus_sbase_actor_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_player_cam_link.cpp",
+      "src/versus_check_result_link.cpp",
+      "src/versus_check_result_users.cpp"
+    ],
+    "rebuilt_symbol": "?execUpdateView@ASPlayerCam@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_player_cam_update_70lgx.obj src/versus_player_cam_update.cpp",
+    "identification": "Turns the controller with SPlayerCam's hit roll, shake and tilt; execUpdateView is the script native of that name from SPlayerCam's native registration, and UpdateView is the member it forwards to",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateView@ASPlayerCam@@QAEXUFRotator@@@Z": {
+        "va": 279536256,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_UpdateView@@YAP8UObject@@AEXAAUFFrame@@QAX@ZXZ",
+        "?Driver_UpdateView2@@YAXPAVASPlayerCam@@UFRotator@@1@Z"
+      ],
+      "stubs": [
+        "?AnyMemory@@YAXUFCheckResult@@@Z",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "__ftol2",
+        "__imp_?GMath_Zero@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1648,
+      "rebuilt_address": 268440176,
+      "fields": [
+        [
+          33,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          70,
+          "rel32",
+          "?UpdateView@ASPlayerCam@@QAEXUFRotator@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268440801,
+        "?UpdateView@ASPlayerCam@@QAEXUFRotator@@@Z": 268439552
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-player-cam-link",
+        "inputs": [
+          "src/versus_player_cam_link.cpp",
+          "src/versus_player_cam_level.h",
+          "src/versus_sbase_actor_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_hardcoded_names.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_player_cam_link_ctx.obj src/versus_player_cam_link.cpp"
+      },
+      {
+        "id": "ctx-versus-check-result-link",
+        "inputs": [
+          "src/versus_check_result_link.cpp",
+          "src/versus_player_cam_level.h",
+          "src/versus_sbase_actor_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_hardcoded_names.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_check_result_link_ctx.obj src/versus_check_result_link.cpp"
+      },
+      {
+        "id": "ctx-versus-check-result-users",
+        "inputs": [
+          "src/versus_check_result_users.cpp",
+          "src/versus_player_cam_level.h",
+          "src/versus_sbase_actor_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_hardcoded_names.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_check_result_users_ctx.obj src/versus_check_result_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "667ec02015f095bfdf18b65d893ca34c41fe87ab2b9758cb977cdb99e2b3ffe7",
+      "inputs_sha256": "976e9afb4102a48b60cb9adaee723e5b40422c20d58dfcdadfc54d9cd354e733"
+    }
+  },
+  {
+    "id": "versus-player-cam-update-view",
+    "offset": 1663616,
+    "size": 609,
+    "inputs": [
+      "src/versus_player_cam_update.cpp",
+      "src/versus_player_cam_level.h",
+      "src/versus_sbase_actor_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_player_cam_link.cpp",
+      "src/versus_check_result_link.cpp",
+      "src/versus_check_result_users.cpp"
+    ],
+    "rebuilt_symbol": "?UpdateView@ASPlayerCam@@QAEXUFRotator@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_player_cam_update_70lgx.obj src/versus_player_cam_update.cpp",
+    "identification": "Turns the controller with SPlayerCam's hit roll, shake and tilt; execUpdateView is the script native of that name from SPlayerCam's native registration, and UpdateView is the member it forwards to",
+    "link_bindings": {
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FInterpConstantTo@@YAMMMMM@Z": {
+        "va": 278213312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp_?GMath_Zero@@3UFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": {
+        "va": 279033728,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_UpdateView@@YAP8UObject@@AEXAAUFFrame@@QAX@ZXZ",
+        "?Driver_UpdateView2@@YAXPAVASPlayerCam@@UFRotator@@1@Z"
+      ],
+      "stubs": [
+        "?AnyMemory@@YAXUFCheckResult@@@Z",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "__ftol2",
+        "__imp_?GMath_Zero@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          99,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          188,
+          "rel32",
+          "?FInterpConstantTo@@YAMMMMM@Z"
+        ],
+        [
+          198,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          287,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          376,
+          "rel32",
+          "?FInterpConstantTo@@YAMMMMM@Z"
+        ],
+        [
+          386,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          475,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          488,
+          "abs",
+          "__imp_?GMath_Zero@@3UFVector@@B"
+        ],
+        [
+          598,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ]
+      ],
+      "symbols": {
+        "__ftol2": 268440802,
+        "?FInterpConstantTo@@YAMMMMM@Z": 268440368,
+        "__imp_?GMath_Zero@@3UFVector@@B": 268440803,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268440448
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-player-cam-link",
+        "inputs": [
+          "src/versus_player_cam_link.cpp",
+          "src/versus_player_cam_level.h",
+          "src/versus_sbase_actor_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_hardcoded_names.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_player_cam_link_ctx.obj src/versus_player_cam_link.cpp"
+      },
+      {
+        "id": "ctx-versus-check-result-link",
+        "inputs": [
+          "src/versus_check_result_link.cpp",
+          "src/versus_player_cam_level.h",
+          "src/versus_sbase_actor_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_hardcoded_names.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_check_result_link_ctx.obj src/versus_check_result_link.cpp"
+      },
+      {
+        "id": "ctx-versus-check-result-users",
+        "inputs": [
+          "src/versus_check_result_users.cpp",
+          "src/versus_player_cam_level.h",
+          "src/versus_sbase_actor_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_hardcoded_names.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_check_result_users_ctx.obj src/versus_check_result_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "61623937b8ae02fcdeaa5951848fe074f05f1e4a3b03492355108fd1da04fa27",
+      "inputs_sha256": "64499e9ebd67189091a944555c68af2c2f12f537a967a8b0615c69b84dadcdaa"
+    }
+  },
+  {
     "id": "versus-following-rotation",
     "offset": 1664240,
     "size": 152,
@@ -726,7 +1050,7 @@
     },
     "match": {
       "bytes_sha256": "67f3e972083c3ca9f0095d2ed39426952a2b11ec74c930056c9a663870a61b50",
-      "inputs_sha256": "f50c8c36ce40289f9a1f745b37720296890413d0467d04bc8b4846f3871f0268"
+      "inputs_sha256": "14abbb1fb6c03ca3218e78b62cd2496013e73245182a5e3e76f262ffca8b5eac"
     }
   },
   {
@@ -769,7 +1093,7 @@
     },
     "match": {
       "bytes_sha256": "eccea431fd36681a25ee6028f5178782498b44cfe6de4bcf37d54801de5af76f",
-      "inputs_sha256": "08bb2cad18d80f10c27e9a33fd0bb771734de2f9af789e48a20dfa47cd53c8ac"
+      "inputs_sha256": "fc32bfdd325cfe4f5b056730e27edf03c5f77ffc7c3deb98d7de474aca909b78"
     }
   },
   {
@@ -1798,7 +2122,7 @@
     },
     "match": {
       "bytes_sha256": "9ffe658f2ff6e8bad922346fe60df36c7aad926e644bce7d549cc14e80b246b3",
-      "inputs_sha256": "2780eafebe8a89db5261e5cae431b991d36c0224051e3624b6da23e8888ee1f1"
+      "inputs_sha256": "baeb2dd247540b2e4921c02b9858f1643c72cab463a1272c49ef018341655626"
     }
   },
   {
@@ -2028,7 +2352,7 @@
     },
     "match": {
       "bytes_sha256": "85a6d3217db327838bedd74d3dd56397c1d32939697bc54fac477c63168a4221",
-      "inputs_sha256": "4e4d7d9130e332d1daa4b36107372fe9ce668f1b84e926ae32d259210fc45361"
+      "inputs_sha256": "5bd9551ce07b544fae7a16d6877154a2e6bc220b76a1e4019bf830473661630f"
     }
   },
   {
@@ -2064,7 +2388,7 @@
     },
     "match": {
       "bytes_sha256": "4c8967c597ec1b87014e85a5b498d4d5f262b3e3c41f41ae85383f5ca1bd97b5",
-      "inputs_sha256": "74064cd0bb310570ec13ac87d09836cd205a0d2593a29b3dd89d2111ec4226c9"
+      "inputs_sha256": "4b38777d222ccfd8227102993508f606b8b4685ecf005ec0915a6150d536bb51"
     }
   },
   {
@@ -2107,7 +2431,7 @@
     },
     "match": {
       "bytes_sha256": "0d858792b1128eb4aa9fe8ac94279ffe7a0dfa98a8639d921fd883247b5067b0",
-      "inputs_sha256": "f6283c5c0837512bd8a997eb530e2f959e92b1d891ed3aab5fc84cac241b990d"
+      "inputs_sha256": "08a7fc88d4a10288727414921326bc91460cc7fd53942b67685da8b2d44d75e7"
     }
   },
   {
@@ -2143,7 +2467,7 @@
     },
     "match": {
       "bytes_sha256": "a6b8c48a8619fcd10e2affc932314154fae46092463639bd9b314b563d3b639a",
-      "inputs_sha256": "d7a439ea6ef94f522801df8b4bd67af1d4c14638459e795742e0696c9bb2f97b"
+      "inputs_sha256": "af5d0b690215c47e1846e79e0321d6cfbaa86e6dfefabcacf1a41d8cf8328ca3"
     }
   },
   {
@@ -2288,7 +2612,7 @@
     },
     "match": {
       "bytes_sha256": "38e016dafaa12ca3d3d2a3f365f1b82e6f8585836eb011fc6e2a43bc1ae0d9c4",
-      "inputs_sha256": "c1f909803be8962a4acb33063a08fc2e338f2c4b3b8aeb85981fd9e6f16c79d8"
+      "inputs_sha256": "9d64616a67a2c752dd22be44ae07f6d3a5e7fd80b467095351a0c14a09dc6c67"
     }
   },
   {
@@ -2398,7 +2722,7 @@
     },
     "match": {
       "bytes_sha256": "dff225ea6c99cea0c019e3fae8db0f2e8477c3a05b6c741e6ef4c40cf453fe21",
-      "inputs_sha256": "e2cee97a9a2b3fd06511471b88250edb86d86f8798b3d941c75d5845c6ade74a"
+      "inputs_sha256": "db8c2c598f76298403143a3b8d54527166901e0da9f2a98557c0906b23d26065"
     }
   },
   {
@@ -2600,7 +2924,7 @@
     },
     "match": {
       "bytes_sha256": "7e510619637440dc60dae47260b2dac4c3ce8ada8a3991e1ab363161894da11b",
-      "inputs_sha256": "e5bf02f4264eb5df966fd463d6ecb3552137a75a1690179c0414806605a5c4ef"
+      "inputs_sha256": "98857b6bf1d1f3929c9b80a63bf48e186240bff876486d88d0743535c20b7902"
     }
   },
   {
@@ -2745,7 +3069,7 @@
     },
     "match": {
       "bytes_sha256": "6413dee74bd59c05135fa187297406febbb003cd7421cdd04d190d474a749827",
-      "inputs_sha256": "30e5f434fabe779ca9c1c83906048ad713a70832ff8ac628b1e9f47bbda681c2"
+      "inputs_sha256": "124a2cb4933f6d74d340a6e1d47f13e0e7125efe34f9d08a46a5bab11b860c9f"
     }
   },
   {
@@ -2789,7 +3113,7 @@
     },
     "match": {
       "bytes_sha256": "e3a20211fcd881686354515e8ce70104c6c07148b5ead2be5a6cc6c4551782f6",
-      "inputs_sha256": "d6a75f0871a0c5ded97c776714af70185590bda0daafd1931f5e8aca6f30a6cd"
+      "inputs_sha256": "b0e0b12532c2f3d5324bff3ad1c442c6041c772bd150507280ca592640a57246"
     }
   },
   {
@@ -3000,7 +3324,7 @@
     },
     "match": {
       "bytes_sha256": "aaf666562eff0edb39917628589c9c3dde9b8a36ec936f3ef84aef12595e0a83",
-      "inputs_sha256": "f5e7c11eb408938215087ea53c7b14c2e6f7d4cf2da8363c0b897e317630b3be"
+      "inputs_sha256": "917a6ddfbc6d9e33266f2caf7d9c78b843955de4f95e623056cdc766c3d5f10c"
     }
   },
   {
@@ -12534,7 +12858,7 @@
     },
     "match": {
       "bytes_sha256": "708305d8b567df93f768c48f843b83b45920964c1701db90ad545012588fa80f",
-      "inputs_sha256": "d6a625a7fe65a7083cccf8773b8d384c232fd0e7e4379bbf8f0fae95916df1b2"
+      "inputs_sha256": "f28fa8c4d6d6d130cb9caf2aaac63953591a7d7a1e20362bbd95b6bb281b1ba4"
     }
   },
   {
@@ -14812,7 +15136,7 @@
     },
     "match": {
       "bytes_sha256": "434b0e3f8d7e5009531be11d1b7e4764a91ca67a18ff56fbc03f289d802828bc",
-      "inputs_sha256": "0c2c21ecb7cc54ee588b95b918467a54ad96a2c02e584b1a365affaf1a1acf67"
+      "inputs_sha256": "cf84c3020a33d9388df575756bf424e58ff64052c6796b91233f9bed7789424f"
     }
   },
   {
@@ -15944,7 +16268,7 @@
     },
     "match": {
       "bytes_sha256": "06d64365b88f9fe3193b2d9ab11e6f46a34963cb1e392d208ef4dc408d06f885",
-      "inputs_sha256": "24cbcf99ee3eb16986e0910376f66ba3316aeebbdd3e2cc80fd0f3da93dd732b"
+      "inputs_sha256": "68604556d0664b5eaecd1cb6c3db9966975746e8c9ef60540db7a144ee05ac42"
     }
   },
   {
@@ -16452,7 +16776,7 @@
     },
     "match": {
       "bytes_sha256": "81caf37fef2d36cc5302d289d462215df494dd74020e94afc65f5364c7194451",
-      "inputs_sha256": "3c8a7d4e17cef57f25b798532fd94c3501b38d6009858ac68a99df7e46932db8"
+      "inputs_sha256": "2d8158c0592ae87f8a68aa2aa4251ad85c0b60f1829a339943f26d4212b5aa5e"
     }
   },
   {
@@ -16540,7 +16864,7 @@
     },
     "match": {
       "bytes_sha256": "a3df3440bd3f63f470fca5b29a38950be6f51affa8db2fb3dd319f6e45bdf51a",
-      "inputs_sha256": "7a5532fdff40ee0cf37eb174b4377df2f6ac7ac4c3b22ca530865869d1e44bfe"
+      "inputs_sha256": "030d8eb28c2e75207af34c9238539c708e4abf91e0e86cfc4fa991cfda493bfb"
     }
   },
   {
@@ -16643,7 +16967,7 @@
     },
     "match": {
       "bytes_sha256": "4ad1bcb2781206d4b0d5ac40e92ba7ee17a333749bda2b019d5557725b4a759c",
-      "inputs_sha256": "81e4b6402c29da4bfc20e9019dfac4f7a5b9a934e05bc92a5e541f2e8eaf9d88"
+      "inputs_sha256": "2f77d61cea95839be483a23fd8788533a2355a48f337313bb9a46b032ee0f307"
     }
   },
   {
@@ -16828,7 +17152,7 @@
     },
     "match": {
       "bytes_sha256": "a0c284a3f57f84177ac42fb71457a13fe5acb0485e10c9ea6a6eb22d9f2571da",
-      "inputs_sha256": "c736601e3651ac4fd29759f602faf311c0ef6e6ee7c3dd78b561db554a39446c"
+      "inputs_sha256": "825c04550672107ec363860ba0275161a9c784c601e4cbe5e9a2c6d32e2fae82"
     }
   },
   {

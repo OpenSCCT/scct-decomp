@@ -13,7 +13,6 @@ FLOAT FInterpConstantTo(FLOAT Current, FLOAT Target, FLOAT DeltaTime, FLOAT Spee
 
 enum { TRACE_Pawns = 1 };      // name invented
 
-extern const FVector &GZR; extern FVector *GZP; extern const FVector *GZQ;
 struct FIteratorList {
     FIteratorList *Next;
 
@@ -42,8 +41,8 @@ struct FCheckResult : public FIteratorActorList {
     INT               unk_34;
 
     FCheckResult() {}
-#include "../../local/e33/ctorv.h"
-    FCheckResult *&GetNext() { return *(FCheckResult **)&Next; }
+    FCheckResult(FLOAT InTime, FCheckResult *InNext = 0);
+    FCheckResult *GetNext() const { return (FCheckResult *)Next; }
 };
 
 class ULevel : public UObject {

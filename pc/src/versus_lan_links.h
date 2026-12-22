@@ -62,6 +62,7 @@ public:
     INT   ArrayMax;
 
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
+    INT Num() const { return ArrayNum; }
     void Insert(INT Index, INT Count, INT ElementSize);
     void Remove(INT Index, INT Count, INT ElementSize);
 };
@@ -73,7 +74,7 @@ public:
     FString(const FString &Other);
     ~FString();
     FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
+    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
     static FString __cdecl Printf(const TCHAR *Format, ...);
 };
 

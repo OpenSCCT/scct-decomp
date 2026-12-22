@@ -31,7 +31,9 @@ struct FRoomInfo {
     INT MaxPlayers;                        // 0x10
     DWORD Flags;                           // 0x14
     INT Ping;                              // 0x18: milliseconds, or ROOM_PING_UNKNOWN
-    BYTE unk_1c[0x2c - 0x1c];
+    BYTE unk_1c[0x20 - 0x1c];
+    INT unk_20;                            // 0x20
+    BYTE unk_24[0x2c - 0x24];
     INT unk_2c;                            // 0x2c
     BYTE unk_30[0x3c - 0x30];
     ANSICHAR Name[0x40];                   // 0x3c

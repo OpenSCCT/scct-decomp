@@ -8,11 +8,6 @@ enum { GROUP_Rules = 1 };
 // functions keeps every call. These two classes name which calls are expanded.
 class FExpandedArray : public FArray {
 public:
-    ~FExpandedArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-    }
     __forceinline INT AddExpanded(INT Count, INT ElementSize)
     {
         INT Index = ArrayNum;

@@ -26,7 +26,7 @@ void FUbiClient::ConnectAnswered(BYTE Result, INT Reason)
     case 1:
         Event = 0x53;
         break;
-    case 9:
+    case 10:
         Event = 0x5c;
         break;
     case 50:

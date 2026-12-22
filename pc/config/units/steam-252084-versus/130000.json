@@ -502,6 +502,40 @@
     }
   },
   {
+    "id": "versus-actor-exec-get-url-map",
+    "offset": 1250176,
+    "size": 38,
+    "inputs": [
+      "src/versus_vd7_item_0053.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h"
+    ],
+    "rebuilt_symbol": "?execGetURLMap@AActor@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vd7_item_0053_70.obj src/versus_vd7_item_0053.cpp",
+    "identification": "AActor::execGetURLMap, the script native GetURLMap: returns the map name of the engine's last URL. Name from the native registration export.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??4FString@@QAEAAV0@ABV0@@Z": {
+        "va": 277891072,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d9e982be459d3da70db74b59083488b4edc5a928201ffb80036da6c686aeb110",
+      "inputs_sha256": "e7874f4bef1898bb618d26956d292605a7deaef4e899f554922836ea05efc1ff"
+    }
+  },
+  {
     "id": "versus-vd-131e10",
     "offset": 1252880,
     "size": 98,
@@ -5853,6 +5887,80 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-make-look-at-matrix-13c040",
+    "offset": 1294400,
+    "size": 447,
+    "inputs": [
+      "src/versus_look_at_matrix.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?MakeLookAtMatrix@@YAXAAUFMatrix@@ABUFPlane@@1ABUFVector@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_look_at_matrix_70l.obj src/versus_look_at_matrix.cpp",
+    "identification": "Only caller is the shadow projection builder at 0x13c470; the body builds the three view axes and the translation row of a look-at matrix. Name invented.",
+    "link_bindings": {
+      "?Normalize@FVector@@QAEKXZ": {
+        "va": 278198176,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FMatrix@@QAE@ABUFPlane@@000@Z": {
+        "va": 278199232,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Vectors@@YAXPAUFVector@@@Z",
+        "?Driver_LookAt@@YAXPAUFMatrix@@PBUFPlane@@PBUFVector@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1232,
+      "rebuilt_address": 268439760,
+      "fields": [
+        [
+          55,
+          "rel32",
+          "?Normalize@FVector@@QAEKXZ"
+        ],
+        [
+          122,
+          "rel32",
+          "?Normalize@FVector@@QAEKXZ"
+        ],
+        [
+          197,
+          "rel32",
+          "?Normalize@FVector@@QAEKXZ"
+        ],
+        [
+          418,
+          "rel32",
+          "??0FMatrix@@QAE@ABUFPlane@@000@Z"
+        ]
+      ],
+      "symbols": {
+        "?Normalize@FVector@@QAEKXZ": 268439552,
+        "??0FMatrix@@QAE@ABUFPlane@@000@Z": 268439648
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c77a93c0708f0d2e8e029b43dd667d4af2f2a2cfc329ac620337f8d55cf10aef",
+      "inputs_sha256": "88fc45fbf98c16fb4e5d82330b3a8968199bc44a6416d395f70a0b8dc0423af9"
     }
   },
   {

@@ -1,0 +1,212 @@
+// versus_pawn_root_motion_link.cpp -- link context of physRootMotion: the callees whose bodies give
+// the calls their registers
+#include "versus_pawn_root_motion.h"
+
+INT Outside(ASBasePawn *Pawn, INT Value);
+
+inline FRotator MakeRotator(INT Pitch, INT Yaw, INT Roll)
+{
+    FRotator R;
+    R.Roll = Roll;
+    R.Pitch = Pitch;
+    R.Yaw = Yaw;
+    return R;
+}
+
+__declspec(noinline) FVector FVector::operator/(FLOAT Scale) const
+{
+    FLOAT RScale = 1.f / Scale;
+    return FVector(X * RScale, Y * RScale, Z * RScale);
+}
+
+FVector FVector::operator/=(FLOAT V)
+{
+    FLOAT RV = 1.f / V;
+    X *= RV;
+    Y *= RV;
+    Z *= RV;
+    return *this;
+}
+
+// ConsumeYawDelta, retail 0xb7f30.
+FRotator USkeletalMeshInstance::ConsumeYawDelta()
+{
+    INT Delta = OldRootRotation.Yaw - RootRotation.Yaw;
+    OldRootRotation = RootRotation;
+    UMeshAnimation *Anim = AnimLinkups[Channels->LinkupIndex].Anim;
+    FMotionChunk *Move;
+    if (Anim && (Move = Anim->GetMovement(Channels->Sequence)) != 0 && Move->unk_48 == 0) {
+        if (Channels->bBackwards)
+            Delta = -Delta;
+    } else if (!Channels->bBackwards) {
+        Delta = -Delta;
+    }
+    return MakeRotator(0, Delta, 0);
+}
+
+// Stand-ins for the walking without a controller (0x1c5db0) and the falling with a turn (0x1d38d0).
+__declspec(noinline) void ASBasePawn::physWalkingSimulated(FLOAT DeltaTime, INT Iterations)
+{
+    FVector ToTarget = vVandammePos - Location;
+    FLOAT Distance = ToTarget.Size();
+    FVector Step = ToTarget.SafeNormal() * (DeltaTime * 21.f);
+    FVector Delta;
+    if (Step.Size() < Distance && Distance > 0.1f)
+        Delta = Step;
+    else
+        Delta = ToTarget;
+    FVector OldLocation = Location;
+    FCheckResult Hit(1.f);
+    GetLevel()->MoveActor(this, Delta, Rotation, Hit);
+    Velocity = (Location - OldLocation) * DeltaTime;
+}
+
+__declspec(noinline) void ASBasePawn::physFallingRotated(FLOAT DeltaTime, INT Iterations,
+                                                         FRotator DeltaRotation)
+{
+    for (INT i = Outside(0, 9); i > 0; i--) {
+        Outside(this, i);
+        Location.X += DeltaTime;
+    }
+    Rotation.Yaw = DeltaRotation.Yaw;
+}
+
+// Stand-ins for the movement modes, as in versus_pawn_start_physics_link.cpp.
+__declspec(noinline) void ASBasePawn::physFlying(FLOAT DeltaTime, INT Iterations)
+{
+    INT Sum = 0;
+    INT Product = 1;
+    for (INT i = 0; i < Iterations; i++) {
+        Sum += Outside(0, i);
+        Product *= Outside(0, Sum);
+        for (INT j = 0; j < Sum; j++)
+            Product += Outside(0, i * j);
+    }
+    Outside(this, Sum - Product);
+    Location.X += DeltaTime;
+}
+
+void ASBasePawn::physOnPipe(FLOAT DeltaTime)
+{
+    FVector ToTarget = vVandammePos - Location;
+    FLOAT Distance = ToTarget.Size();
+    FVector Step = ToTarget.SafeNormal() * (DeltaTime * 12.f);
+    FVector Delta;
+    if (Step.Size() < Distance && Distance > 0.1f)
+        Delta = Step;
+    else
+        Delta = ToTarget;
+    FVector OldLocation = Location;
+    FCheckResult Hit(1.f);
+    GetLevel()->MoveActor(this, Delta, Rotation, Hit);
+    Velocity = (Location - OldLocation) * DeltaTime;
+}
+
+__declspec(noinline) void ASBasePawn::physLinear(FLOAT DeltaTime, INT Iterations)
+{
+    for (INT i = Outside(0, 7); i > 0; i--) {
+        Outside(this, i);
+        Location.X += DeltaTime;
+    }
+}
+
+void ASBasePawn::physOnVerticalPlane(FLOAT DeltaTime, INT Iterations)
+{
+    FVector ToTarget = vVandammePos - Location;
+    FLOAT Distance = ToTarget.Size();
+    FVector Step = ToTarget.SafeNormal() * (DeltaTime * 14.f);
+    FVector Delta;
+    if (Step.Size() < Distance && Distance > 0.1f)
+        Delta = Step;
+    else
+        Delta = ToTarget;
+    FVector OldLocation = Location;
+    FCheckResult Hit(1.f);
+    GetLevel()->MoveActor(this, Delta, Rotation, Hit);
+    Velocity = (Location - OldLocation) * DeltaTime;
+}
+
+__declspec(noinline) void ASBasePawn::physLedge(FLOAT DeltaTime, INT Iterations)
+{
+    INT Sum = 0;
+    INT Product = 1;
+    for (INT i = 0; i < Iterations; i++) {
+        Sum += Outside(0, i);
+        Product *= Outside(0, Sum);
+        for (INT j = 0; j < Sum; j++)
+            Product += Outside(0, i * j);
+    }
+    Outside(this, Sum + Product);
+    Location.X += DeltaTime;
+}
+
+void ASBasePawn::physRepositionnal(FLOAT DeltaTime)
+{
+    FVector ToTarget = vVandammePos - Location;
+    FLOAT Distance = ToTarget.Size();
+    FVector Step = ToTarget.SafeNormal() * (DeltaTime * 16.f);
+    FVector Delta;
+    if (Step.Size() < Distance && Distance > 0.1f)
+        Delta = Step;
+    else
+        Delta = ToTarget;
+    FVector OldLocation = Location;
+    FCheckResult Hit(1.f);
+    GetLevel()->MoveActor(this, Delta, Rotation, Hit);
+    Velocity = (Location - OldLocation) * DeltaTime;
+}
+
+__declspec(noinline) void ASBasePawn::physFollowParent(FLOAT DeltaTime, INT Iterations, INT Unknown)
+{
+    Outside(this, 1);
+    Location.X += DeltaTime;
+}
+
+void ASBasePawn::physOnLadder(FLOAT DeltaTime)
+{
+    FVector ToTarget = vVandammePos - Location;
+    FLOAT Distance = ToTarget.Size();
+    FVector Step = ToTarget.SafeNormal() * (DeltaTime * 18.f);
+    FVector Delta;
+    if (Step.Size() < Distance && Distance > 0.1f)
+        Delta = Step;
+    else
+        Delta = ToTarget;
+    FVector OldLocation = Location;
+    FCheckResult Hit(1.f);
+    GetLevel()->MoveActor(this, Delta, Rotation, Hit);
+    Velocity = (Location - OldLocation) * DeltaTime;
+}
+
+void ASBasePawn::physOnPipeH(FLOAT DeltaTime)
+{
+    FVector ToTarget = vVandammePos - Location;
+    FLOAT Distance = ToTarget.Size();
+    FVector Step = ToTarget.SafeNormal() * (DeltaTime * 19.f);
+    FVector Delta;
+    if (Step.Size() < Distance && Distance > 0.1f)
+        Delta = Step;
+    else
+        Delta = ToTarget;
+    FVector OldLocation = Location;
+    FCheckResult Hit(1.f);
+    GetLevel()->MoveActor(this, Delta, Rotation, Hit);
+    Velocity = (Location - OldLocation) * DeltaTime;
+}
+
+// SetCollision (retail 0x90130), cut down to what decides its registers.
+__declspec(noinline) void AActor::SetCollision(UBOOL bNewCollideActors, UBOOL bNewBlockActors,
+                                               UBOOL bNewBlockPlayers)
+{
+    ASBasePawn *Self = (ASBasePawn *)this;
+    UBOOL bOldCollideActors = bCollideActors;
+    if (bCollideActors)
+        Outside(Self, 1);
+    bCollideActors = bNewCollideActors;
+    bBlockActors = bNewBlockActors;
+    bBlockPlayers = bNewBlockPlayers;
+    if (bCollideActors)
+        Outside(Self, 2);
+    if (!bOldCollideActors)
+        Outside(Self, 3);
+}

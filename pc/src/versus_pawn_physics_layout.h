@@ -10,9 +10,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 
-extern "C" double __cdecl sqrt(double);
-extern "C" double __cdecl atan2(double, double);
-#pragma intrinsic(sqrt, atan2)
+extern "C" double __cdecl sqrt(double Value);
+extern "C" double __cdecl atan2(double Y, double X);
+extern "C" double __cdecl fabs(double Value);
+#pragma intrinsic(sqrt, atan2, fabs)
 
 class UObject;
 class UClass;
@@ -63,11 +64,15 @@ template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 
+inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
+
 struct FVector {
     FLOAT X, Y, Z;
 
     FVector() {}
+#ifndef PAWN_VECTOR_PLAIN_COPY
     FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
+#endif
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
     FVector operator^(const FVector &V) const
     {
@@ -111,9 +116,9 @@ struct FVector {
         Z *= Scale;
         return *this;
     }
-    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
+    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FLOAT Size2D() const { return (FLOAT)sqrt(X * X + Y * Y); }
+    FLOAT Size2D() const { return appSqrt(X * X + Y * Y); }
     FLOAT SizeSquared2D() const { return X * X + Y * Y; }
     UBOOL IsZero() const { return X == 0.f && Y == 0.f && Z == 0.f; }
     UBOOL Normalize();
@@ -130,6 +135,10 @@ struct FRotator {
     FRotator() {}
     FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
     FVector Vector();
+    UBOOL operator!=(const FRotator &R) const
+    {
+        return Pitch != R.Pitch || Yaw != R.Yaw || Roll != R.Roll;
+    }
 };
 
 struct FPlane : public FVector {
@@ -164,7 +173,14 @@ struct FGlobalMath {
     FCoords UnitCoords;
 };
 extern FGlobalMath GMath;
-__declspec(dllimport) extern const FVector GMath_Zero;   // the zero vector
+// The zero vector. The retail link reads the pointer to it again after a store through another
+// pointer. A source that needs that names the pointer itself.
+#ifdef PAWN_ZERO_THROUGH_POINTER
+extern FVector *GMath_ZeroPtr;
+#define GMath_Zero (*GMath_ZeroPtr)
+#else
+__declspec(dllimport) extern const FVector GMath_Zero;
+#endif
 __declspec(dllimport) extern const FVector GMath_UnitX;
 __declspec(dllimport) extern const FVector GMath_UnitY;
 __declspec(dllimport) extern const FVector GMath_UnitZ;
@@ -328,12 +344,14 @@ struct FFrame {
     }
 };
 
-// The frame of an object that runs state code.
+// The frame of an object that runs state code. The mask sits on a four-byte boundary.
+#pragma pack(push, 4)
 struct FStateFrame : public FFrame {
     BYTE    unk_14[0x4];
     UState *StateNode;
     QWORD   ProbeMask;
 };
+#pragma pack(pop)
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
 #define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
@@ -895,12 +913,13 @@ public:
 // Engine.Pawn: 0x4b0 bytes
 class APawn : public AActor {
 public:
+    UBOOL IsHumanControlled();
     void calcVelocity(const FVector &AccelDir, FLOAT DeltaTime, FLOAT MaxSpeed, FLOAT Friction,
                       INT bFluid, INT bBrake);
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
-    virtual void VirtualSlot78();
+    virtual void VirtualSlot78(FLOAT DeltaTime, INT Iterations);
     virtual void startNewPhysics(FLOAT DeltaTime, INT Iterations);
     virtual void physicsRotation(FLOAT DeltaTime, const FVector &OldVelocity);
     virtual void VirtualSlot81();
@@ -1048,11 +1067,13 @@ public:
 // SBase.SBasePawn: 0xb60 bytes
 class ASBasePawn : public APawn {
 public:
+    virtual void NotifyAnimEnd(INT Channel);
+    virtual void performPhysics(FLOAT DeltaTime);
     void moveSmooth(const FVector &Delta);
     BYTE UnCrouch(UBOOL bTest);
     INT ChooseDeathAnimation(const FVector &Direction);
     INT ChooseDeathDirection(INT Direction);
-    INT CheckFence(FVector &HitNormal, FLOAT *Dist, FVector Position, FVector *HitLocation);
+    INT CheckFence(FVector &Normal, AActor **Wall, const FVector &Position, FVector *HitLocation);
     void eventEndCrouch(FLOAT HeightAdjust);
     void physReposition(FLOAT DeltaTime);
     void placeOnVandammePos();
@@ -1544,6 +1565,7 @@ public:
 // Engine.Controller: 0x3c4 bytes
 class AController : public AActor {
 public:
+    void eventTopSynchro();
     virtual void VirtualSlot78();
     virtual void VirtualSlot79();
     virtual void VirtualSlot80();
@@ -2083,6 +2105,16 @@ enum { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy, ROL
 enum { PHYS_None, PHYS_Walking, PHYS_Falling };
 enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
 
+inline FLOAT appFabs(FLOAT Value)
+{
+    return (FLOAT)fabs(Value);
+}
+
+inline FLOAT appAtan2(FLOAT Y, FLOAT X)
+{
+    return (FLOAT)atan2(Y, X);
+}
+
 inline UBOOL UObject::IsProbing(FName ProbeName) const
 {
     return ProbeName.Index < NAME_PROBEMIN || ProbeName.Index >= NAME_PROBEMAX || !StateFrame
@@ -2102,7 +2134,7 @@ struct FCheckResult {
     INT           unk_30;
     UBOOL         bNonBlocking;
 
-    FCheckResult() {}
+    FCheckResult() : Material(0), unk_30(0), bNonBlocking(0) {}
     FCheckResult(FLOAT InTime, FCheckResult *InNext = 0);
 };
 
