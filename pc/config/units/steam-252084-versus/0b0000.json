@@ -1553,7 +1553,9 @@
       "src/unreal_name.h",
       "src/versus_beam_emitter_render_link.cpp",
       "src/versus_beam_emitter_update_link.cpp",
-      "src/versus_matrix_product.inl"
+      "src/versus_matrix_product.inl",
+      "src/versus_array_release_users.cpp",
+      "src/versus_index_buffer_users.cpp"
     ],
     "rebuilt_symbol": "?RenderParticles@UBeamEmitter@@UAEHPAVFDynamicActor@@PAVFLevelSceneNode@@PAXPAVFRenderInterface@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1666,6 +1668,7 @@
         "?RenderParticles@UBeamEmitter@@UAEHPAVFDynamicActor@@PAVFLevelSceneNode@@PAXPAVFRenderInterface@@@Z"
       ],
       "stubs": [
+        "??3@YAXPAX@Z",
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
         "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?Add@FArray@@QAEHHH@Z",
@@ -1691,8 +1694,8 @@
         "__ftol2",
         "__imp__rand"
       ],
-      "rebuilt_offset": 1056,
-      "rebuilt_address": 268439584,
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
       "fields": [
         [
           9,
@@ -1841,30 +1844,30 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?RenderParticles@UBeamEmitter@@UAEHPAVFDynamicActor@@PAVFLevelSceneNode@@PAXPAVFRenderInterface@@@Z": 268444700,
-        "?GMath@@3UFGlobalMath@@A": 268444599,
-        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268444592,
-        "??HFCoords@@QBE?AU0@ABUFVector@@@Z": 268442848,
-        "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z": 268444593,
-        "??0UnnamedClass_b29a0@@QAE@XZ": 268443296,
-        "??0FRawIndexBuffer@@QAE@XZ": 268443392,
-        "?Add@FArray@@QAEHHH@Z": 268444594,
-        "__imp__rand": 268444615,
-        "?InvRandMax@@3MB": 268444602,
+        "__ehhandler$?RenderParticles@UBeamEmitter@@UAEHPAVFDynamicActor@@PAVFLevelSceneNode@@PAXPAVFRenderInterface@@@Z": 268444748,
+        "?GMath@@3UFGlobalMath@@A": 268444616,
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268444609,
+        "??HFCoords@@QBE?AU0@ABUFVector@@@Z": 268442864,
+        "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z": 268444610,
+        "??0UnnamedClass_b29a0@@QAE@XZ": 268443312,
+        "??0FRawIndexBuffer@@QAE@XZ": 268443408,
+        "?Add@FArray@@QAEHHH@Z": 268444611,
+        "__imp__rand": 268444632,
+        "?InvRandMax@@3MB": 268444619,
         "__real@00000000": 268447760,
-        "__ftol2": 268444614,
-        "__CIfmod": 268444610,
-        "?GetRand@FRangeVector@@QAE?AUFVector@@XZ": 268442720,
+        "__ftol2": 268444631,
+        "__CIfmod": 268444627,
+        "?GetRand@FRangeVector@@QAE?AUFVector@@XZ": 268442736,
         "__real@322bcc77": 268447756,
         "__real@3f800000": 268447752,
-        "?RotateAngleAxis@FVector@@QBE?AU1@HABU1@@Z": 268443040,
-        "??0FTranslationMatrix@@QAE@ABUFVector@@@Z": 268444176,
-        "??0FRotationMatrix@@QAE@ABUFRotator@@@Z": 268444336,
-        "??DFMatrix@@QBE?AU0@ABU0@@Z": 268443488,
-        "?GIdentityMatrix@@3UFMatrix@@A": 268444597,
-        "?GMath_Zero@@3PBUFVector@@B": 268444601,
-        "?Remove@FArray@@QAEXHHH@Z": 268444603,
-        "?GMalloc@@3PAVFMalloc@@A": 268444598
+        "?RotateAngleAxis@FVector@@QBE?AU1@HABU1@@Z": 268443056,
+        "??0FTranslationMatrix@@QAE@ABUFVector@@@Z": 268444192,
+        "??0FRotationMatrix@@QAE@ABUFRotator@@@Z": 268444352,
+        "??DFMatrix@@QBE?AU0@ABU0@@Z": 268443504,
+        "?GIdentityMatrix@@3UFMatrix@@A": 268444614,
+        "?GMath_Zero@@3PBUFVector@@B": 268444618,
+        "?Remove@FArray@@QAEXHHH@Z": 268444620,
+        "?GMalloc@@3PAVFMalloc@@A": 268444615
       },
       "constants": {
         "__real@00000000": 4,
@@ -1898,6 +1901,26 @@
           "src/versus_matrix_product.inl"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /c /Folocal/versus_beam_emitter_update_link_ctx.obj src/versus_beam_emitter_update_link.cpp"
+      },
+      {
+        "id": "ctx-versus-array-release-users",
+        "inputs": [
+          "src/versus_array_release_users.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /Ob1 /c /Folocal/versus_array_release_users_ctx.obj src/versus_array_release_users.cpp"
+      },
+      {
+        "id": "ctx-versus-index-buffer-users",
+        "inputs": [
+          "src/versus_index_buffer_users.cpp",
+          "src/versus_beam_emitter_render_types.h",
+          "src/versus_beam_emitter_types.h",
+          "src/versus_build.h",
+          "src/unreal_object.h",
+          "src/unreal_types.h",
+          "src/unreal_name.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /Ob1 /c /Folocal/versus_index_buffer_users_ctx.obj src/versus_index_buffer_users.cpp"
       }
     ],
     "recipe_evidence": {
@@ -1912,7 +1935,7 @@
     },
     "match": {
       "bytes_sha256": "dd5114a22e90111ed845f069b73a4a0d2709f66c6eba77d4d1ed922ae82d1120",
-      "inputs_sha256": "b8858e44902aadf08cb2333e92d4b282e7e431a3894d1b8daa93371dbfbaec5d"
+      "inputs_sha256": "0f430707c5e4dc257d7c3427e5250d59b84ee4d7da2bc0f610f46c31a246121e"
     }
   },
   {

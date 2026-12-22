@@ -7,19 +7,13 @@ extern "C" FMatrix *__stdcall D3DXMatrixMultiply(FMatrix *Out, const FMatrix *A,
 
 // How a particle mixes with what is behind it. The names are invented.
 enum EParticleBlending {
-    PB_Regular,
-    PB_AlphaBlend,
-    PB_Modulated,
-    PB_Translucent,
-    PB_AlphaModulate,
-    PB_Darken,
-    PB_Brighten
-};
-
-// How a projector mixes with the particle. The names are invented.
-enum EProjectorBlending {
-    PRB_AlphaBlend = 2,
-    PRB_Modulate2X = 3
+    PAB_Regular,
+    PAB_AlphaBlend,
+    PAB_Modulated,
+    PAB_Translucent,
+    PAB_AlphaModulate,
+    PAB_Darken,
+    PAB_Brighten
 };
 
 /*
@@ -43,24 +37,24 @@ UBOOL FD3DRenderInterface::SetParticleMaterial(UParticleMaterial *ParticleMateri
     }
 
     switch (ParticleMaterial->ParticleBlending) {
-    case PB_Regular:
+    case PAB_Regular:
         CurrentState->Passes[0]->SrcBlend = D3DBLEND_ONE;
         CurrentState->Passes[0]->DestBlend = D3DBLEND_ZERO;
         CurrentState->Passes[0]->AlphaBlending = 0;
         break;
-    case PB_AlphaBlend:
+    case PAB_AlphaBlend:
         CurrentState->Passes[0]->SrcBlend = D3DBLEND_SRCALPHA;
         CurrentState->Passes[0]->DestBlend = D3DBLEND_INVSRCALPHA;
         CurrentState->Passes[0]->AlphaBlending = 1;
         break;
-    case PB_AlphaModulate:
+    case PAB_AlphaModulate:
         CurrentState->Passes[0]->SrcBlend = D3DBLEND_ONE;
         CurrentState->Passes[0]->DestBlend = D3DBLEND_INVSRCALPHA;
         CurrentState->Passes[0]->AlphaBlending = 1;
         CurrentState->Passes[0]->OverrideFogColor = 1;
         CurrentState->Passes[0]->FogColor = FColor(0, 0, 0, 0);
         break;
-    case PB_Modulated:
+    case PAB_Modulated:
         CurrentState->Passes[0]->SrcBlend = D3DBLEND_DESTCOLOR;
         CurrentState->Passes[0]->DestBlend = D3DBLEND_SRCCOLOR;
         CurrentState->Passes[0]->AlphaBlending = 1;
@@ -68,21 +62,21 @@ UBOOL FD3DRenderInterface::SetParticleMaterial(UParticleMaterial *ParticleMateri
         Modulated = 1;
         CurrentState->Passes[0]->FogColor = FColor(0x7f, 0x7f, 0x7f, 0);
         break;
-    case PB_Translucent:
+    case PAB_Translucent:
         CurrentState->Passes[0]->SrcBlend = D3DBLEND_ONE;
         CurrentState->Passes[0]->DestBlend = D3DBLEND_ONE;
         CurrentState->Passes[0]->AlphaBlending = 1;
         CurrentState->Passes[0]->OverrideFogColor = 1;
         CurrentState->Passes[0]->FogColor = FColor(0, 0, 0, 0);
         break;
-    case PB_Darken:
+    case PAB_Darken:
         CurrentState->Passes[0]->SrcBlend = D3DBLEND_ZERO;
         CurrentState->Passes[0]->DestBlend = D3DBLEND_INVSRCCOLOR;
         CurrentState->Passes[0]->AlphaBlending = 1;
         CurrentState->Passes[0]->OverrideFogColor = 1;
         CurrentState->Passes[0]->FogColor = FColor(0, 0, 0, 0);
         break;
-    case PB_Brighten:
+    case PAB_Brighten:
         CurrentState->Passes[0]->SrcBlend = D3DBLEND_ONE;
         CurrentState->Passes[0]->DestBlend = D3DBLEND_INVSRCCOLOR;
         CurrentState->Passes[0]->AlphaBlending = 1;
@@ -219,10 +213,10 @@ UBOOL FD3DRenderInterface::SetParticleMaterial(UParticleMaterial *ParticleMateri
         CurrentState->Passes[0]->Stages[StageIndex].AlphaOp = D3DTOP_SELECTARG2;
         CurrentState->Passes[0]->Stages[StageIndex].Texture = ProjectorTexture;
         switch (ParticleMaterial->Projectors[i].BlendMode) {
-        case PRB_AlphaBlend:
+        case PB_AlphaBlend:
             CurrentState->Passes[0]->Stages[StageIndex].ColorOp = D3DTOP_BLENDTEXTUREALPHA;
             break;
-        case PRB_Modulate2X:
+        case PB_Add:
             CurrentState->Passes[0]->Stages[StageIndex].ColorOp = D3DTOP_MODULATE2X;
             break;
         default:
