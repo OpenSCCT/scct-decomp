@@ -71,6 +71,11 @@ fragment. They only shape the map; they never affect the matched byte counts.
 python ../tools/padding_map.py config/steam-252084-versus.json (Join-Path $game $t.file) padding_maps/steam-252084-versus.txt function_maps/steam-252084-versus.txt function_maps/steam-252084-versus.tables.txt
 ```
 
+## Switch tables
+
+A switch keeps its jump table in the code section, after the instructions that a linked unit's `size` covers. The verifier compares every entry with retail. The reports therefore count those entries with the unit (`matched_table_bytes`). `tools/unit_tables.py` finds them from the committed record alone.
+The byte selector tables of two-level switches are compared as well. They stay uncounted, because no record holds their length.
+
 ## Assembly maps
 
 `assembly_maps/<target>.tsv` lists the routines that were written in assembly, with the evidence for each. The total of a target leaves them out.

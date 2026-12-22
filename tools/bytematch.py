@@ -9,6 +9,7 @@ from function_map import load as load_function_map, unmatched_functions
 from padding_map import target_padding
 from progress import EDITIONS, ROOT, summary, write
 from manifests import load_target
+from unit_tables import table_bytes, target_tables
 
 
 def code_measures(total, matched, functions=0, matched_functions=0):
@@ -42,10 +43,11 @@ def build_report(folder, target):
     described = 0
     totals = {key: [0, 0, 0, 0] for key in CATEGORIES}
     assembly = target_assembly(folder, target)
+    tables = target_tables(folder, target)
     for unit in target["units"]:
         if inside(unit, assembly):
             continue
-        size = unit["size"]
+        size = unit["size"] + table_bytes(tables, unit)
         verified = "match" in unit and unit.get("recipe_evidence") is not None
         measures = code_measures(size, size if verified else 0, 1, int(verified))
         source = next(path for path in unit["inputs"] if path.lower().endswith((".c", ".cpp")))
@@ -75,6 +77,8 @@ def build_report(folder, target):
         spans += target_padding(folder, target, spans)
         # Assembly routines are outside the total as well.
         spans += assembly
+        # A unit's proved switch tables are drawn with the unit.
+        spans += [interval for proved in tables.values() for interval in proved]
         pending, leftover = unmatched_functions(target["image"]["size"], code, spans,
                                                 load_function_map(function_map, target["image"]["sha256"]),
                                                 address=lambda offset: virtual_address(target, offset))

@@ -28,6 +28,7 @@ from link_coff_rtti_vtables import check_rtti_spec, link_rtti_function
 from manifests import load_target, save_receipt
 from assembly_map import inside, target_assembly
 from padding_map import target_padding
+from unit_tables import table_bytes, target_tables
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -315,7 +316,11 @@ def summary(folder, target):
         total -= sum(end - begin for begin, end in assembly)
     if len({identity(u["id"]) for u in units}) != len(units):
         raise ValueError("duplicate unit id")
-    matched_bytes = matched_units = candidate_bytes = candidate_units = 0
+    # Switch tables behind a function count with its unit when the unit's receipt proves them.
+    tables = target_tables(folder, target)
+    if not all(contains(code if complete else executable, r) for proved in tables.values() for r in proved):
+        raise ValueError("switch table outside the target's measured code")
+    matched_bytes = matched_units = matched_table_bytes = candidate_bytes = candidate_units = 0
     file_cache = {}
     for unit in units:
         if "rebuilt_symbol" in unit:
@@ -334,16 +339,18 @@ def summary(folder, target):
                 raise ValueError(f"{unit['id']}: changed build inputs; reverify this unit")
             digest(unit["match"]["bytes_sha256"])
             if unit.get("recipe_evidence") is not None:
-                matched_bytes += unit["size"]
+                matched_bytes += unit["size"] + table_bytes(tables, unit)
+                matched_table_bytes += table_bytes(tables, unit)
                 matched_units += 1
             elif not inside(unit, assembly):
-                candidate_bytes += unit["size"]
+                candidate_bytes += unit["size"] + table_bytes(tables, unit)
                 candidate_units += 1
     return dict(id=identity(target["id"]), label=target["label"], scope=target["scope"],
                 sha256=image_hash, matched_bytes=matched_bytes, total_bytes=total,
                 matched_units=matched_units, candidate_bytes=candidate_bytes, candidate_units=candidate_units,
                 percent=round(100 * matched_bytes / total, 6) if total else None,
                 evidence=f"{folder.name}/config/{target['id']}.json",
+                **({"matched_table_bytes": matched_table_bytes} if matched_table_bytes else {}),
                 **({"padding_bytes": sum(end - begin for begin, end in padding)} if padding else {}),
                 **({"assembly_bytes": sum(end - begin for begin, end in assembly)} if assembly else {}))
 
