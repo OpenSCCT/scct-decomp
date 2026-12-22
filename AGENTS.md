@@ -318,7 +318,9 @@ revisit it. It extends the ruling of 2026-11-29 to VC6. The checker is unchanged
   the three blocks of [versus-vc6-9044.md](pc/evidence/versus-vc6-9044.md), and it cites that note. Reason: the
   earlier exclusion rested on a misreading. The Rich header lists 71 C++ objects with exactly the stamp the project's VC6
   toolset writes, beside the single build 8799 object that the older note mentions.
-- VC6 units outside those blocks, MSVC 19.x units and `ORIGINAL-ASM` units stay uncounted.
+- **The unwind section of such a unit counts with it** and cites [versus-vc6-unwind.md](pc/evidence/versus-vc6-unwind.md).
+  The compiler emits it together with its function. The linker placed it outside the blocks.
+- Other VC6 units outside those blocks, MSVC 19.x units and `ORIGINAL-ASM` units stay uncounted.
 - The [match] rules are untouched: these units are `MATCH-PENDING` when their source fails one.
 
 ### Ruling, 2026-12-22: padding
