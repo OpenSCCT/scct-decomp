@@ -229,12 +229,20 @@ public:
 // A dynamic array of T.
 template<class T> class TArray : public FArray {
 public:
+    TArray() {}
+    TArray(const TArray &Other);
     ~TArray();
     T &operator()(INT Index) { return ((T *)Data)[Index]; }
     INT Num() const { return ArrayNum; }
     void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
     void InsertZeroed(INT Index, INT Count) { FArray::InsertZeroed(Index, Count, sizeof(T)); }
     void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
+};
+
+// An array that knows the object it belongs to.
+template<class T> class TTransArray : public TArray<T> {
+public:
+    UObject *Owner;
 };
 
 // A dynamic string: an array of TCHAR that includes the terminating zero.
@@ -697,12 +705,12 @@ public:
     virtual void VirtualSlot69();
     virtual void VirtualSlot70();
     virtual void VirtualSlot71();
-    virtual void VirtualSlot72();
+    virtual void SetPhysics(BYTE NewPhysics, AActor *NewFloor, const FVector &NewFloorVector);
     virtual void VirtualSlot73();
     virtual void VirtualSlot74();
     virtual void VirtualSlot75();
     virtual void VirtualSlot76();
-    virtual void VirtualSlot77();
+    virtual void VirtualSlot77(FLOAT &Radius, FLOAT &Height);
 
     FMatrix HardRelMatrix;
     FVector OctreeBoxCenter;
@@ -2523,8 +2531,8 @@ public:
     UBOOL __stdcall DestroyActor(AActor *Actor, UBOOL bNetForce);
 
     BYTE             unk_28[0x4];
-    TArray<AActor *> Actors;
-    BYTE             unk_38[0x5c - 0x38];
+    TTransArray<AActor *> Actors;
+    BYTE             unk_3c[0x5c - 0x3c];
     TArray<AActor *> DynamicActors;     // name invented
     BYTE             unk_68[0xf0 - 0x68];
     UEngine         *Engine;
@@ -2632,6 +2640,9 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+    virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
     void FindLaserEnd();      // name invented
     void eventDetectedPawn(ASBasePawn *HitActor);
     DECLARE_NATIVE(execCheckPresence)
@@ -2659,6 +2670,14 @@ public:
 // SBase.SCamera: 0x3c0 bytes
 class ASCamera : public ASBasicGamePlayObject {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+    virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
+    virtual UBOOL IsNetRelevantFor(APlayerController *RealViewer, AActor *Viewer,
+                                   const FVector &SrcLocation);
     UBOOL CheckPresence();    // name invented
     DECLARE_NATIVE(execCheckPresence)
 
@@ -2730,6 +2749,12 @@ public:
 // SBase.SGadTorche: 0x374 bytes
 class ASGadTorche : public ASGadget {
 public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+    virtual void VirtualSlot77(FLOAT &Radius, FLOAT &Height);
     DECLARE_NATIVE(execNativeTickTorche)
 
     FLOAT WantedNormalInfluence;
@@ -2853,6 +2878,9 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+    virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
     virtual void ProcessTouch(AActor *Other, const FVector &HitLocation, const FVector &HitNormal);
     virtual void HitWall(const FVector &HitNormal, AActor *Wall);
     DECLARE_NATIVE(execHitWall)

@@ -8,30 +8,7 @@
 
 #include <stdio.h>
 
-// The library's allocation functions, at file offsets 0x1714d0 and 0x171510.
-void* __stdcall UbiAllocate( unsigned int Size ) throw();
-void __stdcall UbiRelease( void* Memory ) throw();
-
-namespace ExtAlloc {
-    // OverrideAllocOperators: sends new and delete to the library's allocator.
-    class OverrideAllocOperators {
-    public:
-        static void* __stdcall operator new( unsigned int Size )
-        {
-            return UbiAllocate( Size );
-        }
-
-        static void __stdcall operator delete( void* Memory )
-        {
-            UbiRelease( Memory );
-        }
-
-    protected:
-        ~OverrideAllocOperators()
-        {
-        }
-    };
-}
+#include "versus_ubi_stl.h"
 
 class clExtalloc_Override_Baseclass : public virtual ExtAlloc::OverrideAllocOperators {
 public:

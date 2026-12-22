@@ -9,8 +9,8 @@ extern "C" double __cdecl sqrt(double Value);
 #pragma intrinsic(sqrt)
 inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 
-// FPropertyItem::Eval: the value of an equation whose parentheses pair up, otherwise zero.
-UBOOL FPropertyItem::Eval(FString Str, FLOAT *pResult)
+// FTreeItem::Eval: the value of an equation whose parentheses pair up, otherwise zero.
+UBOOL FTreeItem::Eval(FString Str, FLOAT *pResult)
 {
     INT NumParens = 0;
     for (INT i = 0; i < Str.Len(); i++) {
@@ -27,9 +27,9 @@ UBOOL FPropertyItem::Eval(FString Str, FLOAT *pResult)
     return 1;
 }
 
-// FPropertyItem::SubEval: reads one operand, then every operator that binds at least as tightly
+// FTreeItem::SubEval: reads one operand, then every operator that binds at least as tightly
 // as Precedence.
-UBOOL FPropertyItem::SubEval(FString *pStr, FLOAT *pResult, INT Precedence)
+UBOOL FTreeItem::SubEval(FString *pStr, FLOAT *pResult, INT Precedence)
 {
     FString Op;
     FLOAT V, W;
@@ -144,8 +144,8 @@ NextOperator:
     return 1;
 }
 
-// FPropertyItem::GrabChar: takes the first character that is not a space off the text.
-FString FPropertyItem::GrabChar(FString *pStr)
+// FTreeItem::GrabChar: takes the first character that is not a space off the text.
+FString FTreeItem::GrabChar(FString *pStr)
 {
     FString Char;
     if (pStr->Len()) {
@@ -159,8 +159,8 @@ FString FPropertyItem::GrabChar(FString *pStr)
     return Char;
 }
 
-// FPropertyItem::Val: the value of the digits a text begins with.
-FLOAT FPropertyItem::Val(FString Value)
+// FTreeItem::Val: the value of the digits a text begins with.
+FLOAT FTreeItem::Val(FString Value)
 {
     FLOAT Result = 0;
     for (INT i = 0; i < Value.Len(); i++) {
@@ -178,7 +178,7 @@ FLOAT FPropertyItem::Val(FString Value)
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
 
-void Driver_Eval(FPropertyItem *Item, FString *Texts, FLOAT *Results)
+void Driver_Eval(FTreeItem *Item, FString *Texts, FLOAT *Results)
 {
     Escape(&GMalloc);
     Item->Eval(Texts[0], &Results[0]);

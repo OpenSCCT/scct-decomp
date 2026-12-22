@@ -52,7 +52,7 @@ void MgmButtonContent::OnStateChanged(MgmWidget &Widget, INT)
 
 // MgmButtonContent::MgmButtonContent
 MgmButtonContent::MgmButtonContent()
-    : Time(0.0f), bPlaying(true), unk_45(1)
+    : Time(0.0f), bPlaying(true), bTakesInput(true)
 {
 }
 

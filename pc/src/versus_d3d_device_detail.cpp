@@ -93,9 +93,9 @@ INT UD3DRenderDevice::GetDefaultDetail(UViewport *Viewport)
 {
     DWORD Megabytes = GetVideoMemory();
     INT CardDetail = 0;
-    switch (VendorId) {
+    switch (Identifier.VendorId) {
     case VENDOR_ATI:
-        switch (DeviceId) {
+        switch (Identifier.DeviceId) {
         case 0x4242:
         case 0x4243:
         case 0x4966:
@@ -120,7 +120,7 @@ INT UD3DRenderDevice::GetDefaultDetail(UViewport *Viewport)
         }
         break;
     case VENDOR_Nvidia:
-        if (DeviceId >= 0x200 && DeviceId <= 0x202)
+        if (Identifier.DeviceId >= 0x200 && Identifier.DeviceId <= 0x202)
             CardDetail = 1;
         else
             CardDetail = 2;

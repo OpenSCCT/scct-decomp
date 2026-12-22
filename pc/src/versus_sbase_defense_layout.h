@@ -108,6 +108,13 @@ struct FVector {
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
 #endif
     FVector operator-() const { return FVector(-X, -Y, -Z); }
+    FVector operator-=(const FVector &V)
+    {
+        X -= V.X;
+        Y -= V.Y;
+        Z -= V.Z;
+        return *this;
+    }
 #ifdef VERSUS_VECTOR_ADD_CALLED   // set where retail calls the out-of-line copy
     FVector operator+=(const FVector &V);
 #else
@@ -219,6 +226,12 @@ public:
     }
     void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
     void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
+};
+
+// A dynamic array of T that belongs to an object. Name invented.
+template<class T> class TOwnedArray : public TArray<T> {
+public:
+    UObject *Owner;
 };
 
 // A dynamic string: an array of TCHAR that includes the terminating zero.
@@ -1685,6 +1698,8 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
     DECLARE_NATIVE(execTraceFire)
+    FVector GetMuzzleLocation();                // name invented
+    DWORD GetDamage(FLOAT Distance);            // name invented
     FLOAT DemiAngleDispersion;
     FLOAT DemiAngleDispersion_Coeff;
     BYTE iNbAmmoToReload;
@@ -2889,6 +2904,8 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
+    void CallScriptFunc(UObject *Object, FName FunctionName, void *Parms);
+
     FLOAT WallReboundFactor;
     FLOAT ActorReboundFactor;
     FLOAT fVitesseRotationPitch;
@@ -3045,7 +3062,7 @@ public:
     DECLARE_NATIVE(execNativeStateBrouillageTick)
     virtual void Explode(const FVector &HitLocation, const FVector &HitNormal);
     virtual void VirtualSlot80();
-    virtual void Burst(const FVector &HitNormal);   // name invented
+    virtual void Burst(const FVector &HitLocation);   // name invented
     void eventGotoBrouille();
 
     FLOAT TempsBrouillage;
@@ -3269,10 +3286,9 @@ public:
     UBOOL __stdcall DestroyActor(AActor *Actor, UBOOL bNetForce);
 
     BYTE                      unk_28[0x4];
-    TArray<AActor *>          Actors;
-    BYTE                      unk_38[0x5c - 0x38];
-    TArray<AActor *>          Pawns;            // name invented: it holds pawns only
-    BYTE                      unk_68[0x6c - 0x68];
+    TOwnedArray<AActor *>     Actors;
+    BYTE                      unk_3c[0x5c - 0x3c];
+    TOwnedArray<AActor *>     Pawns;            // name invented: it holds pawns only
     TArray<ASPlayerController *> PlayerControllers;   // name invented
     BYTE                      unk_78[0x190 - 0x78];
     DOUBLE                    TimeSeconds;

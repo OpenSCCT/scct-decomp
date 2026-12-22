@@ -20,6 +20,7 @@ public:
     virtual void VirtualSlot58();
     virtual void LocalizeText(const TCHAR *Section, const TCHAR *Package);
     void OnInitDialog();
+    void OpenChildWindow(INT InControlId, UBOOL bVisible);
 };
 
 class WWizardPage : public WDialog {

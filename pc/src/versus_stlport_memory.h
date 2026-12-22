@@ -97,6 +97,11 @@ namespace _STL {
         {
         }
 
+        T* allocate( size_t Count )
+        {
+            return rebind_allocator( *this, (T*)0 ).allocate( Count, 0 );
+        }
+
         void deallocate( T* Memory, size_t Count )
         {
             rebind_allocator( *this, (T*)0 ).deallocate( Memory, Count );

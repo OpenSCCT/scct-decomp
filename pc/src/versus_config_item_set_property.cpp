@@ -47,7 +47,7 @@ void FObjectConfigItem::SetProperty(FTreeItem *Child, const TCHAR *Value)
         if (Item->Parent && Item->Parent->IsProperty())
             Struct = Cast<UStructProperty>(static_cast<FPropertyItem *>(Item->Parent)->Property);
         UObject::GlobalSetProperty(Value, Class, Item->Property,
-            Struct ? Struct->Offset + Item->Property->Offset : Item->Property->Offset, unk_68);
+            Struct ? Struct->Offset + Item->Property->Offset : Item->Property->Offset, Immediate);
     }
     if (OwnerProperties->NotifyHook)
         OwnerProperties->NotifyHook->NotifyPostChange(OwnerProperties);

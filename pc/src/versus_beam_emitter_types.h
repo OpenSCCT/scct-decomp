@@ -77,24 +77,40 @@ struct FVector {
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
     FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
     FVector operator-() const { return FVector(-X, -Y, -Z); }
-#ifdef VECTOR_SUBTRACT_CALLED
-    FVector operator-(const FVector &V) const;              // RVA 0x405d0
-#else
     FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-#endif
     FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
     FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
     FVector operator^(const FVector &V) const
     {
         return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
     }
+    void operator+=(const FVector &V)
+    {
+        X += V.X;
+        Y += V.Y;
+        Z += V.Z;
+    }
+    void operator*=(FLOAT Scale)
+    {
+        X *= Scale;
+        Y *= Scale;
+        Z *= Scale;
+    }
     UBOOL Normalize();
+    FVector TransformPointBy(const struct FCoords &Coords) const;           // RVA 0x40b20
+    FVector RotateAngleAxis(const INT Angle, const FVector &Axis) const;    // RVA 0x40ba0
 };
+
+inline FVector operator*(FLOAT Scale, const FVector &V)
+{
+    return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
+}
 
 struct FPlane : public FVector {
     FLOAT W;
 
     FPlane() {}
+    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
     FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
 };
 

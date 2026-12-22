@@ -26,7 +26,7 @@ void UD3DRenderDevice::UpdateGamma(UViewport *Viewport)
     FLOAT Gamma = Clamp(Viewport->GetOuterUClient()->Gamma, 0.f, 1.5f);
     FLOAT Brightness = Clamp(Viewport->GetOuterUClient()->Brightness, 0.f, 0.8f);
     FLOAT Contrast = Clamp(Viewport->GetOuterUClient()->Contrast, 0.f, 0.8f);
-    if (Direct3DDevice8 && (Caps2 & D3DCAPS2_FULLSCREENGAMMA)) {
+    if (Direct3DDevice8 && (Caps.Caps2 & D3DCAPS2_FULLSCREENGAMMA)) {
         D3DGAMMARAMP Ramp;
         for (INT i = 0; i < 256; i++) {
             INT Value = Clamp(appRound(appPow(i / 255.f, 1.f / Gamma) * (Contrast + 0.5f) * 65535.f

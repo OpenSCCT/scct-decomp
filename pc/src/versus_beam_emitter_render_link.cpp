@@ -1,0 +1,64 @@
+// versus_beam_emitter_render_link.cpp -- functions a beam emitter calls to draw itself
+//
+// Link context: these bodies give the calls their register conventions. Each one is recorded in a
+// unit of its own at the RVA given above it.
+#include "versus_beam_emitter_render_types.h"
+
+extern "C" __declspec(dllimport) int __cdecl rand(void);
+inline FLOAT appFrand() { return rand() * (1.0f / 32767.0f); }
+
+// RVA 0xaf050
+__declspec(noinline) FVector FRangeVector::GetRand()
+{
+    FLOAT RandomZ = appFrand();
+    FLOAT RandomY = appFrand();
+    FLOAT RandomX = appFrand();
+    return FVector(X.Min + (X.Max - X.Min) * RandomX, Y.Min + (Y.Max - Y.Min) * RandomY,
+                   Z.Min + (Z.Max - Z.Min) * RandomZ);
+}
+
+// RVA 0x7c470
+__declspec(noinline) FCoords FCoords::operator+(const FVector &Point) const
+{
+    FCoords Result(*this);
+    Result.Origin += Point;
+    return Result;
+}
+
+// RVA 0x40ba0
+__declspec(noinline) FVector FVector::RotateAngleAxis(const INT Angle, const FVector &Axis) const
+{
+    FLOAT S, C;
+    GMath.SinCos(Angle, &S, &C);
+
+    const FLOAT XS = Axis.X * S;
+    const FLOAT YS = Axis.Y * S;
+    const FLOAT ZS = Axis.Z * S;
+
+    const FLOAT OMC = 1.0f - C;
+
+    const FLOAT XY = (Axis.Y * Axis.X) * OMC;
+    const FLOAT YZ = (Axis.Z * Axis.Y) * OMC;
+    const FLOAT ZX = (Axis.Z * Axis.X) * OMC;
+
+    return FVector(
+        ((Axis.X * Axis.X) * OMC + C) * X + (XY - ZS) * Y + (ZX + YS) * Z,
+        (XY + ZS) * X + ((Axis.Y * Axis.Y) * OMC + C) * Y + (YZ - XS) * Z,
+        (ZX - YS) * X + (YZ + XS) * Y + ((Axis.Z * Axis.Z) * OMC + C) * Z);
+}
+
+extern unsigned __int64 GCacheIdCounter;
+inline unsigned __int64 MakeCacheId(INT Kind) { return GCacheIdCounter++ * 0x100 + Kind; }
+
+// RVA 0xb29a0
+__declspec(noinline) UnnamedClass_b29a0::UnnamedClass_b29a0()
+{
+    CacheId = MakeCacheId(0xe1);
+}
+
+// RVA 0x1126e0
+__declspec(noinline) FRawIndexBuffer::FRawIndexBuffer()
+{
+    CacheId = MakeCacheId(0xe2);
+    Revision = 0;
+}

@@ -15,9 +15,17 @@ void FUbiClient::AddStandingsRequest(INT Query, INT Attempt, INT C, INT Ladder)
     Requests(Index).Type = UBIREQ_Standings;
     Requests(Index).Timeout = appSeconds() + GRequestTimeouts[UBIREQ_Standings];
     FUbiRequest *Request = &Requests(Index);
-    Request->Timeout = appSeconds() + Attempt * GRequestRetryDelays[UBIREQ_Standings];
+    // The parentheses round the cast are needed: the compiler keeps them, and stores the sum later.
+    Request->Timeout = ((FLOAT)appSeconds()) + Attempt * GRequestRetryDelays[UBIREQ_Standings];
     Request->unk_8 = Attempt;
     Request->unk_c = Query;
     Request->unk_10 = C;
     Request->unk_14 = Ladder;
+}
+
+// Scaffolding for the link, not part of the unit.
+void Driver_AddStandingsRequest(FUbiClient *Client, const INT *Values)
+{
+    Client[0].AddStandingsRequest(Values[0], Values[1], Values[2], Values[3]);
+    Client[1].AddStandingsRequest(Values[4], Values[5], Values[6], Values[7]);
 }

@@ -79,6 +79,11 @@ struct FVector {
     FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
     UBOOL IsZero() const;
+    FVector operator/(FLOAT Scale) const
+    {
+        FLOAT RScale = 1.0f / Scale;
+        return FVector(X * RScale, Y * RScale, Z * RScale);
+    }
     UBOOL operator!=(const FVector &V) const { return X != V.X || Y != V.Y || Z != V.Z; }
     FVector operator^(const FVector &V) const
     {
@@ -3048,8 +3053,8 @@ struct FCheckResult {
     FLOAT         Time;
     INT           Item;
     UObject      *Material;
+    BYTE          unk_30[0x4];
     UBOOL         bNonBlocking;
-    BYTE          unk_34[0x4];
 
     FCheckResult() {}
     FCheckResult(FLOAT InTime, FCheckResult *InNext);

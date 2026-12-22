@@ -19,6 +19,9 @@ template <class T> struct TFontArray {
     T *Data;
     INT ArrayNum;
     INT ArrayMax;
+
+    INT Num() const { return ArrayNum; }
+    const T &operator()(INT Index) const { return Data[Index]; }
 };
 
 class UFont : public UObject {
@@ -52,11 +55,10 @@ public:
     {
         Width = 0;
         Height = 0;
-        TCHAR Ch = RemapChar(InCh);
-        if (Ch < Characters.ArrayNum) {
-            const FFontCharacter &Glyph = Characters.Data[Ch];
-            Width = Glyph.USize;
-            Height = Glyph.VSize;
+        INT Ch = RemapChar(InCh);
+        if (Ch < Characters.Num()) {
+            Width = Characters(Ch).USize;
+            Height = Characters(Ch).VSize;
         }
     }
 };

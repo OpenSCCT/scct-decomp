@@ -279,6 +279,119 @@
     }
   },
   {
+    "id": "versus-config-read-text",
+    "offset": 66816,
+    "size": 28,
+    "inputs": [
+      "src/versus_config_cache_text.cpp",
+      "src/versus_config_cache_sections.h",
+      "src/versus_core_misc.h"
+    ],
+    "rebuilt_symbol": "?ReadText@FConfigCacheIni@@UAEXPBGKAAVFString@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_config_cache_text_70lxgf.obj src/versus_config_cache_text.cpp",
+    "identification": "Slot of the config cache vtable; the name is descriptive and invented.",
+    "link_bindings": {
+      "?Find@FConfigCacheIni@@QAEPAVFConfigFile@@PBGK@Z": {
+        "va": 277939520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ProcessInputFileContents@FConfigFile@@QAEXAAVFString@@@Z": {
+        "va": 277936432,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Text@@YAXPAXPBG@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??0TMapFConfigFile@@QAE@XZ",
+        "??1FSectionPairArray@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Alloc@@YAPAXH@Z",
+        "?ConfigEquals@@3QBGB",
+        "?ConfigParseTag@@3QBGB",
+        "?Detach@FConfigCacheIni@@UAEXPBG@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?EmptySection@FConfigCacheIni@@UAEXPBGK0@Z",
+        "?EmptyString@@3QBGB",
+        "?Escape@@YAXPAX@Z",
+        "?Find@FConfigCacheIni@@QAEPAVFConfigFile@@PBGK@Z",
+        "?Flush@FConfigCacheIni@@UAEXKPBG@Z",
+        "?GCRCTable@@3PAKA",
+        "?GFileManager@@3PAVFFileManager@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GNull@@3PAVFOutputDevice@@A",
+        "?GetBool@FConfigCacheIni@@UAEKPBGK0AAK0@Z",
+        "?GetFloat@FConfigCacheIni@@UAEKPBGK0AAM0@Z",
+        "?GetInt@FConfigCacheIni@@UAEKPBGK0AAH0@Z",
+        "?GetSection@FConfigCacheIni@@UAEKPBGKPAGH0@Z",
+        "?GetSectionPrivate@FConfigCacheIni@@UAEPAVFConfigSection@@PBGKKK0@Z",
+        "?GetStr@FConfigCacheIni@@UAEPBGPBGK00@Z",
+        "?Init@FConfigCacheIni@@UAEXPBG0K@Z",
+        "?SetBool@FConfigCacheIni@@UAEXPBGK0K0@Z",
+        "?SetFloat@FConfigCacheIni@@UAEXPBGK0M0@Z",
+        "?SetInt@FConfigCacheIni@@UAEXPBGK0H0@Z",
+        "?SetString@FConfigCacheIni@@UAEXPBGK000@Z",
+        "?Shrink@FArray@@QAEXH@Z",
+        "?UnloadFile@FConfigCacheIni@@UAEXPBG@Z",
+        "?Virtual15@FConfigCacheIni@@UAEXXZ",
+        "?Virtual16@FConfigCacheIni@@UAEXXZ",
+        "?Virtual17@FConfigCacheIni@@UAEXXZ",
+        "?Virtual18@FConfigCacheIni@@UAEXXZ",
+        "?WriteToText@FConfigFile@@QAEXAAVFString@@@Z",
+        "?appStrncpy@@YAPAGPAGPBGH@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp___wcsicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcslen",
+        "__imp__wcsstr"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          11,
+          "rel32",
+          "?Find@FConfigCacheIni@@QAEPAVFConfigFile@@PBGK@Z"
+        ],
+        [
+          21,
+          "rel32",
+          "?ProcessInputFileContents@FConfigFile@@QAEXAAVFString@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?Find@FConfigCacheIni@@QAEPAVFConfigFile@@PBGK@Z": 268441662,
+        "?ProcessInputFileContents@FConfigFile@@QAEXAAVFString@@@Z": 268439760
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-f930"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "58dd979b08e7e84186e0e8d23e68596ece173c73c571ffd797e0b6656ae54006",
+      "inputs_sha256": "eb0597a3608cc3d7614b2b2d810e7aab1ec572a3406e681fa10a26519b3e9cfa"
+    }
+  },
+  {
     "id": "versus-config-cache-find",
     "offset": 66880,
     "size": 550,
@@ -767,6 +880,248 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-config-unload-file",
+    "offset": 67696,
+    "size": 35,
+    "inputs": [
+      "src/versus_config_cache_files.cpp",
+      "src/versus_config_cache_sections.h",
+      "src/versus_core_misc.h",
+      "src/versus_core_link.cpp",
+      "src/versus_config_file_map_link.cpp"
+    ],
+    "rebuilt_symbol": "?UnloadFile@FConfigCacheIni@@UAEXPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_config_cache_files_70lxgf.obj src/versus_config_cache_files.cpp",
+    "identification": "Slots of the config cache vtable; names from the slot order and what each does.",
+    "link_bindings": {
+      "?Find@FConfigCacheIni@@QAEPAVFConfigFile@@PBGK@Z": {
+        "va": 277939520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@TMapFConfigFile@@QAEHPBG@Z": {
+        "va": 277956112,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Files@@YAXPAXPBG@Z"
+      ],
+      "stubs": [
+        "??0FSectionPairArray@@QAE@ABV0@@Z",
+        "??0FString@@QAE@ABV0@@Z",
+        "??0FString@@QAE@PBG@Z",
+        "??0FSubPair@@QAE@ABU0@@Z",
+        "??1FConfigSection@@QAE@XZ",
+        "??1FSectionPairArray@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??1FSubPairArray@@QAE@XZ",
+        "??1TPairArray@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?EmptySection@FConfigCacheIni@@UAEXPBGK0@Z",
+        "?EmptyString@@3QBGB",
+        "?Escape@@YAXPAX@Z",
+        "?Find@FConfigCacheIni@@QAEPAVFConfigFile@@PBGK@Z",
+        "?Flush@FConfigCacheIni@@UAEXKPBG@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GetBool@FConfigCacheIni@@UAEKPBGK0AAK0@Z",
+        "?GetFloat@FConfigCacheIni@@UAEKPBGK0AAM0@Z",
+        "?GetInt@FConfigCacheIni@@UAEKPBGK0AAH0@Z",
+        "?GetSection@FConfigCacheIni@@UAEKPBGKPAGH0@Z",
+        "?GetSectionPrivate@FConfigCacheIni@@UAEPAVFConfigSection@@PBGKKK0@Z",
+        "?GetStr@FConfigCacheIni@@UAEPBGPBGK00@Z",
+        "?Init@FConfigCacheIni@@UAEXPBG0K@Z",
+        "?LoadConfigFile@@YAXPAVFConfigFile@@ABVFString@@@Z",
+        "?Logf_LogFlushParam@@3QBGB",
+        "?ReadText@FConfigCacheIni@@UAEXPBGKAAVFString@@@Z",
+        "?Rehash@FConfigSection@@QAEXXZ",
+        "?Rehash@FConfigSectionMap@@QAEXXZ",
+        "?SetBool@FConfigCacheIni@@UAEXPBGK0K0@Z",
+        "?SetFloat@FConfigCacheIni@@UAEXPBGK0M0@Z",
+        "?SetInt@FConfigCacheIni@@UAEXPBGK0H0@Z",
+        "?SetString@FConfigCacheIni@@UAEXPBGK000@Z",
+        "?Virtual15@FConfigCacheIni@@UAEXXZ",
+        "?Virtual16@FConfigCacheIni@@UAEXXZ",
+        "?Virtual17@FConfigCacheIni@@UAEXXZ",
+        "?Virtual18@FConfigCacheIni@@UAEXXZ",
+        "?WriteText@FConfigCacheIni@@UAEXPBGKAAVFString@@@Z",
+        "?appStrfind@@YAPBGPBG0@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp__memmove"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          12,
+          "rel32",
+          "?Find@FConfigCacheIni@@QAEPAVFConfigFile@@PBGK@Z"
+        ],
+        [
+          26,
+          "rel32",
+          "?Remove@TMapFConfigFile@@QAEHPBG@Z"
+        ]
+      ],
+      "symbols": {
+        "?Find@FConfigCacheIni@@QAEPAVFConfigFile@@PBGK@Z": 268440941,
+        "?Remove@TMapFConfigFile@@QAEHPBG@Z": 268440704
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-core-link",
+        "inputs": [
+          "src/versus_core_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_core_link_ctx.obj src/versus_core_link.cpp"
+      },
+      {
+        "id": "ctx-versus-config-file-map-link",
+        "inputs": [
+          "src/versus_config_file_map_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_config_file_map_link_ctx.obj src/versus_config_file_map_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "03ec2a7738be94db8ebbcc846fcea113fd358bca347b8c823690f613143aa02c",
+      "inputs_sha256": "d3fced9adf3792de4b18554950be45b13725c93596e394a121625cc3ec6677dc"
+    }
+  },
+  {
+    "id": "versus-config-detach",
+    "offset": 67744,
+    "size": 26,
+    "inputs": [
+      "src/versus_config_cache_files.cpp",
+      "src/versus_config_cache_sections.h",
+      "src/versus_core_misc.h",
+      "src/versus_core_link.cpp",
+      "src/versus_config_file_map_link.cpp"
+    ],
+    "rebuilt_symbol": "?Detach@FConfigCacheIni@@UAEXPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_config_cache_files_70lxgf.obj src/versus_config_cache_files.cpp",
+    "identification": "Slots of the config cache vtable; names from the slot order and what each does.",
+    "link_bindings": {
+      "?Find@FConfigCacheIni@@QAEPAVFConfigFile@@PBGK@Z": {
+        "va": 277939520,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Files@@YAXPAXPBG@Z"
+      ],
+      "stubs": [
+        "??0FSectionPairArray@@QAE@ABV0@@Z",
+        "??0FString@@QAE@ABV0@@Z",
+        "??0FString@@QAE@PBG@Z",
+        "??0FSubPair@@QAE@ABU0@@Z",
+        "??1FConfigSection@@QAE@XZ",
+        "??1FSectionPairArray@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??1FSubPairArray@@QAE@XZ",
+        "??1TPairArray@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?EmptySection@FConfigCacheIni@@UAEXPBGK0@Z",
+        "?EmptyString@@3QBGB",
+        "?Escape@@YAXPAX@Z",
+        "?Find@FConfigCacheIni@@QAEPAVFConfigFile@@PBGK@Z",
+        "?Flush@FConfigCacheIni@@UAEXKPBG@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GetBool@FConfigCacheIni@@UAEKPBGK0AAK0@Z",
+        "?GetFloat@FConfigCacheIni@@UAEKPBGK0AAM0@Z",
+        "?GetInt@FConfigCacheIni@@UAEKPBGK0AAH0@Z",
+        "?GetSection@FConfigCacheIni@@UAEKPBGKPAGH0@Z",
+        "?GetSectionPrivate@FConfigCacheIni@@UAEPAVFConfigSection@@PBGKKK0@Z",
+        "?GetStr@FConfigCacheIni@@UAEPBGPBGK00@Z",
+        "?Init@FConfigCacheIni@@UAEXPBG0K@Z",
+        "?LoadConfigFile@@YAXPAVFConfigFile@@ABVFString@@@Z",
+        "?Logf_LogFlushParam@@3QBGB",
+        "?ReadText@FConfigCacheIni@@UAEXPBGKAAVFString@@@Z",
+        "?Rehash@FConfigSection@@QAEXXZ",
+        "?Rehash@FConfigSectionMap@@QAEXXZ",
+        "?SetBool@FConfigCacheIni@@UAEXPBGK0K0@Z",
+        "?SetFloat@FConfigCacheIni@@UAEXPBGK0M0@Z",
+        "?SetInt@FConfigCacheIni@@UAEXPBGK0H0@Z",
+        "?SetString@FConfigCacheIni@@UAEXPBGK000@Z",
+        "?Virtual15@FConfigCacheIni@@UAEXXZ",
+        "?Virtual16@FConfigCacheIni@@UAEXXZ",
+        "?Virtual17@FConfigCacheIni@@UAEXXZ",
+        "?Virtual18@FConfigCacheIni@@UAEXXZ",
+        "?WriteText@FConfigCacheIni@@UAEXPBGKAAVFString@@@Z",
+        "?appStrfind@@YAPBGPBG0@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp__memmove"
+      ],
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
+      "fields": [
+        [
+          8,
+          "rel32",
+          "?Find@FConfigCacheIni@@QAEPAVFConfigFile@@PBGK@Z"
+        ]
+      ],
+      "symbols": {
+        "?Find@FConfigCacheIni@@QAEPAVFConfigFile@@PBGK@Z": 268440941
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-core-link",
+        "inputs": [
+          "src/versus_core_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_core_link_ctx.obj src/versus_core_link.cpp"
+      },
+      {
+        "id": "ctx-versus-config-file-map-link",
+        "inputs": [
+          "src/versus_config_file_map_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_config_file_map_link_ctx.obj src/versus_config_file_map_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9ead363a50117e11fdf55e4640d05dacd426467634179d8815679af10ffd0f74",
+      "inputs_sha256": "bfe83bbc9f5c610c5ea756300a70592428d53b854b3326bf03f1398e9a51e9df"
     }
   },
   {

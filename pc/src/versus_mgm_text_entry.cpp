@@ -26,7 +26,7 @@ MgmChild *MgmTextEntry::FindLabel() const
 }
 
 // MgmTextEntry::PlaceCaret
-void MgmTextEntry::PlaceCaret(INT, const MgmPoint &Position)
+void MgmTextEntry::PlaceCaret(MgmWidget &, const MgmPoint &Position)
 {
     MgmChild *Child = FindLabel();
     if (Child) {
@@ -55,7 +55,7 @@ void MgmTextEntry::PlaceCaret(INT, const MgmPoint &Position)
 
 // MgmTextEntry::MgmTextEntry
 MgmTextEntry::MgmTextEntry()
-    : Time(0.0f), bPlaying(true), unk_54(0), CaretIndex(0), bEditing(false)
+    : Time(0.0f), bPlaying(true), Limit(0), CaretIndex(0), bEditing(false)
 {
     Keyframe = new MgmPositionKeyframe;
 }

@@ -3,15 +3,10 @@
 
 #include "versus_mesh_striper.h"
 
-// FAKEMATCH: the original declares these two methods in MeshStrip itself; versus_mesh_striper.h
-// does not have them.
+// FAKEMATCH: the original declares this method in MeshStrip itself; versus_mesh_striper.h
+// does not have it.
 class MeshStripChecks : public MeshStrip {
 public:
-    bool IsMarked(const MeshFace *Face)
-    {
-        return Face->StripId >= 0 || (TrialId >= 0 && Face->TrialId == TrialId);
-    }
-
     bool HasNewVertex(MeshFaceList &Faces, MeshFace *Face);
 };
 

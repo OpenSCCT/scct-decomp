@@ -27,8 +27,8 @@ public:
     // The compiler lays the overloads out in reverse: slot 6 takes the object, slot 7 the name.
     virtual FArchive &operator<<(FName &Name);
     virtual FArchive &operator<<(UObject *&Object);
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
+    virtual INT MapName(FName *Name);
+    virtual INT MapObject(UObject *Object);
     virtual INT Tell();
     virtual INT TotalSize();
     virtual void VirtualSlot12();
@@ -37,7 +37,7 @@ public:
     virtual void Seek(INT Position);
     virtual void AttachLazyLoader(FLazyLoader *LazyLoader);
     virtual void DetachLazyLoader(FLazyLoader *LazyLoader);
-    virtual void VirtualSlot18();
+    virtual void Precache(INT HintCount);
     virtual void VirtualSlot19();
     virtual void VirtualSlot20();
     virtual void VirtualSlot21();
@@ -63,6 +63,13 @@ public:
     INT unk_38;
     INT unk_3c;
 };
+
+// A count stored in one to five bytes.
+struct FCompactIndex {
+    INT Value;
+};
+FArchive &operator<<(FArchive &Ar, FCompactIndex &I);
+inline FCompactIndex &CompactIndex(INT &Value) { return *(FCompactIndex *)&Value; }
 
 FArchive &operator<<(FArchive &Ar, TArray<FName> &Array);
 FArchive &operator<<(FArchive &Ar, FNameEntry &Entry);
@@ -96,9 +103,9 @@ struct FObjectExport {
     SWORD HashNext;
     FName ObjectName;
     DWORD ObjectFlags;
-    INT SerialSize;
-    UObject *Object;
     INT SerialOffset;
+    UObject *Object;
+    INT SerialSize;
 
     FObjectExport() : HashNext(-1), Object(0) {}
 };
@@ -155,6 +162,7 @@ public:
 extern FFileManager *GFileManager;
 extern UBOOL GIsClient;
 extern UBOOL GIsServer;
+extern UBOOL GIsRunning;
 
 class ULinker : public UObject {
 public:
@@ -195,7 +203,11 @@ public:
     {
         Loader->Seek(Position);
     }
+    virtual void Preload(UObject *Object);
+    virtual FArchive &operator<<(FName &Name);
+    virtual FArchive &operator<<(UObject *&Object);
     virtual void AttachLazyLoader(FLazyLoader *LazyLoader);
+    virtual void DetachLazyLoader(FLazyLoader *LazyLoader);
 
     FName ExportClassPackage(INT i)
     {
@@ -238,6 +250,10 @@ public:
 
     ULinkerSave(UObject *InParent, const TCHAR *InFilename, DWORD unk_3);
     virtual void Destroy();
+    virtual FArchive &operator<<(FName &Name);
+    virtual FArchive &operator<<(UObject *&Object);
+    virtual INT MapName(FName *Name);
+    virtual INT MapObject(UObject *Object);
 };
 
 #endif // VERSUS_LINKER_TABLES_H

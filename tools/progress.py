@@ -15,6 +15,7 @@ from link_coff_code_labels import check_code_labels, with_code_labels
 from link_coff_throw_info import check_throw_info, with_throw_info
 from link_coff_type_descriptor import check_type_descriptors, with_type_descriptors
 from link_coff_switch_tail import link_switch_tail, switch_tail_site
+from link_coff_unwind import check_unwind_section, link_unwind_section
 from link_box_face_cursor import box_face_export_args, resolve_box_face_cursor
 from link_interior_objects import resolve_interior_objects
 from link_vtable_exports import resolve_vtable_exports, vtable_export_args
@@ -227,6 +228,8 @@ def inputs_digest(folder, unit, image_hash, file_cache=None, callees=()):
         check_throw_info(unit)
     if "coff_type_descriptors" in unit:
         check_type_descriptors(unit)
+    if "coff_unwind_section" in unit:
+        check_unwind_section(unit)
     if "link_bindings" in unit:
         linker = Path(__file__).with_name("link_image.py" if "ltcg_link" in unit else "link_x86.py")
         validators = [linker]
@@ -242,6 +245,8 @@ def inputs_digest(folder, unit, image_hash, file_cache=None, callees=()):
             validators.append(linker.with_name("link_coff_throw_info.py"))
         if "coff_type_descriptors" in unit:
             validators.append(linker.with_name("link_coff_type_descriptor.py"))
+        if "coff_unwind_section" in unit:
+            validators.append(linker.with_name("link_coff_unwind.py"))
         if "writable_strings" in unit.get("ltcg_link", {}):
             validators.append(linker.with_name("link_writable_strings.py"))
         if "case_selectors" in unit.get("ltcg_link", {}):
@@ -451,6 +456,8 @@ def built_unit_bytes(target, unit, output, original=None):
                 address = s["address"] + a - s["offset"]
                 if "coff_private_strings" in unit or "coff_readonly_strings" in unit:
                     return link_coff_strings(output, unit, unit["size"], address, original, **readers)
+                if "coff_unwind_section" in unit:
+                    return link_unwind_section(output, unit, address, original, **readers)
                 if "coff_switch_tail" in unit:
                     return link_switch_tail(output, unit, address, original, s["offset"] + s["size"], **readers)
                 if "coff_rtti_vtable" in unit:

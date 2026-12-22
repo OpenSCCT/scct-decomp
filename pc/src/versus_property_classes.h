@@ -72,6 +72,7 @@ public:
     virtual void Virtual24();
 
     INT GetIndex() const { return Index; }
+    const TCHAR *GetFullName(TCHAR *Str = 0) const;
     const TCHAR *GetName() const { return FName::Names(Name.Index)->Name; }
     FName GetFName() const { return Name; }
     UObject *GetOuter() const { return Outer; }

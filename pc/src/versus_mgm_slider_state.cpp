@@ -1,4 +1,4 @@
-// versus_mgm_slider_state.cpp -- range, value, part states and mouse handling of the Magma slider
+// versus_mgm_slider_state.cpp -- range, value, part states, input and drawing of the Magma slider
 
 #include "versus_mgm_slider.h"
 
@@ -99,7 +99,7 @@ void MgmSlider::UpdateKnob()
         else if (HoverPart == MGMSLIDER_Knob)
             State = 4;
         else
-            State = bLoops ? 3 : 0;
+            State = bFocused ? 3 : 0;
         Button->SetState(State, 1, Knob.Timing->GetsPlaying());
         KnobTime = Button->GetTime();
         KnobPlaying = Button->Playing;
@@ -325,7 +325,7 @@ bool MgmSlider::OnMouseReleased(MgmWidget &Widget, const MgmMouseEvent &Event)
             break;
         }
         if (GetNearestValue() != OldValue)
-            Widget.ContentChanged();
+            Widget.Press();
     }
     SetPressedPart(MGMSLIDER_None);
     SetHoverPart(Part);
@@ -341,7 +341,7 @@ bool MgmSlider::OnMouseMoved(MgmWidget &Widget, const MgmMouseEvent &Event)
         INT OldValue = GetNearestValue();
         DragTo(Event.Position);
         if (GetNearestValue() != OldValue)
-            Widget.ContentChanged();
+            Widget.Press();
     } else {
         SetHoverPart(FindPart(Event.Position));
         if (PressedPart != HoverPart)
@@ -357,4 +357,160 @@ bool MgmSlider::OnMouseLeft(MgmWidget &Widget)
     SetPressedPart(MGMSLIDER_None);
     SetHoverPart(MGMSLIDER_None);
     return false;
+}
+
+// MgmSlider::GetType
+INT MgmSlider::GetType() const
+{
+    return 10;
+}
+
+// MgmSlider::IsDragging
+bool MgmSlider::IsDragging()
+{
+    return bDragging;
+}
+
+// MgmSlider::OnMousePressed
+bool MgmSlider::OnMousePressed(MgmWidget &Widget, const MgmMouseEvent &Event)
+{
+    Widget.MousePressed(Event);
+    SetPressedPart(FindPart(Event.Position));
+    SetHoverPart(PressedPart);
+    if (PressedPart == MGMSLIDER_Knob)
+        bDragging = true;
+    return false;
+}
+
+// MgmSlider::OnStateChanged
+void MgmSlider::OnStateChanged(MgmWidget &Widget, INT)
+{
+    bool bWasFocused = bFocused;
+    bool bWasEnabled = bEnabled;
+    bool bKnobUpdated = false;
+    bFocused = Widget.bFocused;
+    bEnabled = Widget.bEnabled;
+    if (bFocused != bWasFocused) {
+        UpdateKnob();
+        bKnobUpdated = true;
+    }
+    if (bEnabled != bWasEnabled) {
+        UpdateHandle();
+        if (!bKnobUpdated)
+            UpdateKnob();
+    }
+}
+
+// MgmSlider::OnKeyDown
+bool MgmSlider::OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event)
+{
+    bool bHandled = Widget.KeyDown(Event);
+    INT OldValue = GetNearestValue();
+    switch (Event.Key) {
+    case MGMKEY_Up:
+        if (Orientation == 1 && Order == 0 && IsBelowMax())
+            Increase();
+        else if (Orientation == 1 && Order == 1 && IsAboveMin())
+            Decrease();
+        else
+            Widget.MoveFocus(MGMDIR_Up);
+        break;
+    case MGMKEY_Down:
+        if (Orientation == 1 && Order == 0 && IsAboveMin())
+            Decrease();
+        else if (Orientation == 1 && Order == 1 && IsBelowMax())
+            Increase();
+        else
+            Widget.MoveFocus(MGMDIR_Down);
+        break;
+    case MGMKEY_Left:
+        if (Orientation == 0 && Order == 0 && IsAboveMin())
+            Decrease();
+        else if (Orientation == 0 && Order == 1 && IsBelowMax())
+            Increase();
+        else
+            Widget.MoveFocus(MGMDIR_Left);
+        break;
+    case MGMKEY_Right:
+        if (Orientation == 0 && Order == 0 && IsBelowMax())
+            Increase();
+        else if (Orientation == 0 && Order == 1 && IsAboveMin())
+            Decrease();
+        else
+            Widget.MoveFocus(MGMDIR_Right);
+        break;
+    case MGMKEY_Home:
+        if (IsReversed())
+            SetWholeValue(RangeMax);
+        else
+            SetWholeValue(RangeMin);
+        break;
+    case MGMKEY_End:
+        if (IsReversed())
+            SetWholeValue(RangeMin);
+        else
+            SetWholeValue(RangeMax);
+        break;
+    }
+    SetPressedPart(MGMSLIDER_None);
+    SetHoverPart(MGMSLIDER_None);
+    bDragging = false;
+    if (GetNearestValue() != OldValue)
+        return Widget.Press();
+    return bHandled;
+}
+
+// MgmSlider::Draw
+void MgmSlider::Draw()
+{
+    Layout();
+    if (bEndsChanged) {
+        UpdateHeader();
+        UpdateFooter();
+        bEndsChanged = false;
+    }
+    MgmPositionKeyframe Position;
+    GMgmRenderState->PushColor();
+    GMgmRenderState->MultiplyColor(FMagmaColor(Keyframe->StateColor));
+    if (Header.Area) {
+        Header.Area->SetTime(HeaderTime, 0);
+        Position.Position.X = HeaderBounds.Left;
+        Position.Position.Y = HeaderBounds.Top;
+        GMgmRenderState->PushPosition(Position);
+        GMgmRenderState->PushDepth();
+        Header.Area->Render();
+        GMgmRenderState->PopDepth();
+        GMgmRenderState->PopPosition();
+    }
+    if (Footer.Area) {
+        Footer.Area->SetTime(FooterTime, 0);
+        Position.Position.X = FooterBounds.Left;
+        Position.Position.Y = FooterBounds.Top;
+        GMgmRenderState->PushPosition(Position);
+        GMgmRenderState->PushDepth();
+        Footer.Area->Render();
+        GMgmRenderState->PopDepth();
+        GMgmRenderState->PopPosition();
+    }
+    if (Handle.Area) {
+        Handle.Area->SetTime(HandleTime, 0);
+        Position.Position.X = HandleBounds.Left;
+        Position.Position.Y = HandleBounds.Top;
+        GMgmRenderState->PushPosition(Position);
+        GMgmRenderState->PushDepth();
+        Handle.Area->Render();
+        GMgmRenderState->PopDepth();
+        GMgmRenderState->PopPosition();
+    }
+    if (Knob.Area) {
+        Knob.Area->SetTime(KnobTime, 0);
+        Position.Position.X = KnobBounds.Left;
+        Position.Position.Y = KnobBounds.Top;
+        GMgmRenderState->PushPosition(Position);
+        GMgmRenderState->PushDepth();
+        Knob.Area->Render();
+        GMgmRenderState->PopDepth();
+        GMgmRenderState->PopPosition();
+    }
+    GMgmRenderState->PopColor();
 }

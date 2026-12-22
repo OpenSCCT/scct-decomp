@@ -6,6 +6,8 @@
 
 // ASBasePawn::PlayWalkingAction: puts the pawn back on the ground and selects the animations it
 // waits, walks, runs and turns with.
+// FAKEMATCH: the original is ASBasePawn::PlayWalkingAction, 0x1de840, as in
+// versus_sbase_pawn_basic_actions.cpp. This earlier, inexact body is only link context.
 void ASBasePawn::PlayWalkingAction(INT Action)
 {
     FLOAT TweenTime = 0.25f;

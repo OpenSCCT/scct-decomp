@@ -38,6 +38,8 @@ public:
 };
 extern FMalloc *GMalloc;
 
+void *appMemcpy(void *Dest, const void *Src, INT Count);
+
 class FArray {
 public:
     void *Data;
@@ -133,6 +135,7 @@ enum EName {
     NAME_Engine = 0x15,
     NAME_Camera = 0xa2,
     NAME_UnkA3 = 0xa3,
+    NAME_Package = 0x2a2,
     NAME_Class = 0x2a5,
     NAME_Unk3BE = 0x3be,
     NAME_Unk3BF = 0x3bf,
@@ -176,6 +179,9 @@ extern FFeedbackContext *GWarn;
 
 struct FGuid {
     DWORD A, B, C, D;
+
+    FGuid() {}
+    FGuid(DWORD InA, DWORD InB, DWORD InC, DWORD InD) : A(InA), B(InB), C(InC), D(InD) {}
 
     friend UBOOL operator!=(const FGuid &X, const FGuid &Y)
     {
@@ -281,6 +287,9 @@ public:
     const TCHAR *GetName() const { return *Name; }
     DWORD GetFlags() const { return ObjectFlags; }
     void SetFlags(DWORD NewFlags) { ObjectFlags |= NewFlags; }
+    void ClearFlags(DWORD OldFlags) { ObjectFlags &= ~OldFlags; }
+    ULinkerLoad *GetLinker() const { return Linker; }
+    INT GetIndex() const { return Index; }
     // The copy of IsA that retail keeps out of line, at 0x4bc0. It also accepts a missing class.
     UBOOL IsA(UClass *SomeBase) const;
     // The link passes `this` in eax, the linker in esi and the index in edx.
@@ -318,6 +327,7 @@ public:
                                          UPackageMap *Sandbox, FGuid *CompatibleGuid,
                                          UBOOL *VersionMismatch, const TCHAR *Referencer);
     static void ResetLoaders(UObject *InOuter, UBOOL DynamicOnly, UBOOL ForceLazyLoad);
+    static void BeginLoad();
     static void EndLoad();
     static void SerializeRootSet(class FArchive &Ar, DWORD KeepFlags, DWORD RequiredFlags);
     static void PurgeGarbage();
@@ -330,14 +340,11 @@ public:
     static TArray<UObject *> GObjLoaded;
 };
 
+class UStruct;
+
 class UField : public UObject {
 public:
-    UField *SuperField;
-    UField *Next;
-};
-
-class UStruct : public UField {
-public:
+    virtual void Serialize(class FArchive &Ar);
     virtual void VirtualSlot22();
     virtual void VirtualSlot23();
     virtual void Bind();
@@ -345,6 +352,12 @@ public:
     virtual void VirtualSlot26();
     virtual UStruct *GetInheritanceSuper();
 
+    UField *SuperField;
+    UField *Next;
+};
+
+class UStruct : public UField {
+public:
     UField *Children;
 
     static UClass PrivateStaticClass;
@@ -355,7 +368,9 @@ class UClass : public UStruct {
 public:
     BYTE unk_34[0x88 - 0x34];
     DWORD ClassFlags;
-    BYTE unk_8c[0x104 - 0x8c];
+    BYTE unk_8c[0xa0 - 0x8c];
+    TArray<UField *> NetFields;
+    BYTE unk_ac[0x104 - 0xac];
     void (*ClassConstructor)(void *);
 
     static UClass PrivateStaticClass;

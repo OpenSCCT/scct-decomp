@@ -307,11 +307,12 @@ inline FLOAT FCylinderPushOut(const FVector &Normal, FLOAT Radius, FLOAT HalfHei
 // ExpandPlaneByCylinder (0x146a50).
 inline FPlane ExpandPlaneByCylinder(const FPlane &Plane, const FVector &Extent)
 {
+    FLOAT PushOut = FCylinderPushOut(Plane, Extent.X, Extent.Z);
     FPlane Result;
     Result.X = Plane.X;
     Result.Y = Plane.Y;
     Result.Z = Plane.Z;
-    Result.W = Plane.W + FCylinderPushOut(Plane, Extent.X, Extent.Z);
+    Result.W = Plane.W + PushOut;
     return Result;
 }
 

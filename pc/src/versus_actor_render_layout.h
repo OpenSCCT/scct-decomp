@@ -37,15 +37,6 @@ struct FVector {
     FVector() {}
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
     FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-#ifdef VECTOR_ASSIGN
-    FVector &operator=(const FVector &V)
-    {
-        X = V.X;
-        Y = V.Y;
-        Z = V.Z;
-        return *this;
-    }
-#endif
     FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
     FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
     FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
@@ -77,6 +68,14 @@ struct FPlane : public FVector {
     FPlane() {}
     FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
     FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
+    FPlane &operator=(const FPlane &P)
+    {
+        X = P.X;
+        Y = P.Y;
+        Z = P.Z;
+        W = P.W;
+        return *this;
+    }
     FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
 };
 
@@ -380,7 +379,7 @@ public:
     INT perspectiveViewSlideBack;
     class UStaticMesh *LightBeamMesh;
     FLOAT LightBeamFalloffScale;
-    struct FConvexVolume *FrustumPointer;
+    class FConvexVolume *FrustumPointer;
     FLOAT HeatOpacity;
     FLOAT HeatRadius;
     FLOAT HeatIntensity;
@@ -657,6 +656,8 @@ class ALevelInfo : public AActor {
 public:
     BYTE unk_2f8[0x3a8 - 0x2f8];
     FLOAT ShadowDarknessScale;
+    FLOAT TimeDilation;
+    FLOAT TimeSeconds;
 };
 
 class FCollisionOctreeA {
@@ -671,7 +672,9 @@ public:
     APlayerController *Actor;
     BYTE unk_34[0x130 - 0x34];
     DOUBLE CurrentTime;
-    BYTE unk_138[0x14c - 0x138];
+    BYTE unk_138[0x148 - 0x138];
+    BYTE NextStencilBit;
+    BYTE unk_149[3];
     INT unk_14c;
 };
 
@@ -693,6 +696,7 @@ public:
     FCollisionOctreeA *Hash;
 
     ALevelInfo *GetLevelInfo() { return (ALevelInfo *)Actors(0); }
+    class AZoneInfo *GetZoneActor(INT iZone) const;
     UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
         const FVector &Start, DWORD TraceFlags, const FVector &Extent);
 };
@@ -710,6 +714,14 @@ inline void AActor::SetDrawScale(FLOAT NewScale)
 class FSceneNode {
 public:
     virtual ~FSceneNode();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
+    virtual void VirtualSlot3();
+    virtual void VirtualSlot4();
+    virtual void VirtualSlot5();
+    virtual void VirtualSlot6();
+    virtual class FMirrorSceneNode *AsMirrorSceneNode();
+    virtual void VirtualSlot8();
 
     UViewport *Viewport;
     class FRenderTarget *RenderTarget;

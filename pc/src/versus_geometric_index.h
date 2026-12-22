@@ -46,7 +46,12 @@ public:
     ~TArray() { FArray::Remove(0, ArrayNum, sizeof(T)); }
     T &operator()(INT i) { return ((T *)Data)[i]; }
     INT Add() { return FArray::Add(1, sizeof(T)); }
-    void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
+    void Empty(INT Slack)
+    {
+        for (INT i = 0; i < ArrayNum; i++)
+            (&(*this)(i))->~T();
+        FArray::Empty(sizeof(T), Slack);
+    }
     void Empty()
     {
         ArrayNum = 0;

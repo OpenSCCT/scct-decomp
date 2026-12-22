@@ -103,6 +103,8 @@ __declspec(dllimport) LONG __stdcall SendMessageX(HWND Window, UINT Message, UIN
 // No evidence is recorded for the names of these macros and conversion functions.
 #define GUnicodeOS 1
 extern "C" {
+__declspec(dllimport) LONG __stdcall SendMessageA(HWND Window, UINT Message, UINT wParam,
+    LONG lParam);
 __declspec(dllimport) INT __stdcall TextOutA(HDC DC, INT X, INT Y, const ANSICHAR *Text,
     INT Count);
 __declspec(dllimport) INT __stdcall DrawTextExA(HDC DC, ANSICHAR *Text, INT Count, RECT *Rect,
@@ -158,19 +160,25 @@ struct FRect {
     INT Width() const { return Max.X - Min.X; }
     INT Height() const { return Max.Y - Min.Y; }
     FRect operator+(const FRect &R) const;
+    FRect operator+(const FPoint &P) const { return FRect(Min + P, Max + P); }
+    FRect operator-(const FPoint &P) const { return FRect(Min - P, Max - P); }
     FRect Inner(FPoint P) const { return FRect(Min + P, Max - P); }
 };
 
 class FArchive {
 public:
-    virtual void Virtual00();
-    virtual void Virtual01();
+    virtual ~FArchive();
+    virtual void Serialize(void *Data, INT Count);
     virtual void Virtual02();
     virtual void Virtual03();
     virtual void Virtual04();
     virtual void Virtual05();
     virtual FArchive &operator<<(FName &Name);
     virtual FArchive &operator<<(UObject *&Object);
+    virtual void Virtual08();
+    virtual void Virtual09();
+    virtual void Virtual10();
+    virtual INT TotalSize();
 };
 
 class FCommandTarget {
@@ -274,27 +282,16 @@ public:
     virtual void VirtualSlot50();
     virtual void VirtualSlot51();
     virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
+    virtual void VirtualSlot53(class WDragInterceptor *Drag, UBOOL bSuccess);
     virtual UBOOL VirtualSlot54();
     virtual UBOOL VirtualSlot55();
     virtual void OnDestroy();
 
     void PerformCreateWindowEx(DWORD ExStyle, const TCHAR *WindowName, DWORD Style, INT X, INT Y,
         INT Width, INT Height, HWND Parent, HMENU Menu, HINSTANCE Instance);
-    FPoint ScreenToClient(const FPoint &InP)
-    {
-        POINT P;
-        P.x = InP.X;
-        P.y = InP.Y;
-        ::ScreenToClient(hWnd, &P);
-        return FPoint(P.x, P.y);
-    }
-    FPoint GetCursorPos()
-    {
-        FPoint Mouse;
-        ::GetCursorPos((POINT *)&Mouse);
-        return ScreenToClient(Mouse);
-    }
+    FPoint ScreenToClient(const FPoint &InP);
+    FPoint GetCursorPos();
+    FRect ClientToScreen(const FRect &InR);
     FRect GetClientRect() const
     {
         RECT R;
@@ -369,6 +366,13 @@ public:
     FDelegate ChangeDelegate;
     FDelegate SelectionChangeDelegate;
 
+    void OpenWindow(DWORD Style)
+    {
+        WWindow *Parent = OwnerWindow;
+        PerformCreateWindowEx(WS_EX_CLIENTEDGE, 0, Style, 0, 0, 0, 0, Parent->hWnd,
+            (HMENU)ControlId, (HINSTANCE)hInstance);
+        SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
+    }
     void SetSelection(INT First, INT Last) { SendMessageX(*this, EM_SETSEL, First, Last); }
     void SetModify(UBOOL bModified) { SendMessageX(*this, EM_SETMODIFY, bModified, 0); }
 };
@@ -442,7 +446,12 @@ public:
             (HMENU)ControlId, hInstanceWindow);
         SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
     }
-    INT GetCount() { return SendMessageX(*this, LB_GETCOUNT, 0, 0); }
+    // Loops that test this count are not turned over, which only a choice in the text explains.
+    INT GetCount()
+    {
+        return TCHAR_CALL_OS(SendMessageX(*this, LB_GETCOUNT, 0, 0),
+            SendMessageA(*this, LB_GETCOUNT, 0, 0));
+    }
     INT GetCurrent() { return SendMessageX(*this, LB_GETCARETINDEX, 0, 0); }
     INT FindItem(FTreeItem *Item) { return SendMessageX(*this, LB_FINDSTRING, -1, (LONG)Item); }
     FTreeItem *GetItem(INT Index)
@@ -536,6 +545,7 @@ public:
     virtual void ResizeList();
     virtual void ForceRefresh();
     virtual void BeginSplitterDrag();
+    virtual void Show(UBOOL bShow);
     void OpenWindow(HWND ParentWindow);
     void OnFinishSplitterDrag(WDragInterceptor *Drag, UBOOL bSuccess);
 };
@@ -578,7 +588,7 @@ public:
     virtual void OnItemKillFocus(UBOOL bAbort);
     virtual void AddButton(const TCHAR *Text, FDelegate Action);
     virtual void OnItemLeftMouseDown(FPoint Point);
-    virtual void VirtualSlot16(FPoint Point, INT unk);
+    virtual void OnItemRightMouseDown(FPoint Point);
     virtual INT GetIndentPixels(UBOOL bText);
     virtual FRect GetExpanderRect();
     virtual UBOOL GetSelected();
@@ -592,7 +602,7 @@ public:
     virtual BYTE *GetReadAddress(FTreeItem *Child, UBOOL bRequireSingle = 0);
     virtual void NotifyChange();
     virtual void SetProperty(FTreeItem *Child, const TCHAR *Value);
-    virtual void GetCategories(TArray<FName> &Names);
+    virtual void GetStates(TArray<FName> &Names);
     virtual UBOOL AcceptFlags(DWORD Flags);
     virtual QWORD SortIndex();
     virtual FString GetCaption();
@@ -611,6 +621,10 @@ public:
     void OnPickColor();
     INT GetDepth();
     void EmptyChildren();
+    UBOOL Eval(FString Str, FLOAT *pResult);
+    UBOOL SubEval(FString *pStr, FLOAT *pResult, INT Precedence);
+    FString GrabChar(FString *pStr);
+    FLOAT Val(FString Value);
 };
 
 // An item drawn as a raised bar above the items it heads.
@@ -645,12 +659,15 @@ public:
     UBOOL NotifyParent;
     TArray<UObject *> Objects;
 
+    // The unit of this constructor declares the flag mask as a UStruct pointer.
+    FObjectsItem(WPropertiesBase *InOwnerProperties, FTreeItem *InParent,
+        const TCHAR *InCaption, UStruct *InFlagMask, UBOOL InByCategory, UBOOL InNotifyParent);
     virtual void Serialize(FArchive &Ar);
     virtual void Expand();
     virtual BYTE *GetReadAddress(FTreeItem *Child, UBOOL bRequireSingle = 0);
     virtual void NotifyChange();
     virtual void SetProperty(FTreeItem *Child, const TCHAR *Value);
-    virtual void GetCategories(TArray<FName> &Names);
+    virtual void GetStates(TArray<FName> &Names);
     virtual UBOOL AcceptFlags(DWORD Flags);
     virtual FString GetCaption();
     virtual void SetObjects(UObject **InObjects, INT Count);
@@ -660,19 +677,19 @@ public:
 class FObjectConfigItem : public FPropertyItemBase {
 public:
     FString ClassName;
-    UBOOL Immediate;
+    FName Category;
     UClass *Class;
     UBOOL Failed;
-    INT unk_68;
+    UBOOL Immediate;
 
     FObjectConfigItem(WPropertiesBase *InOwnerProperties, FTreeItem *InParent,
-        const TCHAR *InCaption, const TCHAR *InClassName, INT InUnk68, UBOOL InImmediate);
+        const TCHAR *InCaption, const TCHAR *InClassName, UBOOL InImmediate, FName InCategory);
     virtual void Serialize(FArchive &Ar);
     virtual void OnItemSetFocus();
     virtual void Expand();
     virtual BYTE *GetReadAddress(FTreeItem *Child, UBOOL bRequireSingle = 0);
     virtual void SetProperty(FTreeItem *Child, const TCHAR *Value);
-    virtual void GetCategories(TArray<FName> &Names);
+    virtual void GetStates(TArray<FName> &Names);
     virtual UBOOL AcceptFlags(DWORD Flags);
     virtual FString GetCaption();
     void LazyLoadClass();
@@ -734,10 +751,6 @@ public:
     virtual void SendToControl();
 
     void GetPropertyText(TCHAR *Text);
-    UBOOL Eval(FString Str, FLOAT *pResult);
-    UBOOL SubEval(FString *pStr, FLOAT *pResult, INT Precedence);
-    FString GrabChar(FString *pStr);
-    FLOAT Val(FString Value);
     void OnTrackBarThumbTrack();
     void OnTrackBarThumbPosition();
     void OnArrayAdd();
@@ -746,6 +759,7 @@ public:
     void OnBrowse();
     void OnUseCurrent();
     void OnArrayEmpty();
+    void OnChooseColor();
     void OnUseColor();
     void OnFindActor();
     void OnClear();

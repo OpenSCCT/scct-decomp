@@ -75,6 +75,8 @@ public:
     virtual void KeyframeSlot1();
     virtual void KeyframeSlot2();
     virtual void CopyFrom(const MgmKeyframe *Other);
+    virtual void KeyframeSlot4();
+    virtual void GetPosition(MgmPoint &Position) const;
 
     FLOAT Rotation;
     DWORD StateColor;
@@ -93,7 +95,7 @@ public:
     virtual ~MgmArea();
     virtual void Accept(MgmVisitor &Visitor);
     virtual void Tick(FLOAT DeltaSeconds);
-    virtual void Reset();
+    virtual void Render();
     virtual INT GetType() const;
 
     MgmId GetId() const;
@@ -126,10 +128,10 @@ public:
 class MgmTiming {
 public:
     virtual void TimingSlot0();
-    virtual void TimingSlot1();
+    virtual void SetPlaying(MgmArea *Area, BYTE Value);
     virtual void Advance(FLOAT *Seconds, bool *Playing, MgmArea *Area, FLOAT DeltaSeconds);
     virtual void Start(MgmArea *Area, FLOAT Seconds, FLOAT DeltaSeconds);
-    virtual void TimingSlot4();
+    virtual void SetTime(MgmArea *Area, FLOAT Seconds);
     virtual bool GetsPlaying();
 };
 
@@ -179,6 +181,31 @@ struct MgmMouseEvent {
     MgmPoint Position;
 };
 
+// A key, or a character with no key.
+struct MgmKeyEvent {
+    INT Key;
+    wchar_t Character;
+};
+
+// Virtual key codes. The two buttons are the library's own.
+enum EMgmKey {
+    MGMKEY_None = 0,
+    MGMKEY_Backspace = 0x08,
+    MGMKEY_Enter = 0x0d,
+    MGMKEY_Escape = 0x1b,
+    MGMKEY_End = 0x23,
+    MGMKEY_Home = 0x24,
+    MGMKEY_Left = 0x25,
+    MGMKEY_Up = 0x26,
+    MGMKEY_Right = 0x27,
+    MGMKEY_Down = 0x28,
+    MGMKEY_Delete = 0x7f,
+    MGMKEY_ConfirmButton = 0x80,
+    MGMKEY_CancelButton = 0x81
+};
+
+enum EMgmDirection { MGMDIR_Up, MGMDIR_Down, MGMDIR_Left, MGMDIR_Right };
+
 enum EMgmContentType {
     MGMCONTENT_Text = 6
 };
@@ -195,15 +222,16 @@ public:
     virtual void SetPlaying(BYTE Value);
     virtual void Tick(FLOAT Seconds, FLOAT DeltaSeconds);
     virtual void SetTime(FLOAT Seconds);
-    virtual void SetPosition(const MgmPoint &Position);
-    virtual bool OnKeyDown(MgmWidget &Widget, INT Key);
-    virtual bool OnKeyUp(MgmWidget &Widget, INT Key);
+    virtual bool OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event);
+    virtual bool OnKeyUp(MgmWidget &Widget, const MgmKeyEvent &Event);
+    virtual bool OnMousePressed(MgmWidget &Widget, const MgmMouseEvent &Event);
     virtual bool OnMouseReleased(MgmWidget &Widget, const MgmMouseEvent &Event);
     virtual bool ContentSlot12(MgmWidget &Widget, const MgmMouseEvent &Event);
     virtual bool OnMouseMoved(MgmWidget &Widget, const MgmMouseEvent &Event);
     virtual bool OnMouseEntered(MgmWidget &Widget);
     virtual bool OnMouseLeft(MgmWidget &Widget);
     virtual void OnStateChanged(MgmWidget &Widget, INT unk_08);
+    virtual bool IsDragging();
 
     MgmKeyframe *Keyframe;
 };
@@ -261,12 +289,26 @@ public:
     virtual bool Press();
     virtual bool Release();
 
+    // Each tells the widget's handlers. True means one of them took the event.
+    bool KeyDown(const MgmKeyEvent &Event);
+    bool KeyUp(const MgmKeyEvent &Event);
+    bool MousePressed(const MgmMouseEvent &Event);
+    bool MouseReleased(const MgmMouseEvent &Event);
+    bool MouseMoved(const MgmMouseEvent &Event);
+    bool MouseEntered();
+    bool MouseLeft();
+
+    MgmWidget *MoveFocus(INT Direction);
+    void SetPressed(bool Value);
+    void SetHovered(bool Value);
+
     MagmaString NeighborNames[4];
     MgmWidget *Neighbors[4];
     BYTE bDefault : 1;
     BYTE bEnabled : 1;
-    BYTE bUnk_4 : 1;
+    BYTE bPressed : 1;
     BYTE bFocused : 1;
+    BYTE bHovered : 1;
     std::vector<MgmHandlerReference, MagmaAllocator<MgmHandlerReference> > Handlers;
 };
 
@@ -363,6 +405,9 @@ public:
     MgmAreaContent();
     virtual void Draw();
     virtual MgmImageRegion &GetBounds(MgmImageRegion &Bounds);
+    virtual void SetPlaying(BYTE Value);
+    virtual void Tick(FLOAT Seconds, FLOAT DeltaSeconds);
+    virtual void SetTime(FLOAT Seconds);
 
     void SetOverrides(MgmChild *Child);
     void ClearOverrides();
@@ -381,11 +426,18 @@ public:
     MgmButtonContent();
     virtual void Draw();
     virtual MgmImageRegion &GetBounds(MgmImageRegion &Bounds);
+    virtual void Tick(FLOAT Seconds, FLOAT DeltaSeconds);
+    virtual bool OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event);
+    virtual bool OnKeyUp(MgmWidget &Widget, const MgmKeyEvent &Event);
+    virtual bool OnMousePressed(MgmWidget &Widget, const MgmMouseEvent &Event);
+    virtual bool OnMouseReleased(MgmWidget &Widget, const MgmMouseEvent &Event);
+    virtual bool OnMouseEntered(MgmWidget &Widget);
+    virtual bool OnMouseLeft(MgmWidget &Widget);
     virtual void OnStateChanged(MgmWidget &Widget, INT unk_08);
 
     FLOAT Time;
     bool bPlaying;
-    BYTE unk_45;
+    bool bTakesInput;
 };
 
 // A font, as a label uses it.
@@ -396,6 +448,10 @@ public:
     virtual void FontSlot2();
     virtual void FontSlot3();
     virtual INT GetCharacterWidth(wchar_t Character);
+    virtual INT GetTextWidth(const wchar_t *Text);
+
+    BYTE unk_04[0x45];
+    BYTE LineHeight;
 };
 
 // A line of text.
@@ -411,11 +467,18 @@ public:
 class MgmTextEntry : public MgmContent {
 public:
     MgmTextEntry();
+    virtual void Draw();
+    virtual INT GetType() const;
+    virtual MgmImageRegion &GetBounds(MgmImageRegion &Bounds);
     virtual void Tick(FLOAT Seconds, FLOAT DeltaSeconds);
+    virtual bool OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event);
+    virtual bool OnMousePressed(MgmWidget &Widget, const MgmMouseEvent &Event);
+    virtual bool OnMouseEntered(MgmWidget &Widget);
+    virtual bool OnMouseLeft(MgmWidget &Widget);
     virtual void OnStateChanged(MgmWidget &Widget, INT unk_08);
 
     MgmChild *FindLabel() const;
-    void PlaceCaret(INT unk_04, const MgmPoint &Position);
+    void PlaceCaret(MgmWidget &Widget, const MgmPoint &Position);
     void BeginEdit();
     void EndEdit(bool bRestore);
 
@@ -424,7 +487,7 @@ public:
     MgmAreaLink Background;
     MgmAreaLink Caret;
     MagmaWideString Text;
-    short unk_54;
+    short Limit;
     short CaretIndex;
     bool bEditing;
     MagmaWideString SavedText;

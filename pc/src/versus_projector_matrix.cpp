@@ -1,0 +1,111 @@
+// versus_projector_matrix.cpp -- the frustum and texture matrix of a projector (Versus)
+#include "versus_projector_matrix.h"
+
+// AProjector::CalcMatrix
+void AProjector::CalcMatrix()
+{
+    if (!ProjTexture)
+        return;
+
+    FCoords Coords = GMath.UnitCoords / Rotation;
+    FVector Forward = Coords.XAxis;
+    FVector Up = Coords.ZAxis;
+    FVector Left = -Coords.YAxis;
+
+    FLOAT USize = ProjTexture->MaterialUSize() * DrawScale;
+    FLOAT VSize = ProjTexture->MaterialVSize() * DrawScale;
+    FLOAT Radius = appSqrt(USize * USize * 0.25f + VSize * VSize * 0.25f);
+
+    if (Physics == PHYS_Rotating) {
+        FrustumVertices[0] = Location + (Left + Up) * Radius;
+        FrustumVertices[1] = Location + (Up - Left) * Radius;
+        FrustumVertices[2] = Location + (-Up - Left) * Radius;
+        FrustumVertices[3] = Location + (-Up + Left) * Radius;
+    } else {
+        FrustumVertices[0] = Location + (Left + Up).SafeNormal() * Radius;
+        FrustumVertices[1] = Location + (Up - Left).SafeNormal() * Radius;
+        FrustumVertices[2] = Location + (-Up - Left).SafeNormal() * Radius;
+        FrustumVertices[3] = Location + (-Up + Left).SafeNormal() * Radius;
+    }
+
+    FrustumPlanes[0] = FPlane(Location, Forward);
+
+    if (!FOV) {
+        FrustumVertices[4] = FrustumVertices[0] + Forward * MaxTraceDistance;
+        FrustumVertices[5] = FrustumVertices[1] + Forward * MaxTraceDistance;
+        FrustumVertices[6] = FrustumVertices[2] + Forward * MaxTraceDistance;
+        FrustumVertices[7] = FrustumVertices[3] + Forward * MaxTraceDistance;
+
+        FrustumPlanes[1] = FPlane(FrustumVertices[0], -(Left + Up).SafeNormal());
+        FrustumPlanes[2] = FPlane(FrustumVertices[1], -(Up - Left).SafeNormal());
+        FrustumPlanes[3] = FPlane(FrustumVertices[2], -(-Up - Left).SafeNormal());
+        FrustumPlanes[4] = FPlane(FrustumVertices[3], -(-Up + Left).SafeNormal());
+        FrustumPlanes[5] = FPlane(FrustumVertices[7], -Forward);
+
+        FCoords ProjCoords(Location + Left * 0.5f * USize + Up * 0.5f * VSize,
+                           -Left / USize, -Up / VSize, Forward);
+        Matrix = ProjCoords.Matrix();
+    } else {
+        FLOAT Angle = FOV * (PI / 360.f); // half the field of view, in radians
+        FLOAT Wrapped = Angle - (INT)(Angle * (1.f / (2.f * PI))) * (2.f * PI);
+        FLOAT Cos = appCos(Angle);
+        DOUBLE Sin = (Abs(Wrapped) < PI ? Sgn(Wrapped) : -Sgn(Wrapped)) * appSqrt(1.f - Cos * Cos);
+        FLOAT Tan = (FLOAT)(Sin / Cos);
+        FVector Eye = Location - Forward * (USize * 0.5 / Tan);
+
+        FrustumVertices[4] = FrustumVertices[0]
+            + MaxTraceDistance * (FrustumVertices[0] - Eye).SafeNormal() / Cos;
+        FrustumVertices[5] = FrustumVertices[1]
+            + MaxTraceDistance * (FrustumVertices[1] - Eye).SafeNormal() / Cos;
+        FrustumVertices[6] = FrustumVertices[2]
+            + MaxTraceDistance * (FrustumVertices[2] - Eye).SafeNormal() / Cos;
+        FrustumVertices[7] = FrustumVertices[3]
+            + MaxTraceDistance * (FrustumVertices[3] - Eye).SafeNormal() / Cos;
+
+        FrustumPlanes[1] = FPlane(Eye, FrustumVertices[1], FrustumVertices[0]);
+        FrustumPlanes[2] = FPlane(Eye, FrustumVertices[2], FrustumVertices[1]);
+        FrustumPlanes[3] = FPlane(Eye, FrustumVertices[3], FrustumVertices[2]);
+        FrustumPlanes[4] = FPlane(Eye, FrustumVertices[0], FrustumVertices[3]);
+        FrustumPlanes[5] = FPlane(FrustumVertices[7], -Forward);
+
+        FMatrix WorldToCamera;
+        FCoords ProjCoords(Eye, -Left, -Up, Forward);
+        WorldToCamera = ProjCoords.Matrix();
+        FMatrix Projection;
+        appMemzero(&Projection, sizeof(Projection));
+        Projection.M[0][0] = 0.5f / Tan;
+        Projection.M[1][1] = 0.5f / Tan;
+        Projection.M[2][0] = 0.5f;
+        Projection.M[2][1] = 0.5f;
+        Projection.M[2][2] = 1.f;
+        Projection.M[3][3] = 1.f;
+        Matrix = WorldToCamera * Projection;
+    }
+
+    if (bGradient && GradientTexture) {
+        FLOAT Near = MaxTraceDistance / GradientTexture->VSize;
+        FLOAT Texels = GradientTexture->VSize - 2;
+        FLOAT Far = MaxTraceDistance * GradientTexture->VSize / Texels;
+        FCoords GradientCoords(Location - Forward * Near, *GMath_Zero, Forward / Far, *GMath_Zero);
+        GradientMatrix = GradientCoords.Matrix();
+    }
+
+    Box.Init();
+    for (INT i = 0; i < 8; i++)
+        Box += FrustumVertices[i];
+
+    if (RenderInfo) {
+        RenderInfo->Matrix = Matrix;
+        RenderInfo->InvMatrix = Matrix.Inverse();
+    }
+}
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void *);
+void Driver_ProjectorMatrix(AProjector *Projector)
+{
+    Escape(&GMath_Zero);
+    Escape(&GMath_UnitX);
+    Projector->AProjector::CalcMatrix();
+    Projector->AProjector::CalcMatrix();
+}

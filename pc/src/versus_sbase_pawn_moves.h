@@ -1196,6 +1196,10 @@ public:
     void eventSetEMF();
     void eventTestAndSetEMFVisible();
     void eventBeginPhosphoSkin(FLOAT Duration);
+    void eventAnimateBTW()
+    {
+        ProcessEvent(FindFunctionChecked(NAME_AnimateBTW, 0), 0, 0);
+    }
     void eventRestoreSkins()
     {
         ProcessEvent(FindFunctionChecked(NAME_RestoreSkins, 0), 0, 0);

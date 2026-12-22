@@ -176,14 +176,16 @@ namespace _STL {
     public:
         typedef hashtable_node<V> node;
         typedef hashtable_iterator<V, K, HF, EX, EQ, A> iterator;
-        typedef vector<void*> bucket_vector;
+        // The buckets keep the table's own allocator type, as STLport has it for a compiler
+        // that cannot rebind an allocator class.
+        typedef vector<void*, A> bucket_vector;
         typedef allocator<node> node_allocator;
 
         hashtable( size_t Count, const HF& InHash, const EQ& InEquals, const A& InAllocator )
             : Hash( InHash )
             , Equals( InEquals )
             , GetKey( EX() )
-            , Buckets( rebind_allocator( InAllocator, (void**)0 ) )
+            , Buckets( InAllocator )
             , ElementCount( (const node_allocator&)InAllocator, 0 )
         {
             initialize_buckets( Count );
@@ -403,7 +405,8 @@ namespace _STL {
                         while ( NewBuckets[Bucket] ) {
                             node* Next = ( (node*)NewBuckets[Bucket] )->Next;
 
-                            delete_node( (node*)NewBuckets[Bucket] );
+                            destroy( &( (node*)NewBuckets[Bucket] )->Value );
+                            ElementCount.deallocate( (node*)NewBuckets[Bucket], 1 );
                             NewBuckets[Bucket] = Next;
                         }
                     }

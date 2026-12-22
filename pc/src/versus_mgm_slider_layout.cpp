@@ -96,7 +96,7 @@ MgmSlider::MgmSlider()
       RangeMin(0), RangeMax(10), Value(0.0f), Margin(0), PressedPart(MGMSLIDER_None),
       HoverPart(MGMSLIDER_None), Orientation(0), Order(0),
       HeaderPlaying(true), FooterPlaying(true), KnobPlaying(true), HandlePlaying(true),
-      bLoops(false), bEnabled(true), bDragging(false), bSnapping(false), bUnk_10(true)
+      bFocused(false), bEnabled(true), bDragging(false), bSnapping(false), bEndsChanged(true)
 {
     Keyframe = new MgmPositionKeyframe;
 }

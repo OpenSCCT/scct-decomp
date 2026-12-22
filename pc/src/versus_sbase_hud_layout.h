@@ -125,6 +125,9 @@ struct FMatrix {
 
 struct FColor {
     BYTE B, G, R, A;
+
+    FColor() {}
+    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
 };
 
 struct FCoords {
@@ -2863,6 +2866,10 @@ public:
     INT TotalObjectivesLeft;
 };
 
+// Engine.Mover; no member of its own is used.
+class AMover : public AActor {
+};
+
 // SBase.SMines: 0x36c bytes
 class ASMines : public ASBasicGamePlayObject {
 public:
@@ -3196,6 +3203,10 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+    virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
+
     DECLARE_NATIVE(execSpawnLaser)
     DECLARE_NATIVE(execCheckPresence)
     DECLARE_NATIVE(execExplosion)
@@ -3348,6 +3359,8 @@ public:
     void HudAtt(class UCanvas *Canvas);
     void UnkFunc_10afb090(class UCanvas *Canvas);
     void UnkFunc_10af8c00(class UCanvas *Canvas, UBOOL unk_2);
+    void UnkFunc_10af76c0(INT Step);
+    void eventStopHudShutDown();
 
     BYTE Sfx_Type[8];
     BYTE Sfx_Evolution[8];
@@ -3529,6 +3542,8 @@ public:
 class UCanvas : public UObject {
 public:
     void ClippedPrint(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, UBOOL bCenter, const TCHAR *Text);
+    void __cdecl DrawTextJustified(BYTE Justification, FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2,
+                                   const TCHAR *Format, ...);
     void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U, FLOAT V,
                   FLOAT UL, FLOAT VL, FLOAT InZ, FColor Color);
 

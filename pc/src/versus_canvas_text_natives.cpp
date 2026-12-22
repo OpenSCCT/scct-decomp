@@ -13,7 +13,7 @@ void UCanvas::execDrawText(FFrame &Stack, RESULT_DECL)
     if (!Style)
         return;
     if (!Font) {
-        Stack.Logf(NAME_ScriptWarning, L"DrawText: No font");
+        Stack.Logf(NAME_Warning, L"DrawText: No font");
         return;
     }
     INT XL = 0, YL = 0;
@@ -39,7 +39,7 @@ void UCanvas::execDrawTextStretched(FFrame &Stack, RESULT_DECL)
     if (!Style || ScaleX <= 0.f || ScaleY <= 0.f)
         return;
     if (!Font) {
-        Stack.Logf(NAME_ScriptWarning, L"DrawText: No font");
+        Stack.Logf(NAME_Warning, L"DrawText: No font");
         return;
     }
     INT XL = 0, YL = 0;

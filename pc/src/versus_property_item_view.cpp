@@ -1,5 +1,6 @@
 // versus_property_item_view.cpp -- the mouse, the focus and the text of a property's line
 #include "versus_property_items.h"
+#include "versus_window_cursor.inl"
 
 #define EM_GETMODIFY 0x00b8
 #define IDC_SPLITTER ((const TCHAR *)1103)
@@ -32,6 +33,8 @@ UBOOL FPropertyItem::SetCursor()
     return 0;
 }
 
+// FTreeItem::OnItemLeftMouseDown again. The executable has it as a function of its own too, and the
+// one below has it expanded, so its body must be visible here.
 inline void FTreeItem::OnItemLeftMouseDown(FPoint Point)
 {
     if (Expandable)

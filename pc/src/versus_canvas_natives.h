@@ -38,8 +38,20 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
 };
 
-// The log category of script warnings. The value is retail's; the name follows its use.
-enum EName { NAME_ScriptWarning = 0x237 };
+// The hardcoded names this code uses, by their place in retail's name registry.
+enum EName {
+    NAME_SHudTextures = 0x171,
+    NAME_HUD_optimize = 0x22b,
+    NAME_Warning = 0x237,
+    NAME_MN_boutons = 0x438
+};
+
+class FName {
+public:
+    FName(EName Name) : Index(Name) {}
+
+    INT Index;
+};
 
 class FOutputDevice {
 public:
@@ -72,6 +84,9 @@ public:
     virtual void VirtualSlot19();
     virtual void VirtualSlot20();
     virtual void NetDirty(UProperty *Property);
+
+    static UObject *StaticLoadObject(class UClass *Class, UObject *Outer, FName Package,
+        FName Group, FName Name, const TCHAR *Filename, DWORD LoadFlags, class UPackageMap *Sandbox);
 
     BYTE unk_4[0x28 - 0x4];
 };
@@ -116,8 +131,8 @@ public:
     class UViewport *Viewport;
     class FCanvasUtil *pCanvasUtil;
 
-    void DrawRoundedTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U, FLOAT V,
-        FLOAT UL, FLOAT VL);
+    void DrawRoundedTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U,
+        FLOAT V, FLOAT UL, FLOAT VL);
     UMaterial *GetStyleMaterial(UMaterial *Material);
 
     void WrappedPrint(DWORD Draw, INT &XL, INT &YL, UFont *InFont, FLOAT ScaleX, FLOAT ScaleY,
@@ -136,6 +151,10 @@ public:
     INT DrawCodedGlyphLine(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT X, INT Y,
         const TCHAR *Text, UBOOL Clip);
     UBOOL GetButtonPicture(TCHAR Code, INT &U, INT &V);
+
+    // Text with words for the player's keys. Names invented.
+    void ReplaceTextTokens(TCHAR *Text);
+    INT FindKeyForBinding(const TCHAR *Binding, class APlayerController *PC);
 
     void execDrawText(FFrame &Stack, RESULT_DECL);
     void execDrawTextTRC(FFrame &Stack, RESULT_DECL);
