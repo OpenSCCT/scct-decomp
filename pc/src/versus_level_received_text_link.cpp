@@ -1,4 +1,4 @@
-// versus_level_received_text_link.cpp -- what ULevel::NotifyReceivedText calls, linked in as context
+// versus_level_received_text_link.cpp -- callees of ULevel::NotifyReceivedText, linked as context
 //
 // The bodies follow the retail functions at the addresses given; the marked ones are stand-ins.
 // Never a unit of its own.
@@ -62,34 +62,6 @@ void FOutputDevice::Logf(const TCHAR *Format, ...)
     }
     if (!ParseParam(GCmdLine, L"NOFLUSH"))
         Flush();
-}
-
-extern "C" __declspec(dllimport) UINT __cdecl wcslen(const TCHAR *Text);
-void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);
-
-// 0x4750
-__declspec(noinline) FString &FString::operator=(const TCHAR *Other)
-{
-    if ((const void *)Other != Data) {
-        if (*Other == 0) {
-            if (Data) {
-                ArrayNum = 0;
-                ArrayMax = 0;
-                GMalloc->Free(Data);
-                Data = 0;
-            }
-        } else {
-            if (Data == 0) {
-                ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
-                Data = GMalloc->Malloc(ArrayMax * sizeof(TCHAR), L"FString::=");
-            } else {
-                ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
-                Data = GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), L"FArray");
-            }
-            appMemcpy(Data, Other, ArrayNum * sizeof(TCHAR));
-        }
-    }
-    return *this;
 }
 
 // 0xf8810

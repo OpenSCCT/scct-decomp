@@ -2,7 +2,7 @@
 // object
 #include "versus_linker_tables.h"
 
-// FAKEMATCH: the original is ULinkerLoad::IndexToObject (0x59550 and its neighbours call it), which
+// FAKEMATCH: the original is ULinkerLoad::IndexToObject, called elsewhere at 0x595a0, which
 // the link expanded here. versus_linker_tables.h declares that member as called.
 inline UObject *LinkedObject(ULinkerLoad *Linker, INT Index)
 {

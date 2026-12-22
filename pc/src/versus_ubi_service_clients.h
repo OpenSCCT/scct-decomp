@@ -89,6 +89,8 @@ public:
     bool SendRequest01( const char* First, const char* Second, const char* Third,
         const char* Fourth, const char* Fifth, const char* Sixth, const char* Seventh );
     bool SendRequestde( const char* Text );
+    bool ReadReply13( unsigned char* Result, char* First, char* Second, char* Third, char* Fourth,
+        char* Fifth, char* Name, char* Last, int* Error );
     bool ReadReply5d( unsigned char* Result, char* Text, int* Number, int* Error );
     bool ReadMessageb5( int* Number, char* Text );
     bool ReadReplyde( unsigned char* Result, char* First, char* Second, int* Error );

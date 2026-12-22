@@ -21,17 +21,21 @@ INT ASPlayerCam::SmoothAngle(INT Current, INT Target, FLOAT Speed, FLOAT DeltaTi
     if (!m_SmoothIsAlwaysActive && Target == Current)
         m_SmoothDisplacement = 0;
     if (Target > Current) {
-        if (Target - Current > 0x7fff)
-            return (Current - StepTo(Current - Target + 0x10000, Step)) & 0xffff;
-        else
-            Target = Current + StepTo(Target - Current, Step);
+        if (Target - Current > 0x7fff) {
+            Target = StepTo(Current - Target + 0x10000, Step);
+            goto TurnBack;
+        }
+        Target = (Current + StepTo(Target - Current, Step)) & 0xffff;
     } else if (Current > Target) {
         if (Current - Target > 0x7fff)
-            Target = Current + StepTo(Target - Current + 0x10000, Step);
-        else
-            return (Current - StepTo(Current - Target, Step)) & 0xffff;
+            return (Current + StepTo(Target - Current + 0x10000, Step)) & 0xffff;
+        Target = StepTo(Current - Target, Step);
+        goto TurnBack;
     }
-    return Target & 0xffff;
+    return Target;
+
+TurnBack:
+    return (Current - Target) & 0xffff;
 }
 
 // Scaffolding for the link, not part of the unit.

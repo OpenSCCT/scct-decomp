@@ -5,14 +5,10 @@
 // one UShadowBitmapMaterial::GetRenderInterface returns.
 #include "versus_shadow_bitmap_render.h"
 
-// Static pointers of the functions below in the original: the first two of
-// UShadowBitmapMaterial::Get (0x10ccad7c and 0x10ccad78), the others of
-// FShadowRenderState::SetMaterial (0x10ccad84 and 0x10ccad80). They are named here because the
-// build binds public symbols only.
+// Static pointers of UShadowBitmapMaterial::Get in the original (0x10ccad7c and 0x10ccad78). They
+// are named here because the build binds public symbols only.
 extern UProxyBitmapMaterial *ShadowMaterial;
 extern UFinalBlend *FilterMaterial;
-extern UConstantColor *ShadowColor;
-extern UShader *ShadowShader;
 
 // UShadowBitmapMaterial::Get (0xe3dc0)
 UBitmapMaterial *UShadowBitmapMaterial::Get(DOUBLE Time, UViewport *Viewport)
@@ -151,17 +147,6 @@ UBitmapMaterial *UShadowBitmapMaterial::Get(DOUBLE Time, UViewport *Viewport)
     return this;
 }
 
-// FShadowRenderInterface::FShadowRenderInterface (0xe3950)
-FShadowRenderInterface::FShadowRenderInterface(FRenderInterface *InRI, BYTE InDarkness)
-{
-    State = &ShadowState;
-    FillMode = 5;
-    RI = InRI;
-    ShadowState.Darkness = InDarkness;
-    RI->PushState();
-    RI->EnableLighting(0, 0, 0, 0, 0, FSphere(GMath_Zero, 0.f));
-}
-
 // Everything but the state goes straight to the interface behind this one: the slots 0 to 6
 // (0xe39e0 to 0xe3a40) and 20 to 25 (0xe3a50 to 0xe3aa0).
 void FShadowRenderInterface::PushState()
@@ -231,64 +216,12 @@ void FShadowRenderInterface::DrawPrimitive(INT Type, INT FirstIndex, INT NumPrim
     RI->DrawPrimitive(Type, FirstIndex, NumPrimitives, MinIndex, MaxIndex);
 }
 
-// The state's calls carry the shadow interface; they go on with the interface behind it.
-// FShadowRenderState::SetTransform (0xe3ab0)
-void FShadowRenderState::SetTransform(FRenderInterface *RI, INT Type, const FMatrix &Matrix)
-{
-    ((FShadowRenderInterface *)RI)->RI->SetTransform(Type, Matrix);
-}
-
-// FShadowRenderState::SetVertexStreams (0xe3ad0)
-void FShadowRenderState::SetVertexStreams(FRenderInterface *RI, INT Shader,
-                                          FVertexStream **Streams, INT NumStreams)
-{
-    ((FShadowRenderInterface *)RI)->RI->SetVertexStreams(Shader, Streams, NumStreams);
-}
-
-// FShadowRenderState::SetDynamicStream (0xe3b00)
-INT FShadowRenderState::SetDynamicStream(FRenderInterface *RI, INT Index, FVertexStream *Stream)
-{
-    return ((FShadowRenderInterface *)RI)->RI->SetDynamicStream(Index, Stream);
-}
-
-// FShadowRenderState::SetMaterial (0xe3b20) puts one colour in place of the material. Of a shader
-// it keeps the opacity.
-void FShadowRenderState::SetMaterial(FRenderInterface *RI, UMaterial *Material, INT Flags)
-{
-    FShadowRenderInterface *ShadowRI = (FShadowRenderInterface *)RI;
-    UShader *Shader = Cast<UShader>(Material);
-    if (!ShadowColor) {
-        ShadowColor = ConstructObject<UConstantColor>(&UConstantColor::PrivateStaticClass,
-                                                      GObjTransientPkg);
-        GGlobalTempObjects->GlobalObjectPtrs.AddItem((UObject **)&ShadowColor);
-    }
-    ShadowColor->Color = FColor(128, 128, 128, 255 - ShadowRI->ShadowState.Darkness);
-    if (Shader) {
-        if (!ShadowShader) {
-            ShadowShader = ConstructObject<UShader>(&UShader::PrivateStaticClass,
-                                                    GObjTransientPkg);
-            GGlobalTempObjects->GlobalObjectPtrs.AddItem((UObject **)&ShadowShader);
-        }
-        ShadowShader->Diffuse = ShadowColor;
-        ShadowShader->Opacity = Shader->Opacity;
-        ShadowRI->RI->SetMaterial(ShadowShader, 0);
-    } else
-        ShadowRI->RI->SetMaterial(ShadowColor, 0);
-}
-
 // FAuxRenderTarget::FAuxRenderTarget (0x112a40)
 FAuxRenderTarget::FAuxRenderTarget(INT InWidth, INT InHeight, ETextureFormat InFormat)
     : Width(InWidth), Height(InHeight), Format(InFormat)
 {
     Revision = 1;
     CacheId = MakeCacheID(CID_RenderTexture);
-}
-
-// FRenderInterface::EnableLighting (0x68e00)
-void FRenderInterface::EnableLighting(UBOOL Dynamic, UBOOL Static, UBOOL Unused, UBOOL Modulate,
-                                      UBOOL LightingOnly, FSphere LightSphere)
-{
-    State->EnableLighting(this, Dynamic, Static, Modulate, LightingOnly, LightSphere);
 }
 
 // Scaffolding for the link, not part of the units.

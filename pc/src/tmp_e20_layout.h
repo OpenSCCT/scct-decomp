@@ -212,6 +212,12 @@ public:
 };
 
 // Core.Object: 0x28 bytes, 22 virtual functions
+// Object flags. Names invented.
+enum {
+    RF_Destroyed = 0x00800000,      // ConditionalDestroy has run for this object
+    RF_DebugDestroy = 0x80000000    // cleared when it runs
+};
+
 class UObject {
 public:
     virtual DWORD __stdcall QueryInterface(const struct FGuid &RefIID, void **InterfacePtr);
@@ -246,6 +252,16 @@ public:
     FName        Name;
     UClass      *Class;
 
+    INT ConditionalDestroy()
+    {
+        if (Index != -1 && !(ObjectFlags & RF_Destroyed)) {
+            ObjectFlags = (ObjectFlags & ~(RF_DebugDestroy | RF_Destroyed)) | RF_Destroyed;
+            Destroy();
+            return 1;
+        }
+        return 0;
+    }
+    void eventEndState();
     FName GetFName() const { return Name; }
     UClass *GetClass() const { return Class; }
     UBOOL IsA(UClass *SomeBase) const;
@@ -432,6 +448,8 @@ public:
     void eventBulletWentTru(AActor *Instigator, FVector HitLocation, FVector HitNormal,
                             FVector Momentum);
     UBOOL eventEncroachingOn(AActor *Other);
+    void eventDestroyed();
+    void eventLostChild(AActor *Other);
     void BeginTouch(AActor *Other, const FVector &HitLocation, const FVector &HitNormal);
     void EndTouch(AActor *Other, UBOOL bNoNotifySelf);
     void UpdateRelativeRotation();
@@ -477,7 +495,7 @@ public:
     virtual UPrimitive *GetPrimitive();
     virtual UBOOL IsOverlapping(AActor *Other, struct FCheckResult *Hit);
     virtual void NotifyBump(AActor *Other);
-    virtual void SetBase(AActor *NewBase, FVector NewFloor, INT bNotifyActor);
+    virtual void SetBase(AActor *NewBase, const FVector &NewFloor, INT bNotifyActor);
     virtual void VirtualSlot48();
     virtual void VirtualSlot49();
     virtual void VirtualSlot50();
@@ -795,6 +813,8 @@ struct FCheckResult {
 
     FCheckResult() : Material(0), unk_30(0), bNonBlocking(0) {}
     FCheckResult(FLOAT InTime, FCheckResult *InNext = 0);
+    FCheckResult(AActor *InActor, const FVector &InLocation)
+        : Actor(InActor), Location(InLocation) {}
     FCheckResult(const FCheckResult &Other);
     FCheckResult *&GetNext() { return Next; }
 };
@@ -929,6 +949,8 @@ public:
 class FCollisionOctree {
 public:
     FCollisionOctree();
+    FCheckResult *ActorPointCheck(FMemStack &Mem, const FVector &Location, const FVector &Extent,
+                                  DWORD TraceFlags, DWORD ExtraNodeFlags, UBOOL bSingleResult);
     FCheckResult *ActorLineCheck(FMemStack &Mem, const FVector &End, const FVector &Start,
                                  const FVector &Extent, DWORD TraceFlags, DWORD ExtraNodeFlags,
                                  AActor *SourceActor);
@@ -981,6 +1003,8 @@ public:
                                  const FVector &Extent, DWORD TraceFlags, AActor *SourceActor,
                                  ALevelInfo *Level);
     ALevelInfo *GetLevelInfo() { return (ALevelInfo *)Actors(0); }
+    INT GetActorIndex(AActor *Actor);           // 0x118000
+    void RemoveFromLists(AActor *Actor);        // 0xf5250, name invented
 
     BYTE              unk_28[0x2c - 0x28];
     TArray<AActor *>  Actors;

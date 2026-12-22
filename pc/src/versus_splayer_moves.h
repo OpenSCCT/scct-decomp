@@ -87,7 +87,11 @@ struct FVector {
     FLOAT Size() const;
     FLOAT SizeSquared() const;
 #else
+#ifdef VERSUS_VECTOR_ARITHMETIC_CALLED   // set where retail calls the out-of-line copies
+    FVector operator+(const FVector &V) const;
+#else
     FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
+#endif
     VERSUS_VECTOR_CALL
     FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
     FVector operator/=(FLOAT Scale)
@@ -98,10 +102,14 @@ struct FVector {
         Z *= Inverse;
         return *this;
     }
+#ifdef VERSUS_VECTOR_ARITHMETIC_CALLED
+    friend FVector operator*(FLOAT Scale, const FVector &V);
+#else
     friend FVector operator*(FLOAT Scale, const FVector &V)
     {
         return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
     }
+#endif
 #ifdef VERSUS_VECTOR_SIZE_CALLED     // set where retail calls the out-of-line copy
     FLOAT Size() const;
 #else
@@ -131,7 +139,17 @@ struct FVector {
         Z += V.Z;
         return *this;
     }
+#ifdef VERSUS_VECTOR_ARITHMETIC_CALLED
+    FVector operator*(FLOAT Scale) const;
+    FVector operator/(FLOAT Scale) const;
+#else
     FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
+    FVector operator/(FLOAT Scale) const
+    {
+        FLOAT Inverse = 1.f / Scale;
+        return FVector(X * Inverse, Y * Inverse, Z * Inverse);
+    }
+#endif
     FLOAT Size2D() const { return (FLOAT)sqrt(X * X + Y * Y); }
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
     UBOOL Normalize();
@@ -2015,13 +2033,15 @@ public:
     DECLARE_NATIVE(execbTestTopLadder)
     DECLARE_NATIVE(execSetEAXStatus)
     DECLARE_NATIVE(execGetEAXStatus)
+    DECLARE_NATIVE(execacceptClientsConnections)
+    DECLARE_NATIVE(execunregisterClientTravel)
     BYTE CheckIfCanInteractWithMate(AActor *&MateFound, UBOOL bTestOnly);
     bool TestTopLadder(INT &iCanUncrouch);                                   // name invented
     void ReadAxes(FLOAT DeltaTime);
     void ServerMove(FLOAT TimeStamp, FVector InAccel, FVector ClientLoc, INT View,
                     BYTE DiversInfos, BYTE OldTimeDelta, INT OldAccel, BYTE bMove);     // name invented
-    void MoveOnServer(FLOAT DeltaTime, FVector NewAccel, BYTE bNewJump);  // name invented
-    void SendMove(FLOAT TimeStamp, FLOAT DeltaTime, FVector &InAccel, FVector ClientLoc,
+    void MoveOnServer(BYTE bNewJump, FLOAT DeltaTime, FVector NewAccel);  // name invented
+    void SendMove(FLOAT TimeStamp, FLOAT DeltaTime, FVector &InAccel, FVector Velocity,
                   BYTE DiversInfos);                                     // name invented
     ASSavedMove *GetFreeMove();
     void UpdateVoiceChat();                                              // name invented
@@ -2569,15 +2589,21 @@ public:
 // A connection of a player over the network. As in versus_net_connection_types.h.
 class UNetConnection : public UObject {
 public:
-    BYTE              unk_28[0x68 - 0x28];
+    BYTE              unk_28[0x30 - 0x28];
+    ASPlayerController *Actor;
+    BYTE              unk_34[0x68 - 0x34];
     class UNetDriver *Driver;
-    BYTE              unk_6c[0xb8 - 0x6c];
+    BYTE              unk_6c[0x7c - 0x6c];
+    FString           Host;                 // Host and Port as in versus_travel.h
+    INT               Port;
+    BYTE              unk_8c[0xb8 - 0x8c];
     INT               QueuedBits;           // name invented
 };
 
 class UNetDriver : public UObject {
 public:
-    BYTE            unk_28[0x38 - 0x28];
+    BYTE            unk_28[0x2c - 0x28];
+    TArray<UNetConnection *> ClientConnections;
     UNetConnection *ServerConnection;
     BYTE            unk_3c[0xf8 - 0x3c];
     INT             MaxQueuedBits;          // name invented
@@ -2636,6 +2662,9 @@ public:
     UBOOL FarMoveActor(AActor *Actor, const FVector &DestLocation, UBOOL bTest, UBOOL bNoCheck,
                        UBOOL bAttachedMove);
     UBOOL FindSpot(const FVector &Extent, FVector &Location);
+    AActor *SpawnActor(UClass *Class, FName InName, const FVector &Location,
+                       const FRotator &Rotation, AActor *Template, UBOOL bNoCollisionFail,
+                       UBOOL bRemoteOwned, AActor *Owner, APawn *Instigator);
 
     BYTE                      unk_28[0x5c - 0x28];
     TArray<AActor *>          Actors;

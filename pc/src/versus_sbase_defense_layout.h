@@ -649,6 +649,7 @@ public:
     void SetCollision(UBOOL bNewCollideActors, UBOOL bNewBlockActors, UBOOL bNewBlockPlayers);
     void UnkFunc_109b04d0(INT First, INT Last, FLOAT Step);   // fades animation channels
     void Invalidate();    // name invented
+    void SetB0(FVector Value);  // stores DrawScale3D; named after its offset
     void eventTriggerEvent(FName EventName, AActor *Other, APawn *EventInstigator);
     void eventUntriggerEvent(FName EventName, AActor *Other, APawn *EventInstigator);
 
@@ -1728,6 +1729,9 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+
     INT MinProjDistance;
     INT MaxProjDistance;
     INT LocalMinDistanceCheck;
@@ -2154,6 +2158,7 @@ public:
 
     void eventSetHudPerturbation(FLOAT Lenght);
     void eventClientChaffed();
+    void eventAddMessageOnHud(INT Message);
     BYTE GrabReleaseMethode;
     BYTE LocToRelease;
     BYTE FRDir;
@@ -2542,6 +2547,8 @@ public:
 
     virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
                                      UPackageMap *Map, UActorChannel *Channel);
+    void eventAddOnHud();
+    void eventRemoveFromHud();
 
     FName ChaffLockPreviousState;
     BYTE UsableBy;
@@ -2695,6 +2702,7 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
     void eventSetFocus(UBOOL Activate);
+    void eventChangePresenceDetected(UBOOL _b);
     virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
                                      UPackageMap *Map, UActorChannel *Channel);
     virtual UBOOL CanUse(ASPlayerController *TheController);
@@ -3147,6 +3155,7 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
+    virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
     virtual UBOOL DetectPawns();   // name invented
 
     USound *Snd_ScanPresDec;

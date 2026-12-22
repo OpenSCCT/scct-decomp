@@ -12183,6 +12183,342 @@
     }
   },
   {
+    "id": "versus-model-clear-render-data",
+    "offset": 1085424,
+    "size": 208,
+    "inputs": [
+      "src/versus_model_render_data.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?ClearRenderData@UModel@@QAEXPAVFRenderInterface@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_model_render_data_70lx.obj src/versus_model_render_data.cpp",
+    "identification": "A member of UModel, the owner of the arrays at +0x54 and +0xd4 (see its recorded destructor at 0xa8830), called by the function at 0x1090c0 that builds the sections again: flushes each section's cache entry, detaches the nodes and empties the sections. Names are invented.",
+    "link_bindings": {
+      "??1FModelSection@@QAE@XZ": {
+        "va": 278563952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ClearRenderData@@YAXPAVUModel@@PAVFRenderInterface@@@Z"
+      ],
+      "stubs": [
+        "??3@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          138,
+          "rel32",
+          "??1FModelSection@@QAE@XZ"
+        ],
+        [
+          180,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "??1FModelSection@@QAE@XZ": 268439760,
+        "?GMalloc@@3PAVFMalloc@@A": 268439921
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0e2588823a99c9b5f299ffe1e4bf1ee81d6b06e86740b415f16af46cef2c4a4a",
+      "inputs_sha256": "593c9bf55cc489404af41dce44104556cb6c81c7e9149e197ce397052bfd48d2"
+    }
+  },
+  {
+    "id": "versus-model-build-render-data",
+    "offset": 1085632,
+    "size": 1391,
+    "inputs": [
+      "src/versus_model_render_sections.cpp",
+      "src/versus_model_render_sections.h",
+      "src/versus_model_render_sections_link.cpp"
+    ],
+    "rebuilt_symbol": "?BuildRenderData@UModel@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_model_render_sections_70lx.obj src/versus_model_render_sections.cpp",
+    "identification": "UModel member that sorts the model's nodes into render sections by material, poly flags and light map texture and writes their vertices with texture coordinates. The class is known from its destructor at 0xa8830, which owns the same arrays; the function name is descriptive and not read from the executable.",
+    "link_bindings": {
+      "?ClearRenderData@UModel@@QAEXPAVURenderDevice@@@Z": {
+        "va": 278958064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GEngine@@3PAVUEngine@@A": {
+        "va": 281815212,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GPlatformInfo@@3PAUFPlatformInfo@@A": {
+        "va": 281626316,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": {
+        "va": 281086368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": {
+        "va": 281086324,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FBspSection@@QAE@PAVUMaterial@@KHH@Z": {
+        "va": 278964016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Matrix@FCoords@@QBE?AUFMatrix@@XZ": {
+        "va": 278202416,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": {
+        "va": 278199904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3b000000": {
+        "va": 281087508,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 281086480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__floor": {
+        "va": 280884196,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_BuildRenderData@@YAXPAVUModel@@0@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@UFBspVertex@@@@QAE@XZ",
+        "??1FByteArray@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GCacheIdCounter@@3_KA",
+        "?GEngine@@3PAVUEngine@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GPlatformInfo@@3PAUFPlatformInfo@@A",
+        "?GetComponents@FBspVertexStream@@UAEHPAUFVertexComponent@@@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "___CxxFrameHandler",
+        "__allmul",
+        "__except_list",
+        "__ftol2",
+        "__imp__floor"
+      ],
+      "rebuilt_offset": 1232,
+      "rebuilt_address": 268439760,
+      "fields": [
+        [
+          14,
+          "rel32",
+          "?ClearRenderData@UModel@@QAEXPAVURenderDevice@@@Z"
+        ],
+        [
+          110,
+          "abs",
+          "?GEngine@@3PAVUEngine@@A"
+        ],
+        [
+          243,
+          "abs",
+          "?GPlatformInfo@@3PAUFPlatformInfo@@A"
+        ],
+        [
+          353,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          362,
+          "abs",
+          "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@"
+        ],
+        [
+          374,
+          "abs",
+          "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@"
+        ],
+        [
+          383,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          432,
+          "rel32",
+          "??0FBspSection@@QAE@PAVUMaterial@@KHH@Z"
+        ],
+        [
+          524,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          541,
+          "abs",
+          "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@"
+        ],
+        [
+          553,
+          "abs",
+          "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@"
+        ],
+        [
+          562,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          739,
+          "rel32",
+          "?Matrix@FCoords@@QBE?AUFMatrix@@XZ"
+        ],
+        [
+          833,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          850,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          954,
+          "rel32",
+          "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+        ],
+        [
+          1086,
+          "rel32",
+          "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+        ],
+        [
+          1106,
+          "abs",
+          "__real@3b000000"
+        ],
+        [
+          1120,
+          "abs",
+          "__real@3b000000"
+        ],
+        [
+          1193,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          1202,
+          "abs",
+          "__imp__floor"
+        ],
+        [
+          1207,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          1241,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          1250,
+          "abs",
+          "__imp__floor"
+        ],
+        [
+          1258,
+          "rel32",
+          "__ftol2"
+        ]
+      ],
+      "symbols": {
+        "?ClearRenderData@UModel@@QAEXPAVURenderDevice@@@Z": 268439552,
+        "?GEngine@@3PAVUEngine@@A": 268441765,
+        "?GPlatformInfo@@3PAUFPlatformInfo@@A": 268441767,
+        "?GMalloc@@3PAVFMalloc@@A": 268441766,
+        "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": 268443668,
+        "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": 268443652,
+        "??0FBspSection@@QAE@PAVUMaterial@@KHH@Z": 268441520,
+        "?Matrix@FCoords@@QBE?AUFMatrix@@XZ": 268441184,
+        "__real@3f800000": 268443692,
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": 268441769,
+        "__real@3b000000": 268443700,
+        "__real@3f000000": 268443696,
+        "__imp__floor": 268441774,
+        "__ftol2": 268441773
+      },
+      "constants": {
+        "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": 24,
+        "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": 14,
+        "__real@3f800000": 4,
+        "__real@3b000000": 4,
+        "__real@3f000000": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-model-render-sections-link",
+        "inputs": [
+          "src/versus_model_render_sections_link.cpp",
+          "src/versus_model_render_sections.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_model_render_sections_link_ctx.obj src/versus_model_render_sections_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "77feaff8de35aefae6b9b36fcd06020bc81699e2a9d13eb883d8832db3886662",
+      "inputs_sha256": "5bc1113794396a1c6b06a106fd7093009b37f8228abad3a5b06b8f6cbc94c816"
+    }
+  },
+  {
     "id": "versus-vd-109630",
     "offset": 1087024,
     "size": 55,
@@ -14534,6 +14870,126 @@
     }
   },
   {
+    "id": "versus-stored-light-map-page-serialize",
+    "offset": 1091264,
+    "size": 100,
+    "inputs": [
+      "src/versus_light_map_page_archive.cpp",
+      "src/versus_texture_layout.h",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/unreal_name.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_texture_format.h",
+      "src/versus_app_memzero.h",
+      "src/versus_light_map_page_archive_link.cpp",
+      "src/versus_texture_serialize_link.cpp"
+    ],
+    "rebuilt_symbol": "??6@YAAAVFArchive@@AAV0@AAVFStoredLightMapPage@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_light_map_page_archive_70lx.obj src/versus_light_map_page_archive.cpp",
+    "identification": "Serializes the stored light map page (vtable 0x10c03ac8, constructor 0x10a5c0) that each page of a model's light maps holds; called by the recorded array serializer at 0x1097c0. The two lazy byte arrays are the ones FStoredLightMapPage::GetTextureData reads. Names are invented.",
+    "link_bindings": {
+      "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@E@@@Z": {
+        "va": 278813568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appCeilLogTwo@@YAEK@Z": {
+        "va": 277946448,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Pages@@YAAAVFArchive@@AAV1@AAV?$TArray@UFLightMapPageRecord@@@@@Z"
+      ],
+      "stubs": [
+        "??1FMipmap@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?GLazyLoad@@3KA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GTextureDetailOptions@@3PAUFTextureDetailOptions@@A",
+        "?GUglyHackFlags@@3KA",
+        "?Load@?$TLazyArray@E@@UAEXXZ",
+        "?Realloc@FArray@@QAEXH@Z",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          8,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@E@@@Z"
+        ],
+        [
+          18,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@E@@@Z"
+        ],
+        [
+          77,
+          "rel32",
+          "?appCeilLogTwo@@YAEK@Z"
+        ],
+        [
+          88,
+          "rel32",
+          "?appCeilLogTwo@@YAEK@Z"
+        ]
+      ],
+      "symbols": {
+        "??6@YAAAVFArchive@@AAV0@AAV?$TLazyArray@E@@@Z": 268440432,
+        "?appCeilLogTwo@@YAEK@Z": 268439856
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-light-map-page-archive-link",
+        "inputs": [
+          "src/versus_light_map_page_archive_link.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_light_map_page_archive_link_ctx.obj src/versus_light_map_page_archive_link.cpp"
+      },
+      {
+        "id": "ctx-versus-texture-serialize-link",
+        "inputs": [
+          "src/versus_texture_serialize_link.cpp",
+          "src/versus_texture_layout.h",
+          "src/versus_build.h",
+          "src/versus_archive.h",
+          "src/unreal_types.h",
+          "src/versus_malloc.h",
+          "src/unreal_name.h",
+          "src/versus_base_texture.h",
+          "src/versus_render_resource.h",
+          "src/versus_texture_format.h",
+          "src/versus_app_memzero.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_texture_serialize_link_ctx.obj src/versus_texture_serialize_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "29beb0cd2948161495350d657934fc7f5a83e937396fdf144d5ed4dce440e5ce",
+      "inputs_sha256": "cd201b121d6fafa074d9f34328b8a3014c3723b088e632c0dd34f3aa5aa44450"
+    }
+  },
+  {
     "id": "versus-vd-10a730",
     "offset": 1091376,
     "size": 132,
@@ -14725,6 +15181,60 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-matchmaking-set-engine",
+    "offset": 1091648,
+    "size": 17,
+    "inputs": [
+      "src/versus_matchmaking_engine.cpp",
+      "src/versus_viewport_classes.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h"
+    ],
+    "rebuilt_symbol": "?SetEngine@UMatchmakingSubsystem@@UAEXPAUUnkType_3923C0@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_matchmaking_engine_70l.obj src/versus_matchmaking_engine.cpp",
+    "identification": "Slot 27 of the virtual tables of UMatchmakingSubsystem and UGameServiceSubsystem: stores the game engine and calls the next slot. Method names are invented; the table positions are those of versus_gameservice.h.",
+    "link_bindings": {
+      "?unk_3923c0@@3PAUUnkType_3923C0@@A": {
+        "va": 281617344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?SetEngine@UMatchmakingSubsystem@@UAEXPAUUnkType_3923C0@@@Z"
+      ],
+      "stubs": [
+        "?unk_3923c0@@3PAUUnkType_3923C0@@A"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          7,
+          "abs",
+          "?unk_3923c0@@3PAUUnkType_3923C0@@A"
+        ]
+      ],
+      "symbols": {
+        "?unk_3923c0@@3PAUUnkType_3923C0@@A": 268439584
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "73224b647bf4e690646fae161e194b4df249e1cf1f11ad5197d109f95a511dfb",
+      "inputs_sha256": "d389a44b04221919b8cba8ccc6bb6df6a53c36709750da9cc73b72ad1205f53d"
     }
   },
   {
@@ -15973,6 +16483,1050 @@
     "match": {
       "bytes_sha256": "56b03283576dac894f2b8ccd2dbde66451ee6f37657bc7cb505e3536e85414c4",
       "inputs_sha256": "97baf32193714c256f14f7d48143a60620992c8c0bcbb0b6d0b064bd14e61749"
+    }
+  },
+  {
+    "id": "versus-viewport-exec",
+    "offset": 1094576,
+    "size": 1921,
+    "inputs": [
+      "src/versus_viewport_command.cpp",
+      "src/versus_build.h",
+      "src/versus_viewport_command_types.h",
+      "src/versus_script_members_actor.inl",
+      "src/versus_script_members_zone_info.inl",
+      "src/versus_script_members_level_info.inl",
+      "src/versus_script_members_controller.inl",
+      "src/versus_script_members_player_controller.inl",
+      "src/versus_from_ansi_link.cpp",
+      "src/versus_viewport_command_link.cpp"
+    ],
+    "rebuilt_symbol": "?Exec@UViewport@@UAEKPBGAAVFOutputDevice@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_viewport_command_70lxgf.obj src/versus_viewport_command.cpp",
+    "identification": "UViewport's console command handler: slot 0 of the FExec vtable at 0x10c03a8c, which UWindowsViewport's handler at 0x20f610 calls. The commands and messages are retail strings. Exec follows the FExec slot; script member names come from the retail packages. MaxClientRate, ReadPixels, bUseReferenceRasterizer and FStringOutputDevice::GetText are invented or inferred from use.",
+    "link_bindings": {
+      "__ehhandler$?Exec@UViewport@@UAEKPBGAAVFOutputDevice@@@Z": {
+        "va": 280850566,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x18": {
+        "va": 281312328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ParseCommand@@YAKPAPBGPBG@Z": {
+        "va": 277947872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x34": {
+        "va": 281312356,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x40": {
+        "va": 281312368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Log@FOutputDevice@@QAEXPBG@Z": {
+        "va": 277944224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x4c": {
+        "va": 281312380,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x5c": {
+        "va": 281312396,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Logf@FOutputDevice@@QAAXPBGZZ": {
+        "va": 277944528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x60": {
+        "va": 281312400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x70": {
+        "va": 281312416,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x8c": {
+        "va": 281312444,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp___wtoi": {
+        "va": 280884116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UPlayer@@2VUClass@@A+0xac": {
+        "va": 281792412,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SaveConfig@UObject@@QAGXKPBGK@Z": {
+        "va": 277966864,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0xa0": {
+        "va": 281312464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?HasOption@FURL@@QBEKPBG@Z": {
+        "va": 279135568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0xa8": {
+        "va": 281312472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0xc0": {
+        "va": 281312496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0xd4": {
+        "va": 281312516,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0xdc": {
+        "va": 281312524,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0xf4": {
+        "va": 281312548,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x104": {
+        "va": 281312564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GEmptyText@@3QBGB": {
+        "va": 281617184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FStringOutputDevice@@QAE@PBG@Z": {
+        "va": 277891920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x114": {
+        "va": 281312580,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x128": {
+        "va": 281312600,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appFromAnsi@@YAPAGPBDPAG@Z": {
+        "va": 277954976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x134": {
+        "va": 281312612,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x140": {
+        "va": 281312624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 281845340,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x168": {
+        "va": 281312664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?String@FURL@@QBE?AVFString@@K@Z": {
+        "va": 279134288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 281086248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x194": {
+        "va": 281312708,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x1b0": {
+        "va": 281312736,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x1e0": {
+        "va": 281312784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x208": {
+        "va": 281312824,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x230": {
+        "va": 281312864,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appClipboardCopy@@YAXPBG@Z": {
+        "va": 277929024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x258": {
+        "va": 281312904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMem@@3VFMemStack@@A": {
+        "va": 281512880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMem@@3VFMemStack@@A+0xc": {
+        "va": 281512892,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??2@YAPAXIAAVFMemStack@@HH@Z": {
+        "va": 278521040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GFileManager@@3PAVFFileManager@@A": {
+        "va": 281483956,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x264": {
+        "va": 281312916,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appCreateBitmap@@YAKPBGHHPAKPAVFFileManager@@PAG@Z": {
+        "va": 277950160,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Pop@FMemMark@@QAEXXZ": {
+        "va": 278473680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x270": {
+        "va": 281312928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x27c": {
+        "va": 281312940,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__wcslen": {
+        "va": 280884148,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x294": {
+        "va": 281312964,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appAtof@@YANPBG@Z": {
+        "va": 277935440,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x2b4": {
+        "va": 281312996,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x2d4": {
+        "va": 281313028,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BitmapNameFormat@@3PAGA+0x2f0": {
+        "va": 281313056,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ParseToken@@YAKAAPBGPAGHK@Z": {
+        "va": 277948096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ExecMacro@UViewport@@QAEXPBGAAVFOutputDevice@@@Z": {
+        "va": 278969152,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Exec@UPlayer@@UAEKPBGAAVFOutputDevice@@@Z": {
+        "va": 278946592,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ViewportExec@@YAXPAX@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??0FStringOutputDevice@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?AddRoot@@YAXPAVUObject@@@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DefaultHost@FURL@@2VFString@@A",
+        "?DefaultPort@FURL@@2HA",
+        "?DefaultProtocol@FURL@@2VFString@@A",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Escape@@YAXPBX@Z",
+        "?Exec@UPlayer@@UAEKPBGAAVFOutputDevice@@@Z",
+        "?Exec@Viewport@ParserLink@@QAEKPBGAAVFOutputDevice@2@@Z",
+        "?ExecCommand@ParserLink@@3QBGB",
+        "?ExecMacro@Viewport@ParserLink@@QAEXPBGAAVFOutputDevice@2@@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?Flush@FOutputDevice@@UAEXXZ",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GEmptyText@@3QBGB",
+        "?GFileManager@@3PAVFFileManager@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMem@@3VFMemStack@@A",
+        "?GNull@@3PAVFOutputDevice@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?GStaticStringIndex@@3KA",
+        "?GStaticStrings@@3PAY0EAA@GA",
+        "?ImportText@@YAPAVUTextBuffer@@PAVULevel@@PBG@Z",
+        "?Initialized@FName@@2KA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?IsFullscreen@UViewport@@UAEKXZ",
+        "?MemChunk_Tag@@3QBGB",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?Printf@FString@@SA?AV1@PBGZZ",
+        "?PrivateStaticClass@UPlayer@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?RemoveRoot@@YAXPAVUObject@@@Z",
+        "?SaveConfig@UObject@@QAGXKPBGK@Z",
+        "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
+        "?Serialize@UPlayer@@UAEXPBGW4EName@@@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "?VirtualSlot0@UObject@@UAEXXZ",
+        "?VirtualSlot10@UObject@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot12@UObject@@UAEXXZ",
+        "?VirtualSlot13@UObject@@UAEXXZ",
+        "?VirtualSlot14@UObject@@UAEXXZ",
+        "?VirtualSlot15@UObject@@UAEXXZ",
+        "?VirtualSlot16@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot19@UObject@@UAEXXZ",
+        "?VirtualSlot1@UObject@@UAEXXZ",
+        "?VirtualSlot20@UObject@@UAEXXZ",
+        "?VirtualSlot21@UObject@@UAEXXZ",
+        "?VirtualSlot22@UPlayer@@UAEXXZ",
+        "?VirtualSlot23@UViewport@@UAEXXZ",
+        "?VirtualSlot24@UViewport@@UAEXXZ",
+        "?VirtualSlot25@UViewport@@UAEXXZ",
+        "?VirtualSlot26@UViewport@@UAEXXZ",
+        "?VirtualSlot27@UViewport@@UAEXXZ",
+        "?VirtualSlot28@UViewport@@UAEXXZ",
+        "?VirtualSlot29@UViewport@@UAEXXZ",
+        "?VirtualSlot2@UObject@@UAEXXZ",
+        "?VirtualSlot30@UViewport@@UAEXXZ",
+        "?VirtualSlot31@UViewport@@UAEXXZ",
+        "?VirtualSlot32@UViewport@@UAEXXZ",
+        "?VirtualSlot33@UViewport@@UAEXXZ",
+        "?VirtualSlot34@UViewport@@UAEXXZ",
+        "?VirtualSlot35@UViewport@@UAEXXZ",
+        "?VirtualSlot36@UViewport@@UAEXXZ",
+        "?VirtualSlot37@UViewport@@UAEXXZ",
+        "?VirtualSlot4@UObject@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?VirtualSlot8@UObject@@UAEXXZ",
+        "?VirtualSlot9@UObject@@UAEXXZ",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?appSprintf@@YAHPAGPBGZZ",
+        "?appToAnsi@@YAPADPBGPAD@Z",
+        "___CxxFrameHandler",
+        "__chkstk",
+        "__except_list",
+        "__ftol2",
+        "__imp__CloseClipboard@0",
+        "__imp__EmptyClipboard@0",
+        "__imp__GetActiveWindow@0",
+        "__imp__GlobalAlloc@8",
+        "__imp__OpenClipboard@4",
+        "__imp__SetClipboardData@8",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__atof",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul",
+        "__purecall",
+        "_atexit"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          9,
+          "abs",
+          "__ehhandler$?Exec@UViewport@@UAEKPBGAAVFOutputDevice@@@Z"
+        ],
+        [
+          99,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x18"
+        ],
+        [
+          111,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          134,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x34"
+        ],
+        [
+          141,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x40"
+        ],
+        [
+          149,
+          "rel32",
+          "?Log@FOutputDevice@@QAEXPBG@Z"
+        ],
+        [
+          164,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x4c"
+        ],
+        [
+          176,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          185,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x5c"
+        ],
+        [
+          192,
+          "rel32",
+          "?Logf@FOutputDevice@@QAAXPBGZZ"
+        ],
+        [
+          210,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x60"
+        ],
+        [
+          222,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          265,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x70"
+        ],
+        [
+          272,
+          "rel32",
+          "?Logf@FOutputDevice@@QAAXPBGZZ"
+        ],
+        [
+          284,
+          "rel32",
+          "?Logf@FOutputDevice@@QAAXPBGZZ"
+        ],
+        [
+          302,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x8c"
+        ],
+        [
+          314,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          336,
+          "abs",
+          "__imp___wtoi"
+        ],
+        [
+          363,
+          "abs",
+          "?PrivateStaticClass@UPlayer@@2VUClass@@A+0xac"
+        ],
+        [
+          374,
+          "abs",
+          "?PrivateStaticClass@UPlayer@@2VUClass@@A+0xac"
+        ],
+        [
+          385,
+          "rel32",
+          "?SaveConfig@UObject@@QAGXKPBGK@Z"
+        ],
+        [
+          409,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0xa0"
+        ],
+        [
+          417,
+          "rel32",
+          "?HasOption@FURL@@QBEKPBG@Z"
+        ],
+        [
+          451,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0xa8"
+        ],
+        [
+          462,
+          "rel32",
+          "?Logf@FOutputDevice@@QAAXPBGZZ"
+        ],
+        [
+          480,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0xc0"
+        ],
+        [
+          492,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          514,
+          "abs",
+          "__imp___wtoi"
+        ],
+        [
+          520,
+          "abs",
+          "?PrivateStaticClass@UPlayer@@2VUClass@@A+0xac"
+        ],
+        [
+          552,
+          "abs",
+          "?PrivateStaticClass@UPlayer@@2VUClass@@A+0xac"
+        ],
+        [
+          563,
+          "rel32",
+          "?SaveConfig@UObject@@QAGXKPBGK@Z"
+        ],
+        [
+          587,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0xd4"
+        ],
+        [
+          595,
+          "rel32",
+          "?HasOption@FURL@@QBEKPBG@Z"
+        ],
+        [
+          633,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0xdc"
+        ],
+        [
+          643,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0xf4"
+        ],
+        [
+          655,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          743,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x104"
+        ],
+        [
+          755,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          768,
+          "abs",
+          "?GEmptyText@@3QBGB"
+        ],
+        [
+          777,
+          "rel32",
+          "??0FStringOutputDevice@@QAE@PBG@Z"
+        ],
+        [
+          782,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x114"
+        ],
+        [
+          802,
+          "rel32",
+          "?Log@FOutputDevice@@QAEXPBG@Z"
+        ],
+        [
+          809,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x128"
+        ],
+        [
+          814,
+          "rel32",
+          "?appFromAnsi@@YAPAGPBDPAG@Z"
+        ],
+        [
+          822,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x134"
+        ],
+        [
+          827,
+          "rel32",
+          "?appFromAnsi@@YAPAGPBDPAG@Z"
+        ],
+        [
+          833,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x140"
+        ],
+        [
+          842,
+          "rel32",
+          "?Logf@FOutputDevice@@QAAXPBGZZ"
+        ],
+        [
+          856,
+          "abs",
+          "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A"
+        ],
+        [
+          868,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x168"
+        ],
+        [
+          877,
+          "rel32",
+          "?Logf@FOutputDevice@@QAAXPBGZZ"
+        ],
+        [
+          907,
+          "rel32",
+          "?String@FURL@@QBE?AVFString@@K@Z"
+        ],
+        [
+          931,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          937,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x194"
+        ],
+        [
+          946,
+          "rel32",
+          "?Logf@FOutputDevice@@QAAXPBGZZ"
+        ],
+        [
+          966,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          980,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          992,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          1004,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          1010,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x1b0"
+        ],
+        [
+          1019,
+          "rel32",
+          "?Logf@FOutputDevice@@QAAXPBGZZ"
+        ],
+        [
+          1050,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x1e0"
+        ],
+        [
+          1055,
+          "rel32",
+          "?Logf@FOutputDevice@@QAAXPBGZZ"
+        ],
+        [
+          1072,
+          "abs",
+          "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A"
+        ],
+        [
+          1084,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x208"
+        ],
+        [
+          1089,
+          "rel32",
+          "?Logf@FOutputDevice@@QAAXPBGZZ"
+        ],
+        [
+          1122,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x230"
+        ],
+        [
+          1127,
+          "rel32",
+          "?Logf@FOutputDevice@@QAAXPBGZZ"
+        ],
+        [
+          1147,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          1152,
+          "rel32",
+          "?appClipboardCopy@@YAXPBG@Z"
+        ],
+        [
+          1172,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          1187,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x258"
+        ],
+        [
+          1199,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          1209,
+          "abs",
+          "?GMem@@3VFMemStack@@A"
+        ],
+        [
+          1215,
+          "abs",
+          "?GMem@@3VFMemStack@@A+0xc"
+        ],
+        [
+          1232,
+          "abs",
+          "?GMem@@3VFMemStack@@A"
+        ],
+        [
+          1252,
+          "rel32",
+          "??2@YAPAXIAAVFMemStack@@HH@Z"
+        ],
+        [
+          1284,
+          "abs",
+          "?GFileManager@@3PAVFFileManager@@A"
+        ],
+        [
+          1294,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x264"
+        ],
+        [
+          1299,
+          "rel32",
+          "?appCreateBitmap@@YAKPBGHHPAKPAVFFileManager@@PAG@Z"
+        ],
+        [
+          1311,
+          "rel32",
+          "?Pop@FMemMark@@QAEXXZ"
+        ],
+        [
+          1326,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x270"
+        ],
+        [
+          1338,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          1354,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x27c"
+        ],
+        [
+          1366,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          1384,
+          "abs",
+          "__imp__wcslen"
+        ],
+        [
+          1398,
+          "abs",
+          "__imp___wtoi"
+        ],
+        [
+          1451,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x294"
+        ],
+        [
+          1463,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          1479,
+          "rel32",
+          "?appAtof@@YANPBG@Z"
+        ],
+        [
+          1500,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x2b4"
+        ],
+        [
+          1512,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          1675,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x2d4"
+        ],
+        [
+          1687,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          1764,
+          "abs",
+          "?BitmapNameFormat@@3PAGA+0x2f0"
+        ],
+        [
+          1776,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          1803,
+          "rel32",
+          "?ParseToken@@YAKAAPBGPAGHK@Z"
+        ],
+        [
+          1829,
+          "rel32",
+          "?ExecMacro@UViewport@@QAEXPBGAAVFOutputDevice@@@Z"
+        ],
+        [
+          1884,
+          "rel32",
+          "?Exec@UPlayer@@UAEKPBGAAVFOutputDevice@@@Z"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?Exec@UViewport@@UAEKPBGAAVFOutputDevice@@@Z": 268446214,
+        "?BitmapNameFormat@@3PAGA+0x18": 268451976,
+        "?ParseCommand@@YAKPAPBGPBG@Z": 268441888,
+        "?BitmapNameFormat@@3PAGA+0x34": 268452004,
+        "?BitmapNameFormat@@3PAGA+0x40": 268452016,
+        "?Log@FOutputDevice@@QAEXPBG@Z": 268442640,
+        "?BitmapNameFormat@@3PAGA+0x4c": 268452028,
+        "?BitmapNameFormat@@3PAGA+0x5c": 268452044,
+        "?Logf@FOutputDevice@@QAAXPBGZZ": 268442896,
+        "?BitmapNameFormat@@3PAGA+0x60": 268452048,
+        "?BitmapNameFormat@@3PAGA+0x70": 268452064,
+        "?BitmapNameFormat@@3PAGA+0x8c": 268452092,
+        "__imp___wtoi": 268446113,
+        "?PrivateStaticClass@UPlayer@@2VUClass@@A+0xac": 268446215,
+        "?SaveConfig@UObject@@QAGXKPBGK@Z": 268446046,
+        "?BitmapNameFormat@@3PAGA+0xa0": 268452112,
+        "?HasOption@FURL@@QBEKPBG@Z": 268444768,
+        "?BitmapNameFormat@@3PAGA+0xa8": 268452120,
+        "?BitmapNameFormat@@3PAGA+0xc0": 268452144,
+        "?BitmapNameFormat@@3PAGA+0xd4": 268452164,
+        "?BitmapNameFormat@@3PAGA+0xdc": 268452172,
+        "?BitmapNameFormat@@3PAGA+0xf4": 268452196,
+        "?BitmapNameFormat@@3PAGA+0x104": 268452212,
+        "?GEmptyText@@3QBGB": 268446025,
+        "??0FStringOutputDevice@@QAE@PBG@Z": 268446001,
+        "?BitmapNameFormat@@3PAGA+0x114": 268452228,
+        "?BitmapNameFormat@@3PAGA+0x128": 268452248,
+        "?appFromAnsi@@YAPAGPBDPAG@Z": 268444672,
+        "?BitmapNameFormat@@3PAGA+0x134": 268452260,
+        "?BitmapNameFormat@@3PAGA+0x140": 268452272,
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268446040,
+        "?BitmapNameFormat@@3PAGA+0x168": 268452312,
+        "?String@FURL@@QBE?AVFString@@K@Z": 268445312,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268452732,
+        "?BitmapNameFormat@@3PAGA+0x194": 268452356,
+        "??1FString@@QAE@XZ": 268446002,
+        "__ftol2": 268446103,
+        "?BitmapNameFormat@@3PAGA+0x1b0": 268452384,
+        "?BitmapNameFormat@@3PAGA+0x1e0": 268452432,
+        "?BitmapNameFormat@@3PAGA+0x208": 268452472,
+        "?BitmapNameFormat@@3PAGA+0x230": 268452512,
+        "?appClipboardCopy@@YAXPBG@Z": 268445920,
+        "?BitmapNameFormat@@3PAGA+0x258": 268452552,
+        "?GMem@@3VFMemStack@@A": 268446028,
+        "?GMem@@3VFMemStack@@A+0xc": 268446040,
+        "??2@YAPAXIAAVFMemStack@@HH@Z": 268444864,
+        "?GFileManager@@3PAVFFileManager@@A": 268446026,
+        "?BitmapNameFormat@@3PAGA+0x264": 268452564,
+        "?appCreateBitmap@@YAKPBGHHPAKPAVFFileManager@@PAG@Z": 268443152,
+        "?Pop@FMemMark@@QAEXXZ": 268443088,
+        "?BitmapNameFormat@@3PAGA+0x270": 268452576,
+        "?BitmapNameFormat@@3PAGA+0x27c": 268452588,
+        "__imp__wcslen": 268446118,
+        "?BitmapNameFormat@@3PAGA+0x294": 268452612,
+        "?appAtof@@YANPBG@Z": 268443872,
+        "?BitmapNameFormat@@3PAGA+0x2b4": 268452644,
+        "?BitmapNameFormat@@3PAGA+0x2d4": 268452676,
+        "?BitmapNameFormat@@3PAGA+0x2f0": 268452704,
+        "?ParseToken@@YAKAAPBGPAGHK@Z": 268442064,
+        "?ExecMacro@UViewport@@QAEXPBGAAVFOutputDevice@@@Z": 268444928,
+        "?Exec@UPlayer@@UAEKPBGAAVFOutputDevice@@@Z": 268446017
+      },
+      "writable_strings": {
+        "?BitmapNameFormat@@3PAGA+0x18": 26,
+        "?BitmapNameFormat@@3PAGA+0x34": 10,
+        "?BitmapNameFormat@@3PAGA+0x40": 12,
+        "?BitmapNameFormat@@3PAGA+0x4c": 16,
+        "?BitmapNameFormat@@3PAGA+0x5c": 4,
+        "?BitmapNameFormat@@3PAGA+0x60": 14,
+        "?BitmapNameFormat@@3PAGA+0x70": 28,
+        "?BitmapNameFormat@@3PAGA+0x8c": 18,
+        "?BitmapNameFormat@@3PAGA+0xa0": 8,
+        "?BitmapNameFormat@@3PAGA+0xa8": 24,
+        "?BitmapNameFormat@@3PAGA+0xc0": 18,
+        "?BitmapNameFormat@@3PAGA+0xd4": 8,
+        "?BitmapNameFormat@@3PAGA+0xdc": 24,
+        "?BitmapNameFormat@@3PAGA+0xf4": 16,
+        "?BitmapNameFormat@@3PAGA+0x104": 14,
+        "?BitmapNameFormat@@3PAGA+0x114": 20,
+        "?BitmapNameFormat@@3PAGA+0x128": {
+          "ascii": 9
+        },
+        "?BitmapNameFormat@@3PAGA+0x134": {
+          "ascii": 12
+        },
+        "?BitmapNameFormat@@3PAGA+0x140": 40,
+        "?BitmapNameFormat@@3PAGA+0x168": 44,
+        "?BitmapNameFormat@@3PAGA+0x194": 26,
+        "?BitmapNameFormat@@3PAGA+0x1b0": 48,
+        "?BitmapNameFormat@@3PAGA+0x1e0": 40,
+        "?BitmapNameFormat@@3PAGA+0x208": 40,
+        "?BitmapNameFormat@@3PAGA+0x230": 40,
+        "?BitmapNameFormat@@3PAGA+0x258": 10,
+        "?BitmapNameFormat@@3PAGA+0x264": 10,
+        "?BitmapNameFormat@@3PAGA+0x270": 10,
+        "?BitmapNameFormat@@3PAGA+0x27c": 22,
+        "?BitmapNameFormat@@3PAGA+0x294": 32,
+        "?BitmapNameFormat@@3PAGA+0x2b4": 32,
+        "?BitmapNameFormat@@3PAGA+0x2d4": 28,
+        "?BitmapNameFormat@@3PAGA+0x2f0": 10
+      }
+    },
+    "ltcg_callees": [
+      "versus-parse-command",
+      "versus-outputdevice-log",
+      "versus-outputdevice-logf-text",
+      "versus-mem-mark-pop",
+      "versus-app-create-bitmap",
+      "versus-app-atof"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-from-ansi-link",
+        "inputs": [
+          "src/versus_from_ansi_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_from_ansi_link_ctx.obj src/versus_from_ansi_link.cpp"
+      },
+      {
+        "id": "ctx-versus-viewport-command-link",
+        "inputs": [
+          "src/versus_viewport_command_link.cpp",
+          "src/versus_build.h",
+          "src/versus_viewport_command_types.h",
+          "src/versus_script_members_actor.inl",
+          "src/versus_script_members_zone_info.inl",
+          "src/versus_script_members_level_info.inl",
+          "src/versus_script_members_controller.inl",
+          "src/versus_script_members_player_controller.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_viewport_command_link_ctx.obj src/versus_viewport_command_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "65f1734dfa0545079c2b0ebf13c6e3b16cb4e74746c38a048bb13edeea6b9112",
+      "inputs_sha256": "89be45c6c462dea95d75c1249cd9eb552ce2bdcaf9fb234a30cca4f2968dc798"
     }
   },
   {
@@ -18790,6 +20344,298 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-net-connection-default-constructor",
+    "offset": 1099872,
+    "size": 248,
+    "inputs": [
+      "src/versus_net_connection_default.cpp",
+      "src/versus_viewport_classes.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/versus_vd7_item_0055.cpp",
+      "src/versus_bit_archive_setup.cpp",
+      "src/versus_bit_archive_types.h",
+      "src/versus_archive.h",
+      "src/versus_malloc.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "??0UNetConnection@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_net_connection_default_70lx.obj src/versus_net_connection_default.cpp",
+    "identification": "The constructor that UTcpipConnection's class-table constructor (0x183540) calls: it installs UNetConnection's three vtables and builds the members of versus_net_connection_types.h that have constructors.",
+    "link_bindings": {
+      "__ehhandler$??0UNetConnection@@QAE@XZ": {
+        "va": 280828593,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FOutputDevice@@6B@": {
+        "va": 281076728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FExec@@6B@": {
+        "va": 281077532,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UNetConnection@@6BUObject@@@": {
+        "va": 281032888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UNetConnection@@6BFOutputDevice@@@": {
+        "va": 281033012,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UNetConnection@@6BFExec@@@": {
+        "va": 281033020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FURL@@QAE@PBG@Z": {
+        "va": 279131280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FBitWriter@@QAE@H@Z": {
+        "va": 280102832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FOutBunch@@6B@": {
+        "va": 281036640,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_NetConnection@@YAXPAX@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??0FString@@QAE@PBG@Z",
+        "??1?$TArray@G@@QAE@XZ",
+        "??1?$TArray@H@@QAE@XZ",
+        "??1?$TArray@PAVAActor@@@@QAE@XZ",
+        "??1?$TArray@PAVUChannel@@@@QAE@XZ",
+        "??1?$TArray@PAVUInteraction@@@@QAE@XZ",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??1FURL@@QAE@XZ",
+        "??1UNetConnection@@UAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??1UPlayer@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "??6@YAAAVFArchive@@AAV0@AAV?$TArray@VFString@@@@@Z",
+        "??6FArchive@@UAEAAV0@AAPAVUObject@@@Z",
+        "??6FArchive@@UAEAAV0@AAVFName@@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?AtEnd@FArchive@@UAEKXZ",
+        "?AttachLazyLoader@FArchive@@UAEXPAVFLazyLoader@@@Z",
+        "?CountBytes@FArchive@@UAEXKK@Z",
+        "?DefaultHost@FURL@@2VFString@@A",
+        "?DefaultLocalMap@FURL@@2VFString@@A",
+        "?DefaultMap@FURL@@2VFString@@A",
+        "?DefaultMapExt@FURL@@2VFString@@A",
+        "?DefaultName@FURL@@2VFString@@A",
+        "?DefaultPort@FURL@@2HA",
+        "?DefaultPortal@FURL@@2VFString@@A",
+        "?DefaultProtocol@FURL@@2VFString@@A",
+        "?DefaultProtocolDescription@FURL@@2VFString@@A",
+        "?DefaultSaveExt@FURL@@2VFString@@A",
+        "?Destroy@UObject@@UAEXXZ",
+        "?DetachLazyLoader@FArchive@@UAEXPAVFLazyLoader@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Exec@UNetConnection@@UAEKPBGAAVFOutputDevice@@@Z",
+        "?Exec@UPlayer@@UAEKPBGAAVFOutputDevice@@@Z",
+        "?FArray_ProtectedCstorTag@@3QBGB",
+        "?FString_Empty@@YAXAAVFString@@H@Z",
+        "?Flush@FArchive@@UAEXXZ",
+        "?GConfig@@3PAVFConfigCache@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMask@@3PAEA",
+        "?GShift@@3PAEA",
+        "?MapName@FArchive@@UAEHPAVFName@@@Z",
+        "?MapObject@FArchive@@UAEHPAVUObject@@@Z",
+        "?PostLoad@UObject@@UAEXXZ",
+        "?Precache@FArchive@@UAEXH@Z",
+        "?Preload@FArchive@@UAEXPAVUObject@@@Z",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?ReadInput@UNetConnection@@UAEXM@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Seek@FArchive@@UAEXH@Z",
+        "?Serialize@FArchive@@UAEXPAXH@Z",
+        "?Serialize@FBitReader@@UAEXPAXH@Z",
+        "?Serialize@FBitWriter@@UAEXPAXH@Z",
+        "?Serialize@UNetConnection@@UAEXPBGW4EName@@@Z",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?SerializeBits@FArchive@@UAEXPAXH@Z",
+        "?SerializeBits@FBitReader@@UAEXPAXH@Z",
+        "?SerializeBits@FBitWriter@@UAEXPAXH@Z",
+        "?SerializeInt@FArchive@@UAEXAAKK@Z",
+        "?SerializeInt@FBitReader@@UAEXAAKK@Z",
+        "?SerializeInt@FBitWriter@@UAEXAAKK@Z",
+        "?TEXT_Empty_DefaultHost@@3QBGB",
+        "?TEXT_Empty_DefaultLocalMap@@3QBGB",
+        "?TEXT_Empty_DefaultMap@@3QBGB",
+        "?TEXT_Empty_DefaultMapExt@@3QBGB",
+        "?TEXT_Empty_DefaultName@@3QBGB",
+        "?TEXT_Empty_DefaultPortal@@3QBGB",
+        "?TEXT_Empty_DefaultProtocol@@3QBGB",
+        "?TEXT_Empty_DefaultProtocolDescription@@3QBGB",
+        "?TEXT_Empty_DefaultSaveExt@@3QBGB",
+        "?TEXT_Host@@3QBGB",
+        "?TEXT_LocalMap@@3QBGB",
+        "?TEXT_Map@@3QBGB",
+        "?TEXT_MapExt@@3QBGB",
+        "?TEXT_Name@@3QBGB",
+        "?TEXT_Port@@3QBGB",
+        "?TEXT_Portal@@3QBGB",
+        "?TEXT_Protocol@@3QBGB",
+        "?TEXT_ProtocolDescription@@3QBGB",
+        "?TEXT_SaveExt@@3QBGB",
+        "?TEXT_URL_Host@@3QBGB",
+        "?TEXT_URL_LocalMap@@3QBGB",
+        "?TEXT_URL_Map@@3QBGB",
+        "?TEXT_URL_MapExt@@3QBGB",
+        "?TEXT_URL_Name@@3QBGB",
+        "?TEXT_URL_Port@@3QBGB",
+        "?TEXT_URL_Portal@@3QBGB",
+        "?TEXT_URL_Protocol@@3QBGB",
+        "?TEXT_URL_ProtocolDescription@@3QBGB",
+        "?TEXT_URL_SaveExt@@3QBGB",
+        "?Tell@FArchive@@UAEHXZ",
+        "?TotalSize@FArchive@@UAEHXZ",
+        "?VirtualSlot0@FUnknown@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot12@UObject@@UAEXXZ",
+        "?VirtualSlot13@UObject@@UAEXXZ",
+        "?VirtualSlot14@UObject@@UAEXXZ",
+        "?VirtualSlot15@UObject@@UAEXXZ",
+        "?VirtualSlot16@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot18@UObject@@UAEXXZ",
+        "?VirtualSlot19@UObject@@UAEXXZ",
+        "?VirtualSlot1@FUnknown@@UAEXXZ",
+        "?VirtualSlot20@UObject@@UAEXXZ",
+        "?VirtualSlot21@UObject@@UAEXXZ",
+        "?VirtualSlot2@FUnknown@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?appCeilLogTwo@@YAEK@Z",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp__wcslen",
+        "__purecall",
+        "_appMemcpy"
+      ],
+      "rebuilt_offset": 1200,
+      "rebuilt_address": 268439728,
+      "fields": [
+        [
+          9,
+          "abs",
+          "__ehhandler$??0UNetConnection@@QAE@XZ"
+        ],
+        [
+          30,
+          "abs",
+          "??_7FOutputDevice@@6B@"
+        ],
+        [
+          38,
+          "abs",
+          "??_7FExec@@6B@"
+        ],
+        [
+          56,
+          "abs",
+          "??_7UNetConnection@@6BUObject@@@"
+        ],
+        [
+          63,
+          "abs",
+          "??_7UNetConnection@@6BFOutputDevice@@@"
+        ],
+        [
+          70,
+          "abs",
+          "??_7UNetConnection@@6BFExec@@@"
+        ],
+        [
+          75,
+          "rel32",
+          "??0FURL@@QAE@PBG@Z"
+        ],
+        [
+          107,
+          "rel32",
+          "??0FBitWriter@@QAE@H@Z"
+        ],
+        [
+          113,
+          "abs",
+          "??_7FOutBunch@@6B@"
+        ],
+        [
+          131,
+          "rel32",
+          "??0FBitWriter@@QAE@H@Z"
+        ],
+        [
+          150,
+          "rel32",
+          "??0FBitWriter@@QAE@H@Z"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$??0UNetConnection@@QAE@XZ": 268440927,
+        "??_7UNetConnection@@6BUObject@@@": 268443752,
+        "??_7UNetConnection@@6BFOutputDevice@@@": 268443740,
+        "??_7UNetConnection@@6BFExec@@@": 268443736,
+        "??0FURL@@QAE@PBG@Z": 268440064,
+        "??0FBitWriter@@QAE@H@Z": 268440272
+      },
+      "exported_vtables": [
+        "??_7FExec@@6B@",
+        "??_7FOutBunch@@6B@",
+        "??_7FOutputDevice@@6B@"
+      ]
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-vd7-item-0055",
+        "inputs": [
+          "src/versus_vd7_item_0055.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd7_item_0055_ctx.obj src/versus_vd7_item_0055.cpp"
+      },
+      {
+        "id": "ctx-versus-bit-archive-setup",
+        "inputs": [
+          "src/versus_bit_archive_setup.cpp",
+          "src/versus_bit_archive_types.h",
+          "src/versus_build.h",
+          "src/versus_archive.h",
+          "src/unreal_types.h",
+          "src/versus_malloc.h",
+          "src/versus_app_memzero.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_bit_archive_setup_ctx.obj src/versus_bit_archive_setup.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e975b5eaeae6db105178586abbb30957c090def740d7ab437d662b392ab7f0c8",
+      "inputs_sha256": "50fd13490acc02650e6452807b4693156bddbf6c4b9693b07c7d77186efd9be8"
     }
   },
   {

@@ -152,7 +152,8 @@ public:
     {
     }
 
-    virtual ~clDataBin()
+    // Declared to throw nothing: the exception states of the lobby client's messages ask for it.
+    virtual ~clDataBin() throw()
     {
     }
 

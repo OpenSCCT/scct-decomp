@@ -65,7 +65,8 @@ void UNetPendingLevel::NotifyReceivedText(UNetConnection *Connection, const TCHA
         Parse(Text, L"PKG=", PackageName, 64);
         Parse(Text, L"FNAME=", Info.URL);
         ExtractNumberMarker_11960(PackageName);
-        Info.Parent = UObject::CreatePackage(0, PackageName);
+        UObject *Package = UObject::CreatePackage(0, PackageName);
+        Info.Parent = Package;
     } else if (ParseCommand(&Text, L"USERFLAG")) {
         Connection->UserFlags = appAtoi(Text);
     } else if (ParseCommand(&Text, L"CHALLENGE")) {

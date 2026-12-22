@@ -11729,9 +11729,9 @@
     }
   },
   {
-    "id": "versus-cd-key-handle-disconnection",
-    "offset": 2327152,
-    "size": 342,
+    "id": "versus-cd-key-send-challenge",
+    "offset": 2327504,
+    "size": 398,
     "inputs": [
       "src/versus_ubi_cd_key_process.cpp",
       "src/versus_ubi_cd_key_process.h",
@@ -11743,10 +11743,10 @@
       "src/versus_stlport_lock.h",
       "src/versus_stlport_tree.h"
     ],
-    "rebuilt_symbol": "?HandleDisconnection@CCDKeyProcess@@QAEXKPBUUbiAddress@@AAVclDataList@@@Z",
+    "rebuilt_symbol": "?SendChallenge@CCDKeyProcess@@QAEXKPBUUbiAddress@@GG@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
-    "identification": "CCDKeyProcess is named by the type information; the member names are invented from what each one sends or handles.",
+    "identification": "CCDKeyProcess is named by the type information of the image; the member names are invented from what each one sends, handles or keeps.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -11761,8 +11761,8 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L9190": {
-        "va": 280774694,
+      "$L9394": {
+        "va": 280774791,
         "basis": "Retail operand at the same position of the complete function."
       },
       "__except_list": {
@@ -11781,8 +11781,8 @@
         "va": 280892084,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "??0?$list@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QAE@ABV?$Allocator@PAVclData@@@ExtAlloc@@@Z": {
-        "va": 280206528,
+      "??0?$list@PAVclData@@@ExtAlloc@@QAE@XZ": {
+        "va": 280206304,
         "basis": "Retail operand at the same position of the complete function."
       },
       "??_7clDataList@@6BclData@@@": {
@@ -11793,12 +11793,24 @@
         "va": 280892024,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GetBytes@clDataList@@QBE_NPAXII@Z": {
-        "va": 280436352,
+      "?AddNumber@clDataList@@QAEXABK@Z": {
+        "va": 280434240,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?SendFailure@CCDKeyProcess@@QAEXPBUUbiAddress@@KGG@Z": {
-        "va": 280205104,
+      "?AddList@clDataList@@QAEXABV1@@Z": {
+        "va": 280434016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddRequest@CCDKeyProcess@@QAEXKGGPBDG@Z": {
+        "va": 280201376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Post@CMessageBuffer@@QAE_NPBDGABVclDataList@@@Z": {
+        "va": 280216832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$clPointerList@PAVclData@@@@UAE@XZ": {
+        "va": 280205920,
         "basis": "Retail operand at the same position of the complete function."
       },
       "??_7?$clPointerList@PAVclData@@@@6B@": {
@@ -11807,14 +11819,6 @@
       },
       "?RemoveAll@?$clPointerList@PAVclData@@@@UAEXXZ": {
         "va": 280358400,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?AddUser@CCDKeyProcess@@QAEXKPBE@Z": {
-        "va": 280204720,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?OnDisconnection@CCDKeyProcess@@QAEXPBUUbiAddress@@PBE@Z": {
-        "va": 280205824,
         "basis": "Retail operand at the same position of the complete function."
       },
       "??1?$_List_base@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QAE@XZ": {
@@ -11832,8 +11836,467 @@
       ]
     },
     "match": {
-      "bytes_sha256": "195cf1cc59e27faf6bc7329dbbd1c0ad3e5fcb401c805491708b6af10ca9817f",
-      "inputs_sha256": "31f9c622e1fe1a5336f7d5bb7d58375f2854b1e8c17a7c21f195f29ba721b099"
+      "bytes_sha256": "0698f764eedc5131ab7bf0243f265962710139f9d0121e419ea442140c8b97d2",
+      "inputs_sha256": "f5d498364935618164c03feca399f8c187fcdc3d8f8b86f6e66e020ab34a32f3"
+    }
+  },
+  {
+    "id": "versus-cd-key-send-activation",
+    "offset": 2327904,
+    "size": 416,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "?SendActivation@CCDKeyProcess@@QAEXKPBUUbiAddress@@PBE1@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "CCDKeyProcess is named by the type information of the image; the member names are invented from what each one sends, handles or keeps.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "link_bindings": {
+      "$L9597": {
+        "va": 280774903,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clData@@6B@": {
+        "va": 280892084,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataList@@7BclData@@@": {
+        "va": 280892116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataList@@7B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892108,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$list@PAVclData@@@ExtAlloc@@QAE@XZ": {
+        "va": 280206304,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6BclData@@@": {
+        "va": 280892052,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddNumber@clDataList@@QAEXABK@Z": {
+        "va": 280434240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddBytes@clDataList@@QAEXPBXI@Z": {
+        "va": 280433568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddList@clDataList@@QAEXABV1@@Z": {
+        "va": 280434016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?OnSent@CCDKeyProcess@@QAEXK@Z": {
+        "va": 278177104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Post@CMessageBuffer@@QAE_NPBDGABVclDataList@@@Z": {
+        "va": 280216832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$clPointerList@PAVclData@@@@UAE@XZ": {
+        "va": 280205920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7?$clPointerList@PAVclData@@@@6B@": {
+        "va": 280891996,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveAll@?$clPointerList@PAVclData@@@@UAEXXZ": {
+        "va": 280358400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$_List_base@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QAE@XZ": {
+        "va": 280216016,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "affbbd498136e1d6c1ea44514c65399127e6eac81552bced6a9a5d1ab519a189",
+      "inputs_sha256": "bfd7e23bbbcb21a48199996c117d0f5ab01d5fca7f6ec0c3f7fa924290bb7570"
+    }
+  },
+  {
+    "id": "versus-cd-key-send-authorization",
+    "offset": 2328320,
+    "size": 415,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "?SendAuthorization@CCDKeyProcess@@QAEXKPBUUbiAddress@@PBE1@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "CCDKeyProcess is named by the type information of the image; the member names are invented from what each one sends, handles or keeps.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L9800": {
+        "va": 280774903,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataList@@7BclData@@@": {
+        "va": 280892116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataList@@7B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892108,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clData@@6B@": {
+        "va": 280892084,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$list@PAVclData@@@ExtAlloc@@QAE@XZ": {
+        "va": 280206304,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6BclData@@@": {
+        "va": 280892052,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddNumber@clDataList@@QAEXABK@Z": {
+        "va": 280434240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddBytes@clDataList@@QAEXPBXI@Z": {
+        "va": 280433568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddList@clDataList@@QAEXABV1@@Z": {
+        "va": 280434016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?OnSent@CCDKeyProcess@@QAEXK@Z": {
+        "va": 278177104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Post@CMessageBuffer@@QAE_NPBDGABVclDataList@@@Z": {
+        "va": 280216832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$clPointerList@PAVclData@@@@UAE@XZ": {
+        "va": 280205920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7?$clPointerList@PAVclData@@@@6B@": {
+        "va": 280891996,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveAll@?$clPointerList@PAVclData@@@@UAEXXZ": {
+        "va": 280358400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$_List_base@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QAE@XZ": {
+        "va": 280216016,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c75fdd700b98cd1e7ddba3d4487b8166812692a8b9bb4e321eb6a9278e38eaf8",
+      "inputs_sha256": "4fa1eead1213c42c9c04231e986069b00d3be043f9ceffa15cb811cc7ca6238b"
+    }
+  },
+  {
+    "id": "versus-cd-key-add-request",
+    "offset": 2328736,
+    "size": 377,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "?AddRequest@CCDKeyProcess@@QAEXKGGPBDG@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "CCDKeyProcess is named by the type information of the image; the member names are invented from what each one sends, handles or keeps.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L10105": {
+        "va": 280774985,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$basic_string@DU?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ": {
+        "va": 280207584,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_time": {
+        "va": 280508616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?assign@?$basic_string@DU?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z": {
+        "va": 280206368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?make_pair@_STL@@YA?AU?$pair@KUCdKeyRequest@@@1@ABKABUCdKeyRequest@@@Z": {
+        "va": 280209824,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$basic_string@DU?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@@Z": {
+        "va": 280211616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?insert_unique@?$_Rb_tree@KU?$pair@$$CBKUCdKeyRequest@@@_STL@@U?$_Select1st@U?$pair@$$CBKUCdKeyRequest@@@_STL@@@2@U?$less@K@2@V?$Allocator@U?$pair@$$CBKUCdKeyRequest@@@_STL@@@ExtAlloc@@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKUCdKeyRequest@@@_STL@@@_STL@@_N@2@ABU?$pair@$$CBKUCdKeyRequest@@@2@@Z": {
+        "va": 280208784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?deallocate@?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAEXPADI@Z": {
+        "va": 280207440,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?deallocate@?$allocator@D@_STL@@QBEXPADI@Z": {
+        "va": 280207440,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0b56b2e3d2cd7aa6844a3abe0221595a901d860112920f504a118116c04c7479",
+      "inputs_sha256": "df0d0238f2ed4c7a308284503ef4b8faa928a412319d675cc3fd9d7c1a04237f"
+    }
+  },
+  {
+    "id": "versus-cd-key-request-destructor-238a20",
+    "offset": 2329120,
+    "size": 136,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "??1CdKeyRequest@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "Written after STLport 4.5, whose namespace and templates the type information names (_STL, ExtAlloc::Allocator); this is the instantiation for the CD key request code.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L10312": {
+        "va": 280775019,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??3@YAXPAX@Z": {
+        "va": 279251072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_S_lock@?$_Node_Alloc_Lock@$00$0A@@_STL@@2U_STL_mutex_base@2@A": {
+        "va": 281497296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_S_free_list@?$__node_alloc@$00$0A@@_STL@@2RCRAU_Node_alloc_obj@2@C": {
+        "va": 281497232,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_M_acquire_lock@_STL_mutex_base@_STL@@QAEXXZ": {
+        "va": 280201904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_M_release_lock@_STL_mutex_base@_STL@@QAEXXZ": {
+        "va": 280202144,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8aa4bed1b6eb778c3928ab61d655d3efc8c62a43704e243a221bc79f259ceef0",
+      "inputs_sha256": "2272542a583974f7830e9c7ec2b9e4acab6be855fcc94aff2219d90ede13046b"
+    }
+  },
+  {
+    "id": "versus-stl-mutex-acquire-238ab0",
+    "offset": 2329264,
+    "size": 233,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "?_M_acquire_lock@_STL_mutex_base@_STL@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6xgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "Written after STLport 4.5, whose namespace and templates the type information names (_STL, ExtAlloc::Allocator); this is the instantiation for the CD key request code.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp__InterlockedExchange@8": {
+        "va": 280883536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?__max@?$_STL_mutex_spin@$0A@@_STL@@2IA": {
+        "va": 281247308,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?__last@?$_STL_mutex_spin@$0A@@_STL@@2IA": {
+        "va": 281497300,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__Sleep@4": {
+        "va": 280883464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "cb58751075a332c182253c9ad9fa05283e4c74b513fdb9cd5af1f367a80ebd66",
+      "inputs_sha256": "3637756dc9308d0829d00d858db602759f3278edef4f5d29c9f199ef0bcd5afa"
     }
   },
   {
@@ -11946,6 +12409,257 @@
     "match": {
       "bytes_sha256": "b04e37ef00372d3db6681d58f36c9d08cb3788ba7d83c14c2be2fb283e796daa",
       "inputs_sha256": "f2560add669a5a262b8e2639d39fccbcbdc3d512ce3a033bdf209a7d9e8f0cc5"
+    }
+  },
+  {
+    "id": "versus-cd-key-check-timeouts",
+    "offset": 2329936,
+    "size": 784,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "?CheckTimeouts@CCDKeyProcess@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "CCDKeyProcess is named by the type information of the image; the member names are invented from what each one sends, handles or keeps.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "link_bindings": {
+      "$L11823": {
+        "va": 280775160,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_time": {
+        "va": 280508616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataList@@7BclData@@@": {
+        "va": 280892116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataList@@7B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892108,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0clData@@QAE@W4Type@0@@Z": {
+        "va": 280205840,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$clPointerList@PAVclData@@@@QAE@XZ": {
+        "va": 280206960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6BclData@@@": {
+        "va": 280892052,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddNumber@clDataList@@QAEXABK@Z": {
+        "va": 280434240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddList@clDataList@@QAEXABV1@@Z": {
+        "va": 280434016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_difftime": {
+        "va": 280508622,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?HandleChallenge@CCDKeyProcess@@QAEXKPBUUbiAddress@@AAVclDataList@@@Z": {
+        "va": 280196784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?HandleActivation@CCDKeyProcess@@QAEXKPBUUbiAddress@@AAVclDataList@@@Z": {
+        "va": 280198000,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?HandleAuthorization@CCDKeyProcess@@QAEXKPBUUbiAddress@@AAVclDataList@@@Z": {
+        "va": 280198528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?HandleValidation@CCDKeyProcess@@QAEXKPBUUbiAddress@@AAVclDataList@@@Z": {
+        "va": 280199024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveRequest@CCDKeyProcess@@QAEXK@Z": {
+        "va": 280202304,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$clPointerList@PAVclData@@@@UAE@XZ": {
+        "va": 280205920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clData@@6B@": {
+        "va": 280892084,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7?$clPointerList@PAVclData@@@@6B@": {
+        "va": 280891996,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveAll@?$clPointerList@PAVclData@@@@UAEXXZ": {
+        "va": 280358400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$_List_base@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QAE@XZ": {
+        "va": 280216016,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f8c71fbb12d2f2566066a1064908ff70f449389e693d5bf32df9e2f815c32a51",
+      "inputs_sha256": "b1aa2d1cd47b5ba20217184cfa0022b8efbdc3aa6896e8c81e5799abf05b0500"
+    }
+  },
+  {
+    "id": "versus-cd-key-send-keep-alives",
+    "offset": 2330720,
+    "size": 462,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "?SendKeepAlives@CCDKeyProcess@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "CCDKeyProcess is named by the type information of the image; the member names are invented from what each one sends, handles or keeps.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L12149": {
+        "va": 280775271,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_time": {
+        "va": 280508616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_difftime": {
+        "va": 280508622,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@4039000000000000": {
+        "va": 280892128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataList@@7BclData@@@": {
+        "va": 280892116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataList@@7B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892108,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clData@@6B@": {
+        "va": 280892084,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$clPointerList@PAVclData@@@@QAE@XZ": {
+        "va": 280206960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6BclData@@@": {
+        "va": 280892052,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddNumber@clDataList@@QAEXABK@Z": {
+        "va": 280434240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_strncpy": {
+        "va": 280508994,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Post@CMessageBuffer@@QAE_NPBDGABVclDataList@@@Z": {
+        "va": 280216832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7?$clPointerList@PAVclData@@@@6B@": {
+        "va": 280891996,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?begin@?$list@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QAE?AU?$_List_iterator@PAVclData@@@2@XZ": {
+        "va": 280206560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$_List_base@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QAE@XZ": {
+        "va": 280216016,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "579be832f10990b4520eb6e87807364bef20802ee6d8ead1deff7ef380715cc4",
+      "inputs_sha256": "d3d773f5949207629ec71613a0d7fd2e3c934e7f87eb4bcf922439f6f7814feb"
     }
   },
   {
@@ -13226,6 +13940,86 @@
     }
   },
   {
+    "id": "versus-data-list-destructor-239dc0",
+    "offset": 2334144,
+    "size": 168,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "??1clDataList@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6xgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "The class comes from the type information of the image (clPointerList, clDataList); the names of its members are invented.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L7745": {
+        "va": 280775503,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6BclData@@@": {
+        "va": 280892052,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7?$clPointerList@PAVclData@@@@6B@": {
+        "va": 280891996,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?begin@?$list@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QAE?AU?$_List_iterator@PAVclData@@@2@XZ": {
+        "va": 280206560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clData@@6B@": {
+        "va": 280892084,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "08823a02aec86dcf8f4888e4e75d109ff035fe195dd776fe4dcdb9075f56dd95",
+      "inputs_sha256": "e7e28a1e539bbf5a885bb8f68b05f915a9f5af5cdb554e847c2bb2ce152087da"
+    }
+  },
+  {
     "id": "versus-pointer-list-constructor-239e70",
     "offset": 2334320,
     "size": 56,
@@ -13595,6 +14389,62 @@
     }
   },
   {
+    "id": "versus-stl-proxy-deallocate-23a050",
+    "offset": 2334800,
+    "size": 45,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "?deallocate@?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAEXPADI@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6xgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "Written after STLport 4.5, whose namespace and templates the type information names (_STL, ExtAlloc::Allocator); this is the instantiation for the CD key request code.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??3@YAXPAX@Z": {
+        "va": 279251072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@SAXPAXI@Z": {
+        "va": 280210976,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "75dee5a5e6f1f0e58df28d1bc283162668f02c545671f7720ae76cff207d7c3d",
+      "inputs_sha256": "9db736483b2364f9188b22d3e84801b892f5acdfb73dfc75d050991388058ade"
+    }
+  },
+  {
     "id": "versus-stl-tree-lower-bound-23a080",
     "offset": 2334848,
     "size": 37,
@@ -13638,6 +14488,52 @@
     "match": {
       "bytes_sha256": "e3c24b0f60fb26bebeb89b43845529637d78db54ba7caa0943c3fef951b576ee",
       "inputs_sha256": "763e2041b6fcede9c6f6cb9247b6ffab13dfde95d74d74b9b0a3040dcf15ddd6"
+    }
+  },
+  {
+    "id": "versus-stl-tree-upper-bound-23a0b0",
+    "offset": 2334896,
+    "size": 37,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "?_M_upper_bound@?$_Rb_tree@KU?$pair@$$CBKUCdKeyRequest@@@_STL@@U?$_Select1st@U?$pair@$$CBKUCdKeyRequest@@@_STL@@@2@U?$less@K@2@V?$Allocator@U?$pair@$$CBKUCdKeyRequest@@@_STL@@@ExtAlloc@@@_STL@@QBEPAU?$_Rb_tree_node@U?$pair@$$CBKUCdKeyRequest@@@_STL@@@2@ABK@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6xgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "Written after STLport 4.5, whose namespace and templates the type information names (_STL, ExtAlloc::Allocator); this is the instantiation for the CD key request code.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "18f554a45f4d202a2bedd9e66dd5e12b07fa6382495042f5d9230502f5687039",
+      "inputs_sha256": "db76ee62c181593eee2a7fc808b5f68b1d006be24a73756e59913f483991b2a8"
     }
   },
   {
@@ -13808,6 +14704,99 @@
     }
   },
   {
+    "id": "versus-ext-string-copy-constructor-23a2d0",
+    "offset": 2335440,
+    "size": 274,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "??0?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@QAE@ABV01@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6xgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "Written after STLport 4.5, whose namespace and templates the type information names (_STL, ExtAlloc::Allocator); this is the instantiation for the CD key request code.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L17861": {
+        "va": 280775596,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?get_allocator@?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@QBE?AV?$Allocator@D@ExtAlloc@@XZ": {
+        "va": 280211312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiAllocate@@YGPAXI@Z": {
+        "va": 279385296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_memmove": {
+        "va": 280508658,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z": {
+        "va": 280437712,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0N@LL@basic_string?$AA@": {
+        "va": 281247440,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_M_range_initialize@?$basic_string@DU?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXPBD0@Z": {
+        "va": 280211904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0length_error@_STL@@QAE@ABV?$basic_string@DU?$char_traits@D@_STL@@V?$allocator@D@2@@1@@Z": {
+        "va": 280208368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__TI4?AVlength_error@_STL@@": {
+        "va": 281102980,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CxxThrowException@8": {
+        "va": 280509206,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_throw_info": true,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "47e3e79927276e70b6b2132a0a4164dba595cf4376bfeb97276a984326466311",
+      "inputs_sha256": "43ce4ed876a470bfb6df7e37d9a3235f3cce8fa9a2c1240ed5c4a679158639f2"
+    }
+  },
+  {
     "id": "versus-stl-length-error-constructor-23a3f0",
     "offset": 2335728,
     "size": 57,
@@ -13927,6 +14916,62 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-stl-logic-error-copy-23a490",
+    "offset": 2335888,
+    "size": 42,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "??0logic_error@_STL@@QAE@ABV01@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6xgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "Written after STLport 4.5, whose namespace and templates the type information names (_STL, ExtAlloc::Allocator); this is the instantiation for the CD key request code.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??0exception@@QAE@ABV0@@Z": {
+        "va": 280509212,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7logic_error@_STL@@6B@": {
+        "va": 280892188,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2ab22db1adba1e7d9e5f2c9eecbe44504a9981b19b4401c4225ba6f5e0e893a7",
+      "inputs_sha256": "3a0a77a1e5941d40ec58ca0a613550fa689931ed878d1776d9a2b43f9039c816"
     }
   },
   {
@@ -14211,6 +15256,216 @@
     }
   },
   {
+    "id": "versus-stl-make-pair-23a9a0",
+    "offset": 2337184,
+    "size": 343,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "?make_pair@_STL@@YA?AU?$pair@KUCdKeyRequest@@@1@ABKABUCdKeyRequest@@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6xgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "Written after STLport 4.5, whose namespace and templates the type information names (_STL, ExtAlloc::Allocator); this is the instantiation for the CD key request code.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L18655": {
+        "va": 280775638,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?get_allocator@?$basic_string@DU?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBE?AV?$allocator@D@2@XZ": {
+        "va": 280211312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?allocate@?$__node_alloc@$00$0A@@_STL@@SAPAXI@Z": {
+        "va": 280210176,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?value_type@_STL@@YAPADPBD@Z": {
+        "va": 278309920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_OKToMemCpy@_STL@@YG?AU?$_OKToMemCpyType@DD@1@PAD0@Z": {
+        "va": 280215664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_Ret@?$_OKToMemCpyType@DD@_STL@@SA?AU__true_type@2@XZ": {
+        "va": 280215648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?__copy_ptrs@_STL@@YGPADPAD00ABU__true_type@1@@Z": {
+        "va": 280440944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$allocator@D@_STL@@QAE@XZ": {
+        "va": 278302512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0N@LL@basic_string?$AA@": {
+        "va": 281247440,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$basic_string@DU?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z": {
+        "va": 280210208,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0length_error@_STL@@QAE@ABV?$basic_string@DU?$char_traits@D@_STL@@V?$allocator@D@2@@1@@Z": {
+        "va": 280208368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__TI4?AVlength_error@_STL@@": {
+        "va": 281102980,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CxxThrowException@8": {
+        "va": 280509206,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_throw_info": true,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e2c221f659b301ffbbb1bc265eaa68bb20b2dd4b90bfbfc7d61fd98d31c1e12b",
+      "inputs_sha256": "2c3cbc969c5f9085dd82cd3fa25acd76c23f21cc6c62e8fe1bef419df493e688"
+    }
+  },
+  {
+    "id": "versus-stl-string-text-constructor-23ab20",
+    "offset": 2337568,
+    "size": 323,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "??0?$basic_string@DU?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6xgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "Written after STLport 4.5, whose namespace and templates the type information names (_STL, ExtAlloc::Allocator); this is the instantiation for the CD key request code.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L19032": {
+        "va": 280775678,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??2@YAPAXI@Z": {
+        "va": 277889760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_S_free_list@?$__node_alloc@$00$0A@@_STL@@2RCRAU_Node_alloc_obj@2@C": {
+        "va": 281497232,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_S_lock@?$_Node_Alloc_Lock@$00$0A@@_STL@@2U_STL_mutex_base@2@A": {
+        "va": 281497296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_M_acquire_lock@_STL_mutex_base@_STL@@QAEXXZ": {
+        "va": 280201904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_S_refill@?$__node_alloc@$00$0A@@_STL@@SAPAXI@Z": {
+        "va": 280213328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_M_release_lock@_STL_mutex_base@_STL@@QAEXXZ": {
+        "va": 280202144,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_memmove": {
+        "va": 280508658,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0N@LL@basic_string?$AA@": {
+        "va": 281247440,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$basic_string@DU?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z": {
+        "va": 280210208,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0length_error@_STL@@QAE@ABV?$basic_string@DU?$char_traits@D@_STL@@V?$allocator@D@2@@1@@Z": {
+        "va": 280208368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__TI4?AVlength_error@_STL@@": {
+        "va": 281102980,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CxxThrowException@8": {
+        "va": 280509206,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_throw_info": true,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5b36a2431fb5faaba7d952dc0b38e3cbcf8fd226267784228b6d794389aca0a4",
+      "inputs_sha256": "0cb36ba0069d2b501a7b8d40241e4e79df0b760936a466e1ed2ca78837c9dc21"
+    }
+  },
+  {
     "id": "versus-stlport-node-alloc-allocate-23ac70",
     "offset": 2337904,
     "size": 421,
@@ -14436,6 +15691,99 @@
     }
   },
   {
+    "id": "versus-stl-throw-length-error-23b240",
+    "offset": 2339392,
+    "size": 204,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "?__stl_throw_length_error@_STL@@YAXPBD@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6xgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "Written after STLport 4.5, whose namespace and templates the type information names (_STL, ExtAlloc::Allocator); this is the instantiation for the CD key request code.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L19359": {
+        "va": 280775798,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z": {
+        "va": 280207424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_M_allocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXI@Z": {
+        "va": 280215488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?__copy_trivial@_STL@@YGPAXPBX0PAX@Z": {
+        "va": 280214352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0exception@@QAE@XZ": {
+        "va": 280509218,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7__Named_exception@_STL@@6B@": {
+        "va": 280892176,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_strncpy": {
+        "va": 280508994,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7length_error@_STL@@6B@": {
+        "va": 280892164,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__TI4?AVlength_error@_STL@@": {
+        "va": 281102980,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CxxThrowException@8": {
+        "va": 280509206,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_throw_info": true,
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "49dcfe048947558d518a7297ab5efc6e838610d30ced6d6311f176eea7a37b43",
+      "inputs_sha256": "630b975c8ba65cb1a4f1912051517006ab377255214ae9ca574dace006c7013f"
+    }
+  },
+  {
     "id": "insert-node-23b310",
     "offset": 2339600,
     "size": 450,
@@ -14562,6 +15910,82 @@
     }
   },
   {
+    "id": "versus-stl-tree-create-node-23baa0",
+    "offset": 2341536,
+    "size": 165,
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "?_M_create_node@?$_Rb_tree@V?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@G@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@G@_STL@@@2@U?$less@V?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@2@V?$Allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@G@_STL@@@ExtAlloc@@@_STL@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@G@_STL@@@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@G@2@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6gxgz.obj src/versus_ubi_cd_key_process.cpp",
+    "identification": "Written after STLport 4.5, whose namespace and templates the type information names (_STL, ExtAlloc::Allocator); this is the instantiation for the CD key request code.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L21341": {
+        "va": 280775881,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiAllocate@@YGPAXI@Z": {
+        "va": 279385296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_M_allocate_block@?$_String_base@DV?$Allocator@D@ExtAlloc@@@_STL@@QAEXI@Z": {
+        "va": 280215584,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?uninitialized_copy@_STL@@YGPADPAD00@Z": {
+        "va": 280214352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CxxThrowException@8": {
+        "va": 280509206,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "115e49651aec7c1419ba817088c911c7aa090c0d6a2f5e8f6a7c7f6621ed1a13",
+      "inputs_sha256": "3a949b7ceb08c9101162eeeb88446bb23a797bc310ee1ff85554579853c17188"
+    }
+  },
+  {
     "id": "copy-byte-range-23bb50",
     "offset": 2341712,
     "size": 44,
@@ -14667,6 +16091,92 @@
     }
   },
   {
+    "id": "versus-message-buffer-constructor",
+    "offset": 2343040,
+    "size": 290,
+    "inputs": [
+      "src/versus_ubi_message_buffer.cpp",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "??0CMessageBuffer@@QAE@G@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_message_buffer_6gxgz.obj src/versus_ubi_message_buffer.cpp",
+    "identification": "CMessageBuffer is named by the type information of the image (vtable 0x10be1328); the member names are invented after what they do.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L3546": {
+        "va": 280776038,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8CMessageBuffer@@7B@": {
+        "va": 280892212,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clExtalloc_Override_Baseclass@@6B@": {
+        "va": 280891980,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8?$list@PAUUbiDatagram@@@ExtAlloc@@7B@": {
+        "va": 280892204,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$_STLP_alloc_proxy@PAU?$_List_node@PAUUbiDatagram@@@_STL@@U12@V?$Allocator@U?$_List_node@PAUUbiDatagram@@@_STL@@@ExtAlloc@@@_STL@@QAE@ABV?$Allocator@U?$_List_node@PAUUbiDatagram@@@_STL@@@ExtAlloc@@PAU?$_List_node@PAUUbiDatagram@@@1@@Z": {
+        "va": 280207424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiAllocate@@YGPAXI@Z": {
+        "va": 279385296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7CMessageBuffer@@6B@": {
+        "va": 280892200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0UbiDatagramSocket@@QAE@HH@Z": {
+        "va": 280426544,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Open@UbiDatagramSocket@@QAE_NIG_N0@Z": {
+        "va": 280426752,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "765446d9458f35d1d5227dda21688980fdaf10141171cce9b343260cb1cf923e",
+      "inputs_sha256": "c0e5d978d79fcbf3453e7a35656592b17181843230d7241b1193536453902180"
+    }
+  },
+  {
     "id": "delete-record-23c1b0",
     "offset": 2343344,
     "size": 27,
@@ -14721,6 +16231,84 @@
     "match": {
       "bytes_sha256": "4f51acf5df67eff803f505d55874db0d13cf8f70d82d89ce03bdaa40dfb25c45",
       "inputs_sha256": "37d94466033e2d50df7b8815967c088d483550b61acebb5ca74ed1b469feccbf"
+    }
+  },
+  {
+    "id": "versus-message-buffer-destructor",
+    "offset": 2343424,
+    "size": 157,
+    "inputs": [
+      "src/versus_ubi_message_buffer.cpp",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "??1CMessageBuffer@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_message_buffer_6gxgz.obj src/versus_ubi_message_buffer.cpp",
+    "identification": "CMessageBuffer is named by the type information of the image (vtable 0x10be1328); the member names are invented after what they do.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L3937": {
+        "va": 280776094,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7CMessageBuffer@@6B@": {
+        "va": 280892200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1UbiDatagramSocket@@QAE@XZ": {
+        "va": 280426656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Clear@CMessageBuffer@@QAEXXZ": {
+        "va": 280217184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?clear@?$_List_base@PAUUbiDatagram@@V?$Allocator@PAUUbiDatagram@@@ExtAlloc@@@_STL@@QAEXXZ": {
+        "va": 280358928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clExtalloc_Override_Baseclass@@6B@": {
+        "va": 280891980,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2ebb059c9776468461c281f01d3a4b7cfacd6af1d0f1137829a426cce4a35c1e",
+      "inputs_sha256": "e20dde1f0c37d433a3a2e7f2e3e9d3cd3f6f642aadb6c9851c20b0b195cfbc81"
     }
   },
   {
@@ -14779,6 +16367,193 @@
     "match": {
       "bytes_sha256": "5afa19e5f81a8f60ccfb1c4dac9f012dbe442c4478ea6a6a4089b724031949a2",
       "inputs_sha256": "aa76d04735bce3978c70d9de494d6b13911320b719c1503e6fc54aef5718139d"
+    }
+  },
+  {
+    "id": "versus-message-buffer-receive",
+    "offset": 2343744,
+    "size": 448,
+    "inputs": [
+      "src/versus_ubi_message_buffer.cpp",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "?Receive@CMessageBuffer@@QAE_NPADPAGPAVclDataList@@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_message_buffer_6gxgz.obj src/versus_ubi_message_buffer.cpp",
+    "identification": "CMessageBuffer is named by the type information of the image (vtable 0x10be1328); the member names are invented after what they do.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "link_bindings": {
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$L4093": {
+        "va": 280776136,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Open@UbiDatagramSocket@@QAE_NIG_N0@Z": {
+        "va": 280426752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Receive@UbiDatagramSocket@@QAEPADPADPAGPAH@Z": {
+        "va": 280427024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiAllocate@@YGPAXI@Z": {
+        "va": 279385296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_strncpy": {
+        "va": 280508994,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0clCDKeyMessage@@QAE@PBDH@Z": {
+        "va": 280350144,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Read@clSimpleMessage@@QAE_NPAVclDataList@@@Z": {
+        "va": 280349792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clCDKeyMessage@@6B@": {
+        "va": 280892224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1clSimpleMessage@@UAE@XZ": {
+        "va": 280349616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1UbiDatagramSocket@@QAE@XZ": {
+        "va": 280426656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0UbiDatagramSocket@@QAE@HH@Z": {
+        "va": 280426544,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8761b85057098564c217f40578efc8161c4ec9c609befed9fff56395f0c4ba07",
+      "inputs_sha256": "3c054e0d12b1589239931147ffff27489920799de5271910aeeb5927c7c74a7d"
+    }
+  },
+  {
+    "id": "versus-message-buffer-post",
+    "offset": 2344192,
+    "size": 351,
+    "inputs": [
+      "src/versus_ubi_message_buffer.cpp",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "?Post@CMessageBuffer@@QAE_NPBDGABVclDataList@@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_message_buffer_6gxgz.obj src/versus_ubi_message_buffer.cpp",
+    "identification": "CMessageBuffer is named by the type information of the image (vtable 0x10be1328); the member names are invented after what they do.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L4190": {
+        "va": 280776171,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_strncpy": {
+        "va": 280508994,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0clCDKeyMessage@@QAE@PBVclDataList@@@Z": {
+        "va": 280350064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Write@clSimpleMessage@@QAE_NPADPAH@Z": {
+        "va": 280349648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiAllocate@@YGPAXI@Z": {
+        "va": 279385296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clCDKeyMessage@@6B@": {
+        "va": 280892224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1clSimpleMessage@@UAE@XZ": {
+        "va": 280349616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?end@?$list@PAUUbiDatagram@@V?$Allocator@PAUUbiDatagram@@@ExtAlloc@@@_STL@@QAE?AU?$_List_iterator@PAUUbiDatagram@@@2@XZ": {
+        "va": 280217392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_M_create_node@?$list@PAUUbiDatagram@@V?$Allocator@PAUUbiDatagram@@@ExtAlloc@@@_STL@@QAEPAU?$_List_node@PAUUbiDatagram@@@2@ABQAUUbiDatagram@@@Z": {
+        "va": 280217408,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "efba87436d77d439c6a766050b159cfce8190392e2dfcfc466fb2018db6fd00c",
+      "inputs_sha256": "9e2e63ce6a0096513644d7c9ac7a37482b63b095f5535f4abb08e656a767c00f"
     }
   },
   {
