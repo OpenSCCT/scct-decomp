@@ -21,6 +21,7 @@ from progress import ordered_object_units
 from progress import callee_units, compare_unit, summary, verify, write
 from link_image import link_arguments, stub_object
 from link_box_face_cursor import box_face_export_args
+from link_import_thunk import link_import_thunk
 from link_vtable_exports import vtable_export_args
 from manifests import load_target, save_receipts
 
@@ -321,6 +322,10 @@ def rebuild_unit(unit, cl, env, build_dir, streams, callees=(), found=None):
         return dll
     if callees:
         raise ValueError(f"{unit['id']}: ltcg_callees needs an ltcg_link record")
+    if "import_thunk" in unit:
+        # The linker writes the unit's bytes: link the object against import libraries made from its .def files.
+        return link_import_thunk(unit, obj, Path(cl).with_name("LINK.EXE"), build_dir,
+                                 lambda command: run_tool(command, streams, cwd=build_dir, env=env))
     return obj
 
 
@@ -445,8 +450,9 @@ def main():
             key = (unit["toolchain"], unit["build_command"], tuple(sorted(unit["inputs"])),
                    link_recipe_key(link),
                    headers is not None and tuple(sorted(headers.items())))
-            if callees:
+            if callees or "import_thunk" in unit:
                 # A unit linked with callees has a recipe of its own, since the callees are part of its build.
+                # An import thunk has one too: its build checks how the object refers to that one function.
                 key += (unit["id"],)
             recipes.setdefault(key, []).append(unit)
             callees_of[key] = callees

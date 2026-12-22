@@ -335,6 +335,14 @@ Made by the project owner: "don't worry about the padding - ignore that for the 
   nobody has identified. A listed byte that a unit covers counts as code again.
 - Campaign has no padding map, so its total still includes padding.
 
+### Decision, 2026-12-22: import jumps
+
+Made by the orchestrator, so the owner can revisit it. The linker writes a six-byte jump for each imported function
+that a source calls without `__declspec(dllimport)`. A unit with an `import_thunk` record reproduces it with the
+period linker and checks the import against retail's import directory
+([evidence](pc/evidence/versus-import-thunks.md)). These units count, as the other library and compiler-generated units
+do until the reports have a category for them (decision 5 above). The calls in `versus_import_*.cpp` are scaffolding and say so.
+
 ### Ruling, 2026-12-22: original assembly
 
 Made by the project owner: "I'm happy to leave out the assembly batch". It gives `ORIGINAL-ASM` its effect on the

@@ -12,11 +12,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from images import coff_symbol_offset, file_pe_data, initialized_pe_data, inspect, readonly_pe_data, span
 from link_image import place_function
 from link_coff_code_labels import check_code_labels, with_code_labels
+from link_coff_empty_literal import check_empty_literals, with_empty_literals
 from link_coff_throw_info import check_throw_info, with_throw_info
 from link_coff_type_descriptor import check_type_descriptors, with_type_descriptors
 from link_coff_switch_tail import link_switch_tail, switch_tail_site
 from link_coff_unwind import check_unwind_section, link_unwind_section
+from link_coff_unwind_prolog import check_unwind_prolog, with_unwind_prolog
 from link_box_face_cursor import box_face_export_args, resolve_box_face_cursor
+from link_import_thunk import check_import_thunk, place_import_thunk
 from link_interior_objects import resolve_interior_objects
 from link_vtable_exports import resolve_vtable_exports, vtable_export_args
 from link_writable_strings import check_writable_strings
@@ -232,6 +235,12 @@ def inputs_digest(folder, unit, image_hash, file_cache=None, callees=()):
         check_type_descriptors(unit)
     if "coff_unwind_section" in unit:
         check_unwind_section(unit)
+    if "coff_unwind_prolog" in unit:
+        check_unwind_prolog(unit)
+    if "coff_empty_literals" in unit:
+        check_empty_literals(unit)
+    if "import_thunk" in unit:
+        check_import_thunk(unit)
     if "link_bindings" in unit:
         linker = Path(__file__).with_name("link_image.py" if "ltcg_link" in unit else "link_x86.py")
         validators = [linker]
@@ -249,6 +258,12 @@ def inputs_digest(folder, unit, image_hash, file_cache=None, callees=()):
             validators.append(linker.with_name("link_coff_type_descriptor.py"))
         if "coff_unwind_section" in unit:
             validators.append(linker.with_name("link_coff_unwind.py"))
+        if "coff_unwind_prolog" in unit:
+            validators.append(linker.with_name("link_coff_unwind_prolog.py"))
+        if "coff_empty_literals" in unit:
+            validators.append(linker.with_name("link_coff_empty_literal.py"))
+        if "import_thunk" in unit:
+            validators.append(linker.with_name("link_import_thunk.py"))
         if "writable_strings" in unit.get("ltcg_link", {}):
             validators.append(linker.with_name("link_writable_strings.py"))
         if "case_selectors" in unit.get("ltcg_link", {}):
@@ -401,6 +416,13 @@ def built_unit_bytes(target, unit, output, original=None):
         output = with_throw_info(output, unit, original)
     if "coff_type_descriptors" in unit:
         output = with_type_descriptors(output, unit, original)
+    if "coff_empty_literals" in unit:
+        output = with_empty_literals(output, unit, original)
+    if "coff_unwind_prolog" in unit:
+        output = with_unwind_prolog(output, unit)
+    if "import_thunk" in unit:
+        # The rebuilt artifact is a DLL in which the linker wrote the jump to the imported function.
+        return place_import_thunk(output, unit, original)
     if "rebuilt_storage_class" in unit:
         if (type(unit["rebuilt_storage_class"]) is not int or unit["rebuilt_storage_class"] != 3
                 or "rebuilt_symbol" not in unit or "link_bindings" in unit
