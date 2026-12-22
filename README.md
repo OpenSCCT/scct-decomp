@@ -12,7 +12,7 @@ This project is rebuilding the source code of *Splinter Cell: Chaos Theory* (200
 >
 > **Matched** code rebuilds into exactly the same bytes as the original game.
 > **Cleaned up** code also passes the project's checks for proper, readable source code.
-> The Versus total leaves out the filler bytes between functions, because they aren't code. It also leaves out [81 routines](pc/assembly_maps/steam-252084-versus.tsv) that were originally written in assembly.
+> The Versus total leaves out the filler bytes between functions, because they aren't code. It also leaves out [85 routines](pc/assembly_maps/steam-252084-versus.tsv) that were originally written in assembly.
 >
 > These numbers update by themselves. The [ByteMatch page](https://bytematch.dev/OpenSCCT/scct-decomp) is stuck on older figures for now.
 

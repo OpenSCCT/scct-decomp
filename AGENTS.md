@@ -355,7 +355,7 @@ Versus total.
   who judge separately must both find assembly. Being hard to match is not evidence. Neither is a missing compiler.
 - A C++ function that contains an assembly block stays in the total and counts when it matches as C++. So does
   the output of any compiler, including the Intel C++ code in the Direct3D math library.
-- Of the first 114 candidates, 81 qualified (28,909 bytes). The other 33 stayed in the total.
+- Of 125 candidates, 85 qualified (28,995 bytes). The other 40 stayed in the total or are not routines.
 
 ## Tooling
 
