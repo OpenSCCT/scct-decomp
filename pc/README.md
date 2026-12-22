@@ -65,7 +65,7 @@ fragment. They only shape the map; they never affect the matched byte counts.
 ## Padding maps
 
 `padding_maps/<target>.txt` lists the alignment padding between functions, which the total of a target leaves out.
-`tools/padding_map.py` holds the exact rule. To regenerate it from the retail executable:
+`tools/padding_map.py` holds the exact rule. A run directly behind a proved switch table is padding too, so regenerate the map after recording units with switches. To regenerate it from the retail executable:
 
 ```powershell
 python ../tools/padding_map.py config/steam-252084-versus.json (Join-Path $game $t.file) padding_maps/steam-252084-versus.txt function_maps/steam-252084-versus.txt function_maps/steam-252084-versus.tables.txt
@@ -74,7 +74,7 @@ python ../tools/padding_map.py config/steam-252084-versus.json (Join-Path $game 
 ## Switch tables
 
 A switch keeps its jump table in the code section, after the instructions that a linked unit's `size` covers. The verifier compares every entry with retail. The reports therefore count those entries with the unit (`matched_table_bytes`). `tools/unit_tables.py` finds them from the committed record alone.
-The byte selector tables of two-level switches are compared as well. They stay uncounted, because no record holds their length.
+A two-level switch has a byte selector table directly behind its jump table. It is compared as well, and counts when the unit's recipe records its length: `ltcg_link.selector_lengths` for a linked unit, `coff_switch_lengths` (both tables) for a unit with `coff_switch_tail`. The input digest covers these fields, and the verifier refuses a length that differs from the one retail's compare instruction gives. A selector table without a recorded length stays uncounted.
 
 ## Assembly maps
 

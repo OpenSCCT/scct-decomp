@@ -5,11 +5,12 @@ A target may have pc/padding_maps/<target>.txt. It holds addresses only, never g
 the image. A run is listed only when all of this holds:
 
 - it is 1 to 15 bytes long and every byte is 0x90, or every byte is 0xcc;
-- the byte before it belongs to a function, and a function starts exactly where it ends;
+- the byte before it belongs to a function, or to a switch table behind one that the receipt of its
+  unit proves (tools/unit_tables.py), and a function starts exactly where it ends;
 - it ends on a 16-byte boundary;
-- no mapped function and no unit contains any of it.
+- no mapped function, no unit and no such table contains any of it.
 
-Anything else outside a known function stays in the total: multi-byte no-operations, jump tables,
+Anything else outside a known function stays in the total: multi-byte no-operations, other tables,
 alignment inside a function and code that nobody has identified. When a unit comes to cover a
 listed byte, that byte counts as code again (see `uncovered`).
 
@@ -26,14 +27,16 @@ ALIGNMENT = 16
 FILL = (0x90, 0xCC)
 
 
-def find(data, code, functions, units):
-    """[(start, end)] of the padding in `data`. code, units: [(start, end)]; functions: as function_map.load() returns."""
+def find(data, code, functions, units, tables=()):
+    """[(start, end)] of the padding in `data`. code, units, tables: [(start, end)]; functions: as function_map.load() returns.
+
+    A table owns its bytes, but no function starts with it."""
     owned, starts = bytearray(len(data)), {start for start, _ in units}
     for entry, spans in functions:
         starts.add(entry)
         for start, end in spans:
             owned[start:end] = b"\1" * (end - start)
-    for start, end in units:
+    for start, end in [*units, *tables]:
         owned[start:end] = b"\1" * (end - start)
     found = []
     for low, high in code:
@@ -86,13 +89,15 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     import function_map
     from manifests import load_target
+    from unit_tables import proved_tables
     target = load_target(Path(sys.argv[1]))
     data = Path(sys.argv[2]).read_bytes()
     if hashlib.sha256(data).hexdigest() != target["image"]["sha256"]:
         sys.exit("this is not the target's locked image")
     result = find(data, [(s["offset"], s["offset"] + s["size"]) for s in target["image"]["executable_sections"] if s["code"]],
                   [f for path in sys.argv[4:] for f in function_map.load(path, target["image"]["sha256"])],
-                  [(u["offset"], u["offset"] + u["size"]) for u in target["units"]])
+                  [(u["offset"], u["offset"] + u["size"]) for u in target["units"]],
+                  [table for u in target["units"] for table in proved_tables(target, u)])
     Path(sys.argv[3]).write_text("# Alignment padding between functions, as file offsets. See tools/padding_map.py.\n"
                                  f"# Image SHA-256 {target['image']['sha256']}\n# start-end (hexadecimal, end exclusive)\n"
                                  + "".join(f"{a:x}-{b:x}\n" for a, b in result), encoding="utf-8", newline="\n")

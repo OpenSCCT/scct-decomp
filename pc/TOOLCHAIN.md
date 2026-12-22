@@ -202,8 +202,11 @@ For a VC7 switch that uses a byte lookup to select a jump-table entry,
 `ltcg_link.case_selectors` maps the byte-table symbol to its jump-table symbol.
 Record the jump-table entry count in `ltcg_link.tables`. The verifier reads
 the range check and indexed jump in both images, compares every selector byte,
-and checks each jump destination relative to the function. Tables after the
-function contribute zero additional matched bytes.
+and checks each jump destination relative to the function. The tables lie
+behind the function and are no part of its `size`. The reports count a jump
+table by its entry count, and a selector table only when
+`ltcg_link.selector_lengths` records its number of bytes. The verifier derives
+that number from retail's compare instruction and refuses any other.
 
 For an absolute pointer into a writable array, record its base symbol and byte
 size in `ltcg_link.interior_objects`. Its field has four entries

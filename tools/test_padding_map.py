@@ -33,6 +33,19 @@ class FindTests(unittest.TestCase):
         self.assertEqual(self.find(code[:1] + b"\x90" * 31, [(0, [(0, 1)]), (32, [(32, 33)])]), [])     # a function start past the end
         self.assertEqual(self.find(code[:1] + b"\x90" * 31 + code, [(0, [(0, 1)]), (32, [(32, 42)])]), [])  # longer than alignment
 
+    def test_fill_behind_a_proved_switch_table(self):
+        body = b"\xc3" * 10 + b"\x01\x00" + b"\x90" * 4 + b"\xc3" * 16
+        functions = [(0, [(0, 10)]), (16, [(16, 32)])]
+        find = lambda *tables: padding_map.find(body, [(0, 32)], functions, [], list(tables))
+        self.assertEqual(find(), [])                       # nothing proves what stands before the run
+        self.assertEqual(find((10, 12)), [(12, 16)])
+        self.assertEqual(find((10, 11)), [])               # a table that ends too early
+        self.assertEqual(find((10, 13)), [(13, 16)])       # the table keeps its own bytes
+        self.assertEqual(find((10, 16)), [])
+        # A table is no function: the run before it stays in the total.
+        body = b"\xc3" * 10 + b"\x90" * 6 + b"\x00" * 16
+        self.assertEqual(padding_map.find(body, [(0, 32)], functions[:1], [], [(16, 32)]), [])
+
 
 class MapTests(unittest.TestCase):
     def test_invalid_maps_are_refused(self):
