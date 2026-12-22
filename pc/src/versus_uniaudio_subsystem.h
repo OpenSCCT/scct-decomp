@@ -25,7 +25,9 @@ class USound;
 class UModel;
 class ULevel;
 class FOutputDevice;
+class FArchive;
 class FVoiceChat;
+class UI3DL2Listener;
 
 // An array without a capacity field; FSArray is the name its allocation tag gives.
 class FSArray {
@@ -42,7 +44,7 @@ public:
     }
     void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x11aa0
     INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT ElementSize, INT Count);              // RVA 0x53e20
+    INT __stdcall AddZeroed(INT ElementSize, INT Count);    // RVA 0x53e20
     void Empty()
     {
         ArrayNum = 0;
@@ -60,7 +62,7 @@ extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *S
 template<class T> class TSArray : public FSArray {
 public:
     ~TSArray() { FSArray::Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
+    T &operator()(INT i) { return *(T *)((BYTE *)Data + i * sizeof(T)); }
     INT Num() const { return ArrayNum; }
     INT Add(INT Count = 1)
     {
@@ -73,7 +75,7 @@ public:
             Data = GMalloc->Realloc(Data, Bytes, FSArray_Tag);
         return Index;
     }
-    INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
+    __forceinline INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
     void Remove(INT Index)
     {
         T *Element = &(*this)(Index);
@@ -162,13 +164,16 @@ public:
     FRotator  Rotation;                 // +0xe0
     BYTE      unk_ec[0xac];
     USound   *AmbientSound;             // +0x198
-    BYTE      unk_19c[0x8];
+    BYTE      unk_19c[0x4];
+    AActor   *Level;                    // +0x1a0, the level's LevelInfo
     ULevel   *XLevel;                   // +0x1a4
     BYTE      unk_1a8[0x14];
     UObject  *Mesh;                     // +0x1bc
     BYTE      unk_1c0[0xb0];
     FLOAT     SoundRadius;              // +0x270
-    BYTE      unk_274[0x74];
+    BYTE      unk_274[0x71];
+    BYTE      unk_2e5;
+    BYTE      unk_2e6[0x2];
     DWORD     unk_2e8;                  // flag word
 };
 
@@ -177,6 +182,8 @@ class APlayerController : public AActor {
 public:
     virtual void VirtualSlot78();
     virtual AActor *GetViewTarget();    // slot 79, invented name
+    void eventServerGetVoiceChatters(APlayerController *Player);
+    void eventServerChangeVoiceChatter(APlayerController *Player, UBOOL bEnabled);
 };
 
 class UViewport : public UObject {
@@ -195,12 +202,27 @@ public:
 };
 
 // The sound object, as far as the subsystem reads it.
+class FLazyLoader {
+public:
+    virtual void Load() = 0;
+    FArchive *SavedAr;
+    INT       SavedPos;
+};
+
+// An array that is read from its package when it is needed.
+template<class T> class TLazyArray : public FLazyLoader, public TArray<T> {
+public:
+    void Load();
+    void Unload();                      // RVA 0xf4860
+};
+
 class USound : public UObject {
 public:
     virtual ~USound();
     virtual FLOAT GetDuration();        // slot 22
 
-    BYTE  unk_28[0x34];
+    TLazyArray<BYTE> Data;              // +0x28, the wave file
+    BYTE  unk_40[0x1c];
     INT   Handle;                       // +0x5c, 1 + the sample or stream index
     DWORD Flags;                        // +0x60, SOUND_ values
     FLOAT Volume;                       // +0x64
@@ -255,6 +277,15 @@ struct IDirectSoundBuffer : public IUnknown {
     virtual HRESULT __stdcall Unlock(void *First, DWORD FirstBytes, void *Second,
                                      DWORD SecondBytes) = 0;
     virtual HRESULT __stdcall Restore() = 0;
+};
+
+struct IDirectSound : public IUnknown {
+    virtual HRESULT __stdcall CreateSoundBuffer(const void *Description,
+                                                IDirectSoundBuffer **Buffer, IUnknown *Outer) = 0;
+    virtual HRESULT __stdcall GetCaps(void *Caps) = 0;
+    virtual HRESULT __stdcall DuplicateSoundBuffer(IDirectSoundBuffer *Original,
+                                                   IDirectSoundBuffer **Duplicate) = 0;
+    virtual HRESULT __stdcall SetCooperativeLevel(void *Window, DWORD Level) = 0;
 };
 
 struct IDirectSound3DBuffer : public IUnknown {
@@ -327,7 +358,9 @@ struct FSoundSource {
     INT                  unk_24;
     BYTE                 unk_28[0x4];
     FLOAT                Radius;        // +0x2c
-    BYTE                 unk_30[0x14];
+    BYTE                 unk_30[0x8];
+    FLOAT                unk_38;
+    BYTE                 unk_3c[0x8];
     FLOAT                Volume;        // +0x44
     BYTE                 unk_48[0x8];
     INT                  State;         // +0x50, ESourceState
@@ -399,12 +432,22 @@ struct FSoundOcclusion {
     FLOAT RoomRatio;
 };
 
+// What one kind of surface does to a sound behind it.
+struct FSurfaceSound {
+    FLOAT Volume;
+    FLOAT unk_4;
+    FLOAT unk_8;
+};
+
 // The DirectSound device object of the subsystem.
 class FSoundDevice {
 public:
+    UBOOL Init(UBOOL bInHardware, void *InWindow, INT Channels, UBOOL *bUseEAX);
+    UBOOL Reset(UBOOL bInHardware, void *InWindow, INT Channels, UBOOL *bUseEAX);
     void Shutdown();
     UBOOL EnableEAX(UBOOL bEnable);
     void SetRolloffFactor(FLOAT Factor);
+    void SetEffect(UI3DL2Listener *Effect);
     UBOOL LoadSound(USound *Sound);
     void UnloadSound(USound *Sound);
     void SetVolume(FSoundSource *Source, FLOAT Volume);
@@ -415,23 +458,31 @@ public:
     UBOOL IsFinished(FSoundSource *Source);
     void ResumeSource(FSoundSource *Source);
     INT OpenStream(USound *Sound);
+    INT AllocateStream();
     void CloseUnusedStreams();
     void ChangeVoiceChatter(BYTE Id, UBOOL bAdd);
     void EnterVoiceChat(UViewport *Viewport);
     void MuteVoiceChatter(BYTE Id, UBOOL bMute);
     void UpdateVoiceChannels();
+    void OpenOwnVoice(UBOOL bOpen)
+    {
+        if (ChatterId) {
+            ChangeVoiceChatter(ChatterId, bOpen);
+            MuteVoiceChatter(ChatterId, bOpen == 0);
+        }
+    }
 
     INT                      bInitialized;
-    INT                      unk_4;
+    UBOOL                    bHardware;     // +0x4, guess
     TSArray<FSoundSource>    Sources;       // +0x8
     TSArray<FSoundSample>    Samples;       // +0x10
     TSArray<FSoundStream>    Streams;       // +0x18
-    INT                      unk_20;
-    IUnknown                *DirectSound;   // +0x24
-    IUnknown                *unk_28;
+    void                    *Window;        // +0x20
+    IDirectSound            *DirectSound;   // +0x24
+    IDirectSoundBuffer      *Primary;       // +0x28, the primary buffer while it is set up
     IDirectSound3DListener  *Listener;      // +0x2c
-    IUnknown                *unk_30;
-    IUnknown                *unk_34;
+    IDirectSoundBuffer      *unk_30;        // +0x30, a short buffer to reach EAX through
+    IDirectSound3DBuffer    *unk_34;
     void                    *StreamThread;  // +0x38
     IKsPropertySet          *EAX;           // +0x3c, the listener's EAX properties
     TSArray<IUnknown *>      unk_40;
@@ -526,6 +577,8 @@ public:
     FLOAT GetPriority(UViewport *Listener, FVector Location, FLOAT Volume, FLOAT Radius,
                       DWORD Flags);
     USound *ChooseAtRandom(USound *Sound);
+    UBOOL GetOcclusion(BYTE &Surface, FLOAT &Volume, AActor *Actor, FVectorValue Location,
+                       FVectorValue Listener);
     USound *ChooseBySurface(USound *Sound, AActor *Actor, FVector Location);
     UBOOL PlaySequence(FSoundSequence *Sequence, FVectorValue Location);
     UBOOL UpdateSequence(INT Index);
@@ -542,7 +595,8 @@ public:
     USound          *CurrentMusic;      // +0x54
     BYTE             unk_58[0x10];
     TArray<AActor *> unk_68;
-    BYTE             unk_74[0x8c];
+    FSurfaceSound    Surfaces[11];      // +0x74, guess: one for each surface type
+    BYTE             unk_f8[0x8];
     FSoundDevice     Device;            // +0x100
     INT              MuteState;         // +0x160, 1 muted, 2 fading in
     FLOAT            TargetSoundVolume; // +0x164, what unmuting fades back to

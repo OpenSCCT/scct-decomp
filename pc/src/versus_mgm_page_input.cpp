@@ -32,11 +32,9 @@ void MgmPage::Deactivate()
     }
     if (Captured)
         Captured = 0;
-    for (MgmHandlerVector::iterator It = Handlers.end(); It != Handlers.begin(); --It) {
-        MgmHandler *Handler = It[-1].Object;
-        if (Handler->bActive && Handler->OnDeactivate(this))
+    for (MgmHandlerVector::reverse_iterator It = Handlers.rbegin(); It != Handlers.rend(); ++It)
+        if ((*It)->bActive && (*It)->OnDeactivate(this))
             break;
-    }
 }
 
 // MgmPage::PopHandler

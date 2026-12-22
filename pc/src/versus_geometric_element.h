@@ -18,6 +18,16 @@ struct FVector {
     FLOAT X, Y, Z;
 
     FVector() {}
+    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
+    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
+    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
+    void operator*=(FLOAT Scale)
+    {
+        X *= Scale;
+        Y *= Scale;
+        Z *= Scale;
+    }
+    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
 };
 
 // The engine's zero vector is reached through a pointer. A source that needs that pointer reloaded

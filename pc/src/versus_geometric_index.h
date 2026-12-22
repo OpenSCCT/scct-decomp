@@ -131,6 +131,8 @@ struct FGeometricResults {
     FGeometricElement **End;
 };
 
+class FGeometricCanvas;
+
 class FGeometricIndex {
 public:
     BYTE *KindMask;
@@ -186,6 +188,9 @@ public:
     void SelectForPlatform(INT Platform);
     void RestoreAll();
     void LoadOldVersion(FArchive &Ar);
+    void Collect(const FVector &BoxMin, const FVector &BoxMax, TArray<FGeometricElement *> &Out);
+    void AddFound(FGeometricElement **First, FGeometricElement **Last);
+    void Draw(FGeometricCanvas *Canvas, UBOOL bTree, UBOOL bElements);
     friend FArchive &operator<<(FArchive &Ar, FGeometricIndex &Index);
 };
 

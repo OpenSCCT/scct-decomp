@@ -111,7 +111,11 @@ namespace _STL {
 
         Self& operator++()
         {
-            increment();
+            ++Cur;
+            if ( Cur == Last ) {
+                set_node( Node + 1 );
+                Cur = First;
+            }
             return *this;
         }
 

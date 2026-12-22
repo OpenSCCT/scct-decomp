@@ -36,17 +36,9 @@ namespace _STL {
 
     // trivial_answer: tells whether memmove can move an element type; here it always can.
     template <class T>
-    struct type_traits {
-        static true_type answer()
-        {
-            return true_type();
-        }
-    };
-
-    template <class T>
     inline true_type trivial_answer( T* )
     {
-        return type_traits<T>::answer();
+        return true_type();
     }
 
     template <class T>
@@ -107,7 +99,7 @@ namespace _STL {
 
         void deallocate( T* Memory, size_t Count )
         {
-            A::deallocate( Memory, Count );
+            rebind_allocator( *this, (T*)0 ).deallocate( Memory, Count );
         }
 
         V Data;

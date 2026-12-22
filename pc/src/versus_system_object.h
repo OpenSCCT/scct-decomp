@@ -14,6 +14,9 @@ public:
     INT ArrayNum;
     INT ArrayMax;
     ~FString();
+#ifdef SYSTEM_OBJECT_COPIES           // only the console commands need these
+    FString(const FString &Other);
+#endif
 };
 
 template<class T> class TArray {

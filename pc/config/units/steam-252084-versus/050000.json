@@ -117,6 +117,88 @@
     }
   },
   {
+    "id": "versus-coords-inverse",
+    "offset": 328224,
+    "size": 414,
+    "inputs": [
+      "src/versus_coords_inverse.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?Inverse@FCoords@@QBE?AU1@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_coords_inverse_70l.obj src/versus_coords_inverse.cpp",
+    "identification": "FCoords::Inverse: the inverse of a coordinate system by cofactors; the known name of 0x50220 in the shared symbol list.",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z": {
+        "va": 278137520,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Inverse@@YAXPAUFCoords@@PBU1@@Z"
+      ],
+      "stubs": [
+        "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          60,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          75,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          81,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          305,
+          "rel32",
+          "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z"
+        ]
+      ],
+      "symbols": {
+        "__real@00000000": 268443652,
+        "__real@3f800000": 268443648,
+        "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z": 268440016
+      },
+      "constants": {
+        "__real@00000000": 4,
+        "__real@3f800000": 4
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e001a00c20743490ef56ef686e3b2b60fc0c43bebd4b5822a263c0612b416607",
+      "inputs_sha256": "51547d63af333edfb697b2444091436c31408cca05e7c17e58c5b4020303128c"
+    }
+  },
+  {
     "id": "versus-vd-503c0",
     "offset": 328640,
     "size": 188,
@@ -269,6 +351,72 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-coords-get-inverse",
+    "offset": 329088,
+    "size": 483,
+    "inputs": [
+      "src/versus_coords_unscaled_inverse.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetInverse@FCoords@@QBE?AU1@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_coords_unscaled_inverse_70l.obj src/versus_coords_unscaled_inverse.cpp",
+    "identification": "FCoords::GetInverse: a second inverse of a coordinate system beside FCoords::Inverse, moving the origin by the new axes; the name is invented.",
+    "link_bindings": {
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z": {
+        "va": 278137520,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_GetInverse@@YAXPAUFCoords@@PBU1@@Z"
+      ],
+      "stubs": [
+        "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          60,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          390,
+          "rel32",
+          "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z"
+        ]
+      ],
+      "symbols": {
+        "__real@3f800000": 268443648,
+        "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z": 268440096
+      },
+      "constants": {
+        "__real@3f800000": 4
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "46d7fc94fbfa5fd98da02f0c92f7cbb12058f550116602a8430aab35fe826534",
+      "inputs_sha256": "463d208b603823855e09a16c99b0384baab1096014d6e0c1554021d2f631ec68"
     }
   },
   {
@@ -542,6 +690,92 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-box-transform-by",
+    "offset": 331168,
+    "size": 300,
+    "inputs": [
+      "src/versus_box_transform.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?TransformBy@FBox@@QBE?AU1@ABUFMatrix@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_box_transform_70l.obj src/versus_box_transform.cpp",
+    "identification": "FBox::TransformBy: moves the eight corners of a box by a matrix and boxes them again; name from the engine's exported names for the same operation.",
+    "link_bindings": {
+      "?GMath_UnitX@@3ABUFVector@@B": {
+        "va": 281849028,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_Zero@@3ABUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": {
+        "va": 278199904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??YFBox@@QAEAAU0@ABUFVector@@@Z": {
+        "va": 278198304,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_TransformBy@@YAXPBUFBox@@PBUFMatrix@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GMath_UnitX@@3ABUFVector@@B",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1264,
+      "rebuilt_address": 268439792,
+      "fields": [
+        [
+          4,
+          "abs",
+          "?GMath_UnitX@@3ABUFVector@@B"
+        ],
+        [
+          22,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          170,
+          "rel32",
+          "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+        ],
+        [
+          203,
+          "rel32",
+          "??YFBox@@QAEAAU0@ABUFVector@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?GMath_UnitX@@3ABUFVector@@B": 268440177,
+        "?GMath_Zero@@3ABUFVector@@B": 268440178,
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": 268440179,
+        "??YFBox@@QAEAAU0@ABUFVector@@@Z": 268439552
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7cf4818218a4fa90a18cdfbbf29e506bbd7d99ee8f147f5591fd6029ec04c552",
+      "inputs_sha256": "7b48fd8b62186a9d9fd88079824a8e50ebdb458054e87bbd15bbf1ddbf8ff772"
     }
   },
   {

@@ -920,7 +920,7 @@
     },
     "match": {
       "bytes_sha256": "a9df51035934819715dde077e093b9b6b1ea3a0a4d177092115b50a64684c985",
-      "inputs_sha256": "8767a8139e06bc83993fff3d7ba79d4765162b0f68b655524ff1cc95fb31adc2"
+      "inputs_sha256": "a804ee8cfaef45463327ca50de41c0b1f6ca204012240460b6feb7eda20b6a51"
     }
   },
   {
@@ -995,7 +995,7 @@
     },
     "match": {
       "bytes_sha256": "5cb93f1bf0c2ad05a9cf08f3b126673c5cb0cf21e2d3c3927cab085860f614a9",
-      "inputs_sha256": "6b22d32552abb6bd8f6780e7c81b77d70bad79778c7d5f1ee30c06f038026fc5"
+      "inputs_sha256": "aa3b86272990f8e99156f115d7d847361ba5c3614b5ae1deb0077e29d6a7beb7"
     }
   },
   {
@@ -1108,7 +1108,7 @@
     },
     "match": {
       "bytes_sha256": "3764b637443b4638d7315baf82e86ae55578dab0d56c77daca8464f134dcbef6",
-      "inputs_sha256": "d131fbf2f07a0cf26d61d95a2ca6945bf3b3b6ae611610503cccda44864bace8"
+      "inputs_sha256": "a1141a45206ac57a47617b1f1b005ca3988832db66f995324234554c99305e68"
     }
   },
   {
@@ -1181,7 +1181,530 @@
     },
     "match": {
       "bytes_sha256": "313b0c7599e6f13665d95fd009a40b1622973db228cdce1ec7cf69198fe0e4fc",
-      "inputs_sha256": "be6066d91e2d072ba8751599d73279600ea3405c5129866c71d164ed98d39788"
+      "inputs_sha256": "fcda1727d33444a13269c18b2b3988b65986325ec53afe09e2707f856d4bd2a5"
+    }
+  },
+  {
+    "id": "versus-uniaudio-update-sequence-207030",
+    "offset": 2125872,
+    "size": 204,
+    "inputs": [
+      "src/versus_uniaudio_sequence_update.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?UpdateSequence@UUNIAudioSubsystem@@QAEKH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /Oi /c /Folocal/versus_uniaudio_sequence_update_70lob1oi.obj src/versus_uniaudio_sequence_update.cpp",
+    "identification": "Called for a playing source of UUNIAudioSubsystem that belongs to a sound sequence: when its sound is finished or its loop time has passed, it stops the source and plays the next sound of the sequence. The names are invented.",
+    "link_bindings": {
+      "__real@0000000000000000": {
+        "va": 281086752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSeconds@@YANXZ": {
+        "va": 277889072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StopSource@UUNIAudioSubsystem@@QAEXH@Z": {
+        "va": 279997200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PlaySequence@UUNIAudioSubsystem@@QAEKPAUFSoundSequence@@UFVectorValue@@@Z": {
+        "va": 279998208,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_UpdateSequence@@YAHPAVUUNIAudioSubsystem@@H@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?PlaySequence@UUNIAudioSubsystem@@QAEKPAUFSoundSequence@@UFVectorValue@@@Z",
+        "?appSeconds@@YANXZ",
+        "__ftol2"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          97,
+          "abs",
+          "__real@0000000000000000"
+        ],
+        [
+          109,
+          "rel32",
+          "?appSeconds@@YANXZ"
+        ],
+        [
+          158,
+          "rel32",
+          "?StopSource@UUNIAudioSubsystem@@QAEXH@Z"
+        ],
+        [
+          185,
+          "rel32",
+          "?PlaySequence@UUNIAudioSubsystem@@QAEKPAUFSoundSequence@@UFVectorValue@@@Z"
+        ]
+      ],
+      "symbols": {
+        "__real@0000000000000000": 268443656,
+        "?appSeconds@@YANXZ": 268440595,
+        "?StopSource@UUNIAudioSubsystem@@QAEXH@Z": 268439808,
+        "?PlaySequence@UUNIAudioSubsystem@@QAEKPAUFSoundSequence@@UFVectorValue@@@Z": 268440594
+      },
+      "constants": {
+        "__real@0000000000000000": 8
+      }
+    },
+    "ltcg_callees": [
+      "versus-uniaudio-stop-source-206b10"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8666472a91a30da462423147150b8a5ff3d70ae5fbd440211e152d89717a5ee1",
+      "inputs_sha256": "6aaf7ebf97d073638bf9b23b83b611c4000d450873aab5821696fa59e93b878d"
+    }
+  },
+  {
+    "id": "versus-uniaudio-get-occlusion-207100",
+    "offset": 2126080,
+    "size": 550,
+    "inputs": [
+      "src/versus_uniaudio_occlusion.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_level_trace_types.h"
+    ],
+    "rebuilt_symbol": "?GetOcclusion@UUNIAudioSubsystem@@QAEKAAEAAMPAVAActor@@UFVectorValue@@3@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /Oi /c /Folocal/versus_uniaudio_occlusion_70lob1oi.obj src/versus_uniaudio_occlusion.cpp",
+    "identification": "Called when the UNIAudio subsystem starts or updates a sound: traces between the sound and the listener both ways and returns how much of the volume the walls, their surface type and the zones between them let through. The name is invented.",
+    "link_bindings": {
+      "?GMath_Zero@@3ABUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": {
+        "va": 279040512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f5767dce434a9b1": {
+        "va": 281087680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@40000000": {
+        "va": 281086668,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PointRegion@UModel@@QBE?AUFPointRegion@@PAVAZoneInfo@@ABUFVector@@@Z": {
+        "va": 279196528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3fee666660000000": {
+        "va": 281087672,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CIpow": {
+        "va": 280509542,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3fc00000": {
+        "va": 281087064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 281086480,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Occlusion@@YAHPAVUUNIAudioSubsystem@@PAVAActor@@AAEAAM@Z"
+      ],
+      "stubs": [
+        "?Clamp_4f040@@YAMMMM@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FastLineCheck_141f40@@YAKPAUFCheckResult@@PAVUModel@@PAUFMatrix@@HHABUFVector@@U4@KK@Z",
+        "?Filter@FLineCheckFilter@@QAEXHHHK@Z",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMath_One@@3ABUFVector@@B",
+        "?GMath_UnitX@@3ABUFVector@@B",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMatrixIdentity@@3UFMatrix@@A",
+        "?GModelLineCheckHit@@3KA",
+        "?Normalize@FVector@@QAEKXZ",
+        "?SinCos@FGlobalMath@@QBEXHPAM0@Z",
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "?UseMatrix@@YAXABUFMatrix@@@Z",
+        "__CIpow"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          66,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          105,
+          "rel32",
+          "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z"
+        ],
+        [
+          118,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          157,
+          "rel32",
+          "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z"
+        ],
+        [
+          211,
+          "abs",
+          "__real@3f5767dce434a9b1"
+        ],
+        [
+          223,
+          "abs",
+          "__real@40000000"
+        ],
+        [
+          342,
+          "rel32",
+          "?PointRegion@UModel@@QBE?AUFPointRegion@@PAVAZoneInfo@@ABUFVector@@@Z"
+        ],
+        [
+          382,
+          "rel32",
+          "?PointRegion@UModel@@QBE?AUFPointRegion@@PAVAZoneInfo@@ABUFVector@@@Z"
+        ],
+        [
+          404,
+          "abs",
+          "__real@3fee666660000000"
+        ],
+        [
+          447,
+          "rel32",
+          "__CIpow"
+        ],
+        [
+          455,
+          "abs",
+          "__real@3fc00000"
+        ],
+        [
+          461,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          478,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          494,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          502,
+          "abs",
+          "__real@3f000000"
+        ]
+      ],
+      "symbols": {
+        "?GMath_Zero@@3ABUFVector@@B": 268440695,
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268440700,
+        "__real@3f5767dce434a9b1": 268443680,
+        "__real@40000000": 268443672,
+        "?PointRegion@UModel@@QBE?AUFPointRegion@@PAVAZoneInfo@@ABUFVector@@@Z": 268440272,
+        "__real@3fee666660000000": 268443664,
+        "__CIpow": 268440703,
+        "__real@3fc00000": 268443660,
+        "__real@3f800000": 268443652,
+        "__real@3f000000": 268443656
+      },
+      "constants": {
+        "__real@3f5767dce434a9b1": 8,
+        "__real@40000000": 4,
+        "__real@3fee666660000000": 8,
+        "__real@3fc00000": 4,
+        "__real@3f800000": 4,
+        "__real@3f000000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-143370"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2f8122857fe3cdf4ecab97344ff2b66ac9a83ebf9eb429d9dc9185ba8b036301",
+      "inputs_sha256": "58de5ab14c372fc8cbc2737c3c19b4ac9dcbceee49fec82d28d0954e58d2263c"
+    }
+  },
+  {
+    "id": "versus-uniaudio-get-all-playing-sounds-207330",
+    "offset": 2126640,
+    "size": 513,
+    "inputs": [
+      "src/versus_uniaudio_playing_sounds.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?GetAllPlayingSounds@UUNIAudioSubsystem@@UAEXPAV?$TArray@UFVector@@@@PAV?$TArray@H@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /Oi /c /Folocal/versus_uniaudio_playing_sounds_70lob1oi.obj src/versus_uniaudio_playing_sounds.cpp",
+    "identification": "UUNIAudioSubsystem virtual behind the script native GetAllPlayingSounds: lists the location and, when asked for, an intensity from 0 to 1000 of every playing sound that an actor other than an animated mesh or a mover makes. The parameter names are the script function's.",
+    "link_bindings": {
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 281845340,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__wcscmp": {
+        "va": 280884132,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BM@EHOMACBA@?$AAS?$AAA?$AAn?$AAi?$AAm?$AAa?$AAt?$AAe?$AAd?$AAM?$AAe?$AAs?$AAh?$AA?$AA@": {
+        "va": 281294152,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1M@PJDKLOJK@?$AAM?$AAo?$AAv?$AAe?$AAr?$AA?$AA@": {
+        "va": 281294180,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FDistSquared@@YAMABUFVector@@0@Z": {
+        "va": 278198544,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f45d867c3ece2a5": {
+        "va": 281087096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@4000000000000000": {
+        "va": 281086488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Max@@YAMMM@Z": {
+        "va": 277923936,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3fb63c6280000000": {
+        "va": 281087088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3ff0000000000000": {
+        "va": 281086680,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_PlayingSounds@@YAXPAVUUNIAudioSubsystem@@PAV?$TArray@UFVector@@@@PAV?$TArray@H@@@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "__fltused",
+        "__ftol2",
+        "__imp__wcscmp"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          25,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          59,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          170,
+          "abs",
+          "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A"
+        ],
+        [
+          179,
+          "abs",
+          "__imp__wcscmp"
+        ],
+        [
+          187,
+          "abs",
+          "??_C@_1BM@EHOMACBA@?$AAS?$AAA?$AAn?$AAi?$AAm?$AAa?$AAt?$AAe?$AAd?$AAM?$AAe?$AAs?$AAh?$AA?$AA@"
+        ],
+        [
+          223,
+          "abs",
+          "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A"
+        ],
+        [
+          234,
+          "abs",
+          "??_C@_1M@PJDKLOJK@?$AAM?$AAo?$AAv?$AAe?$AAr?$AA?$AA@"
+        ],
+        [
+          261,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          321,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          341,
+          "rel32",
+          "?FDistSquared@@YAMABUFVector@@0@Z"
+        ],
+        [
+          349,
+          "abs",
+          "__real@3f45d867c3ece2a5"
+        ],
+        [
+          355,
+          "abs",
+          "__real@4000000000000000"
+        ],
+        [
+          363,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          376,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          432,
+          "rel32",
+          "?Max@@YAMMM@Z"
+        ],
+        [
+          447,
+          "abs",
+          "__real@3fb63c6280000000"
+        ],
+        [
+          453,
+          "abs",
+          "__real@3ff0000000000000"
+        ],
+        [
+          462,
+          "rel32",
+          "__ftol2"
+        ]
+      ],
+      "symbols": {
+        "?GMalloc@@3PAVFMalloc@@A": 268440243,
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": 268440242,
+        "__imp__wcscmp": 268440246,
+        "??_C@_1BM@EHOMACBA@?$AAS?$AAA?$AAn?$AAi?$AAm?$AAa?$AAt?$AAe?$AAd?$AAM?$AAe?$AAs?$AAh?$AA?$AA@": 268443660,
+        "??_C@_1M@PJDKLOJK@?$AAM?$AAo?$AAv?$AAe?$AAr?$AA?$AA@": 268443648,
+        "?Add@FArray@@QAEHHH@Z": 268440240,
+        "?FDistSquared@@YAMABUFVector@@0@Z": 268440080,
+        "__real@3f45d867c3ece2a5": 268443712,
+        "__real@4000000000000000": 268443704,
+        "__ftol2": 268440245,
+        "?Max@@YAMMM@Z": 268440208,
+        "__real@3fb63c6280000000": 268443696,
+        "__real@3ff0000000000000": 268443688
+      },
+      "constants": {
+        "__real@3f45d867c3ece2a5": 8,
+        "__real@4000000000000000": 8,
+        "__real@3fb63c6280000000": 8,
+        "__real@3ff0000000000000": 8
+      },
+      "writable_strings": {
+        "??_C@_1BM@EHOMACBA@?$AAS?$AAA?$AAn?$AAi?$AAm?$AAa?$AAt?$AAe?$AAd?$AAM?$AAe?$AAs?$AAh?$AA?$AA@": 28,
+        "??_C@_1M@PJDKLOJK@?$AAM?$AAo?$AAv?$AAe?$AAr?$AA?$AA@": 12
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "809c085cca45edb1db208b8b72c4890a1c43483eab658472ddb1dae2e6b8b7ab",
+      "inputs_sha256": "f45be53d692cc86d4eab07e4985308ec356ad1a9f5bb96b844948b1e23c01319"
     }
   },
   {
@@ -1295,7 +1818,7 @@
     },
     "match": {
       "bytes_sha256": "dc7a8b15c8580c347c5a69d1d1abc97c58e2a1557fb46fed62ffbe9c088899fe",
-      "inputs_sha256": "ce5dea659f4ea7682155b6a679bdf83752d7dda04d09180d657ca3e56c53a688"
+      "inputs_sha256": "b7eef04b4d8066cb96c047c9a4d4bdabdf224cc1f3be5443ed2d8d640f66b45b"
     }
   },
   {
@@ -1365,7 +1888,7 @@
     },
     "match": {
       "bytes_sha256": "f7d39a1c2ef4b160ac228fdc4595950b5a70afbb36eac94543bd8dd0d2262c47",
-      "inputs_sha256": "ca66d33ed3066cbe9ababd13f649291cc11ec6ad81b1b84bec9bf69a7f5db7c2"
+      "inputs_sha256": "7c36db6a4e24713ff23272447758349216461fa98ced7556503eb65decdb633b"
     }
   },
   {
@@ -1431,7 +1954,7 @@
     },
     "match": {
       "bytes_sha256": "dee439961aef15b8e41f6f7ff1dec4c27a1e45bd8928b08c9e2cf217d6e9de4e",
-      "inputs_sha256": "b908a78b5c244c4a7a570be275d11daf3573f7ab15fd897539665be9f4a78577"
+      "inputs_sha256": "b6aa9ef105d5564dbeae74ef63cd10af96a0e02bb4ad32b3d79d8dce0d5513a0"
     }
   },
   {
@@ -1686,6 +2209,207 @@
     }
   },
   {
+    "id": "versus-uniaudio-change-voice-chatter-207b10",
+    "offset": 2128656,
+    "size": 25,
+    "inputs": [
+      "src/versus_uniaudio_voice.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?ChangeVoiceChatter@UUNIAudioSubsystem@@UAEXEK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_uniaudio_voice_70lob1.obj src/versus_uniaudio_voice.cpp",
+    "identification": "UUNIAudioSubsystem virtual that forwards to its sound device's voice chat. Named after the PlayerController script native that calls it; OpenOwnVoice is an invented name.",
+    "link_bindings": {
+      "?ChangeVoiceChatter@FSoundDevice@@QAEXEK@Z": {
+        "va": 280024352,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Voice@@YAXPAVUUNIAudioSubsystem@@EK@Z"
+      ],
+      "stubs": [
+        "?AddZeroed@FSArray@@QAGHHH@Z",
+        "?CloseChannel@FVoiceChat@@QAEHG@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?FSArray_Tag@@3QBGB",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?OpenChannel@FVoiceChat@@QAEHG@Z",
+        "?Start@FVoiceChat@@QAEXXZ",
+        "__imp__memmove"
+      ],
+      "rebuilt_offset": 1664,
+      "rebuilt_address": 268440192,
+      "fields": [
+        [
+          17,
+          "rel32",
+          "?ChangeVoiceChatter@FSoundDevice@@QAEXEK@Z"
+        ]
+      ],
+      "symbols": {
+        "?ChangeVoiceChatter@FSoundDevice@@QAEXEK@Z": 268439552
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "42f74bb04aae67cc4c17c4098b36bfbf1200a2fc8a877c4aa96fc3f85cd0199a",
+      "inputs_sha256": "52a9453cfcba84270f1b35f3736ecca1ec808a6893e7243ea4c27105d23c9557"
+    }
+  },
+  {
+    "id": "versus-uniaudio-enter-voice-chat-207b30",
+    "offset": 2128688,
+    "size": 19,
+    "inputs": [
+      "src/versus_uniaudio_voice.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?EnterVoiceChat@UUNIAudioSubsystem@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_uniaudio_voice_70lob1.obj src/versus_uniaudio_voice.cpp",
+    "identification": "UUNIAudioSubsystem virtual that forwards to its sound device's voice chat. Named after the PlayerController script native that calls it; OpenOwnVoice is an invented name.",
+    "link_bindings": {
+      "?EnterVoiceChat@FSoundDevice@@QAEXPAVUViewport@@@Z": {
+        "va": 280024608,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Voice@@YAXPAVUUNIAudioSubsystem@@EK@Z"
+      ],
+      "stubs": [
+        "?AddZeroed@FSArray@@QAGHHH@Z",
+        "?CloseChannel@FVoiceChat@@QAEHG@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?FSArray_Tag@@3QBGB",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?OpenChannel@FVoiceChat@@QAEHG@Z",
+        "?Start@FVoiceChat@@QAEXXZ",
+        "__imp__memmove"
+      ],
+      "rebuilt_offset": 1696,
+      "rebuilt_address": 268440224,
+      "fields": [
+        [
+          12,
+          "rel32",
+          "?EnterVoiceChat@FSoundDevice@@QAEXPAVUViewport@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?EnterVoiceChat@FSoundDevice@@QAEXPAVUViewport@@@Z": 268439808
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c918ffb43884cd61874cf3bf566936004b0e2bfcd117c7ff7c13aaa46dfc76ad",
+      "inputs_sha256": "a548dfe74f2b5d3a270ef1767551ac733ed2dd19cc136b079bc16e21e05e9b7b"
+    }
+  },
+  {
+    "id": "versus-uniaudio-mute-voice-chatter-207b60",
+    "offset": 2128736,
+    "size": 23,
+    "inputs": [
+      "src/versus_uniaudio_voice.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?MuteVoiceChatter@UUNIAudioSubsystem@@UAEXEK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_uniaudio_voice_70lob1.obj src/versus_uniaudio_voice.cpp",
+    "identification": "UUNIAudioSubsystem virtual that forwards to its sound device's voice chat. Named after the PlayerController script native that calls it; OpenOwnVoice is an invented name.",
+    "link_bindings": {
+      "?MuteVoiceChatter@FSoundDevice@@QAEXEK@Z": {
+        "va": 280024960,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Voice@@YAXPAVUUNIAudioSubsystem@@EK@Z"
+      ],
+      "stubs": [
+        "?AddZeroed@FSArray@@QAGHHH@Z",
+        "?CloseChannel@FVoiceChat@@QAEHG@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?FSArray_Tag@@3QBGB",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?OpenChannel@FVoiceChat@@QAEHG@Z",
+        "?Start@FVoiceChat@@QAEXXZ",
+        "__imp__memmove"
+      ],
+      "rebuilt_offset": 1728,
+      "rebuilt_address": 268440256,
+      "fields": [
+        [
+          16,
+          "rel32",
+          "?MuteVoiceChatter@FSoundDevice@@QAEXEK@Z"
+        ]
+      ],
+      "symbols": {
+        "?MuteVoiceChatter@FSoundDevice@@QAEXEK@Z": 268440096
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "af4882e54a5c4d22fa30913f69c4238e699bfeec7d370d1b0d70068935fa7208",
+      "inputs_sha256": "67c85768b696bd7e3b42ef88dff788de136f8bb4439cf88ce6a8f62e8acda1ce"
+    }
+  },
+  {
     "id": "versus-uniaudio-is-voice-chatter-207b80",
     "offset": 2128768,
     "size": 69,
@@ -1714,7 +2438,84 @@
     },
     "match": {
       "bytes_sha256": "298b65b6aa15b7d44629b700ca8fcd8850a77e9da23fbcc4ce15ec29fa1081c7",
-      "inputs_sha256": "42e3e95d0c5384ef62c5cd6fbc470a5fba045e7622f085745307061097c56cc4"
+      "inputs_sha256": "c0bad7d6f7950faf0fa24a4334ccecfcfd18f586d8cabf5458487347f96d0bf4"
+    }
+  },
+  {
+    "id": "versus-uniaudio-open-own-voice-207bd0",
+    "offset": 2128848,
+    "size": 55,
+    "inputs": [
+      "src/versus_uniaudio_voice.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?OpenOwnVoice@UUNIAudioSubsystem@@UAEXK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_uniaudio_voice_70lob1.obj src/versus_uniaudio_voice.cpp",
+    "identification": "UUNIAudioSubsystem virtual that forwards to its sound device's voice chat. Named after the PlayerController script native that calls it; OpenOwnVoice is an invented name.",
+    "link_bindings": {
+      "?ChangeVoiceChatter@FSoundDevice@@QAEXEK@Z": {
+        "va": 280024352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MuteVoiceChatter@FSoundDevice@@QAEXEK@Z": {
+        "va": 280024960,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Voice@@YAXPAVUUNIAudioSubsystem@@EK@Z"
+      ],
+      "stubs": [
+        "?AddZeroed@FSArray@@QAGHHH@Z",
+        "?CloseChannel@FVoiceChat@@QAEHG@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?FSArray_Tag@@3QBGB",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?OpenChannel@FVoiceChat@@QAEHG@Z",
+        "?Start@FVoiceChat@@QAEXXZ",
+        "__imp__memmove"
+      ],
+      "rebuilt_offset": 1760,
+      "rebuilt_address": 268440288,
+      "fields": [
+        [
+          27,
+          "rel32",
+          "?ChangeVoiceChatter@FSoundDevice@@QAEXEK@Z"
+        ],
+        [
+          45,
+          "rel32",
+          "?MuteVoiceChatter@FSoundDevice@@QAEXEK@Z"
+        ]
+      ],
+      "symbols": {
+        "?ChangeVoiceChatter@FSoundDevice@@QAEXEK@Z": 268439552,
+        "?MuteVoiceChatter@FSoundDevice@@QAEXEK@Z": 268440096
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c33ddf606e4435537444736bf3bddcb4f1f1913caa9d2706370fc756627d1968",
+      "inputs_sha256": "1acae07bdda8e734c64a715c5078a3e691f447269384272b650c785845a8bc66"
     }
   },
   {
@@ -1746,7 +2547,7 @@
     },
     "match": {
       "bytes_sha256": "440302ee18325002a410dc7675e6c38e3f3139aed4d82cf353414db93f046b36",
-      "inputs_sha256": "aa8f806c2627b80258df13305ece06171c9522ce3116b6479a0fd2d150d57a7a"
+      "inputs_sha256": "6d6311c86587d20193e1bfa8f1fe7885797cf48f202f20eabeb7460a979f157a"
     }
   },
   {
@@ -1885,6 +2686,192 @@
     }
   },
   {
+    "id": "versus-zone-array-add-exact-207ec0",
+    "offset": 2129600,
+    "size": 78,
+    "inputs": [
+      "src/versus_vd5_item_0309.cpp"
+    ],
+    "rebuilt_symbol": "?AddExact@FZoneArray@@QAEHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd5_item_0309_70l.obj src/versus_vd5_item_0309.cpp",
+    "identification": "FSArray add for 16-byte elements, called by UModel::Serialize for its zones. FSArray and FSArray::Add are its allocation tags; FZoneArray and AddExact are the names the recorded caller already uses.",
+    "link_bindings": {
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TEXT_operator_TArray@@3QBGB": {
+        "va": 281495776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TEXT_FArray@@3QBGB": {
+        "va": 281481352,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_107e10@@YAXPAX@Z",
+        "?Driver_107e30@@YAXPAX@Z",
+        "?Driver_107960@@YAXPAVFArchive@@PAUFUnnamedRecord_107960@@H@Z",
+        "?Driver_107bd0@@YAXPAX@Z"
+      ],
+      "stubs": [
+        "??0UnnamedVec_18@@QAE@XZ",
+        "??1?$TArray@PAUFRecordB@@@@QAE@XZ",
+        "??1?$TArray@PAVUObject@@@@QAE@XZ",
+        "??1?$TArray@UFEntry_107e30@@@@QAE@XZ",
+        "??1?$TArray@UFOwnerRef_107e30@@@@QAE@XZ",
+        "??1?$TArray@UFUnnamedBulk_c3280@@@@QAE@XZ",
+        "??1?$TArray@UFUnnamedPair_860d0@@@@QAE@XZ",
+        "??1?$TArray@UFUnnamedRecord_107960@@@@QAE@XZ",
+        "??1?$TArray@UFZoneProperties@@@@QAE@XZ",
+        "??1?$TArray@UUnnamedElement_2c@@@@QAE@XZ",
+        "??1?$TArray@UUnnamedElement_38@@@@QAE@XZ",
+        "??1?$TArray@UUnnamedElement_4@@@@QAE@XZ",
+        "??1?$TArray@UUnnamedElement_a4@@@@QAE@XZ",
+        "??1?$TArray@UUnnamedWord_109d00@@@@QAE@XZ",
+        "??1?$TArray@VFVector@@@@QAE@XZ",
+        "??1?$TArray@VUnnamedElement_70@@@@QAE@XZ",
+        "??1FMemberA_107e30@@QAE@XZ",
+        "??1FMemberB_107e30@@QAE@XZ",
+        "??1FMemberC_107e30@@QAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??1UnnamedRecord_50@@QAE@XZ",
+        "??1UnnamedVec_18@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "??6@YAAAVFArchive@@AAV0@AAUUnnamedVec_18@@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?CeilLogTwo_12050@@YAEH@Z",
+        "?Destroy@UObject@@UAEXXZ",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?ExtA@@YAXPAXH@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GUnnamed_c47f60@@3HA",
+        "?GUnnamed_c47f64@@3HA",
+        "?GUnnamed_c946cc@@3PAUFUnnamedGlobal_c946cc@@A",
+        "?Realloc@FArray@@QAEXH@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?TEXT_FArray@@3QBGB",
+        "?TEXT_operator_TArray@@3QBGB",
+        "?Touch@@YAXPAX@Z",
+        "?V00@UnnamedElement_70@@UAEXXZ",
+        "?V00@UnnamedRecord_50@@UAEXXZ",
+        "__fltused"
+      ],
+      "rebuilt_offset": 4592,
+      "rebuilt_address": 268443120,
+      "fields": [
+        [
+          24,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          31,
+          "abs",
+          "?TEXT_operator_TArray@@3QBGB"
+        ],
+        [
+          54,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          62,
+          "abs",
+          "?TEXT_FArray@@3QBGB"
+        ]
+      ],
+      "symbols": {
+        "?GMalloc@@3PAVFMalloc@@A": 268446046,
+        "?TEXT_operator_TArray@@3QBGB": 268446054,
+        "?TEXT_FArray@@3QBGB": 268446053
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "548dc5d340f2f829a76c942605182e89ba9a037ab459ec963928cd9d8c2c96b1",
+      "inputs_sha256": "739b210a665660fffc5adf68e43725e93327a8e220baed0a4ffb8a88609da721"
+    }
+  },
+  {
+    "id": "versus-uniaudio-sort-sounds-207f10",
+    "offset": 2129680,
+    "size": 647,
+    "inputs": [
+      "src/versus_sound_sort.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?Sort@@YAXPAUFSoundRequest@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sound_sort_70l.obj src/versus_sound_sort.cpp",
+    "identification": "Quicksort with its own range stack over 16-byte records ordered by the float at +4, highest first. Its only caller is the UNIAudio subsystem's update, which chooses the sounds that get a source. The names are invented.",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Sort@@YAXPAUFSoundRequest@@H@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
+      "fields": [
+        [
+          176,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          207,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          520,
+          "abs",
+          "__real@00000000"
+        ]
+      ],
+      "symbols": {
+        "__real@00000000": 268443648
+      },
+      "constants": {
+        "__real@00000000": 4
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ceabc65aaaf7fbd8209dc6196f9a66dd58d0d06be8dc80e4a3007e7747356bd2",
+      "inputs_sha256": "a05912de1fd83f48831c4a1ad6578eaefd95bf032eda8ca321f1d654c8d14e7b"
+    }
+  },
+  {
     "id": "versus-uniaudio-destroy-sound-device-2081a0",
     "offset": 2130336,
     "size": 120,
@@ -1990,7 +2977,7 @@
     },
     "match": {
       "bytes_sha256": "c9074c3fa80ad76a7751aa5720e449e5187bf28deb4e3aba9ec599823d5bc68e",
-      "inputs_sha256": "b13f82f11133d4b9440b2fd49026cee6cb12a5239564b7b2213a31262576cf24"
+      "inputs_sha256": "db3b407142825d3f50ecf158ff58776cbd1a54756bf2b44a4fd7fbc064d82be7"
     }
   },
   {
@@ -2074,7 +3061,7 @@
     },
     "match": {
       "bytes_sha256": "c765a6ea1b410ffd177372cf506bf9284bcf2766b8443d171b6903fa02b8d4b4",
-      "inputs_sha256": "a22e315979ba6ab9d932957686ca63fcbbec62fd0a3cc2191a5639b1bcf80e2d"
+      "inputs_sha256": "67d758893835ad4a85692b19c96cc7da55ac7bd1f7cd2a4fcee5da1bca06c4ad"
     }
   },
   {
@@ -2158,7 +3145,7 @@
     },
     "match": {
       "bytes_sha256": "9595018ea7f697f19866b63a378753ac5b7bdf270bd7a13df585a6424e52d500",
-      "inputs_sha256": "1225ffbe7fbc46256989f8615892dc56e34fd7b5f58157ef5dd9a121774bfec5"
+      "inputs_sha256": "30858285464119f32065ed4b7d52e4fb14da4af9e1599ff2b437211f879a363b"
     }
   },
   {
@@ -2242,7 +3229,7 @@
     },
     "match": {
       "bytes_sha256": "61a51744ebdeef8c7c8e62b59870acac6850d80ed7cacbe03aa54a7da2e94164",
-      "inputs_sha256": "2c42215bbdecc67675db499addf1b7abf7f2c312ae431609ce091c1ac4433f52"
+      "inputs_sha256": "bf78a82fb7cafc042938bb398e4ba276d2a409aac24456f568a9c7f617043c24"
     }
   },
   {
@@ -2326,7 +3313,7 @@
     },
     "match": {
       "bytes_sha256": "a110506f3c809f71e30e171719e6a4cddf6f6b0c3dc65ede2bdbef29879d22f8",
-      "inputs_sha256": "2d197bb2a2185e86cc584d0561af0a9c7acef662783be5e1143a0ca73ddea31c"
+      "inputs_sha256": "ad2cd5cb69444f6c4dcecaef8342f5d3ce282867abe255bdc68dc78fb119f6a2"
     }
   },
   {
@@ -2508,7 +3495,7 @@
     },
     "match": {
       "bytes_sha256": "4183baf908615ed5b59817839b4c70a837f96163d2f6653fc86226cf035a4495",
-      "inputs_sha256": "6c4649579235fbffe742dc96069c4aac9f7085675b7e2b7dfff598c865e5ad8b"
+      "inputs_sha256": "325fc297df389eff4d38958247b996f4df6aea3cc61686f901230235d8fd4c6a"
     }
   },
   {
@@ -6342,7 +7329,241 @@
     },
     "match": {
       "bytes_sha256": "08454757f3068e9e510682465b860b3d2992355c5c6dbfa4ab53f03e183c107e",
-      "inputs_sha256": "420b0fa7d1612a20f58e07d358f0d2a54a2060f100eae9e2086525dc83aab151"
+      "inputs_sha256": "e1978f1b561976c1754faa1df08fa8f85ab0d886560f011055c6ed35fde876d0"
+    }
+  },
+  {
+    "id": "versus-sound-device-reset-20b560",
+    "offset": 2143584,
+    "size": 787,
+    "inputs": [
+      "src/versus_uniaudio_device_reset.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?Reset@FSoundDevice@@QAEKKPAXHPAK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /Oi /c /Folocal/versus_uniaudio_device_reset_70lob1oi.obj src/versus_uniaudio_device_reset.cpp",
+    "identification": "Reopens DirectSound on the same sound device: releases the old interfaces and the voice object, creates the device again (EAXDirectSoundCreate or DirectSoundCreate), then the listener and a short 3D buffer that reaches the EAX property set. The function name is invented.",
+    "link_bindings": {
+      "??1FVoiceChat@@QAE@XZ": {
+        "va": 280006272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__EAXDirectSoundCreate@12": {
+        "va": 280883260,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReportSoundError@@YAJJ@Z": {
+        "va": 280023408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_DirectSoundCreate@12": {
+        "va": 280594122,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IID_IDirectSound3DListener@@3UGUID@@B": {
+        "va": 280885824,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_GUID_NULL+0x8": {
+        "va": 280960772,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_GUID_NULL+0x4": {
+        "va": 280960768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_GUID_NULL": {
+        "va": 280960764,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_GUID_NULL+0xc": {
+        "va": 280960776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IID_IDirectSound3DBuffer@@3UGUID@@B": {
+        "va": 280885808,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IID_IKsPropertySet@@3UGUID@@B": {
+        "va": 280885776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DSPROPSETID_EAX30_ListenerProperties@@3UGUID@@B": {
+        "va": 280955840,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DSPROPSETID_EAX30_BufferProperties@@3UGUID@@B": {
+        "va": 280955856,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetEffect@FSoundDevice@@QAEXPAVUI3DL2Listener@@@Z": {
+        "va": 280020000,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Reset@@YAHPAVFSoundDevice@@PAXPAK@Z"
+      ],
+      "stubs": [
+        "??1FVoiceChat@@QAE@XZ",
+        "?DSPROPSETID_EAX30_BufferProperties@@3UGUID@@B",
+        "?DSPROPSETID_EAX30_ListenerProperties@@3UGUID@@B",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?IID_IDirectSound3DBuffer@@3UGUID@@B",
+        "?IID_IDirectSound3DListener@@3UGUID@@B",
+        "?IID_IKsPropertySet@@3UGUID@@B",
+        "?ReportSoundError@@YAJJ@Z",
+        "_DirectSoundCreate@12",
+        "_GUID_NULL",
+        "__imp__EAXDirectSoundCreate@12"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          71,
+          "rel32",
+          "??1FVoiceChat@@QAE@XZ"
+        ],
+        [
+          77,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          121,
+          "abs",
+          "__imp__EAXDirectSoundCreate@12"
+        ],
+        [
+          131,
+          "rel32",
+          "?ReportSoundError@@YAJJ@Z"
+        ],
+        [
+          150,
+          "rel32",
+          "_DirectSoundCreate@12"
+        ],
+        [
+          347,
+          "abs",
+          "?IID_IDirectSound3DListener@@3UGUID@@B"
+        ],
+        [
+          360,
+          "rel32",
+          "?ReportSoundError@@YAJJ@Z"
+        ],
+        [
+          404,
+          "abs",
+          "_GUID_NULL+0x8"
+        ],
+        [
+          438,
+          "abs",
+          "_GUID_NULL+0x4"
+        ],
+        [
+          443,
+          "abs",
+          "_GUID_NULL"
+        ],
+        [
+          456,
+          "abs",
+          "_GUID_NULL+0xc"
+        ],
+        [
+          563,
+          "rel32",
+          "?ReportSoundError@@YAJJ@Z"
+        ],
+        [
+          579,
+          "abs",
+          "?IID_IDirectSound3DBuffer@@3UGUID@@B"
+        ],
+        [
+          592,
+          "rel32",
+          "?ReportSoundError@@YAJJ@Z"
+        ],
+        [
+          631,
+          "abs",
+          "?IID_IKsPropertySet@@3UGUID@@B"
+        ],
+        [
+          655,
+          "abs",
+          "?DSPROPSETID_EAX30_ListenerProperties@@3UGUID@@B"
+        ],
+        [
+          716,
+          "abs",
+          "?DSPROPSETID_EAX30_BufferProperties@@3UGUID@@B"
+        ],
+        [
+          753,
+          "rel32",
+          "?ReportSoundError@@YAJJ@Z"
+        ],
+        [
+          765,
+          "rel32",
+          "?SetEffect@FSoundDevice@@QAEXPAVUI3DL2Listener@@@Z"
+        ]
+      ],
+      "symbols": {
+        "??1FVoiceChat@@QAE@XZ": 268441072,
+        "?GMalloc@@3PAVFMalloc@@A": 268441076,
+        "__imp__EAXDirectSoundCreate@12": 268441083,
+        "?ReportSoundError@@YAJJ@Z": 268441080,
+        "_DirectSoundCreate@12": 268441081,
+        "?IID_IDirectSound3DListener@@3UGUID@@B": 268441078,
+        "_GUID_NULL+0x8": 268441090,
+        "_GUID_NULL+0x4": 268441086,
+        "_GUID_NULL": 268441082,
+        "_GUID_NULL+0xc": 268441094,
+        "?IID_IDirectSound3DBuffer@@3UGUID@@B": 268441077,
+        "?IID_IKsPropertySet@@3UGUID@@B": 268441079,
+        "?DSPROPSETID_EAX30_ListenerProperties@@3UGUID@@B": 268441074,
+        "?DSPROPSETID_EAX30_BufferProperties@@3UGUID@@B": 268441073,
+        "?SetEffect@FSoundDevice@@QAEXPAVUI3DL2Listener@@@Z": 268440432
+      }
+    },
+    "ltcg_callees": [
+      "versus-sound-device-set-effect-20c420"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3350f3772e49a15290887c29f100176a63afd70e61793c1e6d5c7fe46fc88ce7",
+      "inputs_sha256": "d22e456937588305f23a3085b7a3326bd8948073a65426f68bc2c75fbfa40b74"
     }
   },
   {
@@ -6447,7 +7668,7 @@
     },
     "match": {
       "bytes_sha256": "a133bb8547aedf220586f031d080db80e21dc562e281ab17ad6f6c53276244a1",
-      "inputs_sha256": "70216517d5d5a7ec968e307a283b2f1f6b87039ef3f84d6287fc65b2768cd58b"
+      "inputs_sha256": "e316f584ec29af6600cc34706d919e0d89f9ee64c4e90b3ed541fd9e63398bc8"
     }
   },
   {
@@ -6495,7 +7716,218 @@
     },
     "match": {
       "bytes_sha256": "9a312cf447f21b18159b166d4378f0c01b01539c05af1f63eee47578fc0946a7",
-      "inputs_sha256": "03f9c96ecfb5e8cd0ed4f6d7d9424065a9b6501ceeb3a6567331fa4a7c53fe67"
+      "inputs_sha256": "a65419d4ec256196d2a013e05db113c45d23be33e4b5250c401f312298f97b91"
+    }
+  },
+  {
+    "id": "versus-sound-device-load-sound-20b950",
+    "offset": 2144592,
+    "size": 518,
+    "inputs": [
+      "src/versus_uniaudio_samples.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?LoadSound@FSoundDevice@@QAEKPAVUSound@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_uniaudio_samples_70lob1.obj src/versus_uniaudio_samples.cpp",
+    "identification": "Sample bookkeeping of the UNIAudio sound device: LoadSound reads a sound's wave header through FWaveModInfo and fills a sample record, UnloadSound frees it, AllocateStream finds a free stream record. The class and function names are invented; FWaveModInfo and TLazyArray are named by their recorded functions.",
+    "link_bindings": {
+      "?AllocateStream@FSoundDevice@@QAEHXZ": {
+        "va": 280023312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadWaveInfo@FWaveModInfo@@QAEKAAV?$TArray@E@@@Z": {
+        "va": 278811184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FSArrayAddTag@@3QBGB": {
+        "va": 281495776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FSArray_Tag@@3QBGB": {
+        "va": 281481352,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Samples@@YAHPAVFSoundDevice@@PAVUSound@@1@Z"
+      ],
+      "stubs": [
+        "??1UObject@@UAE@XZ",
+        "??1UnnamedElement_49e0@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Destroy@UObject@@UAEXXZ",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FSArrayAddTag@@3QBGB",
+        "?FSArray_Tag@@3QBGB",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GUnnamedCounter_4460@@3_KA",
+        "?ReadWaveInfo@FWaveModInfo@@QAEKAAV?$TArray@E@@@Z",
+        "?Slot0@UnnamedHelper_4460@@UAEXXZ",
+        "?UnnamedTag_47a0@@3QBGB",
+        "__allmul"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          32,
+          "rel32",
+          "?AllocateStream@FSoundDevice@@QAEHXZ"
+        ],
+        [
+          132,
+          "rel32",
+          "?ReadWaveInfo@FWaveModInfo@@QAEKAAV?$TArray@E@@@Z"
+        ],
+        [
+          200,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          207,
+          "abs",
+          "?FSArrayAddTag@@3QBGB"
+        ],
+        [
+          222,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          229,
+          "abs",
+          "?FSArray_Tag@@3QBGB"
+        ]
+      ],
+      "symbols": {
+        "?AllocateStream@FSoundDevice@@QAEHXZ": 268440208,
+        "?ReadWaveInfo@FWaveModInfo@@QAEKAAV?$TArray@E@@@Z": 268440732,
+        "?GMalloc@@3PAVFMalloc@@A": 268440730,
+        "?FSArrayAddTag@@3QBGB": 268440728,
+        "?FSArray_Tag@@3QBGB": 268440729
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-f4860"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "78b446abfaa18fc13f890648a2ebfd442969af19067da89e8028193e27bde044",
+      "inputs_sha256": "49c22facb5683a9f953881bad4e7f5b98bf0cca38335d19783b84b751dbca97a"
+    }
+  },
+  {
+    "id": "versus-sound-device-unload-sound-20bb60",
+    "offset": 2145120,
+    "size": 121,
+    "inputs": [
+      "src/versus_uniaudio_samples.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?UnloadSound@FSoundDevice@@QAEXPAVUSound@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_uniaudio_samples_70lob1.obj src/versus_uniaudio_samples.cpp",
+    "identification": "Sample bookkeeping of the UNIAudio sound device: LoadSound reads a sound's wave header through FWaveModInfo and fills a sample record, UnloadSound frees it, AllocateStream finds a free stream record. The class and function names are invented; FWaveModInfo and TLazyArray are named by their recorded functions.",
+    "link_bindings": {
+      "?CloseUnusedStreams@FSoundDevice@@QAEXXZ": {
+        "va": 280022944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Unload@?$TLazyArray@E@@QAEXXZ": {
+        "va": 278874208,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Samples@@YAHPAVFSoundDevice@@PAVUSound@@1@Z"
+      ],
+      "stubs": [
+        "??1UObject@@UAE@XZ",
+        "??1UnnamedElement_49e0@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Destroy@UObject@@UAEXXZ",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FSArrayAddTag@@3QBGB",
+        "?FSArray_Tag@@3QBGB",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GUnnamedCounter_4460@@3_KA",
+        "?ReadWaveInfo@FWaveModInfo@@QAEKAAV?$TArray@E@@@Z",
+        "?Slot0@UnnamedHelper_4460@@UAEXXZ",
+        "?UnnamedTag_47a0@@3QBGB",
+        "__allmul"
+      ],
+      "rebuilt_offset": 1552,
+      "rebuilt_address": 268440080,
+      "fields": [
+        [
+          24,
+          "rel32",
+          "?CloseUnusedStreams@FSoundDevice@@QAEXXZ"
+        ],
+        [
+          57,
+          "rel32",
+          "?Unload@?$TLazyArray@E@@QAEXXZ"
+        ]
+      ],
+      "symbols": {
+        "?CloseUnusedStreams@FSoundDevice@@QAEXXZ": 268440304,
+        "?Unload@?$TLazyArray@E@@QAEXXZ": 268440656
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-f4860"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "44af856bf1b14a0524a7b16e18e73655d48a059323c75613fa785b97088c63b3",
+      "inputs_sha256": "ed111b689ea7272e6c2541ad68f6d910c15544af34e4009112b3615b6e8f68c5"
     }
   },
   {
@@ -6569,7 +8001,7 @@
     },
     "match": {
       "bytes_sha256": "9dafe618001e71abe64a000232c8a78688425333aab1e6ae4ba3ee27193a31b8",
-      "inputs_sha256": "c653c25988f3187f3cd41a3d8fcd75db676b39cc690c9af8afa6e4f9d23b5ed2"
+      "inputs_sha256": "09d0a34d1e24b4b6a02a1bfdbf740aaf0e0ca470ee3bb0d4fe046c25b5abcd14"
     }
   },
   {
@@ -6635,7 +8067,7 @@
     },
     "match": {
       "bytes_sha256": "0a2a0300fa3fcedffd150d2395c7317d2cc44ae68fb6fbd943788a908c5c0917",
-      "inputs_sha256": "149c053eca0e06745276fd17e3e5b821de97e23a029048ad3caca5e39fb3b8ca"
+      "inputs_sha256": "d9004026fcfbf2ebd69d41e0797ad43f498bd20da6cfeff273f9ae9566570e24"
     }
   },
   {
@@ -6760,7 +8192,7 @@
     },
     "match": {
       "bytes_sha256": "9f706fee8d1d705705ef911914b8de57c35fbad2f3fd9cc216c0883a09453a10",
-      "inputs_sha256": "e5315652d87530a539a12b4023f663bb2c6d4900d874c179c37ce8f9202b25f2"
+      "inputs_sha256": "f55a3c122244f45f75ee4ac7b7b0523f25c5e6b7162d60b5b5479860e192ff0b"
     }
   },
   {
@@ -6808,7 +8240,7 @@
     },
     "match": {
       "bytes_sha256": "61746d945a7447fb86ecdbb1fc0a067adb914baeb40037da3ca9e8987a9328dc",
-      "inputs_sha256": "de9808598f6d73e82f865124e0ba4ffd8e67d2e84f57bd9c1846b11747094e09"
+      "inputs_sha256": "e60894837f8462c2f568ccfcbbc43d4f9c041041681e7381b6fe37ad2580d118"
     }
   },
   {
@@ -6856,7 +8288,7 @@
     },
     "match": {
       "bytes_sha256": "2fe00d5c52a34b6b1c65062514602f13687fafedff4ee3f019f8dcd526599618",
-      "inputs_sha256": "9821dd3329f5b02e764e4cdf76130be53ec3c241816ea48ffe031afe0350151d"
+      "inputs_sha256": "54b8c7d9a6220fe1c8ca66e13d6b5ec090d5991cef450939daa3d5e95853379f"
     }
   },
   {
@@ -6904,7 +8336,7 @@
     },
     "match": {
       "bytes_sha256": "58f93f129a940a92fe81ad7dfb91f244f0e11ad61667c78f8ababa263e95cef8",
-      "inputs_sha256": "cc8e6cc33e686a31b3911ef15a469e4abee97fc7e6f430051470e33964e347af"
+      "inputs_sha256": "d19a163d2acdcea4852b930464dc50682035384808810d112c97bc43cf19a0a0"
     }
   },
   {
@@ -6952,7 +8384,2308 @@
     },
     "match": {
       "bytes_sha256": "a16ac4c768d9776d3bbc550f916d98bdc8f4cad59de78989225b342500403877",
-      "inputs_sha256": "5695dc1259a8b714b9d5bd0cbea33c4e12f770ece6c6eac123109f7b2a24d031"
+      "inputs_sha256": "967817540998be46cbedd61643bbd74deddffebde919165631b155b5eb130598"
+    }
+  },
+  {
+    "id": "versus-sound-device-set-effect-20c420",
+    "offset": 2147360,
+    "size": 601,
+    "inputs": [
+      "src/versus_uniaudio_effect.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?SetEffect@FSoundDevice@@QAEXPAVUI3DL2Listener@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_uniaudio_effect_70l.obj src/versus_uniaudio_effect.cpp",
+    "identification": "Hands the reverberation effect of a zone to the sound card: copies Engine.I3DL2Listener, whose members the script package names, into the EAX 3 listener property block, or sets built-in values when there is no effect. The function name is invented.",
+    "link_bindings": {
+      "?DSPROPSETID_EAX30_ListenerProperties@@3UGUID@@B": {
+        "va": 280955840,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3dcccccd": {
+        "va": 281086440,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Effect@@YAXPAVFSoundDevice@@PAVUI3DL2Listener@@@Z"
+      ],
+      "stubs": [
+        "?DSPROPSETID_EAX30_ListenerProperties@@3UGUID@@B",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          37,
+          "abs",
+          "?DSPROPSETID_EAX30_ListenerProperties@@3UGUID@@B"
+        ],
+        [
+          339,
+          "abs",
+          "__real@3dcccccd"
+        ],
+        [
+          567,
+          "abs",
+          "?DSPROPSETID_EAX30_ListenerProperties@@3UGUID@@B"
+        ]
+      ],
+      "symbols": {
+        "?DSPROPSETID_EAX30_ListenerProperties@@3UGUID@@B": 268440192,
+        "__real@3dcccccd": 268443648
+      },
+      "constants": {
+        "__real@3dcccccd": 4
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "867ec9ea67c943f47ca2b28dd501377590714927d958b07f98e935b8607249d3",
+      "inputs_sha256": "a15167944c0a529c64f0c86f300ee0d0ce3ccca2117e220f308bba4bb4e5d26a"
+    }
+  },
+  {
+    "id": "versus-sound-device-close-unused-streams",
+    "offset": 2150304,
+    "size": 357,
+    "inputs": [
+      "src/versus_sound_device_streams.cpp",
+      "src/versus_sound_package_files.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?CloseUnusedStreams@FSoundDevice@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sound_device_streams_70lx.obj src/versus_sound_device_streams.cpp",
+    "identification": "invented name, as in versus_uniaudio_subsystem.h; releases the stream records at +0x18 that no source uses",
+    "link_bindings": {
+      "__imp__CloseHandle@4": {
+        "va": 280883564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x20": {
+        "va": 281639952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x2c": {
+        "va": 281639964,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x30": {
+        "va": 281639968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_ov_clear": {
+        "va": 280596982,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x34": {
+        "va": 281639972,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x24": {
+        "va": 281639956,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Streams@@YAXPAVFSoundDevice@@0@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GSoundPackageFiles@@3VFSoundPackageFiles@@A",
+        "__imp__CloseHandle@4",
+        "_ov_clear"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          162,
+          "abs",
+          "__imp__CloseHandle@4"
+        ],
+        [
+          170,
+          "abs",
+          "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x20"
+        ],
+        [
+          182,
+          "abs",
+          "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x2c"
+        ],
+        [
+          204,
+          "abs",
+          "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x30"
+        ],
+        [
+          210,
+          "rel32",
+          "_ov_clear"
+        ],
+        [
+          216,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          222,
+          "abs",
+          "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x30"
+        ],
+        [
+          237,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          243,
+          "abs",
+          "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x34"
+        ],
+        [
+          255,
+          "abs",
+          "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x24"
+        ],
+        [
+          268,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "__imp__CloseHandle@4": 268439971,
+        "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x20": 268440002,
+        "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x2c": 268440014,
+        "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x30": 268440018,
+        "_ov_clear": 268439972,
+        "?GMalloc@@3PAVFMalloc@@A": 268439969,
+        "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x34": 268440022,
+        "?GSoundPackageFiles@@3VFSoundPackageFiles@@A+0x24": 268440006
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "11373bef9a25cfe05e2ce4f26af914e97d1e2151111e21847ab63356149e9bd3",
+      "inputs_sha256": "71523aa3aa3a5f612f278951c64a3aad5f5780e9f1bc9ef34a52969dedc82983"
+    }
+  },
+  {
+    "id": "versus-sound-device-allocate-stream-20d110",
+    "offset": 2150672,
+    "size": 89,
+    "inputs": [
+      "src/versus_uniaudio_samples.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?AllocateStream@FSoundDevice@@QAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_uniaudio_samples_70lob1.obj src/versus_uniaudio_samples.cpp",
+    "identification": "Sample bookkeeping of the UNIAudio sound device: LoadSound reads a sound's wave header through FWaveModInfo and fills a sample record, UnloadSound frees it, AllocateStream finds a free stream record. The class and function names are invented; FWaveModInfo and TLazyArray are named by their recorded functions.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Samples@@YAHPAVFSoundDevice@@PAVUSound@@1@Z"
+      ],
+      "stubs": [
+        "??1UObject@@UAE@XZ",
+        "??1UnnamedElement_49e0@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Destroy@UObject@@UAEXXZ",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FSArrayAddTag@@3QBGB",
+        "?FSArray_Tag@@3QBGB",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GUnnamedCounter_4460@@3_KA",
+        "?ReadWaveInfo@FWaveModInfo@@QAEKAAV?$TArray@E@@@Z",
+        "?Slot0@UnnamedHelper_4460@@UAEXXZ",
+        "?UnnamedTag_47a0@@3QBGB",
+        "__allmul"
+      ],
+      "rebuilt_offset": 1680,
+      "rebuilt_address": 268440208,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_callees": [
+      "versus-vd-f4860"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3c7101cb2fcd80811935e344a13c5c0b7325479e65f08361f3a3d33a21c06a6b",
+      "inputs_sha256": "9ecd04c546fa710ba07b9d3bedb28832f7ee1c4c8b324396bcef4fdbeca08b30"
+    }
+  },
+  {
+    "id": "versus-sound-buffer-fill",
+    "offset": 2150848,
+    "size": 172,
+    "inputs": [
+      "src/versus_sound_buffer_fill.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?FillSoundBuffer@@YA_NPAUIDirectSoundBuffer@@KPBEK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sound_buffer_fill_70lx.obj src/versus_sound_buffer_fill.cpp",
+    "identification": "invented name; Lock, copy and Unlock of a DirectSound buffer",
+    "link_bindings": {
+      "?appMemcpy@@YAXPAXPBXH@Z": {
+        "va": 277889184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReportSoundError@@YAXJ@Z": {
+        "va": 280023408,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Fill@@YAXPAUIDirectSoundBuffer@@0KPBEK@Z"
+      ],
+      "stubs": [
+        "?ReportSoundError@@YAXJ@Z",
+        "?appMemcpy@@YAXPAXPBXH@Z"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          83,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ],
+        [
+          112,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ],
+        [
+          151,
+          "rel32",
+          "?ReportSoundError@@YAXJ@Z"
+        ]
+      ],
+      "symbols": {
+        "?appMemcpy@@YAXPAXPBXH@Z": 268439793,
+        "?ReportSoundError@@YAXJ@Z": 268439792
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d629217e995707347a485a1762fcc55e9bec440872358f6cdda18f8c85fcae4a",
+      "inputs_sha256": "caf80c01715376dd8479785120a5081e74e827f6fa1139eeb006e3227b22dc71"
+    }
+  },
+  {
+    "id": "versus-sound-device-create-voice",
+    "offset": 2151552,
+    "size": 147,
+    "inputs": [
+      "src/versus_sound_device_voice.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?CreateVoice@FSoundDeviceVoice@@QAEKXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sound_device_voice_70lx.obj src/versus_sound_device_voice.cpp",
+    "identification": "invented name; method of the sound device at UNIAudioSubsystem+0x100, owner of the voice object at +0x50",
+    "link_bindings": {
+      "__ehhandler$?CreateVoice@FSoundDeviceVoice@@QAEKXZ": {
+        "va": 280805531,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FVoiceChat@@QAE@XZ": {
+        "va": 280006272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": {
+        "va": 281086424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FVoiceChat@@QAE@PAUFVoiceSubsystem@@@Z": {
+        "va": 280005184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Start@FVoiceChat@@QAEXXZ": {
+        "va": 280008864,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Voice@@YAXPAVFSoundDeviceVoice@@0@Z"
+      ],
+      "stubs": [
+        "??0FVoiceChat@@QAE@PAUFVoiceSubsystem@@@Z",
+        "??1FVoiceChat@@QAE@XZ",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GVoiceEngine@@3PAVUnkEngine@@A",
+        "?Start@FVoiceChat@@QAEXXZ",
+        "?Stop@FVoiceChat@@QAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1040,
+      "rebuilt_address": 268439568,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$?CreateVoice@FSoundDeviceVoice@@QAEKXZ"
+        ],
+        [
+          33,
+          "rel32",
+          "??1FVoiceChat@@QAE@XZ"
+        ],
+        [
+          39,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          62,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          69,
+          "abs",
+          "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@"
+        ],
+        [
+          101,
+          "rel32",
+          "??0FVoiceChat@@QAE@PAUFVoiceSubsystem@@@Z"
+        ],
+        [
+          123,
+          "rel32",
+          "?Start@FVoiceChat@@QAEXXZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?CreateVoice@FSoundDeviceVoice@@QAEKXZ": 268440008,
+        "??1FVoiceChat@@QAE@XZ": 268439985,
+        "?GMalloc@@3PAVFMalloc@@A": 268439988,
+        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 268443648,
+        "??0FVoiceChat@@QAE@PAUFVoiceSubsystem@@@Z": 268439984,
+        "?Start@FVoiceChat@@QAEXXZ": 268439990
+      },
+      "constants": {
+        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 8
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "aa9a4e0f60725c0fb6fd7c521d875988a101a8e0e52f78455dccbf79ee63ac24",
+      "inputs_sha256": "b0682dba176e90cec24b8bda25d6a6ac12b2cb04d186a407011c285cc3ecad8a"
+    }
+  },
+  {
+    "id": "versus-sound-device-change-voice-chatter-20d520",
+    "offset": 2151712,
+    "size": 252,
+    "inputs": [
+      "src/versus_uniaudio_voice.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?ChangeVoiceChatter@FSoundDevice@@QAEXEK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_uniaudio_voice_70lob1.obj src/versus_uniaudio_voice.cpp",
+    "identification": "Voice chat list of the UNIAudio sound device: adds or removes a chatter, starts voice chat, sets a chatter's mute flag, and opens or closes channels to follow the flags. Named after the PlayerController script natives that reach them; the class name and UpdateVoiceChannels are invented.",
+    "link_bindings": {
+      "?AddZeroed@FSArray@@QAGHHH@Z": {
+        "va": 278216224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__memmove": {
+        "va": 280884164,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FSArray_Tag@@3QBGB": {
+        "va": 281481352,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Voice@@YAXPAVUUNIAudioSubsystem@@EK@Z"
+      ],
+      "stubs": [
+        "?AddZeroed@FSArray@@QAGHHH@Z",
+        "?CloseChannel@FVoiceChat@@QAEHG@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?FSArray_Tag@@3QBGB",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?OpenChannel@FVoiceChat@@QAEHG@Z",
+        "?Start@FVoiceChat@@QAEXXZ",
+        "__imp__memmove"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          77,
+          "rel32",
+          "?AddZeroed@FSArray@@QAGHHH@Z"
+        ],
+        [
+          182,
+          "abs",
+          "__imp__memmove"
+        ],
+        [
+          198,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          229,
+          "abs",
+          "?FSArray_Tag@@3QBGB"
+        ]
+      ],
+      "symbols": {
+        "?AddZeroed@FSArray@@QAGHHH@Z": 268440464,
+        "__imp__memmove": 268440472,
+        "?GMalloc@@3PAVFMalloc@@A": 268440469,
+        "?FSArray_Tag@@3QBGB": 268440467
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f56a040121034c5f443aee1e0bf295f0b039aaf4b68924577b4a76adfaae23b2",
+      "inputs_sha256": "80ec2e67c580519dc8bcf04fe83c46c235ef7d8e219e6b0c4f52d16d7cbae118"
+    }
+  },
+  {
+    "id": "versus-sound-device-enter-voice-chat-20d620",
+    "offset": 2151968,
+    "size": 148,
+    "inputs": [
+      "src/versus_uniaudio_voice.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?EnterVoiceChat@FSoundDevice@@QAEXPAVUViewport@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_uniaudio_voice_70lob1.obj src/versus_uniaudio_voice.cpp",
+    "identification": "Voice chat list of the UNIAudio sound device: adds or removes a chatter, starts voice chat, sets a chatter's mute flag, and opens or closes channels to follow the flags. Named after the PlayerController script natives that reach them; the class name and UpdateVoiceChannels are invented.",
+    "link_bindings": {
+      "?Start@FVoiceChat@@QAEXXZ": {
+        "va": 280008864,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Voice@@YAXPAVUUNIAudioSubsystem@@EK@Z"
+      ],
+      "stubs": [
+        "?AddZeroed@FSArray@@QAGHHH@Z",
+        "?CloseChannel@FVoiceChat@@QAEHG@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?FSArray_Tag@@3QBGB",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?OpenChannel@FVoiceChat@@QAEHG@Z",
+        "?Start@FVoiceChat@@QAEXXZ",
+        "__imp__memmove"
+      ],
+      "rebuilt_offset": 1280,
+      "rebuilt_address": 268439808,
+      "fields": [
+        [
+          13,
+          "rel32",
+          "?Start@FVoiceChat@@QAEXXZ"
+        ],
+        [
+          45,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ],
+        [
+          124,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?Start@FVoiceChat@@QAEXXZ": 268440471,
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440468
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "75d705677e6cdd407fcb0d8f7fe5db7d44cd51c4cacd0eb62e7b32632fc7eb68",
+      "inputs_sha256": "6736ff4c724140aceee04dc2c535941c1b975dbd4007df30a0851ed7fd03530a"
+    }
+  },
+  {
+    "id": "versus-sound-device-leave-voice-chat",
+    "offset": 2152128,
+    "size": 180,
+    "inputs": [
+      "src/versus_sound_device_voice.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?LeaveVoiceChat@FSoundDeviceVoice@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sound_device_voice_70lx.obj src/versus_sound_device_voice.cpp",
+    "identification": "invented name; method of the sound device at UNIAudioSubsystem+0x100, owner of the voice object at +0x50",
+    "link_bindings": {
+      "?GVoiceEngine@@3PAVUnkEngine@@A": {
+        "va": 281570264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Stop@FVoiceChat@@QAEXXZ": {
+        "va": 280009248,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Voice@@YAXPAVFSoundDeviceVoice@@0@Z"
+      ],
+      "stubs": [
+        "??0FVoiceChat@@QAE@PAUFVoiceSubsystem@@@Z",
+        "??1FVoiceChat@@QAE@XZ",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GVoiceEngine@@3PAVUnkEngine@@A",
+        "?Start@FVoiceChat@@QAEXXZ",
+        "?Stop@FVoiceChat@@QAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1200,
+      "rebuilt_address": 268439728,
+      "fields": [
+        [
+          48,
+          "abs",
+          "?GVoiceEngine@@3PAVUnkEngine@@A"
+        ],
+        [
+          62,
+          "abs",
+          "?GVoiceEngine@@3PAVUnkEngine@@A"
+        ],
+        [
+          107,
+          "rel32",
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        ],
+        [
+          145,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          166,
+          "rel32",
+          "?Stop@FVoiceChat@@QAEXXZ"
+        ]
+      ],
+      "symbols": {
+        "?GVoiceEngine@@3PAVUnkEngine@@A": 268439989,
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268439987,
+        "?GMalloc@@3PAVFMalloc@@A": 268439988,
+        "?Stop@FVoiceChat@@QAEXXZ": 268439991
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c5697a7f640e6b474e63cac2f5e3a4c2d8fc0fe0b7fa353377765a964988174e",
+      "inputs_sha256": "8d65d9f549d977484876af9859395144668a99de5431d97dc9234beb4f8f4422"
+    }
+  },
+  {
+    "id": "versus-sound-device-mute-voice-chatter-20d780",
+    "offset": 2152320,
+    "size": 85,
+    "inputs": [
+      "src/versus_uniaudio_voice.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?MuteVoiceChatter@FSoundDevice@@QAEXEK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_uniaudio_voice_70lob1.obj src/versus_uniaudio_voice.cpp",
+    "identification": "Voice chat list of the UNIAudio sound device: adds or removes a chatter, starts voice chat, sets a chatter's mute flag, and opens or closes channels to follow the flags. Named after the PlayerController script natives that reach them; the class name and UpdateVoiceChannels are invented.",
+    "link_bindings": {
+      "?UpdateVoiceChannels@FSoundDevice@@QAEXXZ": {
+        "va": 280025056,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Voice@@YAXPAVUUNIAudioSubsystem@@EK@Z"
+      ],
+      "stubs": [
+        "?AddZeroed@FSArray@@QAGHHH@Z",
+        "?CloseChannel@FVoiceChat@@QAEHG@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?FSArray_Tag@@3QBGB",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?OpenChannel@FVoiceChat@@QAEHG@Z",
+        "?Start@FVoiceChat@@QAEXXZ",
+        "__imp__memmove"
+      ],
+      "rebuilt_offset": 1568,
+      "rebuilt_address": 268440096,
+      "fields": [
+        [
+          36,
+          "rel32",
+          "?UpdateVoiceChannels@FSoundDevice@@QAEXXZ"
+        ],
+        [
+          77,
+          "rel32",
+          "?UpdateVoiceChannels@FSoundDevice@@QAEXXZ"
+        ]
+      ],
+      "symbols": {
+        "?UpdateVoiceChannels@FSoundDevice@@QAEXXZ": 268439968
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "eb6a37decba10b625f27eb3964fb753a8846f17c07ca9882cd3cec3588279eb6",
+      "inputs_sha256": "017cac553af057018e5fd472e30c0bfd4bbdd4052631ec5aa79e07f2e6202ec4"
+    }
+  },
+  {
+    "id": "versus-sound-device-update-voice-channels-20d7e0",
+    "offset": 2152416,
+    "size": 123,
+    "inputs": [
+      "src/versus_uniaudio_voice.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?UpdateVoiceChannels@FSoundDevice@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_uniaudio_voice_70lob1.obj src/versus_uniaudio_voice.cpp",
+    "identification": "Voice chat list of the UNIAudio sound device: adds or removes a chatter, starts voice chat, sets a chatter's mute flag, and opens or closes channels to follow the flags. Named after the PlayerController script natives that reach them; the class name and UpdateVoiceChannels are invented.",
+    "link_bindings": {
+      "?CloseChannel@FVoiceChat@@QAEHG@Z": {
+        "va": 280008112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?OpenChannel@FVoiceChat@@QAEHG@Z": {
+        "va": 280007872,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Voice@@YAXPAVUUNIAudioSubsystem@@EK@Z"
+      ],
+      "stubs": [
+        "?AddZeroed@FSArray@@QAGHHH@Z",
+        "?CloseChannel@FVoiceChat@@QAEHG@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?FSArray_Tag@@3QBGB",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?OpenChannel@FVoiceChat@@QAEHG@Z",
+        "?Start@FVoiceChat@@QAEXXZ",
+        "__imp__memmove"
+      ],
+      "rebuilt_offset": 1440,
+      "rebuilt_address": 268439968,
+      "fields": [
+        [
+          56,
+          "rel32",
+          "?CloseChannel@FVoiceChat@@QAEHG@Z"
+        ],
+        [
+          71,
+          "rel32",
+          "?OpenChannel@FVoiceChat@@QAEHG@Z"
+        ]
+      ],
+      "symbols": {
+        "?CloseChannel@FVoiceChat@@QAEHG@Z": 268440465,
+        "?OpenChannel@FVoiceChat@@QAEHG@Z": 268440470
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "647fa93e315c1766652b118cd5dee6d06e0468aedd400ab2325a0a18343223a1",
+      "inputs_sha256": "3bd5a41c5f344477d561386031e249ba88fdd957481047943fba6b723d9155d2"
+    }
+  },
+  {
+    "id": "versus-sound-device-set-voice-volume",
+    "offset": 2152544,
+    "size": 74,
+    "inputs": [
+      "src/versus_sound_device_voice_volume.cpp",
+      "src/versus_uniaudio_subsystem.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?SetVoiceVolume@FSoundDeviceVoice@@QAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_sound_device_voice_volume_70x.obj src/versus_sound_device_voice_volume.cpp",
+    "identification": "invented name; UNIAudioSubsystem slot 50 passes it the voice volume; clamps and keeps it at +0x58",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__real@3727c5ac": {
+        "va": 281086472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetVolume@FVoiceChat@@QAEXM@Z": {
+        "va": 280011232,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f32606a2f8f6ce9a213a4e8d89ba3f8957b1300ee1cedde5bb7274a45af70d19",
+      "inputs_sha256": "8338d13349593957ce37607729cb4eb3c2f5b8329dc6a512be1d05c57cab5a1c"
+    }
+  },
+  {
+    "id": "versus-sound-read-vorbis-source",
+    "offset": 2152624,
+    "size": 86,
+    "inputs": [
+      "src/versus_sound_vorbis_source.cpp",
+      "src/versus_sound_package_files.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?ReadVorbisSource@@YAIPAXII0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_sound_vorbis_source_70x.obj src/versus_sound_vorbis_source.cpp",
+    "identification": "invented name; first entry of the ov_callbacks table at 0x10c42ff4 that ov_open_callbacks gets",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp__SetFilePointer@16": {
+        "va": 280883424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__ReadFile@20": {
+        "va": 280883604,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8236f007bca8b480ca83d10a589ceb4f1f510a23117bbbfb6eb1e6c587d60b4a",
+      "inputs_sha256": "9b0928e4b834c558a29e675acb206faa6fb00fa582cead38919876ed31b91d41"
+    }
+  },
+  {
+    "id": "versus-sound-package-read-packages",
+    "offset": 2152816,
+    "size": 104,
+    "inputs": [
+      "src/versus_sound_package_paths.cpp",
+      "src/versus_sound_package_files.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/versus_sound_package_open.cpp"
+    ],
+    "rebuilt_symbol": "?ReadPackages@FSoundPackageFiles@@QAEKXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sound_package_paths_70lx.obj src/versus_sound_package_paths.cpp",
+    "identification": "invented name; method of the object at 0x10c97bf0 that opens the .uas and .hds files",
+    "link_bindings": {
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?OpenFile@FSoundPackageFiles@@QAEKPAPAXK@Z": {
+        "va": 280025568,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Paths@@YAXPAVFSoundPackageFiles@@PAVFString@@1@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??1FString@@QAE@XZ",
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "??YFString@@QAEAAV0@PBG@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?DefaultPath@@3QBGB",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp__CloseHandle@4",
+        "__imp__CreateFileA@28",
+        "__imp__CreateFileW@28",
+        "__imp__ReadFile@20",
+        "__imp__SetFilePointer@16",
+        "__imp__WideCharToMultiByte@32",
+        "__imp___wcsicmp",
+        "__imp__wcscpy",
+        "__imp__wcslen"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          15,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          43,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          87,
+          "rel32",
+          "?OpenFile@FSoundPackageFiles@@QAEKPAPAXK@Z"
+        ],
+        [
+          98,
+          "rel32",
+          "?OpenFile@FSoundPackageFiles@@QAEKPAPAXK@Z"
+        ]
+      ],
+      "symbols": {
+        "?GMalloc@@3PAVFMalloc@@A": 268440887,
+        "?OpenFile@FSoundPackageFiles@@QAEKPAPAXK@Z": 268440064
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-sound-package-open",
+        "inputs": [
+          "src/versus_sound_package_open.cpp",
+          "src/versus_sound_package_files.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_malloc.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sound_package_open_ctx.obj src/versus_sound_package_open.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "cc14cc5e57eaae66c16f740ffd67fda28d2d37d8652174093a11ede193c49076",
+      "inputs_sha256": "aa901704bd14163e0fcc7aa67fcc3217199afbf68f66524479af2ab1caf7aa88"
+    }
+  },
+  {
+    "id": "versus-sound-package-set-path",
+    "offset": 2153776,
+    "size": 130,
+    "inputs": [
+      "src/versus_sound_package_paths.cpp",
+      "src/versus_sound_package_files.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/versus_sound_package_open.cpp"
+    ],
+    "rebuilt_symbol": "?SetPath@FSoundPackageFiles@@QAEKVFString@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sound_package_paths_70lx.obj src/versus_sound_package_paths.cpp",
+    "identification": "invented name; method of the object at 0x10c97bf0 that opens the .uas and .hds files",
+    "link_bindings": {
+      "__ehhandler$?SetPath@FSoundPackageFiles@@QAEKVFString@@@Z": {
+        "va": 280806664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4FString@@QAEAAV0@ABV0@@Z": {
+        "va": 277891072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__CloseHandle@4": {
+        "va": 280883564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadPackages@FSoundPackageFiles@@QAEKXZ": {
+        "va": 280025456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Paths@@YAXPAVFSoundPackageFiles@@PAVFString@@1@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??1FString@@QAE@XZ",
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "??YFString@@QAEAAV0@PBG@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?DefaultPath@@3QBGB",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp__CloseHandle@4",
+        "__imp__CreateFileA@28",
+        "__imp__CreateFileW@28",
+        "__imp__ReadFile@20",
+        "__imp__SetFilePointer@16",
+        "__imp__WideCharToMultiByte@32",
+        "__imp___wcsicmp",
+        "__imp__wcscpy",
+        "__imp__wcslen"
+      ],
+      "rebuilt_offset": 1136,
+      "rebuilt_address": 268439664,
+      "fields": [
+        [
+          9,
+          "abs",
+          "__ehhandler$?SetPath@FSoundPackageFiles@@QAEKVFString@@@Z"
+        ],
+        [
+          39,
+          "rel32",
+          "??4FString@@QAEAAV0@ABV0@@Z"
+        ],
+        [
+          51,
+          "abs",
+          "__imp__CloseHandle@4"
+        ],
+        [
+          86,
+          "rel32",
+          "?ReadPackages@FSoundPackageFiles@@QAEKXZ"
+        ],
+        [
+          105,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?SetPath@FSoundPackageFiles@@QAEKVFString@@@Z": 268440952,
+        "??4FString@@QAEAAV0@ABV0@@Z": 268440882,
+        "__imp__CloseHandle@4": 268440890,
+        "?ReadPackages@FSoundPackageFiles@@QAEKXZ": 268439552,
+        "??1FString@@QAE@XZ": 268440881
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-sound-package-open",
+        "inputs": [
+          "src/versus_sound_package_open.cpp",
+          "src/versus_sound_package_files.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_malloc.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sound_package_open_ctx.obj src/versus_sound_package_open.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b439936eac46862b75e2cff406dc143a65335342e53834938c51c9580edb8664",
+      "inputs_sha256": "5cb54fb1e80592a5861c2e3be3259fa80a8a12e1778b14dbe05a7243d50c4c33"
+    }
+  },
+  {
+    "id": "versus-sound-package-add-folder",
+    "offset": 2153920,
+    "size": 103,
+    "inputs": [
+      "src/versus_sound_package_paths.cpp",
+      "src/versus_sound_package_files.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/versus_sound_package_open.cpp"
+    ],
+    "rebuilt_symbol": "?AddFolder@FSoundPackageFiles@@QAEXVFString@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sound_package_paths_70lx.obj src/versus_sound_package_paths.cpp",
+    "identification": "invented name; method of the object at 0x10c97bf0 that opens the .uas and .hds files",
+    "link_bindings": {
+      "__ehhandler$?AddFolder@FSoundPackageFiles@@QAEXVFString@@@Z": {
+        "va": 280806664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@ABV0@@Z": {
+        "va": 277890624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Paths@@YAXPAVFSoundPackageFiles@@PAVFString@@1@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??1FString@@QAE@XZ",
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "??YFString@@QAEAAV0@PBG@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?DefaultPath@@3QBGB",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp__CloseHandle@4",
+        "__imp__CreateFileA@28",
+        "__imp__CreateFileW@28",
+        "__imp__ReadFile@20",
+        "__imp__SetFilePointer@16",
+        "__imp__WideCharToMultiByte@32",
+        "__imp___wcsicmp",
+        "__imp__wcscpy",
+        "__imp__wcslen"
+      ],
+      "rebuilt_offset": 1280,
+      "rebuilt_address": 268439808,
+      "fields": [
+        [
+          9,
+          "abs",
+          "__ehhandler$?AddFolder@FSoundPackageFiles@@QAEXVFString@@@Z"
+        ],
+        [
+          42,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          64,
+          "rel32",
+          "??0FString@@QAE@ABV0@@Z"
+        ],
+        [
+          81,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?AddFolder@FSoundPackageFiles@@QAEXVFString@@@Z": 268440952,
+        "?Add@FArray@@QAEHHH@Z": 268440884,
+        "??0FString@@QAE@ABV0@@Z": 268440880,
+        "??1FString@@QAE@XZ": 268440881
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-sound-package-open",
+        "inputs": [
+          "src/versus_sound_package_open.cpp",
+          "src/versus_sound_package_files.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_malloc.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sound_package_open_ctx.obj src/versus_sound_package_open.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d46f6736abf6f65843b4c87e288f2cc65490de426ead3d081fb1cc6c11ef8ad4",
+      "inputs_sha256": "09391950fc6d9a3faf7012ae1ecc077a8a8d164e0216de369cb0f1eb16264678"
+    }
+  },
+  {
+    "id": "versus-sound-package-load",
+    "offset": 2154032,
+    "size": 1181,
+    "inputs": [
+      "src/versus_sound_package_load.cpp",
+      "src/versus_sound_package_files.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?LoadPackage@FSoundPackageFiles@@QAEKABVFString@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_sound_package_load_70lxgf.obj src/versus_sound_package_load.cpp",
+    "identification": "invented name; reads the table of one named package from the .uas or .hds file",
+    "link_bindings": {
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 281086248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__WideCharToMultiByte@32": {
+        "va": 281496528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__alloca_probe": {
+        "va": 280509024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__EnterCriticalSection@4": {
+        "va": 280883448,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__SetFilePointer@16": {
+        "va": 280883424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__ReadFile@20": {
+        "va": 280883604,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 281845340,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__MultiByteToWideChar@24": {
+        "va": 281496512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@USound@@2VUClass@@A": {
+        "va": 281798400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@PBGK@Z": {
+        "va": 277968432,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__LeaveCriticalSection@4": {
+        "va": 280883608,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Load@@YAXPAVFSoundPackageFiles@@PAVFString@@1@Z"
+      ],
+      "stubs": [
+        "??1FObjectIterator@@QAE@XZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjAvailable@UObject@@2V?$TArray@H@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?PrivateStaticClass@UObjectProperty@@2VUClass@@A",
+        "?PrivateStaticClass@USound@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?SaveConfig@UObject@@QAGXKPBGK@Z",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "__alloca_probe",
+        "__imp__EnterCriticalSection@4",
+        "__imp__LeaveCriticalSection@4",
+        "__imp__MultiByteToWideChar@24",
+        "__imp__ReadFile@20",
+        "__imp__SetFilePointer@16",
+        "__imp__WideCharToMultiByte@32",
+        "__imp___wcsicmp",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          65,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          71,
+          "abs",
+          "__imp__WideCharToMultiByte@32"
+        ],
+        [
+          112,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          146,
+          "rel32",
+          "__alloca_probe"
+        ],
+        [
+          167,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          185,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          298,
+          "abs",
+          "__imp__EnterCriticalSection@4"
+        ],
+        [
+          355,
+          "abs",
+          "__imp__SetFilePointer@16"
+        ],
+        [
+          376,
+          "abs",
+          "__imp__ReadFile@20"
+        ],
+        [
+          423,
+          "abs",
+          "__imp__WideCharToMultiByte@32"
+        ],
+        [
+          449,
+          "abs",
+          "__imp__ReadFile@20"
+        ],
+        [
+          496,
+          "abs",
+          "__imp__WideCharToMultiByte@32"
+        ],
+        [
+          514,
+          "abs",
+          "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A"
+        ],
+        [
+          560,
+          "abs",
+          "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A"
+        ],
+        [
+          600,
+          "rel32",
+          "__alloca_probe"
+        ],
+        [
+          616,
+          "abs",
+          "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A"
+        ],
+        [
+          643,
+          "abs",
+          "__imp__WideCharToMultiByte@32"
+        ],
+        [
+          662,
+          "abs",
+          "__imp__WideCharToMultiByte@32"
+        ],
+        [
+          760,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          778,
+          "abs",
+          "__imp__MultiByteToWideChar@24"
+        ],
+        [
+          839,
+          "rel32",
+          "__alloca_probe"
+        ],
+        [
+          898,
+          "abs",
+          "?PrivateStaticClass@USound@@2VUClass@@A"
+        ],
+        [
+          905,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@PBGK@Z"
+        ],
+        [
+          937,
+          "abs",
+          "__imp__ReadFile@20"
+        ],
+        [
+          971,
+          "abs",
+          "__imp__ReadFile@20"
+        ],
+        [
+          1005,
+          "abs",
+          "__imp__ReadFile@20"
+        ],
+        [
+          1039,
+          "abs",
+          "__imp__ReadFile@20"
+        ],
+        [
+          1085,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          1119,
+          "abs",
+          "__imp__LeaveCriticalSection@4"
+        ]
+      ],
+      "symbols": {
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268447744,
+        "__imp__WideCharToMultiByte@32": 268442381,
+        "__alloca_probe": 268442375,
+        "__imp__EnterCriticalSection@4": 268442376,
+        "__imp__SetFilePointer@16": 268442380,
+        "__imp__ReadFile@20": 268442379,
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268442368,
+        "?Add@FArray@@QAEHHH@Z": 268442353,
+        "__imp__MultiByteToWideChar@24": 268442378,
+        "?PrivateStaticClass@USound@@2VUClass@@A": 268442371,
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@PBGK@Z": 268441808,
+        "?Remove@FArray@@QAEXHHH@Z": 268442372,
+        "__imp__LeaveCriticalSection@4": 268442377
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-17630"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "473237671a063af807042f91d6f750bf28d6859b2e8d90e1300e90dc0dab6ba9",
+      "inputs_sha256": "65c08c1167f6b3b04f2feffadf55eeca7b55cbc2be55c6504c95d3cf71ba43d3"
+    }
+  },
+  {
+    "id": "versus-sound-package-open-sound",
+    "offset": 2155216,
+    "size": 522,
+    "inputs": [
+      "src/versus_sound_package_sound_open.cpp",
+      "src/versus_sound_package_files.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?Open@FSoundPackageFiles@@QAEHPAVUSound@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sound_package_sound_open_70lx.obj src/versus_sound_package_sound_open.cpp",
+    "identification": "invented name; opens a reader for a USound, or its .wav file under packages/sounds",
+    "link_bindings": {
+      "__ehhandler$?Open@FSoundPackageFiles@@QAEHPAVUSound@@@Z": {
+        "va": 280809848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SoundFolder@@3QBGB": {
+        "va": 281292928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@PBG@Z": {
+        "va": 277890752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 281845340,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??HFString@@QBE?AV0@PBG@Z": {
+        "va": 277891472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WaveExtension@@3QBGB": {
+        "va": 281292852,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4FString@@QAEAAV0@ABV0@@Z": {
+        "va": 277891072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 281086248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__CreateFileW@28": {
+        "va": 281496424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": {
+        "va": 281086424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?VorbisCallbacks@@3Uov_callbacks@@A": {
+        "va": 281292788,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?VorbisCallbacks@@3Uov_callbacks@@A+0x4": {
+        "va": 281292792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?VorbisCallbacks@@3Uov_callbacks@@A+0x8": {
+        "va": 281292796,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?VorbisCallbacks@@3Uov_callbacks@@A+0xc": {
+        "va": 281292800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_ov_open_callbacks": {
+        "va": 280596988,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Open@@YAHPAVFSoundPackageFiles@@PAVUSound@@1@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "??HFString@@QBE?AV0@PBG@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?SoundFolder@@3QBGB",
+        "?VorbisCallbacks@@3Uov_callbacks@@A",
+        "?WaveExtension@@3QBGB",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp__CreateFileA@28",
+        "__imp__CreateFileW@28",
+        "__imp__WideCharToMultiByte@32",
+        "_ov_open_callbacks"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          6,
+          "abs",
+          "__ehhandler$?Open@FSoundPackageFiles@@QAEHPAVUSound@@@Z"
+        ],
+        [
+          69,
+          "abs",
+          "?SoundFolder@@3QBGB"
+        ],
+        [
+          77,
+          "rel32",
+          "??0FString@@QAE@PBG@Z"
+        ],
+        [
+          86,
+          "abs",
+          "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A"
+        ],
+        [
+          108,
+          "rel32",
+          "??HFString@@QBE?AV0@PBG@Z"
+        ],
+        [
+          113,
+          "abs",
+          "?WaveExtension@@3QBGB"
+        ],
+        [
+          132,
+          "rel32",
+          "??HFString@@QBE?AV0@PBG@Z"
+        ],
+        [
+          145,
+          "rel32",
+          "??4FString@@QAEAAV0@ABV0@@Z"
+        ],
+        [
+          156,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          168,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          181,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          203,
+          "abs",
+          "__imp__CreateFileW@28"
+        ],
+        [
+          224,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          251,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          357,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          364,
+          "abs",
+          "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@"
+        ],
+        [
+          380,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          387,
+          "abs",
+          "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@"
+        ],
+        [
+          442,
+          "abs",
+          "?VorbisCallbacks@@3Uov_callbacks@@A"
+        ],
+        [
+          448,
+          "abs",
+          "?VorbisCallbacks@@3Uov_callbacks@@A+0x4"
+        ],
+        [
+          460,
+          "abs",
+          "?VorbisCallbacks@@3Uov_callbacks@@A+0x8"
+        ],
+        [
+          469,
+          "abs",
+          "?VorbisCallbacks@@3Uov_callbacks@@A+0xc"
+        ],
+        [
+          492,
+          "rel32",
+          "_ov_open_callbacks"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?Open@FSoundPackageFiles@@QAEHPAVUSound@@@Z": 268440168,
+        "?SoundFolder@@3QBGB": 268440135,
+        "??0FString@@QAE@PBG@Z": 268440128,
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268440134,
+        "??HFString@@QBE?AV0@PBG@Z": 268440131,
+        "?WaveExtension@@3QBGB": 268440137,
+        "??4FString@@QAEAAV0@ABV0@@Z": 268440130,
+        "??1FString@@QAE@XZ": 268440129,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268443648,
+        "__imp__CreateFileW@28": 268440141,
+        "?GMalloc@@3PAVFMalloc@@A": 268440133,
+        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 268443652,
+        "?VorbisCallbacks@@3Uov_callbacks@@A": 268440136,
+        "?VorbisCallbacks@@3Uov_callbacks@@A+0x4": 268440140,
+        "?VorbisCallbacks@@3Uov_callbacks@@A+0x8": 268440144,
+        "?VorbisCallbacks@@3Uov_callbacks@@A+0xc": 268440148,
+        "_ov_open_callbacks": 268440143
+      },
+      "constants": {
+        "??_C@_11LOCGONAA@?$AA?$AA@": 2,
+        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 8
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9ea13b43de958dddfa63d0203f7a6cb9677ef277e20327c544e5b21c38d5a843",
+      "inputs_sha256": "e88e38f23091fd03524df4bfbf356ede6781a101e511b7ff674046ea46f5ba97"
+    }
+  },
+  {
+    "id": "versus-sound-package-seek",
+    "offset": 2155744,
+    "size": 134,
+    "inputs": [
+      "src/versus_sound_package_read.cpp",
+      "src/versus_sound_package_files.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?Seek@FSoundPackageFiles@@QAEKHK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_sound_package_read_70lxob1.obj src/versus_sound_package_read.cpp",
+    "identification": "invented name; reader method of the object at 0x10c97bf0 that opens the .uas and .hds files",
+    "link_bindings": {
+      "__imp__SetFilePointer@16": {
+        "va": 280883424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_ov_raw_seek": {
+        "va": 280596994,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Read@@YAKPAVFSoundPackageFiles@@HKPAEPAV?$TArray@E@@PAGPAKPAM@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "__fltused",
+        "__imp__EnterCriticalSection@4",
+        "__imp__LeaveCriticalSection@4",
+        "__imp__ReadFile@20",
+        "__imp__SetFilePointer@16",
+        "_ov_info",
+        "_ov_raw_seek",
+        "_ov_read",
+        "_ov_time_total"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          30,
+          "abs",
+          "__imp__SetFilePointer@16"
+        ],
+        [
+          69,
+          "rel32",
+          "_ov_raw_seek"
+        ]
+      ],
+      "symbols": {
+        "__imp__SetFilePointer@16": 268440583,
+        "_ov_raw_seek": 268440585
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2cea545741343f88a86571d23b2011b7b2bf1d30e664818ec64e1a85573de6ec",
+      "inputs_sha256": "5a00fda4c7796b059759348439461de19becc12a1b1eef85ee1c52ec5282be75"
+    }
+  },
+  {
+    "id": "versus-sound-package-read-header",
+    "offset": 2155888,
+    "size": 234,
+    "inputs": [
+      "src/versus_sound_package_read.cpp",
+      "src/versus_sound_package_files.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?ReadHeader@FSoundPackageFiles@@QAEKHAAV?$TArray@E@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_sound_package_read_70lxob1.obj src/versus_sound_package_read.cpp",
+    "identification": "invented name; reader method of the object at 0x10c97bf0 that opens the .uas and .hds files",
+    "link_bindings": {
+      "__imp__SetFilePointer@16": {
+        "va": 280883424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__ReadFile@20": {
+        "va": 280883604,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__EnterCriticalSection@4": {
+        "va": 280883448,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__LeaveCriticalSection@4": {
+        "va": 280883608,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Read@@YAKPAVFSoundPackageFiles@@HKPAEPAV?$TArray@E@@PAGPAKPAM@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "__fltused",
+        "__imp__EnterCriticalSection@4",
+        "__imp__LeaveCriticalSection@4",
+        "__imp__ReadFile@20",
+        "__imp__SetFilePointer@16",
+        "_ov_info",
+        "_ov_raw_seek",
+        "_ov_read",
+        "_ov_time_total"
+      ],
+      "rebuilt_offset": 1168,
+      "rebuilt_address": 268439696,
+      "fields": [
+        [
+          25,
+          "abs",
+          "__imp__SetFilePointer@16"
+        ],
+        [
+          36,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          56,
+          "abs",
+          "__imp__ReadFile@20"
+        ],
+        [
+          114,
+          "abs",
+          "__imp__EnterCriticalSection@4"
+        ],
+        [
+          141,
+          "abs",
+          "__imp__SetFilePointer@16"
+        ],
+        [
+          172,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          194,
+          "abs",
+          "__imp__ReadFile@20"
+        ],
+        [
+          203,
+          "abs",
+          "__imp__LeaveCriticalSection@4"
+        ]
+      ],
+      "symbols": {
+        "__imp__SetFilePointer@16": 268440583,
+        "?Add@FArray@@QAEHHH@Z": 268440576,
+        "__imp__ReadFile@20": 268440582,
+        "__imp__EnterCriticalSection@4": 268440580,
+        "__imp__LeaveCriticalSection@4": 268440581
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "dc8616ddd8dba46ffb0fd9fa6a5fef4f4b2e903e6aac4acb9431d90a36a961f0",
+      "inputs_sha256": "083f7336b5d519c9d9806401e8fe35d43d75ab1ea227a7aba9725b7a1bef5c73"
+    }
+  },
+  {
+    "id": "versus-sound-package-get-info",
+    "offset": 2156128,
+    "size": 63,
+    "inputs": [
+      "src/versus_sound_package_read.cpp",
+      "src/versus_sound_package_files.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?GetInfo@FSoundPackageFiles@@QAEXHPAGPAKPAM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_sound_package_read_70lxob1.obj src/versus_sound_package_read.cpp",
+    "identification": "invented name; reader method of the object at 0x10c97bf0 that opens the .uas and .hds files",
+    "link_bindings": {
+      "_ov_info": {
+        "va": 280597000,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_ov_time_total": {
+        "va": 280597006,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Read@@YAKPAVFSoundPackageFiles@@HKPAEPAV?$TArray@E@@PAGPAKPAM@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "__fltused",
+        "__imp__EnterCriticalSection@4",
+        "__imp__LeaveCriticalSection@4",
+        "__imp__ReadFile@20",
+        "__imp__SetFilePointer@16",
+        "_ov_info",
+        "_ov_raw_seek",
+        "_ov_read",
+        "_ov_time_total"
+      ],
+      "rebuilt_offset": 1408,
+      "rebuilt_address": 268439936,
+      "fields": [
+        [
+          16,
+          "rel32",
+          "_ov_info"
+        ],
+        [
+          46,
+          "rel32",
+          "_ov_time_total"
+        ]
+      ],
+      "symbols": {
+        "_ov_info": 268440584,
+        "_ov_time_total": 268440587
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "11c868f9803b7308e7c1ef9281e6c76423e15fe29c8d39b7e9ec224cd68cd7f3",
+      "inputs_sha256": "486989fef0c15bd8b218c4b243c6a6c9b76c244ff317435f9c96f855b399fab3"
+    }
+  },
+  {
+    "id": "versus-sound-package-read",
+    "offset": 2156192,
+    "size": 350,
+    "inputs": [
+      "src/versus_sound_package_read.cpp",
+      "src/versus_sound_package_files.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?Read@FSoundPackageFiles@@QAEKHPAEKEE@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_sound_package_read_70lxob1.obj src/versus_sound_package_read.cpp",
+    "identification": "invented name; reader method of the object at 0x10c97bf0 that opens the .uas and .hds files",
+    "link_bindings": {
+      "__imp__ReadFile@20": {
+        "va": 280883604,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_ov_read": {
+        "va": 280596970,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__EnterCriticalSection@4": {
+        "va": 280883448,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__SetFilePointer@16": {
+        "va": 280883424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__LeaveCriticalSection@4": {
+        "va": 280883608,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Read@@YAKPAVFSoundPackageFiles@@HKPAEPAV?$TArray@E@@PAGPAKPAM@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "__fltused",
+        "__imp__EnterCriticalSection@4",
+        "__imp__LeaveCriticalSection@4",
+        "__imp__ReadFile@20",
+        "__imp__SetFilePointer@16",
+        "_ov_info",
+        "_ov_raw_seek",
+        "_ov_read",
+        "_ov_time_total"
+      ],
+      "rebuilt_offset": 1472,
+      "rebuilt_address": 268440000,
+      "fields": [
+        [
+          44,
+          "abs",
+          "__imp__ReadFile@20"
+        ],
+        [
+          129,
+          "rel32",
+          "_ov_read"
+        ],
+        [
+          220,
+          "abs",
+          "__imp__EnterCriticalSection@4"
+        ],
+        [
+          252,
+          "abs",
+          "__imp__SetFilePointer@16"
+        ],
+        [
+          275,
+          "abs",
+          "__imp__ReadFile@20"
+        ],
+        [
+          334,
+          "abs",
+          "__imp__LeaveCriticalSection@4"
+        ]
+      ],
+      "symbols": {
+        "__imp__ReadFile@20": 268440582,
+        "_ov_read": 268440586,
+        "__imp__EnterCriticalSection@4": 268440580,
+        "__imp__SetFilePointer@16": 268440583,
+        "__imp__LeaveCriticalSection@4": 268440581
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "10266f1981cc84575632e1d58cf83d7dc2e4fea7e60e276136d21935caceaf5c",
+      "inputs_sha256": "f4236e439dd0d8e426bc0a071e09803ca9d80fd436d7a7433a5dbf9fbba4fca0"
     }
   },
   {
@@ -7302,7 +11035,7 @@
     },
     "match": {
       "bytes_sha256": "afd9fe37221bccca0c0611c3710c440334f8f73cd384730b6d6aea7f86213dfd",
-      "inputs_sha256": "4b384c58677982332b2200843f7e0db16d129dd4639cb5066a2e785233661711"
+      "inputs_sha256": "a25ae925a6a8baf367af5464f7222b370090c8892a158b3abe69f845095a2f31"
     }
   },
   {
@@ -7340,7 +11073,185 @@
     },
     "match": {
       "bytes_sha256": "15fe7fc5e05db860fdbe6e8029d361086db9157d7524fe6beef191bbb7d760c5",
-      "inputs_sha256": "4e65f1ca6717da3cd72ba5dd38f6736ada412d24347ba6fd70894809c99b5c22"
+      "inputs_sha256": "0189dc19889c3a948b4ac19aa7a02ee44f911fb0df306551f00eb32fb73b9e15"
+    }
+  },
+  {
+    "id": "versus-windows-chat-command-test",
+    "offset": 2159920,
+    "size": 210,
+    "inputs": [
+      "src/versus_windows_chat_commands.cpp",
+      "src/versus_core_misc.h"
+    ],
+    "rebuilt_symbol": "?UnkFunc_10b0f530@@YGKPAXPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_windows_chat_commands_70lx.obj src/versus_windows_chat_commands.cpp",
+    "identification": "tests chat, server and PB_ commands with ParseCommand; placeholder name",
+    "link_bindings": {
+      "??_C@_17DHAFIGCB@?$AAV?$AAE?$AAR?$AA?$AA@": {
+        "va": 281291444,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ParseCommand@@YAKPAPBGPBG@Z": {
+        "va": 277947872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19OEPFDNG@?$AAS?$AAH?$AAO?$AAT?$AA?$AA@": {
+        "va": 281291452,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_17DDHFENFC@?$AAS?$AAA?$AAY?$AA?$AA@": {
+        "va": 281291464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@KDBMLDJO@?$AAT?$AAE?$AAA?$AAM?$AAS?$AAA?$AAY?$AA?$AA@": {
+        "va": 281291472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19IJCEBFOG@?$AAK?$AAI?$AAC?$AAK?$AA?$AA@": {
+        "va": 281291488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_17EOKKBDMB@?$AAB?$AAA?$AAN?$AA?$AA@": {
+        "va": 281291500,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1M@FJLJMGED@?$AAA?$AAD?$AAM?$AAI?$AAN?$AA?$AA@": {
+        "va": 281291508,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__wcslen": {
+        "va": 280884148,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ChatCommands@@YAKPBG0@Z"
+      ],
+      "stubs": [
+        "?Exec@Viewport@ParserLink@@QAEKPBGAAVFOutputDevice@2@@Z",
+        "?ExecCommand@ParserLink@@3QBGB",
+        "?ExecMacro@Viewport@ParserLink@@QAEXPBGAAVFOutputDevice@2@@Z",
+        "__imp___wcsnicmp",
+        "__imp__wcslen"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          3,
+          "abs",
+          "??_C@_17DHAFIGCB@?$AAV?$AAE?$AAR?$AA?$AA@"
+        ],
+        [
+          12,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          25,
+          "abs",
+          "??_C@_19OEPFDNG@?$AAS?$AAH?$AAO?$AAT?$AA?$AA@"
+        ],
+        [
+          34,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          47,
+          "abs",
+          "??_C@_17DDHFENFC@?$AAS?$AAA?$AAY?$AA?$AA@"
+        ],
+        [
+          56,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          69,
+          "abs",
+          "??_C@_1BA@KDBMLDJO@?$AAT?$AAE?$AAA?$AAM?$AAS?$AAA?$AAY?$AA?$AA@"
+        ],
+        [
+          78,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          87,
+          "abs",
+          "??_C@_19IJCEBFOG@?$AAK?$AAI?$AAC?$AAK?$AA?$AA@"
+        ],
+        [
+          96,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          105,
+          "abs",
+          "??_C@_17EOKKBDMB@?$AAB?$AAA?$AAN?$AA?$AA@"
+        ],
+        [
+          114,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          123,
+          "abs",
+          "??_C@_1M@FJLJMGED@?$AAA?$AAD?$AAM?$AAI?$AAN?$AA?$AA@"
+        ],
+        [
+          132,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          143,
+          "abs",
+          "__imp__wcslen"
+        ]
+      ],
+      "symbols": {
+        "??_C@_17DHAFIGCB@?$AAV?$AAE?$AAR?$AA?$AA@": 268443716,
+        "?ParseCommand@@YAKPAPBGPBG@Z": 268440032,
+        "??_C@_19OEPFDNG@?$AAS?$AAH?$AAO?$AAT?$AA?$AA@": 268443704,
+        "??_C@_17DDHFENFC@?$AAS?$AAA?$AAY?$AA?$AA@": 268443696,
+        "??_C@_1BA@KDBMLDJO@?$AAT?$AAE?$AAA?$AAM?$AAS?$AAA?$AAY?$AA?$AA@": 268443680,
+        "??_C@_19IJCEBFOG@?$AAK?$AAI?$AAC?$AAK?$AA?$AA@": 268443668,
+        "??_C@_17EOKKBDMB@?$AAB?$AAA?$AAN?$AA?$AA@": 268443660,
+        "??_C@_1M@FJLJMGED@?$AAA?$AAD?$AAM?$AAI?$AAN?$AA?$AA@": 268443648,
+        "__imp__wcslen": 268440708
+      },
+      "writable_strings": {
+        "??_C@_17DHAFIGCB@?$AAV?$AAE?$AAR?$AA?$AA@": 8,
+        "??_C@_19OEPFDNG@?$AAS?$AAH?$AAO?$AAT?$AA?$AA@": 10,
+        "??_C@_17DDHFENFC@?$AAS?$AAA?$AAY?$AA?$AA@": 8,
+        "??_C@_1BA@KDBMLDJO@?$AAT?$AAE?$AAA?$AAM?$AAS?$AAA?$AAY?$AA?$AA@": 16,
+        "??_C@_19IJCEBFOG@?$AAK?$AAI?$AAC?$AAK?$AA?$AA@": 10,
+        "??_C@_17EOKKBDMB@?$AAB?$AAA?$AAN?$AA?$AA@": 8,
+        "??_C@_1M@FJLJMGED@?$AAA?$AAD?$AAM?$AAI?$AAN?$AA?$AA@": 12
+      }
+    },
+    "ltcg_callees": [
+      "versus-parse-command"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "bb9468ea5beadddbfd5eef7eadb13dbe12028b848724061d9e65f8bc122f89bc",
+      "inputs_sha256": "621c86557bbe110d77b588c6baad652fa39a184744cbf68c73fda37758c2a307"
     }
   }
 ]

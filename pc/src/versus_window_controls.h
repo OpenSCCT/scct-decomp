@@ -4,8 +4,8 @@
 // members nothing identifies keep their offsets.
 //
 // The units recorded from each source are tied to the exact declarations it was linked with, so
-// what only the property windows or the wizard pages use is under WINDOW_PROPERTIES or
-// WINDOW_WIZARD, which their sources define.
+// what only the property windows, the wizard pages or the error handler use is under
+// WINDOW_PROPERTIES, WINDOW_WIZARD or WINDOW_ERROR_HANDLER, which their sources define.
 #ifndef VERSUS_WINDOW_CONTROLS_H
 #define VERSUS_WINDOW_CONTROLS_H
 
@@ -155,6 +155,9 @@ public:
     }
 #ifdef WINDOW_WIZARD
     void OnInitDialog();
+#endif
+#ifdef WINDOW_ERROR_HANDLER
+    virtual INT VirtualSlot58(struct HINSTANCE__ *Instance);
 #endif
 };
 

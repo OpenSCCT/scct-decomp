@@ -129,7 +129,20 @@ struct FUbiBannedName {
 };
 
 struct FUbiInvite {
-    BYTE unk_0[0x50];
+    INT RoomId;
+    INT unk_4;
+    INT GroupId;
+    TCHAR Name[0x10];
+    TCHAR Text[0x12];
+};
+
+// An invitation as the service sends it.
+struct FUbiInviteMessage {
+    INT RoomId;
+    INT unk_4;
+    INT GroupId;
+    INT Length;
+    ANSICHAR Text[1];              // longer: Length characters
 };
 
 struct FUbiScore {
@@ -316,7 +329,8 @@ public:
     void ParseAuthId(FString Text, FAuthId *AuthId);
     FString FormatBytes(const void *Bytes, INT Count);
 
-    BYTE unk_4[0x34 - 0x4];
+    BYTE unk_4[0x30 - 0x4];
+    class FUbiClient *Client;              // 0x30
     TArray<FUbiAccount> Accounts;          // 0x34
     INT CurrentAccount;                    // 0x40
     BYTE unk_44[0x88 - 0x44];
@@ -334,6 +348,9 @@ public:
     void NotifyStatEvent(BYTE Event);
     void NotifyOnLineEvent(BYTE Event);
     void NotifyCDKeyEvent(BYTE Event);
+    INT SendGroup(const INT *Values, INT Count, INT Kind);
+    UBOOL IsResultsTimeOver();
+    INT SendResults(BYTE bPartial);
 };
 
 // The thread that answers the CD key service; see versus_handle_owner_deletion.c.
@@ -357,14 +374,81 @@ public:
 class FUbiEvents0 {
 public:
     virtual void VirtualSlot0();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
+    virtual void VirtualSlot3();
+    virtual void VirtualSlot4();
+    virtual void Disconnected();
+    virtual void VirtualSlot6();
+    virtual void VirtualSlot7();
+    virtual void VirtualSlot8();
+    virtual void VirtualSlot9();
 };
 class FUbiEvents4 {
 public:
     virtual void VirtualSlot0();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
+    virtual void VirtualSlot3();
+    virtual void VirtualSlot4();
+    virtual void VirtualSlot5();
+    virtual void VirtualSlot6();
+    virtual void VirtualSlot7();
+    virtual void VirtualSlot8();
+    virtual void Invited(const ANSICHAR *Name, const FUbiInviteMessage *Message, INT C);
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
 };
 class FUbiEvents8 {
 public:
     virtual void VirtualSlot0();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
+    virtual void VirtualSlot3();
+    virtual void VirtualSlot4();
+    virtual void VirtualSlot5();
+    virtual void VirtualSlot6();
+    virtual void VirtualSlot7();
+    virtual void VirtualSlot8();
+    virtual void VirtualSlot9();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot21();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void RoomChanged(INT GroupId, INT LobbyId, INT C, INT D, INT E, INT F, INT G);
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void PlayerFlagsChanged(const ANSICHAR *Name, _WORD Flags);
+    virtual void VirtualSlot43();
 };
 class FUbiEventsC {
 public:
@@ -380,6 +464,9 @@ public:
 class FUbiClientBase : public FUbiEvents0, public FUbiEvents4, public FUbiEvents8,
                        public FUbiEventsC, public FUbiEvents10 {
 public:
+    INT UnkFunc_10b3c900(INT A, INT B);
+    INT UnkFunc_10b3c9b0(INT A, INT B);
+    INT UnkFunc_10b3ca70(INT A, INT B);
     INT UnkFunc_10b3cac0(INT GroupId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Game, INT Type,
                          _WORD MaxPlayers, _WORD MaxVisitors, const void *Info, INT InfoSize, INT K, INT L,
                          const ANSICHAR *Password, const ANSICHAR *Version, const ANSICHAR *GameVersion);
@@ -393,11 +480,13 @@ public:
     INT UnkFunc_10b3cbf0(INT GroupId, INT LobbyId);
     INT UnkFunc_10b3cc30(const void *Info, INT InfoSize);
     INT UnkFunc_10b3cc50(const ANSICHAR *Game);
+    INT UnkFunc_10b3cc80(INT A, INT B);
     INT UnkFunc_10b3cc90();
     INT UnkFunc_10b3cca0(const ANSICHAR *Game, INT B, INT Ladder);
     INT UnkFunc_10b3ccc0(const ANSICHAR **Names, INT Count);
     INT UnkFunc_10b3cd20(const ANSICHAR **Columns, INT Count);
     INT UnkFunc_10b3cd70(const ANSICHAR *Name, const ANSICHAR *Column, INT *Value);
+    INT UnkFunc_10b3cdc0(INT A, INT B);
 
     void *Implementation;          // 0x14
 };
@@ -439,6 +528,13 @@ public:
     void RequestStandings(INT Ladder, INT Attempt);
     void AddStandingsRequest(INT Query, INT Attempt, INT C, INT Ladder);
     void AddCreateRoomRequest(INT Query);
+    void Tick();
+    virtual void Disconnected();
+    virtual void Invited(const ANSICHAR *Name, const FUbiInviteMessage *Message, INT C);
+    virtual void RoomChanged(INT GroupId, INT LobbyId, INT C, INT D, INT E, INT F, INT G);
+    virtual void PlayerFlagsChanged(const ANSICHAR *Name, _WORD Flags);
+    void ConfirmPlayers();
+    void ReadRoomStatus();
     void TickRequests();
     void TickStandings();
     void CreateRoomFailed();
@@ -449,7 +545,7 @@ public:
     void ResetAddressQueries();
     BYTE QueryAddress(INT Slot, INT Lobby);
     void AddressAnswered(BYTE Handle, INT Result, const INT *Slot, const FUbiMappedAddress *Address);
-    void PacketReceived(const ANSICHAR *Packet, INT Size, UNetConnection *Connection,
+    void PacketReceived(const struct FUbiHolePacket *Packet, INT Size, UNetConnection *Connection,
                         const sockaddr_in *Sender);
     BYTE OpenConnection(const TCHAR *Address, _WORD Port);
     INT FindLocalAddress(INT Slot);
@@ -460,7 +556,7 @@ public:
     void SendAddresses();
     void CreateRoom();
     void JoinRoom();
-    void NotifyOnLineEvent(BYTE Event);
+    void NotifyOnLineEvent(INT Event);
     BYTE StartThread();
     void StopThread();
     void RequestMatchInfo(const ANSICHAR *Address, _WORD Port);

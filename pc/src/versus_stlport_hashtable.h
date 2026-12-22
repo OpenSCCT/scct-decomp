@@ -184,7 +184,7 @@ namespace _STL {
             , Equals( InEquals )
             , GetKey( EX() )
             , Buckets( rebind_allocator( InAllocator, (void**)0 ) )
-            , ElementCount( rebind_allocator( InAllocator, (node*)0 ), 0 )
+            , ElementCount( (const node_allocator&)InAllocator, 0 )
         {
             initialize_buckets( Count );
         }

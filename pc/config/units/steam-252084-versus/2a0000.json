@@ -5306,96 +5306,6 @@
     }
   },
   {
-    "id": "versus-mgm-object-constructor-2a2920",
-    "offset": 2763040,
-    "size": 69,
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mgm_object_constructors.obj src/versus_mgm_object_constructors.cpp",
-    "inputs": [
-      "src/versus_mgm_object_constructors.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "??0MgmObject_2a2920@@QAE@XZ",
-    "identification": "Constructor at 0x2a2920 of a 24-byte MGM object, the class that the matched creation functions at 0x2a29c0 and 0x2a2a20 allocate: after its inlined parent constructor it stores the class vtable and default-constructs the member at offset 4, with an exception state that destroys the parent if that constructor throws. Copy 1 of 2, identical apart from the vtable, the member constructor and the frame handler; each copy constructs a different class, and both are rebuilt from one. The class, parent and member names are address placeholders: no evidence names them, and the shape of the parent (a vtable and a destructor of its own) is inferred from the exception state. VC7.1 13.10.3052 emits the same 69 bytes with the same command, so the compiler cannot be told apart and the unit stays a candidate.",
-    "coff_alignment": 16,
-    "link_bindings": {
-      "$L365": {
-        "va": 280798392,
-        "basis": "The compiler-private frame handler of this copy, read from the operand of the second push of the function; it loads the FuncInfo of this copy and jumps to __CxxFrameHandler."
-      },
-      "__except_list": {
-        "va": 0,
-        "basis": "The x86 C runtime defines __except_list as the absolute zero offset of the thread exception chain read and written through FS."
-      },
-      "??_7MgmObject_2a2920@@6B@": {
-        "va": 280956372,
-        "basis": "Read from the store to the start of the object in this copy: the vtable of the class this copy constructs."
-      },
-      "??0MgmMember_2a27f0@@QAE@XZ": {
-        "va": 280635376,
-        "basis": "Read from the call operand of this copy: the default constructor of the member at offset 4."
-      }
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GX"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "61cebcdf37ba037972fe3f35e9fc847e8cf102461693a7b2f93fb5793596c50d",
-      "inputs_sha256": "022e87b9790cd6ba424630cabbd241fbb851cb6b9830ef094088c95e7740d61c"
-    }
-  },
-  {
-    "id": "versus-mgm-object-constructor-2a2970",
-    "offset": 2763120,
-    "size": 69,
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mgm_object_constructors.obj src/versus_mgm_object_constructors.cpp",
-    "inputs": [
-      "src/versus_mgm_object_constructors.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "??0MgmObject_2a2920@@QAE@XZ",
-    "identification": "Constructor at 0x2a2970 of a 24-byte MGM object, the class that the matched creation functions at 0x2a29c0 and 0x2a2a20 allocate: after its inlined parent constructor it stores the class vtable and default-constructs the member at offset 4, with an exception state that destroys the parent if that constructor throws. Copy 2 of 2, identical apart from the vtable, the member constructor and the frame handler; each copy constructs a different class, and both are rebuilt from one. The class, parent and member names are address placeholders: no evidence names them, and the shape of the parent (a vtable and a destructor of its own) is inferred from the exception state. VC7.1 13.10.3052 emits the same 69 bytes with the same command, so the compiler cannot be told apart and the unit stays a candidate.",
-    "coff_alignment": 16,
-    "link_bindings": {
-      "$L365": {
-        "va": 280798392,
-        "basis": "The compiler-private frame handler of this copy, read from the operand of the second push of the function; it loads the FuncInfo of this copy and jumps to __CxxFrameHandler."
-      },
-      "__except_list": {
-        "va": 0,
-        "basis": "The x86 C runtime defines __except_list as the absolute zero offset of the thread exception chain read and written through FS."
-      },
-      "??_7MgmObject_2a2920@@6B@": {
-        "va": 280956388,
-        "basis": "Read from the store to the start of the object in this copy: the vtable of the class this copy constructs."
-      },
-      "??0MgmMember_2a27f0@@QAE@XZ": {
-        "va": 280635376,
-        "basis": "Read from the call operand of this copy: the default constructor of the member at offset 4."
-      }
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GX"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "a05cf392be0f01efc4b32b6925ffcdca44fb17868df6f9a89ebcf6cdee8e5e26",
-      "inputs_sha256": "cad7cdd7b2db9b651d714faf00cbeb03506b3c13a0e9acf7faddd0698a6672c9"
-    }
-  },
-  {
     "id": "versus-mgm-object-create-2a29c0",
     "offset": 2763200,
     "size": 89,
@@ -7405,6 +7315,138 @@
     }
   },
   {
+    "id": "versus-mgm-font-load",
+    "offset": 2767424,
+    "size": 371,
+    "inputs": [
+      "src/versus_mgm_font_load.cpp",
+      "src/versus_mgm_heap.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?Load@MgmFont@@QAE_NPBD0H@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /GS /c /Folocal/versus_mgm_font_load_70xmdycversus_mgm_heaphfplocalversus_mgm_areapchgs.obj src/versus_mgm_font_load.cpp",
+    "identification": "Builds the path folder + name + .mft, opens it through the host's reader, reads the font (0x2a3280), then loads its page images and makes its textures. Class, member and function names are invented.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L20092": {
+        "va": 280798648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___security_cookie": {
+        "va": 281284736,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetName@MgmResource@@QAEXPBD@Z": {
+        "va": 280722128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$basic_string@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@std@@QAE@PBD@Z": {
+        "va": 279253520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@0@ABV10@PBD@Z": {
+        "va": 280639808,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_04IJGJLNDJ@?4mft?$AA@": {
+        "va": 280956492,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$basic_string@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@std@@QAE@XZ": {
+        "va": 279253584,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetMgmHost@@YAPAVMgmHostObject@@XZ": {
+        "va": 280631408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Read@MgmFont@@QAE_NPAVMgmReader@@AAH@Z": {
+        "va": 280638080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 280769793,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReleasePageData@MgmFont@@QAEXXZ": {
+        "va": 280637824,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/MD",
+        "/Ycversus_mgm_heap.h",
+        "/Fplocal/versus_mgm_area.pch",
+        "/GS"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "971dfa9bb221de688e2e1c374e5242f3af645009e25bc7a666e5a22f380f4938",
+      "inputs_sha256": "63291ac98cc4df3989bdf456252ac748953a0f6550c0f4679692c37f7ccceda8"
+    }
+  },
+  {
     "id": "versus-mgm-character-map-ctor",
     "offset": 2769040,
     "size": 27,
@@ -8097,6 +8139,109 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-mgm-image-resource-constructor",
+    "offset": 2769968,
+    "size": 110,
+    "inputs": [
+      "src/versus_mgm_image_resource.cpp",
+      "src/versus_mgm_heap.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??0FMagmaResourceBase@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_image_resource_70xmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_image_resource.cpp",
+    "identification": "Constructor of the resource base that FMagmaInterface::CreateResource_154140 derives from: installs vtable VA 0x10bf0eb0 and creates its image keyframe. Names are invented.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L18051": {
+        "va": 280798835,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FMagmaResourceBase@@6B@": {
+        "va": 280956592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MagmaMalloc@@YAPAXIPBG@Z": {
+        "va": 279251040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0MgmImage@@QAE@XZ": {
+        "va": 280642896,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/MD",
+        "/Ycversus_mgm_heap.h",
+        "/Fplocal/versus_mgm_area.pch"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "32354ee661a71354135f264562db73ab6c1d1b370c5a85f77a286b9ea0b5a2be",
+      "inputs_sha256": "2cb663141fac66500d6defe7550c53fde09d0cefff66b0cb2e748de61cc16c97"
     }
   },
   {
@@ -9036,6 +9181,218 @@
     "match": {
       "bytes_sha256": "404447a07cd12c82da2bab350788f75f50b14d38133454ce05b7af73cadcbda8",
       "inputs_sha256": "4f60a5254965014414532caa724fa7b5e9c947f67b784da64915bcd6eef85c46"
+    }
+  },
+  {
+    "id": "versus-mgm-area-destructor",
+    "offset": 2772624,
+    "size": 218,
+    "inputs": [
+      "src/versus_mgm_area_lifetime.cpp",
+      "src/versus_mgm_heap.h",
+      "src/versus_build.h",
+      "src/versus_mgm_objects.h",
+      "src/versus_mgm_reference.h",
+      "src/versus_shared_object.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??1MgmArea@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_area_lifetime_70xmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_area_lifetime.cpp",
+    "identification": "Constructor or destructor of a Magma menu library area class; identified by the vtable it installs and the members the already matched code uses. Class and member names are invented.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L23393": {
+        "va": 280798926,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7MgmArea@@6B@": {
+        "va": 280956704,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MagmaFree@@YAXPAX@Z": {
+        "va": 279251072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp_?assign@?$char_traits@D@std@@SAXAADABD@Z": {
+        "va": 280883808,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7MgmInterface@@6B@": {
+        "va": 281031428,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/MD",
+        "/Ycversus_mgm_heap.h",
+        "/Fplocal/versus_mgm_area.pch"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "fde369ce8eb6498b6d9bdc39bf9cad8439840bdb1907c19385b6a4744aa983a6",
+      "inputs_sha256": "e107e0ec4bfaca1a62f59e1e2846ee3db1c42ad2476ddc22d7a1ebf0aa7e60f6"
+    }
+  },
+  {
+    "id": "versus-mgm-area-constructor",
+    "offset": 2772848,
+    "size": 125,
+    "inputs": [
+      "src/versus_mgm_area_lifetime.cpp",
+      "src/versus_mgm_heap.h",
+      "src/versus_build.h",
+      "src/versus_mgm_objects.h",
+      "src/versus_mgm_reference.h",
+      "src/versus_shared_object.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??0MgmArea@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_area_lifetime_70xmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_area_lifetime.cpp",
+    "identification": "Constructor or destructor of a Magma menu library area class; identified by the vtable it installs and the members the already matched code uses. Class and member names are invented.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L23225": {
+        "va": 280798963,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7MgmArea@@6B@": {
+        "va": 280956704,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp_?assign@?$char_traits@D@std@@SAXAADABD@Z": {
+        "va": 280883808,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/MD",
+        "/Ycversus_mgm_heap.h",
+        "/Fplocal/versus_mgm_area.pch"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "cb9668089e2169e080de74226aa71351adac0adcf61131b76b0099737a871a8a",
+      "inputs_sha256": "eabdd86d2f89b02459ed5451f18580f5473346636a3fa13176ebc2e1987cab01"
     }
   },
   {
@@ -11321,6 +11678,114 @@
     }
   },
   {
+    "id": "versus-mgm-name-id",
+    "offset": 2778944,
+    "size": 225,
+    "inputs": [
+      "src/versus_mgm_name_id.cpp",
+      "src/versus_mgm_heap.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?MgmNameId@@YA?AVMgmId@@PBD@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /GS /c /Folocal/versus_mgm_name_id_70xmdycversus_mgm_heaphfplocalversus_mgm_areapchgs.obj src/versus_mgm_name_id.cpp",
+    "identification": "Lowercases a name and returns its CRC32 (polynomial 0xedb88320, table built on the first call); the id the Magma library looks objects up by. Names are invented.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__chkstk": {
+        "va": 280509024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___security_cookie": {
+        "va": 281284736,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp___strlwr": {
+        "va": 280884168,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_GBuildCrcTable": {
+        "va": 281280512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_GCrcTable": {
+        "va": 281501368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 280769793,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/MD",
+        "/Ycversus_mgm_heap.h",
+        "/Fplocal/versus_mgm_area.pch",
+        "/GS"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "744dfd50dab240a4ba79e9d9c7bb014988a394893593dfb803c007f6fd024195",
+      "inputs_sha256": "d0dc233db39806691e275367dee66a93841969834bb2103f2ec7e518eec785b1"
+    }
+  },
+  {
     "id": "entry-type-2a6830",
     "size": 63,
     "offset": 2779184,
@@ -12353,7 +12818,7 @@
     },
     "match": {
       "bytes_sha256": "8261d3e91a33f724e8e3a932aa2c03159ed327d9a4e5d7cafc552f7e0aaf98bb",
-      "inputs_sha256": "ddc22fdccb6407436bb5f6cc63e9232b3f60ffca0362210c7ee3b705fc38f97b"
+      "inputs_sha256": "e315f673043506f9837f978295a116fd49a95ae962b6f6f75b212b9571c2c699"
     }
   },
   {
@@ -12378,6 +12843,91 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-mgm-page-deactivate",
+    "offset": 2781232,
+    "size": 82,
+    "inputs": [
+      "src/versus_mgm_page_input.cpp",
+      "src/versus_mgm_heap.h",
+      "src/versus_build.h",
+      "src/versus_mgm_widgets.h",
+      "src/versus_mgm_objects.h",
+      "src/versus_mgm_reference.h",
+      "src/versus_shared_object.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?Deactivate@MgmPage@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_page_input_70xmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_page_input.cpp",
+    "identification": "Leaves the hovered widget, drops the captured one and calls the page's active handlers from the last to the first until one ends the walk. Page layout from the class at VA 0x10bf141c; names are invented.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/MD",
+        "/Ycversus_mgm_heap.h",
+        "/Fplocal/versus_mgm_area.pch"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "335c6cefd78ab6d457d438deca65ed6051664a03e16142431e63d5a20dee8642",
+      "inputs_sha256": "b577aa0e56c94ec858b49debebdc58c6297e1217f15d030f5241eea1216b20fc"
     }
   },
   {
@@ -12770,7 +13320,7 @@
     ],
     "rebuilt_symbol": "?PopHandler@MgmPage@@QAE?AV?$MgmReference@UMgmHandler@@@@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_page_input_70xmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_page_input.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_page_input_70gxmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_page_input.cpp",
     "identification": "Input side of the Magma page: moves the mouse over the page's widgets, or pops or adds one of the counted event handlers in the vector at +0x50. Identified by the page vtable's class layout; class and member names are invented.",
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -12824,7 +13374,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L22755": {
+      "$L23090": {
         "va": 280799327,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -12850,7 +13400,7 @@
     },
     "match": {
       "bytes_sha256": "a85dff648c9b488bd96f2c31236a2385bd790d2d5a540c8da588af9f4298b586",
-      "inputs_sha256": "67a57ec12187b0d0904e1f4cc7db671657e17b6c03e8054774478fe35c4c2c56"
+      "inputs_sha256": "d653c5bfbf83ec4495c35aab91811450203345502e52cb425aac47d915f0c85e"
     }
   },
   {
@@ -12919,6 +13469,108 @@
     }
   },
   {
+    "id": "versus-mgm-page-constructor",
+    "offset": 2782896,
+    "size": 85,
+    "inputs": [
+      "src/versus_mgm_area_lifetime.cpp",
+      "src/versus_mgm_heap.h",
+      "src/versus_build.h",
+      "src/versus_mgm_objects.h",
+      "src/versus_mgm_reference.h",
+      "src/versus_shared_object.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??0MgmPage@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_area_lifetime_70gxmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_area_lifetime.cpp",
+    "identification": "Lifetime of the Magma area classes: installs the class's vtable, builds or releases the name string, the owned element list and the later members. Identified by the vtable the constructor installs; class and member names are invented.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$L23951": {
+        "va": 280799363,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0MgmArea@@QAE@XZ": {
+        "va": 280645488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7MgmPage@@6B@": {
+        "va": 280957980,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/MD",
+        "/Ycversus_mgm_heap.h",
+        "/Fplocal/versus_mgm_area.pch"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f920edffc2b6aebe4739e459833f740ec92bb58a9c36aea5a123edbe1531a6df",
+      "inputs_sha256": "6cfe4948426b843cd264986e02040f2cc6e38e18f24a87dc873b1837b7114567"
+    }
+  },
+  {
     "id": "table-scalar-delete-2a7710",
     "size": 30,
     "offset": 2782992,
@@ -12953,6 +13605,112 @@
     }
   },
   {
+    "id": "versus-mgm-page-destructor",
+    "offset": 2783024,
+    "size": 150,
+    "inputs": [
+      "src/versus_mgm_area_lifetime.cpp",
+      "src/versus_mgm_heap.h",
+      "src/versus_build.h",
+      "src/versus_mgm_objects.h",
+      "src/versus_mgm_reference.h",
+      "src/versus_shared_object.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??1MgmPage@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_area_lifetime_70gxmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_area_lifetime.cpp",
+    "identification": "Lifetime of the Magma area classes: installs the class's vtable, builds or releases the name string, the owned element list and the later members. Identified by the vtable the constructor installs; class and member names are invented.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L24046": {
+        "va": 280799395,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MagmaFree@@YAXPAX@Z": {
+        "va": 279251072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_Destroy_range@std@@YAXPAV?$MgmReference@UMgmHandler@@@@0AAV?$MagmaAllocator@V?$MgmReference@UMgmHandler@@@@@@U_Nonscalar_ptr_iterator_tag@1@@Z": {
+        "va": 280631952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1MgmArea@@UAE@XZ": {
+        "va": 280645264,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/MD",
+        "/Ycversus_mgm_heap.h",
+        "/Fplocal/versus_mgm_area.pch"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "410c9c911d484f8f8b1da1cec2577220edb9600aa3dd7d8da9c09fc9801a94ba",
+      "inputs_sha256": "1ea3b734d55cbb25113823077f65b08579bcec6ebbe091b96631173129a4e8ff"
+    }
+  },
+  {
     "id": "versus-mgm-page-push-handler",
     "offset": 2783184,
     "size": 110,
@@ -12968,7 +13726,7 @@
     ],
     "rebuilt_symbol": "?PushHandler@MgmPage@@QAEXV?$MgmReference@UMgmHandler@@@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_page_input_70xmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_page_input.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_page_input_70gxmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_page_input.cpp",
     "identification": "Input side of the Magma page: moves the mouse over the page's widgets, or pops or adds one of the counted event handlers in the vector at +0x50. Identified by the page vtable's class layout; class and member names are invented.",
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -13026,7 +13784,7 @@
         "va": 0,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "$L22923": {
+      "$L23258": {
         "va": 280799416,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -13048,7 +13806,7 @@
     },
     "match": {
       "bytes_sha256": "b2d6433f5b019fe1fade5ce9d44b339a125880ac3f8e1c70c5b443cfbad9893b",
-      "inputs_sha256": "7b9af019bb759e75630fe7b041a8fec0016e8214e25c96f395cccb285849db39"
+      "inputs_sha256": "bf032aea51c57e2c37c52f1bb0739bae90dac8c099809d1802899ff4c3f7075b"
     }
   },
   {
@@ -13139,7 +13897,7 @@
     ],
     "rebuilt_symbol": "?MoveFocus@MgmWidget@@QAEPAV1@H@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_widget_focus_70xmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_widget_focus.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_widget_focus_70gxmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_widget_focus.cpp",
     "identification": "Magma widget: destructor, neighbor names, focus moves and the counted event handlers in the vector at +0xd8. Identified by the vtable at VA 0x10bf1430 its constructor installs; class and member names are invented.",
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -13162,7 +13920,6 @@
       "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
       "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
       "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
-      "memory.h": "668467f38eff0ff654e8114d27829b5d11280723eade376e81bfdeed6e02b67b",
       "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
       "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
       "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
@@ -13206,7 +13963,7 @@
     },
     "match": {
       "bytes_sha256": "ff2767e69bca623632352068144ca3da4d11f10dc18105bb6e3bb0ef1cc7683e",
-      "inputs_sha256": "f184fc49c342e5394bbf161c096a6e3775b796ba27d8c393c274f20480e4b178"
+      "inputs_sha256": "26b75b36a9ad8a3fb38d82335e749f1a55f008d1c79087ca60fba2ad052e4b4d"
     }
   },
   {
@@ -13833,7 +14590,7 @@
     ],
     "rebuilt_symbol": "?ClearNeighborNames@MgmWidget@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_widget_focus_70xmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_widget_focus.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_widget_focus_70gxmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_widget_focus.cpp",
     "identification": "Magma widget: destructor, neighbor names, focus moves and the counted event handlers in the vector at +0xd8. Identified by the vtable at VA 0x10bf1430 its constructor installs; class and member names are invented.",
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -13856,7 +14613,6 @@
       "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
       "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
       "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
-      "memory.h": "668467f38eff0ff654e8114d27829b5d11280723eade376e81bfdeed6e02b67b",
       "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
       "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
       "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
@@ -13906,7 +14662,7 @@
     },
     "match": {
       "bytes_sha256": "4d48e357db7a8bcf8d5b44ac41b56d3cb9e241c956242127a2bd09797c8e20d2",
-      "inputs_sha256": "bf2e56338c636a86bdffa6bb6d834e0b9850d4fd9f19992223ff7f6f5c6e539b"
+      "inputs_sha256": "ab90fa09e4af6247796154c82e1ffe5aee885f43454d1db82e29d10c5e1f26c2"
     }
   },
   {
@@ -13925,7 +14681,7 @@
     ],
     "rebuilt_symbol": "?PopHandler@MgmWidget@@QAE?AV?$MgmReference@UMgmHandler@@@@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_widget_focus_70xmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_widget_focus.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_widget_focus_70gxmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_widget_focus.cpp",
     "identification": "Magma widget: destructor, neighbor names, focus moves and the counted event handlers in the vector at +0xd8. Identified by the vtable at VA 0x10bf1430 its constructor installs; class and member names are invented.",
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -13948,7 +14704,6 @@
       "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
       "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
       "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
-      "memory.h": "668467f38eff0ff654e8114d27829b5d11280723eade376e81bfdeed6e02b67b",
       "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
       "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
       "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
@@ -13979,7 +14734,7 @@
       "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
     },
     "link_bindings": {
-      "$L24180": {
+      "$L24151": {
         "va": 280799535,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14005,7 +14760,7 @@
     },
     "match": {
       "bytes_sha256": "e5e5a2e481ed28df14913828001206a2f79b2ed8799fe044cd0eea2f212fcf83",
-      "inputs_sha256": "2992414552fa9c07f13a9c9b85ed925135c33eb402aa761a1a6013dd0c3203b6"
+      "inputs_sha256": "5fc171ba350fad09fe690a07555ca4814f65e186e78eddee80fd0be8c35ac9fe"
     }
   },
   {
@@ -14074,9 +14829,9 @@
     }
   },
   {
-    "id": "versus-mgm-widget-destructor",
-    "offset": 2786448,
-    "size": 165,
+    "id": "versus-mgm-widget-constructor",
+    "offset": 2786288,
+    "size": 158,
     "inputs": [
       "src/versus_mgm_widget_focus.cpp",
       "src/versus_mgm_heap.h",
@@ -14087,10 +14842,10 @@
       "src/versus_shared_object.h",
       "src/unreal_types.h"
     ],
-    "rebuilt_symbol": "??1MgmWidget@@UAE@XZ",
+    "rebuilt_symbol": "??0MgmWidget@@QAE@PAVMgmContent@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_widget_focus_70xmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_widget_focus.cpp",
-    "identification": "Magma widget: destructor, neighbor names, focus moves and the counted event handlers in the vector at +0xd8. Identified by the vtable at VA 0x10bf1430 its constructor installs; class and member names are invented.",
+    "identification": "Constructor of the Magma widget, the input-taking element: installs the vtable at VA 0x10bf1430, builds the four neighbor names and the handler vector, clears the neighbor pointers. Names are invented.",
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
       "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
@@ -14112,7 +14867,6 @@
       "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
       "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
       "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
-      "memory.h": "668467f38eff0ff654e8114d27829b5d11280723eade376e81bfdeed6e02b67b",
       "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
       "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
       "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
@@ -14144,7 +14898,122 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L24385": {
+      "$L23662": {
+        "va": 280799582,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0MgmElement@@QAE@PAVMgmContent@@@Z": {
+        "va": 280693632,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$basic_string@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@std@@QAE@XZ": {
+        "va": 279253584,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$basic_string@DU?$char_traits@D@std@@V?$MagmaAllocator@D@@@std@@QAE@XZ": {
+        "va": 279256400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7MgmWidget@@6B@": {
+        "va": 280958000,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_L@YGXPAXIHP6EX0@Z1@Z": {
+        "va": 280508872,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/MD",
+        "/Ycversus_mgm_heap.h",
+        "/Fplocal/versus_mgm_area.pch"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d5a82d9320c4ea42e3ab4916a2e0fc6c82afed57d9d28b2619bdb7a5bfcee679",
+      "inputs_sha256": "d1d9df5b9b7dada2c2697f1c67f392cdfe3926843da7768f816570b847c97cab"
+    }
+  },
+  {
+    "id": "versus-mgm-widget-destructor",
+    "offset": 2786448,
+    "size": 165,
+    "inputs": [
+      "src/versus_mgm_widget_focus.cpp",
+      "src/versus_mgm_heap.h",
+      "src/versus_build.h",
+      "src/versus_mgm_widgets.h",
+      "src/versus_mgm_objects.h",
+      "src/versus_mgm_reference.h",
+      "src/versus_shared_object.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??1MgmWidget@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_widget_focus_70gxmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_widget_focus.cpp",
+    "identification": "Magma widget: destructor, neighbor names, focus moves and the counted event handlers in the vector at +0xd8. Identified by the vtable at VA 0x10bf1430 its constructor installs; class and member names are invented.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L24356": {
         "va": 280799644,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14194,7 +15063,7 @@
     },
     "match": {
       "bytes_sha256": "45d1684737352f4f2a6f0ca545250d17134c567e3150d49afbe958dae987669c",
-      "inputs_sha256": "37af8c4a5d355ef3eaccc22f77b28833236d3ac4c26190152e06a532d200ef35"
+      "inputs_sha256": "17e80afb2258dde151bcfdf76a2355f3f45a0ba185379e902fff50e00e374f4b"
     }
   },
   {
@@ -14213,7 +15082,7 @@
     ],
     "rebuilt_symbol": "?PushHandler@MgmWidget@@QAEXV?$MgmReference@UMgmHandler@@@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_widget_focus_70xmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_widget_focus.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_widget_focus_70gxmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_widget_focus.cpp",
     "identification": "Magma widget: destructor, neighbor names, focus moves and the counted event handlers in the vector at +0xd8. Identified by the vtable at VA 0x10bf1430 its constructor installs; class and member names are invented.",
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -14236,7 +15105,6 @@
       "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
       "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
       "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
-      "memory.h": "668467f38eff0ff654e8114d27829b5d11280723eade376e81bfdeed6e02b67b",
       "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
       "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
       "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
@@ -14272,7 +15140,7 @@
         "va": 0,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "$L24420": {
+      "$L24391": {
         "va": 280799672,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -14294,7 +15162,7 @@
     },
     "match": {
       "bytes_sha256": "0c5c740697dbe1ef35a1018054c4eb89d566bd639ee1ba013fad3df41f4656f3",
-      "inputs_sha256": "bc37a842aab6d1f02e56afba59cf33ca549ccbcb72304dd301bbb010e09c07b6"
+      "inputs_sha256": "f0961c5c88fa6aa81c8779ded366e826cbd3f38210eb83b1c058ae10ad9e23dd"
     }
   },
   {
@@ -17678,6 +18546,104 @@
     }
   },
   {
+    "id": "versus-mgm-handler-set-constructor",
+    "offset": 2796496,
+    "size": 98,
+    "inputs": [
+      "src/versus_mgm_handler_objects.cpp",
+      "src/versus_mgm_heap.h",
+      "src/versus_build.h"
+    ],
+    "rebuilt_symbol": "??0MgmHandlerSet@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_handler_objects_70xmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_handler_objects.cpp",
+    "identification": "Creates the three vtable-only objects of the part CreateMgmHandlerSet makes; class names are invented.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?MagmaMalloc@@YAPAXIPBG@Z": {
+        "va": 279251040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7MgmTiming_2f14b8@@6B@": {
+        "va": 280958136,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7MgmTiming_2f14d4@@6B@": {
+        "va": 280958164,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7MgmTiming_2f14f0@@6B@": {
+        "va": 280958192,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/MD",
+        "/Ycversus_mgm_heap.h",
+        "/Fplocal/versus_mgm_area.pch"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "caa057ce9c0316914f1a9dd551d24cf280b5fc06d767e7ea07c97e83f2fee3b4",
+      "inputs_sha256": "b6dfcbab0b5f586241113c8ae59ff000ca48e37e9acead09c35e613359e641b6"
+    }
+  },
+  {
     "id": "versus-twin-leaf-2aac40",
     "offset": 2796608,
     "size": 28,
@@ -18003,6 +18969,37 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-mgm-text-keyframe-constructor",
+    "offset": 2797712,
+    "size": 75,
+    "inputs": [
+      "src/versus_mgm_text_keyframe.cpp",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??0MgmTextKeyframe_2ab090@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_text_keyframe_70.obj src/versus_mgm_text_keyframe.cpp",
+    "identification": "Constructor of the keyframe with vtable VA 0x10bf150c: a rectangle keyframe with colours, a 10.0 size and flags. MgmObjectFactory::CreateKeyframe makes it; names are invented.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??_7MgmTextKeyframe_2ab090@@6B@": {
+        "va": 280958220,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "29fe317b8b6ce7f8f27f1361033ef71686d20d4e3f9f071089b6191e44e470d9",
+      "inputs_sha256": "cd75dd7a9cb2ea0687bc66fc760117ed2122cc73bb7bac48272cc96909264b2f"
     }
   },
   {
@@ -19352,6 +20349,214 @@
     }
   },
   {
+    "id": "versus-mgm-state-area-destructor",
+    "offset": 2802128,
+    "size": 93,
+    "inputs": [
+      "src/versus_mgm_area_lifetime.cpp",
+      "src/versus_mgm_heap.h",
+      "src/versus_build.h",
+      "src/versus_mgm_objects.h",
+      "src/versus_mgm_reference.h",
+      "src/versus_shared_object.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??1MgmStateArea@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_area_lifetime_70gxmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_area_lifetime.cpp",
+    "identification": "Lifetime of the Magma area classes: installs the class's vtable, builds or releases the name string, the owned element list and the later members. Identified by the vtable the constructor installs; class and member names are invented.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L23423": {
+        "va": 280800328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MagmaFree@@YAXPAX@Z": {
+        "va": 279251072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1MgmArea@@UAE@XZ": {
+        "va": 280645264,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/MD",
+        "/Ycversus_mgm_heap.h",
+        "/Fplocal/versus_mgm_area.pch"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9279c539d5a4ed1ec387177c6caba2f99991ab63355b16b20ee7a956738c6f20",
+      "inputs_sha256": "9f48642b8f3c1c2fa749215116866d65f6ac802910b2f0034e75d38e1c2c8fcd"
+    }
+  },
+  {
+    "id": "versus-mgm-toggle-area-constructor",
+    "offset": 2802224,
+    "size": 173,
+    "inputs": [
+      "src/versus_mgm_area_lifetime.cpp",
+      "src/versus_mgm_heap.h",
+      "src/versus_build.h",
+      "src/versus_mgm_objects.h",
+      "src/versus_mgm_reference.h",
+      "src/versus_shared_object.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??0MgmToggleArea@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_area_lifetime_70gxmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_area_lifetime.cpp",
+    "identification": "Lifetime of the Magma area classes: installs the class's vtable, builds or releases the name string, the owned element list and the later members. Identified by the vtable the constructor installs; class and member names are invented.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L23722": {
+        "va": 280800360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0MgmStateArea@@QAE@XZ": {
+        "va": 280675200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7MgmToggleArea@@6B@": {
+        "va": 280958328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?push_back@?$vector@HV?$MagmaAllocator@H@@@std@@QAEXABH@Z": {
+        "va": 280674656,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/MD",
+        "/Ycversus_mgm_heap.h",
+        "/Fplocal/versus_mgm_area.pch"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ddc116ccd96de2bff23b2cc927264659803af4d82b74e1625c39a14696681315",
+      "inputs_sha256": "0215814b6a5d399fa70f2be007e3ef92255eb0f7f48595681795a2c2aa7e0586"
+    }
+  },
+  {
     "id": "table-scalar-delete-2ac2e0",
     "size": 30,
     "offset": 2802400,
@@ -19554,6 +20759,112 @@
     "match": {
       "bytes_sha256": "ec901a03133d01071aeb7f33fc7b7afd7df3543876d1aa2e26d1046165922d24",
       "inputs_sha256": "5855dda01a55fcb4054e9c471d15ff2616c5ec5dc61b6dcc5cd617b10a8d17a0"
+    }
+  },
+  {
+    "id": "versus-mgm-state-area-constructor",
+    "offset": 2802560,
+    "size": 181,
+    "inputs": [
+      "src/versus_mgm_area_lifetime.cpp",
+      "src/versus_mgm_heap.h",
+      "src/versus_build.h",
+      "src/versus_mgm_objects.h",
+      "src/versus_mgm_reference.h",
+      "src/versus_shared_object.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??0MgmStateArea@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/versus_mgm_area.pch /c /Folocal/versus_mgm_area_lifetime_70gxmdycversus_mgm_heaphfplocalversus_mgm_areapch.obj src/versus_mgm_area_lifetime.cpp",
+    "identification": "Lifetime of the Magma area classes: installs the class's vtable, builds or releases the name string, the owned element list and the later members. Identified by the vtable the constructor installs; class and member names are invented.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L23673": {
+        "va": 280800403,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0MgmArea@@QAE@XZ": {
+        "va": 280645488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7MgmStateArea@@6B@": {
+        "va": 280958348,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?push_back@?$vector@HV?$MagmaAllocator@H@@@std@@QAEXABH@Z": {
+        "va": 280674656,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/MD",
+        "/Ycversus_mgm_heap.h",
+        "/Fplocal/versus_mgm_area.pch"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "93617ca90bc104c96d55555770464648fd1e3564f90da3cbc89c6fa8fe21669b",
+      "inputs_sha256": "9f7b373a8a4a1a3d8c49f9690c36936af6c614da444449d2438f265b7a2154e9"
     }
   },
   {
@@ -22991,6 +24302,120 @@
       "flags": [
         "/O2"
       ]
+    }
+  },
+  {
+    "id": "mgm-wide-string-copy",
+    "offset": 2811296,
+    "size": 304,
+    "inputs": [
+      "src/versus_mgm_wide_string_copy.cpp",
+      "src/versus_mgm_heap.h",
+      "src/versus_build.h"
+    ],
+    "rebuilt_symbol": "?_Copy@?$basic_string@GU?$char_traits@G@std@@V?$MagmaAllocator@G@@@std@@AAEXII@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /MD /Ycversus_mgm_heap.h /Fplocal/x03_copy.pch /c /Folocal/versus_mgm_wide_string_copy_70xmdycversus_mgm_heaphfplocalx03_copypch.obj src/versus_mgm_wide_string_copy.cpp",
+    "identification": "std::basic_string<wchar_t>::_Copy with the Magma allocator: grows the buffer to a new size and keeps the old text. The name is the VC7.0 library's; the instantiation is the menu library's wide string.",
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "link_bindings": {
+      "$L20494": {
+        "va": 280800624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MagmaMalloc@@YAPAXIPBG@Z": {
+        "va": 279251040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp_?copy@?$char_traits@G@std@@SAPAGPAGPBGI@Z": {
+        "va": 280883656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MagmaFree@@YAXPAX@Z": {
+        "va": 279251072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp_?assign@?$char_traits@G@std@@SAXAAGABG@Z": {
+        "va": 280883664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?_Tidy@?$basic_string@GU?$char_traits@G@std@@V?$MagmaAllocator@G@@@std@@AAEX_N@Z": {
+        "va": 280627152,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CxxThrowException@8": {
+        "va": 280509206,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_code_labels": true,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/MD",
+        "/Ycversus_mgm_heap.h",
+        "/Fplocal/x03_copy.pch"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "4b8808c1fdb4b724d39f3574cb533c1f2655a2ac93f3f727f0a60318a88e95fb",
+      "inputs_sha256": "7bc728e7edc215fb0bc185551f4c271c19fbcbd8dc7caa62e9f57bd9f18c148b"
     }
   },
   {

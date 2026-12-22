@@ -36,6 +36,11 @@ public:
     // Deletes every queued object; the base frees the blocks.
     virtual ~TUbiOwnedQueue()
     {
+        RemoveAll();
+    }
+
+    void RemoveAll()
+    {
         Erase( begin(), end() );
     }
 
@@ -46,8 +51,11 @@ public:
 template <class T>
 _STL::deque_iterator<T*> TUbiOwnedQueue<T>::Erase( iterator First, iterator Last )
 {
-    for ( iterator Position = First; Position != Last && Position != end(); ++Position ) {
+    iterator Position = First;
+
+    while ( Position != Last && Position != end() ) {
         delete *Position;
+        ++Position;
     }
     return erase( First, Last );
 }

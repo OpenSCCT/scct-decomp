@@ -31,6 +31,7 @@ public:
     INT Tick();
     void Send(SOCKET InSocket, INT Index);
     void Restart();
+    void Stop();
 
     TArray<FPingEntry> Entries;
     INT Current;

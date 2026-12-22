@@ -5796,6 +5796,37 @@
     }
   },
   {
+    "id": "versus-d3dx-zcalloc",
+    "offset": 2243489,
+    "size": 16,
+    "inputs": [
+      "src/versus_d3dx_zcalloc.cpp",
+      "src/versus_d3dx_zlib.h"
+    ],
+    "rebuilt_symbol": "_zcalloc",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /Oi /c /Folocal/versus_d3dx_zcalloc_70soi.obj src/versus_d3dx_zcalloc.cpp",
+    "identification": "zlib's default allocator, a call to calloc; name from zlib and the kit's name table",
+    "link_bindings": {
+      "_calloc": {
+        "va": 280508610,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ff6e8d6f7b417505e82222b27ea9226f729606291e55a9e61a530865e22a48c8",
+      "inputs_sha256": "6fda47db1256b84459675b01af22507ee5968dfbc135a42a65213ed8d4875f79"
+    }
+  },
+  {
     "id": "versus-d3dx-zcfree-223bb1",
     "size": 11,
     "offset": 2243505,
@@ -10219,6 +10250,78 @@
     }
   },
   {
+    "id": "versus-player-controller-event-can-interact",
+    "offset": 2257120,
+    "size": 50,
+    "inputs": [
+      "src/versus_hud_interaction_events.cpp",
+      "src/versus_hud_actor_types.h",
+      "src/versus_build.h",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/unreal_containers.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?eventCanInteract@ASPlayerController@@QAEKXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_hud_interaction_events_70.obj src/versus_hud_interaction_events.cpp",
+    "identification": "calls the script event of the same name through ProcessEvent; the name index in the code gives the event's name",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "1ce1d9ac232c8a080462454fc5efeacea21bb89e9487f2a3f0747f78eaeaaa85",
+      "inputs_sha256": "7d9d0f72ad05a50ef3eb5de9e83186f47749fa385e8e7a8e9baafa607f1334d7"
+    }
+  },
+  {
+    "id": "versus-hud-event-is-in-cam-network",
+    "offset": 2257184,
+    "size": 50,
+    "inputs": [
+      "src/versus_hud_interaction_events.cpp",
+      "src/versus_hud_actor_types.h",
+      "src/versus_build.h",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/unreal_containers.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?eventIsInCamNetwork@ASHud@@QAEKXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_hud_interaction_events_70.obj src/versus_hud_interaction_events.cpp",
+    "identification": "calls the script event of the same name through ProcessEvent; the name index in the code gives the event's name",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b172530507eb2dfa7a9af40eb0441d9ec7e5d054690958fd39168e12b825aa93",
+      "inputs_sha256": "754dbd5619910250a365b706c9374476547804f7ecb725c27be58abbc4c51a97"
+    }
+  },
+  {
     "id": "versus-mgm-find-material-by-name",
     "offset": 2257248,
     "size": 33,
@@ -10283,6 +10386,237 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-merc-hud-update-screen",
+    "offset": 2257296,
+    "size": 1275,
+    "inputs": [
+      "src/versus_merc_hud_update.cpp",
+      "src/versus_player_hud_classes.h",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_ansi_fstring.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_mgm_device_pages.h",
+      "src/versus_mgm_hud_context.h",
+      "src/versus_mgm_page_stack.h",
+      "src/versus_mgm_allocator.h",
+      "src/versus_hud_actor_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?UpdateScreen@MercHud@@UAE_NHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_merc_hud_update_70x.obj src/versus_merc_hud_update.cpp",
+    "identification": "the mercenary HUD's UpdateScreen, slot 5 of its vtable, the counterpart of SpyHud::UpdateScreen; method name follows that unit",
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L14581": {
+        "va": 280770492,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetVisible@MgmArea@@QAEXEE@Z": {
+        "va": 280643968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CloseMgmScreen@@YA_NXZ": {
+        "va": 280127936,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_allocate_engine_buffer": {
+        "va": 279251040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0SpectatorHudPage@@QAE@XZ": {
+        "va": 280163616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?OpenMgmScreen@@YAXPAVMgmScreen@@HH@Z": {
+        "va": 280127408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateScreen@MgmPlayerHud@@UAE_NHH@Z": {
+        "va": 280177472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsInState@UObject@@QBEKVFName@@@Z": {
+        "va": 279329168,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0MercBinocularHudPage@@QAE@XZ": {
+        "va": 280185360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?eventIsInCamNetwork@ASHud@@QAEKXZ": {
+        "va": 280129824,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0CameraNetworkHudPage@@QAE@XZ": {
+        "va": 280181024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetFrame@MgmArea@@QAEXHE@Z": {
+        "va": 280127200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetPlaying@MgmArea@@QAEXE@Z": {
+        "va": 280644064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?HasUsableInteractions@ASInteractionManager@@QAE_NXZ": {
+        "va": 279702800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?eventCanInteract@ASPlayerController@@QAEKXZ": {
+        "va": 280129760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0MercInteractionPage@@QAE@XZ": {
+        "va": 280179552,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "4b672c96363ada2d8f4bb21ce7fdd7fcd5ef59aa77086b6f6db6df8f929a97ab",
+      "inputs_sha256": "391d40aad67f707a39bb29631651f45f7238e444acd2704270f3782de1a3e913"
+    }
+  },
+  {
+    "id": "versus-merc-hud-update-ammo-stock",
+    "offset": 2258576,
+    "size": 125,
+    "inputs": [
+      "src/versus_merc_hud_status.cpp",
+      "src/versus_player_hud_classes.h",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_ansi_fstring.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_hud_actor_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?UpdateAmmoStock@MercHud@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_merc_hud_status_70gf.obj src/versus_merc_hud_status.cpp",
+    "identification": "virtual updates of the mercenary HUD (slots 36, 38, 40 and 44); method names invented from the reflected members they read",
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$SG12613": {
+        "va": 281239576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetVisible@MgmArea@@QAEXEE@Z": {
+        "va": 280643968,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_private_strings": {
+      "$SG12613": {
+        "utf16": 12
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e9aaa681adbf345021e20950ade465e6c8f276cd23941ce23a9efff587a1d174",
+      "inputs_sha256": "efc1e453a03f175b32e9122817497e05585b387f2cfaf4768e9487064d97e2b2"
     }
   },
   {
@@ -10656,6 +10990,183 @@
     }
   },
   {
+    "id": "versus-merc-hud-update-gas-mask",
+    "offset": 2260672,
+    "size": 574,
+    "inputs": [
+      "src/versus_merc_hud_status.cpp",
+      "src/versus_player_hud_classes.h",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_ansi_fstring.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_hud_actor_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?UpdateGasMask@MercHud@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_merc_hud_status_70gf.obj src/versus_merc_hud_status.cpp",
+    "identification": "virtual updates of the mercenary HUD (slots 36, 38, 40 and 44); method names invented from the reflected members they read",
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?ASGadGasMask_PrivateStaticClass@@3VUClass@@A": {
+        "va": 281677792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetVisible@MgmArea@@QAEXEE@Z": {
+        "va": 280643968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetFrame@MgmArea@@QAEXHE@Z": {
+        "va": 280127200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetPlaying@MgmArea@@QAEXE@Z": {
+        "va": 280644064,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5357cd26910253fc69d8d2400b98a02b41b225eafea5a8da35e3534093890f25",
+      "inputs_sha256": "37cf148de8e847f6771fe8d9131d9f35c39df4e941fedf59d2466440277a8acb"
+    }
+  },
+  {
+    "id": "versus-merc-hud-update-droplets",
+    "offset": 2261248,
+    "size": 192,
+    "inputs": [
+      "src/versus_merc_hud_status.cpp",
+      "src/versus_player_hud_classes.h",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_ansi_fstring.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_hud_actor_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?UpdateDroplets@MercHud@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_merc_hud_status_70gf.obj src/versus_merc_hud_status.cpp",
+    "identification": "virtual updates of the mercenary HUD (slots 36, 38, 40 and 44); method names invented from the reflected members they read",
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "link_bindings": {
+      "?GetFrame@MgmArea@@QBEHXZ": {
+        "va": 280643744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetVisible@MgmArea@@QAEXEE@Z": {
+        "va": 280643968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetTime@MgmArea@@QAEXME@Z": {
+        "va": 280644128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetPlaying@MgmArea@@QAEXE@Z": {
+        "va": 280644064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetFrame@MgmArea@@QAEXHE@Z": {
+        "va": 280127200,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3b3e0c217f0c1cf577855ebae0fb924fbbfc874b64f16910515d3455c5bc425a",
+      "inputs_sha256": "7e823bd89d66c4acf22ca9e8e2e04d6867c2409e24ffc84c8ea6f52dd577c1e7"
+    }
+  },
+  {
     "id": "versus-merc-hud-update-stick-shock",
     "offset": 2261440,
     "size": 240,
@@ -10934,6 +11445,87 @@
         "/O2"
       ],
       "basis": "evidence/versus-merc-hud-effects.md"
+    }
+  },
+  {
+    "id": "versus-merc-hud-update-flash",
+    "offset": 2262144,
+    "size": 94,
+    "inputs": [
+      "src/versus_merc_hud_status.cpp",
+      "src/versus_player_hud_classes.h",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_ansi_fstring.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_hud_actor_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?UpdateFlash@MercHud@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_merc_hud_status_70gf.obj src/versus_merc_hud_status.cpp",
+    "identification": "virtual updates of the mercenary HUD (slots 36, 38, 40 and 44); method names invented from the reflected members they read",
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?SetVisible@MgmArea@@QAEXEE@Z": {
+        "va": 280643968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetTime@MgmArea@@QAEXME@Z": {
+        "va": 280644128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetPlaying@MgmArea@@QAEXE@Z": {
+        "va": 280644064,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "1a46f5bbd6463660a5f5ad793090346dfa18da24ac0f6092c5b17b832e1c2c01",
+      "inputs_sha256": "a42badc1e9ac817e673192dc5db11a9011cfbcc5ac0d2648b768efb71eebed68"
     }
   },
   {
@@ -12678,6 +13270,59 @@
     "match": {
       "bytes_sha256": "5e2148c47ba86db094441609be04d26d27c11f7463ac389cc2f26906a3426347",
       "inputs_sha256": "019c32246d99fdf1aa7cb42c5aac18b9dc66dccb13befcc49c418b1da98ec678"
+    }
+  },
+  {
+    "id": "versus-player-profile-event-get-ico-gadget",
+    "offset": 2271552,
+    "size": 163,
+    "inputs": [
+      "src/versus_player_profile_gadget_icon.cpp",
+      "src/versus_hud_actor_types.h",
+      "src/versus_build.h",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/unreal_containers.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?eventGetIcoGadgetInCurrentTeam@USPlayerProfile@@QAE?AVFString@@HPAVASPlayerController@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_player_profile_gadget_icon_70x.obj src/versus_player_profile_gadget_icon.cpp",
+    "identification": "calls the script event GetIcoGadgetInCurrentTeam through ProcessEvent; the name index in the code gives the event's name",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L5172": {
+        "va": 280770783,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@ABV0@@Z": {
+        "va": 277890624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "79e4e784e67860c05f9238b32df51b1ae88dcb1e44c348bcb3f17ae185895b66",
+      "inputs_sha256": "dd3d6ac8082ab5c0add66ffe3a64b70b2501de3844ec761339c3b288aaf69f91"
     }
   },
   {
@@ -15956,6 +16601,218 @@
     }
   },
   {
+    "id": "versus-player-hud-destructor",
+    "offset": 2279264,
+    "size": 217,
+    "inputs": [
+      "src/versus_player_hud_lifetime.cpp",
+      "src/versus_player_hud_classes.h",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_ansi_fstring.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h"
+    ],
+    "rebuilt_symbol": "??1MgmPlayerHud@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_player_hud_lifetime_70xgf.obj src/versus_player_hud_lifetime.cpp",
+    "identification": "constructs and destroys the HUD pages of both teams; class names are the ones earlier units gave these vtables, the page names P_HudATT and P_HudDEF are in the constructors",
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L9264": {
+        "va": 280771394,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$TArray@PAVMgmChild@@@@QAE@XZ": {
+        "va": 280134880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_M@YGXPAXIHP6EX0@Z@Z": {
+        "va": 280508776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1MgmInterpolator@@QAE@XZ": {
+        "va": 280634128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1MgmScreen@@UAE@XZ": {
+        "va": 280128656,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c985d05e0dbb2737e79a2d7e2e5d8d2c82d9be6e6de48a10084a65b2ad6f8b3a",
+      "inputs_sha256": "e77275eb56eee23fb1bb05a15de694e0dac9f9474852356a0aa26f82c3fa23ac"
+    }
+  },
+  {
+    "id": "versus-merc-hud-constructor",
+    "offset": 2279488,
+    "size": 342,
+    "inputs": [
+      "src/versus_player_hud_lifetime.cpp",
+      "src/versus_player_hud_classes.h",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_ansi_fstring.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h"
+    ],
+    "rebuilt_symbol": "??0MercHud@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_player_hud_lifetime_70xgf.obj src/versus_player_hud_lifetime.cpp",
+    "identification": "constructs and destroys the HUD pages of both teams; class names are the ones earlier units gave these vtables, the page names P_HudATT and P_HudDEF are in the constructors",
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L9349": {
+        "va": 280771564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG7952": {
+        "va": 281238292,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@PBD@Z": {
+        "va": 278847680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG7953": {
+        "va": 281238304,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0MgmPlayerHud@@QAE@ABVFString@@0@Z": {
+        "va": 280179216,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7MercHud@@6B@": {
+        "va": 280890696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@XZ": {
+        "va": 277890608,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_L@YGXPAXIHP6EX0@Z1@Z": {
+        "va": 280508872,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_private_strings": {
+      "$SG7952": {
+        "ascii": 9
+      },
+      "$SG7953": {
+        "ascii": 4
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ee21e8c96df39f17235dc6dd8422d36f7eee215a8410e9c323a90af5cf781984",
+      "inputs_sha256": "c9568b24770a31453036550edc9bbe72ab2946bc0f2850d053a3f0d35d79a25a"
+    }
+  },
+  {
     "id": "table-scalar-delete-22c9a0",
     "size": 30,
     "offset": 2279840,
@@ -15987,6 +16844,134 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-merc-hud-destructor",
+    "offset": 2279872,
+    "size": 237,
+    "inputs": [
+      "src/versus_player_hud_lifetime.cpp",
+      "src/versus_player_hud_classes.h",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_ansi_fstring.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h"
+    ],
+    "rebuilt_symbol": "??1MercHud@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_player_hud_lifetime_70xgf.obj src/versus_player_hud_lifetime.cpp",
+    "identification": "constructs and destroys the HUD pages of both teams; class names are the ones earlier units gave these vtables, the page names P_HudATT and P_HudDEF are in the constructors",
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L9406": {
+        "va": 280771724,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_M@YGXPAXIHP6EX0@Z@Z": {
+        "va": 280508776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$TArray@PAVMgmChild@@@@QAE@XZ": {
+        "va": 280134880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1MgmPlayerHud@@UAE@XZ": {
+        "va": 280151904,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "cee76033b99e2e9d4914b72856ce2565bab5301cac436d441af9e2625ee71372",
+      "inputs_sha256": "13bee0ae7fe07970cb0ef551942bc39ea8ee1dda6a179d39dc48c7d03d07eeb2"
+    }
+  },
+  {
+    "id": "versus-hud-event-is-in-sticky",
+    "offset": 2280112,
+    "size": 50,
+    "inputs": [
+      "src/versus_hud_interaction_events.cpp",
+      "src/versus_hud_actor_types.h",
+      "src/versus_build.h",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/unreal_containers.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?eventIsInSticky@ASHud@@QAEKXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_hud_interaction_events_70.obj src/versus_hud_interaction_events.cpp",
+    "identification": "calls the script event of the same name through ProcessEvent; the name index in the code gives the event's name",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
+        "va": 277964848,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e83273a5cd5d998c7a4e164689e8bd601333d301c58f99887b49a50023792412",
+      "inputs_sha256": "3746dec5d674bb8a6aa058f3ca0f8b7bbb8ef9bc9ffb8b7b6e4569de2b45f937"
     }
   },
   {
@@ -16510,6 +17495,186 @@
     "match": {
       "bytes_sha256": "3241221012b0187163815192fe20e3991089094c8130bccb9b9fe7824c360e21",
       "inputs_sha256": "28c9253cb70e911bbc4b02f1ce5ffc6ad01b2510980bfb3604f7eb4cb04b4df9"
+    }
+  },
+  {
+    "id": "versus-spy-hud-update-heartbeat-sensor",
+    "offset": 2283424,
+    "size": 769,
+    "inputs": [
+      "src/versus_spy_hud_heartbeat.cpp",
+      "src/versus_player_hud_classes.h",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_ansi_fstring.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_hud_actor_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?UpdateHeartbeatSensor@SpyHud@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_spy_hud_heartbeat_70.obj src/versus_spy_hud_heartbeat.cpp",
+    "identification": "shows the heartbeat sensor's state and plays its sounds; method name as declared in versus_spy_hud.h, invented",
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?ASGadHeartBeatSensor_PrivateStaticClass@@3VUClass@@A": {
+        "va": 281653984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetVisible@MgmArea@@QAEXEE@Z": {
+        "va": 280643968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetFrame@MgmArea@@QBEHXZ": {
+        "va": 280643744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetFrame@MgmArea@@QAEXHE@Z": {
+        "va": 280127200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetPlaying@MgmArea@@QAEXE@Z": {
+        "va": 280644064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3ff8000000000000": {
+        "va": 281088520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PlaySound@MgmScreen@@QAEXPAVUSound@@@Z": {
+        "va": 280127776,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "facea04c1b3b8765249ef13ff6802e0d51f87ea33ffac0c78c0a1c721271c570",
+      "inputs_sha256": "474001ed68d85a62ceef14c4d58035dfb727a7b04ed42da7754ac856037b94c4"
+    }
+  },
+  {
+    "id": "versus-spy-hud-update-speed",
+    "offset": 2284208,
+    "size": 105,
+    "inputs": [
+      "src/versus_spy_hud_speed.cpp",
+      "src/versus_player_hud_classes.h",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_ansi_fstring.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h",
+      "src/versus_hud_actor_types.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?UpdateSpeed@SpyHud@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_spy_hud_speed_70.obj src/versus_spy_hud_speed.cpp",
+    "identification": "shows the fast movement indicator while bFastSpeed is clear or set; method name as declared in versus_spy_hud.h, invented",
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GetFrame@MgmArea@@QBEHXZ": {
+        "va": 280643744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetPlaying@MgmArea@@QAEXE@Z": {
+        "va": 280644064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetTime@MgmArea@@QAEXME@Z": {
+        "va": 280644128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3a83126f": {
+        "va": 281086536,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a8c53c215cf28396fca6ff480cb0173c8180b51905a843954b6bc6a8df1b883b",
+      "inputs_sha256": "86c18dcfe064ed39bbe6763eea632f251f95143a74859e2aa07f226fc2db3c24"
     }
   },
   {
@@ -17611,6 +18776,114 @@
     }
   },
   {
+    "id": "versus-spy-hud-constructor",
+    "offset": 2286304,
+    "size": 159,
+    "inputs": [
+      "src/versus_player_hud_lifetime.cpp",
+      "src/versus_player_hud_classes.h",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_ansi_fstring.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h"
+    ],
+    "rebuilt_symbol": "??0SpyHud@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_player_hud_lifetime_70xgf.obj src/versus_player_hud_lifetime.cpp",
+    "identification": "constructs and destroys the HUD pages of both teams; class names are the ones earlier units gave these vtables, the page names P_HudATT and P_HudDEF are in the constructors",
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L9372": {
+        "va": 280771864,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG7930": {
+        "va": 281240492,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@PBD@Z": {
+        "va": 278847680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG7931": {
+        "va": 281240504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0MgmPlayerHud@@QAE@ABVFString@@0@Z": {
+        "va": 280179216,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7SpyHud@@6B@": {
+        "va": 280890880,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_private_strings": {
+      "$SG7930": {
+        "ascii": 9
+      },
+      "$SG7931": {
+        "ascii": 4
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "fb0a3abcbbee4ccb74913e3dbdad02a9715da9e5d57a7ab3f0893e2679ad3fe4",
+      "inputs_sha256": "3fc1beb3df4a56a33e862396a5c95d930d4595fc45719d38dc6fd5fabb83c158"
+    }
+  },
+  {
     "id": "table-scalar-delete-22e380",
     "size": 30,
     "offset": 2286464,
@@ -17642,6 +18915,90 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-spy-hud-destructor",
+    "offset": 2286496,
+    "size": 79,
+    "inputs": [
+      "src/versus_player_hud_lifetime.cpp",
+      "src/versus_player_hud_classes.h",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_ansi_fstring.h",
+      "src/versus_mgm.h",
+      "src/versus_mgm_content.h",
+      "src/versus_mgm_keyframes.h",
+      "src/versus_mgm_interpolator.h"
+    ],
+    "rebuilt_symbol": "??1SpyHud@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_player_hud_lifetime_70xgf.obj src/versus_player_hud_lifetime.cpp",
+    "identification": "constructs and destroys the HUD pages of both teams; class names are the ones earlier units gave these vtables, the page names P_HudATT and P_HudDEF are in the constructors",
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L9385": {
+        "va": 280771896,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$TArray@PAVMgmChild@@@@QAE@XZ": {
+        "va": 280134880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1MgmPlayerHud@@UAE@XZ": {
+        "va": 280151904,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "db8e6148fd89b39918fc74e30e9f3b6403fd053bc94a160bf2bc823c372fdfce",
+      "inputs_sha256": "ce9e32189da6ff5e9b0bce5d824a4549bd33ab9afcee55c49adc57493f4a223b"
     }
   },
   {
@@ -18503,6 +19860,259 @@
     }
   },
   {
+    "id": "versus-spectator-hud-update-screen",
+    "offset": 2289328,
+    "size": 1647,
+    "inputs": [
+      "src/versus_spectator_hud_update.cpp",
+      "src/versus_build.h",
+      "src/unreal_containers.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_ansi_fstring.h",
+      "src/versus_mgm.h",
+      "src/versus_hud_actor_types.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_mgm_localize.h"
+    ],
+    "rebuilt_symbol": "?UpdateScreen@SpectatorHudPage@@UAE_NHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GF- /c /Folocal/versus_spectator_hud_update_70gf.obj src/versus_spectator_hud_update.cpp",
+    "identification": "the spectator page's UpdateScreen, slot 5 of its vtable: respawn countdown, lives, objectives, tips; method name follows the other HUD pages",
+    "system_headers": {
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GetMgmPlayerController@@YAPAVAPlayerController@@XZ": {
+        "va": 280163808,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetVisible@MgmArea@@QAEXEE@Z": {
+        "va": 280643968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12034": {
+        "va": 281241928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindMgmChild@@YAPAVMgmChild@@PAVMgmArea@@PBD@Z": {
+        "va": 280127328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12035": {
+        "va": 281241940,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetMgmPersistentData@@YAPAVUSPersistentData@@XZ": {
+        "va": 280163792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4FString@@QAEAAV0@ABV0@@Z": {
+        "va": 277891072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?eventGetObjectivesLeft@ASPlayerController@@QAEHXZ": {
+        "va": 280159216,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12042": {
+        "va": 281241952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12045": {
+        "va": 281241964,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LocalizeMgm@@YAPBGVFName@@@Z": {
+        "va": 280159280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12051": {
+        "va": 281241976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12053": {
+        "va": 281497084,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12056": {
+        "va": 281241992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12066": {
+        "va": 281242000,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GEmptyString@@3QBGB": {
+        "va": 281086248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12070": {
+        "va": 281242008,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12073": {
+        "va": 281497088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12076": {
+        "va": 281497092,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12084": {
+        "va": 281242016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12088": {
+        "va": 281242024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12090": {
+        "va": 281497096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12096": {
+        "va": 281242032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsInState@UObject@@QBEKVFName@@@Z": {
+        "va": 279329168,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3ff0000000000000": {
+        "va": 281086680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12102": {
+        "va": 281242040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12104": {
+        "va": 281497100,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetMgmGameInfo@@YAPAVAGameInfo@@XZ": {
+        "va": 280163840,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12110": {
+        "va": 281242048,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG12111": {
+        "va": 281242056,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_private_strings": {
+      "$SG12034": {
+        "ascii": 9
+      },
+      "$SG12035": {
+        "ascii": 9
+      },
+      "$SG12042": {
+        "utf16": 12
+      },
+      "$SG12045": {
+        "utf16": 12
+      },
+      "$SG12051": {
+        "utf16": 16
+      },
+      "$SG12053": {
+        "utf16": 2
+      },
+      "$SG12056": {
+        "utf16": 6
+      },
+      "$SG12066": {
+        "utf16": 6
+      },
+      "$SG12070": {
+        "utf16": 6
+      },
+      "$SG12073": {
+        "utf16": 2
+      },
+      "$SG12076": {
+        "utf16": 2
+      },
+      "$SG12084": {
+        "utf16": 6
+      },
+      "$SG12088": {
+        "utf16": 6
+      },
+      "$SG12090": {
+        "utf16": 2
+      },
+      "$SG12096": {
+        "utf16": 6
+      },
+      "$SG12102": {
+        "utf16": 6
+      },
+      "$SG12104": {
+        "utf16": 2
+      },
+      "$SG12110": {
+        "utf16": 6
+      },
+      "$SG12111": {
+        "utf16": 6
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "81c6fbb639601d533252216ebaeab07addf47869fe682b2caf4563be65419136",
+      "inputs_sha256": "06a8be88cc71dcbc3a76cfc981062907fc85d34b19d2c569b11796962e959c77"
+    }
+  },
+  {
     "id": "versus-spectator-hud-page-constructor",
     "offset": 2290976,
     "size": 141,
@@ -18665,6 +20275,38 @@
     }
   },
   {
+    "id": "versus-mgm-get-persistent-data",
+    "offset": 2291152,
+    "size": 12,
+    "inputs": [
+      "src/versus_mgm_persistent_data.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetMgmPersistentData@@YAPAVUSPersistentData@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_persistent_data_70.obj src/versus_mgm_persistent_data.cpp",
+    "identification": "returns the persistent data object the global context holds; name as versus_persistent_data.h declares it",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GGlobalContext@@3PAUFGlobalContext@@A": {
+        "va": 281617348,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f36b1c23bc36c74263ce5d634a082eed79dcb66266b8ccbe86a705b2ec2a469b",
+      "inputs_sha256": "8648029e498df489cf713e5406aa70f68b4602038c395b8503795c0e0257c8a2"
+    }
+  },
+  {
     "id": "versus-mgm-get-player-controller",
     "offset": 2291168,
     "size": 9,
@@ -18820,6 +20462,42 @@
         "/O2"
       ],
       "basis": "evidence/versus-mgm-player-settings.md"
+    }
+  },
+  {
+    "id": "versus-mgm-get-game-info",
+    "offset": 2291200,
+    "size": 21,
+    "inputs": [
+      "src/versus_mgm_game_info.cpp",
+      "src/versus_hud_actor_types.h",
+      "src/versus_build.h",
+      "src/unreal_math.h",
+      "src/unreal_types.h",
+      "src/unreal_containers.h",
+      "src/versus_hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?GetMgmGameInfo@@YAPAVAGameInfo@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_game_info_70.obj src/versus_mgm_game_info.cpp",
+    "identification": "returns the level's GameInfo of the viewport's player; name invented after its neighbour GetMgmGameReplicationInfo",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GetMgmViewport@@YAPAVUViewport@@XZ": {
+        "va": 280127760,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6eb5e2fd5a9085419ad333d89c3e4d82fd7fa793719b715660811dec23523d24",
+      "inputs_sha256": "92ad33dbeec7543186b6ccb51fa04014500327891cf696e7450f48231cee7470"
     }
   },
   {
@@ -19034,6 +20712,44 @@
     "match": {
       "bytes_sha256": "18ee73af4fa5ecadd741f0ca5a85033016773aaf32149a5f3dfb7d2baf41d302",
       "inputs_sha256": "ddc1bcd4e96b6fca34371b25ac7d3be785bc664e94d6b41a72b5200b36307bc4"
+    }
+  },
+  {
+    "id": "versus-mgm-hud-page-init-resources",
+    "offset": 2293168,
+    "size": 22,
+    "inputs": [
+      "src/versus_mgm_hud_page_init.cpp",
+      "src/versus_mgm_hud_pages.h",
+      "src/versus_ansi_fstring.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?InitResources@MgmHudPage@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_mgm_hud_page_init_70.obj src/versus_mgm_hud_page_init.cpp",
+    "identification": "loads the page and selects its default widget; slot 6 of the HUD page vtable, name as declared in versus_mgm_hud_pages.h",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?InitResources@MgmGameScreen@@UAEXXZ": {
+        "va": 280163760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SelectDefaultWidget@@YAXPAVMgmArea@@@Z": {
+        "va": 280652496,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "fcea7b1d88fb833711f8a28135aa15a49085273bf47b6ebd3063134a73cd1cbd",
+      "inputs_sha256": "8f6b46eb21b67df4330f308029fa8b98dffda004dd5741569950a625e1d5cfff"
     }
   },
   {
@@ -19317,6 +21033,113 @@
     "match": {
       "bytes_sha256": "280dea420e0827bff0f3810c80fa30598d3e8ae742c07daa8636e03842c7648d",
       "inputs_sha256": "777c91e3b35450622f31d4a1d6521f369e99945bf9de5700e030fbf658241ddc"
+    }
+  },
+  {
+    "id": "versus-mgm-find-bound-key",
+    "offset": 2293376,
+    "size": 372,
+    "inputs": [
+      "src/versus_mgm_key_lookup.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?FindBoundKey@MgmKeyLookup@@UAEHPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_mgm_key_lookup_70xgf.obj src/versus_mgm_key_lookup.cpp",
+    "identification": "asks the player's console KEYNAME and KEYBINDING for each key and returns the one bound to a command; class and method names invented",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L547": {
+        "va": 280771990,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetMgmPlayerController@@YAPAVAPlayerController@@XZ": {
+        "va": 280163808,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FStringOutputDevice@@6B@": {
+        "va": 281077008,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG435": {
+        "va": 281497120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@PBG@Z": {
+        "va": 277890752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG436": {
+        "va": 281242960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GEmptyString@@3QBGB": {
+        "va": 281086248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG438": {
+        "va": 281497124,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrcmp@@YAHPBG0@Z": {
+        "va": 277935392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG440": {
+        "va": 281497128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$SG441": {
+        "va": 281242984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStricmp@@YAHPBG0@Z": {
+        "va": 277935408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_private_strings": {
+      "$SG435": {
+        "utf16": 2
+      },
+      "$SG436": {
+        "utf16": 22
+      },
+      "$SG438": {
+        "utf16": 2
+      },
+      "$SG440": {
+        "utf16": 2
+      },
+      "$SG441": {
+        "utf16": 28
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "909081c69451ecab6fd3383f9ff13e9993048ef9c8f52603f724c1e31a0df79d",
+      "inputs_sha256": "6ac8ec02b7a34b42ff653f8ae696e03353db687bef7820cc0d7d3ef8be032022"
     }
   }
 ]

@@ -78,6 +78,11 @@ __declspec(dllimport) BOOL __stdcall PostMessageW(HWND Window, UINT Message, UIN
     LONG lParam);
 }
 
+struct FVector {
+    FLOAT X, Y, Z;
+    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
+};
+
 class FOutputDevice {
 public:
     virtual void Serialize(const TCHAR *Text, EName Event);
@@ -132,6 +137,9 @@ public:
 
     static UObject *StaticAllocateObject(UClass *Class, UObject *Outer, FName Name, DWORD Flags,
         UObject *Template, FOutputDevice *Error, UObject *Unused1, UObject *Unused2);
+    static UClass *StaticLoadClass(UClass *BaseClass, UObject *InOuter, FName PackageName,
+        FName GroupName, FName ObjectName, const TCHAR *Filename, DWORD LoadFlags,
+        class UPackageMap *Sandbox);
     void ConditionalShutdownAfterError();
     // Destroys the object once: marks it, then calls its destroy function.
     UBOOL ConditionalDestroy()
@@ -345,7 +353,7 @@ public:
     virtual void VirtualSlot46();
     virtual void SetMouseCapture(UBOOL bCapture, UBOOL bClip, UBOOL bFocusOnly);
     virtual void Repaint(UBOOL bBlit);
-    virtual void TryRenderDevice(FName ClassName, FName PackageName, INT NewX, INT NewY,
+    virtual void TryRenderDevice(FName PackageName, FName ClassName, INT NewX, INT NewY,
         UBOOL bFullscreen);
     virtual void GetKeyName(INT Key, FString &Out);
 
@@ -365,7 +373,7 @@ public:
     UBOOL bCurrent;
     INT Field_c8;
     BYTE unk_cc[4];
-    FLOAT MouseX, MouseY, MouseZ;
+    FVector MousePosition;
     UBOOL bRenderDeviceReady;
     BYTE unk_e0[0x138 - 0xe0];
     BYTE *ScreenPointer;
@@ -478,7 +486,7 @@ public:
     virtual void UpdateInput(UBOOL bReset, FLOAT DeltaSeconds);
     virtual void SetMouseCapture(UBOOL bCapture, UBOOL bClip, UBOOL bFocusOnly);
     virtual void Repaint(UBOOL bBlit);
-    virtual void TryRenderDevice(FName ClassName, FName PackageName, INT NewX, INT NewY,
+    virtual void TryRenderDevice(FName PackageName, FName ClassName, INT NewX, INT NewY,
         UBOOL bFullscreen);
     virtual void GetKeyName(INT Key, FString &Out);
 

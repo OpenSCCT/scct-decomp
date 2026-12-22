@@ -2,13 +2,13 @@
 
 #include "versus_mgm_heap.h"
 #include "versus_mgm_widgets.h"
-#include <memory.h>
 
 // MgmWidget::MgmWidget
 MgmWidget::MgmWidget(MgmContent *InContent)
     : MgmElement(InContent), bDefault(0), bEnabled(1), bUnk_4(0), bFocused(0), bUnk_10(0)
 {
-    memset(Neighbors, 0, sizeof(Neighbors));
+    for (INT i = 0; i < MGMDIR_Count; i++)
+        Neighbors[i] = 0;
 }
 
 // MgmWidget::~MgmWidget

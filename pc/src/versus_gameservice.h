@@ -32,6 +32,7 @@ struct FFrame;
 class FArchive;
 class AGameReplicationInfo;
 class APlayerReplicationInfo;
+class ASObjective;
 class USXBoxLiveRef;
 class UFunction;
 
@@ -440,7 +441,10 @@ struct FGameServiceMatchInfo {
     BYTE                unk_ac[0x1c];
     INT                 bPassword;
     BYTE                unk_cc;
-    BYTE                unk_cd[0x1b];
+    BYTE                unk_cd[0x3];
+    INT                 unk_d0;
+    INT                 unk_d4;
+    BYTE                unk_d8[0x10];
 };
 
 // The routines of the client's base class, at RVA 0x23c900 to 0x23cde0. Each forwards to the
@@ -522,7 +526,9 @@ public:
     ANSICHAR                       SavedPassword[0x11];
     BYTE                           unk_85[0x3];
     INT                            unk_88;
-    BYTE                           unk_8c[0x42c];
+    BYTE                           unk_8c[0x42a];
+    BYTE                           unk_4b6;
+    BYTE                           unk_4b7;
     BYTE                           bInMatch;
     BYTE                           unk_4b9[0x7];
     INT                            unk_4c0;
@@ -535,7 +541,13 @@ public:
     INT                            unk_4f8;
     INT                            unk_4fc;
     INT                            unk_500;
-    BYTE                           unk_504[0x34];
+    FGameServiceMatchList          Rooms;
+    BYTE                           unk_514[0x4];
+    FGameServiceMatchList          FriendRooms;
+    BYTE                           unk_528[0x4];
+    BYTE                           unk_52c;
+    BYTE                           unk_52d;
+    BYTE                           unk_52e[0xa];
     FGameServiceMatchInfo          MatchInfo;
     class UGameServiceSubsystem   *Owner;
     INT                            unk_624;
@@ -555,9 +567,12 @@ public:
     BYTE                           unk_734[0xc8];
     TArray<FGameServiceScore>      unk_7fc;
     TArray<FGameServiceLobby>     *Lobbies;
-    BYTE                           unk_80c[0x24];
+    BYTE                           unk_80c[0x1c];
+    INT                            unk_828;
+    BYTE                           unk_82c[0x4];
     INT                            CurrentLobby;
-    BYTE                           unk_834[0x8];
+    INT                            unk_834;
+    INT                            unk_838;
     INT                            unk_83c;
     INT                            unk_840;
     INT                            unk_844;
@@ -578,7 +593,9 @@ public:
     TArray<FGameServiceInvite>     Invites;
     INT                            LadderTeam;
     INT                            LadderGameMode;
-    BYTE                           unk_ca0[0x14];
+    BYTE                           unk_ca0[0x4];
+    INT                            unk_ca4;
+    BYTE                           unk_ca8[0xc];
     INT                            unk_cb4;
     INT                            unk_cb8;
     BYTE                           unk_cbc[0x8];
@@ -610,6 +627,24 @@ public:
         return CurrentLobby < Lobbies->Num() ? (*Lobbies)(CurrentLobby).unk_4 : 0;
     }
 
+    // The place in the friend list of the player with this name, or -1.
+    INT FindFriend(const FString &Name)
+    {
+        for (INT i = 0; i < unk_638.Num(); i++)
+            if (appStricmp(unk_638(i).Name, *Name) == 0)
+                return i;
+        return -1;
+    }
+
+    // The place in the list of ignored players of the player with this name, or -1.
+    INT FindIgnored(const FString &Name)
+    {
+        for (INT i = 0; i < BlackList.Num(); i++)
+            if (appStricmp(BlackList(i).Name, *Name) == 0)
+                return i;
+        return -1;
+    }
+
     void RemoveInvite(INT Index)
     {
         if (Index < Invites.Num())
@@ -630,21 +665,33 @@ public:
     INT GetMode() { return unk_159c; }
     UBOOL IsConnecting() { return unk_1598 == 1 || unk_1598 == 3; }
     void UnkFunc_10a72ec0();
+    void CreateRoomFailed();
     void UnkFunc_10a72f10();
     void UnkFunc_10a730c0(const ANSICHAR *Address, _WORD Port);
+    void SetServerPassword(const ANSICHAR *Password);
     void SetGamePassword(const ANSICHAR *Password);
     void ClearGamePassword();
     void RestoreGamePassword();
     void GetSavedPassword(ANSICHAR *Password);
     void GetGamePassword(ANSICHAR *Password);
-    INT GetAuthState(FString AuthId);
+    INT GetAuthState(FString AuthIdText);
     BYTE GetPlayerGlobalId(FString PlayerName, void *GlobalId);
     void ActivateCdKey(FString Key, BYTE bRenew);
     FString GetGlobalIdText();
     void JoinMatch(INT Group, INT Lobby, INT Match, INT bAnyLobby);
     void LeaveRoom();
-    void DisconnectPlayers();
-    void MatchResultsSent();
+    BYTE QueryAddress(INT Slot, INT Lobby);
+    void JoinLobbyToHost(INT Lobby);
+    void JoinLobby(INT Lobby);
+    INT FindLobbyEntry(INT LobbyId, INT GroupId);
+    void CheckWaitingCDKeys();
+    void NotifyMatchEvent(BYTE Event);
+    BYTE AuthorizeCDKey(BYTE bServer);
+    void AuthorizeServerCDKey();
+    void UnkFunc_10a78ca0(BYTE bSet);
+    void ConnectionFailed();
+    void SetRoom(const FGameServiceMatch &Match);
+    static void AddLog(INT Id);
     void AddLadderRequest(INT Id, TArray<FGsLadderInfo> *LadderInfos, INT Team, INT GameMode);
     void AddGroupRequest(INT Id, INT Kind, const TArray<INT> &Data);
     FString GetLobbyName(INT Index);
@@ -856,8 +903,8 @@ public:
     virtual void ActivateCdKey(FString Value);
     virtual FString GetCdKeyGlobalId();
     virtual void AuthorizeServerCdKey();
-    virtual INT FindFriend(FString Name);
-    virtual BYTE SendText(FString Name, INT B);
+    virtual INT GetAuthState(FString AuthIdText);
+    virtual BYTE GetPlayerGlobalId(FString PlayerName, void *GlobalId);
     virtual void VirtualSlot195();
     virtual void LockMatch();
     virtual void UnlockMatch();
@@ -945,8 +992,8 @@ public:
     virtual void ActivateCdKey(FString Value);
     virtual FString GetCdKeyGlobalId();
     virtual void AuthorizeServerCdKey();
-    virtual INT FindFriend(FString Name);
-    virtual BYTE SendText(FString Name, INT B);
+    virtual INT GetAuthState(FString AuthIdText);
+    virtual BYTE GetPlayerGlobalId(FString PlayerName, void *GlobalId);
     virtual void LockMatch();
     virtual void UnlockMatch();
 
@@ -965,7 +1012,14 @@ public:
     void SendLadderStats();
     void SendMatchResults();
     void RequestLadderScores();
-    INT SendResults(INT bAborted);
+    INT SendResults(BYTE bAborted);
+    INT SendGroup(const INT *Values, INT Count, INT Kind);
+    void SendSession();
+    void SendObjectives();
+    void SendEmptyGroup();
+    INT GetSpyGadgets();
+    INT GetMercGadgets();
+    void AddObjectiveStats(ASObjective *Objective, TArray<INT> *Data);
 
     FGameServiceClient          *Client;
     TArray<FGameServiceAccount>  Accounts;

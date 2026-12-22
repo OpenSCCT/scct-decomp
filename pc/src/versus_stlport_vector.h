@@ -24,6 +24,12 @@ namespace _STL {
         return First;
     }
 
+    // destroy_trivial: elements without a destructor need no work.
+    template <class T>
+    inline void destroy_trivial( T*, T* )
+    {
+    }
+
     template <class T>
     inline void fill( T* First, T* Last, const T& Value )
     {
@@ -35,10 +41,11 @@ namespace _STL {
     template <class T>
     inline T* uninitialized_copy( T* First, T* Last, T* Result, const true_type& )
     {
-        return Last == First
-            ? Result
-            : (T*)( (char*)memmove( Result, First, (char*)Last - (char*)First )
-                    + ( (char*)Last - (char*)First ) );
+        if ( Last == First ) {
+            return Result;
+        }
+        return (T*)( (char*)memmove( Result, First, (char*)Last - (char*)First )
+            + ( (char*)Last - (char*)First ) );
     }
 
     template <class T>
@@ -100,6 +107,11 @@ namespace _STL {
             : vector_base<T, A>( Count, InAllocator )
         {
             Finish = uninitialized_fill_n( Start, Count, Value );
+        }
+
+        ~vector()
+        {
+            destroy_trivial( Start, Finish );
         }
 
         A get_allocator() const

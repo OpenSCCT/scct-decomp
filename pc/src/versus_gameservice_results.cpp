@@ -1,0 +1,69 @@
+// versus_gameservice_results.cpp -- the players' results of a match and what the service is told
+#include "versus_gameservice_match.h"
+
+// UGameServiceSubsystem::AddResult
+void UGameServiceSubsystem::AddResult(APlayerReplicationInfo *PRI, BYTE bLeft)
+{
+    if (GameInfo && PRI && PRI->Team && !PRI->bOnlySpectator) {
+        INT Index = Results.AddZeroed();
+        appStrncpy(Results(Index).Name, *PRI->PlayerName, 0x10);
+        Results(Index).unk_20 = PRI->Team->TeamIndex;
+        if (bLeft)
+            Results(Index).unk_2c = appSeconds();
+        else
+            Results(Index).unk_2c = GNever;
+        Results(Index).unk_30 = GameInfo->TimeLimit * 60 - GameInfo->RemainingTime;
+        Results(Index).unk_28 = PRI->GlobalLevel;
+        Results(Index).unk_24 = PRI->GlobalScore;
+        Results(Index).unk_34 = PRI->Kills;
+        Results(Index).unk_38 = PRI->Deaths;
+        Results(Index).unk_3c = PRI->iNbObjectivesTaken;
+        Results(Index).unk_40 = PRI->selGadgets;
+    }
+}
+
+// UGameServiceSubsystem::NotifyPlayerDisconnection
+void UGameServiceSubsystem::NotifyPlayerDisconnection(APlayerReplicationInfo *PRI)
+{
+    if (Client->unk_c4c) {
+        if (!PRI->bOnlySpectator) {
+            AddResult(PRI, 1);
+            if (GameInfo && Results.Num() == 1)
+                ResultsTimeout = appSeconds() + GDisconnectionDelay;
+        }
+    }
+}
+
+// UGameServiceSubsystem::IsResultsTimeOver
+UBOOL UGameServiceSubsystem::IsResultsTimeOver()
+{
+    return GameInfo && (FLOAT)appSeconds() > ResultsTimeout;
+}
+
+// UGameServiceSubsystem::SendMatchStats
+void UGameServiceSubsystem::SendMatchStats(const ANSICHAR *Name)
+{
+    Client->UnkFunc_10b3cb50(Name, 0, GameInfo->sessionId);
+    const FMapGuid &Map = unk_3923c0->unk_130->unk_10->Guid;
+    Client->UnkFunc_10b3cb50(Name, 1, Map.A);
+    Client->UnkFunc_10b3cb50(Name, 2, Map.B);
+    Client->UnkFunc_10b3cb50(Name, 3, Map.C);
+    Client->UnkFunc_10b3cb50(Name, 4, Map.D);
+    Client->UnkFunc_10b3cb50(Name, 15, 0);
+    Client->UnkFunc_10b3cb50(Name, 16, 0);
+    Client->UnkFunc_10b3cb50(Name, 18, Client->unk_85c && PlayerCount == 4);
+}
+
+// Scaffolding for the link, not part of the unit.
+INT Driver_Results(UGameServiceSubsystem *Service, APlayerReplicationInfo **PRIs, INT Index)
+{
+    Service->UGameServiceSubsystem::NotifyPlayerDisconnection(PRIs[1]);
+    if (Service->IsResultsTimeOver())
+        for (INT i = 0; i < Index; i++)
+            Service->AddResult(PRIs[i], 0);
+    ANSICHAR Name[0x10];
+    appToAnsi(*PRIs[Index]->PlayerName, Name);
+    Service->SendMatchStats(Name);
+    Service->SendMatchStats(Name + 1);
+    return Service->IsResultsTimeOver();
+}

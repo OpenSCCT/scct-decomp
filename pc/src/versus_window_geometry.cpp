@@ -20,25 +20,29 @@ FRect WWindow::GetWindowRect(UBOOL bConvert)
 
 inline FPoint WWindow::ScreenToClient(const FPoint &InP)
 {
-    FPoint P = InP;
-    ::ScreenToClient(hWnd, P);
-    return P;
+    POINT P;
+    P.x = InP.X;
+    P.y = InP.Y;
+    ::ScreenToClient(hWnd, &P);
+    return FPoint(P.x, P.y);
 }
 
 inline FPoint WWindow::ClientToScreen(const FPoint &InP)
 {
-    FPoint P = InP;
-    ::ClientToScreen(hWnd, P);
-    return P;
+    POINT P;
+    P.x = InP.X;
+    P.y = InP.Y;
+    ::ClientToScreen(hWnd, &P);
+    return FPoint(P.x, P.y);
 }
 
-// The two rectangle conversions are linked here for their callers. Their own units, whose bytes
-// match, are in versus_window_rect_conversion.cpp.
+// WWindow::ClientToScreen: converts a rectangle by its two corners.
 FRect WWindow::ClientToScreen(const FRect &InR)
 {
     return FRect(ClientToScreen(InR.Min), ClientToScreen(InR.Max));
 }
 
+// WWindow::ScreenToClient: converts a rectangle by its two corners.
 FRect WWindow::ScreenToClient(const FRect &InR)
 {
     return FRect(ScreenToClient(InR.Min), ScreenToClient(InR.Max));

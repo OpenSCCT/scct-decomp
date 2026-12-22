@@ -77,6 +77,49 @@
     }
   },
   {
+    "id": "versus-actor-process-event",
+    "offset": 590032,
+    "size": 23,
+    "inputs": [
+      "src/versus_actor_slots.cpp",
+      "src/versus_actor_members.h",
+      "src/versus_script_object_types.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/unreal_containers.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_property.h",
+      "src/versus_script_members_actor.inl",
+      "src/versus_script_members_zone_info.inl",
+      "src/versus_script_members_level_info.inl",
+      "src/versus_script_members_mover.inl",
+      "src/versus_script_members_light.inl"
+    ],
+    "rebuilt_symbol": "?ProcessEvent@AActor@@UAEXPAVUFunction@@PAX1@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_actor_slots_70.obj src/versus_actor_slots.cpp",
+    "identification": "Virtual function of the actor classes, read from its vtable slot; members are the script packages' own names. ClampCoronaSize, SaveState and MoveTo are invented names, the others follow the role: mesh update, AnimEnd script event, net priority formula, script event filter on Level.bBegunPlay.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z": {
+        "va": 278176512,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "158d7418a23fbc35064847bcccb5cb88f3c5cd56170810636c722de9ebd70050",
+      "inputs_sha256": "3edb4af616270fa7ccf30796601d0c672f4cc2e3001ddc68e0f7a524f51e9a9e"
+    }
+  },
+  {
     "id": "versus-vd-900f0",
     "offset": 590064,
     "size": 64,
@@ -1872,6 +1915,47 @@
     }
   },
   {
+    "id": "versus-exchange-vector",
+    "offset": 598704,
+    "size": 67,
+    "inputs": [
+      "src/versus_vector_exchange.cpp",
+      "src/versus_engine_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?Exchange@@YAXAAUFVector@@0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_vector_exchange_70lob1.obj src/versus_vector_exchange.cpp",
+    "identification": "Exchange<FVector>: swaps two vectors through a temporary, called by ULevel::CheckEncroachment; name from its role.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Exchange@@YAXPAUFVector@@@Z"
+      ],
+      "stubs": [
+        "__fltused"
+      ],
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "fc7a9336137f43d2975e92be40a7ac16da92e8a275da945ee9c7b63d7363cf07",
+      "inputs_sha256": "73b3c8e850525ca413b6bb9b0df81883558178fa443388e3320543ed1ec4e3b8"
+    }
+  },
+  {
     "id": "versus-vd-92300",
     "offset": 598784,
     "size": 45,
@@ -1911,6 +1995,65 @@
     "match": {
       "bytes_sha256": "567e3351649ac7038cfc74d28ab4c12abce846d6febc05bbf42777efeab4e817",
       "inputs_sha256": "e4cfb92b0747e78b727926442bfaa9b2031d69d21854d9d14104661c4fde78a7"
+    }
+  },
+  {
+    "id": "versus-cast-viewport",
+    "offset": 598832,
+    "size": 34,
+    "inputs": [
+      "src/versus_actor_casts.cpp",
+      "src/versus_engine_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_objects.h"
+    ],
+    "rebuilt_symbol": "?Cast@?$@VUViewport@@@@YAPAVUViewport@@PAVUObject@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_actor_casts_70lob1.obj src/versus_actor_casts.cpp",
+    "identification": "One instantiation of the engine's Cast template, named by the registered UClass it compares the super-class chain with.",
+    "link_bindings": {
+      "?PrivateStaticClass@UViewport@@2VUClass@@A": {
+        "va": 281790768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Casts@@YAXPAPAVUObject@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?PrivateStaticClass@AController@@2VUClass@@A",
+        "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A",
+        "?PrivateStaticClass@ULodMesh@@2VUClass@@A",
+        "?PrivateStaticClass@UViewport@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1264,
+      "rebuilt_address": 268439792,
+      "fields": [
+        [
+          18,
+          "abs",
+          "?PrivateStaticClass@UViewport@@2VUClass@@A"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@UViewport@@2VUClass@@A": 268439988
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "15ea954aeb767d5c40ac714495dfe944b4d5b58e8abfbe4e54d93e83a146b79e",
+      "inputs_sha256": "3b4c4bca11573c5e65bd1eab20c62780c772f0c0719f9f3bc1a4d5c63d739a88"
     }
   },
   {
@@ -2069,6 +2212,183 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-cast-soft-body-actor",
+    "offset": 599312,
+    "size": 34,
+    "inputs": [
+      "src/versus_actor_casts.cpp",
+      "src/versus_engine_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_objects.h"
+    ],
+    "rebuilt_symbol": "?Cast@?$@VAESoftBodyActor@@@@YAPAVAESoftBodyActor@@PAVUObject@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_actor_casts_70lob1.obj src/versus_actor_casts.cpp",
+    "identification": "One instantiation of the engine's Cast template, named by the registered UClass it compares the super-class chain with.",
+    "link_bindings": {
+      "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A": {
+        "va": 281800080,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Casts@@YAXPAPAVUObject@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?PrivateStaticClass@AController@@2VUClass@@A",
+        "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A",
+        "?PrivateStaticClass@ULodMesh@@2VUClass@@A",
+        "?PrivateStaticClass@UViewport@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1312,
+      "rebuilt_address": 268439840,
+      "fields": [
+        [
+          18,
+          "abs",
+          "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A": 268439986
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5cc34a0bc73486181f37dd7fdf65efe026a29138004835379fc9c414c355647b",
+      "inputs_sha256": "c7cb878de99684d5276a33a4cdbd91108b766cab45d3f99d0e5b19b52928dc5e"
+    }
+  },
+  {
+    "id": "versus-cast-lod-mesh",
+    "offset": 599360,
+    "size": 34,
+    "inputs": [
+      "src/versus_actor_casts.cpp",
+      "src/versus_engine_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_objects.h"
+    ],
+    "rebuilt_symbol": "?Cast@?$@VULodMesh@@@@YAPAVULodMesh@@PAVUObject@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_actor_casts_70lob1.obj src/versus_actor_casts.cpp",
+    "identification": "One instantiation of the engine's Cast template, named by the registered UClass it compares the super-class chain with.",
+    "link_bindings": {
+      "?PrivateStaticClass@ULodMesh@@2VUClass@@A": {
+        "va": 281811400,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Casts@@YAXPAPAVUObject@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?PrivateStaticClass@AController@@2VUClass@@A",
+        "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A",
+        "?PrivateStaticClass@ULodMesh@@2VUClass@@A",
+        "?PrivateStaticClass@UViewport@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1360,
+      "rebuilt_address": 268439888,
+      "fields": [
+        [
+          18,
+          "abs",
+          "?PrivateStaticClass@ULodMesh@@2VUClass@@A"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@ULodMesh@@2VUClass@@A": 268439987
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e5b29c310ad09f0c36aa9bdd22ae5571ea5ff68f4113d6c04933f859a00f7825",
+      "inputs_sha256": "61c1307b4ebec50cfcfa17c2c14aabaea0e29afb58d19dfd53ca14a83d91b695"
+    }
+  },
+  {
+    "id": "versus-cast-controller",
+    "offset": 599408,
+    "size": 34,
+    "inputs": [
+      "src/versus_actor_casts.cpp",
+      "src/versus_engine_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_objects.h"
+    ],
+    "rebuilt_symbol": "?Cast@?$@VAController@@@@YAPAVAController@@PAVUObject@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_actor_casts_70lob1.obj src/versus_actor_casts.cpp",
+    "identification": "One instantiation of the engine's Cast template, named by the registered UClass it compares the super-class chain with.",
+    "link_bindings": {
+      "?PrivateStaticClass@AController@@2VUClass@@A": {
+        "va": 281832400,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Casts@@YAXPAPAVUObject@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?PrivateStaticClass@AController@@2VUClass@@A",
+        "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A",
+        "?PrivateStaticClass@ULodMesh@@2VUClass@@A",
+        "?PrivateStaticClass@UViewport@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1408,
+      "rebuilt_address": 268439936,
+      "fields": [
+        [
+          18,
+          "abs",
+          "?PrivateStaticClass@AController@@2VUClass@@A"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@AController@@2VUClass@@A": 268439985
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "63997c45246ad7cbce9ec17691ca3c29920cb94521b3dbe2a7a121923f1f79f3",
+      "inputs_sha256": "817ea9c583f6f1fb008faa09680f01bbf7b256a4893bf18c555bdb8257951698"
     }
   },
   {
@@ -2248,6 +2568,160 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-actor-to-local",
+    "offset": 599824,
+    "size": 56,
+    "inputs": [
+      "src/versus_actor_frames.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?ToLocal@AActor@@QBE?AUFCoords@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_actor_frames_70l.obj src/versus_actor_frames.cpp",
+    "identification": "AActor virtual slots 40 and 41 build the frame from the unit coordinates, the actor's Rotation and its Location; the names are the engine's for that role.",
+    "link_bindings": {
+      "?GMath@@3UFGlobalMath@@A": {
+        "va": 281848832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": {
+        "va": 278139296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??KFCoords@@QBE?AU0@ABUFVector@@@Z": {
+        "va": 278381680,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Frames@@YAXXZ"
+      ],
+      "stubs": [
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMath@@3UFGlobalMath@@A",
+        "?SinCos@@YAXHPAM0@Z",
+        "?TurnFrame@@YAXPAUFCoords@@MMH@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          23,
+          "abs",
+          "?GMath@@3UFGlobalMath@@A"
+        ],
+        [
+          28,
+          "rel32",
+          "??KFCoords@@QBE?AU0@ABUFRotator@@@Z"
+        ],
+        [
+          43,
+          "rel32",
+          "??KFCoords@@QBE?AU0@ABUFVector@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?GMath@@3UFGlobalMath@@A": 268440482,
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268440480,
+        "??KFCoords@@QBE?AU0@ABUFVector@@@Z": 268440224
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "68d11bdbc32852549d2184249cb3b06ee8b539302190cc4f90c26288563d7d37",
+      "inputs_sha256": "41c9b3624cde731b75bf13466adc9a338dd7ede393a34c1dd2206be244c21af5"
+    }
+  },
+  {
+    "id": "versus-actor-to-world",
+    "offset": 599888,
+    "size": 50,
+    "inputs": [
+      "src/versus_actor_frames.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?ToWorld@AActor@@QBE?AUFCoords@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_actor_frames_70l.obj src/versus_actor_frames.cpp",
+    "identification": "AActor virtual slots 40 and 41 build the frame from the unit coordinates, the actor's Rotation and its Location; the names are the engine's for that role.",
+    "link_bindings": {
+      "?GMath@@3UFGlobalMath@@A": {
+        "va": 281848832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??DFCoords@@QBE?AU0@ABUFVector@@@Z": {
+        "va": 278422176,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??DFCoords@@QBE?AU0@ABUFRotator@@@Z": {
+        "va": 278138688,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Frames@@YAXXZ"
+      ],
+      "stubs": [
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMath@@3UFGlobalMath@@A",
+        "?SinCos@@YAXHPAM0@Z",
+        "?TurnFrame@@YAXPAUFCoords@@MMH@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1088,
+      "rebuilt_address": 268439616,
+      "fields": [
+        [
+          22,
+          "abs",
+          "?GMath@@3UFGlobalMath@@A"
+        ],
+        [
+          27,
+          "rel32",
+          "??DFCoords@@QBE?AU0@ABUFVector@@@Z"
+        ],
+        [
+          36,
+          "rel32",
+          "??DFCoords@@QBE?AU0@ABUFRotator@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?GMath@@3UFGlobalMath@@A": 268440482,
+        "??DFCoords@@QBE?AU0@ABUFVector@@@Z": 268440016,
+        "??DFCoords@@QBE?AU0@ABUFRotator@@@Z": 268439808
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "11c1e7855d0ca865abf071ae8cbbb3887c4a30958ca95fad0afc30eeee71d97d",
+      "inputs_sha256": "44c3912a2f2bea1845bed5b23b468ee54a495c94ef942487c4898e41a85dc6f8"
     }
   },
   {
@@ -2929,6 +3403,103 @@
     "match": {
       "bytes_sha256": "650ce7430e5c2f48cf4b064e4e52d1995f82f060508aa60f40033c96515b3d9a",
       "inputs_sha256": "5cdeea750928e8017fd13c85b060254e4eb410c2b2e971119fb047ac57f2c23d"
+    }
+  },
+  {
+    "id": "versus-mem-mark-pop",
+    "offset": 601040,
+    "size": 23,
+    "inputs": [
+      "src/versus_mem_mark_pop.cpp",
+      "src/versus_mem_stack.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?Pop@FMemMark@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_mem_mark_pop_70lob1.obj src/versus_mem_mark_pop.cpp",
+    "identification": "FMemMark::Pop: frees the chunks a memory stack gained since the mark and restores its top, name from its role.",
+    "link_bindings": {
+      "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z": {
+        "va": 278231088,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Pop@@YAXPAVFMemMark@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?MemChunk_Tag@@3QBGB",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "_atexit"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          11,
+          "rel32",
+          "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z"
+        ]
+      ],
+      "symbols": {
+        "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z": 268439680
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-57830"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f64611d48a96ddabbaf5fc5ace7f33038b037718cf5d7c8dab17a65cd03380f4",
+      "inputs_sha256": "f1b4aef27c30baf5973f4094b25e768ef421ac170114eb9bac0f465eb6bcb58e"
+    }
+  },
+  {
+    "id": "versus-string-not-equal",
+    "offset": 601072,
+    "size": 74,
+    "inputs": [
+      "src/versus_string_not_equal.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??9FString@@QBEKABV0@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_string_not_equal_70.obj src/versus_string_not_equal.cpp",
+    "identification": "FString::operator!=: compares both strings with _wcsicmp, an empty string standing for a missing one; name from its role and the sibling operator==.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 281086248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp___wcsicmp": {
+        "va": 280884128,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0fb74cff103c9ca6e529d9ac83e209109f06859826f70605b352d91d14850a5d",
+      "inputs_sha256": "4a644fbeaed6234191426ed3384dc0c59e81df9c42779e9960ca50e967df2c5d"
     }
   },
   {
@@ -8517,6 +9088,543 @@
     }
   },
   {
+    "id": "versus-soft-body-exec-attach",
+    "offset": 641872,
+    "size": 281,
+    "inputs": [
+      "src/versus_soft_body_exec.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_parse.cpp",
+      "src/versus_vd3r_item_0073.cpp"
+    ],
+    "rebuilt_symbol": "?ExecCommand@UESoftBody@@UAEXPBGAAVFOutputDevice@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_soft_body_exec_70l.obj src/versus_soft_body_exec.cpp",
+    "identification": "Soft body command handler (vtable slot 53): ATTACH finds the actor called NAME in the level and hangs it on HOOK with TARGETX and TARGETZ through slot 56. The keywords are the strings the function reads; the method name is invented.",
+    "link_bindings": {
+      "??_C@_1O@EPCLBNJN@?$AAA?$AAT?$AAT?$AAA?$AAC?$AAH?$AA?$AA@": {
+        "va": 281336336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ParseCommand@@YAKPAPBGPBG@Z": {
+        "va": 277947872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1M@MDEMFNHP@?$AAN?$AAA?$AAM?$AAE?$AA?$DN?$AA?$AA@": {
+        "va": 281336352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Parse@@YAKPBG0AAUFName@@@Z": {
+        "va": 277947152,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1M@EKJHKOCB@?$AAH?$AAO?$AAO?$AAK?$AA?$DN?$AA?$AA@": {
+        "va": 281336364,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrfind@@YAPBGPBG0@Z": {
+        "va": 277946256,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__wcslen": {
+        "va": 280884148,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp___wtoi": {
+        "va": 280884116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BC@EOIJGGNG@?$AAT?$AAA?$AAR?$AAG?$AAE?$AAT?$AAX?$AA?$DN?$AA?$AA@": {
+        "va": 281336376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BC@DEBMHNN@?$AAT?$AAA?$AAR?$AAG?$AAE?$AAT?$AAZ?$AA?$DN?$AA?$AA@": {
+        "va": 281336396,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Parse@@YAKPBG0AAH@Z": {
+        "va": 277947456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?ExecCommand@UESoftBody@@UAEXPBGAAVFOutputDevice@@@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "__chkstk",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          9,
+          "abs",
+          "??_C@_1O@EPCLBNJN@?$AAA?$AAT?$AAT?$AAA?$AAC?$AAH?$AA?$AA@"
+        ],
+        [
+          22,
+          "rel32",
+          "?ParseCommand@@YAKPAPBGPBG@Z"
+        ],
+        [
+          45,
+          "abs",
+          "??_C@_1M@MDEMFNHP@?$AAN?$AAA?$AAM?$AAE?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          50,
+          "rel32",
+          "?Parse@@YAKPBG0AAUFName@@@Z"
+        ],
+        [
+          126,
+          "abs",
+          "??_C@_1M@EKJHKOCB@?$AAH?$AAO?$AAO?$AAK?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          141,
+          "rel32",
+          "?appStrfind@@YAPBGPBG0@Z"
+        ],
+        [
+          156,
+          "abs",
+          "__imp__wcslen"
+        ],
+        [
+          161,
+          "abs",
+          "??_C@_1M@EKJHKOCB@?$AAH?$AAO?$AAO?$AAK?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          169,
+          "abs",
+          "__imp___wtoi"
+        ],
+        [
+          188,
+          "abs",
+          "??_C@_1BC@EOIJGGNG@?$AAT?$AAA?$AAR?$AAG?$AAE?$AAT?$AAX?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          193,
+          "rel32",
+          "?appStrfind@@YAPBGPBG0@Z"
+        ],
+        [
+          207,
+          "abs",
+          "??_C@_1BC@EOIJGGNG@?$AAT?$AAA?$AAR?$AAG?$AAE?$AAT?$AAX?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          231,
+          "abs",
+          "??_C@_1BC@DEBMHNN@?$AAT?$AAA?$AAR?$AAG?$AAE?$AAT?$AAZ?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          236,
+          "rel32",
+          "?Parse@@YAKPBG0AAH@Z"
+        ]
+      ],
+      "symbols": {
+        "??_C@_1O@EPCLBNJN@?$AAA?$AAT?$AAT?$AAA?$AAC?$AAH?$AA?$AA@": 268443732,
+        "?ParseCommand@@YAKPAPBGPBG@Z": 268439904,
+        "??_C@_1M@MDEMFNHP@?$AAN?$AAA?$AAM?$AAE?$AA?$DN?$AA?$AA@": 268443720,
+        "?Parse@@YAKPBG0AAUFName@@@Z": 268441040,
+        "??_C@_1M@EKJHKOCB@?$AAH?$AAO?$AAO?$AAK?$AA?$DN?$AA?$AA@": 268443708,
+        "?appStrfind@@YAPBGPBG0@Z": 268440528,
+        "__imp__wcslen": 268441172,
+        "__imp___wtoi": 268441168,
+        "??_C@_1BC@EOIJGGNG@?$AAT?$AAA?$AAR?$AAG?$AAE?$AAT?$AAX?$AA?$DN?$AA?$AA@": 268443688,
+        "??_C@_1BC@DEBMHNN@?$AAT?$AAA?$AAR?$AAG?$AAE?$AAT?$AAZ?$AA?$DN?$AA?$AA@": 268443668,
+        "?Parse@@YAKPBG0AAH@Z": 268439840
+      },
+      "writable_strings": {
+        "??_C@_1O@EPCLBNJN@?$AAA?$AAT?$AAT?$AAA?$AAC?$AAH?$AA?$AA@": 14,
+        "??_C@_1M@MDEMFNHP@?$AAN?$AAA?$AAM?$AAE?$AA?$DN?$AA?$AA@": 12,
+        "??_C@_1M@EKJHKOCB@?$AAH?$AAO?$AAO?$AAK?$AA?$DN?$AA?$AA@": 12,
+        "??_C@_1BC@EOIJGGNG@?$AAT?$AAA?$AAR?$AAG?$AAE?$AAT?$AAX?$AA?$DN?$AA?$AA@": 18,
+        "??_C@_1BC@DEBMHNN@?$AAT?$AAA?$AAR?$AAG?$AAE?$AAT?$AAZ?$AA?$DN?$AA?$AA@": 18
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-parse",
+        "inputs": [
+          "src/versus_parse.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_parse_ctx.obj src/versus_parse.cpp"
+      },
+      {
+        "id": "ctx-versus-vd3r-item-0073",
+        "inputs": [
+          "src/versus_vd3r_item_0073.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd3r_item_0073_ctx.obj src/versus_vd3r_item_0073.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5b3d777be05821a0cf4cbba2b664196d381becffaf39ea79d61763685beb8afb",
+      "inputs_sha256": "749302f421542d54266cfe5b47c2416d4ddf8275edd84d234593e175ab20ae37"
+    }
+  },
+  {
+    "id": "versus-soft-body-add-particle",
+    "offset": 642160,
+    "size": 73,
+    "inputs": [
+      "src/versus_soft_body_lists.cpp",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_vd3_item_0359.cpp"
+    ],
+    "rebuilt_symbol": "?AddParticle@UESoftBody@@UAEXKABUFVector@@MM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_soft_body_lists_70l.obj src/versus_soft_body_lists.cpp",
+    "identification": "Appends one particle (flags, location, inverse mass, damping) to the soft body's particle array. The vtable is ESoftBody's (58 slots, shared by rope, chain, patch and strip door).  The method name is invented.",
+    "link_bindings": {
+      "??0FESBParticle@@QAE@KABUFVector@@MM@Z": {
+        "va": 278519904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?AddParticle@UESoftBody@@UAEXKABUFVector@@MM@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?AddUniqueItem@?$TArray@UFESBKeyedEntry@@@@QAEHABUFESBKeyedEntry@@@Z",
+        "?AddUniqueItem@?$TArray@UFESBLinkKey@@@@QAEHABUFESBLinkKey@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GZeroVector@@3PAUFVector@@A",
+        "?One_Value@@3MB",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?SMALL_NUMBER_Value@@3MB"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          30,
+          "rel32",
+          "??0FESBParticle@@QAE@KABUFVector@@MM@Z"
+        ],
+        [
+          46,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ]
+      ],
+      "symbols": {
+        "??0FESBParticle@@QAE@KABUFVector@@MM@Z": 268439632,
+        "?Add@FArray@@QAEHHH@Z": 268439776
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-vd3-item-0359",
+        "inputs": [
+          "src/versus_vd3_item_0359.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd3_item_0359_ctx.obj src/versus_vd3_item_0359.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d66af555f6562124ad3b5f3b1458322c34868e47c8b836b27cadc2257aa77d3a",
+      "inputs_sha256": "66b4417b41055fcca618c996a06d0e7aa4ee50af136c0f7aafbd4019734251b7"
+    }
+  },
+  {
+    "id": "versus-soft-body-add-link",
+    "offset": 642240,
+    "size": 49,
+    "inputs": [
+      "src/versus_soft_body_lists.cpp",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_vd4_item_0357.cpp"
+    ],
+    "rebuilt_symbol": "?AddLink@UESoftBody@@UAEXHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_soft_body_lists_70l.obj src/versus_soft_body_lists.cpp",
+    "identification": "Soft body lists: adds a link between particles, hangs an actor on the body and makes the body's actor its base, or takes it off again. The vtable is ESoftBody's (58 slots, shared by rope, chain, patch and strip door).  RemoveAttach is the script native of ESoftBodyActor, the entry fields are SBAttachment's members, Base is Actor's member at +0x108; AddLink and Attach are invented names.",
+    "link_bindings": {
+      "?AddUniqueItem@?$TArray@UFESBLinkKey@@@@QAEHABUFESBLinkKey@@@Z": {
+        "va": 278517520,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?AddLink@UESoftBody@@UAEXHHH@Z",
+        "?Attach@UESoftBody@@UAEXPAVAActor@@HHH@Z",
+        "?RemoveAttach@UESoftBody@@UAEXPAVAActor@@@Z"
+      ],
+      "stubs": [
+        "??0FESBParticle@@QAE@KABUFVector@@MM@Z",
+        "?AddOutOfLine@FArray@@QAEHHH@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "__imp__rand"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          37,
+          "rel32",
+          "?AddUniqueItem@?$TArray@UFESBLinkKey@@@@QAEHABUFESBLinkKey@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?AddUniqueItem@?$TArray@UFESBLinkKey@@@@QAEHABUFESBLinkKey@@@Z": 268439760
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-vd4-item-0357",
+        "inputs": [
+          "src/versus_vd4_item_0357.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd4_item_0357_ctx.obj src/versus_vd4_item_0357.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d51474e2885369619918f35938fe3b424efb64d75d2d67ae4a2c75bb25d629bd",
+      "inputs_sha256": "72d833dce1b50265254784670822e7a0d1478c2af906e18f657a03eae167605b"
+    }
+  },
+  {
+    "id": "versus-soft-body-attach",
+    "offset": 642304,
+    "size": 75,
+    "inputs": [
+      "src/versus_soft_body_lists.cpp",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_vd4_item_0357.cpp"
+    ],
+    "rebuilt_symbol": "?Attach@UESoftBody@@UAEXPAVAActor@@HHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_soft_body_lists_70l.obj src/versus_soft_body_lists.cpp",
+    "identification": "Soft body lists: adds a link between particles, hangs an actor on the body and makes the body's actor its base, or takes it off again. The vtable is ESoftBody's (58 slots, shared by rope, chain, patch and strip door).  RemoveAttach is the script native of ESoftBodyActor, the entry fields are SBAttachment's members, Base is Actor's member at +0x108; AddLink and Attach are invented names.",
+    "link_bindings": {
+      "?AddUniqueItem@?$TArray@UFESBKeyedEntry@@@@QAEHABUFESBKeyedEntry@@@Z": {
+        "va": 278517664,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?AddLink@UESoftBody@@UAEXHHH@Z",
+        "?Attach@UESoftBody@@UAEXPAVAActor@@HHH@Z",
+        "?RemoveAttach@UESoftBody@@UAEXPAVAActor@@@Z"
+      ],
+      "stubs": [
+        "??0FESBParticle@@QAE@KABUFVector@@MM@Z",
+        "?AddOutOfLine@FArray@@QAEHHH@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "__imp__rand"
+      ],
+      "rebuilt_offset": 1088,
+      "rebuilt_address": 268439616,
+      "fields": [
+        [
+          52,
+          "rel32",
+          "?AddUniqueItem@?$TArray@UFESBKeyedEntry@@@@QAEHABUFESBKeyedEntry@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?AddUniqueItem@?$TArray@UFESBKeyedEntry@@@@QAEHABUFESBKeyedEntry@@@Z": 268439904
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-vd4-item-0357",
+        "inputs": [
+          "src/versus_vd4_item_0357.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd4_item_0357_ctx.obj src/versus_vd4_item_0357.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f31e7437020bf503612b72bf6aaa994c938af7263e051a4523509b92e24ad838",
+      "inputs_sha256": "8cdd44446a6a66c544aa7608ffc9cbb735fb696854b1397152d74398189883cb"
+    }
+  },
+  {
+    "id": "versus-soft-body-remove-attach",
+    "offset": 642384,
+    "size": 64,
+    "inputs": [
+      "src/versus_soft_body_lists.cpp",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_vd4_item_0357.cpp"
+    ],
+    "rebuilt_symbol": "?RemoveAttach@UESoftBody@@UAEXPAVAActor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_soft_body_lists_70l.obj src/versus_soft_body_lists.cpp",
+    "identification": "Soft body lists: adds a link between particles, hangs an actor on the body and makes the body's actor its base, or takes it off again. The vtable is ESoftBody's (58 slots, shared by rope, chain, patch and strip door).  RemoveAttach is the script native of ESoftBodyActor, the entry fields are SBAttachment's members, Base is Actor's member at +0x108; AddLink and Attach are invented names.",
+    "link_bindings": {
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?AddLink@UESoftBody@@UAEXHHH@Z",
+        "?Attach@UESoftBody@@UAEXPAVAActor@@HHH@Z",
+        "?RemoveAttach@UESoftBody@@UAEXPAVAActor@@@Z"
+      ],
+      "stubs": [
+        "??0FESBParticle@@QAE@KABUFVector@@MM@Z",
+        "?AddOutOfLine@FArray@@QAEHHH@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "__imp__rand"
+      ],
+      "rebuilt_offset": 1168,
+      "rebuilt_address": 268439696,
+      "fields": [
+        [
+          55,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ]
+      ],
+      "symbols": {
+        "?Remove@FArray@@QAEXHHH@Z": 268440053
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-vd4-item-0357",
+        "inputs": [
+          "src/versus_vd4_item_0357.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd4_item_0357_ctx.obj src/versus_vd4_item_0357.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5fa8f177508b8dfd6bc0675fec3ad52d85a884026786b0c6ac397c488a449ac5",
+      "inputs_sha256": "1673bd15fc56442ed1305d95dbaa1f27ba8166d7d711ae10aff5581e2bc5d869"
+    }
+  },
+  {
     "id": "versus-vd-9cd90",
     "offset": 642448,
     "size": 759,
@@ -10467,6 +11575,97 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-actor-local-to-world",
+    "offset": 648624,
+    "size": 583,
+    "inputs": [
+      "src/versus_actor_transforms.cpp",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/versus_canvas_matrix.h",
+      "src/unreal_math.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h"
+    ],
+    "rebuilt_symbol": "?LocalToWorld@AActor@@QBEAAUFMatrix@@AAU2@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_actor_transforms_70lob1.obj src/versus_actor_transforms.cpp",
+    "identification": "Builds the matrix from an actor's space to the world out of Rotation, DrawScale3D times DrawScale, PrePivot and Location. AActor::LocalToWorld is the engine method the existing evidence names here; the result pointer arrives in esi and is returned.",
+    "link_bindings": {
+      "?GMath@@3UFGlobalMath@@A": {
+        "va": 281848832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SinCos@FGlobalMath@@QAEXHPAM0@Z": {
+        "va": 278137168,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ActorTransforms@@YAXPBVAActor@@PAUFMatrix@@@Z"
+      ],
+      "stubs": [
+        "?GMath@@3UFGlobalMath@@A",
+        "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          21,
+          "abs",
+          "?GMath@@3UFGlobalMath@@A"
+        ],
+        [
+          26,
+          "rel32",
+          "?SinCos@FGlobalMath@@QAEXHPAM0@Z"
+        ],
+        [
+          48,
+          "abs",
+          "?GMath@@3UFGlobalMath@@A"
+        ],
+        [
+          53,
+          "rel32",
+          "?SinCos@FGlobalMath@@QAEXHPAM0@Z"
+        ],
+        [
+          75,
+          "abs",
+          "?GMath@@3UFGlobalMath@@A"
+        ],
+        [
+          80,
+          "rel32",
+          "?SinCos@FGlobalMath@@QAEXHPAM0@Z"
+        ]
+      ],
+      "symbols": {
+        "?GMath@@3UFGlobalMath@@A": 268440192,
+        "?SinCos@FGlobalMath@@QAEXHPAM0@Z": 268440193
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "17cdd1822fc07e644d449abf0f16f600808b024783db33f02254f20df21b0665",
+      "inputs_sha256": "56d237030d6c0dca3e274c25c9328c2b16200bb89d6f35a7ce4948a601ba57d1"
     }
   },
   {
