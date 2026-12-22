@@ -60,6 +60,16 @@ python ../tools/function_map.py config/steam-252084-versus.json local/versus-see
 
 Ghidra's ranges are analysis estimates: a function may include a jump table or miss a
 fragment. They only shape the map; they never affect the matched byte counts.
+`function_maps/<target>.tables.txt` adds functions that only tables refer to, which the analysis misses.
+
+## Padding maps
+
+`padding_maps/<target>.txt` lists the alignment padding between functions, which the total of a target leaves out.
+`tools/padding_map.py` holds the exact rule. To regenerate it from the retail executable:
+
+```powershell
+python ../tools/padding_map.py config/steam-252084-versus.json (Join-Path $game $t.file) padding_maps/steam-252084-versus.txt function_maps/steam-252084-versus.txt function_maps/steam-252084-versus.tables.txt
+```
 
 ## Compile and compare
 

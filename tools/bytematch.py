@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 
 from function_map import load as load_function_map, unmatched_functions
+from padding_map import target_padding
 from progress import EDITIONS, ROOT, summary, write
 from manifests import load_target
 
@@ -66,6 +67,8 @@ def build_report(folder, target):
         # Unmatched code is drawn function by function, from the analysis map.
         code = [(s["offset"], s["offset"] + s["size"]) for s in target["image"]["executable_sections"] if s["code"]]
         spans = [(u["offset"], u["offset"] + u["size"]) for u in target["units"]]
+        # Padding is not code: claim it like a unit, so no tile draws it.
+        spans += target_padding(folder, target, spans)
         pending, leftover = unmatched_functions(target["image"]["size"], code, spans,
                                                 load_function_map(function_map, target["image"]["sha256"]),
                                                 address=lambda offset: virtual_address(target, offset))

@@ -321,6 +321,18 @@ revisit it. It extends the ruling of 2026-11-29 to VC6. The checker is unchanged
 - VC6 units outside those blocks, MSVC 19.x units and `ORIGINAL-ASM` units stay uncounted.
 - The [match] rules are untouched: these units are `MATCH-PENDING` when their source fails one.
 
+### Ruling, 2026-12-22: padding
+
+Made by the project owner: "don't worry about the padding - ignore that for the total".
+
+- **Alignment padding between functions is not part of the Versus total.** `pc/padding_maps/` lists it and
+  [`tools/padding_map.py`](tools/padding_map.py) defines it: 1 to 15 bytes of `0x90` or `0xcc`, between the end
+  of one function and a function that starts there on a 16-byte boundary. It is linker fill that no source
+  produces. `reports/progress.json` shows it as `padding_bytes`.
+- Everything else stays in the total: jump tables, alignment inside a function, multi-byte no-operations and code
+  nobody has identified. A listed byte that a unit covers counts as code again.
+- Campaign has no padding map, so its total still includes padding.
+
 ## Tooling
 
 New tooling is written in C (C99, standard library only, one file per tool, built with one

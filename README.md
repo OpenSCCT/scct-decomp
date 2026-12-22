@@ -12,6 +12,7 @@ We are rebuilding the source code of *Splinter Cell: Chaos Theory* (2005) by wor
 >
 > **Matched** code rebuilds into exactly the same bytes as the original game.
 > **Cleaned up** code also passes our checks for proper, readable source code.
+> The Versus total leaves out the filler bytes between functions, because they aren't code.
 >
 > These numbers update by themselves. Our [ByteMatch page](https://bytematch.dev/OpenSCCT/scct-decomp) is stuck on older figures for now.
 

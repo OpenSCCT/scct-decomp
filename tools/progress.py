@@ -25,6 +25,7 @@ from link_coff_strings import coff_string_spec, link_coff_strings
 from link_x86 import link_function
 from link_coff_rtti_vtables import check_rtti_spec, link_rtti_function
 from manifests import load_target, save_receipt
+from padding_map import target_padding
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -293,6 +294,12 @@ def summary(folder, target):
     ranges = spans(units, image["size"])
     if not all(contains(code if complete else executable, r) for r in ranges):
         raise ValueError("unit outside the target's measured code or executable sections")
+    # Alignment padding between functions is not code. Only runs that no unit touches are left out.
+    padding = target_padding(folder, target, ranges)
+    if padding:
+        if not complete or not all(contains(code, r) for r in padding):
+            raise ValueError("padding outside the target's measured code")
+        total -= sum(end - begin for begin, end in padding)
     if len({identity(u["id"]) for u in units}) != len(units):
         raise ValueError("duplicate unit id")
     matched_bytes = matched_units = candidate_bytes = candidate_units = 0
@@ -323,7 +330,8 @@ def summary(folder, target):
                 sha256=image_hash, matched_bytes=matched_bytes, total_bytes=total,
                 matched_units=matched_units, candidate_bytes=candidate_bytes, candidate_units=candidate_units,
                 percent=round(100 * matched_bytes / total, 6) if total else None,
-                evidence=f"{folder.name}/config/{target['id']}.json")
+                evidence=f"{folder.name}/config/{target['id']}.json",
+                **({"padding_bytes": sum(end - begin for begin, end in padding)} if padding else {}))
 
 
 def report(root):
