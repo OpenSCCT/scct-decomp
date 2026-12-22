@@ -1478,6 +1478,30 @@
     }
   },
   {
+    "id": "versus-magma-owned-object-query",
+    "offset": 1378768,
+    "size": 15,
+    "inputs": [
+      "src/versus_magma_owned_object_query.cpp"
+    ],
+    "rebuilt_symbol": "?VirtualSlot4@UnnamedClass_150910@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_magma_owned_object_query_70.obj src/versus_magma_owned_object_query.cpp",
+    "identification": "Slot 4 of the vtable at 0x30330c, whose destructor is recorded at 0x150910: slot 11 of the owned object, or zero without one. Class and slot names are placeholders.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "379ad49b3ef32eff98c27f400d6d7c84be170facaf4dcbccd08a0287b91d34d7",
+      "inputs_sha256": "5a6f7c17d9d1c5fb8fb52198873e64b28a6faba6d7713663fffb5a4ba7345a21"
+    }
+  },
+  {
     "id": "heap-table-destroy-1509e0",
     "size": 34,
     "offset": 1378784,
@@ -8159,6 +8183,44 @@
     "match": {
       "bytes_sha256": "fe92f0bac683ba2716d7d8e54b639b32261705707695f674aa32b1c85b251280",
       "inputs_sha256": "41cf610dbbc9bb24ee9e7ffdfc9645191aadadf9e43b3d10873ed682ef24148d"
+    }
+  },
+  {
+    "id": "versus-magma-image-item-deleting-destructor",
+    "offset": 1394112,
+    "size": 33,
+    "inputs": [
+      "src/versus_magma_image_item.cpp",
+      "src/versus_build.h",
+      "src/versus_malloc.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??_GFMagmaImageItem@@UAEPAXI@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_magma_image_item_70x.obj src/versus_magma_image_item.cpp",
+    "identification": "Slot 0 of the vtable at VA 0x10c03218, whose slot 2 is the recorded FMagmaImageItem::Render (0x154600): the compiler-written scalar deleting destructor of that class. It calls the class's destructor at 0x1545f0 (which goes on to ??1MgmDrawable at 0x2a4220) and frees through GMalloc. The class name is invented, as in versus_magma_image_draw.h.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1FMagmaImageItem@@UAE@XZ": {
+        "va": 279266800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
+      "inputs_sha256": "18d0c268a3f5fdf415c1505a0df86bd27981201f582b0aa6a4d95f52f2e7a2c9"
     }
   },
   {

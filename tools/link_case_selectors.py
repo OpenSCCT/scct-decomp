@@ -50,9 +50,13 @@ def selector_bytes(image, address, size, site, selector, table, entries):
 
 
 def check_case_selectors(rebuilt, retail, size, address, link, bindings):
-    selectors = link["case_selectors"]
+    """Compare each selector table with retail. A recorded "selector_lengths" entry must equal the
+    number of bytes that retail's compare instruction bounds."""
+    selectors, lengths = link["case_selectors"], link.get("selector_lengths", {})
     if type(selectors) is not dict or not selectors:
         raise ValueError("case_selectors must map selector symbols to checked jump table symbols")
+    if type(lengths) is not dict or any(n not in selectors and n not in link.get("case_dispatches", {}) for n in lengths):
+        raise ValueError("selector_lengths must give the lengths of checked selector tables")
     for name, table in selectors.items():
         if (type(table) is not str or name == table or table not in link.get("tables", {})
                 or name in link.get("tables", {}) or name in link.get("constants", {})
@@ -70,3 +74,5 @@ def check_case_selectors(rebuilt, retail, size, address, link, bindings):
                                 link["symbols"][name], link["symbols"][table], entries)
         if original != linked:
             raise ValueError("case selector bytes differ from retail")
+        if name in lengths and (type(lengths[name]) is not int or lengths[name] != len(original)):
+            raise ValueError("selector_lengths differs from the bounds compare in retail")

@@ -31,6 +31,18 @@ class CaseSelectorTests(unittest.TestCase):
     def test_complete_switch_and_both_tables(self):
         self.assertEqual(self.place(), self.body)
 
+    def test_a_recorded_length_must_be_the_one_retail_compares(self):
+        self.link["selector_lengths"] = {"selector": 3}
+        self.assertEqual(self.place(), self.body)
+        for wrong in (2, 4, 0, True, 3.0, "3", None):
+            self.link["selector_lengths"] = {"selector": wrong}
+            with self.subTest(wrong=wrong), self.assertRaisesRegex(ValueError, "differs from the bounds compare"):
+                self.place()
+        for wrong in ({"targets": 3}, {"selector": 3, "other": 1}, [], None):
+            self.link["selector_lengths"] = wrong
+            with self.subTest(wrong=wrong), self.assertRaisesRegex(ValueError, "lengths of checked selector tables"):
+                self.place()
+
     def test_checks_linked_and_retail_selector_contents(self):
         other = bytearray(self.raw)
         other[0x24d] = 2

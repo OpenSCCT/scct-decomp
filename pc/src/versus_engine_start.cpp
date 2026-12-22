@@ -28,10 +28,11 @@ public:
 };
 extern FMalloc *GMalloc;
 
-inline void *operator new(unsigned int Size)
+inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
-    return GMalloc->Malloc(Size, L"new");
+    return GMalloc->Malloc(Size, Tag);
 }
+inline void operator delete(void *Memory, const TCHAR *Tag) { GMalloc->Free(Memory); }
 
 #pragma warning(disable : 4035)
 
@@ -245,13 +246,13 @@ public:
 void UEngine::Init()
 {
     GUnknown_10c8bbf4 = 0;
-    GTravelListener = new FTravelListener(false);
+    GTravelListener = new(L"new") FTravelListener(false);
     FURL::StaticInit();
     GEngineMem.Init(65536);
     GEngineStats.Init();
     srand(appCycles());
     if (!GStatGraph)
-        GStatGraph = new FStatGraph;
+        GStatGraph = new(L"new") FStatGraph;
 
     Cylinder = new(TNewObject<UPrimitive>::Allocate()) UPrimitive;
     AddToRoot(this);

@@ -2049,6 +2049,131 @@
     }
   },
   {
+    "id": "versus-convex-volume-sphere-check",
+    "offset": 1117696,
+    "size": 582,
+    "inputs": [
+      "src/versus_convex_volume_sphere_check.cpp",
+      "src/versus_convex_volume_checks.h"
+    ],
+    "rebuilt_symbol": "?SphereCheck@FConvexVolume@@QBEEABUFSphere@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_convex_volume_sphere_check_70l.obj src/versus_convex_volume_sphere_check.cpp",
+    "identification": "FConvexVolume::SphereCheck tells whether a sphere lies inside, outside or across the volume's planes; the name comes from the sibling symbol list",
+    "system_headers": {
+      "malloc.h": "da13dbce361dfdabd8191055d77672aeeb0724bb300bde65c97e1a9b6f19ccee",
+      "mmintrin.h": "c6a74ffc34c290fdc7fc4705117e31d34a6e6e375da5cfab20bfd1d5a5e4152c",
+      "xmmintrin.h": "5b1fe09ac5dd2574d786c5822a79ac49e32ab24a555431661efedd5599bd42b8"
+    },
+    "link_bindings": {
+      "?GIsSSE@@3KA": {
+        "va": 281637180,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_convex_volume_sphere_check@@YAHPBVFConvexVolume@@PBUFSphere@@@Z"
+      ],
+      "stubs": [
+        "?GIsSSE@@3KA",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          10,
+          "abs",
+          "?GIsSSE@@3KA"
+        ]
+      ],
+      "symbols": {
+        "?GIsSSE@@3KA": 268440192
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3f20999e28f471372746d1ff4a31e811127c15c135baac7e92ed847c5bafc850",
+      "inputs_sha256": "52d0a2baafab37702688a5098a81e565285a01711fd0c5c9858e0f400e44a80e"
+    }
+  },
+  {
+    "id": "versus-convex-volume-box-check",
+    "offset": 1118288,
+    "size": 815,
+    "inputs": [
+      "src/versus_convex_volume_checks.cpp",
+      "src/versus_convex_volume_checks.h"
+    ],
+    "rebuilt_symbol": "?BoxCheck@FConvexVolume@@QBEEABUFVector@@0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_convex_volume_checks_70l.obj src/versus_convex_volume_checks.cpp",
+    "identification": "FConvexVolume::BoxCheck tells whether a box lies inside, outside or across the volume's planes; the name comes from the sibling symbol list",
+    "system_headers": {
+      "malloc.h": "da13dbce361dfdabd8191055d77672aeeb0724bb300bde65c97e1a9b6f19ccee",
+      "mmintrin.h": "c6a74ffc34c290fdc7fc4705117e31d34a6e6e375da5cfab20bfd1d5a5e4152c",
+      "xmmintrin.h": "5b1fe09ac5dd2574d786c5822a79ac49e32ab24a555431661efedd5599bd42b8"
+    },
+    "link_bindings": {
+      "?GIsSSE@@3KA": {
+        "va": 281637180,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAbsMask@@3QBKB": {
+        "va": 281032784,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_convex_volume_box_check@@YAHPBVFConvexVolume@@PBUFVector@@@Z"
+      ],
+      "stubs": [
+        "?GAbsMask@@3QBKB",
+        "?GIsSSE@@3KA",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          13,
+          "abs",
+          "?GIsSSE@@3KA"
+        ],
+        [
+          65,
+          "abs",
+          "?GAbsMask@@3QBKB"
+        ]
+      ],
+      "symbols": {
+        "?GIsSSE@@3KA": 268440433,
+        "?GAbsMask@@3QBKB": 268440432
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "310f6628b718f99dd4459a8e3614d801252b5fce2b7fc3c5b2afc4c3594e09ca",
+      "inputs_sha256": "f085cbf73481e9a8c8f0775360c33afa17ef0aca076be25a8add1d450895a4c4"
+    }
+  },
+  {
     "id": "versus-convex-volume-clip-polygon",
     "offset": 1119104,
     "size": 340,
@@ -13093,6 +13218,30 @@
     "match": {
       "bytes_sha256": "8596eb23fab1afee84fc0ddf24c06bf4e5bc4f64646e0e3e89c83e910dbe8e72",
       "inputs_sha256": "5981d9eabcfc7b98b4f1febfad163a6852f525cb7db8b8aa3efa161307b6339d"
+    }
+  },
+  {
+    "id": "versus-spot-shadow-scene-get-view-scene",
+    "offset": 1146000,
+    "size": 7,
+    "inputs": [
+      "src/versus_scene_node_owner.cpp"
+    ],
+    "rebuilt_symbol": "?AsSceneNode@FSpotShadowSceneNode@@UAEPAVFSceneNode@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_scene_node_owner_70.obj src/versus_scene_node_owner.cpp",
+    "identification": "Slot 1 of FSpotShadowSceneNode's vtable (0x303594; the class of versus-spot-shadow-scene-render in slot 2): the scene stored at 0x1d8. Slot name as in earlier scene node units.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c1ade803316e3526df28c80ec1d8243a2f0e5b0ace9f10605c8ec547df32e3f7",
+      "inputs_sha256": "af9b6d3bdbc7c8f161986db19ac2ac5f1c3a0a67e1db9d961d387a3588d9c8df"
     }
   },
   {

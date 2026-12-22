@@ -55,6 +55,19 @@ class SwitchTailTests(unittest.TestCase):
                 wrong[pos] ^= 1
                 self.linked(retail=wrong)
 
+    def test_recorded_lengths_must_be_the_ones_retail_compares(self):
+        self.unit["coff_switch_lengths"] = {"table": 2, "selector": 2}
+        self.assertEqual(self.linked(), self.retail[:BODY])
+        for table, selector in ((1, 2), (3, 2), (2, 1), (2, 3), (2, 4)):
+            self.unit["coff_switch_lengths"] = {"table": table, "selector": selector}
+            with self.subTest(table=table, selector=selector), self.assertRaisesRegex(ValueError, "differs from the bounds"):
+                self.linked()
+        for wrong in ({"table": 2}, {"table": 2, "selector": 2, "more": 1}, {"table": 2, "selector": 0},
+                      {"table": 2, "selector": True}, {"table": 2.0, "selector": 2}, [2, 2], None):
+            self.unit["coff_switch_lengths"] = wrong
+            with self.subTest(wrong=wrong), self.assertRaisesRegex(ValueError, "gives the entries"):
+                self.linked()
+
     def test_matched_but_malformed_switches_fail(self):
         for pos, value in [(0, 0x83), (1, 0xf8), (2, 2), (7, 0x86), (8, 0x7f),
                            (13, 0xdb), (15, 0x90), (22, 0x85), (30, 0xcb),

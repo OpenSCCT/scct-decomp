@@ -123,6 +123,20 @@ class CaseDispatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "truncated"):
             self.place(rebuilt=self.raw[:0x24e])
 
+    def test_a_recorded_length_must_be_the_one_retail_compares(self):
+        for compare, low, count in (("3df3000000", 0, 244), ("8d48e583f902", 0x1b, 3)):
+            body = self.build(bytes.fromhex(compare), (bytes([2, 0, 1]) * 82)[:count], low=low)
+            self.link["selector_lengths"] = {"selector": count}
+            self.assertEqual(self.place(), body)
+            for wrong in (count - 1, count + 1, 0, True, float(count), str(count), None):
+                self.link["selector_lengths"] = {"selector": wrong}
+                with self.subTest(wrong=wrong), self.assertRaisesRegex(ValueError, "differs from the bounds compare"):
+                    self.place()
+            for wrong in ({"targets": count}, {"selector": count, "other": 1}, [], None):
+                self.link["selector_lengths"] = wrong
+                with self.subTest(wrong=wrong), self.assertRaisesRegex(ValueError, "lengths of checked selector tables"):
+                    self.place()
+
     def test_records(self):
         for key, value in (("case_dispatches", {}), ("case_dispatches", []), ("case_dispatches", {"selector": "other"}),
                            ("case_dispatches", {"targets": "targets"}), ("tables", {"targets": 0}),

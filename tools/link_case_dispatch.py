@@ -13,6 +13,7 @@ holds, in the rebuilt image and in retail alike,
 The compare gives the number of selector bytes. They must directly follow the jump table, name only
 entries of that table, and be equal in both images. With the lea, the operand is the selector's
 address less low, so the record binds that lower address and the bytes are read at address + low.
+A recorded "selector_lengths" entry must equal the number that retail's compare gives.
 """
 import struct
 
@@ -161,8 +162,11 @@ def selector_data(image, address, size, site, operand, table, entries):
 
 def check_case_dispatches(rebuilt, retail, size, address, link, bindings):
     dispatches, tables = link["case_dispatches"], link.get("tables", {})
+    lengths = link.get("selector_lengths", {})
     if type(dispatches) is not dict or not dispatches:
         raise ValueError("case_dispatches maps selector symbols to checked jump tables")
+    if type(lengths) is not dict or any(n not in dispatches and n not in link.get("case_selectors", {}) for n in lengths):
+        raise ValueError("selector_lengths must give the lengths of checked selector tables")
     others = [link.get(key, {}) for key in
               ("tables", "constants", "writable_strings", "case_selectors", "interior_objects", "vtable_slots")]
     for name, table in dispatches.items():
@@ -182,3 +186,5 @@ def check_case_dispatches(rebuilt, retail, size, address, link, bindings):
         if original != selector_data(rebuilt, link["rebuilt_address"], size, sites[0],
                                      link["symbols"][name], link["symbols"][table], entries):
             raise ValueError("the selector bytes differ from retail")
+        if name in lengths and (type(lengths[name]) is not int or lengths[name] != len(original)):
+            raise ValueError("selector_lengths differs from the bounds compare in retail")

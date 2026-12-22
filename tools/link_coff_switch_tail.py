@@ -5,7 +5,9 @@ from link_x86 import link_function, region, symbol_index
 
 
 def switch_tail_site(unit):
-    """The only manifest hint is the location of the selector-address operand."""
+    """The location of the selector-address operand, the only hint that the check needs.
+
+    "coff_switch_lengths" may record what the check derives, {"table": entries, "selector": bytes}."""
     site = unit["coff_switch_tail"]
     name = unit.get("rebuilt_symbol")
     if (type(site) is not int or type(unit.get("size")) is not int or
@@ -13,6 +15,11 @@ def switch_tail_site(unit):
             not isinstance(unit.get("link_bindings"), dict) or
             {"ltcg_link", "coff_alignment", "rebuilt_offset", "rebuilt_storage_class"}.intersection(unit)):
         raise ValueError("a COFF switch tail needs a named linked function and an in-body selector operand")
+    if "coff_switch_lengths" in unit:
+        lengths = unit["coff_switch_lengths"]
+        if (type(lengths) is not dict or set(lengths) != {"table", "selector"} or
+                any(type(value) is not int or value < 1 for value in lengths.values())):
+            raise ValueError("coff_switch_lengths gives the entries of the table and the bytes of the selector")
     return site
 
 
@@ -83,4 +90,8 @@ def link_switch_tail(obj, unit, address, original, section_end, **readers):
     linked = link_function(obj, name, length, address, unit["link_bindings"], **readers)
     if linked != original[offset:offset + length]:
         raise ValueError("linked switch code, targets, selector or padding differ from retail")
+    # The code equals retail's now, so these numbers are the ones retail's compare and operands give.
+    if unit.get("coff_switch_lengths", {"table": entries, "selector": maximum + 1}) != {
+            "table": entries, "selector": maximum + 1}:
+        raise ValueError("coff_switch_lengths differs from the bounds compare in retail")
     return linked[:size]

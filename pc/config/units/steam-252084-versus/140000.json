@@ -11320,6 +11320,62 @@
     }
   },
   {
+    "id": "versus-magma-object-delete",
+    "offset": 1360112,
+    "size": 13,
+    "inputs": [
+      "src/versus_magma_object_delete.cpp"
+    ],
+    "rebuilt_symbol": "??3FMagmaAllocBase_14c100@@SAXPAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_magma_object_delete_70lx.obj src/versus_magma_object_delete.cpp",
+    "identification": "Gives an object's memory back to GMalloc; called by the unwind code of the new expressions of the Magma objects (0x2cba80, 0x2cbc40, 0x2cbd38). Class name as in versus_vd8_item_0090.cpp, invented.",
+    "link_bindings": {
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_MagmaDelete@@YAPAXH@Z",
+        "?Driver_MagmaDeleteAgain@@YAPAXH@Z"
+      ],
+      "stubs": [
+        "??0FMagmaThrowing@@QAE@H@Z",
+        "?GMagmaAllocTag@@3QBGB",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          2,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "?GMalloc@@3PAVFMalloc@@A": 268439794
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "deddfb6f37fcef4eafe9b45f8b520d9456984b1efc5e1649bdeac7179079a6f4",
+      "inputs_sha256": "6f8c0daa527e5e68be2977a31abfceeefee005d00632a807627d25da261eb2d0"
+    }
+  },
+  {
     "id": "versus-magma-system-constructor",
     "offset": 1360128,
     "size": 326,
@@ -15425,6 +15481,93 @@
     "match": {
       "bytes_sha256": "8d4020a6ced9b5801a39da79ff1979c16094a65b6cc2ec205db392d7759ce1e2",
       "inputs_sha256": "350d8af6918716bb1b8cf2ba5424fa2c87f352ff7dff51bb27a4f060cc54955d"
+    }
+  },
+  {
+    "id": "versus-bsp-light-map-size-bits",
+    "offset": 1374928,
+    "size": 12,
+    "inputs": [
+      "src/versus_bsp_light_map_bits.cpp",
+      "src/versus_texture_mipmap_link.cpp",
+      "src/versus_texture_layout.h",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/unreal_name.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_texture_format.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?GetUBits@UnnamedLightMap_10c033e0@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_bsp_light_map_bits_70l.obj src/versus_bsp_light_map_bits.cpp",
+    "identification": "Slots 18 and 19 of the light map vtables 0x10c03348 and 0x10c033e0: the number of bits in the size at 0xc. Slot name as in earlier texture units, class name a placeholder.",
+    "link_bindings": {
+      "?appCeilLogTwo@@YAEK@Z": {
+        "va": 277946448,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_LightMapBits@@YAXXZ"
+      ],
+      "stubs": [
+        "??1FMipmap@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAVUnnamedLightMap_10c033e0@@@Z",
+        "?GLogs@@3QBEB",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Load@?$TLazyArray@E@@UAEXXZ",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          4,
+          "rel32",
+          "?appCeilLogTwo@@YAEK@Z"
+        ]
+      ],
+      "symbols": {
+        "?appCeilLogTwo@@YAEK@Z": 268439600
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-texture-mipmap-link",
+        "inputs": [
+          "src/versus_texture_mipmap_link.cpp",
+          "src/versus_texture_layout.h",
+          "src/versus_build.h",
+          "src/versus_archive.h",
+          "src/unreal_types.h",
+          "src/versus_malloc.h",
+          "src/unreal_name.h",
+          "src/versus_base_texture.h",
+          "src/versus_render_resource.h",
+          "src/versus_texture_format.h",
+          "src/versus_app_memzero.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_texture_mipmap_link_ctx.obj src/versus_texture_mipmap_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "73f9dc671360d0fac79b7cfccaf134802c783a33d2304f6d48dad00177cb5278",
+      "inputs_sha256": "d206f5a5f2bbf30c50823723074c06cebcf7f32b9c01f04635cf7e1d74b008b6"
     }
   },
   {

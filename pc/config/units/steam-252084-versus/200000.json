@@ -8721,6 +8721,36 @@
     }
   },
   {
+    "id": "versus-uniaudio-set-voice-volume",
+    "offset": 2127232,
+    "size": 11,
+    "inputs": [
+      "src/versus_uniaudio_voice_forward.cpp"
+    ],
+    "rebuilt_symbol": "?SetVoiceVolume@UUNIAudioSubsystem@@UAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_uniaudio_voice_forward_70.obj src/versus_uniaudio_voice_forward.cpp",
+    "identification": "Vtable slot of UUNIAudioSubsystem: passes the volume to the device part at 0x100. Name after the function it calls.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?SetVoiceVolume@FSoundDeviceVoice@@QAEXM@Z": {
+        "va": 280025184,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b1a88b609ba51152f638e0152dc9b3a72c01c7c9a0b48bff5a5078faf3341786",
+      "inputs_sha256": "630b4abda96c409f519d7c800c4529452076aa6f2d6fb8540ce52383783c85b5"
+    }
+  },
+  {
     "id": "versus-uniaudio-set-sound-volume-207590",
     "offset": 2127248,
     "size": 95,
@@ -9281,6 +9311,71 @@
     "match": {
       "bytes_sha256": "c918ffb43884cd61874cf3bf566936004b0e2bfcd117c7ff7c13aaa46dfc76ad",
       "inputs_sha256": "1dfbc16d31b74b1381d3db9c1db03b23728bd6cc32fdc488dc3c902c008741aa"
+    }
+  },
+  {
+    "id": "versus-uniaudio-leave-voice-chat",
+    "offset": 2128720,
+    "size": 13,
+    "inputs": [
+      "src/versus_uniaudio_voice_forward.cpp"
+    ],
+    "rebuilt_symbol": "?LeaveVoiceChat@UUNIAudioSubsystem@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_uniaudio_voice_forward_70lx.obj src/versus_uniaudio_voice_forward.cpp",
+    "identification": "Vtable slot of UUNIAudioSubsystem: has the device part at 0x100 leave the voice chat. Name after the function it calls.",
+    "link_bindings": {
+      "?LeaveVoiceChat@FSoundDeviceVoice@@QAEXXZ": {
+        "va": 280024768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_VoiceForward@@YAXXZ"
+      ],
+      "stubs": [
+        "??0FVoiceChat@@QAE@PAUFVoiceSubsystem@@@Z",
+        "??1FVoiceChat@@QAE@XZ",
+        "?Escape@@YAXPAPAVFMalloc@@@Z",
+        "?Escape@@YAXPAVUUNIAudioSubsystem@@@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GVoiceEngine@@3PAVUnkEngine@@A",
+        "?SetVoiceVolume@FSoundDeviceVoice@@QAEXM@Z",
+        "?Start@FVoiceChat@@QAEXXZ",
+        "?Stop@FVoiceChat@@QAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1040,
+      "rebuilt_address": 268439568,
+      "fields": [
+        [
+          8,
+          "rel32",
+          "?LeaveVoiceChat@FSoundDeviceVoice@@QAEXXZ"
+        ]
+      ],
+      "symbols": {
+        "?LeaveVoiceChat@FSoundDeviceVoice@@QAEXXZ": 268439792
+      }
+    },
+    "ltcg_callees": [
+      "versus-sound-device-leave-voice-chat"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9086a94128ed4ef24b0f0a09c8f4d9d280d739e6c59a155ad45ad49d3d80a81f",
+      "inputs_sha256": "330cc8d5b36ad946733df2ccb96fc54d8090e5f8aa2f0076008d5ff7515f9727"
     }
   },
   {
@@ -21883,7 +21978,7 @@
     },
     "match": {
       "bytes_sha256": "ea2aeb69d9f6f1abe587a2321ed73225ec519a1ce63caba0db56f894c76c4517",
-      "inputs_sha256": "5f7926a1aacc3194eb2b9df6153e371d7424f6dca527e70e0693f9c60eed8981"
+      "inputs_sha256": "508dc04259d9fa1ffa794e72aa67232ef9d79a0eb366bee19112b94d1366163c"
     }
   },
   {

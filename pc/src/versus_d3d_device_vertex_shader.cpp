@@ -55,7 +55,8 @@ FD3DVertexShader *UD3DRenderDevice::GetVertexShader(DWORD Type,
 // Scaffolding for the link, not part of the unit.
 void Escape(const void *Pointer);
 
-void Driver_VertexShader(UD3DRenderDevice *Device, DWORD Type, const FShaderDeclaration *Declaration)
+void Driver_VertexShader(UD3DRenderDevice *Device, DWORD Type,
+    const FShaderDeclaration *Declaration)
 {
     Escape(&GMalloc);
     Escape(Device->GetVertexShader(Type, *Declaration));
