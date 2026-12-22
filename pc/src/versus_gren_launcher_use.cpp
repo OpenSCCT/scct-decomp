@@ -36,13 +36,15 @@ void ASGadGrenLauncher::execUseGren(FFrame &Stack, RESULT_DECL)
         INT Bone = ((USkeletalMeshInstance *)Pawn->MyWeapon->MeshInstance)->MatchRefBone(NAME_FX);
         FCoords Coords;
         if (Bone >= 0)
-            Coords = ((USkeletalMeshInstance *)Pawn->MyWeapon->MeshInstance)->GetBoneCoords(Bone, 1);
+            Coords = ((USkeletalMeshInstance *)Pawn->MyWeapon->MeshInstance)
+                         ->GetBoneCoords(Bone, 1);
         else
             Coords = ((USkeletalMeshInstance *)Pawn->MyWeapon->MeshInstance)->GetBoneCoords(0, 1);
         if (Pawn->SPawnType == SPAWNOFFENSE) {
             FRotator BoneRot;
             if (Bone >= 0)
-                BoneRot = ((USkeletalMeshInstance *)Pawn->MyWeapon->MeshInstance)->GetBoneRotation(Bone, 0);
+                BoneRot = ((USkeletalMeshInstance *)Pawn->MyWeapon->MeshInstance)
+                              ->GetBoneRotation(Bone, 0);
             else
                 BoneRot = FRotator(0, 0, 0);
             FRotator Direction = BoneRot;

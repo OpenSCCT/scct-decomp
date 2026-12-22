@@ -860,6 +860,66 @@
     }
   },
   {
+    "id": "versus-srp-connection-destructor",
+    "offset": 2886960,
+    "size": 191,
+    "inputs": [
+      "src/versus_srp_connection_delete.cpp",
+      "src/versus_srp_endpoint.h",
+      "src/versus_stlport_hashtable.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_srp_packet.h",
+      "src/versus_srp_owned_queue.h",
+      "src/versus_stlport_deque.h",
+      "src/versus_stlport_list.h"
+    ],
+    "rebuilt_symbol": "??1SrpConnection@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_srp_connection_delete_6xgz.obj src/versus_srp_connection_delete.cpp",
+    "identification": "Destructor of the ubi.com reliable protocol's connection: installs the vtable, closes the connection and frees its two packet lists. Identified by the vtable it installs and by its caller, the SRProtocol destructor. Class and member names are invented unless the type information names them.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L3004": {
+        "va": 280803284,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7SrpConnection@@6B@": {
+        "va": 280960984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Close@SrpConnection@@QAE_NXZ": {
+        "va": 280759872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?deallocate@?$alloc_proxy@PAU?$list_node@PAVSrpPacket@@@_STL@@U12@V?$allocator@U?$list_node@PAVSrpPacket@@@_STL@@@2@@_STL@@QAEXPAU?$list_node@PAVSrpPacket@@@2@I@Z": {
+        "va": 280760192,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b96342c7fc724c24b786d8271a404d4c021acac50fc05df23cd4a1d3d62bf4ee",
+      "inputs_sha256": "8c4e2767d02547b0ad62d7d73a79dcae936f9fbd0d994b4d28baef1b443d8358"
+    }
+  },
+  {
     "id": "versus-fd3ddynamicvertexstream-destructor-copy-2c0df0",
     "offset": 2887152,
     "size": 5,
@@ -1327,6 +1387,98 @@
     }
   },
   {
+    "id": "versus-srp-endpoint-construct",
+    "offset": 2888672,
+    "size": 260,
+    "inputs": [
+      "src/versus_srp_endpoint.cpp",
+      "src/versus_srp_endpoint.h",
+      "src/versus_stlport_hashtable.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_srp_packet.h",
+      "src/versus_srp_owned_queue.h",
+      "src/versus_stlport_deque.h",
+      "src/versus_stlport_list.h"
+    ],
+    "rebuilt_symbol": "??0SrpEndpoint@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_srp_endpoint_6xgz.obj src/versus_srp_endpoint.cpp",
+    "identification": "Constructor of the shared socket of the ubi.com reliable protocol: socket, connection map, packet queue, identifier queue and a 32-byte buffer. Identified by its caller SrpEndpoint::Open, which allocates the object. Class and member names are invented unless the type information names them.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L4542": {
+        "va": 280803439,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8SrpEndpoint@@7B@": {
+        "va": 280961040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0UbiUdpSocket@@QAE@XZ": {
+        "va": 280423968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8?$TSrpMap@PAVSrpConnection@@@@7B@": {
+        "va": 280961032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$vector_base@PAXV?$allocator@U?$pair@$$CBGPAVSrpConnection@@@_STL@@@_STL@@@_STL@@QAE@ABV?$allocator@U?$pair@$$CBGPAVSrpConnection@@@_STL@@@1@@Z": {
+        "va": 280278592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$alloc_proxy@IU?$hashtable_node@U?$pair@$$CBGPAVSrpConnection@@@_STL@@@_STL@@V?$allocator@U?$hashtable_node@U?$pair@$$CBGPAVSrpConnection@@@_STL@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$hashtable_node@U?$pair@$$CBGPAVSrpConnection@@@_STL@@@_STL@@@1@I@Z": {
+        "va": 280207424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?initialize_buckets@?$hashtable@U?$pair@$$CBGPAVSrpConnection@@@_STL@@GU?$hash@G@2@U?$select_first@U?$pair@$$CBGPAVSrpConnection@@@_STL@@G@2@U?$equal_to@G@2@V?$allocator@U?$pair@$$CBGPAVSrpConnection@@@_STL@@@2@@_STL@@AAEXI@Z": {
+        "va": 280764608,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8?$TUbiOwnedQueue@VSrpPacket@@@@7B@": {
+        "va": 280961024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$deque_base@PAVSrpPacket@@V?$allocator@PAVSrpPacket@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVSrpPacket@@@1@I@Z": {
+        "va": 280764432,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7?$TUbiOwnedQueue@VSrpPacket@@@@6B@": {
+        "va": 280961020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8?$TSrpFifo@G@@7B@": {
+        "va": 280960916,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$deque_base@GV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@I@Z": {
+        "va": 280756176,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiAllocate@@YGPAXI@Z": {
+        "va": 279385296,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "013b9813406c75b8921add3452f7848bf0c592e04c2a253244dc14a5c206c75c",
+      "inputs_sha256": "0f9078f5dfa7f9470c25e104415845ffcbc563fa515ec48852409973474dff05"
+    }
+  },
+  {
     "id": "versus-fd3ddynamicvertexstream-destructor-copy-2c14f0",
     "offset": 2888944,
     "size": 5,
@@ -1457,6 +1609,94 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-srp-endpoint-destructor",
+    "offset": 2889008,
+    "size": 283,
+    "inputs": [
+      "src/versus_srp_endpoint.cpp",
+      "src/versus_srp_endpoint.h",
+      "src/versus_stlport_hashtable.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_srp_packet.h",
+      "src/versus_srp_owned_queue.h",
+      "src/versus_stlport_deque.h",
+      "src/versus_stlport_list.h"
+    ],
+    "rebuilt_symbol": "??1SrpEndpoint@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_srp_endpoint_6xgz.obj src/versus_srp_endpoint.cpp",
+    "identification": "Destructor of the shared socket of the ubi.com reliable protocol: frees the buffer and destroys the members in reverse order. Identified by its callers SrpEndpoint::Open and Release, which free the object after it. Class and member names are invented unless the type information names them.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L5049": {
+        "va": 280803558,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$deque_iterator@G@_STL@@QAE@ABU01@@Z": {
+        "va": 280756096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?destroy@_STL@@YGXU?$deque_iterator@G@1@0@Z": {
+        "va": 280767760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$deque_base@GV?$allocator@G@_STL@@@_STL@@QAE@XZ": {
+        "va": 280765376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7?$TUbiOwnedQueue@VSrpPacket@@@@6B@": {
+        "va": 280961020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?begin@?$deque@PAVSrpPacket@@V?$allocator@PAVSrpPacket@@@_STL@@@_STL@@QAE?AU?$deque_iterator@PAVSrpPacket@@@2@XZ": {
+        "va": 280763200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Erase@?$TUbiOwnedQueue@VSrpPacket@@@@QAE?AU?$deque_iterator@PAVSrpPacket@@@_STL@@U23@0@Z": {
+        "va": 280763536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$deque@PAVSrpPacket@@V?$allocator@PAVSrpPacket@@@_STL@@@_STL@@QAE@XZ": {
+        "va": 280762992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?clear@?$hashtable@U?$pair@$$CBGPAVSrpConnection@@@_STL@@GU?$hash@G@2@U?$select_first@U?$pair@$$CBGPAVSrpConnection@@@_STL@@G@2@U?$equal_to@G@2@V?$allocator@U?$pair@$$CBGPAVSrpConnection@@@_STL@@@2@@_STL@@QAEXXZ": {
+        "va": 280765296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$vector_base@PAXV?$allocator@U?$pair@$$CBGPAVSrpConnection@@@_STL@@@_STL@@@_STL@@QAE@XZ": {
+        "va": 280756080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1UbiUdpSocket@@QAE@XZ": {
+        "va": 278302496,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8828859c799b05896985e6e56038bc5bbbb65064a5e84785d6aad7cfc8387435",
+      "inputs_sha256": "658c7b850b7642701204cc0d30f6f5626fa602b164fd7d6b77d4ff88069e6d5f"
     }
   },
   {
@@ -1660,6 +1900,116 @@
     }
   },
   {
+    "id": "versus-srp-owned-packet-queue-destructor",
+    "offset": 2889920,
+    "size": 427,
+    "inputs": [
+      "src/versus_srp_owned_queue_erase.cpp",
+      "src/versus_srp_endpoint.h",
+      "src/versus_stlport_hashtable.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_srp_packet.h",
+      "src/versus_srp_owned_queue.h",
+      "src/versus_stlport_deque.h",
+      "src/versus_stlport_list.h"
+    ],
+    "rebuilt_symbol": "??1?$TUbiOwnedQueue@VSrpPacket@@@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_srp_owned_queue_erase_6xgz.obj src/versus_srp_owned_queue_erase.cpp",
+    "identification": "Destructor of the ubi.com queue that owns its packets: deletes every packet, then frees the deque's blocks. Identified by the vtable it installs and its deleting destructor at 0x2c1510. The type information calls the class clPointerDeque; the name here is invented.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L2998": {
+        "va": 280803647,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7?$TUbiOwnedQueue@VSrpPacket@@@@6B@": {
+        "va": 280961020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?begin@?$deque@PAVSrpPacket@@V?$allocator@PAVSrpPacket@@@_STL@@@_STL@@QAE?AU?$deque_iterator@PAVSrpPacket@@@2@XZ": {
+        "va": 280763200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$deque_iterator@PAVSrpPacket@@@_STL@@QAE@ABU01@@Z": {
+        "va": 280756096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?erase@?$deque@PAVSrpPacket@@V?$allocator@PAVSrpPacket@@@_STL@@@_STL@@QAE?AU?$deque_iterator@PAVSrpPacket@@@2@U32@0@Z": {
+        "va": 280765664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c2aca06ba0ca92e948e0257595a8ed47a9b4463e91865133dc85aa532815128d",
+      "inputs_sha256": "1152afd701938f2c8bc5e4f75de877e7bfaaf4cedf1e85d96c171d31a886f9d7"
+    }
+  },
+  {
+    "id": "versus-srp-packet-queue-destructor",
+    "offset": 2890352,
+    "size": 199,
+    "inputs": [
+      "src/versus_srp_packet_queue.cpp",
+      "src/versus_stlport_deque.h",
+      "src/versus_stlport_memory.h"
+    ],
+    "rebuilt_symbol": "??1?$deque@PAVSrpPacket@@V?$allocator@PAVSrpPacket@@@_STL@@@_STL@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_srp_packet_queue_6xgz.obj src/versus_srp_packet_queue.cpp",
+    "identification": "Destructor of STLport's deque of packet pointers: destroys the (trivial) elements and frees the blocks and the map. The type information names _STL::deque; the element class name is invented.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L1658": {
+        "va": 280803576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$deque_iterator@PAVSrpPacket@@@_STL@@QAE@ABU01@@Z": {
+        "va": 280756096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "85ccc140dbec823858623d7c27b271fd6ab46d795f5101c48e658044521a1ce2",
+      "inputs_sha256": "ef34996253a5927c48f26bb8739cc76d0d551d78db866783761e7d9af38ba709"
+    }
+  },
+  {
     "id": "versus-srp-packet-queue-begin",
     "offset": 2890560,
     "size": 33,
@@ -1685,6 +2035,66 @@
         "/GX",
         "/Gz"
       ]
+    }
+  },
+  {
+    "id": "versus-srp-endpoint-map-construct",
+    "offset": 2890608,
+    "size": 180,
+    "inputs": [
+      "src/versus_srp_endpoint_map.cpp",
+      "src/versus_srp_endpoint.h",
+      "src/versus_stlport_hashtable.h",
+      "src/versus_stlport_vector.h",
+      "src/versus_stlport_memory.h",
+      "src/versus_srp_packet.h",
+      "src/versus_srp_owned_queue.h",
+      "src/versus_stlport_deque.h",
+      "src/versus_stlport_list.h"
+    ],
+    "rebuilt_symbol": "??0?$hash_map@GPAVSrpEndpoint@@U?$hash@G@_STL@@U?$equal_to@G@3@V?$allocator@U?$pair@$$CBGPAVSrpEndpoint@@@_STL@@@3@@_STL@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_srp_endpoint_map_6xgz.obj src/versus_srp_endpoint_map.cpp",
+    "identification": "Default constructor of STLport's hash_map from a port to its shared socket, made with 100 buckets. Identified by its caller SrpEndpoint::Open. The value class name is invented.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L3899": {
+        "va": 280803694,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?List@?$prime_list@_N@_STL@@2QBIB": {
+        "va": 280961048,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?lower_bound@_STL@@YGPBIPBI0ABIU?$less@I@1@PAH@Z": {
+        "va": 280768592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?reserve@?$vector@PAXV?$allocator@U?$pair@$$CBGPAVSrpEndpoint@@@_STL@@@_STL@@@_STL@@QAEXI@Z": {
+        "va": 280766624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?fill_insert@?$vector@PAXV?$allocator@U?$pair@$$CBGPAVSrpEndpoint@@@_STL@@@_STL@@@_STL@@QAEXPAPAXIABQAX@Z": {
+        "va": 280766720,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6901e2c30f116fdecb6a34630c6d8ca95943681bf06e02001e4f483b98da5dc4",
+      "inputs_sha256": "cd8880ab7ae8a52f619916e6e0f05498d7cb7f356a67b7da61f8a99bf3acf170"
     }
   },
   {
@@ -6805,6 +7215,71 @@
     }
   },
   {
+    "id": "versus-ubi-create-cd-key-process-unwind",
+    "offset": 2900064,
+    "size": 64,
+    "rebuilt_symbol": "__ehhandler$?UbiCreateCdKeyProcess@@YGPAVCCDKeyProcess@@G@Z",
+    "inputs": [
+      "src/versus_ubi_cd_key_process_create.cpp",
+      "src/versus_ubi_cd_key_client.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_pointer_map.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_create_6xgz.obj src/versus_ubi_cd_key_process_create.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "identification": "Unwind section of versus-ubi-create-cd-key-process: the frame handler stub that function installs, at VA 0x10bc4096, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??3OverrideAllocOperators@ExtAlloc@@SGXPAX@Z": {
+        "va": 280189680,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1OverrideAllocOperators@ExtAlloc@@IAE@XZ": {
+        "va": 278302496,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$Allocator@U?$pair@QAXPAVCCDKeyProcess@@@_STL@@@ExtAlloc@@QAE@XZ": {
+        "va": 278302496,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T6213": {
+        "va": 281100540,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "78533e64eec0533f8500bdfae9c97a354ee4449d531e5fe8e5f9aefa2fd72098",
+      "inputs_sha256": "a04f67a3dbe894b3b497a9624120389ff06cbb685012ee03091e84d9babda0a9"
+    }
+  },
+  {
     "id": "versus-owned-map-destructor-235bd0-unwind",
     "offset": 2900128,
     "size": 57,
@@ -7842,6 +8317,66 @@
     "match": {
       "bytes_sha256": "4307cdd1a64b99e4568fd9d03ecc82c82cb4ef3b4dcaaf2f820d3679b6add7bb",
       "inputs_sha256": "e5ff286a8033ca34538e3dd5fa17ec8146ebd9b06c9d0fe2721ba27446f8468e"
+    }
+  },
+  {
+    "id": "versus-ubi-owned-list-destructor-239a60-unwind",
+    "offset": 2902752,
+    "size": 49,
+    "rebuilt_symbol": "__ehhandler$??1?$clPointerList@PAVclData@@@@UAE@XZ",
+    "inputs": [
+      "src/versus_ubi_cd_key_process.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_cd_key_process_6xgz.obj src/versus_ubi_cd_key_process.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "identification": "Unwind section of versus-ubi-owned-list-destructor-239a60: the frame handler stub that function installs, at VA 0x10bc4b07, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??1?$list@PAVclData@@@ExtAlloc@@QAE@XZ": {
+        "va": 280216016,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T14725": {
+        "va": 281102732,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "2709466c38015367686b26f74e40ab450172245aa2bb6bb937046900bf6ce779",
+      "inputs_sha256": "6cd426ac036256c8336048a07d33526fe15887e889bdfc883b5b2fdf5ab09ffe"
     }
   },
   {
@@ -11571,6 +12106,70 @@
     }
   },
   {
+    "id": "ubi-lobby-events-on-message40-24a830-unwind",
+    "offset": 2908624,
+    "size": 206,
+    "rebuilt_symbol": "__ehhandler$?OnMessage40@LobbyClient@@QAE_NXZ",
+    "inputs": [
+      "src/versus_ubi_lobby_room_members.cpp",
+      "src/versus_ubi_lobby_events.h",
+      "src/versus_ubi_lobby_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_ubi_lobby_room_members_6gxgzzp4.obj src/versus_ubi_lobby_room_members.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz",
+        "/Zp4"
+      ]
+    },
+    "identification": "Unwind section of ubi-lobby-events-on-message40-24a830: the frame handler stub that function installs, at VA 0x10bc6294, and the funclets before it that its FuncInfo names. Rebuilt with that function. This source has one more, unread, local than the function's own record: the funclets' stack slots show it. The function is byte-exact in this build too.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??_DclDataList@@QAEXXZ": {
+        "va": 280207024,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1clData@@UAE@XZ": {
+        "va": 280438560,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$list@PAVclData@@@ExtAlloc@@QAE@XZ": {
+        "va": 280216016,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T4003": {
+        "va": 281111156,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "cc98decdd20957c71a86276223810fab691b1106ac111be15a4bb6b14b6b96df",
+      "inputs_sha256": "3b6fbf2362eb12d21ff47057fadfec7c4d439d0919a4aaf555f2c766175f0e37"
+    }
+  },
+  {
     "id": "ubi-lobby-events-on-message42-24ab60-unwind",
     "offset": 2908832,
     "size": 42,
@@ -12002,6 +12601,76 @@
     "match": {
       "bytes_sha256": "46790b917a2f59bd9adc18822771b7a8cad9979177b5adf72a5d966b51afeb09",
       "inputs_sha256": "4e5630fd783d2f28e30ea0ab93ea5ab31e1bc205b2837ddbe9ae30ee0327a1af"
+    }
+  },
+  {
+    "id": "ubi-message-queue-first-type-24c0b0-unwind",
+    "offset": 2909280,
+    "size": 81,
+    "rebuilt_symbol": "__ehhandler$?GetFirstType@CMsgQueue@@QAEGXZ",
+    "inputs": [
+      "src/versus_ubi_message_queue_first_type.cpp",
+      "src/versus_ubi_connection.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_pointer_list.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /G5 /GX /Gz /Zp4 /c /Folocal/versus_ubi_message_queue_first_type_6ggxgzzp4.obj src/versus_ubi_message_queue_first_type.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/G5",
+        "/GX",
+        "/Gz",
+        "/Zp4"
+      ]
+    },
+    "identification": "Unwind section of ubi-message-queue-first-type-24c0b0: the frame handler stub that function installs, at VA 0x10bc64a7, and the funclets before it that its FuncInfo names. Rebuilt with that function. This source keeps the list's first iterator in a local, unlike the function's own record: the funclets' stack slots show it. The function is byte-exact in this build too.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??1clData@@UAE@XZ": {
+        "va": 280438560,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$Allocator@PAVclData@@@ExtAlloc@@QAE@XZ": {
+        "va": 278302496,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??_DclDataList@@QAEXXZ": {
+        "va": 280207024,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$list@PAVclData@@@ExtAlloc@@QAE@XZ": {
+        "va": 280216016,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T5457": {
+        "va": 281111772,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "3ad26726efb2645d2325fcd1f18f2ab939368a038d24d6573554457fc4048b94",
+      "inputs_sha256": "7a34414d8ef6955dedc9279b04d958cb5cdd16503feec59f4dd8d550cbd6d549"
     }
   },
   {
@@ -13820,6 +14489,67 @@
     }
   },
   {
+    "id": "versus-ubi-service-proxy-fail-server-unwind",
+    "offset": 2912512,
+    "size": 66,
+    "rebuilt_symbol": "__ehhandler$?FailServer@ServiceProxy@@QAE_NGH@Z",
+    "inputs": [
+      "src/versus_ubi_service_proxy_fail_server.cpp",
+      "src/versus_ubi_service_proxy.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_service_proxy_fail_server_6xgz.obj src/versus_ubi_service_proxy_fail_server.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "identification": "Unwind section of versus-ubi-service-proxy-fail-server: the frame handler stub that function installs, at VA 0x10bc7138, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??1clData@@UAE@XZ": {
+        "va": 280438560,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??_DclDataList@@QAEXXZ": {
+        "va": 280207024,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T4690": {
+        "va": 281115140,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "13e582bbcc253e68eaf580f7807512089b307e3ccfe94466dd83c3867e859d85",
+      "inputs_sha256": "f06cd10ef2c339cb83dcaad79db336e4ed8c57f4491d1805a2cf7b46b1162091"
+    }
+  },
+  {
     "id": "versus-ubi-group-manager-queue-join-refused-unwind",
     "offset": 2912592,
     "size": 97,
@@ -14166,6 +14896,77 @@
     "match": {
       "bytes_sha256": "7f5f5ed7d81275c8ee2cfa1147091eb7af21716183c85915c8180aec3e613e02",
       "inputs_sha256": "608d39c711bf9cae2a8623e38d636032679957f7cfc8d40f46822c4cd16cef9c"
+    }
+  },
+  {
+    "id": "versus-ubi-ladder-ask-service-254230-unwind",
+    "offset": 2913024,
+    "size": 143,
+    "rebuilt_symbol": "__ehhandler$?AskService@LadderClient@@QAE_NXZ",
+    "inputs": [
+      "src/versus_ubi_ladder_ask_service.cpp",
+      "src/versus_ubi_ladder_client.h",
+      "src/versus_ubi_router_services.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_ladder_request.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /G5 /GX /Gz /c /Folocal/versus_ubi_ladder_ask_service_6ggxgz.obj src/versus_ubi_ladder_ask_service.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/G5",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "identification": "Unwind section of versus-ubi-ladder-ask-service-254230: the frame handler stub that function installs, at VA 0x10bc7385, and the funclets before it that its FuncInfo names. Rebuilt with that function. This source keeps the answer of IsConnected in a local, unlike the function's own record: the funclets' stack slots show one more local. The function is byte-exact in this build too.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??1OverrideAllocOperators@ExtAlloc@@IAE@XZ": {
+        "va": 278302496,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1clData@@UAE@XZ": {
+        "va": 280438560,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??_DclDataList@@QAEXXZ": {
+        "va": 280207024,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$list@PAVclData@@@ExtAlloc@@QAE@XZ": {
+        "va": 280216016,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T4905": {
+        "va": 281115944,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "79ae77121770a6ad884a6513f89a0540b70a31f41bfb72c421140ccc1f860882",
+      "inputs_sha256": "60e47c2ad7df6e2dc7bf572c25d9e8b44d413f3c05a929529afec3704818963d"
     }
   },
   {
@@ -15314,6 +16115,68 @@
     }
   },
   {
+    "id": "versus-ubi-lobby-servers-remove-server-258670-unwind",
+    "offset": 2915008,
+    "size": 66,
+    "rebuilt_symbol": "__ehhandler$?RemoveServer@CLobbySrvConnectionList@@QAE_NH@Z",
+    "inputs": [
+      "src/versus_ubi_lobby_servers_remove.cpp",
+      "src/versus_ubi_lobby_servers.h",
+      "src/versus_ubi_server_stl.h",
+      "src/versus_ubi_address_map.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_pointer_list.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_servers_remove_6xgz.obj src/versus_ubi_lobby_servers_remove.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "identification": "Unwind section of versus-ubi-lobby-servers-remove-server-258670: the frame handler stub that function installs, at VA 0x10bc7af8, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??1clData@@UAE@XZ": {
+        "va": 280438560,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??_DclDataList@@QAEXXZ": {
+        "va": 280207024,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T6513": {
+        "va": 281117796,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "46393b60881b984273424223a12de8145cad6f9be8637bd91b720c9e6a650aa9",
+      "inputs_sha256": "33b62af8b8bfb9b2ffc043857faf3f65c98473baa34116e9efc793ae7ca4d1c1"
+    }
+  },
+  {
     "id": "versus-ubi-lobby-connection-send-to-server-unwind",
     "offset": 2915248,
     "size": 136,
@@ -15363,7 +16226,7 @@
     },
     "match": {
       "bytes_sha256": "e0afe7ff27db336baf1377c7c9d5c24864f0f2fe06f5e87460768923134a625c",
-      "inputs_sha256": "d977205e6188785186e461fcb5058c8258a1f87d189eb0bae7213a7294dae93c"
+      "inputs_sha256": "d54302962bb7808955a130fa438b7c585d20fe62b63440ce03a0a2b83c794f5b"
     }
   },
   {
@@ -17198,6 +18061,74 @@
     }
   },
   {
+    "id": "versus-cl-connect-elem-handle-session-key-unwind",
+    "offset": 2917936,
+    "size": 214,
+    "rebuilt_symbol": "__ehhandler$?HandleSessionKey@clConnectElem@@AAEXPBVclDataList@@@Z",
+    "inputs": [
+      "src/versus_ubi_session_key_receive.cpp",
+      "src/versus_ubi_connect_elem.h",
+      "src/versus_cl_message.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_fifo.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_session_key_receive_6ggxgz.obj src/versus_ubi_session_key_receive.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "identification": "Unwind section of versus-cl-connect-elem-handle-session-key: the frame handler stub that function installs, at VA 0x10bc86fc, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??1clData@@UAE@XZ": {
+        "va": 280438560,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??_DclDataList@@QAEXXZ": {
+        "va": 280207024,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$list@PAVclData@@@ExtAlloc@@QAE@XZ": {
+        "va": 280216016,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T7218": {
+        "va": 281121260,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "19d00838f2f0adb6066763e3b04b4d9af7f0c2c1d6af29b53db53016a4d3bdfc",
+      "inputs_sha256": "c759192af8ea9ee01e8e2f552f1ae01696c4b9f89bb062b7769a146a431eebe0"
+    }
+  },
+  {
     "id": "versus-cl-connect-elem-send-keys-unwind",
     "offset": 2918160,
     "size": 97,
@@ -17258,6 +18189,63 @@
     "match": {
       "bytes_sha256": "6cefbc12c31920c13bc661a6d7434daa8c51430e465c2c8eb4f83682c440b197",
       "inputs_sha256": "842c960dbc2a758faf39b6b6214ebabd0f8d9e758070383fc427bd7d42bdfc7e"
+    }
+  },
+  {
+    "id": "versus-ubi-owned-list-destructor-25ed70-unwind",
+    "offset": 2918272,
+    "size": 49,
+    "rebuilt_symbol": "__ehhandler$??1?$clPointerList@PAVclGameMessage@@@@UAE@XZ",
+    "inputs": [
+      "src/versus_ubi_pointer_list_destructors.cpp",
+      "src/versus_cl_message.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_fifo.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_pointer_list_destructors_6ggxgz.obj src/versus_ubi_pointer_list_destructors.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "identification": "Unwind section of versus-ubi-owned-list-destructor-25ed70: the frame handler stub that function installs, at VA 0x10bc87a7, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??1?$list@PAVclGameMessage@@@ExtAlloc@@QAE@XZ": {
+        "va": 280216016,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T5412": {
+        "va": 281121536,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "083308e83a7947df1ec4b9a465403d7bae539d3303ded8807d3dca557f562755",
+      "inputs_sha256": "66ecb8b0bcfaac6f1e23a12dc702cf7530d96efd5215c8255da3a5d1141a6cb9"
     }
   },
   {
@@ -19439,6 +20427,62 @@
     }
   },
   {
+    "id": "versus-ubi-owned-list-destructor-26d1c0-unwind",
+    "offset": 2921280,
+    "size": 49,
+    "rebuilt_symbol": "__ehhandler$??1?$clPointerList@PAVclProxyMessage@@@@UAE@XZ",
+    "inputs": [
+      "src/versus_ubi_proxy_message_list.cpp",
+      "src/versus_ubi_proxy_connection.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_pointer_list.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_proxy_message_list_6ggxgz.obj src/versus_ubi_proxy_message_list.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "identification": "Unwind section of versus-ubi-owned-list-destructor-26d1c0: the frame handler stub that function installs, at VA 0x10bc9367, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??1?$list@PAVclProxyMessage@@@ExtAlloc@@QAE@XZ": {
+        "va": 280216016,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T4518": {
+        "va": 281124432,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "ee43178f187437511571ab1f7588098755e3144df7ed4a03caaa11047fb7bf8f",
+      "inputs_sha256": "d4d2af4fb77bae75a6cbb4dc943c1ea64e50a5959a187f9bef4c1bd0283dc216"
+    }
+  },
+  {
     "id": "versus-ubi-proxy-message-destructor-unwind",
     "offset": 2921344,
     "size": 57,
@@ -19641,6 +20685,71 @@
     }
   },
   {
+    "id": "versus-ubi-match-results-store-unwind",
+    "offset": 2921568,
+    "size": 73,
+    "rebuilt_symbol": "__ehhandler$?Store@clMatchResults@@QAEPAVclDataList@@PAV2@@Z",
+    "inputs": [
+      "src/versus_ubi_results_store.cpp",
+      "src/versus_ubi_result_data.h",
+      "src/versus_ubi_result_stl.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_match_players.h",
+      "src/versus_ubi_player_results.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_results_store_6ggxgz.obj src/versus_ubi_results_store.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "identification": "Unwind section of versus-ubi-match-results-store: the frame handler stub that function installs, at VA 0x10bc949f, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??1clData@@UAE@XZ": {
+        "va": 280438560,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??_DclDataList@@QAEXXZ": {
+        "va": 280207024,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$list@PAVclData@@@ExtAlloc@@QAE@XZ": {
+        "va": 280216016,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T4376": {
+        "va": 281124696,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "00ceb5d05db2a2e3cd19e29f210ca3205b7b92ddd7cb792318150e1105690ced",
+      "inputs_sha256": "bd1af3d24a58235337c483629f862e84665b69da095b82038001fce66899c808"
+    }
+  },
+  {
     "id": "versus-ubi-match-results-make-pair-unwind",
     "offset": 2921648,
     "size": 18,
@@ -19805,6 +20914,71 @@
     "match": {
       "bytes_sha256": "eafbd3ec869d61e1c3c25d7222ab58b36d6781a48d378732197c8b6af6698456",
       "inputs_sha256": "ec52e4267894fe18c8ab286547a57659f3469224d26c4f6dfb556b1667e6d656"
+    }
+  },
+  {
+    "id": "versus-ubi-player-results-store-unwind",
+    "offset": 2921776,
+    "size": 73,
+    "rebuilt_symbol": "__ehhandler$?Store@clPlayerResults@@QAEPAVclDataList@@PAV2@@Z",
+    "inputs": [
+      "src/versus_ubi_results_store.cpp",
+      "src/versus_ubi_result_data.h",
+      "src/versus_ubi_result_stl.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_ubi_match_players.h",
+      "src/versus_ubi_player_results.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_results_store_6ggxgz.obj src/versus_ubi_results_store.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "identification": "Unwind section of versus-ubi-player-results-store: the frame handler stub that function installs, at VA 0x10bc956f, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??1clData@@UAE@XZ": {
+        "va": 280438560,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??_DclDataList@@QAEXXZ": {
+        "va": 280207024,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$list@PAVclData@@@ExtAlloc@@QAE@XZ": {
+        "va": 280216016,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T4660": {
+        "va": 281125048,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "90f93d47888ec875bdc532bee83a013aacc7e511ae70e16c71d6f2c81c5018eb",
+      "inputs_sha256": "34f3c795fee056bb487a7e894531811e6a3438251720e4066040117936b9ea1f"
     }
   },
   {
@@ -19992,28 +21166,27 @@
     }
   },
   {
-    "id": "versus-cl-data-list-copy-constructor-2706c0-unwind",
-    "offset": 2922112,
-    "size": 247,
-    "rebuilt_symbol": "__ehhandler$??0clDataList@@QAE@ABV0@@Z",
+    "id": "versus-ubi-owned-list-destructor-2702d0-unwind",
+    "offset": 2922048,
+    "size": 49,
+    "rebuilt_symbol": "__ehhandler$??1?$clPointerList@PAVclMemoryElement@@@@UAE@XZ",
     "inputs": [
-      "src/versus_ubi_data_list.cpp",
-      "src/versus_ubi_data_list.h",
-      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_pointer_list_destructors.cpp",
+      "src/versus_cl_message.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
       "src/versus_ubi_stl.h",
       "src/versus_ubi_pointer_list.h",
-      "src/versus_ubi_data_serialize.h"
+      "src/versus_ubi_fifo.h"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_pointer_list_destructors_6ggxgz.obj src/versus_ubi_pointer_list_destructors.cpp",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
       "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
       "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
       "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
-      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
-      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
       "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
       "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
       "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
@@ -20025,40 +21198,18 @@
       "flags": [
         "/O2",
         "/GX",
-        "/Gz",
-        "/Ycversus_ubi_data_list.h",
-        "/Fplocal/u10_list.pch"
+        "/Gz"
       ]
     },
-    "identification": "Unwind section of versus-cl-data-list-copy-constructor-2706c0: the frame handler stub that function installs, at VA 0x10bc976d, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "identification": "Unwind section of versus-ubi-owned-list-destructor-2702d0: the frame handler stub that function installs, at VA 0x10bc9667, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
     "coff_unwind_section": true,
     "link_bindings": {
-      "??1OverrideAllocOperators@ExtAlloc@@IAE@XZ": {
-        "va": 278302496,
+      "??1?$list@PAVclMemoryElement@@@ExtAlloc@@QAE@XZ": {
+        "va": 280216016,
         "basis": "Retail operand of the complete unwind section."
       },
-      "??1clData@@UAE@XZ": {
-        "va": 280438560,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1?$clPointerList@PAVclData@@@@UAE@XZ": {
-        "va": 280205920,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??3OverrideAllocOperators@ExtAlloc@@SGXPAX@Z": {
-        "va": 280189680,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@QAE@XZ": {
-        "va": 280748064,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1?$vector@D@ExtAlloc@@QAE@XZ": {
-        "va": 280756080,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "$T5365": {
-        "va": 281125460,
+      "$T5105": {
+        "va": 281125260,
         "basis": "Retail operand of the complete unwind section."
       },
       "___CxxFrameHandler": {
@@ -20067,367 +21218,15 @@
       }
     },
     "match": {
-      "bytes_sha256": "d426977466c64f58cbc5af96cf730e9dfa16ac9ec236178268707f4529629573",
-      "inputs_sha256": "03cc74dfe405d0c3b40c5f29641a4433590168cd409f12c08c53e40f8d3e966b"
+      "bytes_sha256": "445cebad8f9b52a6091b0441a75ca6b98c33ba73db2fe685683638c1a5481019",
+      "inputs_sha256": "bdeffaf2ed53f838a7c8ed1a3332ffe9cb9295dd2f98dddab2f800da2cc58f46"
     }
   },
   {
-    "id": "versus-cl-data-list-assign-270a20-unwind",
-    "offset": 2922368,
-    "size": 202,
-    "rebuilt_symbol": "__ehhandler$?Assign@clDataList@@QAEXABV1@@Z",
-    "inputs": [
-      "src/versus_ubi_data_list.cpp",
-      "src/versus_ubi_data_list.h",
-      "src/versus_ubi_data_text.h",
-      "src/versus_ubi_stl.h",
-      "src/versus_ubi_pointer_list.h",
-      "src/versus_ubi_data_serialize.h"
-    ],
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
-    "system_headers": {
-      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
-      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
-      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
-      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
-      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
-      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
-      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
-      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
-      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
-      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-unwind.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz",
-        "/Ycversus_ubi_data_list.h",
-        "/Fplocal/u10_list.pch"
-      ]
-    },
-    "identification": "Unwind section of versus-cl-data-list-assign-270a20: the frame handler stub that function installs, at VA 0x10bc9840, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
-    "coff_unwind_section": true,
-    "link_bindings": {
-      "??3OverrideAllocOperators@ExtAlloc@@SGXPAX@Z": {
-        "va": 280189680,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1OverrideAllocOperators@ExtAlloc@@IAE@XZ": {
-        "va": 278302496,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1clData@@UAE@XZ": {
-        "va": 280438560,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@QAE@XZ": {
-        "va": 280748064,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1?$vector@D@ExtAlloc@@QAE@XZ": {
-        "va": 280756080,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "$T5650": {
-        "va": 281125592,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "___CxxFrameHandler": {
-        "va": 280509012,
-        "basis": "Retail operand of the complete unwind section."
-      }
-    },
-    "match": {
-      "bytes_sha256": "6f71eda88ed64ef8873cff766850ee2afa38cfb4afacda17bf332e50fbcb46dc",
-      "inputs_sha256": "daa8eef54d266bd9c904353f1ac2abd9ae747cf8ccaea2806cc038e86347a22f"
-    }
-  },
-  {
-    "id": "versus-cl-data-list-format-all-270d50-unwind",
-    "offset": 2922576,
-    "size": 34,
-    "rebuilt_symbol": "__ehhandler$?FormatAll@clDataList@@UBEXAAV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@I@Z",
-    "inputs": [
-      "src/versus_ubi_data_list.cpp",
-      "src/versus_ubi_data_list.h",
-      "src/versus_ubi_data_text.h",
-      "src/versus_ubi_stl.h",
-      "src/versus_ubi_pointer_list.h",
-      "src/versus_ubi_data_serialize.h"
-    ],
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
-    "system_headers": {
-      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
-      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
-      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
-      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
-      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
-      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
-      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
-      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
-      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
-      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-unwind.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz",
-        "/Ycversus_ubi_data_list.h",
-        "/Fplocal/u10_list.pch"
-      ]
-    },
-    "identification": "Unwind section of versus-cl-data-list-format-all-270d50: the frame handler stub that function installs, at VA 0x10bc9868, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
-    "coff_unwind_section": true,
-    "link_bindings": {
-      "??1?$Allocator@D@ExtAlloc@@QAE@XZ": {
-        "va": 278302496,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1?$_String_base@DV?$Allocator@D@ExtAlloc@@@_STL@@QAE@XZ": {
-        "va": 280748064,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@QAE@XZ": {
-        "va": 280748064,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "$T6052": {
-        "va": 281125652,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "___CxxFrameHandler": {
-        "va": 280509012,
-        "basis": "Retail operand of the complete unwind section."
-      }
-    },
-    "match": {
-      "bytes_sha256": "a0fdc6cde7f5e7dd10c68816783831b6b6d0451a448011ee9d357a8403f8908e",
-      "inputs_sha256": "29f5064adcded3ac399b1f5b8571241ca7b769f5e84291e970dc62216e37eac7"
-    }
-  },
-  {
-    "id": "versus-cl-data-list-add-text-271150-unwind",
-    "offset": 2922624,
-    "size": 44,
-    "rebuilt_symbol": "__ehhandler$?Add@clDataList@@QAEXPBD@Z",
-    "inputs": [
-      "src/versus_ubi_data_list.cpp",
-      "src/versus_ubi_data_list.h",
-      "src/versus_ubi_data_text.h",
-      "src/versus_ubi_stl.h",
-      "src/versus_ubi_pointer_list.h",
-      "src/versus_ubi_data_serialize.h"
-    ],
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
-    "system_headers": {
-      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
-      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
-      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
-      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
-      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
-      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
-      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
-      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
-      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
-      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-unwind.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz",
-        "/Ycversus_ubi_data_list.h",
-        "/Fplocal/u10_list.pch"
-      ]
-    },
-    "identification": "Unwind section of versus-cl-data-list-add-text-271150: the frame handler stub that function installs, at VA 0x10bc98a2, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
-    "coff_unwind_section": true,
-    "link_bindings": {
-      "??3OverrideAllocOperators@ExtAlloc@@SGXPAX@Z": {
-        "va": 280189680,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1clData@@UAE@XZ": {
-        "va": 280438560,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1?$Allocator@D@ExtAlloc@@QAE@XZ": {
-        "va": 278302496,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1?$_String_base@DV?$Allocator@D@ExtAlloc@@@_STL@@QAE@XZ": {
-        "va": 280748064,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "$T6912": {
-        "va": 281125772,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "___CxxFrameHandler": {
-        "va": 280509012,
-        "basis": "Retail operand of the complete unwind section."
-      }
-    },
-    "match": {
-      "bytes_sha256": "91b6fe0fbbec68554bfdd2730546fa7d7d5dd7b62fc0d2beb7a681d8cefbd758",
-      "inputs_sha256": "4459aa25b27e8716bf71f10ceff8991f0cc7aeb7c5a14eeaed7de982c8cbbdec"
-    }
-  },
-  {
-    "id": "versus-cl-data-list-add-string-271250-unwind",
-    "offset": 2922672,
-    "size": 36,
-    "rebuilt_symbol": "__ehhandler$?Add@clDataList@@QAEXABV?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@Z",
-    "inputs": [
-      "src/versus_ubi_data_list.cpp",
-      "src/versus_ubi_data_list.h",
-      "src/versus_ubi_data_text.h",
-      "src/versus_ubi_stl.h",
-      "src/versus_ubi_pointer_list.h",
-      "src/versus_ubi_data_serialize.h"
-    ],
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
-    "system_headers": {
-      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
-      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
-      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
-      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
-      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
-      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
-      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
-      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
-      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
-      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-unwind.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz",
-        "/Ycversus_ubi_data_list.h",
-        "/Fplocal/u10_list.pch"
-      ]
-    },
-    "identification": "Unwind section of versus-cl-data-list-add-string-271250: the frame handler stub that function installs, at VA 0x10bc98ca, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
-    "coff_unwind_section": true,
-    "link_bindings": {
-      "??3OverrideAllocOperators@ExtAlloc@@SGXPAX@Z": {
-        "va": 280189680,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1clData@@UAE@XZ": {
-        "va": 280438560,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1?$Allocator@D@ExtAlloc@@QAE@XZ": {
-        "va": 278302496,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "$T7132": {
-        "va": 281125824,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "___CxxFrameHandler": {
-        "va": 280509012,
-        "basis": "Retail operand of the complete unwind section."
-      }
-    },
-    "match": {
-      "bytes_sha256": "98a3d2868dd8b6b7e2a8c0dcb4aa92474736f3c1df5e401ea9643054f0977e44",
-      "inputs_sha256": "52cb23bf6aac38987d10e75d684a7207580caef9c40628233e60685fdb77bd28"
-    }
-  },
-  {
-    "id": "versus-cl-data-list-add-bytes-2713a0-unwind",
-    "offset": 2922720,
-    "size": 36,
-    "rebuilt_symbol": "__ehhandler$?Add@clDataList@@QAEXPBDI@Z",
-    "inputs": [
-      "src/versus_ubi_data_list.cpp",
-      "src/versus_ubi_data_list.h",
-      "src/versus_ubi_data_text.h",
-      "src/versus_ubi_stl.h",
-      "src/versus_ubi_pointer_list.h",
-      "src/versus_ubi_data_serialize.h"
-    ],
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
-    "system_headers": {
-      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
-      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
-      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
-      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
-      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
-      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
-      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
-      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
-      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
-      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-unwind.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz",
-        "/Ycversus_ubi_data_list.h",
-        "/Fplocal/u10_list.pch"
-      ]
-    },
-    "identification": "Unwind section of versus-cl-data-list-add-bytes-2713a0: the frame handler stub that function installs, at VA 0x10bc98fa, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
-    "coff_unwind_section": true,
-    "link_bindings": {
-      "??3OverrideAllocOperators@ExtAlloc@@SGXPAX@Z": {
-        "va": 280189680,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1clData@@UAE@XZ": {
-        "va": 280438560,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1?$Allocator@D@ExtAlloc@@QAE@XZ": {
-        "va": 278302496,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "$T7273": {
-        "va": 281125876,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "___CxxFrameHandler": {
-        "va": 280509012,
-        "basis": "Retail operand of the complete unwind section."
-      }
-    },
-    "match": {
-      "bytes_sha256": "dc7d42255481f42247515f21f4e29608995683f99b9379a7c6f597a3ffac34e0",
-      "inputs_sha256": "7f34c7b3e642118bb415b628bd990d0bb49aef535e58c436211b199266a12119"
-    }
-  },
-  {
-    "id": "versus-cl-data-list-get-characters-2719b0-unwind",
-    "offset": 2922768,
+    "id": "versus-cl-data-list-get-cut-text-271aa0-unwind",
+    "offset": 2922832,
     "size": 53,
-    "rebuilt_symbol": "__ehhandler$?GetText@clDataList@@QBE_NPADI@Z",
+    "rebuilt_symbol": "__ehhandler$?GetText@clDataList@@QBE_NPADII@Z",
     "inputs": [
       "src/versus_ubi_data_list.cpp",
       "src/versus_ubi_data_list.h",
@@ -20437,7 +21236,7 @@
       "src/versus_ubi_data_serialize.h"
     ],
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6xgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -20462,15 +21261,11 @@
         "/Fplocal/u10_list.pch"
       ]
     },
-    "identification": "Unwind section of versus-cl-data-list-get-characters-2719b0: the frame handler stub that function installs, at VA 0x10bc993b, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "identification": "Unwind section of versus-cl-data-list-get-cut-text-271aa0: the frame handler stub that function installs, at VA 0x10bc997b, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
     "coff_unwind_section": true,
     "link_bindings": {
       "??1clData@@UAE@XZ": {
         "va": 280438560,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1?$Allocator@D@ExtAlloc@@QAE@XZ": {
-        "va": 278302496,
         "basis": "Retail operand of the complete unwind section."
       },
       "??_DclDataStr@@QAEXXZ": {
@@ -20481,8 +21276,8 @@
         "va": 278302496,
         "basis": "Retail operand of the complete unwind section."
       },
-      "$T8967": {
-        "va": 281126048,
+      "$T9165": {
+        "va": 281126116,
         "basis": "Retail operand of the complete unwind section."
       },
       "___CxxFrameHandler": {
@@ -20491,15 +21286,15 @@
       }
     },
     "match": {
-      "bytes_sha256": "70ad0b1574e6d9d04b26f56b6c987b5a7bfb5c3b42f019e7d9575f16f164c24a",
-      "inputs_sha256": "138d98afec0b2c1689d19a68d2af2ceafe30b72cf14129fcfd1fca9af83a23b3"
+      "bytes_sha256": "cde0043058361256966808eae343351f7b35ec9acdddbd0a876dca7352d64835",
+      "inputs_sha256": "30d322aac5db7e2bcf988b3f84e2596cbc4452e9e4d9514ab752a540b0b25260"
     }
   },
   {
-    "id": "versus-cl-data-list-get-bytes-271e80-unwind",
-    "offset": 2922896,
-    "size": 45,
-    "rebuilt_symbol": "__ehhandler$?GetBytes@clDataList@@QBE_NPAXII@Z",
+    "id": "versus-cl-data-list-serialize-272010-unwind",
+    "offset": 2922944,
+    "size": 66,
+    "rebuilt_symbol": "__ehhandler$?Serialize@clDataList@@QBE_NPADPAI@Z",
     "inputs": [
       "src/versus_ubi_data_list.cpp",
       "src/versus_ubi_data_list.h",
@@ -20534,83 +21329,11 @@
         "/Fplocal/u10_list.pch"
       ]
     },
-    "identification": "Unwind section of versus-cl-data-list-get-bytes-271e80: the frame handler stub that function installs, at VA 0x10bc99b3, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "identification": "Unwind section of versus-cl-data-list-serialize-272010: the frame handler stub that function installs, at VA 0x10bc99f8, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
     "coff_unwind_section": true,
     "link_bindings": {
       "??1clData@@UAE@XZ": {
         "va": 280438560,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??_DclDataBin@@QAEXXZ": {
-        "va": 280266080,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1?$alloc_proxy@PADDV?$Allocator@D@ExtAlloc@@@_STL@@QAE@XZ": {
-        "va": 278302496,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "$T9858": {
-        "va": 281126516,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "___CxxFrameHandler": {
-        "va": 280509012,
-        "basis": "Retail operand of the complete unwind section."
-      }
-    },
-    "match": {
-      "bytes_sha256": "70748b0ae230f64a81f7387445018d8abe703f08884f9adf1955cf1da52105f9",
-      "inputs_sha256": "373f08c3f3248bcdce038e8d9ceb3ef0fc2a2fdd93471de55bbc59b03df30f68"
-    }
-  },
-  {
-    "id": "versus-cl-data-list-deserialize-272180-unwind",
-    "offset": 2923024,
-    "size": 50,
-    "rebuilt_symbol": "__ehhandler$?Deserialize@clDataList@@QAE_NPBDI@Z",
-    "inputs": [
-      "src/versus_ubi_data_list.cpp",
-      "src/versus_ubi_data_list.h",
-      "src/versus_ubi_data_text.h",
-      "src/versus_ubi_stl.h",
-      "src/versus_ubi_pointer_list.h",
-      "src/versus_ubi_data_serialize.h"
-    ],
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
-    "system_headers": {
-      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
-      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
-      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
-      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
-      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
-      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
-      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
-      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
-      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
-      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-unwind.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz",
-        "/Ycversus_ubi_data_list.h",
-        "/Fplocal/u10_list.pch"
-      ]
-    },
-    "identification": "Unwind section of versus-cl-data-list-deserialize-272180: the frame handler stub that function installs, at VA 0x10bc9a38, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
-    "coff_unwind_section": true,
-    "link_bindings": {
-      "??1clData@@UAE@XZ": {
-        "va": 280438560,
-        "basis": "Retail operand of the complete unwind section."
-      },
-      "??1?$Allocator@D@ExtAlloc@@QAE@XZ": {
-        "va": 278302496,
         "basis": "Retail operand of the complete unwind section."
       },
       "??_DclDataBin@@QAEXXZ": {
@@ -20621,8 +21344,8 @@
         "va": 280360448,
         "basis": "Retail operand of the complete unwind section."
       },
-      "$T10302": {
-        "va": 281126668,
+      "$T10336": {
+        "va": 281126600,
         "basis": "Retail operand of the complete unwind section."
       },
       "___CxxFrameHandler": {
@@ -20631,8 +21354,140 @@
       }
     },
     "match": {
-      "bytes_sha256": "f14066f24a6b610aacbb527af40fd4d86ed2eab56b31fee47db5524b09e86fc6",
-      "inputs_sha256": "9decc402073442c240108e42abfd3bae0de4815172fbffbe23187a3da0f02b6c"
+      "bytes_sha256": "7bd2dea6ca772e3c24817f759116e03da7ffc90596f046e00f9cbf964bee6a80",
+      "inputs_sha256": "ee159ad3b736fbad71325163893ed6198f92f7e8cd905ed03a9ff2ef95ea04e6"
+    }
+  },
+  {
+    "id": "versus-ubi-string-base-constructor-272280-unwind",
+    "offset": 2923088,
+    "size": 57,
+    "rebuilt_symbol": "__ehhandler$??0?$_String_base@DV?$Allocator@D@ExtAlloc@@@_STL@@QAE@ABV?$Allocator@D@ExtAlloc@@I@Z",
+    "inputs": [
+      "src/versus_ubi_data_list.cpp",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_serialize.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz",
+        "/Ycversus_ubi_data_list.h",
+        "/Fplocal/u10_list.pch"
+      ]
+    },
+    "identification": "Unwind section of versus-ubi-string-base-constructor-272280: the frame handler stub that function installs, at VA 0x10bc9a7f, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??1?$alloc_proxy@PADDV?$Allocator@D@ExtAlloc@@@_STL@@QAE@XZ": {
+        "va": 278302496,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$allocator@D@_STL@@QAE@XZ": {
+        "va": 278302496,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ": {
+        "va": 280207792,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$basic_string@DU?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ": {
+        "va": 280208640,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T11585": {
+        "va": 281126736,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "2083ab7e7cf1b5e6bb5dee2a26fd78370bac014ab3aa48fa81a3cacff4773722",
+      "inputs_sha256": "4e3738f9420aab7887339acf208ecb5e7eca1f819c89e339f47920d0ffa2fc66"
+    }
+  },
+  {
+    "id": "versus-ubi-string-reserve-272450-unwind",
+    "offset": 2923152,
+    "size": 21,
+    "rebuilt_symbol": "__ehhandler$?reserve@?$basic_string@DU?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@QAEXI@Z",
+    "inputs": [
+      "src/versus_ubi_data_list.cpp",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_serialize.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_data_list.h /Fplocal/u10_list.pch /c /Folocal/versus_ubi_data_list_6gxgzycversus_ubi_data_listhfplocalu10_listpch.obj src/versus_ubi_data_list.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "stdio.h": "c94378ef67bf52f20279d3b5e75860911ada65c653f08fbde030a0842cc0f3b2",
+      "stdlib.h": "4feaeba7ecb4d9b15426d099f27cfa0b52b629574b7b69aa186405287f798d2f",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz",
+        "/Ycversus_ubi_data_list.h",
+        "/Fplocal/u10_list.pch"
+      ]
+    },
+    "identification": "Unwind section of versus-ubi-string-reserve-272450: the frame handler stub that function installs, at VA 0x10bc9a9b, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??1?$basic_string@DU?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ": {
+        "va": 280208640,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T12515": {
+        "va": 281126788,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "386ca3bc8c945a03e908059284490d18d3f2a9c7f8084d37c55115c190082141",
+      "inputs_sha256": "49a435036d91147b9e0e998c0a25e6e8c0a1a4a0768c4ab65a0a779adb18e0bb"
     }
   },
   {
@@ -20703,6 +21558,142 @@
     "match": {
       "bytes_sha256": "bc3cb3c9718b947615333bc723218f8e0ccb7735c430dd68f4e03980f5ad050f",
       "inputs_sha256": "72f0d8613bb59fd832bacf0c1b69ee0f9d0467819eb01a5d173d1753fb812166"
+    }
+  },
+  {
+    "id": "versus-ubi-data-serialize-load-text-unwind",
+    "offset": 2923248,
+    "size": 62,
+    "rebuilt_symbol": "__ehhandler$?LoadText@clDataSerialize@@AAE_NPBVclDataBin@@PAPBDPAVclDataList@@@Z",
+    "inputs": [
+      "src/versus_ubi_data_serialize_text.cpp",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_serialize.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_data_serialize_text_6gxgz.obj src/versus_ubi_data_serialize_text.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "identification": "Unwind section of versus-ubi-data-serialize-load-text: the frame handler stub that function installs, at VA 0x10bc9b24, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??3OverrideAllocOperators@ExtAlloc@@SGXPAX@Z": {
+        "va": 280189680,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1OverrideAllocOperators@ExtAlloc@@IAE@XZ": {
+        "va": 278302496,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1clData@@UAE@XZ": {
+        "va": 280438560,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$Allocator@D@ExtAlloc@@QAE@XZ": {
+        "va": 278302496,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T4156": {
+        "va": 281126924,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "1c776e1c030315c926172452f9ed865488413ec9689deafe6ed008f640946234",
+      "inputs_sha256": "053234af6260f8c71eceb33eccdbb97445917ce470994969231f506a71135859"
+    }
+  },
+  {
+    "id": "versus-cl-data-serialize-load-binary-273600-unwind",
+    "offset": 2923312,
+    "size": 62,
+    "rebuilt_symbol": "__ehhandler$?LoadBinary@clDataSerialize@@AAE_NPBVclDataBin@@PAPBDPAVclDataList@@@Z",
+    "inputs": [
+      "src/versus_ubi_data_serialize_binary.cpp",
+      "src/versus_ubi_data_list.h",
+      "src/versus_ubi_data_text.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_pointer_list.h",
+      "src/versus_ubi_data_serialize.h"
+    ],
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_data_serialize_binary_6gxgz.obj src/versus_ubi_data_serialize_binary.cpp",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-unwind.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "identification": "Unwind section of versus-cl-data-serialize-load-binary-273600: the frame handler stub that function installs, at VA 0x10bc9b64, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "coff_unwind_section": true,
+    "link_bindings": {
+      "??3OverrideAllocOperators@ExtAlloc@@SGXPAX@Z": {
+        "va": 280189680,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1OverrideAllocOperators@ExtAlloc@@IAE@XZ": {
+        "va": 278302496,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1clData@@UAE@XZ": {
+        "va": 280438560,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$Allocator@D@ExtAlloc@@QAE@XZ": {
+        "va": 278302496,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "$T4065": {
+        "va": 281126992,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "match": {
+      "bytes_sha256": "740c263020abe7784ba8d8378fb711c02372800bcb772f4b78dead39becd135d",
+      "inputs_sha256": "e7482b69b5e1d56f77e0dee3ee599354b6223c6405241857cc2b3de2cd820934"
     }
   },
   {
@@ -44699,6 +45690,116 @@
     }
   },
   {
+    "id": "versus-vd-18330-unwind",
+    "offset": 2936384,
+    "size": 62,
+    "rebuilt_symbol": "__ehhandler$?FindReferenceChain_18330@@YA?AV?$TArray@PAVUObject@@@@PAVUObject@@@Z",
+    "inputs": [
+      "src/versus_reference_chain.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_reference_chain_70lgx.obj src/versus_reference_chain.cpp",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX"
+      ]
+    },
+    "identification": "Unwind section of versus-vd-18330: the frame handler stub that function installs, at VA 0x10bcce74, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "link_bindings": {
+      "??1FReferenceMap@@QAE@XZ": {
+        "va": 277972512,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1FArchiveUnnamed_18480@@UAE@XZ": {
+        "va": 277924288,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$TArray@PAVUObject@@@@QAE@XZ": {
+        "va": 279428912,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "__ehfuncinfo$?FindReferenceChain_18330@@YA?AV?$TArray@PAVUObject@@@@PAVUObject@@@Z": {
+        "va": 281161132,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_18480@@YAXPAX0@Z",
+        "?Driver_18330@@YAXPAVUObject@@PAV?$TArray@PAVUObject@@@@@Z"
+      ],
+      "stubs": [
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FArrayTag@@3QBGB",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Realloc@FArray@@QAEXH@Z",
+        "?Rehash_Stub@@YAXPAVFReferenceMap@@@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?SerializeRootSet@UObject@@SAXAAVFArchive@@KK@Z",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "_GObjObjects",
+        "___CxxFrameHandler",
+        "__except_list",
+        "_memmove"
+      ],
+      "rebuilt_offset": 2720,
+      "rebuilt_address": 268441248,
+      "symbols": {
+        "??1FReferenceMap@@QAE@XZ": 268440240,
+        "??1FArchiveUnnamed_18480@@UAE@XZ": 268439920,
+        "??1?$TArray@PAVUObject@@@@QAE@XZ": 268441008,
+        "__ehfuncinfo$?FindReferenceChain_18330@@YA?AV?$TArray@PAVUObject@@@@PAVUObject@@@Z": 268443904,
+        "___CxxFrameHandler": 268441147
+      },
+      "fields": [
+        [
+          5,
+          "rel32",
+          "??1FReferenceMap@@QAE@XZ"
+        ],
+        [
+          14,
+          "rel32",
+          "??1FArchiveUnnamed_18480@@UAE@XZ"
+        ],
+        [
+          23,
+          "rel32",
+          "??1?$TArray@PAVUObject@@@@QAE@XZ"
+        ],
+        [
+          47,
+          "rel32",
+          "??1?$TArray@PAVUObject@@@@QAE@XZ"
+        ],
+        [
+          53,
+          "abs",
+          "__ehfuncinfo$?FindReferenceChain_18330@@YA?AV?$TArray@PAVUObject@@@@PAVUObject@@@Z"
+        ],
+        [
+          58,
+          "rel32",
+          "___CxxFrameHandler"
+        ]
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f7be40e1d396aecbcf01d140bb4c8094815686d1d5a13ad8407b8698b0cc89f1",
+      "inputs_sha256": "cf7207090c132d94861cc646254416bebbd342d4670163a5116acda7fa6898e6"
+    }
+  },
+  {
     "id": "versus-vd-15920-unwind",
     "offset": 2936448,
     "size": 29,
@@ -47999,6 +49100,434 @@
     "match": {
       "bytes_sha256": "b08b38e778d373b0c766271b7df3d56d8db52dff96e313ad5bbe2f47d37fdca3",
       "inputs_sha256": "f5949d4fe9d27223d3b05bcd2e2a71a2cd2c396304cc72b376e1e0a46654641c"
+    }
+  },
+  {
+    "id": "versus-ubi-client-destructor-unwind",
+    "offset": 2937856,
+    "size": 263,
+    "rebuilt_symbol": "__ehhandler$??1FUbiClient@@UAE@XZ",
+    "inputs": [
+      "src/versus_ubi_client_lifetime.cpp",
+      "src/versus_build.h",
+      "src/versus_ubi_client.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/versus_ubi_arrays.h",
+      "src/versus_game_service_room.h",
+      "src/versus_game_service_pinger.h",
+      "src/versus_gameservice_client.cpp",
+      "src/versus_gameservice.h",
+      "src/versus_ubi_client_reset_link.cpp",
+      "src/versus_game_service_ping.cpp",
+      "src/versus_ubi_room_list.cpp",
+      "src/versus_ubi_client_addresses.cpp",
+      "src/versus_ubi_client_addresses.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /GS /Ob1 /c /Folocal/versus_ubi_client_lifetime_70lgxgsob1.obj src/versus_ubi_client_lifetime.cpp",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/GX",
+        "/GS",
+        "/Ob1"
+      ]
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-gameservice-client",
+        "inputs": [
+          "src/versus_gameservice_client.cpp",
+          "src/versus_gameservice.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /GS /Ob1 /c /Folocal/versus_gameservice_client_ctx.obj src/versus_gameservice_client.cpp"
+      },
+      {
+        "id": "ctx-versus-ubi-client-reset-link",
+        "inputs": [
+          "src/versus_ubi_client_reset_link.cpp",
+          "src/versus_gameservice.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /GS /Ob1 /c /Folocal/versus_ubi_client_reset_link_ctx.obj src/versus_ubi_client_reset_link.cpp"
+      },
+      {
+        "id": "ctx-versus-game-service-ping",
+        "inputs": [
+          "src/versus_game_service_ping.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_malloc.h",
+          "src/versus_game_service_room.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /GS /Ob1 /c /Folocal/versus_game_service_ping_ctx.obj src/versus_game_service_ping.cpp"
+      },
+      {
+        "id": "ctx-versus-ubi-room-list",
+        "inputs": [
+          "src/versus_ubi_room_list.cpp",
+          "src/versus_build.h",
+          "src/versus_ubi_arrays.h",
+          "src/unreal_types.h",
+          "src/versus_malloc.h",
+          "src/versus_game_service_room.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /GS /Ob1 /c /Folocal/versus_ubi_room_list_ctx.obj src/versus_ubi_room_list.cpp"
+      },
+      {
+        "id": "ctx-versus-ubi-client-addresses",
+        "inputs": [
+          "src/versus_ubi_client_addresses.cpp",
+          "src/versus_build.h",
+          "src/versus_ubi_client_addresses.h",
+          "src/versus_ubi_client.h",
+          "src/unreal_types.h",
+          "src/versus_malloc.h",
+          "src/versus_ubi_arrays.h",
+          "src/versus_game_service_room.h",
+          "src/versus_game_service_pinger.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /GS /Ob1 /c /Folocal/versus_ubi_client_addresses_ctx.obj src/versus_ubi_client_addresses.cpp"
+      }
+    ],
+    "identification": "Unwind section of versus-ubi-client-destructor: the frame handler stub that function installs, at VA 0x10bcd4fd, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "link_bindings": {
+      "??1FUbiClientBase@@UAE@XZ": {
+        "va": 280217776,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1FUbiThread@@UAE@XZ": {
+        "va": 279384048,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1FUbiStats@@UAE@XZ": {
+        "va": 279419072,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$TArray@UFUbiPlayer@@@@QAE@XZ": {
+        "va": 279415984,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$TArray@UFUbiScore@@@@QAE@XZ": {
+        "va": 279416096,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$TArray@UFUbiLobby@@@@QAE@XZ": {
+        "va": 279416208,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1FRoomPinger@@QAE@XZ": {
+        "va": 279418336,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$TArray@UFUbiFriend@@@@QAE@XZ": {
+        "va": 279416320,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$TArray@UFUbiBannedName@@@@QAE@XZ": {
+        "va": 279897360,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$TArray@UFUbiInvite@@@@QAE@XZ": {
+        "va": 279416432,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$TArray@UFPingEntry@@@@QAE@XZ": {
+        "va": 279416544,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1FCriticalSection@@QAE@XZ": {
+        "va": 279384688,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1?$TArray@UFUbiServer@@@@QAE@XZ": {
+        "va": 279416656,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "__ehfuncinfo$??1FUbiClient@@UAE@XZ": {
+        "va": 281164536,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Delete@@YAXPAVFUbiClient@@@Z",
+        "?Driver_New@@YAPAVFUbiClient@@PAVUGameServiceSubsystem@@@Z"
+      ],
+      "stubs": [
+        "??0FUbiClientBase@@QAE@XZ",
+        "??1FUbiClientBase@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?AddFriendAnswered@FUbiClient@@UAEXEHPBD@Z",
+        "?AddZeroed@FArray@@QAEHHH@Z",
+        "?AddressAnswer@@YGXEHPBHPBUFUbiMappedAddress@@@Z",
+        "?AuthorizeCDKey@FUbiClient@@QAEEE@Z",
+        "?BanAnswered@FUbiClient@@UAEXEHHHPBD@Z",
+        "?ChangeAccountAnswered@FUbiClient@@UAEXEH@Z",
+        "?Close@FUbiThread@@UAEHXZ",
+        "?ConnectAnswered@FUbiClient@@UAEXEH@Z",
+        "?Create@FUbiThread@@UAEHEPAPAX@Z",
+        "?CreateAccountAnswered@FUbiClient@@UAEXEH@Z",
+        "?CreateMatchAnswered@FUbiClient@@UAEXHHH@Z",
+        "?CreateRoomAnswered@FUbiClient@@UAEXEHHHH@Z",
+        "?Disconnected@FUbiClient@@UAEXXZ",
+        "?FriendServiceAnswered@FUbiClient@@UAEXEH@Z",
+        "?FriendStatus@FUbiClient@@UAEXPBDHHHH0@Z",
+        "?GConfig@@3PAVFConfigCache@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GUbiClient@@3PAVFUbiClient@@A",
+        "?GetExitCode@FUbiThread@@UAEHPAK@Z",
+        "?Invited@FUbiClient@@UAEXPBDPBUFUbiInviteMessage@@H@Z",
+        "?IsStopping@FUbiThread@@UAE_NK@Z",
+        "?JoinLobbyAnswered@FUbiClient@@UAEXEHHHH@Z",
+        "?JoinLobbyToHost@FUbiClient@@QAEXH@Z",
+        "?JoinRoomAnswered@FUbiClient@@UAEXEHHHH@Z",
+        "?KickAnswered@FUbiClient@@UAEXEHPBDHH@Z",
+        "?Kicked@FUbiClient@@UAEXHHPBD@Z",
+        "?LeaveLobbyAnswered@FUbiClient@@UAEXEHHH@Z",
+        "?LobbyAdded@FUbiClient@@UAEXHPBDHHHHHHHHHHHHH@Z",
+        "?LobbyClosed@FUbiClient@@UAEXH@Z",
+        "?LobbyServiceAnswered@FUbiClient@@UAEXEH@Z",
+        "?LobbyUpdated@FUbiClient@@UAEXHPBDHHHHHHHHHHHHH@Z",
+        "?LockRoomAnswered@FUbiClient@@UAEXEHHH@Z",
+        "?LogonAnswered@FUbiClient@@UAEXEPBDHHHHHHH@Z",
+        "?MatchResults@FUbiClient@@UAEXHEHPBUFUbiPlayerResult@@H@Z",
+        "?MatchStarted@FUbiClient@@UAEXHHH@Z",
+        "?MessageOfTheDay@FUbiClient@@UAEXEPBD0H@Z",
+        "?NameBanned@FUbiClient@@UAEXPBD@Z",
+        "?NotifyOnLineEvent@UGameServiceSubsystem@@QAEXE@Z",
+        "?OpenConnection@FUbiClient@@QAEEPBGG@Z",
+        "?PlayerFlagsChanged@FUbiClient@@UAEXPBDG@Z",
+        "?PlayerFound@FUbiClient@@UAEXPBDHH@Z",
+        "?PlayerInfoChanged@FUbiClient@@UAEXPBDPBUFUbiPlayerInfo@@H@Z",
+        "?PlayerJoined@FUbiClient@@UAEXPBDHPBHHHHHGPBUFUbiPlayerInfo@@HHG@Z",
+        "?PlayerLeft@FUbiClient@@UAEXPBDHH@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?RemoveFriendAnswered@FUbiClient@@UAEXEHPBD@Z",
+        "?ResetAddressQueries@FUbiClient@@QAEXXZ",
+        "?RoomAdded@FUbiClient@@UAEXHPBDHHHHH0HH00PBXHHHHH00H@Z",
+        "?RoomChanged@FUbiClient@@UAEXHHHHHHH@Z",
+        "?RoomClosed@FUbiClient@@UAEXHHH@Z",
+        "?RoomFlagsChanged@FUbiClient@@UAEXHHH@Z",
+        "?RoomFound@FUbiClient@@UAEXHPBDHHHHH0HH00PBXHHHHH00H@Z",
+        "?RoomNotFound@FUbiClient@@UAEXHHH@Z",
+        "?RoomRemoved@FUbiClient@@UAEXHH@Z",
+        "?Run@FUbiClient@@UAEKXZ",
+        "?Run@FUbiThread@@UAEKXZ",
+        "?SendAddressPacket@@YGXHPBHPBXHPBUFUbiMappedAddress@@@Z",
+        "?ServerAddressAnswered@FUbiClient@@UAEXEPBDHH@Z",
+        "?ServiceLogonAnswered@FUbiClient@@UAEXEH@Z",
+        "?SetPriority@FUbiThread@@UAEXH@Z",
+        "?SetSuspended@FUbiThread@@UAEXH@Z",
+        "?SignalStop@FUbiThread@@UAEXXZ",
+        "?StandingsAnswered@FUbiClient@@UAEXEHH@Z",
+        "?StartMatchAnswered@FUbiClient@@UAEXEHHH@Z",
+        "?UnkFunc_10a708a0@@YAXXZ",
+        "?UnkFunc_10a76ae0@FUbiClient@@UAEXH@Z",
+        "?UnkFunc_10a7a3a0@@YAXXZ",
+        "?UnkFunc_10a7a4f0@@YAXXZ",
+        "?UnkFunc_10a7a5e0@@YAXXZ",
+        "?UnkFunc_10a7a750@@YAXXZ",
+        "?UnkFunc_10b35750@@YGPAXH@Z",
+        "?UnkFunc_10b35780@@YGXH@Z",
+        "?UnkFunc_10b35800@@YGXPAXP6AXXZ@Z",
+        "?UnkFunc_10b35810@@YGXPAXP6AXXZ@Z",
+        "?UnkFunc_10b35820@@YGXPAXP6AXXZ@Z",
+        "?UnkFunc_10b35830@@YGXPAXP6AXXZ@Z",
+        "?UnkFunc_10b3c930@FGameServiceClientBase@@QAEXXZ",
+        "?UnkFunc_10b3c9c0@FGameServiceClientBase@@QAEXXZ",
+        "?UnkFunc_10b3caa0@FGameServiceClientBase@@QAEXXZ",
+        "?UnkFunc_10b3cc70@FGameServiceClientBase@@QAEXXZ",
+        "?UnkFunc_10b3cdb0@FGameServiceClientBase@@QAEXXZ",
+        "?UnkFunc_10b6a6a0@@YGHPAUFUbiServer@@HPBD11H@Z",
+        "?UnkFunc_10b6a7c0@@YAXXZ",
+        "?UnkFunc_10b6a810@@YGHPAEP6GXHPBHPBXHPBUFUbiMappedAddress@@@Z1P6GXEH13@Z1@Z",
+        "?UnlockRoomAnswered@FUbiClient@@UAEXEHHH@Z",
+        "?UpdateRoom@FRoomDirectory@@QAEXPAUFRoomInfo@@_N@Z",
+        "?VirtualSlot0@FUbiEventsC@@UAEXHH@Z",
+        "?VirtualSlot10@FUbiEvents4@@UAEXHHH@Z",
+        "?VirtualSlot11@FUbiEvents4@@UAEXHH@Z",
+        "?VirtualSlot12@FUbiEvents4@@UAEXHH@Z",
+        "?VirtualSlot14@FUbiEvents4@@UAEXHHHHH@Z",
+        "?VirtualSlot15@FUbiEvents4@@UAEXHHHHH@Z",
+        "?VirtualSlot15@FUbiEvents8@@UAEXHHHHH@Z",
+        "?VirtualSlot16@FUbiEvents8@@UAEXHHHHH@Z",
+        "?VirtualSlot17@FUbiEvents8@@UAEXHHHH@Z",
+        "?VirtualSlot20@FUbiEvents8@@UAEXHHHHH@Z",
+        "?VirtualSlot21@FUbiEvents8@@UAEXHHHHHH@Z",
+        "?VirtualSlot25@FUbiEvents8@@UAEXHHHH@Z",
+        "?VirtualSlot27@FUbiEvents8@@UAEXHHHH@Z",
+        "?VirtualSlot2@FUbiThread@@UAEXXZ",
+        "?VirtualSlot31@FUbiEvents8@@UAEXHHHH@Z",
+        "?VirtualSlot32@FUbiEvents8@@UAEXHHHH@Z",
+        "?VirtualSlot34@FUbiEvents8@@UAEXHHHHH@Z",
+        "?VirtualSlot35@FUbiEvents8@@UAEXHHH@Z",
+        "?VirtualSlot37@FUbiEvents8@@UAEXHH@Z",
+        "?VirtualSlot38@FUbiEvents8@@UAEXH@Z",
+        "?VirtualSlot39@FUbiEvents8@@UAEXHH@Z",
+        "?VirtualSlot3@FUbiEvents4@@UAEXHH@Z",
+        "?VirtualSlot3@FUbiThread@@UAEXXZ",
+        "?VirtualSlot4@FUbiEvents0@@UAEXHH@Z",
+        "?VirtualSlot4@FUbiEvents4@@UAEXHH@Z",
+        "?VirtualSlot5@FUbiEvents4@@UAEXH@Z",
+        "?VirtualSlot7@FUbiEvents4@@UAEXHHH@Z",
+        "?VirtualSlot8@FUbiEvents4@@UAEXHHH@Z",
+        "?WaitForStop@FUbiThread@@UAEHK@Z",
+        "?appFromAnsi@@YAPAGPBDPAG@Z",
+        "?appToAnsi@@YAPADPBGPAD@Z",
+        "@__security_check_cookie@4",
+        "_WSACleanup@0",
+        "_WSAStartup@8",
+        "___CxxFrameHandler",
+        "___security_cookie",
+        "__except_list",
+        "__imp__CloseHandle@4",
+        "__imp__CreateEventW@16",
+        "__imp__DeleteCriticalSection@4",
+        "__imp__GetCurrentProcessId@0",
+        "__imp__GetTickCount@0",
+        "__imp__InitializeCriticalSection@4",
+        "__imp__WSAIoctl@36",
+        "__imp__htonl@4",
+        "__imp__inet_ntoa@4",
+        "__imp__strncmp",
+        "__imp__strncpy",
+        "__imp__time",
+        "_closesocket@4",
+        "_htons@4",
+        "_inet_addr@4",
+        "_ioctlsocket@12",
+        "_ntohs@4",
+        "_recvfrom@24",
+        "_sendto@24",
+        "_socket@12"
+      ],
+      "rebuilt_offset": 6096,
+      "rebuilt_address": 268444624,
+      "symbols": {
+        "??1FUbiClientBase@@UAE@XZ": 268444433,
+        "??1FUbiThread@@UAE@XZ": 268439600,
+        "??1FUbiStats@@UAE@XZ": 268439792,
+        "??1?$TArray@UFUbiPlayer@@@@QAE@XZ": 268442192,
+        "??1?$TArray@UFUbiScore@@@@QAE@XZ": 268442304,
+        "??1?$TArray@UFUbiLobby@@@@QAE@XZ": 268442416,
+        "??1FRoomPinger@@QAE@XZ": 268444160,
+        "??1?$TArray@UFUbiFriend@@@@QAE@XZ": 268442528,
+        "??1?$TArray@UFUbiBannedName@@@@QAE@XZ": 268442640,
+        "??1?$TArray@UFUbiInvite@@@@QAE@XZ": 268442752,
+        "??1?$TArray@UFPingEntry@@@@QAE@XZ": 268442864,
+        "??1FCriticalSection@@QAE@XZ": 268439584,
+        "??1?$TArray@UFUbiServer@@@@QAE@XZ": 268442976,
+        "__ehfuncinfo$??1FUbiClient@@UAE@XZ": 268448728,
+        "___CxxFrameHandler": 268444555
+      },
+      "fields": [
+        [
+          4,
+          "rel32",
+          "??1FUbiClientBase@@UAE@XZ"
+        ],
+        [
+          43,
+          "rel32",
+          "??1FUbiThread@@UAE@XZ"
+        ],
+        [
+          57,
+          "rel32",
+          "??1FUbiStats@@UAE@XZ"
+        ],
+        [
+          71,
+          "rel32",
+          "??1?$TArray@UFUbiPlayer@@@@QAE@XZ"
+        ],
+        [
+          86,
+          "rel32",
+          "??1?$TArray@UFUbiPlayer@@@@QAE@XZ"
+        ],
+        [
+          101,
+          "rel32",
+          "??1?$TArray@UFUbiScore@@@@QAE@XZ"
+        ],
+        [
+          116,
+          "rel32",
+          "??1?$TArray@UFUbiLobby@@@@QAE@XZ"
+        ],
+        [
+          131,
+          "rel32",
+          "??1?$TArray@UFUbiLobby@@@@QAE@XZ"
+        ],
+        [
+          146,
+          "rel32",
+          "??1FRoomPinger@@QAE@XZ"
+        ],
+        [
+          160,
+          "rel32",
+          "??1?$TArray@UFUbiFriend@@@@QAE@XZ"
+        ],
+        [
+          175,
+          "rel32",
+          "??1?$TArray@UFUbiBannedName@@@@QAE@XZ"
+        ],
+        [
+          190,
+          "rel32",
+          "??1?$TArray@UFUbiInvite@@@@QAE@XZ"
+        ],
+        [
+          205,
+          "rel32",
+          "??1?$TArray@UFPingEntry@@@@QAE@XZ"
+        ],
+        [
+          219,
+          "rel32",
+          "??1FCriticalSection@@QAE@XZ"
+        ],
+        [
+          233,
+          "rel32",
+          "??1?$TArray@UFUbiServer@@@@QAE@XZ"
+        ],
+        [
+          248,
+          "rel32",
+          "??1?$TArray@UFUbiServer@@@@QAE@XZ"
+        ],
+        [
+          254,
+          "abs",
+          "__ehfuncinfo$??1FUbiClient@@UAE@XZ"
+        ],
+        [
+          259,
+          "rel32",
+          "___CxxFrameHandler"
+        ]
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3f2d4d41cae3a315229df3e2f94b7a70c48d5e3ddbeb67f0afb61b51203b7c90",
+      "inputs_sha256": "cdd28b292d2bffc778f2c8764d6a3ad06f9899e5c199689e02cfa8c4e80896f2"
     }
   },
   {

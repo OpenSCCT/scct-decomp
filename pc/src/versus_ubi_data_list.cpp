@@ -319,6 +319,29 @@ bool clDataList::GetText( char* Value, unsigned Index ) const
     return bFound;
 }
 
+// CopyText: copies a text into a buffer and closes it; false when the text had to be cut.
+inline bool CopyText( char* Target, const char* Source, unsigned Size )
+{
+    strncpy( Target, Source, Size );
+    if ( Target[Size - 1] != '\0' ) {
+        Target[Size - 1] = '\0';
+        return false;
+    }
+    return true;
+}
+
+// clDataList::GetText: false also when the text had to be cut to fit.
+bool clDataList::GetText( char* Value, unsigned Index, unsigned Size ) const
+{
+    clDataStr Text;
+    bool bFound = GetText( &Text, Index );
+
+    if ( bFound ) {
+        return CopyText( Value, Text.c_str(), Size );
+    }
+    return false;
+}
+
 // clDataList::GetNumber
 bool clDataList::GetNumber( int* Value, unsigned Index ) const
 {

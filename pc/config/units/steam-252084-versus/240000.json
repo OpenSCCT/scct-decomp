@@ -9108,6 +9108,66 @@
     }
   },
   {
+    "id": "ubi-lobby-events-on-message38-24a3c0",
+    "offset": 2401216,
+    "size": 203,
+    "inputs": [
+      "src/versus_ubi_lobby_block_event.cpp",
+      "src/versus_ubi_lobby_block_event.h",
+      "src/versus_ubi_lobby_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h"
+    ],
+    "rebuilt_symbol": "?OnMessage38@LobbyClient@@QAE_NXZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_ubi_lobby_block_event_6xgzzp4.obj src/versus_ubi_lobby_block_event.cpp",
+    "identification": "Lobby client of the ubi.com library, message 0x38: reads the size of its block, allocates it, reads the message and hands number, server, block and two texts to callback slot 0x78 of clLobbyCB. The client's name and its members' names are invented; clLobbyCallbacks and clLobbyCB come from the type information.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?ReadBlockSize@LobbyClient@@QAE_NPAH@Z": {
+        "va": 280241408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiAllocate@@YGPAXI@Z": {
+        "va": 279385296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadBinary@LobbyClient@@QAE_NPAH0PADPBH11PAG@Z": {
+        "va": 280262912,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz",
+        "/Zp4"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a85753dbcfc3ba5cb2cd47cccf1198a5d4079122f322c421614008ea22caa6e0",
+      "inputs_sha256": "0a059b005e0fc18ed4caf59c81cc3af6e65c7635d682f438816573a4b188fb44"
+    }
+  },
+  {
     "id": "ubi-lobby-events-on-message97-24a490",
     "offset": 2401424,
     "size": 635,
@@ -14618,6 +14678,43 @@
     "match": {
       "bytes_sha256": "c4417abe9081f8bd38167449c20b67d3e4855143a13cd29f082c54bc26386cfe",
       "inputs_sha256": "7a00671c8c28163af0d1bedfce4ae6a7df842cd2a0f6f7a724fdaf859ebca88a"
+    }
+  },
+  {
+    "id": "versus-ubi-query-client-on-message5a",
+    "offset": 2418480,
+    "size": 83,
+    "inputs": [
+      "src/versus_ubi_query_message5a.cpp",
+      "src/versus_ubi_allocation.h"
+    ],
+    "rebuilt_symbol": "?OnMessage5a@QueryClient@@QAE_NXZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_query_message5a_6xgz.obj src/versus_ubi_query_message5a.cpp",
+    "identification": "Reads message 0x5a, passes sender, block and size to callback slot 9 and releases the block. Class and function names are invented; the message number comes from the reader 0x24db40.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?ReadMessage5a@QueryClient@@AAE_NPADPAPAXPAI@Z": {
+        "va": 280288064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "49618172166ca0d50e56b5cd0964be897a03e2369467e8c3463bb44fab9ea0eb",
+      "inputs_sha256": "1ad53196a3d2e9faa21e8bffd50c5f77a95c4748dbd1978d661d2a7bf7c78fe1"
     }
   },
   {

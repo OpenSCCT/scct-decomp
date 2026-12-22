@@ -17168,6 +17168,910 @@
     }
   },
   {
+    "id": "versus-init-engine",
+    "offset": 42800,
+    "size": 1064,
+    "inputs": [
+      "src/versus_engine_startup.cpp",
+      "src/versus_core_objects.h"
+    ],
+    "rebuilt_symbol": "?InitEngine@@YAPAVUGameEngine@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_engine_startup_70lx.obj src/versus_engine_startup.cpp",
+    "identification": "InitEngine: names the saved-game slots on the first run, runs a console command from the command line, shows the safe-mode wizard, then creates and starts the game engine for WinMain (0xab60). The function name is the engine's usual name for this role, not in the binary; section, key and message strings and the callees' recorded names come from retail. StartTime is an invented name: the call to appSeconds is retail's, and the 8 bytes between the wizard and the array of saves are the unread double that holds its result. The driver's double and repeated calls stand in for WinMain's 8-byte stack alignment.",
+    "link_bindings": {
+      "__ehhandler$?InitEngine@@YAPAVUGameEngine@@XZ": {
+        "va": 280854936,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__chkstk": {
+        "va": 280509024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSeconds@@YANXZ": {
+        "va": 277889072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_R0PAG@8+0x60": {
+        "va": 282401256,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_R0PAG@8+0x54": {
+        "va": 282401244,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FExecHook@@6BFExec@@@": {
+        "va": 281076724,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_R0PAG@8+0x58": {
+        "va": 282401248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FExecHook@@6BFNotifyHook@@@": {
+        "va": 281076708,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_R0PAG@8+0x5c": {
+        "va": 282401252,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1CA@OHKDFCOM@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAI?$AAs?$AAR?$AAu?$AAn?$AAn?$AAi?$AAn?$AAg?$AA?$AA@": {
+        "va": 281083840,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GExec@@3PAVFExec@@A": {
+        "va": 281626312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__CreateMutexW@12": {
+        "va": 281496428,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__GetLastError@0": {
+        "va": 280883596,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GConfig@@3PAVFConfigCache@@A": {
+        "va": 281626304,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BC@PIENJGPJ@?$AAF?$AAi?$AAr?$AAs?$AAt?$AAR?$AAu?$AAn?$AA?$AA@": {
+        "va": 281083820,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GCmdLine@@3PAGA": {
+        "va": 281618048,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ParseParam@@YAKPBG0@Z": {
+        "va": 277946816,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GFileManager@@3PAVFFileManager@@A": {
+        "va": 281483956,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BM@JGODPHLD@?$AA?4?$AA?4?$AA?2?$AAS?$AAa?$AAv?$AAe?$AA?2?$AA?$CK?$AA?4?$AAu?$AAs?$AAa?$AA?$AA@": {
+        "va": 281083792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 281086248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp___wtoi": {
+        "va": 280884116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1DG@CEIHHAIC@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAS?$AAh?$AAa?$AAr?$AAe?$AA?4?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAS?$AAl@": {
+        "va": 281083736,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@PBG@Z": {
+        "va": 277890752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BM@BKJNGCCM@?$AAS?$AAl?$AAo?$AAt?$AAN?$AAa?$AAm?$AAe?$AAs?$AA?$FL?$AA?$CF?$AAi?$AA?$FN?$AA?$AA@": {
+        "va": 281083708,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Printf@FString@@SA?AV1@PBGZZ": {
+        "va": 277945120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19LHMFLJNI@?$AAu?$AAs?$AAe?$AAr?$AA?$AA@": {
+        "va": 281083696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp___wcsicmp": {
+        "va": 280884128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@NJNAEGIN@?$AAS?$AAa?$AAv?$AAe?$AAd?$AA?5?$AAg?$AAa?$AAm?$AAe?$AA?$AA@": {
+        "va": 281083672,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$TArray@VFString@@@@QAE@XZ": {
+        "va": 277923312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Text_Empty@@3QBGB": {
+        "va": 281617984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1CA@JBFHGIFH@?$AAc?$AAo?$AAn?$AAs?$AAo?$AAl?$AAe?$AAc?$AAo?$AAm?$AAm?$AAa?$AAn?$AAd?$AA?$DN?$AA?$AA@": {
+        "va": 281083640,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Parse@@YAKPBG0PAGH@Z": {
+        "va": 277946592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4FString@@QAEAAV0@PBG@Z": {
+        "va": 277890896,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GLog@@3PAVFOutputDevice@@A": {
+        "va": 281483940,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GIsClient@@3KA": {
+        "va": 281635064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0UnnamedDialog_6b20@@QAE@XZ": {
+        "va": 277900064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19MPBPOCEB@?$AAs?$AAa?$AAf?$AAe?$AA?$AA@": {
+        "va": 281083628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@JDHDCKMK@?$AAr?$AAe?$AAa?$AAd?$AAi?$AAn?$AAi?$AA?$AA@": {
+        "va": 281083612,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrfind@@YAPBGPBG0@Z": {
+        "va": 277946256,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": {
+        "va": 281086424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0UnnamedDialog_71d0@@QAE@PAVUnnamedOwnerWindow@@@Z": {
+        "va": 277901776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1DA@EHGLOOMI@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?5?$AAE?$AAn?$AAg?$AAi?$AAn?$AAe?$AA?5?$AAS?$AAa?$AAf?$AAe?$AA?5?$AAM@": {
+        "va": 281083564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?hWndSplash@@3PAUHWND__@@A": {
+        "va": 281637200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__DestroyWindow@4": {
+        "va": 280884524,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Advance@WWizardDialog@@UAEXPAVWWizardPage@@@Z": {
+        "va": 280099056,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?hInstanceWindow@@3PAUHINSTANCE__@@A": {
+        "va": 281638744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z": {
+        "va": 280061984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1UnnamedDialog_6b20@@UAE@XZ": {
+        "va": 277899904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitSplash@@YAXPBG@Z": {
+        "va": 277899440,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UGameEngine@@2VUClass@@A": {
+        "va": 281797280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticLoadClass@UObject@@SAPAVUClass@@PAV2@PAV1@VFName@@22PBGKPAVUPackageMap@@@Z": {
+        "va": 277984144,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GError@@3PAVFOutputDevice@@A": {
+        "va": 281483944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjTransientPkg@@3PAVUObject@@A": {
+        "va": 281617844,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": {
+        "va": 277992320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CreatePersistentData@@YAXPAVUGameEngine@@@Z": {
+        "va": 279472128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MakeProfileDirectory@@YAXXZ": {
+        "va": 279471504,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_InitEngine@@YAXXZ"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??1FArray@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??1UnnamedBase_15970@@UAE@XZ",
+        "??1UnnamedBase_4e70@@UAE@XZ",
+        "??1UnnamedObject@@UAE@XZ",
+        "??1WButton@@UAE@XZ",
+        "??1WWindow@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "??_7type_info@@6B@",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Advance@WWizardDialog@@UAEXPAVWWizardPage@@@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?CreatePersistentData@@YAXPAVUGameEngine@@@Z",
+        "?Destroy@UnnamedObject@@UAEXXZ",
+        "?DialogName_6d90@@3QBGB",
+        "?DialogName_71d0@@3QBGB",
+        "?DoDestroy@WWindow@@UAEXXZ",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?EscapeDouble@@YAXPAN@Z",
+        "?Exec@FExec@@UAEKPBGAAVFOutputDevice@@@Z",
+        "?Exec@FExecHook@@UAEKPBGAAVFOutputDevice@@@Z",
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?FullNameClassFormat@@3PAGA",
+        "?FullNameNone@@3PAGA",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GConfig@@3PAVFConfigCache@@A",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GExec@@3PAVFExec@@A",
+        "?GFileManager@@3PAVFFileManager@@A",
+        "?GIsClient@@3KA",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GModuleFile@@3PAGA",
+        "?GName_c91644@@3KA",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?GObjTransientPkg@@3PAVUObject@@A",
+        "?GSystemDir@@3PAGA",
+        "?GWindowsDir@@3PAGA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?LoadFileToBitmap@@YAPAXPBGAAH1@Z",
+        "?MakeProfileDirectory@@YAXXZ",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?NewTag_7300@@3QBGB",
+        "?NotifyDestroy@FExecHook@@UAEXPAX@Z",
+        "?NotifyDestroy@FNotifyHook@@UAEXPAX@Z",
+        "?OnButton17C@UnnamedDialog_71d0@@QAEXXZ",
+        "?OnButton44@UnnamedDialog_71d0@@QAEXXZ",
+        "?OnCheck1004@UnnamedDialog_66b0@@QAEXXZ",
+        "?OnCheck1005@UnnamedDialog_66b0@@QAEXXZ",
+        "?OnCheck2@UnnamedDialog_66b0@@QAEXXZ",
+        "?OnCheck3@UnnamedDialog_66b0@@QAEXXZ",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?PathNone@@3PAGA",
+        "?PathResult@@3PAGA",
+        "?PathSeparator@@3PAGA",
+        "?Printf@FString@@SA?AV1@PBGZZ",
+        "?PrivateStaticClass@UClass@@2V1@A",
+        "?PrivateStaticClass@UGameEngine@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?SafeLoadError@@YAXKPBG0ZZ",
+        "?Slot0@UnnamedObject@@UAEXXZ",
+        "?Slot2@UnnamedObject@@UAEXXZ",
+        "?Slot2@WWindow@@UAEXXZ",
+        "?Slot3@UnnamedObject@@UAEXXZ",
+        "?Slot3@WWindow@@UAEXXZ",
+        "?Slot4@UnnamedObject@@UAEXXZ",
+        "?Slot4@WWindow@@UAEXXZ",
+        "?SplashDialogProc@@YGHPAUHWND__@@IIJ@Z",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?StaticLoadObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22PBGKPAVUPackageMap@@@Z",
+        "?SuperProc@WButton@@2P6GJPAUHWND__@@IIJ@ZA",
+        "?SuperProc@WLabel@@2P6GJPAUHWND__@@IIJ@ZA",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?Unused@FCommandTarget@@UAEXXZ",
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?appSeconds@@YANXZ",
+        "?appThrowf@@YAXPBGZZ",
+        "?hInstance@@3PAXA",
+        "?hInstanceWindow@@3PAUHINSTANCE__@@A",
+        "?hWndSplash@@3PAUHWND__@@A",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "___CxxFrameHandler",
+        "__chkstk",
+        "__except_list",
+        "__imp_?CreateDialogParamX@@YGPAUHWND__@@PAXPBGPAU1@P6GH2IIJ@ZJ@Z",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z",
+        "__imp__CreateMutexA@12",
+        "__imp__CreateMutexW@12",
+        "__imp__DeleteObject@4",
+        "__imp__DestroyWindow@4",
+        "__imp__GetDlgItem@8",
+        "__imp__GetLastError@0",
+        "__imp__GetModuleFileNameX@12",
+        "__imp__GetSystemDirectoryX@8",
+        "__imp__GetSystemMetrics@4",
+        "__imp__GetWindowsDirectoryX@8",
+        "__imp__SetWindowPos@28",
+        "__imp__UpdateWindow@4",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcscat",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          12,
+          "abs",
+          "__ehhandler$?InitEngine@@YAPAVUGameEngine@@XZ"
+        ],
+        [
+          30,
+          "rel32",
+          "__chkstk"
+        ],
+        [
+          38,
+          "rel32",
+          "?appSeconds@@YANXZ"
+        ],
+        [
+          46,
+          "abs",
+          "??_R0PAG@8+0x60"
+        ],
+        [
+          54,
+          "abs",
+          "??_R0PAG@8+0x60"
+        ],
+        [
+          64,
+          "abs",
+          "??_R0PAG@8+0x60"
+        ],
+        [
+          70,
+          "abs",
+          "??_R0PAG@8+0x54"
+        ],
+        [
+          74,
+          "abs",
+          "??_7FExecHook@@6BFExec@@@"
+        ],
+        [
+          80,
+          "abs",
+          "??_R0PAG@8+0x58"
+        ],
+        [
+          84,
+          "abs",
+          "??_7FExecHook@@6BFNotifyHook@@@"
+        ],
+        [
+          90,
+          "abs",
+          "??_R0PAG@8+0x5c"
+        ],
+        [
+          99,
+          "abs",
+          "??_C@_1CA@OHKDFCOM@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAI?$AAs?$AAR?$AAu?$AAn?$AAn?$AAi?$AAn?$AAg?$AA?$AA@"
+        ],
+        [
+          107,
+          "abs",
+          "?GExec@@3PAVFExec@@A"
+        ],
+        [
+          111,
+          "abs",
+          "??_R0PAG@8+0x54"
+        ],
+        [
+          117,
+          "abs",
+          "__imp__CreateMutexW@12"
+        ],
+        [
+          123,
+          "abs",
+          "__imp__GetLastError@0"
+        ],
+        [
+          129,
+          "abs",
+          "?GConfig@@3PAVFConfigCache@@A"
+        ],
+        [
+          139,
+          "abs",
+          "??_C@_1BC@PIENJGPJ@?$AAF?$AAi?$AAr?$AAs?$AAt?$AAR?$AAu?$AAn?$AA?$AA@"
+        ],
+        [
+          150,
+          "abs",
+          "??_C@_1BC@PIENJGPJ@?$AAF?$AAi?$AAr?$AAs?$AAt?$AAR?$AAu?$AAn?$AA?$AA@"
+        ],
+        [
+          158,
+          "abs",
+          "??_C@_1BC@PIENJGPJ@?$AAF?$AAi?$AAr?$AAs?$AAt?$AAR?$AAu?$AAn?$AA?$AA@"
+        ],
+        [
+          163,
+          "abs",
+          "?GCmdLine@@3PAGA"
+        ],
+        [
+          168,
+          "rel32",
+          "?ParseParam@@YAKPBG0@Z"
+        ],
+        [
+          196,
+          "abs",
+          "?GFileManager@@3PAVFFileManager@@A"
+        ],
+        [
+          206,
+          "abs",
+          "??_C@_1BM@JGODPHLD@?$AA?4?$AA?4?$AA?2?$AAS?$AAa?$AAv?$AAe?$AA?2?$AA?$CK?$AA?4?$AAu?$AAs?$AAa?$AA?$AA@"
+        ],
+        [
+          259,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          269,
+          "abs",
+          "__imp___wtoi"
+        ],
+        [
+          277,
+          "abs",
+          "??_C@_1DG@CEIHHAIC@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAS?$AAh?$AAa?$AAr?$AAe?$AA?4?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAS?$AAl@"
+        ],
+        [
+          287,
+          "rel32",
+          "??0FString@@QAE@PBG@Z"
+        ],
+        [
+          296,
+          "abs",
+          "??_C@_1BM@BKJNGCCM@?$AAS?$AAl?$AAo?$AAt?$AAN?$AAa?$AAm?$AAe?$AAs?$AA?$FL?$AA?$CF?$AAi?$AA?$FN?$AA?$AA@"
+        ],
+        [
+          306,
+          "rel32",
+          "?Printf@FString@@SA?AV1@PBGZZ"
+        ],
+        [
+          326,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          339,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          345,
+          "abs",
+          "?GConfig@@3PAVFConfigCache@@A"
+        ],
+        [
+          352,
+          "abs",
+          "??_C@_19LHMFLJNI@?$AAu?$AAs?$AAe?$AAr?$AA?$AA@"
+        ],
+        [
+          367,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          374,
+          "abs",
+          "__imp___wcsicmp"
+        ],
+        [
+          394,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          407,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          413,
+          "abs",
+          "?GConfig@@3PAVFConfigCache@@A"
+        ],
+        [
+          420,
+          "abs",
+          "??_C@_19LHMFLJNI@?$AAu?$AAs?$AAe?$AAr?$AA?$AA@"
+        ],
+        [
+          425,
+          "abs",
+          "??_C@_1BG@NJNAEGIN@?$AAS?$AAa?$AAv?$AAe?$AAd?$AA?5?$AAg?$AAa?$AAm?$AAe?$AA?$AA@"
+        ],
+        [
+          443,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          455,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          482,
+          "rel32",
+          "??1?$TArray@VFString@@@@QAE@XZ"
+        ],
+        [
+          497,
+          "abs",
+          "?Text_Empty@@3QBGB"
+        ],
+        [
+          526,
+          "abs",
+          "??_C@_1CA@JBFHGIFH@?$AAc?$AAo?$AAn?$AAs?$AAo?$AAl?$AAe?$AAc?$AAo?$AAm?$AAm?$AAa?$AAn?$AAd?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          542,
+          "abs",
+          "?GCmdLine@@3PAGA"
+        ],
+        [
+          554,
+          "rel32",
+          "?Parse@@YAKPBG0PAGH@Z"
+        ],
+        [
+          575,
+          "rel32",
+          "??4FString@@QAEAAV0@PBG@Z"
+        ],
+        [
+          588,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          594,
+          "abs",
+          "?GLog@@3PAVFOutputDevice@@A"
+        ],
+        [
+          600,
+          "abs",
+          "?GExec@@3PAVFExec@@A"
+        ],
+        [
+          617,
+          "abs",
+          "?GIsClient@@3KA"
+        ],
+        [
+          635,
+          "rel32",
+          "??0UnnamedDialog_6b20@@QAE@XZ"
+        ],
+        [
+          640,
+          "abs",
+          "??_C@_19MPBPOCEB@?$AAs?$AAa?$AAf?$AAe?$AA?$AA@"
+        ],
+        [
+          645,
+          "abs",
+          "?GCmdLine@@3PAGA"
+        ],
+        [
+          654,
+          "rel32",
+          "?ParseParam@@YAKPBG0@Z"
+        ],
+        [
+          663,
+          "abs",
+          "??_C@_1BA@JDHDCKMK@?$AAr?$AAe?$AAa?$AAd?$AAi?$AAn?$AAi?$AA?$AA@"
+        ],
+        [
+          670,
+          "rel32",
+          "?appStrfind@@YAPBGPBG0@Z"
+        ],
+        [
+          687,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          694,
+          "abs",
+          "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@"
+        ],
+        [
+          724,
+          "rel32",
+          "??0UnnamedDialog_71d0@@QAE@PAVUnnamedOwnerWindow@@@Z"
+        ],
+        [
+          731,
+          "abs",
+          "??_C@_1DA@EHGLOOMI@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?5?$AAE?$AAn?$AAg?$AAi?$AAn?$AAe?$AA?5?$AAS?$AAa?$AAf?$AAe?$AA?5?$AAM@"
+        ],
+        [
+          743,
+          "rel32",
+          "??4FString@@QAEAAV0@PBG@Z"
+        ],
+        [
+          752,
+          "abs",
+          "?hWndSplash@@3PAUHWND__@@A"
+        ],
+        [
+          759,
+          "abs",
+          "__imp__DestroyWindow@4"
+        ],
+        [
+          771,
+          "rel32",
+          "?Advance@WWizardDialog@@UAEXPAVWWizardPage@@@Z"
+        ],
+        [
+          777,
+          "abs",
+          "?hInstanceWindow@@3PAUHINSTANCE__@@A"
+        ],
+        [
+          789,
+          "rel32",
+          "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z"
+        ],
+        [
+          809,
+          "rel32",
+          "??1UnnamedDialog_6b20@@UAE@XZ"
+        ],
+        [
+          824,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          838,
+          "rel32",
+          "?InitSplash@@YAXPBG@Z"
+        ],
+        [
+          859,
+          "rel32",
+          "??1UnnamedDialog_6b20@@UAE@XZ"
+        ],
+        [
+          883,
+          "abs",
+          "?GConfig@@3PAVFConfigCache@@A"
+        ],
+        [
+          892,
+          "abs",
+          "??_C@_1BC@PIENJGPJ@?$AAF?$AAi?$AAr?$AAs?$AAt?$AAR?$AAu?$AAn?$AA?$AA@"
+        ],
+        [
+          898,
+          "abs",
+          "??_C@_1BC@PIENJGPJ@?$AAF?$AAi?$AAr?$AAs?$AAt?$AAR?$AAu?$AAn?$AA?$AA@"
+        ],
+        [
+          939,
+          "abs",
+          "?PrivateStaticClass@UGameEngine@@2VUClass@@A"
+        ],
+        [
+          950,
+          "rel32",
+          "?StaticLoadClass@UObject@@SAPAVUClass@@PAV2@PAV1@VFName@@22PBGKPAVUPackageMap@@@Z"
+        ],
+        [
+          956,
+          "abs",
+          "?GError@@3PAVFOutputDevice@@A"
+        ],
+        [
+          962,
+          "abs",
+          "?GObjTransientPkg@@3PAVUObject@@A"
+        ],
+        [
+          979,
+          "rel32",
+          "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z"
+        ],
+        [
+          1004,
+          "rel32",
+          "?CreatePersistentData@@YAXPAVUGameEngine@@@Z"
+        ],
+        [
+          1012,
+          "rel32",
+          "?MakeProfileDirectory@@YAXXZ"
+        ],
+        [
+          1034,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?InitEngine@@YAPAVUGameEngine@@XZ": 268447832,
+        "__chkstk": 268446920,
+        "?appSeconds@@YANXZ": 268446912,
+        "??_R0PAG@8+0x60": 268456032,
+        "??_R0PAG@8+0x54": 268456020,
+        "??_7FExecHook@@6BFExec@@@": 268452208,
+        "??_R0PAG@8+0x58": 268456024,
+        "??_7FExecHook@@6BFNotifyHook@@@": 268452204,
+        "??_R0PAG@8+0x5c": 268456028,
+        "??_C@_1CA@OHKDFCOM@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAI?$AAs?$AAR?$AAu?$AAn?$AAn?$AAi?$AAn?$AAg?$AA?$AA@": 268452488,
+        "?GExec@@3PAVFExec@@A": 268446851,
+        "__imp__CreateMutexW@12": 268446925,
+        "__imp__GetLastError@0": 268446929,
+        "?GConfig@@3PAVFConfigCache@@A": 268446849,
+        "??_C@_1BC@PIENJGPJ@?$AAF?$AAi?$AAr?$AAs?$AAt?$AAR?$AAu?$AAn?$AA?$AA@": 268452468,
+        "?GCmdLine@@3PAGA": 268446848,
+        "?ParseParam@@YAKPBG0@Z": 268441760,
+        "?GFileManager@@3PAVFFileManager@@A": 268446852,
+        "??_C@_1BM@JGODPHLD@?$AA?4?$AA?4?$AA?2?$AAS?$AAa?$AAv?$AAe?$AA?2?$AA?$CK?$AA?4?$AAu?$AAs?$AAa?$AA?$AA@": 268452440,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268452528,
+        "__imp___wtoi": 268446939,
+        "??_C@_1DG@CEIHHAIC@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAS?$AAh?$AAa?$AAr?$AAe?$AA?4?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAS?$AAl@": 268452384,
+        "??0FString@@QAE@PBG@Z": 268446816,
+        "??_C@_1BM@BKJNGCCM@?$AAS?$AAl?$AAo?$AAt?$AAN?$AAa?$AAm?$AAe?$AAs?$AA?$FL?$AA?$CF?$AAi?$AA?$FN?$AA?$AA@": 268452356,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268446881,
+        "??_C@_19LHMFLJNI@?$AAu?$AAs?$AAe?$AAr?$AA?$AA@": 268452344,
+        "__imp___wcsicmp": 268446937,
+        "??_C@_1BG@NJNAEGIN@?$AAS?$AAa?$AAv?$AAe?$AAd?$AA?5?$AAg?$AAa?$AAm?$AAe?$AA?$AA@": 268452320,
+        "??1FString@@QAE@XZ": 268446819,
+        "??1?$TArray@VFString@@@@QAE@XZ": 268446817,
+        "?Text_Empty@@3QBGB": 268446900,
+        "??_C@_1CA@JBFHGIFH@?$AAc?$AAo?$AAn?$AAs?$AAo?$AAl?$AAe?$AAc?$AAo?$AAm?$AAm?$AAa?$AAn?$AAd?$AA?$DN?$AA?$AA@": 268452288,
+        "?Parse@@YAKPBG0PAGH@Z": 268441360,
+        "??4FString@@QAEAAV0@PBG@Z": 268441584,
+        "?GLog@@3PAVFOutputDevice@@A": 268446854,
+        "?GIsClient@@3KA": 268446853,
+        "??0UnnamedDialog_6b20@@QAE@XZ": 268443344,
+        "??_C@_19MPBPOCEB@?$AAs?$AAa?$AAf?$AAe?$AA?$AA@": 268452276,
+        "??_C@_1BA@JDHDCKMK@?$AAr?$AAe?$AAa?$AAd?$AAi?$AAn?$AAi?$AA?$AA@": 268452260,
+        "?appStrfind@@YAPBGPBG0@Z": 268441168,
+        "?GMalloc@@3PAVFMalloc@@A": 268446855,
+        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 268452520,
+        "??0UnnamedDialog_71d0@@QAE@PAVUnnamedOwnerWindow@@@Z": 268445552,
+        "??_C@_1DA@EHGLOOMI@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?5?$AAE?$AAn?$AAg?$AAi?$AAn?$AAe?$AA?5?$AAS?$AAa?$AAf?$AAe?$AA?5?$AAM@": 268452212,
+        "?hWndSplash@@3PAUHWND__@@A": 268446916,
+        "__imp__DestroyWindow@4": 268446927,
+        "?Advance@WWizardDialog@@UAEXPAVWWizardPage@@@Z": 268446828,
+        "?hInstanceWindow@@3PAUHINSTANCE__@@A": 268446915,
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z": 268446910,
+        "??1UnnamedDialog_6b20@@UAE@XZ": 268443504,
+        "?InitSplash@@YAXPBG@Z": 268443696,
+        "?PrivateStaticClass@UGameEngine@@2VUClass@@A": 268446883,
+        "?StaticLoadClass@UObject@@SAPAVUClass@@PAV2@PAV1@VFName@@22PBGKPAVUPackageMap@@@Z": 268446176,
+        "?GError@@3PAVFOutputDevice@@A": 268446850,
+        "?GObjTransientPkg@@3PAVUObject@@A": 268446860,
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": 268446894,
+        "?CreatePersistentData@@YAXPAVUGameEngine@@@Z": 268446831,
+        "?MakeProfileDirectory@@YAXXZ": 268446865
+      },
+      "constants": {
+        "??_C@_1CA@OHKDFCOM@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAI?$AAs?$AAR?$AAu?$AAn?$AAn?$AAi?$AAn?$AAg?$AA?$AA@": 32,
+        "??_C@_1BC@PIENJGPJ@?$AAF?$AAi?$AAr?$AAs?$AAt?$AAR?$AAu?$AAn?$AA?$AA@": 18,
+        "??_C@_1BM@JGODPHLD@?$AA?4?$AA?4?$AA?2?$AAS?$AAa?$AAv?$AAe?$AA?2?$AA?$CK?$AA?4?$AAu?$AAs?$AAa?$AA?$AA@": 28,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 2,
+        "??_C@_1DG@CEIHHAIC@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAS?$AAh?$AAa?$AAr?$AAe?$AA?4?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAS?$AAl@": 54,
+        "??_C@_1BM@BKJNGCCM@?$AAS?$AAl?$AAo?$AAt?$AAN?$AAa?$AAm?$AAe?$AAs?$AA?$FL?$AA?$CF?$AAi?$AA?$FN?$AA?$AA@": 28,
+        "??_C@_19LHMFLJNI@?$AAu?$AAs?$AAe?$AAr?$AA?$AA@": 10,
+        "??_C@_1BG@NJNAEGIN@?$AAS?$AAa?$AAv?$AAe?$AAd?$AA?5?$AAg?$AAa?$AAm?$AAe?$AA?$AA@": 22,
+        "??_C@_1CA@JBFHGIFH@?$AAc?$AAo?$AAn?$AAs?$AAo?$AAl?$AAe?$AAc?$AAo?$AAm?$AAm?$AAa?$AAn?$AAd?$AA?$DN?$AA?$AA@": 32,
+        "??_C@_19MPBPOCEB@?$AAs?$AAa?$AAf?$AAe?$AA?$AA@": 10,
+        "??_C@_1BA@JDHDCKMK@?$AAr?$AAe?$AAa?$AAd?$AAi?$AAn?$AAi?$AA?$AA@": 16,
+        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 8,
+        "??_C@_1DA@EHGLOOMI@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?5?$AAE?$AAn?$AAg?$AAi?$AAn?$AAe?$AA?5?$AAS?$AAa?$AAf?$AAe?$AA?5?$AAM@": 48
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-121c0",
+      "versus-vd-6b20",
+      "versus-vd-71d0",
+      "object-static-load-class-by-name"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d571393d0c941e369c0bcef59513c9acc8e9769fbf286fa637d2d9186158b09e",
+      "inputs_sha256": "c49b6aaf9393778aee5cc666034357d2af32c6f32cfed418ea69e6b1eaa61d9b"
+    }
+  },
+  {
     "id": "versus-hardware-config-defaults-b440",
     "offset": 46144,
     "size": 4243,

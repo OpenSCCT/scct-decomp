@@ -27106,6 +27106,91 @@
     }
   },
   {
+    "id": "versus-net-driver-relay-voice",
+    "offset": 980016,
+    "size": 323,
+    "inputs": [
+      "src/versus_net_driver_voice_relay.cpp",
+      "src/versus_core_objects.h"
+    ],
+    "rebuilt_symbol": "?RelayVoice@UNetDriver@@QAEHPBXHPAVUNetConnection@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_net_driver_voice_relay_70l.obj src/versus_net_driver_voice_relay.cpp",
+    "identification": "Runs an event on the speaking player, then queues the voice data on the connection of every listed listener, eight at most. Called by ULevel's voice send (0xf8330) and the TCP driver's dispatch (0x180b80). RelayVoice and the voice member names are invented, from the role; an earlier placeholder for the address was NotifySlots.",
+    "link_bindings": {
+      "?PrivateStaticClass@APlayerController@@2VUClass@@A": {
+        "va": 281832680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UViewport@@2VUClass@@A": {
+        "va": 281790768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindFunctionChecked@UScriptObject@@QAEPAVUFunction@@VFName@@K@Z": {
+        "va": 277964848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SendVoice@UNetConnection@@QAEHPBXH@Z": {
+        "va": 278981200,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_RelayVoice@@YAHPAVUNetDriver@@PBXH@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UScriptObject@@QAEPAVUFunction@@VFName@@K@Z",
+        "?PrivateStaticClass@APlayerController@@2VUClass@@A",
+        "?PrivateStaticClass@UViewport@@2VUClass@@A",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          82,
+          "abs",
+          "?PrivateStaticClass@APlayerController@@2VUClass@@A"
+        ],
+        [
+          115,
+          "abs",
+          "?PrivateStaticClass@UViewport@@2VUClass@@A"
+        ],
+        [
+          158,
+          "rel32",
+          "?FindFunctionChecked@UScriptObject@@QAEPAVUFunction@@VFName@@K@Z"
+        ],
+        [
+          272,
+          "rel32",
+          "?SendVoice@UNetConnection@@QAEHPBXH@Z"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@APlayerController@@2VUClass@@A": 268440081,
+        "?PrivateStaticClass@UViewport@@2VUClass@@A": 268440082,
+        "?FindFunctionChecked@UScriptObject@@QAEPAVUFunction@@VFName@@K@Z": 268440080,
+        "?SendVoice@UNetConnection@@QAEHPBXH@Z": 268439888
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e2607ef431befde37c57afaedb75a156ed309fc1eb6a5d74f78f31685265ea96",
+      "inputs_sha256": "b2bf3e51a6197b854ec5e1e16e7fa4f621d43ad756c8277e74d3da87f6d8bf32"
+    }
+  },
+  {
     "id": "versus-vd-ef580",
     "offset": 980352,
     "size": 198,

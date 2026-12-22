@@ -14092,6 +14092,555 @@
     }
   },
   {
+    "id": "versus-level-draw-pass",
+    "offset": 1290112,
+    "size": 2425,
+    "inputs": [
+      "src/versus_level_pass.cpp",
+      "src/versus_build.h",
+      "src/versus_arrays.h",
+      "src/unreal_types.h",
+      "src/versus_pawn_action_events.h",
+      "src/unreal_math.h",
+      "src/unreal_containers.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_scene_level_types.h",
+      "src/versus_ltcg.h",
+      "src/versus_info.h",
+      "src/versus_scene_node_types.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_scene_base_node.h",
+      "src/versus_render_interface.h",
+      "src/versus_scene_model_types.h",
+      "src/versus_level_render_state.h",
+      "src/versus_zone_visibility.h",
+      "src/versus_frustum_query.h",
+      "src/versus_scene_list.h",
+      "src/versus_dynamic_actor.h",
+      "src/versus_render_transform_target.h",
+      "src/versus_level_projectors.cpp",
+      "src/versus_viewport_types.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_texture_format.h",
+      "src/versus_projector_batch.h",
+      "src/versus_level_projectors_link.cpp",
+      "src/versus_vd8_item_0064.cpp",
+      "src/versus_dynamic_light.h",
+      "src/versus_light_frustum.h",
+      "src/versus_vd8_item_0097.cpp",
+      "src/versus_projector_batch.cpp",
+      "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_construct_object.h",
+      "src/versus_object_factory.h",
+      "src/versus_global_temp_objects.h",
+      "src/unreal_object.h",
+      "src/unreal_name.h",
+      "src/versus_projector_material.h",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_composite_projector_streams.h",
+      "src/versus_render_streams.h",
+      "src/versus_shader_declaration.h",
+      "src/versus_sphere.h",
+      "src/versus_level_pass_link.cpp"
+    ],
+    "rebuilt_symbol": "?DrawLevelPass@@YAXAAUFLevelRenderState@@HKPAVFLevelSceneNode@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_pass_70l.obj src/versus_level_pass.cpp",
+    "identification": "Draws one pass of a level scene from the per-frame render state: first the BSP section draw lists, then the actor lists, chosen by the pass number and by whether light-friendly surfaces and actors are wanted. Its only caller is the level scene renderer 0x13d3b0, six times. It reads the level's Engine->UseStaticMeshBatching (Engine.u) and expands the actor drawing of 0x1371d0. The function name and the pass names are invented from this role. The unused dword in its frame is the link's stack alignment padding, reproduced with a driver that holds a double.",
+    "link_bindings": {
+      "?GIdentityMatrix@@3UFMatrix@@A": {
+        "va": 281843040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsBspSectionVisible@FLevelSceneNode@@QBEKH@Z": {
+        "va": 279015920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Render@FBspDrawList@@QAEXPAVFLevelSceneNode@@PAVFRenderInterface@@K@Z": {
+        "va": 279246288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsActorVisible@FLevelSceneNode@@QBEKPAVAActor@@_N@Z": {
+        "va": 279016016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z": {
+        "va": 279007200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GFirstStaticMeshPass@@3HA": {
+        "va": 281617040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNumStaticMeshPasses@@3HA": {
+        "va": 281310588,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateLightFade@FDynamicActor@@QAEXPAVFLevelSceneNode@@@Z": {
+        "va": 279146592,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_LevelPass@@YAXPAUFLevelRenderState@@KHPAVFLevelSceneNode@@@Z"
+      ],
+      "stubs": [
+        "??0UClass@@QAE@H@Z",
+        "??1UClass@@UAE@XZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Click@HHitProxy@@UAEXABUFHitCause@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?ExternalProjectorWork@@YAHPAX0H@Z",
+        "?ExternalStep@@YAHH@Z",
+        "?GCache@@3VFMemCache@@A",
+        "?GDefaultVectorPtr@@3PAUFVector@@A",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GFirstStaticMeshPass@@3HA",
+        "?GGlobalTempObjects@@3PAVUGlobalTempObjects@@A",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GNextCacheID@@3_KA",
+        "?GNumStaticMeshPasses@@3HA",
+        "?GObjTransientPkg@@3PAVUObject@@A",
+        "?GProjectorList@@3PAU?$TList@PAVFProjectorRenderBatch@@@@A",
+        "?GZeroVector@@3PAUFVector@@A",
+        "?GetActor@HHitProxy@@UAEPAVAActor@@XZ",
+        "?GetCacheId@FCompositeIndexBuffer@@UAE_KXZ",
+        "?GetCacheId@FCompositeVertexStream@@UAE_KXZ",
+        "?GetCacheId@FIndexBuffer@@UAE_KXZ",
+        "?GetComponents@FCompositeVertexStream@@UAEHPAUFVertexComponent@@@Z",
+        "?GetContents@FCompositeIndexBuffer@@UAEXPAX@Z",
+        "?GetContents@FIndexBuffer@@UAEXPAX@Z",
+        "?GetIndexSize@FIndexBuffer@@UAEHXZ",
+        "?GetLightRenderData@AActor@@QAEPAVFDynamicLight@@XZ",
+        "?GetName@HBspSurf@@UBEPBGXZ",
+        "?GetName@HHitProxy@@UBEPBGXZ",
+        "?GetRawStreamData@FCompositeVertexStream@@UAEXPAPAXH@Z",
+        "?GetRevision@FCompositeIndexBuffer@@UAEHXZ",
+        "?GetRevision@FCompositeVertexStream@@UAEHXZ",
+        "?GetRevision@FIndexBuffer@@UAEHXZ",
+        "?GetSize@FCompositeIndexBuffer@@UAEHXZ",
+        "?GetSize@FCompositeVertexStream@@UAEHXZ",
+        "?GetSize@FIndexBuffer@@UAEHXZ",
+        "?GetStreamData@FCompositeVertexStream@@UAEXPAX@Z",
+        "?GetStride@FCompositeVertexStream@@UAEHXZ",
+        "?HintDynamic@FCompositeVertexStream@@UAEHXZ",
+        "?IsA@HBspSurf@@UBEKPBG@Z",
+        "?IsA@HHitProxy@@UBEKPBG@Z",
+        "?MemChunk_Tag@@3QBGB",
+        "?PrivateStaticClass@UEMFTextureModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UHeatTextureModifier@@2VUClass@@A",
+        "?PrivateStaticClass@USpecialVisionTextureModifier@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAUFRenderInterface@@H2@Z",
+        "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "?UseNPatches@FCompositeVertexStream@@UAEHXZ",
+        "?VirtualSlot5@FIndexBuffer@@UAEXXZ",
+        "?VirtualSlot6@FIndexBuffer@@UAEXXZ",
+        "?VirtualSlot7@FIndexBuffer@@UAEXXZ",
+        "__allmul",
+        "__purecall",
+        "_atexit"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          31,
+          "abs",
+          "?GIdentityMatrix@@3UFMatrix@@A"
+        ],
+        [
+          87,
+          "rel32",
+          "?IsBspSectionVisible@FLevelSceneNode@@QBEKH@Z"
+        ],
+        [
+          145,
+          "rel32",
+          "?Render@FBspDrawList@@QAEXPAVFLevelSceneNode@@PAVFRenderInterface@@K@Z"
+        ],
+        [
+          205,
+          "rel32",
+          "?IsActorVisible@FLevelSceneNode@@QBEKPAVAActor@@_N@Z"
+        ],
+        [
+          237,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          279,
+          "rel32",
+          "?IsBspSectionVisible@FLevelSceneNode@@QBEKH@Z"
+        ],
+        [
+          337,
+          "rel32",
+          "?Render@FBspDrawList@@QAEXPAVFLevelSceneNode@@PAVFRenderInterface@@K@Z"
+        ],
+        [
+          399,
+          "rel32",
+          "?IsActorVisible@FLevelSceneNode@@QBEKPAVAActor@@_N@Z"
+        ],
+        [
+          431,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          524,
+          "rel32",
+          "?Render@FBspDrawList@@QAEXPAVFLevelSceneNode@@PAVFRenderInterface@@K@Z"
+        ],
+        [
+          596,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          693,
+          "rel32",
+          "?Render@FBspDrawList@@QAEXPAVFLevelSceneNode@@PAVFRenderInterface@@K@Z"
+        ],
+        [
+          774,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          856,
+          "rel32",
+          "?Render@FBspDrawList@@QAEXPAVFLevelSceneNode@@PAVFRenderInterface@@K@Z"
+        ],
+        [
+          916,
+          "rel32",
+          "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z"
+        ],
+        [
+          991,
+          "rel32",
+          "?IsActorVisible@FLevelSceneNode@@QBEKPAVAActor@@_N@Z"
+        ],
+        [
+          1019,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1081,
+          "rel32",
+          "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z"
+        ],
+        [
+          1162,
+          "rel32",
+          "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z"
+        ],
+        [
+          1205,
+          "abs",
+          "?GFirstStaticMeshPass@@3HA"
+        ],
+        [
+          1215,
+          "abs",
+          "?GNumStaticMeshPasses@@3HA"
+        ],
+        [
+          1263,
+          "rel32",
+          "?IsActorVisible@FLevelSceneNode@@QBEKPAVAActor@@_N@Z"
+        ],
+        [
+          1291,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1353,
+          "rel32",
+          "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z"
+        ],
+        [
+          1425,
+          "rel32",
+          "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z"
+        ],
+        [
+          1501,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1563,
+          "rel32",
+          "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z"
+        ],
+        [
+          1643,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1705,
+          "rel32",
+          "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z"
+        ],
+        [
+          1765,
+          "rel32",
+          "?UpdateLightFade@FDynamicActor@@QAEXPAVFLevelSceneNode@@@Z"
+        ],
+        [
+          1796,
+          "rel32",
+          "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z"
+        ],
+        [
+          1878,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1923,
+          "rel32",
+          "?UpdateLightFade@FDynamicActor@@QAEXPAVFLevelSceneNode@@@Z"
+        ],
+        [
+          1954,
+          "rel32",
+          "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z"
+        ],
+        [
+          1989,
+          "abs",
+          "?GFirstStaticMeshPass@@3HA"
+        ],
+        [
+          1999,
+          "abs",
+          "?GNumStaticMeshPasses@@3HA"
+        ],
+        [
+          2038,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          2083,
+          "rel32",
+          "?UpdateLightFade@FDynamicActor@@QAEXPAVFLevelSceneNode@@@Z"
+        ],
+        [
+          2114,
+          "rel32",
+          "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z"
+        ],
+        [
+          2182,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          2238,
+          "rel32",
+          "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z"
+        ],
+        [
+          2273,
+          "abs",
+          "?GFirstStaticMeshPass@@3HA"
+        ],
+        [
+          2283,
+          "abs",
+          "?GNumStaticMeshPasses@@3HA"
+        ],
+        [
+          2326,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          2382,
+          "rel32",
+          "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z"
+        ],
+        [
+          2403,
+          "abs",
+          "?GNumStaticMeshPasses@@3HA"
+        ]
+      ],
+      "symbols": {
+        "?GIdentityMatrix@@3UFMatrix@@A": 268443900,
+        "?IsBspSectionVisible@FLevelSceneNode@@QBEKH@Z": 268443632,
+        "?Render@FBspDrawList@@QAEXPAVFLevelSceneNode@@PAVFRenderInterface@@K@Z": 268442816,
+        "?IsActorVisible@FLevelSceneNode@@QBEKPAVAActor@@_N@Z": 268443728,
+        "__real@00000000": 268447800,
+        "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAUFDynamicLightList@@PAXPAVFRenderInterface@@H2@Z": 268443936,
+        "?GFirstStaticMeshPass@@3HA": 268443898,
+        "?GNumStaticMeshPasses@@3HA": 268443903,
+        "?UpdateLightFade@FDynamicActor@@QAEXPAVFLevelSceneNode@@@Z": 268442192
+      },
+      "constants": {
+        "__real@00000000": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-level-projectors",
+        "inputs": [
+          "src/versus_level_projectors.cpp",
+          "src/versus_build.h",
+          "src/versus_pawn_action_events.h",
+          "src/unreal_types.h",
+          "src/unreal_math.h",
+          "src/unreal_containers.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_scene_node_types.h",
+          "src/versus_canvas_matrix.h",
+          "src/versus_matrix_types.h",
+          "src/versus_plane.h",
+          "src/versus_scene_base_node.h",
+          "src/versus_render_interface.h",
+          "src/versus_level_render_state.h",
+          "src/versus_zone_visibility.h",
+          "src/versus_frustum_query.h",
+          "src/versus_scene_list.h",
+          "src/versus_dynamic_actor.h",
+          "src/versus_viewport_types.h",
+          "src/versus_base_texture.h",
+          "src/versus_render_resource.h",
+          "src/versus_texture_format.h",
+          "src/versus_render_transform_target.h",
+          "src/versus_projector_batch.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_projectors_ctx.obj src/versus_level_projectors.cpp"
+      },
+      {
+        "id": "ctx-versus-level-projectors-link",
+        "inputs": [
+          "src/versus_level_projectors_link.cpp",
+          "src/versus_vd8_item_0064.cpp",
+          "src/versus_build.h",
+          "src/unreal_math.h",
+          "src/unreal_types.h",
+          "src/versus_zone_visibility.h",
+          "src/versus_frustum_query.h",
+          "src/versus_scene_list.h",
+          "src/versus_dynamic_light.h",
+          "src/versus_light_frustum.h",
+          "src/versus_plane.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_projectors_link_ctx.obj src/versus_level_projectors_link.cpp"
+      },
+      {
+        "id": "ctx-versus-vd8-item-0097",
+        "inputs": [
+          "src/versus_vd8_item_0097.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd8_item_0097_ctx.obj src/versus_vd8_item_0097.cpp"
+      },
+      {
+        "id": "ctx-versus-projector-batch",
+        "inputs": [
+          "src/versus_projector_batch.cpp",
+          "src/versus_build.h",
+          "src/versus_native_class_init.h",
+          "src/versus_native_class_types.h",
+          "src/versus_name.h",
+          "src/unreal_types.h",
+          "src/versus_registration_arrays.h",
+          "src/versus_malloc.h",
+          "src/versus_arrays.h",
+          "src/versus_construct_object.h",
+          "src/versus_object_factory.h",
+          "src/versus_global_temp_objects.h",
+          "src/unreal_object.h",
+          "src/unreal_name.h",
+          "src/versus_projector_material.h",
+          "src/versus_canvas_materials.h",
+          "src/versus_material.h",
+          "src/versus_texture_format.h",
+          "src/versus_canvas_matrix.h",
+          "src/unreal_math.h",
+          "src/versus_matrix_types.h",
+          "src/versus_plane.h",
+          "src/versus_composite_projector_streams.h",
+          "src/versus_render_streams.h",
+          "src/versus_render_resource.h",
+          "src/versus_shader_declaration.h",
+          "src/versus_projector_batch.h",
+          "src/versus_render_interface.h",
+          "src/versus_render_transform_target.h",
+          "src/versus_sphere.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_projector_batch_ctx.obj src/versus_projector_batch.cpp"
+      },
+      {
+        "id": "ctx-versus-level-pass-link",
+        "inputs": [
+          "src/versus_level_pass_link.cpp",
+          "src/versus_build.h",
+          "src/versus_arrays.h",
+          "src/unreal_types.h",
+          "src/versus_pawn_action_events.h",
+          "src/unreal_math.h",
+          "src/unreal_containers.h",
+          "src/versus_hardcoded_names.inl",
+          "src/versus_scene_level_types.h",
+          "src/versus_ltcg.h",
+          "src/versus_info.h",
+          "src/versus_scene_node_types.h",
+          "src/versus_canvas_matrix.h",
+          "src/versus_matrix_types.h",
+          "src/versus_plane.h",
+          "src/versus_scene_base_node.h",
+          "src/versus_render_interface.h",
+          "src/versus_scene_model_types.h",
+          "src/versus_level_render_state.h",
+          "src/versus_zone_visibility.h",
+          "src/versus_frustum_query.h",
+          "src/versus_scene_list.h",
+          "src/versus_dynamic_actor.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_pass_link_ctx.obj src/versus_level_pass_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ef1242ab936d6ee87ce6e10a92dfdf458549589fd8562b034c3ec1b1173745b0",
+      "inputs_sha256": "39ba3ca5253ec842029c3a9aa080c08619a54b88308ce0c848fbc780bb826d7d"
+    }
+  },
+  {
     "id": "versus-level-draw-projectors",
     "offset": 1292544,
     "size": 829,

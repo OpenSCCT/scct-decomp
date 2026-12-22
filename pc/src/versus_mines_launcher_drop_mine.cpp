@@ -38,7 +38,8 @@ void ASGadMultiMinesLauncher::execDropMineOnWall(FFrame &Stack, RESULT_DECL)
     P_FINISH;
 
     if ((Class == ASGadMultiMinesLauncher::StaticClass()
-         && ((ASPlayerController *)((APawn *)Owner)->Controller)->NbBasicMineInMapIOwn >= iNbMineMax)
+         && ((ASPlayerController *)((APawn *)Owner)->Controller)->NbBasicMineInMapIOwn
+                >= iNbMineMax)
         || (Class == ASGadMultiPresDetectorLauncher::StaticClass()
             && ((ASPlayerController *)((APawn *)Owner)->Controller)->NbTrapMineInMapIOwn
                    >= iNbMineMax)) {

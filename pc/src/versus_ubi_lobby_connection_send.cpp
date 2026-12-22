@@ -17,8 +17,8 @@ public:
 
 // FAKEMATCH: the original is LobbyConnection::AddMessage at 0x258f80, which stands before
 // SendToServer in the image. The first function of a file that destroys a clDataList numbers
-// its exception states differently. AddMessage itself is in
-// versus_ubi_lobby_connection_message.cpp, on headers with which SendToServer does not match.
+// its exception states differently. AddMessage is recorded
+// from another file, on headers with which SendToServer does not match.
 bool HasData( clDataList Data )
 {
     clDataList Message;
