@@ -29,6 +29,8 @@ INT ASPlayerController::FindWall(FVector &Direction)
 
 // SBase.SPlayerController.CheckWallJump: the first jump takes the wall at hand, the second
 // finds the middle between the two walls
+// Not recorded: one distance comes out with its x87 terms in another order than retail's. It is
+// here as the caller that settles the registers of the two functions above.
 void ASPlayerController::execCheckWallJump(FFrame &Stack, RESULT_DECL)
 {
     P_GET_VECTOR(X);

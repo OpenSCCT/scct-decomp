@@ -79,8 +79,8 @@ UBOOL UUNIAudioSubsystem::StartSound(AActor *Actor, INT Id, USound *Sound,
     if (Bone > -1 && Actor && Actor->Mesh && Actor->Mesh->IsA(&USkeletalMesh::PrivateStaticClass)) {
         Origin = ((USkeletalMeshInstance *)Actor->MeshInstance)->GetBoneCoords(Bone, 0).Origin;
     } else {
-        Origin = Location;
         Bone = -1;
+        Origin = Location;
     }
     if (Actor && Actor->IsA(&APawn::PrivateStaticClass) && CastPawn(Actor)->IsLocallyControlled()) {
         Actor = Viewport->Actor;
@@ -127,8 +127,8 @@ UBOOL UUNIAudioSubsystem::StartSound(AActor *Actor, INT Id, USound *Sound,
                 break;
             }
             if (Device.Sources(i).Priority < Lowest) {
-                Lowest = Device.Sources(i).Priority;
                 Index = i;
+                Lowest = Device.Sources(i).Priority;
             }
         }
     }

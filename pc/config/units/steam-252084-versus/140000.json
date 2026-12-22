@@ -795,6 +795,122 @@
     }
   },
   {
+    "id": "versus-plane-transform-by-adjoint",
+    "offset": 1314672,
+    "size": 246,
+    "inputs": [
+      "src/versus_plane_adjoint_transform.cpp",
+      "src/versus_matrix_determinant.inl"
+    ],
+    "rebuilt_symbol": "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_plane_adjoint_transform_70l.obj src/versus_plane_adjoint_transform.cpp",
+    "identification": "Carries a plane through a transform whose transposed adjoint is supplied: the normal goes through the adjoint, is made unit length and is negated where the transform's determinant is negative; the plane's base point (the plane scaled by its own W) goes through the transform. Role read from the code and its callers in the BSP model hull checks; the function name follows the recorded callers and is not confirmed by evidence.",
+    "link_bindings": {
+      "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": {
+        "va": 278199904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SafeNormal@FVector@@QBE?AU1@XZ": {
+        "va": 278203696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Determinant@FMatrix@@QBEMXZ": {
+        "va": 278200208,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@bf800000": {
+        "va": 281086532,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_PlaneTransform@@YAXPAUFPlane@@PBUFMatrix@@H@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "__imp_?GBoxStartMin@@3UFVector@@B",
+        "__imp_?GZeroVector@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1216,
+      "rebuilt_address": 268439744,
+      "fields": [
+        [
+          46,
+          "rel32",
+          "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+        ],
+        [
+          59,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          66,
+          "rel32",
+          "?Determinant@FMatrix@@QBEMXZ"
+        ],
+        [
+          72,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          89,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          103,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          117,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          183,
+          "rel32",
+          "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+        ]
+      ],
+      "symbols": {
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": 268440289,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268440144,
+        "?Determinant@FMatrix@@QBEMXZ": 268439552,
+        "__real@00000000": 268443660,
+        "__real@bf800000": 268443656
+      },
+      "constants": {
+        "__real@00000000": 4,
+        "__real@bf800000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-50d30"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "bbcdf0220c3e0cd482d830c7a30797d35bbf684a0b6969df7f5d46927e09100e",
+      "inputs_sha256": "92dfa33adde0fc67b06c5c9f8b99e45cec8defb6b09ceb74feae088f9bb6e8d0"
+    }
+  },
+  {
     "id": "versus-vd-141070",
     "offset": 1314928,
     "size": 94,
@@ -5514,7 +5630,7 @@
     },
     "match": {
       "bytes_sha256": "c0bbcbe11bdfe5b870c611078278da1f6502d365d37ea939313296d820bf8991",
-      "inputs_sha256": "4be1b25ff3801b9db5d14cd9b0f70788bdd3abd6b58b312b88faad03ee930241"
+      "inputs_sha256": "d8f0ba1c3bb010a472c543159aec5a0297eba79d75dc7b6dd8d3b5766527c7f0"
     }
   },
   {
@@ -5744,6 +5860,304 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-static-mesh-line-check-node",
+    "offset": 1343632,
+    "size": 1646,
+    "inputs": [
+      "src/versus_static_mesh_line_check.cpp",
+      "src/versus_static_mesh_collision_checks.h",
+      "src/versus_static_mesh_collision_link.cpp"
+    ],
+    "rebuilt_symbol": "?CheckNode@FStaticMeshLineCheck@@QAEKHPBUFBox@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_static_mesh_line_check_70l.obj src/versus_static_mesh_line_check.cpp",
+    "identification": "FStaticMeshLineCheck::CheckNode: walks a static mesh's collision tree and stores the first triangle a zero-extent line crosses. Class, member and unit names are invented from the role; called by UStaticMesh::LineCheck (0x149b60).",
+    "link_bindings": {
+      "?DecompressBoundingBox@@YAXABUFBox@@KAAU1@@Z": {
+        "va": 279225072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FLineBoxIntersection@@YAKABUFBox@@ABUFVector@@111@Z": {
+        "va": 279224032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@ba83126f": {
+        "va": 281086540,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3a83126f": {
+        "va": 281086536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GCollisionCheckTag@@3HA": {
+        "va": 281617044,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GTriangleCheckTags@@3PAHA": {
+        "va": 281590800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindMinMax@@YAXMMMAAM0@Z": {
+        "va": 279223888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SafeNormal@FVector@@QBE?AU1@XZ": {
+        "va": 278203696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FLinePlaneIntersection@@YA?AUFVector@@ABU1@0ABUFPlane@@@Z": {
+        "va": 279215616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??T@YA?AUFVector@@ABU0@0@Z": {
+        "va": 278136128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FPlane@@QAE@ABUFVector@@0@Z": {
+        "va": 278699312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TransformNormal@FMatrix@@QBE?AUFPlane@@ABUFVector@@@Z": {
+        "va": 278520624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Normalize@FVector@@QAEKXZ": {
+        "va": 278198176,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GEngine@@3PAVUEngine@@A": {
+        "va": 281815212,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_148090@@YAKPAUFStaticMeshLineCheck@@PBUFBox@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPBX@Z",
+        "?FailCheck@@YAXXZ",
+        "?GCollisionCheckTag@@3HA",
+        "?GEngine@@3PAVUEngine@@A",
+        "?GMath_UnitX@@3ABUFVector@@B",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?GTriangleCheckTags@@3PAHA",
+        "?NegativeAxisPlanes@@3PAUFPlane@@A",
+        "?PositiveAxisPlanes@@3PAUFPlane@@A",
+        "?SMALL_NUMBER@@3MA",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+      ],
+      "rebuilt_offset": 1120,
+      "rebuilt_address": 268439648,
+      "fields": [
+        [
+          105,
+          "rel32",
+          "?DecompressBoundingBox@@YAXABUFBox@@KAAU1@@Z"
+        ],
+        [
+          133,
+          "rel32",
+          "?FLineBoxIntersection@@YAKABUFBox@@ABUFVector@@111@Z"
+        ],
+        [
+          200,
+          "abs",
+          "__real@ba83126f"
+        ],
+        [
+          213,
+          "abs",
+          "__real@ba83126f"
+        ],
+        [
+          241,
+          "abs",
+          "__real@3a83126f"
+        ],
+        [
+          254,
+          "abs",
+          "__real@3a83126f"
+        ],
+        [
+          280,
+          "abs",
+          "__real@ba83126f"
+        ],
+        [
+          374,
+          "abs",
+          "?GCollisionCheckTag@@3HA"
+        ],
+        [
+          381,
+          "abs",
+          "?GTriangleCheckTags@@3PAHA"
+        ],
+        [
+          460,
+          "rel32",
+          "?FindMinMax@@YAXMMMAAM0@Z"
+        ],
+        [
+          491,
+          "rel32",
+          "?FindMinMax@@YAXMMMAAM0@Z"
+        ],
+        [
+          522,
+          "rel32",
+          "?FindMinMax@@YAXMMMAAM0@Z"
+        ],
+        [
+          554,
+          "rel32",
+          "?FLineBoxIntersection@@YAKABUFBox@@ABUFVector@@111@Z"
+        ],
+        [
+          650,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          783,
+          "rel32",
+          "?FLinePlaneIntersection@@YA?AUFVector@@ABU1@0ABUFPlane@@@Z"
+        ],
+        [
+          859,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          880,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1009,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          1069,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1169,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          1230,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1303,
+          "rel32",
+          "??T@YA?AUFVector@@ABU0@0@Z"
+        ],
+        [
+          1317,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          1333,
+          "rel32",
+          "??0FPlane@@QAE@ABUFVector@@0@Z"
+        ],
+        [
+          1366,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1386,
+          "abs",
+          "?GCollisionCheckTag@@3HA"
+        ],
+        [
+          1397,
+          "abs",
+          "?GTriangleCheckTags@@3PAHA"
+        ],
+        [
+          1466,
+          "rel32",
+          "?TransformNormal@FMatrix@@QBE?AUFPlane@@ABUFVector@@@Z"
+        ],
+        [
+          1501,
+          "rel32",
+          "?Normalize@FVector@@QAEKXZ"
+        ],
+        [
+          1591,
+          "abs",
+          "?GEngine@@3PAVUEngine@@A"
+        ]
+      ],
+      "symbols": {
+        "?DecompressBoundingBox@@YAXABUFBox@@KAAU1@@Z": 268442096,
+        "?FLineBoxIntersection@@YAKABUFBox@@ABUFVector@@111@Z": 268442544,
+        "__real@ba83126f": 268443676,
+        "__real@3a83126f": 268443656,
+        "?GCollisionCheckTag@@3HA": 268443010,
+        "?GTriangleCheckTags@@3PAHA": 268443014,
+        "?FindMinMax@@YAXMMMAAM0@Z": 268442400,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268441440,
+        "?FLinePlaneIntersection@@YA?AUFVector@@ABU1@0ABUFPlane@@@Z": 268441968,
+        "__real@00000000": 268443648,
+        "__real@3f800000": 268443652,
+        "??T@YA?AUFVector@@ABU0@0@Z": 268439552,
+        "??0FPlane@@QAE@ABUFVector@@0@Z": 268439600,
+        "?TransformNormal@FMatrix@@QBE?AUFPlane@@ABUFVector@@@Z": 268441904,
+        "?Normalize@FVector@@QAEKXZ": 268441344,
+        "?GEngine@@3PAVUEngine@@A": 268443011
+      },
+      "constants": {
+        "__real@ba83126f": 4,
+        "__real@3a83126f": 4,
+        "__real@00000000": 4,
+        "__real@3f800000": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-static-mesh-collision-link",
+        "inputs": [
+          "src/versus_static_mesh_collision_link.cpp",
+          "src/versus_static_mesh_collision_checks.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_static_mesh_collision_link_ctx.obj src/versus_static_mesh_collision_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ae08ca628922a21bed393cdb1746e529afdf0373dea2bcb3ee64d334b391aa7c",
+      "inputs_sha256": "f3ce8bff7bdf424aed650b723f79ba67ced9bb0a839697a32d46442bdbcc7d22"
     }
   },
   {
@@ -6191,6 +6605,282 @@
     }
   },
   {
+    "id": "versus-extent-line-triangle-check",
+    "offset": 1346528,
+    "size": 2244,
+    "inputs": [
+      "src/versus_extent_line_triangle_check.cpp",
+      "src/versus_static_mesh_collision_checks.h",
+      "src/versus_static_mesh_collision_link.cpp"
+    ],
+    "rebuilt_symbol": "?ExtentLineTriangleCheck@@YAKABUFVector@@00AAM1AAU1@000@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_extent_line_triangle_check_70l.obj src/versus_extent_line_triangle_check.cpp",
+    "identification": "Separating-axis test of a swept cylinder against one triangle of a static mesh: narrows the entry and exit times and keeps the last entered plane's normal. Name invented from the role; called by the extent line check's CheckNode (0x1494b0).",
+    "link_bindings": {
+      "?FindMinMax@@YAXMMMAAM0@Z": {
+        "va": 279223888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 281086480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TestBoxAxes@@YAKABUFBox@@ABUFVector@@111AAM2AAU2@AAK@Z": {
+        "va": 279219008,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TestSeparatingPlane@@YAKABUFPlane@@ABUFVector@@11AAM2AAU2@AAK@Z": {
+        "va": 279217920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3a83126f": {
+        "va": 281086536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_UnitZ@@3ABUFVector@@B": {
+        "va": 281849020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_UnitX@@3ABUFVector@@B": {
+        "va": 281849028,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UnsafeNormalCall@FVector@@QBE?AU1@XZ": {
+        "va": 278136800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_UnitY@@3ABUFVector@@B": {
+        "va": 281849016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FPlaneCall@@QAE@ABUFVector@@0@Z": {
+        "va": 278699312,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_148be0@@YAKPAUFStaticMeshExtentLineCheck@@PAUFVector@@@Z"
+      ],
+      "stubs": [
+        "?FailCheck@@YAXXZ",
+        "?GMath_UnitX@@3ABUFVector@@B",
+        "?GMath_UnitY@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?NegativeAxisPlanes@@3PAUFPlane@@A",
+        "?PositiveAxisPlanes@@3PAUFPlane@@A",
+        "?SMALL_NUMBER@@3MA",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+      ],
+      "rebuilt_offset": 1152,
+      "rebuilt_address": 268439680,
+      "fields": [
+        [
+          57,
+          "rel32",
+          "?FindMinMax@@YAXMMMAAM0@Z"
+        ],
+        [
+          95,
+          "rel32",
+          "?FindMinMax@@YAXMMMAAM0@Z"
+        ],
+        [
+          133,
+          "rel32",
+          "?FindMinMax@@YAXMMMAAM0@Z"
+        ],
+        [
+          228,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          248,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          261,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          376,
+          "rel32",
+          "?TestBoxAxes@@YAKABUFBox@@ABUFVector@@111AAM2AAU2@AAK@Z"
+        ],
+        [
+          418,
+          "rel32",
+          "?TestSeparatingPlane@@YAKABUFPlane@@ABUFVector@@11AAM2AAU2@AAK@Z"
+        ],
+        [
+          522,
+          "rel32",
+          "?TestSeparatingPlane@@YAKABUFPlane@@ABUFVector@@11AAM2AAU2@AAK@Z"
+        ],
+        [
+          638,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          733,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          794,
+          "abs",
+          "__real@3a83126f"
+        ],
+        [
+          810,
+          "abs",
+          "?GMath_UnitZ@@3ABUFVector@@B"
+        ],
+        [
+          897,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          992,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1184,
+          "rel32",
+          "?TestSeparatingPlane@@YAKABUFPlane@@ABUFVector@@11AAM2AAU2@AAK@Z"
+        ],
+        [
+          1200,
+          "abs",
+          "?GMath_UnitX@@3ABUFVector@@B"
+        ],
+        [
+          1286,
+          "rel32",
+          "?UnsafeNormalCall@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          1340,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1532,
+          "rel32",
+          "?TestSeparatingPlane@@YAKABUFPlane@@ABUFVector@@11AAM2AAU2@AAK@Z"
+        ],
+        [
+          1548,
+          "abs",
+          "?GMath_UnitY@@3ABUFVector@@B"
+        ],
+        [
+          1634,
+          "rel32",
+          "?UnsafeNormalCall@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          1688,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1880,
+          "rel32",
+          "?TestSeparatingPlane@@YAKABUFPlane@@ABUFVector@@11AAM2AAU2@AAK@Z"
+        ],
+        [
+          1980,
+          "abs",
+          "__real@3a83126f"
+        ],
+        [
+          2004,
+          "rel32",
+          "?UnsafeNormalCall@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          2058,
+          "abs",
+          "__real@3a83126f"
+        ],
+        [
+          2099,
+          "abs",
+          "__real@3a83126f"
+        ],
+        [
+          2153,
+          "rel32",
+          "??0FPlaneCall@@QAE@ABUFVector@@0@Z"
+        ],
+        [
+          2167,
+          "rel32",
+          "?TestSeparatingPlane@@YAKABUFPlane@@ABUFVector@@11AAM2AAU2@AAK@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindMinMax@@YAXMMMAAM0@Z": 268442208,
+        "__real@3f000000": 268443672,
+        "?TestBoxAxes@@YAKABUFBox@@ABUFVector@@111AAM2AAU2@AAK@Z": 268442688,
+        "?TestSeparatingPlane@@YAKABUFPlane@@ABUFVector@@11AAM2AAU2@AAK@Z": 268442352,
+        "__real@3f800000": 268443652,
+        "__real@3a83126f": 268443660,
+        "?GMath_UnitZ@@3ABUFVector@@B": 268442851,
+        "__real@00000000": 268443648,
+        "?GMath_UnitX@@3ABUFVector@@B": 268442849,
+        "?UnsafeNormalCall@FVector@@QBE?AU1@XZ": 268439552,
+        "?GMath_UnitY@@3ABUFVector@@B": 268442850,
+        "??0FPlaneCall@@QAE@ABUFVector@@0@Z": 268439632
+      },
+      "constants": {
+        "__real@3f000000": 4,
+        "__real@3f800000": 4,
+        "__real@3a83126f": 4,
+        "__real@00000000": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-static-mesh-collision-link",
+        "inputs": [
+          "src/versus_static_mesh_collision_link.cpp",
+          "src/versus_static_mesh_collision_checks.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_static_mesh_collision_link_ctx.obj src/versus_static_mesh_collision_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3753942eeef560ad524df5db11763bebb6eec643ef7716e951cfff703053875e",
+      "inputs_sha256": "375b21e4e62c27cf6b51e28bf699b489555bb0633dc7b3dc5cd949219e53222b"
+    }
+  },
+  {
     "id": "versus-static-mesh-extent-line-check-node",
     "offset": 1348784,
     "size": 1528,
@@ -6386,7 +7076,7 @@
     },
     "match": {
       "bytes_sha256": "5f786a14021257aa523d16612b84587943d563b539cd8d6988878d69b3441640",
-      "inputs_sha256": "0533b37659fed9f1d11e1cc308948cb3c276032eb6b8f35173ef394e4ec21ae0"
+      "inputs_sha256": "f769f51838d0dea8b4dbe8d30113c200df594e9da9e45f4a13fb64581d0058ce"
     }
   },
   {

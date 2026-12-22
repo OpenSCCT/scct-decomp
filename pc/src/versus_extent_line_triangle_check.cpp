@@ -7,7 +7,7 @@
 // this order the inlined sums come out as in retail.
 inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
     : FVector(InNormal),
-      W(InBase.X * InNormal.X + (InBase.Y * InNormal.Y + InBase.Z * InNormal.Z))
+      W((InBase.X * InNormal.X + (InBase.Y * InNormal.Y + InBase.Z * InNormal.Z)))
 {
     PlaneCheck(1);
 }
@@ -50,8 +50,8 @@ UBOOL ExtentLineTriangleCheck(
 
     UBOOL bHit = 0;
     FVector StartToCenter = Start - TriangleBox.GetCenter();
-    FPlane TrianglePlane(V0, HitNormal);
-    if (!TestBoxAxes(Start, Delta, Extent, TriangleBox, StartToCenter,
+    FPlane TrianglePlane(HitNormal, V0 | HitNormal);
+    if (!TestBoxAxes(TriangleBox, Start, Delta, Extent, StartToCenter,
             T0, T1, HitNormal, bHit))
         return 0;
     if (!TestSeparatingPlane(TrianglePlane, Start, Delta, Extent, T0, T1, HitNormal, bHit))

@@ -250,10 +250,10 @@ __declspec(noinline) UBOOL TestSeparatingPlane(
 
 // TestBoxAxes (0x148b40).
 __declspec(noinline) UBOOL TestBoxAxes(
+    const FBox &Box,
     const FVector &Start,
     const FVector &Delta,
     const FVector &Extent,
-    const FBox &Box,
     const FVector &StartToCenter,
     FLOAT &T0,
     FLOAT &T1,

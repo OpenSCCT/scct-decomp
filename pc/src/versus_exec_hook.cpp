@@ -28,18 +28,13 @@ public:
     virtual void Free(void *Original);
 };
 extern FMalloc *GMalloc;
-void *operator new(unsigned int Size);
 void operator delete(void *Mem);
 
-// FAKEMATCH: probably the plain operator new at all three allocations. Retail calls it for two
-// windows and has its body in line for the other; this form stands for the one in line.
-inline void *operator new(unsigned int Size, const TCHAR *Tag)
+// The link expands this at the second of the three windows, after the loops, and calls it for
+// the other two.
+inline void *operator new(unsigned int Size)
 {
-    return GMalloc->Malloc(Size, Tag);
-}
-inline void operator delete(void *Mem, const TCHAR *Tag)
-{
-    GMalloc->Free(Mem);
+    return GMalloc->Malloc(Size, L"new");
 }
 
 template <class T> class TArray {
@@ -477,7 +472,7 @@ UBOOL FExecHook::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
                     }
             }
             if (Found) {
-                WObjectProperties *P = new (L"new") WObjectProperties(L"EditActor", 0, L"", 0, 1);
+                WObjectProperties *P = new WObjectProperties(L"EditActor", 0, L"", 0, 1);
                 P->OpenWindow(EngineIt->Client->Viewports(0)->GetWindow());
                 P->Root.SetObjects((UObject **)&Found, 1);
                 P->Show(1);

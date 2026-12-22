@@ -31,9 +31,9 @@ struct FVector
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
     FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
 
-    FVector operator^(const FVector &V) const
+    friend FVector operator^(const FVector &A, const FVector &B)
     {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
+        return FVector(A.Y * B.Z - A.Z * B.Y, A.Z * B.X - A.X * B.Z, A.X * B.Y - A.Y * B.X);
     }
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
     FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
@@ -73,6 +73,7 @@ struct FPlane : public FVector
 
     FPlane() {}
     FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
+    FPlane(const FVector &InNormal, FLOAT InW) : FVector(InNormal), W(InW) {}
     // Defined inline by each source file: the order of the three products follows the compiler's
     // temporary numbering, which differs between the checks.
     FPlane(const FVector &InBase, const FVector &InNormal);
@@ -335,10 +336,10 @@ UBOOL TestSeparatingPlane(
     FVector &HitNormal,
     UBOOL &bHit);
 UBOOL TestBoxAxes(
+    const FBox &Box,
     const FVector &Start,
     const FVector &Delta,
     const FVector &Extent,
-    const FBox &Box,
     const FVector &StartToCenter,
     FLOAT &T0,
     FLOAT &T1,

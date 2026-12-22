@@ -1,9 +1,8 @@
 // versus_splayercontroller_approach_view_link.cpp -- the view of an approaching camera, as context
 // of versus_splayercontroller_player_view.cpp
 //
-// The closest reconstruction, in versus_splayercontroller_approach_view.cpp, takes its arguments
-// in other registers here than in retail. This earlier form takes them where retail does. Not a
-// unit.
+// The recorded source, versus_splayercontroller_approach_view.cpp, takes its arguments in other
+// registers in this link than in retail. This form takes them where retail does. Not a unit.
 #include "versus_splayer_moves.h"
 
 // ASPlayerController::GetApproachCamView. Name invented.

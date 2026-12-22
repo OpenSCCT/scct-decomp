@@ -16,8 +16,11 @@ inline void operator delete(void *Pointer)
     MagmaFree(Pointer);
 }
 
-// The CRC32 of a lowercase name, or zero.
+// The CRC32 of a lowercase name, or zero. Its destructor is why retail calls GetId instead of
+// expanding it in place.
 struct MgmId {
+    ~MgmId() {}
+
     DWORD Value;
 };
 
@@ -79,9 +82,12 @@ public:
 // One element placed in an area.
 class MgmElement {
 public:
-    MgmId GetId() const;
+    MgmId GetId() const { return Id; }
     void Tick(FLOAT Seconds, FLOAT DeltaSeconds, INT MillisecondsPerFrame, BYTE Update);
     void Draw();
+
+    BYTE unk_0[0x24];
+    MgmId Id;
 };
 
 // A named timeline of elements.
@@ -94,6 +100,7 @@ public:
     virtual INT GetType() const;
 
     FLOAT GetTime() const { return Time; }
+    MgmElement *GetElement(INT Index) const { return Elements[Index]; }
     void SetPlaying(BYTE Value);
     void SetTime(FLOAT Seconds, BYTE Update);
     MgmImageRegion &GetBounds(MgmImageRegion &Bounds) const;
@@ -192,6 +199,19 @@ public:
     virtual MgmImageRegion &GetBounds(MgmImageRegion &Bounds);
 
     INT GetLineCount() const { return Lines.size(); }
+    bool IsLine(INT Line) const { return Line >= 0 && Line <= (INT)Lines.size() - 1; }
+
+    // The state the shared item area takes for a line.
+    INT GetLineState(INT Line) const
+    {
+        if (Line == Pressed)
+            return 1;
+        if (Line == Hovered)
+            return 4;
+        if (Line == Selected && bShowSelection && (bKeepSelection || bSelecting))
+            return 3;
+        return 0;
+    }
     void AdvancePosition(MgmPoint &Position, const MgmImageRegion &Bounds);
     void Center(MgmImageRegion &Bounds);
     void Layout();

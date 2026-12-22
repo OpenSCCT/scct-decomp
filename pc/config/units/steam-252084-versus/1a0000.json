@@ -7882,7 +7882,7 @@
     },
     "match": {
       "bytes_sha256": "4bcfd6ba7e6d4bbb3cb04bef513339ce0aa0468822d5bfb1ec4d6b0c13bafcf7",
-      "inputs_sha256": "88a47d653d5d39972118121c17d9e11c9b92092c6bdca5f6b4e53a99be7e358c"
+      "inputs_sha256": "5a90e3d86294290a3a4f319e0a435e7e58d6d881d90d8699fd52e61039d88ed6"
     }
   },
   {
@@ -8044,7 +8044,7 @@
     },
     "match": {
       "bytes_sha256": "c128b090c730a5781dac836d8fb2f2ca1fde32cd17f8cadcae3b230699a812bd",
-      "inputs_sha256": "0503d76433c394aff6c170a896ad611a83e7efca2009b2db9906578d4d682345"
+      "inputs_sha256": "a2b3fe1b8fb2c89da2e54921f0ebdf90ce1d408e8c10c2711433f0b20039707e"
     }
   },
   {
@@ -14927,12 +14927,12 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_splayercontroller_server_move.cpp",
+      "src/versus_splayercontroller_client_move_taken.cpp",
       "src/versus_sbase_pawn_uncompress_actions.cpp",
       "src/versus_sbase_pawn_received_actions.cpp",
       "src/versus_sbase_pawn_moves.h",
       "src/versus_splayer_events_link.cpp",
-      "src/versus_level_move_delta_link.cpp",
+      "src/versus_splayercontroller_level_move_link.cpp",
       "src/versus_pawn_physics_layout.h",
       "src/versus_level_move_users.cpp",
       "src/versus_check_result_call_link.cpp",
@@ -14945,7 +14945,7 @@
     "rebuilt_symbol": "?MoveOnServer@ASPlayerController@@QAEXEMUFVector@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_server_moves_70l.obj src/versus_splayercontroller_server_moves.cpp",
-    "identification": "What the server does with a movement a client sent: it moves the pawn, or it unpacks the packed forms of a move and passes them on. Native and member names from the script packages; MoveOnServer is an invented name.",
+    "identification": "The server's side of the player's movement: the natives of SBase.SPlayerController that unpack a client's movement, and the step they share, whose name is invented. The other names from the script packages.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -14965,7 +14965,7 @@
         "?Driver_ServerMoves@@YAXXZ"
       ],
       "stubs": [
-        "?ActorMoved@@YAXPAVAActor@@PBUFVector@@PBUFRotator@@@Z",
+        "?ActorMoved@@YAXPAVAActor@@PBUFVector@@@Z",
         "?Escape@@YAXPAX@Z",
         "?EscapeNative@@YAXP8ASPlayerController@@AEXAAUFFrame@@QAX@Z@Z",
         "?ExecuteAction@ASBasePawn@@QAEXH@Z",
@@ -15017,8 +15017,8 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268446868,
-        "__ftol2": 268446874,
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268446900,
+        "__ftol2": 268446906,
         "__real@3dcccccd": 268447748
       },
       "constants": {
@@ -15027,15 +15027,15 @@
     },
     "ltcg_context": [
       {
-        "id": "ctx-versus-splayercontroller-server-move",
+        "id": "ctx-versus-splayercontroller-client-move-taken",
         "inputs": [
-          "src/versus_splayercontroller_server_move.cpp",
+          "src/versus_splayercontroller_client_move_taken.cpp",
           "src/versus_splayer_moves.h",
           "src/versus_build.h",
           "src/unreal_types.h",
           "src/versus_hardcoded_names.inl"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_server_move_ctx.obj src/versus_splayercontroller_server_move.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_client_move_taken_ctx.obj src/versus_splayercontroller_client_move_taken.cpp"
       },
       {
         "id": "ctx-versus-sbase-pawn-uncompress-actions",
@@ -15067,15 +15067,15 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_events_link_ctx.obj src/versus_splayer_events_link.cpp"
       },
       {
-        "id": "ctx-versus-level-move-delta-link",
+        "id": "ctx-versus-splayercontroller-level-move-link",
         "inputs": [
-          "src/versus_level_move_delta_link.cpp",
+          "src/versus_splayercontroller_level_move_link.cpp",
           "src/versus_pawn_physics_layout.h",
           "src/versus_build.h",
           "src/unreal_types.h",
           "src/versus_hardcoded_names.inl"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_move_delta_link_ctx.obj src/versus_level_move_delta_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_level_move_link_ctx.obj src/versus_splayercontroller_level_move_link.cpp"
       },
       {
         "id": "ctx-versus-level-move-users",
@@ -15149,7 +15149,7 @@
     },
     "match": {
       "bytes_sha256": "19889552f87f5981697994882f1dc11c060b2a42fd12344b0d4edc7fef72d0a8",
-      "inputs_sha256": "3a1c7e6b5542286823735284f0000ab09fd0a88bf2394ba6dbde9c134607f08a"
+      "inputs_sha256": "40bdbd837ac5a83711bdc8f18c918cf7fd99b9c5dac22a9c6aba3de6aebccef2"
     }
   },
   {
@@ -15779,12 +15779,12 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_splayercontroller_server_move.cpp",
+      "src/versus_splayercontroller_client_move_taken.cpp",
       "src/versus_sbase_pawn_uncompress_actions.cpp",
       "src/versus_sbase_pawn_received_actions.cpp",
       "src/versus_sbase_pawn_moves.h",
       "src/versus_splayer_events_link.cpp",
-      "src/versus_level_move_delta_link.cpp",
+      "src/versus_splayercontroller_level_move_link.cpp",
       "src/versus_pawn_physics_layout.h",
       "src/versus_level_move_users.cpp",
       "src/versus_check_result_call_link.cpp",
@@ -15797,7 +15797,7 @@
     "rebuilt_symbol": "?execMyServerMove@ASPlayerController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_server_moves_70l.obj src/versus_splayercontroller_server_moves.cpp",
-    "identification": "What the server does with a movement a client sent: it moves the pawn, or it unpacks the packed forms of a move and passes them on. Native and member names from the script packages; MoveOnServer is an invented name.",
+    "identification": "The server's side of the player's movement: the natives of SBase.SPlayerController that unpack a client's movement, and the step they share, whose name is invented. The other names from the script packages.",
     "link_bindings": {
       "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
         "va": 281549272,
@@ -15813,7 +15813,7 @@
         "?Driver_ServerMoves@@YAXXZ"
       ],
       "stubs": [
-        "?ActorMoved@@YAXPAVAActor@@PBUFVector@@PBUFRotator@@@Z",
+        "?ActorMoved@@YAXPAVAActor@@PBUFVector@@@Z",
         "?Escape@@YAXPAX@Z",
         "?EscapeNative@@YAXP8ASPlayerController@@AEXAAUFFrame@@QAX@Z@Z",
         "?ExecuteAction@ASBasePawn@@QAEXH@Z",
@@ -15870,21 +15870,21 @@
         ]
       ],
       "symbols": {
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268446870,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268446902,
         "?ServerMove@ASPlayerController@@QAEXMUFVector@@0HEEHE@Z": 268443424
       }
     },
     "ltcg_context": [
       {
-        "id": "ctx-versus-splayercontroller-server-move",
+        "id": "ctx-versus-splayercontroller-client-move-taken",
         "inputs": [
-          "src/versus_splayercontroller_server_move.cpp",
+          "src/versus_splayercontroller_client_move_taken.cpp",
           "src/versus_splayer_moves.h",
           "src/versus_build.h",
           "src/unreal_types.h",
           "src/versus_hardcoded_names.inl"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_server_move_ctx.obj src/versus_splayercontroller_server_move.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_client_move_taken_ctx.obj src/versus_splayercontroller_client_move_taken.cpp"
       },
       {
         "id": "ctx-versus-sbase-pawn-uncompress-actions",
@@ -15916,15 +15916,15 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_events_link_ctx.obj src/versus_splayer_events_link.cpp"
       },
       {
-        "id": "ctx-versus-level-move-delta-link",
+        "id": "ctx-versus-splayercontroller-level-move-link",
         "inputs": [
-          "src/versus_level_move_delta_link.cpp",
+          "src/versus_splayercontroller_level_move_link.cpp",
           "src/versus_pawn_physics_layout.h",
           "src/versus_build.h",
           "src/unreal_types.h",
           "src/versus_hardcoded_names.inl"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_move_delta_link_ctx.obj src/versus_level_move_delta_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_level_move_link_ctx.obj src/versus_splayercontroller_level_move_link.cpp"
       },
       {
         "id": "ctx-versus-level-move-users",
@@ -15998,7 +15998,7 @@
     },
     "match": {
       "bytes_sha256": "acacf2facbe740956e1de712cababf016f0684caaaccba9ddb0b39922c56817e",
-      "inputs_sha256": "1f5978bfb7f4263962d8dcf5d226698ad7c24028efaa27bdaeaa65dadaa4d58e"
+      "inputs_sha256": "e6015c04a9a56cb7109c8ea96bc9cc75bc6a683396215a132d386aac92ffcc70"
     }
   },
   {
@@ -17988,12 +17988,12 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_hardcoded_names.inl",
-      "src/versus_splayercontroller_server_move.cpp",
+      "src/versus_splayercontroller_client_move_taken.cpp",
       "src/versus_sbase_pawn_uncompress_actions.cpp",
       "src/versus_sbase_pawn_received_actions.cpp",
       "src/versus_sbase_pawn_moves.h",
       "src/versus_splayer_events_link.cpp",
-      "src/versus_level_move_delta_link.cpp",
+      "src/versus_splayercontroller_level_move_link.cpp",
       "src/versus_pawn_physics_layout.h",
       "src/versus_level_move_users.cpp",
       "src/versus_check_result_call_link.cpp",
@@ -18006,7 +18006,7 @@
     "rebuilt_symbol": "?execBigServerMove@ASPlayerController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_server_moves_70l.obj src/versus_splayercontroller_server_moves.cpp",
-    "identification": "What the server does with a movement a client sent: it moves the pawn, or it unpacks the packed forms of a move and passes them on. Native and member names from the script packages; MoveOnServer is an invented name.",
+    "identification": "The server's side of the player's movement: the natives of SBase.SPlayerController that unpack a client's movement, and the step they share, whose name is invented. The other names from the script packages.",
     "link_bindings": {
       "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
         "va": 281549272,
@@ -18058,7 +18058,7 @@
         "?Driver_ServerMoves@@YAXXZ"
       ],
       "stubs": [
-        "?ActorMoved@@YAXPAVAActor@@PBUFVector@@PBUFRotator@@@Z",
+        "?ActorMoved@@YAXPAVAActor@@PBUFVector@@@Z",
         "?Escape@@YAXPAX@Z",
         "?EscapeNative@@YAXP8ASPlayerController@@AEXAAUFFrame@@QAX@Z@Z",
         "?ExecuteAction@ASBasePawn@@QAEXH@Z",
@@ -18210,14 +18210,14 @@
         ]
       ],
       "symbols": {
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268446870,
-        "__ftol2": 268446874,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268446902,
+        "__ftol2": 268446906,
         "__real@3c23d70a": 268447860,
-        "?UnCompressActions@ASBasePawn@@QAEXHHAAH00000AAE@Z": 268446064,
+        "?UnCompressActions@ASBasePawn@@QAEXHHAAH00000AAE@Z": 268446080,
         "__real@461c4000": 268447852,
-        "?ExecuteReceivedActions@ASBasePawn@@QAEXPAHH@Z": 268446176,
-        "??0FCheckResult@@QAE@MPAU0@@Z": 268446656,
-        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268446512,
+        "?ExecuteReceivedActions@ASBasePawn@@QAEXPAHH@Z": 268446192,
+        "??0FCheckResult@@QAE@MPAU0@@Z": 268446688,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268446528,
         "__real@3f800000": 268447784,
         "__real@40400000": 268447768,
         "?ServerMove@ASPlayerController@@QAEXMUFVector@@0HEEHE@Z": 268443424
@@ -18231,15 +18231,15 @@
     },
     "ltcg_context": [
       {
-        "id": "ctx-versus-splayercontroller-server-move",
+        "id": "ctx-versus-splayercontroller-client-move-taken",
         "inputs": [
-          "src/versus_splayercontroller_server_move.cpp",
+          "src/versus_splayercontroller_client_move_taken.cpp",
           "src/versus_splayer_moves.h",
           "src/versus_build.h",
           "src/unreal_types.h",
           "src/versus_hardcoded_names.inl"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_server_move_ctx.obj src/versus_splayercontroller_server_move.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_client_move_taken_ctx.obj src/versus_splayercontroller_client_move_taken.cpp"
       },
       {
         "id": "ctx-versus-sbase-pawn-uncompress-actions",
@@ -18271,15 +18271,15 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayer_events_link_ctx.obj src/versus_splayer_events_link.cpp"
       },
       {
-        "id": "ctx-versus-level-move-delta-link",
+        "id": "ctx-versus-splayercontroller-level-move-link",
         "inputs": [
-          "src/versus_level_move_delta_link.cpp",
+          "src/versus_splayercontroller_level_move_link.cpp",
           "src/versus_pawn_physics_layout.h",
           "src/versus_build.h",
           "src/unreal_types.h",
           "src/versus_hardcoded_names.inl"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_move_delta_link_ctx.obj src/versus_level_move_delta_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_splayercontroller_level_move_link_ctx.obj src/versus_splayercontroller_level_move_link.cpp"
       },
       {
         "id": "ctx-versus-level-move-users",
@@ -18353,7 +18353,7 @@
     },
     "match": {
       "bytes_sha256": "83f2d2366d493f9542e9539310d08326674cec20efe1f5efaab692b38e88246e",
-      "inputs_sha256": "f654d65c1233643f11d09b1415e29291ba5ce873f2e821cb1dcd6c9ec929cf9f"
+      "inputs_sha256": "86fdafaef6398a7b06f3c8e1bb42742d773b47c22e9d2a05daae68f7df284878"
     }
   },
   {
@@ -20444,7 +20444,7 @@
     },
     "match": {
       "bytes_sha256": "e3c0f07ecbf7064aaf57ee3f000d6945be3219af181a9b0a395e9dd84d4f4e26",
-      "inputs_sha256": "2cb888b64f204379472649adc7cb17538c1cbf3175b4eea9e1d90d2d1e294604"
+      "inputs_sha256": "fd3ad7e6f510a3f27d0c08faac032a510ca9e26eb25b504d05716b55250cf111"
     }
   }
 ]

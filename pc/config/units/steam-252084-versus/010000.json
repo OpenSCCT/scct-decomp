@@ -7,12 +7,13 @@
       "src/versus_config_file_write.cpp",
       "src/versus_config_text.h",
       "src/versus_build.h",
-      "src/unreal_types.h"
+      "src/unreal_types.h",
+      "src/versus_config_text_append_users.cpp"
     ],
     "rebuilt_symbol": "?Write@FConfigFile@@QAEKPBG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_config_file_write_70lx.obj src/versus_config_file_write.cpp",
-    "identification": "Writes every section and its values to a file when the file is marked as changed. FAKEMATCH: the second and third append go through a stand-in.",
+    "identification": "Writes a configuration file back to disk when something changed: every section and its values, from the format strings and the call that saves a text. The append that is expanded is marked FAKEMATCH.",
     "link_bindings": {
       "__ehhandler$?Write@FConfigFile@@QAEKPBG@Z": {
         "va": 280815904,
@@ -77,6 +78,7 @@
       ],
       "stubs": [
         "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
         "??YFString@@QAEAAV0@PBG@Z",
         "?Add@FArray@@QAEHHH@Z",
         "?Escape@@YAXPAX@Z",
@@ -96,8 +98,8 @@
         "__imp__wcscpy",
         "__imp__wcslen"
       ],
-      "rebuilt_offset": 1056,
-      "rebuilt_address": 268439584,
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
       "fields": [
         [
           9,
@@ -276,20 +278,20 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?Write@FConfigFile@@QAEKPBG@Z": 268441104,
+        "__ehhandler$?Write@FConfigFile@@QAEKPBG@Z": 268441120,
         "??_C@_11LOCGONAA@?$AA?$AA@": 268443692,
-        "?LineTerminator@@3QBGB": 268440986,
+        "?LineTerminator@@3QBGB": 268441003,
         "??_C@_1O@DLFDJJNL@?$AA?$FL?$AA?$CF?$AAs?$AA?$FN?$AA?$CF?$AAs?$AA?$AA@": 268443676,
-        "?Printf@FString@@SA?AV1@PBGZZ": 268440987,
-        "??YFString@@QAEAAV0@PBG@Z": 268440977,
-        "??1FString@@QAE@XZ": 268440976,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268441004,
+        "??YFString@@QAEAAV0@PBG@Z": 268440994,
+        "??1FString@@QAE@XZ": 268440992,
         "??_C@_13NEIAEHFG@?$AA?$CC?$AA?$AA@": 268443672,
         "??_C@_1BI@CELPMFMG@?$AA?$CF?$AAs?$AA?$DN?$AA?$CF?$AAs?$AA?$CF?$AAs?$AA?$CF?$AAs?$AA?$CF?$AAs?$AA?$AA@": 268443648,
-        "__imp__wcslen": 268440994,
-        "?Add@FArray@@QAEHHH@Z": 268440978,
-        "__imp__wcscpy": 268440993,
-        "?GFileManager@@3PAVFFileManager@@A": 268440980,
-        "?appSaveStringToFile@@YAKABVFString@@PBGPAVFFileManager@@@Z": 268440320
+        "__imp__wcslen": 268441011,
+        "?Add@FArray@@QAEHHH@Z": 268440995,
+        "__imp__wcscpy": 268441010,
+        "?GFileManager@@3PAVFFileManager@@A": 268440997,
+        "?appSaveStringToFile@@YAKABVFString@@PBGPAVFFileManager@@@Z": 268440336
       },
       "constants": {
         "??_C@_11LOCGONAA@?$AA?$AA@": 2
@@ -303,6 +305,15 @@
     "ltcg_callees": [
       "versus-vd-12cf0"
     ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-config-text-append-users",
+        "inputs": [
+          "src/versus_config_text_append_users.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_config_text_append_users_ctx.obj src/versus_config_text_append_users.cpp"
+      }
+    ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -314,7 +325,7 @@
     },
     "match": {
       "bytes_sha256": "e1afb58ba207dc9fca54c619d2a0751ac744859f1f93cbf845bf29c589298165",
-      "inputs_sha256": "3329be4ba1c8d065a7130a6901a46799f10bcaf7b7daa4f3cc3c132c7fbc4290"
+      "inputs_sha256": "39c1f03a5a117504eb3c07229389c8e4ec2b4f8320d7032a87a73f39432e46ff"
     }
   },
   {
