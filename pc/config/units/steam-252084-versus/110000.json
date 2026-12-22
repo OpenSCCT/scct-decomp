@@ -4352,6 +4352,162 @@
     }
   },
   {
+    "id": "versus-canvas-util-draw-string",
+    "offset": 1123360,
+    "size": 583,
+    "inputs": [
+      "src/versus_canvas_draw_string.cpp",
+      "src/versus_canvas_draw_string.h"
+    ],
+    "rebuilt_symbol": "?DrawString@FCanvasUtil@@QAEHHHPBGPAVUFont@@UFColor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_canvas_draw_string_70l.obj src/versus_canvas_draw_string.cpp",
+    "identification": "FCanvasUtil::DrawString draws one line of text, underlines the character after an ampersand and returns the width; the name comes from the sibling symbol list and the callers' natives",
+    "link_bindings": {
+      "?FindOutOfLine@FCharacterMap@@QAEPAGABG@Z": {
+        "va": 278937552,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawTile@FCanvasUtil@@QAEXMMMMMMMMMPAVUMaterial@@UFColor@@@Z": {
+        "va": 278994768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_canvas_draw_string@@YAHPAVFCanvasUtil@@0HHPBGPAVUFont@@PAUFColor@@@Z"
+      ],
+      "stubs": [
+        "??0FMatrix@@QAE@UFPlane@@000@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?CanvasUtil_AllocTag@@3QBGB",
+        "?CanvasUtil_ReallocTag@@3QBGB",
+        "?Determinant@@YAMPBUFMatrix@@@Z",
+        "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
+        "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
+        "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
+        "?DrawLine_WhiteTexture_Guard@@3KA",
+        "?Escape@@YAXPAX@Z",
+        "?FLogTwo@@YAEK@Z",
+        "?GAmbientLight@@3PAUFVector@@A",
+        "?GCacheCounter@@3_KA",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GTransientPackage@@3PAVUObject@@A",
+        "?GUnnamedRefHolder_1a50@@3PAVUnnamedRefHolder_1a50@@A",
+        "?GetCacheId@FTexture@@UAE_KXZ",
+        "?GetCacheId@FVertexStream@@UAE_KXZ",
+        "?GetFormat@FTexture@@UAEEXZ",
+        "?GetHeight@FTexture@@UAEHXZ",
+        "?GetRevision@FTexture@@UAEHXZ",
+        "?GetStyleMaterial@UCanvas@@QAEPAVUMaterial@@PAV2@@Z",
+        "?GetUClamp@FTexture@@UAEEXZ",
+        "?GetVClamp@FTexture@@UAEEXZ",
+        "?GetWidth@FTexture@@UAEHXZ",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UProxyBitmapMaterial@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Slot08@FTexture@@UAEXXZ",
+        "?Slot0c@FTexture@@UAEXXZ",
+        "?Slot10@FTexture@@UAEXXZ",
+        "?Slot14@FTexture@@UAEXXZ",
+        "?Slot18@FTexture@@UAEXXZ",
+        "?Slot24@FTexture@@UAEXXZ",
+        "?Slot28@FTexture@@UAEXXZ",
+        "?StaticAllocateObject@@YAPAVUObject@@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "___CxxFrameHandler",
+        "__allmul",
+        "__chkstk",
+        "__except_list",
+        "__ftol2",
+        "__imp___vsnwprintf",
+        "__imp__floor"
+      ],
+      "rebuilt_offset": 1088,
+      "rebuilt_address": 268439616,
+      "fields": [
+        [
+          244,
+          "rel32",
+          "?FindOutOfLine@FCharacterMap@@QAEPAGABG@Z"
+        ],
+        [
+          488,
+          "rel32",
+          "?DrawTile@FCanvasUtil@@QAEXMMMMMMMMMPAVUMaterial@@UFColor@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?FindOutOfLine@FCharacterMap@@QAEPAGABG@Z": 268439552,
+        "?DrawTile@FCanvasUtil@@QAEXMMMMMMMMMPAVUMaterial@@UFColor@@@Z": 268440304
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-111f50"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "372010e7be5dd1d594dd9c5b2df97dcfcd622b5ab0fa860cefddde3004cdb670",
+      "inputs_sha256": "f7ddc464ce0c99c9a6481646bb2fef706559040f2539d5726790df086014a836"
+    }
+  },
+  {
+    "id": "versus-canvas-util-get-cache-id",
+    "offset": 1123952,
+    "size": 13,
+    "inputs": [
+      "src/versus_render_stream_slots.cpp"
+    ],
+    "rebuilt_symbol": "?GetCacheId@FCanvasUtil@@UAE_KXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_render_stream_slots_70.obj src/versus_render_stream_slots.cpp",
+    "identification": "One slot of the vtable of a render resource (vertex stream, index buffer or texture): its cache id, its size in bytes or access to its data. The class is the one whose vtable holds the address; slot and class names are invented after the role the callers give the slot.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ea81fa59fbc07e0e34df966f603e36c5d5f5371950eea68705c7177c7e69da57",
+      "inputs_sha256": "8a98353503b9040694e455bfb8f235fed7a51fd33486321e442edbe863a24e86"
+    }
+  },
+  {
+    "id": "versus-canvas-util-get-size",
+    "offset": 1123968,
+    "size": 13,
+    "inputs": [
+      "src/versus_render_stream_slots.cpp"
+    ],
+    "rebuilt_symbol": "?GetSize@FCanvasUtil@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_render_stream_slots_70.obj src/versus_render_stream_slots.cpp",
+    "identification": "One slot of the vtable of a render resource (vertex stream, index buffer or texture): its cache id, its size in bytes or access to its data. The class is the one whose vtable holds the address; slot and class names are invented after the role the callers give the slot.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "39a10c6adbaf1a0def1440e789bdd2a594654e0b5cbefb0ab56dc9b5aa6d616b",
+      "inputs_sha256": "4348baa6c5962b882433b83406164c7ce3bcd3c0998e9c251ee9cce0ab5c5869"
+    }
+  },
+  {
     "id": "versus-canvas-util-get-stream-data",
     "offset": 1123984,
     "size": 36,
@@ -4825,6 +4981,30 @@
     }
   },
   {
+    "id": "versus-raw-color-stream-get-size",
+    "offset": 1124656,
+    "size": 7,
+    "inputs": [
+      "src/versus_render_stream_slots.cpp"
+    ],
+    "rebuilt_symbol": "?GetSize@FRawColorStream@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_render_stream_slots_70.obj src/versus_render_stream_slots.cpp",
+    "identification": "One slot of the vtable of a render resource (vertex stream, index buffer or texture): its cache id, its size in bytes or access to its data. The class is the one whose vtable holds the address; slot and class names are invented after the role the callers give the slot.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2d6bf49820436a6de0e833e5a0d01d20d2c1bfcd33cd44ee86c53e6667bd913f",
+      "inputs_sha256": "a67dec8fea442767224cbcead4ef33235b772f068febe795f0f371398938f402"
+    }
+  },
+  {
     "id": "versus-long-data-size",
     "offset": 1124672,
     "size": 6,
@@ -5114,6 +5294,54 @@
     }
   },
   {
+    "id": "versus-solid-color-texture-get-data",
+    "offset": 1124896,
+    "size": 12,
+    "inputs": [
+      "src/versus_render_stream_slots.cpp"
+    ],
+    "rebuilt_symbol": "?GetTextureData@FSolidColorTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_render_stream_slots_70.obj src/versus_render_stream_slots.cpp",
+    "identification": "One slot of the vtable of a render resource (vertex stream, index buffer or texture): its cache id, its size in bytes or access to its data. The class is the one whose vtable holds the address; slot and class names are invented after the role the callers give the slot.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0f4e780fa6a04b0b6329b575ff13a25c26999f0b5197a399ddddb8c14538f60a",
+      "inputs_sha256": "db31f7936ceaa737003a88ace089341082d9f5bf8f13f5c712bb25d923f2706e"
+    }
+  },
+  {
+    "id": "versus-solid-color-texture-get-raw-data",
+    "offset": 1124912,
+    "size": 6,
+    "inputs": [
+      "src/versus_render_stream_slots.cpp"
+    ],
+    "rebuilt_symbol": "?GetRawTextureData@FSolidColorTexture@@UAEPAXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_render_stream_slots_70.obj src/versus_render_stream_slots.cpp",
+    "identification": "One slot of the vtable of a render resource (vertex stream, index buffer or texture): its cache id, its size in bytes or access to its data. The class is the one whose vtable holds the address; slot and class names are invented after the role the callers give the slot.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "23850f02e82817072ebb4d5f34a7d517cf6ac8fb97141739c3b90d825a2c6755",
+      "inputs_sha256": "3d028dcb8ecb06b252d4180756753e13361dccf8fe0bf525f7a015447894e791"
+    }
+  },
+  {
     "id": "versus-aux-render-target-ctor",
     "offset": 1124928,
     "size": 87,
@@ -5393,6 +5621,30 @@
     "match": {
       "bytes_sha256": "b0547ea40480d59ccdc4e45c189165e3ff74532212c8a461baa03e189424246e",
       "inputs_sha256": "8f13652d11a2db5724c9cd61cefdd6847b674762ab0b3a070f6bb803e61ad38c"
+    }
+  },
+  {
+    "id": "versus-static-mesh-batch-stream-get-size",
+    "offset": 1125024,
+    "size": 4,
+    "inputs": [
+      "src/versus_render_stream_slots.cpp"
+    ],
+    "rebuilt_symbol": "?GetSize@FStaticMeshBatchVertexStream@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_render_stream_slots_70.obj src/versus_render_stream_slots.cpp",
+    "identification": "One slot of the vtable of a render resource (vertex stream, index buffer or texture): its cache id, its size in bytes or access to its data. The class is the one whose vtable holds the address; slot and class names are invented after the role the callers give the slot.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "74032ad0e931f3c4730df99da43479f9f5315cc898c7c8614278631cb2c16a62",
+      "inputs_sha256": "71e73d622c5c326cb7428be7d9122f4687ad799b001dc418bdaa79d801de8f4e"
     }
   },
   {
@@ -7936,6 +8188,664 @@
     "match": {
       "bytes_sha256": "956b93480dbe0f637176646b574dadd7961ccc9acebca8f52eaa53f18e4848a7",
       "inputs_sha256": "3990e3d4d6fdd27f1a37361cabc44d38cfb8e172279533bd92a52e757de94972"
+    }
+  },
+  {
+    "id": "versus-dynamic-actor-render",
+    "offset": 1134560,
+    "size": 1129,
+    "inputs": [
+      "src/versus_dynamic_actor_render.cpp",
+      "src/versus_dynamic_actor_render_types.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_dynamic_actor_render_link.cpp",
+      "src/versus_dynamic_actor_material_test.cpp",
+      "src/versus_mem_stack_new_link.cpp",
+      "src/versus_mem_stack.h",
+      "src/versus_scene_render_memory.cpp",
+      "src/versus_skeletal_attachment_location.cpp",
+      "src/versus_coords_transform.h",
+      "src/versus_static_mesh_render.cpp",
+      "src/versus_static_mesh_render_types.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_scene_list.h",
+      "src/versus_projector_render_info.h",
+      "src/versus_projector_primitives.h",
+      "src/versus_projector_batch.h",
+      "src/versus_static_mesh_render_projector_link.cpp"
+    ],
+    "rebuilt_symbol": "?Render@FDynamicActor@@QAEXPAUFLevelSceneNode@@PAU?$TList@PAVFDynamicLight@@@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@HPAPAUFDynamicActorNode@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_dynamic_actor_render_70l.obj src/versus_dynamic_actor_render.cpp",
+    "identification": "FDynamicActor::Render draws one actor by its draw type and the actors attached to its skeletal mesh; the name comes from the sibling symbol list, member names from the script packages",
+    "link_bindings": {
+      "??_7HActor@@6B@": {
+        "va": 281032068,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RenderStaticMesh@@YAXPAUFDynamicActor@@PAUFLevelSceneNode@@PAU?$TList@PAVFDynamicLight@@@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@@Z": {
+        "va": 279236256,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@APawn@@2VUClass@@A": {
+        "va": 281810280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsA_92b40@UObject@@QBEKPAVUClass@@@Z": {
+        "va": 278473536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": {
+        "va": 278787296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Cast@?$@VUSkeletalMesh@@@@YAPAVUSkeletalMesh@@PAVUObject@@@Z": {
+        "va": 279018592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetAttachmentLocation@USkeletalMesh@@QAEKPAVAActor@@0@Z": {
+        "va": 278660112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Invalidate@AActor@@QAEXXZ": {
+        "va": 278466016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetDynamicActor@AActor@@QAEPAUFDynamicActor@@XZ": {
+        "va": 278465680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckValid@FBox@@QBEKXZ": {
+        "va": 278198272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ActorRequiresSorting@@YAKPAVAActor@@@Z": {
+        "va": 279005392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSceneMem@@3VFMemStack@@A": {
+        "va": 281492652,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??2@YAPAXIAAVFMemStack@@HH@Z": {
+        "va": 278521040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ABrush@@2VUClass@@A": {
+        "va": 281832960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RenderSprite@@YAXPAVAActor@@PAVFSceneNode@@PAVFRenderInterface@@@Z": {
+        "va": 279003856,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@AEmitter@@2VUClass@@A": {
+        "va": 281811680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Cast@?$@VAEmitter@@@@YAPAVAEmitter@@PAVUObject@@@Z": {
+        "va": 278667552,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Render@AEmitter@@QAEXPAUFDynamicActor@@PAVFSceneNode@@PAXPAVFRenderInterface@@@Z": {
+        "va": 278589296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@AERainVolume@@2VUClass@@A": {
+        "va": 281792520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawRainVolume@@YAXPAVAActor@@PAUFLevelSceneNode@@PAVFRenderInterface@@@Z": {
+        "va": 278940976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_dynamic_actor_render@@YAXPAUFDynamicActor@@0PAUFLevelSceneNode@@PAU?$TList@PAVFDynamicLight@@@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@PAPAUFDynamicActorNode@@@Z"
+      ],
+      "stubs": [
+        "??0FMatrix@@QAE@UFPlane@@000@Z",
+        "??1FStaticMeshLightInfo@@QAE@XZ",
+        "??1FStaticProjectorInfo@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??1TPair@@QAE@XZ",
+        "??2AActor@@SAPAXI@Z",
+        "??3@YAXPAX@Z",
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "??DFCoords@@QBE?AV0@ABV0@@Z",
+        "??KFCoords@@QBE?AV0@ABUFRotator@@@Z",
+        "??XFCoords@@QAEAAV0@ABV0@@Z",
+        "?A22@AActor@@UAEXXZ",
+        "?A23@AActor@@UAEXXZ",
+        "?A24@AActor@@UAEXXZ",
+        "?A25@AActor@@UAEXXZ",
+        "?A26@AActor@@UAEXXZ",
+        "?A27@AActor@@UAEXXZ",
+        "?A28@AActor@@UAEXXZ",
+        "?A29@AActor@@UAEXXZ",
+        "?A30@AActor@@UAEXXZ",
+        "?A31@AActor@@UAEXXZ",
+        "?A32@AActor@@UAEXXZ",
+        "?A33@AActor@@UAEXXZ",
+        "?A34@AActor@@UAEXXZ",
+        "?A35@AActor@@UAEXXZ",
+        "?A36@AActor@@UAEXXZ",
+        "?A37@AActor@@UAEXXZ",
+        "?A38@AActor@@UAEXXZ",
+        "?A39@AActor@@UAEXXZ",
+        "?A40@AActor@@UAEXXZ",
+        "?A41@AActor@@UAEXXZ",
+        "?A42@AActor@@UAEXXZ",
+        "?A43@AActor@@UAEXXZ",
+        "?A45@AActor@@UAEXXZ",
+        "?A46@AActor@@UAEXXZ",
+        "?A47@AActor@@UAEXXZ",
+        "?A48@AActor@@UAEXXZ",
+        "?A49@AActor@@UAEXXZ",
+        "?A50@AActor@@UAEXXZ",
+        "?A51@AActor@@UAEXXZ",
+        "?A52@AActor@@UAEXXZ",
+        "?A53@AActor@@UAEXXZ",
+        "?A54@AActor@@UAEXXZ",
+        "?A55@AActor@@UAEXXZ",
+        "?A56@AActor@@UAEXXZ",
+        "?A57@AActor@@UAEXXZ",
+        "?A58@AActor@@UAEXXZ",
+        "?A59@AActor@@UAEXXZ",
+        "?A60@AActor@@UAEXXZ",
+        "?A61@AActor@@UAEXXZ",
+        "?A62@AActor@@UAEXXZ",
+        "?A63@AActor@@UAEXXZ",
+        "?A64@AActor@@UAEXXZ",
+        "?A65@AActor@@UAEXXZ",
+        "?A66@AActor@@UAEXXZ",
+        "?A67@AActor@@UAEXXZ",
+        "?A68@AActor@@UAEXXZ",
+        "?A69@AActor@@UAEXXZ",
+        "?A70@AActor@@UAEXXZ",
+        "?A71@AActor@@UAEXXZ",
+        "?A72@AActor@@UAEXXZ",
+        "?A73@AActor@@UAEXXZ",
+        "?A74@AActor@@UAEXXZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Add@FProjectorPrimitiveList@@QAEXPAVFProjectorPrimitive@@@Z",
+        "?AddActor@FCollisionOctreeA@@QAEXPAVAActor@@@Z",
+        "?ApplyPivot@FCoords@@QBE?AV1@ABV1@@Z",
+        "?CanvasUtil_AllocTag@@3QBGB",
+        "?CanvasUtil_ReallocTag@@3QBGB",
+        "?Determinant@@YAMPBUFMatrix@@@Z",
+        "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
+        "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
+        "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
+        "?DrawLine_WhiteTexture_Guard@@3KA",
+        "?DrawOther@@YAXPAVAActor@@PAUFLevelSceneNode@@PAVFRenderInterface@@@Z",
+        "?Escape@@YAXP8AActor@@AEXAAUFFrame@@QAX@Z@Z",
+        "?Escape@@YAXP8AHUD@@AEXAAUFFrame@@QAX@Z@Z",
+        "?Escape@@YAXP8AVolume@@AEXAAUFFrame@@QAX@Z@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FArrayAddTag@@3QBGB",
+        "?FArrayTag@@3QBGB",
+        "?FLogTwo@@YAEK@Z",
+        "?FindFunctionChecked@UnnamedObject_f8750@@QAEPAVUFunction@@UFName@@H@Z",
+        "?Flush@FLineBatcher@@QAEXK@Z",
+        "?GAmbientLight@@3PAUFVector@@A",
+        "?GCacheCounter@@3_KA",
+        "?GCacheId@@3_KA",
+        "?GCacheIdCounter@@3_KA",
+        "?GClient@@3PAVUClient@@A",
+        "?GEngine@@3PAVUEngine@@A",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GFirstStaticMeshPass@@3HA",
+        "?GGlobalTempObjects@@3PAVUGlobalTempObjects@@A",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3ABUFVector@@B",
+        "?GMath_UnitX@@3PBUFVector@@B",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_Zero@@3PBUFVector@@B",
+        "?GMem@@3VFMemStack@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GNumStaticMeshPasses@@3HA",
+        "?GObjTransientPkg@@3PAVUObject@@A",
+        "?GObjectCreatedHook_Unnamed@@3P6AXPAVUObject@@@ZA",
+        "?GProjMaterial0_Unnamed@@3PAVUProjMaterial_Unnamed@@A",
+        "?GProjMaterial1_Unnamed@@3PAVUProjMaterial_Unnamed@@A",
+        "?GProjMaterial2_Unnamed@@3PAVUProjMaterial_Unnamed@@A",
+        "?GProjectorList@@3PAU?$TList@PAVFProjectorRenderBatch@@@@A",
+        "?GRainVecA@@3PAUFVector@@A",
+        "?GRainVecB@@3PAUFVector@@A",
+        "?GRootHolder_Unnamed@@3PAVURootHolder_Unnamed@@A",
+        "?GTransientPackage@@3PAVUObject@@A",
+        "?GTransientPackage_Unnamed@@3PAVUObject@@A",
+        "?GUnnamedRefHolder_1a50@@3PAVUnnamedRefHolder_1a50@@A",
+        "?GatherLeaves@@YAXPAVUModel@@HABUFVector@@1AAV?$TArray@H@@@Z",
+        "?GetCacheId@FCoronaVertexStream@@UAE_KXZ",
+        "?GetCacheId@FSortedIndexBuffer@@UAE_KXZ",
+        "?GetCacheId@FTexture@@UAE_KXZ",
+        "?GetCacheId@FVertexStream@@UAE_KXZ",
+        "?GetComponents@FCoronaVertexStream@@UAEHPAUFVertexComponent@@@Z",
+        "?GetComponents@FVertexStream@@UAEHPAUFVertexComponent@@@Z",
+        "?GetContents@FSortedIndexBuffer@@UAEXPAX@Z",
+        "?GetFormat@FTexture@@UAEEXZ",
+        "?GetHeight@FTexture@@UAEHXZ",
+        "?GetIndices@FStaticProjectorPrimitive@@UAEXPAGG@Z",
+        "?GetLightRenderData@AActor@@QAEPAVFDynamicLight@@XZ",
+        "?GetName@HActor@@UBEPBGXZ",
+        "?GetName@HHitProxy@@UBEPBGXZ",
+        "?GetPrimitive@AActor@@UAEPAVUPrimitive@@XZ",
+        "?GetRawStreamData@FCoronaVertexStream@@UAEXPAPAXH@Z",
+        "?GetRawStreamData@FVertexStream@@UAEXPAPAXH@Z",
+        "?GetRevision@FSortedIndexBuffer@@UAEHXZ",
+        "?GetRevision@FTexture@@UAEHXZ",
+        "?GetRevision@FVertexStream@@UAEHXZ",
+        "?GetSize@FCoronaVertexStream@@UAEHXZ",
+        "?GetSize@FSortedIndexBuffer@@UAEHXZ",
+        "?GetSize@FVertexStream@@UAEHXZ",
+        "?GetSourceBox@@YAPAUFBox@@PAVAActor@@@Z",
+        "?GetStreamData@FCoronaVertexStream@@UAEXPAX@Z",
+        "?GetStreamData@FVertexStream@@UAEXPAX@Z",
+        "?GetStride@FCoronaVertexStream@@UAEHXZ",
+        "?GetStride@FVertexStream@@UAEHXZ",
+        "?GetUClamp@FTexture@@UAEEXZ",
+        "?GetVClamp@FTexture@@UAEEXZ",
+        "?GetVertices@FStaticProjectorPrimitive@@UAEXPAX@Z",
+        "?GetWidth@FTexture@@UAEHXZ",
+        "?HintDynamic@FVertexStream@@UAEHXZ",
+        "?Include@FRainPair@@QAEXABUFVector@@@Z",
+        "?IsRainVolume@@YA_NPAVAActor@@@Z",
+        "?LeavesBoxMargin@@3MB",
+        "?MemChunk_Tag@@3QBGB",
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
+        "?NewTag@@3QBGB",
+        "?OrthoRotation@FCoords@@QBE?AUFRotator@@XZ",
+        "?PrivateStaticClass@ABrush@@2VUClass@@A",
+        "?PrivateStaticClass@AERainVolume@@2VUClass@@A",
+        "?PrivateStaticClass@AEmitter@@2VUClass@@A",
+        "?PrivateStaticClass@APawn@@2VUClass@@A",
+        "?PrivateStaticClass@UCombiner@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UFlagSourceA_Unnamed@@2VUClass@@A",
+        "?PrivateStaticClass@UFlagSourceB_Unnamed@@2VUClass@@A",
+        "?PrivateStaticClass@UFlagSourceC_Unnamed@@2VUClass@@A",
+        "?PrivateStaticClass@ULitSpecularMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@ULodMesh@@2VUClass@@A",
+        "?PrivateStaticClass@UProjMaterial_Unnamed@@2VUClass@@A",
+        "?PrivateStaticClass@UProxyBitmapMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UShader@@2VUClass@@A",
+        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A",
+        "?PrivateStaticClass@UTexture@@2VUClass@@A",
+        "?PrivateStaticClass@UUnnamedClass_cc47b8@@2VUClass@@A",
+        "?PrivateStaticClass@UUnnamedClass_cc48d0@@2VUClass@@A",
+        "?PrivateStaticClass@UUnnamedClass_cc49e8@@2VUClass@@A",
+        "?PrivateStaticClass@UViewport@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?RemoveActor@FCollisionOctree@@QAGXPAVAActor@@@Z",
+        "?RenderRainVolume_104d70@@YGXPAVAActor@@PAUFLevelSceneNode@@PAVFRenderInterface@@@Z",
+        "?RenderSortedStaticMeshSection@@YAXPAUFLevelSceneNode@@PAUFDynamicActor@@PAVUStaticMesh@@HPAVUMaterial@@PAVFRenderInterface@@@Z",
+        "?SinCos@FGlobalMath@@QBEXHPAM0@Z",
+        "?Slot08@FTexture@@UAEXXZ",
+        "?Slot0c@FTexture@@UAEXXZ",
+        "?Slot10@FTexture@@UAEXXZ",
+        "?Slot14@FTexture@@UAEXXZ",
+        "?Slot18@FTexture@@UAEXXZ",
+        "?Slot24@FTexture@@UAEXXZ",
+        "?Slot28@FTexture@@UAEXXZ",
+        "?StaticAllocateObject@@YAPAVUObject@@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?StaticConstructObject_Unnamed@@YAPAVUObject@@PAVUClass@@PAV1@UFName@@K1PAVFOutputDevice@@1H@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "?TransformFVector4@FMatrix@@QBE?AUFVector4@@ABU2@@Z",
+        "?Transpose@FCoords@@QBE?AV1@XZ",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "?UpdateStaticMeshLighting@@YAXPAVUStaticMesh@@PAVUStaticMeshInstance@@PAUFDynamicActor@@@Z",
+        "?UseMatrix@@YAXABUFMatrix@@@Z",
+        "?UseNPatches@FVertexStream@@UAEHXZ",
+        "?UseTime@@YAXN@Z",
+        "?V00@FVertexStream@@UAEXXZ",
+        "?V00@UObject@@UAEXXZ",
+        "?V01@FVertexStream@@UAEXXZ",
+        "?V01@UObject@@UAEXXZ",
+        "?V02@FVertexStream@@UAEXXZ",
+        "?V02@UObject@@UAEXXZ",
+        "?V03@FVertexStream@@UAEXXZ",
+        "?V03@UObject@@UAEXXZ",
+        "?V04@UObject@@UAEXXZ",
+        "?V05@UObject@@UAEXXZ",
+        "?V06@UObject@@UAEXXZ",
+        "?V07@UObject@@UAEXXZ",
+        "?V08@UObject@@UAEXXZ",
+        "?V09@UObject@@UAEXXZ",
+        "?V10@UObject@@UAEXXZ",
+        "?V11@UObject@@UAEXXZ",
+        "?V12@UObject@@UAEXXZ",
+        "?V13@UObject@@UAEXXZ",
+        "?V14@UObject@@UAEXXZ",
+        "?V15@UObject@@UAEXXZ",
+        "?V16@UObject@@UAEXXZ",
+        "?V17@UObject@@UAEXXZ",
+        "?V18@UObject@@UAEXXZ",
+        "?V19@UObject@@UAEXXZ",
+        "?V20@UObject@@UAEXXZ",
+        "?V21@UObject@@UAEXXZ",
+        "?VFunc0@AActor@@UAEXXZ",
+        "?VFunc10@AActor@@UAEXXZ",
+        "?VFunc11@AActor@@UAEXXZ",
+        "?VFunc12@AActor@@UAEXXZ",
+        "?VFunc13@AActor@@UAEXXZ",
+        "?VFunc14@AActor@@UAEXXZ",
+        "?VFunc15@AActor@@UAEXXZ",
+        "?VFunc16@AActor@@UAEXXZ",
+        "?VFunc17@AActor@@UAEXXZ",
+        "?VFunc18@AActor@@UAEXXZ",
+        "?VFunc19@AActor@@UAEXXZ",
+        "?VFunc1@AActor@@UAEXXZ",
+        "?VFunc20@AActor@@UAEXXZ",
+        "?VFunc21@AActor@@UAEXXZ",
+        "?VFunc22@AActor@@UAEXXZ",
+        "?VFunc23@AActor@@UAEXXZ",
+        "?VFunc24@AActor@@UAEXXZ",
+        "?VFunc25@AActor@@UAEXXZ",
+        "?VFunc26@AActor@@UAEXXZ",
+        "?VFunc27@AActor@@UAEXXZ",
+        "?VFunc28@AActor@@UAEXXZ",
+        "?VFunc29@AActor@@UAEXXZ",
+        "?VFunc2@AActor@@UAEXXZ",
+        "?VFunc30@AActor@@UAEXXZ",
+        "?VFunc31@AActor@@UAEXXZ",
+        "?VFunc32@AActor@@UAEXXZ",
+        "?VFunc33@AActor@@UAEXXZ",
+        "?VFunc34@AActor@@UAEXXZ",
+        "?VFunc35@AActor@@UAEXXZ",
+        "?VFunc36@AActor@@UAEXXZ",
+        "?VFunc37@AActor@@UAEXXZ",
+        "?VFunc38@AActor@@UAEXXZ",
+        "?VFunc39@AActor@@UAEXXZ",
+        "?VFunc3@AActor@@UAEXXZ",
+        "?VFunc40@AActor@@UAEXXZ",
+        "?VFunc41@AActor@@UAEXXZ",
+        "?VFunc42@AActor@@UAEXXZ",
+        "?VFunc43@AActor@@UAEXXZ",
+        "?VFunc44@AActor@@UAEHXZ",
+        "?VFunc4@AActor@@UAEXXZ",
+        "?VFunc5@AActor@@UAEXXZ",
+        "?VFunc6@AActor@@UAEXXZ",
+        "?VFunc7@AActor@@UAEXH@Z",
+        "?VFunc8@AActor@@UAEXXZ",
+        "?VFunc9@AActor@@UAEXXZ",
+        "?VolumeEncompassesHelper@@YAKPAVAVolume@@PAUFVector@@@Z",
+        "___CxxFrameHandler",
+        "__allmul",
+        "__chkstk",
+        "__except_list",
+        "__ftol2",
+        "__imp_?GBoxStartMin@@3UFVector@@B",
+        "__imp_?GZeroVector@@3UFVector@@B",
+        "__imp___vsnwprintf",
+        "__imp__floor",
+        "__purecall",
+        "_atexit"
+      ],
+      "rebuilt_offset": 1088,
+      "rebuilt_address": 268439616,
+      "fields": [
+        [
+          48,
+          "abs",
+          "??_7HActor@@6B@"
+        ],
+        [
+          65,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          194,
+          "rel32",
+          "?RenderStaticMesh@@YAXPAUFDynamicActor@@PAUFLevelSceneNode@@PAU?$TList@PAVFDynamicLight@@@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@@Z"
+        ],
+        [
+          266,
+          "rel32",
+          "?RenderStaticMesh@@YAXPAUFDynamicActor@@PAUFLevelSceneNode@@PAU?$TList@PAVFDynamicLight@@@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@@Z"
+        ],
+        [
+          302,
+          "abs",
+          "?PrivateStaticClass@APawn@@2VUClass@@A"
+        ],
+        [
+          309,
+          "rel32",
+          "?IsA_92b40@UObject@@QBEKPAVUClass@@@Z"
+        ],
+        [
+          354,
+          "rel32",
+          "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        ],
+        [
+          390,
+          "rel32",
+          "?Cast@?$@VUSkeletalMesh@@@@YAPAVUSkeletalMesh@@PAVUObject@@@Z"
+        ],
+        [
+          637,
+          "rel32",
+          "?SetAttachmentLocation@USkeletalMesh@@QAEKPAVAActor@@0@Z"
+        ],
+        [
+          650,
+          "rel32",
+          "?Invalidate@AActor@@QAEXXZ"
+        ],
+        [
+          655,
+          "rel32",
+          "?GetDynamicActor@AActor@@QAEPAUFDynamicActor@@XZ"
+        ],
+        [
+          668,
+          "rel32",
+          "?CheckValid@FBox@@QBEKXZ"
+        ],
+        [
+          687,
+          "rel32",
+          "?ActorRequiresSorting@@YAKPAVAActor@@@Z"
+        ],
+        [
+          759,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          764,
+          "rel32",
+          "??2@YAPAXIAAVFMemStack@@HH@Z"
+        ],
+        [
+          901,
+          "abs",
+          "?PrivateStaticClass@ABrush@@2VUClass@@A"
+        ],
+        [
+          908,
+          "rel32",
+          "?IsA_92b40@UObject@@QBEKPAVUClass@@@Z"
+        ],
+        [
+          951,
+          "rel32",
+          "?RenderSprite@@YAXPAVAActor@@PAVFSceneNode@@PAVFRenderInterface@@@Z"
+        ],
+        [
+          966,
+          "abs",
+          "?PrivateStaticClass@AEmitter@@2VUClass@@A"
+        ],
+        [
+          973,
+          "rel32",
+          "?IsA_92b40@UObject@@QBEKPAVUClass@@@Z"
+        ],
+        [
+          1016,
+          "rel32",
+          "?Cast@?$@VAEmitter@@@@YAPAVAEmitter@@PAVUObject@@@Z"
+        ],
+        [
+          1025,
+          "rel32",
+          "?Render@AEmitter@@QAEXPAUFDynamicActor@@PAVFSceneNode@@PAXPAVFRenderInterface@@@Z"
+        ],
+        [
+          1037,
+          "abs",
+          "?PrivateStaticClass@AERainVolume@@2VUClass@@A"
+        ],
+        [
+          1044,
+          "rel32",
+          "?IsA_92b40@UObject@@QBEKPAVUClass@@@Z"
+        ],
+        [
+          1055,
+          "rel32",
+          "?DrawRainVolume@@YAXPAVAActor@@PAUFLevelSceneNode@@PAVFRenderInterface@@@Z"
+        ],
+        [
+          1101,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ]
+      ],
+      "symbols": {
+        "?Add@FArray@@QAEHHH@Z": 268460671,
+        "?RenderStaticMesh@@YAXPAUFDynamicActor@@PAUFLevelSceneNode@@PAU?$TList@PAVFDynamicLight@@@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@@Z": 268453760,
+        "?PrivateStaticClass@APawn@@2VUClass@@A": 268460766,
+        "?IsA_92b40@UObject@@QBEKPAVUClass@@@Z": 268439552,
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268460760,
+        "?Cast@?$@VUSkeletalMesh@@@@YAPAVUSkeletalMesh@@PAVUObject@@@Z": 268451984,
+        "?SetAttachmentLocation@USkeletalMesh@@QAEKPAVAActor@@0@Z": 268452896,
+        "?Invalidate@AActor@@QAEXXZ": 268451376,
+        "?GetDynamicActor@AActor@@QAEPAUFDynamicActor@@XZ": 268451504,
+        "?CheckValid@FBox@@QBEKXZ": 268451776,
+        "?ActorRequiresSorting@@YAKPAVAActor@@@Z": 268452144,
+        "?GSceneMem@@3VFMemStack@@A": 268468232,
+        "??2@YAPAXIAAVFMemStack@@HH@Z": 268452656,
+        "?PrivateStaticClass@ABrush@@2VUClass@@A": 268460763,
+        "?RenderSprite@@YAXPAVAActor@@PAVFSceneNode@@PAVFRenderInterface@@@Z": 268440896,
+        "?PrivateStaticClass@AEmitter@@2VUClass@@A": 268460765,
+        "?Cast@?$@VAEmitter@@@@YAPAVAEmitter@@PAVUObject@@@Z": 268452032,
+        "?Render@AEmitter@@QAEXPAUFDynamicActor@@PAVFSceneNode@@PAXPAVFRenderInterface@@@Z": 268451808,
+        "?PrivateStaticClass@AERainVolume@@2VUClass@@A": 268460764,
+        "?DrawRainVolume@@YAXPAVAActor@@PAUFLevelSceneNode@@PAVFRenderInterface@@@Z": 268442528,
+        "?Remove@FArray@@QAEXHHH@Z": 268460783
+      },
+      "exported_vtables": [
+        "??_7HActor@@6B@"
+      ]
+    },
+    "ltcg_callees": [
+      "versus-actor-sprite-render",
+      "versus-vd-104d30",
+      "versus-actor-update-render-leaves",
+      "versus-vd-9e510"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-dynamic-actor-render-link",
+        "inputs": [
+          "src/versus_dynamic_actor_render_link.cpp",
+          "src/versus_dynamic_actor_render_types.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_dynamic_actor_render_link_ctx.obj src/versus_dynamic_actor_render_link.cpp"
+      },
+      {
+        "id": "ctx-versus-dynamic-actor-material-test",
+        "inputs": [
+          "src/versus_dynamic_actor_material_test.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_dynamic_actor_material_test_ctx.obj src/versus_dynamic_actor_material_test.cpp"
+      },
+      {
+        "id": "ctx-versus-mem-stack-new-link",
+        "inputs": [
+          "src/versus_mem_stack_new_link.cpp",
+          "src/versus_mem_stack.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_mem_stack_new_link_ctx.obj src/versus_mem_stack_new_link.cpp"
+      },
+      {
+        "id": "ctx-versus-scene-render-memory",
+        "inputs": [
+          "src/versus_scene_render_memory.cpp",
+          "src/versus_mem_stack.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_scene_render_memory_ctx.obj src/versus_scene_render_memory.cpp"
+      },
+      {
+        "id": "ctx-versus-skeletal-attachment-location",
+        "inputs": [
+          "src/versus_skeletal_attachment_location.cpp",
+          "src/versus_coords_transform.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_skeletal_attachment_location_ctx.obj src/versus_skeletal_attachment_location.cpp"
+      },
+      {
+        "id": "ctx-versus-static-mesh-render",
+        "inputs": [
+          "src/versus_static_mesh_render.cpp",
+          "src/versus_static_mesh_render_types.h",
+          "src/versus_static_mesh_arrays.h",
+          "src/versus_array_storage.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_mem_stack.h",
+          "src/versus_scene_list.h",
+          "src/versus_projector_render_info.h",
+          "src/versus_projector_primitives.h",
+          "src/versus_projector_batch.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_static_mesh_render_ctx.obj src/versus_static_mesh_render.cpp"
+      },
+      {
+        "id": "ctx-versus-static-mesh-render-projector-link",
+        "inputs": [
+          "src/versus_static_mesh_render_projector_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_static_mesh_render_projector_link_ctx.obj src/versus_static_mesh_render_projector_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5df652f3b89d627bc103ae4b54a9ff0b518e9740cdaa0e5a1413eb926a44ad4c",
+      "inputs_sha256": "037c16f9406133cfdefb739d081ba6586cc8eca7e02a6c7a342ff7e7ebad3774"
     }
   },
   {
@@ -12364,6 +13274,36 @@
     }
   },
   {
+    "id": "versus-hit-proxy-actor-get-name",
+    "offset": 1146592,
+    "size": 6,
+    "inputs": [
+      "src/versus_hit_proxy_names.cpp"
+    ],
+    "rebuilt_symbol": "?GetName@HActor@@UBEPBGXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_hit_proxy_names_70.obj src/versus_hit_proxy_names.cpp",
+    "identification": "Slot 0 of the hit proxy's vtable: the class name, the same constant its IsA compares with. Slot name by its role.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?HActor_Name@@3QBGB": {
+        "va": 281495436,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "00c04c0fc795ba10918d5d7ab3da5b403eb4612e311364aa03a7e49a4ab47c31",
+      "inputs_sha256": "91ad2d00c240c4b24ada98c8d00a035ad6e153e667eb25370b3aaf09df5415ad"
+    }
+  },
+  {
     "id": "versus-vd-117ef0",
     "offset": 1146608,
     "size": 59,
@@ -12496,6 +13436,30 @@
     "match": {
       "bytes_sha256": "5891591896ebce2c1b31c133a7c9dff3b135c5dd8dc3c69a3902cea68f459e56",
       "inputs_sha256": "b6bbfbbf7fb7e120367bb6eb3c8a5353ab64da3a2c9b4da44aee2067c298d047"
+    }
+  },
+  {
+    "id": "versus-corona-vertex-stream-get-size",
+    "offset": 1146752,
+    "size": 6,
+    "inputs": [
+      "src/versus_render_stream_slots.cpp"
+    ],
+    "rebuilt_symbol": "?GetSize@FCoronaVertexStream@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_render_stream_slots_70.obj src/versus_render_stream_slots.cpp",
+    "identification": "One slot of the vtable of a render resource (vertex stream, index buffer or texture): its cache id, its size in bytes or access to its data. The class is the one whose vtable holds the address; slot and class names are invented after the role the callers give the slot.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ac8cd0e1ee6cb471173e25794fc3a6bb367c8911e26558695fdf344e7e55004d",
+      "inputs_sha256": "84ca1059c688e3b5458964810436722ea2fe9dedefe23c2c7174cbcaffda1aa7"
     }
   },
   {

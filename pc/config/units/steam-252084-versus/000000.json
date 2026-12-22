@@ -377,6 +377,33 @@
     }
   },
   {
+    "id": "versus-archive-ignore-reference",
+    "offset": 17280,
+    "size": 5,
+    "inputs": [
+      "src/versus_archive_base_slots.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_archive_slots.h"
+    ],
+    "rebuilt_symbol": "??6FArchive@@UAEAAV0@AAVFName@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_archive_base_slots_70.obj src/versus_archive_base_slots.cpp",
+    "identification": "FArchive's operator<< for names (slots 6 and 7 of the base vtable 0x10c0e918): returns the archive. Retail folds the copy for object references onto it.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e58773679e693e79ccf3a079b2d7c66b6103cf65bb691bf2e5991ab2eaa2769d",
+      "inputs_sha256": "2a6ae7ad2e95ad1da26e581fcb934c112d6ed78c0976f8a3f72eb87edcaf4154"
+    }
+  },
+  {
     "id": "versus-vd-4390",
     "offset": 17296,
     "size": 40,
@@ -422,6 +449,60 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-archive-set-limit",
+    "offset": 17392,
+    "size": 10,
+    "inputs": [
+      "src/versus_archive_base_slots.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_archive_slots.h"
+    ],
+    "rebuilt_symbol": "?SetLimit@FArchive@@UAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_archive_base_slots_70.obj src/versus_archive_base_slots.cpp",
+    "identification": "Slot 14 of the FArchive vtable (0x10c0e918): stores the position that slot 13 compares with. The name SetLimit is invented from that role.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b357d4cd3d09e9e10b691b5334397effe14fc6bbc18804d51498330365e90ec5",
+      "inputs_sha256": "7acabb39ae96ad6527107e180c5069162f9ba1241c0cfe4f1498533c649192fe"
+    }
+  },
+  {
+    "id": "versus-archive-close",
+    "offset": 17408,
+    "size": 11,
+    "inputs": [
+      "src/versus_archive_base_slots.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_archive_slots.h"
+    ],
+    "rebuilt_symbol": "?Close@FArchive@@UAEKXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_archive_base_slots_70.obj src/versus_archive_base_slots.cpp",
+    "identification": "FArchive::Close, slot 20 of the base vtable 0x10c0e918: true when the error flag at +0x2c is clear. Named after the overrides that file archives have in the same slot.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d4d2ff8936fd367701d95393ad00f8f7bb1eb76be7fb1049319aa2ecdd6a525d",
+      "inputs_sha256": "9e82066278f42e43ed6351ce14d39c3137df5ab308438ad82c4a61c495bf8055"
     }
   },
   {
@@ -1597,6 +1678,37 @@
         "/GX"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-string-output-device-serialize",
+    "offset": 19312,
+    "size": 16,
+    "inputs": [
+      "src/versus_string_output_device_serialize.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?Serialize@FStringOutputDevice@@UAEXPBGH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_string_output_device_serialize_70.obj src/versus_string_output_device_serialize.cpp",
+    "identification": "FStringOutputDevice::Serialize, slot 0 of its vtable: appends the text to the string the device is.",
+    "link_bindings": {
+      "??YFString@@QAEAAV0@PBG@Z": {
+        "va": 277891376,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2c3e4f6ea133a8bae439b86f202c59295b92fdf50123ba8b2df0506265eaecd8",
+      "inputs_sha256": "435c3fd0971deccb667adfb3a1a42afa8c75537f49da84b489e5af4a212fab6a"
     }
   },
   {
@@ -9453,6 +9565,40 @@
     }
   },
   {
+    "id": "versus-safe-options-page-next-text",
+    "offset": 28480,
+    "size": 6,
+    "inputs": [
+      "src/versus_wizard_safe_pages.cpp",
+      "src/versus_wizard_page.h",
+      "src/versus_property_items.h",
+      "src/versus_property_core.h",
+      "src/versus_property_classes.h"
+    ],
+    "rebuilt_symbol": "?GetNextText@WConfigPageSafeOptions@@UAEPBGXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_wizard_safe_pages_70.obj src/versus_wizard_safe_pages.cpp",
+    "identification": "A text of the start-up wizard's pages. The function names are those versus_wizard_page.h gives slots 63 (GetNextText) and 4 (GetPackageName) of the page vtables; the page names come from the registered window classes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??_C@_19GPFEPIHJ@?$AAR?$AAu?$AAn?$AA?$CB?$AA?$AA@": {
+        "va": 281085452,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "96542993f49237aae39d566ad567a24d5f2bc3940f6bf4fac4026e7ff76c226c",
+      "inputs_sha256": "31aa37c06e33fcd626437853cb9ade5a5333c63bb4930bac969f96f532d6ffad"
+    }
+  },
+  {
     "id": "versus-safe-options-page-ok",
     "offset": 28496,
     "size": 385,
@@ -10024,6 +10170,40 @@
     }
   },
   {
+    "id": "versus-safe-mode-page-package-name",
+    "offset": 29120,
+    "size": 6,
+    "inputs": [
+      "src/versus_wizard_safe_pages.cpp",
+      "src/versus_wizard_page.h",
+      "src/versus_property_items.h",
+      "src/versus_property_core.h",
+      "src/versus_property_classes.h"
+    ],
+    "rebuilt_symbol": "?GetPackageName@WConfigPageSafeMode@@UAEPBGXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_wizard_safe_pages_70.obj src/versus_wizard_safe_pages.cpp",
+    "identification": "A text of the start-up wizard's pages. The function names are those versus_wizard_page.h gives slots 63 (GetNextText) and 4 (GetPackageName) of the page vtables; the page names come from the registered window classes.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??_C@_1BA@FIJHCCCE@?$AAS?$AAt?$AAa?$AAr?$AAt?$AAu?$AAp?$AA?$AA@": {
+        "va": 281085592,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a020575c114ee885f489aa7a400be066f816553f94e9c05d29797db0e6b55f15",
+      "inputs_sha256": "c8af6a8796f6f64c5266c25cbcc1a6c272128694eb136c7fb71f287b1e96975f"
+    }
+  },
+  {
     "id": "versus-vd-71d0",
     "offset": 29136,
     "size": 288,
@@ -10212,6 +10392,39 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-safe-mode-page-run",
+    "offset": 29424,
+    "size": 16,
+    "inputs": [
+      "src/versus_wizard_safe_pages.cpp",
+      "src/versus_wizard_page.h",
+      "src/versus_property_items.h",
+      "src/versus_property_core.h",
+      "src/versus_property_classes.h"
+    ],
+    "rebuilt_symbol": "?OnRunButton@WConfigPageSafeMode@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_wizard_safe_pages_70.obj src/versus_wizard_safe_pages.cpp",
+    "identification": "WConfigPageSafeMode's first button handler, bound by its constructor (0x71d0): closes the wizard with the result 1. The name OnRunButton is invented.",
+    "link_bindings": {
+      "__imp__EndDialog@8": {
+        "va": 280884500,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9e56c4117dd28acb1f80a4c5f483f65f5b208420f1084d6847bee785cb73400e",
+      "inputs_sha256": "44a118c2494fc30430ee504edd8e479b84569e99c75f38ce2aa812492b3244ef"
     }
   },
   {
@@ -12403,6 +12616,65 @@
     "match": {
       "bytes_sha256": "a480b204b08be162ea01194a103e6829ef269d6eda7af4336bcf2adca424ac14",
       "inputs_sha256": "09a3e30236a8d608a0d7d40c0b2ff4b5f282663d92599cf3d3d377989e7a6ed9"
+    }
+  },
+  {
+    "id": "versus-malloc-ansi-free",
+    "offset": 33520,
+    "size": 15,
+    "inputs": [
+      "src/versus_malloc_ansi_free.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?Free@FMallocAnsi@@UAEXPAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_malloc_ansi_free_70.obj src/versus_malloc_ansi_free.cpp",
+    "identification": "FMallocAnsi's slot 3, after Malloc and Realloc in the vtable near 0x10c0ea00: calls the C runtime's free. The class name is invented from what it calls.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp__free": {
+        "va": 280883912,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "cefb35b8abd00241ad2b7347c7d8ec5cfa2ffcaa8921884494a3f2af65e1dcec",
+      "inputs_sha256": "5b9a35e5f040384378e1a3c137ac4aa190e2dcf6326b9d414e5bc2197e54eefb"
+    }
+  },
+  {
+    "id": "versus-output-device-file-flush",
+    "offset": 33536,
+    "size": 13,
+    "inputs": [
+      "src/versus_output_device_file_flush.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_archive_slots.h"
+    ],
+    "rebuilt_symbol": "?Flush@FOutputDeviceFile@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_output_device_file_flush_70.obj src/versus_output_device_file_flush.cpp",
+    "identification": "FOutputDeviceFile's slot 1: flushes the log archive if it is open. The class name is invented, as in versus_output_device_file.cpp.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f12a05e540f04a02953fdfcc87023ff3d4e1b609087b65c12d73ccf7fb28cc16",
+      "inputs_sha256": "252968d43585720615cd17cd4e98de4045a15461ef25d4a5b034a2b9d76f355d"
     }
   },
   {
@@ -16493,6 +16765,33 @@
     "match": {
       "bytes_sha256": "e3af5f18eaf1ded52c444617939346d69e849f413bbf165dceca97b144adf783",
       "inputs_sha256": "6902bd7ef66539c44fcc47f042eb29e763bd2d708099c989711015f885e6fbd0"
+    }
+  },
+  {
+    "id": "versus-compressed-writer-tell",
+    "offset": 41264,
+    "size": 4,
+    "inputs": [
+      "src/versus_archive_base_slots.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_archive_slots.h"
+    ],
+    "rebuilt_symbol": "?Tell@FArchiveCompressedWriter@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_archive_base_slots_70.obj src/versus_archive_base_slots.cpp",
+    "identification": "FArchiveCompressedWriter::Tell, slot 10 of the vtable 0x10c0e388: returns the count of bytes written. The class name is neutral.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "75315a13a7503cb9a126675518a19ff201faa8c510e8a849d0f971d9c61bbb2b",
+      "inputs_sha256": "cd196e4ff53a59365ecb499a6ef53530dce8008f968eab0000f2e6e076603269"
     }
   },
   {
@@ -22055,6 +22354,141 @@
     }
   },
   {
+    "id": "versus-wizard-dialog-next-button-call",
+    "offset": 51360,
+    "size": 8,
+    "inputs": [
+      "src/versus_wizard_dialog_button_calls.cpp",
+      "src/versus_wizard_dialog.h",
+      "src/versus_property_items.h",
+      "src/versus_property_core.h",
+      "src/versus_property_classes.h"
+    ],
+    "rebuilt_symbol": "??_9@$BPM@AE",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_wizard_dialog_button_calls_70.obj src/versus_wizard_dialog_button_calls.cpp",
+    "identification": "The compiler's jump through a vtable slot, written because the address of a virtual member function is taken: the wizard dialog's constructor (0x66b0) binds it to a button. Slot 63, OnNext.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "1b7c75a4df9bd5dd830570d4b6e15415342adaf88df5ae22231766eee6534e74",
+      "inputs_sha256": "bd230add7e9b20df95258e868faba861040e5394245da5063bfc8c4e76151eeb"
+    }
+  },
+  {
+    "id": "versus-wizard-dialog-finish-button-call",
+    "offset": 51376,
+    "size": 8,
+    "inputs": [
+      "src/versus_wizard_dialog_button_calls.cpp",
+      "src/versus_wizard_dialog.h",
+      "src/versus_property_items.h",
+      "src/versus_property_core.h",
+      "src/versus_property_classes.h"
+    ],
+    "rebuilt_symbol": "??_9@$BBAA@AE",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_wizard_dialog_button_calls_70.obj src/versus_wizard_dialog_button_calls.cpp",
+    "identification": "The compiler's jump through a vtable slot, written because the address of a virtual member function is taken: the wizard dialog's constructor (0x66b0) binds it to a button. Slot 64, of the finish button.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d6cf25cb6af13f738222b990ac2b0d41ea0fb44ffdb538efa5ee02b7f200eecf",
+      "inputs_sha256": "ec3f7e8c47ced5b0368bffcf8f14cb101434642a3c295baa503f87948e847ab2"
+    }
+  },
+  {
+    "id": "versus-wizard-dialog-cancel-button-call",
+    "offset": 51392,
+    "size": 8,
+    "inputs": [
+      "src/versus_wizard_dialog_button_calls.cpp",
+      "src/versus_wizard_dialog.h",
+      "src/versus_property_items.h",
+      "src/versus_property_core.h",
+      "src/versus_property_classes.h"
+    ],
+    "rebuilt_symbol": "??_9@$BBAE@AE",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_wizard_dialog_button_calls_70.obj src/versus_wizard_dialog_button_calls.cpp",
+    "identification": "The compiler's jump through a vtable slot, written because the address of a virtual member function is taken: the wizard dialog's constructor (0x66b0) binds it to a button. Slot 65, OnCancel.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e5d927035c3b1ee4823323cdf2911e3b39cff55464aa1850f52cb3b1a3b8fec9",
+      "inputs_sha256": "b1de258e1a9c0b669e73fa8378edc12ecc733c08efc446dce00e89e6b709856d"
+    }
+  },
+  {
+    "id": "versus-window-slot-25-call",
+    "offset": 51408,
+    "size": 5,
+    "inputs": [
+      "src/versus_wizard_dialog_button_calls.cpp",
+      "src/versus_wizard_dialog.h",
+      "src/versus_property_items.h",
+      "src/versus_property_core.h",
+      "src/versus_property_classes.h"
+    ],
+    "rebuilt_symbol": "??_9@$BGE@AE",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_wizard_dialog_button_calls_70.obj src/versus_wizard_dialog_button_calls.cpp",
+    "identification": "The compiler's jump through vtable slot 25 of a window, written because the address of that virtual member function is taken: the crash dialog's constructor (0x5690) binds it to a button.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0d3cb6e8a552976894d59df5e6bcf434ddb0da3e702a99f3809a8baaecd563dd",
+      "inputs_sha256": "7c497bca16c6b3f6677fcf23b348f386a5b7624154efe891cd29c5eac4e9f6d4"
+    }
+  },
+  {
+    "id": "versus-wizard-dialog-back-button-call",
+    "offset": 51424,
+    "size": 8,
+    "inputs": [
+      "src/versus_wizard_dialog_button_calls.cpp",
+      "src/versus_wizard_dialog.h",
+      "src/versus_property_items.h",
+      "src/versus_property_core.h",
+      "src/versus_property_classes.h"
+    ],
+    "rebuilt_symbol": "??_9@$BPI@AE",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_wizard_dialog_button_calls_70.obj src/versus_wizard_dialog_button_calls.cpp",
+    "identification": "The compiler's jump through a vtable slot, written because the address of a virtual member function is taken: the wizard dialog's constructor (0x66b0) binds it to a button. Slot 62, OnBack.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9c7f40eba8de8cf56855c55efa03019fe9f35ae6817b690b77f1dc0b8152ad56",
+      "inputs_sha256": "9597e3d9af62b1641254a2abad64dda2f6514d588825d20e524b2b0dfc3afa27"
+    }
+  },
+  {
     "id": "virtual-ustate-38-00c8f0",
     "size": 6,
     "offset": 51440,
@@ -22454,6 +22888,38 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-unknown-constructor",
+    "offset": 51888,
+    "size": 9,
+    "inputs": [
+      "src/versus_object_base_constructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??0FUnknown@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_object_base_constructors_70.obj src/versus_object_base_constructors.cpp",
+    "identification": "FUnknown's constructor: stores the vtable 0x10c0d768 of the three interface functions under every object; called by UmoListEditBox_GameMode::InternalConstructor.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??_7FUnknown@@6B@": {
+        "va": 281073512,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c93972ffca2f27a36a8f0e3bfa09ddfa6ad8a11afd9b96c3c22a7c4628cd208c",
+      "inputs_sha256": "134fbf6e151a1aa705d920bc1556aea96ae79e232b3f0a73990eb9b7150ac3fb"
     }
   },
   {
@@ -29428,6 +29894,102 @@
     "match": {
       "bytes_sha256": "432eea30b35543e3ed38b348e9ffd568509561a80f4d81113ee11a4970e624f9",
       "inputs_sha256": "57d0baab8a4d0a5543ba9a1e74e5491b85ffc01b37926aaa759bf75e3b0f0d44"
+    }
+  },
+  {
+    "id": "versus-app-strcmp",
+    "offset": 62752,
+    "size": 6,
+    "inputs": [
+      "src/versus_app_text_calls.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?appStrcmp@@YAHPBG0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_app_text_calls_70.obj src/versus_app_text_calls.cpp",
+    "identification": "The engine's wrapper of the C runtime text function it jumps to; the names are those the recorded callers use.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp__wcscmp": {
+        "va": 280884132,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "806703d3a64d1107b114f557d02a4f921fca92a9638e7b78f70e9eb3f2fe132a",
+      "inputs_sha256": "473c92e772ed8d93c85557c8ccbf0ab9ab7464846cae982f94d5097639f23680"
+    }
+  },
+  {
+    "id": "versus-app-stricmp",
+    "offset": 62768,
+    "size": 6,
+    "inputs": [
+      "src/versus_app_text_calls.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?appStricmp@@YAHPBG0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_app_text_calls_70.obj src/versus_app_text_calls.cpp",
+    "identification": "The engine's wrapper of the C runtime text function it jumps to; the names are those the recorded callers use.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp___wcsicmp": {
+        "va": 280884128,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "4523c4997d096ac428b0aff6445c7c1afabeab261182900addc6b93472aae44a",
+      "inputs_sha256": "f8978b4968d666bb99cb8caeb474acd5165ed7bd3af6e1c6cd3ee88078ed2a5e"
+    }
+  },
+  {
+    "id": "versus-app-strcpy",
+    "offset": 62784,
+    "size": 6,
+    "inputs": [
+      "src/versus_app_text_calls.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?appStrcpy@@YAPAGPAGPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_app_text_calls_70.obj src/versus_app_text_calls.cpp",
+    "identification": "The engine's wrapper of the C runtime text function it jumps to; the names are those the recorded callers use.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp__wcscpy": {
+        "va": 280884124,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "61ec0b3d7eb16a70949da0319725ff0aac2c3fdeb307b9aa16cf1a80286c91ff",
+      "inputs_sha256": "c3ea06db773cf1c90f45ff23e29d88891e12d03e6385d4207386a22f72bd0c4c"
     }
   },
   {

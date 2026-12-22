@@ -1728,6 +1728,40 @@
     }
   },
   {
+    "id": "versus-controller-get-view-target",
+    "offset": 988128,
+    "size": 13,
+    "inputs": [
+      "src/versus_engine_object_slots.cpp",
+      "src/versus_texture_layout.h",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/unreal_name.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_texture_format.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?GetViewTarget@AController@@UAEPAVAActor@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_engine_object_slots_70.obj src/versus_engine_object_slots.cpp",
+    "identification": "Virtual functions named by their slot in the class whose destructor installs the vtable: UEngine slot 40 (GetMaxTickRate in versus_game_engine_exec_layout.h), Destroy of UProjectorPrimitive and of UClient (each clears the global that holds the object, then calls UObject::Destroy), AController slot 79 (GetViewTarget, invented) and UParticleEmitter slot 31 (RenderParticles, the slot the emitters override).",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "dc6dd480ee0ec235b16362751bcefc46849ff6cbfe9f3ea34c2a30944287bfd1",
+      "inputs_sha256": "f56cacb04dd8b680b43ea30ed0485ec36e23d44e2beabb131f4bdf674b45d265"
+    }
+  },
+  {
     "id": "versus-vd-f13f0",
     "offset": 988144,
     "size": 161,
@@ -8143,6 +8177,36 @@
     }
   },
   {
+    "id": "versus-cubemap-get-render-interface",
+    "offset": 1001488,
+    "size": 7,
+    "inputs": [
+      "src/versus_cubemap_render_interface.cpp",
+      "src/versus_static_textures.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_texture_format.h"
+    ],
+    "rebuilt_symbol": "?GetRenderInterface@UCubemap@@UAEPAVFBaseTexture@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_cubemap_render_interface_70.obj src/versus_cubemap_render_interface.cpp",
+    "identification": "UCubemap vtable slot 35, the slot UBitmapMaterial calls GetRenderInterface: returns the FStaticCubemap that the UCubemap constructor stores at +0xd8.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "85fcd90190ebfd8297794972dc17462e3c84d115e8443653f5033b0a5ea71547",
+      "inputs_sha256": "eb4d236d94e6c50b82718c2fea53a7e65973e7910087eb7d80bf47ee72bbf6c8"
+    }
+  },
+  {
     "id": "versus-vd-f4820",
     "offset": 1001504,
     "size": 61,
@@ -8437,6 +8501,43 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-mipmap-destructor",
+    "offset": 1001952,
+    "size": 8,
+    "inputs": [
+      "src/versus_mipmap_destructor.cpp",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_lazy_archive.h",
+      "src/versus_archive.h"
+    ],
+    "rebuilt_symbol": "??1FMipmap@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_mipmap_destructor_70x.obj src/versus_mipmap_destructor.cpp",
+    "identification": "FMipmap destructor: destroys the lazy array of texels at +0x10. TArray<FMipmap>::Empty (0xf48a0) and Remove (0xf4da0) call it.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??1?$TLazyArray@E@@QAE@XZ": {
+        "va": 278564336,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "84c102713ea83b60bcec5730088fe53b415540a9ee5d3937078120bb4602f59d",
+      "inputs_sha256": "d63642ba1b122d4c15f5a41852e90bdcdc49ce5147c417af78903b08812d1790"
     }
   },
   {
@@ -19719,6 +19820,40 @@
     }
   },
   {
+    "id": "versus-particle-emitter-render-particles",
+    "offset": 1031264,
+    "size": 12,
+    "inputs": [
+      "src/versus_engine_object_slots.cpp",
+      "src/versus_texture_layout.h",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/unreal_name.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_texture_format.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?RenderParticles@UParticleEmitter@@UAEHPAVFDynamicActor@@PAVFLevelSceneNode@@PAXPAVFRenderInterface@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_engine_object_slots_70.obj src/versus_engine_object_slots.cpp",
+    "identification": "Virtual functions named by their slot in the class whose destructor installs the vtable: UEngine slot 40 (GetMaxTickRate in versus_game_engine_exec_layout.h), Destroy of UProjectorPrimitive and of UClient (each clears the global that holds the object, then calls UObject::Destroy), AController slot 79 (GetViewTarget, invented) and UParticleEmitter slot 31 (RenderParticles, the slot the emitters override).",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7464c387e5b764accabc015a476f2a69ceadcbbb0b17131e975fd3eff076fbc5",
+      "inputs_sha256": "fa097e80e9a9114a3d25b73f6a1ed495d3c0e5e7025cbfc13fb8ae76d7f01b7a"
+    }
+  },
+  {
     "id": "versus-vd-fbc70",
     "offset": 1031280,
     "size": 582,
@@ -19956,6 +20091,39 @@
     }
   },
   {
+    "id": "versus-button-command-count-bytes",
+    "offset": 1032016,
+    "size": 16,
+    "inputs": [
+      "src/versus_input_command_archive.cpp",
+      "src/versus_texture_layout.h",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/unreal_name.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_texture_format.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?CountBytes@FButtonCommand@@UAEXAAVFArchive@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_input_command_archive_70.obj src/versus_input_command_archive.cpp",
+    "identification": "Slots 2 and 3 of the key binding commands (vtables 0x10c03e74-0x10c03ef4). Slot 3 passes the size of the command to the archive's CountBytes twice, slot 2 of an axis command stores the speed. All names are invented. Where the link folded identical bodies the owner is the class compiled at that place.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8fec597e23f439d7bbabc3e96faa3df44c06226618e558375dc0ca0fa49bca2a",
+      "inputs_sha256": "254798baf5c4b41ca0b0b149ea2e4b4ccfaefb472267fe890d475510a7854f46"
+    }
+  },
+  {
     "id": "versus-vd-fbf60",
     "offset": 1032032,
     "size": 35,
@@ -20041,6 +20209,39 @@
     "match": {
       "bytes_sha256": "61c376871ee5ce35e19f3ce0a30d59bb8f72b990a0c24dd8f2e15a11620b9c11",
       "inputs_sha256": "017efe3a6e7a1c0f86e5e48924ca08b0fdec768c55c1d447c488c264be004b9d"
+    }
+  },
+  {
+    "id": "versus-pulse-command-count-bytes",
+    "offset": 1032160,
+    "size": 16,
+    "inputs": [
+      "src/versus_input_command_archive.cpp",
+      "src/versus_texture_layout.h",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/unreal_name.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_texture_format.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?CountBytes@FPulseCommand@@UAEXAAVFArchive@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_input_command_archive_70.obj src/versus_input_command_archive.cpp",
+    "identification": "Slots 2 and 3 of the key binding commands (vtables 0x10c03e74-0x10c03ef4). Slot 3 passes the size of the command to the archive's CountBytes twice, slot 2 of an axis command stores the speed. All names are invented. Where the link folded identical bodies the owner is the class compiled at that place.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "17f18dc01b84e241afb16c2cddac4ef48161bcec6d9273f2a8c96e8a62f2040d",
+      "inputs_sha256": "0a93cdf28aa9d1429786e914b739a897b80b4d379a0ef66a5a83e47b3adffba5"
     }
   },
   {
@@ -20243,6 +20444,73 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-axis-command-set-axis-value",
+    "offset": 1032384,
+    "size": 10,
+    "inputs": [
+      "src/versus_input_command_archive.cpp",
+      "src/versus_texture_layout.h",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/unreal_name.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_texture_format.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?SetAxisValue@FAxisCommand@@UAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_input_command_archive_70.obj src/versus_input_command_archive.cpp",
+    "identification": "Slots 2 and 3 of the key binding commands (vtables 0x10c03e74-0x10c03ef4). Slot 3 passes the size of the command to the archive's CountBytes twice, slot 2 of an axis command stores the speed. All names are invented. Where the link folded identical bodies the owner is the class compiled at that place.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b35caac991eb0d06657c3fbba49c85de5f83e8cf4de0b07b70fa4b90cb5770fd",
+      "inputs_sha256": "aa3107dc1201a4666121013c0a913fa39334df452341810ee66cf830bc838a69"
+    }
+  },
+  {
+    "id": "versus-axis-command-count-bytes",
+    "offset": 1032400,
+    "size": 16,
+    "inputs": [
+      "src/versus_input_command_archive.cpp",
+      "src/versus_texture_layout.h",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/unreal_name.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_texture_format.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?CountBytes@FAxisCommand@@UAEXAAVFArchive@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_input_command_archive_70.obj src/versus_input_command_archive.cpp",
+    "identification": "Slots 2 and 3 of the key binding commands (vtables 0x10c03e74-0x10c03ef4). Slot 3 passes the size of the command to the archive's CountBytes twice, slot 2 of an axis command stores the speed. All names are invented. Where the link folded identical bodies the owner is the class compiled at that place.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a92df67f8418ff5fdb50f9664374fbd3ea6e3497e201a997bc2685ce2dc55d2c",
+      "inputs_sha256": "8f0f297455fa60ab13f64d9259a0741918931c0d2f83318d20765f8a06315b34"
     }
   },
   {
@@ -20905,6 +21173,39 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-function-command-count-bytes",
+    "offset": 1033760,
+    "size": 16,
+    "inputs": [
+      "src/versus_input_command_archive.cpp",
+      "src/versus_texture_layout.h",
+      "src/versus_build.h",
+      "src/versus_archive.h",
+      "src/unreal_types.h",
+      "src/versus_malloc.h",
+      "src/unreal_name.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_texture_format.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?CountBytes@FFunctionCommand@@UAEXAAVFArchive@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_input_command_archive_70.obj src/versus_input_command_archive.cpp",
+    "identification": "Slots 2 and 3 of the key binding commands (vtables 0x10c03e74-0x10c03ef4). Slot 3 passes the size of the command to the archive's CountBytes twice, slot 2 of an axis command stores the speed. All names are invented. Where the link folded identical bodies the owner is the class compiled at that place.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "00326bc6d616e4dcdeef1579f337f1fb98b12a46fecb5aebcec444f5bb284c8f",
+      "inputs_sha256": "40efff07b07177271892439c963530e35b3bb7f7aec9673f6302838a3b6b5404"
     }
   },
   {

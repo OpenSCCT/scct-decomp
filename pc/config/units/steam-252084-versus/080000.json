@@ -2131,6 +2131,36 @@
     }
   },
   {
+    "id": "versus-vertex-mesh-instance-anim-get-name",
+    "offset": 533152,
+    "size": 15,
+    "inputs": [
+      "src/versus_vertex_mesh_anim_info.cpp",
+      "src/versus_animation_sequence.h",
+      "src/versus_build.h",
+      "src/unreal_name.h",
+      "src/unreal_types.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?AnimGetName@UVertMeshInstance@@UAE?AVFName@@PAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vertex_mesh_anim_info_70.obj src/versus_vertex_mesh_anim_info.cpp",
+    "identification": "UVertMeshInstance's animation query, named by its slot (42 AnimGetName, 45 AnimGetFrameCount) of the vtable 0x10c0a830, as in versus_vertex_mesh_instance.h.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6d1d463acc2d39a466b543d7f9a7f8c6587088082f39eeb8ce289e8d0dceeaf7",
+      "inputs_sha256": "d9940c00bdd0bebbfc4ac5032ba1f0e2a649280dbf3eb7767da53e6687574c7a"
+    }
+  },
+  {
     "id": "versus-vertex-mesh-instance-anim-is-in-group",
     "offset": 533168,
     "size": 48,
@@ -2187,6 +2217,36 @@
     "match": {
       "bytes_sha256": "98c3b0847d370054969f2f10636648a74ee6e6619d5ce4668e6ed1888f32544c",
       "inputs_sha256": "a496415bdef0671da4bd46afc8198a624c2a9047c50d93aec72166c07a15d6b8"
+    }
+  },
+  {
+    "id": "versus-vertex-mesh-instance-anim-get-frame-count",
+    "offset": 533216,
+    "size": 10,
+    "inputs": [
+      "src/versus_vertex_mesh_anim_info.cpp",
+      "src/versus_animation_sequence.h",
+      "src/versus_build.h",
+      "src/unreal_name.h",
+      "src/unreal_types.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
+    ],
+    "rebuilt_symbol": "?AnimGetFrameCount@UVertMeshInstance@@UAEMPAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vertex_mesh_anim_info_70.obj src/versus_vertex_mesh_anim_info.cpp",
+    "identification": "UVertMeshInstance's animation query, named by its slot (42 AnimGetName, 45 AnimGetFrameCount) of the vtable 0x10c0a830, as in versus_vertex_mesh_instance.h.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c87a141771c418cef45fa8c0bab2d72f6b45b142ce8728db22067988e78a50f8",
+      "inputs_sha256": "a51a31b19272ab0502e42b36842361bed004c7debd248c4a6399b2a06068a50a"
     }
   },
   {
@@ -6352,6 +6412,68 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-mesh-vertex-stream-destructor",
+    "offset": 549360,
+    "size": 10,
+    "inputs": [
+      "src/versus_render_data_destructors.cpp",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??1FMeshVertexStream@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_render_data_destructors_70lx.obj src/versus_render_data_destructors.cpp",
+    "identification": "Destructors that only destroy the object's array: the vertices of a vertex mesh stream (+8), the elements of the data a static mesh owns at +0xbc (deleted by UStaticMesh::Destroy, 0xcb020) and the vertices of a static mesh stream (+4). The two stream destructors are the compiler's own, called from unwind code. Class names are invented.",
+    "link_bindings": {
+      "??1?$TArray@UFMeshStreamVertex@@@@QAE@XZ": {
+        "va": 279897360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_RenderData@@YAXPAUFStaticMeshOwnedData@@@Z",
+        "?Driver_Streams@@YAXXZ"
+      ],
+      "stubs": [
+        "??3@YAXPAX@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GetCacheId@FMeshVertexStream@@UAE_KXZ",
+        "?GetCacheId@FStaticMeshVertexStream@@UAE_KXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1280,
+      "rebuilt_address": 268439808,
+      "fields": [
+        [
+          5,
+          "rel32",
+          "??1?$TArray@UFMeshStreamVertex@@@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "??1?$TArray@UFMeshStreamVertex@@@@QAE@XZ": 268439840
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c01f930bcb6e589a76f8a19b2430fa839adbffba3cea8ba84054301d80bc3985",
+      "inputs_sha256": "a8849a3ce41843ecd084536c408ba637d05ef244cf94ae17e7e065149973ba8c"
     }
   },
   {

@@ -2595,95 +2595,156 @@
   },
   {
     "id": "versus-multi-member-destructors-1f0ea0",
-    "size": 191,
     "offset": 2035360,
+    "size": 191,
     "inputs": [
-      "src/versus_multi_member_destructors.cpp",
-      "src/unreal_actor.h",
-      "src/unreal_class.h",
-      "src/unreal_containers.h",
-      "src/unreal_field.h",
-      "src/unreal_interaction.h",
-      "src/unreal_math.h",
-      "src/unreal_name.h",
-      "src/unreal_object.h",
-      "src/unreal_pawn.h",
-      "src/unreal_types.h",
-      "src/versus_arrays.h",
+      "src/versus_sbase_event_actor_destructors.cpp",
+      "src/versus_member_array_types.h",
       "src/versus_build.h",
-      "src/versus_canvas.h",
-      "src/versus_canvas_materials.h",
-      "src/versus_canvas_matrix.h",
-      "src/versus_commandlet.h",
-      "src/versus_core_classes.h",
-      "src/versus_cubemap.h",
-      "src/versus_engine_classes.h",
-      "src/versus_game_replication_info.h",
-      "src/versus_global_temp_objects.h",
-      "src/versus_gui_classes.h",
-      "src/versus_gui_list_types.h",
-      "src/versus_info.h",
-      "src/versus_ipdrv_classes.h",
-      "src/versus_ltcg.h",
-      "src/versus_material.h",
-      "src/versus_matrix_types.h",
-      "src/versus_net_channel.h",
-      "src/versus_persistent_data_types.h",
-      "src/versus_plane.h",
-      "src/versus_player_camera.h",
-      "src/versus_projector_material.h",
-      "src/versus_sbase_classes.h",
-      "src/versus_sbase_interaction_types.h",
-      "src/versus_scene_level_types.h",
-      "src/versus_script_delegate.h",
-      "src/versus_shadow_bitmap_material.h",
-      "src/versus_softbody.h",
-      "src/versus_texture_format.h",
-      "src/versus_player_profile.h",
-      "src/versus_magma_interaction.h"
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h"
     ],
     "rebuilt_symbol": "??1ASObjective@@UAE@XZ",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_multi_member_destructors.obj src/versus_multi_member_destructors.cpp",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_sbase_event_actor_destructors_70lxob1.obj src/versus_sbase_event_actor_destructors.cpp",
+    "identification": "ASObjective::~ASObjective runs UObject::ConditionalDestroy, then destroys its array and string members and calls the parent's destructor. The class comes from the vtable it installs and its placement constructor or deleting destructor; member names, element types and offsets come from the script package.",
     "link_bindings": {
       "__ehhandler$??1ASObjective@@UAE@XZ": {
         "va": 280817516,
-        "basis": "Retail operand of the complete function."
-      },
-      "__except_list": {
-        "va": 0,
-        "basis": "C runtime absolute TIB offset 0"
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_7ASObjective@@6B@": {
         "va": 280993160,
-        "basis": "Retail operand of the complete function."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7ASObjective@@6B@+0x24": {
+        "va": 280993196,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??1FString@@QAE@XZ": {
         "va": 277891248,
-        "basis": "Retail operand of the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "??$LtcgArrayDestructor@UUnkType_4@@@@YGXPAV?$TArrayLtcg@UUnkType_4@@@@@Z": {
+      "??1?$TArray@PAVAZoneInfo@@@@QAE@XZ": {
         "va": 279428912,
-        "basis": "Retail operand of the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??1AActor@@UAE@XZ": {
         "va": 278472144,
-        "basis": "Retail operand of the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "ASObjective::~ASObjective at RVA 0x1f0ea0 of the Versus executable. It installs the vtable at RVA 0x2f9d88 (79 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the members at 0x32c (FString, destructor RVA 0x48b0), 0x320 (FString, destructor RVA 0x48b0), 0x314 (FString, destructor RVA 0x48b0), 0x304 (TArrayLtcg<UnkType_4>, destructor RVA 0x17bf30), 0x2f8 (TArrayLtcg<UnkType_4>, destructor RVA 0x17bf30) and calls the AActor destructor at RVA 0x925d0. Name: the UClass registration at RVA 0x1ec826 registers SBase.SObjective (hardcoded name table), 0x35c bytes, with the placement constructor at RVA 0x1f0e50, which installs this vtable. FAKEMATCH, open: the TArrayLtcg members stand for TArray<T> members whose destructors the link-time code generation gave a stack `this`; see src/versus_ltcg.h.",
-    "match": {
-      "bytes_sha256": "0644182c7f0ddfa479881342abd949c2ec6feee58150eb67fa5d7a01b34e363f",
-      "inputs_sha256": "9d3c6c983a7712ef8351cc9b0a04accdbf23eb4c81148f440d44f6297dff143c"
+    "ltcg_link": {
+      "roots": [
+        "??1ASObjective@@UAE@XZ"
+      ],
+      "stubs": [
+        "??1AActor@@UAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?AddRef@FUnknown@@UAGKXZ",
+        "?Destroy@UObject@@UAEXXZ",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
+        "?Release@FUnknown@@UAGKXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?VirtualSlot10@UObject@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot12@UObject@@UAEXXZ",
+        "?VirtualSlot13@UObject@@UAEXXZ",
+        "?VirtualSlot14@UObject@@UAEXXZ",
+        "?VirtualSlot15@UObject@@UAEXXZ",
+        "?VirtualSlot16@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot18@UObject@@UAEXXZ",
+        "?VirtualSlot19@UObject@@UAEXXZ",
+        "?VirtualSlot20@UObject@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?VirtualSlot8@UObject@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1056,
+      "rebuilt_address": 268439584,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$??1ASObjective@@UAE@XZ"
+        ],
+        [
+          31,
+          "abs",
+          "??_7ASObjective@@6B@"
+        ],
+        [
+          74,
+          "abs",
+          "??_7ASObjective@@6B@+0x24"
+        ],
+        [
+          90,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          106,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          122,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          139,
+          "rel32",
+          "??1?$TArray@PAVAZoneInfo@@@@QAE@XZ"
+        ],
+        [
+          156,
+          "rel32",
+          "??1?$TArray@PAVAZoneInfo@@@@QAE@XZ"
+        ],
+        [
+          171,
+          "rel32",
+          "??1AActor@@UAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$??1ASObjective@@UAE@XZ": 268440108,
+        "??_7ASObjective@@6B@+0x24": 268443684,
+        "??1FString@@QAE@XZ": 268439969,
+        "??1?$TArray@PAVAZoneInfo@@@@QAE@XZ": 268439840,
+        "??1AActor@@UAE@XZ": 268439968
+      },
+      "exported_vtables": [
+        "??_7ASObjective@@6B@"
+      ]
     },
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GX"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0644182c7f0ddfa479881342abd949c2ec6feee58150eb67fa5d7a01b34e363f",
+      "inputs_sha256": "255aace6ea521587b4736a87550acebc3cd3ac63456a850a86948a3b0dadfb20"
     }
   },
   {
@@ -11121,103 +11182,189 @@
   },
   {
     "id": "versus-multi-member-destructors-1f3b10",
-    "size": 207,
     "offset": 2046736,
+    "size": 207,
     "inputs": [
-      "src/versus_multi_member_destructors.cpp",
-      "src/unreal_actor.h",
-      "src/unreal_class.h",
-      "src/unreal_containers.h",
-      "src/unreal_field.h",
-      "src/unreal_interaction.h",
-      "src/unreal_math.h",
-      "src/unreal_name.h",
-      "src/unreal_object.h",
-      "src/unreal_pawn.h",
-      "src/unreal_types.h",
-      "src/versus_arrays.h",
+      "src/versus_sbase_event_actor_destructors.cpp",
+      "src/versus_member_array_types.h",
       "src/versus_build.h",
-      "src/versus_canvas.h",
-      "src/versus_canvas_materials.h",
-      "src/versus_canvas_matrix.h",
-      "src/versus_commandlet.h",
-      "src/versus_core_classes.h",
-      "src/versus_cubemap.h",
-      "src/versus_engine_classes.h",
-      "src/versus_game_replication_info.h",
-      "src/versus_global_temp_objects.h",
-      "src/versus_gui_classes.h",
-      "src/versus_gui_list_types.h",
-      "src/versus_info.h",
-      "src/versus_ipdrv_classes.h",
-      "src/versus_ltcg.h",
-      "src/versus_material.h",
-      "src/versus_matrix_types.h",
-      "src/versus_net_channel.h",
-      "src/versus_persistent_data_types.h",
-      "src/versus_plane.h",
-      "src/versus_player_camera.h",
-      "src/versus_projector_material.h",
-      "src/versus_sbase_classes.h",
-      "src/versus_sbase_interaction_types.h",
-      "src/versus_scene_level_types.h",
-      "src/versus_script_delegate.h",
-      "src/versus_shadow_bitmap_material.h",
-      "src/versus_softbody.h",
-      "src/versus_texture_format.h",
-      "src/versus_player_profile.h",
-      "src/versus_magma_interaction.h"
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_engine_array_member_users.cpp"
     ],
     "rebuilt_symbol": "??1ASAlarm@@UAE@XZ",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_multi_member_destructors.obj src/versus_multi_member_destructors.cpp",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_sbase_event_actor_destructors_70lxob1.obj src/versus_sbase_event_actor_destructors.cpp",
+    "identification": "ASAlarm::~ASAlarm runs UObject::ConditionalDestroy, then destroys its array and string members and calls the parent's destructor. The class comes from the vtable it installs and its placement constructor or deleting destructor; member names, element types and offsets come from the script package.",
     "link_bindings": {
       "__ehhandler$??1ASAlarm@@UAE@XZ": {
         "va": 280817354,
-        "basis": "Retail operand of the complete function."
-      },
-      "__except_list": {
-        "va": 0,
-        "basis": "C runtime absolute TIB offset 0"
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_7ASAlarm@@6B@": {
         "va": 280979176,
-        "basis": "Retail operand of the complete function."
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7ASAlarm@@6B@+0x24": {
+        "va": 280979212,
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??1FString@@QAE@XZ": {
         "va": 277891248,
-        "basis": "Retail operand of the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "??$LtcgArrayDestructor@UUnkType_8@@@@YGXPAV?$TArrayLtcg@UUnkType_8@@@@@Z": {
+      "??1?$TArray@UFMoverLockInfo@@@@QAE@XZ": {
         "va": 279443104,
-        "basis": "Retail operand of the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "??$LtcgArrayDestructor@UUnkType_4@@@@YGXPAV?$TArrayLtcg@UUnkType_4@@@@@Z": {
+      "??1?$TArray@PAVASObjectiveTrigger@@@@QAE@XZ": {
         "va": 279428912,
-        "basis": "Retail operand of the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "??1?$TArray@UUnkType_4@@@@QAE@XZ": {
+      "??1?$TArray@VFName@@@@QAE@XZ": {
         "va": 277999392,
-        "basis": "Retail operand of the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??1AActor@@UAE@XZ": {
         "va": 278472144,
-        "basis": "Retail operand of the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "identification": "ASAlarm::~ASAlarm at RVA 0x1f3b10 of the Versus executable. It installs the vtable at RVA 0x2f66e8 (78 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9), destroys the members at 0x334 (FString, destructor RVA 0x48b0), 0x328 (FString, destructor RVA 0x48b0), 0x31c (FString, destructor RVA 0x48b0), 0x310 (TArrayLtcg<UnkType_8>, destructor RVA 0x17f6a0), 0x304 (TArrayLtcg<UnkType_4>, destructor RVA 0x17bf30), 0x2f8 (TArray<UnkType_4>, destructor RVA 0x1ef20) and calls the AActor destructor at RVA 0x925d0. Name: the UClass registration at RVA 0x1eb61c registers SBase.SAlarm (hardcoded name table), 0x360 bytes, with the placement constructor at RVA 0x1f3ac0, which installs this vtable. FAKEMATCH, open: the TArrayLtcg members stand for TArray<T> members whose destructors the link-time code generation gave a stack `this`; see src/versus_ltcg.h.",
-    "match": {
-      "bytes_sha256": "ef717807e99d99119f2be04aa488aabb3a60ff73ef35cc8e83596c08f606daea",
-      "inputs_sha256": "141f023f3a5deebf359a4103a7d68b8629dedea8399088bf79b5892ec1ba6c87"
+    "ltcg_link": {
+      "roots": [
+        "??1ASAlarm@@UAE@XZ"
+      ],
+      "stubs": [
+        "??1AActor@@UAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?AddRef@FUnknown@@UAGKXZ",
+        "?Destroy@UObject@@UAEXXZ",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
+        "?Release@FUnknown@@UAGKXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?VirtualSlot10@UObject@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot12@UObject@@UAEXXZ",
+        "?VirtualSlot13@UObject@@UAEXXZ",
+        "?VirtualSlot14@UObject@@UAEXXZ",
+        "?VirtualSlot15@UObject@@UAEXXZ",
+        "?VirtualSlot16@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot18@UObject@@UAEXXZ",
+        "?VirtualSlot19@UObject@@UAEXXZ",
+        "?VirtualSlot20@UObject@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?VirtualSlot8@UObject@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1120,
+      "rebuilt_address": 268439648,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$??1ASAlarm@@UAE@XZ"
+        ],
+        [
+          31,
+          "abs",
+          "??_7ASAlarm@@6B@"
+        ],
+        [
+          74,
+          "abs",
+          "??_7ASAlarm@@6B@+0x24"
+        ],
+        [
+          90,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          106,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          122,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          139,
+          "rel32",
+          "??1?$TArray@UFMoverLockInfo@@@@QAE@XZ"
+        ],
+        [
+          156,
+          "rel32",
+          "??1?$TArray@PAVASObjectiveTrigger@@@@QAE@XZ"
+        ],
+        [
+          172,
+          "rel32",
+          "??1?$TArray@VFName@@@@QAE@XZ"
+        ],
+        [
+          187,
+          "rel32",
+          "??1AActor@@UAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$??1ASAlarm@@UAE@XZ": 268440490,
+        "??_7ASAlarm@@6B@+0x24": 268443684,
+        "??1FString@@QAE@XZ": 268440305,
+        "??1?$TArray@UFMoverLockInfo@@@@QAE@XZ": 268440128,
+        "??1?$TArray@PAVASObjectiveTrigger@@@@QAE@XZ": 268440016,
+        "??1?$TArray@VFName@@@@QAE@XZ": 268439904,
+        "??1AActor@@UAE@XZ": 268440304
+      },
+      "exported_vtables": [
+        "??_7ASAlarm@@6B@"
+      ]
     },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-engine-array-member-users",
+        "inputs": [
+          "src/versus_engine_array_member_users.cpp",
+          "src/versus_member_array_types.h",
+          "src/versus_build.h",
+          "src/unreal_object.h",
+          "src/unreal_types.h",
+          "src/unreal_name.h",
+          "src/unreal_math.h",
+          "src/versus_static_mesh_arrays.h",
+          "src/versus_array_storage.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /Ob1 /c /Folocal/versus_engine_array_member_users_ctx.obj src/versus_engine_array_member_users.cpp"
+      }
+    ],
     "recipe_evidence": {
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GX"
-      ],
-      "basis": "evidence/versus-vc71-o2.md"
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ef717807e99d99119f2be04aa488aabb3a60ff73ef35cc8e83596c08f606daea",
+      "inputs_sha256": "373e661da4b967be172c4a9f407b98ba032418b3d0ae46992f8e823dd482862d"
     }
   },
   {
@@ -27045,6 +27192,30 @@
     "match": {
       "bytes_sha256": "bee3ba14eab917b7241aec9b344568e990b457f791f1be13a6a6561503e9466c",
       "inputs_sha256": "5bb060febd4ede5ce4cf770a303760f67e9ebce2c6d0927fd937de73e491b435"
+    }
+  },
+  {
+    "id": "versus-stream-vertex-stream-get-size",
+    "offset": 2086208,
+    "size": 7,
+    "inputs": [
+      "src/versus_render_stream_slots.cpp"
+    ],
+    "rebuilt_symbol": "?GetSize@FStreamVertexStream@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_render_stream_slots_70.obj src/versus_render_stream_slots.cpp",
+    "identification": "One slot of the vtable of a render resource (vertex stream, index buffer or texture): its cache id, its size in bytes or access to its data. The class is the one whose vtable holds the address; slot and class names are invented after the role the callers give the slot.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "4e638ebf0e77034acde18bdf4c323897f906e9d887140c54697a4e76bed71d75",
+      "inputs_sha256": "48f34fbdf7ffe372562d516e61b26de4b85243a793b86edc54b779b307d0ae61"
     }
   },
   {

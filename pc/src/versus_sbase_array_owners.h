@@ -31,8 +31,6 @@ public:
     BYTE unk_2f8[0x30c - 0x2f8];
 };
 
-class AVolume;
-
 class AMover : public AActor {
 public:
     virtual ~AMover();
@@ -57,6 +55,7 @@ public:
     BYTE unk_2f8[0x344 - 0x2f8];
 };
 
+class AVolume;
 class ASLiftDoor;
 class ASInterrupteur;
 class ASPAWNDEFENSE;
@@ -72,6 +71,7 @@ class ASBasePawn : public APawn {
 public:
     virtual ~ASBasePawn();
 
+    // The package lists no array at 0x6c4: the destructor gives the element size, not the type.
     BYTE                   unk_4b0[0x6c4 - 0x4b0];
     TArrayNoInit<AActor *> unk_6c4;
 };
@@ -134,7 +134,8 @@ struct FGsLadderInfo {
     BYTE unk_0[0x6c];
 };
 
-// The script package declares no variables for this class.
+// The script package declares no variables for this class. The element type follows the array
+// destructor at RVA 0x19edb0, which the ladder natives share.
 class USXBoxLiveRef : public UObject {
 public:
     virtual ~USXBoxLiveRef();

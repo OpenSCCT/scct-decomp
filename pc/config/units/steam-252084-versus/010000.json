@@ -407,6 +407,125 @@
     }
   },
   {
+    "id": "versus-config-section-destructor",
+    "offset": 66576,
+    "size": 7,
+    "inputs": [
+      "src/versus_config_cache_sections.cpp",
+      "src/versus_config_cache_sections.h",
+      "src/versus_core_misc.h",
+      "src/versus_core_link.cpp",
+      "src/versus_app_strihash_link.cpp",
+      "src/versus_config_cache_sections_link.cpp"
+    ],
+    "rebuilt_symbol": "??1FConfigSection@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_config_cache_sections_70lxgf.obj src/versus_config_cache_sections.cpp",
+    "identification": "FConfigSection's implicit destructor: destroys the map of strings the section is, called where the cache drops a section. The class is that of versus_config_cache_sections.h.",
+    "link_bindings": {
+      "??1?$TMapBase@VFString@@V1@@@QAE@XZ": {
+        "va": 278573264,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Sections@@YAXPAXPBG@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??0TMapFConfigFile@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "?Add@?$TMapBase@VFString@@V1@@@QAEAAVFString@@PBGABV2@@Z",
+        "?Add@?$TMapBase@VFString@@VFConfigSection@@@@QAEAAVFConfigSection@@PBGABV2@@Z",
+        "?Detach@FConfigCacheIni@@UAEXPBG@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Find@FConfigCacheIni@@QAEPAVFConfigFile@@PBGK@Z",
+        "?Flush@FConfigCacheIni@@UAEXKPBG@Z",
+        "?GCRCTable@@3PAKA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GetBool@FConfigCacheIni@@UAEKPBGK0AAK0@Z",
+        "?GetFloat@FConfigCacheIni@@UAEKPBGK0AAM0@Z",
+        "?GetInt@FConfigCacheIni@@UAEKPBGK0AAH0@Z",
+        "?GetStr@FConfigCacheIni@@UAEPBGPBGK00@Z",
+        "?ReadText@FConfigCacheIni@@UAEXPBGKAAVFString@@@Z",
+        "?SetBool@FConfigCacheIni@@UAEXPBGK0K0@Z",
+        "?SetFloat@FConfigCacheIni@@UAEXPBGK0M0@Z",
+        "?SetInt@FConfigCacheIni@@UAEXPBGK0H0@Z",
+        "?UnloadFile@FConfigCacheIni@@UAEXPBG@Z",
+        "?Virtual15@FConfigCacheIni@@UAEXXZ",
+        "?Virtual16@FConfigCacheIni@@UAEXXZ",
+        "?Virtual17@FConfigCacheIni@@UAEXXZ",
+        "?Virtual18@FConfigCacheIni@@UAEXXZ",
+        "?WriteText@FConfigCacheIni@@UAEXPBGKAAVFString@@@Z",
+        "?appSprintf@@YAHPAGPBGZZ",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp___wcsicmp",
+        "__imp__memmove",
+        "__imp__wcscmp",
+        "__imp__wcslen",
+        "_appMemcpy"
+      ],
+      "rebuilt_offset": 1488,
+      "rebuilt_address": 268440016,
+      "fields": [
+        [
+          2,
+          "rel32",
+          "??1?$TMapBase@VFString@@V1@@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "??1?$TMapBase@VFString@@V1@@@QAE@XZ": 268441696
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-4750"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-core-link",
+        "inputs": [
+          "src/versus_core_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_core_link_ctx.obj src/versus_core_link.cpp"
+      },
+      {
+        "id": "ctx-versus-app-strihash-link",
+        "inputs": [
+          "src/versus_app_strihash_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_app_strihash_link_ctx.obj src/versus_app_strihash_link.cpp"
+      },
+      {
+        "id": "ctx-versus-config-cache-sections-link",
+        "inputs": [
+          "src/versus_config_cache_sections_link.cpp",
+          "src/versus_config_cache_sections.h",
+          "src/versus_core_misc.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_config_cache_sections_link_ctx.obj src/versus_config_cache_sections_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ae639a05414917db56570957461be8cf34bfd97484bc1286c9dc48762d6d2cba",
+      "inputs_sha256": "c6ccdcb42ab00803ee31313ba6d488e6864ba292ec40e9525d82e3b1de89f7a6"
+    }
+  },
+  {
     "id": "versus-vd-10420",
     "offset": 66592,
     "size": 93,
@@ -2503,6 +2622,32 @@
     }
   },
   {
+    "id": "versus-config-exit",
+    "offset": 68688,
+    "size": 10,
+    "inputs": [
+      "src/versus_config_cache_exit.cpp",
+      "src/versus_config_cache_sections.h",
+      "src/versus_core_misc.h"
+    ],
+    "rebuilt_symbol": "?Virtual15@FConfigCacheIni@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_config_cache_exit_70.obj src/versus_config_cache_exit.cpp",
+    "identification": "FConfigCacheIni's slot 15 of the vtable 0x10c0d2a0: calls Flush (slot 11) for every file with the read flag set. The role is a guess from its place after Init.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e6689ffa92c71f3f90819ece7ca39b5cb7d885acd07f40f5fabfd58ee31d1d78",
+      "inputs_sha256": "272dc6827f55c60f61aec3d6607e78ae61b9efe33469d4f4ba6e029f69aa0494"
+    }
+  },
+  {
     "id": "versus-vd-10c60",
     "offset": 68704,
     "size": 35,
@@ -3829,6 +3974,84 @@
     "match": {
       "bytes_sha256": "da4c0798046cb3400526edff725c90e7f2bd49eafd5fa137e499ad1375466196",
       "inputs_sha256": "7433ecadf347f01107f90a05072a5808abfb734cd8d103dffea0f226aa0fb5b4"
+    }
+  },
+  {
+    "id": "versus-config-file-destructor",
+    "offset": 71440,
+    "size": 7,
+    "inputs": [
+      "src/versus_config_file_destructor.cpp",
+      "src/versus_config_cache_sections.h",
+      "src/versus_core_misc.h",
+      "src/versus_config_cache_sections_link.cpp"
+    ],
+    "rebuilt_symbol": "??1FConfigFile@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_config_file_destructor_70lx.obj src/versus_config_file_destructor.cpp",
+    "identification": "FConfigFile's implicit destructor: destroys the map of sections the file is (0x103a0); called from the unwind code of FConfigCacheIni::Find.",
+    "link_bindings": {
+      "??1?$TMapBase@VFString@@VFConfigSection@@@@QAE@XZ": {
+        "va": 277939104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ConfigFiles@@YAXPAVFConfigFile@@0@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "?Add@?$TMapBase@VFString@@V1@@@QAEAAVFString@@PBGABV2@@Z",
+        "?Add@?$TMapBase@VFString@@VFConfigSection@@@@QAEAAVFConfigSection@@PBGABV2@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?appStrihash@@YAKPBG@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp___wcsicmp"
+      ],
+      "rebuilt_offset": 1056,
+      "rebuilt_address": 268439584,
+      "fields": [
+        [
+          2,
+          "rel32",
+          "??1?$TMapBase@VFString@@VFConfigSection@@@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "??1?$TMapBase@VFString@@VFConfigSection@@@@QAE@XZ": 268439712
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-config-cache-sections-link",
+        "inputs": [
+          "src/versus_config_cache_sections_link.cpp",
+          "src/versus_config_cache_sections.h",
+          "src/versus_core_misc.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_config_cache_sections_link_ctx.obj src/versus_config_cache_sections_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d3c7dd8821be525de1e413b26a221f9c7f0e07806ce1b65905a1843fb5bfa3aa",
+      "inputs_sha256": "a0ed4bd1fe4cb70d8ebd649657550eca6c0d77ba0e0e09b9e1fbfbf084606d31"
     }
   },
   {
@@ -14822,6 +15045,32 @@
     }
   },
   {
+    "id": "versus-factory-create-text",
+    "offset": 88816,
+    "size": 5,
+    "inputs": [
+      "src/versus_factory_create_text.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?FactoryCreateText@UFactory@@UAEPAVUObject@@PAVULevel@@PAVUClass@@PAV2@UFName@@K2PBGAAPBG4PAVFFeedbackContext@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_factory_create_text_70.obj src/versus_factory_create_text.cpp",
+    "identification": "UFactory's default for slot 22 of its vtable 0x10c0ced0, which UTextBufferFactory overrides: returns no object.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9b03fa6397edc3cc9a0798a730d6ee0c5267ecfa512668527e63b608d16ced1d",
+      "inputs_sha256": "8b7cecfd3bdf11641eaba8b48015886d563a59c220141e6dcfcea04f4d3d6b26"
+    }
+  },
+  {
     "id": "virtual-utextbufferfactory-23-015b00",
     "size": 5,
     "offset": 88832,
@@ -15113,6 +15362,38 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-object-constructor",
+    "offset": 89248,
+    "size": 9,
+    "inputs": [
+      "src/versus_object_base_constructors.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??0UObject@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_object_base_constructors_70.obj src/versus_object_base_constructors.cpp",
+    "identification": "UObject's default constructor: stores UObject's vtable 0x10c0d710 and nothing else; UMenuManager's constructor calls it through its subsystem base.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "??_7UObject@@6B@": {
+        "va": 281073424,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "cc56c7c586862c74b53395b1c2bc26d8b3b2270f8365eed8e265adc7f7d29173",
+      "inputs_sha256": "5229b6de4ffbb6ebbfd9f4eaaed634e6c4bb3b66272c1ae34225640ef474dd53"
     }
   },
   {
@@ -18715,6 +18996,66 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-object-language-change",
+    "offset": 97104,
+    "size": 10,
+    "inputs": [
+      "src/versus_object_language_change.cpp"
+    ],
+    "rebuilt_symbol": "?LanguageChange@UObject@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_object_language_change_70l.obj src/versus_object_language_change.cpp",
+    "identification": "UObject's slot 20 of the vtable 0x10c0d710: reads the object's localized properties again. The name is invented from that.",
+    "link_bindings": {
+      "?LoadLocalized@UObject@@QAEXXZ": {
+        "va": 277966704,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_LanguageChange@@YAXXZ"
+      ],
+      "stubs": [
+        "?FName_Names@@3V?$TArray@PAUFStoredNameEntry@@@@A",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GLocalizedPackageRemaps@@3PAUFLocalizedPackageRemap@@A",
+        "?GObjTransientPkg@@3PAVUObject@@A",
+        "?KeepObject@@YAXPAVUObject@@@Z",
+        "?LoadLocalizedStruct@@YAXPAVUStruct@@PBGVFName@@22PAE@Z",
+        "?PrivateStaticClass@UAnimNotify_Script@@2VUClass@@A",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          4,
+          "rel32",
+          "?LoadLocalized@UObject@@QAEXXZ"
+        ]
+      ],
+      "symbols": {
+        "?LoadLocalized@UObject@@QAEXXZ": 268439744
+      }
+    },
+    "ltcg_callees": [
+      "versus-object-load-localized"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e80c6a83a075c9c139d56d5ce9b457a5caeff623164ef895fb21410d95fdc82e",
+      "inputs_sha256": "6e3fca251871a7121850b227a5310f9dfd4a8a2903918646e96459b1fae68deb"
     }
   },
   {

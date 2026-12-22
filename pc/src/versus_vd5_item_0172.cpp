@@ -203,30 +203,55 @@ FUnnamedResource::~FUnnamedResource()
 }
 #pragma auto_inline(on)
 
+#pragma pack(push, 4)
+
+// The render streams of a mesh: a vtable, an array, a cache identifier and a revision. The names
+// are those of versus_static_mesh_construction.h.
+class FStaticMeshVertexStream                   // destructor RVA 0xcda50
+{
+public:
+    virtual void VirtualSlot0();
+    TArray<UnnamedElement_18> Vertices;         // 0x1edf20
+    unsigned __int64 CacheId;
+    INT Revision;
+};
+
+class FStaticMeshColorStream                    // destructor RVA 0xa4780
+{
+public:
+    virtual void VirtualSlot0();
+    TArray<UnnamedElement_4> Colors;            // 0x17bf30
+    unsigned __int64 CacheId;
+    INT Revision;
+};
+
+class FRawIndexBuffer                           // destructor RVA 0x86220
+{
+public:
+    virtual void VirtualSlot0();
+    TArray<TCHAR> Indices;                      // 0xc4e0
+    unsigned __int64 CacheId;
+    INT Revision;
+};
+
 class UStaticMesh : public UPrimitive
 {
 public:
     virtual ~UStaticMesh();
 
     TArray<UnnamedElement_14> Array50;          // 0x50, 0x1f20d0
-    INT Pad5C;
-    TArray<UnnamedElement_18> Array60;          // 0x60, 0x1edf20
-    INT Pad6C[4];
-    TArray<UnnamedElement_4> Array7C;           // 0x7c, 0x17bf30
-    INT Pad88[4];
-    TArray<UnnamedElement_4> Array98;           // 0x98, 0x17bf30
-    INT PadA4[3];
+    FStaticMeshVertexStream VertexStream;       // 0x5c
+    FStaticMeshColorStream ColorStream;         // 0x78
+    FStaticMeshColorStream AlphaStream;         // 0x94
     TArray<UnnamedElement_cd990> ArrayB0;       // 0xb0, 0xcd990
-    INT PadBC[2];
-    TArray<TCHAR> TextC4;                       // 0xc4, 0xc4e0
-    INT PadD0[3];
+    INT PadBC;
+    FRawIndexBuffer IndexBuffer;                // 0xc0
     TArray<UnnamedElement_C> ArrayDC;           // 0xdc, 0x1eecc0
     TSimpleArray<UnnamedElement_10> ArrayE8;    // 0xe8, 0x207e50
     TSimpleArray<UnnamedElement_8> ArrayF0;     // 0xf0, 0xa28e0
     TArray<UnnamedElement_C> ArrayF8;           // 0xf8, 0x1eecc0
-    INT Pad104[2];
-    TArray<UnnamedElement_18> Array10C;         // 0x10c, 0x1edf20
-    INT Pad118[3];
+    INT Pad104;
+    FStaticMeshVertexStream SimpleVertexStream; // 0x108
     TSimpleArray<UnnamedElement_10> Array124;   // 0x124, 0x207e50
     TSimpleArray<UnnamedElement_8> Array12C;    // 0x12c, 0xa28e0
     TArray<UnnamedElement_C> Array134;          // 0x134, 0x1eecc0
@@ -236,6 +261,8 @@ public:
     INT Pad17C[4];
     TSimpleArray<UnnamedElement_274> Array18C;  // 0x18c, 0xcd8c0
 };
+
+#pragma pack(pop)
 
 UStaticMesh::~UStaticMesh()
 {

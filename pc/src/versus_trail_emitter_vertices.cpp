@@ -1,0 +1,126 @@
+// versus_trail_emitter_vertices.cpp -- the vertices of a trail emitter's ribbons
+//
+// The name of the stream class is invented: its vtable is at 0x10c0492c.
+#include "versus_trail_emitter_vertices.h"
+#include "versus_trail_emitter_types.h"
+
+#pragma pack(push, 4)
+
+struct FTrailVertex {
+    FVector Position;
+    FColor Color;
+    FLOAT U, V;
+};
+
+// The vertices of one emitter, filled in when the device asks for them.
+class FTrailVertexStream {
+public:
+    void GetStreamData(void *Dest);                         // slot 7
+
+    void *unk_0;                                            // the vtable
+    TArray<FTrailVertex> Vertices;
+    unsigned __int64 CacheId;
+    UTrailEmitter *Emitter;
+    INT NumVertices;
+    FSceneNode *SceneNode;
+};
+
+#pragma pack(pop)
+
+extern const FVector &GMath_UnitZ;
+__declspec(dllimport) extern const FVector GZeroVector;
+
+inline FLOAT operator|(const FVector &A, const FVector &B)
+{
+    return A.X * B.X + A.Y * B.Y + A.Z * B.Z;
+}
+
+// Writes two vertices for each point of every live trail, turned to face the camera.
+void FTrailVertexStream::GetStreamData(void *Dest)
+{
+    FVector CameraPosition = SceneNode->ViewOrigin;
+    FVector ScreenOrigin = SceneNode->Deproject(FPlane(0, 0, 0, 1));
+    FVector ScreenUp = SceneNode->Deproject(FPlane(0, -1000, 0, 1)) - ScreenOrigin;
+    FVector ScreenRight = SceneNode->Deproject(FPlane(1000, 0, 0, 1)) - ScreenOrigin;
+
+    FTrailVertex *Vertex = (FTrailVertex *)Dest;
+    INT TrailIndex = 0;
+    for (INT i = 0; i < Emitter->ActiveParticles; i++) {
+        INT NumPoints;
+        if (!(Emitter->Particles(i).Flags & 1)
+            || (NumPoints = Emitter->TrailInfo(i).NumPoints) <= 1)
+            continue;
+
+        INT Sheet = 0;
+        if (Sheet >= (Emitter->UseCrossedSheets ? 2 : 1))
+            continue;
+
+        INT MaxPoints = Emitter->MaxPointsPerTrail;
+        INT FirstPoint = i * MaxPoints;
+        FParticleTrailData *TrailData = &Emitter->TrailData(0);
+        do {
+            TrailIndex = Emitter->TrailInfo(i).TrailIndex;
+            FVector PreviousLocation = GZeroVector;
+            FVector Location;
+            Location.X = TrailData[FirstPoint + TrailIndex].Location.X;
+            Location.Y = TrailData[FirstPoint + TrailIndex].Location.Y;
+            Location.Z = TrailData[FirstPoint + TrailIndex].Location.Z;
+            FLOAT Size = TrailData[FirstPoint + TrailIndex].Size;
+            FColor Color = TrailData[FirstPoint + TrailIndex].Color;
+            TrailIndex--;
+            if (TrailIndex < 0)
+                TrailIndex += MaxPoints;
+            FVector NextLocation = TrailData[FirstPoint + TrailIndex].Location;
+
+            for (INT j = 0; j < NumPoints; j++) {
+                FVector Direction;
+                if (j == 0)
+                    Direction = (NextLocation - Location).SafeNormal();
+                else if (j == NumPoints - 1)
+                    Direction = (Location - PreviousLocation).CalledSafeNormal();
+                else
+                    Direction = (((NextLocation - Location) + (Location - PreviousLocation)) * 0.5f)
+                                    .CalledSafeNormal();
+
+                FVector ViewDirection = (Location - CameraPosition).SafeNormal();
+                FVector Side = (GMath_UnitZ ^ Direction).SafeNormal();
+                FLOAT Angle = Emitter->UseCrossedSheets
+                                  ? 16384.f
+                                  : (ViewDirection | Side) * Emitter->MaxTrailTwistAngle;
+                FVector Offset = Emitter->UseCrossedSheets && !Sheet
+                    ? Side
+                    : Side.RotateAngleAxis((INT)Angle, Direction).CalledSafeNormal();
+                Offset.X *= Size;
+                Offset.Y *= Size;
+                Offset.Z *= Size;
+
+                Vertex->Position = Location + Offset;
+                Vertex->Color = Color;
+                Vertex->U = j / (FLOAT)NumPoints;
+                Vertex->V = 1.f;
+                Vertex++;
+                Vertex->Position = Location - Offset;
+                Vertex->Color = Color;
+                Vertex->U = j / (FLOAT)NumPoints;
+                Vertex->V = 0.f;
+                Vertex++;
+
+                PreviousLocation = Location;
+                Location = NextLocation;
+                MaxPoints = Emitter->MaxPointsPerTrail;
+                FirstPoint = i * MaxPoints;
+                TrailData = &Emitter->TrailData(0);
+                Size = TrailData[FirstPoint + TrailIndex].Size;
+                Color = TrailData[FirstPoint + TrailIndex].Color;
+                TrailIndex--;
+                if (TrailIndex < 0)
+                    TrailIndex += MaxPoints;
+                NextLocation = TrailData[FirstPoint + TrailIndex].Location;
+            }
+            Sheet++;
+        } while (Sheet < (Emitter->UseCrossedSheets ? 2 : 1));
+    }
+}
+
+// Scaffolding for the link, not part of the unit.
+void (FTrailVertexStream::*GDriverVertices)(void *) = &FTrailVertexStream::GetStreamData;

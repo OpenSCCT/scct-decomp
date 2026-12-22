@@ -6959,6 +6959,79 @@
     }
   },
   {
+    "id": "versus-moving-average-destructor",
+    "offset": 913424,
+    "size": 10,
+    "inputs": [
+      "src/versus_stats_globals.cpp",
+      "src/versus_build.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h",
+      "src/unreal_types.h",
+      "src/versus_name_table.h",
+      "src/versus_name.h",
+      "src/versus_pawn_action_events.h",
+      "src/unreal_math.h",
+      "src/unreal_containers.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_engine_stats.h",
+      "src/unreal_object.h",
+      "src/unreal_name.h",
+      "src/versus_stats_data.h"
+    ],
+    "rebuilt_symbol": "??1FMovingAverage@FStats@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_stats_globals_70lx.obj src/versus_stats_globals.cpp",
+    "identification": "FStats::FMovingAverage destructor: destroys the Samples array at +0x10. TArray::Remove at 0xdefc0 calls it for every element.",
+    "link_bindings": {
+      "??1?$TArray@K@@QAE@XZ": {
+        "va": 279428912,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?GStats@@3VFStats@@A"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "??_L@YGXPAXIHP6EX0@Z1@Z",
+        "??_M@YGXPAXIHP6EX0@Z@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "_atexit"
+      ],
+      "rebuilt_offset": 1136,
+      "rebuilt_address": 268439664,
+      "fields": [
+        [
+          5,
+          "rel32",
+          "??1?$TArray@K@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "??1?$TArray@K@@QAE@XZ": 268440528
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "02f3dd5afe7c822535de47cae712c5ceaa921dfe032868467c9222e9ebfef2c3",
+      "inputs_sha256": "7183ba4e2c7dd5632ae90130a12bf000ddedb97dd5d0dfeff3561830922d8c52"
+    }
+  },
+  {
     "id": "versus-volume-spawn-decorations",
     "offset": 913440,
     "size": 1121,
@@ -7997,6 +8070,32 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-channel-set-closing-flag",
+    "offset": 916352,
+    "size": 5,
+    "inputs": [
+      "src/versus_channel_closing_flag.cpp",
+      "src/versus_net_connection_types.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?SetClosingFlag@UChannel@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_channel_closing_flag_70.obj src/versus_channel_closing_flag.cpp",
+    "identification": "UChannel vtable slot 23: sets the Closing bit. UActorChannel overrides it and sets the same bit; the names are those of versus_net_connection_types.h.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "72ff05bb0e2846150bff3fa939f7e3f28348272da20df46b929bc659d5ecbf9b",
+      "inputs_sha256": "82aab4e0b398cab51decc4a1be8f389b9bdb4bab323ae8318a6baf66fdb44220"
     }
   },
   {

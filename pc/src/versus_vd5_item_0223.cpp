@@ -19,11 +19,29 @@ struct FName
 class FOutputDevice;
 class UClass;
 
+class FMalloc
+{
+public:
+    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
+    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
+    virtual void Free(void *Original);
+};
+extern FMalloc *GMalloc;
+
 class FArray
 {
 public:
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
+    ~FArray()
+    {
+        if (Data)
+        {
+            GMalloc->Free(Data);
+            Data = 0;
+        }
+        ArrayNum = ArrayMax = 0;
+    }
+    void Remove(INT Index, INT Count, INT ElementSize);     // 0x119c0
     void *Data;
     INT ArrayNum;
     INT ArrayMax;
@@ -32,7 +50,7 @@ template <class T> class TArray : public FArray
 {
 public:
     TArray() {}
-    ~TArray() {}
+    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }           // 0x17bf30
 };
 
 class UObject
