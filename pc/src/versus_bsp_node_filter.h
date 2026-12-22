@@ -177,6 +177,15 @@ struct FTranslucentElement {
     INT NumProjectors;
 };
 
+// The static mesh batches that one scene draws.
+struct FStaticMeshBatchList {
+    ULevel *Level;
+    DWORD *unk_4;
+    DWORD *unk_8;
+    DWORD *unk_c;
+    INT unk_10;
+};
+
 struct FLevelRenderState {
     FLevelSceneNode *SceneNode;
     class FRenderInterface *RI;
@@ -188,9 +197,20 @@ struct FLevelRenderState {
     QWORD ZoneMask;
     BYTE *SurfBits;
     TList<FLevelSceneNode *> *ChildScenes;
-    BYTE unk_238[0x254 - 0x238];
+    FDynamicLight ***LeafLights;
+    FProjectorRenderInfo ***LeafProjectors;
+    DWORD *LeafFlags;
+    TList<FDynamicActor *> *Actors;
+    TList<FDynamicActor *> *RegularActors;
+    TList<FDynamicActor *> *LightFriendlyActors;
+    TList<FDynamicActor *> *StaticActors;
     TList<FTranslucentElement> *Translucent;
-    BYTE unk_258[0x280 - 0x258];
+    TList<FDynamicActor *> *PostActors;
+    TList<FDynamicActor *> *GlassActors;
+    TList<FDynamicActor *> *AdditionalActors;
+    TList<FDynamicActor *> *FadedActors;
+    TList<FDynamicActor *> *LightBeamActors;
+    FStaticMeshBatchList Batches;
     FBspDrawList **SectionDrawLists;
     TList<INT> *SectionList;
     TList<FDynamicLight *> **SectionProjectors;

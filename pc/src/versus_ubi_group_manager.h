@@ -1,7 +1,7 @@
 // versus_ubi_group_manager.h -- the groups a player of the ubi.com library is a member of
 //
-// None of these classes but clGSMessage is in the program's type information: the other names,
-// and all member names, are invented after what the code does with them.
+// clGSMessage, clProxyConnection, clProxyHandler and the containers are in the program's type
+// information. The other names, and all member names, are invented after what the code does.
 
 #ifndef VERSUS_UBI_GROUP_MANAGER_H
 #define VERSUS_UBI_GROUP_MANAGER_H
@@ -22,20 +22,22 @@ public:
     bool Send( unsigned char Type, unsigned char Priority, clDataList* Data );
 };
 
-class UbiSocket;
+class clProxyHandler;
+class MessageLog;
 
-// UbiGroupConnection: the connection to the server of one group.
-class UbiGroupConnection : public virtual ExtAlloc::OverrideAllocOperators {
+// clProxyConnection: the connection to one group. Only what the group manager uses is declared;
+// versus_ubi_proxy_connection.h has the whole class.
+class clProxyConnection : public virtual ExtAlloc::OverrideAllocOperators {
 public:
-    UbiGroupConnection( const char* Name, unsigned short Port, UbiSocket* Socket, int,
-        unsigned short Group );
-    virtual ~UbiGroupConnection();
-    virtual void UnkFunc_04();
-    virtual void Close();
+    clProxyConnection( const char* Address, unsigned short Port, clProxyHandler* Handler,
+        MessageLog* Log, unsigned short Id );
+    virtual ~clProxyConnection();
+    virtual bool Connect( const char* Address, unsigned short Port, int LocalPort );
+    virtual bool Disconnect();
 
-    int Send( unsigned short Type, clDataList* Data );
-    bool LogOn( const char* Name, const char* Password );
-    void Update( int Milliseconds );
+    int Request( unsigned short MessageType, clDataList* Values );
+    bool Login( const char* User, const char* Password );
+    bool Tick( unsigned int Limit );
 
     unsigned char unk_08[0x74];
     int bConnected;
@@ -59,7 +61,7 @@ struct UbiGroup {
     char Name[0x81];
     unsigned short Port;
     unsigned char State;
-    UbiGroupConnection* Connection;
+    clProxyConnection* Connection;
     UbiMemberMap Members;
     unsigned short OwnMember;
 };
@@ -92,7 +94,7 @@ typedef ExtAlloc::list<UbiGroupMessage*> UbiGroupMessageList;
 // run on it. The clients in versus_ubi_router_services.h see this class as ServiceProxy.
 class UbiGroupManager : public virtual ExtAlloc::OverrideAllocOperators {
 public:
-    UbiGroupManager( UbiConnection* InConnection, UbiSocket* InSocket, const char* InName,
+    UbiGroupManager( UbiConnection* InConnection, clProxyHandler* InHandler, const char* InName,
         const char* InPassword );
     ~UbiGroupManager();
     void OnConnected( unsigned short Group );
@@ -130,7 +132,7 @@ public:
 
     unsigned short LastMember;
     UbiConnection* Connection;
-    UbiSocket* Socket;
+    clProxyHandler* Handler;
     UbiGroupMessageList Incoming;
     UbiGroupMessageList Outgoing;
     UbiGroupMap Groups;

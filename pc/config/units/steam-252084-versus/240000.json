@@ -56,7 +56,7 @@
     ],
     "rebuilt_symbol": "?ReadResult@ServiceClient@@QAE_NGPAEPAH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_service_replies_6xgz.obj src/versus_ubi_service_replies.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_service_replies_6gxgz.obj src/versus_ubi_service_replies.cpp",
     "identification": "ServiceClient is the ubi.com library's client of the services behind the router; these members read what the router sends for it: whether a request succeeded, the state of a server, the loss of a service and the answer to a log-on. The class and its members have no type information, so their names are invented from what they do; clDataList, clPersistentCB, CCurMessage and CMsgQueue are named by the image's type information, and the service names are its strings.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -139,7 +139,54 @@
     },
     "match": {
       "bytes_sha256": "80c284e905fec9f4429f64ff6755c18f143963642f37e49c076d1f6b481b4870",
-      "inputs_sha256": "ec61d102a86968cdb5c436fec2ded94eb4836dd3d3d77774f47ddb58fadaa044"
+      "inputs_sha256": "dfeee18eec026b154b19b452f8be8a945862a9ca1918aa83d39516885637bafe"
+    }
+  },
+  {
+    "id": "versus-ubi-services-open",
+    "offset": 2360048,
+    "size": 153,
+    "inputs": [
+      "src/versus_ubi_services.cpp",
+      "src/versus_ubi_services.h",
+      "src/versus_ubi_group_data.h",
+      "src/versus_ubi_group_stl.h"
+    ],
+    "rebuilt_symbol": "?Open@ServiceClient@@QAE_NPAVCConnection@@PAVCMsgQueue@@PAVCProxyHandler@@PBD3@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_services_6gxgz.obj src/versus_ubi_services.cpp",
+    "identification": "ServiceClient is the ubi.com library's client of the services behind the router (ladders, persistent data, remote algorithms). It has no type information: its name and those of its members, of AlgorithmRequest and of SharedPointer are invented from what the code does; clPointerMap, clCounted, clPersistentCB, clLadderQueryCB, CMsgQueue, CCurMessage and the ExtAlloc containers are named by the image's type information.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$L5025": {
+        "va": 280777482,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiAllocate@@YGPAXI@Z": {
+        "va": 279385296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0ServiceProxy@@QAE@PAVCConnection@@PAVCProxyHandler@@PBD2@Z": {
+        "va": 280299872,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "20f3df45d421cec08db985d3bdef1e55aa879b7e72de04dd30c2821a48977e15",
+      "inputs_sha256": "0c316176c60d679ecd0b6810ea3fe803d41d32460f7a5382cc51046f2d4e7d1a"
     }
   },
   {
@@ -182,6 +229,126 @@
     }
   },
   {
+    "id": "versus-ubi-services-on-message-01",
+    "offset": 2360272,
+    "size": 1073,
+    "inputs": [
+      "src/versus_ubi_service_open.cpp",
+      "src/versus_ubi_service_replies.h",
+      "src/versus_ubi_message_data.h",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_pointer_list.h"
+    ],
+    "rebuilt_symbol": "?OnMessage01@ServiceClient@@QAE_NPAEPAH@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_service_open_6xgz.obj src/versus_ubi_service_open.cpp",
+    "identification": "ServiceClient::OnMessage01: reads reply 0x01, the servers that offer a ubi.com service, adds them to the proxy and opens the service, or reports the refusal. The name is invented like its siblings': the only caller (0x23dd70) hands it message 0x01. GetAnswer is an inferred inline helper, not a name from the image.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L3910": {
+        "va": 280777592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataList@@7B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892108,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataList@@7BclData@@@": {
+        "va": 280892116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0clData@@QAE@W4Kind@0@@Z": {
+        "va": 280205840,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$clPointerList@PAVclData@@@@QAE@XZ": {
+        "va": 280206960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6BclData@@@": {
+        "va": 280892052,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TakeMessage@ServiceClient@@QAEXH@Z": {
+        "va": 280232048,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadResult@ServiceClient@@QAE_NGPAEPAH@Z": {
+        "va": 280232112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1clDataList@@UAE@XZ": {
+        "va": 280206784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetList@clDataList@@QBE_NPAV1@I@Z": {
+        "va": 280434784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetText@clDataList@@QBE_NPADI@Z": {
+        "va": 280435120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetNumber@clDataList@@QBE_NPAGI@Z": {
+        "va": 280435856,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FailService@ServiceProxy@@QAEXPBDGG@Z": {
+        "va": 280306816,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_DclDataList@@QAEXXZ": {
+        "va": 280207024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddServer@ServiceProxy@@QAEXGPBDG@Z": {
+        "va": 280301664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddService@ServiceProxy@@QAEXGPBDHGG@Z": {
+        "va": 280302976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?OpenService@ServiceProxy@@QAE_NPBDGG@Z": {
+        "va": 280305136,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3ed947c6124bae1bd6be4ef64d5dbb60f970d93c6254ff10b5c1fbd049cbb34b",
+      "inputs_sha256": "9146edb40314dc0251e09297dcfed649dc18efa774acede8fb60f06a6ab5e429"
+    }
+  },
+  {
     "id": "versus-ubi-services-on-message-02",
     "offset": 2361360,
     "size": 681,
@@ -195,7 +362,7 @@
     ],
     "rebuilt_symbol": "?OnMessage02@ServiceClient@@QAE_NPAEPAH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_service_replies_6xgz.obj src/versus_ubi_service_replies.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_service_replies_6gxgz.obj src/versus_ubi_service_replies.cpp",
     "identification": "ServiceClient is the ubi.com library's client of the services behind the router; these members read what the router sends for it: whether a request succeeded, the state of a server, the loss of a service and the answer to a log-on. The class and its members have no type information, so their names are invented from what they do; clDataList, clPersistentCB, CCurMessage and CMsgQueue are named by the image's type information, and the service names are its strings.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -286,7 +453,7 @@
     },
     "match": {
       "bytes_sha256": "96898b11a922518afaf3e69543b6b77660e843f6d8d8a4da15f23370a8220153",
-      "inputs_sha256": "17ef3cc51c6ece2508c197e71e34b6131b3175696ce9690f64ae5fc06df7fdfb"
+      "inputs_sha256": "d2ad3cb0e732bba394cb86f52b466ba8ae9a0c13cde89850670701ffc404f87a"
     }
   },
   {
@@ -303,7 +470,7 @@
     ],
     "rebuilt_symbol": "?OnMessagec8@ServiceClient@@QAE_NXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_service_replies_6xgz.obj src/versus_ubi_service_replies.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_service_replies_6gxgz.obj src/versus_ubi_service_replies.cpp",
     "identification": "ServiceClient is the ubi.com library's client of the services behind the router; these members read what the router sends for it: whether a request succeeded, the state of a server, the loss of a service and the answer to a log-on. The class and its members have no type information, so their names are invented from what they do; clDataList, clPersistentCB, CCurMessage and CMsgQueue are named by the image's type information, and the service names are its strings.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -406,7 +573,7 @@
     },
     "match": {
       "bytes_sha256": "00769688c34e5d887b2a42d00a3afd8fa22282bac5a23acb6c459fdd2a97ef25",
-      "inputs_sha256": "e0ecd122a63ad0a6f94a2c9f200417cba13fbcf2d469edc2d4519b2734d5ec91"
+      "inputs_sha256": "dcbfbb50126a57fcef7d1777926f9aa4d0364461bf07bee6f13b0f38d8ac466c"
     }
   },
   {
@@ -423,7 +590,7 @@
     ],
     "rebuilt_symbol": "?OnMessage4d@ServiceClient@@QAE_NXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_service_replies.h /Fplocal/u02_logon.pch /c /Folocal/versus_ubi_service_logon_6xgzycversus_ubi_service_replieshfplocalu02_logonpch.obj src/versus_ubi_service_logon.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Ycversus_ubi_service_replies.h /Fplocal/u02_logon.pch /c /Folocal/versus_ubi_service_logon_6gxgzycversus_ubi_service_replieshfplocalu02_logonpch.obj src/versus_ubi_service_logon.cpp",
     "identification": "ServiceClient is the ubi.com library's client of the services behind the router; these members read what the router sends for it: whether a request succeeded, the state of a server, the loss of a service and the answer to a log-on. The class and its members have no type information, so their names are invented from what they do; clDataList, clPersistentCB, CCurMessage and CMsgQueue are named by the image's type information, and the service names are its strings. The library was built with a precompiled header, so the source is compiled with /Yc on its own header.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -548,7 +715,7 @@
     },
     "match": {
       "bytes_sha256": "b65f9475b65e1bfd925c051f086f4a99efa03e1eefcff1b77efbabdfc68551df",
-      "inputs_sha256": "fb32e36cbd20566e8c7c5a2ad964534edf8299729604b0aca1a3bedc9984eff8"
+      "inputs_sha256": "60fa13d694d1fb5348198106e42a30319ed14283a6051c417f46761b365de552"
     }
   },
   {
@@ -1013,6 +1180,45 @@
     "match": {
       "bytes_sha256": "ec7d2aa54ab353ae3e298f2752ca2bce4eae1ebdb8c1ddeefde03cd044576859",
       "inputs_sha256": "cf08dcce0a695e0405fd8a3d13f0b8ff4d19cddbc9758debfcd710943bbccd9b"
+    }
+  },
+  {
+    "id": "versus-ubi-services-shared-pointer-destructor",
+    "offset": 2365472,
+    "size": 121,
+    "inputs": [
+      "src/versus_ubi_services.cpp",
+      "src/versus_ubi_services.h",
+      "src/versus_ubi_group_data.h",
+      "src/versus_ubi_group_stl.h"
+    ],
+    "rebuilt_symbol": "??1?$SharedPointer@VclDataList@@@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_services_6gxgz.obj src/versus_ubi_services.cpp",
+    "identification": "ServiceClient is the ubi.com library's client of the services behind the router (ladders, persistent data, remote algorithms). It has no type information: its name and those of its members, of AlgorithmRequest and of SharedPointer are invented from what the code does; clPointerMap, clCounted, clPersistentCB, clLadderQueryCB, CMsgQueue, CCurMessage and the ExtAlloc containers are named by the image's type information.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L5074": {
+        "va": 280777208,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9ab22e02f3affd658c82d6a77e3f424eb56887ce02894e89f9de6e356fe0aa8a",
+      "inputs_sha256": "aa1b6129ebc4b8d2be2a74aaae72aa88e3b6384646144877380b8c31248746c3"
     }
   },
   {
@@ -1551,7 +1757,7 @@
     ],
     "rebuilt_symbol": "??1LobbyClient@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6xgz.obj src/versus_ubi_lobby_client.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6gxgz.obj src/versus_ubi_lobby_client.cpp",
     "identification": "LobbyClient is the ubi.com library's lobby client object. It has no type information: the class name, the method and parameter names are invented from what each function does; a request is named after its message number. clDataList, clDataBin, CConnection, CCurMessage, CMsgQueue, clLobbyCB and the ExtAlloc containers are named by the image's type information.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -1606,7 +1812,7 @@
     },
     "match": {
       "bytes_sha256": "f42b4f8b0da7c3cdd847ca9470d5cd810ec389ee9710b50337aadc130c41ef0a",
-      "inputs_sha256": "1a4f66755adeb1826b94559766f5def8e436fb9a1d4be911bfc6704db7705538"
+      "inputs_sha256": "1ac771907db580fe3576535180277e42786fe8fc8be0f20d4e920f67bd4bdb57"
     }
   },
   {
@@ -1711,7 +1917,7 @@
     ],
     "rebuilt_symbol": "?CheckReply@LobbyClient@@QAE_NGPAEPAH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6xgz.obj src/versus_ubi_lobby_client.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6gxgz.obj src/versus_ubi_lobby_client.cpp",
     "identification": "LobbyClient is the ubi.com library's lobby client object. It has no type information: the class name, the method and parameter names are invented from what each function does; a request is named after its message number. clDataList, clDataBin, CConnection, CCurMessage, CMsgQueue, clLobbyCB and the ExtAlloc containers are named by the image's type information.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -1790,7 +1996,7 @@
     },
     "match": {
       "bytes_sha256": "ac3fcfd45b2280f19081927e5b3a9f26eed20bc24c487e59a95cd6909a6d01b7",
-      "inputs_sha256": "006d519e4f7194c546aa75c1390cca304f95babcd2ab4d5518dce8008b201604"
+      "inputs_sha256": "7706b1838ad258e93af3935377dc2b593e7d8120ac2918d8b0f38be3f561a47f"
     }
   },
   {
@@ -1808,7 +2014,7 @@
     ],
     "rebuilt_symbol": "?ReadJoined@LobbyClient@@QAE_NPAHPAG0@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6xgz.obj src/versus_ubi_lobby_client.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6gxgz.obj src/versus_ubi_lobby_client.cpp",
     "identification": "LobbyClient is the ubi.com library's lobby client object. It has no type information: the class name, the method and parameter names are invented from what each function does; a request is named after its message number. clDataList, clDataBin, CConnection, CCurMessage, CMsgQueue, clLobbyCB and the ExtAlloc containers are named by the image's type information.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -1887,7 +2093,7 @@
     },
     "match": {
       "bytes_sha256": "83eedca5e7492dda45fdf0a0dd4638c43f9d2a1e65d9d715e5fc58fd5f9307d8",
-      "inputs_sha256": "4612a6d8e7e012c8dd619972000da6b199b7e1e515894acb334b8ed38718052b"
+      "inputs_sha256": "3a63a38d7f034855f6cdb71c0283e157d92e9345d66cd9933ec831115d65c29b"
     }
   },
   {
@@ -1905,7 +2111,7 @@
     ],
     "rebuilt_symbol": "?ReadLeft@LobbyClient@@QAEGXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6xgz.obj src/versus_ubi_lobby_client.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6gxgz.obj src/versus_ubi_lobby_client.cpp",
     "identification": "LobbyClient is the ubi.com library's lobby client object. It has no type information: the class name, the method and parameter names are invented from what each function does; a request is named after its message number. clDataList, clDataBin, CConnection, CCurMessage, CMsgQueue, clLobbyCB and the ExtAlloc containers are named by the image's type information.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -1984,7 +2190,7 @@
     },
     "match": {
       "bytes_sha256": "1bed7997c1b8e8ce78083ce4c4f0d1f1bbeab9341ff528c5b22c4a425c871cb7",
-      "inputs_sha256": "777f0a4de0cc0db9b22c0e874c3e3ccaee5c4a2816d68d13cba3815843975454"
+      "inputs_sha256": "6181d883ce04fb96d66e0c4d537b840ac8dd186d31aab876af500b2c584b49e9"
     }
   },
   {
@@ -2002,7 +2208,7 @@
     ],
     "rebuilt_symbol": "?GetBlockSize@LobbyClient@@QAEHPBVclDataList@@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6xgz.obj src/versus_ubi_lobby_client.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6gxgz.obj src/versus_ubi_lobby_client.cpp",
     "identification": "LobbyClient is the ubi.com library's lobby client object. It has no type information: the class name, the method and parameter names are invented from what each function does; a request is named after its message number. clDataList, clDataBin, CConnection, CCurMessage, CMsgQueue, clLobbyCB and the ExtAlloc containers are named by the image's type information.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -2065,7 +2271,7 @@
     },
     "match": {
       "bytes_sha256": "8c50c3b47a143777f1287108d85080aad7460d24cd54329af0752e73152e73d4",
-      "inputs_sha256": "fd64b9aa95cb27cbb5218344453123d500af3a9931745f79f1103b6500172204"
+      "inputs_sha256": "f5ae358c8516e19fb42831289da5f7c4b44f823e5cf7fae3dc6e047d2302d4b3"
     }
   },
   {
@@ -2083,7 +2289,7 @@
     ],
     "rebuilt_symbol": "?ReadBlockSize@LobbyClient@@QAE_NPAH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6xgz.obj src/versus_ubi_lobby_client.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6gxgz.obj src/versus_ubi_lobby_client.cpp",
     "identification": "LobbyClient is the ubi.com library's lobby client object. It has no type information: the class name, the method and parameter names are invented from what each function does; a request is named after its message number. clDataList, clDataBin, CConnection, CCurMessage, CMsgQueue, clLobbyCB and the ExtAlloc containers are named by the image's type information.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -2190,7 +2396,7 @@
     },
     "match": {
       "bytes_sha256": "0a180209f9cc625e0ace2af5e03fa6f60fc1df7ef1aff144692f90879dd8139e",
-      "inputs_sha256": "fa962e937cbaff79b89c70ae356cd55b0e7b2d8e4824d1fa8f6e7053c343fddf"
+      "inputs_sha256": "d64bb804536d1f12180562d6df6f5e8ce8663f3d3353aa2d154a4fd7676c07df"
     }
   },
   {
@@ -2334,7 +2540,7 @@
     ],
     "rebuilt_symbol": "?OpenConnection@LobbyClient@@QAE_NPAVCConnection@@PAVCMsgQueue@@PBD22@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6xgz.obj src/versus_ubi_lobby_client.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6gxgz.obj src/versus_ubi_lobby_client.cpp",
     "identification": "LobbyClient is the ubi.com library's lobby client object. It has no type information: the class name, the method and parameter names are invented from what each function does; a request is named after its message number. clDataList, clDataBin, CConnection, CCurMessage, CMsgQueue, clLobbyCB and the ExtAlloc containers are named by the image's type information.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -2381,7 +2587,7 @@
     },
     "match": {
       "bytes_sha256": "55b821cbb650c98a222578f82a159170d36cc3ba45661182cda0e981ee16b9f6",
-      "inputs_sha256": "f0235e7074bb5883b82e5a873a35bb24e6e5a9006665e575c03d76853e993109"
+      "inputs_sha256": "e06e7d32853db921c7aabac4abddce407f9c552041edcbc3483197359c590fc4"
     }
   },
   {
@@ -2423,7 +2629,7 @@
     ],
     "rebuilt_symbol": "?ReadConfirmation@LobbyClient@@QAE_NXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6xgz.obj src/versus_ubi_lobby_client.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6gxgz.obj src/versus_ubi_lobby_client.cpp",
     "identification": "LobbyClient is the ubi.com library's lobby client object. It has no type information: the class name, the method and parameter names are invented from what each function does; a request is named after its message number. clDataList, clDataBin, CConnection, CCurMessage, CMsgQueue, clLobbyCB and the ExtAlloc containers are named by the image's type information.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -2502,7 +2708,7 @@
     },
     "match": {
       "bytes_sha256": "1e3ab96fbbab906894c7ad96fbb948bf3939ed42f052412ac5a5da634d8dff57",
-      "inputs_sha256": "d841afbe0a9e38d56b825c963b6810f25131d45d2cf298f83d0e0a059bf08be5"
+      "inputs_sha256": "23d361366836cb2fb9685022f8d8ad799283a08eb0b2a220737d6768ebaf23ba"
     }
   },
   {
@@ -2809,7 +3015,7 @@
     ],
     "rebuilt_symbol": "?SendRequest18@LobbyClient@@QAE_NHHPBD_N0H@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6xgz.obj src/versus_ubi_lobby_client.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6gxgz.obj src/versus_ubi_lobby_client.cpp",
     "identification": "LobbyClient is the ubi.com library's lobby client object. It has no type information: the class name, the method and parameter names are invented from what each function does; a request is named after its message number. clDataList, clDataBin, CConnection, CCurMessage, CMsgQueue, clLobbyCB and the ExtAlloc containers are named by the image's type information.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -2896,7 +3102,7 @@
     },
     "match": {
       "bytes_sha256": "293e83476b56c379178e9ab2c83f929b4cb3e3422f974c7a6d944602d5938b3e",
-      "inputs_sha256": "4bad7ed197c88052268db2fac89517f51287326c1341ee6dc695bed52b7ac3ea"
+      "inputs_sha256": "e5ef51a204c90c80f9edc844f7b492f521d349db2e09ff81e4a5eace2a941f57"
     }
   },
   {
@@ -3015,7 +3221,7 @@
     ],
     "rebuilt_symbol": "?SendRequest0c@LobbyClient@@QAE_NHHPBD0GGG0H0H000@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6xgz.obj src/versus_ubi_lobby_client.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_client_6gxgz.obj src/versus_ubi_lobby_client.cpp",
     "identification": "LobbyClient is the ubi.com library's lobby client object. It has no type information: the class name, the method and parameter names are invented from what each function does; a request is named after its message number. clDataList, clDataBin, CConnection, CCurMessage, CMsgQueue, clLobbyCB and the ExtAlloc containers are named by the image's type information.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
@@ -3122,7 +3328,7 @@
     },
     "match": {
       "bytes_sha256": "29f37d201dcdbbb7fc006c43492080105aa514c8adb76c261cc3fd294e48de3c",
-      "inputs_sha256": "bc76ddc0711937e0d9b66173c4e3f54ffda0a584ac206db4453a22e831a7a704"
+      "inputs_sha256": "96e376f96d8262081e795c1f4cb0402e1cf6ac0f7d3230d54b22ee29c7580562"
     }
   },
   {
@@ -4924,7 +5130,7 @@
     ],
     "rebuilt_symbol": "?ReadAnswer17@LobbyClient@@QAE_NPAEPAHPAD11@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_answers_6xgz.obj src/versus_ubi_lobby_answers.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/versus_ubi_lobby_answers_6gxgz.obj src/versus_ubi_lobby_answers.cpp",
     "identification": "Answer reader of the ubi.com library's lobby client: waits for a message type, takes the nested clDataList apart and hands the number, the text and the server id out. clDataList is named by the type information; the client class, function, parameter and global names are invented, the reader being named after its message type.",
     "coff_alignment": 16,
     "link_bindings": {
@@ -5008,7 +5214,7 @@
     },
     "match": {
       "bytes_sha256": "06fbecff0b2c312dde8119f867461640d83abe1f135cf92c4efcf76ea1c9e58c",
-      "inputs_sha256": "969bd78741f93971c7da069bfd0b686fd7668838831ca0f2e62943e135e6c79c"
+      "inputs_sha256": "aad82c36acb89e5ddd3f7d71259795041528137ff2a235eb5d811efbc327cb32"
     }
   },
   {
@@ -7819,6 +8025,186 @@
     }
   },
   {
+    "id": "ubi-lobby-room-entry-on-message35-248ac0",
+    "offset": 2394816,
+    "size": 2827,
+    "inputs": [
+      "src/versus_ubi_lobby_room_entry.cpp",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_lobby_events.h",
+      "src/versus_ubi_lobby_data.h"
+    ],
+    "rebuilt_symbol": "?OnMessage35@LobbyClient@@QAE_NXZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_ubi_lobby_room_entry_6xgzzp4.obj src/versus_ubi_lobby_room_entry.cpp",
+    "identification": "Lobby client of the ubi.com library: takes a message of one type apart and calls the callback for it; clDataList, clDataBin and clLobbyCB are named by the type information, the client's, the method's and the members' names are invented",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L4652": {
+        "va": 280781064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataList@@7BclData@@@": {
+        "va": 280892116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataList@@7B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892108,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0clData@@QAE@H@Z": {
+        "va": 280205840,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$clPointerList@PAVclData@@@@QAE@XZ": {
+        "va": 280206960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6BclData@@@": {
+        "va": 280892052,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataBin@@7BclData@@@": {
+        "va": 280893104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataBin@@7B?$vector@D@ExtAlloc@@@": {
+        "va": 280893096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$vector@D@ExtAlloc@@QAE@XZ": {
+        "va": 280278544,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataBin@@6B@": {
+        "va": 280893064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WaitFor@LobbyClient@@AAEXH@Z": {
+        "va": 280239664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1clDataBin@@UAE@XZ": {
+        "va": 280265104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1clDataList@@UAE@XZ": {
+        "va": 280206784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetNumber@clDataList@@QBE_NPAGI@Z": {
+        "va": 280435856,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetList@clDataList@@QBE_NPAV1@I@Z": {
+        "va": 280434784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ReadJoined@LobbyClient@@AAE_NPAHPAG0@Z": {
+        "va": 280240288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetBlockSize@LobbyClient@@AAEHPBVclDataList@@@Z": {
+        "va": 280241184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiAllocate@@YGPAXI@Z": {
+        "va": 279385296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?EnterRoom@LobbyClient@@AAE_NPBVclDataList@@PAGPADPAH3331222PAXH333@Z": {
+        "va": 280252048,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?EnterRoom@LobbyClient@@AAE_NPBVclDataList@@PAGPADPAH333122222PAXH3333223@Z": {
+        "va": 280252192,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetList@clDataList@@QBE_NPAPAV1@I@Z": {
+        "va": 280434880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetText@clDataList@@QBE_NPADI@Z": {
+        "va": 280435120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetNumber@clDataList@@QBE_NPAEI@Z": {
+        "va": 280436112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetBinary@clDataList@@QBE_NPAVclDataBin@@I@Z": {
+        "va": 280434544,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?copy_bytes@_STL@@YGPAXPBX0PAX@Z": {
+        "va": 280214352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?begin@?$list@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QBE?AU?$List_iterator@PAVclData@@U?$Const_traits@PAVclData@@@_STL@@@2@XZ": {
+        "va": 280206560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?distance@_STL@@YAHABU?$List_iterator@PAVclData@@U?$Const_traits@PAVclData@@@_STL@@@1@0ABUbidirectional_iterator_tag@1@@Z": {
+        "va": 280338320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetNumber@clDataList@@QBE_NPAHI@Z": {
+        "va": 280435616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$vector@DV?$Allocator@D@ExtAlloc@@@_STL@@QAE@XZ": {
+        "va": 280756080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clData@@6B@": {
+        "va": 280892084,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$clPointerList@PAVclData@@@@UAE@XZ": {
+        "va": 280205920,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz",
+        "/Zp4"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "92a73ad3cc2b67c57aced663f6b862cf4f7b3ce362db3dde1e3357906f264947",
+      "inputs_sha256": "0bc60545c3334e2dd0de26b777b657b8b162ebcd176ca3ed605f593f05354cec"
+    }
+  },
+  {
     "id": "dispatch-outputs-2495d0",
     "size": 69,
     "offset": 2397648,
@@ -8244,6 +8630,66 @@
     "match": {
       "bytes_sha256": "0853159b9a4cdecaf402c5ead55def59a3a0cdc934fb8e9d5da5f2bd9f221619",
       "inputs_sha256": "69b5d7579bdae33204a24f58062ca0983a0e929c861e7311ae0f2356c9e48607"
+    }
+  },
+  {
+    "id": "ubi-lobby-room-entry-on-message2d-249d90",
+    "offset": 2399632,
+    "size": 210,
+    "inputs": [
+      "src/versus_ubi_lobby_room_entry.cpp",
+      "src/versus_ubi_string.h",
+      "src/versus_ubi_stl.h",
+      "src/versus_ubi_lobby_events.h",
+      "src/versus_ubi_lobby_data.h"
+    ],
+    "rebuilt_symbol": "?OnMessage2d@LobbyClient@@QAE_NXZ",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_ubi_lobby_room_entry_6xgzzp4.obj src/versus_ubi_lobby_room_entry.cpp",
+    "identification": "Lobby client of the ubi.com library: takes a message of one type apart and calls the callback for it; clDataList, clDataBin and clLobbyCB are named by the type information, the client's, the method's and the members' names are invented",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?WaitFor@LobbyClient@@AAEXH@Z": {
+        "va": 280239664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetNumber@clDataList@@QBE_NPAGI@Z": {
+        "va": 280435856,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetList@clDataList@@QBE_NPAPAV1@I@Z": {
+        "va": 280434880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetNumber@clDataList@@QBE_NPAHI@Z": {
+        "va": 280435616,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz",
+        "/Zp4"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "da273ad7ed7cd4af68b19868a8deb28a4070141501fccd80e3c1cf3581f4132d",
+      "inputs_sha256": "c9ce83e5321c77d48f46637bf590e46ad25ac53cc417a423b08412e779708254"
     }
   },
   {
@@ -10574,7 +11020,7 @@
     },
     "match": {
       "bytes_sha256": "38c4fe7d06151c67b76436433708c3ba3c41b9108b2096d1358c4862f526d3e7",
-      "inputs_sha256": "26b2a799a6e5f2e6972728cd70c774adf80146cfc918a6b8cf32e22386242e3e"
+      "inputs_sha256": "0ccdccf5abdca5f354b66c0d1cd2d31b86c6a2068f62e52cc4c380be54fe2968"
     }
   },
   {
@@ -10610,75 +11056,6 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
-    }
-  },
-  {
-    "id": "ubi-message-queue-dtor-24bd30",
-    "offset": 2407728,
-    "size": 155,
-    "inputs": [
-      "src/versus_ubi_message_queue.cpp",
-      "src/versus_ubi_connection.h",
-      "src/versus_ubi_message_data.h",
-      "src/versus_ubi_string.h",
-      "src/versus_ubi_stl.h",
-      "src/versus_ubi_pointer_list.h"
-    ],
-    "rebuilt_symbol": "??1CMsgQueue@@UAE@XZ",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_ubi_message_queue_6gxgzzp4.obj src/versus_ubi_message_queue.cpp",
-    "identification": "Destructor of the queue of received messages (CMsgQueue in the type information): closes its mutex and deletes every message",
-    "system_headers": {
-      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
-      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
-      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
-      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
-      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
-      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
-      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
-      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    },
-    "coff_alignment": 16,
-    "link_bindings": {
-      "$L5132": {
-        "va": 280781819,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "__except_list": {
-        "va": 0,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_7CMsgQueue@@6B@": {
-        "va": 280893288,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "__imp__CloseHandle@4": {
-        "va": 280883564,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??1CCurMessage@@QAE@XZ": {
-        "va": 280282160,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?UbiRelease@@YGXPAX@Z": {
-        "va": 279385360,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz",
-        "/Zp4"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "37460ccf50518d639e4c91cdc2c4d922b71a0f1d3116672b216c91b28ec7ca3c",
-      "inputs_sha256": "aaf80f42740a6b677dc109f0b03c5c540f8cecbbc57983725ef8913501332ba7"
     }
   },
   {
@@ -10739,116 +11116,7 @@
     },
     "match": {
       "bytes_sha256": "b28e91834431c7fbe595d33f0b2e0dced817baa974c13a623ad945706e53d7cd",
-      "inputs_sha256": "c5d6a1dc22cf2e731490286ac91289ed0d20f70c7a20f00571e5d58aeccb72fb"
-    }
-  },
-  {
-    "id": "ubi-message-queue-first-type-24c0b0",
-    "offset": 2408624,
-    "size": 475,
-    "inputs": [
-      "src/versus_ubi_message_queue.cpp",
-      "src/versus_ubi_connection.h",
-      "src/versus_ubi_message_data.h",
-      "src/versus_ubi_string.h",
-      "src/versus_ubi_stl.h",
-      "src/versus_ubi_pointer_list.h"
-    ],
-    "rebuilt_symbol": "?GetFirstType@CMsgQueue@@QAEGXZ",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /Zp4 /c /Folocal/versus_ubi_message_queue_6xgzzp4.obj src/versus_ubi_message_queue.cpp",
-    "identification": "Method of the queue of received messages, CMsgQueue in the type information; member name invented",
-    "system_headers": {
-      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
-      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
-      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
-      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
-      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
-      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
-      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
-      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
-      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
-    },
-    "coff_alignment": 16,
-    "link_bindings": {
-      "$L6291": {
-        "va": 280781991,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "__except_list": {
-        "va": 0,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "__imp__WaitForSingleObject@8": {
-        "va": 280883548,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "__imp__ReleaseMutex@4": {
-        "va": 280883568,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?GetBytes@clDataList@@QBE_NPAXII@Z": {
-        "va": 280436352,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?GetNumber@clDataList@@QBE_NPAGI@Z": {
-        "va": 280435856,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_8clDataList@@7BclData@@@": {
-        "va": 280892116,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_8clDataList@@7B?$clPointerList@PAVclData@@@@@": {
-        "va": 280892108,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_7clData@@6B@": {
-        "va": 280892084,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??0?$_List_base@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QAE@ABV?$Allocator@PAVclData@@@ExtAlloc@@@Z": {
-        "va": 280358880,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_7clDataList@@6BclData@@@": {
-        "va": 280892052,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_7clDataList@@6B?$clPointerList@PAVclData@@@@@": {
-        "va": 280892024,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?GetList@clDataList@@QBE_NPAV1@I@Z": {
-        "va": 280434784,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??_7?$clPointerList@PAVclData@@@@6B@": {
-        "va": 280891996,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?RemoveAll@?$clPointerList@PAVclData@@@@UAEXXZ": {
-        "va": 280358400,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "??1?$_List_base@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QAE@XZ": {
-        "va": 280216016,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
-      "flags": [
-        "/O2",
-        "/GX",
-        "/Gz",
-        "/Zp4"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "8d2667a75dc61d251ceeb121fb65d2e642c1546a36a9920fcb7bff42dcd421e0",
-      "inputs_sha256": "7fc4437b39ff6a4e3cc952774de2cf93fcab7247e52c6279774dd40791908804"
+      "inputs_sha256": "a95ae9a2163c7d113a9dd9cedb635ac05232d985c069f9c042e72ac6c49f2fc5"
     }
   },
   {
@@ -10909,7 +11177,7 @@
     },
     "match": {
       "bytes_sha256": "b6365d21ef9a393c7453cdf86ff6ffa5cbcdc15d49d9794f027ff181860ec431",
-      "inputs_sha256": "a75b0ea6241ad05807b91fa0687e0911a2cc52ffd7c713afbef36ad4423d43ce"
+      "inputs_sha256": "287e94b952a858dc155bce2094b3e341606055d532438914ca42385504ab21ae"
     }
   },
   {

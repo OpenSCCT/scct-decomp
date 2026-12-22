@@ -18,13 +18,14 @@ void AESBRopeActor::Build(const TCHAR *Cmd)
         SoftBody = new (XLevel) UESBRope(this);
         SoftBody->InitFromOwner();
 
-        // The top end is fixed. Row counts down: the particles hang below the first one.
+        // The top end is fixed. The other particles hang below it.
         SoftBody->AddParticle(1, FVector(0.f, 0.f, HalfLength), 0.f, 0.f);
         INT i;
-        INT Row = 0;
-        for (i = 1; i <= nbSeg; i++, Row--)
-            SoftBody->AddParticle(0, FVector(0.f, 0.f, (Row - 1) * Length + HalfLength), 0.f,
+        for (i = 1; i <= nbSeg; i++) {
+            FLOAT Row = -i;
+            SoftBody->AddParticle(0, FVector(0.f, 0.f, Row * Length + HalfLength), 0.f,
                                   (FLOAT)i / nbSeg);
+        }
         for (i = 0; i < nbSeg; i++)
             SoftBody->AddLink(i, i + 1, Length);
 

@@ -48,6 +48,11 @@ public:
     UESBPatch(AActor *InOwner);
     virtual ~UESBPatch();
     virtual void BulletHit(const FVector &Momentum);
+    void *operator new(unsigned int, UObject *InOuter, FName InName = NAME_None, DWORD Flags = 0)
+    {
+        return StaticAllocateObject(&PrivateStaticClass, InOuter, InName, Flags, 0, GError, 0, 0);
+    }
+    static UClass PrivateStaticClass;
 
     INT HitParticles[4];                    // +0x15c, INDEX_NONE for none
     FRainVertexStream VertexStream;         // +0x16c

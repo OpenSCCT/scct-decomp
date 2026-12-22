@@ -6,7 +6,7 @@
 // Lights particles with the shades of green that the mode asks for.
 void FD3DRenderInterface::SetGreenLight(INT Mode, UBOOL Lit, FLOAT Level)
 {
-    Setup2c.SetGreenLight(this, Mode, Lit, Level);
+    SetHeatLight(&Setup2c, this, Mode, Lit, Level);
 }
 
 // Makes one pass for every light of the list.
@@ -16,7 +16,7 @@ void FD3DRenderInterface::SetHeatPasses(FDynamicLightList *Lights)
 }
 
 // Fades by the distance between two places.
-void FD3DRenderInterface::SetFade(BYTE Alpha, const FVector &Location, const FVector &ViewLocation)
+void FD3DRenderInterface::SetFade(BYTE Alpha, const FPlane &Location, const FVector &ViewLocation)
 {
     Setup58.SetFade(this, Alpha, Location, ViewLocation);
 }

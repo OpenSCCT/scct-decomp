@@ -44,6 +44,25 @@ public:
 
     FVector() {}
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
+    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
+    FVector &Normalize(FLOAT Length);       // RVA 0x9e000
+};
+
+struct FPlane : public FVector {
+    FLOAT W;
+
+    FPlane() {}
+    FPlane(const FVector &InNormal, FLOAT InW) : FVector(InNormal), W(InW) {}
+};
+
+struct FMatrix {
+    FLOAT M[4][4];
+
+    FPlane TransformFPlane(const FPlane &Plane) const;      // RVA 0x4fe60
+    FPlane TransformNormal(const FVector &Normal) const
+    {
+        return TransformFPlane(FPlane(Normal, 0.f));
+    }
 };
 
 extern const FVector &GMath_Zero;
@@ -173,6 +192,7 @@ public:
     virtual void VirtualSlot75();
     virtual void VirtualSlot76();
     virtual void VirtualSlot77();
+    FMatrix WorldToLocal() const;           // RVA 0x9e3b0
 
     BYTE unk_28[0x1a4 - 0x28];
     UObject *XLevel;                        // +0x1a4
@@ -232,7 +252,9 @@ public:
     INT NumNormalizeIterations;             // +0x104
     INT SizeU;                              // +0x108
     INT SizeV;                              // +0x10c
-    BYTE unk_110[0x15c - 0x110];
+    BYTE unk_110[0x134 - 0x110];
+    FLOAT HitDamping;                       // +0x134
+    BYTE unk_138[0x15c - 0x138];
 
     void SetSize(INT InSizeU, INT InSizeV)
     {
@@ -247,7 +269,9 @@ public:
     virtual void VirtualSlot79();
 
     UESoftBody *SoftBody;                   // +0x2f8
-    BYTE unk_2fc[0x394 - 0x2fc];
+    BYTE unk_2fc[0x380 - 0x2fc];
+    INT BulletHitFactor;                    // +0x380
+    BYTE unk_384[0x394 - 0x384];
 };
 
 class AESBPatchActor : public AESoftBodyActor {

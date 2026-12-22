@@ -675,7 +675,9 @@ public:
     BYTE unk_138[0x148 - 0x138];
     BYTE NextStencilBit;
     BYTE unk_149[3];
-    INT unk_14c;
+    UBOOL Precaching;
+    BYTE unk_150[4];
+    UBOOL bHitTesting;
 };
 
 struct FCheckResult {
@@ -779,12 +781,16 @@ struct FDynamicActor {
     AActor *Actor;
     INT Revision;
     FLOAT Determinant;
-    BYTE unk_c[0x90 - 0xc];
+    INT VisibilityTag;
+    BYTE unk_10[0x90 - 0x10];
     FBox BoundingBox;
     FSphere BoundingSphere;
     BYTE unk_b8[4];
-    UBOOL unk_bc;
-    BYTE unk_c0[0xe8 - 0xc0];
+    UBOOL bTranslucent;
+    BYTE unk_c0[4];
+    UBOOL unk_c4;
+    UBOOL bLightFriendly;
+    BYTE unk_cc[0xe8 - 0xcc];
     FDynamicLightList *Lights;
     FDynamicLightList *EchelonLights;
     FDynamicLightList *HeatLights;

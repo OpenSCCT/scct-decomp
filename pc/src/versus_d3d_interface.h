@@ -309,12 +309,21 @@ public:
 extern const TCHAR D3DMaterialStateTag[];
 
 // The states that are free for reuse.
+// Runs the destructor of one element of an array.
+template <class T> inline void DestroyElement(T *Element)
+{
+    Element->~T();
+}
+
 class FD3DMaterialStateArray : public FArray {
 public:
     INT Num() const { return ArrayNum; }
     FD3DMaterialState *&operator()(INT Index) { return ((FD3DMaterialState **)Data)[Index]; }
     void Remove(INT Index, INT Count = 1)
     {
+        for (INT i = Index; i < Index + Count; i++) {
+            DestroyElement(&(*this)(i));
+        }
         FArray::Remove(Index, Count, sizeof(FD3DMaterialState *));
     }
     INT AddItem(FD3DMaterialState *const &Item)
@@ -328,9 +337,8 @@ public:
     {
         FD3DMaterialState *State;
         if (ArrayNum) {
-            INT Index = ArrayNum - 1;
-            State = (*this)(Index);
-            Remove(Index);
+            State = (*this)(ArrayNum - 1);
+            Remove(ArrayNum - 1);
         } else {
             State = new(D3DMaterialStateTag) FD3DMaterialState;
         }
@@ -625,9 +633,11 @@ struct FDynamicLightList;
 // The setups that the interface has functions for. The number in a name is the offset of the object
 // in the interface.
 class FD3DSetup2c : public FD3DMaterialSetup {
-public:
-    void SetGreenLight(FD3DRenderInterface *RI, INT Mode, UBOOL Lit, FLOAT Level);
 };
+
+// 0x74d30. A member of the setup in the original.
+void __stdcall SetHeatLight(FD3DSetup2c *Setup, FD3DRenderInterface *RI, INT Mode, INT Lit,
+    FLOAT Heat);
 
 class FD3DSetup30 : public FD3DMaterialSetup {
 public:
@@ -636,7 +646,7 @@ public:
 
 class FD3DSetup58 : public FD3DMaterialSetup {
 public:
-    void SetFade(FD3DRenderInterface *RI, BYTE Alpha, const FVector &Location,
+    void SetFade(FD3DRenderInterface *RI, BYTE Alpha, const FPlane &Location,
         const FVector &ViewLocation);
 
     FLOAT unk_4;                        // 0x04
@@ -697,7 +707,7 @@ public:
     virtual void SetGreenLight(INT Mode, UBOOL Lit, FLOAT Level);               // 0x38
     virtual void Slot3c();                                                      // 0x3c
     virtual void SetHeatPasses(FDynamicLightList *Lights);                      // 0x40
-    virtual void SetFade(BYTE Alpha, const FVector &Location,
+    virtual void SetFade(BYTE Alpha, const FPlane &Location,
         const FVector &ViewLocation);                                           // 0x44
     virtual void SetGrey68(bool Enabled, FLOAT Level, BYTE Flag);               // 0x48
     virtual void SetGrey70(BYTE Enabled, FLOAT Level, BYTE Flag);               // 0x4c

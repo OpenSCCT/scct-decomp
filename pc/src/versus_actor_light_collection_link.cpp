@@ -42,7 +42,7 @@ __declspec(noinline) void *operator new(unsigned int Size, FMemStack &Mem, INT C
 __declspec(noinline) UBOOL FSpotShadowLight::IsInViewFrustum(
     FLevelRenderState *Context, const FViewFrustum &ViewVolume)
 {
-    if (Context->SceneNode->Viewport->unk_14c)
+    if (Context->SceneNode->Viewport->Precaching)
         return 1;
     if (bFrustumTested)
         return bInFrustum;

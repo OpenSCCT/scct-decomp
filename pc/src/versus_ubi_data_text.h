@@ -101,7 +101,7 @@ namespace _STL {
     }
 
     // copy_trivial: moves bytes and gives back the end of the copy.
-    inline void* copy_trivial( const void* First, const void* Last, void* Result )
+    inline void* copy_trivial( const void* First, const void* Last, void* Result ) throw()
     {
         return Last == First
             ? Result
@@ -127,9 +127,72 @@ namespace _STL {
         return (char*)copy_trivial( First, Last, Result );
     }
 
-    inline char* copy_backward( const char* First, const char* Last, char* Result )
+    // copy_ptrs: a block of plain values moves as bytes, others go one by one.
+    template <class T, class U>
+    inline U* copy_ptrs( const T* First, const T* Last, U* Result, const true_type& )
     {
-        return (char*)copy_trivial_backward( First, Last, Result );
+        return (U*)copy_trivial( First, Last, Result );
+    }
+
+    template <class T, class U>
+    inline U* copy_ptrs( const T* First, const T* Last, U* Result, const false_type& )
+    {
+        for ( ptrdiff_t Count = Last - First; Count > 0; --Count ) {
+            *Result = *First;
+            ++First;
+            ++Result;
+        }
+        return Result;
+    }
+
+    template <class T>
+    inline T* copy_backward_ptrs( const T* First, const T* Last, T* Result, const true_type& )
+    {
+        return (T*)copy_trivial_backward( First, Last, Result );
+    }
+
+    template <class T>
+    inline T* value_type( const T* )
+    {
+        return (T*)0;
+    }
+
+    // Tag_of: an answer about types, which copies_as_bytes gives for a pair of them.
+    template <class Tag>
+    struct Tag_of {
+        static Tag __cdecl answer()
+        {
+            return Tag();
+        }
+    };
+
+    inline Tag_of<true_type> copies_as_bytes( char*, char* )
+    {
+        return Tag_of<true_type>();
+    }
+
+    inline Tag_of<false_type> copies_as_bytes( char*, unsigned char* )
+    {
+        return Tag_of<false_type>();
+    }
+
+    template <class I, class O>
+    inline O copy_aux( I First, I Last, O Result, const true_type& )
+    {
+        return copy_ptrs( First, Last, Result,
+            copies_as_bytes( value_type( First ), value_type( Result ) ).answer() );
+    }
+
+    template <class T>
+    inline true_type is_pointer( const T* )
+    {
+        return true_type();
+    }
+
+    template <class I, class O>
+    inline O copy( I First, I Last, O Result )
+    {
+        return copy_aux( First, Last, Result, is_pointer( First ) );
     }
 
     template <class T, class Size>
@@ -178,7 +241,10 @@ namespace _STL {
 
         static char* __cdecl move( char* To, const char* From, size_t Count )
         {
-            return Count == 0 ? To : (char*)memmove( To, From, Count );
+            if ( Count == 0 ) {
+                return To;
+            }
+            return (char*)memmove( To, From, Count );
         }
     };
 
@@ -568,6 +634,7 @@ namespace _STL {
 
         ~vector()
         {
+            destroy_range( _M_start, _M_finish );
         }
 
         T* begin()
@@ -616,8 +683,13 @@ namespace _STL {
         {
             T* Result = ( (A&)_M_end_of_storage ).allocate( Count );
 
-            uninitialized_copy( First, Last, Result );
-            return Result;
+            try {
+                uninitialized_copy( First, Last, Result, true_type() );
+                return Result;
+            } catch ( ... ) {
+                _M_end_of_storage.deallocate( Result, Count );
+                throw;
+            }
         }
 
         void _M_range_insert(
@@ -633,11 +705,53 @@ namespace _STL {
             _M_insert_dispatch( Position, First, Last, false_type() );
         }
 
+        // _M_insert_overflow: inserts copies of a value into larger storage.
+        void _M_insert_overflow( T* Position, const T& Value, const true_type&, size_t Count,
+            bool bAtEnd )
+        {
+            const size_t OldSize = size();
+            const size_t Length = OldSize + max( OldSize, Count );
+            T* NewStart = ( (A&)_M_end_of_storage ).allocate( Length );
+            T* NewFinish = (T*)copy_trivial( _M_start, Position, NewStart );
+
+            NewFinish = fill_n( NewFinish, Count, Value );
+            if ( !bAtEnd ) {
+                NewFinish = (T*)copy_trivial( Position, _M_finish, NewFinish );
+            }
+            _M_clear();
+            _M_set( NewStart, NewFinish, NewStart + Length );
+        }
+
+        void push_back( const T& Value )
+        {
+            if ( _M_finish != _M_end_of_storage.Data ) {
+                construct( _M_finish, Value );
+                ++_M_finish;
+            } else {
+                _M_insert_overflow( _M_finish, Value, true_type(), 1, true );
+            }
+        }
+
+        // assign: one value after another. No code of this program calls it.
+        void _M_assign( const T* First, const T* Last, const input_iterator_tag& )
+        {
+            clear();
+            for ( ; First != Last; ++First ) {
+                push_back( *First );
+            }
+        }
+
+        void assign( const T* First, const T* Last )
+        {
+            _M_assign( First, Last, input_iterator_tag() );
+        }
+
         // erase: moves what follows the range over it.
         T* erase( T* First, T* Last )
         {
             T* NewFinish = uninitialized_copy( Last, _M_finish, First );
 
+            destroy_range( NewFinish, _M_finish );
             _M_finish = NewFinish;
             return First;
         }
@@ -648,8 +762,16 @@ namespace _STL {
         }
 
     private:
+        void _M_set( T* Start, T* Finish, T* End )
+        {
+            _M_start = Start;
+            _M_finish = Finish;
+            _M_end_of_storage.Data = End;
+        }
+
         void _M_clear()
         {
+            destroy_range( _M_start, _M_finish );
             _M_end_of_storage.deallocate(
                 _M_start, _M_end_of_storage.Data - _M_start );
         }
@@ -669,10 +791,12 @@ namespace _STL {
                 _M_start = Copied;
                 _M_end_of_storage.Data = _M_start + Count;
             } else if ( size() >= Count ) {
-                copy_trivial( Other.begin(), Other.end(), _M_start );
+                T* Copied = copy_ptrs( Other.begin(), Other.end(), _M_start, true_type() );
+
+                destroy_range( Copied, _M_finish );
             } else {
-                copy_trivial( Other.begin(), Other.begin() + size(), _M_start );
-                uninitialized_copy( Other.begin() + size(), Other.end(), _M_finish );
+                copy_ptrs( Other.begin(), Other.begin() + size(), _M_start, true_type() );
+                uninitialized_copy( Other.begin() + size(), Other.end(), _M_finish, true_type() );
             }
             _M_finish = _M_start + Count;
         }
@@ -692,18 +816,19 @@ namespace _STL {
                 T* OldFinish = _M_finish;
 
                 if ( After > Count ) {
-                    uninitialized_copy( _M_finish - Count, _M_finish, _M_finish, true_type() );
+                    copy( _M_finish - Count, _M_finish, _M_finish );
                     _M_finish += Count;
-                    copy_backward( Position, OldFinish - Count, OldFinish );
-                    uninitialized_copy( First, Last, Position );
+                    copy_backward_ptrs( Position, OldFinish - Count, OldFinish,
+                        copies_as_bytes( value_type( Position ), value_type( OldFinish ) ).answer() );
+                    copy( First, Last, Position );
                 } else {
                     const T* Middle = First + After;
 
-                    uninitialized_copy( Middle, Last, _M_finish );
+                    copy( Middle, Last, _M_finish );
                     _M_finish += Count - After;
-                    uninitialized_copy( Position, OldFinish, _M_finish );
+                    copy( Position, OldFinish, _M_finish );
                     _M_finish += After;
-                    uninitialized_copy( First, Middle, Position );
+                    copy( First, Middle, Position );
                 }
             } else {
                 const size_t OldSize = size();
@@ -712,8 +837,8 @@ namespace _STL {
                 T* NewFinish = NewStart;
 
                 try {
-                    NewFinish = uninitialized_copy( _M_start, Position, NewStart );
-                    NewFinish = uninitialized_copy( First, Last, NewFinish );
+                    NewFinish = copy( _M_start, Position, NewStart );
+                    NewFinish = copy( First, Last, NewFinish );
                     NewFinish = uninitialized_copy( Position, _M_finish, NewFinish );
                 } catch ( ... ) {
                     destroy_range( NewStart, NewFinish );

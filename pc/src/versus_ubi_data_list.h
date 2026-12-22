@@ -159,6 +159,11 @@ public:
 // clDataLong: a number in the byte order of the network, and the same number in the machine's.
 class clDataLong : public clData {
 public:
+    clDataLong()
+        : clData( Long )
+    {
+    }
+
     clDataLong( const clDataLong& Other )
         : clData( Long )
     {
@@ -171,6 +176,13 @@ public:
     virtual void AppendText( clDataText& Output ) const;
     virtual void Print() const;
     virtual unsigned ByteSize() const;
+
+    void SetNetworkValue( unsigned long Value );
+
+    char GetByte( unsigned Index ) const
+    {
+        return ( (const char*)&NetworkValue )[Index];
+    }
 
     unsigned long NetworkValue;
     int HostValue;
@@ -208,6 +220,11 @@ public:
     virtual void AppendText( clDataText& Output ) const;
     virtual void Print() const;
     virtual unsigned ByteSize() const;
+
+    clData* GetTarget() const
+    {
+        return Target;
+    }
 
     clData* Target;
 };
@@ -295,7 +312,7 @@ public:
     virtual void AppendText( clDataText& Output ) const;
     virtual void Print() const;
     virtual unsigned ByteSize() const;
-    virtual bool Get( char* Target, unsigned* Size ) const;
+    virtual bool Get( unsigned char* Target, unsigned* Size ) const;
     virtual void Set( const char* Source, unsigned Size );
 };
 

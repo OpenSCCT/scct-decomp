@@ -20,7 +20,7 @@ UBOOL CollectActorLights(
 {
     AActor *Actor = DynamicActor->Actor;
     bool bHeatView = Context->SceneNode->Viewport->Actor->RendMap == RM_HeatView;
-    UBOOL Result = DynamicActor->unk_bc;
+    UBOOL Result = DynamicActor->bTranslucent;
     DynamicActor->Lights = 0;
     DynamicActor->Projectors = 0;
     DynamicActor->EchelonLights = 0;

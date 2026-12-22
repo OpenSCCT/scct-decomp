@@ -12,12 +12,12 @@
 extern "C" char* __cdecl strncpy( char* To, const char* From, unsigned int Count );
 extern "C" int __cdecl strcmp( const char* A, const char* B );
 
-// UbiGroupManager::UbiGroupManager: keeps the connection, the socket and the player's credentials
-UbiGroupManager::UbiGroupManager( UbiConnection* InConnection, UbiSocket* InSocket,
+// UbiGroupManager::UbiGroupManager: keeps the connection, the handler and the player's credentials
+UbiGroupManager::UbiGroupManager( UbiConnection* InConnection, clProxyHandler* InHandler,
     const char* InName, const char* InPassword )
 {
     Connection = InConnection;
-    Socket = InSocket;
+    Handler = InHandler;
     LastMember = 0;
     strncpy( Name, InName, 15 );
     Name[15] = 0;
@@ -156,7 +156,7 @@ bool UbiGroupManager::AddGroup( unsigned short Group, const char* Name, unsigned
     Added.Name[0x80] = 0;
     Added.Port = Port;
     Added.State = 0;
-    Added.Connection = new UbiGroupConnection( Name, Port, Socket, 0, Group );
+    Added.Connection = new clProxyConnection( Name, Port, Handler, 0, Group );
     Added.Members.clear();
     Groups.insert( Position, UbiGroupMap::value_type( Group, Added ) );
     return true;
@@ -279,7 +279,7 @@ int UbiGroupManager::Send( const char* Name, unsigned short A, unsigned short B,
     if ( Found == Groups.end() ) {
         return 0;
     }
-    return ( *Found ).second.Connection->Send( Type, Data );
+    return ( *Found ).second.Connection->Request( Type, Data );
 }
 
 // UbiGroupManager::Update: runs the connection of a member's group and sends what waits
@@ -305,7 +305,7 @@ bool UbiGroupManager::Update( const char* Name, unsigned short A, unsigned short
     if ( Outgoing.size() != 0 ) {
         SendQueued( Group );
     }
-    ( *Found ).second.Connection->Update( Milliseconds );
+    ( *Found ).second.Connection->Tick( Milliseconds );
     return true;
 }
 
@@ -361,7 +361,7 @@ bool UbiGroupManager::LogOn( unsigned short Group )
     if ( Found == Groups.end() ) {
         return false;
     }
-    return ( *Found ).second.Connection->LogOn( Name, Password );
+    return ( *Found ).second.Connection->Login( Name, Password );
 }
 
 // UbiGroupManager::QueueJoinRefused: queues the answer to a join no group fits
@@ -440,7 +440,7 @@ bool UbiGroupManager::SendQueued( unsigned short Group )
         UbiGroupMessageList::iterator Current = It++;
 
         if ( ( *Current )->Group == Group ) {
-            ( *Found ).second.Connection->Send( ( *Current )->Type, ( *Current )->Data );
+            ( *Found ).second.Connection->Request( ( *Current )->Type, ( *Current )->Data );
             delete ( *Current )->Data;
             delete *Current;
             It = Outgoing.erase( Current );
@@ -510,7 +510,7 @@ void UbiGroupManager::Close( unsigned short Group )
 
     if ( Found != Groups.end() && ( *Found ).second.State == 2 ) {
         RemoveAllMembers( Group, true );
-        ( *Found ).second.Connection->Close();
+        ( *Found ).second.Connection->Disconnect();
         ( *Found ).second.State = 0;
     }
 }

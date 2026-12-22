@@ -148,10 +148,14 @@ struct FVector {
         return FVector(X * Inverse, Y * Inverse, Z * Inverse);
     }
     VERSUS_SCALE_VECTOR_CALL
+#ifdef VERSUS_SCALE_VECTOR_ELSEWHERE
+    friend FVector operator*(FLOAT Scale, const FVector &V);
+#else
     friend FVector operator*(FLOAT Scale, const FVector &V)
     {
         return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
     }
+#endif
     FLOAT Size2D() const { return appSqrt(X * X + Y * Y); }
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
     FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
@@ -438,7 +442,10 @@ public:
 
 // Whether the object is of a class or of one made from it. A class's product of
 // primes is divisible by the prime of each class it is made from.
-inline UBOOL UObject::IsA(UClass *SomeBase) const
+#ifndef VERSUS_IS_A_CALL
+#define VERSUS_IS_A_CALL
+#endif
+VERSUS_IS_A_CALL inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
     if (!SomeBase || Class == SomeBase)
         return 1;
@@ -728,6 +735,8 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
     void eventTriggerEvent(FName EventName, AActor *Other, APawn *EventInstigator);
+    AActor *SpawnTagged(UClass *SpawnClass, AActor *SpawnOwner, FName SpawnTag,
+                        FVector SpawnLocation, FRotator SpawnRotation);      // name invented
     void SetDrawType(BYTE NewDrawType);
     void SetDrawScale(FLOAT NewScale);
     void SetStaticMesh(UStaticMesh *NewStaticMesh);
@@ -1604,6 +1613,8 @@ public:
     void eventDecCharge(BYTE NbCharge);
     INT GetUniqueIDByClass();
     void eventServerAddCharge(BYTE NbCharge);
+    void eventLocalMessage(const FString &Message, FLOAT Time);
+    void eventUse(FLOAT Value);
 
     ASGadget *MyGadget;
     FLOAT RefireRate;
@@ -1976,6 +1987,7 @@ public:
     DECLARE_NATIVE(execCheckWallJump)
     DECLARE_NATIVE(execOpenMagmaMenu)
     DECLARE_NATIVE(execCloseMagmaMenu)
+    void eventAddMessageOnHud(INT Message);
     void eventGoInSmoke(FLOAT _fTimeCough, FLOAT _fTimeStandUp, FLOAT _fTimeMoveHud,
                         FLOAT _brouillagevue);
     // What the arms found, by kind of element. Names invented.
@@ -2360,6 +2372,8 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
+    UBOOL eventAcceptStickableGPO();
+
     FName ChaffLockPreviousState;
     BYTE UsableBy;
     ASInteractObject *InteractionObj;
@@ -2551,7 +2565,11 @@ struct FCheckResult {
     INT           PillTag;      // name from the damage events it is passed to
     UBOOL         bNonBlocking;
 
+#ifdef VERSUS_CHECK_RESULT_CLEARS
+    FCheckResult() : Material(0), PillTag(0), bNonBlocking(0) {}
+#else
     FCheckResult() {}
+#endif
     // Nothing hit yet. Name invented.
     FCheckResult(ENoHit) : Actor(0), Location(GMath_Zero), Normal(GMath_Zero), Material(0) {}
     FCheckResult(FLOAT InTime, FCheckResult *InNext);
@@ -2794,6 +2812,7 @@ public:
 // Engine.Emitter: 0x364 bytes
 class AEmitter : public AActor {
 public:
+    virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
     TArray<UParticleEmitter *> Emitters;
     BITFIELD AutoDestroy : 1;
     BITFIELD AutoReset : 1;
@@ -3063,6 +3082,7 @@ public:
     virtual void HitWall(const FVector &HitNormal, AActor *Wall);
     DECLARE_NATIVE(execHitWall)
     DECLARE_NATIVE(execLaunch)
+    void eventLaunch(INT Force, UBOOL bQuickLaunch);
     void CallScriptFunc(UObject *Object, FName FunctionName, void *Parms);  // as in other classes
 
     FLOAT WallReboundFactor;
@@ -3445,7 +3465,7 @@ class USkeletalMeshInstance : public UMeshInstance {
 public:
     INT MatchRefBone(FName Name);
     FCoords GetBoneCoords(DWORD BoneIndex, UBOOL bForce);
-    FRotator GetBoneRotation(DWORD BoneIndex, UBOOL bForce);
+    FRotator GetBoneRotation(DWORD BoneIndex, INT bForce);
 };
 
 // The class sizes the packages record.

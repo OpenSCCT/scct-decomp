@@ -1,12 +1,9 @@
 // versus_ubi_host_address.cpp -- addresses of hosts, and of this one, in the ubi.com library
 
-#include <stdio.h>
-#include <string.h>
-
 #include "versus_ubi_host_address.h"
 
 // The ranges no host on the public network has.
-AddressRange ReservedRanges[] = {
+static AddressRange ReservedRanges[] = {
     AddressRange( "0.0.0.0", 7 ),
     AddressRange( "2.0.0.0", 8 ),
     AddressRange( "5.0.0.0", 8 ),
@@ -38,38 +35,6 @@ AddressRange ReservedRanges[] = {
     AddressRange( "224.0.0.0", 3 )
 };
 
-// The address the sockets are bound to when none is given; 0 is every interface.
-unsigned long BoundAddress;
-
-// StartSockets: starts the sockets library and looks up the address to bind to.
-bool __stdcall StartSockets( const char* HostName )
-{
-    WSADATA Data;
-
-    if ( WSAStartup( 2, &Data ) != 0 ) {
-        return false;
-    }
-    if ( HostName != 0 && strcmp( HostName, "" ) != 0 ) {
-        hostent* Host = gethostbyname( HostName );
-
-        if ( Host != 0 ) {
-            BoundAddress = *(unsigned long*)Host->h_addr_list[0];
-            return true;
-        }
-        return false;
-    }
-    BoundAddress = 0;
-    return true;
-}
-
-// ParseAddress: the address a text spells, or 0.
-unsigned long __stdcall ParseAddress( const char* Text )
-{
-    unsigned long Address = inet_addr( Text );
-
-    return Address == -1 ? 0 : Address;
-}
-
 // IsInRange: whether an address starts with the same bits as another.
 bool __stdcall IsInRange( in_addr Address, AddressRange Range )
 {
@@ -80,18 +45,4 @@ bool __stdcall IsInRange( in_addr Address, AddressRange Range )
     }
     Mask = htonl( Mask );
     return ( Range.Address & Mask ) == ( Address.s_addr & Mask ) ? true : false;
-}
-
-// MakeSocketAddress: fills in a socket address; no address means the one to bind to.
-bool __stdcall MakeSocketAddress( unsigned int HostAddress, unsigned short Port,
-    sockaddr_in* Address )
-{
-    memset( Address, 0, sizeof( sockaddr_in ) );
-    Address->sin_family = AF_INET;
-    Address->sin_port = htons( Port );
-    if ( HostAddress == 0 ) {
-        HostAddress = BoundAddress;
-    }
-    Address->sin_addr.s_addr = HostAddress;
-    return true;
 }

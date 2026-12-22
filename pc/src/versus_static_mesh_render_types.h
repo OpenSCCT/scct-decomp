@@ -350,6 +350,8 @@ class UViewport : public UObject {
 public:
     BYTE unk_28[0x30 - 0x28];
     APlayerController *Actor;                                   // 0x30
+
+    UBOOL IsLit() const { return Actor && Actor->RendMap == 5; }
 };
 
 // Sections of the same material are drawn from shared vertex and index buffers.

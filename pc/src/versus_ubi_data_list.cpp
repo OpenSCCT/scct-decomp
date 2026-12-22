@@ -1,5 +1,6 @@
 // versus_ubi_data_list.cpp -- clDataList, the list of data every ubi.com message is made of
 #include "versus_ubi_data_list.h"
+#include "versus_ubi_data_serialize.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -146,6 +147,15 @@ void clDataList::Add( const char* Text )
 {
     clDataStr* Created = new clDataStr( Text );
 
+    push_back( Created );
+}
+
+// clDataList::Add
+void clDataList::Add( const clDataText& Text )
+{
+    clDataStr* Created = new clDataStr;
+
+    *Created = Text;
     push_back( Created );
 }
 
@@ -363,4 +373,63 @@ bool clDataList::GetTextData( clDataStr** Value, unsigned Index ) const
         bFailed = true;
     }
     return bFailed ? false : true;
+}
+
+// clDataList::GetBytes: only a block of exactly the size asked for will do.
+bool clDataList::GetBytes( void* Value, unsigned Size, unsigned Index ) const
+{
+    clDataBin Block;
+    bool bFound = GetBinary( &Block, Index );
+
+    if ( bFound ) {
+        bFound &= Size == Block.size();
+        if ( bFound ) {
+            _STL::copy_trivial( Block.begin(), Block.end(), Value );
+        }
+    }
+    return bFound;
+}
+
+// clDataList::Serialize
+bool clDataList::Serialize( char* Target, unsigned* Size ) const
+{
+    if ( Size != 0 ) {
+        clDataBin Bytes;
+        clDataSerialize Serializer;
+
+        if ( !Serializer.Save( this, &Bytes ) ) {
+            *Size = 0;
+            return false;
+        }
+
+        unsigned Needed = Bytes.size();
+
+        if ( Target == 0 || *Size < Needed ) {
+            *Size = Needed;
+            return false;
+        }
+        if ( !Bytes.Get( (unsigned char*)Target, &Needed ) ) {
+            *Size = 0;
+            return false;
+        }
+        *Size = Needed;
+        return true;
+    }
+    return false;
+}
+
+// clDataList::Deserialize
+bool clDataList::Deserialize( const char* Source, unsigned Size )
+{
+    if ( Source == 0 ) {
+        return false;
+    }
+
+    clDataBin Bytes;
+
+    Bytes.Set( Source, Size );
+
+    clDataSerialize Serializer;
+
+    return Serializer.Load( &Bytes, this );
 }
