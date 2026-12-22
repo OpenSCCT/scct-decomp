@@ -12818,6 +12818,291 @@
     }
   },
   {
+    "id": "versus-projector-render-info-detach",
+    "offset": 825392,
+    "size": 623,
+    "inputs": [
+      "src/versus_projector_detach_render_info.cpp",
+      "src/versus_projector_detach_types.h",
+      "src/versus_projector_detach_remove_link.cpp",
+      "src/versus_projector_detach_info_link.cpp",
+      "src/versus_array_storage.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?Detach@FProjectorRenderInfo@@QAEXPAVULevel@@KK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_projector_detach_render_info_70lx.obj src/versus_projector_detach_render_info.cpp",
+    "identification": "0xc9830 takes a projector's render information off every primitive and actor list the level holds and drops the references; 0xc9aa0 is the AProjector virtual at slot 79 that calls it. AProjector::Detach is named by a trace string in the shipped editor, whose build of the function has the same calls; the member name Detach of the render information is a guess from its caller, and the names of the level's projector lists are invented.",
+    "link_bindings": {
+      "__real@0000000000000000": {
+        "va": 281086752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@bf800000": {
+        "va": 281086532,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FStaticProjectorInfo@@QAE@XZ": {
+        "va": 278462432,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveItem@?$TArray@PAVFProjectorRenderInfo@@@@QAEHABQAVFProjectorRenderInfo@@@Z": {
+        "va": 278969696,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Detach@@YAXPAVAProjector@@K@Z",
+        "?Driver_DetachInfo@@YAXPAVFProjectorRenderInfo@@PAVULevel@@K@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@G@@QAE@XZ",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          32,
+          "abs",
+          "__real@0000000000000000"
+        ],
+        [
+          61,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          172,
+          "rel32",
+          "??1FStaticProjectorInfo@@QAE@XZ"
+        ],
+        [
+          178,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          200,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          211,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          246,
+          "rel32",
+          "??1FStaticProjectorInfo@@QAE@XZ"
+        ],
+        [
+          252,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          270,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          281,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          350,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          458,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          469,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          524,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          549,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          583,
+          "rel32",
+          "?RemoveItem@?$TArray@PAVFProjectorRenderInfo@@@@QAEHABQAVFProjectorRenderInfo@@@Z"
+        ],
+        [
+          607,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "__real@0000000000000000": 268443656,
+        "__real@bf800000": 268443648,
+        "??1FStaticProjectorInfo@@QAE@XZ": 268440528,
+        "?GMalloc@@3PAVFMalloc@@A": 268440850,
+        "?Remove@FArray@@QAEXHHH@Z": 268440851,
+        "?RemoveItem@?$TArray@PAVFProjectorRenderInfo@@@@QAEHABQAVFProjectorRenderInfo@@@Z": 268440432
+      },
+      "constants": {
+        "__real@0000000000000000": 8,
+        "__real@bf800000": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-projector-detach-remove-link",
+        "inputs": [
+          "src/versus_projector_detach_remove_link.cpp",
+          "src/versus_projector_detach_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_projector_detach_remove_link_ctx.obj src/versus_projector_detach_remove_link.cpp"
+      },
+      {
+        "id": "ctx-versus-projector-detach-info-link",
+        "inputs": [
+          "src/versus_projector_detach_info_link.cpp",
+          "src/versus_array_storage.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_projector_detach_info_link_ctx.obj src/versus_projector_detach_info_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c1a12a27beb750d68f9a8eedb46ae974734e77f1f5e2e9684a39ae26d7e234ec",
+      "inputs_sha256": "80b983983ed40582444151a4a87da62cfa2ae6e0b3b28b12d189b1ca80d47064"
+    }
+  },
+  {
+    "id": "versus-projector-detach",
+    "offset": 826016,
+    "size": 183,
+    "inputs": [
+      "src/versus_projector_detach_render_info.cpp",
+      "src/versus_projector_detach_types.h",
+      "src/versus_projector_detach_remove_link.cpp",
+      "src/versus_projector_detach_info_link.cpp",
+      "src/versus_array_storage.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?Detach@AProjector@@UAEXK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_projector_detach_render_info_70lx.obj src/versus_projector_detach_render_info.cpp",
+    "identification": "0xc9830 takes a projector's render information off every primitive and actor list the level holds and drops the references; 0xc9aa0 is the AProjector virtual at slot 79 that calls it. AProjector::Detach is named by a trace string in the shipped editor, whose build of the function has the same calls; the member name Detach of the render information is a guess from its caller, and the names of the level's projector lists are invented.",
+    "link_bindings": {
+      "?Detach@FProjectorRenderInfo@@QAEXPAVULevel@@KK@Z": {
+        "va": 278698032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Detach@@YAXPAVAProjector@@K@Z",
+        "?Driver_DetachInfo@@YAXPAVFProjectorRenderInfo@@PAVULevel@@K@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@G@@QAE@XZ",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1648,
+      "rebuilt_address": 268440176,
+      "fields": [
+        [
+          43,
+          "rel32",
+          "?Detach@FProjectorRenderInfo@@QAEXPAVULevel@@KK@Z"
+        ],
+        [
+          162,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ]
+      ],
+      "symbols": {
+        "?Detach@FProjectorRenderInfo@@QAEXPAVULevel@@KK@Z": 268439552,
+        "?Remove@FArray@@QAEXHHH@Z": 268440851
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-projector-detach-remove-link",
+        "inputs": [
+          "src/versus_projector_detach_remove_link.cpp",
+          "src/versus_projector_detach_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_projector_detach_remove_link_ctx.obj src/versus_projector_detach_remove_link.cpp"
+      },
+      {
+        "id": "ctx-versus-projector-detach-info-link",
+        "inputs": [
+          "src/versus_projector_detach_info_link.cpp",
+          "src/versus_array_storage.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_projector_detach_info_link_ctx.obj src/versus_projector_detach_info_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3bd7e8d686f88c0ebd64cf7bc13199ed4e43985658476bed5d1403d0da35b637",
+      "inputs_sha256": "27065fda9d6caecb54bd1b2d200ca8e513db27eac49adb3c94d4b506852589ff"
+    }
+  },
+  {
     "id": "versus-vd-c9b60",
     "offset": 826208,
     "size": 72,

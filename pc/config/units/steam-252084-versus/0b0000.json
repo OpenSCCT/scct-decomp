@@ -1557,7 +1557,7 @@
     ],
     "rebuilt_symbol": "?RenderParticles@UBeamEmitter@@UAEHPAVFDynamicActor@@PAVFLevelSceneNode@@PAXPAVFRenderInterface@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_beam_emitter_render_70lxob1.obj src/versus_beam_emitter_render.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /c /Folocal/versus_beam_emitter_render_70lgxob1.obj src/versus_beam_emitter_render.cpp",
     "identification": "Builds the vertices and indices of every live beam, applies the dynamic noise and draws the sheets with the emitter's particle material. Vtable slot 31 of UBeamEmitter; RenderParticles is the name of this slot in the sprite and mesh emitters and in the sibling builds' symbols, member names are those of the script class.",
     "system_headers": {
       "math.h": "621f2a2481acccb1e99ed754edaaee5ba5e2c6b4b4959a8995225cfcc53fe2ed"
@@ -1884,7 +1884,7 @@
           "src/unreal_types.h",
           "src/unreal_name.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_beam_emitter_render_link_ctx.obj src/versus_beam_emitter_render_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /c /Folocal/versus_beam_emitter_render_link_ctx.obj src/versus_beam_emitter_render_link.cpp"
       },
       {
         "id": "ctx-versus-beam-emitter-update-link",
@@ -1897,7 +1897,7 @@
           "src/unreal_name.h",
           "src/versus_matrix_product.inl"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_beam_emitter_update_link_ctx.obj src/versus_beam_emitter_update_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /c /Folocal/versus_beam_emitter_update_link_ctx.obj src/versus_beam_emitter_update_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -1905,14 +1905,14 @@
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GX",
         "/GL",
+        "/GX",
         "/Ob1"
       ]
     },
     "match": {
       "bytes_sha256": "dd5114a22e90111ed845f069b73a4a0d2709f66c6eba77d4d1ed922ae82d1120",
-      "inputs_sha256": "d00f577d44414aa7e015cde9e6a83836d13e4600e46ca643930207106bb0cb4b"
+      "inputs_sha256": "b8858e44902aadf08cb2333e92d4b282e7e431a3894d1b8daa93371dbfbaec5d"
     }
   },
   {
@@ -10070,6 +10070,209 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-skeletal-skin-mesh-vertices",
+    "offset": 755808,
+    "size": 5073,
+    "inputs": [
+      "src/versus_skeletal_software_skinning.cpp",
+      "src/versus_skeletal_pose_types.h",
+      "src/versus_build.h",
+      "src/unreal_object.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/versus_core_link.cpp",
+      "src/versus_core_fstring_link.cpp",
+      "src/versus_string_users.cpp",
+      "src/versus_skeletal_mesh_raw_lists_users.cpp"
+    ],
+    "rebuilt_symbol": "?SkinMeshVertices@@YAXPAVUSkeletalMesh@@PAVUSkeletalMeshInstance@@PAUFSkinVertex@@HAAH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_skeletal_software_skinning_70lx.obj src/versus_skeletal_software_skinning.cpp",
+    "identification": "Software skinner of the skeletal mesh, called by USkeletalMeshInstance::GetMeshVerts: builds the bone transforms from the cached bone coordinates and the inverse reference pose, then writes each vertex's position, normal and texture coordinates from the level of detail's skinning stream. The name is descriptive (invented). Source by lane e11; the last operand order by lane w2cb300.",
+    "link_bindings": {
+      "__ehhandler$?SkinMeshVertices@@YAXPAVUSkeletalMesh@@PAVUSkeletalMeshInstance@@PAUFSkinVertex@@HAAH@Z": {
+        "va": 280807072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@31800080": {
+        "va": 281087284,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?SkinMeshVertices@@YAXPAVUSkeletalMesh@@PAVUSkeletalMeshInstance@@PAUFSkinVertex@@HAAH@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@H@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "___CxxFrameHandler",
+        "__chkstk",
+        "__except_list",
+        "__imp___vsnwprintf",
+        "__imp__memmove",
+        "__imp__wcscpy",
+        "__imp__wcslen"
+      ],
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$?SkinMeshVertices@@YAXPAVUSkeletalMesh@@PAVUSkeletalMeshInstance@@PAUFSkinVertex@@HAAH@Z"
+        ],
+        [
+          124,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          147,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          1402,
+          "abs",
+          "__real@31800080"
+        ],
+        [
+          1432,
+          "abs",
+          "__real@31800080"
+        ],
+        [
+          2340,
+          "abs",
+          "__real@31800080"
+        ],
+        [
+          2369,
+          "abs",
+          "__real@31800080"
+        ],
+        [
+          3026,
+          "abs",
+          "__real@31800080"
+        ],
+        [
+          3381,
+          "abs",
+          "__real@31800080"
+        ],
+        [
+          3636,
+          "abs",
+          "__real@31800080"
+        ],
+        [
+          3892,
+          "abs",
+          "__real@31800080"
+        ],
+        [
+          4157,
+          "abs",
+          "__real@31800080"
+        ],
+        [
+          4477,
+          "abs",
+          "__real@31800080"
+        ],
+        [
+          4956,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          4982,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          5017,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          5042,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?SkinMeshVertices@@YAXPAVUSkeletalMesh@@PAVUSkeletalMeshInstance@@PAUFSkinVertex@@HAAH@Z": 268445456,
+        "?Add@FArray@@QAEHHH@Z": 268444912,
+        "__real@31800080": 268447812,
+        "?Remove@FArray@@QAEXHHH@Z": 268445152,
+        "?GMalloc@@3PAVFMalloc@@A": 268445362
+      },
+      "constants": {
+        "__real@31800080": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-core-link",
+        "inputs": [
+          "src/versus_core_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_core_link_ctx.obj src/versus_core_link.cpp"
+      },
+      {
+        "id": "ctx-versus-core-fstring-link",
+        "inputs": [
+          "src/versus_core_fstring_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_core_fstring_link_ctx.obj src/versus_core_fstring_link.cpp"
+      },
+      {
+        "id": "ctx-versus-string-users",
+        "inputs": [
+          "src/versus_string_users.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_string_users_ctx.obj src/versus_string_users.cpp"
+      },
+      {
+        "id": "ctx-versus-skeletal-mesh-raw-lists-users",
+        "inputs": [
+          "src/versus_skeletal_mesh_raw_lists_users.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_skeletal_mesh_raw_lists_users_ctx.obj src/versus_skeletal_mesh_raw_lists_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ca82e9f9aaba2bae2cdccdc4a7b33a7544e578c29081c648c9116002964397ea",
+      "inputs_sha256": "d33e0b4dc78027bcc20f57f79f926dea53d69af16cc5288a24df982d89a4f728"
     }
   },
   {

@@ -16156,6 +16156,408 @@
     }
   },
   {
+    "id": "versus-spot-shadow-perspective",
+    "offset": 1295472,
+    "size": 2055,
+    "inputs": [
+      "src/versus_spot_shadow_perspective.cpp",
+      "src/versus_spot_shadow_setup.h",
+      "src/versus_spot_shadow_perspective_link.cpp"
+    ],
+    "rebuilt_symbol": "?BuildPerspectiveShadow@@YAMAAUFMatrix@@0PAVAActor@@UFVector@@PAVFSceneNode@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_spot_shadow_perspective_70l.obj src/versus_spot_shadow_perspective.cpp",
+    "identification": "Builds the matrix of a spot light's perspective shadow map: the viewer's biased projection (0x13c2c0), a look-at view (0x13c040) from the light direction's projected place, and a perspective (0x140d40) that covers the unit box; sets the second matrix to the identity and returns the depth bias scaled by the angle between light and view. Called by the spot light's matrix setup at 0x13cc80. Parameter order read from the shipped editor's build of the function at 0x111a4c70. The function name, the callee names and the local names are invented; the member names EchelonBias, SpotWidth, SpotHeight, perspectiveViewSlideBack and bInversZTest are the script class's.",
+    "link_bindings": {
+      "?GMath@@3UFGlobalMath@@A": {
+        "va": 281848832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": {
+        "va": 278139296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Normalize@FVector@@QAEKXZ": {
+        "va": 278198176,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BuildBiasedProjection@@YAMAAUFMatrix@@PAVFSceneNode@@ABUFVector@@ABUFPlane@@HH@Z": {
+        "va": 279167680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": {
+        "va": 278199904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3be56042": {
+        "va": 281087228,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41f00000": {
+        "va": 281087520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GFarClippingPlane@@3MA": {
+        "va": 281492236,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNearClippingPlane@@3MA": {
+        "va": 281492232,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 281086480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MakeLookAtMatrix@@YAXAAUFMatrix@@ABUFPlane@@1ABUFVector@@@Z": {
+        "va": 279167040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f400000": {
+        "va": 281086504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@42480000": {
+        "va": 281086896,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3fc00000": {
+        "va": 281087064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f333333": {
+        "va": 281086864,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@bf800000": {
+        "va": 281086532,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f9eb851eb851eb8": {
+        "va": 281088064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FPerspectiveMatrix@@QAE@MMMMM@Z": {
+        "va": 279186752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??DFMatrix@@QBE?AU0@ABU0@@Z": {
+        "va": 278376720,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@414db6dc": {
+        "va": 281088060,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41200000": {
+        "va": 281086708,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_PerspectiveShadow@@YAXPAUFMatrix@@PAVAActor@@PBUFVector@@PAVFSceneNode@@PAM@Z"
+      ],
+      "stubs": [
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GFarClippingPlane@@3MA",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GNearClippingPlane@@3MA",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          68,
+          "abs",
+          "?GMath@@3UFGlobalMath@@A"
+        ],
+        [
+          85,
+          "rel32",
+          "??KFCoords@@QBE?AU0@ABUFRotator@@@Z"
+        ],
+        [
+          200,
+          "rel32",
+          "?Normalize@FVector@@QAEKXZ"
+        ],
+        [
+          230,
+          "rel32",
+          "?BuildBiasedProjection@@YAMAAUFMatrix@@PAVFSceneNode@@ABUFVector@@ABUFPlane@@HH@Z"
+        ],
+        [
+          291,
+          "rel32",
+          "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+        ],
+        [
+          328,
+          "abs",
+          "__real@3be56042"
+        ],
+        [
+          341,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          405,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          512,
+          "rel32",
+          "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+        ],
+        [
+          541,
+          "abs",
+          "__real@3be56042"
+        ],
+        [
+          562,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          594,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          658,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          751,
+          "rel32",
+          "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+        ],
+        [
+          803,
+          "rel32",
+          "?Normalize@FVector@@QAEKXZ"
+        ],
+        [
+          813,
+          "abs",
+          "__real@41f00000"
+        ],
+        [
+          827,
+          "abs",
+          "__real@41f00000"
+        ],
+        [
+          837,
+          "abs",
+          "?GFarClippingPlane@@3MA"
+        ],
+        [
+          843,
+          "abs",
+          "?GNearClippingPlane@@3MA"
+        ],
+        [
+          849,
+          "abs",
+          "?GFarClippingPlane@@3MA"
+        ],
+        [
+          911,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          1014,
+          "rel32",
+          "?MakeLookAtMatrix@@YAXAAUFMatrix@@ABUFPlane@@1ABUFVector@@@Z"
+        ],
+        [
+          1033,
+          "abs",
+          "__real@3f400000"
+        ],
+        [
+          1039,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1054,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1064,
+          "abs",
+          "__real@42480000"
+        ],
+        [
+          1083,
+          "abs",
+          "__real@42480000"
+        ],
+        [
+          1089,
+          "abs",
+          "__real@3fc00000"
+        ],
+        [
+          1105,
+          "abs",
+          "__real@3f333333"
+        ],
+        [
+          1116,
+          "rel32",
+          "?Normalize@FVector@@QAEKXZ"
+        ],
+        [
+          1122,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          1134,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          1148,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1184,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1281,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1479,
+          "abs",
+          "__real@3f9eb851eb851eb8"
+        ],
+        [
+          1494,
+          "abs",
+          "__real@3f9eb851eb851eb8"
+        ],
+        [
+          1844,
+          "rel32",
+          "??0FPerspectiveMatrix@@QAE@MMMMM@Z"
+        ],
+        [
+          1883,
+          "rel32",
+          "??DFMatrix@@QBE?AU0@ABU0@@Z"
+        ],
+        [
+          1904,
+          "rel32",
+          "??DFMatrix@@QBE?AU0@ABU0@@Z"
+        ],
+        [
+          1927,
+          "abs",
+          "__real@3f333333"
+        ],
+        [
+          2025,
+          "abs",
+          "__real@414db6dc"
+        ],
+        [
+          2038,
+          "abs",
+          "__real@41200000"
+        ]
+      ],
+      "symbols": {
+        "?GMath@@3UFGlobalMath@@A": 268443779,
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268443776,
+        "?Normalize@FVector@@QAEKXZ": 268441856,
+        "?BuildBiasedProjection@@YAMAAUFMatrix@@PAVFSceneNode@@ABUFVector@@ABUFPlane@@HH@Z": 268443344,
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": 268443781,
+        "__real@3be56042": 268447752,
+        "__real@3f800000": 268447744,
+        "__real@00000000": 268447768,
+        "__real@41f00000": 268447820,
+        "?GFarClippingPlane@@3MA": 268443778,
+        "?GNearClippingPlane@@3MA": 268443780,
+        "__real@3f000000": 268447816,
+        "?MakeLookAtMatrix@@YAXAAUFMatrix@@ABUFPlane@@1ABUFVector@@@Z": 268441952,
+        "__real@3f400000": 268447812,
+        "__real@42480000": 268447776,
+        "__real@3fc00000": 268447808,
+        "__real@3f333333": 268447804,
+        "__real@bf800000": 268447800,
+        "__real@3f9eb851eb851eb8": 268447792,
+        "??0FPerspectiveMatrix@@QAE@MMMMM@Z": 268442960,
+        "??DFMatrix@@QBE?AU0@ABU0@@Z": 268442400,
+        "__real@414db6dc": 268447784,
+        "__real@41200000": 268447780
+      },
+      "constants": {
+        "__real@3be56042": 4,
+        "__real@3f800000": 4,
+        "__real@00000000": 4,
+        "__real@41f00000": 4,
+        "__real@3f000000": 4,
+        "__real@3f400000": 4,
+        "__real@42480000": 4,
+        "__real@3fc00000": 4,
+        "__real@3f333333": 4,
+        "__real@bf800000": 4,
+        "__real@3f9eb851eb851eb8": 8,
+        "__real@414db6dc": 4,
+        "__real@41200000": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-spot-shadow-perspective-link",
+        "inputs": [
+          "src/versus_spot_shadow_perspective_link.cpp",
+          "src/versus_spot_shadow_setup.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_spot_shadow_perspective_link_ctx.obj src/versus_spot_shadow_perspective_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0cb5118f06955002377bcbfb6a6a8fec4d4754907d9e5bd80d33b6b6a8c9fc5e",
+      "inputs_sha256": "e2b3cd63470819be78ed1dfcd98a1e41ecdfd1e6879aad297d8fca07d370f08f"
+    }
+  },
+  {
     "id": "versus-spot-shadow-setup-matrices",
     "offset": 1297536,
     "size": 1838,

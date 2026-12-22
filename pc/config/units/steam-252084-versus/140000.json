@@ -12449,6 +12449,141 @@
     }
   },
   {
+    "id": "versus-static-mesh-calculate-lighting",
+    "offset": 1362512,
+    "size": 889,
+    "inputs": [
+      "src/versus_static_mesh_calculate_lighting.cpp",
+      "src/versus_static_mesh_calculate_lighting.h",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_app_memzero.h",
+      "src/versus_static_mesh_calculate_lighting_link.cpp"
+    ],
+    "rebuilt_symbol": "?CalculateStaticMeshLighting@@YAXPAVUStaticMesh@@PAVUStaticMeshInstance@@PAUFDynamicActor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_static_mesh_calculate_lighting_70l.obj src/versus_static_mesh_calculate_lighting.cpp",
+    "identification": "Recomputes the vertex colors of a static mesh instance from its static lights and tints them with the mesh's colors. The name comes from the trace string of the shipped editor's copy (0x11195230), whose code the same statements reproduce when built with /O2 /GX. Called from the static mesh draw function 0x14cea0, whose unit calls it UpdateStaticMeshLighting. The helper and native member names are descriptive.",
+    "link_bindings": {
+      "?GetLightRenderData@AActor@@QAEPAVFDynamicLight@@XZ": {
+        "va": 278465776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": {
+        "va": 278199904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SafeNormal@FVector@@QBE?AU1@XZ": {
+        "va": 278203696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SampleIntensity@FDynamicLight@@QAEMUFVector@@0@Z": {
+        "va": 279045360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FColor@@QAE@ABUFPlane@@@Z": {
+        "va": 278890608,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??YFColor@@QAEXU0@@Z": {
+        "va": 279058560,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_14ca50@@YAXPAVUStaticMesh@@PAVUStaticMeshInstance@@PAUFDynamicActor@@@Z"
+      ],
+      "stubs": [
+        "?GFastInvSqrtExpTable@@3PAMA",
+        "?GFastInvSqrtMantTable@@3PAMA",
+        "?GFastSqrtTable@@3PAKA",
+        "?GMath_Zero@@3PBUFVector@@B",
+        "?GetLightRenderData@AActor@@QAEPAVFDynamicLight@@XZ",
+        "__ftol2",
+        "__imp__floor"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          115,
+          "rel32",
+          "?GetLightRenderData@AActor@@QAEPAVFDynamicLight@@XZ"
+        ],
+        [
+          310,
+          "rel32",
+          "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+        ],
+        [
+          381,
+          "rel32",
+          "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z"
+        ],
+        [
+          397,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          470,
+          "rel32",
+          "?SampleIntensity@FDynamicLight@@QAEMUFVector@@0@Z"
+        ],
+        [
+          582,
+          "rel32",
+          "??0FColor@@QAE@ABUFPlane@@@Z"
+        ],
+        [
+          594,
+          "rel32",
+          "??YFColor@@QAEXU0@@Z"
+        ]
+      ],
+      "symbols": {
+        "?GetLightRenderData@AActor@@QAEPAVFDynamicLight@@XZ": 268442244,
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z": 268441584,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268441904,
+        "?SampleIntensity@FDynamicLight@@QAEMUFVector@@0@Z": 268440640,
+        "??0FColor@@QAE@ABUFPlane@@@Z": 268442016,
+        "??YFColor@@QAEXU0@@Z": 268441808
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-11e4f0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-static-mesh-calculate-lighting-link",
+        "inputs": [
+          "src/versus_static_mesh_calculate_lighting_link.cpp",
+          "src/versus_static_mesh_calculate_lighting.h",
+          "src/versus_static_mesh_arrays.h",
+          "src/versus_array_storage.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_static_mesh_calculate_lighting_link_ctx.obj src/versus_static_mesh_calculate_lighting_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c680e574f7dac5ef431585958875c501b523f42de30ddfdbbe47ccaec6688192",
+      "inputs_sha256": "9d2303930148e556c3e6ef2638ad492fa40d816c559e61fdd5927dc49b3076eb"
+    }
+  },
+  {
     "id": "versus-vd-14cdd0",
     "offset": 1363408,
     "size": 194,
