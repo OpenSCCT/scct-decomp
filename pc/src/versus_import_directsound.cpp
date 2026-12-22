@@ -15,6 +15,7 @@ long __stdcall DirectSoundCaptureCreate8( const GUID *Device, IDirectSoundCaptur
 long __stdcall DirectSoundCaptureEnumerateW( EnumerateDevice Callback, void *Context );
 }
 
+// Driver_Sound: scaffolding for the link.
 long Driver_Sound( IDirectSound8 **Sound, IDirectSoundCapture8 **Capture, EnumerateDevice Callback )
 {
     return DirectSoundCreate8( 0, Sound, 0 ) | DirectSoundCaptureEnumerateW( Callback, 0 )

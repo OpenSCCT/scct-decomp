@@ -9,6 +9,7 @@ struct IUnknown;
 extern "C" long __stdcall DirectInput8Create( HINSTANCE__ *Instance, unsigned long Version, const GUID &Interface,
     void **Input, IUnknown *Outer );
 
+// Driver_Input: scaffolding for the link.
 long Driver_Input( HINSTANCE__ *Instance, const GUID &Interface, void **Input )
 {
     return DirectInput8Create( Instance, 1, Interface, Input, 0 );

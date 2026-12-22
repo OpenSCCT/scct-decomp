@@ -11,6 +11,7 @@ long __stdcall DirectDrawCreate( GUID *Device, IDirectDraw **Draw, IUnknown *Out
 long __stdcall DirectDrawCreateEx( GUID *Device, void **Draw, const GUID &Interface, IUnknown *Outer );
 }
 
+// Driver_Draw: scaffolding for the link.
 long Driver_Draw( IDirectDraw **Draw, void **DrawEx, const GUID &Interface )
 {
     return DirectDrawCreate( 0, Draw, 0 ) | DirectDrawCreateEx( 0, DrawEx, Interface, 0 );

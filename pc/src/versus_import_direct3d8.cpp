@@ -6,6 +6,7 @@ struct IDirect3D8;
 
 extern "C" IDirect3D8 * __stdcall Direct3DCreate8( unsigned int SDKVersion );
 
+// Driver_Direct3D: scaffolding for the link.
 IDirect3D8 *Driver_Direct3D( unsigned int SDKVersion )
 {
     return Direct3DCreate8( SDKVersion );

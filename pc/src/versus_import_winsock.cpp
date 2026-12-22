@@ -35,6 +35,7 @@ unsigned short __stdcall ntohs( unsigned short Value );
 unsigned short __stdcall htons( unsigned short Value );
 }
 
+// Driver_Names: scaffolding for the link.
 unsigned long Driver_Names( char *Name, WSADATA *Data )
 {
     WSAStartup( 2, Data );
@@ -45,6 +46,7 @@ unsigned long Driver_Names( char *Name, WSADATA *Data )
     return ntohl( inet_addr( Name ) ) + ntohs( 1 ) + htons( 2 );
 }
 
+// Driver_Sockets: scaffolding for the link.
 SOCKET Driver_Sockets( sockaddr *Address, int *Length, fd_set *Set, char *Data, unsigned long *Argument )
 {
     SOCKET Socket = socket( 1, 2, 3 );

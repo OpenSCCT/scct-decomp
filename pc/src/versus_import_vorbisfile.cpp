@@ -25,6 +25,7 @@ long __cdecl ov_read( OggVorbis_File *File, char *Buffer, int Size, int BigEndia
     int *Stream );
 }
 
+// Driver_Vorbis: scaffolding for the link.
 double Driver_Vorbis( OggVorbis_File *File, void *Source, const ReaderCallbacks &Callbacks, char *Buffer )
 {
     ov_open_callbacks( Source, File, 0, 0, Callbacks );

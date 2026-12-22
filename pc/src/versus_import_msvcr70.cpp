@@ -1,66 +1,23 @@
 // versus_import_msvcr70.cpp -- calls into the C runtime DLL that go through the linker's jumps
 // Driver_ functions are scaffolding for the link, not part of a unit: the unit is the jump that the
-// linker adds because a function is declared without __declspec(dllimport).
+// linker adds because a function is declared without __declspec(dllimport). The runtime's own headers
+// declare it so when the source is compiled without /MD, as the libraries in retail were.
 
-typedef unsigned int size_t;
+#include <ctype.h>
+#include <exception>
+#include <float.h>
+#include <locale.h>
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <typeinfo>
+
 typedef void ( __cdecl *PVFV )();
-struct FILE;
-struct tm;
 
+// Functions of the runtime's start code and compiler support, which no header declares.
 extern "C" {
-// memory and strings
-void * __cdecl calloc( size_t Count, size_t Size );
-void * __cdecl realloc( void *Block, size_t Size );
-void __cdecl free( void *Block );
-void * __cdecl memmove( void *To, const void *From, size_t Size );
-void * __cdecl memset( void *To, int Value, size_t Size );
-char * __cdecl _strdup( const char *Text );
-char * __cdecl strncpy( char *To, const char *From, size_t Count );
-char * __cdecl strtok( char *Text, const char *Delimiters );
-size_t __cdecl wcslen( const unsigned short *Text );
-
-// characters and numbers
-int __cdecl isalnum( int Character );
-int __cdecl isalpha( int Character );
-int __cdecl isdigit( int Character );
-int __cdecl isspace( int Character );
-int __cdecl toupper( int Character );
-int __cdecl atoi( const char *Text );
-long __cdecl strtol( const char *Text, char **End, int Radix );
-void __cdecl srand( unsigned int Seed );
-int __cdecl rand();
-int __cdecl _finite( double Value );
-double __cdecl _j1( double Value );
-double __cdecl floor( double Value );
-double __cdecl acos( double Value );
-double __cdecl asin( double Value );
-double __cdecl fmod( double Value, double Divisor );
-double __cdecl log( double Value );
-double __cdecl pow( double Base, double Exponent );
-unsigned int __cdecl _controlfp( unsigned int Value, unsigned int Mask );
-
-// files, text output and time
-FILE * __cdecl fopen( const char *Name, const char *Mode );
-int __cdecl fclose( FILE *File );
-int __cdecl fflush( FILE *File );
-size_t __cdecl fread( void *Buffer, size_t Size, size_t Count, FILE *File );
-int __cdecl fputc( int Character, FILE *File );
-int __cdecl fprintf( FILE *File, const char *Format, ... );
-int __cdecl printf( const char *Format, ... );
-int __cdecl sprintf( char *Buffer, const char *Format, ... );
-int __cdecl swprintf( unsigned short *Buffer, const unsigned short *Format, ... );
-int __cdecl sscanf( const char *Text, const char *Format, ... );
-int __cdecl _snprintf( char *Buffer, size_t Count, const char *Format, ... );
-int __cdecl _vsnprintf( char *Buffer, size_t Count, const char *Format, char *Arguments );
-int __cdecl remove( const char *Name );
-int __cdecl rename( const char *From, const char *To );
-char * __cdecl setlocale( int Category, const char *Locale );
-long __cdecl time( long *Time );
-double __cdecl difftime( long End, long Start );
-tm * __cdecl gmtime( const long *Time );
-
-// start, end and faults of a program
-void __cdecl exit( int Code );
 void __cdecl _amsg_exit( int Message );
 void __cdecl _initterm( PVFV *First, PVFV *Last );
 int __cdecl _XcptFilter( unsigned long Code, void *Pointers );
@@ -69,23 +26,9 @@ PVFV __cdecl __dllonexit( PVFV Function, PVFV **First, PVFV **Last );
 void __cdecl __security_error_handler( int Code, void *Data );
 }
 
-void __cdecl terminate();
-
 // These calls pass their arguments on the floating-point stack, to the _CI functions, when the source is
 // compiled without optimization and with intrinsic functions.
 #pragma intrinsic( acos, asin, fmod, log, pow )
-
-class exception {
-public:
-    exception();
-    exception( const exception &Other );
-    virtual ~exception();
-};
-
-class type_info {
-public:
-    virtual ~type_info();
-};
 
 // A pure virtual function: the table's slot holds _purecall.
 class AbstractBase {
@@ -99,11 +42,13 @@ public:
     virtual void Run();
 };
 
+// AbstractBase::AbstractBase: stores the table with the pure virtual function.
 AbstractBase::AbstractBase()
 {
 }
 
-void Driver_Memory( char *Text, const unsigned short *Wide )
+// Driver_Memory: scaffolding for the link.
+void Driver_Memory( char *Text, const wchar_t *Wide )
 {
     void *Block = calloc( 1, 2 );
 
@@ -115,6 +60,7 @@ void Driver_Memory( char *Text, const unsigned short *Wide )
     strtok( Text, Text );
 }
 
+// Driver_Characters: scaffolding for the link.
 int Driver_Characters( int Character, char *Text )
 {
     if ( isalnum( Character ) || isalpha( Character ) || isdigit( Character ) || isspace( Character ) ) {
@@ -124,6 +70,7 @@ int Driver_Characters( int Character, char *Text )
     return rand() + strtol( Text, &Text, 10 );
 }
 
+// Driver_Numbers: scaffolding for the link.
 double Driver_Numbers( double Value, double Other )
 {
     _controlfp( 0, 0 );
@@ -133,7 +80,8 @@ double Driver_Numbers( double Value, double Other )
     return ( acos( Value ) + asin( Other ) + log( Value ) + pow( Value, Other ) + fmod( Other, Value ) );
 }
 
-void Driver_Files( char *Text, unsigned short *Wide, char *Arguments )
+// Driver_Files: scaffolding for the link.
+void Driver_Files( char *Text, wchar_t *Wide, char *Arguments )
 {
     FILE *File = fopen( Text, Text );
 
@@ -153,18 +101,20 @@ void Driver_Files( char *Text, unsigned short *Wide, char *Arguments )
     setlocale( 1, Text );
 }
 
-// VC6 calls _ftol for a conversion to an integer. VC7.0 has a newer function for it.
+// Driver_Convert: scaffolding for the link. VC6 converts to an integer with _ftol; VC7.0 has a newer function.
 long Driver_Convert()
 {
     return _ftol();
 }
 
-double Driver_Time( long *Time )
+// Driver_Time: scaffolding for the link.
+double Driver_Time( time_t *Time )
 {
     gmtime( Time );
     return difftime( time( Time ), 0 );
 }
 
+// Driver_Program: scaffolding for the link.
 void Driver_Program( PVFV *First, PVFV *Last, void *Data )
 {
     _initterm( First, Last );
@@ -172,9 +122,15 @@ void Driver_Program( PVFV *First, PVFV *Last, void *Data )
     __security_error_handler( 1, Data );
     _amsg_exit( 1 );
     terminate();
+}
+
+// Driver_Exit: scaffolding for the link.
+void Driver_Exit()
+{
     exit( 1 );
 }
 
+// Driver_Fault: scaffolding for the link.
 int Driver_Fault( int *Pointer )
 {
     __try {
@@ -184,6 +140,7 @@ int Driver_Fault( int *Pointer )
     }
 }
 
+// Driver_Throw: scaffolding for the link.
 void Driver_Throw()
 {
     exception Error;
@@ -191,11 +148,13 @@ void Driver_Throw()
     throw Error;
 }
 
+// Driver_TypeInfo: scaffolding for the link.
 void Driver_TypeInfo( type_info *Info )
 {
     Info->type_info::~type_info();
 }
 
+// Driver_Cast: scaffolding for the link.
 ConcreteDerived *Driver_Cast( AbstractBase *Base )
 {
     return dynamic_cast<ConcreteDerived *>( Base );

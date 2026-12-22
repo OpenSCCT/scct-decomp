@@ -14,6 +14,7 @@ HIMC__ * __stdcall ImmAssociateContext( HWND__ *Window, HIMC__ *Context );
 long __stdcall ImmGetCompositionStringW( HIMC__ *Context, unsigned long Index, void *Buffer, unsigned long Size );
 }
 
+// Driver_InputMethod: scaffolding for the link.
 void Driver_InputMethod( HWND__ *Window, void *Buffer )
 {
     HIMC__ *Context = ImmAssociateContext( Window, ImmCreateContext() );
