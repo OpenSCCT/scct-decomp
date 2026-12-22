@@ -31098,5 +31098,57 @@
       "bytes_sha256": "6328119ee2250b70eb36555f08fd58a0012c0b4a8fe069d97a88cf0b36082d0b",
       "inputs_sha256": "77cb396acc9954c52acb9a32319aea756259a85b95d32153888f2d65dd5a5909"
     }
+  },
+  {
+    "id": "versus-esb-patch-update-geometry",
+    "offset": 2092832,
+    "size": 6064,
+    "inputs": [
+      "src/versus_esb_patch_update_geometry.cpp",
+      "src/versus_engine_math.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?UpdateGeometry@UESBPatch@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_esb_patch_update_geometry_70.obj src/versus_esb_patch_update_geometry.cpp",
+    "identification": "UESBPatch vtable slot 22: rebuilds the index list once, then writes one vertex per particle of the cloth patch (position, summed and normalised cell normals, scaled texture coordinates) and sets the owner's collision cylinder. The name UpdateGeometry is invented. Class from the vtable of the registered class ESBPatch; Owner members nbU, nbV, scaleU, scaleV, ULength, VLength and CollisionRadius/Height have their SoftBody.ESBPatchActor script names; the block structure and the block-local Index follow the shipped editor's build of the same function (0x10f622a0). Local names, GetLocation and the helper brackets are inferred.",
+    "link_bindings": {
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_Zero@@3ABUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@322bcc77": {
+        "va": 281086820,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 281086480,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3e9978c9f1b0de65b901e32dcfdfd4e61517c1fe4e93ba651ed7c8c4a9dcd5b4",
+      "inputs_sha256": "c1e684ce32d40b04d791eef0397af5e672df04640213fd3c1cf70b4da4c76862"
+    }
   }
 ]
