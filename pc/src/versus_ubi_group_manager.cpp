@@ -5,8 +5,8 @@
 //
 // RemoveMember and RemoveAllMembers, last here, sit between SetMemberReady and Send in the
 // program. In front of Join they tell this compiler that clData's constructor throws nothing,
-// which then leaves out a state store that Join has. AddGroup and the answer to a failed
-// connection (0x252200), also missing here, do not match yet.
+// which then leaves out a state store that Join has. The answer to a failed connection
+// (0x252200), also missing here, does not match yet.
 #include "versus_ubi_group_manager.h"
 
 extern "C" char* __cdecl strncpy( char* To, const char* From, unsigned int Count );
@@ -131,6 +131,34 @@ bool UbiGroupManager::GetOwnName( unsigned short Group, char* Name )
         return false;
     }
     strncpy( Name, ( *Own ).second.Name, 0x21 );
+    return true;
+}
+
+// UbiGroupManager::AddGroup: adds a group, not connected yet, and keeps the numbers in order.
+// guess: the first search asks the map's tree; through map::find this compiler expands one
+// destructor less than the program has.
+bool UbiGroupManager::AddGroup( unsigned short Group, const char* Name, unsigned short Port )
+{
+    if ( Groups.Tree.find( Group ) != Groups.end() ) {
+        return true;
+    }
+
+    UbiGroupMap::iterator Position;
+
+    Position = Groups.begin();
+    while ( Position != Groups.end() && ( *Position ).first <= Group ) {
+        ++Position;
+    }
+
+    UbiGroup Added;
+
+    strncpy( Added.Name, Name, 0x80 );
+    Added.Name[0x80] = 0;
+    Added.Port = Port;
+    Added.State = 0;
+    Added.Connection = new UbiGroupConnection( Name, Port, Socket, 0, Group );
+    Added.Members.clear();
+    Groups.insert( Position, UbiGroupMap::value_type( Group, Added ) );
     return true;
 }
 

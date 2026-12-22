@@ -19,25 +19,20 @@ void ASPlayerController::ServerMove(FLOAT TimeStamp, FVector InAccel, FVector Cl
         return;
     if (OldTimeDelta && ClientPhysics == Pawn->Physics) {
         FLOAT Delta = OldTimeDelta * .0005f;
-        FLOAT OldTimeStamp = TimeStamp;
-        OldTimeStamp -= Delta;
-        if (CurrentTimeStamp < OldTimeStamp - .001) {
+        if (CurrentTimeStamp < TimeStamp - Delta - .001) {
             FVector Accel;
             Accel.X = (OldAccel & 0x80000000 ? -4.f : 4.f) * ((OldAccel >> 20) & 0x7ff);
             Accel.Y = (OldAccel & 0x80000 ? -4.f : 4.f) * ((OldAccel >> 8) & 0x7ff);
             Accel.Z = (OldAccel & 0x80 ? -2.f : 2.f) * (OldAccel & 0x7f);
-            FLOAT DeltaTime = Min(MaxResponseTime, OldTimeStamp - CurrentTimeStamp);
-            MoveOnServer(DeltaTime, Accel, 0);
-            CurrentTimeStamp = OldTimeStamp;
+            FLOAT DeltaTime = Min(MaxResponseTime, TimeStamp - Delta - CurrentTimeStamp);
+            MoveOnServer(0, DeltaTime, Accel);
+            CurrentTimeStamp = TimeStamp - Delta;
         }
     }
     INT ViewPitch = View / 32768;
     INT ViewYaw = 2 * (View - 32768 * ViewPitch);
     ViewPitch *= 2;
-    FVector NewAccel;
-    NewAccel.X = InAccel.X * .1f;
-    NewAccel.Y = InAccel.Y * .1f;
-    NewAccel.Z = InAccel.Z * .1f;
+    FVector NewAccel = InAccel * .1f;
     InAccel = NewAccel;
     FLOAT DeltaTime = Min(MaxResponseTime, TimeStamp - CurrentTimeStamp);
     if (ServerTimeStamp > 0.f) {
@@ -64,7 +59,8 @@ void ASPlayerController::ServerMove(FLOAT TimeStamp, FVector InAccel, FVector Cl
         CurrentTimeStamp = TimeStamp;
         ServerTimeStamp = Level->TimeSeconds;
         if (Pawn->Physics == PHYS_Walking || Pawn->Physics == PHYS_Falling) {
-            Pawn->GroundSpeed = InAccel.Size() * (1.f / 3000.f) * SBPawn->RunningSpeed;
+            FLOAT Fraction = InAccel.Size() / 3000.f;
+            Pawn->GroundSpeed = Fraction * SBPawn->RunningSpeed;
             FLOAT MaxSpeed = 423.5f;
             if (SBPawn->bIsRolling)
                 MaxSpeed = 603.2f;
@@ -80,9 +76,12 @@ void ASPlayerController::ServerMove(FLOAT TimeStamp, FVector InAccel, FVector Cl
                 Pawn->GroundSpeed = MaxSpeed;
         }
         if (Pawn->Physics == PHYS_Linear)
-            Pawn->GroundSpeed = InAccel.Size() * (1.f / 191.f) * SBPawn->RunningSpeed;
+        {
+            FLOAT Fraction = InAccel.Size() / 191.f;
+            Pawn->GroundSpeed = Fraction * SBPawn->RunningSpeed;
+        }
         if (Pawn->Physics == PHYS_FollowParent) {
-            MoveOnServer(DeltaTime, NewAccel, bNewJump);
+            MoveOnServer(bNewJump, DeltaTime, NewAccel);
             return;
         }
         FRotator Facing;
@@ -93,8 +92,8 @@ void ASPlayerController::ServerMove(FLOAT TimeStamp, FVector InAccel, FVector Cl
         } else {
             SBPawn->iYawPitchFromView = (SBPawn->iYawPitchFromView & 0xffff0000)
                 | (ViewYaw & 0xffff);
-            Facing.Yaw = ViewYaw;
             INT MaxPitch = RotationRate.Pitch * (Pawn->Physics == PHYS_Flying ? 2 : 0);
+            Facing.Yaw = ViewYaw;
             if (ViewPitch > MaxPitch && ViewPitch < 65536 - MaxPitch) {
                 if (ViewPitch < 32768)
                     Facing.Pitch = MaxPitch;
@@ -110,9 +109,12 @@ void ASPlayerController::ServerMove(FLOAT TimeStamp, FVector InAccel, FVector Cl
             return;
         if (bMove && !Level->Pauser && DeltaTime > 0.f
             && (ClientPhysics == Pawn->Physics || Pawn->Physics == PHYS_Repositionnal))
-            MoveOnServer(DeltaTime, NewAccel, bNewJump);
+            MoveOnServer(bNewJump, DeltaTime, NewAccel);
         if (ClientZone != SBPawn->ZoneConfig)
-            ClientLoc.Z += SBPawn->ZCDecal[SBPawn->ZoneConfig * 4 + ClientZone];
+        {
+            FLOAT Lift = SBPawn->ZCDecal[SBPawn->ZoneConfig * 4 + ClientZone];
+            ClientLoc.Z += Lift;
+        }
         FLOAT Error;
         if (Level->TimeSeconds - LastUpdateTime > 1.f) {
             Error = 10000.f;
@@ -131,7 +133,9 @@ void ASPlayerController::ServerMove(FLOAT TimeStamp, FVector InAccel, FVector Cl
                 ClientLoc.Z = 0.f;
             if (Pawn->Physics == PHYS_OnPipeH || Pawn->Physics == PHYS_Linear)
                 ClientLoc.Z = 0.f;
-            Error = ClientLoc | ClientLoc;
+            Error = ClientLoc.Z * ClientLoc.Z;
+            Error += ClientLoc.Y * ClientLoc.Y;
+            Error += ClientLoc.X * ClientLoc.X;
             if (Pawn->Physics == PHYS_RootMotion)
                 Error *= 10.f;
             if (!(Error > 3.f))

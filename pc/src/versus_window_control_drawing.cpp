@@ -16,8 +16,6 @@ typedef tagBITMAP BITMAP;
 
 extern "C" {
 __declspec(dllimport) INT __stdcall FillRect(HDC DC, const RECT *Rect, HBRUSH Brush);
-__declspec(dllimport) HDC __stdcall GetDC(HWND Window);
-__declspec(dllimport) INT __stdcall ReleaseDC(HWND Window, HDC DC);
 __declspec(dllimport) HPEN __stdcall CreatePen(INT Style, INT Width, COLORREF Color);
 __declspec(dllimport) HGDIOBJ __stdcall SelectObject(HDC DC, HGDIOBJ Object);
 __declspec(dllimport) BOOL __stdcall DeleteObject(HGDIOBJ Object);
@@ -30,35 +28,6 @@ __declspec(dllimport) BOOL __stdcall BitBlt(HDC Dest, INT X, INT Y, INT Width, I
     HDC Source, INT SourceX, INT SourceY, DWORD Operation);
 }
 extern HBRUSH BrushGray80;
-
-// WWindow::DrawEdges: a one-pixel frame lit from the upper left, or from the lower right.
-void WWindow::DrawEdges(HDC DC, RECT *Rect, UBOOL bRaised)
-{
-    HPEN LightPen = CreatePen(PS_SOLID, 1, 0x9f9f9f);
-    HPEN DarkPen = CreatePen(PS_SOLID, 1, 0x6a6a6a);
-    HDC WindowDC = GetDC(*this);
-    RECT Edges = *Rect;
-    Edges.right--;
-    Edges.bottom--;
-
-    HGDIOBJ OldPen = SelectObject(WindowDC, bRaised ? LightPen : DarkPen);
-    MoveToEx(WindowDC, Edges.left, Edges.top, 0);
-    LineTo(WindowDC, Edges.right, Edges.top);
-    MoveToEx(WindowDC, Edges.left, Edges.top, 0);
-    LineTo(WindowDC, Edges.left, Edges.bottom);
-    SelectObject(WindowDC, OldPen);
-
-    OldPen = SelectObject(WindowDC, bRaised ? DarkPen : LightPen);
-    MoveToEx(WindowDC, Edges.right, Edges.bottom, 0);
-    LineTo(WindowDC, Edges.right, Edges.top);
-    MoveToEx(WindowDC, Edges.right, Edges.bottom, 0);
-    LineTo(WindowDC, Edges.left, Edges.bottom);
-    SelectObject(WindowDC, OldPen);
-
-    DeleteObject(LightPen);
-    DeleteObject(DarkPen);
-    ReleaseDC(*this, WindowDC);
-}
 
 // WButton::DrawItem: the bitmap in the middle, moved a little and framed while pressed.
 void WButton::DrawItem(DRAWITEMSTRUCT *Info)

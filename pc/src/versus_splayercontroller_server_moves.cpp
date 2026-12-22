@@ -8,7 +8,7 @@ extern "C" int __cdecl abs(int Value);
 
 // Moves the pawn for one step of the client's movement, then rounds its acceleration the way the
 // network does. Name invented.
-void ASPlayerController::MoveOnServer(FLOAT DeltaTime, FVector NewAccel, BYTE bNewJump)
+void ASPlayerController::MoveOnServer(BYTE bNewJump, FLOAT DeltaTime, FVector NewAccel)
 {
     bPressedJump = bNewJump;
     eventScriptMyProcessMove(DeltaTime, NewAccel);

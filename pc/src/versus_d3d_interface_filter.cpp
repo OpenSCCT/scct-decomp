@@ -9,7 +9,10 @@ struct FFilterVertex {
     FFilterOffset UV[4];                // 0x10
 };
 
+// FD3DRenderInterface::FilterTexture
 // Draws Source into Dest once for each group of four samples. The pixel shader averages the four.
+// FAKEMATCH: the original is 0x66bb0, not matched yet. The body has the retail size and steps; six
+// instructions of the first loop add their two address registers in the other order.
 void FD3DRenderInterface::FilterTexture(IDirect3DTexture8 *Dest, IDirect3DTexture8 *Source,
     DWORD NumSamples, const FFilterOffset *Offsets, DWORD DivideX, DWORD DivideY,
     const FScreenRect *DestRect, const FScreenRect *SourceRect)

@@ -89,7 +89,7 @@ struct FVector {
     }
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
     FVector operator+=(const FVector &V);
-    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
+    FLOAT Size() const { return (FLOAT)sqrt((X * X) + (Y * Y) + (Z * Z)); }
     UBOOL Normalize();
 };
 

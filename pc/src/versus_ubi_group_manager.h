@@ -87,6 +87,9 @@ typedef ExtAlloc::list<UbiGroupMessage*> UbiGroupMessageList;
 
 // UbiGroupManager: every group the player is in, with the messages that go in and out. A member
 // is found by its name and the two numbers of UbiGroupMember.
+//
+// guess: a group is one server behind the library's router and its members are the services that
+// run on it. The clients in versus_ubi_router_services.h see this class as ServiceProxy.
 class UbiGroupManager : public virtual ExtAlloc::OverrideAllocOperators {
 public:
     UbiGroupManager( UbiConnection* InConnection, UbiSocket* InSocket, const char* InName,
@@ -99,6 +102,7 @@ public:
     unsigned short FindMember( unsigned short Group, const char* Name, unsigned short A,
         unsigned short B );
     bool GetOwnName( unsigned short Group, char* Name );
+    bool AddGroup( unsigned short Group, const char* Name, unsigned short Port );
     bool RemoveGroup( unsigned short Group );
     bool RemoveAllGroups();
     bool AddMember( unsigned short Group, const char* Name, int, unsigned short A,

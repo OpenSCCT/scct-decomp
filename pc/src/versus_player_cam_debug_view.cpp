@@ -21,14 +21,10 @@ void ASPlayerCam::GetDebugView(UBOOL bUnused, FVector &OutLocation, FRotator &Ou
     }
     if (DebugCamMode == DCM_Fixed && m_EPC->SPawnType != 1)
         return;
-    if (bUpdate) {
-        if (!Target)
-            return;
-        if (Target->Mesh && Target->MeshInstance && !Level->Pauser) {
-            m_sam = Target;
-            UpdateCamera();
-            m_rotatedSam = 0;
-        }
+    if (bUpdate && Target && Target->Mesh && Target->MeshInstance && !Level->Pauser) {
+        m_sam = Target;
+        UpdateCamera();
+        m_rotatedSam = 0;
     }
     if (Target) {
         if (DebugCamMode != DCM_Fixed)

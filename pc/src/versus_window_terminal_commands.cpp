@@ -162,7 +162,7 @@ void WTerminal::TypeChar(TCHAR Char)
         }
     } else if (Char == '\r' && Length > 1) {
         Display.ReplaceSelection(Typing);
-        Display.ReplaceSelection(L"\r\n");
+        Display.ReplaceSelection(L"\r\n>");
         TCHAR Command[256];
         appStrcpy(Command, Typing + 1);
         appStrcpy(Typing, L">");

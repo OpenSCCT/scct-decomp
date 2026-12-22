@@ -54,13 +54,18 @@ private:
 };
 
 template <class T>
-class clPointerListBase {
+class clPointerListStorage {
 public:
     void* Header;
 };
 
 template <class T>
-class clPointerList : public clPointerListBase<T>, public virtual ExtAlloc::OverrideAllocOperators {
+class clPointerListBase
+    : public clPointerListStorage<T>, public virtual ExtAlloc::OverrideAllocOperators {
+};
+
+template <class T>
+class clPointerList : public clPointerListBase<T> {
 public:
     clPointerList();
     virtual ~clPointerList();

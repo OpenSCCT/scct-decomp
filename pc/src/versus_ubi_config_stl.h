@@ -1421,7 +1421,8 @@ namespace _STL {
             if ( _M_key_compare( KeyOfValue()( Value ), _S_key( Position._M_node ) ) ) {
                 return _M_insert( Position._M_node, Position._M_node, Value );
             } else {
-                bool bPositionLess = _M_key_compare( _S_key( Position._M_node ), KeyOfValue()( Value ) );
+                bool bPositionLess
+                    = _M_key_compare( _S_key( Position._M_node ), KeyOfValue()( Value ) );
 
                 if ( bPositionLess == false ) {
                     return Position;
@@ -1470,7 +1471,8 @@ namespace _STL {
                 bool bPositionLess = !bValueLess;
 
                 if ( !bValueLess ) {
-                    bPositionLess = _M_key_compare( _S_key( Position._M_node ), KeyOfValue()( Value ) );
+                    bPositionLess
+                        = _M_key_compare( _S_key( Position._M_node ), KeyOfValue()( Value ) );
                 }
                 if ( !bValueLess && bPositionLess
                     && ( After._M_node == _M_header._M_data

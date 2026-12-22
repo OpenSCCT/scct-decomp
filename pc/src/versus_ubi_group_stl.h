@@ -1,6 +1,6 @@
 // versus_ubi_group_stl.h -- the ubi.com library's list and map, with what copying a map needs
 //
-// versus_ubi_stl.h with Rb_tree's copy, a node colour of one byte, increment as an inline
+// versus_ubi_stl.h with the copies of Rb_tree and map, a node colour of one byte, increment as an inline
 // template member and distance dispatched on the iterator's category.
 
 #ifndef VERSUS_UBI_GROUP_STL_H
@@ -1219,6 +1219,11 @@ namespace ExtAlloc {
         public virtual OverrideAllocOperators {
     public:
         map()
+        {
+        }
+
+        map( const map<K, T, Compare>& Other )
+            : _STL::map<K, T, Compare, Allocator<_STL::pair<const K, T> > >( Other )
         {
         }
     };

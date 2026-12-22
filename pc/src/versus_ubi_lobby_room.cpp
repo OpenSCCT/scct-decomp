@@ -1,6 +1,6 @@
 // versus_ubi_lobby_room.cpp -- the ubi.com lobby client hands the description of a room to the game
 
-#include "versus_ubi_lobby_events.h"
+#include "versus_ubi_lobby_room.h"
 
 extern "C" void* __cdecl memset( void* To, int Value, unsigned int Size );
 
@@ -13,7 +13,7 @@ unsigned short LobbyClient::ReadLeft()
     unsigned short MessageType;
     unsigned short Kind;
 
-    Message->Data->GetNumber( &MessageType, 0 );
+    Message->Data->GetShort( &MessageType, 0 );
     Message->Data->GetList( &Values, 1 );
     if ( Message == 0 ) {
         return 0;
@@ -21,7 +21,7 @@ unsigned short LobbyClient::ReadLeft()
     if ( MessageType != 0x36 ) {
         return 0;
     }
-    Values.GetNumber( &Kind, 0 );
+    Values.GetShort( &Kind, 0 );
     return Kind;
 }
 
@@ -54,7 +54,7 @@ bool LobbyClient::OnMessage36()
     char Field_13[129];
 
     WaitFor( 0x36 );
-    Message->Data->GetNumber( &MessageType, 0 );
+    Message->Data->GetShort( &MessageType, 0 );
     Message->Data->GetList( &Values, 1 );
     if ( Message == 0 ) {
         return false;

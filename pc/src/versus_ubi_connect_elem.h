@@ -170,6 +170,8 @@ public:
     int Error;
 };
 
+extern bool GRandomSeeded;                  // true once the random numbers were seeded
+
 // clConnectElem: a connection to a service or to another player. Service messages go over a
 // stream, the messages of a game as datagrams.
 class clConnectElem : public virtual ExtAlloc::OverrideAllocOperators {
@@ -203,11 +205,9 @@ private:
     // SeedRandom: seeds the random numbers once in a run.
     static void __stdcall SeedRandom()
     {
-        static bool bSeeded;
-
-        if ( !bSeeded ) {
+        if ( !GRandomSeeded ) {
             srand( time( 0 ) );
-            bSeeded = true;
+            GRandomSeeded = true;
         }
     }
 
