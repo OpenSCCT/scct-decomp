@@ -7683,6 +7683,848 @@
     }
   },
   {
+    "id": "versus-stat-graph-render",
+    "offset": 1265744,
+    "size": 1942,
+    "inputs": [
+      "src/versus_stat_graph_draw.cpp",
+      "src/versus_stat_graph_render.h",
+      "src/versus_stat_graph.h",
+      "src/versus_stat_graph_render_link.cpp",
+      "src/versus_canvas_draw_tile_link.cpp",
+      "src/versus_build.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/unreal_types.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/versus_canvas.h",
+      "src/unreal_object.h",
+      "src/unreal_name.h",
+      "src/unreal_math.h",
+      "src/versus_canvas_util.h",
+      "src/versus_canvas_matrix.h",
+      "src/versus_matrix_types.h",
+      "src/versus_plane.h",
+      "src/versus_output_device.h",
+      "src/versus_viewport_types.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_texture_format.h",
+      "src/versus_canvas_style.cpp",
+      "src/versus_canvas_materials.h",
+      "src/versus_material.h",
+      "src/versus_global_temp_objects.h",
+      "src/versus_construct_object.h",
+      "src/versus_object_factory.h",
+      "src/versus_canvas_render.cpp"
+    ],
+    "rebuilt_symbol": "?Render@FStatGraph@@QAEXPAVUViewport@@PAVFRenderInterface@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_stat_graph_draw_70lx.obj src/versus_stat_graph_draw.cpp",
+    "identification": "Draws the statistics graph: updates its counters, then draws the background, the axes, the key text and the history of every line. The class and method name come from the string FStatGraph::Render that the Versus editor build carries for this function; the member and local names (ValueRange, BackgroundColor, bFilter) are invented.",
+    "link_bindings": {
+      "__ehhandler$?Render@FStatGraph@@QAEXPAVUViewport@@PAVFRenderInterface@@@Z": {
+        "va": 280853835,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GStats@@3VFStats@@A+0x30": {
+        "va": 281802368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@4f800000": {
+        "va": 281086500,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@447a0000": {
+        "va": 281086736,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GStats@@3VFStats@@A+0x48": {
+        "va": 281802392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSecondsPerCycle@@3NA": {
+        "va": 281483992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@ABV0@@Z": {
+        "va": 277890624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddDataPoint@FStatGraph@@QAEXVFString@@MK@Z": {
+        "va": 279136720,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FCanvasUtil@@QAE@PAVFRenderTarget@@PAVFRenderInterface@@@Z": {
+        "va": 278993616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x8": {
+        "va": 281849124,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GError@@3PAVFOutputDevice@@A": {
+        "va": 281483944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjTransientPkg@@3PAVUObject@@A": {
+        "va": 281617844,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UConstantColor@@2VUClass@@A": {
+        "va": 281818120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": {
+        "va": 277992320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UConstantColor@@2VUClass@@A+0x104": {
+        "va": 281818380,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GGlobalTempObjects@@3PAVUGlobalTempObjects@@A": {
+        "va": 281617728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x4": {
+        "va": 281849120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UFinalBlend@@2VUClass@@A": {
+        "va": 281822320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UFinalBlend@@2VUClass@@A+0x104": {
+        "va": 281822580,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41c00000": {
+        "va": 281087888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41400000": {
+        "va": 281087208,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z": {
+        "va": 278917888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41a00000": {
+        "va": 281086892,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawLine@FCanvasUtil@@QAEXMMMMUFColor@@@Z": {
+        "va": 278994304,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Caps@FString@@QBE?AV1@XZ": {
+        "va": 278135664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 281086248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InStr@FString@@QBEHPBGK@Z": {
+        "va": 277936272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__wcsstr": {
+        "va": 280884144,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@PLNMIPHE@?$AA?$CF?$AAs?$AA?3?$AA?5?$AA?$CF?$AAf?$AA?$AA@": {
+        "va": 281311052,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@42000000": {
+        "va": 281086748,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Brighten@FColor@@QBE?AU1@M@Z": {
+        "va": 278500112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WrappedPrintf@UCanvas@@QAAXPAVUFont@@KPBGZZ": {
+        "va": 278923472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@4e6e6b28": {
+        "va": 281086884,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@ba83126f": {
+        "va": 281086540,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3a83126f": {
+        "va": 281086536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FCanvasUtil@@6B@": {
+        "va": 281032656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Flush@FCanvasUtil@@QAEXXZ": {
+        "va": 278994016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_135050@@YAXPAVFStatGraph@@PAVUViewport@@PAVFRenderInterface@@@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
+        "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
+        "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
+        "?DrawLine_WhiteTexture_Guard@@3KA",
+        "?Escape@@YAXPAX@Z",
+        "?ExternalAddLine@@YAXPAXABVFString@@UFColor@@MM@Z",
+        "?FLogTwo@@YAEK@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@K@Z",
+        "?GAmbientLight@@3PAUFVector@@A",
+        "?GCRCTable@@3PAKA",
+        "?GCacheCounter@@3_KA",
+        "?GEmptyTCHAR@@3PAGA",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GGlobalTempObjects@@3PAVUGlobalTempObjects@@A",
+        "?GHSVWhite@@3PAUFVector@@A",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjTransientPkg@@3PAVUObject@@A",
+        "?GSecondsPerCycle@@3NA",
+        "?GStatGraphFilters@@3V?$TArray@VFString@@@@A",
+        "?GStats@@3VFStats@@A",
+        "?GetCacheId@FTexture@@UAE_KXZ",
+        "?GetCacheId@FVertexStream@@UAE_KXZ",
+        "?GetFormat@FTexture@@UAEEXZ",
+        "?GetHeight@FTexture@@UAEHXZ",
+        "?GetRevision@FTexture@@UAEHXZ",
+        "?GetUClamp@FTexture@@UAEEXZ",
+        "?GetVClamp@FTexture@@UAEEXZ",
+        "?GetWidth@FTexture@@UAEHXZ",
+        "?Init@FCanvasUtil@@QAEXPAVFRenderInterface@@MM@Z",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?PrivateStaticClass@UCombiner@@2VUClass@@A",
+        "?PrivateStaticClass@UConstantColor@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@ULitSpecularMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UProxyBitmapMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UShader@@2VUClass@@A",
+        "?PrivateStaticClass@UTexture@@2VUClass@@A",
+        "?Realloc@FArray@@QAEXH@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Slot08@FTexture@@UAEXXZ",
+        "?Slot0c@FTexture@@UAEXXZ",
+        "?Slot10@FTexture@@UAEXXZ",
+        "?Slot14@FTexture@@UAEXXZ",
+        "?Slot18@FTexture@@UAEXXZ",
+        "?Slot24@FTexture@@UAEXXZ",
+        "?Slot28@FTexture@@UAEXXZ",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?WrappedPrintf@UCanvas@@QAAXPAVUFont@@KPBGZZ",
+        "?appSprintf@@YAHPAGPBGZZ",
+        "___CxxFrameHandler",
+        "__allmul",
+        "__allshl",
+        "__except_list",
+        "__ftol2",
+        "__imp___wcsicmp",
+        "__imp__floor",
+        "__imp__memmove",
+        "__imp__towupper",
+        "__imp__wcsstr"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$?Render@FStatGraph@@QAEXPAVUViewport@@PAVFRenderInterface@@@Z"
+        ],
+        [
+          72,
+          "abs",
+          "?GStats@@3VFStats@@A+0x30"
+        ],
+        [
+          90,
+          "abs",
+          "__real@4f800000"
+        ],
+        [
+          96,
+          "abs",
+          "__real@447a0000"
+        ],
+        [
+          102,
+          "abs",
+          "?GStats@@3VFStats@@A+0x48"
+        ],
+        [
+          114,
+          "abs",
+          "?GSecondsPerCycle@@3NA"
+        ],
+        [
+          133,
+          "rel32",
+          "??0FString@@QAE@ABV0@@Z"
+        ],
+        [
+          139,
+          "rel32",
+          "?AddDataPoint@FStatGraph@@QAEXVFString@@MK@Z"
+        ],
+        [
+          181,
+          "rel32",
+          "??0FCanvasUtil@@QAE@PAVFRenderTarget@@PAVFRenderInterface@@@Z"
+        ],
+        [
+          246,
+          "abs",
+          "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x8"
+        ],
+        [
+          256,
+          "abs",
+          "?GError@@3PAVFOutputDevice@@A"
+        ],
+        [
+          269,
+          "abs",
+          "?GObjTransientPkg@@3PAVUObject@@A"
+        ],
+        [
+          275,
+          "abs",
+          "?PrivateStaticClass@UConstantColor@@2VUClass@@A"
+        ],
+        [
+          280,
+          "rel32",
+          "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z"
+        ],
+        [
+          296,
+          "abs",
+          "?PrivateStaticClass@UConstantColor@@2VUClass@@A+0x104"
+        ],
+        [
+          305,
+          "abs",
+          "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x8"
+        ],
+        [
+          311,
+          "abs",
+          "?GGlobalTempObjects@@3PAVUGlobalTempObjects@@A"
+        ],
+        [
+          325,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          334,
+          "abs",
+          "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x8"
+        ],
+        [
+          340,
+          "abs",
+          "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x4"
+        ],
+        [
+          348,
+          "abs",
+          "?GError@@3PAVFOutputDevice@@A"
+        ],
+        [
+          361,
+          "abs",
+          "?GObjTransientPkg@@3PAVUObject@@A"
+        ],
+        [
+          367,
+          "abs",
+          "?PrivateStaticClass@UFinalBlend@@2VUClass@@A"
+        ],
+        [
+          372,
+          "rel32",
+          "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z"
+        ],
+        [
+          388,
+          "abs",
+          "?PrivateStaticClass@UFinalBlend@@2VUClass@@A+0x104"
+        ],
+        [
+          397,
+          "abs",
+          "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x4"
+        ],
+        [
+          403,
+          "abs",
+          "?GGlobalTempObjects@@3PAVUGlobalTempObjects@@A"
+        ],
+        [
+          417,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          426,
+          "abs",
+          "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x4"
+        ],
+        [
+          446,
+          "abs",
+          "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x8"
+        ],
+        [
+          464,
+          "abs",
+          "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x4"
+        ],
+        [
+          470,
+          "abs",
+          "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x8"
+        ],
+        [
+          478,
+          "abs",
+          "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x4"
+        ],
+        [
+          520,
+          "abs",
+          "__real@41c00000"
+        ],
+        [
+          526,
+          "abs",
+          "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x4"
+        ],
+        [
+          547,
+          "abs",
+          "__real@41c00000"
+        ],
+        [
+          560,
+          "abs",
+          "__real@41400000"
+        ],
+        [
+          573,
+          "abs",
+          "__real@41400000"
+        ],
+        [
+          581,
+          "rel32",
+          "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z"
+        ],
+        [
+          599,
+          "abs",
+          "__real@41c00000"
+        ],
+        [
+          628,
+          "abs",
+          "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x4"
+        ],
+        [
+          654,
+          "abs",
+          "__real@41400000"
+        ],
+        [
+          670,
+          "abs",
+          "__real@41a00000"
+        ],
+        [
+          678,
+          "rel32",
+          "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z"
+        ],
+        [
+          746,
+          "rel32",
+          "?DrawLine@FCanvasUtil@@QAEXMMMMUFColor@@@Z"
+        ],
+        [
+          800,
+          "rel32",
+          "?DrawLine@FCanvasUtil@@QAEXMMMMUFColor@@@Z"
+        ],
+        [
+          917,
+          "rel32",
+          "?Caps@FString@@QBE?AV1@XZ"
+        ],
+        [
+          940,
+          "rel32",
+          "?Caps@FString@@QBE?AV1@XZ"
+        ],
+        [
+          956,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          964,
+          "rel32",
+          "?InStr@FString@@QBEHPBGK@Z"
+        ],
+        [
+          981,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          998,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          1161,
+          "rel32",
+          "?Caps@FString@@QBE?AV1@XZ"
+        ],
+        [
+          1184,
+          "rel32",
+          "?Caps@FString@@QBE?AV1@XZ"
+        ],
+        [
+          1202,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          1218,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          1226,
+          "abs",
+          "__imp__wcsstr"
+        ],
+        [
+          1253,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          1279,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          1296,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          1332,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          1354,
+          "abs",
+          "??_C@_1O@PLNMIPHE@?$AA?$CF?$AAs?$AA?3?$AA?5?$AA?$CF?$AAf?$AA?$AA@"
+        ],
+        [
+          1360,
+          "rel32",
+          "?appSprintf@@YAHPAGPBGZZ"
+        ],
+        [
+          1384,
+          "abs",
+          "__real@42000000"
+        ],
+        [
+          1413,
+          "rel32",
+          "?Brighten@FColor@@QBE?AU1@M@Z"
+        ],
+        [
+          1438,
+          "rel32",
+          "?WrappedPrintf@UCanvas@@QAAXPAVUFont@@KPBGZZ"
+        ],
+        [
+          1447,
+          "abs",
+          "__real@4e6e6b28"
+        ],
+        [
+          1461,
+          "abs",
+          "__real@ba83126f"
+        ],
+        [
+          1503,
+          "abs",
+          "__real@3a83126f"
+        ],
+        [
+          1518,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1559,
+          "abs",
+          "__real@3a83126f"
+        ],
+        [
+          1574,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1721,
+          "rel32",
+          "?DrawLine@FCanvasUtil@@QAEXMMMMUFColor@@@Z"
+        ],
+        [
+          1812,
+          "abs",
+          "??_7FCanvasUtil@@6B@"
+        ],
+        [
+          1832,
+          "rel32",
+          "?Flush@FCanvasUtil@@QAEXXZ"
+        ],
+        [
+          1877,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          1905,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?Render@FStatGraph@@QAEXPAVUViewport@@PAVFRenderInterface@@@Z": 268447083,
+        "?GStats@@3VFStats@@A+0x30": 268446808,
+        "__real@4f800000": 268447920,
+        "__real@447a0000": 268447916,
+        "?GStats@@3VFStats@@A+0x48": 268446832,
+        "?GSecondsPerCycle@@3NA": 268446758,
+        "??0FString@@QAE@ABV0@@Z": 268446736,
+        "?AddDataPoint@FStatGraph@@QAEXVFString@@MK@Z": 268443200,
+        "??0FCanvasUtil@@QAE@PAVFRenderTarget@@PAVFRenderInterface@@@Z": 268444000,
+        "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x8": 268451860,
+        "?GError@@3PAVFOutputDevice@@A": 268446752,
+        "?GObjTransientPkg@@3PAVUObject@@A": 268446757,
+        "?PrivateStaticClass@UConstantColor@@2VUClass@@A": 268446772,
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": 268446787,
+        "?PrivateStaticClass@UConstantColor@@2VUClass@@A+0x104": 268447032,
+        "?GGlobalTempObjects@@3PAVUGlobalTempObjects@@A": 268446753,
+        "?Add@FArray@@QAEHHH@Z": 268446739,
+        "?LastResult@CanvasStyle@@3PAVUMaterial@@A+0x4": 268451856,
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A": 268446773,
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A+0x104": 268447033,
+        "__real@41c00000": 268447912,
+        "__real@41400000": 268447908,
+        "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z": 268445360,
+        "__real@41a00000": 268447904,
+        "?DrawLine@FCanvasUtil@@QAEXMMMMUFColor@@@Z": 268444624,
+        "?Caps@FString@@QBE?AV1@XZ": 268441600,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268447820,
+        "?InStr@FString@@QBEHPBGK@Z": 268445088,
+        "??1FString@@QAE@XZ": 268446738,
+        "__imp__wcsstr": 268446799,
+        "??_C@_1O@PLNMIPHE@?$AA?$CF?$AAs?$AA?3?$AA?5?$AA?$CF?$AAf?$AA?$AA@": 268447804,
+        "?appSprintf@@YAHPAGPBGZZ": 268446789,
+        "__real@42000000": 268447900,
+        "?Brighten@FColor@@QBE?AU1@M@Z": 268441888,
+        "?WrappedPrintf@UCanvas@@QAAXPAVUFont@@KPBGZZ": 268446788,
+        "__real@4e6e6b28": 268447896,
+        "__real@ba83126f": 268447892,
+        "__real@3a83126f": 268447888,
+        "__real@3f800000": 268447860,
+        "?Flush@FCanvasUtil@@QAEXXZ": 268444336,
+        "?Remove@FArray@@QAEXHHH@Z": 268446779,
+        "?GMalloc@@3PAVFMalloc@@A": 268446756
+      },
+      "constants": {
+        "__real@4f800000": 4,
+        "__real@447a0000": 4,
+        "__real@41c00000": 4,
+        "__real@41400000": 4,
+        "__real@41a00000": 4,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 2,
+        "__real@42000000": 4,
+        "__real@4e6e6b28": 4,
+        "__real@ba83126f": 4,
+        "__real@3a83126f": 4,
+        "__real@3f800000": 4
+      },
+      "writable_strings": {
+        "??_C@_1O@PLNMIPHE@?$AA?$CF?$AAs?$AA?3?$AA?5?$AA?$CF?$AAf?$AA?$AA@": 14
+      },
+      "exported_vtables": [
+        "??_7FCanvasUtil@@6B@"
+      ]
+    },
+    "ltcg_callees": [
+      "versus-vd-40370",
+      "versus-vd-99310",
+      "versus-vd-1349d0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-stat-graph-render-link",
+        "inputs": [
+          "src/versus_stat_graph_render_link.cpp",
+          "src/versus_stat_graph_render.h",
+          "src/versus_stat_graph.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_stat_graph_render_link_ctx.obj src/versus_stat_graph_render_link.cpp"
+      },
+      {
+        "id": "ctx-versus-canvas-draw-tile-link",
+        "inputs": [
+          "src/versus_canvas_draw_tile_link.cpp",
+          "src/versus_build.h",
+          "src/versus_native_class_types.h",
+          "src/versus_name.h",
+          "src/unreal_types.h",
+          "src/versus_registration_arrays.h",
+          "src/versus_malloc.h",
+          "src/versus_arrays.h",
+          "src/versus_canvas.h",
+          "src/unreal_object.h",
+          "src/unreal_name.h",
+          "src/unreal_math.h",
+          "src/versus_canvas_util.h",
+          "src/versus_canvas_matrix.h",
+          "src/versus_matrix_types.h",
+          "src/versus_plane.h",
+          "src/versus_output_device.h",
+          "src/versus_viewport_types.h",
+          "src/versus_base_texture.h",
+          "src/versus_render_resource.h",
+          "src/versus_texture_format.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_canvas_draw_tile_link_ctx.obj src/versus_canvas_draw_tile_link.cpp"
+      },
+      {
+        "id": "ctx-versus-canvas-style",
+        "inputs": [
+          "src/versus_canvas_style.cpp",
+          "src/versus_build.h",
+          "src/versus_native_class_types.h",
+          "src/versus_name.h",
+          "src/unreal_types.h",
+          "src/versus_registration_arrays.h",
+          "src/versus_malloc.h",
+          "src/versus_arrays.h",
+          "src/versus_canvas.h",
+          "src/unreal_object.h",
+          "src/unreal_name.h",
+          "src/unreal_math.h",
+          "src/versus_canvas_util.h",
+          "src/versus_canvas_matrix.h",
+          "src/versus_matrix_types.h",
+          "src/versus_plane.h",
+          "src/versus_canvas_materials.h",
+          "src/versus_material.h",
+          "src/versus_texture_format.h",
+          "src/versus_global_temp_objects.h",
+          "src/versus_construct_object.h",
+          "src/versus_object_factory.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_canvas_style_ctx.obj src/versus_canvas_style.cpp"
+      },
+      {
+        "id": "ctx-versus-canvas-render",
+        "inputs": [
+          "src/versus_canvas_render.cpp",
+          "src/versus_build.h",
+          "src/versus_canvas_util.h",
+          "src/versus_arrays.h",
+          "src/unreal_types.h",
+          "src/versus_canvas_matrix.h",
+          "src/unreal_math.h",
+          "src/versus_matrix_types.h",
+          "src/versus_plane.h",
+          "src/versus_material.h",
+          "src/unreal_object.h",
+          "src/unreal_name.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_canvas_render_ctx.obj src/versus_canvas_render.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "89e23b3415053944ef0b7b9d1abe37c81856ecebccfccbec8e39f63415a15e98",
+      "inputs_sha256": "111c26993ddfb03dfd15b0b793c60560d72f87b0bba84a3cd6c1037fa387e7cb"
+    }
+  },
+  {
     "id": "versus-vd-1357f0",
     "offset": 1267696,
     "size": 37,
