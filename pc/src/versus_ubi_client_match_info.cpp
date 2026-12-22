@@ -27,14 +27,14 @@ void FUbiClient::StopThread()
 }
 
 // FUbiClient::RequestMatchInfo: has the thread ask the host at this address.
-void FUbiClient::RequestMatchInfo(const ANSICHAR *Address, _WORD Port)
+BYTE FUbiClient::RequestMatchInfo(const ANSICHAR *Address, _WORD Port)
 {
     LoginState = LoginState ? 3 : 1;
     strncpy(ThreadAddress, Address, sizeof(ThreadAddress));
     ThreadPort = Port;
     if (bThreadRunning)
         StopThread();
-    StartThread();
+    return StartThread();
 }
 
 // Scaffolding for the link, not part of the unit.

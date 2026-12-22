@@ -68,6 +68,13 @@ struct FVector {
     FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
     FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
     FVector operator-() const { return FVector(-X, -Y, -Z); }
+    FVector operator+=(const FVector &V)
+    {
+        X += V.X;
+        Y += V.Y;
+        Z += V.Z;
+        return *this;
+    }
     FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
     FLOAT Size() const { return (FLOAT)appSqrt(X * X + Y * Y + Z * Z); }
@@ -75,7 +82,9 @@ struct FVector {
     UBOOL Normalize();
     UBOOL IsZero() const;
     FVector SafeNormal() const;
+    FVector SafeNormalInPlace();
     FRotator Rotation();
+    FVector TransformPointBy(const struct FCoords &Coords) const;
 };
 
 // Angles in units of 1/65536 of a turn.
@@ -106,8 +115,11 @@ struct FCoords {
     FVector ZAxis;
 
     FCoords() {}
+    FCoords &operator*=(const FCoords &Coords);
+    FCoords operator*(const FCoords &Coords) const;
     FCoords operator*(const FRotator &R) const;
     FCoords operator/(const FRotator &R) const;
+    FRotator OrthoRotation() const;
 };
 
 struct FGlobalMath {
@@ -117,7 +129,17 @@ extern FGlobalMath GMath;
 __declspec(dllimport) extern const FVector GMath_UnitZ;  // (0, 0, 1)
 __declspec(dllimport) extern const FVector GMath_Zero;   // the zero vector
 
+#ifndef VERSUS_ROTATOR_VECTOR_CALLED   // set where retail calls the out-of-line copy
 inline FVector FRotator::Vector() { return (GMath.UnitCoords / *this).XAxis; }
+#endif
+
+class FMalloc {
+public:
+    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
+    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
+    virtual void Free(void *Original);
+};
+extern FMalloc *GMalloc;
 
 // The untyped storage of every dynamic array.
 class FArray {
@@ -139,6 +161,15 @@ public:
     ~TArray();
     T &operator()(INT Index) { return ((T *)Data)[Index]; }
     INT Num() const { return ArrayNum; }
+    void Empty()
+    {
+        ArrayNum = 0;
+        if (Data) {
+            GMalloc->Free(Data);
+            Data = 0;
+            ArrayMax = 0;
+        }
+    }
     void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
     void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
 };
@@ -547,7 +578,7 @@ public:
 
     ULevel *GetLevel() const { return XLevel; }
     void SetCollision(UBOOL bNewCollideActors, UBOOL bNewBlockActors, UBOOL bNewBlockPlayers);
-    void FadeChannels(INT Start, INT End, FLOAT Amount);
+    void UnkFunc_109b04d0(INT First, INT Last, FLOAT Step);   // fades animation channels
     void Invalidate();    // name invented
     void eventTriggerEvent(FName EventName, AActor *Other, APawn *EventInstigator);
     void eventUntriggerEvent(FName EventName, AActor *Other, APawn *EventInstigator);
@@ -1020,6 +1051,7 @@ public:
     DECLARE_NATIVE(execCheckIfCanStartSHL)
     DECLARE_NATIVE(execDetectedByMarqueurSpy)
     DECLARE_NATIVE(execFinishReloadAnimation)
+    void StandUp();    // name invented
     void ReinitBecauseOfDivergences();
     BYTE FindHoistClimbType(FVector *ClimbPoint, FVector Start, FVector Direction, INT ClimbType,
                             INT Flags);
@@ -2892,6 +2924,8 @@ public:
 enum { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy, ROLE_Authority };
 enum { TriggerToggle, TriggerControl, UnTriggerOnly };
 enum { SPAWNOFFENSE, SPAWNDEFENSE };
+enum { NM_Standalone, NM_DedicatedServer, NM_ListenServer, NM_Client };
+enum { PHYS_None, PHYS_Walking, PHYS_Falling, PHYS_Rotating, PHYS_Projectile, PHYS_RootMotion };
 enum { EVT_Trigger, EVT_Untrigger, EVT_TriggerUntrigger, EVT_UntriggerTrigger };
 
 // Engine.Level; the ranges between the named members are not recovered here.
@@ -2908,6 +2942,8 @@ public:
     TArray<ASPlayerController *> PlayerControllers;   // name invented
     BYTE                      unk_78[0x190 - 0x78];
     DOUBLE                    TimeSeconds;
+    BYTE                      unk_198[0x3a58 - 0x198];
+    INT                       Ticked;           // name invented
 };
 
 // The result of a trace against the level.

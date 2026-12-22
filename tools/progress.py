@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from images import coff_symbol_offset, file_pe_data, initialized_pe_data, inspect, readonly_pe_data, span
 from link_image import place_function
 from link_coff_code_labels import check_code_labels, with_code_labels
+from link_coff_throw_info import check_throw_info, with_throw_info
 from link_coff_switch_tail import link_switch_tail, switch_tail_site
 from link_box_face_cursor import box_face_export_args, resolve_box_face_cursor
 from link_interior_objects import resolve_interior_objects
@@ -219,6 +220,8 @@ def inputs_digest(folder, unit, image_hash, file_cache=None, callees=()):
         switch_tail_site(unit)
     if "coff_code_labels" in unit:
         check_code_labels(unit)
+    if "coff_throw_info" in unit:
+        check_throw_info(unit)
     if "link_bindings" in unit:
         linker = Path(__file__).with_name("link_image.py" if "ltcg_link" in unit else "link_x86.py")
         validators = [linker]
@@ -230,6 +233,8 @@ def inputs_digest(folder, unit, image_hash, file_cache=None, callees=()):
             validators.append(linker.with_name("link_coff_switch_tail.py"))
         if "coff_code_labels" in unit:
             validators.append(linker.with_name("link_coff_code_labels.py"))
+        if "coff_throw_info" in unit:
+            validators.append(linker.with_name("link_coff_throw_info.py"))
         if "writable_strings" in unit.get("ltcg_link", {}):
             validators.append(linker.with_name("link_writable_strings.py"))
         if "case_selectors" in unit.get("ltcg_link", {}):
@@ -355,6 +360,8 @@ def built_unit_bytes(target, unit, output, original=None):
         switch_tail_site(unit)
     if "coff_code_labels" in unit:
         output = with_code_labels(output, unit)
+    if "coff_throw_info" in unit:
+        output = with_throw_info(output, unit, original)
     if "rebuilt_storage_class" in unit:
         if (type(unit["rebuilt_storage_class"]) is not int or unit["rebuilt_storage_class"] != 3
                 or "rebuilt_symbol" not in unit or "link_bindings" in unit

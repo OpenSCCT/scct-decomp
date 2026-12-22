@@ -1,5 +1,63 @@
 [
   {
+    "id": "versus-skeletal-copy-animation",
+    "offset": 786720,
+    "size": 150,
+    "inputs": [
+      "src/versus_skeletal_copy_animation.cpp"
+    ],
+    "rebuilt_symbol": "?CopyAnimation@USkeletalMeshInstance@@QAEXHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_skeletal_copy_animation_70l.obj src/versus_skeletal_copy_animation.cpp",
+    "identification": "USkeletalMeshInstance: copies the state of one animation channel (0x90-byte entries at 0x100) to another; called by the locomotion code at 0x1c3300 and 0x1c4200. The name is invented from what it does.",
+    "link_bindings": {
+      "?ValidateAnimChannel@USkeletalMeshInstance@@QAEKH@Z": {
+        "va": 278616336,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_CopyAnimation@@YAXPAVUSkeletalMeshInstance@@@Z"
+      ],
+      "stubs": [
+        "?AddZeroed@FArray@@QAGHHH@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z",
+        "?MeshGetInstance@UMesh@@UAEPAVUMeshInstance@@PBVAActor@@@Z",
+        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          27,
+          "rel32",
+          "?ValidateAnimChannel@USkeletalMeshInstance@@QAEKH@Z"
+        ]
+      ],
+      "symbols": {
+        "?ValidateAnimChannel@USkeletalMeshInstance@@QAEKH@Z": 268439824
+      }
+    },
+    "ltcg_callees": [
+      "versus-skeletal-validate-anim-channel"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a4b8d42a8ae95f95fd4605bc81e7671b0a35140e3a1502adffbc13e8f1d7af2e",
+      "inputs_sha256": "fcf329c6e131a0b2929b3a569b072af40e2faea5089c8ecd5053c8976c9e4a98"
+    }
+  },
+  {
     "id": "versus-vd-c01c0",
     "offset": 786880,
     "size": 40,
@@ -639,6 +697,172 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-anim-notify-script-notify",
+    "offset": 789392,
+    "size": 281,
+    "inputs": [
+      "src/versus_anim_notify_script.cpp",
+      "src/versus_core_natives.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_vm_link.cpp",
+      "src/versus_app_memzero.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?Notify@UAnimNotify_Script@@UAEXPAVUMeshInstance@@PAVAActor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_anim_notify_script_70lx.obj src/versus_anim_notify_script.cpp",
+    "identification": "UAnimNotify_Script::Notify (slot of its registered class's vtable; formats __%s__Delegate) and the FindField<UDelegateProperty> it calls. FindField is named from its role.",
+    "link_bindings": {
+      "__ehhandler$?Notify@UAnimNotify_Script@@UAEXPAVUMeshInstance@@PAVAActor@@@Z": {
+        "va": 280854088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z": {
+        "va": 277960912,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 281845340,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BO@JJHAGMME@?$AA_?$AA_?$AA?$CF?$AAs?$AA_?$AA_?$AAD?$AAe?$AAl?$AAe?$AAg?$AAa?$AAt?$AAe?$AA?$AA@": {
+        "va": 281336292,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Printf@FString@@SA?AV1@PBGZZ": {
+        "va": 277945120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 281086248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindField@?$@VUDelegateProperty@@@@YAPAVUDelegateProperty@@PAVUStruct@@PBG@Z": {
+        "va": 278667600,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Notify@@YAXPAVUAnimNotify_Script@@PAVUMeshInstance@@PAVAActor@@@Z"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
+        "?GCmdLine@@3PAGA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GNamesInitialized@@3KA",
+        "?GStaticStringIndex@@3KA",
+        "?GStaticStrings@@3PAY0EAA@GA",
+        "?Printf@FString@@SA?AV1@PBGZZ",
+        "?PrivateStaticClass@UDelegateProperty@@2VUClass@@A",
+        "?appStrfind@@YAPBGPBG0@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp__memmove"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          9,
+          "abs",
+          "__ehhandler$?Notify@UAnimNotify_Script@@UAEXPAVUMeshInstance@@PAVAActor@@@Z"
+        ],
+        [
+          66,
+          "rel32",
+          "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z"
+        ],
+        [
+          85,
+          "rel32",
+          "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z"
+        ],
+        [
+          126,
+          "abs",
+          "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A"
+        ],
+        [
+          143,
+          "abs",
+          "??_C@_1BO@JJHAGMME@?$AA_?$AA_?$AA?$CF?$AAs?$AA_?$AA_?$AAD?$AAe?$AAl?$AAe?$AAg?$AAa?$AAt?$AAe?$AA?$AA@"
+        ],
+        [
+          149,
+          "rel32",
+          "?Printf@FString@@SA?AV1@PBGZZ"
+        ],
+        [
+          176,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          184,
+          "rel32",
+          "?FindField@?$@VUDelegateProperty@@@@YAPAVUDelegateProperty@@PAVUStruct@@PBG@Z"
+        ],
+        [
+          203,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?Notify@UAnimNotify_Script@@UAEXPAVUMeshInstance@@PAVAActor@@@Z": 268440504,
+        "?FindFieldInHash@@YGPAVUObject@@PAVUStruct@@PAUFFieldHash@@VFName@@@Z": 268440112,
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": 268440481,
+        "??_C@_1BO@JJHAGMME@?$AA_?$AA_?$AA?$CF?$AAs?$AA_?$AA_?$AAD?$AAe?$AAl?$AAe?$AAg?$AAa?$AAt?$AAe?$AA?$AA@": 268443688,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268440487,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268443720,
+        "?FindField@?$@VUDelegateProperty@@@@YAPAVUDelegateProperty@@PAVUStruct@@PBG@Z": 268439872,
+        "??1FString@@QAE@XZ": 268440480
+      },
+      "constants": {
+        "??_C@_11LOCGONAA@?$AA?$AA@": 2
+      },
+      "writable_strings": {
+        "??_C@_1BO@JJHAGMME@?$AA_?$AA_?$AA?$CF?$AAs?$AA_?$AA_?$AAD?$AAe?$AAl?$AAe?$AAg?$AAa?$AAt?$AAe?$AA?$AA@": 30
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-core-vm-link",
+        "inputs": [
+          "src/versus_core_vm_link.cpp",
+          "src/versus_core_natives.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_app_memzero.h",
+          "src/versus_malloc.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_core_vm_link_ctx.obj src/versus_core_vm_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e1064d9c331cc39f947c9880a5f3c742aa03ef89d7dbf2f81c9c3e1249954e55",
+      "inputs_sha256": "2a2302135e05ed7bac3c3a33022a2cb9dc8eb60ee87ab4085adbcfc40797ae7b"
     }
   },
   {
@@ -2598,6 +2822,116 @@
     "match": {
       "bytes_sha256": "96ee20363ff5fc173975ce10f8f3f010c15841a86a35408f08c952633213c15c",
       "inputs_sha256": "f75543ce05cb9b7e93f15bb25b4b8a39b0fbb0a210b4f402ab98003a2a9ab125"
+    }
+  },
+  {
+    "id": "versus-find-delegate-property-field",
+    "offset": 794960,
+    "size": 130,
+    "inputs": [
+      "src/versus_anim_notify_script.cpp",
+      "src/versus_core_natives.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_vm_link.cpp",
+      "src/versus_app_memzero.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?FindField@?$@VUDelegateProperty@@@@YAPAVUDelegateProperty@@PAVUStruct@@PBG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_anim_notify_script_70lx.obj src/versus_anim_notify_script.cpp",
+    "identification": "UAnimNotify_Script::Notify (slot of its registered class's vtable; formats __%s__Delegate) and the FindField<UDelegateProperty> it calls. FindField is named from its role.",
+    "link_bindings": {
+      "?IterateToNext@?$TFieldIterator@VUDelegateProperty@@@@QAEXXZ": {
+        "va": 278668160,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp___wcsicmp": {
+        "va": 280884128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 281845340,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Notify@@YAXPAVUAnimNotify_Script@@PAVUMeshInstance@@PAVAActor@@@Z"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
+        "?GCmdLine@@3PAGA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GNamesInitialized@@3KA",
+        "?GStaticStringIndex@@3KA",
+        "?GStaticStrings@@3PAY0EAA@GA",
+        "?Printf@FString@@SA?AV1@PBGZZ",
+        "?PrivateStaticClass@UDelegateProperty@@2VUClass@@A",
+        "?appStrfind@@YAPBGPBG0@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp__memmove"
+      ],
+      "rebuilt_offset": 1344,
+      "rebuilt_address": 268439872,
+      "fields": [
+        [
+          35,
+          "rel32",
+          "?IterateToNext@?$TFieldIterator@VUDelegateProperty@@@@QAEXXZ"
+        ],
+        [
+          49,
+          "abs",
+          "__imp___wcsicmp"
+        ],
+        [
+          69,
+          "abs",
+          "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A"
+        ],
+        [
+          102,
+          "rel32",
+          "?IterateToNext@?$TFieldIterator@VUDelegateProperty@@@@QAEXXZ"
+        ]
+      ],
+      "symbols": {
+        "?IterateToNext@?$TFieldIterator@VUDelegateProperty@@@@QAEXXZ": 268440016,
+        "__imp___wcsicmp": 268440493,
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": 268440481
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-core-vm-link",
+        "inputs": [
+          "src/versus_core_vm_link.cpp",
+          "src/versus_core_natives.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_app_memzero.h",
+          "src/versus_malloc.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_core_vm_link_ctx.obj src/versus_core_vm_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "652cba46d716f6639b3f02fb45c3af6c504197454856641cfbc0e10b74c440b6",
+      "inputs_sha256": "83e3a26e9f564ab4d2203051506127cbf136cdd737ed1be6160697635386850b"
     }
   },
   {
@@ -8473,6 +8807,30 @@
     "match": {
       "bytes_sha256": "ce0dad984ed4f0fc3cab455fe12cbf917ed9d05f39bea2f3c2efbacafbce0ea8",
       "inputs_sha256": "e13e5f550878470d2bf06c71e7f363654f1b9cd90fc08ff61e1ba692f50a96c3"
+    }
+  },
+  {
+    "id": "versus-small-leaf-0caff0",
+    "offset": 831472,
+    "size": 45,
+    "rebuilt_symbol": "?Unk_109caff0@UnkType_109caff0@@QAEXXZ",
+    "inputs": [
+      "src/versus_small_leaf_functions.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_small_leaf_functions.obj src/versus_small_leaf_functions.cpp",
+    "identification": "Complete Versus function at file offset 0x0caff0 (VA 0x109caff0): walks the 12-byte elements at this+0xdc and copies +4 to +8 in the first element where they differ. It makes no call and names no global. The names are invented placeholders.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+    },
+    "match": {
+      "bytes_sha256": "c9e8381b446afbb812e6a6e38407f13e72b0d05ad3d10ec7a4e8c102f5204a01",
+      "inputs_sha256": "c3eb35fde2d2978444fa2471c1e0df49e28e21eb78eb4dc9bd6f637f8525110f"
     }
   },
   {
@@ -29359,30 +29717,6 @@
         "/GF-"
       ],
       "basis": "evidence/versus-stats-render.md"
-    }
-  },
-  {
-    "id": "versus-small-leaf-0caff0",
-    "offset": 831472,
-    "size": 45,
-    "rebuilt_symbol": "?Unk_109caff0@UnkType_109caff0@@QAEXXZ",
-    "inputs": [
-      "src/versus_small_leaf_functions.cpp"
-    ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_small_leaf_functions.obj src/versus_small_leaf_functions.cpp",
-    "identification": "Complete Versus function at file offset 0x0caff0 (VA 0x109caff0): walks the 12-byte elements at this+0xdc and copies +4 to +8 in the first element where they differ. It makes no call and names no global. The names are invented placeholders.",
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
-      "flags": [
-        "/O2"
-      ],
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
-    },
-    "match": {
-      "bytes_sha256": "c9e8381b446afbb812e6a6e38407f13e72b0d05ad3d10ec7a4e8c102f5204a01",
-      "inputs_sha256": "c3eb35fde2d2978444fa2471c1e0df49e28e21eb78eb4dc9bd6f637f8525110f"
     }
   }
 ]

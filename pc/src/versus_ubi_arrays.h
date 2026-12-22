@@ -18,6 +18,7 @@ public:
     }
     INT Add(INT Count, INT ElementSize);
     INT AddZeroed(INT ElementSize, INT Count);
+    void ZeroItems(INT Index, INT Count, INT ElementSize);
     void Insert(INT Index, INT Count, INT ElementSize);
     void Remove(INT Index, INT Count, INT ElementSize);
     void Empty(INT ElementSize, INT Slack);
@@ -35,6 +36,11 @@ public:
     T &operator()(INT Index) { return ((T *)Data)[Index]; }
     const T &operator()(INT Index) const { return ((T *)Data)[Index]; }
     INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
+    void InsertZeroed(INT Index, INT Count = 1)
+    {
+        FArray::Insert(Index, Count, sizeof(T));
+        FArray::ZeroItems(Index, Count, sizeof(T));
+    }
     void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
     void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
     INT AddItem(const T &Item)
@@ -54,6 +60,7 @@ public:
     ~FString();
     FString &operator=(const FString &Other);
     FString &operator+=(const TCHAR *Str);
+    void Empty();
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 
     void *Data;

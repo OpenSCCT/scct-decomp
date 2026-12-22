@@ -63,26 +63,27 @@ struct FVector {
     FLOAT X, Y, Z;
 
     FVector() {}
-#ifndef E33_NOCOPY
     FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-#endif
-#ifdef E33_ASSIGN
-    FVector &operator=(const FVector &V) { X = V.X; Y = V.Y; Z = V.Z; return *this; }
-#endif
-#ifdef E33_PLUS
-    FVector operator+=(const FVector &V) { X += V.X; Y += V.Y; Z += V.Z; return *this; }
-#endif
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
     FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
     FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
     FVector operator-() const { return FVector(-X, -Y, -Z); }
+    FVector operator+=(const FVector &V)
+    {
+        X += V.X;
+        Y += V.Y;
+        Z += V.Z;
+        return *this;
+    }
     FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
     FLOAT Size() const { return (FLOAT)appSqrt(X * X + Y * Y + Z * Z); }
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
     UBOOL IsZero() const;
     FVector SafeNormal() const;
+    FVector SafeNormalInPlace();
     FRotator Rotation();
+    FVector TransformPointBy(const struct FCoords &Coords) const;
 };
 
 // Angles in units of 1/65536 of a turn.
@@ -113,8 +114,11 @@ struct FCoords {
     FVector ZAxis;
 
     FCoords() {}
+    FCoords &operator*=(const FCoords &Coords);
+    FCoords operator*(const FCoords &Coords) const;
     FCoords operator*(const FRotator &R) const;
     FCoords operator/(const FRotator &R) const;
+    FRotator OrthoRotation() const;
 };
 
 struct FGlobalMath {
@@ -327,6 +331,7 @@ class ASBasePawn;
 class ASBasicGamePlayObject;
 class ASBombTargetInteraction;
 class ASBombTargetObjectiveTrigger;
+class ASCamNetwork;
 class ASComputerInteraction;
 class ASCoronaLight;
 class ASDisk;
@@ -334,6 +339,7 @@ class ASFlag;
 class ASGPOControl;
 class ASGadBomb;
 class ASGadMultiMinesLauncher;
+class ASGadTorche;
 class ASGadTorcheLaser;
 class ASGadget;
 class ASGamePlayObject;
@@ -346,13 +352,17 @@ class ASLaserBeam;
 class ASLogManager;
 class ASObjective;
 class ASObjectiveTrigger;
+class ASOrientableObject;
+class ASPAWNDEFENSE;
 class ASPickupInteraction;
 class ASPlayerCam;
 class ASPlayerController;
 class ASRJ45Checker;
 class ASSavedMove;
+class ASStickyCam;
 class ASTriggerLight;
 class ASWeapon;
+class ASWeaponDefenseDummy;
 class ASecurity;
 class AShadowProjector;
 class ASkyZoneInfo;
@@ -374,6 +384,7 @@ class UObjectPool;
 class UParticleEmitter;
 class UPlayer;
 class UPlayerInput;
+class UPrimitive;
 class USXBoxLiveRef;
 class USound;
 class UStaticMesh;
@@ -520,6 +531,16 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
     ULevel *GetLevel() const { return XLevel; }
     FRotator GetViewRotation();
+    void SetDrawScale3D(FVector NewScale3D);
+    UBOOL IsOwnedBy(const AActor *Other) const
+    {
+        for (const AActor *Arg = this; Arg; Arg = Arg->Owner)
+            if (Arg == Other)
+                return 1;
+        return 0;
+    }
+    struct FCheckResult TraceBone(FVector TraceEnd, FVector TraceStart, bool bTraceActors,
+                                  bool bGetMaterial);
 
     virtual void VirtualSlot22();
     virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
@@ -544,7 +565,7 @@ public:
     virtual void VirtualSlot41();
     virtual void VirtualSlot42();
     virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
+    virtual UPrimitive *GetPrimitive();
     virtual void VirtualSlot45();
     virtual void VirtualSlot46();
     virtual void VirtualSlot47();
@@ -2200,6 +2221,13 @@ public:
     UBOOL LoadCameraParameters(INT Mode);
     FString GetCamModeStringFromEnum(INT Mode);
     void UpdateView(FRotator Rot);
+    void __stdcall UpdateCamera();
+    INT SmoothAngle(INT Current, INT Target, FLOAT Speed, FLOAT DeltaTime);
+    void GetControllerView(FVector &OutLocation, FRotator &OutRotation);
+    void GetDebugView(UBOOL bUnused, FVector &OutLocation, FRotator &OutRotation, UBOOL bUpdate);
+    void GetView(FVector &OutLocation, FRotator &OutRotation);
+    FVector TraceFromTarget(const FVector &Start, const FVector &End, const FVector &Extent,
+                            DWORD TraceFlags);
 
     ECamParam m_camParam[35];
     BYTE m_camMode;
@@ -2487,6 +2515,101 @@ public:
     FRotator offset;
 };
 
+// SBase.SPAWNDEFENSE: 0xb80 bytes
+class ASPAWNDEFENSE : public ASBasePawn {
+public:
+    BITFIELD bDebug : 1;
+    ASWeaponDefenseDummy *WeaponDummy;
+    BITFIELD bLaserOn : 1;
+    FLOAT CrouchingBob;
+    FLOAT WalkingBob;
+    ASGadTorche *Torche;
+    ASGadTorcheLaser *TorcheLaser;
+    FLOAT BaseCrouchEyeHeight;
+};
+
+// SBase.SOrientableObject: 0x3a8 bytes
+class ASOrientableObject : public ASBasicGamePlayObject {
+public:
+    FVector PitchConstraint;
+    FVector YawConstraint;
+    FVector RollConstraint;
+    INT iReplicatedPitch;
+    INT iReplicatedYaw;
+    INT iPitch;
+    INT iYaw;
+    FLOAT LastSoundUpdate;
+    USound *RotationSound;
+    USound *ActivationSound;
+    USound *DesactivationSound;
+    USound *ZoomSoundIn;
+    USound *ZoomSoundOut;
+    BITFIELD bPlayRotationSound : 1;
+    BITFIELD bPlayZoomInSound : 1;
+    BITFIELD bPlayZoomOutSound : 1;
+    FLOAT fVisionFOV;
+    FLOAT fOldVisionFOV;
+    FLOAT fMinFOV;
+    FLOAT fMaxFOV;
+    FLOAT fCoeffZoomSpeed;
+};
+
+// SBase.SStickyCam: 0x3c0 bytes
+class ASStickyCam : public ASOrientableObject {
+public:
+    FLOAT fDateLastCheck;
+    INT Smoke_NbDoses;
+    FLOAT Smoke_RefillRate;
+    FLOAT Smoke_ReusabilityPeriod;
+    INT NextUseTime;
+    USound *SpawnGasSound;
+};
+
+// SBase.SCamNetwork: 0x438 bytes
+class ASCamNetwork : public ASStickyCam {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    ASCamNetwork *NextCam;
+    ASCamNetwork *PrevCam;
+    FString CamName;
+    BITFIELD bFirstCam : 1;
+    FString tCamAlreadyInUse;
+    ASBasePawn *aUsedByPawn;
+    INT iCurrentVisionMode;
+    INT iChangeToThisVisionMode;
+    INT iReplicatedVisionMode;
+    FLOAT ReloadTime;
+    INT BaseDamage;
+    FLOAT RateOfFire;
+    INT EnergyNeeded;
+    INT EnergyLevelMax;
+    INT EnergyRefillAmount;
+    FLOAT EnergyLevel;
+    FLOAT EnergyRefill;
+    FLOAT LastShot;
+    INT MuzzleCount;
+    INT MyMuzzleCount;
+    USound *FireSingleShotSound;
+    USound *EmptySound;
+    UMaterial *mEMF;
+    UMaterial *mMotion;
+    UMaterial *mOn;
+    UMaterial *mOff;
+};
+
+// SBase.SWeaponDefenseDummy: 0x318 bytes
+class ASWeaponDefenseDummy : public AActor {
+public:
+    INT MuzzleCount;
+    INT MyMuzzleCount;
+    FVector MuzzleLoc;
+    UClass *MuzzleClass;
+    FName MuzzleBone;
+    INT iState;
+};
+
 // The enumerated values the units below use, with the packages' names.
 enum { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy, ROLE_Authority };
 enum { PHYS_Walking = 1 };
@@ -2536,5 +2659,10 @@ typedef char SizeOfASComputerInteraction[sizeof(ASComputerInteraction) == 0x374 
 typedef char SizeOfASBombTargetInteraction[sizeof(ASBombTargetInteraction) == 0x374 ? 1 : -1];
 typedef char SizeOfASWeapon[sizeof(ASWeapon) == 0x37c ? 1 : -1];
 typedef char SizeOfASGoggleBeam[sizeof(ASGoggleBeam) == 0x308 ? 1 : -1];
+typedef char SizeOfASPAWNDEFENSE[sizeof(ASPAWNDEFENSE) == 0xb80 ? 1 : -1];
+typedef char SizeOfASOrientableObject[sizeof(ASOrientableObject) == 0x3a8 ? 1 : -1];
+typedef char SizeOfASStickyCam[sizeof(ASStickyCam) == 0x3c0 ? 1 : -1];
+typedef char SizeOfASCamNetwork[sizeof(ASCamNetwork) == 0x438 ? 1 : -1];
+typedef char SizeOfASWeaponDefenseDummy[sizeof(ASWeaponDefenseDummy) == 0x318 ? 1 : -1];
 
 #endif // VERSUS_SBASE_ACTOR_LAYOUT_H

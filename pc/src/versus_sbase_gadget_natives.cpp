@@ -1,107 +1,34 @@
-// versus_sbase_gadget_natives.cpp -- SGadget and SGadBomb script natives
-#include "versus_sbase_actor_layout.h"
+// versus_sbase_gadget_natives.cpp -- energy of the sticky camera, touch of the phosphorus grenade
+#include "versus_sbase_items_helpers.h"
 
-struct ASGadget_eventServerDecCharge_Parms {
-    BYTE NbCharge;
-};
-
-struct ASGadget_eventServerAddCharge_Parms {
-    BYTE NbCharge;
-};
-
-inline void ASGadget::eventServerDecCharge(BYTE NbCharge)
+// ComputeEnergyLevel: adds a refill each time the counter passes a whole number.
+void ASCamNetwork::execComputeEnergyLevel(FFrame &Stack, RESULT_DECL)
 {
-    ASGadget_eventServerDecCharge_Parms Parms;
-    Parms.NbCharge = NbCharge;
-    ProcessEvent(FindFunctionChecked(NAME_ServerDecCharge, 0), &Parms, 0);
-}
-
-inline void ASGadget::eventServerAddCharge(BYTE NbCharge)
-{
-    ASGadget_eventServerAddCharge_Parms Parms;
-    Parms.NbCharge = NbCharge;
-    ProcessEvent(FindFunctionChecked(NAME_ServerAddCharge, 0), &Parms, 0);
-}
-
-// The name is invented.
-inline USPersistentData *GetPersistentData() { return GGlobalContext->PersistentData; }
-
-// ASGadget::execSelectNextPadUp: the next gadget the pad-up menu can select
-void ASGadget::execSelectNextPadUp(FFrame &Stack, RESULT_DECL)
-{
+    P_GET_FLOAT(DeltaTime);
     P_FINISH;
-    ASGadget *Gadget = this;
-    while (Gadget && !(Gadget->bActivatable && Gadget->IsAPadUpGadget))
-        Gadget = Gadget->MyGadget;
-    *(ASGadget **)Result = Gadget;
+
+    FLOAT OldRefill = EnergyRefill;
+    EnergyRefill += DeltaTime;
+    if ((INT)EnergyRefill > (INT)OldRefill && EnergyLevelMax > EnergyLevel)
+        EnergyLevel += EnergyRefillAmount;
 }
 
-// ASGadget::execSelectNext: the next gadget the player can select, passing over bombs
-void ASGadget::execSelectNext(FFrame &Stack, RESULT_DECL)
+// ASProjPhospho::ProcessTouch: explodes at once on a pawn, otherwise as any grenade does.
+void ASProjPhospho::ProcessTouch(AActor *Other, const FVector &HitLocation,
+                                 const FVector &HitNormal)
 {
-    P_FINISH;
-    ASGadget *Gadget = this;
-    while (Gadget
-           && (!Gadget->bActivatable || Gadget->IsAPadUpGadget || Cast<ASGadBomb>(Gadget)))
-        Gadget = Gadget->MyGadget;
-    *(ASGadget **)Result = Gadget;
-}
-
-// ASGadget::execCanUse: the gadget is reloaded and charged, or the level is a tutorial
-void ASGadget::execCanUse(FFrame &Stack, RESULT_DECL)
-{
-    INT NumTut, NumTeam;
-    P_FINISH;
-    if (!(Level->TimeSeconds - LastUsed < RefireRate)
-        && (Charge > 0 || GetPersistentData()->eventCurLevelIsTutorial(NumTut, NumTeam)))
-        *(UBOOL *)Result = 1;
-    else
-        *(UBOOL *)Result = 0;
-}
-
-// ASGadget::execDecCharge: also tells the server when this is a client
-void ASGadget::execDecCharge(FFrame &Stack, RESULT_DECL)
-{
-    P_GET_BYTE_OPTX(NbCharge, 1);
-    P_FINISH;
-    Charge -= NbCharge;
-    if (Role < ROLE_Authority)
-        eventServerDecCharge(NbCharge);
-}
-
-// ASGadget::execAddCharge: also tells the server when this is a client
-void ASGadget::execAddCharge(FFrame &Stack, RESULT_DECL)
-{
-    P_GET_BYTE_OPTX(NbCharge, 1);
-    P_FINISH;
-    Charge += NbCharge;
-    if (Role < ROLE_Authority)
-        eventServerAddCharge(NbCharge);
-}
-
-// Whether the pawn is rolling; the name is invented.
-inline UBOOL IsRolling(ASBasePawn *Pawn)
-{
-    return Pawn->sAction >= SA_ROLLING && Pawn->sAction <= SA_ROLL_LAND;
-}
-
-// ASGadBomb::execCanUse
-void ASGadBomb::execCanUse(FFrame &Stack, RESULT_DECL)
-{
-    INT NumTut, NumTeam;
-    P_FINISH;
-    *(UBOOL *)Result = 0;
-    if (Owner && Owner->Physics != PHYS_Walking) {
-        WhyCantUse = 6;
+    if (!bAlreadyRebounded && Owner && Owner == Other)
         return;
+    bAlreadyRebounded = 1;
+    if (IsKindOf(Other, APawn::StaticClass())) {
+        if (Role == ROLE_Authority) {
+            bBounce = 0;
+            setPhysics(PHYS_None, 0, GMath_UnitZ);
+            Explode(Location, GMath_Zero);
+        } else {
+            XLevel->DestroyActor(this, 0);
+        }
+    } else {
+        ASProjGrenade::ProcessTouch(Other, HitLocation, HitNormal);
     }
-    if (Owner && IsRolling((ASBasePawn *)Owner)) {
-        WhyCantUse = 6;
-        return;
-    }
-    if (!(Level->TimeSeconds - LastUsed < RefireRate)
-        && (Charge > 0 || GetPersistentData()->eventCurLevelIsTutorial(NumTut, NumTeam)))
-        *(UBOOL *)Result = 1;
-    else
-        WhyCantUse = 0;
 }

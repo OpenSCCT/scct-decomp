@@ -48,6 +48,11 @@ struct FCriticalSection : public CRITICAL_SECTION {
     ~FCriticalSection() { DeleteCriticalSection(this); }
 };
 
+inline void appStrncpy(TCHAR *Dest, const TCHAR *Src, INT Count)
+{
+    wcsncpy(Dest, Src, Count);
+    Dest[Count - 1] = 0;
+}
 inline INT appStricmp(const TCHAR *A, const TCHAR *B)
 {
     return _wcsicmp(A, B);
@@ -75,6 +80,8 @@ struct FUbiPlayerAddress {
     _WORD Port;
 };
 
+// The engine packs its records to 4 bytes.
+#pragma pack(push, 4)
 struct FUbiPlayer {
     FUbiPlayerAddress Addresses[3];        // 0x0
     FAuthId AuthId;                        // 0x24
@@ -87,6 +94,7 @@ struct FUbiPlayer {
     BYTE unk_72[0x74 - 0x72];
     DOUBLE JoinTime;                       // 0x74
 };
+#pragma pack(pop)
 
 // One ladder standing: the "GEN_", "SPY_" and "SEN_" columns the service keeps.
 struct FUbiStanding {
@@ -135,10 +143,25 @@ struct FRoomCursor {
     FRoomNode *Node;
 };
 
+// The list under the name versus_gameservice.h has for it.
+struct FGameServiceMatchList {
+    struct FGameServiceMatchNode *&Remove(struct FGameServiceMatchNode *&Node);
+    void RemoveAll();
+};
+
 class FRoomList {
 public:
     FRoomList() : bInitialized(0) { Init(); }
     void Init();
+    FRoomNode **Add();
+    FRoomNode *&Remove(FRoomNode *&Node)
+    {
+        FGameServiceMatchList *List = (FGameServiceMatchList *)this;
+        return (FRoomNode *&)List->Remove((FGameServiceMatchNode *&)Node);
+    }
+    void RemoveAll() { ((FGameServiceMatchList *)this)->RemoveAll(); }
+    FRoomNode *Begin() { return Current.Node = Head->Next; }
+    FRoomNode *End() { return Current.Node = Head; }
 
     FRoomNode *Free;
     FRoomNode *Head;
@@ -233,8 +256,9 @@ class FUbiStats {
 public:
     FUbiStats();
     virtual ~FUbiStats();
+    FString GetLanguage();
 
-    BYTE unk_4[0x8 - 0x4];
+    INT Friend;                    // the last one whose status changed
     INT unk_8[3];                  // the room, the group and the lobby of the player asked for
     TCHAR PlayerName[0x10];        // 0x14
     BYTE unk_34[0x38 - 0x34];
@@ -252,6 +276,11 @@ struct FUbiAccount {
     FString Name;
     FString Password;
     _WORD Flags;
+};
+// The accounts own their texts.
+class FUbiAccounts : public TArray<FUbiAccount> {
+public:
+    void Remove(INT Index, INT Count = 1);
 };
 
 // What a player tells the service about its machine.
@@ -375,7 +404,7 @@ public:
 
     BYTE unk_4[0x30 - 0x4];
     class FUbiClient *Client;              // 0x30
-    TArray<FUbiAccount> Accounts;          // 0x34
+    FUbiAccounts Accounts;                 // 0x34
     INT CurrentAccount;                    // 0x40
     BYTE unk_44[0x48 - 0x44];
     TArray<FRoomInfo> Rooms;               // 0x48
@@ -401,6 +430,7 @@ public:
     void NotifyKickAck(BYTE bBan, const ANSICHAR *Name);
     INT SendGroup(const INT *Values, INT Count, INT Kind);
     UBOOL IsResultsTimeOver();
+    void SendEmptyGroup();
     INT SendResults(BYTE bPartial);
 };
 
@@ -492,22 +522,22 @@ public:
     virtual void CreateRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
     virtual void JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, INT LobbyId);
     virtual void JoinRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
-    virtual void RoomAdded(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId, INT Flags,
-        INT G, const ANSICHAR *Host, INT I, INT J, const ANSICHAR *Version, const ANSICHAR *Game,
-        const void *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers, INT Q, INT R,
-        const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port);
-    virtual void LobbyAdded(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyId, INT E, INT F, INT G,
-        INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers, INT O);
-    virtual void RoomFound(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId, INT Flags,
-        INT G, const ANSICHAR *Host, INT I, INT J, const ANSICHAR *Version, const ANSICHAR *Game,
-        const void *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers, INT Q, INT R,
-        const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port);
-    virtual void LobbyUpdated(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyId, INT E, INT F, INT G,
-        INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers, INT O);
+    virtual void RoomAdded(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId,
+        INT Flags, INT G, const ANSICHAR *Host, INT I, INT J, const ANSICHAR *Version,
+        const ANSICHAR *Game, const void *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers,
+        INT Q, INT R, const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port);
+    virtual void LobbyAdded(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyId, INT E, INT F,
+        INT G, INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers, INT O);
+    virtual void RoomFound(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId,
+        INT Flags, INT G, const ANSICHAR *Host, INT I, INT J, const ANSICHAR *Version,
+        const ANSICHAR *Game, const void *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers,
+        INT Q, INT R, const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port);
+    virtual void LobbyUpdated(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyId, INT E, INT F,
+        INT G, INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers, INT O);
     virtual void RoomNotFound(INT A, INT B, INT RoomId);
     virtual void RoomRemoved(INT RoomId, INT LobbyId);
-    virtual void PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, INT D, INT LobbyId, INT F,
-        INT G, _WORD H, const FUbiPlayerInfo *Info, INT InfoSize, INT K, _WORD Flags);
+    virtual void PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, INT D, INT LobbyId,
+        INT F, INT G, _WORD H, const FUbiPlayerInfo *Info, INT InfoSize, INT K, _WORD Flags);
     virtual void PlayerLeft(const ANSICHAR *Name, INT RoomId, INT LobbyId);
     virtual void StartMatchAnswered(BYTE Result, INT Reason, INT C, INT D);
     virtual void VirtualSlot15(INT A, INT B, INT C, INT D, INT E);
@@ -561,7 +591,7 @@ public:
     virtual ~FUbiClientBase();
     INT UnkFunc_10b3c930();
     INT UnkFunc_10b3c960();
-    INT UnkFunc_10b3c970(const ANSICHAR *Name, INT B);
+    INT UnkFunc_10b3c970(const ANSICHAR *Name);
     INT UnkFunc_10b3c980(const ANSICHAR *Password, const ANSICHAR *Name, INT C, INT D, INT E);
     BYTE UnkFunc_10b3ca80(const ANSICHAR *Game, INT B, INT C);
     BYTE UnkFunc_10b3c9d0(INT A, INT B);
@@ -675,22 +705,22 @@ public:
     virtual void CreateRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
     virtual void JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, INT LobbyId);
     virtual void JoinRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
-    virtual void RoomAdded(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId, INT Flags,
-        INT G, const ANSICHAR *Host, INT I, INT J, const ANSICHAR *Version, const ANSICHAR *Game,
-        const void *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers, INT Q, INT R,
-        const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port);
-    virtual void LobbyAdded(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyId, INT E, INT F, INT G,
-        INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers, INT O);
-    virtual void RoomFound(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId, INT Flags,
-        INT G, const ANSICHAR *Host, INT I, INT J, const ANSICHAR *Version, const ANSICHAR *Game,
-        const void *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers, INT Q, INT R,
-        const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port);
-    virtual void LobbyUpdated(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyId, INT E, INT F, INT G,
-        INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers, INT O);
+    virtual void RoomAdded(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId,
+        INT Flags, INT G, const ANSICHAR *Host, INT I, INT J, const ANSICHAR *Version,
+        const ANSICHAR *Game, const void *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers,
+        INT Q, INT R, const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port);
+    virtual void LobbyAdded(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyId, INT E, INT F,
+        INT G, INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers, INT O);
+    virtual void RoomFound(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId,
+        INT Flags, INT G, const ANSICHAR *Host, INT I, INT J, const ANSICHAR *Version,
+        const ANSICHAR *Game, const void *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers,
+        INT Q, INT R, const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port);
+    virtual void LobbyUpdated(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyId, INT E, INT F,
+        INT G, INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers, INT O);
     virtual void RoomNotFound(INT A, INT B, INT RoomId);
     virtual void RoomRemoved(INT RoomId, INT LobbyId);
-    virtual void PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, INT D, INT LobbyId, INT F,
-        INT G, _WORD H, const FUbiPlayerInfo *Info, INT InfoSize, INT K, _WORD Flags);
+    virtual void PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, INT D, INT LobbyId,
+        INT F, INT G, _WORD H, const FUbiPlayerInfo *Info, INT InfoSize, INT K, _WORD Flags);
     virtual void PlayerLeft(const ANSICHAR *Name, INT RoomId, INT LobbyId);
     virtual void StartMatchAnswered(BYTE Result, INT Reason, INT C, INT D);
     virtual void Kicked(INT RoomId, INT LobbyId, const ANSICHAR *Why);
@@ -741,7 +771,7 @@ public:
     void NotifyOnLineEvent(INT Event);
     BYTE StartThread();
     void StopThread();
-    void RequestMatchInfo(const ANSICHAR *Address, _WORD Port);
+    BYTE RequestMatchInfo(const ANSICHAR *Address, _WORD Port);
     void StartWaitingMatch();
     void StartMatch();
     BYTE LoadServers(const ANSICHAR *UserName);
@@ -752,6 +782,11 @@ public:
         return CurrentLobby < Lobbies->Num() ? (*Lobbies)(CurrentLobby).LobbyId : 0;
     }
     void ClearLobbies();
+    void StartLadderService()
+    {
+        if (!bUnkService4)
+            bUnkService4 = UnkFunc_10b3cda0(UBI_GAME_NAME) >= 0;
+    }
     INT GetLobbyGroup()
     {
         return CurrentLobby < Lobbies->Num() ? (*Lobbies)(CurrentLobby).GroupId : 0;

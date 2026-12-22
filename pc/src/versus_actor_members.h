@@ -9,6 +9,7 @@
 
 struct FActorStateRecord;
 struct FCheckResult;
+class ULevel;
 
 class AActor : public UObject {
 public:
@@ -37,7 +38,7 @@ public:
     virtual FCoords ToWorld() const;
     virtual void VirtualSlot42();
     virtual UBOOL ShouldTrace(AActor *SourceActor, DWORD TraceFlags);
-    virtual void VirtualSlot44();
+    virtual class UPrimitive *GetPrimitive();
     virtual UBOOL IsOverlapping(AActor *Other, FCheckResult *Hit = 0);
     virtual void VirtualSlot46();
     virtual void SetBase(AActor *NewBase, const FVector &NewFloor, UBOOL bNotifyActor = 1);
@@ -75,10 +76,16 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
+    ULevel *GetLevel() const { return XLevel; }
     void SetCollision(UBOOL NewCollideActors, UBOOL NewBlockActors, UBOOL NewBlockPlayers);
     void BeginTouch(AActor *Other, const FVector &HitLocation, const FVector &HitNormal);
     void EndTouch(AActor *Other, UBOOL bNoNotifySelf);
+    void eventTouch(AActor *Other, FVector HitLocation, FVector HitNormal);
+    void eventUnTouch(AActor *Other);
+    void eventUnTouchInline(AActor *Other);
     UBOOL HasUnsortedMaterials();
+    AActor *SpawnTagged(UClass *SpawnClass, AActor *SpawnOwner, FName SpawnTag,
+                        FVector SpawnLocation, FRotator SpawnRotation);
     UBOOL AttachToBone(AActor *Attachment, FName BoneName);
 
 #include "versus_script_members_actor.inl"

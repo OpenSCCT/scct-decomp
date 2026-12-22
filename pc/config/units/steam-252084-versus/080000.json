@@ -1594,6 +1594,40 @@
     }
   },
   {
+    "id": "versus-vector-get-abs-max",
+    "offset": 549424,
+    "size": 102,
+    "inputs": [
+      "src/versus_vd4_item_0315.cpp",
+      "src/versus_global_math.h",
+      "src/versus_level_trace_vector.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetAbsMax@FVector@@QBEMXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_vd4_item_0315_70.obj src/versus_vd4_item_0315.cpp",
+    "identification": "FVector member that returns the largest absolute component; the name GetAbsMax is the role's usual engine name, not confirmed by a string",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a463a335c927f6f735585710b62a9ade123fd70a12899448dc82965560b7a34d",
+      "inputs_sha256": "bf53419d4a4cf8ec1baa33c025c74554486ded2c7c043233b5888195d363123b"
+    }
+  },
+  {
     "id": "versus-vd-862a0",
     "offset": 549536,
     "size": 177,
@@ -2068,6 +2102,72 @@
         "/GX",
         "/GL"
       ]
+    }
+  },
+  {
+    "id": "versus-box-expand-by-box",
+    "offset": 550960,
+    "size": 212,
+    "inputs": [
+      "src/versus_vd4_item_0317.cpp"
+    ],
+    "rebuilt_symbol": "??YUnnamedBox_86830@@QAEAAU0@ABU0@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd4_item_0317_70l.obj src/versus_vd4_item_0317.cpp",
+    "identification": "Box union: grows the box by another one when both are valid, else takes the other. The class is an FBox-like record; names in the source are placeholders.",
+    "link_bindings": {
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_867c0@@YAXPAUUnnamedBox_86830@@PBU1@1@Z",
+        "?Driver_86aa0@@YAAAVFArchive@@AAV1@PAUUnnamedHolder_823e4@@@Z",
+        "?Driver_86910@@YAAAVFArchive@@AAV1@PAUUnnamedGroup_82440@@@Z"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?CompactIndexMismatch@@3QBGB",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GUnnamedIdCounter@@3_KA",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Slot0@UnnamedPart_1126e0@@UAEXXZ",
+        "?Slot0@UnnamedPart_86620@@UAEXXZ",
+        "__allmul",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          11,
+          "abs",
+          "__real@3f800000"
+        ]
+      ],
+      "symbols": {
+        "__real@3f800000": 268443656
+      },
+      "constants": {
+        "__real@3f800000": 4
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6d5d94e1d844f49a0498ec40a598ab5d968567ef9c1597940e03a2a348cd4a41",
+      "inputs_sha256": "2938b4c6fd9df2baa8ab018ff9ca23a433f065194dda9446633c9ddd40b1a6d2"
     }
   },
   {
@@ -2831,6 +2931,2514 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-actor-get-optimized-rep-list",
+    "offset": 558608,
+    "size": 9043,
+    "inputs": [
+      "src/versus_actor_replication_list.cpp",
+      "src/versus_replication_helpers.h",
+      "src/versus_actor_script_classes.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_math.h",
+      "src/unreal_containers.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_property.h"
+    ],
+    "rebuilt_symbol": "?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_replication_list_70lx.obj src/versus_actor_replication_list.cpp",
+    "identification": "Replication list of Engine.Actor: slot of its virtual table, each property lookup passes AActor's registered UClass and a hardcoded property name; member names and offsets are the retail script package's own. GetOptimizedRepList is the name the sibling replication lists already carry. The local bSkip and the enum names PHYS_Rotating and DT_StaticMeshInstance are guesses.",
+    "link_bindings": {
+      "__ehhandler$?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 280834018,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9cdc": {
+        "va": 282398828,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@AActor@@2VUClass@@A": {
+        "va": 281825960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UProperty@@2VUClass@@A": {
+        "va": 281839120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": {
+        "va": 277968672,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9cd8": {
+        "va": 282398824,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9cd4": {
+        "va": 282398820,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9cd0": {
+        "va": 282398816,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9ccc": {
+        "va": 282398812,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9cc8": {
+        "va": 282398808,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9cc4": {
+        "va": 282398804,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9cc0": {
+        "va": 282398800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9cbc": {
+        "va": 282398796,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9cb8": {
+        "va": 282398792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9cb4": {
+        "va": 282398788,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9cb0": {
+        "va": 282398784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9cac": {
+        "va": 282398780,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z": {
+        "va": 278471296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9ca8": {
+        "va": 282398776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?NEQ@@YAKAAUFVector@@0PAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 278474272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9ca4": {
+        "va": 282398772,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9ca0": {
+        "va": 282398768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c9c": {
+        "va": 282398764,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c98": {
+        "va": 282398760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c94": {
+        "va": 282398756,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c90": {
+        "va": 282398752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c8c": {
+        "va": 282398748,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c88": {
+        "va": 282398744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c84": {
+        "va": 282398740,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c80": {
+        "va": 282398736,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c7c": {
+        "va": 282398732,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c78": {
+        "va": 282398728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c74": {
+        "va": 282398724,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c70": {
+        "va": 282398720,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c6c": {
+        "va": 282398716,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c68": {
+        "va": 282398712,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c64": {
+        "va": 282398708,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c60": {
+        "va": 282398704,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c5c": {
+        "va": 282398700,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c58": {
+        "va": 282398696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c54": {
+        "va": 282398692,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c50": {
+        "va": 282398688,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c4c": {
+        "va": 282398684,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c48": {
+        "va": 282398680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c44": {
+        "va": 282398676,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c40": {
+        "va": 282398672,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c3c": {
+        "va": 282398668,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?NEQ@@YAKPAVUObject@@0PAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 278474608,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c38": {
+        "va": 282398664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c34": {
+        "va": 282398660,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c30": {
+        "va": 282398656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?NEQ@@YAKUFAnimRep@@0PAVUPackageMap@@PAVUActorChannel@@@Z": {
+        "va": 278474560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c2c": {
+        "va": 282398652,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c28": {
+        "va": 282398648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c24": {
+        "va": 282398644,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c20": {
+        "va": 282398640,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c1c": {
+        "va": 282398636,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c18": {
+        "va": 282398632,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c14": {
+        "va": 282398628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c10": {
+        "va": 282398624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c0c": {
+        "va": 282398620,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c08": {
+        "va": 282398616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c04": {
+        "va": 282398612,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9c00": {
+        "va": 282398608,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9bfc": {
+        "va": 282398604,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9bf8": {
+        "va": 282398600,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9bf4": {
+        "va": 282398596,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9bf0": {
+        "va": 282398592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9bec": {
+        "va": 282398588,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9be8": {
+        "va": 282398584,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9be4": {
+        "va": 282398580,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9be0": {
+        "va": 282398576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9bdc": {
+        "va": 282398572,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9bd8": {
+        "va": 282398568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9bd4": {
+        "va": 282398564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9bd0": {
+        "va": 282398560,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_replication@@YAPAHPAEPAHPAVUPackageMap@@PAVUActorChannel@@PAVAActor@@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@AActor@@2VUClass@@A",
+        "?PrivateStaticClass@UProperty@@2VUClass@@A",
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1152,
+      "rebuilt_address": 268439680,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          78,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          87,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          104,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          109,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          118,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          126,
+          "abs",
+          "___CxxFrameHandler+0x9cd8"
+        ],
+        [
+          136,
+          "abs",
+          "___CxxFrameHandler+0x9cd8"
+        ],
+        [
+          184,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          193,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          212,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          217,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          230,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          238,
+          "abs",
+          "___CxxFrameHandler+0x9cd4"
+        ],
+        [
+          248,
+          "abs",
+          "___CxxFrameHandler+0x9cd4"
+        ],
+        [
+          309,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          318,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          337,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          342,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          355,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          363,
+          "abs",
+          "___CxxFrameHandler+0x9cd0"
+        ],
+        [
+          372,
+          "abs",
+          "___CxxFrameHandler+0x9cd0"
+        ],
+        [
+          412,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          421,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          440,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          445,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          454,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          462,
+          "abs",
+          "___CxxFrameHandler+0x9ccc"
+        ],
+        [
+          472,
+          "abs",
+          "___CxxFrameHandler+0x9ccc"
+        ],
+        [
+          524,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          533,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          552,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          557,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          570,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          578,
+          "abs",
+          "___CxxFrameHandler+0x9cc8"
+        ],
+        [
+          588,
+          "abs",
+          "___CxxFrameHandler+0x9cc8"
+        ],
+        [
+          625,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          634,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          653,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          658,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          671,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          679,
+          "abs",
+          "___CxxFrameHandler+0x9cc4"
+        ],
+        [
+          688,
+          "abs",
+          "___CxxFrameHandler+0x9cc4"
+        ],
+        [
+          725,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          734,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          753,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          758,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          771,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          779,
+          "abs",
+          "___CxxFrameHandler+0x9cc0"
+        ],
+        [
+          789,
+          "abs",
+          "___CxxFrameHandler+0x9cc0"
+        ],
+        [
+          825,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          835,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          857,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          862,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          875,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          883,
+          "abs",
+          "___CxxFrameHandler+0x9cbc"
+        ],
+        [
+          893,
+          "abs",
+          "___CxxFrameHandler+0x9cbc"
+        ],
+        [
+          932,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          951,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          969,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          974,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          987,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          995,
+          "abs",
+          "___CxxFrameHandler+0x9cb8"
+        ],
+        [
+          1004,
+          "abs",
+          "___CxxFrameHandler+0x9cb8"
+        ],
+        [
+          1046,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          1065,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          1083,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          1088,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          1101,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          1109,
+          "abs",
+          "___CxxFrameHandler+0x9cb4"
+        ],
+        [
+          1119,
+          "abs",
+          "___CxxFrameHandler+0x9cb4"
+        ],
+        [
+          1160,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          1179,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          1197,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          1202,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          1215,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          1223,
+          "abs",
+          "___CxxFrameHandler+0x9cb0"
+        ],
+        [
+          1233,
+          "abs",
+          "___CxxFrameHandler+0x9cb0"
+        ],
+        [
+          1272,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          1291,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          1309,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          1314,
+          "abs",
+          "?PrivateStaticClass@UProperty@@2VUClass@@A"
+        ],
+        [
+          1327,
+          "rel32",
+          "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z"
+        ],
+        [
+          1335,
+          "abs",
+          "___CxxFrameHandler+0x9cac"
+        ],
+        [
+          1344,
+          "abs",
+          "___CxxFrameHandler+0x9cac"
+        ],
+        [
+          1480,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          1494,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          1530,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          1545,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          1553,
+          "abs",
+          "___CxxFrameHandler+0x9ca8"
+        ],
+        [
+          1563,
+          "abs",
+          "___CxxFrameHandler+0x9ca8"
+        ],
+        [
+          1648,
+          "rel32",
+          "?NEQ@@YAKAAUFVector@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          1661,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          1680,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          1716,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          1731,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          1739,
+          "abs",
+          "___CxxFrameHandler+0x9ca4"
+        ],
+        [
+          1749,
+          "abs",
+          "___CxxFrameHandler+0x9ca4"
+        ],
+        [
+          1792,
+          "rel32",
+          "?NEQ@@YAKAAUFVector@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          1804,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          1823,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          1859,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          1874,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          1882,
+          "abs",
+          "___CxxFrameHandler+0x9ca0"
+        ],
+        [
+          1891,
+          "abs",
+          "___CxxFrameHandler+0x9ca0"
+        ],
+        [
+          1927,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          1945,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          1981,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          1996,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          2004,
+          "abs",
+          "___CxxFrameHandler+0x9c9c"
+        ],
+        [
+          2014,
+          "abs",
+          "___CxxFrameHandler+0x9c9c"
+        ],
+        [
+          2086,
+          "rel32",
+          "?NEQ@@YAKAAUFVector@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          2102,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          2123,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          2159,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          2174,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          2182,
+          "abs",
+          "___CxxFrameHandler+0x9c98"
+        ],
+        [
+          2191,
+          "abs",
+          "___CxxFrameHandler+0x9c98"
+        ],
+        [
+          2296,
+          "rel32",
+          "?NEQ@@YAKAAUFVector@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          2308,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          2329,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          2365,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          2380,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          2388,
+          "abs",
+          "___CxxFrameHandler+0x9c94"
+        ],
+        [
+          2398,
+          "abs",
+          "___CxxFrameHandler+0x9c94"
+        ],
+        [
+          2488,
+          "rel32",
+          "?NEQ@@YAKAAUFVector@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          2501,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          2520,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          2556,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          2571,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          2579,
+          "abs",
+          "___CxxFrameHandler+0x9c90"
+        ],
+        [
+          2589,
+          "abs",
+          "___CxxFrameHandler+0x9c90"
+        ],
+        [
+          2644,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          2663,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          2699,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          2714,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          2719,
+          "abs",
+          "___CxxFrameHandler+0x9c8c"
+        ],
+        [
+          2736,
+          "abs",
+          "___CxxFrameHandler+0x9c8c"
+        ],
+        [
+          2775,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          2797,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          2833,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          2848,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          2853,
+          "abs",
+          "___CxxFrameHandler+0x9c88"
+        ],
+        [
+          2870,
+          "abs",
+          "___CxxFrameHandler+0x9c88"
+        ],
+        [
+          2931,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          2953,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          2989,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          3004,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          3009,
+          "abs",
+          "___CxxFrameHandler+0x9c84"
+        ],
+        [
+          3026,
+          "abs",
+          "___CxxFrameHandler+0x9c84"
+        ],
+        [
+          3087,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          3109,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          3145,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          3160,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          3165,
+          "abs",
+          "___CxxFrameHandler+0x9c80"
+        ],
+        [
+          3182,
+          "abs",
+          "___CxxFrameHandler+0x9c80"
+        ],
+        [
+          3271,
+          "rel32",
+          "?NEQ@@YAKAAUFVector@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          3284,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          3303,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          3339,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          3354,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          3362,
+          "abs",
+          "___CxxFrameHandler+0x9c7c"
+        ],
+        [
+          3372,
+          "abs",
+          "___CxxFrameHandler+0x9c7c"
+        ],
+        [
+          3427,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          3446,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          3482,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          3497,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          3505,
+          "abs",
+          "___CxxFrameHandler+0x9c78"
+        ],
+        [
+          3514,
+          "abs",
+          "___CxxFrameHandler+0x9c78"
+        ],
+        [
+          3551,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          3572,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          3608,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          3623,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          3631,
+          "abs",
+          "___CxxFrameHandler+0x9c74"
+        ],
+        [
+          3640,
+          "abs",
+          "___CxxFrameHandler+0x9c74"
+        ],
+        [
+          3696,
+          "rel32",
+          "?NEQ@@YAKAAUFVector@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          3713,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          3732,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          3768,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          3783,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          3791,
+          "abs",
+          "___CxxFrameHandler+0x9c70"
+        ],
+        [
+          3801,
+          "abs",
+          "___CxxFrameHandler+0x9c70"
+        ],
+        [
+          3885,
+          "rel32",
+          "?NEQ@@YAKAAUFVector@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          3897,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          3911,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          3947,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          3962,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          3970,
+          "abs",
+          "___CxxFrameHandler+0x9c6c"
+        ],
+        [
+          3980,
+          "abs",
+          "___CxxFrameHandler+0x9c6c"
+        ],
+        [
+          4094,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          4113,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          4149,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          4164,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          4172,
+          "abs",
+          "___CxxFrameHandler+0x9c68"
+        ],
+        [
+          4182,
+          "abs",
+          "___CxxFrameHandler+0x9c68"
+        ],
+        [
+          4241,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          4260,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          4296,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          4311,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          4319,
+          "abs",
+          "___CxxFrameHandler+0x9c64"
+        ],
+        [
+          4328,
+          "abs",
+          "___CxxFrameHandler+0x9c64"
+        ],
+        [
+          4371,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          4390,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          4426,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          4441,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          4449,
+          "abs",
+          "___CxxFrameHandler+0x9c60"
+        ],
+        [
+          4458,
+          "abs",
+          "___CxxFrameHandler+0x9c60"
+        ],
+        [
+          4491,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          4510,
+          "abs",
+          "___CxxFrameHandler+0x9cdc"
+        ],
+        [
+          4546,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          4561,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          4569,
+          "abs",
+          "___CxxFrameHandler+0x9c5c"
+        ],
+        [
+          4578,
+          "abs",
+          "___CxxFrameHandler+0x9c5c"
+        ],
+        [
+          4611,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          4620,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          4657,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          4672,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          4680,
+          "abs",
+          "___CxxFrameHandler+0x9c54"
+        ],
+        [
+          4689,
+          "abs",
+          "___CxxFrameHandler+0x9c54"
+        ],
+        [
+          4751,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          4760,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          4797,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          4812,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          4820,
+          "abs",
+          "___CxxFrameHandler+0x9c50"
+        ],
+        [
+          4830,
+          "abs",
+          "___CxxFrameHandler+0x9c50"
+        ],
+        [
+          4867,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          4876,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          4913,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          4928,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          4936,
+          "abs",
+          "___CxxFrameHandler+0x9c4c"
+        ],
+        [
+          4946,
+          "abs",
+          "___CxxFrameHandler+0x9c4c"
+        ],
+        [
+          5028,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          5037,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          5074,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          5089,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          5097,
+          "abs",
+          "___CxxFrameHandler+0x9c48"
+        ],
+        [
+          5107,
+          "abs",
+          "___CxxFrameHandler+0x9c48"
+        ],
+        [
+          5175,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          5184,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          5221,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          5236,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          5244,
+          "abs",
+          "___CxxFrameHandler+0x9c44"
+        ],
+        [
+          5254,
+          "abs",
+          "___CxxFrameHandler+0x9c44"
+        ],
+        [
+          5290,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          5299,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          5336,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          5351,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          5359,
+          "abs",
+          "___CxxFrameHandler+0x9c40"
+        ],
+        [
+          5369,
+          "abs",
+          "___CxxFrameHandler+0x9c40"
+        ],
+        [
+          5404,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          5413,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          5450,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          5465,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          5473,
+          "abs",
+          "___CxxFrameHandler+0x9c3c"
+        ],
+        [
+          5483,
+          "abs",
+          "___CxxFrameHandler+0x9c3c"
+        ],
+        [
+          5560,
+          "rel32",
+          "?NEQ@@YAKPAVUObject@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          5572,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          5582,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          5622,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          5637,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          5645,
+          "abs",
+          "___CxxFrameHandler+0x9c38"
+        ],
+        [
+          5654,
+          "abs",
+          "___CxxFrameHandler+0x9c38"
+        ],
+        [
+          5704,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          5723,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          5759,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          5774,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          5782,
+          "abs",
+          "___CxxFrameHandler+0x9c34"
+        ],
+        [
+          5792,
+          "abs",
+          "___CxxFrameHandler+0x9c34"
+        ],
+        [
+          5870,
+          "rel32",
+          "?NEQ@@YAKPAVUObject@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          5883,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          5902,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          5938,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          5953,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          5961,
+          "abs",
+          "___CxxFrameHandler+0x9c30"
+        ],
+        [
+          5971,
+          "abs",
+          "___CxxFrameHandler+0x9c30"
+        ],
+        [
+          6058,
+          "rel32",
+          "?NEQ@@YAKUFAnimRep@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          6074,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          6088,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          6124,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          6139,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          6147,
+          "abs",
+          "___CxxFrameHandler+0x9c2c"
+        ],
+        [
+          6156,
+          "abs",
+          "___CxxFrameHandler+0x9c2c"
+        ],
+        [
+          6227,
+          "rel32",
+          "?NEQ@@YAKPAVUObject@@0PAVUPackageMap@@PAVUActorChannel@@@Z"
+        ],
+        [
+          6240,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          6259,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          6295,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          6310,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          6318,
+          "abs",
+          "___CxxFrameHandler+0x9c28"
+        ],
+        [
+          6328,
+          "abs",
+          "___CxxFrameHandler+0x9c28"
+        ],
+        [
+          6369,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          6388,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          6424,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          6439,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          6447,
+          "abs",
+          "___CxxFrameHandler+0x9c24"
+        ],
+        [
+          6457,
+          "abs",
+          "___CxxFrameHandler+0x9c24"
+        ],
+        [
+          6504,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          6523,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          6559,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          6574,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          6582,
+          "abs",
+          "___CxxFrameHandler+0x9c20"
+        ],
+        [
+          6592,
+          "abs",
+          "___CxxFrameHandler+0x9c20"
+        ],
+        [
+          6625,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          6644,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          6680,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          6695,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          6703,
+          "abs",
+          "___CxxFrameHandler+0x9c1c"
+        ],
+        [
+          6713,
+          "abs",
+          "___CxxFrameHandler+0x9c1c"
+        ],
+        [
+          6746,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          6765,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          6801,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          6816,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          6824,
+          "abs",
+          "___CxxFrameHandler+0x9c18"
+        ],
+        [
+          6834,
+          "abs",
+          "___CxxFrameHandler+0x9c18"
+        ],
+        [
+          6867,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          6886,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          6922,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          6937,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          6945,
+          "abs",
+          "___CxxFrameHandler+0x9c14"
+        ],
+        [
+          6955,
+          "abs",
+          "___CxxFrameHandler+0x9c14"
+        ],
+        [
+          6987,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7008,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7044,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          7059,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          7067,
+          "abs",
+          "___CxxFrameHandler+0x9c10"
+        ],
+        [
+          7077,
+          "abs",
+          "___CxxFrameHandler+0x9c10"
+        ],
+        [
+          7110,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7129,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7165,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          7180,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          7188,
+          "abs",
+          "___CxxFrameHandler+0x9c0c"
+        ],
+        [
+          7198,
+          "abs",
+          "___CxxFrameHandler+0x9c0c"
+        ],
+        [
+          7231,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7250,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7286,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          7301,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          7309,
+          "abs",
+          "___CxxFrameHandler+0x9c08"
+        ],
+        [
+          7319,
+          "abs",
+          "___CxxFrameHandler+0x9c08"
+        ],
+        [
+          7352,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7371,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7407,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          7422,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          7430,
+          "abs",
+          "___CxxFrameHandler+0x9c04"
+        ],
+        [
+          7440,
+          "abs",
+          "___CxxFrameHandler+0x9c04"
+        ],
+        [
+          7473,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7492,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7528,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          7543,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          7551,
+          "abs",
+          "___CxxFrameHandler+0x9c00"
+        ],
+        [
+          7561,
+          "abs",
+          "___CxxFrameHandler+0x9c00"
+        ],
+        [
+          7594,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7613,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7649,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          7664,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          7672,
+          "abs",
+          "___CxxFrameHandler+0x9bfc"
+        ],
+        [
+          7682,
+          "abs",
+          "___CxxFrameHandler+0x9bfc"
+        ],
+        [
+          7717,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7736,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7772,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          7787,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          7795,
+          "abs",
+          "___CxxFrameHandler+0x9bf8"
+        ],
+        [
+          7805,
+          "abs",
+          "___CxxFrameHandler+0x9bf8"
+        ],
+        [
+          7843,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7862,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          7898,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          7913,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          7921,
+          "abs",
+          "___CxxFrameHandler+0x9bf4"
+        ],
+        [
+          7931,
+          "abs",
+          "___CxxFrameHandler+0x9bf4"
+        ],
+        [
+          8025,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          8044,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          8080,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          8095,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          8103,
+          "abs",
+          "___CxxFrameHandler+0x9bf0"
+        ],
+        [
+          8113,
+          "abs",
+          "___CxxFrameHandler+0x9bf0"
+        ],
+        [
+          8154,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          8173,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          8209,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          8224,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          8232,
+          "abs",
+          "___CxxFrameHandler+0x9bec"
+        ],
+        [
+          8241,
+          "abs",
+          "___CxxFrameHandler+0x9bec"
+        ],
+        [
+          8282,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          8301,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          8337,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          8352,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          8360,
+          "abs",
+          "___CxxFrameHandler+0x9be8"
+        ],
+        [
+          8370,
+          "abs",
+          "___CxxFrameHandler+0x9be8"
+        ],
+        [
+          8428,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          8447,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          8483,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          8498,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          8506,
+          "abs",
+          "___CxxFrameHandler+0x9be4"
+        ],
+        [
+          8516,
+          "abs",
+          "___CxxFrameHandler+0x9be4"
+        ],
+        [
+          8559,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          8578,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          8614,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          8629,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          8637,
+          "abs",
+          "___CxxFrameHandler+0x9be0"
+        ],
+        [
+          8647,
+          "abs",
+          "___CxxFrameHandler+0x9be0"
+        ],
+        [
+          8680,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          8699,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          8735,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          8750,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          8758,
+          "abs",
+          "___CxxFrameHandler+0x9bdc"
+        ],
+        [
+          8768,
+          "abs",
+          "___CxxFrameHandler+0x9bdc"
+        ],
+        [
+          8803,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          8821,
+          "abs",
+          "___CxxFrameHandler+0x9c58"
+        ],
+        [
+          8857,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          8872,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          8880,
+          "abs",
+          "___CxxFrameHandler+0x9bd8"
+        ],
+        [
+          8890,
+          "abs",
+          "___CxxFrameHandler+0x9bd8"
+        ],
+        [
+          8926,
+          "abs",
+          "___CxxFrameHandler+0x9bd4"
+        ],
+        [
+          8935,
+          "abs",
+          "___CxxFrameHandler+0x9bd4"
+        ],
+        [
+          8972,
+          "abs",
+          "?PrivateStaticClass@AActor@@2VUClass@@A"
+        ],
+        [
+          8987,
+          "rel32",
+          "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z"
+        ],
+        [
+          8995,
+          "abs",
+          "___CxxFrameHandler+0x9bd0"
+        ],
+        [
+          9001,
+          "abs",
+          "___CxxFrameHandler+0x9bd0"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268449842,
+        "___CxxFrameHandler+0x9cdc": 268456204,
+        "?PrivateStaticClass@AActor@@2VUClass@@A": 268448816,
+        "?PrivateStaticClass@UProperty@@2VUClass@@A": 268448817,
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268448818,
+        "___CxxFrameHandler+0x9cd8": 268456200,
+        "___CxxFrameHandler+0x9cd4": 268456196,
+        "___CxxFrameHandler+0x9cd0": 268456192,
+        "___CxxFrameHandler+0x9ccc": 268456188,
+        "___CxxFrameHandler+0x9cc8": 268456184,
+        "___CxxFrameHandler+0x9cc4": 268456180,
+        "___CxxFrameHandler+0x9cc0": 268456176,
+        "___CxxFrameHandler+0x9cbc": 268456172,
+        "___CxxFrameHandler+0x9cb8": 268456168,
+        "___CxxFrameHandler+0x9cb4": 268456164,
+        "___CxxFrameHandler+0x9cb0": 268456160,
+        "___CxxFrameHandler+0x9cac": 268456156,
+        "?FindObjectFast@?$@VUProperty@@@@YAPAVUProperty@@PAVUObject@@VFName@@11K@Z": 268448768,
+        "___CxxFrameHandler+0x9ca8": 268456152,
+        "?NEQ@@YAKAAUFVector@@0PAVUPackageMap@@PAVUActorChannel@@@Z": 268439600,
+        "___CxxFrameHandler+0x9ca4": 268456148,
+        "___CxxFrameHandler+0x9ca0": 268456144,
+        "___CxxFrameHandler+0x9c9c": 268456140,
+        "___CxxFrameHandler+0x9c98": 268456136,
+        "___CxxFrameHandler+0x9c94": 268456132,
+        "___CxxFrameHandler+0x9c90": 268456128,
+        "___CxxFrameHandler+0x9c8c": 268456124,
+        "___CxxFrameHandler+0x9c88": 268456120,
+        "___CxxFrameHandler+0x9c84": 268456116,
+        "___CxxFrameHandler+0x9c80": 268456112,
+        "___CxxFrameHandler+0x9c7c": 268456108,
+        "___CxxFrameHandler+0x9c78": 268456104,
+        "___CxxFrameHandler+0x9c74": 268456100,
+        "___CxxFrameHandler+0x9c70": 268456096,
+        "___CxxFrameHandler+0x9c6c": 268456092,
+        "___CxxFrameHandler+0x9c68": 268456088,
+        "___CxxFrameHandler+0x9c64": 268456084,
+        "___CxxFrameHandler+0x9c60": 268456080,
+        "___CxxFrameHandler+0x9c5c": 268456076,
+        "___CxxFrameHandler+0x9c58": 268456072,
+        "___CxxFrameHandler+0x9c54": 268456068,
+        "___CxxFrameHandler+0x9c50": 268456064,
+        "___CxxFrameHandler+0x9c4c": 268456060,
+        "___CxxFrameHandler+0x9c48": 268456056,
+        "___CxxFrameHandler+0x9c44": 268456052,
+        "___CxxFrameHandler+0x9c40": 268456048,
+        "___CxxFrameHandler+0x9c3c": 268456044,
+        "?NEQ@@YAKPAVUObject@@0PAVUPackageMap@@PAVUActorChannel@@@Z": 268439552,
+        "___CxxFrameHandler+0x9c38": 268456040,
+        "___CxxFrameHandler+0x9c34": 268456036,
+        "___CxxFrameHandler+0x9c30": 268456032,
+        "?NEQ@@YAKUFAnimRep@@0PAVUPackageMap@@PAVUActorChannel@@@Z": 268439632,
+        "___CxxFrameHandler+0x9c2c": 268456028,
+        "___CxxFrameHandler+0x9c28": 268456024,
+        "___CxxFrameHandler+0x9c24": 268456020,
+        "___CxxFrameHandler+0x9c20": 268456016,
+        "___CxxFrameHandler+0x9c1c": 268456012,
+        "___CxxFrameHandler+0x9c18": 268456008,
+        "___CxxFrameHandler+0x9c14": 268456004,
+        "___CxxFrameHandler+0x9c10": 268456000,
+        "___CxxFrameHandler+0x9c0c": 268455996,
+        "___CxxFrameHandler+0x9c08": 268455992,
+        "___CxxFrameHandler+0x9c04": 268455988,
+        "___CxxFrameHandler+0x9c00": 268455984,
+        "___CxxFrameHandler+0x9bfc": 268455980,
+        "___CxxFrameHandler+0x9bf8": 268455976,
+        "___CxxFrameHandler+0x9bf4": 268455972,
+        "___CxxFrameHandler+0x9bf0": 268455968,
+        "___CxxFrameHandler+0x9bec": 268455964,
+        "___CxxFrameHandler+0x9be8": 268455960,
+        "___CxxFrameHandler+0x9be4": 268455956,
+        "___CxxFrameHandler+0x9be0": 268455952,
+        "___CxxFrameHandler+0x9bdc": 268455948,
+        "___CxxFrameHandler+0x9bd8": 268455944,
+        "___CxxFrameHandler+0x9bd4": 268455940,
+        "___CxxFrameHandler+0x9bd0": 268455936
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "76412d21374c97f897e0306cec48e2b38a1fc49976ab48cc1c6b9fa905815f42",
+      "inputs_sha256": "a524c122e748c6dd311faa368138c82562b6bce96f0b37227d94598342004e1c"
     }
   },
   {
@@ -6846,7 +9454,7 @@
     },
     "match": {
       "bytes_sha256": "bbb7c1b085c4fcf177c8f35a5b8c84d8608a963e5fb1576a230623dc466d824d",
-      "inputs_sha256": "8136ac6a96240299d5d8d07e970cfb5fd61bc56aaa1180b803293516065a9dcb"
+      "inputs_sha256": "8f672f6ec2d68cb9e5bb90062fea14f4604d7aa3845152f1c649983161d8efd7"
     }
   },
   {
@@ -7549,7 +10157,7 @@
     },
     "match": {
       "bytes_sha256": "ca83a63bce53aebf7f889c23d98f8e0bfaf9d296a9e205afdc02382a7da630a4",
-      "inputs_sha256": "3a51a9ae4bf5cad3e274a975170adc5e4190c97be09930766aec23a20be0a1a4"
+      "inputs_sha256": "5945b6f46ff3df693acbfe3824b15c67d79d6705062fa9c4d7c220e4f5fb7624"
     }
   },
   {
@@ -7592,7 +10200,7 @@
     },
     "match": {
       "bytes_sha256": "b5a5bdcd1bc8877b666b5fdb09ab6b928b43d8ed3bf032fc8e816c46db520ac2",
-      "inputs_sha256": "bd3bafbc12f93af3b772f57efeea3e0a3dd273e073d971347023756cb426acac"
+      "inputs_sha256": "33cc95cfec45bd099cfc9fd0f3e7bc1be443f825d323f8821b5c2dd81c3aa79c"
     }
   },
   {
@@ -7663,7 +10271,7 @@
     },
     "match": {
       "bytes_sha256": "7cce0d5ab3aa2d57c30ba834166ecaba6d04ae4a0b223515f49664abc0ba9332",
-      "inputs_sha256": "e0e63276e074456db742b6edc2d07eb910bd8aee62bee62079ff29abc3dedea3"
+      "inputs_sha256": "4cb8d73c3b006e87d4b9f10f8f717dc7e637088b81d750ba7afcbb1d5bc7d8d7"
     }
   },
   {
@@ -7766,7 +10374,7 @@
     },
     "match": {
       "bytes_sha256": "2ab5f702ec8540a278b742af6c0ed5e18e388477d672c79814efbd749a2f9d63",
-      "inputs_sha256": "18d42a1fabfe680fcbd3f16789a9faa673e450239da84c53b2ad0a59cebe3338"
+      "inputs_sha256": "4f1ab36b53147c7e470df2a2b4c90247473bf08a596a95265910f14e9c25ef4a"
     }
   },
   {
@@ -7907,7 +10515,7 @@
     },
     "match": {
       "bytes_sha256": "a5370d4b7dd6f8d151364ab9c0773d0b222940e3a9f7641b6c3b58d5d27a538f",
-      "inputs_sha256": "788e39242d61657490ceb396fe5191799ca6e1ba271bb5346a2ec7ba4bbdaafe"
+      "inputs_sha256": "674d0a01dce41d13fb76e5beca99b73a789b27f0ec21b704fde3560f1069a246"
     }
   },
   {

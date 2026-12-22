@@ -7,6 +7,21 @@
 
 // guess: the fields before a packet's data, from the values the protocol stores in them.
 struct SrpHeader {
+    void SetSequence( unsigned short InSequence )
+    {
+        Sequence = InSequence;
+    }
+
+    void SetLength( unsigned short InLength )
+    {
+        Length = InLength;
+    }
+
+    void SetChecksum( unsigned short InChecksum )
+    {
+        Checksum = InChecksum;
+    }
+
     // Start: names the connection and says what the packet is.
     void Start( unsigned short InConnectionId, unsigned short InFlags )
     {
@@ -17,8 +32,8 @@ struct SrpHeader {
     // Acknowledge: tells that a packet of the other side has come.
     void Acknowledge( unsigned short InSequence )
     {
-        Flags |= 4;
         Acknowledged = InSequence;
+        Flags |= 4;
     }
 
     unsigned short Checksum;
@@ -60,6 +75,7 @@ public:
         unsigned int Sum = 0;
         int Words = Size >> 1;
         const char* Bytes;
+
         Header->Checksum = Seed;
         if ( Size % 2 ) {
             Sum = *(const char*)Data;

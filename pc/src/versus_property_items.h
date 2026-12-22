@@ -172,6 +172,7 @@ public:
 
 class FTreeItem;
 class WControl;
+struct FVector;
 
 // Told about changes a window makes, and asked to carry out its commands.
 class FNotifyHook {
@@ -476,6 +477,8 @@ public:
     {
         return Parent ? Parent->GetReadAddress(this, bRequireSingle) : 0;
     }
+    FVector RGBToHSV(FVector Color);
+    FVector HSVToRGB(BYTE Hue, BYTE Saturation, BYTE Brightness);
     void OnChooseColor();
     void OnPickColor();
     INT GetDepth();
@@ -532,6 +535,7 @@ public:
     FObjectConfigItem(WPropertiesBase *InOwnerProperties, FTreeItem *InParent,
         const TCHAR *InCaption, const TCHAR *InClassName, INT InUnk68, UBOOL InImmediate);
     virtual void OnItemSetFocus();
+    virtual void SetProperty(FTreeItem *Child, const TCHAR *Value);
     void LazyLoadClass();
     void OnResetToDefaults();
 };
@@ -584,6 +588,10 @@ public:
     virtual void SendToControl();
 
     void GetPropertyText(TCHAR *Text);
+    UBOOL Eval(FString Str, FLOAT *pResult);
+    UBOOL SubEval(FString *pStr, FLOAT *pResult, INT Precedence);
+    FString GrabChar(FString *pStr);
+    FLOAT Val(FString Value);
     void OnTrackBarThumbTrack();
     void OnArrayEmpty();
     void OnUseColor();

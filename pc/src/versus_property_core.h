@@ -123,7 +123,7 @@ public:
 // literals are not pooled, so its units cannot spell this one as a literal.
 extern const TCHAR EmptyFStringText[];
 
-class FString : public FArray {
+class FString : public TArray<TCHAR> {
 public:
     FString() {}
     FString(const FString &Other);

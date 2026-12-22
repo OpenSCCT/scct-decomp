@@ -1,14 +1,9 @@
 // versus_windows_viewport_key_map.cpp -- tells the number pad's keys from the cursor keys
 #include "versus_windows_viewport.h"
 
-// The number pad without Num Lock sends the cursor keys' codes, without the extended key bit.
-class UNumberPadViewport : public UWindowsViewport {
-public:
-    INT GetNumberPadKey(INT Key, LONG lParam);
-};
-
-// GetNumberPadKey: the number pad key behind a cursor key's code.
-INT UNumberPadViewport::GetNumberPadKey(INT Key, LONG lParam)
+// UWindowsViewport::GetNumberPadKey: the number pad key behind a cursor key's code. The number pad
+// without Num Lock sends the cursor keys' codes, without the extended key bit.
+INT UWindowsViewport::GetNumberPadKey(INT Key, LONG lParam)
 {
     if (!(lParam & 0x1000000)) {
         if (Key == 0x21)
@@ -36,7 +31,7 @@ INT UNumberPadViewport::GetNumberPadKey(INT Key, LONG lParam)
 }
 
 // Scaffolding for the link, not part of the unit.
-INT Driver_KeyMap(UNumberPadViewport *Viewport, INT A, LONG B)
+INT Driver_KeyMap(UWindowsViewport *Viewport, INT A, LONG B)
 {
     return Viewport->GetNumberPadKey(A, B) + Viewport->GetNumberPadKey(A + 1, B + 1);
 }

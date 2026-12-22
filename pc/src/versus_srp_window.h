@@ -33,11 +33,23 @@ namespace _STL {
     }
 
     template <class T>
-    inline void destroy_records( T* First, T* Last )
+    inline void destroy_records_aux( T* First, T* Last, const false_type& )
     {
         for ( ; First != Last; ++First ) {
-            First->~T();
+            destroy( &*First );
         }
+    }
+
+    template <class T>
+    inline void destroy_records_range( T* First, T* Last, T* )
+    {
+        destroy_records_aux( First, Last, false_type() );
+    }
+
+    template <class T>
+    inline void destroy_records( T* First, T* Last )
+    {
+        destroy_records_range( First, Last, (T*)0 );
     }
 
     template <class T>
@@ -432,6 +444,7 @@ public:
         return true;
     }
 
+    // IsFull: whether as many packets as allowed are under way.
     bool IsFull() const
     {
         return Count >= Size;

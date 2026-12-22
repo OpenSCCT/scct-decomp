@@ -300,7 +300,7 @@ namespace _STL {
 
         ~deque()
         {
-            destroy_range( Start, Finish, (T*)0 );
+            destroy( Start, Finish );
         }
 
         iterator begin()

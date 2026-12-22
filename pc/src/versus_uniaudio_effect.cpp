@@ -1,5 +1,6 @@
 // versus_uniaudio_effect.cpp -- handing a zone's reverberation effect to the EAX listener
 #include "versus_uniaudio_subsystem.h"
+#include "versus_uniaudio_listener.h"
 
 extern const GUID DSPROPSETID_EAX30_ListenerProperties; // RVA 0x2f0bc0
 
@@ -38,49 +39,6 @@ public:
     DWORD   bDecayHFLimit : 1;
     INT     Environment;                // +0x94
     INT     Updated;
-};
-
-enum EListenerProperty {
-    LISTENER_AllParameters = 1
-};
-
-enum EListenerFlags {
-    LISTENER_DecayTimeScale = 0x1,
-    LISTENER_ReflectionsScale = 0x2,
-    LISTENER_ReflectionsDelayScale = 0x4,
-    LISTENER_ReverbScale = 0x8,
-    LISTENER_ReverbDelayScale = 0x10,
-    LISTENER_DecayHFLimit = 0x20,
-    LISTENER_EchoTimeScale = 0x40,
-    LISTENER_ModulationTimeScale = 0x80
-};
-
-// The listener's EAX 3 properties, all set at once: 0x70 bytes.
-struct FListenerProperties {
-    DWORD   Environment;
-    FLOAT   EnvironmentSize;
-    FLOAT   EnvironmentDiffusion;
-    INT     Room;
-    INT     RoomHF;
-    INT     RoomLF;
-    FLOAT   DecayTime;                  // +0x18
-    FLOAT   DecayHFRatio;
-    FLOAT   DecayLFRatio;
-    INT     Reflections;
-    FLOAT   ReflectionsDelay;           // +0x28
-    FVector ReflectionsPan;
-    INT     Reverb;                     // +0x38
-    FLOAT   ReverbDelay;
-    FVector ReverbPan;
-    FLOAT   EchoTime;                   // +0x4c
-    FLOAT   EchoDepth;
-    FLOAT   ModulationTime;
-    FLOAT   ModulationDepth;
-    FLOAT   AirAbsorptionHF;            // +0x5c
-    FLOAT   HFReference;
-    FLOAT   LFReference;
-    FLOAT   RoomRolloffFactor;          // +0x68
-    DWORD   Flags;                      // LISTENER_ values
 };
 
 // FSoundDevice::SetEffect

@@ -187,7 +187,7 @@ public:
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
+    virtual UBOOL InputKey(UViewport *Viewport, INT Key, INT Character);
     virtual UBOOL InputEvent(UViewport *Viewport, INT Key, INT Action, FLOAT Delta);
     virtual void Draw(UViewport *Viewport, UBOOL bBlit, BYTE *HitData, INT *HitSize);
     virtual void VirtualSlot33();
@@ -219,9 +219,17 @@ public:
     virtual void VirtualSlot25();
     virtual void DirectAxis(INT Key, FLOAT Value, FLOAT DeltaSeconds);
     virtual void ReadInput(FLOAT DeltaSeconds, FOutputDevice &Ar);
+    virtual void ResetInput();
+
+    BYTE unk_28[0xd70 - 0x28];
+    BYTE KeyDownTable[255];
+    BYTE &KeyDown(INT Key)
+    {
+        return KeyDownTable[Key < 0 ? 0 : Key < 254 ? Key : 254];
+    }
 };
 
-class UAudioSubsystem : public UObject {
+class UAudioSubsystem : public UObject, public FExec {
 public:
     virtual void VirtualSlot22();
     virtual void VirtualSlot23();
@@ -268,6 +276,7 @@ public:
     virtual void VirtualSlot31();
     virtual void VirtualSlot32();
     virtual void UpdateGamma(UViewport *Viewport);
+    virtual void VirtualSlot34();
 
     BYTE unk_28[0x44 - 0x28];
     UBOOL unk_44;
@@ -319,6 +328,8 @@ public:
     }
     FRect GetWindowRect(UBOOL bConvert = 1);
     void MoveWindow(FRect R, UBOOL bRepaint);
+    void PerformCreateWindowEx(DWORD ExStyle, const TCHAR *WindowName, DWORD Style, INT X, INT Y,
+        INT Width, INT Height, HWND Parent, HMENU Menu, HINSTANCE Instance);
     static WNDPROC RegisterWindowClass(const TCHAR *Name, UINT Style);
 };
 
@@ -386,7 +397,7 @@ public:
         INT OpenY);
     virtual void CloseWindow();
     virtual void UpdateInput(UBOOL bReset, FLOAT DeltaSeconds);
-    virtual void VirtualSlot45();
+    virtual HWND GetWindow();
     virtual void VirtualSlot46();
     virtual void SetMouseCapture(UBOOL bCapture, UBOOL bClip, UBOOL bFocusOnly);
     virtual void Repaint(UBOOL bBlit);
@@ -549,6 +560,8 @@ public:
 
     void SetTopness();
     UBOOL CauseInputEvent(INT Key, INT Action, FLOAT Delta);
+    INT GetNumberPadKey(INT Key, LONG lParam);
+    LONG ViewportWndProc(UINT Message, UINT wParam, LONG lParam);
     void SetDisplaySize();
     void ToggleFullscreen();
     UClient *GetOuterUClient() const { return (UClient *)Outer; }
@@ -583,10 +596,11 @@ public:
     virtual void MakeCurrent(UViewport *Viewport);
     virtual void NotifyDestroy(void *Source);
 
-    BYTE unk_ac[0xb4 - 0xac];
+    UBOOL UseJoystick;
+    BYTE unk_b0[4];
     FAccessibilityFlags StickyKeys;
     INT ScreenSaverActive;
-    BYTE unk_c0[4];
+    UBOOL bInMenuLoop;
     UBOOL ConfigReturnFullscreen;
     BYTE unk_c8[0xe0 - 0xc8];
     WWindow *ConfigProperties;

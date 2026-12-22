@@ -1,0 +1,1395 @@
+// versus_controller_layout.h -- pawns, controllers and the level's own actor, complete
+//
+// Member names, types and offsets are those the retail script packages record for each class;
+// class sizes are checked at the end. A virtual function is named only where it is identified,
+// otherwise by its slot. A source that implements members of these classes lists them in the
+// _MEMBERS macros before it includes this header. The header stands alone.
+#ifndef VERSUS_CONTROLLER_LAYOUT_H
+#define VERSUS_CONTROLLER_LAYOUT_H
+
+#ifndef ACTOR_MEMBERS
+#define ACTOR_MEMBERS
+#endif
+#ifndef PAWN_MEMBERS
+#define PAWN_MEMBERS
+#endif
+#ifndef CONTROLLER_MEMBERS
+#define CONTROLLER_MEMBERS
+#endif
+#ifndef PLAYER_CONTROLLER_MEMBERS
+#define PLAYER_CONTROLLER_MEMBERS
+#endif
+#ifndef LEVEL_MEMBERS
+#define LEVEL_MEMBERS
+#endif
+
+#include "versus_build.h"
+#include "unreal_types.h"
+
+DOUBLE appSqrt(DOUBLE Value);
+
+class UObject;
+class UClass;
+class UFunction;
+class UProperty;
+class UPackageMap;
+class UActorChannel;
+struct FPropertyRetirement;
+enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
+class FArchive;
+struct FFrame;
+struct FStateFrame;
+struct FRotator;
+struct FPropertyRetirement;
+
+#define RESULT_DECL void *const Result
+#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
+
+class AActor;
+class ALevelInfo;
+
+typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
+extern Native GNatives[];       // indexed by bytecode token
+
+// What the last variable expression addressed.
+extern BYTE      *GPropAddr;
+extern UObject   *GPropObject;
+extern UProperty *GProperty;
+
+// Hardcoded names, by their index in the name table.
+enum EName {
+#define REGISTER_NAME(Symbol, Index, Flags, Text) NAME_##Symbol = Index,
+#include "versus_hardcoded_names.inl"
+#undef REGISTER_NAME
+};
+
+// An index into the global name table.
+class FName {
+public:
+    INT Index;
+
+    FName() {}
+    FName(EName N) : Index(N) {}
+    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
+    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
+};
+
+template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
+template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
+template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
+
+struct FVector {
+    FLOAT X, Y, Z;
+
+    FVector() {}
+    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
+    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
+    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
+    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
+    FVector operator-() const { return FVector(-X, -Y, -Z); }
+    FVector operator+=(const FVector &V)
+    {
+        X += V.X;
+        Y += V.Y;
+        Z += V.Z;
+        return *this;
+    }
+    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
+    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
+    FLOAT Size() const { return (FLOAT)appSqrt(X * X + Y * Y + Z * Z); }
+    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
+    UBOOL IsZero() const;
+    FVector SafeNormal() const;
+    FVector SafeNormalInPlace();
+    FRotator Rotation();
+    FVector TransformPointBy(const struct FCoords &Coords) const;
+};
+
+// Angles in units of 1/65536 of a turn.
+struct FRotator {
+    INT Pitch, Yaw, Roll;
+
+    FRotator() {}
+    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
+    FVector Vector();
+};
+
+struct FPlane : public FVector {
+    FLOAT W;
+};
+
+struct FMatrix {
+    FLOAT M[4][4];
+};
+
+struct FColor {
+    BYTE B, G, R, A;
+};
+
+struct FCoords {
+    FVector Origin;
+    FVector XAxis;
+    FVector YAxis;
+    FVector ZAxis;
+
+    FCoords() {}
+    FCoords &operator*=(const FCoords &Coords);
+    FCoords operator*(const FCoords &Coords) const;
+    FCoords operator*(const FRotator &R) const;
+    FCoords operator/(const FRotator &R) const;
+    FRotator OrthoRotation() const;
+};
+
+struct FGlobalMath {
+    FCoords UnitCoords;
+};
+extern FGlobalMath GMath;
+__declspec(dllimport) extern const FVector GMath_Zero;   // the zero vector
+
+inline FVector FRotator::Vector() { return (GMath.UnitCoords / *this).XAxis; }
+
+// The untyped storage of every dynamic array.
+class FArray {
+public:
+    void *Data;
+    INT   ArrayNum;
+    INT   ArrayMax;
+
+    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
+    ~FArray();
+    void Insert(INT Index, INT Count, INT ElementSize);
+    void Remove(INT Index, INT Count, INT ElementSize);
+};
+
+// A dynamic array of T.
+template<class T> class TArray : public FArray {
+public:
+    ~TArray();
+    T &operator()(INT Index) { return ((T *)Data)[Index]; }
+    INT Num() const { return ArrayNum; }
+    void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
+    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
+};
+
+// A dynamic string: an array of TCHAR that includes the terminating zero.
+class FString : public TArray<TCHAR> {
+public:
+    FString() {}
+    FString(const FString &Other);
+    FString(const TCHAR *Text);
+    ~FString();
+    FString &operator=(const FString &Other);
+    FString &operator=(const TCHAR *Text);
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
+};
+
+// Core.Object: 0x28 bytes, 22 virtual functions
+class UObject {
+public:
+    virtual DWORD __stdcall QueryInterface(const struct FGuid &RefIID, void **InterfacePtr);
+    virtual DWORD __stdcall AddRef();
+    virtual DWORD __stdcall Release();
+    virtual ~UObject();
+    virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result);
+    virtual void VirtualSlot5();
+    virtual void VirtualSlot6();
+    virtual void VirtualSlot7();
+    virtual void VirtualSlot8();
+    virtual void Destroy();
+    virtual void Serialize(FArchive &Ar);
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void NetDirty(UProperty *Property);
+
+    INT          Index;
+    BYTE         unk_8[0x4];
+    FStateFrame *StateFrame;    // set while the object runs state code
+    BYTE         unk_10[0x8];
+    UObject     *Outer;
+    DWORD        ObjectFlags;
+    FName        Name;
+    UClass      *Class;
+
+    FName GetFName() const { return Name; }
+    UClass *GetClass() const { return Class; }
+    UBOOL IsA(const UClass *SomeBase) const;
+    UBOOL IsInState(FName StateName) const;
+    UObject *FindInStateOrClass(FName InName, INT Global);
+    UFunction *FindFunctionChecked(FName InName, INT Global);
+    static UObject *StaticFindObject(UClass *ObjectClass, UObject *Outer, FName Package, FName Group,
+                                     FName ObjectName, UBOOL ExactClass);
+};
+
+class UField : public UObject {
+public:
+    virtual void AddCppProperty(UProperty *Property);
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual INT GetPropertiesSize();
+
+    UField *SuperField;
+    UField *Next;
+};
+
+struct FFieldHashEntry {
+    UObject *Field;
+    INT      Next;
+};
+
+// The fields of one structure by name.
+struct FFieldHash {
+    INT              HashCount;
+    FFieldHashEntry *Entries;
+};
+
+class UStruct : public UField {
+public:
+    BYTE unk_30[0x68 - 0x30];
+
+    UStruct *GetSuperStruct() const { return (UStruct *)SuperField; }
+};
+
+class UState : public UStruct {
+public:
+    BYTE       unk_68[0x80 - 0x68];
+    FFieldHash FieldHash;
+};
+
+enum { CLASS_NativeReplication = 0x800, CLASS_IsAUFunction = 0x80000 };  // second name invented
+
+class UClass : public UState {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    DWORD ClassCastFlags;
+    BYTE  unk_8c[0x10c - 0x8c];
+    DWORD Prime;                // name invented
+    DWORD PrimeProduct;           // name invented
+};
+
+// Every class has a prime number, and the product of its own and its parents' numbers.
+inline UBOOL UObject::IsA(const UClass *SomeBase) const
+{
+    if (!SomeBase || Class == SomeBase)
+        return 1;
+    return Class->PrimeProduct % SomeBase->Prime == 0;
+}
+
+class UProperty : public UField {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BYTE  unk_30[0x56 - 0x30];
+    _WORD RepIndex;
+};
+
+// The state of one executing script function.
+struct FFrame {
+    void    *VTable;
+    UStruct *Node;              // the function or state being executed
+    UObject *Object;            // the object it executes on
+    BYTE    *Code;              // next bytecode to read
+    BYTE    *Locals;
+
+    // Executes one bytecode expression and stores its value in Result.
+    void Step(UObject *Context, RESULT_DECL)
+    {
+        INT B = *Code++;
+        (Context->*GNatives[B])(*this, Result);
+    }
+    // The same for a variable that the native writes back through GPropAddr.
+    void StepRef(UObject *Context, RESULT_DECL)
+    {
+        INT B = *Code++;
+        GPropAddr = 0;
+        (Context->*GNatives[B])(*this, Result);
+    }
+};
+
+// The frame of an object that runs state code.
+struct FStateFrame : public FFrame {
+    BYTE    unk_14[0x4];
+    UState *StateNode;
+    DWORD   ProbeMask[2];
+    INT     LatentAction;       // the latent function the state waits for; name inferred
+};
+
+// The result of a line check, or one of a list of them.
+struct FCheckResult {
+    FCheckResult *Next;
+    AActor       *Actor;
+    FVector       Location;
+    FVector       Normal;
+    UObject      *Primitive;
+    FLOAT         Time;
+    INT           Item;
+    UObject      *Material;
+    INT           unk_30;
+    INT           unk_34;
+
+    FCheckResult() : Actor(0) {}
+    FCheckResult(FLOAT InTime, FCheckResult *InNext = 0);   // RVA 0x927b0
+};
+
+// Engine.Level, as far as actors use it.
+class ULevel : public UObject {
+public:
+    LEVEL_MEMBERS
+    UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
+                          const FVector &Start, DWORD TraceFlags, const FVector &Extent);
+
+    BYTE             unk_28[0x4];
+    TArray<AActor *> Actors;            // +0x2c
+};
+
+// Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
+#define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
+#define P_GET_BYTE(Var) BYTE Var = 0; Stack.Step(Stack.Object, &Var)
+#define P_GET_BYTE_OPTX(Var, Def) BYTE Var = Def; Stack.Step(Stack.Object, &Var)
+#define P_GET_INT(Var) INT Var = 0; Stack.Step(Stack.Object, &Var)
+#define P_GET_FLOAT(Var) FLOAT Var = 0.0f; Stack.Step(Stack.Object, &Var)
+#define P_GET_OBJECT(Cls, Var) Cls *Var = 0; Stack.Step(Stack.Object, &Var)
+#define P_GET_VECTOR(Var) FVector Var; Stack.Step(Stack.Object, &Var)
+#define P_GET_ROTATOR(Var) FRotator Var; Stack.Step(Stack.Object, &Var)
+#define P_GET_FLOAT_REF(Var) \
+    FLOAT Var##T = 0.0f; \
+    Stack.StepRef(Stack.Object, &Var##T); \
+    if (GPropObject) \
+        GPropObject->NetDirty(GProperty); \
+    FLOAT *Var = GPropAddr ? (FLOAT *)GPropAddr : &Var##T
+#define P_FINISH Stack.Code++
+
+// Object, if it is of class T or of a class made from it.
+template<class T> inline T *Cast(UObject *Object)
+{
+    if (Object)
+        for (UStruct *C = Object->Class; C; C = C->GetSuperStruct())
+            if (C == &T::PrivateStaticClass)
+                return (T *)Object;
+    return 0;
+}
+
+class AActor;
+class AController;
+class AEffects;
+class AEmitter;
+class AGameInfo;
+class AGameReplicationInfo;
+class AHUD;
+class AInfo;
+class AInventory;
+class ALevelInfo;
+class ALight;
+class AMover;
+class APawn;
+class APlayerController;
+class APlayerReplicationInfo;
+class APlayerStart;
+class AReplicationInfo;
+class ASBasePawn;
+class ASBasicGamePlayObject;
+class ASBombTargetInteraction;
+class ASBombTargetObjectiveTrigger;
+class ASCamNetwork;
+class ASComputerInteraction;
+class ASCoronaLight;
+class ASDisk;
+class ASFlag;
+class ASGPOControl;
+class ASGadBomb;
+class ASGadMultiMinesLauncher;
+class ASGadTorche;
+class ASGadTorcheLaser;
+class ASGadget;
+class ASGamePlayObject;
+class ASGoggle;
+class ASGoggleBeam;
+class ASImpactManager;
+class ASInteractObject;
+class ASInteractionManager;
+class ASLaserBeam;
+class ASLogManager;
+class ASObjective;
+class ASObjectiveTrigger;
+class ASOrientableObject;
+class ASPAWNDEFENSE;
+class ASPickupInteraction;
+class ASPlayerCam;
+class ASPlayerController;
+class ASRJ45Checker;
+class ASSavedMove;
+class ASStickyCam;
+class ASTriggerLight;
+class ASWeapon;
+class ASWeaponDefenseDummy;
+class ASecurity;
+class AShadowProjector;
+class ASkyZoneInfo;
+class ATeamInfo;
+class AZoneInfo;
+class UActorChannel;
+class UCheatManager;
+class UConvexVolume;
+class UEchelonLightingMaterial;
+class UI3DL2Listener;
+class ULevel;
+class ULevelSummary;
+class UMaterial;
+class UMesh;
+class UMeshInstance;
+class UModel;
+class UNetConnection;
+class UObjectPool;
+class UParticleEmitter;
+class UPlayer;
+class UPlayerInput;
+class UPrimitive;
+class USXBoxLiveRef;
+class USound;
+class UStaticMesh;
+class UStaticMeshInstance;
+class UTexture;
+
+struct FStaticMeshProjectorRenderInfoPtr {
+    INT Ptr;
+};
+
+struct FSpawnInfo {
+    UClass *SpawnClass;
+    INT MinPercent;
+    INT MaxPercent;
+    UParticleEmitter *SpawnParticle;
+    BITFIELD Scaled : 1;
+    AActor *SpawnedActor;
+};
+
+struct FSnapCameraStruct {
+    FVector Position;
+    FVector RotationRow0;
+    FVector RotationRow1;
+    FVector RotationRow2;
+    INT FOV;
+    FLOAT TargetDistance;
+};
+
+struct FSnapCameraFloorStruct {
+    FLOAT FloorZ;
+    UTexture *FloorMapTexture;
+};
+
+struct FProjectorRenderInfoPtr {
+    INT Ptr;
+};
+
+struct FPointRegion {
+    AZoneInfo *Zone;
+    INT iLeaf;
+    BYTE ZoneNumber;
+};
+
+struct FLightRenderDataPtr {
+    INT Ptr;
+};
+
+struct ECamParam {
+    FVector offset[4];
+    FLOAT Distance[4];
+    INT minYaw;
+    INT maxYaw;
+    INT minPitch;
+    INT maxPitch;
+    FLOAT Damping;
+    FLOAT interSpeed;
+    FLOAT collInterSpeed;
+    FLOAT collCBInterSpeed;
+    FLOAT targetXYSpeed;
+    FLOAT targetZSpeed;
+    FLOAT twigX;
+    FLOAT twigZ;
+    FLOAT biasCut;
+    FLOAT biasSlope;
+    FLOAT offsetSpeed;
+    INT useAngles;
+    INT alignPawn;
+    INT usePitchCurve;
+    INT useCollTarget;
+    INT useCylColl;
+    INT useColl;
+    INT useTwig;
+};
+
+struct FDamagedMesh {
+    UStaticMesh *StaticMesh;
+    INT Percent;
+    BITFIELD bDisableCollision : 1;
+    UMaterial *Skin;
+    FName Event;
+    BYTE EventType;
+};
+
+struct FDamageInfos {
+    BYTE DamageType;
+    INT Damage;
+    INT PillTag;
+    INT Time;
+};
+
+struct FCompressedPosition {
+    FVector Location;
+    FRotator Rotation;
+    FVector Velocity;
+};
+
+struct FBox {
+    FVector Min;
+    FVector Max;
+};
+
+struct FBigServerMoveStruct {
+    FLOAT MSATime;
+    FLOAT TimeStamp;
+    INT View;
+    INT Val0;
+    INT Val1;
+    INT iDiversInfos;
+    FVector InAccel;
+    FVector ClientLoc;
+    FVector Vel;
+    FVector ZipP1;
+    FVector DifZipP2;
+    FVector vect3;
+    FVector vectUnit;
+};
+
+struct FBatchReference {
+    INT BatchIndex;
+    INT ElementIndex;
+};
+
+struct FAnimRep {
+    FName AnimSequence;
+    BYTE AnimLoop;
+    BYTE AnimRate;
+    BYTE AnimFrame;
+    BYTE TweenRate;
+};
+
+struct FActorRenderDataPtr {
+    INT Ptr;
+};
+
+struct FActorNetChannel {
+    UNetConnection *ActorConnection;
+    UActorChannel *NetChannel;
+};
+
+// Engine.Actor: 0x2f8 bytes
+
+// Engine.Actor: 0x2f8 bytes
+class AActor : public UObject {
+public:
+    ACTOR_MEMBERS
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+    ULevel *GetLevel() const { return XLevel; }
+    FRotator GetViewRotation();
+    void SetDrawScale3D(FVector NewScale3D);
+    UBOOL IsOwnedBy(const AActor *Other) const
+    {
+        for (const AActor *Arg = this; Arg; Arg = Arg->Owner)
+            if (Arg == Other)
+                return 1;
+        return 0;
+    }
+    struct FCheckResult TraceBone(FVector TraceEnd, FVector TraceStart, bool bTraceActors,
+                                  bool bGetMaterial);
+
+    virtual void VirtualSlot22();
+    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
+                                     UPackageMap *Map, UActorChannel *Channel);
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual UPrimitive *GetPrimitive();
+    virtual void VirtualSlot45();
+    virtual void VirtualSlot46();
+    virtual void VirtualSlot47();
+    virtual void VirtualSlot48();
+    virtual void VirtualSlot49();
+    virtual void VirtualSlot50();
+    virtual void VirtualSlot51();
+    virtual void VirtualSlot52();
+    virtual void VirtualSlot53();
+    virtual void VirtualSlot54();
+    virtual void VirtualSlot55();
+    virtual void VirtualSlot56();
+    virtual void VirtualSlot57();
+    virtual void VirtualSlot58();
+    virtual void VirtualSlot59();
+    virtual void VirtualSlot60();
+    virtual void VirtualSlot61();
+    virtual void VirtualSlot62();
+    virtual void VirtualSlot63();
+    virtual void VirtualSlot64();
+    virtual void VirtualSlot65();
+    virtual void VirtualSlot66();
+    virtual void VirtualSlot67();
+    virtual void VirtualSlot68();
+    virtual void VirtualSlot69();
+    virtual void VirtualSlot70();
+    virtual void VirtualSlot71();
+    virtual void VirtualSlot72();
+    virtual void VirtualSlot73();
+    virtual void VirtualSlot74();
+    virtual void VirtualSlot75();
+    virtual void VirtualSlot76();
+    virtual void VirtualSlot77();
+
+    FMatrix HardRelMatrix;
+    FVector OctreeBoxCenter;
+    FVector OctreeBoxRadii;
+    FVector Location;
+    FVector Velocity;
+    FVector Acceleration;
+    FVector RelativeLocation;
+    FVector DrawScale3D;
+    FVector PrePivot;
+    FBox OctreeBox;
+    FRotator Rotation;
+    FRotator RelativeRotation;
+    FLOAT LightBrightness;
+    FLOAT LightRadius;
+    UStaticMesh *StaticMesh;
+    AActor *Owner;
+    AActor *Base;
+    FActorNetChannel ActorNetChannels[4];
+    FActorRenderDataPtr ActorRenderData;
+    FLightRenderDataPtr LightRenderData;
+    INT RenderRevision;
+    TArray<FBatchReference> StaticSectionBatches;
+    UEchelonLightingMaterial *EchelonLightMaterial;
+    FLOAT NearPlaneRatio;
+    FLOAT EchelonRange;
+    FLOAT SpotHeight;
+    FLOAT SpotWidth;
+    FLOAT EchelonBias;
+    FLOAT EchelonNormalInfluence;
+    INT perspectiveViewSlideBack;
+    UStaticMesh *LightBeamMesh;
+    FLOAT LightBeamFalloffScale;
+    INT FrustumPointer;
+    FLOAT HeatOpacity;
+    FLOAT HeatRadius;
+    FLOAT HeatIntensity;
+    FLOAT EMFIntensity;
+    FLOAT EMFOpacity;
+    INT NetTag;
+    FLOAT NetUpdateTime;
+    FLOAT NetUpdateFrequency;
+    FLOAT NetPriority;
+    APawn *Instigator;
+    USound *AmbientSound;
+    INT m_AmbientSoundRequest;
+    ALevelInfo *Level;
+    ULevel *XLevel;
+    FLOAT LifeSpan;
+    FPointRegion Region;
+    FLOAT TimerRate;
+    UMesh *Mesh;
+    FLOAT LastRenderTime;
+    TArray<INT> Leaves;
+    FLOAT TimerCounter;
+    UMeshInstance *MeshInstance;
+    FLOAT LODBias;
+    TArray<AActor *> Touching;
+    TArray<INT> OctreeNodes;
+    AActor *Deleted;
+    FLOAT LatentFloat;
+    INT CollisionTag;
+    INT JoinedTag;
+    TArray<AActor *> Attached;
+    TArray<FProjectorRenderInfoPtr> Projectors;
+    TArray<FStaticMeshProjectorRenderInfoPtr> StaticMeshProjectors;
+    UMaterial *Texture;
+    UStaticMeshInstance *StaticMeshInstance;
+    UStaticMeshInstance *StaticMeshInstanceOnPSX2;
+    UStaticMeshInstance *StaticMeshInstanceOnXBOX;
+    UModel *Brush;
+    FLOAT DrawScale;
+    TArray<UMaterial *> Skins;
+    UMaterial *RepSkin;
+    UConvexVolume *AntiPortal;
+    FLOAT CullDistance;
+    FLOAT ScaleGlow;
+    TArray<AActor *> IgnoredEchelonLights;
+    FLOAT CollisionRadius;
+    FLOAT CollisionHeight;
+    FLOAT SoundRadius;
+    FLOAT TransientSoundVolume;
+    FLOAT TransientSoundRadius;
+    FLOAT Mass;
+    FRotator RotationRate;
+    FRotator DesiredRotation;
+    AActor *PendingTouch;
+    FLOAT ForceRadius;
+    FLOAT ForceScale;
+    UClass *MessageClass;
+    FAnimRep SimAnim;
+    FName ForcedVisibilityZoneTag;
+    FName SoundBone;
+    FName AttachmentBone;
+    FName Tag;
+    FName Event;
+    FName InitialState;
+    FName Group;
+    FName AttachTag;
+    BYTE Platform;
+    BYTE LightType;
+    BYTE LightEffect;
+    BYTE LightHue;
+    BYTE LightSaturation;
+    BYTE LightPeriod;
+    BYTE LightPhase;
+    BYTE LightCone;
+    BYTE Physics;
+    BYTE DrawType;
+    BYTE ShadowZBufferWidthType;
+    BYTE ShadowZBufferHeightType;
+    BYTE LightBeamInitialAlpha;
+    BYTE RemoteRole;
+    BYTE Role;
+    BYTE StaticFilterState;
+    BYTE AmbientGlow;
+    BYTE MaxLights;
+    BYTE Style;
+    BYTE SoundVolume;
+    BYTE SoundPitch;
+    BYTE SoundOcclusion;
+    BYTE ForceType;
+    BYTE GlassEffect;
+    BITFIELD bMustInitNetChannels : 1;
+    BITFIELD bPerPixelLight : 1;
+    BITFIELD bSpecialLit : 1;
+    BITFIELD bActorShadows : 1;
+    BITFIELD bCorona : 1;
+    BITFIELD bLightingVisibility : 1;
+    BITFIELD bTorchLightHack : 1;
+    BITFIELD bUseDynamicLights : 1;
+    BITFIELD bLightChanged : 1;
+    BITFIELD bAffectOwnZoneOnly : 1;
+    BITFIELD bSideFadeEffect : 1;
+    BITFIELD bStatic : 1;
+    BITFIELD bHidden : 1;
+    BITFIELD bHideInNormalVision : 1;
+    BITFIELD bNoDelete : 1;
+    BITFIELD bDeleteMe : 1;
+    BITFIELD bTicked : 1;
+    BITFIELD bDynamicLight : 1;
+    BITFIELD bTimerLoop : 1;
+    BITFIELD bOnlyOwnerSee : 1;
+    BITFIELD bHighDetail : 1;
+    BITFIELD bSuperHighDetail : 1;
+    BITFIELD bOnlyDrawIfAttached : 1;
+    BITFIELD bStasis : 1;
+    BITFIELD bWorldGeometry : 1;
+    BITFIELD bAcceptsProjectors : 1;
+    BITFIELD bOrientOnSlope : 1;
+    BITFIELD bOnlyAffectPawns : 1;
+    BITFIELD bDisableSorting : 1;
+    BITFIELD bIgnoreEncroachers : 1;
+    BITFIELD bShowOctreeNodes : 1;
+    BITFIELD bWasSNFiltered : 1;
+    BITFIELD bNetTemporary : 1;
+    BITFIELD bOnlyRelevantToOwner : 1;
+    BITFIELD bNetDirty : 1;
+    BITFIELD bAlwaysRelevant : 1;
+    BITFIELD bReplicateInstigator : 1;
+    BITFIELD bReplicateMovement : 1;
+    BITFIELD bSkipActorPropertyReplication : 1;
+    BITFIELD bUpdateSimulatedPosition : 1;
+    BITFIELD bTearOff : 1;
+    BITFIELD bOnlyDirtyReplication : 1;
+    BITFIELD bReplicateAnimations : 1;
+    BITFIELD bNetInitialRotation : 1;
+    BITFIELD bCompressedPosition : 1;
+    BITFIELD bAlwaysZeroBoneOffset : 1;
+    BITFIELD bIsPerspective : 1;
+    BITFIELD bInversZTest : 1;
+    BITFIELD bEMFIsOn : 1;
+    BITFIELD UsesLightBeam : 1;
+    BITFIELD bHardAttach : 1;
+    BITFIELD bFullVolume : 1;
+    BITFIELD bBulletGoTru : 1;
+    BITFIELD bIsRealFire : 1;
+    BITFIELD bApplyToStaticLighting : 1;
+    BITFIELD bApplyToInGameLighting : 1;
+    BITFIELD bUnlit : 1;
+    BITFIELD bShadowCast : 1;
+    BITFIELD bBlockInGameLights : 1;
+    BITFIELD bStaticLighting : 1;
+    BITFIELD bUseLightingFromBase : 1;
+    BITFIELD bIgnoreEchelonLighting : 1;
+    BITFIELD bIgnoreDynamicEchelonLighting : 1;
+    BITFIELD bHurtEntry : 1;
+    BITFIELD bGameRelevant : 1;
+    BITFIELD bCollideWhenPlacing : 1;
+    BITFIELD bTravel : 1;
+    BITFIELD bMovable : 1;
+    BITFIELD bDestroyInPainVolume : 1;
+    BITFIELD bShouldBaseAtStartup : 1;
+    BITFIELD bPendingDelete : 1;
+    BITFIELD bAnimByOwner : 1;
+    BITFIELD bOwnerNoSee : 1;
+    BITFIELD bCanTeleport : 1;
+    BITFIELD bClientAnim : 1;
+    BITFIELD bAlwaysTick : 1;
+    BITFIELD bCollideActors : 1;
+    BITFIELD bCollideWorld : 1;
+    BITFIELD bBlockActors : 1;
+    BITFIELD bBlockPlayers : 1;
+    BITFIELD bTryToMoveEncroachedActor : 1;
+    BITFIELD bProjTarget : 1;
+    BITFIELD bBlockZeroExtentTraces : 1;
+    BITFIELD bBlockNonZeroExtentTraces : 1;
+    BITFIELD bAutoAlignToTerrain : 1;
+    BITFIELD bUseCylinderCollision : 1;
+    BITFIELD bBlockKarma : 1;
+    BITFIELD bNetNotify : 1;
+    BITFIELD bBlockCamera : 1;
+    BITFIELD bIgnoreOutOfWorld : 1;
+    BITFIELD bBounce : 1;
+    BITFIELD bFixedRotationDir : 1;
+    BITFIELD bRotateToDesired : 1;
+    BITFIELD bInterpolating : 1;
+    BITFIELD bJustTeleported : 1;
+    BITFIELD bNetInitial : 1;
+    BITFIELD bNetOwner : 1;
+    BITFIELD bNetRelevant : 1;
+    BITFIELD bNoRepMesh : 1;
+    BITFIELD bHiddenEd : 1;
+    BITFIELD bHiddenEdGroup : 1;
+    BITFIELD bDirectional : 1;
+    BITFIELD bSelected : 1;
+    BITFIELD bEdShouldSnap : 1;
+    BITFIELD bEdSnap : 1;
+    BITFIELD bTempEditor : 1;
+    BITFIELD bScriptInitialized : 1;
+    BITFIELD bLockLocation : 1;
+    BITFIELD bUseRootMotionAdditionnalPhysics : 1;
+    BITFIELD bIsABrush : 1;
+    BITFIELD bIsAMover : 1;
+    BITFIELD bIsAVolume : 1;
+    BITFIELD bIsAPlayerController : 1;
+    BITFIELD bIsAPawn : 1;
+    BITFIELD bIsAProjectile : 1;
+    BITFIELD bPlanarDepthSortingWithGlass : 1;
+    BITFIELD bSeeThroughInMotionVision : 1;
+    BITFIELD bCoronaUsesOrientation : 1;
+};
+
+// Engine.Pawn: 0x4b0 bytes
+class APawn : public AActor {
+public:
+    PAWN_MEMBERS
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+    virtual void VirtualSlot80();
+    virtual void VirtualSlot81();
+    virtual void VirtualSlot82();
+    virtual void VirtualSlot83();
+
+    FVector ConstantAcceleration;
+    FVector Floor;
+    FVector noise1spot;
+    FVector noise2spot;
+    FVector WalkBob;
+    FVector TakeHitLocation;
+    FVector TearOffMomentum;
+    FVector OldAcceleration;
+    FCompressedPosition PawnPosition;
+    FVector vLocationBeforeRM;
+    INT rRotBeforeRM;
+    AController *Controller;
+    FLOAT NetRelevancyTime;
+    APlayerController *LastRealViewer;
+    AActor *LastViewer;
+    FLOAT DesiredSpeed;
+    FLOAT MaxDesiredSpeed;
+    FLOAT HearingThreshold;
+    FLOAT Alertness;
+    FLOAT SightRadius;
+    FLOAT PeripheralVision;
+    FLOAT SkillModifier;
+    FLOAT AvgPhysicsTime;
+    FLOAT MeleeRange;
+    APlayerStart *Anchor;
+    FLOAT UncrouchTime;
+    FLOAT SPawnTime;
+    FLOAT GroundSpeed;
+    FLOAT AirSpeed;
+    FLOAT LadderSpeed;
+    FLOAT AccelRate;
+    FLOAT JumpZ;
+    FLOAT AirControl;
+    FLOAT WalkingPct;
+    FLOAT CrouchedPct;
+    FLOAT GrabbingPct;
+    FLOAT MaxFallSpeed;
+    FLOAT BaseEyeHeight;
+    FLOAT EyeHeight;
+    FLOAT SplashTime;
+    FLOAT CrouchHeight;
+    FLOAT CrouchRadius;
+    FLOAT OldZ;
+    INT Health;
+    FLOAT LastPainTime;
+    FLOAT noise1time;
+    APawn *noise1other;
+    FLOAT noise1loudness;
+    FLOAT noise2time;
+    APawn *noise2other;
+    FLOAT noise2loudness;
+    FLOAT LastPainSound;
+    FLOAT Bob;
+    FLOAT LandBob;
+    FLOAT AppliedBob;
+    FLOAT bobtime;
+    FLOAT SoundDampening;
+    FLOAT DamageScaling;
+    TArray<INT> BoneMirrors;
+    FString MenuName;
+    AShadowProjector *Shadow;
+    UClass *BloodEffect;
+    UClass *LowGoreBlood;
+    APlayerReplicationInfo *PlayerReplicationInfo;
+    APlayerStart *LastStartSpot;
+    FLOAT LastStartTime;
+    FLOAT OldRotYaw;
+    FLOAT BaseMovementRate;
+    FLOAT BlendChangeTime;
+    FLOAT MovementBlendStartTime;
+    FLOAT ForwardStrafeBias;
+    FLOAT BackwardStrafeBias;
+    FString OwnerName;
+    FName AnimAction;
+    BYTE EMFChannel;
+    BYTE FlashCount;
+    BYTE Visibility;
+    BYTE SelfIllumFactor;
+    BYTE ReducedDamageType;
+    BYTE HitDamageType;
+    BYTE OldPhysics;
+    BITFIELD initSlowReplication : 1;
+    BITFIELD bJustLanded : 1;
+    BITFIELD bIsWalking : 1;
+    BITFIELD bWarping : 1;
+    BITFIELD bWantsToCrouch : 1;
+    BITFIELD bIsCrouched : 1;
+    BITFIELD bTryToUncrouch : 1;
+    BITFIELD bCanCrouch : 1;
+    BITFIELD bCrawler : 1;
+    BITFIELD bReducedSpeed : 1;
+    BITFIELD bJumpCapable : 1;
+    BITFIELD bCanJump : 1;
+    BITFIELD bCanWalk : 1;
+    BITFIELD bCanFly : 1;
+    BITFIELD bCanStrafe : 1;
+    BITFIELD bAvoidLedges : 1;
+    BITFIELD bStopAtLedges : 1;
+    BITFIELD bNoJumpAdjust : 1;
+    BITFIELD bCountJumps : 1;
+    BITFIELD bSimulateGravity : 1;
+    BITFIELD bUpdateEyeheight : 1;
+    BITFIELD bIgnoreForces : 1;
+    BITFIELD bNoVelocityUpdate : 1;
+    BITFIELD bCanWalkOffLedges : 1;
+    BITFIELD bCanBeBaseForPawns : 1;
+    BITFIELD bClientCollision : 1;
+    BITFIELD bSimGravityDisabled : 1;
+    BITFIELD bDirectHitWall : 1;
+    BITFIELD bThumped : 1;
+    BITFIELD bInvulnerableBody : 1;
+    BITFIELD bAutoActivate : 1;
+    BITFIELD bCanPickupInventory : 1;
+    BITFIELD bUpdatingDisplay : 1;
+    BITFIELD bAmbientCreature : 1;
+    BITFIELD bLOSHearing : 1;
+    BITFIELD bSameZoneHearing : 1;
+    BITFIELD bAdjacentZoneHearing : 1;
+    BITFIELD bMuffledHearing : 1;
+    BITFIELD bAroundCornerHearing : 1;
+    BITFIELD bDontPossess : 1;
+    BITFIELD bAutoFire : 1;
+    BITFIELD bRollToDesired : 1;
+    BITFIELD bCachedRelevant : 1;
+    BITFIELD bUseCompressedPosition : 1;
+    BITFIELD bWeaponBob : 1;
+    BITFIELD bSpecialCalcView : 1;
+    BITFIELD bNoWeaponFiring : 1;
+    BITFIELD bIsTyping : 1;
+    BITFIELD bPhysicsAnimUpdate : 1;
+    BITFIELD bWasCrouched : 1;
+    BITFIELD bWasWalking : 1;
+    BITFIELD bWasOnGround : 1;
+    BITFIELD bInitializeAnimation : 1;
+    BITFIELD bPlayedDeath : 1;
+    BITFIELD bIgnoreOwnEchelonLights : 1;
+};
+
+// Engine.Info: 0x2f8 bytes
+class AInfo : public AActor {
+public:
+};
+
+// Engine.ZoneInfo: 0x340 bytes
+class AZoneInfo : public AInfo {
+public:
+    ASkyZoneInfo *SkyZone;
+    ASkyZoneInfo *ForcedSkyZone;
+    FName ZoneTag;
+    FString LocationName;
+    BITFIELD bDistanceFog : 1;
+    BITFIELD bClearToFogColor : 1;
+    FColor m_RefAmbientColor;
+    BYTE AmbientBrightness;
+    BYTE AmbientHue;
+    BYTE AmbientSaturation;
+    FColor DistanceFogColor;
+    FLOAT DistanceFogStart;
+    FLOAT DistanceFogEnd;
+    FLOAT DistanceFogBlendTime;
+    UI3DL2Listener *ZoneEffect;
+    BITFIELD bLonelyZone : 1;
+    TArray<AZoneInfo *> ManualExcludes;
+};
+
+// Engine.LevelInfo: 0x55c bytes
+class ALevelInfo : public AZoneInfo {
+public:
+    void FindLocalPlayerController();
+    APlayerController *GetLocalPlayerController()
+    {
+        if (!LocalPlayerController)
+            FindLocalPlayerController();
+        return LocalPlayerController;
+    }
+
+    UTexture *pNoise0Gauss;
+    UTexture *pThermalTexture_A;
+    UTexture *pWhiteDotTexture;
+    UTexture *pOmniAtten2D;
+    UTexture *pSoundVisionBackground;
+    UTexture *pEMFTexture;
+    UEchelonLightingMaterial *DefaultEchelonLightMaterial;
+    FSnapCameraStruct SnapshotCamera;
+    TArray<FSnapCameraFloorStruct> MapFloors;
+    UTexture *pLinearAttenuationTexture;
+    UTexture *pLateAttenuationTexture;
+    FLOAT ShadowDarknessScale;
+    FLOAT TimeDilation;
+    FLOAT TimeSeconds;
+    INT Year;
+    INT Month;
+    INT Day;
+    INT DayOfWeek;
+    INT Hour;
+    INT Minute;
+    INT Second;
+    INT Millisecond;
+    FLOAT PauseDelay;
+    FLOAT DecalStayScale;
+    BYTE PhysicsDetailLevel;
+    FString Title;
+    FString Author;
+    FString LevelEnterText;
+    FString LocalizedPkg;
+    APlayerReplicationInfo *Pauser;
+    INT RecommendedNumPlayers;
+    ULevelSummary *Summary;
+    FString VisibleGroups;
+    FString SelectedGroups;
+    BITFIELD bLonePlayer : 1;
+    BITFIELD bBegunPlay : 1;
+    BITFIELD bPlayersOnly : 1;
+    BITFIELD bDropDetail : 1;
+    BITFIELD bAggressiveLOD : 1;
+    BITFIELD bStartup : 1;
+    BITFIELD bCapFramerate : 1;
+    BITFIELD bNeverPrecache : 1;
+    BYTE DetailMode;
+    FVector CameraLocationDynamic;
+    FVector CameraLocationTop;
+    FVector CameraLocationFront;
+    FVector CameraLocationSide;
+    FRotator CameraRotationDynamic;
+    USound *Song;
+    INT SendAtTime;
+    BYTE GEActivationMask;
+    BYTE MTVSlope;
+    BYTE MTVOffset;
+    BYTE GlowThreshold;
+    FLOAT Brightness;
+    UTexture *Screenshot;
+    UTexture *DefaultTexture;
+    UTexture *WireframeTexture;
+    UTexture *WhiteSquareTexture;
+    UTexture *LargeVertex;
+    INT HubStackLevel;
+    BYTE LevelAction;
+    AGameReplicationInfo *GRI;
+    BYTE NetMode;
+    FString ComputerName;
+    FString EngineVersion;
+    FString MinNetVersion;
+    FString PreCacheGame;
+    AGameInfo *Game;
+    FLOAT DefaultGravity;
+    UTexture *BindingTex;
+    UTexture *HudTex;
+    UTexture *BindingTex_DEF;
+    UTexture *HudTex_DEF;
+    FLOAT fDeathPawnHeight;
+    TArray<INT> ActionPoints;
+    INT NbPointsAttack;
+    INT NbPointsDefense;
+    APlayerStart *NavigationPointList;
+    AController *ControllerList;
+    APlayerController *LocalPlayerController;
+    FString NextURL;
+    BITFIELD bNextItems : 1;
+    FLOAT NextSwitchCountdown;
+    INT waitedClients;
+    UObjectPool *ObjectPool;
+    TArray<UMaterial *> PrecacheMaterials;
+    TArray<UStaticMesh *> PrecacheStaticMeshes;
+    FLOAT m_dT;
+    BITFIELD stepOneFrame : 1;
+    ASImpactManager *ImpactManager;
+    INT iPBEnabled;
+};
+
+// Engine.Controller: 0x3c4 bytes
+class AController : public AActor {
+public:
+    CONTROLLER_MEMBERS
+    virtual void VirtualSlot78();
+    virtual AActor *GetViewTarget();
+    virtual void VirtualSlot80();
+    virtual void VirtualSlot81();
+    virtual void VirtualSlot82();
+
+    FName PreviousState;
+    APawn *Pawn;
+    INT PlayerNum;
+    FLOAT SightCounter;
+    FLOAT FovAngle;
+    FLOAT Handedness;
+    BITFIELD bIsPlayer : 1;
+    BITFIELD bGodMode : 1;
+    BITFIELD bLOSflag : 1;
+    BITFIELD bCanOpenDoors : 1;
+    BITFIELD bCanDoSpecial : 1;
+    BITFIELD bAdjusting : 1;
+    BITFIELD bPreparingMove : 1;
+    BITFIELD bControlAnimations : 1;
+    BITFIELD bEnemyInfoValid : 1;
+    BITFIELD bNotifyApex : 1;
+    BITFIELD bUsePlayerHearing : 1;
+    BITFIELD bJumpOverWall : 1;
+    BITFIELD bEnemyAcquired : 1;
+    BITFIELD bSoaking : 1;
+    BITFIELD bHuntPlayer : 1;
+    BITFIELD bAllowedToTranslocate : 1;
+    BITFIELD bAllowedToImpactJump : 1;
+    BYTE bRun;
+    BYTE bFire;
+    BYTE bAltFire;
+    FVector AdjustLoc;
+    AController *nextController;
+    FLOAT Stimulus;
+    FLOAT MoveTimer;
+    AActor *MoveTarget;
+    FVector Destination;
+    AActor *Focus;
+    AMover *PendingMover;
+    FLOAT MinHitWall;
+    INT AcquisitionYawRate;
+    APawn *Enemy;
+    AActor *Target;
+    FVector LastSeenPos;
+    FVector LastSeeingPos;
+    FLOAT LastSeenTime;
+    FString VoiceType;
+    FLOAT OldMessageTime;
+    UClass *PlayerReplicationInfoClass;
+    APlayerReplicationInfo *PlayerReplicationInfo;
+    UClass *PawnClass;
+    UClass *PreviousPawnClass;
+    FLOAT GroundPitchTime;
+    APlayerStart *StartSpot;
+    FVector MonitorStartLoc;
+    APawn *MonitoredPawn;
+    FLOAT MonitorMaxDistSq;
+    AActor *LastFailedReach;
+    FLOAT FailedReachTime;
+    FVector FailedReachLocation;
+};
+
+// Engine.PlayerController: 0x604 bytes
+class APlayerController : public AController {
+public:
+    PLAYER_CONTROLLER_MEMBERS
+    virtual void VirtualSlot83();
+    DECLARE_NATIVE(execStartFadeEffect)
+
+    FMatrix RenderWorldToCamera;
+    FVector FixedLocation;
+    FVector FlashScale;
+    FVector FlashFog;
+    FColor LastDistanceFogColor;
+    FLOAT LastDistanceFogStart;
+    FLOAT LastDistanceFogEnd;
+    FLOAT CurrentDistanceFogEnd;
+    FLOAT TimeSinceLastFogChange;
+    INT LastZone;
+    FVector LastViewOrigin;
+    FVector MaxShakeOffset;
+    FVector ShakeOffsetRate;
+    FVector ShakeOffset;
+    FVector ShakeOffsetTime;
+    FVector FailedPathStart;
+    FColor ProgressColor[4];
+    FRotator FixedRotation;
+    UPlayer *Player;
+    FLOAT MaxResponseTime;
+    FLOAT WaitDelay;
+    FLOAT fNormePadMove;
+    FLOAT fNormePadCam;
+    FLOAT fNormePadCamSmoothee;
+    FLOAT fTurnValue;
+    FLOAT fLookUpValue;
+    FLOAT fPadXMaxLu;
+    FLOAT fPadYMaxLu;
+    INT iDontUpdatePadInput;
+    FLOAT aBaseY;
+    FLOAT aMouseX;
+    FLOAT aMouseY;
+    FLOAT aForward;
+    FLOAT aTurn;
+    FLOAT aStrafe;
+    FLOAT aUp;
+    FLOAT aLookUp;
+    INT ShowFlags;
+    INT Misc1;
+    INT Misc2;
+    INT RendMap;
+    FLOAT OrthoZoom;
+    AActor *ViewTarget;
+    AController *RealViewTarget;
+    FLOAT DesiredFOV;
+    FLOAT DefaultFOV;
+    FLOAT CrossEyedFactor;
+    FLOAT SquintingFactor;
+    INT DoGlow;
+    FLOAT SoundWaveDistanceToCamera;
+    FLOAT RemanenceBlendFactor;
+    FColor FlashColor;
+    AHUD *myHUD;
+    USound *Song;
+    FLOAT CurrentTimeStamp;
+    FLOAT LastUpdateTime;
+    FLOAT ServerTimeStamp;
+    FLOAT TimeMargin;
+    FLOAT ClientUpdateTime;
+    FLOAT MaxTimeMargin;
+    FString ProgressMessage[4];
+    FLOAT ProgressTimeOut;
+    FString ViewingFrom;
+    FString OwnCamera;
+    AGameReplicationInfo *GameReplicationInfo;
+    FLOAT MaxShakeRoll;
+    FLOAT ShakeRollRate;
+    FLOAT ShakeRollTime;
+    INT EnemyTurnSpeed;
+    INT GroundPitch;
+    UCheatManager *CheatManager;
+    UClass *CheatClass;
+    UPlayerInput *PlayerInput;
+    UClass *InputClass;
+    ASecurity *PlayerSecurity;
+    FLOAT ForcePrecacheTime;
+    FLOAT LastPingUpdate;
+    FLOAT fSensibiliteSouris;
+    FLOAT fDateLastShootedPawn;
+    AActor *VoiceChatTarget;
+    TArray<AActor *> MutedPlayers;
+    BYTE BT_Left;
+    BYTE BT_Right;
+    BYTE BT_Up;
+    BYTE BT_Down;
+    BYTE BT_PrevItem;
+    BYTE BT_NextItem;
+    BYTE bStepOneFrame;
+    BYTE DoubleClickDir;
+    BYTE Transition;
+    BITFIELD bBehindView : 1;
+    BITFIELD bFrozen : 1;
+    BITFIELD bPressedJump : 1;
+    BITFIELD bDoubleJump : 1;
+    BITFIELD bUpdatePosition : 1;
+    BITFIELD bIsTyping : 1;
+    BITFIELD bJumpStatus : 1;
+    BITFIELD bUpdating : 1;
+    BITFIELD bCheatFlying : 1;
+    BITFIELD UseFixedVisibility : 1;
+    BITFIELD bForcePrecache : 1;
+    BITFIELD bCaptureRemanence : 1;
+    BITFIELD bIsInInventoryMode : 1;
+    BITFIELD bLoadingInProgress : 1;
+    BITFIELD bIAmClient : 1;
+    BITFIELD m_bPBPlayerChecked : 1;
+    BITFIELD allowVoiceChat : 1;
+    FString m_szGlobalID;
+    INT iPBEnabled;
+};
+
+typedef char SizeOfAActor[sizeof(AActor) == 0x2f8 ? 1 : -1];
+typedef char SizeOfAPawn[sizeof(APawn) == 0x4b0 ? 1 : -1];
+typedef char SizeOfAInfo[sizeof(AInfo) == 0x2f8 ? 1 : -1];
+typedef char SizeOfAZoneInfo[sizeof(AZoneInfo) == 0x340 ? 1 : -1];
+typedef char SizeOfALevelInfo[sizeof(ALevelInfo) == 0x55c ? 1 : -1];
+typedef char SizeOfAController[sizeof(AController) == 0x3c4 ? 1 : -1];
+typedef char SizeOfAPlayerController[sizeof(APlayerController) == 0x604 ? 1 : -1];
+
+#endif // VERSUS_CONTROLLER_LAYOUT_H

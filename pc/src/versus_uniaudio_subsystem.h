@@ -28,6 +28,7 @@ class FOutputDevice;
 class FArchive;
 class FVoiceChat;
 class UI3DL2Listener;
+struct FListenerProperties;
 
 // An array without a capacity field; FSArray is the name its allocation tag gives.
 class FSArray {
@@ -477,6 +478,8 @@ public:
     UBOOL EnableEAX(UBOOL bEnable);
     void SetRolloffFactor(FLOAT Factor);
     void SetEffect(UI3DL2Listener *Effect);
+    bool InterpolateListener(const FListenerProperties &Start, const FListenerProperties &Finish,
+                             FLOAT Ratio, FListenerProperties &Result);
     UBOOL HasBusyStreams()
     {
         for (INT i = 0; i < Streams.Num(); i++) {

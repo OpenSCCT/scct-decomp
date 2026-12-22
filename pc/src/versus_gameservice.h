@@ -66,6 +66,8 @@ DOUBLE __cdecl appSeconds();
 void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
 
+extern const TCHAR FArray_ProtectedCstorTag[];
+
 // The untyped storage of every dynamic array.
 class FArray {
 public:
@@ -74,6 +76,13 @@ public:
     INT   ArrayMax;
 
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
+    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
+    {
+        if (ArrayMax)
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCstorTag);
+        else
+            Data = 0;
+    }
     ~FArray()
     {
         if (Data)
@@ -105,6 +114,8 @@ public:
 // A dynamic array of T.
 template<class T> class TArray : public FArray {
 public:
+    TArray() {}
+    TArray(INT InNum) : FArray(InNum, sizeof(T)) {}
     ~TArray();
 
     INT Num() const { return ArrayNum; }
@@ -665,6 +676,7 @@ public:
     UBOOL IsLoggedOff() { return unk_1598 == 2; }
     INT GetMode() { return unk_159c; }
     UBOOL IsConnecting() { return unk_1598 == 1 || unk_1598 == 3; }
+    void Tick();
     void UnkFunc_10a72ec0();
     void CreateRoomFailed();
     void UnkFunc_10a72f10();
@@ -923,6 +935,7 @@ public:
 // GameService.GameServiceSubsystem: 0xa0 bytes
 class UGameServiceSubsystem : public UMatchmakingSubsystem {
 public:
+    UGameServiceSubsystem();
     virtual ~UGameServiceSubsystem();
     virtual UBOOL Exec(const TCHAR *Cmd, class FOutputDevice &Ar);
     virtual void Serialize(FArchive &Ar);
@@ -1031,7 +1044,7 @@ public:
     FGameServiceClient          *Client;
     TArray<FGameServiceAccount>  Accounts;
     INT                          CurrentAccount;
-    INT                          unk_44;
+    volatile INT                 unk_44;    // the connection thread sets it
     TArray<FGameServiceMatch>    Matches;
     INT                          unk_54;
     FString                      unk_58;
