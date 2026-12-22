@@ -26,6 +26,7 @@ from link_coff_strings import coff_string_spec, link_coff_strings
 from link_x86 import link_function
 from link_coff_rtti_vtables import check_rtti_spec, link_rtti_function
 from manifests import load_target, save_receipt
+from assembly_map import inside, target_assembly
 from padding_map import target_padding
 
 
@@ -305,6 +306,13 @@ def summary(folder, target):
         if not complete or not all(contains(code, r) for r in padding):
             raise ValueError("padding outside the target's measured code")
         total -= sum(end - begin for begin, end in padding)
+    # Routines that were written in assembly count neither way: they leave the total, matched or not.
+    assembly = target_assembly(folder, target)
+    if assembly:
+        if not complete or not all(contains(code, r) for r in assembly) \
+                or any(a[0] < p[1] and p[0] < a[1] for a in assembly for p in padding):
+            raise ValueError("assembly routine outside the target's measured code")
+        total -= sum(end - begin for begin, end in assembly)
     if len({identity(u["id"]) for u in units}) != len(units):
         raise ValueError("duplicate unit id")
     matched_bytes = matched_units = candidate_bytes = candidate_units = 0
@@ -328,7 +336,7 @@ def summary(folder, target):
             if unit.get("recipe_evidence") is not None:
                 matched_bytes += unit["size"]
                 matched_units += 1
-            else:
+            elif not inside(unit, assembly):
                 candidate_bytes += unit["size"]
                 candidate_units += 1
     return dict(id=identity(target["id"]), label=target["label"], scope=target["scope"],
@@ -336,7 +344,8 @@ def summary(folder, target):
                 matched_units=matched_units, candidate_bytes=candidate_bytes, candidate_units=candidate_units,
                 percent=round(100 * matched_bytes / total, 6) if total else None,
                 evidence=f"{folder.name}/config/{target['id']}.json",
-                **({"padding_bytes": sum(end - begin for begin, end in padding)} if padding else {}))
+                **({"padding_bytes": sum(end - begin for begin, end in padding)} if padding else {}),
+                **({"assembly_bytes": sum(end - begin for begin, end in assembly)} if assembly else {}))
 
 
 def report(root):

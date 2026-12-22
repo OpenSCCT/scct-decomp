@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 import re
 
+from assembly_map import inside, target_assembly
 from function_map import load as load_function_map, unmatched_functions
 from padding_map import target_padding
 from progress import EDITIONS, ROOT, summary, write
@@ -40,7 +41,10 @@ def build_report(folder, target):
     units = []
     described = 0
     totals = {key: [0, 0, 0, 0] for key in CATEGORIES}
+    assembly = target_assembly(folder, target)
     for unit in target["units"]:
+        if inside(unit, assembly):
+            continue
         size = unit["size"]
         verified = "match" in unit and unit.get("recipe_evidence") is not None
         measures = code_measures(size, size if verified else 0, 1, int(verified))
@@ -69,6 +73,8 @@ def build_report(folder, target):
         spans = [(u["offset"], u["offset"] + u["size"]) for u in target["units"]]
         # Padding is not code: claim it like a unit, so no tile draws it.
         spans += target_padding(folder, target, spans)
+        # Assembly routines are outside the total as well.
+        spans += assembly
         pending, leftover = unmatched_functions(target["image"]["size"], code, spans,
                                                 load_function_map(function_map, target["image"]["sha256"]),
                                                 address=lambda offset: virtual_address(target, offset))

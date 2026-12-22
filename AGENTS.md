@@ -16,7 +16,7 @@ R18). Bytes matched is the second number. Report both, every time.
 | verified | candidate, plus reviewed evidence of the original compiler and flags | `recipe_evidence` |
 | matched under the rules | the unit's source passes every [match] rule | computed by `rules`, never by hand |
 | `MATCH-PENDING` | bytes match, a [match] rule fails: open work, not progress | computed by `rules` |
-| `ORIGINAL-ASM` | the evidence shows the original was written in assembly | listed apart, counted neither way |
+| `ORIGINAL-ASM` | the evidence shows the original was written in assembly | listed apart, counted neither way (Versus: `pc/assembly_maps/`, outside the total) |
 
 A byte-exact unit is always kept. A style rule the bytes defeat gets
 `// RULE-EXCEPTION: <rule>, <reason the bytes give>` at the code. A [match] rule cannot be
@@ -334,6 +334,20 @@ Made by the project owner: "don't worry about the padding - ignore that for the 
 - Everything else stays in the total: jump tables, alignment inside a function, multi-byte no-operations and code
   nobody has identified. A listed byte that a unit covers counts as code again.
 - Campaign has no padding map, so its total still includes padding.
+
+### Ruling, 2026-12-22: original assembly
+
+Made by the project owner: "I'm happy to leave out the assembly batch". It gives `ORIGINAL-ASM` its effect on the
+Versus total.
+
+- **A routine whose whole body was written in assembly is not part of the Versus total, matched or not.**
+  [`pc/assembly_maps/`](pc/assembly_maps/steam-252084-versus.tsv) lists each one with its evidence. `reports/progress.json` shows
+  their size as `assembly_bytes`.
+- Adding a routine raises the percentage. It therefore needs evidence in the retail bytes, and two reviewers
+  who judge separately must both find assembly. Being hard to match is not evidence. Neither is a missing compiler.
+- A C++ function that contains an assembly block stays in the total and counts when it matches as C++. So does
+  the output of any compiler, including the Intel C++ code in the Direct3D math library.
+- Of the first 111 candidates, 78 qualified (28,389 bytes). The other 33 stayed in the total.
 
 ## Tooling
 

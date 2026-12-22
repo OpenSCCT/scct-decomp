@@ -71,6 +71,11 @@ fragment. They only shape the map; they never affect the matched byte counts.
 python ../tools/padding_map.py config/steam-252084-versus.json (Join-Path $game $t.file) padding_maps/steam-252084-versus.txt function_maps/steam-252084-versus.txt function_maps/steam-252084-versus.tables.txt
 ```
 
+## Assembly maps
+
+`assembly_maps/<target>.tsv` lists the routines that were written in assembly, with the evidence for each. The total of a target leaves them out.
+`tools/assembly_map.py` describes the format. The rule for adding one is in `AGENTS.md`, "Ruling, 2026-12-22: original assembly".
+
 ## Compile and compare
 
 The first independent [campaign C source](src/sound_texture_count.c) implements the sound catalogue's count query. Put the Visual C++ Toolkit 2003 compiler (13.10.3052) on `PATH` and install the [objdiff 3.8.3 CLI](https://github.com/encounter/objdiff/releases/tag/v3.8.3). Supply the CLI path using `--objdiff` if your executable is outside `PATH`.
