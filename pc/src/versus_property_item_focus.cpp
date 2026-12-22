@@ -10,15 +10,11 @@ extern TCHAR GTrue[];                // localized "True"
 extern TCHAR GFalse[];               // localized "False"
 extern const TCHAR NewTag[];         // L"new", the tag of every allocation here
 
-inline void *operator new(unsigned int Size, const TCHAR *Tag)
+inline void *operator new(unsigned int Size)
 {
-    return GMalloc->Malloc(Size, Tag);
+    return GMalloc->Malloc(Size, NewTag);
 }
 void operator delete(void *Object);
-inline void operator delete(void *Object, const TCHAR *Tag)
-{
-    operator delete(Object);
-}
 
 // FRect::operator+, a unit of versus_rect_add.cpp. The compiler expands it here.
 inline FRect FRect::operator+(const FRect &R) const
@@ -44,7 +40,7 @@ void FPropertyItem::OnItemSetFocus()
             FRect Rect = GetRect();
             Rect.Min.X = 28 + OwnerProperties->GetDividerWidth();
             Rect.Min.Y--;
-            TrackControl = new(NewTag) WTrackBar(&OwnerProperties->List);
+            TrackControl = new WTrackBar(&OwnerProperties->List);
             TrackControl->ThumbTrackDelegate =
                 FDelegate(this, (TDelegate)&FPropertyItem::OnTrackBarThumbTrack);
             TrackControl->ThumbPositionDelegate =
@@ -62,7 +58,7 @@ void FPropertyItem::OnItemSetFocus()
             FRect Rect = GetRect() + FRect(0, 0, -1, -1);
             Rect.Min.X = OwnerProperties->GetDividerWidth();
 
-            HolderControl = new(NewTag) WLabel(&OwnerProperties->List);
+            HolderControl = new WLabel(&OwnerProperties->List);
             HolderControl->Snoop = static_cast<FControlSnoop *>(this);
             HolderControl->OpenWindow(0);
             FRect HolderRect =
@@ -71,7 +67,7 @@ void FPropertyItem::OnItemSetFocus()
             HolderControl->MoveWindow(HolderRect, 0);
 
             FRect ComboRect = Rect + FRect(-2, -6, -2, 0);
-            ComboControl = new(NewTag) WComboBox(HolderControl);
+            ComboControl = new WComboBox(HolderControl);
             ComboControl->Snoop = static_cast<FControlSnoop *>(this);
             ComboControl->SelectionEndOkDelegate =
                 FDelegate(this, (TDelegate)&FPropertyItem::OnComboSelectionEndOk);
@@ -159,7 +155,7 @@ void FPropertyItem::OnItemSetFocus()
                 Rect.Max.X = Rect.Min.X + 28;
             else
                 Rect.Max.X -= ButtonWidth;
-            EditControl = new(NewTag) WEdit(&OwnerProperties->List);
+            EditControl = new WEdit(&OwnerProperties->List);
             EditControl->Snoop = static_cast<FControlSnoop *>(this);
             EditControl->OpenWindow(0, 0, 0);
             EditControl->MoveWindow(Rect + FRect(0, 1, 0, 1), 0);

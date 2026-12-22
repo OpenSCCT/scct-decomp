@@ -74,6 +74,12 @@ public:
     }
 };
 
+// An array whose constructor leaves the memory of the zeroed object alone.
+template <class T> class TArrayNoInit : public TArray<T> {
+public:
+    TArrayNoInit() : TArray<T>(E_NoInit) {}
+};
+
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
@@ -248,7 +254,7 @@ public:
 
 class UPlayer : public UObject, public FOutputDevice, public FExec {
 public:
-    UPlayer() : LocalInteractions(E_NoInit) {}
+    UPlayer() {}
     virtual ~UPlayer();
     virtual void ReadInput(FLOAT DeltaSeconds) = 0;
     virtual void Serialize(const TCHAR *Text, EName Event) = 0;
@@ -263,7 +269,7 @@ public:
     INT ConfiguredLanSpeed;
     BYTE SelectedCursor;                    // +0x50
     UInteractionMaster *InteractionMaster;
-    TArray<UInteraction *> LocalInteractions;
+    TArrayNoInit<UInteraction *> LocalInteractions;
     UObject *GUIController;                 // +0x64
 };
 

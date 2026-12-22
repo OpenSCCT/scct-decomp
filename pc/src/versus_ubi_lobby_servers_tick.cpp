@@ -1,4 +1,4 @@
-// versus_ubi_lobby_servers_tick.cpp -- the periodic work on the ubi.com library's lobby servers
+// versus_ubi_lobby_servers_tick.cpp -- the regular work of the ubi.com library's lobby servers
 
 #include "versus_ubi_lobby_servers.h"
 
@@ -31,10 +31,8 @@ namespace _STL {
     }
 }
 
-// CLobbySrvConnectionList::Tick: removes the servers whose connections were lost, and closes the
-// connection of a closing server that has had no rooms for 30 seconds. It returns false once
-// there have been no servers and no received messages for more than 5 seconds. A server's unk_84
-// is its state, and unk_90 the time since which it has had no rooms.
+// CLobbySrvConnectionList::Tick: removes the servers whose connection is lost and closes those
+// that have been empty for 30 seconds. False once there has been nothing left for five seconds.
 bool CLobbySrvConnectionList::Tick()
 {
     int Lost;
@@ -62,6 +60,7 @@ bool CLobbySrvConnectionList::Tick()
 
     while ( It != Addresses.end() ) {
         if ( ( *It ).second.unk_84 == ServerClosing && ( *It ).second.Users.size() == 0 ) {
+            // unk_90: when the server was first found without users.
             if ( ( *It ).second.unk_90 == 0 ) {
                 ( *It ).second.unk_90 = Now;
             } else if ( difftime( Now, ( *It ).second.unk_90 ) > 30.0 ) {

@@ -317,6 +317,155 @@
     }
   },
   {
+    "id": "versus-pawn-net-relevant",
+    "offset": 1246448,
+    "size": 561,
+    "inputs": [
+      "src/versus_pawn_net_relevant.cpp",
+      "src/versus_pawn_net_relevant.h",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?IsNetRelevantFor@APawn@@UAEKPAVAPlayerController@@PAVAActor@@ABUFVector@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_net_relevant_70l.obj src/versus_pawn_net_relevant.cpp",
+    "identification": "APawn::IsNetRelevantFor: answers from the per-player cache, then by ownership, sound radius, distance and two line checks. Name from the shipped editor's guard strings for the same virtual (AActor::IsNetRelevantFor) and its caller ASBasePawn::IsNetRelevantFor, which calls it as its base; members from the script packages. CacheNetRelevant is an invented name.",
+    "link_bindings": {
+      "?GSoundRadiusScale@@3MA": {
+        "va": 281484028,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??GFVector@@QBE?AU0@ABU0@@Z": {
+        "va": 278136272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SizeSquared@FVector@@QBEMXZ": {
+        "va": 278136704,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CacheNetRelevant@APawn@@QAEKKPAVAPlayerController@@PAVAActor@@@Z": {
+        "va": 279119008,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Size@FVector@@QBEMXZ": {
+        "va": 278136656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@451c4000": {
+        "va": 281087240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FastLineCheck@UModel@@QAEEABUFVector@@0@Z": {
+        "va": 279191280,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_PawnNetRelevant@@YAXPAVAPawn@@PAVAPlayerController@@PAVAActor@@ABUFVector@@@Z"
+      ],
+      "stubs": [
+        "??GFVector@@QBE?AU0@ABU0@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GFastLineCheckNodes@@3PAUFBspNode@@A",
+        "?GSoundRadiusScale@@3MA",
+        "?Size@FVector@@QBEMXZ"
+      ],
+      "rebuilt_offset": 1104,
+      "rebuilt_address": 268439632,
+      "fields": [
+        [
+          166,
+          "abs",
+          "?GSoundRadiusScale@@3MA"
+        ],
+        [
+          199,
+          "rel32",
+          "??GFVector@@QBE?AU0@ABU0@@Z"
+        ],
+        [
+          204,
+          "rel32",
+          "?SizeSquared@FVector@@QBEMXZ"
+        ],
+        [
+          235,
+          "rel32",
+          "?CacheNetRelevant@APawn@@QAEKKPAVAPlayerController@@PAVAActor@@@Z"
+        ],
+        [
+          282,
+          "rel32",
+          "?CacheNetRelevant@APawn@@QAEKKPAVAPlayerController@@PAVAActor@@@Z"
+        ],
+        [
+          327,
+          "rel32",
+          "??GFVector@@QBE?AU0@ABU0@@Z"
+        ],
+        [
+          334,
+          "rel32",
+          "?Size@FVector@@QBEMXZ"
+        ],
+        [
+          364,
+          "abs",
+          "__real@451c4000"
+        ],
+        [
+          393,
+          "rel32",
+          "?CacheNetRelevant@APawn@@QAEKKPAVAPlayerController@@PAVAActor@@@Z"
+        ],
+        [
+          451,
+          "rel32",
+          "?FastLineCheck@UModel@@QAEEABUFVector@@0@Z"
+        ],
+        [
+          475,
+          "rel32",
+          "?FastLineCheck@UModel@@QAEEABUFVector@@0@Z"
+        ],
+        [
+          498,
+          "rel32",
+          "?CacheNetRelevant@APawn@@QAEKKPAVAPlayerController@@PAVAActor@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?GSoundRadiusScale@@3MA": 268440803,
+        "??GFVector@@QBE?AU0@ABU0@@Z": 268440800,
+        "?SizeSquared@FVector@@QBEMXZ": 268440752,
+        "?CacheNetRelevant@APawn@@QAEKKPAVAPlayerController@@PAVAActor@@@Z": 268439552,
+        "?Size@FVector@@QBEMXZ": 268440804,
+        "__real@451c4000": 268443648,
+        "?FastLineCheck@UModel@@QAEEABUFVector@@0@Z": 268440640
+      },
+      "constants": {
+        "__real@451c4000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-141ef0",
+      "versus-vd-40780"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "cc5a80631cc2770718f93b0923cbfc51f6b32be8fc8062dcd3a80f0d4c7a8a5c",
+      "inputs_sha256": "8fcae2f2dd65fa137b3131bcb04b35c3c28f2c29ad4cb6bd5d6819441aa47d19"
+    }
+  },
+  {
     "id": "versus-level-server-tick-client",
     "offset": 1247024,
     "size": 1131,
@@ -6134,7 +6283,7 @@
     },
     "match": {
       "bytes_sha256": "9d8f4aa88c9461c7993facba5d4d658f5d0e91c12d38cbd320f2c9612912eb51",
-      "inputs_sha256": "4c4f67a5cd7aaddf8a7b2c8b2328c74e1321690d840f566a849df45cf38b8596"
+      "inputs_sha256": "3ef500e2f542eaae1d761568c61ca6dcfff129a9ad57962a1625926d37334471"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6236,7 +6385,7 @@
     },
     "match": {
       "bytes_sha256": "67aa4a5cb785637ca866fbe946f121af1dd0b0d9a3b9079ff28230d933d64e2a",
-      "inputs_sha256": "2e7c99081911782657a046627418bff7a73f7d72bf5d263f5f72d0f75afe1487"
+      "inputs_sha256": "53f33f12c16de5cd14ca591deb089dee5b88f591e7e5fe7c1f96e1c364686443"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6305,7 +6454,7 @@
     },
     "match": {
       "bytes_sha256": "f682f6aac7a40bba476912d32017e24c175bbcfc01302fa013db2d8fb92a2f08",
-      "inputs_sha256": "cdf465f2569a852cf2bc999544806be7fd19b8f76626de8be8f7c5c02679cda6"
+      "inputs_sha256": "b1a6d56439fa1fc1f49767178b5d15a010b9ce1fce610da43f5220b7cea7b7c9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6326,32 +6475,36 @@
     ],
     "rebuilt_symbol": "??1FStatGraph@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd7_item_0057_vc70_ltcg_o2gygxgl.obj src/versus_vd7_item_0057.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_vd7_item_0057_70lgx.obj src/versus_vd7_item_0057.cpp",
     "identification": "Complete Versus function at RVA 0x1346b0. Direct call at RVA 0x96bc6 in the retail function at RVA 0x96b50.",
     "link_bindings": {
       "__ehhandler$??1FStatGraph@@QAE@XZ": {
         "va": 280811989,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??1FString@@QAE@XZ": {
         "va": 277891248,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??1?$TArray@VFString@@@@QAE@XZ": {
         "va": 277999392,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??1?$TArray@UFStatGraphLine@@@@QAE@XZ": {
         "va": 279140608,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??1?$TMapBase@VFString@@K@@QAE@XZ": {
         "va": 277991728,
-        "basis": "Retail function, table, global or constant referenced by the complete function."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
     "ltcg_link": {
       "roots": [
+        "?Driver_134550@@YAKPAVFStatGraph@@PBG@Z",
+        "?Driver_1345b0@@YAPBGPAVFStatGraph@@PBG1@Z",
+        "?Driver_134720@@YAXPAVFStatGraph@@VFString@@UFColor@@MM@Z",
+        "?Driver_134640@@YAPAVFStatGraph@@PAX@Z",
         "?Driver_1346b0@@YAXPAVFStatGraph@@@Z"
       ],
       "stubs": [
@@ -6375,8 +6528,8 @@
         "__imp__towupper",
         "__imp__wcslen"
       ],
-      "rebuilt_offset": 1072,
-      "rebuilt_address": 268439600,
+      "rebuilt_offset": 1504,
+      "rebuilt_address": 268440032,
       "fields": [
         [
           9,
@@ -6405,25 +6558,25 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$??1FStatGraph@@QAE@XZ": 268440627,
-        "??1FString@@QAE@XZ": 268440467,
-        "??1?$TArray@VFString@@@@QAE@XZ": 268440466,
-        "??1?$TArray@UFStatGraphLine@@@@QAE@XZ": 268440080,
-        "??1?$TMapBase@VFString@@K@@QAE@XZ": 268439744
+        "__ehhandler$??1FStatGraph@@QAE@XZ": 268442053,
+        "??1FString@@QAE@XZ": 268441891,
+        "??1?$TArray@VFString@@@@QAE@XZ": 268441890,
+        "??1?$TArray@UFStatGraphLine@@@@QAE@XZ": 268441504,
+        "??1?$TMapBase@VFString@@K@@QAE@XZ": 268440720
       }
     },
-    "match": {
-      "bytes_sha256": "1d84903dd04c5c7fb7467b6e2d39c6875c4da681c94b581b5228bc6365fdefb8",
-      "inputs_sha256": "e5f0ccaa789d35cd4e409caf8c077fc057b195f36f03b68fe0e5fa3d6a6be034"
-    },
     "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GX",
-        "/GL"
-      ],
-      "basis": "evidence/versus-vc70-switches.md"
+        "/GL",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "1d84903dd04c5c7fb7467b6e2d39c6875c4da681c94b581b5228bc6365fdefb8",
+      "inputs_sha256": "4f5aa4ae14d90ab0bd326cbf6f1b85aed7e2804b0f748dfb0322f5d6480b623b"
     }
   },
   {
@@ -6546,7 +6699,7 @@
     },
     "match": {
       "bytes_sha256": "1495fe20643f9fa9af1f07f8529d69a16815c37a70f85dfa47ac03625f9ba984",
-      "inputs_sha256": "6ba9128b1cb630ab654e1c4c6bf56366a9d3b85393ded3d4d8d0fc807ff348e7"
+      "inputs_sha256": "2dc37188488f397892a1becc52ba426cab8ba3e5b483d54ae49ef7cd84c1f4f5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",

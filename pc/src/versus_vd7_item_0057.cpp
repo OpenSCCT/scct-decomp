@@ -198,10 +198,6 @@ public:
     }
 };
 
-template <class TK, class TI> class TMap : public TMapBase<TK, TI>
-{
-};
-
 struct FColor
 {
     BYTE B, G, R, A;
@@ -224,7 +220,7 @@ class FStatGraph
 public:
     UBOOL bHideGraph;                       // +0x00
     UBOOL bLockScale;                       // +0x04
-    TMap<FString, DWORD> LineNameMap;       // +0x08
+    TMapBase<FString, DWORD> LineNameMap;   // +0x08
     TArray<FStatGraphLine> Lines;           // +0x1c
     TArray<FString> Filter;                 // +0x28
     FLOAT XSize;                            // +0x34

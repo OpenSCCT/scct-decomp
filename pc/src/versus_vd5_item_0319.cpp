@@ -117,22 +117,62 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, UnnamedMip_a6c0 &M)
 	return Ar;
 }
 
+class FMalloc
+{
+public:
+	virtual void *Malloc(DWORD Count, const TCHAR *Tag);
+	virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
+	virtual void Free(void *Original);
+};
+extern FMalloc *GMalloc;
+
+class FArray
+{
+public:
+	void *Data;
+	INT   ArrayNum;
+	INT   ArrayMax;
+	FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
+	~FArray()
+	{
+		if (Data)
+		{
+			GMalloc->Free(Data);
+			Data = 0;
+		}
+		ArrayNum = ArrayMax = 0;
+	}
+	void Remove(INT Index, INT Count, INT ElementSize);
+};
+
+template <class T> class TArray : public FArray
+{
+public:
+	TArray() {}
+	~TArray();
+};
+template <class T> TArray<T>::~TArray()
+{
+	FArray::Remove(0, ArrayNum, sizeof(T));
+}
+
+struct UnnamedVertex_28 { BYTE Unknown00[0x28]; };   /* its array's destructor is 0xc0e20 */
+
 /* 0x10a250: render-resource base constructor (vtable, cache id from a
- * global counter). LTCG gave it this in ESI. */
+ * global counter). LTCG gave it this in ESI. Its destructor is 0xa8cc0. */
 extern unsigned __int64 GUnnamedCacheCounter_a250;
 class UnnamedBase_a250
 {
 public:
-	DWORD Unknown04, Unknown08, Unknown0C;
-	unsigned __int64 CacheId;    /* +0x10 */
-	INT Revision;                /* +0x18 */
+	virtual void V00();
+	TArray<UnnamedVertex_28> Items;  /* +0x04 */
+	unsigned __int64 CacheId;        /* +0x10 */
+	INT Revision;                    /* +0x18 */
 	__declspec(noinline) UnnamedBase_a250()
 	{
-		Unknown04 = Unknown08 = Unknown0C = 0;
 		CacheId = GUnnamedCacheCounter_a250++ * 0x100 + 0xe1;
 		Revision = 0;
 	}
-	virtual ~UnnamedBase_a250();
 };
 
 class UnnamedObject_a730

@@ -1600,6 +1600,54 @@
     }
   },
   {
+    "id": "versus-name-not-equal",
+    "offset": 19328,
+    "size": 14,
+    "inputs": [
+      "src/versus_sound_data_load.cpp"
+    ],
+    "rebuilt_symbol": "??9FName@@QBEKABV0@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sound_data_load_70l.obj src/versus_sound_data_load.cpp",
+    "identification": "FName::operator!=: compares the two name indices; called by FSoundData::Load (0xe47e0) and FSoundData::GetPeriod (0xe4a40).",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_SoundData@@YAXPAVFSoundData@@@Z"
+      ],
+      "stubs": [
+        "??0FName@@QAE@W4EName@@@Z",
+        "??8FName@@QBEKABV0@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GAudio@@3PAVUAudioSubsystem@@A",
+        "?HalveRate@FWaveModInfo@@QAEXXZ",
+        "?HalveReduce16to8@FWaveModInfo@@QAEXXZ",
+        "?Load@?$TLazyArray@E@@UAEXXZ",
+        "?ReadWaveInfo@FWaveModInfo@@QAEKAAV?$TArray@E@@@Z",
+        "?Reduce16to8@FWaveModInfo@@QAEXXZ",
+        "?UpdateWave@FWaveModInfo@@QAEKAAV?$TArray@E@@@Z",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "00015fc97036cf71508811a3f89d91df9a8185c3838309dddb8d05735ee8fbbf",
+      "inputs_sha256": "4e7feca49f9953d626572e931fd61b7c049c1da3460e08d3e34220af536e896e"
+    }
+  },
+  {
     "id": "versus-leaf-004b90",
     "offset": 19344,
     "size": 11,
@@ -1672,6 +1720,92 @@
     "match": {
       "bytes_sha256": "09d75d5fad7891273eee2f6bb0ea2d566da1237d8d2f6aaafa52521568c1115b",
       "inputs_sha256": "7c499693e1648711bf3314406fe7995790bc2c9f22ac78b9250209c177008123"
+    }
+  },
+  {
+    "id": "versus-object-get-name",
+    "offset": 19376,
+    "size": 16,
+    "inputs": [
+      "src/versus_vd6_item_0198.cpp"
+    ],
+    "rebuilt_symbol": "?GetName@UObject@@QBEPBGXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd6_item_0198_70lx.obj src/versus_vd6_item_0198.cpp",
+    "identification": "UObject::GetName: the text of the object's name in the global name table; called by USound::Serialize (0xe4b20), whose recorded source it is an inline member of.",
+    "link_bindings": {
+      "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 281845340,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_e4b20@@YAXPAVUSound@@PAVFArchive@@PAVUObject@@PBG3KPAVFString@@@Z"
+      ],
+      "stubs": [
+        "??0FName@@QAE@W4EName@@@Z",
+        "??0FName@@QAE@XZ",
+        "??0FString@@QAE@PBG@Z",
+        "??0FString@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??DFString@@QBEPBGXZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GCRCTable@@3PAKA",
+        "?GLazyLoadEnabled@@3KA",
+        "?GLazyLoadFlags@@3KA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GetFName@UObject@@QBE?AUFName@@XZ",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?PrivateStaticClass@USound@@2VUClass@@A",
+        "?Realloc@FArray@@QAEXH@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@UFName@@22K@Z",
+        "?StaticLoadObject@UObject@@SAPAV1@PAVUClass@@PAV1@PBG2KPAVUPackageMap@@@Z",
+        "?StaticLoadObject@UObject@@SAPAV1@PAVUClass@@PAV1@UFName@@22PBGKPAVUPackageMap@@@Z",
+        "?UnnamedListAdd_1d1a0@@YGXPAVUSound@@@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp___wcsicmp",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen"
+      ],
+      "rebuilt_offset": 2096,
+      "rebuilt_address": 268440624,
+      "fields": [
+        [
+          5,
+          "abs",
+          "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A"
+        ]
+      ],
+      "symbols": {
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268443380
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "27b0e94a68a87d8752cd1c8d67d164205c08dd35dd76786b80032a02f42dce4a",
+      "inputs_sha256": "5cab9d007b84a181834da60dc1813cd1a79677ae888d9c245a8c7f1fead89459"
     }
   },
   {
@@ -1786,6 +1920,150 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    }
+  },
+  {
+    "id": "versus-sound-static-class",
+    "offset": 19552,
+    "size": 6,
+    "inputs": [
+      "src/versus_vd6_item_0198.cpp"
+    ],
+    "rebuilt_symbol": "?StaticClass@USound@@SAPAVUClass@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd6_item_0198_70lx.obj src/versus_vd6_item_0198.cpp",
+    "identification": "USound::StaticClass: the address of the class object USound registers; called by USound::Serialize (0xe4b20) and by the sound iterators.",
+    "link_bindings": {
+      "?PrivateStaticClass@USound@@2VUClass@@A": {
+        "va": 281798400,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_e4b20@@YAXPAVUSound@@PAVFArchive@@PAVUObject@@PBG3KPAVFString@@@Z"
+      ],
+      "stubs": [
+        "??0FName@@QAE@W4EName@@@Z",
+        "??0FName@@QAE@XZ",
+        "??0FString@@QAE@PBG@Z",
+        "??0FString@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??DFString@@QBEPBGXZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GCRCTable@@3PAKA",
+        "?GLazyLoadEnabled@@3KA",
+        "?GLazyLoadFlags@@3KA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GetFName@UObject@@QBE?AUFName@@XZ",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?PrivateStaticClass@USound@@2VUClass@@A",
+        "?Realloc@FArray@@QAEXH@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@UFName@@22K@Z",
+        "?StaticLoadObject@UObject@@SAPAV1@PAVUClass@@PAV1@PBG2KPAVUPackageMap@@@Z",
+        "?StaticLoadObject@UObject@@SAPAV1@PAVUClass@@PAV1@UFName@@22PBGKPAVUPackageMap@@@Z",
+        "?UnnamedListAdd_1d1a0@@YGXPAVUSound@@@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp___wcsicmp",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen"
+      ],
+      "rebuilt_offset": 2752,
+      "rebuilt_address": 268441280,
+      "fields": [
+        [
+          1,
+          "abs",
+          "?PrivateStaticClass@USound@@2VUClass@@A"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@USound@@2VUClass@@A": 268443382
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2ddb124af9727771a272b213160cdb22b966f4ffcda07e46ad125973da86ed49",
+      "inputs_sha256": "2de1603d1cf5b646984b31d2379bbce38e57e8123a4e1cfee260cbb35ab35ca0"
+    }
+  },
+  {
+    "id": "versus-delegate-invoke",
+    "offset": 19568,
+    "size": 13,
+    "inputs": [
+      "src/versus_window_crash_box.cpp",
+      "src/versus_window_controls.h"
+    ],
+    "rebuilt_symbol": "??RFDelegate@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_crash_box_70lx.obj src/versus_window_crash_box.cpp",
+    "identification": "FDelegate's only virtual function (vtable 0x10c0f060): calls the bound member function on the target object if there is one. The class layout is that of versus_window_controls.h.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_55d0@@YAXPAVWCrashBoxDialog@@0@Z",
+        "?Driver_5690@@YAXPAPAXPBG1@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??1WButton@@UAE@XZ",
+        "??1WWindow@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?DoDestroy@WWindow@@UAEXXZ",
+        "?EndDialogFalse@WCrashBoxDialog@@QAEXXZ",
+        "?EndDialogTrue@WCrashBoxDialog@@QAEXXZ",
+        "?OnCopy@WCrashBoxDialog@@QAEXXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Slot2@WWindow@@UAEXXZ",
+        "?Slot3@WWindow@@UAEXXZ",
+        "?Slot4@WWindow@@UAEXXZ",
+        "?SuperProc@WButton@@2P6GJPAUHWND__@@IIJ@ZA",
+        "?SuperProc@WEdit@@2P6GJPAUHWND__@@IIJ@ZA",
+        "?Unused@FCommandTarget@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "aa21ad0a887bd3affb7826ff735560ce617963d33dfff961db02e9c2f2ecd710",
+      "inputs_sha256": "00e957691159f3783be417f726705e1c427d18766de80aa851508625b3a5133b"
     }
   },
   {
@@ -13572,6 +13850,67 @@
     "match": {
       "bytes_sha256": "8ed467a1916f600532d99ea0a6a9a76ab4d17b37d32ff55ed013fdbea0474a96",
       "inputs_sha256": "787af70825ce230e6744f018e5c0ae9039577ff6cb9c1cc1a7207816edbe0da1"
+    }
+  },
+  {
+    "id": "versus-command-params-destructor",
+    "offset": 35776,
+    "size": 8,
+    "inputs": [
+      "src/versus_vd3r_item_0035.cpp",
+      "src/versus_unicows_thunks.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_unicows_resolve.h"
+    ],
+    "rebuilt_symbol": "??1FCommandParams_8930@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd3r_item_0035_70lx.obj src/versus_vd3r_item_0035.cpp",
+    "identification": "Destructor of the command parameters that SendCommand (0x8930) builds: destroys the FString at +8. The class name is invented; called from the unwind sections.",
+    "link_bindings": {
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_8930@@YAXPAVUnnamedClass_8930@@HHPBGPAVFString@@@Z"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp__wcslen",
+        "_slot_SendMessageW"
+      ],
+      "rebuilt_offset": 1344,
+      "rebuilt_address": 268439872,
+      "fields": [
+        [
+          4,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "??1FString@@QAE@XZ": 268439968
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6e5f90617804f781ec2515be3f084181e1157e32a5978f4aa9a15fde42bf6464",
+      "inputs_sha256": "952d78a94fec5ce2bc36a98484999bb56ee2e1408f290b442bcc7857d96904cf"
     }
   },
   {
@@ -28922,6 +29261,176 @@
     }
   },
   {
+    "id": "versus-app-strcat",
+    "offset": 62736,
+    "size": 12,
+    "inputs": [
+      "src/versus_app_platform_init.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_app_platform_init_link.cpp",
+      "src/versus_app_platform_init_users.cpp",
+      "src/versus_link_data_base.cpp",
+      "src/versus_link_bss_base.cpp"
+    ],
+    "rebuilt_symbol": "?appStrcat@@YAPAGPAGPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_app_platform_init_70lxgf.obj src/versus_app_platform_init.cpp",
+    "identification": "Small helper called by appPlatformInit (0xe980): appStrcat wraps wcscat, appCmdLine returns the global command line text GCmdLine.",
+    "link_bindings": {
+      "__imp__wcscat": {
+        "va": 280884136,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_e980@@YAXXZ"
+      ],
+      "stubs": [
+        "??1UObject@@UAE@XZ",
+        "??1USubsystem@@UAE@XZ",
+        "??1USystem@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?AddRef@FUnknown@@UAGKXZ",
+        "?ConsoleControlHandler@@YGHK@Z",
+        "?Destroy@UObject@@UAEXXZ",
+        "?Escape@@YAXPAN@Z",
+        "?Exec@USystem@@UAEKPBGAAVFOutputDevice@@@Z",
+        "?GCmdLine@@3PAGA",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GHasCMov@@3KA",
+        "?GIsBenchmarking@@3KA",
+        "?GIsMMX@@3KA",
+        "?GIsSSE@@3KA",
+        "?GMachineCPU@@3PAGA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjTransientPkg@@3PAVUObject@@A",
+        "?GPageSize@@3KA",
+        "?GPhysicalMemory@@3KA",
+        "?GProcessorCount@@3KA",
+        "?GSecondsPerCycle@@3NA",
+        "?GSharedTableThreadId@@3KA",
+        "?GSys@@3PAVUSystem@@A",
+        "?GTimestamp@@3KA",
+        "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
+        "?Printf@FString@@SA?AV1@PBGZZ",
+        "?PrivateStaticClass@USystem@@2VUClass@@A",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
+        "?ReadProcessorId@@YAXHPAK000@Z",
+        "?Release@FUnknown@@UAGKXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?SharedTableThread@@YGKPAX@Z",
+        "?StaticAllocateObject@@YAPAVUObject@@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?UnnamedListAdd_1d1a0@@YGXH@Z",
+        "?VirtualSlot10@UObject@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot12@UObject@@UAEXXZ",
+        "?VirtualSlot13@UObject@@UAEXXZ",
+        "?VirtualSlot14@UObject@@UAEXXZ",
+        "?VirtualSlot15@UObject@@UAEXXZ",
+        "?VirtualSlot16@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot18@UObject@@UAEXXZ",
+        "?VirtualSlot19@UObject@@UAEXXZ",
+        "?VirtualSlot20@UObject@@UAEXXZ",
+        "?VirtualSlot22@USubsystem@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?VirtualSlot8@UObject@@UAEXXZ",
+        "?appSprintf@@YAHPAGPBGZZ",
+        "?appToAnsi@@YAPADPBGPAD@Z",
+        "___CxxFrameHandler",
+        "__allshl",
+        "__except_list",
+        "__ftol2",
+        "__imp__CloseHandle@4",
+        "__imp__CreateThread@24",
+        "__imp__GetCurrentProcess@0",
+        "__imp__GetProcessWorkingSetSize@12",
+        "__imp__GetSystemInfo@4",
+        "__imp__GlobalMemoryStatus@4",
+        "__imp__QueryPerformanceFrequency@4",
+        "__imp__SetConsoleCtrlHandler@8",
+        "__imp___wcsnicmp",
+        "__imp__atof",
+        "__imp__floor",
+        "__imp__srand",
+        "__imp__time",
+        "__imp__timeBeginPeriod@4",
+        "__imp__timeEndPeriod@4",
+        "__imp__timeGetTime@0",
+        "__imp__wcscat",
+        "__imp__wcslen"
+      ],
+      "rebuilt_offset": 3808,
+      "rebuilt_address": 268442336,
+      "fields": [
+        [
+          4,
+          "abs",
+          "__imp__wcscat"
+        ]
+      ],
+      "symbols": {
+        "__imp__wcscat": 268443034
+      }
+    },
+    "ltcg_callees": [
+      "versus-usystem-operator-new"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-app-platform-init-link",
+        "inputs": [
+          "src/versus_app_platform_init_link.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_app_platform_init_link_ctx.obj src/versus_app_platform_init_link.cpp"
+      },
+      {
+        "id": "ctx-versus-app-platform-init-users",
+        "inputs": [
+          "src/versus_app_platform_init_users.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_app_platform_init_users_ctx.obj src/versus_app_platform_init_users.cpp"
+      },
+      {
+        "id": "ctx-versus-link-data-base",
+        "inputs": [
+          "src/versus_link_data_base.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_link_data_base_ctx.obj src/versus_link_data_base.cpp"
+      },
+      {
+        "id": "ctx-versus-link-bss-base",
+        "inputs": [
+          "src/versus_link_bss_base.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GF- /c /Folocal/versus_link_bss_base_ctx.obj src/versus_link_bss_base.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "432eea30b35543e3ed38b348e9ffd568509561a80f4d81113ee11a4970e624f9",
+      "inputs_sha256": "57d0baab8a4d0a5543ba9a1e74e5491b85ffc01b37926aaa759bf75e3b0f0d44"
+    }
+  },
+  {
     "id": "versus-app-atof",
     "offset": 62800,
     "size": 19,
@@ -29216,6 +29725,79 @@
         "/O2",
         "/GL"
       ]
+    }
+  },
+  {
+    "id": "versus-archive-version",
+    "offset": 63248,
+    "size": 4,
+    "inputs": [
+      "src/versus_vd6_item_0198.cpp"
+    ],
+    "rebuilt_symbol": "?Ver@FArchive@@QBEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd6_item_0198_70lx.obj src/versus_vd6_item_0198.cpp",
+    "identification": "FArchive::Ver: returns the archive's version at +0x04; called by USound::Serialize (0xe4b20), whose recorded source it is an inline member of.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_e4b20@@YAXPAVUSound@@PAVFArchive@@PAVUObject@@PBG3KPAVFString@@@Z"
+      ],
+      "stubs": [
+        "??0FName@@QAE@W4EName@@@Z",
+        "??0FName@@QAE@XZ",
+        "??0FString@@QAE@PBG@Z",
+        "??0FString@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??DFString@@QBEPBGXZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GCRCTable@@3PAKA",
+        "?GLazyLoadEnabled@@3KA",
+        "?GLazyLoadFlags@@3KA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GetFName@UObject@@QBE?AUFName@@XZ",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?PrivateStaticClass@USound@@2VUClass@@A",
+        "?Realloc@FArray@@QAEXH@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@UFName@@22K@Z",
+        "?StaticLoadObject@UObject@@SAPAV1@PAVUClass@@PAV1@PBG2KPAVUPackageMap@@@Z",
+        "?StaticLoadObject@UObject@@SAPAV1@PAVUClass@@PAV1@UFName@@22PBGKPAVUPackageMap@@@Z",
+        "?UnnamedListAdd_1d1a0@@YGXPAVUSound@@@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp___wcsicmp",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen"
+      ],
+      "rebuilt_offset": 1056,
+      "rebuilt_address": 268439584,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+      "inputs_sha256": "0bc536d7eebaf6971f90ccdc9e7185c7720ee4fb9272a753bc8b3877151141c7"
     }
   },
   {

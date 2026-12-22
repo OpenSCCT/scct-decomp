@@ -13554,6 +13554,44 @@
     }
   },
   {
+    "id": "versus-wave-mod-info-pad-16-bit",
+    "offset": 940912,
+    "size": 7,
+    "inputs": [
+      "src/versus_vd5_item_0200.cpp"
+    ],
+    "rebuilt_symbol": "?Pad16Bit@FWaveModInfo@@QAEKK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd5_item_0200_70l.obj src/versus_vd5_item_0200.cpp",
+    "identification": "FWaveModInfo::Pad16Bit: rounds a byte count up to a multiple of two, called by ReadWaveInfo and UpdateWave for every RIFF chunk size.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_e5230@@YAXPAVFWaveModInfo@@PAV?$TArray@E@@@Z"
+      ],
+      "stubs": [
+        "?Remove@?$TArray@E@@QAEXHH@Z",
+        "_appMemcpy"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6e4118c610af03022671f833224264240d2ec47448640aa782be87d847130d5b",
+      "inputs_sha256": "63150e5ed4b1df54c2c4c9cd6749ce19937e351474a29b32fd2ffbd9ae534ab1"
+    }
+  },
+  {
     "id": "versus-vd-e5b80",
     "offset": 940928,
     "size": 487,
@@ -13681,6 +13719,54 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-wave-mod-info-constructor",
+    "offset": 941424,
+    "size": 9,
+    "inputs": [
+      "src/versus_sound_data_load.cpp"
+    ],
+    "rebuilt_symbol": "??0FWaveModInfo@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sound_data_load_70l.obj src/versus_sound_data_load.cpp",
+    "identification": "FWaveModInfo constructor: clears the two members at +0x34 and +0x40 before FSoundData::Load and GetPeriod parse a wave.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_SoundData@@YAXPAVFSoundData@@@Z"
+      ],
+      "stubs": [
+        "??0FName@@QAE@W4EName@@@Z",
+        "??8FName@@QBEKABV0@@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GAudio@@3PAVUAudioSubsystem@@A",
+        "?HalveRate@FWaveModInfo@@QAEXXZ",
+        "?HalveReduce16to8@FWaveModInfo@@QAEXXZ",
+        "?Load@?$TLazyArray@E@@UAEXXZ",
+        "?ReadWaveInfo@FWaveModInfo@@QAEKAAV?$TArray@E@@@Z",
+        "?Reduce16to8@FWaveModInfo@@QAEXXZ",
+        "?UpdateWave@FWaveModInfo@@QAEKAAV?$TArray@E@@@Z",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1040,
+      "rebuilt_address": 268439568,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "017f58b690c765fc7162fd204319d89a1addd6244c448358cd5ac1ae3a42e93b",
+      "inputs_sha256": "27fdc1a36bb5400b720585724d1eec3f28d3bd9e5c32ff244278ff243107c756"
     }
   },
   {
@@ -14405,6 +14491,99 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-scripted-texture-target-get-revision",
+    "offset": 942912,
+    "size": 7,
+    "inputs": [
+      "src/versus_texture_resource_accessors.cpp",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_texture_format.h"
+    ],
+    "rebuilt_symbol": "?GetRevision@FScriptedTextureTarget@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_texture_resource_accessors_70.obj src/versus_texture_resource_accessors.cpp",
+    "identification": "Vtable slot of a texture resource (versus_base_texture.h gives the slot names): cache id, revision, width, height, mip count, format, or the logarithm of a dimension. The class owns the vtable that holds the address; class names are invented and UBits and VBits are script members of BitmapMaterial. Where the link folded identical bodies the owner is the class compiled at that place.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6bd81ca2a310fb469ab7d3b8199a05faccac41bf505ed5ef4b23eb7d73705b10",
+      "inputs_sha256": "8481f68b380ec89e03f20aa667363ce7d272de1a1947a1d2e54082084b0a170e"
+    }
+  },
+  {
+    "id": "versus-scripted-texture-target-get-width",
+    "offset": 942928,
+    "size": 7,
+    "inputs": [
+      "src/versus_texture_resource_accessors.cpp",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_texture_format.h"
+    ],
+    "rebuilt_symbol": "?GetWidth@FScriptedTextureTarget@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_texture_resource_accessors_70.obj src/versus_texture_resource_accessors.cpp",
+    "identification": "Vtable slot of a texture resource (versus_base_texture.h gives the slot names): cache id, revision, width, height, mip count, format, or the logarithm of a dimension. The class owns the vtable that holds the address; class names are invented and UBits and VBits are script members of BitmapMaterial. Where the link folded identical bodies the owner is the class compiled at that place.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d931f081efe9161d11b3b93852eaf584de970a8f7c0c575375c66d9118012914",
+      "inputs_sha256": "6cfbffd0d74a7f4cc782a702b84a03c71242166729c44263e0fb3e45450afce2"
+    }
+  },
+  {
+    "id": "versus-scripted-texture-target-get-height",
+    "offset": 942944,
+    "size": 7,
+    "inputs": [
+      "src/versus_texture_resource_accessors.cpp",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_texture_format.h"
+    ],
+    "rebuilt_symbol": "?GetHeight@FScriptedTextureTarget@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_texture_resource_accessors_70.obj src/versus_texture_resource_accessors.cpp",
+    "identification": "Vtable slot of a texture resource (versus_base_texture.h gives the slot names): cache id, revision, width, height, mip count, format, or the logarithm of a dimension. The class owns the vtable that holds the address; class names are invented and UBits and VBits are script members of BitmapMaterial. Where the link folded identical bodies the owner is the class compiled at that place.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ebded0f56b719bce954d46d7f5cfa5b58a3afa4c3b5ed184c52d83456515f53d",
+      "inputs_sha256": "28830d349eea38b453d0491d8c2add773d16098ff7dd194f10def2788c5cc565"
     }
   },
   {

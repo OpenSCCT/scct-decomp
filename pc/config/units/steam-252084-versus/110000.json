@@ -1378,6 +1378,64 @@
     }
   },
   {
+    "id": "versus-unnamed-pair-110990-destructor",
+    "offset": 1116560,
+    "size": 10,
+    "inputs": [
+      "src/versus_vd5_item_0346.cpp"
+    ],
+    "rebuilt_symbol": "??1UnnamedPair_110990@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd5_item_0346_70lx.obj src/versus_vd5_item_0346.cpp",
+    "identification": "Destructor of the array element that TArray::Empty (0x110ba0) and Remove (0x110940) destroy: runs the destructor of the array at +4. Struct name is a placeholder.",
+    "link_bindings": {
+      "??1?$TArray@UUnnamedElem16_c2830@@@@QAE@XZ": {
+        "va": 279950544,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_110940@@YAXPAV?$TArray@UUnnamedPair_110990@@@@PAV?$TArray@UUnnamedRecord20_110a70@@@@PAV?$TArray@UUnnamedRecord8_110be0@@@@PAVFArchive@@HHPAUUnnamedRecord_110ca0@@@Z"
+      ],
+      "stubs": [
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1472,
+      "rebuilt_address": 268440000,
+      "fields": [
+        [
+          5,
+          "rel32",
+          "??1?$TArray@UUnnamedElem16_c2830@@@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "??1?$TArray@UUnnamedElem16_c2830@@@@QAE@XZ": 268441360
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "caf9d0f93ceb8a8a50adf3363e3dcbd8ad1f1eedde8905ae0e9ef10c341b0103",
+      "inputs_sha256": "0750c64a6fd38288a346cdd872c08a3d97f4f20713ee56427b82bbf4b34d57f7"
+    }
+  },
+  {
     "id": "versus-vd-1109a0",
     "offset": 1116576,
     "size": 194,
@@ -2900,6 +2958,37 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-line-batcher-get-size",
+    "offset": 1120832,
+    "size": 7,
+    "inputs": [
+      "src/versus_render_stream_accessors.cpp",
+      "src/versus_static_mesh_arrays.h",
+      "src/versus_array_storage.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_render_streams.h",
+      "src/versus_render_resource.h",
+      "src/versus_shader_declaration.h"
+    ],
+    "rebuilt_symbol": "?GetSize@FLineBatcher@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_render_stream_accessors_70.obj src/versus_render_stream_accessors.cpp",
+    "identification": "Vtable slot of a render resource: slot 0 returns the 64-bit cache id, slot 1 the revision, the stride and size slots the size of one element and of all of them. The class owns the vtable that holds the address; slot names follow versus_render_streams.h and most class names are invented. Where the link folded identical bodies the owner is the class compiled at that place.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "68e3928da8af144ad513a0340dffab7a837413fd3db42e57ac74b2c8632988bc",
+      "inputs_sha256": "3f31ee237e0a678db84a74404254b6035499dfa6f45d8a918729fdc7abb773f0"
     }
   },
   {
@@ -11361,6 +11450,431 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-actor-scene-node-render",
+    "offset": 1143536,
+    "size": 1513,
+    "inputs": [
+      "src/versus_actor_scene_node_render.cpp",
+      "src/versus_actor_scene_node_render.h",
+      "src/versus_mem_stack.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_scene_list.h",
+      "src/versus_actor_scene_node_render_link.cpp",
+      "src/versus_actor_light_list.cpp",
+      "src/versus_actor_render_layout.h"
+    ],
+    "rebuilt_symbol": "?Render@FActorSceneNode@@UAEXPAVFRenderInterface@@K@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_scene_node_render_70lx.obj src/versus_actor_scene_node_render.cpp",
+    "identification": "FActorSceneNode::Render: slot +0x8 of the FActorSceneNode vtable. Draws one actor with the static lights of its leaves (SelectActorLights 0x1363d0) and the projectors that touch its box, then restores the view's RendMap. Member names come from the script packages; IsLit, SetRenderPass, SphereCheck, BoxCheck and ShouldDrawProjector are invented names.",
+    "link_bindings": {
+      "?GSceneMem@@3VFMemStack@@A": {
+        "va": 281492652,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSceneMem@@3VFMemStack@@A+0xc": {
+        "va": 281492664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetActorRenderData@AActor@@QAEPAUFDynamicActor@@XZ": {
+        "va": 278465680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetLightRenderData@AActor@@QAEPAVFDynamicLight@@XZ": {
+        "va": 278465776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SphereCheck@FViewFrustum@@QBEKABUFSphere@@@Z": {
+        "va": 279018656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SelectActorLights@@YAPAUFDynamicLightList@@PAVFLevelSceneNode@@PAUFDynamicActor@@UFSphere@@PAPAVFDynamicLight@@H@Z": {
+        "va": 279143376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Render@FProjectorRenderInfo@@QAEKN@Z": {
+        "va": 278521104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetCenter@FBox@@QBE?AUFVector@@XZ": {
+        "va": 278403968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 281086480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSceneMem@@3VFMemStack@@A+0x4": {
+        "va": 281492656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": {
+        "va": 278230976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Render@FDynamicActor@@QAEXPAVFSceneNode@@PAUFDynamicLightList@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@HPAPAU?$TList@PAUFDynamicActor@@@@@Z": {
+        "va": 279007200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z": {
+        "va": 278231088,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_RenderActorScene@@YAXXZ"
+      ],
+      "stubs": [
+        "??1FSceneNode@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?A22@AActor@@UAEXXZ",
+        "?A23@AActor@@UAEXXZ",
+        "?A24@AActor@@UAEXXZ",
+        "?A25@AActor@@UAEXXZ",
+        "?A26@AActor@@UAEXXZ",
+        "?A27@AActor@@UAEXXZ",
+        "?A28@AActor@@UAEXXZ",
+        "?A29@AActor@@UAEXXZ",
+        "?A30@AActor@@UAEXXZ",
+        "?A31@AActor@@UAEXXZ",
+        "?A32@AActor@@UAEXXZ",
+        "?A33@AActor@@UAEXXZ",
+        "?A34@AActor@@UAEXXZ",
+        "?A35@AActor@@UAEXXZ",
+        "?A36@AActor@@UAEXXZ",
+        "?A37@AActor@@UAEXXZ",
+        "?A38@AActor@@UAEXXZ",
+        "?A39@AActor@@UAEXXZ",
+        "?A40@AActor@@UAEXXZ",
+        "?A41@AActor@@UAEXXZ",
+        "?A42@AActor@@UAEXXZ",
+        "?A43@AActor@@UAEXXZ",
+        "?A45@AActor@@UAEXXZ",
+        "?A46@AActor@@UAEXXZ",
+        "?A47@AActor@@UAEXXZ",
+        "?A48@AActor@@UAEXXZ",
+        "?A49@AActor@@UAEXXZ",
+        "?A50@AActor@@UAEXXZ",
+        "?A51@AActor@@UAEXXZ",
+        "?A52@AActor@@UAEXXZ",
+        "?A53@AActor@@UAEXXZ",
+        "?A54@AActor@@UAEXXZ",
+        "?A55@AActor@@UAEXXZ",
+        "?A56@AActor@@UAEXXZ",
+        "?A57@AActor@@UAEXXZ",
+        "?A58@AActor@@UAEXXZ",
+        "?A59@AActor@@UAEXXZ",
+        "?A60@AActor@@UAEXXZ",
+        "?A61@AActor@@UAEXXZ",
+        "?A62@AActor@@UAEXXZ",
+        "?A63@AActor@@UAEXXZ",
+        "?A64@AActor@@UAEXXZ",
+        "?A65@AActor@@UAEXXZ",
+        "?A66@AActor@@UAEXXZ",
+        "?A67@AActor@@UAEXXZ",
+        "?A68@AActor@@UAEXXZ",
+        "?A69@AActor@@UAEXXZ",
+        "?A70@AActor@@UAEXXZ",
+        "?A71@AActor@@UAEXXZ",
+        "?A72@AActor@@UAEXXZ",
+        "?A73@AActor@@UAEXXZ",
+        "?A74@AActor@@UAEXXZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?AddActor@FCollisionOctreeA@@QAEXPAVAActor@@@Z",
+        "?AsSceneNode@FSceneNode@@UAEPAV1@XZ",
+        "?ComputeLightSortKey@@YAXPAVFDynamicLight@@PAUFDynamicActor@@UFSphere@@@Z",
+        "?Create@FMemCache@@QAEPAE_KAAPAUFCacheItem@1@HHH@Z",
+        "?Escape@@YAXP8AActor@@AEXAAUFFrame@@QAX@Z@Z",
+        "?Escape@@YAXP8AHUD@@AEXAAUFFrame@@QAX@Z@Z",
+        "?Escape@@YAXP8AVolume@@AEXAAUFFrame@@QAX@Z@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FArrayAddTag@@3QBGB",
+        "?FArrayTag@@3QBGB",
+        "?Flush@FLineBatcher@@QAEXK@Z",
+        "?GCache@@3VFMemCache@@A",
+        "?GCacheId@@3_KA",
+        "?GClient@@3PAVUClient@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMath_Zero@@3PBUFVector@@B",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?GRecordVectorA@@3PAUFVector@@A",
+        "?GRecordVectorB@@3PAUFVector@@A",
+        "?GSceneMem@@3VFMemStack@@A",
+        "?Get@FMemCache@@QAEPAE_KAAPAUFCacheItem@1@H@Z",
+        "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
+        "?GetLightRenderData@AActor@@QAEPAVFDynamicLight@@XZ",
+        "?GetPrimitive@AActor@@UAEPAVUPrimitive@@XZ",
+        "?LocalToWorld@AActor@@QBEAAUFMatrix@@AAU2@@Z",
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
+        "?PrivateStaticClass@APawn@@2VUClass@@A",
+        "?PrivateStaticClass@USkeletalMeshInstance@@2VUClass@@A",
+        "?PrivateStaticClass@UViewport@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?RemoveActor@FCollisionOctreeA@@QAGXPAVAActor@@@Z",
+        "?Render@FDynamicActor@@QAEXPAVFSceneNode@@PAUFDynamicLightList@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@HPAPAU?$TList@PAUFDynamicActor@@@@@Z",
+        "?SafeNormal@FVector@@QAE?AU1@XZ",
+        "?ShouldDrawProjector@FLevelSceneNode@@UAEKPAVAActor@@@Z",
+        "?SinCos@FGlobalMath@@QBEXHPAM0@Z",
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z",
+        "?Sink@@YAHHHHH@Z",
+        "?TransformFVector4@FMatrix@@QBE?AUFVector4@@ABU2@@Z",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "?UseMatrix@@YAXABUFMatrix@@@Z",
+        "?V00@FVertexStream@@UAEXXZ",
+        "?V00@UObject@@UAEXXZ",
+        "?V01@FVertexStream@@UAEXXZ",
+        "?V01@UObject@@UAEXXZ",
+        "?V02@FVertexStream@@UAEXXZ",
+        "?V02@UObject@@UAEXXZ",
+        "?V03@FVertexStream@@UAEXXZ",
+        "?V03@UObject@@UAEXXZ",
+        "?V04@UObject@@UAEXXZ",
+        "?V05@UObject@@UAEXXZ",
+        "?V06@UObject@@UAEXXZ",
+        "?V07@UObject@@UAEXXZ",
+        "?V08@UObject@@UAEXXZ",
+        "?V09@UObject@@UAEXXZ",
+        "?V10@UObject@@UAEXXZ",
+        "?V11@UObject@@UAEXXZ",
+        "?V12@UObject@@UAEXXZ",
+        "?V13@UObject@@UAEXXZ",
+        "?V14@UObject@@UAEXXZ",
+        "?V15@UObject@@UAEXXZ",
+        "?V16@UObject@@UAEXXZ",
+        "?V17@UObject@@UAEXXZ",
+        "?V18@UObject@@UAEXXZ",
+        "?V19@UObject@@UAEXXZ",
+        "?V20@UObject@@UAEXXZ",
+        "?V21@UObject@@UAEXXZ",
+        "?VirtualSlot10@FLevelSceneNode@@UAEKPAVAActor@@@Z",
+        "?VirtualSlot11@FLevelSceneNode@@UAEKPAVAActor@@@Z",
+        "?VirtualSlot3@FSceneNode@@UAEXXZ",
+        "?VirtualSlot4@FSceneNode@@UAEXXZ",
+        "?VirtualSlot5@FSceneNode@@UAEXXZ",
+        "?VirtualSlot6@FSceneNode@@UAEXXZ",
+        "?VirtualSlot7@FSceneNode@@UAEXXZ",
+        "?VirtualSlot8@FSceneNode@@UAEXXZ",
+        "?VirtualSlot9@FLevelSceneNode@@UAEXXZ",
+        "?VolumeEncompassesHelper@@YAKPAVAVolume@@PAUFVector@@@Z",
+        "___CxxFrameHandler",
+        "__allmul",
+        "__except_list",
+        "__ftol2",
+        "__imp__qsort",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1104,
+      "rebuilt_address": 268439632,
+      "fields": [
+        [
+          13,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          23,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0xc"
+        ],
+        [
+          174,
+          "rel32",
+          "?GetActorRenderData@AActor@@QAEPAUFDynamicActor@@XZ"
+        ],
+        [
+          348,
+          "rel32",
+          "?GetLightRenderData@AActor@@QAEPAVFDynamicLight@@XZ"
+        ],
+        [
+          452,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          492,
+          "rel32",
+          "?SphereCheck@FViewFrustum@@QBEKABUFSphere@@@Z"
+        ],
+        [
+          780,
+          "rel32",
+          "?SelectActorLights@@YAPAUFDynamicLightList@@PAVFLevelSceneNode@@PAUFDynamicActor@@UFSphere@@PAPAVFDynamicLight@@H@Z"
+        ],
+        [
+          895,
+          "rel32",
+          "?Render@FProjectorRenderInfo@@QAEKN@Z"
+        ],
+        [
+          954,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          1062,
+          "rel32",
+          "?GetCenter@FBox@@QBE?AUFVector@@XZ"
+        ],
+        [
+          1103,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          1113,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          1127,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          1263,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1269,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0x4"
+        ],
+        [
+          1286,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1298,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1303,
+          "rel32",
+          "?AllocateNewChunk@FMemStack@@QAEPAEH@Z"
+        ],
+        [
+          1308,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1326,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1417,
+          "rel32",
+          "?Render@FDynamicActor@@QAEXPAVFSceneNode@@PAUFDynamicLightList@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@HPAPAU?$TList@PAUFDynamicActor@@@@@Z"
+        ],
+        [
+          1459,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A+0xc"
+        ],
+        [
+          1466,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1471,
+          "rel32",
+          "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z"
+        ],
+        [
+          1481,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ],
+        [
+          1502,
+          "abs",
+          "?GSceneMem@@3VFMemStack@@A"
+        ]
+      ],
+      "symbols": {
+        "?GSceneMem@@3VFMemStack@@A": 268446188,
+        "?GSceneMem@@3VFMemStack@@A+0xc": 268446200,
+        "?GetActorRenderData@AActor@@QAEPAUFDynamicActor@@XZ": 268442688,
+        "?GetLightRenderData@AActor@@QAEPAVFDynamicLight@@XZ": 268446191,
+        "__real@00000000": 268447864,
+        "?SphereCheck@FViewFrustum@@QBEKABUFSphere@@@Z": 268442240,
+        "?SelectActorLights@@YAPAUFDynamicLightList@@PAVFLevelSceneNode@@PAUFDynamicActor@@UFSphere@@PAPAVFDynamicLight@@H@Z": 268442864,
+        "?Render@FProjectorRenderInfo@@QAEKN@Z": 268441488,
+        "?Remove@FArray@@QAEXHHH@Z": 268446198,
+        "?GetCenter@FBox@@QBE?AUFVector@@XZ": 268439552,
+        "__real@3f000000": 268447840,
+        "?GSceneMem@@3VFMemStack@@A+0x4": 268446192,
+        "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": 268442048,
+        "?Render@FDynamicActor@@QAEXPAVFSceneNode@@PAUFDynamicLightList@@PAU?$TList@PAVFProjectorRenderInfo@@@@PAVFRenderInterface@@HPAPAU?$TList@PAUFDynamicActor@@@@@Z": 268446200,
+        "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z": 268442160
+      },
+      "constants": {
+        "__real@00000000": 4,
+        "__real@3f000000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-9e510"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-actor-scene-node-render-link",
+        "inputs": [
+          "src/versus_actor_scene_node_render_link.cpp",
+          "src/versus_actor_scene_node_render.h",
+          "src/versus_mem_stack.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_scene_list.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_scene_node_render_link_ctx.obj src/versus_actor_scene_node_render_link.cpp"
+      },
+      {
+        "id": "ctx-versus-actor-light-list",
+        "inputs": [
+          "src/versus_actor_light_list.cpp",
+          "src/versus_actor_render_layout.h",
+          "src/versus_mem_stack.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_scene_list.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_actor_light_list_ctx.obj src/versus_actor_light_list.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ea8da1da489295f2cd529adc7ed015352482b116f66e9201741a4da50e09b2c0",
+      "inputs_sha256": "14f0741268bdc5cd6bc4e185795a34e5f44468a6e6b38941259704967b7592a1"
     }
   },
   {

@@ -9961,6 +9961,44 @@
     }
   },
   {
+    "id": "versus-byte-array-element",
+    "offset": 429360,
+    "size": 5,
+    "inputs": [
+      "src/versus_vd5_item_0200.cpp"
+    ],
+    "rebuilt_symbol": "??R?$TArray@E@@QAEAAEH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd5_item_0200_70l.obj src/versus_vd5_item_0200.cpp",
+    "identification": "TArray<BYTE>::operator(): the address of element i of a byte array; called by FWaveModInfo::ReadWaveInfo (0xe5230).",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_e5230@@YAXPAVFWaveModInfo@@PAV?$TArray@E@@@Z"
+      ],
+      "stubs": [
+        "?Remove@?$TArray@E@@QAEXHH@Z",
+        "_appMemcpy"
+      ],
+      "rebuilt_offset": 2528,
+      "rebuilt_address": 268441056,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "66493e141a27033e742498ecd5758d81a87554ba15a9f0a7242c5b4d0384fd15",
+      "inputs_sha256": "239ac88ff6ae009058375cfb9eb0a7c9a2d0c2c5528c74f3245d0bae08f29ded"
+    }
+  },
+  {
     "id": "virtual-upersistentdata-71-068d40",
     "size": 3,
     "offset": 429376,
@@ -12573,6 +12611,68 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-fd3ddynamicindexbuffer-destructor",
+    "offset": 436640,
+    "size": 7,
+    "inputs": [
+      "src/versus_vd3_item_0279.cpp",
+      "src/versus_d3d8_format.h"
+    ],
+    "rebuilt_symbol": "??1FD3DDynamicIndexBuffer@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd3_item_0279_70lx.obj src/versus_vd3_item_0279.cpp",
+    "identification": "FD3DDynamicIndexBuffer's destructor: calls the destructor of FD3DIndexBuffer (0x6a810); called by its deleting destructor at 0x6a970.",
+    "link_bindings": {
+      "??1FD3DIndexBuffer@@QAE@XZ": {
+        "va": 278308880,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_6a810@@YAXPAVUD3DRenderDevice@@PAVFIndexBuffer@@PAVFD3DIndexBuffer@@PAVFD3DDynamicIndexBuffer@@PAX@Z"
+      ],
+      "stubs": [
+        "??1FD3DResource@@QAE@XZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?CalculateFootprint@FD3DIndexBuffer@@UAEHXZ",
+        "?CalculateFootprint@FD3DResource@@UAEHXZ",
+        "?DeletingDestructor@FD3DIndexBuffer@@UAEPAXI@Z",
+        "?DeletingDestructor@FD3DResource@@UAEPAXI@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1920,
+      "rebuilt_address": 268440448,
+      "fields": [
+        [
+          2,
+          "rel32",
+          "??1FD3DIndexBuffer@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "??1FD3DIndexBuffer@@QAE@XZ": 268439568
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8d0b3cd3ef492be682f0c43ff7a9a4739db7b80a72324ae209cb70669f411910",
+      "inputs_sha256": "499e176990f57e02a5545b6bac15bd199de62e8db2654f842e20503e87a1f9a6"
     }
   },
   {

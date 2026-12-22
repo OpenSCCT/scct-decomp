@@ -1,0 +1,32 @@
+// versus_stlport_node_take.cpp -- the functions that take a block from STLport's free lists
+
+#include "versus_stlport_string.h"
+
+namespace _STL {
+    // FAKEMATCH: the original is a _M_allocate that has no local of its own for the block. This forced
+    // inline helper (invented) gives its callers that shape: the unwind code finds their lock one
+    // local nearer than it does with the block pointer beside the lock.
+    __forceinline void* __cdecl TakeBlock( _Node_alloc_obj* volatile* List, size_t Size )
+    {
+        void* Result = *List;
+
+        if ( Result != 0 ) {
+            *List = ( (_Node_alloc_obj*)Result )->_M_free_list_link;
+        } else {
+            Result = __node_alloc<true, 0>::_S_refill( Size );
+        }
+        return Result;
+    }
+
+    // __node_alloc::_M_allocate: takes a block from the list for the size while it holds the lock.
+    template <>
+    inline void* __cdecl __node_alloc<true, 0>::_M_allocate( size_t Size )
+    {
+        _Node_alloc_obj* volatile* List = _S_free_list + ( Size - 1 ) / (size_t)_ALIGN;
+        _Node_Alloc_Lock<true, 0> Lock;
+
+        return TakeBlock( List, Size );
+    }
+}
+
+template class _STL::basic_string<char, _STL::char_traits<char>, _STL::allocator<char> >;
