@@ -30,10 +30,11 @@ template <class T> inline T Clamp(const T X, const T Low, const T High)
 {
     return X < Low ? Low : X < High ? X : High;
 }
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
-inline FLOAT Abs(FLOAT Value) { return (FLOAT)fabs(Value); }
+inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt((double)Value); }
+inline FLOAT appFabs(FLOAT Value) { return (FLOAT)fabs(Value); }
+inline FLOAT Abs(FLOAT Value) { return appFabs(Value); }
 
-template <class T, class U> inline T Lerp(const T &A, const T &B, const U &Alpha)
+template <class T, class U> inline T Lerp(const T &A, const T &B, const U Alpha)
 {
     return A + (B - A) * Alpha;
 }
@@ -61,15 +62,14 @@ struct FVector {
         Z *= Scale;
         return *this;
     }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
+    FLOAT Size() const { return appSqrt(X * X + (Y * Y + Z * Z)); }
+    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
     UBOOL Normalize()
     {
-        FLOAT SquareSum = X * X + Y * Y + Z * Z;
+        FLOAT SquareSum = SizeSquared();
         if (SquareSum >= SMALL_NUMBER) {
             FLOAT Scale = 1.f / appSqrt(SquareSum);
-            X *= Scale;
-            Y *= Scale;
-            Z *= Scale;
+            *this *= Scale;
             return 1;
         }
         return 0;
@@ -78,9 +78,9 @@ struct FVector {
     FVector TransformVectorBy(const FCoords &Coords) const;
 };
 
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_UnitY;
-extern const FVector &GMath_Zero;
+extern const FVector *GMath_UnitX;
+extern const FVector *GMath_UnitY;
+extern const FVector *GMath_Zero;
 extern FVector *GHSVWhite;
 
 struct FPlane : public FVector {
@@ -89,9 +89,13 @@ struct FPlane : public FVector {
     FPlane() {}
     FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
     FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane operator*(FLOAT Scale) const
+    FPlane operator*=(FLOAT Scale)
     {
-        return FPlane(X * Scale, Y * Scale, Z * Scale, W * Scale);
+        X *= Scale;
+        Y *= Scale;
+        Z *= Scale;
+        W *= Scale;
+        return *this;
     }
 };
 
@@ -291,7 +295,9 @@ public:
     BITFIELD unk_2e8_b16 : 16;
     BYTE unk_2ec[0x2f8 - 0x2ec];
 
-    ULevel *GetLevel() const { return XLevel; }
+    ULevel *GetLevel() { return XLevel; }
+    UMaterial *GetSkin(INT Index) { return Skins(Index); }
+    UBOOL IsPendingKill() { return bDeleteMe; }
 };
 
 class ALight : public AActor {
@@ -435,6 +441,7 @@ public:
     BYTE unk_158[0x168 - 0x158];
     TArray<INT> HitSizes;       // 0x168
 
+    ULevel *GetLevel() { return Actor->GetLevel(); }
     UBOOL HitTesting() { return bHitTesting; }
     void PushHit(const HHitProxy &Hit, INT Size)
     {
@@ -457,6 +464,8 @@ public:
     BYTE unk_08[0x154 - 0x08];
     FMatrix ScreenToWorld;      // 0x154
     FVector ViewOrigin;         // 0x194
+
+    ULevel *GetLevel() { return Viewport->GetLevel(); }
 };
 
 struct FCoronaVertex {
@@ -465,8 +474,13 @@ struct FCoronaVertex {
     FLOAT U, V;
 
     FCoronaVertex() {}
-    FCoronaVertex(const FVector &InPosition, FColor InColor, FLOAT InU, FLOAT InV)
-        : Position(InPosition), Color(InColor), U(InU), V(InV) {}
+    void Set(const FVector &InPosition, const FColor &InColor, const FLOAT InU, const FLOAT InV)
+    {
+        Position = InPosition;
+        U = InU;
+        V = InV;
+        Color = InColor;
+    }
 };
 
 extern QWORD GCacheIdCounter;
@@ -510,6 +524,8 @@ public:
     virtual void AddLight(AActor *Actor);                                          // 0x112ef0
     virtual void UpdateLight(FSceneNode *SceneNode, AActor *Actor, FLOAT Rate);    // 0x113200
     virtual void Render(FSceneNode *SceneNode, FRenderInterface *RI);              // 0x1133e0
+
+    FCoronaEntry &GetEntry(INT Index) { return Entries[Index]; }
 };
 
 #pragma pack(pop)

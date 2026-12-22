@@ -234,6 +234,8 @@ public:
         INT NumStreams);
     virtual INT SetDynamicStream(FD3DRenderInterface *RI, INT Type, FVertexStream *Stream);
     virtual void SetTransformConstants(FD3DRenderInterface *RI);
+    void SetFade(FD3DRenderInterface *RI, BYTE Alpha, const FVector &Location,
+        const FVector &ViewLocation);
 
     FLOAT unk_4;                        // 0x4
     FLOAT unk_8;                        // 0x8
@@ -258,6 +260,7 @@ public:
     void InitPass(FD3DRenderInterface *RI);
     void SetParticleStages(FD3DRenderInterface *RI, UParticleMaterial *ParticleMaterial,
         FModifierInfo ModifierInfo);
+    void SetGreenLight(FD3DRenderInterface *RI, INT Mode, UBOOL Lit, FLOAT Level);
 };
 
 class FD3DSetup30 : public FD3DFixedFunctionSetup {
@@ -265,6 +268,7 @@ public:
     virtual void Set(FD3DRenderInterface *RI);
     virtual void Restore(FD3DRenderInterface *RI);
     virtual void SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT *NumPasses);
+    void SetHeatPasses(FD3DRenderInterface *RI, struct FDynamicLightList *Lights);
 };
 
 class FD3DSetup34 : public FD3DFixedFunctionSetup {

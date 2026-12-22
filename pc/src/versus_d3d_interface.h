@@ -618,6 +618,46 @@ public:
     virtual void SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT *NumPasses);
 };
 
+struct FVector;
+struct FDynamicLightList;
+
+// The setups that the interface has functions for. The number in a name is the offset of the object
+// in the interface.
+class FD3DSetup2c : public FD3DMaterialSetup {
+public:
+    void SetGreenLight(FD3DRenderInterface *RI, INT Mode, UBOOL Lit, FLOAT Level);
+};
+
+class FD3DSetup30 : public FD3DMaterialSetup {
+public:
+    void SetHeatPasses(FD3DRenderInterface *RI, FDynamicLightList *Lights);
+};
+
+class FD3DSetup58 : public FD3DMaterialSetup {
+public:
+    void SetFade(FD3DRenderInterface *RI, BYTE Alpha, const FVector &Location,
+        const FVector &ViewLocation);
+
+    FLOAT unk_4;                        // 0x04
+    FLOAT unk_8;                        // 0x08
+};
+
+class FD3DSetup68 : public FD3DMaterialSetup {
+public:
+    void SetGrey(FD3DRenderInterface *RI, FLOAT Level, bool Enabled, BYTE InFlag);
+
+    BYTE unk_4;                         // 0x04
+    BYTE unk_5;                         // 0x05
+};
+
+class FD3DSetup70 : public FD3DMaterialSetup {
+public:
+    void SetGrey(BYTE InFlag, FD3DRenderInterface *RI, BYTE Enabled, FLOAT Level);
+
+    BYTE unk_4;                         // 0x04
+    BYTE unk_5;                         // 0x05
+};
+
 // A rectangle in pixels.
 struct FScreenRect {
     INT X1, Y1, X2, Y2;
@@ -653,12 +693,13 @@ public:
     virtual void ResumeFog();                                                   // 0x2c
     virtual void SetGlobalColor(FColor Color);                                  // 0x30
     virtual void SetMaterial(UMaterial *Material, INT *NumPasses);              // 0x34
-    virtual void Slot38(INT A, INT B, INT C);                                   // 0x38
+    virtual void SetGreenLight(INT Mode, UBOOL Lit, FLOAT Level);               // 0x38
     virtual void Slot3c();                                                      // 0x3c
-    virtual void Slot40(INT A);                                                 // 0x40
-    virtual void Slot44(INT A, INT B, INT C);                                   // 0x44
-    virtual void Slot48(BYTE A, FLOAT B, bool C);                               // 0x48
-    virtual void Slot4c(INT A, FLOAT B, BYTE C);                                // 0x4c
+    virtual void SetHeatPasses(FDynamicLightList *Lights);                      // 0x40
+    virtual void SetFade(BYTE Alpha, const FVector &Location,
+        const FVector &ViewLocation);                                           // 0x44
+    virtual void SetGrey68(bool Enabled, FLOAT Level, BYTE Flag);               // 0x48
+    virtual void SetGrey70(BYTE Enabled, FLOAT Level, BYTE Flag);               // 0x4c
     virtual void SetStencilOp(INT Compare, INT Ref, INT Mask, INT FailOp, INT ZFailOp, INT PassOp,
         INT WriteMask);                                                         // 0x50
     virtual void Slot54();                                                      // 0x54
@@ -728,7 +769,14 @@ public:
     INT unk_20;                                     // 0x20
     INT unk_24;                                     // 0x24
     FD3DMaterialSetup DefaultSetup;                 // 0x28
-    INT unk_2c[(0x108 - 0x2c) / 4];                 // 0x2c
+    FD3DSetup2c Setup2c;                            // 0x2c
+    FD3DSetup30 Setup30;                            // 0x30
+    BYTE unk_34[0x58 - 0x34];
+    FD3DSetup58 Setup58;                            // 0x58
+    BYTE unk_64[4];
+    FD3DSetup68 Setup68;                            // 0x68
+    FD3DSetup70 Setup70;                            // 0x70
+    BYTE unk_78[0x108 - 0x78];
     UD3DRenderDevice *RenDev;                       // 0x108
     UViewport *Viewport;                            // 0x10c
     FD3DRenderState States[128];                    // 0x110

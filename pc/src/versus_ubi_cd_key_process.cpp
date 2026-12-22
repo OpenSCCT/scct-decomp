@@ -6,6 +6,8 @@
 extern const unsigned char AnswerKinds[];
 
 // CCDKeyProcess::SendDisconnection: tells a server that a user it knows has left.
+// Its own record is AnswerStatus in versus_ubi_cd_key_requests.cpp. It stands here too because the
+// first function that makes a clDataList decides how the compiler builds the ones after it.
 unsigned long CCDKeyProcess::SendDisconnection(
     const UbiAddress* To, unsigned char* AuthorizationId, unsigned long Reason )
 {
@@ -74,92 +76,6 @@ bool CCDKeyProcess::HandleMessage( const char* Host, unsigned short InPort, clDa
         return false;
     }
     return true;
-}
-
-// CCDKeyProcess::HandleChallenge: answers a challenge with the request it was asked for.
-void CCDKeyProcess::HandleChallenge(
-    unsigned long Request, const UbiAddress* From, clDataList& Message )
-{
-    unsigned char Answer = 0;
-    unsigned short Error = 0;
-    clDataList Fields;
-    unsigned char ActivationId[ActivationIdSize];
-    unsigned char AuthorizationId[AuthorizationIdSize];
-    unsigned char Second[ActivationIdSize];
-    unsigned char Digest[20];
-    unsigned char KeyDigest[20];
-    CdKeyResult Result;
-
-    memset( ActivationId, 0, sizeof( ActivationId ) );
-    memset( AuthorizationId, 0, sizeof( AuthorizationId ) );
-    memset( Second, 0, sizeof( Second ) );
-    memset( Digest, 0, sizeof( Digest ) );
-    memset( KeyDigest, 0, sizeof( KeyDigest ) );
-    Result.Request = Request;
-    if ( !Message.GetByte( Answer, 0 ) || !Message.GetList( Fields, 1 ) ) {
-        return;
-    }
-    switch ( TakeChallengeKind( Request ) ) {
-    case RequestActivation:
-        if ( Answer == AnswerFailure ) {
-            Result.bSuccess = false;
-            Fields.GetShort( Error, 0 );
-            Result.Error = Error;
-            OnActivation( Result, From, ActivationId, Second );
-            RemoveRequest( Request );
-        } else {
-            Result.bSuccess = true;
-
-            unsigned Size = Fields.GetData( 0 )->ByteSize();
-            unsigned char* Challenge = (unsigned char*)UbiAllocate( Size );
-
-            if ( !Fields.GetBytes( Challenge, Size, 0 ) ) {
-                return;
-            }
-            if ( Hash( Challenge, Size, unk_85, strlen( unk_85 ), Digest )
-                && Hash( unk_64, strlen( unk_64 ), unk_85, strlen( unk_85 ), KeyDigest ) ) {
-                SendActivation( Request, From, KeyDigest, Digest );
-            } else {
-                Result.bSuccess = false;
-                Result.Error = ErrorBadAnswer;
-                OnActivation( Result, From, ActivationId, Second );
-                RemoveRequest( Request );
-            }
-            if ( Challenge ) {
-                UbiRelease( Challenge );
-            }
-        }
-        break;
-    case RequestAuthorization:
-        if ( Answer == AnswerFailure ) {
-            Result.bSuccess = false;
-            Fields.GetShort( Error, 0 );
-            Result.Error = Error;
-            OnAuthorization( Result, From, AuthorizationId );
-            RemoveRequest( Request );
-        } else {
-            Result.bSuccess = true;
-
-            unsigned Size = Fields.GetData( 0 )->ByteSize();
-            unsigned char* Challenge = (unsigned char*)UbiAllocate( Size );
-
-            if ( !Fields.GetBytes( Challenge, Size, 0 ) ) {
-                return;
-            }
-            if ( !Hash( Challenge, Size, unk_ad, strlen( unk_ad ), Digest ) ) {
-                Result.bSuccess = false;
-                Result.Error = ErrorBadAnswer;
-                OnAuthorization( Result, From, AuthorizationId );
-                RemoveRequest( Request );
-            } else {
-                SendAuthorization( Request, From, unk_9d, Digest );
-            }
-            if ( Challenge ) {
-                UbiRelease( Challenge );
-            }
-        }
-        break;
-    }
 }
 
 // CCDKeyProcess::HandleActivation: passes the answer to an activation request on.

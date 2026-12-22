@@ -153,8 +153,8 @@ struct ASPlayerController_eventChangeState_Parms {
     UBOOL bForce;
 };
 
-// SBase.SPlayerController.ChangeState
-void ASPlayerController::eventChangeState(FName NewState, FName NewLabel, UBOOL bForce)
+// SBase.SPlayerController.ChangeState. Retail calls it out of line.
+__declspec(noinline) void ASPlayerController::eventChangeState(FName NewState, FName NewLabel, UBOOL bForce)
 {
     ASPlayerController_eventChangeState_Parms Parms;
     Parms.NewState = NewState;

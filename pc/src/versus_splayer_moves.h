@@ -59,6 +59,7 @@ public:
     UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
 };
 
+inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
@@ -104,7 +105,7 @@ struct FVector {
 #ifdef VERSUS_VECTOR_SIZE_CALLED     // set where retail calls the out-of-line copy
     FLOAT Size() const;
 #else
-    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
+    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
 #endif
 #ifdef VERSUS_VECTOR_NATIVE_TICK_CALLS   // set where retail calls the out-of-line copies
     FLOAT SizeSquared() const;

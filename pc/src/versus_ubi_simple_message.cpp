@@ -109,16 +109,6 @@ bool clSimpleMessage::Read( clDataList* Values )
     return bResult;
 }
 
-// clCDKeyMessage::GetCipher: the cipher all CD key messages share.
-CryptoAlgorithm* __stdcall clCDKeyMessage::GetCipher()
-{
-    static const char Key[] = "SKJDHF$0maoijfn4i8$aJdnv1jaldifar93-AS_dfo;hjhC4jhflasnF3fnd";
-    static CipherModule_Blowfish Cipher(
-        (const unsigned char*)Key, (unsigned short)strlen( Key ) );
-
-    return &Cipher;
-}
-
 // clCDKeyMessage::clCDKeyMessage: makes a request.
 clCDKeyMessage::clCDKeyMessage( const clDataList* Values )
     : clSimpleMessage( MessageType, GetCipher(), Values )

@@ -47,6 +47,7 @@ struct FMatrix {
     FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
     void operator*=(const FMatrix &Other);
     UBOOL operator==(const FMatrix &Other) const;
+    FPlane TransformFPlane(const FPlane &P) const;
     FCoords Coords();
     FMatrix(FLOAT M00, FLOAT M01, FLOAT M02, FLOAT M03, FLOAT M10, FLOAT M11, FLOAT M12, FLOAT M13,
         FLOAT M20, FLOAT M21, FLOAT M22, FLOAT M23, FLOAT M30, FLOAT M31, FLOAT M32, FLOAT M33)
@@ -500,7 +501,8 @@ class ALevelInfo {
 public:
     BYTE unk_0[0x348];
     UBitmapMaterial *DefaultTexture;    // 0x348
-    BYTE unk_34c[0x354 - 0x34c];
+    UBitmapMaterial *pOmniAtten2D;      // 0x34c
+    BYTE unk_350[4];
     UBitmapMaterial *unk_354;           // 0x354
     class UEchelonLightingMaterial *DefaultEchelonLightMaterial; // 0x358
     BYTE unk_35c[0x3a0 - 0x35c];

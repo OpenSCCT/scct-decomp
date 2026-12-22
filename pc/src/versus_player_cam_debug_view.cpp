@@ -1,5 +1,5 @@
 // versus_player_cam_debug_view.cpp -- ASPlayerCam::GetDebugView
-#include "versus_sbase_actor_layout.h"
+#include "versus_player_cam_layout.h"
 
 enum { DCM_Normal = 0, DCM_Fixed = 1 };     // SPlayerCam's DCMNormal and DCMFixed
 

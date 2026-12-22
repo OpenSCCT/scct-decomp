@@ -130,6 +130,29 @@ namespace _STL {
         Node->_M_parent = Child;
     }
 
+    // FAKEMATCH: the original is _Rotate_right itself. _M_insert inlines the first two of the four
+    // rotations; written plainly the compiler takes only the first.
+    __forceinline void __cdecl _Rotate_right_inline(
+        _Rb_tree_node_base* Node, _Rb_tree_node_base*& Root )
+    {
+        _Rb_tree_node_base* Child = Node->_M_left;
+
+        Node->_M_left = Child->_M_right;
+        if ( Child->_M_right != 0 ) {
+            Child->_M_right->_M_parent = Node;
+        }
+        Child->_M_parent = Node->_M_parent;
+        if ( Node == Root ) {
+            Root = Child;
+        } else if ( Node == Node->_M_parent->_M_right ) {
+            Node->_M_parent->_M_right = Child;
+        } else {
+            Node->_M_parent->_M_left = Child;
+        }
+        Child->_M_right = Node;
+        Node->_M_parent = Child;
+    }
+
     // _Rb_global::_Rebalance: restores the colour rules above a new node.
     template <class Dummy>
     void __cdecl _Rb_global<Dummy>::_Rebalance(
@@ -152,7 +175,7 @@ namespace _STL {
                     }
                     Node->_M_parent->_M_color = _S_rb_tree_black;
                     Node->_M_parent->_M_parent->_M_color = _S_rb_tree_red;
-                    _Rotate_right( Node->_M_parent->_M_parent, Root );
+                    _Rotate_right_inline( Node->_M_parent->_M_parent, Root );
                 }
             } else {
                 _Rb_tree_node_base* Uncle = Node->_M_parent->_M_parent->_M_left;

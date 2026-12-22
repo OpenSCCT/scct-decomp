@@ -86,7 +86,8 @@ public:
     virtual void NetDirty(UProperty *Property);
 
     static UObject *StaticLoadObject(class UClass *Class, UObject *Outer, FName Package,
-        FName Group, FName Name, const TCHAR *Filename, DWORD LoadFlags, class UPackageMap *Sandbox);
+        FName Group, FName Name, const TCHAR *Filename, DWORD LoadFlags,
+        class UPackageMap *Sandbox);
 
     BYTE unk_4[0x28 - 0x4];
 };
@@ -142,6 +143,8 @@ public:
         UBOOL Clip);
     INT DrawJustifiedLine(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT X, INT Y, INT Width,
         UBOOL Coded, const TCHAR *Text, UBOOL Clip);
+    void __cdecl DrawTextJustified(BYTE Justification, FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2,
+        const TCHAR *Format, ...);
     void DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL, FLOAT U, FLOAT V,
         FLOAT UL, FLOAT VL, FLOAT Z, FColor Color);
 

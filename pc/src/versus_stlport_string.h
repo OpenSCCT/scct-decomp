@@ -368,11 +368,7 @@ namespace _STL {
 
         basic_string();
 
-        basic_string( const _Self& Other )
-            : _String_base<T, A>( Other.get_allocator() )
-        {
-            _M_range_initialize( Other._M_start, Other._M_finish );
-        }
+        basic_string( const _Self& Other );
 
         basic_string( const T* Text, const allocator_type& Allocator = allocator_type() )
             : _String_base<T, A>( Allocator )
@@ -524,6 +520,15 @@ namespace _STL {
             _M_range_initialize( First, Last, iterator_category( First ) );
         }
     };
+
+    // basic_string::basic_string: a copy. It stands outside the class because that decides when it
+    // is compiled: before the functions it calls.
+    template <class T, class Traits, class A>
+    basic_string<T, Traits, A>::basic_string( const _Self& Other )
+        : _String_base<T, A>( Other.get_allocator() )
+    {
+        _M_range_initialize( Other._M_start, Other._M_finish );
+    }
 
     // basic_string::basic_string: an empty string with room for eight characters.
     template <class T, class Traits, class A>

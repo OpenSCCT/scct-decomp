@@ -49,6 +49,7 @@ class FSArray {
 public:
     void *Data;
     INT ArrayNum;
+    FSArray() : Data(0), ArrayNum(0) {}
     ~FSArray()
     {
         if (Data) {
@@ -72,10 +73,12 @@ public:
 
 extern const TCHAR FSArray_Tag[];                           // L"FSArray"
 extern const TCHAR FSArrayAddTag[];                         // L"FSArray::Add"
+extern "C" void *__cdecl memset(void *Dest, int Value, size_t Count);
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, size_t Count);
 
 template<class T> class TSArray : public FSArray {
 public:
+    TSArray() {}
     ~TSArray() { FSArray::Remove(0, ArrayNum, sizeof(T)); }
     T &operator()(INT i) { return *(T *)((BYTE *)Data + i * sizeof(T)); }
     INT Num() const { return ArrayNum; }
@@ -113,13 +116,6 @@ struct FVectorValue : public FVector {
     FVectorValue(FLOAT InX, FLOAT InY, FLOAT InZ) : FVector(InX, InY, InZ) {}
     FVectorValue(const FVector &V) { X = V.X; Y = V.Y; Z = V.Z; }
     FVectorValue(const FVectorValue &V) { X = V.X; Y = V.Y; Z = V.Z; }
-    FVectorValue &operator=(const FVector &V)
-    {
-        X = V.X;
-        Y = V.Y;
-        Z = V.Z;
-        return *this;
-    }
     FLOAT Size() const;                                     // RVA 0x40750
 };
 
@@ -534,6 +530,12 @@ struct FSurfaceSound {
 // The DirectSound device object of the subsystem.
 class FSoundDevice {
 public:
+    FSoundDevice()
+    {
+        Window = 0;
+        Voice = 0;
+        VoiceVolume = 1.f;
+    }
     UBOOL Init(UBOOL bInHardware, void *InWindow, INT Channels, UBOOL *bUseEAX);
     UBOOL Reset(UBOOL bInHardware, void *InWindow, INT Channels, UBOOL *bUseEAX);
     void Shutdown();
@@ -642,6 +644,7 @@ extern const FVector &GMath_Zero;           // the zero vector
 // The indices of the subsystem's statistics, laid out in versus_audio_stats.h.
 class FAudioStats {
 public:
+    FAudioStats() { memset(this, -1, sizeof(*this)); }
     void Init();                            // RVA 0x207730
 
     BYTE unk_0[0x34];
@@ -717,8 +720,11 @@ public:
     virtual void FadeOut();                                         // slot 69, invented name
 };
 
+#pragma pack(push, 4)
 class UUNIAudioSubsystem : public UAudioSubsystem {
 public:
+    UUNIAudioSubsystem();
+    static void InternalConstructor(void *X);
     virtual ~UUNIAudioSubsystem();
     virtual void Destroy();
     virtual void VirtualSlot15();
@@ -771,9 +777,11 @@ public:
     void StopSource(INT Index);
 
     UViewport       *Viewport;          // +0x2c
-    BYTE             unk_30[0x14];
+    INT              unk_30;
+    DOUBLE           LastTime;          // +0x34, of the last update
+    DOUBLE           LastHWUpdateTime;  // +0x3c
     FVector          ListenerLocation;  // +0x44, guess
-    INT              unk_50;
+    UBOOL            bWasPlaying;       // +0x50
     USound          *CurrentMusic;      // +0x54
     UI3DL2Listener  *Effect;            // +0x58, guess
     FPointRegion     ListenerRegion;    // +0x5c, guess
@@ -803,5 +811,6 @@ public:
     FAudioStats      Stats;             // +0x1a8
     BYTE             unk_1dc[0x4];
 };
+#pragma pack(pop)
 
 #endif

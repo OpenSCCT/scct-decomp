@@ -2633,6 +2633,10 @@ public:
 // Engine.Emitter: 0x364 bytes
 class AEmitter : public AActor {
 public:
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+    virtual void VirtualSlot80();
+
     TArray<UParticleEmitter *> Emitters;
     BITFIELD AutoDestroy : 1;
     BITFIELD AutoReset : 1;

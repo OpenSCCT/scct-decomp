@@ -251,7 +251,8 @@ UBOOL ULevel::SinglePointCheck(FCheckResult &Hit, const FVector &Location, const
                                DWORD ExtraNodeFlags, ALevelInfo *Level, UBOOL bActors)
 {
     FMemMark Mark(GMem);
-    FCheckResult *Hits = MultiPointCheck(GMem, Location, Extent, ExtraNodeFlags, Level, bActors, 0, 0);
+    FCheckResult *Hits = MultiPointCheck(GMem, Location, Extent, ExtraNodeFlags, Level, bActors,
+                                         0, 0);
     if (!Hits)
     {
         Mark.Pop();
