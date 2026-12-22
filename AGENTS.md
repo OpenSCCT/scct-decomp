@@ -97,7 +97,7 @@ In order of weight:
    source and headers, SDK source and leaked material are never a reference, not even to check a
    match.
 
-Record where a name comes from. A name we invent is allowed and is recorded as invented in the
+Record where a name comes from. An invented name is allowed and is recorded as invented in the
 unit's `identification`; it is never presented as original.
 
 ## Naming style, by module (R8, R28, R29)
@@ -316,7 +316,7 @@ revisit it. It extends the ruling of 2026-11-29 to VC6. The checker is unchanged
 
 - **A byte-exact Versus unit recorded with VC6 counts as verified on its recorded recipe** when it lies in one of
   the three blocks of [versus-vc6-9044.md](pc/evidence/versus-vc6-9044.md), and it cites that note. Reason: the
-  earlier exclusion rested on a misreading. The Rich header lists 71 C++ objects with exactly the stamp our VC6
+  earlier exclusion rested on a misreading. The Rich header lists 71 C++ objects with exactly the stamp the project's VC6
   toolset writes, beside the single build 8799 object that the older note mentions.
 - VC6 units outside those blocks, MSVC 19.x units and `ORIGINAL-ASM` units stay uncounted.
 - The [match] rules are untouched: these units are `MATCH-PENDING` when their source fails one.

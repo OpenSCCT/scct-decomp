@@ -1,6 +1,6 @@
 # Splinter Cell: Chaos Theory decompilation
 
-We are rebuilding the source code of *Splinter Cell: Chaos Theory* (2005) by working backwards from the finished game.
+This project is rebuilding the source code of *Splinter Cell: Chaos Theory* (2005) by working backwards from the finished game.
 
 > [!IMPORTANT]
 > ### Progress so far
@@ -11,16 +11,16 @@ We are rebuilding the source code of *Splinter Cell: Chaos Theory* (2005) by wor
 > | **Campaign and co-op** | [![Campaign matched](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FOpenSCCT%2Fscct-decomp%2Fmain%2Freports%2Fprogress.json&search=%22steam-252084-campaign%22%5B%5Cs%5CS%5D%2A%3F%22percent%22%3A%20%28%5Cd%2B%28%3F%3A%5C.%5Cd%7B1%2C2%7D%29%3F%29&replace=%241%25&label=&color=2ea44f&style=for-the-badge&cacheSeconds=300)](reports/progress.json) | [![Campaign cleaned up](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FOpenSCCT%2Fscct-decomp%2Fmain%2Freports%2Frules.json&search=%22steam-252084-campaign%22%5B%5Cs%5CS%5D%2A%3F%22verified_under_rules%22%3A%20%5C%7B%22functions%22%3A%20%5Cd%2B%2C%20%22bytes%22%3A%20%28%5Cd%2B%29%5Cd%7B3%7D%5C%7D&replace=%241%20KB%20of%208%2C083%20KB&label=&color=1f6feb&style=flat-square&cacheSeconds=300)](reports/rules.json) |
 >
 > **Matched** code rebuilds into exactly the same bytes as the original game.
-> **Cleaned up** code also passes our checks for proper, readable source code.
+> **Cleaned up** code also passes the project's checks for proper, readable source code.
 > The Versus total leaves out the filler bytes between functions, because they aren't code.
 >
-> These numbers update by themselves. Our [ByteMatch page](https://bytematch.dev/OpenSCCT/scct-decomp) is stuck on older figures for now.
+> These numbers update by themselves. The [ByteMatch page](https://bytematch.dev/OpenSCCT/scct-decomp) is stuck on older figures for now.
 
 ## What is this?
 
 The game shipped as a program that computers can run but people can't easily read. The original source code was never officially released.
-We study that program one small piece at a time and write our own C and C++ code that does the same job.
-When our version builds into the same bytes as the original, we know we got that piece right.
+Contributors study that program one small piece at a time and write new C and C++ code that does the same job.
+When the new version builds into the same bytes as the original, that piece is right.
 
 With readable source code, people can understand how the game works, fix its bugs and keep it running on modern computers.
 

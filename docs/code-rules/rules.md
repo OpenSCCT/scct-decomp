@@ -345,7 +345,7 @@ extern uint32 g_CV_TraceConsole;
   - assert text, RTTI, exports and debug symbols name what they cover.
 - **Recorded names are kept verbatim**, including their case and their misspellings (`persistant`,
   `allready`). Don't correct a recorded name: [evidence].
-- **Invented names.** A name we invent is allowed but recorded as invented (provenance), never presented as
+- **Invented names.** An invented name is allowed but recorded as invented (provenance), never presented as
   original.
 - **Unknown purpose.** When the purpose is truly unknown, keep the placeholder or leave an identity-TODO marker;
   never write a fake descriptive name.

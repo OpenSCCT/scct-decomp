@@ -26,9 +26,9 @@ pre-release builds, against 27 C++ objects from VC7.1 3077.
 
 ## What this means for the attribution
 
-Most unmatched Versus code is likely VC7.0 output. Units we can match with
+Most unmatched Versus code is likely VC7.0 output. Units that match with
 VC7.1 may still come from the 27 VC7.1 objects. Matching selects VC7.1 code
-because we build with a VC7.1 compiler.
+because this project builds with a VC7.1 compiler.
 
 The attribution test is weaker than it looks. The test says: if 13.00.9176
 does not reproduce a unit, then VC7.1 3077 compiled it. But 9176 is an early
