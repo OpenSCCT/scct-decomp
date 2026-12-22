@@ -1,0 +1,576 @@
+// versus_ubi_client.h -- the ubi.com client object the game service subsystem drives
+//
+// The object is 0x15a0 bytes. Class and member names are ours unless a comment says otherwise;
+// offsets and sizes come from the constructor at RVA 0x171520 and from the functions around it.
+#ifndef VERSUS_UBI_CLIENT_H
+#define VERSUS_UBI_CLIENT_H
+
+#include "unreal_types.h"
+#include "versus_malloc.h"
+#include "versus_ubi_arrays.h"
+#include "versus_game_service_room.h"
+#include "versus_game_service_pinger.h"
+
+extern "C" {
+__declspec(dllimport) char *__cdecl strncpy(char *Dest, const char *Src, unsigned int Count);
+__declspec(dllimport) int __cdecl strncmp(const char *A, const char *B, unsigned int Count);
+__declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR *Src);
+__declspec(dllimport) TCHAR *__cdecl wcsncpy(TCHAR *Dest, const TCHAR *Src, unsigned int Count);
+__declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
+__declspec(dllimport) int __cdecl _stricmp(const char *A, const char *B);
+__declspec(dllimport) int __cdecl sprintf(char *Dest, const char *Format, ...);
+__declspec(dllimport) char *__cdecl _itoa(int Value, char *Dest, int Radix);
+__declspec(dllimport) long __cdecl time(long *Time);
+int __cdecl memcmp(const void *A, const void *B, unsigned int Count);
+void *__cdecl memcpy(void *Dest, const void *Src, unsigned int Count);
+void *__cdecl memset(void *Dest, int Value, unsigned int Count);
+char *__cdecl strcpy(char *Dest, const char *Src);
+unsigned int __cdecl strlen(const char *Text);
+
+struct CRITICAL_SECTION {
+    BYTE unk_0[0x18];
+};
+__declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION *Section);
+__declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION *Section);
+__declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION *Section);
+__declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION *Section);
+}
+#pragma intrinsic(memcmp, memcpy, memset, strcpy, strlen)
+
+#define UBI_GAME_NAME "SPLINTERCELL3PCADVERS"
+#define UBI_CD_KEY_GAME_NAME "SPLINTERCELL3PC"
+
+inline INT appStricmp(const TCHAR *A, const TCHAR *B)
+{
+    return _wcsicmp(A, B);
+}
+
+ANSICHAR *__cdecl appToAnsi(const TCHAR *Src, ANSICHAR *Dest);
+TCHAR *__cdecl appFromAnsi(const ANSICHAR *Src, TCHAR *Dest);
+DOUBLE appSeconds();
+void appMemcpy(void *Dest, const void *Src, INT Count);
+
+// The identity a CD key check gives a player.
+struct FAuthId {
+    BYTE Bytes[20];
+};
+
+// The identity a CD key itself has; the ini file keeps it as GLOID.
+struct FGlobalId {
+    DWORD Words[4];
+};
+
+// An address of a player's that the room's host keeps open with packets.
+struct FUbiPlayerAddress {
+    INT Countdown;                 // ticks until the next packet
+    DWORD Address;
+    _WORD Port;
+};
+
+struct FUbiPlayer {
+    FUbiPlayerAddress Addresses[3];        // 0x0
+    FAuthId AuthId;                        // 0x24
+    FGlobalId GlobalId;                    // 0x38
+    TCHAR Name[0x10];                      // 0x48
+    _WORD Flags;                           // 0x68
+    BYTE unk_6a[0x6c - 0x6a];
+    INT AuthState;                         // 0x6c: 0 refused, 1 checked, 2 waiting
+    BYTE unk_70[0x7c - 0x70];
+};
+
+// One ladder standing: the "GEN_", "SPY_" and "SEN_" columns the service keeps.
+struct FUbiStanding {
+    INT Level;                             // 0x0: negative while it is not known
+    INT SpyScore;                          // 0x4
+    INT MercenaryScore;                    // 0x8: the SEN columns
+    INT Score;                             // 0xc
+    INT NumGames;                          // 0x10
+    INT NumDisconnections;                 // 0x14
+    BYTE unk_18[0x1c - 0x18];
+    FLOAT UpdateTime;                      // 0x1c
+};
+
+// One player's line of a finished match.
+struct FUbiMatchResult {
+    INT Level;                             // 0x0
+    INT Score;                             // 0x4
+    INT NumGames;                          // 0x8
+    BYTE unk_c[0x18 - 0xc];
+    INT SpyScore;                          // 0x18
+    INT bSpy;                              // 0x1c
+    BYTE unk_20[0x2c - 0x20];
+    INT MercenaryScore;                    // 0x2c
+    BYTE unk_30[0x40 - 0x30];
+    INT NumDisconnections;                 // 0x40
+};
+
+// The service's answer to a query of one ladder.
+struct FUbiStandingAnswer {
+    BYTE unk_0[0x4 - 0x0];
+    const ANSICHAR *Name;                  // 0x4
+    BYTE unk_8[0xc - 0x8];
+    INT Ladder;                            // 0xc
+};
+
+// A lobby server of the service.
+struct FUbiLobby {
+    BYTE unk_0[0x4 - 0x0];
+    INT GroupId;                           // 0x4
+    INT LobbyId;                           // 0x8
+    BYTE unk_c[0x68 - 0xc];
+};
+
+struct FUbiFriend {
+    BYTE unk_0[0x34];
+};
+
+struct FUbiBannedName {
+    TCHAR Name[0x10];
+};
+
+struct FUbiInvite {
+    BYTE unk_0[0x50];
+};
+
+struct FUbiScore {
+    BYTE unk_0[0x2c];
+};
+
+struct FUbiServer {
+    BYTE unk_0[0x84];
+};
+
+// What the client waits for.
+enum EUbiRequest {
+    UBIREQ_Ladder = 1,             // a page of the shown ladder
+    UBIREQ_Standings = 2,          // the player's own standings
+    UBIREQ_CreateRoom = 3,
+    UBIREQ_CreateRoomAnswer = 4,
+    UBIREQ_JoinRoom = 5,
+    UBIREQ_Group = 8,
+    UBIREQ_Max = 9
+};
+
+// A request sent to the service and not answered yet.
+struct FUbiRequest {
+    INT Type;                      // EUbiRequest
+    FLOAT Timeout;                 // when to stop waiting, or when to ask again
+    INT unk_8;                     // these are used differently by each type
+    INT unk_c;
+    INT unk_10;
+    INT unk_14;                    // UBIREQ_Group: a buffer the request owns
+    INT unk_18;
+
+    void SetStandings(INT Query, INT Attempt, INT C, INT Ladder);
+    ~FUbiRequest()
+    {
+        if (Type == UBIREQ_Group && unk_14) {
+            GMalloc->Free((void *)unk_14);
+            unk_14 = 0;
+            unk_18 = 0;
+        }
+    }
+};
+
+// The object at 0x4bc of the client.
+class FUbiStats {
+public:
+    virtual void VirtualSlot0();
+    BYTE unk_4[0x48 - 4];
+};
+
+// A list of rooms and the links the records hang on.
+struct FRoomNode : public FRoomInfo {
+    FRoomNode *Next;
+    FRoomNode *Prev;
+};
+
+class FRoomList {
+public:
+    void Init();
+    void Add();
+
+    FRoomNode *Free;
+    FRoomNode *Head;
+    FRoomNode *Current;
+    INT Count;
+    INT bInitialized;
+};
+
+// An address as the address service gives it, in host order.
+struct FUbiMappedAddress {
+    DWORD Address;
+    _WORD Port;
+};
+
+struct FUbiAccount {
+    FString Name;
+    FString Password;
+    _WORD Flags;
+};
+
+class AGameReplicationInfo {
+public:
+    BYTE unk_0[0x310];
+    BYTE Flags;
+};
+
+// The subsystem that owns the client, UGameServiceSubsystem, without its notifications.
+class FUbiOwner {
+public:
+    virtual void VirtualSlot0();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
+    virtual void VirtualSlot3();
+    virtual void VirtualSlot4();
+    virtual void VirtualSlot5();
+    virtual void VirtualSlot6();
+    virtual void VirtualSlot7();
+    virtual void VirtualSlot8();
+    virtual void VirtualSlot9();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot21();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void Logout(INT bSilent);
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+    virtual void VirtualSlot45();
+    virtual void VirtualSlot46();
+    virtual void VirtualSlot47();
+    virtual void VirtualSlot48();
+    virtual void VirtualSlot49();
+    virtual void VirtualSlot50();
+    virtual void VirtualSlot51();
+    virtual void VirtualSlot52();
+    virtual void VirtualSlot53();
+    virtual void VirtualSlot54();
+    virtual void VirtualSlot55();
+    virtual void VirtualSlot56();
+    virtual void VirtualSlot57();
+    virtual void VirtualSlot58();
+    virtual void VirtualSlot59();
+    virtual void VirtualSlot60();
+    virtual void VirtualSlot61();
+    virtual void VirtualSlot62();
+    virtual void VirtualSlot63();
+    virtual void VirtualSlot64();
+    virtual void VirtualSlot65();
+    virtual void VirtualSlot66();
+    virtual void VirtualSlot67();
+    virtual void VirtualSlot68();
+    virtual void VirtualSlot69();
+    virtual void VirtualSlot70();
+    virtual void VirtualSlot71();
+    virtual void VirtualSlot72();
+    virtual void VirtualSlot73();
+    virtual void VirtualSlot74();
+    virtual void VirtualSlot75();
+    virtual void VirtualSlot76();
+    virtual void VirtualSlot77();
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+    virtual void VirtualSlot80();
+    virtual void VirtualSlot81();
+    virtual void VirtualSlot82();
+    virtual void VirtualSlot83();
+    virtual void VirtualSlot84();
+    virtual void VirtualSlot85();
+    virtual void VirtualSlot86();
+    virtual void VirtualSlot87();
+    virtual void VirtualSlot88();
+    virtual void VirtualSlot89();
+    virtual void VirtualSlot90();
+    virtual void VirtualSlot91();
+    virtual void VirtualSlot92();
+    virtual void VirtualSlot93();
+    virtual void VirtualSlot94();
+    void ParseAuthId(FString Text, FAuthId *AuthId);
+    FString FormatBytes(const void *Bytes, INT Count);
+
+    BYTE unk_4[0x34 - 0x4];
+    TArray<FUbiAccount> Accounts;          // 0x34
+    INT CurrentAccount;                    // 0x40
+    BYTE unk_44[0x88 - 0x44];
+    AGameReplicationInfo *GameInfo;        // 0x88
+    BYTE unk_8c[0x94 - 0x8c];
+    INT unk_94;                            // 0x94
+};
+
+// The names of its notifications are those of versus_gameservice.h.
+class UGameServiceSubsystem : public FUbiOwner {
+public:
+    void NotifyLogonEvent(INT Event);
+    void NotifyMatchEvent(BYTE Event);
+    void NotifyFriendEvent(BYTE Event);
+    void NotifyStatEvent(BYTE Event);
+    void NotifyOnLineEvent(BYTE Event);
+    void NotifyCDKeyEvent(BYTE Event);
+};
+
+// The thread that answers the CD key service; see versus_handle_owner_deletion.c.
+class FUbiThread {
+public:
+    virtual INT Wait(INT A, INT B);
+    virtual INT Create(BYTE bSuspended, void **OutThread);
+    virtual void VirtualSlot2();
+    virtual void VirtualSlot3();
+    virtual void SetSuspended(INT bSuspended);
+    virtual void VirtualSlot5();
+    virtual void VirtualSlot6();
+    virtual void SignalStop();
+    virtual INT WaitForStop(DWORD Milliseconds);
+    virtual INT Close();
+
+    BYTE unk_4[0x24 - 0x4];
+};
+
+// The interfaces through which the service's library calls the client.
+class FUbiEvents0 {
+public:
+    virtual void VirtualSlot0();
+};
+class FUbiEvents4 {
+public:
+    virtual void VirtualSlot0();
+};
+class FUbiEvents8 {
+public:
+    virtual void VirtualSlot0();
+};
+class FUbiEventsC {
+public:
+    virtual void VirtualSlot0();
+};
+class FUbiEvents10 {
+public:
+    virtual void VirtualSlot0();
+};
+
+// The client's base class. Its routines at RVA 0x23c900 to 0x23cde0 forward to the object at
+// 0x14; their names are not known.
+class FUbiClientBase : public FUbiEvents0, public FUbiEvents4, public FUbiEvents8,
+                       public FUbiEventsC, public FUbiEvents10 {
+public:
+    INT UnkFunc_10b3cac0(INT GroupId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Game, INT Type,
+                         _WORD MaxPlayers, _WORD MaxVisitors, const void *Info, INT InfoSize, INT K, INT L,
+                         const ANSICHAR *Password, const ANSICHAR *Version, const ANSICHAR *GameVersion);
+    INT UnkFunc_10b3cae0(INT GroupId, INT LobbyId, const ANSICHAR *Password, INT Flags);
+    INT UnkFunc_10b3caf0(INT GroupId, INT RoomId, const ANSICHAR *Password, INT D, const ANSICHAR *GameVersion, INT Flags);
+    INT UnkFunc_10b3cb00(INT GroupId, INT LobbyId);
+    INT UnkFunc_10b3cb30(INT GroupId, INT LobbyId);
+    INT UnkFunc_10b3cb70();
+    INT UnkFunc_10b3cb90(INT GroupId, INT LobbyId);
+    INT UnkFunc_10b3cbc0(INT GroupId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Reason);
+    INT UnkFunc_10b3cbf0(INT GroupId, INT LobbyId);
+    INT UnkFunc_10b3cc30(const void *Info, INT InfoSize);
+    INT UnkFunc_10b3cc50(const ANSICHAR *Game);
+    INT UnkFunc_10b3cc90();
+    INT UnkFunc_10b3cca0(const ANSICHAR *Game, INT B, INT Ladder);
+    INT UnkFunc_10b3ccc0(const ANSICHAR **Names, INT Count);
+    INT UnkFunc_10b3cd20(const ANSICHAR **Columns, INT Count);
+    INT UnkFunc_10b3cd70(const ANSICHAR *Name, const ANSICHAR *Column, INT *Value);
+
+    void *Implementation;          // 0x14
+};
+
+struct sockaddr_in;
+class UNetConnection;
+class UNetDriver;
+
+class FUbiClient : public FUbiClientBase {
+public:
+    void SetServerPassword(const ANSICHAR *Password);
+    void SetGamePassword(const ANSICHAR *Password);
+    void ClearGamePassword();
+    void RestoreGamePassword();
+    void GetServerPassword(ANSICHAR *Password);
+    void GetSavedPassword(ANSICHAR *Password);
+    void GetGamePassword(ANSICHAR *Password);
+
+    INT GetAuthState(FString AuthIdText);
+    BYTE DisconnectCDKey(const FAuthId *AuthId);
+    void AnswerAuthState(INT Unused, const FAuthId *AuthId);
+    void RefuseCDKey(const FAuthId *AuthId, INT Reason);
+    void CheckWaitingCDKeys();
+    void GetAuthId(FAuthId *AuthId);
+    void SetAuthId(const FAuthId *AuthId);
+    void SetPlayerGlobalId(const FAuthId *AuthId, const FGlobalId *GlobalId);
+    BYTE GetPlayerGlobalId(FString Name, FGlobalId *GlobalId);
+    void CheckCDKey(const FAuthId *AuthId);
+    FString GetGlobalIdText();
+    void Crypt(void *Data, const void *Key, DWORD Length, DWORD KeyLength);
+    void SaveCDKey();
+    BYTE LoadCDKey();
+    void ActivateCDKey(FString Key, BYTE bRenew);
+    BYTE AuthorizeCDKey(BYTE bServer);
+
+    void ReadStanding(const FUbiStandingAnswer *Answer);
+    void AddMatchResult(INT Ladder, const FUbiMatchResult *Result);
+    void UpdateHostStanding();
+    void RequestStandings(INT Ladder, INT Attempt);
+    void AddStandingsRequest(INT Query, INT Attempt, INT C, INT Ladder);
+    void AddCreateRoomRequest(INT Query);
+    void TickRequests();
+    void TickStandings();
+    void CreateRoomFailed();
+
+    BYTE StartAddressService();
+    void StopAddressService();
+    void TickAddressQueries();
+    void ResetAddressQueries();
+    BYTE QueryAddress(INT Slot, INT Lobby);
+    void AddressAnswered(BYTE Handle, INT Result, const INT *Slot, const FUbiMappedAddress *Address);
+    void PacketReceived(const ANSICHAR *Packet, INT Size, UNetConnection *Connection,
+                        const sockaddr_in *Sender);
+    BYTE OpenConnection(const TCHAR *Address, _WORD Port);
+    INT FindLocalAddress(INT Slot);
+    void JoinLobbyToHost(INT Lobby);
+    void JoinLobby(INT Lobby);
+    void LeaveRoom();
+    INT FindLobby(INT LobbyId, INT GroupId);
+    void SendAddresses();
+    void CreateRoom();
+    void JoinRoom();
+    void NotifyOnLineEvent(BYTE Event);
+    BYTE StartThread();
+    void StopThread();
+    void RequestMatchInfo(const ANSICHAR *Address, _WORD Port);
+    void StartWaitingMatch();
+    void StartMatch();
+    BYTE LoadServers(const ANSICHAR *UserName);
+
+    // The number of the lobby the player is in.
+    INT GetLobbyId()
+    {
+        return CurrentLobby < Lobbies->Num() ? (*Lobbies)(CurrentLobby).LobbyId : 0;
+    }
+    INT GetLobbyGroup()
+    {
+        return CurrentLobby < Lobbies->Num() ? (*Lobbies)(CurrentLobby).GroupId : 0;
+    }
+
+    FUbiThread Thread;                     // 0x18
+    BYTE bThreadRunning;                   // 0x3c
+    BYTE bEvents[5];                       // 0x3d
+    ANSICHAR ServerPassword[0x21];         // 0x42
+    ANSICHAR GamePassword[0x11];           // 0x63
+    ANSICHAR SavedPassword[0x11];          // 0x74
+    BYTE unk_85[0x88 - 0x85];
+    INT MaxPlayers;                        // 0x88
+    INT MaxVisitors;                       // 0x8c
+    INT unk_90;                            // 0x90
+    BYTE unk_94[0x98 - 0x94];
+    INT unk_98;                            // 0x98
+    BYTE unk_9c[0x4b4 - 0x9c];
+    BYTE unk_4b4;                          // 0x4b4
+    BYTE bAuthIdPending;                   // 0x4b5
+    BYTE unk_4b6[0x4b7 - 0x4b6];
+    BYTE unk_4b7;                          // 0x4b7
+    BYTE unk_4b8;                          // 0x4b8
+    BYTE unk_4b9[0x4bc - 0x4b9];
+    FUbiStats Stats;                       // 0x4bc
+    FRoomList Rooms;                       // 0x504
+    FRoomList FriendRooms;                 // 0x518
+    BYTE unk_52c[0x538 - 0x52c];
+    BYTE MatchInfo[0x10];                  // 0x538: 0xe8 bytes with the members up to Owner: what the host tells the service
+    INT HostLevel;                         // 0x548
+    BYTE unk_54c[0x5e4 - 0x54c];
+    FUbiAddress HostAddress;               // 0x5e4
+    INT unk_5fc;                           // 0x5fc
+    BYTE unk_600[0x604 - 0x600];
+    signed char HostReliability;           // 0x604: percent, or -1
+    BYTE unk_605[0x614 - 0x605];
+    INT unk_614;                           // 0x614
+    BYTE unk_618[0x620 - 0x618];
+    UGameServiceSubsystem *Owner;          // 0x620
+    INT bQueryingAddresses;                // 0x624
+    BYTE Services;                         // 0x628: one bit for each part of the library in use
+    BYTE unk_629[0x62c - 0x629];
+    TArray<FUbiPlayer> Players;            // 0x62c
+    TArray<FUbiPlayer> RecentPlayers;      // 0x638
+    FAuthId AuthId;                        // 0x644: the identity of this machine's own key
+    FUbiAddress OwnAddresses[3];           // 0x658
+    INT QueryTime;                         // 0x6a0
+    BYTE QueryHandles[4];                  // 0x6a4: these four begin with slot -1
+    FRoomInfo *QueryRoom;                  // 0x6a8
+    DWORD QueryRetries[4];                 // 0x6ac
+    FUbiAddress QueriedAddresses[3];       // 0x6bc
+    INT NumQueries;                        // 0x704
+    FUbiAddress JoinAddress;               // 0x708
+    INT QuerySlots[4];                     // 0x720
+    UNetDriver *AddressDriver;             // 0x730
+    void *CDKeyClient;                     // 0x734: made by the CD key library
+    ANSICHAR CDKey[0x18];                  // 0x738
+    FGlobalId ActivationId;                // 0x750
+    FGlobalId GlobalId;                    // 0x760
+    BYTE CDKeyGame[0x84];                  // 0x770: the CD key library's record of this game
+    BYTE bRenewing;                        // 0x7f4
+    BYTE bAuthorizingServer;               // 0x7f5
+    BYTE unk_7f6[0x7f8 - 0x7f6];
+    DWORD DisconnectedPlayers;             // 0x7f8: one bit for each player
+    TArray<FUbiScore> Scores;              // 0x7fc
+    TArray<FUbiLobby> *Lobbies;            // 0x808
+    TArray<FUbiLobby> *NextLobbies;        // 0x80c
+    TArray<FUbiLobby> LobbiesA;            // 0x810
+    TArray<FUbiLobby> LobbiesB;            // 0x81c
+    INT unk_828;                           // 0x828
+    INT unk_82c;                           // 0x82c
+    INT CurrentLobby;                      // 0x830
+    INT PreviousLobby;                     // 0x834
+    INT WantedLobby;                       // 0x838
+    FRoomInfo Room;                        // 0x83c
+    FRoomPinger Pinger;                    // 0xc50
+    INT PingerState;                       // 0xc70
+    TArray<FUbiFriend> Friends;            // 0xc74
+    TArray<FUbiBannedName> BannedNames;    // 0xc80
+    TArray<FUbiInvite> Invites;            // 0xc8c
+    BYTE unk_c98[0xca0 - 0xc98];
+    INT unk_ca0;                           // 0xca0
+    FUbiStanding Standings[1];             // 0xca4
+    TArray<FUbiRequest> Requests;          // 0xcc4
+    INT unk_cd0;                           // 0xcd0
+    TCHAR UbiMOTD[0x201];                  // 0xcd4
+    TCHAR GameMOTD[0x201];                 // 0x10d6
+    CRITICAL_SECTION ThreadSection;        // 0x14d8
+    BYTE unk_14f0[0x14f4 - 0x14f0];
+    _WORD ThreadPort;                      // 0x14f4
+    ANSICHAR ThreadAddress[0x81];          // 0x14f6
+    BYTE unk_1577[0x1578 - 0x1577];
+    INT unk_1578;                          // 0x1578
+    INT State;                             // 0x157c
+    TArray<FUbiServer> Routers;            // 0x1580
+    TArray<FUbiServer> Proxies;            // 0x158c
+    INT LoginState;                        // 0x1598
+    INT unk_159c;                          // 0x159c
+};
+
+#endif

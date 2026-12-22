@@ -1,5 +1,170 @@
 [
   {
+    "id": "versus-windows-viewport-close-window",
+    "offset": 2162784,
+    "size": 90,
+    "inputs": [
+      "src/versus_windows_viewport_window.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?CloseWindow@UWindowsViewport@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_windows_viewport_window_70x.obj src/versus_windows_viewport_window.cpp",
+    "identification": "Virtual function of WinDrv.WindowsViewport (vtable 0x10bf2818); closes the window and its input context, named from its role.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_ImmGetContext@4": {
+        "va": 280596934,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_ImmAssociateContext@8": {
+        "va": 280596946,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_ImmDestroyContext@4": {
+        "va": 280596958,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__DestroyWindow@4": {
+        "va": 280884524,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8024f729ef7f0a4ad31b21c3b6b7fd0f0e5b84030c40dc163ba5acc1b98db6ef",
+      "inputs_sha256": "8e552536e234f38e51f449905e2179df5e2c36176dbf1aef40c96d518edd3345"
+    }
+  },
+  {
+    "id": "versus-windows-viewport-set-topness",
+    "offset": 2162880,
+    "size": 92,
+    "inputs": [
+      "src/versus_windows_viewport_order.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?SetTopness@UWindowsViewport@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_windows_viewport_order_70lxob1.obj src/versus_windows_viewport_order.cpp",
+    "identification": "Helper of WinDrv.WindowsViewport called by its message and resize handlers; name invented from its role.",
+    "link_bindings": {
+      "__imp__GetMenu@4": {
+        "va": 280884328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__GetMenuState@12": {
+        "va": 280884332,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__SetWindowPos@28": {
+        "va": 280884492,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ViewportOrder@@YAXPAPAVUWindowsViewport@@PAH@Z"
+      ],
+      "stubs": [
+        "?GMalloc@@3PAVFMalloc@@A",
+        "__fltused",
+        "__imp__GetMenu@4",
+        "__imp__GetMenuState@12",
+        "__imp__SetWindowPos@28"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          13,
+          "abs",
+          "__imp__GetMenu@4"
+        ],
+        [
+          51,
+          "abs",
+          "__imp__GetMenuState@12"
+        ],
+        [
+          85,
+          "abs",
+          "__imp__SetWindowPos@28"
+        ]
+      ],
+      "symbols": {
+        "__imp__GetMenu@4": 268440034,
+        "__imp__GetMenuState@12": 268440035,
+        "__imp__SetWindowPos@28": 268440036
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "4c9197ae985e38831369f77ce20c24aa42cafc9764e554d77b8c91694a0818a6",
+      "inputs_sha256": "48239d29825bbdca0c4b7031300ee59e79f0b4a91020e957e88c12867e439541"
+    }
+  },
+  {
+    "id": "versus-windows-viewport-repaint",
+    "offset": 2162976,
+    "size": 31,
+    "inputs": [
+      "src/versus_windows_viewport.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?Repaint@UWindowsViewport@@UAEXK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_windows_viewport_70x.obj src/versus_windows_viewport.cpp",
+    "identification": "Virtual function of WinDrv.WindowsViewport (vtable 0x10bf2818); named from its role; the functions known as Destroy and Lock of UWindowsViewport at 0x10adb0 and 0x10ae90 are the base class versions it calls.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f8bf261cc3df914ca8238d58714a27384f86fe217f2ab9a6ca2a461786a4d237",
+      "inputs_sha256": "638b4ee79cea07c59411bf5aa9b03a9e56915caa1a3ad4a451291dd9799d9418"
+    }
+  },
+  {
     "id": "versus-leaf-210140",
     "offset": 2163008,
     "size": 10,
@@ -48,6 +213,446 @@
     }
   },
   {
+    "id": "versus-windows-viewport-get-key-name",
+    "offset": 2164112,
+    "size": 97,
+    "inputs": [
+      "src/versus_windows_viewport_key_name.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?GetKeyName@UWindowsViewport@@UAEXHAAVFString@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_windows_viewport_key_name_70lx.obj src/versus_windows_viewport_key_name.cpp",
+    "identification": "Virtual function of WinDrv.WindowsViewport (vtable 0x10bf2818); name invented from its role: the keyboard layout's name of a key.",
+    "link_bindings": {
+      "__imp__MapVirtualKeyW@8": {
+        "va": 281496620,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__GetKeyNameTextW@12": {
+        "va": 281496592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@HABJOAEE@?$AAU?$AAN?$AAK?$AAN?$AAO?$AAW?$AAN?$AA?$AA@": {
+        "va": 281292356,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__wcsncpy": {
+        "va": 280884160,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4FString@@QAEAAV0@PBG@Z": {
+        "va": 277890896,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?GetKeyName@UWindowsViewport@@UAEXHAAVFString@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "__imp__GetKeyNameTextW@12",
+        "__imp__MapVirtualKeyW@8",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "_appMemcpy"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          22,
+          "abs",
+          "__imp__MapVirtualKeyW@8"
+        ],
+        [
+          32,
+          "abs",
+          "__imp__GetKeyNameTextW@12"
+        ],
+        [
+          47,
+          "abs",
+          "??_C@_1BA@HABJOAEE@?$AAU?$AAN?$AAK?$AAN?$AAO?$AAW?$AAN?$AA?$AA@"
+        ],
+        [
+          54,
+          "abs",
+          "__imp__wcsncpy"
+        ],
+        [
+          82,
+          "rel32",
+          "??4FString@@QAEAAV0@PBG@Z"
+        ]
+      ],
+      "symbols": {
+        "__imp__MapVirtualKeyW@8": 268439875,
+        "__imp__GetKeyNameTextW@12": 268439874,
+        "??_C@_1BA@HABJOAEE@?$AAU?$AAN?$AAK?$AAN?$AAO?$AAW?$AAN?$AA?$AA@": 268443688,
+        "__imp__wcsncpy": 268439877,
+        "??4FString@@QAEAAV0@PBG@Z": 268439664
+      },
+      "writable_strings": {
+        "??_C@_1BA@HABJOAEE@?$AAU?$AAN?$AAK?$AAN?$AAO?$AAW?$AAN?$AA?$AA@": 16
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-4750"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "aead984bda2c3733600e22c19e8dc854e32014e6633c01b2725c80dcd7d92aef",
+      "inputs_sha256": "965da6445da85cf2769a77fd581118cb7587e6ff097be168050fc850037b1cba"
+    }
+  },
+  {
+    "id": "versus-windows-viewport-read-input",
+    "offset": 2164224,
+    "size": 76,
+    "inputs": [
+      "src/versus_windows_viewport.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?ReadInput@UWindowsViewport@@UAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_windows_viewport_70x.obj src/versus_windows_viewport.cpp",
+    "identification": "Virtual function of WinDrv.WindowsViewport (vtable 0x10bf2818); named from its role; the functions known as Destroy and Lock of UWindowsViewport at 0x10adb0 and 0x10ae90 are the base class versions it calls.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp__GetForegroundWindow@0": {
+        "va": 280884336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@bf800000": {
+        "va": 281086532,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GLog@@3PAVFOutputDevice@@A": {
+        "va": 281483940,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "338d727227555253c504bc483c2fc24efd7ae57c3fe93c0b70ae2961b768599a",
+      "inputs_sha256": "59d81410fda2b6c04631c008e4e6c0de21714aa96eb8487696d2da1d9311bc0b"
+    }
+  },
+  {
+    "id": "versus-windows-viewport-cause-input-event",
+    "offset": 2164304,
+    "size": 32,
+    "inputs": [
+      "src/versus_windows_viewport_order.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?CauseInputEvent@UWindowsViewport@@QAEKHHM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_windows_viewport_order_70lxob1.obj src/versus_windows_viewport_order.cpp",
+    "identification": "Helper of WinDrv.WindowsViewport called by its message and resize handlers; name invented from its role.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ViewportOrder@@YAXPAPAVUWindowsViewport@@PAH@Z"
+      ],
+      "stubs": [
+        "?GMalloc@@3PAVFMalloc@@A",
+        "__fltused",
+        "__imp__GetMenu@4",
+        "__imp__GetMenuState@12",
+        "__imp__SetWindowPos@28"
+      ],
+      "rebuilt_offset": 1120,
+      "rebuilt_address": 268439648,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d072a6bb8c7e36353a11fdb9b307e42487bed5a2163c5da5d38b095b6a0d68e5",
+      "inputs_sha256": "3befd71d729d88d8300e2b2c5518f8df85bfe9beb293261793eb87f615c1040b"
+    }
+  },
+  {
+    "id": "versus-windows-viewport-lock",
+    "offset": 2169536,
+    "size": 97,
+    "inputs": [
+      "src/versus_windows_viewport.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?Lock@UWindowsViewport@@UAEKPAEPAH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_windows_viewport_70x.obj src/versus_windows_viewport.cpp",
+    "identification": "Virtual function of WinDrv.WindowsViewport (vtable 0x10bf2818); named from its role; the functions known as Destroy and Lock of UWindowsViewport at 0x10adb0 and 0x10ae90 are the base class versions it calls.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp__IsWindow@4": {
+        "va": 280884412,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Lock@UViewport@@UAEKPAEPAH@Z": {
+        "va": 278965904,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8c7057c25dc72b1ff5c816ab503510fd99f00a9974c2fe5d3e0994b25d1a6e43",
+      "inputs_sha256": "6b45bda44cc8312e18db26675b3d799190628eb1058eff59a6816d8c714bc5b6"
+    }
+  },
+  {
+    "id": "versus-windows-viewport-set-display-size",
+    "offset": 2170272,
+    "size": 98,
+    "inputs": [
+      "src/versus_windows_viewport_order.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?SetDisplaySize@UWindowsViewport@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_windows_viewport_order_70lxob1.obj src/versus_windows_viewport_order.cpp",
+    "identification": "Helper of WinDrv.WindowsViewport called by its message and resize handlers; name invented from its role.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ViewportOrder@@YAXPAPAVUWindowsViewport@@PAH@Z"
+      ],
+      "stubs": [
+        "?GMalloc@@3PAVFMalloc@@A",
+        "__fltused",
+        "__imp__GetMenu@4",
+        "__imp__GetMenuState@12",
+        "__imp__SetWindowPos@28"
+      ],
+      "rebuilt_offset": 1152,
+      "rebuilt_address": 268439680,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0cda3b45dafe73620f92a9287d5132201c4a77a71f245369692653cc3e7ce657",
+      "inputs_sha256": "a5d7f25a46106300fe6c577c36f2a317544b3b5b92aa47d8db50b0e1fc9d19f3"
+    }
+  },
+  {
+    "id": "versus-windows-viewport-toggle-fullscreen",
+    "offset": 2170384,
+    "size": 124,
+    "inputs": [
+      "src/versus_windows_viewport_order.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?ToggleFullscreen@UWindowsViewport@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_windows_viewport_order_70lxob1.obj src/versus_windows_viewport_order.cpp",
+    "identification": "Helper of WinDrv.WindowsViewport called by its message and resize handlers; name invented from its role.",
+    "link_bindings": {
+      "__imp__SetWindowPos@28+0x4e20": {
+        "va": 281615616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetDisplaySize@UWindowsViewport@@QAEXXZ": {
+        "va": 280042912,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ViewportOrder@@YAXPAPAVUWindowsViewport@@PAH@Z"
+      ],
+      "stubs": [
+        "?GMalloc@@3PAVFMalloc@@A",
+        "__fltused",
+        "__imp__GetMenu@4",
+        "__imp__GetMenuState@12",
+        "__imp__SetWindowPos@28"
+      ],
+      "rebuilt_offset": 1264,
+      "rebuilt_address": 268439792,
+      "fields": [
+        [
+          4,
+          "abs",
+          "__imp__SetWindowPos@28+0x4e20"
+        ],
+        [
+          21,
+          "abs",
+          "__imp__SetWindowPos@28+0x4e20"
+        ],
+        [
+          32,
+          "rel32",
+          "?SetDisplaySize@UWindowsViewport@@QAEXXZ"
+        ],
+        [
+          54,
+          "abs",
+          "__imp__SetWindowPos@28+0x4e20"
+        ],
+        [
+          114,
+          "abs",
+          "__imp__SetWindowPos@28+0x4e20"
+        ]
+      ],
+      "symbols": {
+        "__imp__SetWindowPos@28+0x4e20": 268443648,
+        "?SetDisplaySize@UWindowsViewport@@QAEXXZ": 268439680
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "280b26001a2373eaaee904a30ab16fb0f056bb2bf491939e6a2628c3b9b59d79",
+      "inputs_sha256": "67b39359d29df0081866a3e27afdc77beec420ab76802d359b5def381623028c"
+    }
+  },
+  {
+    "id": "versus-windows-client-destructor",
+    "offset": 2172208,
+    "size": 119,
+    "inputs": [
+      "src/versus_windows_client_destroy.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??1UWindowsClient@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_windows_client_destroy_70x.obj src/versus_windows_client_destroy.cpp",
+    "identification": "Destructor of WinDrv.WindowsClient, called by its deleting destructor; installs vtable 0x10bf2698.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L1632": {
+        "va": 280809800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UWindowsClient@@6BUClient@@@": {
+        "va": 280962712,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UWindowsClient@@6BFNotifyHook@@@": {
+        "va": 280962692,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1UClient@@UAE@XZ": {
+        "va": 278802608,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d411add098cf396c659d8bc351567cd64c89f96b16860ac6d908879b061bec0b",
+      "inputs_sha256": "d1fbe9bc0bd34a71d7132e0950c6aa513f1b1464a9a3bc68f1cb155b83fc1b3d"
+    }
+  },
+  {
     "id": "delete-uwindowsclient",
     "offset": 2172336,
     "size": 33,
@@ -82,6 +687,394 @@
     }
   },
   {
+    "id": "versus-windows-client-constructor",
+    "offset": 2172384,
+    "size": 110,
+    "inputs": [
+      "src/versus_windows_client_construct.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "??0UWindowsClient@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_windows_client_construct_70lx.obj src/versus_windows_client_construct.cpp",
+    "identification": "Constructor of WinDrv.WindowsClient, called by its InternalConstructor; reserves the hot key atoms.",
+    "link_bindings": {
+      "__imp__GlobalAddAtomW@4": {
+        "va": 281496496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FNotifyHook@@6B@": {
+        "va": 281079652,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BK@NFDOOMCA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAA?$AAl?$AAt?$AAE?$AAs?$AAc?$AA?$AA@": {
+        "va": 281290540,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GClient@@3PAVUClient@@A": {
+        "va": 281617500,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UWindowsClient@@6BUClient@@@": {
+        "va": 280962712,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UWindowsClient@@6BFNotifyHook@@@": {
+        "va": 280962692,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BK@JDINBJGA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAA?$AAl?$AAt?$AAT?$AAa?$AAb?$AA?$AA@": {
+        "va": 281290568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BM@NLOBNFIA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAC?$AAt?$AAr?$AAl?$AAE?$AAs?$AAc?$AA?$AA@": {
+        "va": 281290596,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BM@JNFCCAMA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAC?$AAt?$AAr?$AAl?$AAT?$AAa?$AAb?$AA?$AA@": {
+        "va": 281290624,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ClientConstruct@@YAXPAPAX@Z"
+      ],
+      "stubs": [
+        "??1UClient@@UAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??1UWindowsClient@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?AddRef@FUnknown@@UAGKXZ",
+        "?Destroy@UObject@@UAEXXZ",
+        "?Destroy@UWindowsClient@@UAEXXZ",
+        "?EnableViewportWindows@UClient@@UAEXKH@Z",
+        "?EnableViewportWindows@UWindowsClient@@UAEXKH@Z",
+        "?GClient@@3PAVUClient@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Init@UClient@@UAEXPAVUEngine@@@Z",
+        "?Init@UWindowsClient@@UAEXPAVUEngine@@@Z",
+        "?MakeCurrent@UClient@@UAEXPAVUViewport@@@Z",
+        "?MakeCurrent@UWindowsClient@@UAEXPAVUViewport@@@Z",
+        "?NewViewport@UClient@@UAEPAVUViewport@@VFName@@@Z",
+        "?NewViewport@UWindowsClient@@UAEPAVUViewport@@VFName@@@Z",
+        "?NotifyDestroy@FNotifyHook@@UAEXPAX@Z",
+        "?NotifyDestroy@UWindowsClient@@UAEXPAX@Z",
+        "?PostEditChange@UObject@@UAEXXZ",
+        "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
+        "?Release@FUnknown@@UAGKXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?ShowViewportWindows@UClient@@UAEXKH@Z",
+        "?ShowViewportWindows@UWindowsClient@@UAEXKH@Z",
+        "?ShutdownAfterError@UObject@@UAEXXZ",
+        "?ShutdownAfterError@UWindowsClient@@UAEXXZ",
+        "?Tick@UClient@@UAEXXZ",
+        "?Tick@UWindowsClient@@UAEXXZ",
+        "?VirtualSlot10@UObject@@UAEXXZ",
+        "?VirtualSlot11@UObject@@UAEXXZ",
+        "?VirtualSlot12@UObject@@UAEXXZ",
+        "?VirtualSlot13@UObject@@UAEXXZ",
+        "?VirtualSlot14@UObject@@UAEXXZ",
+        "?VirtualSlot17@UObject@@UAEXXZ",
+        "?VirtualSlot18@UObject@@UAEXXZ",
+        "?VirtualSlot19@UObject@@UAEXXZ",
+        "?VirtualSlot20@UObject@@UAEXXZ",
+        "?VirtualSlot21@UObject@@UAEXXZ",
+        "?VirtualSlot23@UClient@@UAEXXZ",
+        "?VirtualSlot24@UClient@@UAEXXZ",
+        "?VirtualSlot25@UClient@@UAEXXZ",
+        "?VirtualSlot29@UClient@@UAEXXZ",
+        "?VirtualSlot4@UObject@@UAEXXZ",
+        "?VirtualSlot5@UObject@@UAEXXZ",
+        "?VirtualSlot6@UObject@@UAEXXZ",
+        "?VirtualSlot7@UObject@@UAEXXZ",
+        "?VirtualSlot8@UObject@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp__GlobalAddAtomW@4"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          5,
+          "abs",
+          "__imp__GlobalAddAtomW@4"
+        ],
+        [
+          24,
+          "abs",
+          "??_7FNotifyHook@@6B@"
+        ],
+        [
+          29,
+          "abs",
+          "??_C@_1BK@NFDOOMCA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAA?$AAl?$AAt?$AAE?$AAs?$AAc?$AA?$AA@"
+        ],
+        [
+          35,
+          "abs",
+          "?GClient@@3PAVUClient@@A"
+        ],
+        [
+          41,
+          "abs",
+          "??_7UWindowsClient@@6BUClient@@@"
+        ],
+        [
+          51,
+          "abs",
+          "??_7UWindowsClient@@6BFNotifyHook@@@"
+        ],
+        [
+          58,
+          "abs",
+          "??_C@_1BK@JDINBJGA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAA?$AAl?$AAt?$AAT?$AAa?$AAb?$AA?$AA@"
+        ],
+        [
+          72,
+          "abs",
+          "??_C@_1BM@NLOBNFIA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAC?$AAt?$AAr?$AAl?$AAE?$AAs?$AAc?$AA?$AA@"
+        ],
+        [
+          86,
+          "abs",
+          "??_C@_1BM@JNFCCAMA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAC?$AAt?$AAr?$AAl?$AAT?$AAa?$AAb?$AA?$AA@"
+        ]
+      ],
+      "symbols": {
+        "__imp__GlobalAddAtomW@4": 268439778,
+        "??_C@_1BK@NFDOOMCA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAA?$AAl?$AAt?$AAE?$AAs?$AAc?$AA?$AA@": 268443872,
+        "?GClient@@3PAVUClient@@A": 268439737,
+        "??_7UWindowsClient@@6BUClient@@@": 268443656,
+        "??_7UWindowsClient@@6BFNotifyHook@@@": 268443648,
+        "??_C@_1BK@JDINBJGA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAA?$AAl?$AAt?$AAT?$AAa?$AAb?$AA?$AA@": 268443844,
+        "??_C@_1BM@NLOBNFIA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAC?$AAt?$AAr?$AAl?$AAE?$AAs?$AAc?$AA?$AA@": 268443816,
+        "??_C@_1BM@JNFCCAMA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAC?$AAt?$AAr?$AAl?$AAT?$AAa?$AAb?$AA?$AA@": 268443788
+      },
+      "writable_strings": {
+        "??_C@_1BK@NFDOOMCA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAA?$AAl?$AAt?$AAE?$AAs?$AAc?$AA?$AA@": 26,
+        "??_C@_1BK@JDINBJGA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAA?$AAl?$AAt?$AAT?$AAa?$AAb?$AA?$AA@": 26,
+        "??_C@_1BM@NLOBNFIA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAC?$AAt?$AAr?$AAl?$AAE?$AAs?$AAc?$AA?$AA@": 28,
+        "??_C@_1BM@JNFCCAMA@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAC?$AAt?$AAr?$AAl?$AAT?$AAa?$AAb?$AA?$AA@": 28
+      },
+      "exported_vtables": [
+        "??_7FNotifyHook@@6B@"
+      ]
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7e1d57f00b92500c8f192d1748397ba8580c2a364e9ca75e1568a8cbb45cd859",
+      "inputs_sha256": "62e00a5dfa5a68a5e6b11b78d7f178d5096134e00164a84a32aee16ab4a5ca1b"
+    }
+  },
+  {
+    "id": "versus-windows-client-destroy",
+    "offset": 2172944,
+    "size": 150,
+    "inputs": [
+      "src/versus_windows_client.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?Destroy@UWindowsClient@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_windows_client_70x.obj src/versus_windows_client.cpp",
+    "identification": "Virtual function of WinDrv.WindowsClient (vtable 0x10bf2698, identified by its class registration and the constructor); method names are taken from their role.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp__SystemParametersInfoW@16": {
+        "va": 281496676,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__SetCapture@4": {
+        "va": 280884364,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__ClipCursor@4": {
+        "va": 280884372,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DirectInput@UWindowsViewport@@2PAVFInputInterface@@A": {
+        "va": 281615628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__GlobalDeleteAtom@4": {
+        "va": 280883504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GClient@@3PAVUClient@@A": {
+        "va": 281617500,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Destroy@UObject@@UAEXXZ": {
+        "va": 277961952,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a152d33985e433ac123b1ea64bb039146b2d8f243228077f96e55ffcba70ca78",
+      "inputs_sha256": "016d5a5f5583f7e493ff78907fdd5494eb007d656dd66465d673edc09f28b445"
+    }
+  },
+  {
+    "id": "versus-windows-client-shutdown-after-error",
+    "offset": 2173104,
+    "size": 84,
+    "inputs": [
+      "src/versus_windows_client_shutdown.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?ShutdownAfterError@UWindowsClient@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_windows_client_shutdown_70x.obj src/versus_windows_client_shutdown.cpp",
+    "identification": "Virtual function of WinDrv.WindowsClient (vtable 0x10bf2698, identified by its class registration and the constructor); frees the mouse and shuts the viewports down, named from its role.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp__SetCapture@4": {
+        "va": 280884364,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__ClipCursor@4": {
+        "va": 280884372,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__ShowCursor@4": {
+        "va": 280884368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ConditionalShutdownAfterError@UObject@@QAEXXZ": {
+        "va": 277970896,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6d6c3c2e496b05134659e9453a30654dfbd20e08655a1be029bfe2355b5c73db",
+      "inputs_sha256": "3e6d74d161212b63b87296770db424ef3513ca27fca3fa07e833da3e92542e87"
+    }
+  },
+  {
+    "id": "versus-windows-client-notify-destroy",
+    "offset": 2173200,
+    "size": 57,
+    "inputs": [
+      "src/versus_windows_client.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?NotifyDestroy@UWindowsClient@@UAEXPAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_windows_client_70lx.obj src/versus_windows_client.cpp",
+    "identification": "Virtual function of WinDrv.WindowsClient (vtable 0x10bf2698, identified by its class registration and the constructor); slot 0 of the secondary vtable 0x10bf2684; restores the full screen when the preferences window closes.",
+    "link_bindings": {
+      "?GLog@@3PAVFOutputDevice@@A": {
+        "va": 281483940,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1CC@IFMFJLKE@?$AAT?$AAo?$AAg?$AAg?$AAl?$AAe?$AAF?$AAu?$AAl?$AAl?$AAs?$AAc?$AAr?$AAe?$AAe?$AAn?$AA?$AA@": {
+        "va": 281290876,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?NotifyDestroy@UWindowsClient@@UAEXPAX@Z"
+      ],
+      "stubs": [
+        "?Destroy@UObject@@UAEXXZ",
+        "?DirectInput@UWindowsViewport@@2PAVFInputInterface@@A",
+        "?GClient@@3PAVUClient@@A",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "__imp__ClipCursor@4",
+        "__imp__EnableWindow@8",
+        "__imp__GlobalDeleteAtom@4",
+        "__imp__SetCapture@4",
+        "__imp__SystemParametersInfoW@16"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          42,
+          "abs",
+          "?GLog@@3PAVFOutputDevice@@A"
+        ],
+        [
+          48,
+          "abs",
+          "??_C@_1CC@IFMFJLKE@?$AAT?$AAo?$AAg?$AAg?$AAl?$AAe?$AAF?$AAu?$AAl?$AAl?$AAs?$AAc?$AAr?$AAe?$AAe?$AAn?$AA?$AA@"
+        ]
+      ],
+      "symbols": {
+        "?GLog@@3PAVFOutputDevice@@A": 268439619,
+        "??_C@_1CC@IFMFJLKE@?$AAT?$AAo?$AAg?$AAg?$AAl?$AAe?$AAF?$AAu?$AAl?$AAl?$AAs?$AAc?$AAr?$AAe?$AAe?$AAn?$AA?$AA@": 268443648
+      },
+      "writable_strings": {
+        "??_C@_1CC@IFMFJLKE@?$AAT?$AAo?$AAg?$AAg?$AAl?$AAe?$AAF?$AAu?$AAl?$AAl?$AAs?$AAc?$AAr?$AAe?$AAe?$AAn?$AA?$AA@": 34
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "1175c4b0f01acdd41c691a4c500b4cae14930f8b94d083db6ed6c3ff27caf67d",
+      "inputs_sha256": "5c6510363c50948b08bb262852bc8574c888415145277adba2ac027bc44aff58"
+    }
+  },
+  {
     "id": "versus-twin-leaf-212950",
     "offset": 2173264,
     "size": 24,
@@ -109,6 +1102,44 @@
     "match": {
       "bytes_sha256": "621f241d5f8e2cba07505e46f1d7c6626b11a5b0e37eaf90883cdfdbc1f2369e",
       "inputs_sha256": "8a251e667cbfdf36fc6d2e82a83f5dc1232d8a8b756b2ae9dd9bfb7a3f875eba"
+    }
+  },
+  {
+    "id": "versus-windows-client-tick",
+    "offset": 2173296,
+    "size": 143,
+    "inputs": [
+      "src/versus_windows_client_tick.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?Tick@UWindowsClient@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_windows_client_tick_70x.obj src/versus_windows_client_tick.cpp",
+    "identification": "Virtual function of WinDrv.WindowsClient (vtable 0x10bf2698, identified by its class registration and the constructor); repaints each viewport, named from its role.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp__IsWindow@4": {
+        "va": 280884412,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0d1e4f4d16c27572c91dc8a3e1b7528025d86b89f821da168c1b70e2f748df71",
+      "inputs_sha256": "ac798d4144f9584a46b43179e582d47631d247a55d410d114b97ac73f07f6358"
     }
   },
   {
@@ -158,6 +1189,108 @@
     "match": {
       "bytes_sha256": "fc4a255da4629b7ad72e532777d4a0fddad4cc2b90f3d30b6c170d9e641da12f",
       "inputs_sha256": "5bd4058304f8ab2be7ec6008cf30db1647b3c3baa5619fc7ae3f16da0ae74767"
+    }
+  },
+  {
+    "id": "versus-windows-client-enable-viewport-windows",
+    "offset": 2173520,
+    "size": 76,
+    "inputs": [
+      "src/versus_windows_client.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?EnableViewportWindows@UWindowsClient@@UAEXKH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_windows_client_70x.obj src/versus_windows_client.cpp",
+    "identification": "Virtual function of WinDrv.WindowsClient (vtable 0x10bf2698, identified by its class registration and the constructor); method names are taken from their role.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp__EnableWindow@8": {
+        "va": 281496580,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0ce74dd76e8044c1a11dbff2c8da5baf216fc95ac7353d8ef814bda26bc93f28",
+      "inputs_sha256": "b0d1a50d9461fc08141162e05cf8fabe965bf6ed8843ea8438935fd808ac790f"
+    }
+  },
+  {
+    "id": "versus-windows-client-show-viewport-windows",
+    "offset": 2173600,
+    "size": 73,
+    "inputs": [
+      "src/versus_windows_client.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?ShowViewportWindows@UWindowsClient@@UAEXKH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_windows_client_70x.obj src/versus_windows_client.cpp",
+    "identification": "Virtual function of WinDrv.WindowsClient (vtable 0x10bf2698, identified by its class registration and the constructor); method names are taken from their role.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3e60d7f3b3eb7769efd042306e5ccea65fb4093c511720ef79adf0a5c65384be",
+      "inputs_sha256": "2a6065b397765fb241e28a207ecb45a27f6c92d7a17ee313621dfb6a27433351"
+    }
+  },
+  {
+    "id": "versus-windows-client-make-current",
+    "offset": 2173680,
+    "size": 100,
+    "inputs": [
+      "src/versus_windows_client.cpp",
+      "src/versus_windows_viewport.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/unreal_name.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?MakeCurrent@UWindowsClient@@UAEXPAVUViewport@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_windows_client_70x.obj src/versus_windows_client.cpp",
+    "identification": "Virtual function of WinDrv.WindowsClient (vtable 0x10bf2698, identified by its class registration and the constructor); method names are taken from their role.",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a6a312bfd37a2d63dafd39cc4ea168bb0068d1e9768264429dca5c26bddc5faa",
+      "inputs_sha256": "7c870400a5163c2ee492422b217d75b9d8660270bbe3fbf5c963d36147dcb87b"
     }
   },
   {
@@ -583,6 +1716,485 @@
     }
   },
   {
+    "id": "versus-window-combo-add-string",
+    "offset": 2175504,
+    "size": 30,
+    "inputs": [
+      "src/versus_window_list_controls.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?AddString@WComboBox@@UAEXPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_window_list_controls_70x.obj src/versus_window_list_controls.cpp",
+    "identification": "Combo box members of the Window package, vtable slots 59 to 66 of the class whose vtable starts at 0x10bf217c; method names are invented from the CB_ message each one sends.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": {
+        "va": 281496652,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0552b3dddcd0a1ea90c38253c1e1fd0c7f3b3a330b3056c9c29f8d6303a173eb",
+      "inputs_sha256": "67a8984e7e240f6ea148d856965e37d134b47244e0cdb04f1bf7ebe2bffd803a"
+    }
+  },
+  {
+    "id": "versus-window-combo-set-current",
+    "offset": 2175728,
+    "size": 40,
+    "inputs": [
+      "src/versus_window_list_controls.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?SetCurrent@WComboBox@@UAEXPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_window_list_controls_70x.obj src/versus_window_list_controls.cpp",
+    "identification": "Combo box members of the Window package, vtable slots 59 to 66 of the class whose vtable starts at 0x10bf217c; method names are invented from the CB_ message each one sends.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": {
+        "va": 281496652,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6b460ab0fac99881a45c3ed0c044444039ce985e11dcac2866fe6305aa77dda5",
+      "inputs_sha256": "b6ae3dc55b6afba8cf29608ae2602b9c29856884ea5a2b371bea0ff830b3fbc5"
+    }
+  },
+  {
+    "id": "versus-window-combo-find-string",
+    "offset": 2175808,
+    "size": 37,
+    "inputs": [
+      "src/versus_window_list_controls.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?FindString@WComboBox@@UAEHPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_window_list_controls_70x.obj src/versus_window_list_controls.cpp",
+    "identification": "Combo box members of the Window package, vtable slots 59 to 66 of the class whose vtable starts at 0x10bf217c; method names are invented from the CB_ message each one sends.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": {
+        "va": 281496652,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "aa79dc84f92730c1ff2f88773e0f4535dd1d70fabb35ade07bc331e3ac2d0784",
+      "inputs_sha256": "1708240e87a081b5723f441be22a66709abe7e0b76fa393981f7effa6f3c0907"
+    }
+  },
+  {
+    "id": "versus-window-combo-find-string-exact",
+    "offset": 2175856,
+    "size": 37,
+    "inputs": [
+      "src/versus_window_list_controls.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?FindStringExact@WComboBox@@UAEHPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_window_list_controls_70x.obj src/versus_window_list_controls.cpp",
+    "identification": "Combo box members of the Window package, vtable slots 59 to 66 of the class whose vtable starts at 0x10bf217c; method names are invented from the CB_ message each one sends.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": {
+        "va": 281496652,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "81f077fb39a18cbac1aac266df04fb3f84279fd33e30fb637cf043e51a659cf3",
+      "inputs_sha256": "4eaa635cc78290bdcedcca5f49acbeeb559667ebf71d45847a8dfbff60e6d643"
+    }
+  },
+  {
+    "id": "versus-window-edit-replace-selection",
+    "offset": 2175968,
+    "size": 25,
+    "inputs": [
+      "src/versus_window_edit_list.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?ReplaceSelection@WEdit@@QAEXPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_window_edit_list_70lob1.obj src/versus_window_edit_list.cpp",
+    "identification": "Edit control members of the Window package; names are invented from the EM_SCROLLCARET and EM_REPLACESEL messages they send.",
+    "link_bindings": {
+      "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": {
+        "va": 281496652,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_EditList@@YAXPAVWEdit@@PBG@Z"
+      ],
+      "stubs": [
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z"
+      ],
+      "rebuilt_offset": 1056,
+      "rebuilt_address": 268439584,
+      "fields": [
+        [
+          17,
+          "abs",
+          "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z"
+        ]
+      ],
+      "symbols": {
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": 268439667
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "db42f55b52283d8539a49fef055e492401911da18eee47c4a4870805d1262552",
+      "inputs_sha256": "2bf6b361edbecb5562ec271c2d19ab713b14c773e0d878124b297c435e5c7a93"
+    }
+  },
+  {
+    "id": "versus-window-edit-scroll-caret",
+    "offset": 2176000,
+    "size": 20,
+    "inputs": [
+      "src/versus_window_edit_list.cpp",
+      "src/versus_window_message_dispatch.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h"
+    ],
+    "rebuilt_symbol": "?ScrollCaret@WEdit@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_window_edit_list_70lob1.obj src/versus_window_edit_list.cpp",
+    "identification": "Edit control members of the Window package; names are invented from the EM_SCROLLCARET and EM_REPLACESEL messages they send.",
+    "link_bindings": {
+      "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": {
+        "va": 281496652,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_EditList@@YAXPAVWEdit@@PBG@Z"
+      ],
+      "stubs": [
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          15,
+          "abs",
+          "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z"
+        ]
+      ],
+      "symbols": {
+        "__imp_?SendMessageX@@YGJPAUHWND__@@IIJ@Z": 268439667
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b56f0160e58793fd6ec26397ae573613849bb769657110f8745a6ef4da77b198",
+      "inputs_sha256": "51fb60d4980e2e220577b0138812443d6600ed587a8dfea626aa0f64eab75992"
+    }
+  },
+  {
+    "id": "versus-window-item-show-state",
+    "offset": 2176544,
+    "size": 44,
+    "inputs": [
+      "src/versus_window_item_exchange.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?UnkFunc_10b13620@UnkClass_10c0dfb8@@UAEXPAUUnkStruct_213620@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_window_item_exchange_70x.obj src/versus_window_item_exchange.cpp",
+    "identification": "slots 13 and 14 of the unnamed vtable 0x10c0dfb8; names are placeholders",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "52a78ccc165b491579aa379ec66b5cb317b2fa4575147f4a89453b23465b2b39",
+      "inputs_sha256": "1e78a85ff0675a9c34517ce7c6c0c223d2abb333fa0ff241465b03fc75a8344d"
+    }
+  },
+  {
+    "id": "versus-window-item-take-state",
+    "offset": 2176592,
+    "size": 24,
+    "inputs": [
+      "src/versus_window_item_exchange.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?UnkFunc_10b13650@UnkClass_10c0dfb8@@UAEXPAUUnkStruct_213620@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_window_item_exchange_70x.obj src/versus_window_item_exchange.cpp",
+    "identification": "slots 13 and 14 of the unnamed vtable 0x10c0dfb8; names are placeholders",
+    "coff_alignment": 16,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d9ece585728f740ebbd7b8d3ee80ffac2ccbbd816131d7f853ec7ab0f3fa296f",
+      "inputs_sha256": "6ac0f83bc273a4afb18417ba6108412a0926b1f668e2409217ea68748e2f8526"
+    }
+  },
+  {
+    "id": "versus-window-line-format",
+    "offset": 2176624,
+    "size": 73,
+    "inputs": [
+      "src/versus_window_line_feeds.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?LineFormat@@YAPBGPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_line_feeds_70lx.obj src/versus_window_line_feeds.cpp",
+    "identification": "versus text helper of the Window package, turns backslash n into a line feed; called by the crash and dialog code at 0x216970; name from the engine convention",
+    "link_bindings": {
+      "?GLineFeedText@@3PAGA": {
+        "va": 281850944,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_LineFormat@@YAXPAPBG@Z"
+      ],
+      "stubs": [
+        "?GLineFeedText@@3PAGA",
+        "?LocalizedText@@YAPBGH@Z"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          7,
+          "abs",
+          "?GLineFeedText@@3PAGA"
+        ],
+        [
+          68,
+          "abs",
+          "?GLineFeedText@@3PAGA"
+        ]
+      ],
+      "symbols": {
+        "?GLineFeedText@@3PAGA": 268439680
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e8d2fc84e356d5b737d9208e521b5a44d96cb9a54c4cb24470da678aa4d4b1d6",
+      "inputs_sha256": "ac8b0df1c064a75b1be12aedd71fa6e46d8a1bb158bbeae3009ce483abb2a175"
+    }
+  },
+  {
+    "id": "versus-window-localize-sub-menu",
+    "offset": 2176704,
+    "size": 218,
+    "inputs": [
+      "src/versus_window_menu_localize.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?LocalizeSubMenu@@YAXPAUHMENU__@@PBG1@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_menu_localize_70lx.obj src/versus_window_menu_localize.cpp",
+    "identification": "Window package function, versus: identified by its Win32 calls and by the recorded caller or vtable that reaches it",
+    "link_bindings": {
+      "__imp__GetMenuItemCount@4": {
+        "va": 280884452,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__GetMenuItemInfoW@16": {
+        "va": 281496596,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Localize@@YAPBGPBG000K@Z": {
+        "va": 277948592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__SetMenuItemInfoW@16": {
+        "va": 281496656,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_LocalizeSubMenu@@YAXPAPAUHMENU__@@PAPBG@Z"
+      ],
+      "stubs": [
+        "?GConfig@@3PAVFConfigCache@@A",
+        "?GEmptyText@@3PAGA",
+        "?GIsStarted@@3KA",
+        "?appSprintf@@YAHPAGPBGZZ",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "__imp__GetMenuItemCount@4",
+        "__imp__GetMenuItemInfoW@16",
+        "__imp__SetMenuItemInfoA@16",
+        "__imp__SetMenuItemInfoW@16",
+        "__imp___wcsicmp"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          18,
+          "abs",
+          "__imp__GetMenuItemCount@4"
+        ],
+        [
+          104,
+          "abs",
+          "__imp__GetMenuItemInfoW@16"
+        ],
+        [
+          147,
+          "rel32",
+          "?Localize@@YAPBGPBG000K@Z"
+        ],
+        [
+          170,
+          "abs",
+          "__imp__SetMenuItemInfoW@16"
+        ]
+      ],
+      "symbols": {
+        "__imp__GetMenuItemCount@4": 268440102,
+        "__imp__GetMenuItemInfoW@16": 268440103,
+        "?Localize@@YAPBGPBG000K@Z": 268439824,
+        "__imp__SetMenuItemInfoW@16": 268440105
+      }
+    },
+    "ltcg_callees": [
+      "versus-localize"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "98bea610b95211151a77ae581d62dbc4ee92b626abb9a66ca03b2650e1c9987e",
+      "inputs_sha256": "1ee9c920cd529a4ff4c761cdfa56143dc8db521f2b52a1e869742458b0d2f9a9"
+    }
+  },
+  {
     "id": "versus-more-object-destructors-2137a0",
     "size": 109,
     "offset": 2176928,
@@ -665,6 +2277,97 @@
     "match": {
       "bytes_sha256": "10d3c824edfad99dee3a076dae5b57fb7185daba39d389c6ef528a1cde72b04b",
       "inputs_sha256": "07fcc45cb0d9e7325890d173923b2ed896a0175c40ab58de4e23f558f05b69b1"
+    }
+  },
+  {
+    "id": "versus-window-manager-serialize",
+    "offset": 2177040,
+    "size": 96,
+    "inputs": [
+      "src/versus_window_manager_tick.cpp",
+      "src/versus_window_registration.h",
+      "src/versus_build.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/unreal_types.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?Serialize@UWindowManager@@UAEXAAVFArchive@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_window_manager_tick_70x.obj src/versus_window_manager_tick.cpp",
+    "identification": "UWindowManager vtable 0x10bf264c slots 1 and 13",
+    "link_bindings": {
+      "?Serialize@UObject@@UAEXAAVFArchive@@@Z": {
+        "va": 277962576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GManagedWindows@@3V?$TArray@PAVWManagedWindow@@@@A": {
+        "va": 281638764,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GWindowsToDelete@@3V?$TArray@PAVWManagedWindow@@@@A": {
+        "va": 281638776,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "02fa6903c669fcbc23acb99094a7bbf1f35e4a5d1289e76f86eeef8097a89009",
+      "inputs_sha256": "5303d31ecf6266bc9810f7ec4e9b186fa3a6358518b47a67898aad768e1e5df8"
+    }
+  },
+  {
+    "id": "versus-window-manager-tick",
+    "offset": 2177136,
+    "size": 46,
+    "inputs": [
+      "src/versus_window_manager_tick.cpp",
+      "src/versus_window_registration.h",
+      "src/versus_build.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/unreal_types.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?Tick@UWindowManager@@UAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_window_manager_tick_70x.obj src/versus_window_manager_tick.cpp",
+    "identification": "UWindowManager vtable 0x10bf264c slots 1 and 13",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GWindowsToDelete@@3V?$TArray@PAVWManagedWindow@@@@A": {
+        "va": 281638776,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9034278709cc79f5ee0e5bc6eded7a756c58f5343b19e5beaa77aaa5e655d95b",
+      "inputs_sha256": "93a8852201e7fabdc9e9e7b74e3444fcc0a100ffcc14230e17e67f49338917c0"
     }
   },
   {
@@ -3061,6 +4764,136 @@
     }
   },
   {
+    "id": "versus-window-load-bitmap",
+    "offset": 2179936,
+    "size": 215,
+    "inputs": [
+      "src/versus_window_load_bitmap.cpp",
+      "src/versus_core_misc.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?LoadFileToBitmap@@YAPAUHBITMAP__@@PBGAAH1@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_load_bitmap_70lx.obj src/versus_window_load_bitmap.cpp",
+    "identification": "LoadFileToBitmap: name from the versus export-style symbol; reads a BMP and calls CreateDIBitmap",
+    "link_bindings": {
+      "__ehhandler$?LoadFileToBitmap@@YAPAUHBITMAP__@@PBGAAH1@Z": {
+        "va": 280805272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GFileManager@@3PAVFFileManager@@A": {
+        "va": 281483956,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appLoadFileToArray@@YAKAAV?$TArray@E@@PBGPAVFFileManager@@@Z": {
+        "va": 277949072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__GetDC@4": {
+        "va": 280884304,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__CreateDIBitmap@24": {
+        "va": 280883316,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__ReleaseDC@8": {
+        "va": 280884316,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$TArray@E@@QAE@XZ": {
+        "va": 277934672,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?LoadFileToBitmap@@YAPAUHBITMAP__@@PBGAAH1@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@E@@QAE@XZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?GFileManager@@3PAVFFileManager@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GNull@@3PAVFOutputDevice@@A",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp__CreateDIBitmap@24",
+        "__imp__GetDC@4",
+        "__imp__ReleaseDC@8"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$?LoadFileToBitmap@@YAPAUHBITMAP__@@PBGAAH1@Z"
+        ],
+        [
+          45,
+          "abs",
+          "?GFileManager@@3PAVFFileManager@@A"
+        ],
+        [
+          59,
+          "rel32",
+          "?appLoadFileToArray@@YAKAAV?$TArray@E@@PBGPAVFFileManager@@@Z"
+        ],
+        [
+          75,
+          "abs",
+          "__imp__GetDC@4"
+        ],
+        [
+          129,
+          "abs",
+          "__imp__CreateDIBitmap@24"
+        ],
+        [
+          139,
+          "abs",
+          "__imp__ReleaseDC@8"
+        ],
+        [
+          156,
+          "rel32",
+          "??1?$TArray@E@@QAE@XZ"
+        ],
+        [
+          193,
+          "rel32",
+          "??1?$TArray@E@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?LoadFileToBitmap@@YAPAUHBITMAP__@@PBGAAH1@Z": 268440008,
+        "?GFileManager@@3PAVFFileManager@@A": 268439986,
+        "?appLoadFileToArray@@YAKAAV?$TArray@E@@PBGPAVFFileManager@@@Z": 268439776,
+        "__imp__GetDC@4": 268439992,
+        "__imp__CreateDIBitmap@24": 268439991,
+        "__imp__ReleaseDC@8": 268439993,
+        "??1?$TArray@E@@QAE@XZ": 268439984
+      }
+    },
+    "ltcg_callees": [
+      "versus-app-load-file-to-array"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ed908cd6a6219fbded1041efa0f1391e42f89764a45125cc10852c2916cdb162",
+      "inputs_sha256": "f0bedc81e40c76119b95159ef74f53b3d9ee8eefc3d8dfac7706a69d57e36b50"
+    }
+  },
+  {
     "id": "versus-window-manager-startup",
     "offset": 2180160,
     "size": 84,
@@ -3534,6 +5367,431 @@
     "match": {
       "bytes_sha256": "d95055aaf4c6023720d2e4c68566f093d1dc2edc5c89cb94d165d57c5ac33e74",
       "inputs_sha256": "5bf3880f5cdf1eac0674ba8463cf68965927e1b082cbf9112fb4a8f94c70172d"
+    }
+  },
+  {
+    "id": "versus-window-register-class",
+    "offset": 2180656,
+    "size": 128,
+    "inputs": [
+      "src/versus_window_class_registration.cpp",
+      "src/versus_window_registration.h",
+      "src/versus_build.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/unreal_types.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?RegisterWindowClass@WWindow@@SAP6GJPAUHWND__@@IIJ@ZPBGI@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_class_registration_70lx.obj src/versus_window_class_registration.cpp",
+    "identification": "Window package function, versus: identified by its Win32 calls and by the recorded caller or vtable that reaches it",
+    "link_bindings": {
+      "?hInstanceWindow@@3PAUHINSTANCE__@@A": {
+        "va": 281638744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp_?LoadIconX@@YGPAUHICON__@@PAUHINSTANCE__@@PBG@Z": {
+        "va": 281496612,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z": {
+        "va": 280053008,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__RegisterClassExW@4": {
+        "va": 281496636,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ClassRegistration@@YAXPAPBGPAP6GJPAUHWND__@@IIJ@Z@Z"
+      ],
+      "stubs": [
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z",
+        "?hInstanceWindow@@3PAUHINSTANCE__@@A",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "__imp_?LoadIconX@@YGPAUHICON__@@PAUHINSTANCE__@@PBG@Z",
+        "__imp__GetClassInfoExW@12",
+        "__imp__RegisterClassExA@4",
+        "__imp__RegisterClassExW@4"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          40,
+          "abs",
+          "?hInstanceWindow@@3PAUHINSTANCE__@@A"
+        ],
+        [
+          49,
+          "abs",
+          "__imp_?LoadIconX@@YGPAUHICON__@@PAUHINSTANCE__@@PBG@Z"
+        ],
+        [
+          72,
+          "abs",
+          "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z"
+        ],
+        [
+          88,
+          "abs",
+          "?hInstanceWindow@@3PAUHINSTANCE__@@A"
+        ],
+        [
+          112,
+          "abs",
+          "__imp__RegisterClassExW@4"
+        ]
+      ],
+      "symbols": {
+        "?hInstanceWindow@@3PAUHINSTANCE__@@A": 268439873,
+        "__imp_?LoadIconX@@YGPAUHICON__@@PAUHINSTANCE__@@PBG@Z": 268439876,
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z": 268439872,
+        "__imp__RegisterClassExW@4": 268439879
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d5e3cc09d65cb47b29d0fa0916e1bb33a7f915d84b50b1d72a07962f15611702",
+      "inputs_sha256": "35f744daa215bf0eff2e9610a42ff780c7019d9815768088be8cd98d3498cac1"
+    }
+  },
+  {
+    "id": "versus-window-move",
+    "offset": 2180912,
+    "size": 42,
+    "inputs": [
+      "src/versus_window_geometry.cpp",
+      "src/versus_window_objects.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?MoveWindow@WWindow@@QAEXUFRect@@K@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_window_geometry_70lxob1.obj src/versus_window_geometry.cpp",
+    "identification": "WWindow in the versus Window package: Win32 calls and the vtable slot or caller that reaches it; method name from the engine convention",
+    "link_bindings": {
+      "__imp__MoveWindow@24": {
+        "va": 280884420,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_WindowGeometry@@YAXPAPAVWWindow@@PAUFRect@@PAUFPoint@@@Z"
+      ],
+      "stubs": [
+        "__imp__ClientToScreen@8",
+        "__imp__GetCursorPos@4",
+        "__imp__GetSystemMetrics@4",
+        "__imp__GetWindowRect@8",
+        "__imp__MoveWindow@24",
+        "__imp__ScreenToClient@8",
+        "__imp__SetWindowPos@28"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          35,
+          "abs",
+          "__imp__MoveWindow@24"
+        ]
+      ],
+      "symbols": {
+        "__imp__MoveWindow@24": 268440644
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f1f5d3e40a2c5ecadbc0300388aeccce59256f6e5e36a5d69cd0505eb6643b5b",
+      "inputs_sha256": "4ee41c80cc1290fb37dbdd89b7eae0aa0a8ef1d4b9e569415202f2b07bab2432"
+    }
+  },
+  {
+    "id": "versus-window-get-rect",
+    "offset": 2180960,
+    "size": 204,
+    "inputs": [
+      "src/versus_window_geometry.cpp",
+      "src/versus_window_objects.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowRect@WWindow@@QAE?AUFRect@@K@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_window_geometry_70lxob1.obj src/versus_window_geometry.cpp",
+    "identification": "WWindow in the versus Window package: Win32 calls and the vtable slot or caller that reaches it; method name from the engine convention",
+    "link_bindings": {
+      "__imp__GetWindowRect@8": {
+        "va": 280884520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ScreenToClient@WWindow@@QAE?AUFRect@@ABU2@@Z": {
+        "va": 280053920,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_WindowGeometry@@YAXPAPAVWWindow@@PAUFRect@@PAUFPoint@@@Z"
+      ],
+      "stubs": [
+        "__imp__ClientToScreen@8",
+        "__imp__GetCursorPos@4",
+        "__imp__GetSystemMetrics@4",
+        "__imp__GetWindowRect@8",
+        "__imp__MoveWindow@24",
+        "__imp__ScreenToClient@8",
+        "__imp__SetWindowPos@28"
+      ],
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
+      "fields": [
+        [
+          22,
+          "abs",
+          "__imp__GetWindowRect@8"
+        ],
+        [
+          88,
+          "rel32",
+          "?ScreenToClient@WWindow@@QAE?AUFRect@@ABU2@@Z"
+        ]
+      ],
+      "symbols": {
+        "__imp__GetWindowRect@8": 268440643,
+        "?ScreenToClient@WWindow@@QAE?AUFRect@@ABU2@@Z": 268439920
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "34ac0cc5776fa40f75a3d220945d919ef8cd52bb472b9847c2878a792dcda2f1",
+      "inputs_sha256": "d1e009ce05b943813da95cc823fa6b0322e2d22b424481ed0468e38882e54aaa"
+    }
+  },
+  {
+    "id": "versus-window-rect-to-screen",
+    "offset": 2181168,
+    "size": 109,
+    "inputs": [
+      "src/versus_window_rect_conversion.cpp",
+      "src/versus_window_objects.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?ClientToScreen@WWindow@@QAE?AUFRect@@ABU2@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_window_rect_conversion_70lxob1.obj src/versus_window_rect_conversion.cpp",
+    "identification": "WWindow in the versus Window package: Win32 calls and the vtable slot or caller that reaches it; method name from the engine convention",
+    "link_bindings": {
+      "__imp__ClientToScreen@8": {
+        "va": 280884404,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_RectConversion@@YAXPAPAVWWindow@@PAUFRect@@@Z"
+      ],
+      "stubs": [
+        "__imp__ClientToScreen@8",
+        "__imp__ScreenToClient@8"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          12,
+          "abs",
+          "__imp__ClientToScreen@8"
+        ]
+      ],
+      "symbols": {
+        "__imp__ClientToScreen@8": 268439984
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d312afb1fe8a5b1d4f9ac118a25bd36053e9c6054016434d9c4c8769c614ae17",
+      "inputs_sha256": "352f74e4e95f165c5405d967ddb52844c0c5ce7f23d95c2914c9d8035fc0b7c0"
+    }
+  },
+  {
+    "id": "versus-window-rect-to-client",
+    "offset": 2181280,
+    "size": 109,
+    "inputs": [
+      "src/versus_window_rect_conversion.cpp",
+      "src/versus_window_objects.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?ScreenToClient@WWindow@@QAE?AUFRect@@ABU2@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_window_rect_conversion_70lxob1.obj src/versus_window_rect_conversion.cpp",
+    "identification": "WWindow in the versus Window package: Win32 calls and the vtable slot or caller that reaches it; method name from the engine convention",
+    "link_bindings": {
+      "__imp__ScreenToClient@8": {
+        "va": 280884408,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_RectConversion@@YAXPAPAVWWindow@@PAUFRect@@@Z"
+      ],
+      "stubs": [
+        "__imp__ClientToScreen@8",
+        "__imp__ScreenToClient@8"
+      ],
+      "rebuilt_offset": 1136,
+      "rebuilt_address": 268439664,
+      "fields": [
+        [
+          12,
+          "abs",
+          "__imp__ScreenToClient@8"
+        ]
+      ],
+      "symbols": {
+        "__imp__ScreenToClient@8": 268439985
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "78f87f889f943f6709fa2ec569db5112f621e642de763d89bc6cae111f3296aa",
+      "inputs_sha256": "d8264ca99da3c3f41eaa7c2875b32b1fd76a7ebaef2dc597cfa407943ea23fd7"
+    }
+  },
+  {
+    "id": "versus-window-cursor-position",
+    "offset": 2181392,
+    "size": 70,
+    "inputs": [
+      "src/versus_window_geometry.cpp",
+      "src/versus_window_objects.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?GetCursorPos@WWindow@@QAE?AUFPoint@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_window_geometry_70lxob1.obj src/versus_window_geometry.cpp",
+    "identification": "WWindow in the versus Window package: Win32 calls and the vtable slot or caller that reaches it; method name from the engine convention",
+    "link_bindings": {
+      "__imp__GetCursorPos@4": {
+        "va": 280884356,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__ScreenToClient@8": {
+        "va": 280884408,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_WindowGeometry@@YAXPAPAVWWindow@@PAUFRect@@PAUFPoint@@@Z"
+      ],
+      "stubs": [
+        "__imp__ClientToScreen@8",
+        "__imp__GetCursorPos@4",
+        "__imp__GetSystemMetrics@4",
+        "__imp__GetWindowRect@8",
+        "__imp__MoveWindow@24",
+        "__imp__ScreenToClient@8",
+        "__imp__SetWindowPos@28"
+      ],
+      "rebuilt_offset": 1504,
+      "rebuilt_address": 268440032,
+      "fields": [
+        [
+          10,
+          "abs",
+          "__imp__GetCursorPos@4"
+        ],
+        [
+          45,
+          "abs",
+          "__imp__ScreenToClient@8"
+        ]
+      ],
+      "symbols": {
+        "__imp__GetCursorPos@4": 268440641,
+        "__imp__ScreenToClient@8": 268440645
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "cb470e2e62e4739ae4a5d695de386ea4aaa8931eb723ab48d8a6e084b441ba87",
+      "inputs_sha256": "bff651a058bd54d83d33746cca252109b5c83b6c7a5ca68bcfcf2005dc97ca49"
     }
   },
   {
@@ -4092,6 +6350,801 @@
     }
   },
   {
+    "id": "versus-window-on-destroy",
+    "offset": 2184448,
+    "size": 230,
+    "inputs": [
+      "src/versus_window_destroy.cpp",
+      "src/versus_window_objects.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_window_geometry.cpp"
+    ],
+    "rebuilt_symbol": "?OnDestroy@WWindow@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_window_destroy_70lxob1.obj src/versus_window_destroy.cpp",
+    "identification": "WWindow in the versus Window package: Win32 calls and the vtable slot or caller that reaches it; method name from the engine convention; strings WindowPositions",
+    "link_bindings": {
+      "__ehhandler$?OnDestroy@WWindow@@UAEXXZ": {
+        "va": 280806008,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetWindowRect@WWindow@@QAE?AUFRect@@K@Z": {
+        "va": 280053600,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__IsZoomed@4": {
+        "va": 280884468,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1DA@MAPKPDMF@?$AA?$CI?$AAX?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAY?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAX?$AAL?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAY?$AAL?$AA?$DN@": {
+        "va": 281289424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Printf@FString@@SA?AV1@PBGZZ": {
+        "va": 277945120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 281086248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 281845340,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GConfig@@3PAVFConfigCache@@A": {
+        "va": 281626304,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1CA@BEFFMBDA@?$AAW?$AAi?$AAn?$AAd?$AAo?$AAw?$AAP?$AAo?$AAs?$AAi?$AAt?$AAi?$AAo?$AAn?$AAs?$AA?$AA@": {
+        "va": 281289472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GWindows@@3V?$TArray@PAVWWindow@@@@A": {
+        "va": 281638764,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveItem@?$TArray@PAVWWindow@@@@QAEHABQAVWWindow@@@Z": {
+        "va": 278969696,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_WindowDestroy@@YAXPAVWWindow@@@Z"
+      ],
+      "stubs": [
+        "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "?GConfig@@3PAVFConfigCache@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?GWindowsToDelete@@3V?$TArray@PAVWWindow@@@@A",
+        "?GetLength@WWindow@@UAEHXZ",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?GetWindowClassName@WWindow@@UAEXPAG@Z",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?Printf@FString@@SA?AV1@PBGZZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Serialize@WWindow@@UAEXAAVFArchive@@@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?VirtualSlot0@WWindow@@UAEXXZ",
+        "?VirtualSlot13@WWindow@@UAEXXZ",
+        "?VirtualSlot14@WWindow@@UAEXXZ",
+        "?VirtualSlot15@WWindow@@UAEXXZ",
+        "?VirtualSlot16@WWindow@@UAEXXZ",
+        "?VirtualSlot17@WWindow@@UAEXXZ",
+        "?VirtualSlot18@WWindow@@UAEXXZ",
+        "?VirtualSlot19@WWindow@@UAEXXZ",
+        "?VirtualSlot20@WWindow@@UAEXXZ",
+        "?VirtualSlot21@WWindow@@UAEXXZ",
+        "?VirtualSlot22@WWindow@@UAEXXZ",
+        "?VirtualSlot23@WWindow@@UAEXXZ",
+        "?VirtualSlot24@WWindow@@UAEXXZ",
+        "?VirtualSlot25@WWindow@@UAEXXZ",
+        "?VirtualSlot26@WWindow@@UAEXXZ",
+        "?VirtualSlot27@WWindow@@UAEXXZ",
+        "?VirtualSlot28@WWindow@@UAEXXZ",
+        "?VirtualSlot29@WWindow@@UAEXXZ",
+        "?VirtualSlot30@WWindow@@UAEXXZ",
+        "?VirtualSlot31@WWindow@@UAEXXZ",
+        "?VirtualSlot32@WWindow@@UAEXXZ",
+        "?VirtualSlot33@WWindow@@UAEXXZ",
+        "?VirtualSlot34@WWindow@@UAEXXZ",
+        "?VirtualSlot35@WWindow@@UAEXXZ",
+        "?VirtualSlot36@WWindow@@UAEXXZ",
+        "?VirtualSlot37@WWindow@@UAEXXZ",
+        "?VirtualSlot38@WWindow@@UAEXXZ",
+        "?VirtualSlot39@WWindow@@UAEXXZ",
+        "?VirtualSlot40@WWindow@@UAEXXZ",
+        "?VirtualSlot41@WWindow@@UAEXXZ",
+        "?VirtualSlot42@WWindow@@UAEXXZ",
+        "?VirtualSlot43@WWindow@@UAEXXZ",
+        "?VirtualSlot44@WWindow@@UAEXXZ",
+        "?VirtualSlot45@WWindow@@UAEXXZ",
+        "?VirtualSlot46@WWindow@@UAEXXZ",
+        "?VirtualSlot47@WWindow@@UAEXXZ",
+        "?VirtualSlot48@WWindow@@UAEXXZ",
+        "?VirtualSlot49@WWindow@@UAEXXZ",
+        "?VirtualSlot4@WWindow@@UAEXXZ",
+        "?VirtualSlot50@WWindow@@UAEXXZ",
+        "?VirtualSlot51@WWindow@@UAEXXZ",
+        "?VirtualSlot52@WWindow@@UAEXXZ",
+        "?VirtualSlot53@WWindow@@UAEXXZ",
+        "?VirtualSlot54@WWindow@@UAEXXZ",
+        "?VirtualSlot55@WWindow@@UAEXXZ",
+        "?VirtualSlot8@WWindow@@UAEJIIJ@Z",
+        "?VirtualSlot9@WWindow@@UAEKIIJ@Z",
+        "?WndProc@WWindow@@UAEJIIJ@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp__ClientToScreen@8",
+        "__imp__DestroyWindow@4",
+        "__imp__GetCursorPos@4",
+        "__imp__GetSystemMetrics@4",
+        "__imp__GetWindowRect@8",
+        "__imp__IsZoomed@4",
+        "__imp__MoveWindow@24",
+        "__imp__ScreenToClient@8",
+        "__imp__SetWindowPos@28"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          9,
+          "abs",
+          "__ehhandler$?OnDestroy@WWindow@@UAEXXZ"
+        ],
+        [
+          49,
+          "rel32",
+          "?GetWindowRect@WWindow@@QAE?AUFRect@@K@Z"
+        ],
+        [
+          59,
+          "abs",
+          "__imp__IsZoomed@4"
+        ],
+        [
+          96,
+          "abs",
+          "??_C@_1DA@MAPKPDMF@?$AA?$CI?$AAX?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAY?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAX?$AAL?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAY?$AAL?$AA?$DN@"
+        ],
+        [
+          102,
+          "rel32",
+          "?Printf@FString@@SA?AV1@PBGZZ"
+        ],
+        [
+          129,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          135,
+          "abs",
+          "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A"
+        ],
+        [
+          141,
+          "abs",
+          "?GConfig@@3PAVFConfigCache@@A"
+        ],
+        [
+          163,
+          "abs",
+          "??_C@_1CA@BEFFMBDA@?$AAW?$AAi?$AAn?$AAd?$AAo?$AAw?$AAP?$AAo?$AAs?$AAi?$AAt?$AAi?$AAo?$AAn?$AAs?$AA?$AA@"
+        ],
+        [
+          183,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          193,
+          "abs",
+          "?GWindows@@3V?$TArray@PAVWWindow@@@@A"
+        ],
+        [
+          202,
+          "rel32",
+          "?RemoveItem@?$TArray@PAVWWindow@@@@QAEHABQAVWWindow@@@Z"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?OnDestroy@WWindow@@UAEXXZ": 268440280,
+        "?GetWindowRect@WWindow@@QAE?AUFRect@@K@Z": 268439872,
+        "__imp__IsZoomed@4": 268440262,
+        "??_C@_1DA@MAPKPDMF@?$AA?$CI?$AAX?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAY?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAX?$AAL?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAY?$AAL?$AA?$DN@": 268443680,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268440202,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268443728,
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268440201,
+        "?GConfig@@3PAVFConfigCache@@A": 268440194,
+        "??_C@_1CA@BEFFMBDA@?$AAW?$AAi?$AAn?$AAd?$AAo?$AAw?$AAP?$AAo?$AAs?$AAi?$AAt?$AAi?$AAo?$AAn?$AAs?$AA?$AA@": 268443648,
+        "??1FString@@QAE@XZ": 268440192,
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A": 268440196,
+        "?RemoveItem@?$TArray@PAVWWindow@@@@QAEHABQAVWWindow@@@Z": 268439808
+      },
+      "constants": {
+        "??_C@_11LOCGONAA@?$AA?$AA@": 2
+      },
+      "writable_strings": {
+        "??_C@_1DA@MAPKPDMF@?$AA?$CI?$AAX?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAY?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAX?$AAL?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAY?$AAL?$AA?$DN@": 48,
+        "??_C@_1CA@BEFFMBDA@?$AAW?$AAi?$AAn?$AAd?$AAo?$AAw?$AAP?$AAo?$AAs?$AAi?$AAt?$AAi?$AAo?$AAn?$AAs?$AA?$AA@": 32
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-window-geometry",
+        "inputs": [
+          "src/versus_window_geometry.cpp",
+          "src/versus_window_objects.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/windows_dispatch_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_window_geometry_ctx.obj src/versus_window_geometry.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "af30db240e3171a5c15b66eef34980bff608ba9aed7f6b24e50d51097b60a25b",
+      "inputs_sha256": "0fc6aa86454518471dd69289a351e8d9397c13dc37ab606f0591967fe36a0822"
+    }
+  },
+  {
+    "id": "versus-window-perform-create",
+    "offset": 2184688,
+    "size": 456,
+    "inputs": [
+      "src/versus_window_create.cpp",
+      "src/versus_window_objects.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?PerformCreateWindowEx@WWindow@@QAEXKPBGKHHHHPAUHWND__@@PAUHMENU__@@PAUHINSTANCE__@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_create_70lx.obj src/versus_window_create.cpp",
+    "identification": "WWindow creation: reads WindowPositions from the config by persistent name and calls CreateWindowExW; name from the engine convention",
+    "link_bindings": {
+      "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 281845340,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GConfig@@3PAVFConfigCache@@A": {
+        "va": 281626304,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1CA@BEFFMBDA@?$AAW?$AAi?$AAn?$AAd?$AAo?$AAw?$AAP?$AAo?$AAs?$AAi?$AAt?$AAi?$AAo?$AAn?$AAs?$AA?$AA@": {
+        "va": 281289504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_15KMKBPELK@?$AAX?$AA?$DN?$AA?$AA@": {
+        "va": 281289536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrfind@@YAPBGPBG0@Z": {
+        "va": 277946256,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__wcslen": {
+        "va": 280884148,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp___wtoi": {
+        "va": 280884116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_15GHPNCHBP@?$AAY?$AA?$DN?$AA?$AA@": {
+        "va": 281289544,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_17GGMFCCIO@?$AAX?$AAL?$AA?$DN?$AA?$AA@": {
+        "va": 281289552,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_17KKGPCCBA@?$AAY?$AAL?$AA?$DN?$AA?$AA@": {
+        "va": 281289560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GWindows@@3V?$TArray@PAVWWindow@@@@A+0x4": {
+        "va": 281638768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GWindows@@3V?$TArray@PAVWWindow@@@@A": {
+        "va": 281638764,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?VerifyPosition@WWindow@@QAEXXZ": {
+        "va": 280057792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?hInstanceWindow@@3PAUHINSTANCE__@@A": {
+        "va": 281638744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__CreateWindowExW@48": {
+        "va": 281496552,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_CreateWindow@@YAXPAPAVWWindow@@PAUHWND__@@PAUHMENU__@@@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GConfig@@3PAVFConfigCache@@A",
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?Text_CR@@3QBGB",
+        "?Text_Colon_1@@3QBGB",
+        "?Text_Colon_2@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Dot_1@@3QBGB",
+        "?Text_Dot_2@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Slash_1@@3QBGB",
+        "?Text_Slash_2@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?UnnamedIntToString_11f50_Buffer@@3PAGA",
+        "?hInstanceWindow@@3PAUHINSTANCE__@@A",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "__imp__ClientToScreen@8",
+        "__imp__CreateWindowExA@48",
+        "__imp__CreateWindowExW@48",
+        "__imp__GetCursorPos@4",
+        "__imp__GetSystemMetrics@4",
+        "__imp__GetWindowRect@8",
+        "__imp__MoveWindow@24",
+        "__imp__ScreenToClient@8",
+        "__imp__SetWindowPos@28",
+        "__imp___itow",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          24,
+          "abs",
+          "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A"
+        ],
+        [
+          33,
+          "abs",
+          "?GConfig@@3PAVFConfigCache@@A"
+        ],
+        [
+          48,
+          "abs",
+          "??_C@_1CA@BEFFMBDA@?$AAW?$AAi?$AAn?$AAd?$AAo?$AAw?$AAP?$AAo?$AAs?$AAi?$AAt?$AAi?$AAo?$AAn?$AAs?$AA?$AA@"
+        ],
+        [
+          67,
+          "abs",
+          "??_C@_15KMKBPELK@?$AAX?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          72,
+          "rel32",
+          "?appStrfind@@YAPBGPBG0@Z"
+        ],
+        [
+          78,
+          "abs",
+          "__imp__wcslen"
+        ],
+        [
+          92,
+          "abs",
+          "??_C@_15KMKBPELK@?$AAX?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          104,
+          "abs",
+          "__imp___wtoi"
+        ],
+        [
+          120,
+          "abs",
+          "__imp___wtoi"
+        ],
+        [
+          128,
+          "abs",
+          "??_C@_15GHPNCHBP@?$AAY?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          133,
+          "rel32",
+          "?appStrfind@@YAPBGPBG0@Z"
+        ],
+        [
+          148,
+          "abs",
+          "??_C@_15GHPNCHBP@?$AAY?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          182,
+          "abs",
+          "??_C@_17GGMFCCIO@?$AAX?$AAL?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          187,
+          "rel32",
+          "?appStrfind@@YAPBGPBG0@Z"
+        ],
+        [
+          202,
+          "abs",
+          "??_C@_17GGMFCCIO@?$AAX?$AAL?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          227,
+          "abs",
+          "??_C@_17KKGPCCBA@?$AAY?$AAL?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          232,
+          "rel32",
+          "?appStrfind@@YAPBGPBG0@Z"
+        ],
+        [
+          247,
+          "abs",
+          "??_C@_17KKGPCCBA@?$AAY?$AAL?$AA?$DN?$AA?$AA@"
+        ],
+        [
+          270,
+          "abs",
+          "?GWindows@@3V?$TArray@PAVWWindow@@@@A+0x4"
+        ],
+        [
+          290,
+          "abs",
+          "?GWindows@@3V?$TArray@PAVWWindow@@@@A"
+        ],
+        [
+          304,
+          "abs",
+          "?GWindows@@3V?$TArray@PAVWWindow@@@@A+0x4"
+        ],
+        [
+          344,
+          "rel32",
+          "?VerifyPosition@WWindow@@QAEXXZ"
+        ],
+        [
+          353,
+          "abs",
+          "?GWindows@@3V?$TArray@PAVWWindow@@@@A"
+        ],
+        [
+          358,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          364,
+          "abs",
+          "?GWindows@@3V?$TArray@PAVWWindow@@@@A"
+        ],
+        [
+          387,
+          "abs",
+          "?hInstanceWindow@@3PAUHINSTANCE__@@A"
+        ],
+        [
+          438,
+          "abs",
+          "__imp__CreateWindowExW@48"
+        ]
+      ],
+      "symbols": {
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268441668,
+        "?GConfig@@3PAVFConfigCache@@A": 268441666,
+        "??_C@_1CA@BEFFMBDA@?$AAW?$AAi?$AAn?$AAd?$AAo?$AAw?$AAP?$AAo?$AAs?$AAi?$AAt?$AAi?$AAo?$AAn?$AAs?$AA?$AA@": 268443688,
+        "??_C@_15KMKBPELK@?$AAX?$AA?$DN?$AA?$AA@": 268443680,
+        "?appStrfind@@YAPBGPBG0@Z": 268440096,
+        "__imp__wcslen": 268441697,
+        "__imp___wtoi": 268441696,
+        "??_C@_15GHPNCHBP@?$AAY?$AA?$DN?$AA?$AA@": 268443672,
+        "??_C@_17GGMFCCIO@?$AAX?$AAL?$AA?$DN?$AA?$AA@": 268443664,
+        "??_C@_17KKGPCCBA@?$AAY?$AAL?$AA?$DN?$AA?$AA@": 268443656,
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A+0x4": 268441671,
+        "?GWindows@@3V?$TArray@PAVWWindow@@@@A": 268441667,
+        "?VerifyPosition@WWindow@@QAEXXZ": 268441136,
+        "?Add@FArray@@QAEHHH@Z": 268441664,
+        "?hInstanceWindow@@3PAUHINSTANCE__@@A": 268441682,
+        "__imp__CreateWindowExW@48": 268441687
+      },
+      "writable_strings": {
+        "??_C@_1CA@BEFFMBDA@?$AAW?$AAi?$AAn?$AAd?$AAo?$AAw?$AAP?$AAo?$AAs?$AAi?$AAt?$AAi?$AAo?$AAn?$AAs?$AA?$AA@": 32,
+        "??_C@_15KMKBPELK@?$AAX?$AA?$DN?$AA?$AA@": 6,
+        "??_C@_15GHPNCHBP@?$AAY?$AA?$DN?$AA?$AA@": 6,
+        "??_C@_17GGMFCCIO@?$AAX?$AAL?$AA?$DN?$AA?$AA@": 8,
+        "??_C@_17KKGPCCBA@?$AAY?$AAL?$AA?$DN?$AA?$AA@": 8
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-11f90",
+      "versus-window-verify-position"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0c2f7f53afb87923b4e447b7c1c85c4325ae4c8ada17707c76733313261d68c2",
+      "inputs_sha256": "55e58ae8e8f026bbd8b1854c7dc70d0209dfc0759013071bef4b8bf8d55dd142"
+    }
+  },
+  {
+    "id": "versus-window-verify-position",
+    "offset": 2185152,
+    "size": 115,
+    "inputs": [
+      "src/versus_window_geometry.cpp",
+      "src/versus_window_objects.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?VerifyPosition@WWindow@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_window_geometry_70lxob1.obj src/versus_window_geometry.cpp",
+    "identification": "WWindow in the versus Window package: Win32 calls and the vtable slot or caller that reaches it; method name from the engine convention",
+    "link_bindings": {
+      "__imp__GetWindowRect@8": {
+        "va": 280884520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__GetSystemMetrics@4": {
+        "va": 280884276,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__SetWindowPos@28": {
+        "va": 280884492,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_WindowGeometry@@YAXPAPAVWWindow@@PAUFRect@@PAUFPoint@@@Z"
+      ],
+      "stubs": [
+        "__imp__ClientToScreen@8",
+        "__imp__GetCursorPos@4",
+        "__imp__GetSystemMetrics@4",
+        "__imp__GetWindowRect@8",
+        "__imp__MoveWindow@24",
+        "__imp__ScreenToClient@8",
+        "__imp__SetWindowPos@28"
+      ],
+      "rebuilt_offset": 1584,
+      "rebuilt_address": 268440112,
+      "fields": [
+        [
+          16,
+          "abs",
+          "__imp__GetWindowRect@8"
+        ],
+        [
+          22,
+          "abs",
+          "__imp__GetSystemMetrics@4"
+        ],
+        [
+          107,
+          "abs",
+          "__imp__SetWindowPos@28"
+        ]
+      ],
+      "symbols": {
+        "__imp__GetWindowRect@8": 268440643,
+        "__imp__GetSystemMetrics@4": 268440642,
+        "__imp__SetWindowPos@28": 268440646
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a33fcc98473d8a6f540a2b78ff36614152a2147c29a8c6e96191cfa33fbb4cdb",
+      "inputs_sha256": "c6a297a92553c833dba9a901f46f2358be1f18ba4d02d4c6114d559d3a178e68"
+    }
+  },
+  {
+    "id": "versus-wcontrol-destructor",
+    "offset": 2185584,
+    "size": 100,
+    "inputs": [
+      "src/versus_window_control_destroy.cpp",
+      "src/versus_window_objects.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "??1WControl@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_control_destroy_70lx.obj src/versus_window_control_destroy.cpp",
+    "identification": "destructor installing the recorded WControl vtable 0x10c0f280",
+    "link_bindings": {
+      "__ehhandler$??1WControl@@UAE@XZ": {
+        "va": 280834696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7WControl@@6B@": {
+        "va": 281080448,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveItem@?$TArray@PAVWWindow@@@@QAEHABQAVWWindow@@@Z": {
+        "va": 278969696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1WWindow@@UAE@XZ": {
+        "va": 280053424,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ControlDestroy@@YAXPAVWDriverLabel@@0PAVWControl@@@Z"
+      ],
+      "stubs": [
+        "??1WWindow@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?DoDestroy@WWindow@@UAEXXZ",
+        "?GetLength@WWindow@@UAEHXZ",
+        "?GetText@WWindow@@UAE?AVFString@@XZ",
+        "?GetWindowClassName@WWindow@@UAEXPAG@Z",
+        "?OnDestroy@WWindow@@UAEXXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Serialize@WWindow@@UAEXAAVFArchive@@@Z",
+        "?SetText@WWindow@@UAEXPBG@Z",
+        "?Show@WWindow@@UAEXK@Z",
+        "?VirtualSlot0@WWindow@@UAEXXZ",
+        "?VirtualSlot13@WWindow@@UAEXXZ",
+        "?VirtualSlot14@WWindow@@UAEXXZ",
+        "?VirtualSlot15@WWindow@@UAEXXZ",
+        "?VirtualSlot16@WWindow@@UAEXXZ",
+        "?VirtualSlot17@WWindow@@UAEXXZ",
+        "?VirtualSlot18@WWindow@@UAEXXZ",
+        "?VirtualSlot19@WWindow@@UAEXXZ",
+        "?VirtualSlot20@WWindow@@UAEXXZ",
+        "?VirtualSlot21@WWindow@@UAEXXZ",
+        "?VirtualSlot22@WWindow@@UAEXXZ",
+        "?VirtualSlot23@WWindow@@UAEXXZ",
+        "?VirtualSlot24@WWindow@@UAEXXZ",
+        "?VirtualSlot25@WWindow@@UAEXXZ",
+        "?VirtualSlot26@WWindow@@UAEXXZ",
+        "?VirtualSlot27@WWindow@@UAEXXZ",
+        "?VirtualSlot28@WWindow@@UAEXXZ",
+        "?VirtualSlot29@WWindow@@UAEXXZ",
+        "?VirtualSlot30@WWindow@@UAEXXZ",
+        "?VirtualSlot31@WWindow@@UAEXXZ",
+        "?VirtualSlot32@WWindow@@UAEXXZ",
+        "?VirtualSlot33@WWindow@@UAEXXZ",
+        "?VirtualSlot34@WWindow@@UAEXXZ",
+        "?VirtualSlot35@WWindow@@UAEXXZ",
+        "?VirtualSlot36@WWindow@@UAEXXZ",
+        "?VirtualSlot37@WWindow@@UAEXXZ",
+        "?VirtualSlot38@WWindow@@UAEXXZ",
+        "?VirtualSlot39@WWindow@@UAEXXZ",
+        "?VirtualSlot40@WWindow@@UAEXXZ",
+        "?VirtualSlot41@WWindow@@UAEXXZ",
+        "?VirtualSlot42@WWindow@@UAEXXZ",
+        "?VirtualSlot43@WWindow@@UAEXXZ",
+        "?VirtualSlot44@WWindow@@UAEXXZ",
+        "?VirtualSlot45@WWindow@@UAEXXZ",
+        "?VirtualSlot46@WWindow@@UAEXXZ",
+        "?VirtualSlot47@WWindow@@UAEXXZ",
+        "?VirtualSlot48@WWindow@@UAEXXZ",
+        "?VirtualSlot49@WWindow@@UAEXXZ",
+        "?VirtualSlot4@WWindow@@UAEXXZ",
+        "?VirtualSlot50@WWindow@@UAEXXZ",
+        "?VirtualSlot51@WWindow@@UAEXXZ",
+        "?VirtualSlot52@WWindow@@UAEXXZ",
+        "?VirtualSlot53@WWindow@@UAEXXZ",
+        "?VirtualSlot54@WWindow@@UAEXXZ",
+        "?VirtualSlot55@WWindow@@UAEXXZ",
+        "?VirtualSlot8@WWindow@@UAEJIIJ@Z",
+        "?VirtualSlot9@WWindow@@UAEKIIJ@Z",
+        "?WndProc@WWindow@@UAEJIIJ@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$??1WControl@@UAE@XZ"
+        ],
+        [
+          29,
+          "abs",
+          "??_7WControl@@6B@"
+        ],
+        [
+          62,
+          "rel32",
+          "?RemoveItem@?$TArray@PAVWWindow@@@@QAEHABQAVWWindow@@@Z"
+        ],
+        [
+          78,
+          "rel32",
+          "??1WWindow@@UAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$??1WControl@@UAE@XZ": 268439992,
+        "?RemoveItem@?$TArray@PAVWWindow@@@@QAEHABQAVWWindow@@@Z": 268439856,
+        "??1WWindow@@UAE@XZ": 268439920
+      },
+      "exported_vtables": [
+        "??_7WControl@@6B@"
+      ]
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e75a7bf681d3936f57800d549a72cddd054eeb5c2cc07087797b78e3c672a0fc",
+      "inputs_sha256": "925a7c2dee657617d5f4db0ec34d495e77f0cbcb5fedb3afaf4473499634dfc6"
+    }
+  },
+  {
     "id": "versus-control-default-procedure",
     "offset": 2185696,
     "size": 59,
@@ -4188,6 +7241,106 @@
     "match": {
       "bytes_sha256": "9516779ceea93d1d319731218c1f89f1989535661d178d3304228dc5be459a27",
       "inputs_sha256": "ee5cf30f595dd695b29a2b8d5fa28ed01ed1a64e24e3263a46c30d8600d49dcc"
+    }
+  },
+  {
+    "id": "versus-wcontrol-register-class",
+    "offset": 2185760,
+    "size": 106,
+    "inputs": [
+      "src/versus_window_class_registration.cpp",
+      "src/versus_window_registration.h",
+      "src/versus_build.h",
+      "src/versus_native_subsystem.h",
+      "src/versus_native_class_init.h",
+      "src/versus_native_class_types.h",
+      "src/versus_name.h",
+      "src/unreal_types.h",
+      "src/versus_registration_arrays.h",
+      "src/versus_malloc.h",
+      "src/versus_arrays.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?RegisterWindowClass@WControl@@SAP6GJPAUHWND__@@IIJ@ZPBG1@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_class_registration_70lx.obj src/versus_window_class_registration.cpp",
+    "identification": "Window package function, versus: identified by its Win32 calls and by the recorded caller or vtable that reaches it",
+    "link_bindings": {
+      "__imp__GetClassInfoExW@12": {
+        "va": 281496584,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?hInstanceWindow@@3PAUHINSTANCE__@@A": {
+        "va": 281638744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z": {
+        "va": 280053008,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__RegisterClassExW@4": {
+        "va": 281496636,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ClassRegistration@@YAXPAPBGPAP6GJPAUHWND__@@IIJ@Z@Z"
+      ],
+      "stubs": [
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z",
+        "?hInstanceWindow@@3PAUHINSTANCE__@@A",
+        "?winGetSizeANSI@@YAHPBG@Z",
+        "?winToANSI@@YAPADPADPBGH@Z",
+        "__imp_?LoadIconX@@YGPAUHICON__@@PAUHINSTANCE__@@PBG@Z",
+        "__imp__GetClassInfoExW@12",
+        "__imp__RegisterClassExA@4",
+        "__imp__RegisterClassExW@4"
+      ],
+      "rebuilt_offset": 1152,
+      "rebuilt_address": 268439680,
+      "fields": [
+        [
+          55,
+          "abs",
+          "__imp__GetClassInfoExW@12"
+        ],
+        [
+          64,
+          "abs",
+          "?hInstanceWindow@@3PAUHINSTANCE__@@A"
+        ],
+        [
+          78,
+          "abs",
+          "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z"
+        ],
+        [
+          90,
+          "abs",
+          "__imp__RegisterClassExW@4"
+        ]
+      ],
+      "symbols": {
+        "__imp__GetClassInfoExW@12": 268439877,
+        "?hInstanceWindow@@3PAUHINSTANCE__@@A": 268439873,
+        "?StaticProc@WWindow@@SGJPAUHWND__@@IIJ@Z": 268439872,
+        "__imp__RegisterClassExW@4": 268439879
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "e1a4a61490244aec9389222206951fd76ac5e587e256902ef6247c2b0ba8bf0d",
+      "inputs_sha256": "9ada298d4c9087b4ae3d705eb791d7514b362d153a689b8da9f52c87c63318ec"
     }
   },
   {
@@ -4408,6 +7561,101 @@
     "match": {
       "bytes_sha256": "3d01aa0dff548eb59e771e1cc9b39cdf523746ce0c14b1d9eb841cc3490f360e",
       "inputs_sha256": "945a810e37e0ac18ca535ea27f79266f7f57692e35337c061a9418e91b15e316"
+    }
+  },
+  {
+    "id": "versus-ftreeitem-empty-children",
+    "offset": 2191184,
+    "size": 83,
+    "inputs": [
+      "src/versus_window_properties.cpp",
+      "src/versus_window_properties.h",
+      "src/versus_window_controls.h"
+    ],
+    "rebuilt_symbol": "?EmptyChildren@FTreeItem@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_window_properties_70lx.obj src/versus_window_properties.cpp",
+    "identification": "Window package property windows and tree items. The class hierarchy and layouts are what the constructors and vtable stores show; class names follow the role of each class and member names of unidentified words are placeholders.",
+    "link_bindings": {
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_5f20@@YAXPAPAXPAVWPropertiesBase@@PAVFTreeItem@@PAPBGPAPAVUStruct@@PAK@Z",
+        "?Driver_5ed0@@YAXPAVFPropertyItemBase@@0@Z",
+        "?Driver_5b50@@YAXPAVFTreeItem@@0@Z",
+        "?Driver_6200@@YAXPAUFPreferencesInfo@@0PAVFConfigItem@@@Z",
+        "?Driver_6080@@YAXPAPAXPAUFName@@PAPAVUStruct@@PAPBGPAVWWindow@@K@Z",
+        "?Driver_5a30@@YAXPAPAXPAUFName@@PAVWWindow@@@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??1WConfigProperties@@UAE@XZ",
+        "??1WItemBox@@UAE@XZ",
+        "??1WListBox@@UAE@XZ",
+        "??1WObjectProperties@@UAE@XZ",
+        "??1WProperties@@UAE@XZ",
+        "??1WPropertiesBase@@UAE@XZ",
+        "??1WWindow@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "??4FString@@QAEAAV0@PBG@Z",
+        "??HFString@@QBE?AV0@PBG@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?DoDestroy@WWindow@@UAEXXZ",
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A",
+        "?GConfig@@3PAVFConfigCache@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?OnDoubleClick@WProperties@@QAEXXZ",
+        "?OnSelectionChange@WProperties@@QAEXXZ",
+        "?PropertiesWindows@@3V?$TArray@PAVWProperties@@@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Slot2@WWindow@@UAEXXZ",
+        "?Slot3@WWindow@@UAEXXZ",
+        "?Slot4@WWindow@@UAEXXZ",
+        "?SnoopSlot0@FControlSnoop@@UAEXXZ",
+        "?SnoopSlot1@FControlSnoop@@UAEXXZ",
+        "?SnoopSlot2@FControlSnoop@@UAEXXZ",
+        "?SnoopSlot3@FControlSnoop@@UAEXXZ",
+        "?SuperProc@WListBox@@2P6GJPAUHWND__@@IIJ@ZA",
+        "?TreeSlot0@FTreeItemBase@@UAEXXZ",
+        "?TreeSlot1@FTreeItemBase@@UAEXXZ",
+        "?TreeSlot2@FTreeItemBase@@UAEXXZ",
+        "?TreeSlot3@FTreeItemBase@@UAEXXZ",
+        "?TreeSlot4@FTreeItemBase@@UAEXXZ",
+        "?Unused@FCommandTarget@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1648,
+      "rebuilt_address": 268440176,
+      "fields": [
+        [
+          58,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "?GMalloc@@3PAVFMalloc@@A": 268442721
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7367c1c43b8a65ed51f8016d99725c77096beb406eac2a2e02b0b04d2be61967",
+      "inputs_sha256": "d69c34c72d99a9f3211e17028b84ddb9e16a32d72a48b635b6ee529bead1cfdb"
     }
   },
   {
@@ -5119,6 +8367,621 @@
     "match": {
       "bytes_sha256": "f2433c01a9f5044c254d19ae5bcca85a69b56a6910b0181de7e380b035cc00a1",
       "inputs_sha256": "5d9a8a065049ea63d093e952fabec3a8b725a212e6d9de01670b14f892165b29"
+    }
+  },
+  {
+    "id": "versus-mem-cache-unhash",
+    "offset": 2227248,
+    "size": 76,
+    "inputs": [
+      "src/versus_mem_cache.cpp",
+      "src/versus_mem_cache.h",
+      "src/versus_core_misc.h"
+    ],
+    "rebuilt_symbol": "?Unhash@FMemCache@@QAEX_K@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_mem_cache_70l.obj src/versus_mem_cache.cpp",
+    "identification": "FMemCache, the engine's block cache: class named by the GCache callers and the recorded FMemCache::Get; the method is named from its role (DUMPCACHE command, CacheMemory/CacheItems tags, argument lists at the call sites), the free-space helpers' names are descriptive",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_mem_cache@@YAXPAVFMemCache@@0_KHPAXAAVFOutputDevice@@PBG@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Exec@Viewport@ParserLink@@QAEKPBGAAVFOutputDevice@2@@Z",
+        "?ExecCommand@ParserLink@@3QBGB",
+        "?ExecMacro@Viewport@ParserLink@@QAEXPBGAAVFOutputDevice@2@@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?Initialized@FName@@2KA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "__chkstk",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_callees": [
+      "versus-parse-command",
+      "versus-outputdevice-logf-text"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "686b45f533b790d3a686e991eeed8d03b543e202772e482a9e62ace1a4de3776",
+      "inputs_sha256": "79e2977a364cfc6d1f5473f3bad31286a735800219647b6c5b559fd245a603d8"
+    }
+  },
+  {
+    "id": "versus-mem-cache-init",
+    "offset": 2227328,
+    "size": 442,
+    "inputs": [
+      "src/versus_mem_cache.cpp",
+      "src/versus_mem_cache.h",
+      "src/versus_core_misc.h"
+    ],
+    "rebuilt_symbol": "?Init@FMemCache@@QAEXHHPAXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_mem_cache_70l.obj src/versus_mem_cache.cpp",
+    "identification": "FMemCache, the engine's block cache: class named by the GCache callers and the recorded FMemCache::Get; the method is named from its role (DUMPCACHE command, CacheMemory/CacheItems tags, argument lists at the call sites), the free-space helpers' names are descriptive",
+    "link_bindings": {
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BI@HPJHNKCF@?$AAC?$AAa?$AAc?$AAh?$AAe?$AAM?$AAe?$AAm?$AAo?$AAr?$AAy?$AA?$AA@": {
+        "va": 281284760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@KGGBPINH@?$AAC?$AAa?$AAc?$AAh?$AAe?$AAI?$AAt?$AAe?$AAm?$AAs?$AA?$AA@": {
+        "va": 281284784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckState@FMemCache@@QAEXXZ": {
+        "va": 280100544,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_mem_cache@@YAXPAVFMemCache@@0_KHPAXAAVFOutputDevice@@PBG@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Exec@Viewport@ParserLink@@QAEKPBGAAVFOutputDevice@2@@Z",
+        "?ExecCommand@ParserLink@@3QBGB",
+        "?ExecMacro@Viewport@ParserLink@@QAEXPBGAAVFOutputDevice@2@@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?Initialized@FName@@2KA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "__chkstk",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1104,
+      "rebuilt_address": 268439632,
+      "fields": [
+        [
+          41,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          48,
+          "abs",
+          "??_C@_1BI@HPJHNKCF@?$AAC?$AAa?$AAc?$AAh?$AAe?$AAM?$AAe?$AAm?$AAo?$AAr?$AAy?$AA?$AA@"
+        ],
+        [
+          63,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          72,
+          "abs",
+          "??_C@_1BG@KGGBPINH@?$AAC?$AAa?$AAc?$AAh?$AAe?$AAI?$AAt?$AAe?$AAm?$AAs?$AA?$AA@"
+        ],
+        [
+          431,
+          "rel32",
+          "?CheckState@FMemCache@@QAEXXZ"
+        ]
+      ],
+      "symbols": {
+        "?GMalloc@@3PAVFMalloc@@A": 268442542,
+        "??_C@_1BI@HPJHNKCF@?$AAC?$AAa?$AAc?$AAh?$AAe?$AAM?$AAe?$AAm?$AAo?$AAr?$AAy?$AA?$AA@": 268443820,
+        "??_C@_1BG@KGGBPINH@?$AAC?$AAa?$AAc?$AAh?$AAe?$AAI?$AAt?$AAe?$AAm?$AAs?$AA?$AA@": 268443796,
+        "?CheckState@FMemCache@@QAEXXZ": 268440208
+      },
+      "writable_strings": {
+        "??_C@_1BI@HPJHNKCF@?$AAC?$AAa?$AAc?$AAh?$AAe?$AAM?$AAe?$AAm?$AAo?$AAr?$AAy?$AA?$AA@": 24,
+        "??_C@_1BG@KGGBPINH@?$AAC?$AAa?$AAc?$AAh?$AAe?$AAI?$AAt?$AAe?$AAm?$AAs?$AA?$AA@": 22
+      }
+    },
+    "ltcg_callees": [
+      "versus-parse-command",
+      "versus-outputdevice-logf-text"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "19963774cf98bbd54d0eb84b3e9a26a9aae4b42d36f4c446ac02f3c716271938",
+      "inputs_sha256": "4c11294501b429f0750350193dc6ee66abdafcc93205bead3b538b7d923cad5a"
+    }
+  },
+  {
+    "id": "versus-mem-cache-flush-item",
+    "offset": 2227776,
+    "size": 120,
+    "inputs": [
+      "src/versus_mem_cache.cpp",
+      "src/versus_mem_cache.h",
+      "src/versus_core_misc.h"
+    ],
+    "rebuilt_symbol": "?FlushItem@FMemCache@@QAEPAUFCacheItem@1@PAU21@K@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_mem_cache_70l.obj src/versus_mem_cache.cpp",
+    "identification": "FMemCache, the engine's block cache: class named by the GCache callers and the recorded FMemCache::Get; the method is named from its role (DUMPCACHE command, CacheMemory/CacheItems tags, argument lists at the call sites), the free-space helpers' names are descriptive",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_mem_cache@@YAXPAVFMemCache@@0_KHPAXAAVFOutputDevice@@PBG@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Exec@Viewport@ParserLink@@QAEKPBGAAVFOutputDevice@2@@Z",
+        "?ExecCommand@ParserLink@@3QBGB",
+        "?ExecMacro@Viewport@ParserLink@@QAEXPBGAAVFOutputDevice@2@@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?Initialized@FName@@2KA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "__chkstk",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1552,
+      "rebuilt_address": 268440080,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_callees": [
+      "versus-parse-command",
+      "versus-outputdevice-logf-text"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "668bdddacf92810682b9c961058570bb3f1ad0e50986c1fc4e3ee9d9901066a9",
+      "inputs_sha256": "54079fbd9ce7e874e9e9e3e94b50dbcd470095ec11672866c82d0b43ebe486ae"
+    }
+  },
+  {
+    "id": "versus-mem-cache-check-state",
+    "offset": 2227904,
+    "size": 133,
+    "inputs": [
+      "src/versus_mem_cache.cpp",
+      "src/versus_mem_cache.h",
+      "src/versus_core_misc.h"
+    ],
+    "rebuilt_symbol": "?CheckState@FMemCache@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_mem_cache_70l.obj src/versus_mem_cache.cpp",
+    "identification": "FMemCache, the engine's block cache: class named by the GCache callers and the recorded FMemCache::Get; the method is named from its role (DUMPCACHE command, CacheMemory/CacheItems tags, argument lists at the call sites), the free-space helpers' names are descriptive",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_mem_cache@@YAXPAVFMemCache@@0_KHPAXAAVFOutputDevice@@PBG@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Exec@Viewport@ParserLink@@QAEKPBGAAVFOutputDevice@2@@Z",
+        "?ExecCommand@ParserLink@@3QBGB",
+        "?ExecMacro@Viewport@ParserLink@@QAEXPBGAAVFOutputDevice@2@@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?Initialized@FName@@2KA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "__chkstk",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1680,
+      "rebuilt_address": 268440208,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_callees": [
+      "versus-parse-command",
+      "versus-outputdevice-logf-text"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3d5e5201f070e0befbe51ef9036a7d7d108ea9e2800d06a3a44fbc704ce9f750",
+      "inputs_sha256": "3c3940a96ec58d3d8eaee63696ef9b76ee7df141798429fa2bb9e915d63afb90"
+    }
+  },
+  {
+    "id": "versus-mem-cache-create-new-free-space",
+    "offset": 2228048,
+    "size": 118,
+    "inputs": [
+      "src/versus_mem_cache_create.cpp",
+      "src/versus_mem_cache.h",
+      "src/versus_core_misc.h"
+    ],
+    "rebuilt_symbol": "?CreateNewFreeSpace@FMemCache@@QAEXPAE0PAUFCacheItem@1@1H@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_mem_cache_create_70l.obj src/versus_mem_cache_create.cpp",
+    "identification": "FMemCache, the engine's block cache: Create claims room for a block (called with GCache, an id, a size and an alignment; dumps the cache when nothing fits); CreateNewFreeSpace is a descriptive name for its helper",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_mem_cache_create@@YAPAEPAVFMemCache@@_KAAPAUFCacheItem@1@H@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Exec@Viewport@ParserLink@@QAEKPBGAAVFOutputDevice@2@@Z",
+        "?ExecCommand@ParserLink@@3QBGB",
+        "?ExecMacro@Viewport@ParserLink@@QAEXPBGAAVFOutputDevice@2@@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?Initialized@FName@@2KA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "__chkstk",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1104,
+      "rebuilt_address": 268439632,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_callees": [
+      "versus-parse-command",
+      "versus-outputdevice-logf-text",
+      "versus-mem-cache-exec"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0c2929494d8aff258f6a1a2aa22ac985567a5fbea018cc3c1b03291e5fc18590",
+      "inputs_sha256": "a80e9757141a995b8f7bd00630ca3bfcfc2b2e63ce9b7be075b71b75768c3f09"
+    }
+  },
+  {
+    "id": "versus-mem-cache-flush",
+    "offset": 2228176,
+    "size": 335,
+    "inputs": [
+      "src/versus_mem_cache.cpp",
+      "src/versus_mem_cache.h",
+      "src/versus_core_misc.h"
+    ],
+    "rebuilt_symbol": "?Flush@FMemCache@@QAEX_KKK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_mem_cache_70l.obj src/versus_mem_cache.cpp",
+    "identification": "FMemCache, the engine's block cache: class named by the GCache callers and the recorded FMemCache::Get; the method is named from its role (DUMPCACHE command, CacheMemory/CacheItems tags, argument lists at the call sites), the free-space helpers' names are descriptive",
+    "link_bindings": {
+      "?Unhash@FMemCache@@QAEX_K@Z": {
+        "va": 280099888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FlushItem@FMemCache@@QAEPAUFCacheItem@1@PAU21@K@Z": {
+        "va": 280100416,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_mem_cache@@YAXPAVFMemCache@@0_KHPAXAAVFOutputDevice@@PBG@Z"
+      ],
+      "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
+        "?Available@FName@@2V?$TArray@H@@A",
+        "?CreatePackage@UObject@@SAPAV1@PAV1@UFName@@1PBG@Z",
+        "?DriverClassA@@3VUClass@@A",
+        "?DriverClassB@@3VUClass@@A",
+        "?Escape@@YAXK@Z",
+        "?Escape@@YAXPAX@Z",
+        "?Exec@Viewport@ParserLink@@QAEKPBGAAVFOutputDevice@2@@Z",
+        "?ExecCommand@ParserLink@@3QBGB",
+        "?ExecMacro@Viewport@ParserLink@@QAEXPBGAAVFOutputDevice@2@@Z",
+        "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
+        "?GCRCTable@@3PAKA",
+        "?GCmdLine@@3PAGA",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GObjHash@UObject@@2PAPAV1@A",
+        "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?Initialized@FName@@2KA",
+        "?IsA@UObject@@QBEKPAVUClass@@@Z",
+        "?NameHash@FName@@2PAPAUFNameEntry@@A",
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
+        "?PackageClass_ResolveName@@3VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?Text_CR@@3QBGB",
+        "?Text_Comma@@3QBGB",
+        "?Text_Empty@@3QBGB",
+        "?Text_FArrayTag@@3QBGB",
+        "?Text_FStringTag@@3QBGB",
+        "?Text_LF@@3QBGB",
+        "?Text_NameNumber@@3QBGB",
+        "?Text_None@@3QBGB",
+        "?Text_Quote@@3QBGB",
+        "?Text_Space@@3QBGB",
+        "?Text_Tab@@3QBGB",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "__chkstk",
+        "__imp___vsnwprintf",
+        "__imp___wcsicmp",
+        "__imp___wcsnicmp",
+        "__imp___wtoi",
+        "__imp__memmove",
+        "__imp__wcschr",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncpy",
+        "__imp__wcsstr",
+        "__imp__wcstoul"
+      ],
+      "rebuilt_offset": 1824,
+      "rebuilt_address": 268440352,
+      "fields": [
+        [
+          140,
+          "rel32",
+          "?Unhash@FMemCache@@QAEX_K@Z"
+        ],
+        [
+          154,
+          "rel32",
+          "?FlushItem@FMemCache@@QAEPAUFCacheItem@1@PAU21@K@Z"
+        ],
+        [
+          251,
+          "rel32",
+          "?FlushItem@FMemCache@@QAEPAUFCacheItem@1@PAU21@K@Z"
+        ]
+      ],
+      "symbols": {
+        "?Unhash@FMemCache@@QAEX_K@Z": 268439552,
+        "?FlushItem@FMemCache@@QAEPAUFCacheItem@1@PAU21@K@Z": 268440080
+      }
+    },
+    "ltcg_callees": [
+      "versus-parse-command",
+      "versus-outputdevice-logf-text"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "07b278e0f85e99498091d4e35da3750a80c72955933b8a233cd9fd1daf473c2e",
+      "inputs_sha256": "5ee4ed4b90596e17c3deb67be98b6238f876084be6b155612e24ac896fe2f57d"
     }
   }
 ]

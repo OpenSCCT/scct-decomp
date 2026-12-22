@@ -1,0 +1,560 @@
+// versus_ds_audio_voice.cpp -- voice chat capture and playback through DirectSound and Speex
+//
+// The original file is DS\DSAudioVoice.cpp by its trace string. It was compiled without
+// optimisation. The functions that call link-time optimised code are in
+// versus_ds_audio_voice_link.cpp.
+#include "versus_ds_audio_voice.h"
+
+// The bytes AddCaptured has already put into the frame it is filling.
+static INT GPartialBytes;
+
+// Where the capture and read positions were at the previous notification.
+extern INT GLastCapture;
+extern INT GLastRead;
+
+// EnumVoiceDevice
+// The callback of DirectSoundCaptureEnumerateW: keeps the identifiers of up to 20 devices.
+int __stdcall EnumVoiceDevice(GUID *Id, const TCHAR *Description, const TCHAR *Module,
+                              void *Context)
+{
+    GUID *Device = 0;
+
+    if (Id) {
+        if (GVoiceDeviceCount >= 20)
+            return 1;
+        Device = &GVoiceDevices[GVoiceDeviceCount];
+        GVoiceDeviceCount++;
+        *Device = *Id;
+    } else {
+        if (GVoiceDeviceCount >= 20)
+            return 1;
+        Device = &GVoiceDevices[GVoiceDeviceCount];
+        GVoiceDeviceCount++;
+    }
+    return 1;
+}
+
+// RestoreBuffer
+// Restores a lost DirectSound buffer, waiting for the device. Returns 0 when it was lost.
+HRESULT RestoreBuffer(IDirectSoundBuffer *Buffer, INT *bRestored)
+{
+    HRESULT hr;
+    DWORD Status;
+
+    if (bRestored)
+        *bRestored = 0;
+    if (Buffer == 0)
+        return 1;
+    if ((hr = Buffer->GetStatus(&Status)) < 0)
+        return DXTraceW("DS\\DSAudioVoice.cpp", 186, hr, L"GetStatus", 1);
+    if (Status & 2) {
+        do {
+            hr = Buffer->Restore();
+            if (hr == (HRESULT)0x88780096)
+                Sleep(10);
+        } while ((hr = Buffer->Restore()) != 0);
+        if (bRestored)
+            *bRestored = 1;
+        return 0;
+    }
+    return 1;
+}
+
+// FVoiceChat::SetBitRate
+void FVoiceChat::SetBitRate(INT Quality)
+{
+    INT Rate = Quality * 1000 + 4000;
+
+    speex_encoder_ctl(Encoder, SPEEX_SET_ABR, &Rate);
+}
+
+// FVoiceChat::AddCaptured
+// Cuts captured sound into frames; a rest shorter than a frame waits for the next call.
+void FVoiceChat::AddCaptured(BYTE *Data, INT Count)
+{
+    INT Offset = 0;
+
+    if (GPartialBytes) {
+        if (Count >= VOICE_FRAME_BYTES - GPartialBytes) {
+            memcpy((BYTE *)WriteFrame->Samples + GPartialBytes, Data,
+                   VOICE_FRAME_BYTES - GPartialBytes);
+            FrameCount++;
+            WriteFrame->bFilled = 1;
+            WriteFrame = WriteFrame->Next;
+            Count -= VOICE_FRAME_BYTES - GPartialBytes;
+            Offset += VOICE_FRAME_BYTES - GPartialBytes;
+            GPartialBytes = 0;
+        } else {
+            memcpy((BYTE *)WriteFrame->Samples + GPartialBytes, Data, Count);
+            GPartialBytes += Count;
+            Count = 0;
+        }
+    }
+    while (Count >= VOICE_FRAME_BYTES) {
+        if (WriteFrame->bFilled == 0) {
+            memcpy(WriteFrame->Samples, Data + Offset, VOICE_FRAME_BYTES);
+            FrameCount++;
+            WriteFrame->bFilled = 1;
+            WriteFrame = WriteFrame->Next;
+            Count -= VOICE_FRAME_BYTES;
+            Offset += VOICE_FRAME_BYTES;
+        } else {
+            return;
+        }
+    }
+    if (Count && WriteFrame->bFilled == 0) {
+        memcpy(WriteFrame->Samples, Data + Offset, Count);
+        GPartialBytes = Count;
+    }
+}
+
+// FVoiceChat::GetCaptured
+// Takes the oldest captured frame. Returns -1 when there is none.
+INT FVoiceChat::GetCaptured(BYTE *Dest, INT Count)
+{
+    if (ReadFrame->bFilled == 1) {
+        memcpy(Dest, ReadFrame->Samples, Count);
+        FrameCount--;
+        ReadFrame->bFilled = 0;
+        ReadFrame = ReadFrame->Next;
+        return 0;
+    }
+    return -1;
+}
+
+// FVoiceChat::Capture
+// Reads what the capture buffer gained since the previous call.
+INT FVoiceChat::Capture()
+{
+    DWORD CaptureOffset;
+    DWORD SafePosition;
+    INT Moved;
+    INT Ready;
+    void *Head;
+    void *Upper;
+    DWORD HeadLength;
+    DWORD Size2;
+    BYTE Captured[VOICE_CAPTURE_BYTES];
+
+    if (CaptureBuffer == 0)
+        return -1;
+    CaptureBuffer->GetCurrentPosition(&CaptureOffset, &SafePosition);
+    Moved = CaptureOffset - GLastCapture;
+    if (Moved < 0)
+        Moved += CaptureBytes;
+    Ready = SafePosition - GLastRead;
+    if (Ready < 0)
+        Ready += CaptureBytes;
+    if (Ready <= 0)
+        return -1;
+    GLastCapture = CaptureOffset;
+    GLastRead = SafePosition;
+    if (CaptureBuffer->Lock(NextOffset, Ready, &Head, &HeadLength, &Upper, &Size2, 0) < 0) {
+        UnnamedDebugHook_2087a0(0);
+        return -1;
+    }
+    if ((INT)(HeadLength + Size2) <= VOICE_CAPTURE_BYTES) {
+        memcpy(Captured, Head, HeadLength);
+        if (Upper)
+            memcpy(Captured + HeadLength, Upper, Size2);
+    }
+    CaptureBuffer->Unlock(Head, HeadLength, Upper, Size2);
+    NextOffset += HeadLength + Size2;
+    NextOffset %= CaptureBytes;
+    if ((INT)(HeadLength + Size2) <= VOICE_CAPTURE_BYTES)
+        AddCaptured(Captured, HeadLength + Size2);
+    return 0;
+}
+
+// FVoiceChat::GetWritePointer
+// Where the next message of a channel goes, behind its header byte; null when the queue is full.
+BYTE *FVoiceChat::GetWritePointer(INT Channel)
+{
+    FVoiceChannel *C = &Channels[Channel];
+
+    if (C->Data == 0 || C->Count == VOICE_QUEUE_BYTES / VOICE_MESSAGE_BYTES)
+        return 0;
+    return C->Write + 1;
+}
+
+// FVoiceChat::AddMessage
+// Completes the message the caller wrote at GetWritePointer.
+void FVoiceChat::AddMessage(INT Channel, BYTE Header)
+{
+    FVoiceChannel *Target = &Channels[Channel];
+    BYTE *Limit;
+
+    *Target->Write = Header;
+    Target->Write += VOICE_MESSAGE_BYTES;
+    Limit = Target->Data + VOICE_QUEUE_BYTES;
+    if (Target->Write == Limit)
+        Target->Write = Target->Data;
+    Target->Count++;
+}
+
+// FVoiceChat::GetMessage
+// Takes the oldest message of a channel.
+BYTE *FVoiceChat::GetMessage(INT Channel, INT *Length)
+{
+    FVoiceChannel *Target = &Channels[Channel];
+    BYTE *Message;
+    BYTE *Limit;
+
+    if (Target->Data == 0 || Target->Count == 0)
+        return 0;
+    Message = Target->Read + 1;
+    *Length = *Target->Read;
+    Target->Read += VOICE_MESSAGE_BYTES;
+    Limit = Target->Data + VOICE_QUEUE_BYTES;
+    if (Target->Read == Limit)
+        Target->Read = Target->Data;
+    Target->Count--;
+    return Message;
+}
+
+// FVoiceChat::Stop
+// Frees every channel.
+void FVoiceChat::Stop()
+{
+    FVoiceChannel *Slot;
+
+    for (INT i = 0; i < VOICE_CHANNELS; i++) {
+        Slot = &Channels[i];
+        if (Slot->Data)
+            GMalloc->Free(Slot->Data);
+    }
+    UnkFunc_109042a0(Channels, sizeof(Channels));
+    bStarted = 0;
+}
+
+// FVoiceChat::FindChannel
+// The channel of a speaker, or VOICE_CHANNELS.
+DWORD FVoiceChat::FindChannel(_WORD ChatterId)
+{
+    for (DWORD i = 0; i < VOICE_CHANNELS; i++) {
+        if (Channels[i].ChatterId == ChatterId)
+            return i;
+    }
+    return VOICE_CHANNELS;
+}
+
+// FVoiceChat::Tick
+INT FVoiceChat::Tick()
+{
+    OpenDevice();
+    SendCaptured();
+    Receive();
+    return 0;
+}
+
+// FVoiceChat::CreateCaptureBuffer
+// Creates the 8 kHz mono capture buffer, its five notifications and the playback buffers.
+INT FVoiceChat::CreateCaptureBuffer()
+{
+    DSCBUFFERDESC dscbd;
+    INT i;
+
+    if (CaptureBuffer)
+        CaptureBuffer->Release();
+    CaptureBuffer = 0;
+    if (CaptureDevice) {
+        Format.wFormatTag = 1;
+        Format.nChannels = 1;
+        Format.nSamplesPerSec = 8000;
+        Format.wBitsPerSample = 16;
+        Format.nBlockAlign = Format.wBitsPerSample / 8 * Format.nChannels;
+        Format.nAvgBytesPerSec = Format.nBlockAlign * Format.nSamplesPerSec;
+        Format.cbSize = 0;
+        NotifyBytes = VOICE_FRAME_BYTES;
+        NotifyBytes -= NotifyBytes % Format.nBlockAlign;
+        CaptureBytes = NotifyBytes * VOICE_NOTIFICATIONS;
+        memset(&dscbd, 0, sizeof(dscbd));
+        dscbd.dwSize = sizeof(dscbd);
+        dscbd.dwBufferBytes = CaptureBytes;
+        dscbd.lpwfxFormat = &Format;
+        if (CaptureDevice->CreateCaptureBuffer(&dscbd, &CaptureBuffer, 0) < 0) {
+            UnnamedDebugHook_2087a0(0);
+            return -1;
+        }
+        if (CaptureBuffer->QueryInterface(IID_IDirectSoundNotify, (void **)&Notify) < 0) {
+            UnnamedDebugHook_2087a0(0);
+            return -1;
+        }
+        for (i = 0; i < VOICE_NOTIFICATIONS; i++) {
+            Positions[i].dwOffset = NotifyBytes * i + NotifyBytes - 2;
+            Positions[i].hEventNotify = CaptureEvent;
+        }
+        if (Notify->SetNotificationPositions(VOICE_NOTIFICATIONS, Positions) < 0) {
+            UnnamedDebugHook_2087a0(0);
+            return -1;
+        }
+    }
+    for (i = 0; i < VOICE_CHANNELS; i++)
+        Outputs[i].CreateBuffer();
+    return 0;
+}
+
+// FVoiceChat::StartCapture
+INT FVoiceChat::StartCapture()
+{
+    if (CaptureBuffer == 0)
+        return 0;
+    CaptureBuffer->GetCurrentPosition(&NextOffset, 0);
+    NextOffset -= NextOffset % NotifyBytes;
+    CaptureBuffer->Start(1);
+    CaptureBuffer->GetCurrentPosition(0, &ReadPosition);
+    return 0;
+}
+
+// FVoiceChat::GetSamples
+// Fills Dest with whole captured frames and stores the number of bytes written.
+INT FVoiceChat::GetSamples(BYTE *Dest, INT *Count)
+{
+    INT Written = 0;
+
+    while (Written < *Count) {
+        if (GetCaptured(Dest + Written, VOICE_FRAME_BYTES))
+            break;
+        Written += VOICE_FRAME_BYTES;
+    }
+    *Count = Written;
+    return 0;
+}
+
+// FVoiceChat::SetVolume
+void FVoiceChat::SetVolume(FLOAT Volume)
+{
+    if (Outputs) {
+        for (INT i = 0; i < VOICE_CHANNELS; i++)
+            Outputs[i].SetVolume(Volume);
+    }
+}
+
+// FVoiceBuffer::FVoiceBuffer
+FVoiceBuffer::FVoiceBuffer(FVoiceChat *InChat)
+{
+    QuietFrames = 0;
+    Read = Ring;
+    Write = Ring;
+    Count = 0;
+    unk_8d0 = 0;
+    Chat = InChat;
+}
+
+// FVoiceBuffer::Open
+// Creates the capture and playback buffers and starts them.
+INT FVoiceBuffer::Open()
+{
+    INT i;
+
+    if (Chat->CreateCaptureBuffer()) {
+        UnnamedDebugHook_2087a0(0);
+        return -1;
+    }
+    if (Chat->StartCapture()) {
+        UnnamedDebugHook_2087a0(0);
+        return -1;
+    }
+    for (i = 0; i < VOICE_CHANNELS; i++) {
+        if (Chat->Outputs[i].Reset()) {
+            UnnamedDebugHook_2087a0(0);
+            return -1;
+        }
+    }
+    return 0;
+}
+
+// FVoiceBuffer::GetFrame
+// Takes one frame out of the ring, or null when less than a frame is ready.
+BYTE *FVoiceBuffer::GetFrame()
+{
+    BYTE *Limit = Ring + sizeof(Ring);
+    INT Room;
+    BYTE *Frame;
+
+    if (Count == 0)
+        return 0;
+    if (Read < Write)
+        Room = Write - Read;
+    else
+        Room = Limit - Read;
+    if (Room < VOICE_FRAME_BYTES)
+        return 0;
+    Frame = Read;
+    Read += VOICE_FRAME_BYTES;
+    Count -= VOICE_FRAME_BYTES;
+    if (Read == Limit)
+        Read = Ring;
+    return Frame;
+}
+
+// FVoiceBuffer::DetectVoice
+// Passes a frame that has a loud sample, and up to five quiet frames behind it.
+BYTE *FVoiceBuffer::DetectVoice(BYTE *Frame)
+{
+    SWORD *Sample = (SWORD *)Frame;
+    SWORD *End = (SWORD *)(Frame + VOICE_FRAME_BYTES);
+
+    for (; Sample < End; Sample++) {
+        if (abs(*Sample) > 2000) {
+            QuietFrames = 0;
+            return Frame;
+        }
+    }
+    if (QuietFrames < 5) {
+        QuietFrames++;
+        return Frame;
+    }
+    return 0;
+}
+
+// FVoiceOutput::~FVoiceOutput
+FVoiceOutput::~FVoiceOutput()
+{
+    if (Buffer)
+        Buffer->Release();
+    Buffer = 0;
+}
+
+// FVoiceOutput::Update
+// Refills the part of the sound buffer that has been played.
+INT FVoiceOutput::Update()
+{
+    void *Head;
+    void *Upper;
+    DWORD FirstBytes;
+    DWORD Size2;
+    DWORD Current;
+    DWORD SafeCursor;
+    INT PlayStep;
+    INT WriteStep;
+    HRESULT hr;
+
+    if (bPlaying == 0)
+        return 0;
+    Head = Upper = 0;
+    FirstBytes = Size2 = 0;
+    Buffer->GetCurrentPosition(&Current, &SafeCursor);
+    PlayStep = Current - LastPlay;
+    if (PlayStep < 0)
+        PlayStep += BufferBytes;
+    WriteStep = SafeCursor - LastWrite;
+    if (WriteStep < 0)
+        WriteStep += BufferBytes;
+    if (WriteStep <= 0)
+        return -1;
+    LastPlay = Current;
+    LastWrite = SafeCursor;
+    hr = Buffer->Lock(NextOffset, WriteStep, &Head, &FirstBytes, &Upper, &Size2, 0);
+    if (hr >= 0) {
+        GetSamples((BYTE *)Head, FirstBytes);
+        if (Upper)
+            GetSamples((BYTE *)Upper, Size2);
+        Buffer->Unlock(Head, FirstBytes, Upper, Size2);
+        NextOffset += FirstBytes + Size2;
+        NextOffset %= BufferBytes;
+        return 0;
+    }
+    UnnamedDebugHook_2087a0(0);
+    return -1;
+}
+
+// FVoiceOutput::AddFrame
+void FVoiceOutput::AddFrame(BYTE *Data, INT Count)
+{
+    if (WriteFrame->bFilled == 0) {
+        memcpy(WriteFrame->Samples, Data, VOICE_FRAME_BYTES);
+        FrameCount++;
+        WriteFrame->bFilled = 1;
+        WriteFrame = WriteFrame->Next;
+    }
+}
+
+// FVoiceOutput::GetSamples
+// Copies queued frames to Dest. Clears it and returns -1 when no frame is ready.
+INT FVoiceOutput::GetSamples(BYTE *Dest, INT Count)
+{
+    INT Offset = 0;
+
+    if (Remainder) {
+        if (Count >= VOICE_FRAME_BYTES - Remainder) {
+            memcpy(Dest, (BYTE *)ReadFrame->Samples + Remainder, VOICE_FRAME_BYTES - Remainder);
+            FrameCount--;
+            ReadFrame->bFilled = 0;
+            ReadFrame = ReadFrame->Next;
+            Offset += VOICE_FRAME_BYTES - Remainder;
+            Count -= VOICE_FRAME_BYTES - Remainder;
+            Remainder = 0;
+        } else {
+            memcpy(Dest, (BYTE *)ReadFrame->Samples + Remainder, Count);
+            Remainder += Count;
+            Count = 0;
+        }
+    }
+    while (Count >= VOICE_FRAME_BYTES) {
+        if (ReadFrame->bFilled == 1) {
+            memcpy(Dest + Offset, ReadFrame->Samples, VOICE_FRAME_BYTES);
+            FrameCount--;
+            ReadFrame->bFilled = 0;
+            ReadFrame = ReadFrame->Next;
+            Offset += VOICE_FRAME_BYTES;
+            Count -= VOICE_FRAME_BYTES;
+        } else {
+            memset(Dest, 0, Count);
+            return -1;
+        }
+    }
+    if (Count) {
+        if (ReadFrame->bFilled == 1) {
+            memcpy(Dest + Offset, ReadFrame->Samples, Count);
+            Remainder = Count;
+        } else {
+            memset(Dest, 0, Count);
+            return -1;
+        }
+    }
+    return 0;
+}
+
+// FVoiceOutput::Reset
+// Silences the sound buffer and applies the subsystem's volume.
+INT FVoiceOutput::Reset()
+{
+    void *pDSLockedBuffer = 0;
+    DWORD dwDSLockedBufferSize;
+    HRESULT hr;
+
+    hr = RestoreBuffer(Buffer, 0);
+    if (hr < 0) {
+        UnnamedDebugHook_2087a0(0);
+        return -1;
+    }
+    Buffer->SetCurrentPosition(0);
+    unk_10 = 0;
+    hr = Buffer->Lock(0, BufferBytes, &pDSLockedBuffer, &dwDSLockedBufferSize, 0, 0, 0);
+    if (hr < 0) {
+        UnnamedDebugHook_2087a0(0);
+        return -1;
+    }
+    memset(pDSLockedBuffer, 0, dwDSLockedBufferSize);
+    Buffer->Unlock(pDSLockedBuffer, dwDSLockedBufferSize, 0, 0);
+    NextOffset = 0;
+    SetVolume(Subsystem->Volume);
+    return 0;
+}
+
+// FVoiceOutput::SetVolume
+// Converts a linear volume to hundredths of a decibel.
+void FVoiceOutput::SetVolume(FLOAT Volume)
+{
+    INT Decibels;
+
+    if (Volume < 0.00001f)
+        Volume = 0.00001f;
+    if (Volume > 1.f)
+        Volume = 1.f;
+    Decibels = (INT)(log(Volume) * 868.589f);
+    DeviceVolume = Decibels;
+    if (Buffer)
+        Buffer->SetVolume(DeviceVolume);
+}

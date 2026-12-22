@@ -1,0 +1,567 @@
+// versus_uniaudio_subsystem.h -- the Versus UNIAudio subsystem: classes and arrays
+//
+// Class, base and size come from the class registration, the named members from the properties
+// it registers. The DirectSound device object at 0x100 is not named by anything in the
+// executable: its name and its members' names are invented, and what is not understood is named
+// by offset.
+#ifndef VERSUS_UNIAUDIO_SUBSYSTEM_H
+#define VERSUS_UNIAUDIO_SUBSYSTEM_H
+
+#include "versus_build.h"
+#include "unreal_object.h"
+#include "unreal_math.h"
+#include "versus_static_mesh_arrays.h"
+
+typedef long HRESULT;
+typedef long LONG;
+struct GUID {
+    DWORD Data1;
+    _WORD Data2;
+    _WORD Data3;
+    BYTE  Data4[8];
+};
+
+class USound;
+class UModel;
+class ULevel;
+class FOutputDevice;
+class FVoiceChat;
+
+// An array without a capacity field; FSArray is the name its allocation tag gives.
+class FSArray {
+public:
+    void *Data;
+    INT ArrayNum;
+    ~FSArray()
+    {
+        if (Data) {
+            GMalloc->Free(Data);
+            Data = 0;
+        }
+        ArrayNum = 0;
+    }
+    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x11aa0
+    INT Add(INT Count, INT ElementSize);
+    INT AddZeroed(INT ElementSize, INT Count);              // RVA 0x53e20
+    void Empty()
+    {
+        ArrayNum = 0;
+        if (Data) {
+            GMalloc->Free(Data);
+            Data = 0;
+        }
+    }
+};
+
+extern const TCHAR FSArray_Tag[];                           // L"FSArray"
+extern const TCHAR FSArrayAddTag[];                         // L"FSArray::Add"
+extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, size_t Count);
+
+template<class T> class TSArray : public FSArray {
+public:
+    ~TSArray() { FSArray::Remove(0, ArrayNum, sizeof(T)); }
+    T &operator()(INT i) { return ((T *)Data)[i]; }
+    INT Num() const { return ArrayNum; }
+    INT Add(INT Count = 1)
+    {
+        INT Index = ArrayNum;
+        ArrayNum += Count;
+        INT Bytes = ArrayNum * sizeof(T);
+        if (!Data)
+            Data = Bytes > 0 ? GMalloc->Malloc(Bytes, FSArrayAddTag) : 0;
+        else
+            Data = GMalloc->Realloc(Data, Bytes, FSArray_Tag);
+        return Index;
+    }
+    INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
+    void Remove(INT Index)
+    {
+        T *Element = &(*this)(Index);
+        memmove(Element, Element + 1, (ArrayNum - Index - 1) * sizeof(T));
+        if (--ArrayNum == 0) {
+            GMalloc->Free(Data);
+            Data = 0;
+        } else {
+            Data = GMalloc->Realloc(Data, ArrayNum * sizeof(T), FSArray_Tag);
+        }
+    }
+};
+
+// A vector passed by value.
+// FAKEMATCH: the original is FVector, whose own copy constructor the shared header does not have.
+struct FVectorValue : public FVector {
+    FVectorValue(FLOAT InX, FLOAT InY, FLOAT InZ) : FVector(InX, InY, InZ) {}
+    FVectorValue(const FVector &V) { X = V.X; Y = V.Y; Z = V.Z; }
+    FVectorValue(const FVectorValue &V) { X = V.X; Y = V.Y; Z = V.Z; }
+};
+
+// The actor, as far as the subsystem reads it.
+class AActor : public UObject {
+public:
+    virtual ~AActor();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+    virtual void VirtualSlot45();
+    virtual void VirtualSlot46();
+    virtual void VirtualSlot47();
+    virtual void VirtualSlot48();
+    virtual void VirtualSlot49();
+    virtual void VirtualSlot50();
+    virtual void VirtualSlot51();
+    virtual void VirtualSlot52();
+    virtual void VirtualSlot53();
+    virtual void VirtualSlot54();
+    virtual void VirtualSlot55();
+    virtual void VirtualSlot56();
+    virtual void VirtualSlot57();
+    virtual FLOAT GetAmbientVolume(FLOAT Volume, FLOAT Radius);     // slot 58, invented name
+    virtual void VirtualSlot59();
+    virtual void VirtualSlot60();
+    virtual void VirtualSlot61();
+    virtual void VirtualSlot62();
+    virtual void VirtualSlot63();
+    virtual void VirtualSlot64();
+    virtual void VirtualSlot65();
+    virtual void VirtualSlot66();
+    virtual void VirtualSlot67();
+    virtual void VirtualSlot68();
+    virtual void VirtualSlot69();
+    virtual void VirtualSlot70();
+    virtual void VirtualSlot71();
+    virtual void VirtualSlot72();
+    virtual void VirtualSlot73();
+    virtual void VirtualSlot74();
+    virtual void VirtualSlot75();
+    virtual void VirtualSlot76();
+    virtual void VirtualSlot77();
+
+    BYTE      unk_28[0x58];
+    FVector   Location;                 // +0x80
+    BYTE      unk_8c[0x54];
+    FRotator  Rotation;                 // +0xe0
+    BYTE      unk_ec[0xac];
+    USound   *AmbientSound;             // +0x198
+    BYTE      unk_19c[0x8];
+    ULevel   *XLevel;                   // +0x1a4
+    BYTE      unk_1a8[0x14];
+    UObject  *Mesh;                     // +0x1bc
+    BYTE      unk_1c0[0xb0];
+    FLOAT     SoundRadius;              // +0x270
+    BYTE      unk_274[0x74];
+    DWORD     unk_2e8;                  // flag word
+};
+
+// The actor a local player controls.
+class APlayerController : public AActor {
+public:
+    virtual void VirtualSlot78();
+    virtual AActor *GetViewTarget();    // slot 79, invented name
+};
+
+class UViewport : public UObject {
+public:
+    BYTE               unk_28[0x8];
+    APlayerController *Actor;           // +0x30
+};
+
+struct FSoundSequence;
+
+// The sounds a sound object chooses from. The accessor stays a call in the executable.
+template<> class TArray<USound *> : public FArray {
+public:
+    USound *&operator()(INT Index);     // RVA 0xe59f0
+    INT Num() const { return ArrayNum; }
+};
+
+// The sound object, as far as the subsystem reads it.
+class USound : public UObject {
+public:
+    virtual ~USound();
+    virtual FLOAT GetDuration();        // slot 22
+
+    BYTE  unk_28[0x34];
+    INT   Handle;                       // +0x5c, 1 + the sample or stream index
+    DWORD Flags;                        // +0x60, SOUND_ values
+    FLOAT Volume;                       // +0x64
+    FLOAT Radius;                       // +0x68
+    TArray<USound *> Sounds;            // +0x6c, what a multiple sound chooses from
+    TArray<INT>      Choices;           // +0x78, a rate, surface type or repeat count for each
+};
+
+// A list of sounds played one after the other: 0x34 bytes.
+#pragma pack(push, 4)
+struct FSoundSequence {
+    USound *Sound;
+    INT     Index;
+    INT     Repeats;
+    AActor *Actor;                      // +0xc
+    INT     unk_10;
+    INT     Id;                         // +0x14
+    FLOAT   Volume;
+    FLOAT   Radius;
+    FLOAT   Pitch;                      // +0x20
+    DWORD   Flags;
+    FLOAT   unk_28;
+    DOUBLE  EndTime;                    // +0x2c
+};
+#pragma pack(pop)
+
+// COM interfaces, the methods used here only.
+struct IUnknown {
+    virtual HRESULT __stdcall QueryInterface(const GUID &Id, void **Object) = 0;
+    virtual DWORD __stdcall AddRef() = 0;
+    virtual DWORD __stdcall Release() = 0;
+};
+
+struct IDirectSoundBuffer : public IUnknown {
+    virtual HRESULT __stdcall GetCaps(void *Caps) = 0;
+    virtual HRESULT __stdcall GetCurrentPosition(DWORD *Play, DWORD *Write) = 0;
+    virtual HRESULT __stdcall GetFormat(void *Format, DWORD Size, DWORD *Written) = 0;
+    virtual HRESULT __stdcall GetVolume(LONG *Volume) = 0;
+    virtual HRESULT __stdcall GetPan(LONG *Pan) = 0;
+    virtual HRESULT __stdcall GetFrequency(DWORD *Frequency) = 0;
+    virtual HRESULT __stdcall GetStatus(DWORD *Status) = 0;
+    virtual HRESULT __stdcall Initialize(void *DirectSound, const void *Description) = 0;
+    virtual HRESULT __stdcall Lock(DWORD Offset, DWORD Bytes, void **First, DWORD *FirstBytes,
+                                   void **Second, DWORD *SecondBytes, DWORD Flags) = 0;
+    virtual HRESULT __stdcall Play(DWORD Reserved, DWORD Priority, DWORD Flags) = 0;
+    virtual HRESULT __stdcall SetCurrentPosition(DWORD Position) = 0;
+    virtual HRESULT __stdcall SetFormat(const void *Format) = 0;
+    virtual HRESULT __stdcall SetVolume(LONG Volume) = 0;
+    virtual HRESULT __stdcall SetPan(LONG Pan) = 0;
+    virtual HRESULT __stdcall SetFrequency(DWORD Frequency) = 0;
+    virtual HRESULT __stdcall Stop() = 0;
+    virtual HRESULT __stdcall Unlock(void *First, DWORD FirstBytes, void *Second,
+                                     DWORD SecondBytes) = 0;
+    virtual HRESULT __stdcall Restore() = 0;
+};
+
+struct IDirectSound3DBuffer : public IUnknown {
+    virtual HRESULT __stdcall GetAllParameters(void *Parameters) = 0;
+    virtual HRESULT __stdcall GetConeAngles(DWORD *Inside, DWORD *Outside) = 0;
+    virtual HRESULT __stdcall GetConeOrientation(FVector *Orientation) = 0;
+    virtual HRESULT __stdcall GetConeOutsideVolume(LONG *Volume) = 0;
+    virtual HRESULT __stdcall GetMaxDistance(FLOAT *Distance) = 0;
+    virtual HRESULT __stdcall GetMinDistance(FLOAT *Distance) = 0;
+    virtual HRESULT __stdcall GetMode(DWORD *Mode) = 0;
+    virtual HRESULT __stdcall GetPosition(FVector *Position) = 0;
+    virtual HRESULT __stdcall GetVelocity(FVector *Velocity) = 0;
+    virtual HRESULT __stdcall SetAllParameters(const void *Parameters, DWORD Apply) = 0;
+    virtual HRESULT __stdcall SetConeAngles(DWORD Inside, DWORD Outside, DWORD Apply) = 0;
+    virtual HRESULT __stdcall SetConeOrientation(FLOAT X, FLOAT Y, FLOAT Z, DWORD Apply) = 0;
+    virtual HRESULT __stdcall SetConeOutsideVolume(LONG Volume, DWORD Apply) = 0;
+    virtual HRESULT __stdcall SetMaxDistance(FLOAT Distance, DWORD Apply) = 0;
+    virtual HRESULT __stdcall SetMinDistance(FLOAT Distance, DWORD Apply) = 0;
+};
+
+struct IDirectSound3DListener : public IUnknown {
+    virtual HRESULT __stdcall GetAllParameters(void *Parameters) = 0;
+    virtual HRESULT __stdcall GetDistanceFactor(FLOAT *Factor) = 0;
+    virtual HRESULT __stdcall GetDopplerFactor(FLOAT *Factor) = 0;
+    virtual HRESULT __stdcall GetOrientation(FVector *Front, FVector *Top) = 0;
+    virtual HRESULT __stdcall GetPosition(FVector *Position) = 0;
+    virtual HRESULT __stdcall GetRolloffFactor(FLOAT *Factor) = 0;
+    virtual HRESULT __stdcall GetVelocity(FVector *Velocity) = 0;
+    virtual HRESULT __stdcall SetAllParameters(const void *Parameters, DWORD Apply) = 0;
+    virtual HRESULT __stdcall SetDistanceFactor(FLOAT Factor, DWORD Apply) = 0;
+    virtual HRESULT __stdcall SetDopplerFactor(FLOAT Factor, DWORD Apply) = 0;
+    virtual HRESULT __stdcall SetOrientation(FLOAT FrontX, FLOAT FrontY, FLOAT FrontZ, FLOAT TopX,
+                                             FLOAT TopY, FLOAT TopZ, DWORD Apply) = 0;
+    virtual HRESULT __stdcall SetPosition(FLOAT X, FLOAT Y, FLOAT Z, DWORD Apply) = 0;
+    virtual HRESULT __stdcall SetRolloffFactor(FLOAT Factor, DWORD Apply) = 0;
+    virtual HRESULT __stdcall SetVelocity(FLOAT X, FLOAT Y, FLOAT Z, DWORD Apply) = 0;
+    virtual HRESULT __stdcall CommitDeferredSettings() = 0;
+};
+
+struct IKsPropertySet : public IUnknown {
+    virtual HRESULT __stdcall Get(const GUID &Set, DWORD Id, void *Instance, DWORD InstanceBytes,
+                                  void *Data, DWORD DataBytes, DWORD *Returned) = 0;
+    virtual HRESULT __stdcall Set(const GUID &Set, DWORD Id, void *Instance, DWORD InstanceBytes,
+                                  void *Data, DWORD DataBytes) = 0;
+    virtual HRESULT __stdcall QuerySupport(const GUID &Set, DWORD Id, DWORD *Support) = 0;
+};
+
+#define DS3D_IMMEDIATE 0
+#define DS3D_DEFERRED 1
+#define DSBPLAY_LOOPING 1
+#define DSBSTATUS_PLAYING 1
+
+// DirectSound volumes are hundredths of a decibel below full volume.
+#define DSBVOLUME_MIN -10000
+#define DSBVOLUME_MAX 0
+
+// The range every volume setting is held to.
+#define MIN_VOLUME 0.00001f
+#define MAX_VOLUME 1.f
+
+// One playing sound: 0x68 bytes.
+struct FSoundSource {
+    USound              *Sound;
+    IDirectSoundBuffer  *Buffer;        // +0x4
+    IDirectSound3DBuffer *Buffer3D;
+    IKsPropertySet      *EAX;           // +0xc
+    AActor              *Actor;         // +0x10
+    INT                  unk_14;
+    FVector              Location;      // +0x18
+    INT                  unk_24;
+    BYTE                 unk_28[0x4];
+    FLOAT                Radius;        // +0x2c
+    BYTE                 unk_30[0x14];
+    FLOAT                Volume;        // +0x44
+    BYTE                 unk_48[0x8];
+    INT                  State;         // +0x50, ESourceState
+    DWORD                Flags;         // +0x54, SOURCE_ values
+    INT                  SlotId;        // +0x58, 0 when the source is free
+    INT                  unk_5c;
+    INT                  unk_60;
+    FSoundSequence      *Sequence;      // +0x64
+};
+
+enum ESourceState {
+    SOURCESTATE_Stopped = 0,
+    SOURCESTATE_Playing = 2
+};
+
+enum ESourceFlags {
+    SOURCE_Loop = 2,
+    SOURCE_Stream = 4,                  // played through a stream, not through Buffer
+    SOURCE_Music = 8                    // follows the music volume
+};
+
+// A sound whose samples are in memory: 0x28 bytes. Its first members describe a wave file.
+struct FSoundSample {
+    USound *Sound;
+    _WORD   FormatTag;                  // +0x4
+    _WORD   ChannelCount;
+    DWORD   SamplesPerSec;              // +0x8
+    DWORD   AvgBytesPerSec;
+    _WORD   BlockAlign;                 // +0x10
+    _WORD   BitsPerSample;
+    _WORD   ExtraBytes;
+    INT     Frequency;                  // +0x18
+    DWORD   Flags;                      // +0x1c, SOURCE_ values
+    DWORD   DataBytes;                  // +0x20
+    BYTE   *Data;                       // +0x24
+};
+
+// A sound that is read from its file while it plays: 0x28 bytes.
+struct FSoundStream {
+    IDirectSoundBuffer *Buffer;
+    INT                 FileIndex;      // +0x4
+    BYTE                unk_8[0x4];
+    INT                 bPlaying;       // +0xc
+    INT                 State;          // +0x10, ESourceState
+    BYTE                unk_14[0x8];
+    INT                 bReserved;      // +0x1c
+    void               *unk_20;
+    INT                 Frequency;      // +0x24
+};
+
+
+// Whether one remote player's voice is wanted and has a channel.
+struct FChatterState {
+    BYTE  ChatterId;
+    INT   bOpen : 1;            // +0x4
+    INT   bWanted : 1;
+    INT   unk_8;
+};
+
+template<class T> inline T Max(const T A, const T B)
+{
+    return A >= B ? A : B;
+}
+
+// How much of a sound walls let through.
+struct FSoundOcclusion {
+    INT   unk_0;
+    FLOAT LFRatio;
+    FLOAT RoomRatio;
+};
+
+// The DirectSound device object of the subsystem.
+class FSoundDevice {
+public:
+    void Shutdown();
+    UBOOL EnableEAX(UBOOL bEnable);
+    void SetRolloffFactor(FLOAT Factor);
+    UBOOL LoadSound(USound *Sound);
+    void UnloadSound(USound *Sound);
+    void SetVolume(FSoundSource *Source, FLOAT Volume);
+    void SetPitch(FSoundSource *Source, FLOAT Pitch);
+    void SetOcclusion(FSoundSource *Source, const FSoundOcclusion *Occlusion, FLOAT Volume);
+    void PlaySource(FSoundSource *Source);
+    void StopSource(FSoundSource *Source);
+    UBOOL IsFinished(FSoundSource *Source);
+    void ResumeSource(FSoundSource *Source);
+    INT OpenStream(USound *Sound);
+    void CloseUnusedStreams();
+    void ChangeVoiceChatter(BYTE Id, UBOOL bAdd);
+    void EnterVoiceChat(UViewport *Viewport);
+    void MuteVoiceChatter(BYTE Id, UBOOL bMute);
+    void UpdateVoiceChannels();
+
+    INT                      bInitialized;
+    INT                      unk_4;
+    TSArray<FSoundSource>    Sources;       // +0x8
+    TSArray<FSoundSample>    Samples;       // +0x10
+    TSArray<FSoundStream>    Streams;       // +0x18
+    INT                      unk_20;
+    IUnknown                *DirectSound;   // +0x24
+    IUnknown                *unk_28;
+    IDirectSound3DListener  *Listener;      // +0x2c
+    IUnknown                *unk_30;
+    IUnknown                *unk_34;
+    void                    *StreamThread;  // +0x38
+    IKsPropertySet          *EAX;           // +0x3c, the listener's EAX properties
+    TSArray<IUnknown *>      unk_40;
+    TSArray<FChatterState>   Chatters;      // +0x48
+    FVoiceChat              *Voice;         // +0x50
+    BYTE                     ChatterId;
+    FLOAT                    VoiceVolume;   // +0x58
+
+    BYTE                     ForcedSurface; // +0x5c, 0xff for none
+};
+
+class USubsystem : public UObject {
+public:
+    virtual ~USubsystem();
+    virtual void VirtualSlot22();
+};
+
+class FExec {
+public:
+    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
+};
+
+// The slots named here are the ones the recorded script functions of the actor call through.
+class UAudioSubsystem : public USubsystem, public FExec {
+public:
+    virtual ~UAudioSubsystem();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void RegisterSound(USound *Sound);                      // slot 26, invented name
+    virtual void UnregisterSound(USound *Sound);                    // slot 27, invented name
+    virtual void VirtualSlot28();
+    virtual void StopSound(AActor *Actor, USound *Sound);
+    virtual void VirtualSlot30();
+    virtual INT PlayMusic(USound *Song, FLOAT FadeInTime);          // slot 31, invented name
+    virtual void StopMusic(USound *Song, INT SongHandle, FLOAT FadeOutTime);
+    virtual void VirtualSlot33();
+    virtual USound *GetCurrentMusic();
+    virtual void VirtualSlot35();
+    virtual void ChangeVoiceChatter(BYTE Id, UBOOL bAdd);
+    virtual void EnterVoiceChat();
+    virtual void LeaveVoiceChat();
+    virtual void MuteVoiceChatter(BYTE Id, UBOOL bMute);
+    virtual UBOOL IsVoiceChatter(BYTE Id);                          // slot 40, invented name
+    virtual void OpenOwnVoice(UBOOL bOpen);                         // slot 41, invented name
+    virtual void VirtualSlot42();
+    virtual BYTE GetVoiceMask();
+    virtual void VirtualSlot44();
+    virtual UBOOL IsVoiceToSpeakers();
+    virtual void VirtualSlot46();
+    virtual void VirtualSlot47();
+    virtual void VirtualSlot48();
+    virtual void VirtualSlot49();
+    virtual void VirtualSlot50();
+    virtual void GetAllPlayingSounds(TArray<FVector> *SoundLocation, TArray<INT> *SoundIntensity);
+    virtual FLOAT GetSoundVolume();
+    virtual void SetSoundVolume(FLOAT Volume);
+    virtual FLOAT GetMusicVolume();
+    virtual void SetMusicVolume(FLOAT Volume);
+    virtual FLOAT GetAmbientVolume();
+    virtual void SetAmbientVolume(FLOAT Volume);
+    virtual FLOAT GetVoiceVolume();
+    virtual void SetVoiceVolume(FLOAT Volume);
+    virtual UBOOL IsEAXEnabled();
+    virtual void VirtualSlot61();
+    virtual void VirtualSlot62();
+    virtual void VirtualSlot63();
+    virtual void VirtualSlot64();
+    virtual void VirtualSlot65();
+    virtual void VirtualSlot66();
+    virtual void VirtualSlot67();
+    virtual void Mute();                                            // slot 68, invented name
+};
+
+class UUNIAudioSubsystem : public UAudioSubsystem {
+public:
+    virtual ~UUNIAudioSubsystem();
+    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
+    virtual void RegisterSound(USound *Sound);
+    virtual void UnregisterSound(USound *Sound);
+    virtual INT PlayMusic(USound *Song, FLOAT FadeInTime);
+    virtual void ChangeVoiceChatter(BYTE Id, UBOOL bAdd);
+    virtual void EnterVoiceChat();
+    virtual void MuteVoiceChatter(BYTE Id, UBOOL bMute);
+    virtual UBOOL IsVoiceChatter(BYTE Id);
+    virtual void OpenOwnVoice(UBOOL bOpen);
+    virtual void GetAllPlayingSounds(TArray<FVector> *SoundLocation, TArray<INT> *SoundIntensity);
+    virtual void SetSoundVolume(FLOAT Volume);
+    virtual void SetMusicVolume(FLOAT Volume);
+    virtual void SetAmbientVolume(FLOAT Volume);
+    virtual void Mute();
+    FLOAT GetPriority(UViewport *Listener, FVector Location, FLOAT Volume, FLOAT Radius,
+                      DWORD Flags);
+    USound *ChooseAtRandom(USound *Sound);
+    USound *ChooseBySurface(USound *Sound, AActor *Actor, FVector Location);
+    UBOOL PlaySequence(FSoundSequence *Sequence, FVectorValue Location);
+    UBOOL UpdateSequence(INT Index);
+    UBOOL StartSound(AActor *Actor, INT Id, USound *Sound, const FVector &Location, FLOAT Volume,
+                     FLOAT Radius, FLOAT Pitch, DWORD Flags, FLOAT unk_20, FLOAT unk_24,
+                     INT unk_28, FSoundSequence *Sequence);
+    void UpdateMusicVolume();
+    void StopSource(INT Index);
+
+    UViewport       *Viewport;          // +0x2c
+    BYTE             unk_30[0x14];
+    FVector          ListenerLocation;  // +0x44, guess
+    BYTE             unk_50[0x4];
+    USound          *CurrentMusic;      // +0x54
+    BYTE             unk_58[0x10];
+    TArray<AActor *> unk_68;
+    BYTE             unk_74[0x8c];
+    FSoundDevice     Device;            // +0x100
+    INT              MuteState;         // +0x160, 1 muted, 2 fading in
+    FLOAT            TargetSoundVolume; // +0x164, what unmuting fades back to
+    FLOAT            TargetMusicVolume; // +0x168
+    FLOAT            DopplerFactor;
+    FLOAT            MusicVolume;
+    FLOAT            AmbientVolume;
+    FLOAT            SoundVolume;
+    FLOAT            VoiceVolume;
+    FLOAT            TimeBetweenHWUpdates;
+    FLOAT            RollOff;
+    INT              Channels;
+    UBOOL            ReverseStereo;
+    UBOOL            UsePrecache;
+    UBOOL            UseEAX;
+    UBOOL            UseHardwareMixing;
+    UBOOL            DisablePitch;
+    UBOOL            LowQualitySound;
+    BYTE             unk_1a4[0x3c];
+};
+
+#endif

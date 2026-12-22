@@ -6996,6 +6996,72 @@
     }
   },
   {
+    "id": "versus-level-receive-voice-data-f8370",
+    "offset": 1016688,
+    "size": 23,
+    "inputs": [
+      "src/versus_level_voice_data.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?ReceiveVoiceData@ULevel@@QAEKPAEH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_level_voice_data_70lob1.obj src/versus_level_voice_data.cpp",
+    "identification": "Forwards a read of received voice data to the network driver object at offset 0xec, whose recorded Read function it calls. Its only caller is the voice chat code of DS\\DSAudioVoice.cpp. The class is guessed to be the level from its network driver and its time member at 0x190; the method name is invented.",
+    "link_bindings": {
+      "?Read@UnnamedNetOwner@@QAEKPAEH@Z": {
+        "va": 278852992,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_LevelVoiceData@@YAHPAVULevel@@PAEH@Z",
+        "?Driver_LevelSend@@YAHPAVULevel@@PAEH@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?Notify@UnnamedPlayer@@QAEHHH@Z",
+        "?RingBuffer_Timeout@@3NA",
+        "?UnkFunc_109ef430@UnnamedNetOwner@@QAGHPBXHPAVUnkConnection@@@Z",
+        "?UnnamedClass_cbc930_Static@@3VUClass@@A",
+        "?UnnamedClass_cc6ce8_Static@@3VUClass@@A",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "?appSeconds@@YANXZ"
+      ],
+      "rebuilt_offset": 1088,
+      "rebuilt_address": 268439616,
+      "fields": [
+        [
+          13,
+          "rel32",
+          "?Read@UnnamedNetOwner@@QAEKPAEH@Z"
+        ]
+      ],
+      "symbols": {
+        "?Read@UnnamedNetOwner@@QAEKPAEH@Z": 268439888
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-10ea50",
+      "versus-vd-ef580"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6198c59c3ed15c1266a09d689b13d9bbd12f05c1daa60da3aba33e912e291067",
+      "inputs_sha256": "8b47a905ea62ecd5c4c1f2afec5ff962e821712382561e1eb40cc3193e63d9b3"
+    }
+  },
+  {
     "id": "versus-vd-f8390",
     "offset": 1016720,
     "size": 89,
