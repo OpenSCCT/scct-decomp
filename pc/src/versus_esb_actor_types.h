@@ -1,4 +1,5 @@
-// versus_esb_actor_types.h -- the soft body actors of the SoftBody package and the bodies they build
+// versus_esb_actor_types.h -- the soft body actors of the SoftBody package and the bodies they
+// build
 //
 // Members of the actors carry the names of the script classes ESBPatchActor and ESBRopeActor.
 // The other members are named after what the code does with them. Virtual functions without a

@@ -37,7 +37,8 @@ FVector FRangeVector::GetRand() const
     return FVector(X.GetRand(), Y.GetRand(), Z.GetRand());
 }
 
-// Memory stack (UnMem.h).
+// Memory stack. The layout follows the retail code of FreeChunks (0x57830).
+// No evidence is on file for the names of the types and their members.
 struct FTaggedMemory { FTaggedMemory *Next; INT DataSize; BYTE Data[1]; };
 extern FTaggedMemory *FMemStack_UnusedChunks;   // static member FMemStack::UnusedChunks
 class FMemStack {
@@ -52,10 +53,10 @@ public:
 void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 {
     while (TopChunk != NewTopChunk) {
-        FTaggedMemory *RemoveChunk = TopChunk;
+        FTaggedMemory *Released = TopChunk;
         TopChunk = TopChunk->Next;
-        RemoveChunk->Next = FMemStack_UnusedChunks;
-        FMemStack_UnusedChunks = RemoveChunk;
+        Released->Next = FMemStack_UnusedChunks;
+        FMemStack_UnusedChunks = Released;
     }
     if (TopChunk) {
         Top = TopChunk->Data;
@@ -68,17 +69,17 @@ void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 extern FMemStack GMem;
 class FMemMark {
 public:
-    FMemMark(FMemStack &InMem) { Mem = &InMem; Top = Mem->Top; SavedChunk = Mem->TopChunk; }
+    FMemMark(FMemStack &InMem) { Mem = &InMem; Top = Mem->Top; MarkedChunk = Mem->TopChunk; }
     void Pop()
     {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
+        if (MarkedChunk != Mem->TopChunk)
+            Mem->FreeChunks(MarkedChunk);
         Mem->Top = Top;
     }
 private:
     FMemStack *Mem;
     BYTE *Top;
-    FTaggedMemory *SavedChunk;
+    FTaggedMemory *MarkedChunk;
 };
 
 class UClass;

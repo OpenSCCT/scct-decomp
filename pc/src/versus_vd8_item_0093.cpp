@@ -26,7 +26,9 @@ template <class T> inline T Max(const T A, const T B)
     return (A >= B) ? A : B;
 }
 
-// FMemStack (UE2 Core/UnMem.h).
+// Memory stack. The layout follows the retail code of FreeChunks (0x57830)
+// and AllocateNewChunk (0x577c0).
+// No evidence is on file for the names of the types and their members.
 class FMemStack
 {
 public:
@@ -67,7 +69,7 @@ template <class T> inline T *New(FMemStack &Mem, INT Count = 1)
     return (T *)Mem.PushBytes(Count * sizeof(T), 8);
 }
 
-// FArray / TArray (UE2 Core/UnTemplate.h).
+// Array: data pointer, element count and capacity.
 class FArray
 {
 public:

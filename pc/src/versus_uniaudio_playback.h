@@ -1,4 +1,5 @@
-// versus_uniaudio_playback.h -- the Versus UNIAudio subsystem with its playing and stopping virtuals
+// versus_uniaudio_playback.h -- the Versus UNIAudio subsystem with its playing and stopping
+// virtuals
 //
 // The classes of versus_uniaudio_subsystem.h, with the virtual functions between 0x202fe0 and
 // 0x206570 declared as the subsystem overrides them. Class, base and size come from the class

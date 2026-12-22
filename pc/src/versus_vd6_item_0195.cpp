@@ -1,5 +1,5 @@
 // Work item 0195: Versus RVA 0xe3c80-0xe3db3 (VC7.0 /GL, linked /LTCG).
-// FActorSceneNode methods (UE2 Engine/UnScene.cpp):
+// FActorSceneNode methods:
 //   0xe3c80: FActorSceneNode::FActorSceneNode
 //   0xe3cb0: FActorSceneNode::Render
 //   0xe3d90: FActorSceneNode::`scalar deleting destructor'
@@ -28,7 +28,8 @@ struct FVector { FLOAT X, Y, Z; };
 struct FRotator { INT Pitch, Yaw, Roll; };
 struct FMatrix { FLOAT M[4][4]; };
 
-// FMemStack / FMemMark (UE2 Core/UnMem.h).
+// Memory stack. The layout follows the retail code of FreeChunks (0x57830).
+// No evidence is on file for the names of the types and their members.
 class FMemStack
 {
 public:
@@ -57,18 +58,18 @@ public:
     {
         Mem = &InMem;
         Top = Mem->Top;
-        SavedChunk = Mem->TopChunk;
+        MarkedChunk = Mem->TopChunk;
     }
     void Pop()
     {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
+        if (MarkedChunk != Mem->TopChunk)
+            Mem->FreeChunks(MarkedChunk);
         Mem->Top = Top;
     }
 private:
     FMemStack *Mem;
     BYTE *Top;
-    FMemStack::FTaggedMemory *SavedChunk;
+    FMemStack::FTaggedMemory *MarkedChunk;
 };
 
 enum ETransformType
@@ -288,10 +289,10 @@ void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 {
     while (TopChunk != NewTopChunk)
     {
-        FTaggedMemory *RemoveChunk = TopChunk;
+        FTaggedMemory *Released = TopChunk;
         TopChunk = TopChunk->Next;
-        RemoveChunk->Next = UnusedChunks;
-        UnusedChunks = RemoveChunk;
+        Released->Next = UnusedChunks;
+        UnusedChunks = Released;
     }
     if (TopChunk)
     {

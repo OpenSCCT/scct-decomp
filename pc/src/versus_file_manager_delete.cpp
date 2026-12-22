@@ -142,6 +142,8 @@ public:
 extern const TCHAR AllFilesText[]; // "*"
 
 // FFileManagerGeneric::DeleteDirectory: deletes a directory's files and directories, then itself.
+// FAKEMATCH: the original's reason for these expansions is not known. The checks here emit nothing,
+// their tests are invented, and they stand where they make the link expand the calls retail does.
 UBOOL FFileManagerGeneric::DeleteDirectory(const TCHAR *Path, UBOOL RequireExists, UBOOL Tree)
 {
     check(Path);

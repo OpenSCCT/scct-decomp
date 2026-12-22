@@ -9256,7 +9256,14 @@
     },
     "match": {
       "bytes_sha256": "5e7487251d5bccca20c6995226061136ddd41ea1c9d5f1cfe1c30a2555942103",
-      "inputs_sha256": "50824ebf934da64d1e8bafef53107a7b2b5c45c3d01872a0d56be4f5ec81dbbf"
+      "inputs_sha256": "684e7f6a68c8d0109a6df42af5feb5d70199c2beafbb8312d574af2399db43bd"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -9279,7 +9286,14 @@
     },
     "match": {
       "bytes_sha256": "68a0f40bea86e8c4912e0e550805bbf8ecc4600e00b4b781f27b1dc001123264",
-      "inputs_sha256": "18f49463750a6fbda83b369996be9cab1789eeca18f536c3551f4808b8c0be33"
+      "inputs_sha256": "f2fc9cf8de204e84190be7d9039d555f87b285992c29d93fa622192f255790e3"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -9452,7 +9466,14 @@
     },
     "match": {
       "bytes_sha256": "54e73d7a515b066d6abfdcacf348bab6806a231f83af1ff53ea151841a64cadd",
-      "inputs_sha256": "f49d25a2db1ef4de9a74db621d4b222cf52f73d5c4d2272a3198a8ed8d922fca"
+      "inputs_sha256": "59d925eb4f02b239d51e37ada4d6c4b887899c1375456fce61c66de32792e170"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -9475,7 +9496,14 @@
     },
     "match": {
       "bytes_sha256": "ea1e38acaf14a8118dae5d2b502714e9743e2ca29e9d29bac76e27a4f975aeb7",
-      "inputs_sha256": "f1007c54831aa3261ba60285d8c6d146a07df1f2937737cc8ef84202832f95de"
+      "inputs_sha256": "e0835be6cbcdf3a5e144801fbd6735ebba6574cba4c5cfcfa526c5716d27d8c0"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -9547,7 +9575,14 @@
     },
     "match": {
       "bytes_sha256": "ffc1dfb7797add4ef43c5b24af22b387c4fae915ac94513359366851a7ae611c",
-      "inputs_sha256": "7f3e4c6e8a8f0d9d89e6161c14494d7a8a0ec7936b754e042626a8831e5d79d3"
+      "inputs_sha256": "4e9609c2dcaaa5869c75e1891c92d6b40420d9d20b56bb937863bb422e35a9f0"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -9709,7 +9744,6 @@
     "id": "versus-owned-map-destructor-235bd0",
     "offset": 2317264,
     "size": 180,
-    "coff_alignment": 16,
     "inputs": [
       "src/versus_owned_map_destroy.cpp",
       "src/versus_build.h",
@@ -9717,72 +9751,89 @@
     ],
     "rebuilt_symbol": "??1TOwnedMap@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_owned_map_destroy.obj src/versus_owned_map_destroy.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_owned_map_destroy_6gx.obj src/versus_owned_map_destroy.cpp",
     "identification": "One of 8 copies with identical bytes apart from call displacements, the vtable address and the frame handler address (the others at file offsets 0x2413b0, 0x2415d0, 0x2639c0, 0x263c50, 0x263ee0, 0x264170, 0x26ae20); AGENTS.md decision 4. Destructor of a class that has its own vtable and a red-black tree map at +4: it installs the vtable, calls the virtual member at slot 3 with the tree's first position and its head (the range erase that deletes every mapped object), then destroys the tree (erases the nodes, releases the head node). 12.00.8804 keeps the two saved this pointers in separate frame slots only when the map is a base class of the object, so the class derives from the map; the virtual call survives only when it is made from an inline member, here Clear. The copies differ in vtable and subtree eraser, so the original is most likely one class template instantiated per mapped type; it is written here once as a plain class. Every type, member and function name is invented. MATCH-PENDING: the tree destructor spells the clearing loop a second time, marked FAKEMATCH in versus_owned_map.h, because retail releases each node directly here and through the Deallocate member in the range erase.",
+    "coff_alignment": 16,
     "link_bindings": {
       "$L542": {
         "va": 280772815,
-        "basis": "The function pushes its own frame handler for its exception states."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "__except_list": {
         "va": 0,
-        "basis": "The x86 SEH chain is addressed at FS offset zero."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_7TOwnedMap@@6B@": {
         "va": 280891892,
-        "basis": "Vtable the destructor installs at +0; differs per copy."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?Begin@FTree@@QAE?AUFTreeCursor@@XZ": {
         "va": 280190720,
-        "basis": "Retail call returning the tree's first position into the argument slot; the unit tree-begin-235f00."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?EraseBranch@FTree@@QAEXPAUFTreeNode@@@Z": {
         "va": 280190816,
-        "basis": "Retail call erasing the right subtree; differs per copy."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?ReleaseTreeNode@@YGXPAX@Z": {
         "va": 279385360,
-        "basis": "Retail calls releasing a node and the head node."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
     },
     "match": {
       "bytes_sha256": "fa4eaec33b118297736b3bd123403cdffe613151ac44850d2395d3ccad5ef015",
-      "inputs_sha256": "507c3b2dce2901ccce1be55a3ec30d45d243528d28e11314d715d00cca39908b"
+      "inputs_sha256": "31d2b1fe6ebde29e03520579af16f80a7ecc3918d5e9a9409c8f3c84f67d0000"
     }
   },
   {
     "id": "versus-ubi-tree-destructor-235c90",
     "offset": 2317456,
     "size": 133,
-    "rebuilt_symbol": "??1UbiTree@@QAE@XZ",
     "inputs": [
       "src/versus_ubi_tree_destructor.cpp"
     ],
+    "rebuilt_symbol": "??1UbiTree@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_ubi_tree_destructor.obj src/versus_ubi_tree_destructor.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_ubi_tree_destructor_6gx.obj src/versus_ubi_tree_destructor.cpp",
     "identification": "One of 13 copies of one function in the retail image (this one at VA 0x10b35c90), identical apart from the call targets and the frame handler address; the one source is recorded at every copy. Destructor of a red-black tree in the ubi.com library: when the node count at +4 is not zero it frees every node below the header's root (the right subtree through the recursive member, then along the left links), points the header's left and right links at the header, clears the root and the count; the destructor of the base at offset 0 then frees the header node. The one unwind state runs that base destructor (the retail funclet of the first copy jumps to a function at 0x10bbe020 that takes the pointer at +0 of the object), and no state is stored before the header is freed, which the source gives as a release function declared not to throw. guess: this is STLport's _Rb_tree, whose node layout and store order agree. The class, member and function names are descriptive and invented.",
     "coff_alignment": 16,
     "link_bindings": {
       "$L360": {
         "va": 280772840,
-        "basis": "The function pushes its own frame handler; the address is the operand of that push in this copy."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "__except_list": {
         "va": 0,
-        "basis": "The x86 SEH chain is addressed at FS offset zero."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?EraseBranch@UbiTree@@QAEXPAUUbiTreeNode@@@Z": {
         "va": 280190816,
-        "basis": "The recursive subtree release called for each right child; the target is read from the call operand in this copy."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?UbiReleaseNode@@YGXPAX@Z": {
         "va": 279385360,
-        "basis": "The node release function both calls in this copy reach; it removes its one argument."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
     },
     "match": {
       "bytes_sha256": "62d7743de9ac98cbf80251ded50c1e88e8616832a1176cc176236b70f1e81e3b",
-      "inputs_sha256": "05d23dcafbee3410d148c21868e6ecc1d44144dfedc8afe983ff7b3f8bb03710"
+      "inputs_sha256": "16fc5ad5ba4eac9ba098338e0f5f98d73bfc8d5e883e6e2a4d6f1f195504607a"
     }
   },
   {
@@ -9880,7 +9931,14 @@
     },
     "match": {
       "bytes_sha256": "503427b43caf56af0b45a8f2747f15a365f13cda15889922ce9fc99c4b625eb4",
-      "inputs_sha256": "42e6b43a8119281745e2d565f70b962903fdfa9e63bda4dc8352c5cc9dc53fd5"
+      "inputs_sha256": "964c3e910c403887b8c441e46df32d1d6c3c78182405e6554a689e6718fc71b6"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -9921,7 +9979,14 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "9c375493fe6e8516cd7ebdc429fa91c81045e81d62b4225dc8b83f1e3b160f39",
-      "inputs_sha256": "101c318376199297c2c15f8028a7a61ff57d0003dd7315ac6f43a1efe75802f0"
+      "inputs_sha256": "0b2aa099fc1febc77dd05fb85ab74b307d9fc330ef6befdffe93796b63466039"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -9978,7 +10043,14 @@
     "identification": "Direct call at retail VA 0x10b35c3c. Frees the right subtree recursively and walks the left branch until null.",
     "match": {
       "bytes_sha256": "415456722b87e24af3b23b7e8811014fb25dce6bf07234ef411546503aba5a24",
-      "inputs_sha256": "215db12df07da16462c12d1aa38d4a8f37e84ec1427bb7b10d13f3881511763f"
+      "inputs_sha256": "86fa6fcfc42b44a420d8c4533d863d57db85b570f4d4b565b5c4250d49de814a"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -9996,7 +10068,14 @@
     "identification": "Direct call at retail VA 0x10b35ed1. Relinks the replacement node, updates the root and extremes, and restores red-black tree colors and balance. The one NOP following the final return aligns the next independently identified function and is excluded from coverage. Majority choice, not evidence: the colour tree node is the shared struct ColorNode of campaign_color_node.h (color, parent, left, right); ColorNode is an invented name.",
     "match": {
       "bytes_sha256": "b125733f49e456337190e0d98b19966457b83d6e6d999f5c69243221677db604",
-      "inputs_sha256": "2d0e8bbe3e75bd5e1a7873fc01ef42de42bc025d713d7c881c4fcce9f0ec12b5"
+      "inputs_sha256": "616d4bda5c1803cae67dab301bb3df0c15a3f537afae77a6bb7fabbba2a0703f"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -10534,7 +10613,15 @@
     },
     "match": {
       "bytes_sha256": "a43eca30b339c01c76988945770c48653211be49113c53f24915f05282da6ebe",
-      "inputs_sha256": "6396970aedff49714c0a0ea94d4436b9b064f6d6a0485ac5ac149fffa66fac4e"
+      "inputs_sha256": "647b77ffa45eb736a2746bb222be39aa8ce058bf30d051a071929f4e34d28bd9"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
     }
   },
   {
@@ -10610,7 +10697,15 @@
     },
     "match": {
       "bytes_sha256": "635f4bf56c30b8b58faa64be05ffd3c0b0962f0db2b9b5698d681267d5cc5eff",
-      "inputs_sha256": "f0ab88e6181bc0ba68d422673d9036173088e1870403fe1fdcabec8981bba336"
+      "inputs_sha256": "33a68e85847a3da655d350c34862272343558e414dc4c3b7ab95f7c983a995ff"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
     }
   },
   {
@@ -10645,7 +10740,15 @@
     },
     "match": {
       "bytes_sha256": "7d938c79c0284a60c2d5829f6ae163b1ecb1fcaec438016f2d49fce62ac15eb5",
-      "inputs_sha256": "2943ccda89522a578eb350aae13f5d7d73ed43e82ceec3e8673cf846a838f5bb"
+      "inputs_sha256": "68dbc48fba86501d8561e03bd01672813058d50536bc431fc076113c8f9c00fa"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
     }
   },
   {
@@ -10680,7 +10783,15 @@
     },
     "match": {
       "bytes_sha256": "0f733f4756798156c87b7034bc4776b5fd336eb8174dfa63d13f2984c5b4b691",
-      "inputs_sha256": "af14e6200465d6f31287f80c36e49967c974cf50495e6b6b56456ecfec0f25b0"
+      "inputs_sha256": "cdc551be6a9b4acc1553379d092cbec9f123206ffe99ddfb1bc5649bd0db0ccf"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
     }
   },
   {
@@ -10722,7 +10833,15 @@
     },
     "match": {
       "bytes_sha256": "930e97fe3753cdcc8d5d27b72514ef3be6eda2bed5bc55f1da8fc3662bfe4eaa",
-      "inputs_sha256": "fcd3c3aaa790033c0c2b2a8d212de4fb4107c2d7c614e76298ba968190cf1386"
+      "inputs_sha256": "2bdbf0b62b56d0234ab82a8973731df71e69b087b5ccd94801518e3442cdbab7"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
     }
   },
   {
@@ -11560,6 +11679,158 @@
     "match": {
       "bytes_sha256": "f255b11098e2f6630490f6b2055b484307638a582c235ccd84cf43f43c79a342",
       "inputs_sha256": "01f218466350398b92a48ca5e125350bb8a0dc560fb1a9edf5f4d520f69f0646"
+    }
+  },
+  {
+    "id": "versus-cd-key-handle-challenge",
+    "offset": 2324144,
+    "size": 1202,
+    "inputs": [
+      "src/versus_ubi_cd_key_challenge_answer.cpp",
+      "src/versus_ubi_cd_key_process.h",
+      "src/versus_ubi_message_buffer.h",
+      "src/versus_ubi_cd_key_data.h",
+      "src/versus_stlport_containers.h",
+      "src/versus_stlport_string.h",
+      "src/versus_stlport_node_alloc.h",
+      "src/versus_stlport_lock.h",
+      "src/versus_stlport_tree.h"
+    ],
+    "rebuilt_symbol": "?HandleChallenge@CCDKeyProcess@@QAEXKPBUUbiAddress@@AAVclDataList@@@Z",
+    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX //Gz /c /Folocal/versus_ubi_cd_key_challenge_answer_6xgz.obj src/versus_ubi_cd_key_challenge_answer.cpp",
+    "identification": "CCDKeyProcess::HandleChallenge: answers a CD key server's challenge with the activation or authorization request it was asked for. The class name is in the type information; the member's name is invented after its role in HandleMessage (0x2373a0), which calls it for message kind 1.",
+    "system_headers": {
+      "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
+      "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
+      "exception": "cc85e60feeadb10a118b3602d986ebdc2b99f128b57b21e4e0b126a44f31a1df",
+      "stddef.h": "e1f01be414a7b8f46cb48ec1b38a19a52b26d1b1ca634a1108cc2284a0708c34",
+      "stdexcpt.h": "805cd6282c38a5ae7dc9ea8394da0ec9c8e9cf4240c6149ac7439e2de183ccce",
+      "string.h": "93620a266b685d6446e171d47e0db5d076280ba2eb0a1179347be46092ea0513",
+      "time.h": "bdb95ea8990bc6bd927ea8c07641a96b95a4050be65525df55968b8effc9e68f",
+      "use_ansi.h": "4a9b60b6bc4597d6432efe876b26003f6734c7e37c7e0d9ae5151aa4e7a4efdc",
+      "xstddef": "715e52c15f60a1badf7eebdae80c99f0549e70023b7189565683b33e160ce40e",
+      "yvals.h": "4eb24ff0e7da32c7559a165ac532c5ac1736dde8ab8ad4a66e98fa9d6152b6b2"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "$L5460": {
+        "va": 280774058,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataList@@7BclData@@@": {
+        "va": 280892116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_8clDataList@@7B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892108,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clData@@6B@": {
+        "va": 280892084,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$list@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QAE@ABV?$Allocator@PAVclData@@@ExtAlloc@@@Z": {
+        "va": 280206528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6BclData@@@": {
+        "va": 280892052,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7clDataList@@6B?$clPointerList@PAVclData@@@@@": {
+        "va": 280892024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetByte@clDataList@@QBE_NAAEI@Z": {
+        "va": 280436112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetList@clDataList@@QBE_NAAV1@I@Z": {
+        "va": 280434784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TakeChallengeKind@CCDKeyProcess@@QAEGK@Z": {
+        "va": 280203824,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetShort@clDataList@@QBE_NAAGI@Z": {
+        "va": 280435856,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?OnAuthorization@CCDKeyProcess@@QAEXABUCdKeyResult@@PBUUbiAddress@@PBE@Z": {
+        "va": 280205792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveRequest@CCDKeyProcess@@QAEXK@Z": {
+        "va": 280202304,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetData@clDataList@@QBEPAVclData@@I@Z": {
+        "va": 280436608,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiAllocate@@YGPAXI@Z": {
+        "va": 279385296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetBytes@clDataList@@QBE_NPAXII@Z": {
+        "va": 280436352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7?$clPointerList@PAVclData@@@@6B@": {
+        "va": 280891996,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Hash@CCDKeyProcess@@QAE_NPBXI0IPAE@Z": {
+        "va": 280205600,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SendAuthorization@CCDKeyProcess@@QAEXKPBUUbiAddress@@PBE1@Z": {
+        "va": 280200960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?OnActivation@CCDKeyProcess@@QAEXABUCdKeyResult@@PBUUbiAddress@@PBE2@Z": {
+        "va": 280205776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SendActivation@CCDKeyProcess@@QAEXKPBUUbiAddress@@PBE1@Z": {
+        "va": 280200544,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UbiRelease@@YGXPAX@Z": {
+        "va": 279385360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?begin@?$list@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QAE?AU?$_List_iterator@PAVclData@@@2@XZ": {
+        "va": 280206560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveAll@?$clPointerList@PAVclData@@@@UAEXXZ": {
+        "va": 280358400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$_List_base@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QAE@XZ": {
+        "va": 280216016,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "//Gz"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "42be57a9f27ac1796e2e6ea4cee7dd89ceba9d853f29f16d8f318fcc837410ba",
+      "inputs_sha256": "dfbf9da65e0bcab18cf03b7e2884dd6dd7b44235db3fd62047edac4506df6f3d"
     }
   },
   {
@@ -13819,7 +14090,14 @@
     },
     "match": {
       "bytes_sha256": "299f29218851568b75764978f4ae26d744235ea2698207d8a15ce0563c98e6aa",
-      "inputs_sha256": "741fd7f3c682f0ac130490c4a45a1dc3c6732d8fe608f8cf08e6b5dd7340a972"
+      "inputs_sha256": "47b5c486aeb3fb9cf09268d785e7e538f8f26613bd624dc5205fa5d2d84b97fe"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -13900,7 +14178,15 @@
     },
     "match": {
       "bytes_sha256": "033c9e2bd37eb6a63018813ddf536574f5eb5ba6666a6647445bae78335e111c",
-      "inputs_sha256": "98725bc17fd0ecaa593f33f5f9671460c5c99fec91386c3a23a4e1ef9fc340da"
+      "inputs_sha256": "04eacc5f18127712b09faca645c050573bf2bdf5f5f7987eec722406b6e6d02d"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
     }
   },
   {
@@ -14147,7 +14433,14 @@
     },
     "match": {
       "bytes_sha256": "6ee138b606d1c09f5acc6feb3f7b8d3512cf88808a4453268f79284ebee5c538",
-      "inputs_sha256": "3192af8df460f043cbb4450c4cffb53f4d1bfb539aa4ca02ff343d8034b0dbb8"
+      "inputs_sha256": "3d24b7a3aff1f797e0a0ff347673936c3c85c98c6484e5693e6f653b4df95b92"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -14255,7 +14548,14 @@
     },
     "match": {
       "bytes_sha256": "77a0df4c152a7b9f602f6daee74ef04d0f492e639a8e60390d72c71f7ffd267c",
-      "inputs_sha256": "fccf843eef399e2863060d571c84490a67420889dba314f19c0c83fe7ff9b640"
+      "inputs_sha256": "e31053e06a6d7427b38caecb788f93f2c5c7d5e024dd8bfa87f306c89d5a2013"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -14283,7 +14583,14 @@
     },
     "match": {
       "bytes_sha256": "a7da41ce7a4d7b9343da6d5817506c298bd157de4801f222f4996eb5903f9170",
-      "inputs_sha256": "8f67b22484c6b9e4b1e88a65c45ea34b2a16360ca8642f672443482585bdf2a7"
+      "inputs_sha256": "1bb178f8acb73f00e852a563a43c64e42f5cfb6700d2f34091369d47f7464152"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -14570,7 +14877,14 @@
     },
     "match": {
       "bytes_sha256": "14111d2ffbdaa81b5d2e061f8c7a0362aaf30e2f772642ea0e0e79563fbd6c44",
-      "inputs_sha256": "f4c9dce10b33f8260089960e828224d7da42cb9611df9cce0507427ee4bab0f8"
+      "inputs_sha256": "85e8e7f56890ff9a421c3fa6c655a4f1af3afe002acfe1da03d7649c31178369"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -14598,7 +14912,14 @@
     },
     "match": {
       "bytes_sha256": "21b4e85f0856a73ae0a3bc265d12b8ed3a106e024da2cbe41611bd890959f8ec",
-      "inputs_sha256": "dd08482b05dfbd493372b56540cf7eb96c3a902e8a602b97f54f318820f915de"
+      "inputs_sha256": "172f00b3c87a3c04d8aa702266f4471e023c3cb68c101ab3a53e290952ecdc22"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -14630,7 +14951,14 @@
     },
     "match": {
       "bytes_sha256": "d10568ed255f0f367702b2e0dde908e72e6e826d9aee7f641c2ae293178669cb",
-      "inputs_sha256": "f74d6b435dbba30872cda43728a03287b2b7e52018dd6d6a59102139cbb12d55"
+      "inputs_sha256": "11a3da174baf4ea107ecbcaa7905c6b347367a74672914d8c2e8357ff245cb8e"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -15602,7 +15930,14 @@
     "identification": "Direct call at retail VA 0x10b3670d. Frees the right subtree recursively and walks the left branch until null.",
     "match": {
       "bytes_sha256": "3c9a30627e41ffc5f24d18bd11acd683138a61315ff2d68bb72c1c15d06898c4",
-      "inputs_sha256": "f3d205ce227a9e355c94a24728f6a282aa2426f3371e63bbc159e6517b2e423e"
+      "inputs_sha256": "4416664249a6556334f402c857bff7dd145b820dbb7fd8c40bd5b56f1ed74e4b"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -15634,7 +15969,14 @@
     },
     "match": {
       "bytes_sha256": "685698f8129f529d960e9b3badd19a7bb0d3641e202ec4103204a934448100de",
-      "inputs_sha256": "7919a7449e3e225f0dcb5fdb0398ef50c809ca210e759dd6d6111d87f5dc72a4"
+      "inputs_sha256": "19a14f79096ac93b023ace080437c1fe59af8b820f5dcf95d95f4aecc48c81d9"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -15661,7 +16003,14 @@
     "identification": "Direct call at retail VA 0x10b367bd. Frees the right subtree recursively and walks the left branch until null.",
     "match": {
       "bytes_sha256": "b954ca05e4596fc21704488916ff23f4863ddf36b3214b4feb57cffac4bc1f72",
-      "inputs_sha256": "d4e25e753b23685eccaf5feb9daf34c49813290306f6a60f0bbac56b48b43948"
+      "inputs_sha256": "1e5fa9be87a9635aa89fa630dd624b277e71fe5d3d7a57a9ed35692b08def02b"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -15688,7 +16037,14 @@
     "identification": "Direct call at retail VA 0x10b3684d. Frees the right subtree recursively and walks the left branch until null.",
     "match": {
       "bytes_sha256": "a9eede3643e4876a15354f7306064d902d1bad2e867cbdd58311383fe1ab17ee",
-      "inputs_sha256": "f9590ae76030a3845f76dca12bb202e25b8b085f13420ff5515a8119c46f0acc"
+      "inputs_sha256": "1c535f7fcf324c6f5f1cd820942e7926272836632044e464d28657c49501a51b"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -15715,7 +16071,14 @@
     "identification": "Direct call at retail VA 0x10b368dd. Frees the right subtree recursively and walks the left branch until null.",
     "match": {
       "bytes_sha256": "262cc895dad944da6c85f9006f432bc3bb49949bc027bba6242c50648ae247e0",
-      "inputs_sha256": "e7c0e395c0ced5d55e80e2b3725cbd931fd8f002a01f60a62f0fc005eeaf2eac"
+      "inputs_sha256": "4ff9688afc26f6309aaf816e14e33f91bf2b5933f637707885182ff76d1606b7"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -15746,7 +16109,14 @@
     "identification": "Direct call at retail VA 0x10b365d5. Frees the right subtree recursively and walks the left branch until null.",
     "match": {
       "bytes_sha256": "ca01c8be7ffdfb4bd3675aff9ae7b31754529bcf8ea3d616f6d6c6906d8a0bd9",
-      "inputs_sha256": "3e17ca23ff1e05ebb811285691549c4abe511bfea8336e4ad112969da07011f6"
+      "inputs_sha256": "38c822be6d14829f538a245cc768f797e58ec10f5ec8895e3821d09d88f63dad"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -16595,7 +16965,14 @@
     "identification": "Direct call at retail VA 0x10b39382. Inserts an unsigned 32-bit key using placement hints, updates root and extreme links, then recolors and rotates the tree. The local type names InsertTreeKey, InsertTreeNode, InsertTree, InsertTreePosition, and InsertTreeArgs are analyst-invented labels for the key storage, red-black tree node, head/count wrapper, output node position, and insertion argument bundle.",
     "match": {
       "bytes_sha256": "a60913ee2b4e6e9564ff796b0cfdbe62daaf0bde3e23e0d2538c8566d48fafba",
-      "inputs_sha256": "6d89e26011a287b278e937e435b709796d4cd6e315732a52aeeddefe5fd491fa"
+      "inputs_sha256": "b100cf4beeefc685dce8811564bd0692e5368fa40e7cd3910226645464253a15"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -16817,7 +17194,14 @@
     "identification": "Direct call at retail VA 0x10b3a807. Compares the common prefix and orders equal prefixes by range length.",
     "match": {
       "bytes_sha256": "e89d44738da9090295946f1ee5cd4d599a3869cb670f99ea1da812d341c5ac86",
-      "inputs_sha256": "8da3297001ea966bbedf035333b26517d452634db981f6d6b8f980ad69181fcf"
+      "inputs_sha256": "1b7749d72d3e147d5af05bd2360ef7fba3922aaf79fac8fea8aead83fff8cf86"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -16921,7 +17305,14 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "eb9b81932ba68e698080cf52ce92f18bb561437b440eb4d01a255c42f096dc28",
-      "inputs_sha256": "17d904bb1a98759f86bc3b8294be289a48ea9b027d61ccfb3af41d6bbd633cca"
+      "inputs_sha256": "6d38c43f6c95d14c34dd11d0958f13b39bfa1f884e83f78fadd92fae9fa50eb0"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -17021,7 +17412,14 @@
     "identification": "Direct call at retail VA 0x10b3b2ac. Copies the range and returns the end of the destination.",
     "match": {
       "bytes_sha256": "5732b21339ef9cad4ac52190de39a7bec4adeeccb3fb0621c5b6cff2172a660b",
-      "inputs_sha256": "6da6a7aa9d78fe4de4e300ed2da859f0c3c5e9d981c8d882c352b8fd98501e0a"
+      "inputs_sha256": "af08e4e654e4e68bb394a722df0e7c4dbb8c3697d554431360793428a2683ac2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -17344,7 +17742,14 @@
     "identification": "Direct call at retail VA 0x10b3bafd. Initializes the string buffer pointers or reports a basic_string length error.",
     "match": {
       "bytes_sha256": "2adf598184aa6cf5ebd6bb8353a521b0d91bd198dcc510ce408de874fb84ad7e",
-      "inputs_sha256": "5234376d7ffecf8a7e558adec8ac9c39faf7a3c47f858b6750ce24a2eb25b015"
+      "inputs_sha256": "e772decf6aaebc014a87d86c20bcba2dba988a72029276bfe6521b729a70ca81"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -17487,7 +17892,15 @@
     "identification": "Indexed circular list destructor releases each node followed by its sentinel. The full compiler contribution includes two trailing alignment NOPs after the return.",
     "match": {
       "bytes_sha256": "4f51acf5df67eff803f505d55874db0d13cf8f70d82d89ce03bdaa40dfb25c45",
-      "inputs_sha256": "37d94466033e2d50df7b8815967c088d483550b61acebb5ca74ed1b469feccbf"
+      "inputs_sha256": "a78b47079bd854ed01fb243b053ac0b4b0952d7c5f5bda04bae63cee542d2a6d"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/G5"
+      ]
     }
   },
   {
@@ -22076,7 +22489,14 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "02454030770b8f0342fbe39043f7bd04d5c3524b30df4732b03ca89a2b289085",
-      "inputs_sha256": "c782744f0eb61ec1d8f96e24ea5ea3c2ddf5fe9a11a9102e5c3e631f430b825d"
+      "inputs_sha256": "7abc1e7e769ab818ec37a1f2de62c9586fa81307b0affe55becf9d204d7f8bec"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -22634,7 +23054,14 @@
     },
     "match": {
       "bytes_sha256": "0250d9fbf3c2a4e693757da5158f4305fc770fc5e37e7129634333afd5d41ea5",
-      "inputs_sha256": "682b14855268a9ad68c27c72e282016334cb1e77fe45d0f01724144a80dc87d2"
+      "inputs_sha256": "12381502e162b41d2c5d656f730f4f326bc9bcd60302437f5fa17033653efeb3"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -22657,7 +23084,14 @@
     },
     "match": {
       "bytes_sha256": "9101db2b771f92df170ac50e4a2bdc1439844381466f872f9783cd4c3c0d3f94",
-      "inputs_sha256": "51e41b20bd55078652ff39c74c44a6e94674e0a9a24f22d20152fcb82cb091b2"
+      "inputs_sha256": "c6d7b3c098549116f150d4b07a155f3b9330296482f6a8c1ec1f57c8e3724fd5"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -25359,7 +25793,14 @@
     "identification": "Direct call at retail VA 0x10b3f072. Frees the right subtree recursively and walks the left branch until null.",
     "match": {
       "bytes_sha256": "8ab31ae851fe21c26a0589a2c9c27811c208d031ba9710fa1564a5ed7ec6e53b",
-      "inputs_sha256": "89d0d7704d8bfd92c230bd300846a4e77db725ec616bdac5be0f618f825aab4e"
+      "inputs_sha256": "e79ec5eca78c7632197940a6a71a4505544d9cf8f4a87e74ae8552e09c6c6698"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -25563,7 +26004,14 @@
     },
     "match": {
       "bytes_sha256": "7fc5ea652d158bd1f56680de94fb2bd62d8b738f151c98d4d528f1c24668aaa2",
-      "inputs_sha256": "3ddb7deba989f1337eeb295e65d1dc6d678583501a7546c2cf3d520d9f20be1c"
+      "inputs_sha256": "8c4d5b050ee7a89d0e9486169015b187082ac9ac77c731050e44ce2ad93b2e09"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -25590,7 +26038,14 @@
     "identification": "Direct call at retail VA 0x10b3f8e4. Frees the right subtree recursively and walks the left branch until null.",
     "match": {
       "bytes_sha256": "5d6fbd63166db354e21734b6c53f85e860dee38e6eb014d17ac74313d9e5f416",
-      "inputs_sha256": "a40d223a0dcf225907518734eaaa1005dd522ef7181676065ade5d120098dcff"
+      "inputs_sha256": "38c0caf27b4c2f17cc67ac890d48a68ec4d450b6a3b256b9c2fb7a020151f97b"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2"
+      ]
     }
   },
   {
@@ -26015,35 +26470,43 @@
     "id": "versus-ubi-tree-destructor-23fc10",
     "offset": 2358288,
     "size": 133,
-    "rebuilt_symbol": "??1UbiTree@@QAE@XZ",
     "inputs": [
       "src/versus_ubi_tree_destructor.cpp"
     ],
+    "rebuilt_symbol": "??1UbiTree@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_ubi_tree_destructor.obj src/versus_ubi_tree_destructor.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_ubi_tree_destructor_6gx.obj src/versus_ubi_tree_destructor.cpp",
     "identification": "One of 13 copies of one function in the retail image (this one at VA 0x10b3fc10), identical apart from the call targets and the frame handler address; the one source is recorded at every copy. Destructor of a red-black tree in the ubi.com library: when the node count at +4 is not zero it frees every node below the header's root (the right subtree through the recursive member, then along the left links), points the header's left and right links at the header, clears the root and the count; the destructor of the base at offset 0 then frees the header node. The one unwind state runs that base destructor (the retail funclet of the first copy jumps to a function at 0x10bbe020 that takes the pointer at +0 of the object), and no state is stored before the header is freed, which the source gives as a release function declared not to throw. guess: this is STLport's _Rb_tree, whose node layout and store order agree. The class, member and function names are descriptive and invented.",
     "coff_alignment": 16,
     "link_bindings": {
       "$L360": {
         "va": 280777176,
-        "basis": "The function pushes its own frame handler; the address is the operand of that push in this copy."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "__except_list": {
         "va": 0,
-        "basis": "The x86 SEH chain is addressed at FS offset zero."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?EraseBranch@UbiTree@@QAEXPAUUbiTreeNode@@@Z": {
         "va": 280238560,
-        "basis": "The recursive subtree release called for each right child; the target is read from the call operand in this copy."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "?UbiReleaseNode@@YGXPAX@Z": {
         "va": 279385360,
-        "basis": "The node release function both calls in this copy reach; it removes its one argument."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
     },
     "match": {
       "bytes_sha256": "aeebef1c7430b5d6f341895e550c014dd80b0fbe4fc973fa45c115b419caeee6",
-      "inputs_sha256": "e233ec2d2c171ae61ea65e6ef79405c7ea12ee7a614d1d7469af40f883d194cc"
+      "inputs_sha256": "349fc0fa8aa05113582a0f935ccf9bbce5e437ff8cec675971af564743d8b781"
     }
   },
   {
@@ -26132,7 +26595,15 @@
     },
     "match": {
       "bytes_sha256": "8e4022529448ba6fc574a0077b3dd76e9045064bc6849672405e58aac3e7ab27",
-      "inputs_sha256": "cfd86ff8cbf438fb2a0f474a5caac35d6a504d9ba1336e4fff9daaacba7c469b"
+      "inputs_sha256": "90a543b5ea8cdafd1f25ab3a6ef0a0e26f365623f42d342e329de549cd2be782"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
     }
   },
   {
@@ -26281,7 +26752,15 @@
     },
     "match": {
       "bytes_sha256": "4954db56435da4cb07b29a14c34d5abb4c3f29b4b019a0f5c2b218065c870d26",
-      "inputs_sha256": "94c2fd67127e44b29af139a5e0c3b5e9c8e20526979d1d23e169851b4222271d"
+      "inputs_sha256": "b7673bc9850f2eb2f3379502dcb26465daf0899d4d1d976d03633c810748c1cc"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
     }
   },
   {
@@ -26316,7 +26795,15 @@
     },
     "match": {
       "bytes_sha256": "6cd55502a8836ff638d395f09fa3bc5f929bd4304f79446994b44ad3ae54772b",
-      "inputs_sha256": "3f880d630d60626473c60224b94ba3f0a8bc3bc971b7e6e5082a0686d67ee531"
+      "inputs_sha256": "9c68a40c2a586a97cd0766c7cb12208fa8b4029f4eb33251fd98c2e72d0b76f2"
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc6-9044.md",
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
     }
   }
 ]
