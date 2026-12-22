@@ -309,6 +309,18 @@ without the overly strict match label"), and recorded by the orchestrator. It re
 - The [match] rules are untouched: a unit counted this way is still `MATCH-PENDING` when its source fails
   one.
 
+### Ruling, 2026-12-22
+
+Made by the orchestrator under the project owner's delegation ("do what you think is best"), so the owner can
+revisit it. It extends the ruling of 2026-11-29 to VC6. The checker is unchanged.
+
+- **A byte-exact Versus unit recorded with VC6 counts as verified on its recorded recipe** when it lies in one of
+  the three blocks of [versus-vc6-9044.md](pc/evidence/versus-vc6-9044.md), and it cites that note. Reason: the
+  earlier exclusion rested on a misreading. The Rich header lists 71 C++ objects with exactly the stamp our VC6
+  toolset writes, beside the single build 8799 object that the older note mentions.
+- VC6 units outside those blocks, MSVC 19.x units and `ORIGINAL-ASM` units stay uncounted.
+- The [match] rules are untouched: these units are `MATCH-PENDING` when their source fails one.
+
 ## Tooling
 
 New tooling is written in C (C99, standard library only, one file per tool, built with one
