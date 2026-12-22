@@ -4793,6 +4793,41 @@
     }
   },
   {
+    "id": "versus-import-direct3d-create8",
+    "offset": 2235278,
+    "size": 6,
+    "inputs": [
+      "src/versus_import_direct3d8.cpp",
+      "src/versus_import_direct3d8.def"
+    ],
+    "rebuilt_symbol": "_Direct3DCreate8@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /c /Folocal/versus_import_direct3d8.obj src/versus_import_direct3d8.cpp",
+    "identification": "The jump that the linker wrote for calls to Direct3DCreate8 of d3d8.dll from code that does not declare it dllimport. The name is the one in retail's import directory.",
+    "import_thunk": {
+      "definitions": [
+        "src/versus_import_direct3d8.def"
+      ],
+      "module": "d3d8.dll",
+      "import": "Direct3DCreate8"
+    },
+    "link_bindings": {
+      "__imp__Direct3DCreate8@4": {
+        "va": 280884700,
+        "basis": "The slot that retail's import directory gives this import."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-import-thunks.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": []
+    },
+    "match": {
+      "bytes_sha256": "a0c77e3cdaa3b7280ca8e24fa04560326eb21893988bac5c3111485afcc522d6",
+      "inputs_sha256": "0848106206913c5230dd2514bddc5177a57fc9ab7423c3178bfc418ac7826b50"
+    }
+  },
+  {
     "id": "versus-d3dx-uncompress-221b94",
     "offset": 2235284,
     "size": 127,
@@ -6822,6 +6857,41 @@
     "match": {
       "bytes_sha256": "ed79c3c3baca57130bf88d9c109dd1b197d70bbb6aceead33c0e978e0b266ff0",
       "inputs_sha256": "80dff1246fbcc8aa32d3ed9fd7cf519418fda3d22df26425898e69bd3a536a5e"
+    }
+  },
+  {
+    "id": "versus-import-direct-draw-create",
+    "offset": 2253102,
+    "size": 6,
+    "inputs": [
+      "src/versus_import_directdraw.cpp",
+      "src/versus_import_directdraw.def"
+    ],
+    "rebuilt_symbol": "_DirectDrawCreate@12",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /c /Folocal/versus_import_directdraw.obj src/versus_import_directdraw.cpp",
+    "identification": "The jump that the linker wrote for calls to DirectDrawCreate of DDRAW.dll from code that does not declare it dllimport. The name is the one in retail's import directory.",
+    "import_thunk": {
+      "definitions": [
+        "src/versus_import_directdraw.def"
+      ],
+      "module": "DDRAW.dll",
+      "import": "DirectDrawCreate"
+    },
+    "link_bindings": {
+      "__imp__DirectDrawCreate@12": {
+        "va": 280883224,
+        "basis": "The slot that retail's import directory gives this import."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-import-thunks.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": []
+    },
+    "match": {
+      "bytes_sha256": "ada86f2045ff35fe53b0bc51272f9d78a115f21fdf57ab223697accceff640a4",
+      "inputs_sha256": "89057ebfaef07e966182cb3f6ad175a67a76cfe0d16b692d475cf28187bf15e4"
     }
   },
   {
