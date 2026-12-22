@@ -19,7 +19,7 @@ import struct
 
 from images import pe_file_sections
 
-WINDOW = 64     # how far before the branch the compare may stand
+WINDOW = 80     # how far before the branch the compare may stand
 ESP = 4
 
 

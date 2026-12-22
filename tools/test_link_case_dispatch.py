@@ -2,7 +2,7 @@ import struct
 import unittest
 
 from images import inspect
-from link_case_dispatch import neutral, selector_data
+from link_case_dispatch import _bounds, neutral, selector_data
 from progress import built_unit_bytes
 from test_link_image import BASE, image
 
@@ -69,6 +69,19 @@ class CaseDispatchTests(unittest.TestCase):
             with self.subTest(between=between):
                 body = self.build(bytes.fromhex("83f802" + between), bytes([2, 0, 1]))
                 self.assertEqual(self.place(), body)
+
+    def test_a_compare_far_before_the_branch(self):
+        """Retail's 0xc7e80 has 67 bytes from the compare to the branch. The search ends at 80."""
+        store = bytes.fromhex("d95c2424")
+        for between, accepted in ((store * 16, True), (store * 19, True), (store * 20, False),
+                                  (store * 8 + b"\x85\xc0" + store * 8, False)):    # test eax, eax writes flags
+            code = bytes.fromhex("83f802") + between
+            with self.subTest(distance=len(code)):
+                if accepted:
+                    self.assertEqual(_bounds(code + bytes(16), len(code), 0), (2, 0))
+                else:
+                    with self.assertRaisesRegex(ValueError, "one unsigned bounds compare"):
+                        _bounds(code + bytes(16), len(code), 0)
 
     def test_flag_and_index_writers_are_refused(self):
         for between in ("03d1", "8bc1", "b000", "0fb6c1", "a134120000", "dbf1", "40", "85c0", "e800000000", "f7d9"):
