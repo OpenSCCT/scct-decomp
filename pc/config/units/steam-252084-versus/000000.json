@@ -11257,6 +11257,499 @@
     }
   },
   {
+    "id": "versus-engine-loop-tick",
+    "offset": 32496,
+    "size": 602,
+    "inputs": [
+      "src/versus_engine_loop_tick.cpp",
+      "src/versus_build.h",
+      "src/versus_engine_stats.h",
+      "src/unreal_types.h",
+      "src/versus_stats_arrays.h",
+      "src/versus_malloc.h",
+      "src/unreal_object.h",
+      "src/unreal_name.h",
+      "src/versus_stats_data.h"
+    ],
+    "rebuilt_symbol": "?Tick@FEngineLoop@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_engine_loop_tick_70lx.obj src/versus_engine_loop_tick.cpp",
+    "identification": "One frame of the launcher's main loop: the only call is in the loop of 0x8240, inside its two tests of GIsRunning and GIsRequestingExit. It ticks the engine and GWindowManager, sets Engine.CurrentTickRate, sleeps to GetMaxTickRate, pumps window messages and stores the frame cycles under GEngineStats.FrameTime. The names FEngineLoop and Tick and the member names of the loop object are invented from these roles; the layout agrees with its recorded constructor, 0x7c70.",
+    "link_bindings": {
+      "?GIsRunning@@3KA": {
+        "va": 281635084,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GIsRequestingExit@@3KA": {
+        "va": 281635096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GFrameCounter@@3HA": {
+        "va": 281850940,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GStats@@3VFStats@@A": {
+        "va": 281802320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Clear@FStats@@QAEXXZ": {
+        "va": 278716816,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSeconds@@YANXZ": {
+        "va": 277889072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GWindowManager@@3PAVUWindowManager@@A": {
+        "va": 281634520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3ff0000000000000": {
+        "va": 281086680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@0000000000000000": {
+        "va": 281086752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@408f400000000000": {
+        "va": 281086616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__Sleep@4": {
+        "va": 280883464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__PeekMessageW@20": {
+        "va": 281496628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__TranslateMessage@4": {
+        "va": 280884508,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__DispatchMessageW@4": {
+        "va": 281496568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GLog@@3PAVFOutputDevice@@A": {
+        "va": 281483940,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19BPPKJIFI@?$AAs?$AAh?$AAo?$AAt?$AA?$AA@": {
+        "va": 281084744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GTimestamp@@3KA": {
+        "va": 281626248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__QueryPerformanceCounter@4": {
+        "va": 280883624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GEngineStats@@3VFEngineStats@@A+0x14": {
+        "va": 281802628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GStats@@3VFStats@@A+0x24": {
+        "va": 281802356,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_7ef0@@YAXPAVFEngineLoop@@@Z"
+      ],
+      "stubs": [
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "??_7type_info@@6B@",
+        "?Escape@@YAXPAX@Z",
+        "?GConfig@@3PAVFConfigCache@@A",
+        "?GEngineStats@@3VFEngineStats@@A",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GFalse@@3PAGA",
+        "?GFrameCounter@@3HA",
+        "?GFullNameBuffer@@3PAGA",
+        "?GIsRequestingExit@@3KA",
+        "?GIsRunning@@3KA",
+        "?GLanguage@@3PAGA",
+        "?GLog@@3PAVFOutputDevice@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GNames@@3PAPAUFNameEntry@@A",
+        "?GObjObjects@@3V?$TArray@PAVUObject@@@@A",
+        "?GObjTransientPkg@@3PAVUObject@@A",
+        "?GStats@@3VFStats@@A",
+        "?GTimestamp@@3KA",
+        "?GTrue@@3PAGA",
+        "?GUnknown_96910@@3KA",
+        "?GWindowManager@@3PAVUWindowManager@@A",
+        "?GetPathName@UObject@@QBEPBGPAV1@PAG@Z",
+        "?PrivateStaticClass@UClass@@2V1@A",
+        "?PrivateStaticClass@UEngine@@2VUClass@@A",
+        "?SafeLoadError@@YAXKPBG0ZZ",
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?StaticLoadObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22PBGKPAVUPackageMap@@@Z",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "?appSeconds@@YANXZ",
+        "?appSprintf@@YAHPAGPBGZZ",
+        "?appThrowf@@YAXPBGZZ",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__ftol2",
+        "__imp__DispatchMessageA@4",
+        "__imp__DispatchMessageW@4",
+        "__imp__PeekMessageA@20",
+        "__imp__PeekMessageW@20",
+        "__imp__QueryPerformanceCounter@4",
+        "__imp__Sleep@4",
+        "__imp__TranslateMessage@4",
+        "__imp___wcsicmp",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "_appMemcpy"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          1,
+          "abs",
+          "?GIsRunning@@3KA"
+        ],
+        [
+          20,
+          "abs",
+          "?GIsRequestingExit@@3KA"
+        ],
+        [
+          34,
+          "abs",
+          "?GFrameCounter@@3HA"
+        ],
+        [
+          40,
+          "abs",
+          "?GStats@@3VFStats@@A"
+        ],
+        [
+          46,
+          "abs",
+          "?GFrameCounter@@3HA"
+        ],
+        [
+          51,
+          "rel32",
+          "?Clear@FStats@@QAEXXZ"
+        ],
+        [
+          56,
+          "rel32",
+          "?appSeconds@@YANXZ"
+        ],
+        [
+          98,
+          "abs",
+          "?GWindowManager@@3PAVUWindowManager@@A"
+        ],
+        [
+          157,
+          "abs",
+          "?GWindowManager@@3PAVUWindowManager@@A"
+        ],
+        [
+          198,
+          "abs",
+          "__real@3ff0000000000000"
+        ],
+        [
+          291,
+          "abs",
+          "__real@0000000000000000"
+        ],
+        [
+          304,
+          "abs",
+          "__real@3ff0000000000000"
+        ],
+        [
+          313,
+          "rel32",
+          "?appSeconds@@YANXZ"
+        ],
+        [
+          330,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          347,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          353,
+          "abs",
+          "__real@408f400000000000"
+        ],
+        [
+          358,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          365,
+          "abs",
+          "__imp__Sleep@4"
+        ],
+        [
+          386,
+          "abs",
+          "__imp__PeekMessageW@20"
+        ],
+        [
+          392,
+          "abs",
+          "__imp__TranslateMessage@4"
+        ],
+        [
+          398,
+          "abs",
+          "__imp__DispatchMessageW@4"
+        ],
+        [
+          430,
+          "abs",
+          "?GIsRequestingExit@@3KA"
+        ],
+        [
+          482,
+          "abs",
+          "?GLog@@3PAVFOutputDevice@@A"
+        ],
+        [
+          488,
+          "abs",
+          "??_C@_19BPPKJIFI@?$AAs?$AAh?$AAo?$AAt?$AA?$AA@"
+        ],
+        [
+          495,
+          "abs",
+          "?GTimestamp@@3KA"
+        ],
+        [
+          503,
+          "abs",
+          "__imp__QueryPerformanceCounter@4"
+        ],
+        [
+          533,
+          "abs",
+          "?GEngineStats@@3VFEngineStats@@A+0x14"
+        ],
+        [
+          541,
+          "abs",
+          "?GStats@@3VFStats@@A+0x24"
+        ],
+        [
+          549,
+          "abs",
+          "?GTimestamp@@3KA"
+        ]
+      ],
+      "symbols": {
+        "?GIsRunning@@3KA": 268441898,
+        "?GIsRequestingExit@@3KA": 268441897,
+        "?GFrameCounter@@3HA": 268441895,
+        "?GStats@@3VFStats@@A": 268441905,
+        "?Clear@FStats@@QAEXXZ": 268440416,
+        "?appSeconds@@YANXZ": 268441917,
+        "?GWindowManager@@3PAVUWindowManager@@A": 268441909,
+        "__real@3ff0000000000000": 268443888,
+        "__real@0000000000000000": 268443880,
+        "__real@00000000": 268443872,
+        "__real@408f400000000000": 268443864,
+        "__ftol2": 268441922,
+        "__imp__Sleep@4": 268441928,
+        "__imp__PeekMessageW@20": 268441926,
+        "__imp__TranslateMessage@4": 268441929,
+        "__imp__DispatchMessageW@4": 268441924,
+        "?GLog@@3PAVFOutputDevice@@A": 268441900,
+        "??_C@_19BPPKJIFI@?$AAs?$AAh?$AAo?$AAt?$AA?$AA@": 268443848,
+        "?GTimestamp@@3KA": 268441906,
+        "__imp__QueryPerformanceCounter@4": 268441927,
+        "?GEngineStats@@3VFEngineStats@@A+0x14": 268441912,
+        "?GStats@@3VFStats@@A+0x24": 268441941
+      },
+      "constants": {
+        "__real@3ff0000000000000": 8,
+        "__real@0000000000000000": 8,
+        "__real@00000000": 4,
+        "__real@408f400000000000": 8,
+        "??_C@_19BPPKJIFI@?$AAs?$AAh?$AAo?$AAt?$AA?$AA@": 10
+      }
+    },
+    "ltcg_callees": [
+      "versus-stats-clear"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "8fa6b676f65f3e712aae0b579727e501699d46dfb70ba1ccf2dffed67747bb8c",
+      "inputs_sha256": "4deab8faa658f6bc04076ef4efada28a3bbb8c33eed053e2804643773f2ae56b"
+    }
+  },
+  {
+    "id": "versus-engine-loop-destructor",
+    "offset": 33104,
+    "size": 236,
+    "inputs": [
+      "src/versus_engine_loop_end.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??1FEngineLoop@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_engine_loop_end_70lx.obj src/versus_engine_loop_end.cpp",
+    "identification": "Destructor of the launcher's main loop object: clears the running flag, detaches the command target from the log window and frees the benchmark's frame lists. The class name is invented; called at the end of the recorded main loop 0x8240. A discarded block stands in for one the original compiled out (FAKEMATCH): retail's unwind table has its 35 empty states.",
+    "link_bindings": {
+      "__ehhandler$??1FEngineLoop@@QAE@XZ": {
+        "va": 280816248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GLogWindow@@3PAVWLog@@A": {
+        "va": 281615496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GIsRunning@@3KA": {
+        "va": 281635084,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GExec@@3PAVFExec@@A": {
+        "va": 281626312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_8150@@YAXPAVFEngineLoop@@@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "??HFString@@QBE?AV0@PBG@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GExec@@3PAVFExec@@A",
+        "?GIsRunning@@3KA",
+        "?GLogWindow@@3PAVWLog@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1056,
+      "rebuilt_address": 268439584,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$??1FEngineLoop@@QAE@XZ"
+        ],
+        [
+          36,
+          "abs",
+          "?GLogWindow@@3PAVWLog@@A"
+        ],
+        [
+          44,
+          "abs",
+          "?GIsRunning@@3KA"
+        ],
+        [
+          61,
+          "abs",
+          "?GExec@@3PAVFExec@@A"
+        ],
+        [
+          84,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          100,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          152,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          177,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          198,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$??1FEngineLoop@@QAE@XZ": 268440218,
+        "?GLogWindow@@3PAVWLog@@A": 268440135,
+        "?GIsRunning@@3KA": 268440134,
+        "?GExec@@3PAVFExec@@A": 268440133,
+        "?Remove@FArray@@QAEXHHH@Z": 268440137,
+        "?GMalloc@@3PAVFMalloc@@A": 268440136,
+        "??1FString@@QAE@XZ": 268440129
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "861ebe065f37636760013e01f1701b7b052147460d94e07e0a7ab3a78188a9d5",
+      "inputs_sha256": "efa255943be8da22f525c3c6c174dc21e31f75b8d5cc747e4646e860d340b5ab"
+    }
+  },
+  {
     "id": "versus-main-loop",
     "offset": 33344,
     "size": 112,
@@ -13047,6 +13540,301 @@
     "match": {
       "bytes_sha256": "c2097f75027d6259b516a039ed5ab7780bf41cd4c28cc2a893b6dd99737f838c",
       "inputs_sha256": "d374268b6ee19c4e4b18b756587a99d700c95a9b234704873e252ddbd93cf837"
+    }
+  },
+  {
+    "id": "versus-filemanager-delete-directory",
+    "offset": 37392,
+    "size": 826,
+    "inputs": [
+      "src/versus_file_manager_delete.cpp",
+      "src/versus_build.h",
+      "src/versus_package_file_search_users.cpp",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?DeleteDirectory@FFileManagerGeneric@@UAEKPBGKK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_file_manager_delete_70lxob1.obj src/versus_file_manager_delete.cpp",
+    "identification": "FFileManagerGeneric::DeleteDirectory: deletes the files and directories below a path, then the directory. Name from the sibling symbol lists and the vtable slot. The two compiled-out assertions are inferred from which destructor calls the link expanded; their tests are invented.",
+    "link_bindings": {
+      "__ehhandler$?DeleteDirectory@FFileManagerGeneric@@UAEKPBGKK@Z": {
+        "va": 280834368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__wcslen": {
+        "va": 280884148,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@PBG@Z": {
+        "va": 277890752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AllFilesText@@3QBGB": {
+        "va": 281084380,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??DFString@@QBE?AV0@PBG@Z": {
+        "va": 277891600,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 281086248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??DFString@@QBE?AV0@ABV0@@Z": {
+        "va": 277891760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4?$TArray@VFString@@@@QAEAAV0@ABV0@@Z": {
+        "va": 277923488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$TArray@VFString@@@@QAE@XZ": {
+        "va": 277923312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_9210@@YAPAVFFileManagerGeneric@@PAXAAV?$TArray@VFString@@@@PAVFString@@ABV3@3@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??0FString@@QAE@PBG@Z",
+        "??1?$TArray@G@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??3@YAXPAX@Z",
+        "??YFString@@QAEAAV0@PBG@Z",
+        "??_L@YGXPAXIHP6EX0@Z1@Z",
+        "??_M@YGXPAXIHP6EX0@Z@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?AllFilesText@@3QBGB",
+        "?Delete@FFileManagerGeneric@@UAEKPBGKK@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FailAssert@@YAXPBD@Z",
+        "?FindFiles@FFileManagerGeneric@@UAE?AV?$TArray@VFString@@@@PBGKK@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?MakeDirectory@FFileManagerGeneric@@UAEKPBGK@Z",
+        "?MakeList@@YA?AV?$TArray@VFString@@@@XZ",
+        "?MayThrow@@YAXPAX@Z",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?VirtualSlot0@FFileManagerGeneric@@UAEXXZ",
+        "?VirtualSlot1@FFileManagerGeneric@@UAEXXZ",
+        "?VirtualSlot2@FFileManagerGeneric@@UAEXXZ",
+        "?VirtualSlot3@FFileManagerGeneric@@UAEXXZ",
+        "?VirtualSlot4@FFileManagerGeneric@@UAEXXZ",
+        "?VirtualSlot6@FFileManagerGeneric@@UAEXXZ",
+        "?VirtualSlot7@FFileManagerGeneric@@UAEXXZ",
+        "?VirtualSlot8@FFileManagerGeneric@@UAEXXZ",
+        "?VirtualSlot9@FFileManagerGeneric@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp__wcslen"
+      ],
+      "rebuilt_offset": 1296,
+      "rebuilt_address": 268439824,
+      "fields": [
+        [
+          9,
+          "abs",
+          "__ehhandler$?DeleteDirectory@FFileManagerGeneric@@UAEKPBGKK@Z"
+        ],
+        [
+          35,
+          "abs",
+          "__imp__wcslen"
+        ],
+        [
+          73,
+          "rel32",
+          "??0FString@@QAE@PBG@Z"
+        ],
+        [
+          78,
+          "abs",
+          "?AllFilesText@@3QBGB"
+        ],
+        [
+          95,
+          "rel32",
+          "??DFString@@QBE?AV0@PBG@Z"
+        ],
+        [
+          109,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          124,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          174,
+          "rel32",
+          "??0FString@@QAE@PBG@Z"
+        ],
+        [
+          198,
+          "rel32",
+          "??DFString@@QBE?AV0@ABV0@@Z"
+        ],
+        [
+          219,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          254,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          268,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          317,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          351,
+          "rel32",
+          "??4?$TArray@VFString@@@@QAEAAV0@ABV0@@Z"
+        ],
+        [
+          365,
+          "rel32",
+          "??1?$TArray@VFString@@@@QAE@XZ"
+        ],
+        [
+          401,
+          "rel32",
+          "??0FString@@QAE@PBG@Z"
+        ],
+        [
+          425,
+          "rel32",
+          "??DFString@@QBE?AV0@ABV0@@Z"
+        ],
+        [
+          455,
+          "rel32",
+          "??1?$TArray@VFString@@@@QAE@XZ"
+        ],
+        [
+          472,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          484,
+          "abs",
+          "??_C@_11LOCGONAA@?$AA?$AA@"
+        ],
+        [
+          519,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          533,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          632,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          651,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          670,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          705,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          761,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          780,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          799,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?DeleteDirectory@FFileManagerGeneric@@UAEKPBGKK@Z": 268441616,
+        "__imp__wcslen": 268441391,
+        "??0FString@@QAE@PBG@Z": 268441361,
+        "?AllFilesText@@3QBGB": 268441369,
+        "??DFString@@QBE?AV0@PBG@Z": 268439600,
+        "??1FString@@QAE@XZ": 268441363,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268443704,
+        "??DFString@@QBE?AV0@ABV0@@Z": 268439760,
+        "??4?$TArray@VFString@@@@QAEAAV0@ABV0@@Z": 268441120,
+        "??1?$TArray@VFString@@@@QAE@XZ": 268441008,
+        "?Remove@FArray@@QAEXHHH@Z": 268441379,
+        "?GMalloc@@3PAVFMalloc@@A": 268441375
+      },
+      "constants": {
+        "??_C@_11LOCGONAA@?$AA?$AA@": 2
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-package-file-search-users",
+        "inputs": [
+          "src/versus_package_file_search_users.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /Ob1 /c /Folocal/versus_package_file_search_users_ctx.obj src/versus_package_file_search_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "fa7bb3e55539b6c19d1cd2da644b21cc0c6067fd9d0a3e9838ba55e450cffa98",
+      "inputs_sha256": "f3c7c47b34f89f0b2e5b362fdedbe7003da2fa421a4a94ea5abcaf57e3ffab21"
     }
   },
   {
@@ -17655,6 +18443,78 @@
     }
   },
   {
+    "id": "versus-base-saving-archive-destructor",
+    "offset": 51648,
+    "size": 7,
+    "inputs": [
+      "src/versus_base_archive_global.cpp",
+      "src/versus_archive.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??1FBaseSavingArchive@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_base_archive_global_70lx.obj src/versus_base_archive_global.cpp",
+    "identification": "Construction and destruction of the global archive at RVA 0x3cac78, an FArchive that only reports saving; the initializer is reached through the C runtime table at RVA 0x3347c0. The class name is invented.",
+    "link_bindings": {
+      "??_7FArchive@@6B@": {
+        "va": 281078040,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?GBaseSavingArchive@@3VFBaseSavingArchive@@A"
+      ],
+      "stubs": [
+        "??3@YAXPAX@Z",
+        "??6FArchive@@UAEAAV0@AAPAVUObject@@@Z",
+        "??6FArchive@@UAEAAV0@AAVFName@@@Z",
+        "?AtEnd@FArchive@@UAEHXZ",
+        "?AttachLazyLoader@FArchive@@UAEXPAVFLazyLoader@@@Z",
+        "?CountBytes@FArchive@@UAEXKK@Z",
+        "?DetachLazyLoader@FArchive@@UAEXPAVFLazyLoader@@@Z",
+        "?Flush@FArchive@@UAEXXZ",
+        "?MapName@FArchive@@UAEHPAVFName@@@Z",
+        "?MapObject@FArchive@@UAEHPAVUObject@@@Z",
+        "?Precache@FArchive@@UAEXH@Z",
+        "?Preload@FArchive@@UAEXPAVUObject@@@Z",
+        "?Seek@FArchive@@UAEXH@Z",
+        "?Serialize@FArchive@@UAEXPAXH@Z",
+        "?SerializeBits@FArchive@@UAEXPAXH@Z",
+        "?SerializeInt@FArchive@@UAEXAAKK@Z",
+        "?Tell@FArchive@@UAEHXZ",
+        "?TotalSize@FArchive@@UAEHXZ",
+        "_atexit"
+      ],
+      "rebuilt_offset": 1168,
+      "rebuilt_address": 268439696,
+      "fields": [
+        [
+          2,
+          "abs",
+          "??_7FArchive@@6B@"
+        ]
+      ],
+      "symbols": {},
+      "exported_vtables": [
+        "??_7FArchive@@6B@"
+      ]
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a31eb954f6e3de3f8e79c63b1bc1e24fe1d6e2e01d68d928cb1fe588a925940f",
+      "inputs_sha256": "9c2594423a9b337d43007ab5f37de0e0fe5870c227cd1c7afe580cef8c7dc30c"
+    }
+  },
+  {
     "id": "versus-app-is-alnum",
     "offset": 51664,
     "size": 45,
@@ -21761,7 +22621,7 @@
     "rebuilt_symbol": "?appCleanFileCache@@YAXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_app_clean_cache_70lxgf.obj src/versus_app_clean_cache.cpp",
-    "identification": "Deletes the temporary files and the cached packages past their age, from the format strings and the settings it reads; the name is descriptive. FAKEMATCH: the second list's destructor is expanded through a stand-in class.",
+    "identification": "Deletes the temporary files and the cached packages past their age, from the format strings and the settings it reads; the name is descriptive. The compiled-out assertions are inferred from which destructor call the link expanded; their tests are invented.",
     "link_bindings": {
       "?GSys@@3PAVUSystem@@A": {
         "va": 281626316,
@@ -21775,7 +22635,7 @@
         "va": 281086248,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "__real@3ee845c8a0ce5129+0xff8": {
+      "__real@3ee845c8a0ce5129+0x102c": {
         "va": 281482952,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -21787,7 +22647,7 @@
         "va": 281483956,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "__real@3ee845c8a0ce5129+0x100c": {
+      "__real@3ee845c8a0ce5129+0x1040": {
         "va": 281482972,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -21803,7 +22663,7 @@
         "va": 277923312,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "__real@3ee845c8a0ce5129+0x1018": {
+      "__real@3ee845c8a0ce5129+0x104c": {
         "va": 281482984,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -21815,7 +22675,7 @@
         "va": 277924352,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "__real@3ee845c8a0ce5129+0x101c": {
+      "__real@3ee845c8a0ce5129+0x1050": {
         "va": 281482988,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -21844,6 +22704,7 @@
         "??HFString@@QBE?AV0@ABV0@@Z",
         "??YFString@@QAEAAV0@PBG@Z",
         "?Escape@@YAXPAX@Z",
+        "?FailAssert@@YAXPBD@Z",
         "?GFileManager@@3PAVFFileManager@@A",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GSys@@3PAVUSystem@@A",
@@ -21882,7 +22743,7 @@
         [
           53,
           "abs",
-          "__real@3ee845c8a0ce5129+0xff8"
+          "__real@3ee845c8a0ce5129+0x102c"
         ],
         [
           59,
@@ -21917,7 +22778,7 @@
         [
           195,
           "abs",
-          "__real@3ee845c8a0ce5129+0x100c"
+          "__real@3ee845c8a0ce5129+0x1040"
         ],
         [
           201,
@@ -21962,7 +22823,7 @@
         [
           324,
           "abs",
-          "__real@3ee845c8a0ce5129+0x1018"
+          "__real@3ee845c8a0ce5129+0x104c"
         ],
         [
           338,
@@ -22022,7 +22883,7 @@
         [
           529,
           "abs",
-          "__real@3ee845c8a0ce5129+0x101c"
+          "__real@3ee845c8a0ce5129+0x1050"
         ],
         [
           535,
@@ -22076,29 +22937,29 @@
         ]
       ],
       "symbols": {
-        "?GSys@@3PAVUSystem@@A": 268441289,
-        "__ehhandler$?appCleanFileCache@@YAXXZ": 268441490,
-        "??_C@_11LOCGONAA@?$AA?$AA@": 268447792,
-        "__real@3ee845c8a0ce5129+0xff8": 268447744,
-        "?Printf@FString@@SA?AV1@PBGZZ": 268441292,
-        "?GFileManager@@3PAVFFileManager@@A": 268441287,
-        "__real@3ee845c8a0ce5129+0x100c": 268447764,
-        "??4FString@@QAEAAV0@ABV0@@Z": 268441283,
-        "??1FString@@QAE@XZ": 268441281,
+        "?GSys@@3PAVUSystem@@A": 268441194,
+        "__ehhandler$?appCleanFileCache@@YAXXZ": 268441360,
+        "??_C@_11LOCGONAA@?$AA?$AA@": 268447844,
+        "__real@3ee845c8a0ce5129+0x102c": 268447796,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268441197,
+        "?GFileManager@@3PAVFFileManager@@A": 268441192,
+        "__real@3ee845c8a0ce5129+0x1040": 268447816,
+        "??4FString@@QAEAAV0@ABV0@@Z": 268441187,
+        "??1FString@@QAE@XZ": 268441185,
         "??1?$TArray@VFString@@@@QAE@XZ": 268440448,
-        "__real@3ee845c8a0ce5129+0x1018": 268447776,
-        "??DFString@@QBE?AV0@PBG@Z": 268440864,
-        "??HFString@@QBE?AV0@ABV0@@Z": 268441284,
-        "__real@3ee845c8a0ce5129+0x101c": 268447780,
-        "?GetFileAgeDays@@YAHPBG@Z": 268440736,
-        "?Remove@FArray@@QAEXHHH@Z": 268441293,
-        "?GMalloc@@3PAVFMalloc@@A": 268441288
+        "__real@3ee845c8a0ce5129+0x104c": 268447828,
+        "??DFString@@QBE?AV0@PBG@Z": 268440768,
+        "??HFString@@QBE?AV0@ABV0@@Z": 268441188,
+        "__real@3ee845c8a0ce5129+0x1050": 268447832,
+        "?GetFileAgeDays@@YAHPBG@Z": 268440640,
+        "?Remove@FArray@@QAEXHHH@Z": 268441198,
+        "?GMalloc@@3PAVFMalloc@@A": 268441193
       },
       "writable_strings": {
-        "__real@3ee845c8a0ce5129+0xff8": 18,
-        "__real@3ee845c8a0ce5129+0x100c": 12,
-        "__real@3ee845c8a0ce5129+0x1018": 4,
-        "__real@3ee845c8a0ce5129+0x101c": 12
+        "__real@3ee845c8a0ce5129+0x102c": 18,
+        "__real@3ee845c8a0ce5129+0x1040": 12,
+        "__real@3ee845c8a0ce5129+0x104c": 4,
+        "__real@3ee845c8a0ce5129+0x1050": 12
       }
     },
     "ltcg_callees": [
@@ -22126,7 +22987,7 @@
     },
     "match": {
       "bytes_sha256": "4521943b416128d62e981022d098755752bfc4794686ad32ae91c35765f58d94",
-      "inputs_sha256": "ea7d1c8cfdb0c33baedc92d7b78f36bfce1444141a48e9b6a3edd1c355610e54"
+      "inputs_sha256": "702e930305099a6ea18ff2b61c877fe52a2dd5e44d9ba9a758c789d2ffbf2080"
     }
   },
   {

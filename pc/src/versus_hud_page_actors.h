@@ -184,6 +184,8 @@ public:
 
 class AActor : public UObject {
 public:
+    ULevel *GetLevel() const { return XLevel; }
+
     BYTE unk_28[0x80 - 0x28];
     FVector Location;
     BYTE unk_8c[0x1a0 - 0x8c];
@@ -473,6 +475,9 @@ public:
 
 class ASPlayerController : public APlayerController {
 public:
+    UBOOL CanListenSpyBulletedGuy() const { return bCanListenSpyBulletedGuy; }
+    UBOOL CanTalkToGuy() const { return bCanTalkToGuy; }
+
     BYTE unk_604[0x658 - 0x604];
     USound *Snd_OpenInteraction;
     BYTE unk_65c[0x774 - 0x65c];

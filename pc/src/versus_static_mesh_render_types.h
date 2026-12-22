@@ -7,10 +7,10 @@
 #define VERSUS_STATIC_MESH_RENDER_TYPES_H
 
 #include "versus_static_mesh_arrays.h"
-
-struct FLevelSceneNode;
 #include "versus_mem_stack.h"
 #include "versus_scene_list.h"
+
+struct FLevelSceneNode;
 
 typedef unsigned __int64 QWORD;
 
@@ -231,6 +231,9 @@ public:
     BYTE unk_8[0x34 - 0x8];
     BITFIELD Dynamic : 1;                                       // 0x34
     BITFIELD Changed : 1;
+
+    // Neither accessor name here or in UViewport is recorded anywhere; both are descriptive.
+    UBOOL IsDynamic() const { return Dynamic || Changed; }
 };
 
 struct FStaticMeshBatchIndex {

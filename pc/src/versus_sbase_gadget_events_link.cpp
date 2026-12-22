@@ -168,6 +168,7 @@ void Driver_GadgetEvents(ASGadget **G, UClass *Class, APawn *P, FVector *V, FRot
     ((ASSpyBulletLauncher *)G[9])->eventThrowBullet(V[2], V[3]);
     ((ASGadTazerLauncher *)G[10])->eventDamagePawn(P, P, V[0], V[1], 1);
     ((ASGadTazerLauncher *)G[11])->eventDamagePawn(P, P, V[2], V[3], 2);
-    ((ASGadStickyCam *)G[12])->eventSpawnCam(Class, P, V[0], R[0], ((ASBasicGamePlayObject *)A)->eventAcceptStickableGPO(), A);
+    INT Accepts = ((ASBasicGamePlayObject *)A)->eventAcceptStickableGPO();
+    ((ASGadStickyCam *)G[12])->eventSpawnCam(Class, P, V[0], R[0], Accepts, A);
     ((ASGadStickyCam *)G[13])->eventSpawnCam(Class, P, V[1], R[1], 2, A);
 }

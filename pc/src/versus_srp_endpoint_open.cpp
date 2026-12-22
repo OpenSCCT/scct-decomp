@@ -1,14 +1,14 @@
-// versus_srp_endpoint_open.cpp -- making and deleting the shared sockets of the ubi.com protocol
+// versus_srp_endpoint_open.cpp -- finding or making the socket of a new ubi.com connection
 
 #include "versus_srp_endpoint.h"
 
 enum {
-    MinBufferSize = 0x20,
     MaxConnections = 0x7fff
 };
 
 // SrpEndpoint::Open: finds or creates the socket a new connection uses and gives the
-// connection its identifier there.
+// connection its identifier there. A shared socket is looked up by its port. Otherwise the
+// first one that has room is taken.
 SrpEndpoint* SrpEndpoint::Open( unsigned int Address, unsigned short* InPort, unsigned short* Id,
     SrpConnection* Connection, bool bShared )
 {
@@ -17,7 +17,7 @@ SrpEndpoint* SrpEndpoint::Open( unsigned int Address, unsigned short* InPort, un
     if ( Endpoints == 0 ) {
         Endpoints = new EndpointMap;
         if ( Endpoints == 0 ) {
-            return Endpoint;
+            return 0;
         }
     }
 
@@ -32,45 +32,32 @@ SrpEndpoint* SrpEndpoint::Open( unsigned int Address, unsigned short* InPort, un
             ++Position;
         }
     }
+
     if ( Position == Endpoints->end() ) {
         Endpoint = new SrpEndpoint;
-        if ( Endpoint ) {
-            if ( Endpoint->Bind( Address, InPort, bShared ) && Endpoint->NewId( Id ) ) {
-                Endpoint->Connections.insert(
-                    _STL::pair<const unsigned short, SrpConnection*>( *Id, Connection ) );
-                Endpoints->insert(
-                    _STL::pair<const unsigned short, SrpEndpoint*>( *InPort, Endpoint ) );
-                Endpoint->Port = *InPort;
-                return Endpoint;
-            }
-        }
-    } else {
-        if ( Position->second->NewId( Id ) ) {
-            Position->second->Connections.insert(
+        if ( Endpoint && Endpoint->Bind( Address, InPort, bShared ) && Endpoint->NewId( Id ) ) {
+            Endpoint->Connections.insert(
                 _STL::pair<const unsigned short, SrpConnection*>( *Id, Connection ) );
-            return Position->second;
+            Endpoints->insert(
+                _STL::pair<const unsigned short, SrpEndpoint*>( *InPort, Endpoint ) );
+            Endpoint->Port = *InPort;
+            return Endpoint;
         }
+    Failed:
+        if ( Endpoints->size() == 0 ) {
+            delete Endpoints;
+            Endpoints = 0;
+        }
+        if ( Endpoint ) {
+            delete Endpoint;
+        }
+        return 0;
     }
-    if ( Endpoints->size() == 0 ) {
-        delete Endpoints;
-        Endpoints = 0;
-    }
-    if ( Endpoint ) {
-        delete Endpoint;
-        Endpoint = 0;
-    }
-    return Endpoint;
-}
 
-// SrpEndpoint::SrpEndpoint
-SrpEndpoint::SrpEndpoint()
-    : BufferSize( MinBufferSize )
-{
-    Buffer = (unsigned char*)operator new( MinBufferSize );
-}
-
-// SrpEndpoint::~SrpEndpoint
-SrpEndpoint::~SrpEndpoint()
-{
-    UbiRelease( Buffer );
+    if ( !Position->second->NewId( Id ) ) {
+        goto Failed;
+    }
+    Position->second->Connections.insert(
+        _STL::pair<const unsigned short, SrpConnection*>( *Id, Connection ) );
+    return Position->second;
 }

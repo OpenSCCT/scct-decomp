@@ -57,10 +57,10 @@ UBOOL ASPlayerController::CheckBarrier(FGeometricElement *Element, const FVector
 void ASPlayerController::execCheckBarrier(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
-    *(UBOOL *)Result = 0;
 
     FGeometricElement *Current = 0;
     FGeometricElement *Next = 0;
+    *(UBOOL *)Result = 0;
     if (Pawn && SBPawn) {
         SBPawn->FindClimbables(Current, Next);
         if (Current && Current->GetKind() == GE_Ledge) {

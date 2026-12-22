@@ -4,12 +4,13 @@
 
 #include "versus_ubi_data_list.h"
 
-// The letters that say what follows.
-const char ListBegin = '[';
-const char ListEnd = ']';
-const char TextMark = 's';
-const char LongMark = 'L';
-const char BinaryMark = 'b';
+// The letters that say what follows. The program keeps them side by side as plain constants;
+// selectany gives each a symbol of its own, which the verifier needs to place it.
+extern const __declspec( selectany ) char ListBegin = '[';
+extern const __declspec( selectany ) char ListEnd = ']';
+extern const __declspec( selectany ) char TextMark = 's';
+extern const __declspec( selectany ) char LongMark = 'L';
+extern const __declspec( selectany ) char BinaryMark = 'b';
 
 class clDataSerialize : public virtual ExtAlloc::OverrideAllocOperators {
 public:

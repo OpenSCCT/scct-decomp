@@ -47348,6 +47348,85 @@
     }
   },
   {
+    "id": "versus-ledge-element-clip",
+    "offset": 1559152,
+    "size": 246,
+    "inputs": [
+      "src/versus_ledge_element_clip.cpp",
+      "src/versus_geometric_element.h",
+      "src/versus_ledge_element_clip_link.cpp",
+      "src/versus_geometric_tree.h"
+    ],
+    "rebuilt_symbol": "?Clip@FLedgeElement@@UAEHAAUFVector@@0ABU2@1@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_ledge_element_clip_70l.obj src/versus_ledge_element_clip.cpp",
+    "identification": "Slot 0 of the vtables of the geometric elements (ledge, fence, zip line, hand over hand, ladder, pipe): clips the element's segment to a box and gives the bounds of what is left. The name is invented from that role.",
+    "link_bindings": {
+      "?ClipToBox@@YAHAAUFVector@@0ABU1@111@Z": {
+        "va": 279429584,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_GeometricElementClip@@YAXPAPAVFGeometricElement@@PBUFVector@@@Z"
+      ],
+      "stubs": [
+        "?Distance@FLedgeElement@@UAEMABUFVector@@@Z",
+        "?Draw@FLedgeElement@@UAEXPAVFGeometricCanvas@@@Z",
+        "?Enable@FGeometricElement@@UAEXXZ",
+        "?FindClosest@FLedgeElement@@UAEXAAUFVector@@0ABU2@@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GetBounds@FLedgeElement@@UAEXAAUFVector@@0@Z",
+        "?GetEnds@FLedgeElement@@UAEXAAUFVector@@0@Z",
+        "?GetKind@FLedgeElement@@UAEHXZ",
+        "?GetPoints@FLedgeElement@@UAEXAAPAUFVector@@00@Z",
+        "?IsDisabled@FGeometricElement@@UAEHXZ",
+        "?IsSame@FLedgeElement@@UAEHPAVFGeometricElement@@@Z",
+        "?Log@FGeometricElement@@UAEXPAVFOutputDevice@@@Z",
+        "?Log@FLedgeElement@@UAEXPAVFOutputDevice@@@Z",
+        "?Serialize@FLedgeElement@@UAEXAAVFArchive@@@Z",
+        "?Touches@FLedgeElement@@UAEHPAVFGeometricElement@@@Z",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          30,
+          "rel32",
+          "?ClipToBox@@YAHAAUFVector@@0ABU1@111@Z"
+        ]
+      ],
+      "symbols": {
+        "?ClipToBox@@YAHAAUFVector@@0ABU1@111@Z": 268440480
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-ledge-element-clip-link",
+        "inputs": [
+          "src/versus_ledge_element_clip_link.cpp",
+          "src/versus_geometric_tree.h",
+          "src/versus_geometric_element.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_ledge_element_clip_link_ctx.obj src/versus_ledge_element_clip_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ca397329bfa946d9a4703b46b31c18c15e7fb68e332583f764786e812a9d2b03",
+      "inputs_sha256": "e734fa102057a226ea664968711444ba30d7cbaaf7af19d8a361f644ed5adcaa"
+    }
+  },
+  {
     "id": "versus-ledge-element-draw",
     "offset": 1559408,
     "size": 67,
@@ -51848,6 +51927,61 @@
     }
   },
   {
+    "id": "versus-geometric-split-y-find",
+    "offset": 1565536,
+    "size": 81,
+    "inputs": [
+      "src/versus_geometric_tree_nodes.cpp",
+      "src/versus_geometric_tree.h",
+      "src/versus_geometric_element.h"
+    ],
+    "rebuilt_symbol": "?Find@FGeometricSplitY@@UAEXPAVFGeometricIndex@@ABUFVector@@1@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_geometric_tree_nodes_70lob1.obj src/versus_geometric_tree_nodes.cpp",
+    "identification": "Search tree over the level's geometric elements: nodes split at one coordinate (kinds 2, 4, 8 for X, Y, Z) or are leaves (16); 0x17d6e0 loads or saves a node by pointer, slot 1 searches a box, slot 4 recurses into both children (leaves sort their run there), slot 5 serializes. Names are invented from those roles and the vtables at 0x2ff6b8-0x2ff72c.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_GeometricNodes@@YAXAAVFArchive@@PAPAVFGeometricNode@@@Z"
+      ],
+      "stubs": [
+        "??1FGeometricSplit@@UAE@XZ",
+        "?Draw@FGeometricLeaf@@UAEXABUFVector@@0PAVFGeometricCanvas@@@Z",
+        "?Draw@FGeometricSplitX@@UAEXABUFVector@@0PAVFGeometricCanvas@@@Z",
+        "?Draw@FGeometricSplitY@@UAEXABUFVector@@0PAVFGeometricCanvas@@@Z",
+        "?Draw@FGeometricSplitZ@@UAEXABUFVector@@0PAVFGeometricCanvas@@@Z",
+        "?Find@FGeometricLeaf@@UAEXPAVFGeometricIndex@@ABUFVector@@1@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GetKind@FGeometricLeaf@@UAEHXZ",
+        "?GetKind@FGeometricSplit@@UAEHXZ",
+        "?GetKind@FGeometricSplitX@@UAEHXZ",
+        "?GetKind@FGeometricSplitY@@UAEHXZ",
+        "?GetKind@FGeometricSplitZ@@UAEHXZ",
+        "?Serialize@FGeometricLeaf@@UAEXAAVFArchive@@@Z",
+        "?Sort@FGeometricLeaf@@UAEXXZ",
+        "__fltused",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1712,
+      "rebuilt_address": 268440240,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b5c0f8a1b1ae89d9efb032230a0e062aed4d9c49832c2ec7ee539f61da5c196e",
+      "inputs_sha256": "185f2032c9198bdab4aa3f193378ab7d71f37409ab005b7e6a6d27d88edadb5f"
+    }
+  },
+  {
     "id": "versus-geometric-split-y-draw",
     "offset": 1565632,
     "size": 269,
@@ -51897,6 +52031,61 @@
     "match": {
       "bytes_sha256": "35afbc3164932d26fefdd6449eb6f2db4ffb8202f12714aa791cb608e25577d5",
       "inputs_sha256": "ede8289a2f20e71133857a4f02f9344ac96dfc1d02e3281b5faa3d161061b673"
+    }
+  },
+  {
+    "id": "versus-geometric-split-z-find",
+    "offset": 1565904,
+    "size": 81,
+    "inputs": [
+      "src/versus_geometric_tree_nodes.cpp",
+      "src/versus_geometric_tree.h",
+      "src/versus_geometric_element.h"
+    ],
+    "rebuilt_symbol": "?Find@FGeometricSplitZ@@UAEXPAVFGeometricIndex@@ABUFVector@@1@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_geometric_tree_nodes_70lob1.obj src/versus_geometric_tree_nodes.cpp",
+    "identification": "Search tree over the level's geometric elements: nodes split at one coordinate (kinds 2, 4, 8 for X, Y, Z) or are leaves (16); 0x17d6e0 loads or saves a node by pointer, slot 1 searches a box, slot 4 recurses into both children (leaves sort their run there), slot 5 serializes. Names are invented from those roles and the vtables at 0x2ff6b8-0x2ff72c.",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_GeometricNodes@@YAXAAVFArchive@@PAPAVFGeometricNode@@@Z"
+      ],
+      "stubs": [
+        "??1FGeometricSplit@@UAE@XZ",
+        "?Draw@FGeometricLeaf@@UAEXABUFVector@@0PAVFGeometricCanvas@@@Z",
+        "?Draw@FGeometricSplitX@@UAEXABUFVector@@0PAVFGeometricCanvas@@@Z",
+        "?Draw@FGeometricSplitY@@UAEXABUFVector@@0PAVFGeometricCanvas@@@Z",
+        "?Draw@FGeometricSplitZ@@UAEXABUFVector@@0PAVFGeometricCanvas@@@Z",
+        "?Find@FGeometricLeaf@@UAEXPAVFGeometricIndex@@ABUFVector@@1@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GetKind@FGeometricLeaf@@UAEHXZ",
+        "?GetKind@FGeometricSplit@@UAEHXZ",
+        "?GetKind@FGeometricSplitX@@UAEHXZ",
+        "?GetKind@FGeometricSplitY@@UAEHXZ",
+        "?GetKind@FGeometricSplitZ@@UAEHXZ",
+        "?Serialize@FGeometricLeaf@@UAEXAAVFArchive@@@Z",
+        "?Sort@FGeometricLeaf@@UAEXXZ",
+        "__fltused",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1808,
+      "rebuilt_address": 268440336,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "64d8a0efb268eb151a0385eb26fd3b6abdfde246b7a520a0d208260cdfce72b8",
+      "inputs_sha256": "a6a401707131ad8ad6dc9ad7b8e7615708e46dde147226483fe0f6be436f309c"
     }
   },
   {
@@ -52438,6 +52627,343 @@
     }
   },
   {
+    "id": "versus-geometric-build-node-divide",
+    "offset": 1566624,
+    "size": 1500,
+    "inputs": [
+      "src/versus_geometric_build_node_divide.cpp",
+      "src/versus_geometric_build_node.h",
+      "src/versus_geometric_build_node_link.cpp"
+    ],
+    "rebuilt_symbol": "?Divide@FGeometricBuildNode@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_geometric_build_node_divide_70lx.obj src/versus_geometric_build_node_divide.cpp",
+    "identification": "FGeometricBuilder::Build (0x17da90) calls it on the working tree's root: scores a split across each axis from the box's size and the axis profile (0x17ef90, 0x17f430, 0x17f5a0, 0x17f620), creates two half nodes, hands each the elements whose clipped bounds reach it and divides them in turn. Class, member and function names are invented",
+    "link_bindings": {
+      "__ehhandler$?Divide@FGeometricBuildNode@@QAEXH@Z": {
+        "va": 280810240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FAxisProfile@@QAE@PAVFGeometricBuildNode@@H@Z": {
+        "va": 279441296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindBest@FAxisProfile@@QAEHAAM0@Z": {
+        "va": 279442480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FAxisProfile@@QAE@XZ": {
+        "va": 279442416,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ThinsAtMin@FAxisProfile@@QAEHXZ": {
+        "va": 279442848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 281086480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ThinsAtMax@FAxisProfile@@QAEHXZ": {
+        "va": 279442976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@bf800000": {
+        "va": 281086532,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": {
+        "va": 281086424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": {
+        "va": 281086368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": {
+        "va": 281086324,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_GFGeometricBuildNode@@QAEPAXI@Z": {
+        "va": 279435888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_GeometricBuildNodeDivide@@YAXPAPAVFGeometricBuildNode@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp__memmove",
+        "__imp__qsort"
+      ],
+      "rebuilt_offset": 1184,
+      "rebuilt_address": 268439712,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$?Divide@FGeometricBuildNode@@QAEXH@Z"
+        ],
+        [
+          129,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          178,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          268,
+          "rel32",
+          "??0FAxisProfile@@QAE@PAVFGeometricBuildNode@@H@Z"
+        ],
+        [
+          287,
+          "rel32",
+          "?FindBest@FAxisProfile@@QAEHAAM0@Z"
+        ],
+        [
+          320,
+          "rel32",
+          "??1FAxisProfile@@QAE@XZ"
+        ],
+        [
+          356,
+          "rel32",
+          "?ThinsAtMin@FAxisProfile@@QAEHXZ"
+        ],
+        [
+          374,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          393,
+          "rel32",
+          "??1FAxisProfile@@QAE@XZ"
+        ],
+        [
+          404,
+          "rel32",
+          "?ThinsAtMax@FAxisProfile@@QAEHXZ"
+        ],
+        [
+          422,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          440,
+          "rel32",
+          "??1FAxisProfile@@QAE@XZ"
+        ],
+        [
+          459,
+          "rel32",
+          "??1FAxisProfile@@QAE@XZ"
+        ],
+        [
+          492,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          509,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          526,
+          "abs",
+          "__real@bf800000"
+        ],
+        [
+          543,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          666,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          671,
+          "abs",
+          "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@"
+        ],
+        [
+          862,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          869,
+          "abs",
+          "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@"
+        ],
+        [
+          960,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          974,
+          "abs",
+          "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@"
+        ],
+        [
+          989,
+          "abs",
+          "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@"
+        ],
+        [
+          1036,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          1043,
+          "abs",
+          "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@"
+        ],
+        [
+          1136,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          1150,
+          "abs",
+          "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@"
+        ],
+        [
+          1162,
+          "abs",
+          "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@"
+        ],
+        [
+          1262,
+          "rel32",
+          "??_GFGeometricBuildNode@@QAEPAXI@Z"
+        ],
+        [
+          1276,
+          "rel32",
+          "??_GFGeometricBuildNode@@QAEPAXI@Z"
+        ],
+        [
+          1308,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          1328,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          1348,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          1360,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          1426,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          1446,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          1466,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?Divide@FGeometricBuildNode@@QAEXH@Z": 268443952,
+        "__real@00000000": 268447796,
+        "__real@3f800000": 268447792,
+        "??0FAxisProfile@@QAE@PAVFGeometricBuildNode@@H@Z": 268441648,
+        "?FindBest@FAxisProfile@@QAEHAAM0@Z": 268442736,
+        "??1FAxisProfile@@QAE@XZ": 268443360,
+        "?ThinsAtMin@FAxisProfile@@QAEHXZ": 268443104,
+        "__real@3f000000": 268447800,
+        "?ThinsAtMax@FAxisProfile@@QAEHXZ": 268443232,
+        "__real@bf800000": 268447804,
+        "?GMalloc@@3PAVFMalloc@@A": 268443841,
+        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 268447784,
+        "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": 268447760,
+        "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": 268447744,
+        "??_GFGeometricBuildNode@@QAEPAXI@Z": 268439680,
+        "?Remove@FArray@@QAEXHHH@Z": 268443424
+      },
+      "constants": {
+        "__real@00000000": 4,
+        "__real@3f800000": 4,
+        "__real@3f000000": 4,
+        "__real@bf800000": 4,
+        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 8,
+        "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": 24,
+        "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": 14
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-geometric-build-node-link",
+        "inputs": [
+          "src/versus_geometric_build_node_link.cpp",
+          "src/versus_geometric_build_node.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_geometric_build_node_link_ctx.obj src/versus_geometric_build_node_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "555ea96ca5fab4f9ee2acdea6cb9e48d7a49a165004df9ca296c9a475854a8be",
+      "inputs_sha256": "b1d239366c801ad61d423578ebd331c255b879392d206a83ea271eb3887c25bd"
+    }
+  },
+  {
     "id": "versus-twin-leaf-17ed80",
     "offset": 1568128,
     "size": 142,
@@ -52667,6 +53193,255 @@
     "match": {
       "bytes_sha256": "caef0174add79fa53e528e04720f52e57e5196e010291efcdc5ddd6ca5c2a3ad",
       "inputs_sha256": "74a6623d0768317321d0758a9a41507177b3eea80fb0b90261ada588d66e7be7"
+    }
+  },
+  {
+    "id": "versus-axis-profile-create",
+    "offset": 1568656,
+    "size": 1108,
+    "inputs": [
+      "src/versus_geometric_axis_profile_create.cpp",
+      "src/versus_geometric_build_node.h",
+      "src/versus_geometric_axis_profile_create_link.cpp"
+    ],
+    "rebuilt_symbol": "??0FAxisProfile@@QAE@PAVFGeometricBuildNode@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_geometric_axis_profile_create_70lx.obj src/versus_geometric_axis_profile_create.cpp",
+    "identification": "Constructor of the axis profile the working node's Divide (0x17e7a0) builds: clips each of the node's elements to its box, sorts their edges with qsort and lists the element count at every place it changes. Names invented",
+    "link_bindings": {
+      "__ehhandler$??0FAxisProfile@@QAE@PAVFGeometricBuildNode@@H@Z": {
+        "va": 280804399,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddCall@FArrayCall@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CompareElementEdges@@YAHPBX0@Z": {
+        "va": 279441248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__qsort": {
+        "va": 280883892,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": {
+        "va": 281086424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": {
+        "va": 281086368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": {
+        "va": 281086324,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@FArray@@QAEXHHH@Z": {
+        "va": 277944768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_AxisProfileCreate@@YAXPAPAVFGeometricBuildNode@@@Z"
+      ],
+      "stubs": [
+        "??1FAxisProfile@@QAE@XZ",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp__memmove",
+        "__imp__qsort"
+      ],
+      "rebuilt_offset": 1104,
+      "rebuilt_address": 268439632,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$??0FAxisProfile@@QAE@PAVFGeometricBuildNode@@H@Z"
+        ],
+        [
+          179,
+          "rel32",
+          "?AddCall@FArrayCall@@QAEHHH@Z"
+        ],
+        [
+          220,
+          "rel32",
+          "?AddCall@FArrayCall@@QAEHHH@Z"
+        ],
+        [
+          268,
+          "rel32",
+          "?AddCall@FArrayCall@@QAEHHH@Z"
+        ],
+        [
+          314,
+          "abs",
+          "?CompareElementEdges@@YAHPBX0@Z"
+        ],
+        [
+          324,
+          "abs",
+          "__imp__qsort"
+        ],
+        [
+          355,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          362,
+          "abs",
+          "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@"
+        ],
+        [
+          436,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          450,
+          "abs",
+          "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@"
+        ],
+        [
+          462,
+          "abs",
+          "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@"
+        ],
+        [
+          592,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          599,
+          "abs",
+          "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@"
+        ],
+        [
+          675,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          689,
+          "abs",
+          "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@"
+        ],
+        [
+          701,
+          "abs",
+          "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@"
+        ],
+        [
+          757,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          764,
+          "abs",
+          "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@"
+        ],
+        [
+          844,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          858,
+          "abs",
+          "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@"
+        ],
+        [
+          870,
+          "abs",
+          "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@"
+        ],
+        [
+          894,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          901,
+          "abs",
+          "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@"
+        ],
+        [
+          975,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          989,
+          "abs",
+          "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@"
+        ],
+        [
+          1001,
+          "abs",
+          "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@"
+        ],
+        [
+          1056,
+          "rel32",
+          "?Remove@FArray@@QAEXHHH@Z"
+        ],
+        [
+          1075,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$??0FAxisProfile@@QAE@PAVFGeometricBuildNode@@H@Z": 268441517,
+        "?AddCall@FArrayCall@@QAEHHH@Z": 268441152,
+        "?CompareElementEdges@@YAHPBX0@Z": 268439584,
+        "__imp__qsort": 268441446,
+        "?GMalloc@@3PAVFMalloc@@A": 268441442,
+        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 268443688,
+        "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": 268443664,
+        "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": 268443648,
+        "?Remove@FArray@@QAEXHHH@Z": 268441264
+      },
+      "constants": {
+        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 8,
+        "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": 24,
+        "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": 14
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-geometric-axis-profile-create-link",
+        "inputs": [
+          "src/versus_geometric_axis_profile_create_link.cpp",
+          "src/versus_geometric_build_node.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_geometric_axis_profile_create_link_ctx.obj src/versus_geometric_axis_profile_create_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "88bf617a915b2d31626ba02ae8fa843074c15da9c24ee76c3d63531c29970b81",
+      "inputs_sha256": "4f8716888d40056c32dbf6ef4f20e1225d5b8cd7a661b186f93c79aac7e49a8f"
     }
   },
   {
@@ -52966,6 +53741,47 @@
     "match": {
       "bytes_sha256": "2cbfb2e55aad83ed6a86ae2eb849837e71296bc93eef5e0de6973125b8e40031",
       "inputs_sha256": "22a0669628e10f1411e14e44fa4b2a12c27937e1d8938a5f2b217f6bb1130663"
+    }
+  },
+  {
+    "id": "versus-axis-profile-thins-at-min",
+    "offset": 1570208,
+    "size": 127,
+    "inputs": [
+      "src/versus_geometric_axis_profile_ends.cpp",
+      "src/versus_geometric_build_node.h"
+    ],
+    "rebuilt_symbol": "?ThinsAtMin@FAxisProfile@@QAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_geometric_axis_profile_ends_70lx.obj src/versus_geometric_axis_profile_ends.cpp",
+    "identification": "Called by the working node's Divide (0x17e7a0): whether the element count along the axis drops again within the builder's margin of the low end; twin of 0x17f620. Names invented",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_AxisProfileEnds@@YAXPAVFAxisProfile@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "eb0c4ff582154cbf02ddf58c103c5ff46f2ba56102a5619a99826a242baad23f",
+      "inputs_sha256": "b7576b61765e4a15bac27a1b79eaac8996c0f56a39d68fc6021846d5eff8fcbd"
     }
   },
   {

@@ -36,7 +36,7 @@ UBOOL UUNIAudioSubsystem::Init()
     if (RollOff <= 0.f)
         RollOff = 1.f;
     Effect = 0;
-    unk_50 = 0;
+    bWasPlaying = 0;
     Stats.Init();
     GVoiceEngine = this;
     for (INT i = 0; i < GPlatformInfo->Paths.Num(); i++) {

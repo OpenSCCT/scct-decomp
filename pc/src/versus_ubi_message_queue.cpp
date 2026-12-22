@@ -34,6 +34,16 @@ void CMsgQueue::Clear()
     ReleaseMutex( Mutex );
 }
 
+// FAKEMATCH: the original is CMsgQueue::Take, which stands here in the image and owns a
+// clDataList. The compiler lays out the first function of a file that destroys them differently
+// from all later ones. This empty one takes that place. No unit is recorded from it.
+void UseDataLists()
+{
+    clDataList First;
+    clDataList Second;
+    clDataList Third;
+}
+
 // CMsgQueue::GetFirstType
 unsigned short CMsgQueue::GetFirstType()
 {

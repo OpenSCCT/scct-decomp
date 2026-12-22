@@ -10,6 +10,13 @@ public:
 };
 extern FMalloc *GMalloc;
 
+// guess: assertions that this build compiles out. They emit nothing, but the link still sees a
+// branch that never returns, and that decides which calls after it are expanded: retail expands
+// the destructor of the function's last list and calls it for the first. What each one tests is
+// not known.
+__declspec(noreturn) void FailAssert(const char *Expression);
+#define check(Expression) { if (0) FailAssert(#Expression); }
+
 class FArray {
 public:
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
@@ -32,9 +39,13 @@ public:
 template<class T> class TArray : public FArray {
 public:
     TArray(const TArray &Other);
-    ~TArray() { Remove(0, ArrayNum); }
+    ~TArray()
+    {
+        check(ArrayNum >= 0);
+        Remove(0, ArrayNum);
+    }
     T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    void Remove(INT Index, INT Count = 1);
+    inline void Remove(INT Index, INT Count = 1);
 };
 
 template<class T> void TArray<T>::Remove(INT Index, INT Count)
@@ -43,21 +54,6 @@ template<class T> void TArray<T>::Remove(INT Index, INT Count)
         (&(*this)(i))->~T();
     FArray::Remove(Index, Count, sizeof(T));
 }
-
-// FAKEMATCH: the original is TArray<FString>. Retail expands the destructor of the function's last
-// list and calls the same destructor for its first one; this build would call both.
-template<class T> class TArrayExpanded : public FArray {
-public:
-    TArrayExpanded(const TArrayExpanded &Other);
-    __forceinline ~TArrayExpanded() { Remove(0, ArrayNum); }
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    __forceinline void Remove(INT Index, INT Count)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
 
 class FString {
 public:
@@ -104,24 +100,6 @@ public:
     virtual void VirtualSlot11() = 0;
     virtual TArray<FString> FindFiles(const TCHAR *Filename, UBOOL Files, UBOOL Directories) = 0;
 };
-// FAKEMATCH: the original is FFileManager; this one only returns the list type above.
-class FFileManagerExpanded {
-public:
-    virtual void VirtualSlot0() = 0;
-    virtual void VirtualSlot1() = 0;
-    virtual void VirtualSlot2() = 0;
-    virtual void VirtualSlot3() = 0;
-    virtual void VirtualSlot4() = 0;
-    virtual UBOOL Delete(const TCHAR *Filename, UBOOL RequireExists = 0,
-        UBOOL EvenReadOnly = 0) = 0;
-    virtual void VirtualSlot6() = 0;
-    virtual void VirtualSlot7() = 0;
-    virtual void VirtualSlot8() = 0;
-    virtual void VirtualSlot9() = 0;
-    virtual void VirtualSlot10() = 0;
-    virtual void VirtualSlot11() = 0;
-    virtual TArrayExpanded<FString> FindFiles(const TCHAR *Filename, UBOOL Files, UBOOL Directories) = 0;
-};
 extern FFileManager *GFileManager;
 
 INT GetFileAgeDays(const TCHAR *Filename);
@@ -129,6 +107,9 @@ INT GetFileAgeDays(const TCHAR *Filename);
 // appCleanFileCache: deletes the temporary files and the cached packages past their age.
 void appCleanFileCache()
 {
+    check(GSys);
+    check(GFileManager);
+    check(GSys->PurgeCacheDays >= 0);
     {
         FString Temp = FString::Printf(L"%s\\*.tmp", *GSys->CachePath);
         TArray<FString> Found = GFileManager->FindFiles(*Temp, 1, 0);
@@ -137,8 +118,8 @@ void appCleanFileCache()
             GFileManager->Delete(*Temp);
         }
     }
-    TArrayExpanded<FString> Found =
-        ((FFileManagerExpanded *)GFileManager)->FindFiles(*(GSys->CachePath * L"*" + GSys->CacheExt), 1, 0);
+    TArray<FString> Found =
+        GFileManager->FindFiles(*(GSys->CachePath * L"*" + GSys->CacheExt), 1, 0);
     if (GSys->PurgeCacheDays) {
         for (INT i = 0; i < Found.Num(); i++) {
             FString Temp = FString::Printf(L"%s\\%s", *GSys->CachePath, *Found(i));

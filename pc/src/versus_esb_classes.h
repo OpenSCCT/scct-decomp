@@ -1,4 +1,4 @@
-// versus_esb_classes.h -- the soft bodies of the SoftBody package, their render data and their actors
+// versus_esb_classes.h -- the soft bodies of the SoftBody package, their streams and actors
 //
 // The class names and sizes come from the class registrations. Members of the actors carry the
 // names of the script classes ESBPatchActor, ESBRopeActor and ESBChainActor. The other members are

@@ -2,11 +2,12 @@
 #include "versus_build.h"
 #include "versus_magma_text.h"
 
-// FAKEMATCH: the original is the member of <string> itself, the unit at 0x152500, whose body this is.
-// Retail calls it; this link, which has no other caller for it, would expand it.
+// FAKEMATCH: the original is the member of <string> itself, the unit at 0x152500, whose body this
+// is. Retail calls it; this link, which has no other caller for it, would expand it.
 template <>
 __declspec(noinline)
-void std::basic_string<char, std::char_traits<char>, MagmaAllocator<char> >::reserve(size_type Capacity)
+void std::basic_string<char, std::char_traits<char>, MagmaAllocator<char> >::reserve(
+    size_type Capacity)
 {
     if (_Myres < Capacity)
         _Grow(Capacity);

@@ -9,10 +9,44 @@ struct FFilterVertex {
     FFilterOffset UV[4];                // 0x10
 };
 
+// The setters of the stage states. The names are invented.
+inline void SetStageColorOp(FD3DDeferredState &State, INT Stage, DWORD Value)
+{
+    State.Stages[Stage].ColorOp = Value;
+}
+
+inline void SetStageAlphaOp(FD3DDeferredState &State, INT Stage, DWORD Value)
+{
+    State.Stages[Stage].AlphaOp = Value;
+}
+
+inline void SetStageTextureTransformFlags(FD3DDeferredState &State, INT Stage, DWORD Value)
+{
+    State.Stages[Stage].TextureTransformFlags = Value;
+}
+
+inline void SetStageTexCoordIndex(FD3DDeferredState &State, INT Stage, DWORD Value)
+{
+    State.Stages[Stage].TexCoordIndex = Value;
+}
+
+inline void SetStageAddressU(FD3DDeferredState &State, INT Stage, DWORD Value)
+{
+    State.Stages[Stage].AddressU = Value;
+}
+
+inline void SetStageAddressV(FD3DDeferredState &State, INT Stage, DWORD Value)
+{
+    State.Stages[Stage].AddressV = Value;
+}
+
+inline void SetStageMipBias(FD3DDeferredState &State, INT Stage, FLOAT Value)
+{
+    State.Stages[Stage].MipBias = Value;
+}
+
 // FD3DRenderInterface::FilterTexture
 // Draws Source into Dest once for each group of four samples. The pixel shader averages the four.
-// FAKEMATCH: the original is 0x66bb0, not matched yet. The body has the retail size and steps; six
-// instructions of the first loop add their two address registers in the other order.
 void FD3DRenderInterface::FilterTexture(IDirect3DTexture8 *Dest, IDirect3DTexture8 *Source,
     DWORD NumSamples, const FFilterOffset *Offsets, DWORD DivideX, DWORD DivideY,
     const FScreenRect *DestRect, const FScreenRect *SourceRect)
@@ -51,17 +85,17 @@ void FD3DRenderInterface::FilterTexture(IDirect3DTexture8 *Dest, IDirect3DTextur
     DWORD i;
     for (i = 0; i < 4; i++) {
         RenDev->DeferredState.Textures[i] = Source;
-        RenDev->DeferredState.Stages[i].ColorOp = D3DTOP_SELECTARG1;
-        RenDev->DeferredState.Stages[i].AlphaOp = D3DTOP_DISABLE;
-        RenDev->DeferredState.Stages[i].TextureTransformFlags = 0;
-        RenDev->DeferredState.Stages[i].TexCoordIndex = i;
-        RenDev->DeferredState.Stages[i].AddressU = D3DTADDRESS_CLAMP;
-        RenDev->DeferredState.Stages[i].AddressV = D3DTADDRESS_CLAMP;
+        SetStageColorOp(RenDev->DeferredState, i, D3DTOP_SELECTARG1);
+        SetStageAlphaOp(RenDev->DeferredState, i, D3DTOP_DISABLE);
+        SetStageTextureTransformFlags(RenDev->DeferredState, i, 0);
+        SetStageTexCoordIndex(RenDev->DeferredState, i, i);
+        SetStageAddressU(RenDev->DeferredState, i, D3DTADDRESS_CLAMP);
+        SetStageAddressV(RenDev->DeferredState, i, D3DTADDRESS_CLAMP);
         RenDev->Direct3DDevice8->SetTextureStageState(i, D3DTSS_MIPFILTER, D3DTEXF_NONE);
         RenDev->Direct3DDevice8->SetTextureStageState(i, D3DTSS_MINFILTER, D3DTEXF_LINEAR);
         RenDev->Direct3DDevice8->SetTextureStageState(i, D3DTSS_MAGFILTER, D3DTEXF_LINEAR);
     }
-    RenDev->DeferredState.Stages[5].ColorOp = D3DTOP_DISABLE;
+    SetStageColorOp(RenDev->DeferredState, 5, D3DTOP_DISABLE);
     RenDev->DeferredState.PixelShader = RenDev->unk_30f78;
     RenDev->DeferredState.VertexShader = D3DFVF_XYZRHW | D3DFVF_TEX4;
 
@@ -108,9 +142,9 @@ void FD3DRenderInterface::FilterTexture(IDirect3DTexture8 *Dest, IDirect3DTextur
 
     for (i = 0; i < 4; i++) {
         RenDev->DeferredState.Textures[i] = 0;
-        RenDev->DeferredState.Stages[i].ColorOp = D3DTOP_SELECTARG1;
-        RenDev->DeferredState.Stages[i].AlphaOp = D3DTOP_DISABLE;
-        RenDev->DeferredState.Stages[i].MipBias = 0.0f;
+        SetStageColorOp(RenDev->DeferredState, i, D3DTOP_SELECTARG1);
+        SetStageAlphaOp(RenDev->DeferredState, i, D3DTOP_DISABLE);
+        SetStageMipBias(RenDev->DeferredState, i, 0.0f);
     }
     RenDev->Direct3DDevice8->SetRenderState(D3DRS_ZENABLE, 1);
     RenDev->Direct3DDevice8->SetRenderState(D3DRS_STENCILENABLE,

@@ -3,6 +3,15 @@
 // Not a reconstruction and never a unit: the link takes register conventions from these bodies.
 #include "versus_level_collision_layout.h"
 
+// 0x406b0 (versus_vd3_item_0152.cpp)
+inline FVector FVector::operator-=(const FVector &V)
+{
+    X -= V.X;
+    Y -= V.Y;
+    Z -= V.Z;
+    return *this;
+}
+
 // 0x57830 (versus_scene_render_memory.cpp)
 __declspec(noinline) void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 {

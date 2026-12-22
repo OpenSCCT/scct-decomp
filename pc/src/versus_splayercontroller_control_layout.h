@@ -1,4 +1,4 @@
-// versus_splayercontroller_control_layout.h -- the player controller, its pawn, the viewport and the
+// versus_splayercontroller_control_layout.h -- the player controller, its pawn, viewport and the
 // scene with which NativeComputeControlVariables finds where the stick points on the screen
 //
 // Member names, types and offsets are those the retail script packages record for each class
@@ -90,6 +90,7 @@ struct FVector {
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
     FVector operator+=(const FVector &V);
     FLOAT Size() const { return (FLOAT)sqrt((X * X) + (Y * Y) + (Z * Z)); }
+    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
     UBOOL Normalize();
 };
 
@@ -241,7 +242,8 @@ public:
     UBOOL IsProbing(FName ProbeName);     // name invented
     UObject *FindInStateOrClass(FName InName, INT Global);
     UFunction *FindFunctionChecked(FName InName, INT Global);
-    static UObject *StaticFindObject(UClass *ObjectClass, UObject *Outer, FName Package, FName Group,
+    static UObject *StaticFindObject(UClass *ObjectClass, UObject *Outer, FName Package,
+                                     FName Group,
                                      FName ObjectName, UBOOL ExactClass);
 };
 

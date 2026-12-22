@@ -53,48 +53,26 @@ bool clDataSerialize::LoadList( const clDataBin* Source, const char** Position,
         switch ( Mark ) {
         case ListBegin:
             bFailed = !LoadList( Source, Position, List );
-            break;
+            continue;
         case TextMark:
             bFailed = !LoadText( Source, Position, List );
-            break;
+            continue;
         case LongMark:
             bFailed = !LoadLong( Source, Position, List );
-            break;
+            continue;
         case BinaryMark:
             bFailed = !LoadBinary( Source, Position, List );
-            break;
+            continue;
         case ListEnd:
-            goto Done;
+            break;
         default:
             bFailed = true;
-            break;
+            continue;
         }
+        break;
     }
-
-Done:
     Target->push_back( List );
     return bFailed ? false : true;
-}
-
-// clDataSerialize::LoadText
-bool clDataSerialize::LoadText( const clDataBin* Source, const char** Position,
-    clDataList* Target )
-{
-    const char* Last = Source->end();
-    clDataStr* Value = new clDataStr;
-    clDataText* Text = Value;
-
-    while ( *Position != Last ) {
-        char Letter = *( *Position )++;
-
-        if ( Letter == '\0' ) {
-            Target->push_back( Value );
-            return true;
-        }
-        Text->push_back( Letter );
-    }
-    Target->push_back( Value );
-    return false;
 }
 
 // clDataSerialize::LoadLong

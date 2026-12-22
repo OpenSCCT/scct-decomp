@@ -101,13 +101,7 @@ struct FVector {
         Z += V.Z;
         return *this;
     }
-    FVector operator-=(const FVector &V)
-    {
-        X -= V.X;
-        Y -= V.Y;
-        Z -= V.Z;
-        return *this;
-    }
+    FVector operator-=(const FVector &V);       // 0x406b0
     FVector operator*=(FLOAT Scale)
     {
         X *= Scale;
@@ -120,6 +114,7 @@ struct FVector {
     FLOAT Size2D() const { return appSqrt(X * X + Y * Y); }
     FLOAT SizeSquared2D() const { return X * X + Y * Y; }
     UBOOL IsZero() const { return X == 0.f && Y == 0.f && Z == 0.f; }
+    UBOOL IsNearlyZero() const;                 // 0x11dcd0
     UBOOL Normalize();
     FVector SafeNormal() const;
     FRotator Rotation();
@@ -134,6 +129,16 @@ struct FRotator {
     FRotator() {}
     FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
     FVector Vector();
+    UBOOL operator==(const FRotator &R) const;  // 0x11dd40
+    FRotator operator+(const FRotator &R) const
+    {
+        return FRotator(Pitch + R.Pitch, Yaw + R.Yaw, Roll + R.Roll);
+    }
+    FRotator operator-(const FRotator &R) const
+    {
+        return FRotator(Pitch - R.Pitch, Yaw - R.Yaw, Roll - R.Roll);
+    }
+    FRotator operator+=(const FRotator &R);     // 0x40910
     UBOOL operator!=(const FRotator &R) const
     {
         return Pitch != R.Pitch || Yaw != R.Yaw || Roll != R.Roll;
@@ -146,6 +151,18 @@ struct FPlane : public FVector {
 
 struct FMatrix {
     FLOAT M[4][4];
+
+    FMatrix() {}
+    FMatrix operator*(const FMatrix &Other) const;
+    struct FCoords Coords();
+};
+
+struct FTranslationMatrix : public FMatrix {
+    FTranslationMatrix(const FVector &Delta);
+};
+
+struct FRotationMatrix : public FMatrix {
+    FRotationMatrix(const FRotator &Rotation);
 };
 
 struct FColor {
@@ -165,14 +182,18 @@ struct FCoords {
     FCoords operator*(const FCoords &Coords) const;
     FCoords operator*(const FRotator &R) const;
     FCoords operator/(const FRotator &R) const;
+    FCoords &operator/=(const FRotator &R);
     FRotator OrthoRotation() const;
 };
 
 struct FGlobalMath {
     FCoords UnitCoords;
+
+    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
 };
 extern FGlobalMath GMath;
 extern const FVector &GMath_Zero;
+extern FVector *GZeroVector_10ccacc0;       // the same address, as versus_check_result.cpp names it
 extern const FVector &GMath_UnitX;
 extern const FVector &GMath_UnitY;
 extern const FVector &GMath_UnitZ;
@@ -324,6 +345,14 @@ public:
     DWORD PrimeProduct;           // name invented
 };
 
+// A class's prime divides the product of every class made from it.
+inline UBOOL UObject::IsA(UClass *SomeBase) const
+{
+    if (SomeBase && Class != SomeBase)
+        return Class->PrimeProduct % SomeBase->Prime == 0;
+    return 1;
+}
+
 class UProperty : public UField {
 public:
     static UClass PrivateStaticClass;
@@ -465,6 +494,20 @@ public:
             if (Arg == Other)
                 return 1;
         return 0;
+    }
+    // Whether Other holds this actor, directly or through other actors, or is this actor
+    UBOOL IsBasedOn(const AActor *Other) const
+    {
+        for (const AActor *Arg = this; Arg; Arg = Arg->Base)
+            if (Arg == Other)
+                return 1;
+        return 0;
+    }
+    // Whether this moves other actors with its static mesh. Name invented.
+    UBOOL IsMovingMesh() const { return bCollideActors && StaticMesh && bIsAMover; }
+    __forceinline FVector GetCylinderExtent() const
+    {
+        return FVector(CollisionRadius, CollisionRadius, CollisionHeight);
     }
     struct FCheckResult TraceBone(FVector TraceEnd, FVector TraceStart, bool bTraceActors,
                                   bool bGetMaterial);
@@ -813,6 +856,11 @@ struct FCheckResult {
 
     FCheckResult() : Material(0), unk_30(0), bNonBlocking(0) {}
     FCheckResult(FLOAT InTime, FCheckResult *InNext = 0);
+    // FAKEMATCH: the constructor above; the link expands some of its uses and calls the others
+    enum EExpanded { Expanded };
+    __forceinline FCheckResult(FLOAT InTime, EExpanded)
+        : Next(0), Actor(0), Location(*GZeroVector_10ccacc0), Normal(*GZeroVector_10ccacc0),
+          Primitive(0), Time(InTime), Item(-1), Material(0), bNonBlocking(0) {}
     FCheckResult(AActor *InActor, const FVector &InLocation)
         : Actor(InActor), Location(InLocation) {}
     FCheckResult(const FCheckResult &Other);
@@ -899,6 +947,27 @@ public:
     {
         if (SavedChunk != Mem->TopChunk)
             Mem->FreeChunks(SavedChunk);
+        Mem->Top = Top;
+    }
+    // FAKEMATCH: Pop with the body of FMemStack::FreeChunks (0x57830). The link expands both at
+    // some of a function's exits and only Pop at the others.
+    __forceinline void PopExpanded()
+    {
+        if (SavedChunk != Mem->TopChunk) {
+            while (Mem->TopChunk != SavedChunk) {
+                FMemStack::FTaggedMemory *RemoveChunk = Mem->TopChunk;
+                Mem->TopChunk = Mem->TopChunk->Next;
+                RemoveChunk->Next = FMemStack::UnusedChunks;
+                FMemStack::UnusedChunks = RemoveChunk;
+            }
+            if (Mem->TopChunk) {
+                Mem->Top = Mem->TopChunk->Data;
+                Mem->End = Mem->Top + Mem->TopChunk->DataSize;
+            } else {
+                Mem->Top = 0;
+                Mem->End = 0;
+            }
+        }
         Mem->Top = Top;
     }
 
