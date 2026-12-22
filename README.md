@@ -1,6 +1,18 @@
 # Splinter Cell: Chaos Theory matching decompilation
 
-[![Progress](https://bytematch.dev/OpenSCCT/scct-decomp.svg)](https://bytematch.dev/OpenSCCT/scct-decomp)
+> [!IMPORTANT]
+> ### Matched so far
+>
+> [![Versus matched](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FOpenSCCT%2Fscct-decomp%2Fmain%2Freports%2Fprogress.json&search=%22steam-252084-versus%22%5B%5Cs%5CS%5D%2A%3F%22percent%22%3A%20%28%5Cd%2B%28%3F%3A%5C.%5Cd%7B1%2C2%7D%29%3F%29&replace=%241%25&label=Versus%20matched&color=2ea44f&style=for-the-badge&cacheSeconds=300)](reports/progress.json)
+> [![Campaign matched](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FOpenSCCT%2Fscct-decomp%2Fmain%2Freports%2Fprogress.json&search=%22steam-252084-campaign%22%5B%5Cs%5CS%5D%2A%3F%22percent%22%3A%20%28%5Cd%2B%28%3F%3A%5C.%5Cd%7B1%2C2%7D%29%3F%29&replace=%241%25&label=Campaign%20matched&color=2ea44f&style=for-the-badge&cacheSeconds=300)](reports/progress.json)
+>
+> [![Versus under the rules](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FOpenSCCT%2Fscct-decomp%2Fmain%2Freports%2Frules.json&search=%22steam-252084-versus%22%5B%5Cs%5CS%5D%2A%3F%22verified_under_rules%22%3A%20%5C%7B%22functions%22%3A%20%5Cd%2B%2C%20%22bytes%22%3A%20%28%5Cd%2B%29%5Cd%7B3%7D%5C%7D&replace=%241%20KB&label=Versus%20under%20the%20rules&color=1f6feb&style=flat-square&cacheSeconds=300)](reports/rules.json)
+> [![Campaign under the rules](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FOpenSCCT%2Fscct-decomp%2Fmain%2Freports%2Frules.json&search=%22steam-252084-campaign%22%5B%5Cs%5CS%5D%2A%3F%22verified_under_rules%22%3A%20%5C%7B%22functions%22%3A%20%5Cd%2B%2C%20%22bytes%22%3A%20%28%5Cd%2B%29%5Cd%7B3%7D%5C%7D&replace=%241%20KB&label=Campaign%20under%20the%20rules&color=1f6feb&style=flat-square&cacheSeconds=300)](reports/rules.json)
+>
+> **Matched** is the share of each program's code that is verified as byte-identical to the retail program.
+> **Under the rules** is the part of that code whose source also passes the [code rules](docs/code-rules/README.md).
+> These badges read the reports on `main` directly.
+> The [ByteMatch page](https://bytematch.dev/OpenSCCT/scct-decomp) is not receiving new reports at the moment. Its figures are out of date.
 
 This project reconstructs the retail programs for *Splinter Cell: Chaos Theory* in C and C++.
 The goal is readable source code that produces the same bytes as each retail program.
@@ -23,7 +35,7 @@ The table gives a byte count for each group. [Progress report](reports/progress.
 | Build and program | Verified bytes | Candidate bytes | Measured code |
 | --- | ---: | ---: | ---: |
 | Steam 252084 · Campaign and co-op | 1,180,131 | 37,090 | 8,082,506 bytes |
-| Steam 252084 · Versus | 477,333 | 65,829 | 2,991,392 bytes |
+| Steam 252084 · Versus | 1,403,577 | 103,381 | 2,991,392 bytes |
 | PAL 1.01 · Disc boot | 0 | 0 | Unmeasured |
 | PAL 1.01 · Offline program | 0 | 0 | Unmeasured |
 | PAL 1.01 · Online program | 0 | 8 | Unmeasured |
@@ -44,7 +56,7 @@ The project profile specifies how to correct these declarations and which record
 | Build and program | Bytes matched | Verified | Verified under the rules | `MATCH-PENDING` |
 | --- | ---: | ---: | ---: | ---: |
 | Steam 252084 · Campaign and co-op | 1,217,221 | 1,180,131 | 646,144 | 551,104 |
-| Steam 252084 · Versus | 543,162 | 477,333 | 97,670 | 419,269 |
+| Steam 252084 · Versus | 1,506,958 | 1,403,577 | 150,007 | 1,327,663 |
 | PAL 1.01 · Online program | 8 | 0 | 0 | 0 |
 <!-- rules:end -->
 
