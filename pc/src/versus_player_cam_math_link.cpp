@@ -28,8 +28,8 @@ __declspec(noinline) FVector FVector::SafeNormalInPlace()
 __declspec(noinline) FRotator FVector::Rotation()
 {
     FRotator R;
-    R.Yaw = (INT)((FLOAT)atan2(Y, X) * (32768.f / PI));
-    R.Pitch = (INT)((FLOAT)atan2(Z, (FLOAT)sqrt(X * X + Y * Y)) * (32768.f / PI));
+    R.Yaw = (INT)((FLOAT)atan2(Y, X) * (65535.f / (2.f * PI)));
+    R.Pitch = (INT)((FLOAT)atan2(Z, (FLOAT)sqrt(X * X + Y * Y)) * (65535.f / (2.f * PI)));
     R.Roll = 0;
     return R;
 }

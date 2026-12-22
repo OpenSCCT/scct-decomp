@@ -390,6 +390,21 @@ public:
         return ++Slot % Capacity;
     }
 
+    // NextDue: the first packet, from the slot named on, that was to be sent before now. Leaves
+    // the slot after it in Index.
+    SrpWindowSlot* NextDue( unsigned short& Index, unsigned int Now )
+    {
+        while ( Contains( Index ) ) {
+            SrpWindowSlot& Slot = Slots[Index];
+
+            Index = Following( Index );
+            if ( Slot.ResendTime < Now && Slot.Packet != 0 ) {
+                return &Slot;
+            }
+        }
+        return 0;
+    }
+
     // Wrapped: the slot of a number past the end.
     unsigned short Wrapped( unsigned int Slot ) const
     {

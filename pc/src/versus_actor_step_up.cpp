@@ -1,5 +1,9 @@
 // versus_actor_step_up.cpp -- AActor::stepUp (0x12c9f0): lifts an actor over a low obstacle,
 // moves it along and sets it down again, or slides it along the wall that stopped it.
+//
+// No evidence is on file for the names stepUp, processHitWall, TwoWallAdjust, SafeNormal and
+// GZeroVector or for the parameter names. The step height and the constant's name are in the
+// retail script package (Engine.Actor.MAXSTEPHEIGHT, 34.0). The local names are ours.
 
 typedef unsigned char BYTE;
 typedef int INT;
@@ -19,30 +23,7 @@ inline FLOAT Abs(FLOAT A) { return (FLOAT)fabs(A); }
 
 enum EPhysics
 {
-    PHYS_None    = 0,
-    PHYS_Walking = 1,
     PHYS_Falling = 2,
-};
-
-enum ETraceFlags
-{
-    TRACE_Pawns          = 0x0001,
-    TRACE_Movers         = 0x0002,
-    TRACE_Level          = 0x0004,
-    TRACE_Volumes        = 0x0008,
-    TRACE_Others         = 0x0010,
-    TRACE_OnlyProjActor  = 0x0020,
-    TRACE_Blocking       = 0x0040,
-    TRACE_LevelGeometry  = 0x0080,
-    TRACE_ShadowCast     = 0x0100,
-    TRACE_StopAtFirstHit = 0x0200,
-    TRACE_World          = TRACE_Level | TRACE_Movers | TRACE_LevelGeometry,
-};
-
-enum EName
-{
-    NAME_HitWall   = 0x135,
-    ENGINE_HitWall = 0x135,
 };
 
 struct FName
@@ -231,48 +212,49 @@ public:
 };
 
 #define MAXSTEPHEIGHT 34.f
-#define MAXSTEPSIDEZ  0.08f
 
-// AActor::stepUp, 0x12c9f0
+// 0x12c9f0
+//
+// A surface whose normal has a height under 0.08 counts as upright. Against one the actor goes up
+// by the step height, then ahead; on any other surface it goes ahead and up along the slope.
 void AActor::stepUp(const FVector &GravDir, const FVector &DesiredDir,
                     FVector Delta, FCheckResult &Hit)
 {
     FVector Down = GravDir * MAXSTEPHEIGHT;
 
-    if (Abs(Hit.Normal.Z) < MAXSTEPSIDEZ)
+    if (Abs(Hit.Normal.Z) < 0.08f)
     {
-        // step up - treat as vertical wall
         GetLevel()->MoveActor(this, -1.f * Down, Rotation, Hit);
         GetLevel()->MoveActor(this, Delta, Rotation, Hit);
     }
     else
     {
-        // step up - treat as ramp
-        FVector Up = Delta;
-        Up.Z += Delta.Size() * Hit.Normal.Z;
-        GetLevel()->MoveActor(this, Up, Rotation, Hit);
+        FVector Climb = Delta;
+        Climb.Z += Delta.Size() * Hit.Normal.Z;
+        GetLevel()->MoveActor(this, Climb, Rotation, Hit);
     }
 
     if (Hit.Time < 1.f)
     {
-        if (Abs(Hit.Normal.Z) < MAXSTEPSIDEZ && Hit.Time * Delta.SizeSquared() > 144.f)
+        // An upright wall stopped the move after some way: set down and step again with the rest.
+        if (Abs(Hit.Normal.Z) < 0.08f && Hit.Time * Delta.SizeSquared() > 144.f)
         {
             GetLevel()->MoveActor(this, Down, Rotation, Hit);
             stepUp(GravDir, DesiredDir, Delta * (1.f - Hit.Time), Hit);
             return;
         }
 
-        // adjust and try again
+        // Report the wall and slide the rest of the move along it, level with the ground.
         processHitWall(Hit.Normal, Hit.Actor);
         if (Physics == PHYS_Falling)
             return;
 
         Hit.Normal.Z = 0.f;
         Hit.Normal = Hit.Normal.SafeNormal();
-        FVector OldHitNormal = Hit.Normal;
-        FVector OldDelta = Delta;
+        FVector FirstNormal = Hit.Normal;
+        FVector Wanted = Delta;
         Delta = (Delta - Hit.Normal * (Delta | Hit.Normal)) * (1.f - Hit.Time);
-        if ((Delta | OldDelta) >= 0.f)
+        if ((Delta | Wanted) >= 0.f)
         {
             GetLevel()->MoveActor(this, Delta, Rotation, Hit);
             if (Hit.Time < 1.f)
@@ -280,7 +262,7 @@ void AActor::stepUp(const FVector &GravDir, const FVector &DesiredDir,
                 processHitWall(Hit.Normal, Hit.Actor);
                 if (Physics == PHYS_Falling)
                     return;
-                TwoWallAdjust(DesiredDir, Delta, Hit.Normal, OldHitNormal, Hit.Time);
+                TwoWallAdjust(DesiredDir, Delta, Hit.Normal, FirstNormal, Hit.Time);
                 GetLevel()->MoveActor(this, Delta, Rotation, Hit);
             }
         }

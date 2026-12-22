@@ -17,8 +17,8 @@ struct FRegistryObjectInfo {
     ~FRegistryObjectInfo();
 };
 
-// TArray, for elements whose destructors retail keeps out of line; the name is that of
-// versus_object_registry.h.
+// FAKEMATCH: the original is TArray<T>. This copy only declares its destructor and Remove, so that
+// they stay out of line as in retail. The name is that of versus_object_registry.h.
 template <class T> class TInfoArray : public FArray {
 public:
     ~TInfoArray();

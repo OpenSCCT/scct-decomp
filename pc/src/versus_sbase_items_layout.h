@@ -89,14 +89,21 @@ struct FVector {
         Z *= Inverse;
         return *this;
     }
+#ifdef VERSUS_VECTOR_SCALE_CALLED   // set where retail calls the out-of-line copy
+    friend FVector operator*(FLOAT Scale, const FVector &V);
+#else
     friend FVector operator*(FLOAT Scale, const FVector &V)
     {
         return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
     }
+#endif
     FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
 #endif
     FVector operator-() const { return FVector(-X, -Y, -Z); }
+#ifdef VERSUS_VECTOR_ADD_CALLED   // set where retail calls the out-of-line copy
+    FVector operator+=(const FVector &V);
+#else
     FVector operator+=(const FVector &V)
     {
         X += V.X;
@@ -104,6 +111,7 @@ struct FVector {
         Z += V.Z;
         return *this;
     }
+#endif
     FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
     FLOAT Size2D() const { return (FLOAT)sqrt(X * X + Y * Y); }
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
@@ -144,6 +152,7 @@ struct FCoords {
 
     FCoords() {}
     FCoords &operator*=(const FCoords &Coords);
+    FCoords &operator/=(const FRotator &R);
     FCoords operator*(const FCoords &Coords) const;
     FCoords operator*(const FRotator &R) const;
     FCoords operator/(const FRotator &R) const;
@@ -604,6 +613,10 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
+    struct FCheckResult TraceBone(FVector TraceEnd, FVector TraceStart, bool bTraceActors,
+                                  bool bGetMaterial);
+    void eventTakeDamage(INT Damage, APawn *EventInstigator, FVector HitLocation,
+                         FVector Momentum, BYTE DamageType, INT PillTag);
     ULevel *GetLevel() const { return XLevel; }
     void SetCollision(UBOOL bNewCollideActors, UBOOL bNewBlockActors, UBOOL bNewBlockPlayers);
     void UnkFunc_109b04d0(INT First, INT Last, FLOAT Step);   // fades animation channels
@@ -1084,7 +1097,9 @@ public:
     UBOOL FindSHLStart(class FGeometricElement *Ledge, FVector &Start, FVector &Direction,
                        UBOOL bThroughPawns);    // name invented
     void FindClimbables(class FGeometricElement *&Current, class FGeometricElement *&Next);
-    BYTE GetHoistType(FVector Start, FRotator Facing);    // name invented
+    INT GetHoistType(class FGeometricElement *Ledge, FVector Start, FRotator Facing,
+                     UBOOL bThroughPawns);    // name invented
+    INT CheckLedgeGrab(BYTE Mode);
     void StandUp();    // name invented
     void ReinitBecauseOfDivergences();
     BYTE FindHoistClimbType(class FGeometricElement *Ledge, FVector Start, FVector Direction,
@@ -1911,6 +1926,9 @@ public:
     virtual void VirtualSlot81();
     virtual void VirtualSlot82();
     void eventOtherTeamCantHearMe();
+    void eventPawnTakeDamage(INT Damage, APawn *EventInstigator, FVector HitLocation,
+                             FVector Momentum, BYTE DamageType, INT PillTag,
+                             INT PercentDamageRefillable);
 
     FName PreviousState;
     APawn *Pawn;
@@ -2959,7 +2977,8 @@ enum { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy, ROL
 enum { TriggerToggle, TriggerControl, UnTriggerOnly };
 enum { SPAWNOFFENSE, SPAWNDEFENSE };
 enum { NM_Standalone, NM_DedicatedServer, NM_ListenServer, NM_Client };
-enum { PHYS_None, PHYS_Walking, PHYS_Falling, PHYS_Rotating, PHYS_Projectile, PHYS_RootMotion };
+enum { PHYS_None, PHYS_Walking, PHYS_Falling, PHYS_Rotating, PHYS_Projectile, PHYS_RootMotion,
+       PHYS_Ledge = 9 };
 enum { EVT_Trigger, EVT_Untrigger, EVT_TriggerUntrigger, EVT_UntriggerTrigger };
 
 // Engine.Level; the ranges between the named members are not recovered here.
@@ -2990,7 +3009,7 @@ struct FCheckResult {
     FLOAT         Time;
     INT           Item;
     UObject      *Material;
-    UBOOL         bNonBlocking;
+    INT           PillTag;      // named from the event it is passed to
     BYTE          unk_34[0x4];
 
     FCheckResult() {}

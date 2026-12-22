@@ -55,6 +55,9 @@ __declspec(dllimport) ATOM __stdcall RegisterClassExA(const tagWNDCLASSEXA *);
 void *__cdecl _alloca(unsigned int Size);
 void *__cdecl memcpy(void *Dest, const void *Source, unsigned int Count);
 }
+// The executable makes only the wide call of each pair. All it shows of the other half is the ebp
+// frame that an _alloca leaves in the calling function, so that half is a guess. No evidence is on
+// file for the names GUnicodeOS, winGetSizeANSI, winToANSI, TCHAR_TO_ANSI and TCHAR_CALL_OS.
 #define GUnicodeOS 1
 INT winGetSizeANSI(const TCHAR *Source);
 ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);

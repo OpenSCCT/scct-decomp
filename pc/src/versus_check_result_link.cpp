@@ -10,6 +10,7 @@ void AnyMemory(FCheckResult Hit);
 // versus_check_result.cpp. The stores in the body are not in retail. They make the function too
 // large for the link to inline where the call is conditional: retail inlines it only where the call
 // always happens, and with the plain body this link inlines it everywhere.
+// FAKEMATCH: the original body has no such stores.
 FCheckResult::FCheckResult(FLOAT InTime, FCheckResult *InNext)
     : FIteratorActorList(InNext, 0), Location(GMath_Zero), Normal(GMath_Zero), Primitive(0),
       Time(InTime), Item(-1), Material(0), unk_34(0)
@@ -19,6 +20,7 @@ FCheckResult::FCheckResult(FLOAT InTime, FCheckResult *InNext)
 }
 
 // ULevel::MoveActor (retail 0x11b780)
+// FAKEMATCH: the original is the move itself, 4328 bytes, not matched yet.
 __declspec(noinline) UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta,
                                              const FRotator &NewRotation, FCheckResult &Hit,
                                              UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases,
@@ -37,6 +39,7 @@ __declspec(noinline) UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta
 }
 
 // ULevel::FarMoveActor (retail 0x11b4b0)
+// FAKEMATCH: the original is recorded from versus_vd6_item_0383.cpp.
 __declspec(noinline) UBOOL ULevel::FarMoveActor(AActor *Actor, const FVector &Destination,
                                                 UBOOL bTest, UBOOL bNoCheck, UBOOL bUnknown)
 {
@@ -51,6 +54,7 @@ __declspec(noinline) UBOOL ULevel::FarMoveActor(AActor *Actor, const FVector &De
 }
 
 // ULevel::SingleLineCheck (retail 0x11d200)
+// FAKEMATCH: the original is the trace itself, 504 bytes, not matched yet.
 __declspec(noinline) UBOOL ULevel::SingleLineCheck(FCheckResult &Hit, AActor *SourceActor,
                                                    const FVector &End, const FVector &Start,
                                                    DWORD TraceFlags, const FVector &Extent)

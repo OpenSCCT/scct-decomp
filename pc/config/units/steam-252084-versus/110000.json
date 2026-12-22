@@ -6556,6 +6556,69 @@
     }
   },
   {
+    "id": "versus-level-cleanup-destroyed",
+    "offset": 1158000,
+    "size": 179,
+    "inputs": [
+      "src/versus_level_cleanup_destroyed.cpp",
+      "src/versus_game_engine_layout.h",
+      "src/versus_core_objects.h",
+      "src/versus_level_compact_lists_link.cpp"
+    ],
+    "rebuilt_symbol": "?CleanupDestroyed@ULevel@@QAEXK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_cleanup_destroyed_70l.obj src/versus_level_cleanup_destroyed.cpp",
+    "identification": "ULevel::CleanupDestroyed: compacts the actor lists and frees the actors destroyed earlier. Called by UGameEngine::SaveGame before the level package is written. Name from the engine method of the sibling symbol builds.",
+    "link_bindings": {
+      "?CompactLists@ULevel@@QAEXXZ": {
+        "va": 279030400,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_CleanupDestroyed@@YAXPAVULevel@@PAVUGameEngine@@@Z"
+      ],
+      "stubs": [
+        "?Remove@FArray@@QAEXHHH@Z"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          11,
+          "rel32",
+          "?CompactLists@ULevel@@QAEXXZ"
+        ]
+      ],
+      "symbols": {
+        "?CompactLists@ULevel@@QAEXXZ": 268439872
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-level-compact-lists-link",
+        "inputs": [
+          "src/versus_level_compact_lists_link.cpp",
+          "src/versus_core_objects.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_compact_lists_link_ctx.obj src/versus_level_compact_lists_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c6c8720921ed356fe47a4136c9daff77d336b660a9e9e59488cac2f88b31a1fb",
+      "inputs_sha256": "4b1ba0723226b993b6ddf851b33ec1f38783f694052ce9d695d83dc6bfd771b6"
+    }
+  },
+  {
     "id": "versus-vd-11ac30",
     "offset": 1158192,
     "size": 636,
@@ -7140,9 +7203,11 @@
         "?Driver_ChooseDeathDirection@@YAHPAVASBasePawn@@H@Z"
       ],
       "stubs": [
+        "??0FBox@@QAE@ABUFVector@@0@Z",
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?ActorMoved@@YAXPAVAActor@@@Z",
+        "?ActorPointCheck@FOctreeNode@@QAEXPAVFCollisionOctree@@PBUFOctreeNodeBounds@@@Z",
         "?Escape@@YAXPAX@Z",
         "?EscapeMember@@YAXP8FCoords@@AEAAU1@ABU1@@Z@Z",
         "?FMemStack_UnusedChunks@@3PAUFTaggedMemory@@A",
@@ -7154,11 +7219,9 @@
         "?GMath_Zero@@3ABUFVector@@B",
         "?GMem@@3VFMemStack@@A",
         "?GZeroVector_10ccacc0@@3PAUFVector@@A",
-        "?HashConst_10c73c9c@@3KA",
-        "?HashQuery_19360@@YAXPAX00@Z",
         "?LineTouches@@YAKPAVAActor@@MK@Z",
-        "?MakeBox_81ad0@@YA?AUFBox@@ABUFVector@@0@Z",
         "?MemChunk_Tag@@3QBGB",
+        "?RootNodeBounds@@3UFOctreeNodeBounds@@A",
         "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
         "?TransformPoint_40a30@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?TransformVector_40ab0@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
@@ -7231,9 +7294,9 @@
         ]
       ],
       "symbols": {
-        "?GMem@@3VFMemStack@@A+0xc": 268445832,
-        "?GMem@@3VFMemStack@@A": 268445820,
-        "?MultiPointCheck@ULevel@@QAEPAUFCheckResult@@AAVFMemStack@@ABUFVector@@1KPAVALevelInfo@@KKK@Z": 268440432,
+        "?GMem@@3VFMemStack@@A+0xc": 268445818,
+        "?GMem@@3VFMemStack@@A": 268445806,
+        "?MultiPointCheck@ULevel@@QAEPAUFCheckResult@@AAVFMemStack@@ABUFVector@@1KPAVALevelInfo@@KKK@Z": 268440416,
         "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@@@Z": 268439936
       }
     },
@@ -7318,7 +7381,7 @@
     },
     "match": {
       "bytes_sha256": "a7ecf5d22077514573ab7353961eb3e9eb5f265d7e318b34765c79bb05f0d90c",
-      "inputs_sha256": "040a7d185fc6aebcf08d77352ec43c605dd57a24405699d1bec825bf991143fb"
+      "inputs_sha256": "89370051c34879094d20531d1ac31bf5ce930ab9bb71e8175090a4e870dcbb05"
     }
   },
   {

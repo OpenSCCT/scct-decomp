@@ -1,7 +1,9 @@
 // versus_vertex_mesh_sections.cpp -- splitting a vertex mesh into runs of one material
 #include "versus_vertex_mesh.h"
 
-// Texture coordinates of a wedge, read by value.
+// Invented accessors.
+// FAKEMATCH: the original most likely reads Wedge.U and Wedge.V directly; reading them through a
+// function's result gives the floating-point copy that the executable has.
 inline FLOAT WedgeU(const FMeshWedge &Wedge) { return Wedge.U; }
 inline FLOAT WedgeV(const FMeshWedge &Wedge) { return Wedge.V; }
 

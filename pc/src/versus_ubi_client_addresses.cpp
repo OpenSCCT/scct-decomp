@@ -20,9 +20,9 @@ BYTE FUbiClient::StartAddressService()
         return 1;
     }
     if (!bQueryingAddresses) {
-        INT Count = Proxies.Num();
+        INT Count = NATServers.Num();
         for (INT i = 0; i < Count; i++) {
-            INT Result = UnkFunc_10b6a6a0(&Proxies(i), 8879,
+            INT Result = UnkFunc_10b6a6a0(&NATServers(i), 8879,
                 appToAnsi(*Owner->Accounts(Owner->CurrentAccount).Name, 0), UBI_GAME_NAME, "1.0", 120);
             if (Result >= 0 || (Result & 0x8000ffff) == 0x80005000) {
                 Services |= 1;

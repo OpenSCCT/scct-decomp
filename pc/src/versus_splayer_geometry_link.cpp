@@ -1,14 +1,15 @@
 // versus_splayer_geometry_link.cpp -- Core math and level queries, linked in as context
 //
 // Never a unit of its own: the player controller's checks take the register conventions the link
-// gives them from these bodies.
+// gives them from these bodies. The executable names none of the math functions and helpers here;
+// their names and those of their parameters are ours or follow common usage for this engine. The
+// event functions are named after the script events they send.
 #include "versus_splayer_geometry.h"
 
 extern "C" double __cdecl atan2(double, double);
 #pragma intrinsic(atan2)
 
 #define PI 3.1415926535897932f
-#define MAXWORD 0xffff
 
 __declspec(noinline) UBOOL FVector::Normalize()
 {
@@ -36,8 +37,8 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 __declspec(noinline) FRotator FVector::Rotation()
 {
     FRotator R;
-    R.Yaw = (INT)((FLOAT)atan2(Y, X) * (FLOAT)MAXWORD / (2.f * PI));
-    R.Pitch = (INT)((FLOAT)atan2(Z, (FLOAT)sqrt(X * X + Y * Y)) * (FLOAT)MAXWORD / (2.f * PI));
+    R.Yaw = (INT)((FLOAT)atan2(Y, X) * 65535.f / (2.f * PI));
+    R.Pitch = (INT)((FLOAT)atan2(Z, (FLOAT)sqrt(X * X + Y * Y)) * 65535.f / (2.f * PI));
     R.Roll = 0;
     return R;
 }
@@ -46,12 +47,12 @@ extern const FVector &GMath_UnitX;
 extern const FVector &GMath_UnitY;
 extern const FVector &GMath_UnitZ;
 
-__declspec(noinline) FCoords &FCoords::operator*=(const FCoords &TransformCoords)
+__declspec(noinline) FCoords &FCoords::operator*=(const FCoords &Other)
 {
-    Origin = Origin.TransformPointBy(TransformCoords);
-    XAxis = XAxis.TransformVectorBy(TransformCoords);
-    YAxis = YAxis.TransformVectorBy(TransformCoords);
-    ZAxis = ZAxis.TransformVectorBy(TransformCoords);
+    Origin = Origin.TransformPointBy(Other);
+    XAxis = XAxis.TransformVectorBy(Other);
+    YAxis = YAxis.TransformVectorBy(Other);
+    ZAxis = ZAxis.TransformVectorBy(Other);
     return *this;
 }
 
@@ -66,13 +67,13 @@ __declspec(noinline) FCoords &FCoords::operator*=(const FRotator &Rot)
     FLOAT S, C;
 
     GMath.SinCos(Rot.Yaw, &S, &C);
-    *this *= FCoords(GMath_Zero, FVector(+C, +S, 0.f), FVector(-S, +C, 0.f), GMath_UnitZ);
+    *this *= FCoords(GMath_Zero, FVector(C, S, 0.f), FVector(-S, C, 0.f), GMath_UnitZ);
 
     GMath.SinCos(Rot.Pitch, &S, &C);
-    *this *= FCoords(GMath_Zero, FVector(+C, 0.f, +S), GMath_UnitY, FVector(-S, 0.f, +C));
+    *this *= FCoords(GMath_Zero, FVector(C, 0.f, S), GMath_UnitY, FVector(-S, 0.f, C));
 
     GMath.SinCos(Rot.Roll, &S, &C);
-    *this *= FCoords(GMath_Zero, GMath_UnitX, FVector(0.f, +C, -S), FVector(0.f, +S, +C));
+    *this *= FCoords(GMath_Zero, GMath_UnitX, FVector(0.f, C, -S), FVector(0.f, S, C));
 
     return *this;
 }

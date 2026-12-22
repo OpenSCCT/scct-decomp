@@ -1,25 +1,27 @@
-// versus_normalization_cubemap.cpp -- the cube map that turns a direction into a normal stored as a
-// color: its six faces and the texels of one face.
+// versus_normalization_cubemap.cpp -- a cube map computed from the directions of its texels: its
+// six faces and the texels of one face.
+//
+// Retail stores only the Z component of each length-one direction, in all four channels. The class
+// names are invented from that calculation.
 
 #include "versus_normalization_cubemap.h"
 
 extern unsigned __int64 GCacheIdCounter;
 
-enum ECacheIDBase {
-    CID_RenderTexture = 0xe0
-};
+// The low eight bits of a cache identifier. The names here are invented.
+#define CACHE_KIND_CUBEMAP 0xe0
 
-// MakeCacheID reserves the low eight bits for the kind of resource.
-inline unsigned __int64 MakeCacheID(ECacheIDBase Base)
+inline unsigned __int64 NextCacheId(DWORD Kind)
 {
-    return GCacheIdCounter++ * 256 + Base;
+    return GCacheIdCounter++ * 256 + Kind;
 }
 
 /*
 ================
 FNormalizationCubemapFace::GetTextureData
 
-Fills one mip level. Every texel holds the length-one direction through its center.
+Fills one mip level. Every texel holds, in all four channels, the Z component of the length-one
+direction through its center times 255, clamped to 0..255.
 ================
 */
 void FNormalizationCubemapFace::GetTextureData(INT MipIndex, void *Dest, INT Pitch,
@@ -57,7 +59,7 @@ __declspec(noinline) FNormalizationCubemap::FNormalizationCubemap(INT InSize)
       Face5(FVector(1.f, 1.f, -1.f), FVector(-2.f, 0.f, 0.f), FVector(0.f, -2.f, 0.f), InSize),
       Size(InSize)
 {
-    CacheId = MakeCacheID(CID_RenderTexture);
+    CacheId = NextCacheId(CACHE_KIND_CUBEMAP);
     Revision = 1;
 }
 

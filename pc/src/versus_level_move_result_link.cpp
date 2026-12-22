@@ -39,6 +39,8 @@ UBOOL MoveActorImpl(ULevel *Level, AActor *Actor, FLOAT DeltaSum, FCheckResult *
                     UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases, UBOOL bNoFail,
                     UBOOL bUnused);
 
+// FAKEMATCH: a stand-in for ULevel::MoveActor (0x11b780), which is 4328 bytes in retail.
+// MoveActorImpl is invented.
 __declspec(noinline) UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta,
                                              const FRotator &NewRotation, FCheckResult &Hit,
                                              UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases,

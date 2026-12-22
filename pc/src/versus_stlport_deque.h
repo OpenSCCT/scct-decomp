@@ -427,6 +427,7 @@ namespace _STL {
             destroy( *Node, *Node + iterator::BufferSize );
             MapSize.deallocate( *Node, iterator::BufferSize );
         }
+        // The elements need no destructor, so only the last block is given back here.
         if ( Start.Node != Finish.Node ) {
             MapSize.deallocate( Finish.First, iterator::BufferSize );
         } else {

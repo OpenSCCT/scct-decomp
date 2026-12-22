@@ -1,12 +1,13 @@
 // versus_pawn_modes_link.cpp -- level queries the pawn movement calls, linked in as context
 //
-// Never a unit of its own and not a reconstruction. The bodies tell the link what the callers may
-// assume: the actor, the level and the hit result change, and no address passed in is kept.
+// Never a unit of its own. MoveActor is a stand-in: it tells the link that the actor, the level and
+// the hit result change and that no address passed in is kept. FixedTurnTo follows the executable.
 #include "versus_pawn_modes_layout.h"
 
 void AnyMemory(FCheckResult Hit);
 
-// ULevel::MoveActor (retail 0x11b780)
+// ULevel::MoveActor
+// FAKEMATCH: the original is ULevel::MoveActor (0x11b780), 4328 bytes, not reconstructed.
 __declspec(noinline) UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta,
                                              const FRotator &NewRotation, FCheckResult &Hit,
                                              UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases,

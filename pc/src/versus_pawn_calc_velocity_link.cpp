@@ -1,23 +1,28 @@
 // versus_pawn_calc_velocity_link.cpp -- APawn::calcVelocity (retail 0x12bce0), linked in as context
 //
 // Applies acceleration, friction or braking to Velocity over one time step and limits the result to
-// MaxSpeed. It is close to retail, not identical; its callers rely on the registers it takes its
-// arguments in and on those it leaves alone.
+// MaxSpeed. Its callers rely on the registers it takes its arguments in and on those it leaves
+// alone.
 #include "versus_actor_physics_inlines.h"
 
+// FAKEMATCH: the original is the script event Engine.Pawn.ModifyVelocity (0x12f5c0), which takes
+// DeltaTime first and OldVelocity second. versus_actor_physics_layout.h declares it under this
+// invented name with the two the other way round.
 __declspec(noinline) void AActor::eventPhysicsVolumeProbe(FVector OldVelocity, FLOAT DeltaTime)
 {
     struct FParms {
         FVector OldVelocity;
         FLOAT   DeltaTime;
     } Parms;
-    if (IsProbing((EName)0x152)) {
+    if (IsProbing(NAME_ModifyVelocity)) {
         Parms.OldVelocity = OldVelocity;
         Parms.DeltaTime = DeltaTime;
-        ProcessEvent(FindFunctionChecked((EName)0x152, 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_ModifyVelocity, 0), &Parms, 0);
     }
 }
 
+// FAKEMATCH: the original is APawn::calcVelocity (0x12bce0). This body is close to it, not
+// identical. The matched one is in versus_pawn_velocity_step.cpp.
 __declspec(noinline) void APawn::calcVelocity(FVector AccelDir, FLOAT DeltaTime, FLOAT MaxSpeed,
                                               FLOAT Friction, INT bFluid, INT bBrake)
 {

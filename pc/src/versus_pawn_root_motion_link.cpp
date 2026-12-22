@@ -4,15 +4,6 @@
 
 INT Outside(ASBasePawn *Pawn, INT Value);
 
-inline FRotator MakeRotator(INT Pitch, INT Yaw, INT Roll)
-{
-    FRotator R;
-    R.Roll = Roll;
-    R.Pitch = Pitch;
-    R.Yaw = Yaw;
-    return R;
-}
-
 __declspec(noinline) FVector FVector::operator/(FLOAT Scale) const
 {
     FLOAT RScale = 1.f / Scale;
@@ -41,10 +32,13 @@ FRotator USkeletalMeshInstance::ConsumeYawDelta()
     } else if (!Channels->bBackwards) {
         Delta = -Delta;
     }
-    return MakeRotator(0, Delta, 0);
+    return FRotator(0, Delta, 0);
 }
 
-// Stand-ins for the walking without a controller (0x1c5db0) and the falling with a turn (0x1d38d0).
+// The movement modes below only give physRootMotion's calls their registers. Their bodies are
+// invented.
+
+// FAKEMATCH: the original is the retail body at 0x1c5db0, the walking without a controller.
 __declspec(noinline) void ASBasePawn::physWalkingSimulated(FLOAT DeltaTime, INT Iterations)
 {
     FVector ToTarget = vVandammePos - Location;
@@ -61,6 +55,7 @@ __declspec(noinline) void ASBasePawn::physWalkingSimulated(FLOAT DeltaTime, INT 
     Velocity = (Location - OldLocation) * DeltaTime;
 }
 
+// FAKEMATCH: the original is the retail body at 0x1d38d0, the falling with a turn.
 __declspec(noinline) void ASBasePawn::physFallingRotated(FLOAT DeltaTime, INT Iterations,
                                                          FRotator DeltaRotation)
 {
@@ -71,7 +66,7 @@ __declspec(noinline) void ASBasePawn::physFallingRotated(FLOAT DeltaTime, INT It
     Rotation.Yaw = DeltaRotation.Yaw;
 }
 
-// Stand-ins for the movement modes, as in versus_pawn_start_physics_link.cpp.
+// FAKEMATCH: the original is the retail body at 0x12e960.
 __declspec(noinline) void ASBasePawn::physFlying(FLOAT DeltaTime, INT Iterations)
 {
     INT Sum = 0;
@@ -86,6 +81,7 @@ __declspec(noinline) void ASBasePawn::physFlying(FLOAT DeltaTime, INT Iterations
     Location.X += DeltaTime;
 }
 
+// FAKEMATCH: the original is the retail body at 0x1d10c0.
 void ASBasePawn::physOnPipe(FLOAT DeltaTime)
 {
     FVector ToTarget = vVandammePos - Location;
@@ -102,6 +98,7 @@ void ASBasePawn::physOnPipe(FLOAT DeltaTime)
     Velocity = (Location - OldLocation) * DeltaTime;
 }
 
+// FAKEMATCH: the original is the retail body at 0x1cf860.
 __declspec(noinline) void ASBasePawn::physLinear(FLOAT DeltaTime, INT Iterations)
 {
     for (INT i = Outside(0, 7); i > 0; i--) {
@@ -110,6 +107,7 @@ __declspec(noinline) void ASBasePawn::physLinear(FLOAT DeltaTime, INT Iterations
     }
 }
 
+// FAKEMATCH: the original is the retail body at 0x1cf3e0.
 void ASBasePawn::physOnVerticalPlane(FLOAT DeltaTime, INT Iterations)
 {
     FVector ToTarget = vVandammePos - Location;
@@ -126,6 +124,7 @@ void ASBasePawn::physOnVerticalPlane(FLOAT DeltaTime, INT Iterations)
     Velocity = (Location - OldLocation) * DeltaTime;
 }
 
+// FAKEMATCH: the original is the retail body at 0x1c9400.
 __declspec(noinline) void ASBasePawn::physLedge(FLOAT DeltaTime, INT Iterations)
 {
     INT Sum = 0;
@@ -140,6 +139,7 @@ __declspec(noinline) void ASBasePawn::physLedge(FLOAT DeltaTime, INT Iterations)
     Location.X += DeltaTime;
 }
 
+// FAKEMATCH: the original is the retail body at 0x1d2220.
 void ASBasePawn::physRepositionnal(FLOAT DeltaTime)
 {
     FVector ToTarget = vVandammePos - Location;
@@ -156,12 +156,14 @@ void ASBasePawn::physRepositionnal(FLOAT DeltaTime)
     Velocity = (Location - OldLocation) * DeltaTime;
 }
 
+// FAKEMATCH: the original is the retail body at 0x1d2750.
 __declspec(noinline) void ASBasePawn::physFollowParent(FLOAT DeltaTime, INT Iterations, INT Unknown)
 {
     Outside(this, 1);
     Location.X += DeltaTime;
 }
 
+// FAKEMATCH: the original is the retail body at 0x1d2a40.
 void ASBasePawn::physOnLadder(FLOAT DeltaTime)
 {
     FVector ToTarget = vVandammePos - Location;
@@ -178,6 +180,7 @@ void ASBasePawn::physOnLadder(FLOAT DeltaTime)
     Velocity = (Location - OldLocation) * DeltaTime;
 }
 
+// FAKEMATCH: the original is the retail body at 0x1cff50.
 void ASBasePawn::physOnPipeH(FLOAT DeltaTime)
 {
     FVector ToTarget = vVandammePos - Location;
@@ -194,7 +197,8 @@ void ASBasePawn::physOnPipeH(FLOAT DeltaTime)
     Velocity = (Location - OldLocation) * DeltaTime;
 }
 
-// SetCollision (retail 0x90130), cut down to what decides its registers.
+// FAKEMATCH: the original is AActor::SetCollision (0x90130), as in versus_actor_set_collision.cpp.
+// This body keeps its flag writes and has invented calls in place of the real ones.
 __declspec(noinline) void AActor::SetCollision(UBOOL bNewCollideActors, UBOOL bNewBlockActors,
                                                UBOOL bNewBlockPlayers)
 {

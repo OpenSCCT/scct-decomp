@@ -1,7 +1,7 @@
 // versus_input_iterator_link.cpp -- the iterator over input objects, linked in as context
 //
 // Never a unit of its own: the bodies give the link the conventions these have in retail
-// (0x1937c0 and the empty destructor at 0x4a550).
+// (0x1937c0 and the destructor at 0x4a550).
 #include "versus_player_profile_keyboard.h"
 
 template <class T> TObjectIterator<T>::TObjectIterator() : FObjectIterator(-1)
@@ -10,8 +10,10 @@ template <class T> TObjectIterator<T>::TObjectIterator() : FObjectIterator(-1)
 }
 template class TObjectIterator<UInput>;
 
-// Empty in retail. This stand-in keeps the call and the caller's store of Index.
 void IteratorDestroyed(INT);
+
+// FAKEMATCH: the original destructor (0x4a550) is empty. This stand-in keeps the call and the
+// caller's store of Index.
 FObjectIterator::~FObjectIterator()
 {
     IteratorDestroyed(0);

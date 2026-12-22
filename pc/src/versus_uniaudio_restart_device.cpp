@@ -3,7 +3,8 @@
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(DWORD Milliseconds);
 
-// The voice part of the sound device.
+// FAKEMATCH: these are methods of FSoundDevice itself; Device is a plain FSoundDevice and is cast
+// to this class to reach them. The class and the names of all its methods are invented.
 class FSoundDeviceVoice : public FSoundDevice {
 public:
     UBOOL CreateVoice();                                // RVA 0x20d480

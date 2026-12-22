@@ -6,7 +6,7 @@
 #define VERSUS_D3D_MATERIAL_TYPES_H
 
 typedef int INT;
-typedef unsigned int DWORD;
+typedef unsigned long DWORD;
 typedef int UBOOL;
 typedef float FLOAT;
 typedef double DOUBLE;
@@ -19,6 +19,24 @@ struct FPlane {
     FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : X(InX), Y(InY), Z(InZ), W(InW) {}
 };
 
+struct FVector {
+    FLOAT X, Y, Z;
+
+    FVector() {}
+    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
+    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
+    UBOOL Normalize();
+};
+
+struct FCoords {
+    FVector Origin;
+    FVector XAxis;
+    FVector YAxis;
+    FVector ZAxis;
+
+    FCoords() {}
+};
+
 struct FMatrix {
     FLOAT M[4][4];
 
@@ -26,6 +44,7 @@ struct FMatrix {
     FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
     void operator*=(const FMatrix &Other);
     UBOOL operator==(const FMatrix &Other) const;
+    FCoords Coords();
     static FMatrix Identity;
 };
 
@@ -247,6 +266,36 @@ public:
     FParticleProjectorInfo Projectors[8];   // 0x7c
 };
 
+// How a projector mixes with the material below it, and the result with what is behind it.
+enum EProjectorBlending {
+    PB_None,
+    PB_Modulate,
+    PB_AlphaBlend,
+    PB_Add
+};
+
+class UProjectorMaterial : public URenderedMaterial {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    FMatrix Matrix;                     // 0x4c
+    FMatrix GradientMatrix;             // 0x8c
+    UBitmapMaterial *Gradient;          // 0xcc
+    UMaterial *Projected;               // 0xd0
+    UMaterial *BaseMaterial;            // 0xd4
+    BYTE BaseMaterialBlending;          // 0xd8
+    BYTE FrameBufferBlending;           // 0xd9
+    DWORD bProjected : 1;               // 0xdc
+    DWORD bProjectOnUnlit : 1;
+    DWORD bGradient : 1;
+    DWORD bProjectOnAlpha : 1;
+    DWORD bProjectOnBackfaces : 1;
+    DWORD bStaticProjector : 1;
+    DWORD bBorderClampMode : 1;
+    DWORD bTwoSided : 1;
+};
+
 class UCombiner : public UMaterial {
 public:
     static UClass PrivateStaticClass;
@@ -313,7 +362,8 @@ public:
     DWORD bOverrideTexModifier : 1;     // 0x54
 };
 
-// What a chain of modifiers does to the material below it. 0x84 bytes.
+// What a chain of modifiers does to the material below it. 0x84 bytes. The structure's name is
+// invented, and so are the names of the members that no modifier's script class has.
 struct FModifierInfo {
     UBOOL ModifyTextureTransforms;      // 0x00
     UBOOL ModifyFramebufferBlending;    // 0x04
@@ -381,9 +431,6 @@ public:
     void SetStageSpecular(UBitmapMaterial *Material, FD3DStageState *Stage, UBOOL Masked,
         UBOOL Unlit);
     void SetStageVertexColor(FD3DStageState *Stage, UVertexColor *Material);
-    void SetStageMask(UBitmapMaterial *Material, FD3DStageState *Stage);
-    void SetStageMaskModulate(UBitmapMaterial *Material, FD3DStageState *Stage);
-    void SetStageMaskedSpecular(UBitmapMaterial *Material, FD3DStageState *Stage);
     void SetFramebufferBlending(FModifierInfo *ModifierInfo);
     void SetDetailStage(UBitmapMaterial *Material, INT &PassIndex, INT &StageIndex,
         INT &ExtraStages, FModifierInfo ModifierInfo, UBOOL CheckBlending);
@@ -392,6 +439,7 @@ public:
     UBOOL SetBitmapMaterial(UMaterial *Material, FModifierInfo ModifierInfo);
     UBOOL SetShaderMaterial(UShader *Shader, FModifierInfo ModifierInfo);
     UBOOL SetLitSpecularMaterial(ULitSpecularMaterial *Material, FModifierInfo ModifierInfo);
+    UBOOL SetProjectorMaterial(UProjectorMaterial *ProjectorMaterial, FModifierInfo ModifierInfo);
     UBOOL SetParticleMaterial(UParticleMaterial *ParticleMaterial, FModifierInfo ModifierInfo);
 
     BYTE unk_0[0xc];

@@ -17,31 +17,8 @@ extern "C" double __cdecl fabs(double);
 
 inline FLOAT Abs(FLOAT A) { return (FLOAT)fabs(A); }
 
-enum EPhysics
-{
-    PHYS_None    = 0,
-    PHYS_Walking = 1,
-    PHYS_Falling = 2,
-};
-
-enum ETraceFlags
-{
-    TRACE_Pawns          = 0x0001,
-    TRACE_Movers         = 0x0002,
-    TRACE_Level          = 0x0004,
-    TRACE_Volumes        = 0x0008,
-    TRACE_Others         = 0x0010,
-    TRACE_OnlyProjActor  = 0x0020,
-    TRACE_Blocking       = 0x0040,
-    TRACE_LevelGeometry  = 0x0080,
-    TRACE_ShadowCast     = 0x0100,
-    TRACE_StopAtFirstHit = 0x0200,
-    TRACE_World          = TRACE_Level | TRACE_Movers | TRACE_LevelGeometry,
-};
-
 enum EName
 {
-    NAME_HitWall   = 0x135,
     ENGINE_HitWall = 0x135,
 };
 
@@ -229,9 +206,6 @@ public:
 
     UBOOL CanCrouchWalk(const FVector &StartLocation, const FVector &EndLocation); // 0x12cdd0
 };
-
-#define MAXSTEPHEIGHT 34.f
-#define MAXSTEPSIDEZ  0.08f
 
 // AActor::processHitWall, 0x12cd80
 __declspec(noinline) void AActor::processHitWall(const FVector &HitNormal, AActor *HitActor)

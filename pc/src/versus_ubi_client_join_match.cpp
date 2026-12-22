@@ -90,8 +90,8 @@ void FUbiClient::JoinMatch(INT Group, INT Lobby, INT Match, INT bKnown)
     }
     strncpy(JoinAddress.Text, Room.HostAddress.Text, sizeof(JoinAddress.Text));
     JoinAddress.Port = ntohs(Room.HostAddress.Port);
-    INT *AllHandles = (INT *)QueryHandles;
-    *AllHandles = -1;
+    for (i = 0; i < 4; i++)
+        QueryHandles[i] = 0xff;
     State = 1;
     for (i = 0; i < 3; i++) {
         if (!QueryAddress(i, Index)) {

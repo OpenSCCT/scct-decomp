@@ -1,4 +1,6 @@
-// versus_skeletal_linkup_remap.cpp -- binding a skeletal instance to its mesh and actor
+// versus_skeletal_linkup_remap.cpp -- binding a skeletal instance to its mesh
+//
+// Slots are counted from the vtable at 0x10c0a048.
 #include "versus_skeletal_pose_types.h"
 
 // BuildBoneRemap (descriptive name): fills Map with, for each bone of Mesh's reference skeleton,
@@ -30,8 +32,9 @@ INT FindAnimLinkup(TArray<MeshAnimLinkup> &Linkups, UMeshAnimation *Anim)
     return -1;
 }
 
-// USkeletalMeshInstance vtable slot 63: rebuilds the bone map of every animation linkup whose
-// mesh is not the current one.
+// USkeletalMeshInstance vtable slot 72 (+0x120): rebuilds the bone map of every animation linkup
+// whose mesh is not the current one. This is the function the header also declares as
+// LinkupsChanged; its name VirtualSlot63 comes from a wrong slot count.
 void USkeletalMeshInstance::VirtualSlot63()
 {
     for (INT i = 0; i < AnimLinkups.Num(); i++) {
@@ -43,8 +46,10 @@ void USkeletalMeshInstance::VirtualSlot63()
     }
 }
 
-// USkeletalMeshInstance vtable slot 24 (SetActor, descriptive name): attaches the instance to
-// an actor and drops every cached pose and bone controller.
+// USkeletalMeshInstance vtable slot 33 (+0x84): binds the instance to a mesh, which slot 32
+// (GetMesh) returns, and drops every cached pose and bone controller.
+// FAKEMATCH: the original takes a UMesh and stores it as the mesh. The name SetActor, the parameter
+// type and the member name Owner (+0x50) are wrong; the setter of the actor (+0x54) is slot 31.
 void USkeletalMeshInstance::SetActor(AActor *NewOwner)
 {
     Owner = NewOwner;

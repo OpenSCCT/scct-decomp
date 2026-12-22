@@ -25,8 +25,9 @@ extern FHashedNameEntry *FName_NameHash[4096];
 extern TArray<INT> FName_Available;
 DWORD appStrihash(const TCHAR *Text);
 
-enum { FNAME_Intrinsic = 2 };
-enum { RF_Native = 0x04000000 };
+// The value of FindType that has the name flagged, and that flag. The names are invented.
+enum { FINDNAME_2 = 2 };
+enum { NAMEFLAG_4000000 = 0x04000000 };
 
 FHashedNameEntry *AllocateNameEntry(const TCHAR *Name, DWORD Index, DWORD Flags,
                                     FHashedNameEntry *HashNext)
@@ -40,6 +41,7 @@ FHashedNameEntry *AllocateNameEntry(const TCHAR *Name, DWORD Index, DWORD Flags,
     return Entry;
 }
 
+// FAKEMATCH: the original is FName's own constructor (0x1ff70); the class around it is invented.
 FNameFromText::FNameFromText(const TCHAR *Name, EFindName FindType)
 {
     if (!Name[0]) {
@@ -50,8 +52,8 @@ FNameFromText::FNameFromText(const TCHAR *Name, EFindName FindType)
     for (FHashedNameEntry *Hash = FName_NameHash[iHash]; Hash; Hash = Hash->HashNext) {
         if (_wcsicmp(Name, Hash->Name) == 0) {
             Index = Hash->Index;
-            if (FindType == FNAME_Intrinsic)
-                FName_Names(Index)->Flags |= RF_Native;
+            if (FindType == FINDNAME_2)
+                FName_Names(Index)->Flags |= NAMEFLAG_4000000;
             return;
         }
     }
@@ -67,6 +69,6 @@ FNameFromText::FNameFromText(const TCHAR *Name, EFindName FindType)
     }
     FName_NameHash[iHash] = AllocateNameEntry(Name, Index, 0, FName_NameHash[iHash]);
     FName_Names(Index) = (FNameEntry *)FName_NameHash[iHash];
-    if (FindType == FNAME_Intrinsic)
-        FName_Names(Index)->Flags |= RF_Native;
+    if (FindType == FINDNAME_2)
+        FName_Names(Index)->Flags |= NAMEFLAG_4000000;
 }

@@ -6,6 +6,8 @@
 
 void NetPart(void *Part);
 
+// FAKEMATCH: the original is the 245-byte constructor at 0xee520 (unit versus-vd-ee520). NetPart
+// is invented.
 UNetDriver::UNetDriver()
 {
     NetPart(this);

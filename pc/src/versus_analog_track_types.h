@@ -42,8 +42,8 @@ public:
     ~TArray() { Remove(0, ArrayNum); }
     T &operator()(INT i) { return ((T *)Data)[i]; }
     INT Num() const { return ArrayNum; }
-    // guess: the original calls FArray::Add here and the link expanded it. The body is written
-    // out so that the other users of FArray::Add in the link keep calling 0x44e0.
+    // FAKEMATCH: the original is FArray::Add(Count, sizeof(T)) (0x44e0), which the link expanded
+    // here. The body is written out so that the other users of FArray::Add keep calling it.
     INT Add(INT Count)
     {
         INT Index = ArrayNum;

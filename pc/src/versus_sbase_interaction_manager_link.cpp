@@ -106,7 +106,7 @@ __declspec(noinline) void ASInteractionManager::RemoveObject(ASInteractObject *O
 __declspec(noinline) void ASInteractionManager::AddInteractionObj(ASInteractObject *Object)
 {
     UViewport *Viewport = Cast<UViewport>((UObject *)((APlayerController *)Owner)->Player);
-    UBOOL bLocal = Role == ROLE_AutonomousProxy || Viewport || Level->NetMode;
+    UBOOL bLocal = Role == ROLE_AutonomousProxy || Viewport || Level->NetMode == 0;
     for (INT i = 0; i < NbObjects; i++) {
         if (i >= 10 || Interactions[i] == Object)
             return;

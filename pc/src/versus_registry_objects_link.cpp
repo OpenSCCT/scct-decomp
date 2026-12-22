@@ -41,7 +41,8 @@ __declspec(noinline) void GetRegistryObjects(TInfoArray<FRegistryObjectInfo> &Re
 {
     CacheDrivers(bForceRefresh);
     const TCHAR *ClassName = Class->GetName();
-    // Retail calls GetPathName here; the link expands it only for literal arguments.
+    // FAKEMATCH: the original is MetaClass->GetPathName(). The two variables only keep the link
+    // from expanding the call, which it does for literal arguments.
     UObject *StopOuter = 0;
     TCHAR *Buffer = 0;
     const TCHAR *MetaClassName = MetaClass ? MetaClass->GetPathName(StopOuter, Buffer) : L"";

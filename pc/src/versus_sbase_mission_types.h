@@ -132,7 +132,7 @@ struct FGlobalMath {
     FCoords UnitCoords;
 };
 extern FGlobalMath GMath;
-__declspec(dllimport) extern const FVector GMath_Zero;   // the zero vector
+extern const FVector &GMath_Zero;   // the zero vector
 
 inline FVector FRotator::Vector() { return (GMath.UnitCoords / *this).XAxis; }
 
@@ -146,8 +146,10 @@ public:
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
     ~FArray();
     INT Add(INT Count, INT ElementSize);
+    INT AddZeroed(INT ElementSize, INT Count = 1);
     void Insert(INT Index, INT Count, INT ElementSize);
     void Remove(INT Index, INT Count, INT ElementSize);
+    void Shrink(INT ElementSize);
 };
 
 // A dynamic array of T.
@@ -164,6 +166,8 @@ public:
     }
     void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
     void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
+    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
+    void Shrink();
 };
 
 // A dynamic string: an array of TCHAR that includes the terminating zero.
@@ -541,6 +545,7 @@ struct FActorNetChannel {
 // Engine.Actor: 0x2f8 bytes
 class AActor : public UObject {
 public:
+    void UnkFunc_109b04d0(INT First, INT Last, FLOAT Step);     // fades channels out
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
     ULevel *GetLevel() const { return XLevel; }
@@ -1017,9 +1022,9 @@ public:
     void AimAt(INT Type, const FVector &ViewDir, const FVector &OriginalDir, FLOAT MinHoriAngle,
             FLOAT MaxHoriAngle, FLOAT MinVertAngle, FLOAT MaxVertAngle);
     void AnimateHanging(FLOAT DeltaTime, FLOAT Horizontal, FLOAT Vertical);     // name invented
-    void AnimateRolling(FLOAT DeltaTime);       // name invented
+    void AnimateAgainstWall(FLOAT DeltaTime);   // name invented
     void AnimateClimbing(FLOAT DeltaTime);      // name invented
-    void AnimateLadder(FLOAT DeltaTime);        // name invented
+    void AnimateGrabbed(FLOAT DeltaTime);       // name invented
     virtual void UpdateMovementAnimation(FLOAT DeltaTime);
     void StepAlongLedge(const FVector &Delta, FCheckResult &Hit);     // name invented
 

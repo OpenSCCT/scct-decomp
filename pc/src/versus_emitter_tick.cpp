@@ -68,10 +68,14 @@ enum ELevelTick {
 class FCollisionOctreeA {
 public:
     void AddActor(class AActor *Actor);                     // RVA 0x1198a0
+    // FAKEMATCH: an ordinary member. __stdcall imitates the convention the link gives it.
+    void __stdcall RemoveActor(class AActor *Actor);        // RVA 0x119a20
 };
 
 class ULevel : public UObject {
 public:
+    // FAKEMATCH: an ordinary member. __stdcall imitates the convention the link gives it, with
+    // every argument on the stack.
     UBOOL __stdcall DestroyActor(class AActor *Actor, UBOOL bNetForce);  // RVA 0x11a790
 
     BYTE unk_28[0x3a48 - 0x28];
@@ -153,10 +157,16 @@ public:
     BYTE unk_2e7;
     DWORD unk_2e8_0 : 15;
     DWORD bDeleteMe : 1;
-    BYTE unk_2ec[0x2f8 - 0x2ec];
+    DWORD unk_2ec_0 : 2;
+    DWORD bNetDirty : 1;
+    DWORD unk_2ec_3 : 29;
+    DWORD unk_2f0_0 : 12;
+    DWORD bCollideActors : 1;
+    DWORD unk_2f4;
 };
 
-// The part of an actor that caches what is drawn for it.
+// FAKEMATCH: the original is a member of AActor itself, which drops what is cached for drawing the
+// actor. The class only gives the call the symbol of the recorded body in versus_vd3_item_0329.cpp.
 class UnnamedOwner_90c90 {
 public:
     void Invalidate();                                      // RVA 0x90de0
@@ -354,7 +364,6 @@ UBOOL AEmitter::Tick(FLOAT DeltaTime, ELevelTick TickType)
 void Escape(void *);
 extern const FVector *GMath_UnitX;
 extern const FVector *GMath_Zero;
-void Relink(ULevel *Level, AActor *Actor);
 __declspec(noinline) void UnnamedBox_86830::Init()
 {
     Min = *GMath_UnitX;
@@ -362,13 +371,13 @@ __declspec(noinline) void UnnamedBox_86830::Init()
 }
 __declspec(noinline) void AActor::SetCollisionSize(FLOAT NewRadius, FLOAT NewHeight)
 {
-    if (bDeleteMe && XLevel && XLevel->Hash)
-        Relink(XLevel, this);
+    if (bCollideActors && XLevel && XLevel->Hash)
+        XLevel->Hash->RemoveActor(this);
     CollisionRadius = NewRadius;
     CollisionHeight = NewHeight;
-    if (bDeleteMe && XLevel && XLevel->Hash)
+    if (bCollideActors && XLevel && XLevel->Hash)
         XLevel->Hash->AddActor(this);
-    bDeleteMe = 1;
+    bNetDirty = 1;
 }
 void Driver_Init(FBox *Box, FBox *Other)
 {

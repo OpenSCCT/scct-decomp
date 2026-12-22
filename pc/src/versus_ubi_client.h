@@ -104,7 +104,7 @@ struct FUbiStanding {
     INT Score;                             // 0xc
     INT NumGames;                          // 0x10
     INT NumDisconnections;                 // 0x14
-    BYTE unk_18[0x1c - 0x18];
+    INT unk_18;                            // 0x18: guess: the size of the ladder
     FLOAT UpdateTime;                      // 0x1c
 };
 
@@ -122,10 +122,18 @@ struct FUbiMatchResult {
     INT NumDisconnections;                 // 0x40
 };
 
-// The service's answer to a query of one ladder.
+// The part of a request that asked for a page of the shown ladder.
+struct FUbiLadderAnswer {
+    class FLadderRows *Rows;
+    INT Query;
+    INT Role;                              // the columns wanted: 0 spy, 1 mercenary, or both
+    INT Ladder;
+};
+
+// The part of a request that asked for the player's own standing.
 struct FUbiStandingAnswer {
     BYTE unk_0[0x4 - 0x0];
-    const ANSICHAR *Name;                  // 0x4
+    INT Query;                             // 0x4
     BYTE unk_8[0xc - 0x8];
     INT Ladder;                            // 0xc
 };
@@ -202,11 +210,13 @@ struct FUbiInvite {
 };
 
 // An invitation as the service sends it.
-struct FUbiInviteMessage {
+struct FUbiInviteHeader {
     INT RoomId;
     INT unk_4;
     INT GroupId;
     INT Length;
+};
+struct FUbiInviteMessage : public FUbiInviteHeader {
     ANSICHAR Text[1];              // longer: Length characters
 };
 
@@ -218,7 +228,8 @@ struct FUbiScore {
 };
 
 struct FUbiServer {
-    BYTE unk_0[0x84];
+    ANSICHAR Address[0x81];
+    _WORD Port;                    // 0x82
 };
 
 // What the client waits for.
@@ -236,11 +247,17 @@ enum EUbiRequest {
 struct FUbiRequest {
     INT Type;                      // EUbiRequest
     FLOAT Timeout;                 // when to stop waiting, or when to ask again
-    INT unk_8;                     // these are used differently by each type
-    INT unk_c;
-    INT unk_10;
-    INT unk_14;                    // UBIREQ_Group: a buffer the request owns
-    INT unk_18;
+    union {                        // these are used differently by each type
+        struct {
+            INT unk_8;
+            INT unk_c;
+            INT unk_10;
+            INT unk_14;            // UBIREQ_Group: a buffer the request owns
+            INT unk_18;
+        };
+        FUbiLadderAnswer Ladder;
+        FUbiStandingAnswer Standing;
+    };
 
     void SetStandings(INT Query, INT Attempt, INT C, INT Ladder);
     ~FUbiRequest()
@@ -259,6 +276,7 @@ public:
     FUbiStats();
     virtual ~FUbiStats();
     FString GetLanguage();
+    INT ParseAddress(const ANSICHAR *Address, struct FWebAddress *Out);
 
     INT Friend;                    // the last one whose status changed
     INT unk_8[3];                  // the room, the group and the lobby of the player asked for
@@ -408,7 +426,7 @@ public:
     class FUbiClient *Client;              // 0x30
     FUbiAccounts Accounts;                 // 0x34
     INT CurrentAccount;                    // 0x40
-    BYTE unk_44[0x48 - 0x44];
+    volatile INT unk_44;                   // 0x44: the connection thread sets it
     TArray<FRoomInfo> Rooms;               // 0x48
     class UPlayer *Player;                 // 0x54
     FString TravelOptions;                 // 0x58
@@ -636,8 +654,10 @@ public:
     INT UnkFunc_10b3cca0(const ANSICHAR *Game, INT B, INT Ladder);
     INT UnkFunc_10b3ccc0(const ANSICHAR **Names, INT Count);
     INT UnkFunc_10b3cd20(const ANSICHAR **Columns, INT Count);
-    INT UnkFunc_10b3cd70(const ANSICHAR *Name, const ANSICHAR *Column, INT *Value);
+    INT UnkFunc_10b3cd70(INT Query, const ANSICHAR *Column, INT *Value);
+    INT UnkFunc_10b3cd80(INT Query, const ANSICHAR *Column, ANSICHAR *Value);
     INT UnkFunc_10b3cdc0(INT A, INT B);
+    bool UnkFunc_10b3c910(const ANSICHAR *Address, _WORD Port);
 
     void *Implementation;          // 0x14
 };
@@ -679,6 +699,7 @@ public:
     BYTE AuthorizeCDKey(BYTE bServer);
 
     void ReadStanding(const FUbiStandingAnswer *Answer);
+    void ReadLadderRow(const FUbiLadderAnswer *Answer, INT Row);
     void AddMatchResult(INT Ladder, const FUbiMatchResult *Result);
     void UpdateHostStanding();
     void RequestStandings(INT Ladder, INT Attempt);
@@ -778,7 +799,10 @@ public:
     BYTE RequestMatchInfo(const ANSICHAR *Address, _WORD Port);
     void StartWaitingMatch();
     void StartMatch();
-    BYTE LoadServers(const ANSICHAR *UserName);
+    BYTE LoadServers(const TCHAR *UserName);
+    INT DownloadServers(const TCHAR *UserName, ANSICHAR *Answer, INT Size);
+    void ReadServers(const ANSICHAR *Text);
+    virtual DWORD Run();
 
     // The number of the lobby the player is in.
     INT GetLobbyId()
@@ -872,7 +896,7 @@ public:
     ANSICHAR CDKey[0x18];                  // 0x738
     FGlobalId ActivationId;                // 0x750
     FGlobalId GlobalId;                    // 0x760
-    BYTE CDKeyGame[0x84];                  // 0x770: the CD key library's record of this game
+    FUbiServer CDKeyServer;                // 0x770
     BYTE bRenewing;                        // 0x7f4
     BYTE bAuthorizingServer;               // 0x7f5
     BYTE unk_7f6[0x7f8 - 0x7f6];
@@ -894,7 +918,7 @@ public:
     TArray<FUbiBannedName> BannedNames;    // 0xc80
     TArray<FUbiInvite> Invites;            // 0xc8c
     BYTE unk_c98[0xca0 - 0xc98];
-    INT unk_ca0;                           // 0xca0
+    INT LadderSizes[1];                    // 0xca0: rows of each ladder, or -1
     FUbiStanding Standings[1];             // 0xca4
     TArray<FUbiRequest> Requests;          // 0xcc4
     INT unk_cd0;                           // 0xcd0
@@ -908,7 +932,7 @@ public:
     INT unk_1578;                          // 0x1578
     INT State;                             // 0x157c
     TArray<FUbiServer> Routers;            // 0x1580
-    TArray<FUbiServer> Proxies;            // 0x158c
+    TArray<FUbiServer> NATServers;            // 0x158c
     INT LoginState;                        // 0x1598
     INT unk_159c;                          // 0x159c
 };

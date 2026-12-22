@@ -22,6 +22,7 @@ struct FVector {
 class UPlayer;
 class UViewport;
 class ULevel;
+class UEngine;
 class UGameEngine;
 
 enum ENetRole { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy,
@@ -31,6 +32,16 @@ enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
 class FTravelInfo;                  // what players carry along; layout unknown
 
 // The address of a level: protocol://host:port/map?option#portal
+// TArray<FString>, whose copies copy the strings.
+class FStringArray : public TArray<FString> {
+public:
+    FStringArray() {}
+    FStringArray(const FStringArray &Other);
+    ~FStringArray() {}
+    FStringArray &operator=(const FStringArray &Other);
+    void Empty(INT Slack = 0);
+};
+
 struct FURL {
     FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type);
     ~FURL();
@@ -39,7 +50,7 @@ struct FURL {
     FString         Host;           // +0x0c
     INT             Port;           // +0x18
     FString         Map;            // +0x1c
-    TArray<FString> Op;             // +0x28
+    FStringArray    Op;             // +0x28
     FString         Portal;         // +0x34
     INT             Valid;          // +0x40
 
@@ -47,7 +58,8 @@ struct FURL {
     const TCHAR *GetOption(const TCHAR *Match, const TCHAR *Default) const;
     UBOOL IsInternal() const;
     UBOOL IsLocalInternal() const;
-    FString String(UBOOL bFullyQualified = 0) const;
+    // The link passes `this` on the stack.
+    FString __stdcall String(UBOOL bFullyQualified = 0) const;
 };
 
 // A console command handler: the second base of the engine and the audio subsystem.
@@ -58,6 +70,10 @@ public:
 
 extern FOutputDevice *GLog;
 extern UObject *GObjTransientPkg;
+inline UObject *GetTransientPackage() { return GObjTransientPkg; }
+
+// Hands an address to the web browser.
+void appLaunchURL(const TCHAR *URL, const TCHAR *Parms, FString *Error);
 
 // Writes the objects of a package that Base reaches to a file; RVA 0x1baa0.
 UBOOL __cdecl SavePackage(UObject *InOuter, UObject *Base, DWORD TopLevelFlags,
@@ -227,8 +243,10 @@ public:
     TArray<AActor *> Actors;        // +0x2c
     BYTE             unk_38[0xec - 0x38];
     UNetDriver      *NetDriver;     // +0xec
-    INT              unk_f0;        // +0xf0
+    UEngine         *Engine;        // +0xf0
     FURL             URL;           // +0xf4
+
+    ULevelBase(UEngine *InEngine, const FURL &InURL);
 };
 
 class ULevel : public ULevelBase {
@@ -237,6 +255,7 @@ public:
     AActor *FirstDeleted;           // +0x3a4c
 
     ALevelInfo *GetLevelInfo() { return (ALevelInfo *)Actors(0); }
+    ULevel();
     void CompactLists();            // name invented, RVA 0x11aa80
     void CleanupDestroyed(UBOOL bForce);
     APlayerController *SpawnPlayActor(UPlayer *Player, ENetRole RemoteRole, const FURL &URL,
@@ -245,7 +264,7 @@ public:
 
 class UViewport : public UPlayer {
 public:
-    BYTE unk_38[0x114 - 0x38];
+    BYTE unk_34[0x114 - 0x34];
     INT  unk_114;                   // +0x114
 };
 
@@ -301,6 +320,15 @@ public:
     FString Error;                  // +0x148
 
     UPendingLevel(UEngine *InEngine, const FURL &InURL);
+};
+
+// The one kind of pending level: a connection to a server.
+class UNetPendingLevel : public UPendingLevel {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    UNetPendingLevel(UEngine *InEngine, const FURL &InURL);
     void *operator new(unsigned int Size, UObject *Outer, FName Name = NAME_None,
                        DWORD Flags = 0);
 };

@@ -122,17 +122,15 @@ __declspec(noinline) FCoords &FScaffoldCoords::operator*=(const FRotator &Rot)
 {
     FLOAT S, C;
 
-    // Apply yaw rotation.
+    // One turn at a time: about the Z axis, about the Y axis, then about the X axis.
     GMath.SinCos(Rot.Yaw, &S, &C);
-    *this *= FCoords(GMath_Zero, FVector(+C, +S, 0.f), FVector(-S, +C, 0.f), GMath_UnitZ);
+    *this *= FCoords(GMath_Zero, FVector(C, S, 0.f), FVector(-S, C, 0.f), GMath_UnitZ);
 
-    // Apply pitch rotation.
     GMath.SinCos(Rot.Pitch, &S, &C);
-    *this *= FCoords(GMath_Zero, FVector(+C, 0.f, +S), GMath_UnitY, FVector(-S, 0.f, +C));
+    *this *= FCoords(GMath_Zero, FVector(C, 0.f, S), GMath_UnitY, FVector(-S, 0.f, C));
 
-    // Apply roll rotation.
     GMath.SinCos(Rot.Roll, &S, &C);
-    *this *= FCoords(GMath_Zero, GMath_UnitX, FVector(0.f, +C, -S), FVector(0.f, +S, +C));
+    *this *= FCoords(GMath_Zero, GMath_UnitX, FVector(0.f, C, -S), FVector(0.f, S, C));
 
     return *this;
 }

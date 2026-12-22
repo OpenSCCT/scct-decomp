@@ -90,7 +90,7 @@ public:
     virtual ~USPersistentData();
 
     BYTE                unk_7c[0xc4 - 0x7c];
-    TArrayNoInit<FName> RandomMaps;
+    TArrayNoInit<INT>   RandomMaps;
     INT                 LastTutoTeam;
     FStringNoInit       TutoMapsA[5];
     FStringNoInit       TutoMapsD[4];

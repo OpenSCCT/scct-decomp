@@ -23,7 +23,20 @@ struct FServiceQueries {
     INT  Slots[4];
 };
 
-int __stdcall UnkFunc_10b6a6a0(FString *Proxy, INT Port, const ANSICHAR *Name,
+// One server of the list at 0x158c. versus_gameservice.h has no type for that list yet; it is
+// NATServers in versus_ubi_client.h, which describes the same client.
+struct FListedServer {
+    ANSICHAR Address[0x81];
+    _WORD Port;                    // 0x82
+};
+
+// The call that enters a lobby, a member of the client that versus_gameservice.h does not declare.
+class FLobbyCalls {
+public:
+    INT UnkFunc_10b3cae0(INT GroupId, INT LobbyId, const ANSICHAR *Password, INT Flags);
+};
+
+int __stdcall UnkFunc_10b6a6a0(FListedServer *Server, INT Port, const ANSICHAR *Name,
                                const ANSICHAR *Game, const ANSICHAR *Version, INT Timeout);
 int __stdcall UnkFunc_10b6a810(BYTE *Handle, void *Send, INT *SendContext, void *Answer,
                                INT *AnswerContext);
@@ -38,10 +51,10 @@ BYTE FGameServiceClient::UnkFunc_10a71df0()
         return 1;
     }
     if (!unk_624) {
-        TArray<FString> *Proxies = (TArray<FString> *)&unk_6ac[0x20];
-        INT Count = Proxies->Num();
+        TArray<FListedServer> *Servers = (TArray<FListedServer> *)&unk_158c;
+        INT Count = Servers->Num();
         for (INT i = 0; i < Count; i++) {
-            INT Result = UnkFunc_10b6a6a0(&(*Proxies)(i), 8879,
+            INT Result = UnkFunc_10b6a6a0(&(*Servers)(i), 8879,
                 appToAnsi(*Owner->Accounts(Owner->CurrentAccount).Name, 0), "SPLINTERCELL3PCADVERS",
                 "1.0", 120);
             if (Result >= 0 || (Result & 0x8000ffff) == 0x80005000) {
@@ -94,7 +107,7 @@ void FGameServiceClient::JoinLobby(INT Lobby)
     if (CurrentLobby != -1)
         UnkFunc_10b3cb00(GetLobbyGroup(), GetLobbyId());
     else if (Lobby != -1)
-        UnkFunc_10b3cb10(Wanted->unk_4, Wanted->unk_8, 0x140);
+        ((FLobbyCalls *)this)->UnkFunc_10b3cae0(Wanted->unk_4, Wanted->unk_8, "", 0x140);
 }
 
 // FGameServiceClient::JoinLobbyToHost (0x1727e0)

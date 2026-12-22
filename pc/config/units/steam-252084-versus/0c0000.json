@@ -803,7 +803,7 @@
     },
     "match": {
       "bytes_sha256": "aba01e36d7e89ac1373e46fc4cd7cec66ebf3e7d79d066cd94fa9156eb555bb8",
-      "inputs_sha256": "15e78d869dbff37339d28991fbb228d33493fff74a09f303abc117ade1c36722"
+      "inputs_sha256": "8b4cc9259aa7e7b0b7324d4bac11eee986b9db1796ca28e5e405f30c41b204d0"
     }
   },
   {
@@ -6615,6 +6615,80 @@
     }
   },
   {
+    "id": "versus-packed-quat-unpack",
+    "offset": 803296,
+    "size": 85,
+    "inputs": [
+      "src/versus_motion_chunk_sample_root.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?Unpack@FPackedQuat@@QBE?AUFQuat@@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_motion_chunk_sample_root_70lob1.obj src/versus_motion_chunk_sample_root.cpp",
+    "identification": "Vtable slot 2 of the analog animation track set: finds the key at or before a time and interpolates the root rotation and position; its helper unpacks a rotation of four 16-bit fractions. Class, method and member names are descriptive (invented)",
+    "link_bindings": {
+      "__real@38000100": {
+        "va": 281086740,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?SampleRootTrack@MotionChunk@@UAEXMAAUFQuat@@AAUFVector@@PAVUSkeletalMeshInstance@@HKK@Z"
+      ],
+      "stubs": [
+        "__CIacos"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          27,
+          "abs",
+          "__real@38000100"
+        ],
+        [
+          40,
+          "abs",
+          "__real@38000100"
+        ],
+        [
+          58,
+          "abs",
+          "__real@38000100"
+        ],
+        [
+          68,
+          "abs",
+          "__real@38000100"
+        ]
+      ],
+      "symbols": {
+        "__real@38000100": 268443660
+      },
+      "constants": {
+        "__real@38000100": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-slerp-quat-result"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "13e4b078edbd1a06b278dd6abda9cc6366aa186f8248455caf0cf98806e8481f",
+      "inputs_sha256": "b020118692521933f9cd49f9b3a8d072ee38fa3b443641bc7d7a82db46fc8460"
+    }
+  },
+  {
     "id": "versus-trail-emitter-slot16",
     "offset": 803392,
     "size": 93,
@@ -9595,6 +9669,105 @@
     }
   },
   {
+    "id": "versus-static-mesh-triangle-array-copy",
+    "offset": 836800,
+    "size": 175,
+    "inputs": [
+      "src/versus_static_mesh_triangle_copy.cpp"
+    ],
+    "rebuilt_symbol": "??0?$TArray@UFStaticMeshTriangle@@@@QAE@ABV0@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_static_mesh_triangle_copy_70lx.obj src/versus_static_mesh_triangle_copy.cpp",
+    "identification": "copy constructors of TArray<FStaticMeshTriangle> and of the 0x104 byte triangle, used when UStaticMesh::Serialize passes a triangle array by value",
+    "link_bindings": {
+      "__ehhandler$??0?$TArray@UFStaticMeshTriangle@@@@QAE@ABV0@@Z": {
+        "va": 280807400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FArray_ProtectedCstorTag@@3QBGB": {
+        "va": 281086276,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FStaticMeshTriangle@@QAE@ABU0@@Z": {
+        "va": 278709792,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_CopyTriangles@@YAXPAV?$TArray@UFStaticMeshTriangle@@@@@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@UFStaticMeshTriangle@@@@QAE@XZ",
+        "??1FArray@@QAE@XZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FArray_ProtectedCstorTag@@3QBGB",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1136,
+      "rebuilt_address": 268439664,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$??0?$TArray@UFStaticMeshTriangle@@@@QAE@ABV0@@Z"
+        ],
+        [
+          49,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          62,
+          "abs",
+          "?FArray_ProtectedCstorTag@@3QBGB"
+        ],
+        [
+          106,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          127,
+          "rel32",
+          "??0FStaticMeshTriangle@@QAE@ABU0@@Z"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$??0?$TArray@UFStaticMeshTriangle@@@@QAE@ABV0@@Z": 268440024,
+        "?GMalloc@@3PAVFMalloc@@A": 268440005,
+        "?FArray_ProtectedCstorTag@@3QBGB": 268440004,
+        "?Add@FArray@@QAEHHH@Z": 268440002,
+        "??0FStaticMeshTriangle@@QAE@ABU0@@Z": 268439840
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9545bff2bd758711891953ad2e4a19dbc812952db2ebd12b9ff16e9efb11ddd2",
+      "inputs_sha256": "5c4193365231bc0f36fecda888170b62e9eaa7693de1e6e573b5bd874677fadf"
+    }
+  },
+  {
     "id": "versus-vd-cc570",
     "offset": 836976,
     "size": 55,
@@ -9752,6 +9925,52 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-static-mesh-triangle-copy",
+    "offset": 837152,
+    "size": 147,
+    "inputs": [
+      "src/versus_static_mesh_triangle_copy.cpp"
+    ],
+    "rebuilt_symbol": "??0FStaticMeshTriangle@@QAE@ABU0@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_static_mesh_triangle_copy_70lx.obj src/versus_static_mesh_triangle_copy.cpp",
+    "identification": "copy constructors of TArray<FStaticMeshTriangle> and of the 0x104 byte triangle, used when UStaticMesh::Serialize passes a triangle array by value",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_CopyTriangles@@YAXPAV?$TArray@UFStaticMeshTriangle@@@@@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@UFStaticMeshTriangle@@@@QAE@XZ",
+        "??1FArray@@QAE@XZ",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FArray_ProtectedCstorTag@@3QBGB",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1312,
+      "rebuilt_address": 268439840,
+      "fields": [],
+      "symbols": {}
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "88e0feae16b6fe3e57de0cc66eb71f49f4a39796df81daf85d40cc0f8e855ba2",
+      "inputs_sha256": "406cac399febd78d485e9e83bebd0725e104783724b74a05149789915f57050c"
     }
   },
   {
@@ -10272,6 +10491,130 @@
     "match": {
       "bytes_sha256": "0917adad3c39d639daf0be22ad4e05dc74074678b06bf23f613f04fec0c467b8",
       "inputs_sha256": "01ac364a9208aa84f775c80bf95a2173028fe602d69c0e2dac3236fcd8635dcc"
+    }
+  },
+  {
+    "id": "versus-archive-array-bulk-8",
+    "offset": 838208,
+    "size": 107,
+    "inputs": [
+      "src/versus_vd5_item_0167.cpp",
+      "src/versus_core_link.cpp",
+      "src/versus_core_fstring_link.cpp",
+      "src/versus_string_users.cpp"
+    ],
+    "rebuilt_symbol": "??6@YAAAVFArchive@@AAV0@AAV?$TSArray@UFUnnamedElem_cca40@@@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd5_item_0167_70lx.obj src/versus_vd5_item_0167.cpp",
+    "identification": "archive operator of a bulk array with 8 byte elements, named from the operator<<(TArray) allocation tag; element name is a placeholder",
+    "link_bindings": {
+      "??6@YAAAVFArchive@@AAV0@AAUFCompactIndex@@@Z": {
+        "va": 277998144,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?OperatorShlTArray@@3QBGB": {
+        "va": 281495804,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Realloc@FSArray@@QAEXH@Z": {
+        "va": 277944944,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_cc910@@YAXPAVFArchive@@PAV?$TArray@UFUnnamedElem_ccf80@@@@PAV?$TSArray@UFUnnamedElem_cc9d0@@@@PAV?$TSArray@UFUnnamedElem_cca40@@@@PAV?$TArray@UFUnnamedElem_ccea0@@@@PAV?$TLazyArray@UFUnnamedElem_cd440@@@@PAVFUnnamedArray_cce40@@@Z"
+      ],
+      "stubs": [
+        "??1FUnnamedElem_a128d0@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FSArray_Tag@@3QBGB",
+        "?GLazyLoad@@3KA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GUglyHackFlags@@3KA",
+        "?OperatorShlTArray@@3QBGB",
+        "?UnnamedClass_1128d0_Serial@@3_KA",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "___CxxFrameHandler",
+        "__allmul",
+        "__chkstk",
+        "__except_list",
+        "__imp___vsnwprintf",
+        "__imp__memmove",
+        "__imp__wcscpy",
+        "__imp__wcslen"
+      ],
+      "rebuilt_offset": 2464,
+      "rebuilt_address": 268440992,
+      "fields": [
+        [
+          28,
+          "rel32",
+          "??6@YAAAVFArchive@@AAV0@AAUFCompactIndex@@@Z"
+        ],
+        [
+          53,
+          "abs",
+          "?GMalloc@@3PAVFMalloc@@A"
+        ],
+        [
+          60,
+          "abs",
+          "?OperatorShlTArray@@3QBGB"
+        ],
+        [
+          80,
+          "rel32",
+          "?Realloc@FSArray@@QAEXH@Z"
+        ]
+      ],
+      "symbols": {
+        "??6@YAAAVFArchive@@AAV0@AAUFCompactIndex@@@Z": 268439552,
+        "?GMalloc@@3PAVFMalloc@@A": 268442549,
+        "?OperatorShlTArray@@3QBGB": 268442551,
+        "?Realloc@FSArray@@QAEXH@Z": 268439616
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-core-link",
+        "inputs": [
+          "src/versus_core_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_core_link_ctx.obj src/versus_core_link.cpp"
+      },
+      {
+        "id": "ctx-versus-core-fstring-link",
+        "inputs": [
+          "src/versus_core_fstring_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_core_fstring_link_ctx.obj src/versus_core_fstring_link.cpp"
+      },
+      {
+        "id": "ctx-versus-string-users",
+        "inputs": [
+          "src/versus_string_users.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_string_users_ctx.obj src/versus_string_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5ffb798ea9790d877f7515f4d2dbc6b2c899784fcfb8add43fa17c54c7319e04",
+      "inputs_sha256": "84c3a151ba138287618ce6a45fa4f406467553fd4e320d8c465a59f3eb42423f"
     }
   },
   {
@@ -11599,6 +11942,101 @@
     }
   },
   {
+    "id": "versus-static-mesh-uv-stream-constructor",
+    "offset": 841376,
+    "size": 87,
+    "inputs": [
+      "src/versus_static_mesh_uv_stream.cpp"
+    ],
+    "rebuilt_symbol": "??0FStaticMeshUVStream@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_static_mesh_uv_stream_70l.obj src/versus_static_mesh_uv_stream.cpp",
+    "identification": "constructor of the 8 byte element vertex stream of a static mesh, called by the archive operator of its array at 0xcd570; member names follow the recorded users of the class",
+    "link_bindings": {
+      "?GCacheIdCounter@@3_KA+0x4": {
+        "va": 281635124,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GCacheIdCounter@@3_KA": {
+        "va": 281635120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FStaticMeshUVStream@@6B@": {
+        "va": 281036988,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__allmul": {
+        "va": 280509424,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_StaticMeshUVStream@@YAXPAX0@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GCacheIdCounter@@3_KA",
+        "?GetCacheId@FStaticMeshUVStream@@UAE_KXZ",
+        "__allmul"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          3,
+          "abs",
+          "?GCacheIdCounter@@3_KA+0x4"
+        ],
+        [
+          10,
+          "abs",
+          "?GCacheIdCounter@@3_KA"
+        ],
+        [
+          26,
+          "abs",
+          "??_7FStaticMeshUVStream@@6B@"
+        ],
+        [
+          41,
+          "rel32",
+          "__allmul"
+        ],
+        [
+          66,
+          "abs",
+          "?GCacheIdCounter@@3_KA"
+        ],
+        [
+          73,
+          "abs",
+          "?GCacheIdCounter@@3_KA+0x4"
+        ]
+      ],
+      "symbols": {
+        "?GCacheIdCounter@@3_KA+0x4": 268439717,
+        "?GCacheIdCounter@@3_KA": 268439713,
+        "__allmul": 268439715
+      },
+      "exported_vtables": [
+        "??_7FStaticMeshUVStream@@6B@"
+      ]
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a0106cdf897423189a5fca8a1abd2661fd3f59f74c7f17e727f89285985c0710",
+      "inputs_sha256": "7dc7f1c09d2463edd52a73ace9a90efa250ba19476fc419c703dc6440c694c45"
+    }
+  },
+  {
     "id": "versus-vd-cd780",
     "offset": 841600,
     "size": 148,
@@ -12867,6 +13305,245 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-stats-register",
+    "offset": 843504,
+    "size": 667,
+    "inputs": [
+      "src/versus_stats_register.cpp",
+      "src/versus_stats_data.h"
+    ],
+    "rebuilt_symbol": "?RegisterStats@FStats@@QAEHW4EStatsType@@W4EStatsDataType@@VFString@@2W4EStatsUnit@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/versus_stats_register_70lxgf.obj src/versus_stats_register.cpp",
+    "identification": "FStats::RegisterStats, called by the recorded Init of the engine, audio and D3D stats. It adds a value and its descriptions to the group for its data type and lists it under its category. Names from the class header already in the tree.",
+    "link_bindings": {
+      "__ehhandler$?RegisterStats@FStats@@QAEHW4EStatsType@@W4EStatsDataType@@VFString@@2W4EStatsUnit@@@Z": {
+        "va": 280820053,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@FArray@@QAEHHH@Z": {
+        "va": 277890272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@ABV0@@Z": {
+        "va": 277890624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9ca8": {
+        "va": 281321328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??HFString@@QBE?AV0@PBG@Z": {
+        "va": 277891472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??HFString@@QBE?AV0@ABV0@@Z": {
+        "va": 277924352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9ca4": {
+        "va": 281321324,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___CxxFrameHandler+0x9ca0": {
+        "va": 281321320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_RegisterStats@@YAHPAVFStats@@ABVFString@@1@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??1FString@@QAE@XZ",
+        "??HFString@@QBE?AV0@ABV0@@Z",
+        "??HFString@@QBE?AV0@PBG@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "___CxxFrameHandler",
+        "__except_list"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          3,
+          "abs",
+          "__ehhandler$?RegisterStats@FStats@@QAEHW4EStatsType@@W4EStatsDataType@@VFString@@2W4EStatsUnit@@@Z"
+        ],
+        [
+          84,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          101,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          118,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          141,
+          "rel32",
+          "??0FString@@QAE@ABV0@@Z"
+        ],
+        [
+          158,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          176,
+          "abs",
+          "___CxxFrameHandler+0x9ca8"
+        ],
+        [
+          190,
+          "rel32",
+          "??HFString@@QBE?AV0@PBG@Z"
+        ],
+        [
+          217,
+          "rel32",
+          "??HFString@@QBE?AV0@ABV0@@Z"
+        ],
+        [
+          255,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          269,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          283,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          306,
+          "rel32",
+          "??0FString@@QAE@ABV0@@Z"
+        ],
+        [
+          320,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          338,
+          "abs",
+          "___CxxFrameHandler+0x9ca4"
+        ],
+        [
+          352,
+          "rel32",
+          "??HFString@@QBE?AV0@PBG@Z"
+        ],
+        [
+          379,
+          "rel32",
+          "??HFString@@QBE?AV0@ABV0@@Z"
+        ],
+        [
+          417,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          431,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          445,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          468,
+          "rel32",
+          "??0FString@@QAE@ABV0@@Z"
+        ],
+        [
+          482,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          500,
+          "abs",
+          "___CxxFrameHandler+0x9ca0"
+        ],
+        [
+          514,
+          "rel32",
+          "??HFString@@QBE?AV0@PBG@Z"
+        ],
+        [
+          541,
+          "rel32",
+          "??HFString@@QBE?AV0@ABV0@@Z"
+        ],
+        [
+          563,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          585,
+          "rel32",
+          "?Add@FArray@@QAEHHH@Z"
+        ],
+        [
+          623,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          640,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ]
+      ],
+      "symbols": {
+        "__ehhandler$?RegisterStats@FStats@@QAEHW4EStatsType@@W4EStatsDataType@@VFString@@2W4EStatsUnit@@@Z": 268440517,
+        "?Add@FArray@@QAEHHH@Z": 268440420,
+        "??0FString@@QAE@ABV0@@Z": 268440416,
+        "___CxxFrameHandler+0x9ca8": 268447752,
+        "??HFString@@QBE?AV0@PBG@Z": 268440419,
+        "??HFString@@QBE?AV0@ABV0@@Z": 268440418,
+        "___CxxFrameHandler+0x9ca4": 268447748,
+        "___CxxFrameHandler+0x9ca0": 268447744,
+        "??1FString@@QAE@XZ": 268440417
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/GF-"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "fad95dfeb16cd7b7c99a70f967793b5d8097ce16577cd8debd74104e92c7f6d8",
+      "inputs_sha256": "b51f0746ad1e874a8414721bc528e21eafd174473e33f622aaeee402929b1224"
     }
   },
   {

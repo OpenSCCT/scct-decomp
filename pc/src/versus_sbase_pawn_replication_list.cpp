@@ -149,6 +149,8 @@ INT *ASBasePawn::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, 
                     // FAKEMATCH: the original has some condition here that leaves no code; the
                     // repeated test gives the block the depth at which the linker stops inlining.
                     if (bSendPosition) {
+                        // FAKEMATCH: the original most likely assigns Rotation and Velocity
+                        // directly; the two references make the compiler take both addresses first.
                         FRotator &NewRotation = Rotation;
                         FVector &NewVelocity = Velocity;
                         PawnPosition.Location = Location * 10.f;

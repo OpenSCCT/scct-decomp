@@ -14,7 +14,8 @@ __declspec(noinline) FVector FVector::SafeNormal() const
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
-// 0xb0630
+// 0xb0630. No evidence is recorded for the name TwoWallAdjust or for its parameters' names: neither
+// the executable nor the script packages have it.
 __declspec(noinline) void AActor::TwoWallAdjust(const FVector &DesiredDir, FVector &Delta,
                                                 const FVector &HitNormal,
                                                 const FVector &OldHitNormal, FLOAT HitTime)

@@ -47,7 +47,9 @@ void *__cdecl _alloca(unsigned int Size);
 __declspec(dllimport) LONG __stdcall SendMessageX(HWND Window, UINT Message, UINT wParam,
     LONG lParam);
 
-// The Window package is built for a Unicode system; the ANSI call of each pair is never made.
+// The executable makes only the wide call of each pair. All it shows of the other half is the ebp
+// frame that an _alloca leaves in functions like 0x2155f0, so that half is a guess. No evidence is
+// on file for the names GUnicodeOS, winGetSizeANSI, winToANSI, TCHAR_TO_ANSI and TCHAR_CALL_OS.
 #define GUnicodeOS 1
 INT winGetSizeANSI(const TCHAR *Source);
 ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);

@@ -1,5 +1,8 @@
 // versus_player_cam_update.cpp -- ASPlayerCam::UpdateView and its native
 #include "versus_player_cam_level.h"
+
+// FAKEMATCH: the original is FInterpConstantTo (0x532c0). This copy stands at the calls that the
+// link expands.
 inline FLOAT InterpConstantTo(FLOAT Current, FLOAT Target, FLOAT Speed, FLOAT DeltaTime)
 {
     FLOAT Step = Speed * DeltaTime;

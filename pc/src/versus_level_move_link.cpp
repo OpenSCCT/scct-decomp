@@ -26,6 +26,8 @@ UBOOL MoveActorImpl(ULevel *Level, AActor *Actor, FLOAT DeltaSum, const FRotator
                     FCheckResult *Hit, UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases,
                     UBOOL bNoFail, UBOOL bUnused);
 
+// FAKEMATCH: the original is ULevel::MoveActor (0x11b780), 4328 bytes, not reconstructed. This body
+// only does floating-point work and passes every address on.
 __declspec(noinline) UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta,
                                              const FRotator &NewRotation, FCheckResult &Hit,
                                              UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases,

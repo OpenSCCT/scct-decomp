@@ -5,8 +5,8 @@
 #include "versus_build.h"
 #include "versus_ubi_client.h"
 
-#define ROOM_ConfirmPlayers 0x400000
-#define PLAYER_Waiting 1
+#define ROOM_ConfirmPlayers 0x1000
+#define PLAYER_Waiting 0x10
 
 // FUbiClient::ConfirmPlayers
 void FUbiClient::ConfirmPlayers()

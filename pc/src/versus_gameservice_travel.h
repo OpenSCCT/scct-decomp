@@ -28,7 +28,7 @@ public:
     UBOOL              bItems;
     ETravelType        TravelType;
     UEngine           *Engine;
-    UBOOL              unk_28;
+    UBOOL              unk_28;         // the game service subsystem, or 0
     bool               bOwnNetDriver;
     bool               unk_2d;
     DOUBLE             StartTime;
@@ -37,8 +37,10 @@ public:
     bool               bMasterDriver;
     class UObject     *NetDriver;
 
+    // FAKEMATCH: the last argument is a pointer. Callers pass the game service subsystem, or 0. The
+    // type is wrong here because versus_travel.h, which holds the constructor, declares it so.
     FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItems, ETravelType InTravelType,
-                    UEngine *InEngine, UBOOL bExtra);
+                    UEngine *InEngine, UBOOL InUnk28);
     void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 };
 

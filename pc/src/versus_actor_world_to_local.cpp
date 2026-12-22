@@ -1,6 +1,8 @@
-// versus_actor_world_to_local.cpp -- the transformation from the world to an actor's space
-// Near miss (0x9e3b0): retail reloads the result pointer after the last product. The file gives
-// the functions that call WorldToLocal the register convention retail has; it holds no unit.
+// versus_actor_world_to_local.cpp -- the transformation from the world to an actor's space, linked
+// in as context
+//
+// Never a unit of its own: the file gives the functions that call WorldToLocal the register
+// convention retail has. The matched function (0x9e3b0) is in versus_actor_world_matrix.cpp.
 #include "versus_build.h"
 #include "unreal_object.h"
 #include "versus_canvas_matrix.h"
@@ -62,14 +64,14 @@ FInverseRotationMatrix::FInverseRotationMatrix(const FRotator &Rot)
     FLOAT S, C;
     GMath.SinCos(-Rot.Yaw, &S, &C);
     FScaffoldPlane W(0.f, 0.f, 0.f, 1.f);
-    *(FMatrix *)this = FMatrix(FScaffoldPlane(+C, +S, 0.f, 0.f), FScaffoldPlane(-S, +C, 0.f, 0.f),
+    *(FMatrix *)this = FMatrix(FScaffoldPlane(C, S, 0.f, 0.f), FScaffoldPlane(-S, C, 0.f, 0.f),
         FScaffoldPlane(0.f, 0.f, 1.f, 0.f), W);
     GMath.SinCos(-Rot.Pitch, &S, &C);
-    *(FScaffoldMatrix *)this *= FMatrix(FScaffoldPlane(+C, 0.f, +S, 0.f), FScaffoldPlane(0.f, 1.f, 0.f, 0.f),
-        FScaffoldPlane(-S, 0.f, +C, 0.f), W);
+    *(FScaffoldMatrix *)this *= FMatrix(FScaffoldPlane(C, 0.f, S, 0.f), FScaffoldPlane(0.f, 1.f, 0.f, 0.f),
+        FScaffoldPlane(-S, 0.f, C, 0.f), W);
     GMath.SinCos(-Rot.Roll, &S, &C);
-    *(FScaffoldMatrix *)this *= FMatrix(FScaffoldPlane(1.f, 0.f, 0.f, 0.f), FScaffoldPlane(0.f, +C, -S, 0.f),
-        FScaffoldPlane(0.f, +S, +C, 0.f), W);
+    *(FScaffoldMatrix *)this *= FMatrix(FScaffoldPlane(1.f, 0.f, 0.f, 0.f), FScaffoldPlane(0.f, C, -S, 0.f),
+        FScaffoldPlane(0.f, S, C, 0.f), W);
 }
 
 void Driver_ActorTransforms(const AActor *Actor, FMatrix *Out)

@@ -1,9 +1,6 @@
 // versus_skeletal_root_lock.cpp -- locking an actor to its animation's root bone
 #include "versus_skeletal_pose_types.h"
 
-// UpdateRootMotion (descriptive name): 0xb9c40.
-void __stdcall UpdateRootMotion(USkeletalMeshInstance *Instance, AActor *Owner, UBOOL bLocked);
-
 // LockRootMotion: starts or ends moving the actor by the animated root bone.
 UBOOL USkeletalMeshInstance::LockRootMotion(UBOOL bLock)
 {
@@ -26,11 +23,11 @@ UBOOL USkeletalMeshInstance::LockRootMotion(UBOOL bLock)
     }
     AActor *Actor = GetActor();
     if (Actor)
-        UpdateRootMotion(this, Actor, 0);
+        UpdateRootMotion(Actor, 0);
     OldRootLocation = RootLocation;
     if (bLock) {
         unk_1f0 = unk_250;
-        UpdateRootMotion(this, Owner, 1);
+        UpdateRootMotion(Owner, 1);
     }
     unk_220 = unk_280;
     OldRootRotation = RootRotation;

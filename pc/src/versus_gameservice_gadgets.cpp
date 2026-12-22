@@ -7,16 +7,16 @@ void UGameServiceSubsystem::SetPlayerGadgets(APlayerReplicationInfo *PRI)
 {
     INT Gadgets = 0;
     ULevel *Level = unk_3923c0->unk_130;
-    INT Count = Level->unk_6c.Num();
-    for (INT i = 0; i < Count; i++) {
+    for (INT i = 0; i < Level->unk_6c.Num(); i++) {
         AActor *Actor = Level->unk_6c(i);
         if (Actor && Actor->IsA(&ASPlayerController::PrivateStaticClass)) {
             ASPlayerController *Controller = (ASPlayerController *)Actor;
             if (Controller->PlayerReplicationInfo == PRI) {
                 if (PRI->Team->TeamIndex == 0) {
                     ASTeamInfo *Team = GameInfo->Teams[0];
+                    INT ClassCount = Team->ClassInventory.Num();
                     for (INT j = 0; j < Team->iNBGadgets; j++) {
-                        for (INT k = 0; k < Team->ClassInventory.Num(); k++) {
+                        for (INT k = 0; k < ClassCount; k++) {
                             if (Controller->SpyGadgets[j] == Team->ClassInventory(k)) {
                                 Gadgets |= 1 << k;
                                 break;
@@ -25,8 +25,9 @@ void UGameServiceSubsystem::SetPlayerGadgets(APlayerReplicationInfo *PRI)
                     }
                 } else if (PRI->Team->TeamIndex == 1) {
                     ASTeamInfo *Team = GameInfo->Teams[1];
+                    INT ClassCount = Team->ClassInventory.Num();
                     for (INT j = 0; j < Team->iNBGadgets; j++) {
-                        for (INT k = 0; k < Team->ClassInventory.Num(); k++) {
+                        for (INT k = 0; k < ClassCount; k++) {
                             if (Controller->MercGadgets[j] == Team->ClassInventory(k)) {
                                 Gadgets |= 1 << k;
                                 break;
@@ -34,7 +35,7 @@ void UGameServiceSubsystem::SetPlayerGadgets(APlayerReplicationInfo *PRI)
                         }
                     }
                     for (INT k = 0; k < Team->ClassWeapon.Num(); k++) {
-                        if (((ASPlayerController *)Level->unk_6c(i))->MercWeapon == Team->ClassWeapon(k)) {
+                        if (Controller->MercWeapon == Team->ClassWeapon(k)) {
                             Gadgets |= k << 8;
                             break;
                         }

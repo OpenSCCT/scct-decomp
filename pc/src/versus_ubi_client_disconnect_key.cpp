@@ -5,7 +5,8 @@
 #include "versus_ubi_client.h"
 
 // The CD key library.
-int __stdcall UnkFunc_10b357b0(void *Client, void *Game, const FAuthId *AuthId, const ANSICHAR *Name, INT Version);
+int __stdcall UnkFunc_10b357b0(void *Client, void *Game, const FAuthId *AuthId,
+                               const ANSICHAR *Name, INT Version);
 
 // FUbiClient::DisconnectCDKey: tells the CD key service once that this player has gone.
 BYTE FUbiClient::DisconnectCDKey(const FAuthId *InAuthId)
@@ -27,6 +28,13 @@ BYTE FUbiClient::DisconnectCDKey(const FAuthId *InAuthId)
         if (i == Players.Num())
             return 0;
     }
-    UnkFunc_10b357b0(CDKeyClient, CDKeyGame, InAuthId, UBI_CD_KEY_GAME_NAME, 9);
+    UnkFunc_10b357b0(CDKeyClient, &CDKeyServer, InAuthId, UBI_CD_KEY_GAME_NAME, 9);
     return 1;
+}
+
+// Scaffolding for the link, not part of the unit.
+void Driver_DisconnectCDKey(FUbiClient *Client, const FAuthId *AuthIds, BYTE *Results)
+{
+    Results[0] = Client[0].DisconnectCDKey(&AuthIds[0]);
+    Results[1] = Client[1].DisconnectCDKey(&AuthIds[1]);
 }

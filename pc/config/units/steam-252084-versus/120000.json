@@ -63,6 +63,67 @@
     }
   },
   {
+    "id": "versus-mem-stack-new-zeroed-bytes",
+    "offset": 1185744,
+    "size": 95,
+    "inputs": [
+      "src/versus_mem_stack_new_zeroed_bytes.cpp",
+      "src/versus_mem_stack.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_app_memzero.h"
+    ],
+    "rebuilt_symbol": "?NewZeroed@@YAPAEAAVFMemStack@@HH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_mem_stack_new_zeroed_bytes_70l.obj src/versus_mem_stack_new_zeroed_bytes.cpp",
+    "identification": "Zero-filled byte array from an FMemStack; the name is invented after its recorded 4-byte twin, and the clear is the engine's own inline assembly appMemzero",
+    "link_bindings": {
+      "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": {
+        "va": 278230976,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_NewZeroedBytes@@YAXPAVFMemStack@@HH@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?MemChunk_Tag@@3QBGB",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "_atexit"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          42,
+          "rel32",
+          "?AllocateNewChunk@FMemStack@@QAEPAEH@Z"
+        ]
+      ],
+      "symbols": {
+        "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": 268439776
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-577c0"
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c2d49210b1df4ad1fea9a38a3cf60e9d3adcf09ab9b63501cfde54763896657c",
+      "inputs_sha256": "1b867982ff47fe981627bed6c65a2f683cef6d0f1430ae9d2186236ab0dfc92b"
+    }
+  },
+  {
     "id": "versus-actor-view-rotation",
     "offset": 1185840,
     "size": 77,
@@ -677,6 +738,113 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-player-reset-connection-ping",
+    "offset": 1187584,
+    "size": 39,
+    "inputs": [
+      "src/versus_vd6_item_0396.cpp",
+      "src/versus_globals.h"
+    ],
+    "rebuilt_symbol": "?execresetConnectionPing@APlayerController@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd6_item_0396_70lx.obj src/versus_vd6_item_0396.cpp",
+    "identification": "Script native that restarts the ping measurement of the level's net driver; the name comes from the Engine native registration table",
+    "link_bindings": {
+      "?ResetConnectionPing@UNetDriver@@QAEXXZ": {
+        "va": 278851744,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_121d70@@YAXPAVAActor@@PAUFFrame@@PAXPAVFString@@PBG@Z",
+        "?Driver_121e60@@YAXPAVAActor@@PAUFFrame@@PAX@Z",
+        "?Driver_121f00@@YAXPAVAPlayerController@@PAUFFrame@@PAX@Z",
+        "?Driver_121f30@@YAXPAVAPlayerController@@PAUFFrame@@PAXPAVFString@@PBG@Z",
+        "?Driver_122210@@YAXPAVAPlayerController@@PAUFFrame@@PAXPAVFString@@PBG@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??0FString@@QAE@PBG@Z",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??1FArray@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "?DefaultHost@FURL@@2VFString@@A",
+        "?DefaultMap@FURL@@2VFString@@A",
+        "?DefaultPort@FURL@@2HA",
+        "?DefaultPortal@FURL@@2VFString@@A",
+        "?DefaultProtocol@FURL@@2VFString@@A",
+        "?Escape@@YAXPAX@Z",
+        "?ExternalDestroyStep@@YAHPAX000@Z",
+        "?ExternalLoadMaps@@YAXPAUFMapListManager@@@Z",
+        "?ExternalLogCheck@@YAHPAX0@Z",
+        "?ExternalTravelInit@@YAXPAVFTravelLauncher@@PAVUPlayer@@PBGPAH3@Z",
+        "?FURL_AddOp@@YAXPAUFURL@@ABVFString@@@Z",
+        "?FURL_CheckBase@@YAXPAPAUFURL@@@Z",
+        "?FURL_ParseText@@YAXPAUFURL@@PBGH@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@UFName@@K@Z",
+        "?GGlobalContext@@3PAUFGlobalContext@@A",
+        "?GLogHelperA@@3PAEA",
+        "?GLogHelperB@@3PAEA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GTravelLauncher@@3PAVFTravelLauncher@@A",
+        "?GTravelNotifyObject@@3PAVUTravelNotify@@A",
+        "?Initialized@FName@@2KA",
+        "?Names@FName@@2PAPAUFNameEntry@@A",
+        "?PrivateStaticClass@UNetConnection@@2VUClass@@A",
+        "?Serialize@FStringOutputDevice@@UAEXPBGW4EName@@@Z",
+        "?StrEmpty_DefaultOutput@@3QBGB",
+        "?StrEmpty_NetAddr@@3QBGB",
+        "?StrMap_Entry@@3QBGB",
+        "?StrMap_EntrySdc@@3QBGB",
+        "?StrMap_EntrySds@@3QBGB",
+        "?StrMap_Lobby@@3QBGB",
+        "?StrMap_TME30@@3QBGB",
+        "?StrMap_TSP20@@3QBGB",
+        "?StrMap_entry@@3QBGB",
+        "?VirtualSlot0@FTravelLauncher@@UAEXXZ",
+        "?VirtualSlot1@FTravelLauncher@@UAEXXZ",
+        "?VirtualSlot2@FTravelLauncher@@UAEXXZ",
+        "?VirtualSlot3@FTravelLauncher@@UAEXXZ",
+        "?appSeconds@@YANXZ",
+        "?appStrncpy@@YAPAGPAGPBGH@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__fltused",
+        "__imp___wcsicmp",
+        "__imp__wcslen",
+        "_appMemcpy"
+      ],
+      "rebuilt_offset": 1488,
+      "rebuilt_address": 268440016,
+      "fields": [
+        [
+          31,
+          "rel32",
+          "?ResetConnectionPing@UNetDriver@@QAEXXZ"
+        ]
+      ],
+      "symbols": {
+        "?ResetConnectionPing@UNetDriver@@QAEXXZ": 268441664
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "9cd6206e34cea399c43f4ffbb6b6afdc14ed06677ed4e42774a886c984f207ce",
+      "inputs_sha256": "4f1ea0eba58c96c5052bb5604efce53d14f3154eaaa4b63b4d35d095b4a2919e"
     }
   },
   {
@@ -1383,6 +1551,104 @@
     }
   },
   {
+    "id": "versus-player-get-pb-connect-status",
+    "offset": 1188704,
+    "size": 32,
+    "inputs": [
+      "src/versus_vd6_item_0397.cpp"
+    ],
+    "rebuilt_symbol": "?execGetPBConnectStatus@APlayerController@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd6_item_0397_70lx.obj src/versus_vd6_item_0397.cpp",
+    "identification": "Script native that returns the PunkBuster connection status text, always empty here; the name comes from the Engine native registration table",
+    "link_bindings": {
+      "?GPBConnectStatusEmpty@@3QBGB": {
+        "va": 281617156,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4FString@@QAEAAV0@PBG@Z": {
+        "va": 277890896,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_122360@@YAXPAVAPlayerController@@PAUFFrame@@PAXPAVFString@@PBG@Z",
+        "?Driver_122380@@YAXPAVAPlayerController@@PAUFFrame@@PAXPAVFString@@PBG@Z",
+        "?Driver_122430@@YAXPAVAPlayerController@@PAUFFrame@@PAXPBG@Z",
+        "?Driver_122560@@YAXPAVALevelInfo@@PAUFFrame@@PAXPAVULevel@@W4EDetailMode@@@Z",
+        "?Driver_1225b0@@YAXPAVALevelInfo@@PAUFFrame@@PAXPAUFURL@@PAVFString@@@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??1FString@@QAE@XZ",
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "??9FString@@QBEKABV0@@Z",
+        "??YFString@@QAEAAV0@PBG@Z",
+        "?Add@FString@@QAEHHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?FURL_Hash@@3QBGB",
+        "?FURL_Question@@3QBGB",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@HH@Z",
+        "?GDefaultHost@@3VFString@@A",
+        "?GDefaultPort@@3HA",
+        "?GDefaultProtocol@@3VFString@@A",
+        "?GDetailResetTarget@@3PAXA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GPBConnectStatusEmpty@@3QBGB",
+        "?GServerNetworkAddressEmpty@@3QBGB",
+        "?ProcessEvent@AGameInfo@@QAEXPAVUFunction@@PAX1@Z",
+        "?ResetDetailState@@YGXPAX@Z",
+        "?appClipboardPaste@@YA?AVFString@@XZ",
+        "?appItoa@@YA?AVFString@@H@Z",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__imp__CloseClipboard@0",
+        "__imp__EmptyClipboard@0",
+        "__imp__GetActiveWindow@0",
+        "__imp__GlobalAlloc@8",
+        "__imp__OpenClipboard@4",
+        "__imp__SetClipboardData@8",
+        "__imp___wcsicmp",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "_appMemcpy"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          15,
+          "abs",
+          "?GPBConnectStatusEmpty@@3QBGB"
+        ],
+        [
+          23,
+          "rel32",
+          "??4FString@@QAEAAV0@PBG@Z"
+        ]
+      ],
+      "symbols": {
+        "?GPBConnectStatusEmpty@@3QBGB": 268442192,
+        "??4FString@@QAEAAV0@PBG@Z": 268440096
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "317f5dcab8325082697bcc89f9baac9ba394e2633e66d4dc71c9d477737e6995",
+      "inputs_sha256": "d81b128fe63be9874589b1cf4694baeff0bdad767d578a308324fbb271f95a29"
+    }
+  },
+  {
     "id": "versus-vd-122380",
     "offset": 1188736,
     "size": 164,
@@ -1887,6 +2153,61 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-level-info-get-address-url",
+    "offset": 1189408,
+    "size": 142,
+    "inputs": [
+      "src/versus_level_info_address_url.cpp"
+    ],
+    "rebuilt_symbol": "?execGetAddressURL@ALevelInfo@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_level_info_address_url_70x.obj src/versus_level_info_address_url.cpp",
+    "identification": "Script native; the name comes from the Engine native registration table",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$L378": {
+        "va": 280854088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 281086248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddressUrlFormat@@3PAGA": {
+        "va": 281311704,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Printf@FString@@SA?AV1@PBGZZ": {
+        "va": 277945120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4FString@@QAEAAV0@ABV0@@Z": {
+        "va": 277891072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5b4fa49d5a21f51f6d07c0298d8c079dd5eb62d7f378c7736fcbd603bdb4fe4a",
+      "inputs_sha256": "a2d63c8ddf10e13c5f2cdf5f7dfdd8393617fc3cb8b7e6f41c66623502e4d8b5"
     }
   },
   {
@@ -6229,6 +6550,138 @@
     }
   },
   {
+    "id": "versus-controller-can-hear-sound",
+    "offset": 1200144,
+    "size": 416,
+    "inputs": [
+      "src/versus_controller_hearing.cpp",
+      "src/versus_controller_hearing.h",
+      "src/versus_controller_hearing_link.cpp"
+    ],
+    "rebuilt_symbol": "?CanHearSound@AController@@QAEKABUFVector@@PAVAActor@@M@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_controller_hearing_70l.obj src/versus_controller_hearing.cpp",
+    "identification": "AController::CanHearSound: whether a sound reaches a listener, by line check or by a radius scaled with zone distance. Name from the recorded CheckHearSound caller and the sibling engine symbols",
+    "link_bindings": {
+      "?CheckSoundOcclusion@ULevel@@QAEKHABUFVector@@0PAVAActor@@@Z": {
+        "va": 278889024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PointRegion@UModel@@QBE?AUFPointRegion@@PAVAZoneInfo@@ABUFVector@@@Z": {
+        "va": 279196528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@AMover@@2VUClass@@A": {
+        "va": 281810560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3fe99999a0000000": {
+        "va": 281087104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__CIpow": {
+        "va": 280509542,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSoundRadiusScale@@3MA": {
+        "va": 281484028,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_CanHearSound@@YAXPAVAController@@PAVAActor@@1M@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GLineCheckModelNodes@@3PAVUModel@@A",
+        "?GMath_Zero@@3PBUFVector@@B",
+        "?GSoundRadiusScale@@3MA",
+        "?LineCheckNodes@@YAKHUFVector@@ABU1@K@Z",
+        "?PrivateStaticClass@AMover@@2VUClass@@A",
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z",
+        "__CIpow"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          32,
+          "rel32",
+          "?CheckSoundOcclusion@ULevel@@QAEKHABUFVector@@0PAVAActor@@@Z"
+        ],
+        [
+          76,
+          "rel32",
+          "?PointRegion@UModel@@QBE?AUFPointRegion@@PAVAZoneInfo@@ABUFVector@@@Z"
+        ],
+        [
+          108,
+          "rel32",
+          "?PointRegion@UModel@@QBE?AUFPointRegion@@PAVAZoneInfo@@ABUFVector@@@Z"
+        ],
+        [
+          129,
+          "abs",
+          "?PrivateStaticClass@AMover@@2VUClass@@A"
+        ],
+        [
+          245,
+          "rel32",
+          "?PointRegion@UModel@@QBE?AUFPointRegion@@PAVAZoneInfo@@ABUFVector@@@Z"
+        ],
+        [
+          272,
+          "abs",
+          "__real@3fe99999a0000000"
+        ],
+        [
+          312,
+          "rel32",
+          "__CIpow"
+        ],
+        [
+          345,
+          "abs",
+          "?GSoundRadiusScale@@3MA"
+        ]
+      ],
+      "symbols": {
+        "?CheckSoundOcclusion@ULevel@@QAEKHABUFVector@@0PAVAActor@@@Z": 268440128,
+        "?PointRegion@UModel@@QBE?AUFPointRegion@@PAVAZoneInfo@@ABUFVector@@@Z": 268440224,
+        "?PrivateStaticClass@AMover@@2VUClass@@A": 268440517,
+        "__real@3fe99999a0000000": 268443656,
+        "__CIpow": 268440519,
+        "?GSoundRadiusScale@@3MA": 268440515
+      },
+      "constants": {
+        "__real@3fe99999a0000000": 8
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-controller-hearing-link",
+        "inputs": [
+          "src/versus_controller_hearing_link.cpp",
+          "src/versus_controller_hearing.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_controller_hearing_link_ctx.obj src/versus_controller_hearing_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "20ea3513b346315646b93a22c082dc26b9aab2cb87a93237af5b3ae02561145e",
+      "inputs_sha256": "4002524d7d0c2943ac19ca10522fcc631589544f4643ebee8aa9d6573fae75c0"
+    }
+  },
+  {
     "id": "versus-vd-1251b0",
     "offset": 1200560,
     "size": 181,
@@ -7539,6 +7992,170 @@
     }
   },
   {
+    "id": "versus-actor-exec-play-owned-sound",
+    "offset": 1204512,
+    "size": 786,
+    "inputs": [
+      "src/versus_actor_play_owned_sound.cpp",
+      "src/versus_actor_owned_sound.h",
+      "src/versus_actor_play_owned_sound_link.cpp"
+    ],
+    "rebuilt_symbol": "?execPlayOwnedSound@AActor@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_actor_play_owned_sound_70l.obj src/versus_actor_play_owned_sound.cpp",
+    "identification": "AActor::execPlayOwnedSound, named by the Engine native registration table: plays a sound to every player but the one who owns it",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindAnimIndex@USkeletalMeshInstance@@QAEHUFName@@@Z": {
+        "va": 278615984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAudioDefaultRadius@@3MA": {
+        "va": 281484032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Cast@?$@VAPawn@@@@YAPAVAPawn@@PAVUObject@@@Z": {
+        "va": 278667504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsLocallyControlled@APawn@@QAEKXZ": {
+        "va": 278593040,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_PlayOwnedSound@@YAXPAP8AActor@@AEXAAUFFrame@@QAX@Z@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?FindAnimIndex@USkeletalMeshInstance@@QAEHUFName@@@Z",
+        "?GAudioDefaultRadius@@3MA",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?PrivateStaticClass@APawn@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          40,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          71,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          107,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          137,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          173,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          207,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          237,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          267,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          342,
+          "rel32",
+          "?FindAnimIndex@USkeletalMeshInstance@@QAEHUFName@@@Z"
+        ],
+        [
+          497,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          519,
+          "abs",
+          "?GAudioDefaultRadius@@3MA"
+        ],
+        [
+          627,
+          "rel32",
+          "?Cast@?$@VAPawn@@@@YAPAVAPawn@@PAVUObject@@@Z"
+        ],
+        [
+          638,
+          "rel32",
+          "?IsLocallyControlled@APawn@@QAEKXZ"
+        ],
+        [
+          695,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          717,
+          "abs",
+          "?GAudioDefaultRadius@@3MA"
+        ]
+      ],
+      "symbols": {
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268440483,
+        "?FindAnimIndex@USkeletalMeshInstance@@QAEHUFName@@@Z": 268440481,
+        "__real@00000000": 268443648,
+        "?GAudioDefaultRadius@@3MA": 268440482,
+        "?Cast@?$@VAPawn@@@@YAPAVAPawn@@PAVUObject@@@Z": 268440400,
+        "?IsLocallyControlled@APawn@@QAEKXZ": 268440448
+      },
+      "constants": {
+        "__real@00000000": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-actor-play-owned-sound-link",
+        "inputs": [
+          "src/versus_actor_play_owned_sound_link.cpp",
+          "src/versus_actor_owned_sound.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_actor_play_owned_sound_link_ctx.obj src/versus_actor_play_owned_sound_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "33696691bf2cd0d1e05bdd9f19817fed83663882a08cf04a648d0964aed86d6f",
+      "inputs_sha256": "ed3e58bc1072eba969362848637717b9491861d6a8ef84effbd282f3ad3cf7be"
+    }
+  },
+  {
     "id": "versus-vd-126440",
     "offset": 1205312,
     "size": 81,
@@ -8397,6 +9014,113 @@
     }
   },
   {
+    "id": "versus-actor-exec-move",
+    "offset": 1207648,
+    "size": 171,
+    "inputs": [
+      "src/versus_actor_move_natives.cpp",
+      "src/versus_check_result.cpp",
+      "src/versus_level_trace_vector.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_level_trace_types.h",
+      "src/versus_level_move_result_link.cpp",
+      "src/versus_level_move_users.cpp"
+    ],
+    "rebuilt_symbol": "?execMove@AActor@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_actor_move_natives_70l.obj src/versus_actor_move_natives.cpp",
+    "identification": "Script native; class and function names come from the Engine native registration table",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GZeroVector_10ccacc0@@3PAUFVector@@A": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": {
+        "va": 279033728,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_MoveNatives@@YAXPAP8AActor@@AEXAAUFFrame@@QAX@Z@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GZeroVector_10ccacc0@@3PAUFVector@@A",
+        "?MoveActorImpl@@YAKPAVULevel@@PAVAActor@@MPAUFCheckResult@@KKKKK@Z"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          33,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          41,
+          "abs",
+          "?GZeroVector_10ccacc0@@3PAUFVector@@A"
+        ],
+        [
+          153,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ]
+      ],
+      "symbols": {
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268440065,
+        "?GZeroVector_10ccacc0@@3PAUFVector@@A": 268440066,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268439952
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-check-result",
+        "inputs": [
+          "src/versus_check_result.cpp",
+          "src/versus_level_trace_vector.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_level_trace_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_check_result_ctx.obj src/versus_check_result.cpp"
+      },
+      {
+        "id": "ctx-versus-level-move-result-link",
+        "inputs": [
+          "src/versus_level_move_result_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_move_result_link_ctx.obj src/versus_level_move_result_link.cpp"
+      },
+      {
+        "id": "ctx-versus-level-move-users",
+        "inputs": [
+          "src/versus_level_move_users.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_move_users_ctx.obj src/versus_level_move_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "42a5f87c7130ae0e4ec4813c60b0b4082104e55d5e9a8bb39842f9e2b31a43a0",
+      "inputs_sha256": "5e8a3285d018a3581c76883e255b602fe7b1744651e3266c2dd11263f5e7e75c"
+    }
+  },
+  {
     "id": "versus-vd-126e10",
     "offset": 1207824,
     "size": 81,
@@ -8470,6 +9194,113 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-actor-exec-set-rotation",
+    "offset": 1208368,
+    "size": 169,
+    "inputs": [
+      "src/versus_actor_move_natives.cpp",
+      "src/versus_check_result.cpp",
+      "src/versus_level_trace_vector.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_level_trace_types.h",
+      "src/versus_level_move_result_link.cpp",
+      "src/versus_level_move_users.cpp"
+    ],
+    "rebuilt_symbol": "?execSetRotation@AActor@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_actor_move_natives_70l.obj src/versus_actor_move_natives.cpp",
+    "identification": "Script native; class and function names come from the Engine native registration table",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 281549272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GZeroVector_10ccacc0@@3PAUFVector@@A": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": {
+        "va": 279033728,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_MoveNatives@@YAXPAP8AActor@@AEXAAUFFrame@@QAX@Z@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
+        "?GZeroVector_10ccacc0@@3PAUFVector@@A",
+        "?MoveActorImpl@@YAKPAVULevel@@PAVAActor@@MPAUFCheckResult@@KKKKK@Z"
+      ],
+      "rebuilt_offset": 1200,
+      "rebuilt_address": 268439728,
+      "fields": [
+        [
+          33,
+          "abs",
+          "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA"
+        ],
+        [
+          48,
+          "abs",
+          "?GZeroVector_10ccacc0@@3PAUFVector@@A"
+        ],
+        [
+          151,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ]
+      ],
+      "symbols": {
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268440065,
+        "?GZeroVector_10ccacc0@@3PAUFVector@@A": 268440066,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268439952
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-check-result",
+        "inputs": [
+          "src/versus_check_result.cpp",
+          "src/versus_level_trace_vector.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_level_trace_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_check_result_ctx.obj src/versus_check_result.cpp"
+      },
+      {
+        "id": "ctx-versus-level-move-result-link",
+        "inputs": [
+          "src/versus_level_move_result_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_move_result_link_ctx.obj src/versus_level_move_result_link.cpp"
+      },
+      {
+        "id": "ctx-versus-level-move-users",
+        "inputs": [
+          "src/versus_level_move_users.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_move_users_ctx.obj src/versus_level_move_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ae149e2cfd68afc98c5f9e05b369b7183b8f04509cf5182e60cceb37119c7cf2",
+      "inputs_sha256": "cc81f10a9d3b28dba2dcc01e1b8e34f62f363d6205a7ee0c677505dee4794d9e"
     }
   },
   {
@@ -15614,6 +16445,1105 @@
     }
   },
   {
+    "id": "versus-pawn-physics-rotation",
+    "offset": 1225904,
+    "size": 1639,
+    "inputs": [
+      "src/versus_pawn_physics_rotation.cpp",
+      "src/versus_pawn_physics_rotation.h",
+      "src/versus_pawn_physics_rotation_link.cpp",
+      "src/versus_level_move_link.cpp",
+      "src/versus_level_move_users.cpp"
+    ],
+    "rebuilt_symbol": "?physicsRotation@APawn@@UAEXMABUFVector@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_physics_rotation_70l.obj src/versus_pawn_physics_rotation.cpp",
+    "identification": "APawn::physicsRotation, a pawn vtable slot: turns the pawn towards DesiredRotation at its controller's rate and leans it into sideways acceleration. Name from the AActor function of the same role and the sibling engine symbols",
+    "link_bindings": {
+      "?PrivateStaticClass@APlayerController@@2VUClass@@A": {
+        "va": 281832680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 281086480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__floor": {
+        "va": 280884196,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appRound@@YAHM@Z": {
+        "va": 277935312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?fixedTurn@AActor@@QAEHHHH@Z": {
+        "va": 279097872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SizeSquared@FVector@@QBEMXZ": {
+        "va": 278136704,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@471c4000": {
+        "va": 281088540,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41000000": {
+        "va": 281087316,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Min@@YAMMM@Z": {
+        "va": 277923968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??KFVector@@QBE?AU0@M@Z": {
+        "va": 278136368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@461c4000": {
+        "va": 281087304,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath@@3UFGlobalMath@@A": {
+        "va": 281848832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": {
+        "va": 278139296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TransformVectorBy@FVector@@QBE?AU1@ABUFCoords@@@Z": {
+        "va": 278137696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@45000000": {
+        "va": 281088088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@47800000": {
+        "va": 281087708,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@40a00000": {
+        "va": 281086796,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FCheckResult@@QAE@MPAU0@@Z": {
+        "va": 278472624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_Zero@@3ABUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": {
+        "va": 279033728,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_PhysicsRotation@@YAXPAVAPawn@@0MPBUFVector@@@Z"
+      ],
+      "stubs": [
+        "??0FCheckResult@@QAE@MPAU0@@Z",
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?Escape@@YAXPBX@Z",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?MoveActorImpl@@YAKPAVULevel@@PAVAActor@@MPBUFRotator@@PAUFCheckResult@@KKKKK@Z",
+        "?PrivateStaticClass@APlayerController@@2VUClass@@A",
+        "?TransformVectorBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
+        "?appRound@@YAHM@Z",
+        "__ftol2",
+        "__imp__floor"
+      ],
+      "rebuilt_offset": 1104,
+      "rebuilt_address": 268439632,
+      "fields": [
+        [
+          150,
+          "abs",
+          "?PrivateStaticClass@APlayerController@@2VUClass@@A"
+        ],
+        [
+          190,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          199,
+          "abs",
+          "__imp__floor"
+        ],
+        [
+          207,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          381,
+          "rel32",
+          "?appRound@@YAHM@Z"
+        ],
+        [
+          522,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          531,
+          "abs",
+          "__imp__floor"
+        ],
+        [
+          539,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          583,
+          "rel32",
+          "?fixedTurn@AActor@@QAEHHHH@Z"
+        ],
+        [
+          666,
+          "rel32",
+          "?fixedTurn@AActor@@QAEHHHH@Z"
+        ],
+        [
+          724,
+          "rel32",
+          "?fixedTurn@AActor@@QAEHHHH@Z"
+        ],
+        [
+          769,
+          "rel32",
+          "?fixedTurn@AActor@@QAEHHHH@Z"
+        ],
+        [
+          810,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          826,
+          "rel32",
+          "?fixedTurn@AActor@@QAEHHHH@Z"
+        ],
+        [
+          842,
+          "rel32",
+          "?fixedTurn@AActor@@QAEHHHH@Z"
+        ],
+        [
+          980,
+          "rel32",
+          "?SizeSquared@FVector@@QBEMXZ"
+        ],
+        [
+          986,
+          "abs",
+          "__real@471c4000"
+        ],
+        [
+          1004,
+          "abs",
+          "__real@41000000"
+        ],
+        [
+          1017,
+          "rel32",
+          "?Min@@YAMMM@Z"
+        ],
+        [
+          1058,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          1118,
+          "rel32",
+          "??KFVector@@QBE?AU0@M@Z"
+        ],
+        [
+          1152,
+          "abs",
+          "__real@461c4000"
+        ],
+        [
+          1180,
+          "abs",
+          "?GMath@@3UFGlobalMath@@A"
+        ],
+        [
+          1189,
+          "rel32",
+          "??KFCoords@@QBE?AU0@ABUFRotator@@@Z"
+        ],
+        [
+          1208,
+          "rel32",
+          "?TransformVectorBy@FVector@@QBE?AU1@ABUFCoords@@@Z"
+        ],
+        [
+          1231,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1254,
+          "abs",
+          "__real@45000000"
+        ],
+        [
+          1266,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          1284,
+          "abs",
+          "__real@47800000"
+        ],
+        [
+          1289,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          1376,
+          "abs",
+          "__real@40a00000"
+        ],
+        [
+          1389,
+          "rel32",
+          "?Min@@YAMMM@Z"
+        ],
+        [
+          1395,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1419,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          1436,
+          "abs",
+          "__real@41000000"
+        ],
+        [
+          1449,
+          "rel32",
+          "?Min@@YAMMM@Z"
+        ],
+        [
+          1466,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1477,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          1509,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          1588,
+          "rel32",
+          "??0FCheckResult@@QAE@MPAU0@@Z"
+        ],
+        [
+          1593,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          1626,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@APlayerController@@2VUClass@@A": 268441718,
+        "__real@3f000000": 268443680,
+        "__imp__floor": 268441722,
+        "__ftol2": 268441721,
+        "?appRound@@YAHM@Z": 268441720,
+        "?fixedTurn@AActor@@QAEHHHH@Z": 268441376,
+        "?SizeSquared@FVector@@QBEMXZ": 268439600,
+        "__real@471c4000": 268443676,
+        "__real@41000000": 268443672,
+        "?Min@@YAMMM@Z": 268441344,
+        "??KFVector@@QBE?AU0@M@Z": 268439552,
+        "__real@461c4000": 268443668,
+        "?GMath@@3UFGlobalMath@@A": 268441715,
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268441713,
+        "?TransformVectorBy@FVector@@QBE?AU1@ABUFCoords@@@Z": 268441719,
+        "__real@00000000": 268443664,
+        "__real@45000000": 268443660,
+        "__real@47800000": 268443656,
+        "__real@40a00000": 268443652,
+        "__real@3f800000": 268443648,
+        "??0FCheckResult@@QAE@MPAU0@@Z": 268441712,
+        "?GMath_Zero@@3ABUFVector@@B": 268441716,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268441632
+      },
+      "constants": {
+        "__real@3f000000": 4,
+        "__real@471c4000": 4,
+        "__real@41000000": 4,
+        "__real@461c4000": 4,
+        "__real@00000000": 4,
+        "__real@45000000": 4,
+        "__real@47800000": 4,
+        "__real@40a00000": 4,
+        "__real@3f800000": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-pawn-physics-rotation-link",
+        "inputs": [
+          "src/versus_pawn_physics_rotation_link.cpp",
+          "src/versus_pawn_physics_rotation.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_physics_rotation_link_ctx.obj src/versus_pawn_physics_rotation_link.cpp"
+      },
+      {
+        "id": "ctx-versus-level-move-link",
+        "inputs": [
+          "src/versus_level_move_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_move_link_ctx.obj src/versus_level_move_link.cpp"
+      },
+      {
+        "id": "ctx-versus-level-move-users",
+        "inputs": [
+          "src/versus_level_move_users.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_move_users_ctx.obj src/versus_level_move_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "b9d03c25ead566554f4fc796c9b081574314192ad202f02b99da31a453818d4e",
+      "inputs_sha256": "7c340d035922068155dfc47b53e7f8c85c15678c276fd8a08a4a434981f2a9ce"
+    }
+  },
+  {
+    "id": "versus-actor-physics-rotation",
+    "offset": 1227552,
+    "size": 447,
+    "inputs": [
+      "src/versus_actor_physics_rotation.cpp",
+      "src/versus_actor_turning.h",
+      "src/versus_actor_turning_link.cpp"
+    ],
+    "rebuilt_symbol": "?physicsRotation@AActor@@QAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_actor_physics_rotation_70l.obj src/versus_actor_physics_rotation.cpp",
+    "identification": "AActor::physicsRotation: turns the actor by its RotationRate each tick, freely or as far as DesiredRotation. Name from the recorded performPhysics callers and the sibling engine symbols",
+    "link_bindings": {
+      "__ftol2": {
+        "va": 280509088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?fixedTurn@AActor@@QAEHHHH@Z": {
+        "va": 279097872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FCheckResult@@QAE@MPAU0@@Z": {
+        "va": 278472624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_Zero@@3ABUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": {
+        "va": 279033728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?eventEndedRotation@AActor@@QAEXXZ": {
+        "va": 279115360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_PhysicsRotation@@YAXPAVAActor@@0M@Z"
+      ],
+      "stubs": [
+        "??0FCheckResult@@QAE@MPAU0@@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@UFName@@K@Z",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z",
+        "__allshl",
+        "__ftol2"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          130,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          149,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          166,
+          "rel32",
+          "__ftol2"
+        ],
+        [
+          212,
+          "rel32",
+          "?fixedTurn@AActor@@QAEHHHH@Z"
+        ],
+        [
+          254,
+          "rel32",
+          "?fixedTurn@AActor@@QAEHHHH@Z"
+        ],
+        [
+          304,
+          "rel32",
+          "?fixedTurn@AActor@@QAEHHHH@Z"
+        ],
+        [
+          346,
+          "rel32",
+          "??0FCheckResult@@QAE@MPAU0@@Z"
+        ],
+        [
+          351,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          384,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          433,
+          "rel32",
+          "?eventEndedRotation@AActor@@QAEXXZ"
+        ]
+      ],
+      "symbols": {
+        "__ftol2": 268440373,
+        "?fixedTurn@AActor@@QAEHHHH@Z": 268440048,
+        "??0FCheckResult@@QAE@MPAU0@@Z": 268440368,
+        "?GMath_Zero@@3ABUFVector@@B": 268440370,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268440371,
+        "?eventEndedRotation@AActor@@QAEXXZ": 268440304
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-actor-turning-link",
+        "inputs": [
+          "src/versus_actor_turning_link.cpp",
+          "src/versus_actor_turning.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_actor_turning_link_ctx.obj src/versus_actor_turning_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "36c2d3638bfe357508f4bba15848fff1fb198f00f06ff53bfe6448f14efdd284",
+      "inputs_sha256": "b5de95b4a1f042f300c33ddd68be6edd1c828bf459fe9128cbdfb5bbbcb644e6"
+    }
+  },
+  {
+    "id": "versus-pawn-calc-velocity-step",
+    "offset": 1228000,
+    "size": 1912,
+    "inputs": [
+      "src/versus_pawn_velocity_step.cpp",
+      "src/versus_pawn_velocity.h",
+      "src/versus_pawn_velocity_event_link.cpp"
+    ],
+    "rebuilt_symbol": "?calcVelocity@APawn@@QAEXUFVector@@MMMHH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_velocity_step_70l.obj src/versus_pawn_velocity_step.cpp",
+    "identification": "APawn::calcVelocity: brakes or accelerates Velocity over one step and limits it to MaxSpeed. Name from the recorded physics callers and the sibling engine symbols",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_Zero@@3PBUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3cf5c28f": {
+        "va": 281087128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@42c80000": {
+        "va": 281086432,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?eventModifyVelocity@AActor@@QAEXMUFVector@@@Z": {
+        "va": 279115200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SafeNormal@FVector@@QBE?AU1@XZ": {
+        "va": 278203696,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_CalcVelocity@@YAXPAVAPawn@@PAUFVector@@MMH@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@UFName@@K@Z",
+        "?GMath_Zero@@3PBUFVector@@B",
+        "__allshl",
+        "__imp_?GBoxStartMin@@3UFVector@@B",
+        "__imp_?GZeroVector@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          93,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          113,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          133,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          158,
+          "abs",
+          "?GMath_Zero@@3PBUFVector@@B"
+        ],
+        [
+          198,
+          "abs",
+          "__real@3cf5c28f"
+        ],
+        [
+          249,
+          "abs",
+          "__real@3cf5c28f"
+        ],
+        [
+          259,
+          "abs",
+          "__real@3cf5c28f"
+        ],
+        [
+          269,
+          "abs",
+          "__real@3cf5c28f"
+        ],
+        [
+          384,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          399,
+          "abs",
+          "__real@3cf5c28f"
+        ],
+        [
+          408,
+          "abs",
+          "__real@3cf5c28f"
+        ],
+        [
+          417,
+          "abs",
+          "__real@3cf5c28f"
+        ],
+        [
+          427,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          487,
+          "abs",
+          "__real@3cf5c28f"
+        ],
+        [
+          497,
+          "abs",
+          "__real@3cf5c28f"
+        ],
+        [
+          675,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          708,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          837,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          874,
+          "abs",
+          "__real@42c80000"
+        ],
+        [
+          897,
+          "abs",
+          "?GMath_Zero@@3PBUFVector@@B"
+        ],
+        [
+          1464,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1634,
+          "rel32",
+          "?eventModifyVelocity@AActor@@QAEXMUFVector@@@Z"
+        ],
+        [
+          1718,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          1843,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ]
+      ],
+      "symbols": {
+        "__real@00000000": 268443656,
+        "?GMath_Zero@@3PBUFVector@@B": 268441842,
+        "__real@3cf5c28f": 268443664,
+        "__real@3f800000": 268443648,
+        "__real@42c80000": 268443660,
+        "?eventModifyVelocity@AActor@@QAEXMUFVector@@@Z": 268441744,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268441600
+      },
+      "constants": {
+        "__real@00000000": 4,
+        "__real@3cf5c28f": 4,
+        "__real@3f800000": 4,
+        "__real@42c80000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-50d30"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-pawn-velocity-event-link",
+        "inputs": [
+          "src/versus_pawn_velocity_event_link.cpp",
+          "src/versus_pawn_velocity.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_velocity_event_link_ctx.obj src/versus_pawn_velocity_event_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d5bcb208a3e4daef9c40d478e5a826fbd0cab7cc8bb6f4d15646b79fbea3b81c",
+      "inputs_sha256": "3342b791496042e9b823331d5bd74dcced8b2b43c8ec6b1bd6dea126ac692958"
+    }
+  },
+  {
+    "id": "versus-pawn-step-up",
+    "offset": 1229920,
+    "size": 1420,
+    "inputs": [
+      "src/versus_pawn_step_up.cpp",
+      "src/versus_pawn_step_up.h",
+      "src/versus_pawn_step_up_link.cpp",
+      "src/versus_level_move_link.cpp",
+      "src/versus_level_move_users.cpp"
+    ],
+    "rebuilt_symbol": "?stepUp@APawn@@UAEXABUFVector@@0U2@AAUFCheckResult@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_step_up_70l.obj src/versus_pawn_step_up.cpp",
+    "identification": "APawn::stepUp, virtual slot 71 of the pawn vtable: lifts the pawn over a low obstacle, moves it on and sets it down, or slides it along the wall. Name from the recorded AActor body of the slot and the sibling engine symbols",
+    "link_bindings": {
+      "__real@42080000": {
+        "va": 281087796,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3da3d70a": {
+        "va": 281014700,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f333333": {
+        "va": 281086864,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3c1374bc": {
+        "va": 281088284,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_Zero@@3ABUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": {
+        "va": 279033728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ADecoration@@2VUClass@@A": {
+        "va": 281828200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@43100000": {
+        "va": 281088532,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@bf666666": {
+        "va": 281088536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??XFVector@@QAE?AU0@M@Z": {
+        "va": 278136544,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SafeNormal@FVector@@QBE?AU1@XZ": {
+        "va": 278203696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TwoWallAdjust@AActor@@QAEXABUFVector@@AAU2@00M@Z": {
+        "va": 278595120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SizeSquared@FVector@@QBEMXZ": {
+        "va": 278136704,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_StepUp@@YAXPAVAPawn@@PBUFVector@@1U2@PAUFCheckResult@@@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?Escape@@YAXPBX@Z",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?MoveActorImpl@@YAKPAVULevel@@PAVAActor@@MPBUFRotator@@PAUFCheckResult@@KKKKK@Z",
+        "?PrivateStaticClass@ADecoration@@2VUClass@@A",
+        "__imp_?GBoxStartMin@@3UFVector@@B",
+        "__imp_?GZeroVector@@3UFVector@@B"
+      ],
+      "rebuilt_offset": 1104,
+      "rebuilt_address": 268439632,
+      "fields": [
+        [
+          22,
+          "abs",
+          "__real@42080000"
+        ],
+        [
+          31,
+          "abs",
+          "__real@42080000"
+        ],
+        [
+          43,
+          "abs",
+          "__real@42080000"
+        ],
+        [
+          66,
+          "abs",
+          "__real@3da3d70a"
+        ],
+        [
+          86,
+          "abs",
+          "__real@3f333333"
+        ],
+        [
+          184,
+          "abs",
+          "__real@3c1374bc"
+        ],
+        [
+          201,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          309,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          343,
+          "abs",
+          "__real@3c1374bc"
+        ],
+        [
+          356,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          405,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          414,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          465,
+          "abs",
+          "?PrivateStaticClass@ADecoration@@2VUClass@@A"
+        ],
+        [
+          493,
+          "abs",
+          "__real@3da3d70a"
+        ],
+        [
+          541,
+          "abs",
+          "__real@43100000"
+        ],
+        [
+          587,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          593,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          647,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          740,
+          "abs",
+          "__real@bf666666"
+        ],
+        [
+          806,
+          "rel32",
+          "??XFVector@@QAE?AU0@M@Z"
+        ],
+        [
+          882,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          1008,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1097,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1148,
+          "abs",
+          "__real@3c1374bc"
+        ],
+        [
+          1161,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          1216,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          1225,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1289,
+          "rel32",
+          "?TwoWallAdjust@AActor@@QAEXABUFVector@@AAU2@00M@Z"
+        ],
+        [
+          1298,
+          "rel32",
+          "?SizeSquared@FVector@@QBEMXZ"
+        ],
+        [
+          1304,
+          "abs",
+          "__real@3c1374bc"
+        ],
+        [
+          1316,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          1371,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          1406,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ]
+      ],
+      "symbols": {
+        "__real@42080000": 268443684,
+        "__real@3da3d70a": 268443680,
+        "__real@3f333333": 268443676,
+        "__real@3c1374bc": 268443672,
+        "?GMath_Zero@@3ABUFVector@@B": 268441906,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268441824,
+        "__real@3f800000": 268443648,
+        "?PrivateStaticClass@ADecoration@@2VUClass@@A": 268441908,
+        "__real@43100000": 268443668,
+        "__real@bf666666": 268443664,
+        "??XFVector@@QAE?AU0@M@Z": 268439552,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268441168,
+        "__real@00000000": 268443660,
+        "?TwoWallAdjust@AActor@@QAEXABUFVector@@AAU2@00M@Z": 268441312,
+        "?SizeSquared@FVector@@QBEMXZ": 268439600
+      },
+      "constants": {
+        "__real@42080000": 4,
+        "__real@3da3d70a": 4,
+        "__real@3f333333": 4,
+        "__real@3c1374bc": 4,
+        "__real@3f800000": 4,
+        "__real@43100000": 4,
+        "__real@bf666666": 4,
+        "__real@00000000": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-50d30"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-pawn-step-up-link",
+        "inputs": [
+          "src/versus_pawn_step_up_link.cpp",
+          "src/versus_pawn_step_up.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_step_up_link_ctx.obj src/versus_pawn_step_up_link.cpp"
+      },
+      {
+        "id": "ctx-versus-level-move-link",
+        "inputs": [
+          "src/versus_level_move_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_move_link_ctx.obj src/versus_level_move_link.cpp"
+      },
+      {
+        "id": "ctx-versus-level-move-users",
+        "inputs": [
+          "src/versus_level_move_users.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_move_users_ctx.obj src/versus_level_move_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "30c25132a408267321e23473f42bfa1bb7631c9e49ed5458b72fafa2aabdc506",
+      "inputs_sha256": "9bfec3fe2cec510b14e880bbe6795020e84618ade3288043af5cc930c833bf8b"
+    }
+  },
+  {
     "id": "versus-actor-step-up",
     "offset": 1231344,
     "size": 904,
@@ -15833,7 +17763,7 @@
     },
     "match": {
       "bytes_sha256": "0fdde4b74c895b4648fbc3135b7a8ee6a79108832d9a4f80842be89e427fe5c6",
-      "inputs_sha256": "c31657767b893479d7210db165768439ad65575fa0758756363b3b25f17f7dea"
+      "inputs_sha256": "942acc507679cce7f609862b21fe14b86dd6de063a8ad2924a52ca5a293286ad"
     }
   },
   {
@@ -15905,7 +17835,7 @@
     },
     "match": {
       "bytes_sha256": "2c6ef0a966b60400b8fe3ba85684496efe0cc5350cd664b664d8d5ae0c8d2d36",
-      "inputs_sha256": "8d30f68d57f8b4c69ab9c70663bfc7d8151a2f51ac6f8de4fd6b1067d18d1cbf"
+      "inputs_sha256": "eddb83df1c836b2940ddb78ae8f6e684423a5dae227eb95af0c4b5cc2ffa0639"
     }
   },
   {
@@ -16265,7 +18195,7 @@
     },
     "match": {
       "bytes_sha256": "072fc6354dca5ef52f4103cb5d9d6eb5a65c2a659e7a62a76f09f92bec624af3",
-      "inputs_sha256": "9fbaffa2d46468eab9d6521df23ed8bde13817f0eff3b43a06c75ab48a328b1a"
+      "inputs_sha256": "d224a4af082ef115245e6758d67c421f8897ee735c309a441018e74a5d62a855"
     }
   },
   {
@@ -16426,6 +18356,443 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-actor-phys-falling",
+    "offset": 1236848,
+    "size": 2539,
+    "inputs": [
+      "src/versus_actor_falling_physics.cpp",
+      "src/versus_actor_physics_inlines.h",
+      "src/versus_actor_physics_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_actor_physics_link.cpp",
+      "src/versus_level_move_result_link.cpp",
+      "src/versus_level_move_users.cpp"
+    ],
+    "rebuilt_symbol": "?physFalling@AActor@@UAEXMH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_actor_falling_physics_70l.obj src/versus_actor_falling_physics.cpp",
+    "identification": "AActor::physFalling: moves an actor under gravity in steps of at most 0.05 s, bouncing it, sliding it along walls or landing it. Actor vtable slot 59 next to processHitWall and processLanded; name from its role and the sibling builds' physFalling.",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 281086456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMath_Zero@@3ABUFVector@@B": {
+        "va": 281849024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3d4ccccd": {
+        "va": 281086560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 281086480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@44bb8000": {
+        "va": 281086840,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": {
+        "va": 279033728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 281086460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@ADecoration@@2VUClass@@A": {
+        "va": 281828200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@APawn@@2VUClass@@A": {
+        "va": 281810280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@APawn@@2VUClass@@A+0x10c": {
+        "va": 281810548,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?eventHitWall@AActor@@QAEXUFVector@@PAV1@@Z": {
+        "va": 279115616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f333333": {
+        "va": 281086864,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SafeNormal@FVector@@QBE?AU1@XZ": {
+        "va": 278203696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TwoWallAdjust@AActor@@QAEXABUFVector@@AAU2@00M@Z": {
+        "va": 278595120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@4abebc20": {
+        "va": 281086880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@451c4000": {
+        "va": 281087240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3dcccccd": {
+        "va": 281086440,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3b449ba6": {
+        "va": 281088244,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??KFVector@@QBE?AU0@M@Z": {
+        "va": 278136368,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_12df70@@YAXPAVAActor@@M@Z"
+      ],
+      "stubs": [
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?MoveActorImpl@@YAKPAVULevel@@PAVAActor@@MPAUFCheckResult@@KKKKK@Z",
+        "?PrivateStaticClass@ADecoration@@2VUClass@@A",
+        "?PrivateStaticClass@APawn@@2VUClass@@A",
+        "__allshl"
+      ],
+      "rebuilt_offset": 1072,
+      "rebuilt_address": 268439600,
+      "fields": [
+        [
+          17,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          57,
+          "abs",
+          "?GMath_Zero@@3ABUFVector@@B"
+        ],
+        [
+          275,
+          "abs",
+          "__real@3d4ccccd"
+        ],
+        [
+          299,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          305,
+          "abs",
+          "__real@3d4ccccd"
+        ],
+        [
+          398,
+          "abs",
+          "__real@44bb8000"
+        ],
+        [
+          421,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          443,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          458,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          677,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          701,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          738,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          853,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          863,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          897,
+          "abs",
+          "?PrivateStaticClass@ADecoration@@2VUClass@@A"
+        ],
+        [
+          916,
+          "abs",
+          "?PrivateStaticClass@APawn@@2VUClass@@A"
+        ],
+        [
+          932,
+          "abs",
+          "?PrivateStaticClass@APawn@@2VUClass@@A+0x10c"
+        ],
+        [
+          1009,
+          "rel32",
+          "?eventHitWall@AActor@@QAEXUFVector@@PAV1@@Z"
+        ],
+        [
+          1039,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1077,
+          "abs",
+          "__real@3f333333"
+        ],
+        [
+          1237,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1312,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1333,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1350,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          1364,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          1378,
+          "abs",
+          "__real@3f000000"
+        ],
+        [
+          1421,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          1431,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1455,
+          "abs",
+          "__real@3f333333"
+        ],
+        [
+          1500,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          1533,
+          "rel32",
+          "?TwoWallAdjust@AActor@@QAEXABUFVector@@AAU2@00M@Z"
+        ],
+        [
+          1546,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1563,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1580,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1630,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          1685,
+          "rel32",
+          "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z"
+        ],
+        [
+          1703,
+          "abs",
+          "__real@3f333333"
+        ],
+        [
+          1771,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          1920,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          2024,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          2155,
+          "abs",
+          "__real@4abebc20"
+        ],
+        [
+          2182,
+          "rel32",
+          "?SafeNormal@FVector@@QBE?AU1@XZ"
+        ],
+        [
+          2208,
+          "abs",
+          "__real@451c4000"
+        ],
+        [
+          2219,
+          "abs",
+          "__real@451c4000"
+        ],
+        [
+          2231,
+          "abs",
+          "__real@451c4000"
+        ],
+        [
+          2244,
+          "abs",
+          "__real@00000000"
+        ],
+        [
+          2266,
+          "abs",
+          "__real@3f800000"
+        ],
+        [
+          2309,
+          "abs",
+          "__real@3dcccccd"
+        ],
+        [
+          2341,
+          "abs",
+          "__real@3b449ba6"
+        ],
+        [
+          2432,
+          "rel32",
+          "??KFVector@@QBE?AU0@M@Z"
+        ]
+      ],
+      "symbols": {
+        "__real@00000000": 268443660,
+        "?GMath_Zero@@3ABUFVector@@B": 268443025,
+        "__real@3d4ccccd": 268443692,
+        "__real@3f000000": 268443688,
+        "__real@44bb8000": 268443684,
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268442912,
+        "__real@3f800000": 268443648,
+        "?PrivateStaticClass@ADecoration@@2VUClass@@A": 268443027,
+        "?PrivateStaticClass@APawn@@2VUClass@@A": 268443028,
+        "?PrivateStaticClass@APawn@@2VUClass@@A+0x10c": 268443296,
+        "?eventHitWall@AActor@@QAEXUFVector@@PAV1@@Z": 268442816,
+        "__real@3f333333": 268443680,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268442192,
+        "?TwoWallAdjust@AActor@@QAEXABUFVector@@AAU2@00M@Z": 268442304,
+        "__real@4abebc20": 268443676,
+        "__real@451c4000": 268443672,
+        "__real@3dcccccd": 268443668,
+        "__real@3b449ba6": 268443664,
+        "??KFVector@@QBE?AU0@M@Z": 268439552
+      },
+      "constants": {
+        "__real@00000000": 4,
+        "__real@3d4ccccd": 4,
+        "__real@3f000000": 4,
+        "__real@44bb8000": 4,
+        "__real@3f800000": 4,
+        "__real@3f333333": 4,
+        "__real@4abebc20": 4,
+        "__real@451c4000": 4,
+        "__real@3dcccccd": 4,
+        "__real@3b449ba6": 4
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-actor-physics-link",
+        "inputs": [
+          "src/versus_actor_physics_link.cpp",
+          "src/versus_actor_physics_layout.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_hardcoded_names.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_actor_physics_link_ctx.obj src/versus_actor_physics_link.cpp"
+      },
+      {
+        "id": "ctx-versus-level-move-result-link",
+        "inputs": [
+          "src/versus_level_move_result_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_move_result_link_ctx.obj src/versus_level_move_result_link.cpp"
+      },
+      {
+        "id": "ctx-versus-level-move-users",
+        "inputs": [
+          "src/versus_level_move_users.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_move_users_ctx.obj src/versus_level_move_users.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ec4e95c9597f3b7d58e775a735bcadb5c7d9c511a0999e933c2e3aa0ce2a3778",
+      "inputs_sha256": "e9f67e962650d59b569aea4a082e1c612cf3658bffb403d71f83265660e8980b"
     }
   },
   {
@@ -16711,7 +19078,7 @@
     },
     "match": {
       "bytes_sha256": "d4ef7ed03eb8c36a673618af6ac45f9139f6704d4b6af1bbb8945f9872d1db62",
-      "inputs_sha256": "ba230e49c074de3bb5360351d7f2297bef85ca86a019c6e54443dc2f40904e56"
+      "inputs_sha256": "2f6fc60838809a96ff0d0f8c99e4f4cef83c18deda787acc47d522120106d67c"
     }
   },
   {
@@ -16951,7 +19318,7 @@
     },
     "match": {
       "bytes_sha256": "8c4042bc493cb76483c944ba8e4a436dc42fbb237d2167eb85e47524f193a1d6",
-      "inputs_sha256": "244a7135aff9429bcbc8f2cb81b0d5d5dcb68b99d90cc82bbe937bb29984b037"
+      "inputs_sha256": "307d699bf942c8c31375bcb88d5c030f3a6b7b3ff001f02cdbcfeabe05d4cbdc"
     }
   },
   {
@@ -17598,6 +19965,137 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-pawn-check-owner-updated",
+    "offset": 1243248,
+    "size": 283,
+    "inputs": [
+      "src/versus_pawn_owner_updated.cpp",
+      "src/versus_level_tick_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_mem_stack.h",
+      "src/versus_mem_stack_new_link.cpp"
+    ],
+    "rebuilt_symbol": "?CheckOwnerUpdated@APawn@@UAEKXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_owner_updated_70l.obj src/versus_pawn_owner_updated.cpp",
+    "identification": "APawn::CheckOwnerUpdated: puts a pawn on the level's list of actors to tick later when its owner or its controller has not ticked yet. Class from the three pawn vtables that also hold APawn::processHitWall; name invented.",
+    "link_bindings": {
+      "?GMem@@3VFMemStack@@A": {
+        "va": 281590752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMem@@3VFMemStack@@A+0x4": {
+        "va": 281590756,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": {
+        "va": 278230976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??2@YAPAXIAAVFMemStack@@HH@Z": {
+        "va": 278521040,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_12f870@@YAKPAVAPawn@@0@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMem@@3VFMemStack@@A",
+        "?MemChunk_Tag@@3QBGB",
+        "?UnusedChunks@FMemStack@@2PAUFTaggedMemory@1@A",
+        "_atexit"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          44,
+          "abs",
+          "?GMem@@3VFMemStack@@A"
+        ],
+        [
+          50,
+          "abs",
+          "?GMem@@3VFMemStack@@A+0x4"
+        ],
+        [
+          67,
+          "abs",
+          "?GMem@@3VFMemStack@@A"
+        ],
+        [
+          80,
+          "abs",
+          "?GMem@@3VFMemStack@@A"
+        ],
+        [
+          85,
+          "rel32",
+          "?AllocateNewChunk@FMemStack@@QAEPAEH@Z"
+        ],
+        [
+          90,
+          "abs",
+          "?GMem@@3VFMemStack@@A"
+        ],
+        [
+          105,
+          "abs",
+          "?GMem@@3VFMemStack@@A"
+        ],
+        [
+          210,
+          "abs",
+          "?GMem@@3VFMemStack@@A"
+        ],
+        [
+          215,
+          "rel32",
+          "??2@YAPAXIAAVFMemStack@@HH@Z"
+        ]
+      ],
+      "symbols": {
+        "?GMem@@3VFMemStack@@A": 268440162,
+        "?GMem@@3VFMemStack@@A+0x4": 268440166,
+        "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": 268439936,
+        "??2@YAPAXIAAVFMemStack@@HH@Z": 268440096
+      }
+    },
+    "ltcg_callees": [
+      "versus-vd-577c0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-mem-stack-new-link",
+        "inputs": [
+          "src/versus_mem_stack_new_link.cpp",
+          "src/versus_mem_stack.h",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_mem_stack_new_link_ctx.obj src/versus_mem_stack_new_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "af9de407f64c81f59cb5f952118e6c2023c970214facddb91167f20cfac54f35",
+      "inputs_sha256": "f7bc0a39cf20ca0675b886590703f29635aa9cb96d50f6e3c181e85bb607d18c"
     }
   },
   {

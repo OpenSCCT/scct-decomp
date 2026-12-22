@@ -971,6 +971,122 @@
     }
   },
   {
+    "id": "versus-sprite-emitter-render-particles-unwind",
+    "offset": 2949872,
+    "size": 21,
+    "rebuilt_symbol": "__ehhandler$?RenderParticles@USpriteEmitter@@QAEHPAVFDynamicActor@@PAVFSceneNode@@PAV?$TList@PAVFDynamicLight@@@@PAVFRenderInterface@@@Z",
+    "inputs": [
+      "src/versus_sprite_emitter_render.cpp",
+      "src/versus_sprite_emitter.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_sprite_emitter_link.cpp",
+      "src/versus_matrix_product.inl",
+      "src/versus_vertex_mesh_link.cpp",
+      "src/versus_vertex_mesh.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_sprite_emitter_render_70lxob1.obj src/versus_sprite_emitter_render.cpp",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-sprite-emitter-link",
+        "inputs": [
+          "src/versus_sprite_emitter_link.cpp",
+          "src/versus_matrix_product.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_sprite_emitter_link_ctx.obj src/versus_sprite_emitter_link.cpp"
+      },
+      {
+        "id": "ctx-versus-vertex-mesh-link",
+        "inputs": [
+          "src/versus_vertex_mesh_link.cpp",
+          "src/versus_vertex_mesh.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /c /Folocal/versus_vertex_mesh_link_ctx.obj src/versus_vertex_mesh_link.cpp"
+      }
+    ],
+    "identification": "Unwind section of versus-sprite-emitter-render-particles: the frame handler stub that function installs, at VA 0x10bd02fb, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "link_bindings": {
+      "??1FSpriteParticleVertexStream@@QAE@XZ": {
+        "va": 279958736,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "__ehfuncinfo$?RenderParticles@USpriteEmitter@@QAEHPAVFDynamicActor@@PAVFSceneNode@@PAV?$TList@PAVFDynamicLight@@@@PAVFRenderInterface@@@Z": {
+        "va": 281183736,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Arrays@@YAXPAV?$TArray@UFSpriteParticleVertex@@@@@Z"
+      ],
+      "stubs": [
+        "??0FMatrix@@QAE@ABUFPlane@@000@Z",
+        "??3@YAXPAX@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GCacheIdCounter@@3_KA",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GMath_UnitX@@3ABUFVector@@B",
+        "?GMath_Zero@@3ABUFVector@@B",
+        "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
+        "?VirtualSlot0@FIndexBuffer@@UAEXXZ",
+        "?VirtualSlot0@FSpriteParticleIndexBuffer@@UAEXXZ",
+        "?VirtualSlot0@FSpriteParticleVertexStream@@UAEXXZ",
+        "?VirtualSlot0@FSpriteVertexStreamBase@@UAEXXZ",
+        "?VirtualSlot0@FVertexStream@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__allmul",
+        "__except_list",
+        "__imp_?GMath_Zero@@3UFVector@@B",
+        "__imp__memmove"
+      ],
+      "rebuilt_offset": 3920,
+      "rebuilt_address": 268442448,
+      "fields": [
+        [
+          7,
+          "rel32",
+          "??1FSpriteParticleVertexStream@@QAE@XZ"
+        ],
+        [
+          12,
+          "abs",
+          "__ehfuncinfo$?RenderParticles@USpriteEmitter@@QAEHPAVFDynamicActor@@PAVFSceneNode@@PAV?$TList@PAVFDynamicLight@@@@PAVFRenderInterface@@@Z"
+        ],
+        [
+          17,
+          "rel32",
+          "___CxxFrameHandler"
+        ]
+      ],
+      "symbols": {
+        "??1FSpriteParticleVertexStream@@QAE@XZ": 268440736,
+        "__ehfuncinfo$?RenderParticles@USpriteEmitter@@QAEHPAVFDynamicActor@@PAVFSceneNode@@PAV?$TList@PAVFDynamicLight@@@@PAVFRenderInterface@@@Z": 268443772,
+        "___CxxFrameHandler": 268442399
+      }
+    },
+    "match": {
+      "bytes_sha256": "3731f0485de001485b3f1250ae5043dc8bb4b6cbfdc7e8dc2f8816d6de5f023d",
+      "inputs_sha256": "26610f3e5b3032895d5bb53b3c952e0aa44551a5e30fd66e1e71fed77b283773"
+    }
+  },
+  {
     "id": "versus-vd-58130-unwind",
     "offset": 2950416,
     "size": 113,
@@ -2464,7 +2580,7 @@
     },
     "match": {
       "bytes_sha256": "5ee8c05e9d8aa549576553c03cb5e9ccf49b6484567fa2c26b0643506678f9ec",
-      "inputs_sha256": "fa599595da9757eb36d61934b2fc54aae7b8c2f312824e8dd566cd2c986f9dc9"
+      "inputs_sha256": "fb2d5ad00fb84276f95edd087d6c98d8b7770740dc10522aacf8733787da458a"
     }
   },
   {
@@ -2785,7 +2901,7 @@
     },
     "match": {
       "bytes_sha256": "770efe13d64bcf0b91060b786c10a92ef412da5a32ebe2fe49ecd0f1f18620ae",
-      "inputs_sha256": "62f8ef99961482b25d654afc4fa0b50f21feb6e24c74a17a9b5b9ec2a1a644b7"
+      "inputs_sha256": "25f564774b2ccf9f69d48951a389dcf8a212ec26475622fab1456937308c84d6"
     }
   },
   {
@@ -2970,7 +3086,7 @@
     },
     "match": {
       "bytes_sha256": "edd501252673e576f4a24430413ab32873f65c60a1a555d78fffee9d732e344d",
-      "inputs_sha256": "362c6afc376f2b555581f77287939d7edac8c04fa6700a26bd41592b5491f5d6"
+      "inputs_sha256": "4abeb371b64a2a5eaf7bf0f63139e0272b83d161e981dd7e86691fb71ecfaa9f"
     }
   },
   {
@@ -4893,7 +5009,7 @@
     },
     "match": {
       "bytes_sha256": "2a17d1e72d3ed9f7a99ac54cc7c9fcfd43f36d8ce3a74bdbe8815651029765f0",
-      "inputs_sha256": "f5e5df19a84cd0cef87b3c2db889bca871e5f5a4d1ab5bf555b963c2dff9a92e"
+      "inputs_sha256": "34c18f6c3befb207022dce3dacb5fe93d223978b6a039bfd78f04557ade54372"
     }
   },
   {
@@ -5093,7 +5209,7 @@
     },
     "match": {
       "bytes_sha256": "697290d1c6926d0eec8b754661b87f22e46772eabae554427f618ed22e772243",
-      "inputs_sha256": "d9e1677e15a7fd8597bc4cc7701498ab1775adb4f92634d68c642cf43a66f926"
+      "inputs_sha256": "6d854d33d24a38e451b116632a7706db4aaba2ae49889a3e88bd7802704b51d4"
     }
   },
   {
@@ -5218,7 +5334,7 @@
     },
     "match": {
       "bytes_sha256": "ad5257b937141a9e5c1f676289cce47d24e4bc6e22b8df62e90f6ad486a35e8a",
-      "inputs_sha256": "69e953787009b5438fc2952cfdd949871f1da71b7f67f90e13ed98e9547f3511"
+      "inputs_sha256": "ad4680e42e704019d51f342f1eedff833786e32aef98adf1eae43349be587d2f"
     }
   },
   {
@@ -6750,6 +6866,182 @@
     "match": {
       "bytes_sha256": "cb844b1d0ad4f5cd57f038686da642b141852178996ab7fd0309ed0c70135443",
       "inputs_sha256": "40c465e6622b171fb4827a49149efdd3c2b9bcdad36326ca7c00edf2919fa5dc"
+    }
+  },
+  {
+    "id": "versus-game-engine-browse-initial-map-unwind",
+    "offset": 2956512,
+    "size": 47,
+    "rebuilt_symbol": "__ehhandler$?BrowseInitialMap_e7880@UGameEngine@@QAEXXZ",
+    "inputs": [
+      "src/versus_vd5_item_0210.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_vd5_item_0210_70lx.obj src/versus_vd5_item_0210.cpp",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "identification": "Unwind section of versus-game-engine-browse-initial-map: the frame handler stub that function installs, at VA 0x10bd1d05, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "link_bindings": {
+      "??1FString@@QAE@XZ": {
+        "va": 277891248,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1FURL@@QAE@XZ": {
+        "va": 278560112,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "__ehfuncinfo$?BrowseInitialMap_e7880@UGameEngine@@QAEXXZ": {
+        "va": 281192280,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_e77d0@@YAXPAVUGameEngine@@PAX1@Z",
+        "?Driver_e7670@@YAXPAUFVector@@PBU1@1PBUFPlane@@@Z",
+        "?Driver_e7820@@YAPAVUGameEngine@@PAX@Z",
+        "?Driver_e7880@@YAXPAVUGameEngine@@PBG@Z"
+      ],
+      "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??0FString@@QAE@PBG@Z",
+        "??1?$TArray@VFString@@@@QAE@XZ",
+        "??1FString@@QAE@XZ",
+        "??1UEngine@@UAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?AfterTick_e77d0@@YAXXZ",
+        "?Browse@UGameEngine@@UAEKVFURL@@PBXAAVFString@@@Z",
+        "?DefaultHost@FURL@@2VFString@@A",
+        "?DefaultLocalMap@FURL@@2VFString@@A",
+        "?DefaultMap@FURL@@2VFString@@A",
+        "?DefaultPort@FURL@@2HA",
+        "?DefaultPortal@FURL@@2VFString@@A",
+        "?DefaultProtocol@FURL@@2VFString@@A",
+        "?Draw@UGameEngine@@UAEXPAVUViewport@@KPAEPAH@Z",
+        "?Empty_10c92484@@3QBGB",
+        "?Empty_10c92488@@3QBGB",
+        "?Escape@@YAXPAX@Z",
+        "?Exec@FExec@@UAEKPBGPAX@Z",
+        "?FURL_AddOp@@YAXPAVFURL@@ABVFString@@@Z",
+        "?FURL_CheckBase@@YAXPAPAVFURL@@@Z",
+        "?FURL_ParseText@@YAXPAVFURL@@PBGH@Z",
+        "?GCmdLine@@3PAGA",
+        "?GCounter_e77d0@@3HA",
+        "?GIsBrowsingInitialMap_e7880@@3KA",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?PlatformPrefix_Cmp@@3QBGB",
+        "?PlatformPrefix_Len@@3QBGB",
+        "?ProcessEvent@UObject@@UAEXPAX000@Z",
+        "?TEXT_Empty@FString@@2QBGB",
+        "?UGameEngine_EmptyURL@@3QBGB",
+        "?gpad33@UGameEngine@@UAEXXZ",
+        "?gpad34@UGameEngine@@UAEXXZ",
+        "?gpad35@UGameEngine@@UAEXXZ",
+        "?gpad36@UGameEngine@@UAEXXZ",
+        "?gpad37@UGameEngine@@UAEXXZ",
+        "?gpad38@UGameEngine@@UAEXXZ",
+        "?gpad39@UGameEngine@@UAEXXZ",
+        "?gpad40@UGameEngine@@UAEXXZ",
+        "?gpad41@UGameEngine@@UAEXXZ",
+        "?gpad42@UGameEngine@@UAEXXZ",
+        "?gpad43@UGameEngine@@UAEXXZ",
+        "?gpad44@UGameEngine@@UAEXXZ",
+        "?gpad45@UGameEngine@@UAEXXZ",
+        "?gpad46@UGameEngine@@UAEXXZ",
+        "?gpad47@UGameEngine@@UAEXXZ",
+        "?vpad01@UObject@@UAEXXZ",
+        "?vpad02@UObject@@UAEXXZ",
+        "?vpad03@UObject@@UAEXXZ",
+        "?vpad05@UObject@@UAEXXZ",
+        "?vpad06@UObject@@UAEXXZ",
+        "?vpad07@UObject@@UAEXXZ",
+        "?vpad08@UObject@@UAEXXZ",
+        "?vpad09@UObject@@UAEXXZ",
+        "?vpad10@UObject@@UAEXXZ",
+        "?vpad11@UObject@@UAEXXZ",
+        "?vpad12@UObject@@UAEXXZ",
+        "?vpad13@UObject@@UAEXXZ",
+        "?vpad14@UObject@@UAEXXZ",
+        "?vpad15@UObject@@UAEXXZ",
+        "?vpad16@UObject@@UAEXXZ",
+        "?vpad17@UObject@@UAEXXZ",
+        "?vpad18@UObject@@UAEXXZ",
+        "?vpad19@UObject@@UAEXXZ",
+        "?vpad20@UObject@@UAEXXZ",
+        "?vpad21@UObject@@UAEXXZ",
+        "?vpad22@UObject@@UAEXXZ",
+        "?vpad23@UObject@@UAEXXZ",
+        "?vpad24@UObject@@UAEXXZ",
+        "?vpad25@UObject@@UAEXXZ",
+        "?vpad26@UObject@@UAEXXZ",
+        "?vpad27@UObject@@UAEXXZ",
+        "?vpad28@UObject@@UAEXXZ",
+        "?vpad29@UObject@@UAEXXZ",
+        "?vpad30@UObject@@UAEXXZ",
+        "?vpad31@UObject@@UAEXXZ",
+        "___CxxFrameHandler",
+        "__chkstk",
+        "__except_list",
+        "__fltused",
+        "__imp___wcsicmp",
+        "__imp__wcscpy",
+        "__imp__wcslen",
+        "__imp__wcsncmp",
+        "__imp__wcsncpy"
+      ],
+      "rebuilt_offset": 4352,
+      "rebuilt_address": 268442880,
+      "fields": [
+        [
+          7,
+          "rel32",
+          "??1FString@@QAE@XZ"
+        ],
+        [
+          19,
+          "rel32",
+          "??1FURL@@QAE@XZ"
+        ],
+        [
+          32,
+          "rel32",
+          "??1FURL@@QAE@XZ"
+        ],
+        [
+          38,
+          "abs",
+          "__ehfuncinfo$?BrowseInitialMap_e7880@UGameEngine@@QAEXXZ"
+        ],
+        [
+          43,
+          "rel32",
+          "___CxxFrameHandler"
+        ]
+      ],
+      "symbols": {
+        "??1FString@@QAE@XZ": 268442515,
+        "??1FURL@@QAE@XZ": 268440752,
+        "__ehfuncinfo$?BrowseInitialMap_e7880@UGameEngine@@QAEXXZ": 268444280,
+        "___CxxFrameHandler": 268442591
+      }
+    },
+    "match": {
+      "bytes_sha256": "359140fba952925ffc43beb7a19b1148f761120337464e9c525d20fc0508f228",
+      "inputs_sha256": "c2ffdd6f9a17485faea5a75e1b1d6e258d229b36d280b633a0845e6d84c2efcf"
     }
   },
   {
@@ -32061,6 +32353,187 @@
     }
   },
   {
+    "id": "versus-motion-tracking-tick-unwind",
+    "offset": 2981584,
+    "size": 34,
+    "rebuilt_symbol": "__ehhandler$?Tick@ASMotionTrackingVision@@UAEKMW4ELevelTick@@@Z",
+    "inputs": [
+      "src/versus_sbase_motion_tracking_tick.cpp",
+      "src/versus_sbase_motion_tracking_scene.h",
+      "src/versus_sbase_mission_types.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_sbase_motion_tracking_scene_link.cpp",
+      "src/versus_sbase_motion_tracking_rectangle.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_motion_tracking_tick_70lx.obj src/versus_sbase_motion_tracking_tick.cpp",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/GL"
+      ]
+    },
+    "ltcg_callees": [
+      "versus-vd-111ad0",
+      "versus-cast-viewport"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-sbase-motion-tracking-scene-link",
+        "inputs": [
+          "src/versus_sbase_motion_tracking_scene_link.cpp",
+          "src/versus_sbase_motion_tracking_scene.h",
+          "src/versus_sbase_mission_types.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_hardcoded_names.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_motion_tracking_scene_link_ctx.obj src/versus_sbase_motion_tracking_scene_link.cpp"
+      },
+      {
+        "id": "ctx-versus-sbase-motion-tracking-rectangle",
+        "inputs": [
+          "src/versus_sbase_motion_tracking_rectangle.cpp",
+          "src/versus_sbase_mission_types.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_hardcoded_names.inl"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_motion_tracking_rectangle_ctx.obj src/versus_sbase_motion_tracking_rectangle.cpp"
+      }
+    ],
+    "identification": "Unwind section of versus-motion-tracking-tick: the frame handler stub that function installs, at VA 0x10bd7ee8, and the funclets before it that its FuncInfo names. Rebuilt with that function.",
+    "link_bindings": {
+      "??1FActorSceneNode@@UAE@XZ": {
+        "va": 279015552,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "??1FCanvasUtil@@QAE@XZ": {
+        "va": 278993920,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "__ehfuncinfo$?Tick@ASMotionTrackingVision@@UAEKMW4ELevelTick@@@Z": {
+        "va": 281217708,
+        "basis": "Retail operand of the complete unwind section."
+      },
+      "___CxxFrameHandler": {
+        "va": 280509012,
+        "basis": "Retail operand of the complete unwind section."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "??0FVector@@QAE@XZ",
+        "??0FVector@@QAE@MMM@Z",
+        "??HFVector@@QBE?AU0@ABU0@@Z",
+        "??GFVector@@QBE?AU0@ABU0@@Z",
+        "??DFVector@@QBE?AU0@M@Z",
+        "??1FSceneNode@@UAE@XZ",
+        "?GetUpperCorner@@YA?AUFVector@@PAVAActor@@ABUFCoords@@@Z",
+        "?GetLowerCorner@@YA?AUFVector@@PAVAActor@@ABUFCoords@@@Z",
+        "??1FActorSceneNode@@UAE@XZ",
+        "??R?$TArray@UFLockedObject@@@@QAEAAUFLockedObject@@H@Z",
+        "?Num@?$TArray@UFLockedObject@@@@QBEHXZ",
+        "?Tick@ASMotionTrackingVision@@UAEKMW4ELevelTick@@@Z"
+      ],
+      "stubs": [
+        "??0FMatrix@@QAE@UFPlane@@000@Z",
+        "??3@YAXPAX@Z",
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?CanvasUtil_AllocTag@@3QBGB",
+        "?CanvasUtil_ReallocTag@@3QBGB",
+        "?Determinant@@YAMPBUFMatrix@@@Z",
+        "?DrawLine_LineMaterial@@3PAVUFinalBlend@@A",
+        "?DrawLine_LineTexture@@3PAVUProxyBitmapMaterial@@A",
+        "?DrawLine_WhiteTexture@@3VFSolidColorTexture@@A",
+        "?DrawLine_WhiteTexture_Guard@@3KA",
+        "?Escape@@YAXPAX@Z",
+        "?FLogTwo@@YAEK@Z",
+        "?GAmbientLight@@3PAUFVector@@A",
+        "?GCacheCounter@@3_KA",
+        "?GError@@3PAVFOutputDevice@@A",
+        "?GIdentityMatrix@@3UFMatrix@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath@@3UFGlobalMath@@A",
+        "?GTransientPackage@@3PAVUObject@@A",
+        "?GUnnamedRefHolder_1a50@@3PAVUnnamedRefHolder_1a50@@A",
+        "?GetCacheId@FTexture@@UAE_KXZ",
+        "?GetCacheId@FVertexStream@@UAE_KXZ",
+        "?GetFormat@FTexture@@UAEEXZ",
+        "?GetHeight@FTexture@@UAEHXZ",
+        "?GetRevision@FTexture@@UAEHXZ",
+        "?GetUClamp@FTexture@@UAEEXZ",
+        "?GetVClamp@FTexture@@UAEEXZ",
+        "?GetWidth@FTexture@@UAEHXZ",
+        "?Max@@YAMMM@Z",
+        "?PointRegion@UModel@@QBE?AUFPointRegion@@PAVAZoneInfo@@ABUFVector@@@Z",
+        "?PrepareLevel@@YAXPAVULevel@@@Z",
+        "?PrivateStaticClass@AController@@2VUClass@@A",
+        "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@ULodMesh@@2VUClass@@A",
+        "?PrivateStaticClass@UProxyBitmapMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UViewport@@2VUClass@@A",
+        "?Rebuild@UModel@@QAEXXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?SetUpActorScene@@YAXPAVFSceneNode@@@Z",
+        "?Slot08@FTexture@@UAEXXZ",
+        "?Slot0c@FTexture@@UAEXXZ",
+        "?Slot10@FTexture@@UAEXXZ",
+        "?Slot14@FTexture@@UAEXXZ",
+        "?Slot18@FTexture@@UAEXXZ",
+        "?Slot24@FTexture@@UAEXXZ",
+        "?Slot28@FTexture@@UAEXXZ",
+        "?StaticAllocateObject@@YAPAVUObject@@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
+        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z",
+        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "___CxxFrameHandler",
+        "__allmul",
+        "__except_list"
+      ],
+      "rebuilt_offset": 7296,
+      "rebuilt_address": 268445824,
+      "fields": [
+        [
+          7,
+          "rel32",
+          "??1FActorSceneNode@@UAE@XZ"
+        ],
+        [
+          19,
+          "rel32",
+          "??1FCanvasUtil@@QAE@XZ"
+        ],
+        [
+          25,
+          "abs",
+          "__ehfuncinfo$?Tick@ASMotionTrackingVision@@UAEKMW4ELevelTick@@@Z"
+        ],
+        [
+          30,
+          "rel32",
+          "___CxxFrameHandler"
+        ]
+      ],
+      "symbols": {
+        "??1FActorSceneNode@@UAE@XZ": 268439744,
+        "??1FCanvasUtil@@QAE@XZ": 268442288,
+        "__ehfuncinfo$?Tick@ASMotionTrackingVision@@UAEKMW4ELevelTick@@@Z": 268448016,
+        "___CxxFrameHandler": 268445715
+      }
+    },
+    "match": {
+      "bytes_sha256": "ff3bf95189c816e5577e3d3f3973adc77cb0d64ed7807d9a6f69b86db0ccb077",
+      "inputs_sha256": "0a72b0f94546b05e2d1b4f6b48c10c1934503985ec6498612a921c15eb254bbb"
+    }
+  },
+  {
     "id": "versus-ubi-client-enter-room-unwind",
     "offset": 2981712,
     "size": 37,
@@ -32230,7 +32703,7 @@
     },
     "match": {
       "bytes_sha256": "00fd60902db63334b0a4cd087ef6b42a881a75152723764dce3a7613ac8d2125",
-      "inputs_sha256": "e24d61ce8672febe890a27c0e199b079e952267637521d34460e6677138198b3"
+      "inputs_sha256": "fec11e4877cf6a457170f26e6094f113dde86351e9fd643a0fb5b85e28d9706a"
     }
   },
   {
@@ -32489,7 +32962,7 @@
     },
     "match": {
       "bytes_sha256": "85fed2f9c7fa909cf59039b16debb219d9176a1522b34b1a0572ce5a88afc1c9",
-      "inputs_sha256": "8fcfabb302c25447ddc4ca3c145ef9c192ea9cdbf216337f1b2101c8ea852eb6"
+      "inputs_sha256": "63c0d0c23195fba8c20495deec4974695a5bf6e35ff5fb31f1317b5ebc717d56"
     }
   },
   {
@@ -32821,7 +33294,7 @@
     },
     "match": {
       "bytes_sha256": "a4096c3016c77eea74112747bc9354c1d1d001a6f87fbdb4176ed07289bd5fd6",
-      "inputs_sha256": "b1abc5cee7fac5dffbc19f14039f312bc9640d85b66fc467e86cc7822d52d91d"
+      "inputs_sha256": "3ae5205057a90d0780037c62c89e861fa2a5847c91704c929ae965df55154589"
     }
   },
   {
@@ -32977,7 +33450,7 @@
     },
     "match": {
       "bytes_sha256": "ebc428b71b8de493f6aae1f1897d09e11327d927c0a48f0d30665d0c24ef6266",
-      "inputs_sha256": "3407d260cea5ad0b67869e6e7dcff9fd093b60b3a171ee00347bf2449de26c83"
+      "inputs_sha256": "9b0f95990689f8047e689d1c9582499f0dddf400c5518c30c8796cc87b13bbc9"
     }
   },
   {

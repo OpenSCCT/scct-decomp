@@ -1,0 +1,29 @@
+// versus_gui_script_events.cpp -- calls from the GUI's C++ into its scripts
+//
+// The functions are the inline members of versus_gui_script_layout.h; the driver below makes the
+// compiler emit them.
+#include "versus_gui_script_layout.h"
+
+// Scaffolding for the link, not part of the unit.
+void Driver_Events(UGUIMultiColumnList *Columns, UGUISlider *Slider, UGUIList *List,
+    UGUIController *Controller, UGUIPage *Page, FString &A, FString &B, UmoListEditBox *Box,
+    BYTE &Key)
+{
+    A = Columns->eventGetSortString(1);
+    B = Columns->eventGetSortString(2);
+    A = Slider->delegateOnDrawCaption();
+    B = Slider->delegateOnDrawCaption();
+    FGUIListElem X, Y;
+    Page->Tag = List->delegateCompareItem(X, Y);
+    List->Tag = List->delegateCompareItem(Y, X);
+    Box->eventAddItem(A, B);
+    Box->eventAddItem(B, A);
+    A = Controller->eventGetStringGameMode(3);
+    B = Controller->eventGetStringGameMode(4);
+    if (Page->delegateOnCanClose(0))
+        Page->Tag += Page->delegateOnCanClose(1);
+    Page->Tag += Controller->eventCloseMenu(0, FName(1), A, B);
+    Page->Tag += Controller->eventCloseMenu(1, FName(2), B, A);
+    Page->delegateOnKeyType(Key, A);
+    Page->delegateOnKeyType(Key, B);
+}

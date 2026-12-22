@@ -134,7 +134,7 @@ FUbiClient::FUbiClient(UGameServiceSubsystem *InOwner)
     Friends.Empty(10);
     BannedNames.Empty(20);
     Routers.Empty(10);
-    Proxies.Empty(10);
+    NATServers.Empty(10);
     Players.Empty(4);
     memset(UbiMOTD, 0, sizeof(UbiMOTD));
     memset(GameMOTD, 0, sizeof(GameMOTD));
@@ -162,7 +162,7 @@ FUbiClient::FUbiClient(UGameServiceSubsystem *InOwner)
         }
     }
     memset(Standings, 0xff, sizeof(Standings));
-    memset(&unk_ca0, 0xff, sizeof(unk_ca0));
+    memset(LadderSizes, 0xff, sizeof(LadderSizes));
     // BUG: there is one standing. The other two times land in UbiMOTD.
     Standings[0].UpdateTime = 0;
     Standings[1].UpdateTime = 0;

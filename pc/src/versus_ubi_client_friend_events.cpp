@@ -31,19 +31,19 @@ void FUbiClient::FriendStatus(const ANSICHAR *Name, INT Status, INT C, INT D, IN
         }
     }
     if (Status >= FRIEND_InGame) {
-        const TCHAR *ThisGame = appFromAnsi(UBI_GAME_NAME, 0);
-        if (appStricmp(appFromAnsi(Game, 0), ThisGame) != 0)
+        const TCHAR *ThisGame = appAnsiToText(UBI_GAME_NAME, 0);
+        if (appStricmp(appAnsiToText(Game, 0), ThisGame) != 0)
             Status = 0;
     }
     if (Friend == -1) {
         INT Index = 0;
         for (i = 0; i < Friends.Num(); i++) {
-            if (appStricmp(appFromAnsi(Name, 0), Friends(i).Name) <= 0)
+            if (appStricmp(appAnsiToText(Name, 0), Friends(i).Name) <= 0)
                 break;
             Index = i + 1;
         }
         Friends.InsertZeroed(Index);
-        appStrncpy(Friends(Index).Name, appFromAnsi(Name, 0), FRIEND_NAME_LENGTH);
+        appStrncpy(Friends(Index).Name, appAnsiToText(Name, 0), FRIEND_NAME_LENGTH);
         Friends(Index).RoomId = -1;
         Friends(Index).GroupId = -1;
         bEvents[3] = 1;

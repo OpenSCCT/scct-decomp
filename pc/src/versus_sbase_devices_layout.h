@@ -48,7 +48,7 @@ enum EName {
 };
 
 // An index into the global name table.
-struct FName {
+class FName {
 public:
     INT Index;
 
@@ -67,6 +67,16 @@ template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 #define VERSUS_VECTOR_CALL
 #endif
 
+// A unit whose division of a vector is a call says so before including this file.
+#ifndef VERSUS_VECTOR_DIVIDE_CALL
+#define VERSUS_VECTOR_DIVIDE_CALL
+#endif
+
+// The same for the addition of a vector to another.
+#ifndef VERSUS_VECTOR_ADD_CALL
+#define VERSUS_VECTOR_ADD_CALL
+#endif
+
 struct FVector {
     FLOAT X, Y, Z;
 
@@ -77,6 +87,7 @@ struct FVector {
     VERSUS_VECTOR_CALL
     FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
     FVector operator-() const { return FVector(-X, -Y, -Z); }
+    VERSUS_VECTOR_ADD_CALL
     FVector operator+=(const FVector &V)
     {
         X += V.X;
@@ -102,6 +113,7 @@ struct FVector {
         Z *= Inverse;
         return *this;
     }
+    VERSUS_VECTOR_DIVIDE_CALL
     FVector operator/(FLOAT Scale) const
     {
         FLOAT Inverse = 1.0f / Scale;
@@ -129,8 +141,33 @@ struct FRotator {
 
     FRotator() {}
     FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
+    FRotator operator+(const FRotator &R) const
+    {
+        return FRotator(Pitch + R.Pitch, Yaw + R.Yaw, Roll + R.Roll);
+    }
+    FRotator operator-(const FRotator &R) const
+    {
+        return FRotator(Pitch - R.Pitch, Yaw - R.Yaw, Roll - R.Roll);
+    }
     FVector Vector();
 };
+
+// Units of FRotator in a radian.
+#define ROTATOR_PER_RADIAN (65535.0f / (2.0f * 3.1415926535897932f))
+
+extern "C" double __cdecl atan2(double Y, double X);
+#pragma intrinsic(atan2)
+
+inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
+
+inline FRotator FVector::Rotation()
+{
+    FRotator R;
+    R.Yaw = (INT)(appAtan2(Y, X) * ROTATOR_PER_RADIAN);
+    R.Pitch = (INT)(appAtan2(Z, appSqrt(X * X + Y * Y)) * ROTATOR_PER_RADIAN);
+    R.Roll = 0;
+    return R;
+}
 
 struct FPlane : public FVector {
     FLOAT W;
@@ -167,8 +204,8 @@ void ClosestPointOnSegment(FVector &OutClosest, const FVector &Point, const FVec
 
 extern UObject *GObjTransientPkg;       // the package that is never saved
 
-extern const FVector *GMath_Zero;      // points to the zero vector
-extern const FVector *GMath_UnitX;     // points to (1, 0, 0)
+extern const FVector &GMath_Zero;      // the zero vector
+extern const FVector &GMath_UnitX;     // (1, 0, 0)
 
 inline FVector FRotator::Vector() { return (GMath.UnitCoords / *this).XAxis; }
 
@@ -250,8 +287,8 @@ public:
     UBOOL IsInState(FName StateName) const;
     UObject *FindInStateOrClass(FName InName, INT Global);
     UFunction *FindFunctionChecked(FName InName, INT Global);
-    static UObject *StaticFindObject(UClass *ObjectClass, UObject *Outer, FName Package, FName Group,
-                                     FName ObjectName, UBOOL ExactClass);
+    static UObject *StaticFindObject(UClass *ObjectClass, UObject *Outer, FName Package,
+                                     FName Group, FName ObjectName, UBOOL ExactClass);
     static UObject *StaticAllocateObject(UClass *ObjectClass, UObject *InOuter, FName InName,
                                          DWORD SetFlags, UObject *Template, FFrame *Error,
                                          UObject *Ptr, UObject *SubobjectRoot);
@@ -1058,6 +1095,7 @@ public:
 // SBase.SBasePawn: 0xb60 bytes
 class ASBasePawn : public APawn {
 public:
+    void FindClimbables(class FGeometricElement *&Current, class FGeometricElement *&Next);
     DECLARE_NATIVE(execLookAt)
     DECLARE_NATIVE(execAimAt)
     void LookAt(INT Type, const FVector &ViewDir, const FVector &OriginalDir, FLOAT MinHoriAngle,
@@ -1816,6 +1854,9 @@ public:
 // SBase.SPlayerController: 0xc70 bytes
 class ASPlayerController : public APlayerController {
 public:
+    DECLARE_NATIVE(execbCanTakeLedgeFromPipe)
+    DECLARE_NATIVE(execbTestCanFireInBTW)
+    DECLARE_NATIVE(execGetBestMineIndexToRemove)
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
@@ -2370,6 +2411,28 @@ struct FCheckResult {
     FCheckResult(FLOAT InTime, FCheckResult *InNext);
 };
 
+// The kind of a geometric element that is a ledge, from the line the element logs.
+enum { GE_Ledge = 0x08 };
+
+// A ledge, ladder, pipe or the like of the level; only the slots the units call are named.
+class FGeometricElement {
+public:
+    virtual void VirtualSlot0();
+    virtual void VirtualSlot1();
+    virtual void VirtualSlot2();
+    virtual void VirtualSlot3();
+    virtual void VirtualSlot4();
+    virtual void VirtualSlot5();
+    virtual void VirtualSlot6();
+    virtual INT GetKind();
+    virtual void VirtualSlot8();
+    virtual void VirtualSlot9();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void Project(FVector &Closest, FVector &Direction, const FVector &Point);
+    virtual void GetEnds(FVector &First, FVector &Second);
+};
+
 // Engine.Primitive; only the slot the units call is named.
 class UPrimitive : public UObject {
 public:
@@ -2399,6 +2462,22 @@ public:
     BYTE             unk_28[0x34 - 0x28];
     UAudioSubsystem *Audio;
 };
+
+struct UTravelNotify_eventErrorEventLAN_Parms {
+    BYTE EventType;
+};
+
+// Engine's object that shows travel errors; its class is not known beyond this event.
+class UTravelNotify : public UObject {
+public:
+    void eventErrorEventLAN(BYTE EventType)
+    {
+        UTravelNotify_eventErrorEventLAN_Parms Parms;
+        Parms.EventType = EventType;
+        ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN, 0), &Parms, 0);
+    }
+};
+extern UTravelNotify *GTravelNotifyObject;
 
 // The level's index of the actors that collide; only the calls are known.
 class FCollisionHash {
@@ -2456,6 +2535,7 @@ class ASLaserTrigger;
 class ASMalfunctionEmitter;
 class ASMinePiegeSpy;
 class ASMinePoison;
+class ASMineProxInteraction;
 class ASProjGrenade;
 class UModifier;
 class UParticleMaterial;
@@ -2660,6 +2740,7 @@ public:
 // SBase.SAnimatedMesh: 0x32c bytes
 class ASAnimatedMesh : public AActor {
 public:
+    void MoveByRootMotion(FLOAT DeltaTime);     // name invented
     virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
                                      UPackageMap *Map, UActorChannel *Channel);
     virtual void physRootMotion(FLOAT DeltaTime);
@@ -2730,6 +2811,7 @@ public:
     virtual void HitWall(const FVector &HitNormal, AActor *Wall);
     DECLARE_NATIVE(execHitWall)
     DECLARE_NATIVE(execLaunch)
+    void CallScriptFunc(UObject *Object, FName FunctionName, void *Parms);  // as in other classes
 
     FLOAT WallReboundFactor;
     FLOAT ActorReboundFactor;
@@ -2793,6 +2875,23 @@ public:
     FLOAT UOffset;
     FLOAT VOffset;
 };
+
+// SBase.SInteractionManager: 0x340 bytes
+class ASInteractionManager : public AActor {
+public:
+    ASInteractObject *Interactions[15];
+    INT NbObjects;
+    INT SelectedInteractions;
+    INT SelectedSubInteractions;
+};
+
+// SBase.SMineProxInteraction: 0x364 bytes
+class ASMineProxInteraction : public ASInteractObject {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+};
 // SBase.SPoisonEmitter: 0x364 bytes
 class ASPoisonEmitter : public AEmitter {
 public:
@@ -2837,5 +2936,7 @@ typedef char SizeOfUMaterial[sizeof(UMaterial) == 0x4c ? 1 : -1];
 typedef char SizeOfUModifier[sizeof(UModifier) == 0x50 ? 1 : -1];
 typedef char SizeOfUTexModifier[sizeof(UTexModifier) == 0x58 ? 1 : -1];
 typedef char SizeOfUTexScaler[sizeof(UTexScaler) == 0xa8 ? 1 : -1];
+typedef char SizeOfASInteractionManager[sizeof(ASInteractionManager) == 0x340 ? 1 : -1];
+typedef char SizeOfASMineProxInteraction[sizeof(ASMineProxInteraction) == 0x364 ? 1 : -1];
 
 #endif // VERSUS_SBASE_DEVICES_LAYOUT_H

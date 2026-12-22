@@ -164,6 +164,8 @@ UBOOL FSoundDevice::CreateSource(FSoundSource *Source)
             Format.nAvgBytesPerSec = Format.nBlockAlign * Format.nSamplesPerSec;
         } else {
             TArray<BYTE> Header;
+            // FAKEMATCH: the original statement is not known, most likely an inlined call that
+            // empties the array. This one repeats the constructor's store where retail has it.
             Header.ArrayNum = 0;
             GSoundPackageFiles.ReadHeader(Id, Header);
             FWaveModInfo Info;

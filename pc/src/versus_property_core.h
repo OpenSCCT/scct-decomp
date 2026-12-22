@@ -121,6 +121,7 @@ public:
 
 // What an empty FString reads as: the pooled L"" of the whole program. The window code's own
 // literals are not pooled, so its units cannot spell this one as a literal.
+// FAKEMATCH: the original is the literal L""; this name is invented.
 extern const TCHAR EmptyFStringText[];
 
 class FString : public TArray<TCHAR> {

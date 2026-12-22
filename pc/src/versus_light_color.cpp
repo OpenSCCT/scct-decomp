@@ -54,14 +54,14 @@ __declspec(noinline) FVector FTreeItem::RGBToHSV(FVector Color)
     return Result;
 }
 
-// FTreeItem::HSVToRGB (the name is ours): the colour of a light, as FGetHSV computes it, from 0
-// to 255.
+// FTreeItem::HSVToRGB (the name is ours): the colour of a light from its hue, saturation and
+// brightness, from 0 to 255. The function at 0xf22d0 does the same calculation.
 __declspec(noinline) FVector FTreeItem::HSVToRGB(BYTE Hue, BYTE Saturation, BYTE Brightness)
 {
     FLOAT Scale = Brightness * (1.4f / 255.f);
     Scale = Scale / (0.01f + (FLOAT)sqrt(Scale)) * 0.7f;
     Scale = Clamp(Scale, 0.f, 1.f);
-    FVector Tint = Hue < 86 ? FVector((85 - Hue) / 85.f, (Hue - 0) / 85.f, 0.f)
+    FVector Tint = Hue < 86 ? FVector((85 - Hue) / 85.f, Hue / 85.f, 0.f)
         : Hue < 171 ? FVector(0.f, (170 - Hue) / 85.f, (Hue - 85) / 85.f)
         : FVector((Hue - 170) / 85.f, 0.f, (255 - Hue) / 84.f);
     return Lerp(Tint, *GHSVWhite, Saturation / 255.f) * Scale * 255.f;

@@ -1428,7 +1428,9 @@ public:
 void ASMTransformPoint(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
-// V in the space of Coords. Free functions, because the link also sees the out-of-line members.
+// V in the space of Coords.
+// FAKEMATCH: the originals are the members FVector::TransformPointBy (0x40b20) and
+// FVector::TransformVectorBy (0x40b60). These copies stand where the link expands them.
 inline FVector TransformPoint(const FVector &V, const FCoords &Coords)
 {
     FVector Temp;

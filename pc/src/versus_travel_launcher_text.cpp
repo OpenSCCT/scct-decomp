@@ -11,7 +11,8 @@ UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FString &Value);
 
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, INT &Value);
 
-// The part of Parse that retail has inlined into the first three calls below. The name is ours.
+// FAKEMATCH: the original is Parse with an INT, which the link expanded at the first three calls
+// below and called at the others. The name is ours.
 inline void ParseNumber(const TCHAR *Stream, const TCHAR *Match, INT &Value)
 {
     const TCHAR *Found = appStrfind(Stream, Match);

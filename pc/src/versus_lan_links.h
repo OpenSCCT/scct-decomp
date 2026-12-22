@@ -357,7 +357,8 @@ struct FLanServer {
     INT   PBEnabled;
 };
 
-// The array of the servers, with an element destructor.
+// The array of the servers.
+// FAKEMATCH: the original is TArray<FLanServer>; this class and its name are invented.
 class FLanServerList : public FArray {
 public:
     FLanServer &operator()(INT Index) { return ((FLanServer *)Data)[Index]; }

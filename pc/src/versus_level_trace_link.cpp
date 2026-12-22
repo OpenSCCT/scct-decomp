@@ -7,6 +7,7 @@
 
 UBOOL LineTouches(AActor *Actor, FLOAT Length, DWORD TraceFlags);
 
+// FAKEMATCH: the original is ULevel::SingleLineCheck (0x11d200). These statements are invented.
 __declspec(noinline) UBOOL ULevel::SingleLineCheck(FCheckResult &Hit, AActor *SourceActor,
                                                    const FVector &End, const FVector &Start,
                                                    DWORD TraceFlags, const FVector &Extent)

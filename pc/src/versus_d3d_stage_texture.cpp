@@ -15,24 +15,23 @@ void FD3DRenderInterface::SetStageTexture(UBitmapMaterial *Material, FD3DStageSt
         if (Stage->Texture->CubeTexture) {
             Stage->AddressU = RenDev->DefaultTexAddress;
             Stage->AddressV = RenDev->DefaultTexAddress;
-            Stage->AddressW = RenDev->DefaultTexAddress;
-            return;
-        }
-        switch (Material->UClampMode) {
-        case TC_Wrap:
-            Stage->AddressU = D3DTADDRESS_WRAP;
-            break;
-        case TC_Clamp:
-            Stage->AddressU = D3DTADDRESS_CLAMP;
-            break;
-        }
-        switch (Material->VClampMode) {
-        case TC_Wrap:
-            Stage->AddressV = D3DTADDRESS_WRAP;
-            break;
-        case TC_Clamp:
-            Stage->AddressV = D3DTADDRESS_CLAMP;
-            break;
+        } else {
+            switch (Material->UClampMode) {
+            case TC_Wrap:
+                Stage->AddressU = D3DTADDRESS_WRAP;
+                break;
+            case TC_Clamp:
+                Stage->AddressU = D3DTADDRESS_CLAMP;
+                break;
+            }
+            switch (Material->VClampMode) {
+            case TC_Wrap:
+                Stage->AddressV = D3DTADDRESS_WRAP;
+                break;
+            case TC_Clamp:
+                Stage->AddressV = D3DTADDRESS_CLAMP;
+                break;
+            }
         }
         Stage->AddressW = RenDev->DefaultTexAddress;
     } else {

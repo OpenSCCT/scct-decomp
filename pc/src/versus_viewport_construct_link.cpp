@@ -1,13 +1,14 @@
 // versus_viewport_construct_link.cpp -- link context for units that construct a viewport
 //
-// Scaffolding, not a unit: an abridged UViewport constructor. The one at 0x10ab40 is not
-// recovered yet; it takes `this` on the stack, and so does this one.
+// Scaffolding, not a unit: a stand-in for the UViewport constructor. The one at 0x10ab40 takes
+// `this` on the stack, and so does this one.
 #include "versus_windows_viewport.h"
 
 void Touch(void *Member);
 UObject *MakeObject(INT Kind);
 
-// UViewport::UViewport, abridged
+// FAKEMATCH: the original is the 610-byte constructor at 0x10ab40. This body is invented and
+// stands only for a call that takes `this` on the stack.
 UViewport::UViewport()
 {
     Touch(unk_74);

@@ -21,7 +21,8 @@ __declspec(noinline) FPreferencesInfo::FPreferencesInfo(const FPreferencesInfo &
 {
 }
 
-// The array of preferences with the Empty whose body is the unit versus-vd-1f0b0
+// FAKEMATCH: the original is TArray<FPreferencesInfo>, whose Empty (0x1f0b0, the unit
+// versus-vd-1f0b0) is called out of line. The class only gives that body a place.
 class FPreferencesArray : public TArray<FPreferencesInfo> {
 public:
     void Empty(INT Slack);

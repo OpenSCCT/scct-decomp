@@ -77,6 +77,7 @@ namespace _STL {
             put_node( Header.Data );
         }
 
+        // put_node: gives a node back without destroying its value.
         void put_node( node* Node )
         {
             Header.deallocate( Node, 1 );

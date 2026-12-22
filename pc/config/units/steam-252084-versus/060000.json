@@ -4707,6 +4707,64 @@
     }
   },
   {
+    "id": "versus-d3d-deferred-state-set-matrix",
+    "offset": 445648,
+    "size": 48,
+    "inputs": [
+      "src/versus_vd3_item_0282.cpp"
+    ],
+    "rebuilt_symbol": "?SetMatrix@UnnamedTransforms_6ccd0@@QAEXHPBUFMatrix@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd3_item_0282_70l.obj src/versus_vd3_item_0282.cpp",
+    "identification": "Deferred render state member that stores one of eleven matrices and marks it in the mask that Commit reads; class and member names invented",
+    "link_bindings": {
+      "?appMemcpy@@YAXPAXPBXH@Z": {
+        "va": 277889184,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_6cc60@@YAXPAUUnnamedState_6cc60@@@Z",
+        "?Driver_6cd00@@YAXPAUUnnamedState_6cc60@@PAX@Z",
+        "?Driver_6ccd0@@YAXPAUUnnamedTransforms_6ccd0@@HPBUFMatrix@@@Z",
+        "?Driver_6cd70@@YAXPAUUnnamedRecord_6cd70@@@Z",
+        "?Driver_6ce90@@YAPAUUnnamedLightState_6ce90@@PAX@Z",
+        "?Driver_6cdd0@@YAXPAUUnnamedTransform_6cdd0@@M@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?FMatrix_Identity@@3UFMatrix@@A",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "__fltused"
+      ],
+      "rebuilt_offset": 1248,
+      "rebuilt_address": 268439776,
+      "fields": [
+        [
+          17,
+          "rel32",
+          "?appMemcpy@@YAXPAXPBXH@Z"
+        ]
+      ],
+      "symbols": {
+        "?appMemcpy@@YAXPAXPBXH@Z": 268441154
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "762d843b28609bdbf7cd40418bd44512f8f7b31a7d4cc12f654804b8c4f5c627",
+      "inputs_sha256": "e78fd6fa7d37032f3e27d30a2250a7599eb991a3571dfb4ed081aabd3f4b4df1"
+    }
+  },
+  {
     "id": "versus-vd-6cd00",
     "offset": 445696,
     "size": 107,
@@ -4942,6 +5000,374 @@
     }
   },
   {
+    "id": "versus-d3d-set-detail-stage",
+    "offset": 446288,
+    "size": 557,
+    "inputs": [
+      "src/versus_d3d_detail_stage.cpp",
+      "src/versus_d3d_material_stages.h",
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h",
+      "src/versus_d3d_lit_specular_material.cpp",
+      "src/versus_d3d_stage_texture.cpp",
+      "src/versus_d3d_stage_setup.cpp",
+      "src/versus_d3d_modifier_setup.cpp",
+      "src/versus_d3d_material_stages.cpp",
+      "src/versus_d3d_material_lookup.cpp",
+      "src/versus_d3d_bitmap_material.cpp"
+    ],
+    "rebuilt_symbol": "?SetDetailStage@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@AAH11UFModifierInfo@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_detail_stage_70l.obj src/versus_d3d_detail_stage.cpp",
+    "identification": "FD3DRenderInterface member that adds the detail texture's stage; member name invented",
+    "link_bindings": {
+      "?Get@FD3DMaterialStateArray@@QAEPAVFD3DMaterialState@@PAV2@@Z": {
+        "va": 278302288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z": {
+        "va": 278319968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z": {
+        "va": 278320880,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_SetBitmapMaterial@@YAHPAVFD3DRenderInterface@@PAVUMaterial@@ABUFModifierInfo@@@Z",
+        "?Driver_SetLitSpecularMaterial@@YAHPAVFD3DRenderInterface@@PAVULitSpecularMaterial@@ABUFModifierInfo@@@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@H@@QAE@XZ",
+        "??1FD3DResource@@UAE@XZ",
+        "??1FD3DTexture@@UAE@XZ",
+        "??2@YAPAXI@Z",
+        "??3@YAXPAX@Z",
+        "?AddZeroed@FArray@@QAGHHH@Z",
+        "?CalculateFootprint@FD3DTexture@@UAEHXZ",
+        "?ConvertDXT@UTexture@@QAE?AW4ETextureFormat@@HKKPAPAE@Z",
+        "?D3DMaterialStateTag@@3QBGB",
+        "?Escape@@YAXPAX@Z",
+        "?FArray_EmptyTag@@3QBGB",
+        "?FArray_ReallocTag@@3QBGB",
+        "?FMatrix_Identity@@3UFMatrix@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Identity@FMatrix@@2U1@A",
+        "?PrivateStaticClass@UBitmapMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UColorModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UCombiner@@2VUClass@@A",
+        "?PrivateStaticClass@UConstantMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UOpacityModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UParticleMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UTexModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UTexture@@2VUClass@@A",
+        "?PrivateStaticClass@UVertexColor@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?UnnamedIdentity_6ce90@@3UUnnamedMatrix_6ce90@@A",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "_D3DXMatrixInverse@12",
+        "_D3DXMatrixMultiply@12",
+        "_D3DXMatrixTranspose@8"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          121,
+          "rel32",
+          "?Get@FD3DMaterialStateArray@@QAEPAVFD3DMaterialState@@PAV2@@Z"
+        ],
+        [
+          193,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          242,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          483,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          540,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?Get@FD3DMaterialStateArray@@QAEPAVFD3DMaterialState@@PAV2@@Z": 268444464,
+        "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z": 268447408,
+        "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z": 268448688
+      }
+    },
+    "ltcg_callees": [
+      "versus-d3d-render-interface-cache-texture",
+      "versus-vd-68e50",
+      "versus-vd-6cdd0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-d3d-lit-specular-material",
+        "inputs": [
+          "src/versus_d3d_lit_specular_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_lit_specular_material_ctx.obj src/versus_d3d_lit_specular_material.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-stage-texture",
+        "inputs": [
+          "src/versus_d3d_stage_texture.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_stage_texture_ctx.obj src/versus_d3d_stage_texture.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-stage-setup",
+        "inputs": [
+          "src/versus_d3d_stage_setup.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_stage_setup_ctx.obj src/versus_d3d_stage_setup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-modifier-setup",
+        "inputs": [
+          "src/versus_d3d_modifier_setup.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_modifier_setup_ctx.obj src/versus_d3d_modifier_setup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-material-stages",
+        "inputs": [
+          "src/versus_d3d_material_stages.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_material_stages_ctx.obj src/versus_d3d_material_stages.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-material-lookup",
+        "inputs": [
+          "src/versus_d3d_material_lookup.cpp",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_material_lookup_ctx.obj src/versus_d3d_material_lookup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-bitmap-material",
+        "inputs": [
+          "src/versus_d3d_bitmap_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_bitmap_material_ctx.obj src/versus_d3d_bitmap_material.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ee8984a7333477e540d27f399ca14826f8c7cc9da0b621925c0494e3c2cf7a82",
+      "inputs_sha256": "d029cdef1bed7df27ada5d7a529d15fba2a26f2692b44049c5e0a48a787b66ff"
+    }
+  },
+  {
+    "id": "versus-d3d-set-stage-lightmap",
+    "offset": 446848,
+    "size": 85,
+    "inputs": [
+      "src/versus_d3d_stage_setup.cpp",
+      "src/versus_d3d_material_stages.h",
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h",
+      "src/versus_d3d_lit_specular_material.cpp",
+      "src/versus_d3d_stage_texture.cpp",
+      "src/versus_d3d_modifier_setup.cpp",
+      "src/versus_d3d_detail_stage.cpp",
+      "src/versus_d3d_material_stages.cpp",
+      "src/versus_d3d_material_lookup.cpp",
+      "src/versus_d3d_bitmap_material.cpp",
+      "src/versus_d3d_shader_material.cpp"
+    ],
+    "rebuilt_symbol": "?SetStageLightmap@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAVFD3DTexture@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_stage_setup_70lob1.obj src/versus_d3d_stage_setup.cpp",
+    "identification": "Stage presets called by the material setups",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_SetBitmapMaterial@@YAHPAVFD3DRenderInterface@@PAVUMaterial@@ABUFModifierInfo@@@Z",
+        "?Driver_SetLitSpecularMaterial@@YAHPAVFD3DRenderInterface@@PAVULitSpecularMaterial@@ABUFModifierInfo@@@Z",
+        "?Driver_SetShaderMaterial@@YAHPAVFD3DRenderInterface@@PAVUShader@@ABUFModifierInfo@@@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@H@@QAE@XZ",
+        "??1FD3DResource@@UAE@XZ",
+        "??1FD3DTexture@@UAE@XZ",
+        "??2@YAPAXI@Z",
+        "??3@YAXPAX@Z",
+        "?AddZeroed@FArray@@QAGHHH@Z",
+        "?CalculateFootprint@FD3DTexture@@UAEHXZ",
+        "?ConvertDXT@UTexture@@QAE?AW4ETextureFormat@@HKKPAPAE@Z",
+        "?D3DMaterialStateTag@@3QBGB",
+        "?Escape@@YAXPAX@Z",
+        "?FArray_EmptyTag@@3QBGB",
+        "?FArray_ReallocTag@@3QBGB",
+        "?FMatrix_Identity@@3UFMatrix@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Identity@FMatrix@@2U1@A",
+        "?PrivateStaticClass@UBitmapMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UColorModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UCombiner@@2VUClass@@A",
+        "?PrivateStaticClass@UConstantMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UOpacityModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UParticleMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UTexModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UTexture@@2VUClass@@A",
+        "?PrivateStaticClass@UVertexColor@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?UnnamedIdentity_6ce90@@3UUnnamedMatrix_6ce90@@A",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "_D3DXMatrixInverse@12",
+        "_D3DXMatrixMultiply@12",
+        "_D3DXMatrixTranspose@8"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_callees": [
+      "versus-d3d-render-interface-cache-texture",
+      "versus-vd-68e50",
+      "versus-vd-6cdd0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-d3d-lit-specular-material",
+        "inputs": [
+          "src/versus_d3d_lit_specular_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_lit_specular_material_ctx.obj src/versus_d3d_lit_specular_material.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-stage-texture",
+        "inputs": [
+          "src/versus_d3d_stage_texture.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_stage_texture_ctx.obj src/versus_d3d_stage_texture.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-modifier-setup",
+        "inputs": [
+          "src/versus_d3d_modifier_setup.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_modifier_setup_ctx.obj src/versus_d3d_modifier_setup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-detail-stage",
+        "inputs": [
+          "src/versus_d3d_detail_stage.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_detail_stage_ctx.obj src/versus_d3d_detail_stage.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-material-stages",
+        "inputs": [
+          "src/versus_d3d_material_stages.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_material_stages_ctx.obj src/versus_d3d_material_stages.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-material-lookup",
+        "inputs": [
+          "src/versus_d3d_material_lookup.cpp",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_material_lookup_ctx.obj src/versus_d3d_material_lookup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-bitmap-material",
+        "inputs": [
+          "src/versus_d3d_bitmap_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_bitmap_material_ctx.obj src/versus_d3d_bitmap_material.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-shader-material",
+        "inputs": [
+          "src/versus_d3d_shader_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_shader_material_ctx.obj src/versus_d3d_shader_material.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "495ce8975092dca4ad049acd696dcbb8d27c69d97b41670d80c443b56545e702",
+      "inputs_sha256": "c2a05b2b6f3dd6fe849b8f808cef4c0b9952a7c91f78015868d1fbf57e36938c"
+    }
+  },
+  {
     "id": "versus-vd-6d1e0",
     "offset": 446944,
     "size": 47,
@@ -5044,6 +5470,175 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-d3d-set-stage-texture-factor",
+    "offset": 447136,
+    "size": 69,
+    "inputs": [
+      "src/versus_d3d_stage_setup.cpp",
+      "src/versus_d3d_material_stages.h",
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h",
+      "src/versus_d3d_lit_specular_material.cpp",
+      "src/versus_d3d_stage_texture.cpp",
+      "src/versus_d3d_modifier_setup.cpp",
+      "src/versus_d3d_detail_stage.cpp",
+      "src/versus_d3d_material_stages.cpp",
+      "src/versus_d3d_material_lookup.cpp",
+      "src/versus_d3d_bitmap_material.cpp",
+      "src/versus_d3d_shader_material.cpp"
+    ],
+    "rebuilt_symbol": "?SetStageTextureFactor@FD3DRenderInterface@@QAEXPAUFD3DStageState@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_stage_setup_70lob1.obj src/versus_d3d_stage_setup.cpp",
+    "identification": "Stage presets called by the material setups",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_SetBitmapMaterial@@YAHPAVFD3DRenderInterface@@PAVUMaterial@@ABUFModifierInfo@@@Z",
+        "?Driver_SetLitSpecularMaterial@@YAHPAVFD3DRenderInterface@@PAVULitSpecularMaterial@@ABUFModifierInfo@@@Z",
+        "?Driver_SetShaderMaterial@@YAHPAVFD3DRenderInterface@@PAVUShader@@ABUFModifierInfo@@@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@H@@QAE@XZ",
+        "??1FD3DResource@@UAE@XZ",
+        "??1FD3DTexture@@UAE@XZ",
+        "??2@YAPAXI@Z",
+        "??3@YAXPAX@Z",
+        "?AddZeroed@FArray@@QAGHHH@Z",
+        "?CalculateFootprint@FD3DTexture@@UAEHXZ",
+        "?ConvertDXT@UTexture@@QAE?AW4ETextureFormat@@HKKPAPAE@Z",
+        "?D3DMaterialStateTag@@3QBGB",
+        "?Escape@@YAXPAX@Z",
+        "?FArray_EmptyTag@@3QBGB",
+        "?FArray_ReallocTag@@3QBGB",
+        "?FMatrix_Identity@@3UFMatrix@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Identity@FMatrix@@2U1@A",
+        "?PrivateStaticClass@UBitmapMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UColorModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UCombiner@@2VUClass@@A",
+        "?PrivateStaticClass@UConstantMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UOpacityModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UParticleMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UTexModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UTexture@@2VUClass@@A",
+        "?PrivateStaticClass@UVertexColor@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?UnnamedIdentity_6ce90@@3UUnnamedMatrix_6ce90@@A",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "_D3DXMatrixInverse@12",
+        "_D3DXMatrixMultiply@12",
+        "_D3DXMatrixTranspose@8"
+      ],
+      "rebuilt_offset": 1232,
+      "rebuilt_address": 268439760,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_callees": [
+      "versus-d3d-render-interface-cache-texture",
+      "versus-vd-68e50",
+      "versus-vd-6cdd0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-d3d-lit-specular-material",
+        "inputs": [
+          "src/versus_d3d_lit_specular_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_lit_specular_material_ctx.obj src/versus_d3d_lit_specular_material.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-stage-texture",
+        "inputs": [
+          "src/versus_d3d_stage_texture.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_stage_texture_ctx.obj src/versus_d3d_stage_texture.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-modifier-setup",
+        "inputs": [
+          "src/versus_d3d_modifier_setup.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_modifier_setup_ctx.obj src/versus_d3d_modifier_setup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-detail-stage",
+        "inputs": [
+          "src/versus_d3d_detail_stage.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_detail_stage_ctx.obj src/versus_d3d_detail_stage.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-material-stages",
+        "inputs": [
+          "src/versus_d3d_material_stages.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_material_stages_ctx.obj src/versus_d3d_material_stages.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-material-lookup",
+        "inputs": [
+          "src/versus_d3d_material_lookup.cpp",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_material_lookup_ctx.obj src/versus_d3d_material_lookup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-bitmap-material",
+        "inputs": [
+          "src/versus_d3d_bitmap_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_bitmap_material_ctx.obj src/versus_d3d_bitmap_material.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-shader-material",
+        "inputs": [
+          "src/versus_d3d_shader_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_shader_material_ctx.obj src/versus_d3d_shader_material.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "39b8abba7e7646142783af7975dda5c71f33ae0d9dac8132bde2c39e7c3ce0b4",
+      "inputs_sha256": "419e0da67a76dd1d3248907314e5fc0b5422f72c8b57445d5624b2ec1ce99317"
     }
   },
   {
@@ -5191,7 +5786,289 @@
     },
     "match": {
       "bytes_sha256": "60fec93d1cb3a50eddf71dd1afb62615361dc2ef364c326003accdfaf9cd09c6",
-      "inputs_sha256": "4900e8d78affecf552b08c4b320f4e1f5bf263ed35cbf781a48707977391be9b"
+      "inputs_sha256": "f64779cd538658c909639c7a713c0ac99e96bc9f0a22ddff895ab0a6b564d644"
+    }
+  },
+  {
+    "id": "versus-d3d-set-stage-transform",
+    "offset": 448240,
+    "size": 530,
+    "inputs": [
+      "src/versus_d3d_modifier_setup.cpp",
+      "src/versus_d3d_material_stages.h",
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h",
+      "src/versus_d3d_lit_specular_material.cpp",
+      "src/versus_d3d_stage_texture.cpp",
+      "src/versus_d3d_stage_setup.cpp",
+      "src/versus_d3d_detail_stage.cpp",
+      "src/versus_d3d_material_stages.cpp",
+      "src/versus_d3d_material_lookup.cpp",
+      "src/versus_d3d_bitmap_material.cpp"
+    ],
+    "rebuilt_symbol": "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_modifier_setup_70l.obj src/versus_d3d_modifier_setup.cpp",
+    "identification": "FD3DRenderInterface member that applies a modifier's texture coordinates to one stage; member name invented",
+    "link_bindings": {
+      "$selector_0": {
+        "va": 278321440,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$cases_0": {
+        "va": 278321412,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Identity@FMatrix@@2U1@A": {
+        "va": 281843040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??8FMatrix@@QBEHABU0@@Z": {
+        "va": 278349920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_D3DXMatrixInverse@12": {
+        "va": 280527209,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_D3DXMatrixMultiply@12": {
+        "va": 280525956,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_D3DXMatrixTranspose@8": {
+        "va": 280526528,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_ModifierSetup@@YAXPAVFD3DRenderInterface@@PAUFModifierInfo@@HH@Z",
+        "?Driver_ModifierSetupAgain@@YAXPAVFD3DRenderInterface@@PAUFModifierInfo@@HH@Z",
+        "?Driver_SetBitmapMaterial@@YAHPAVFD3DRenderInterface@@PAVUMaterial@@ABUFModifierInfo@@@Z",
+        "?Driver_SetLitSpecularMaterial@@YAHPAVFD3DRenderInterface@@PAVULitSpecularMaterial@@ABUFModifierInfo@@@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@H@@QAE@XZ",
+        "??1FD3DResource@@UAE@XZ",
+        "??1FD3DTexture@@UAE@XZ",
+        "??2@YAPAXI@Z",
+        "??3@YAXPAX@Z",
+        "?AddZeroed@FArray@@QAGHHH@Z",
+        "?CalculateFootprint@FD3DTexture@@UAEHXZ",
+        "?ConvertDXT@UTexture@@QAE?AW4ETextureFormat@@HKKPAPAE@Z",
+        "?D3DMaterialStateTag@@3QBGB",
+        "?Escape@@YAXPAX@Z",
+        "?FArray_EmptyTag@@3QBGB",
+        "?FArray_ReallocTag@@3QBGB",
+        "?FMatrix_Identity@@3UFMatrix@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Identity@FMatrix@@2U1@A",
+        "?PrivateStaticClass@UBitmapMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UColorModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UCombiner@@2VUClass@@A",
+        "?PrivateStaticClass@UConstantMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UOpacityModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UParticleMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UTexModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UTexture@@2VUClass@@A",
+        "?PrivateStaticClass@UVertexColor@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?UnnamedIdentity_6ce90@@3UUnnamedMatrix_6ce90@@A",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "_D3DXMatrixInverse@12",
+        "_D3DXMatrixMultiply@12",
+        "_D3DXMatrixTranspose@8"
+      ],
+      "rebuilt_offset": 1808,
+      "rebuilt_address": 268440336,
+      "fields": [
+        [
+          92,
+          "abs",
+          "$selector_0"
+        ],
+        [
+          99,
+          "abs",
+          "$cases_0"
+        ],
+        [
+          131,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          136,
+          "rel32",
+          "??8FMatrix@@QBEHABU0@@Z"
+        ],
+        [
+          191,
+          "rel32",
+          "_D3DXMatrixInverse@12"
+        ],
+        [
+          199,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          206,
+          "rel32",
+          "??8FMatrix@@QBEHABU0@@Z"
+        ],
+        [
+          226,
+          "rel32",
+          "_D3DXMatrixMultiply@12"
+        ],
+        [
+          278,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          285,
+          "rel32",
+          "??8FMatrix@@QBEHABU0@@Z"
+        ],
+        [
+          351,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          358,
+          "rel32",
+          "??8FMatrix@@QBEHABU0@@Z"
+        ],
+        [
+          383,
+          "rel32",
+          "_D3DXMatrixMultiply@12"
+        ],
+        [
+          415,
+          "rel32",
+          "_D3DXMatrixTranspose@8"
+        ],
+        [
+          461,
+          "abs",
+          "?Identity@FMatrix@@2U1@A"
+        ],
+        [
+          468,
+          "rel32",
+          "??8FMatrix@@QBEHABU0@@Z"
+        ]
+      ],
+      "symbols": {
+        "$selector_0": 268440896,
+        "$cases_0": 268440868,
+        "?Identity@FMatrix@@2U1@A": 268458430,
+        "??8FMatrix@@QBEHABU0@@Z": 268440256,
+        "_D3DXMatrixInverse@12": 268458446,
+        "_D3DXMatrixMultiply@12": 268458447,
+        "_D3DXMatrixTranspose@8": 268458448
+      },
+      "tables": {
+        "$cases_0": 7
+      },
+      "case_selectors": {
+        "$selector_0": "$cases_0"
+      }
+    },
+    "ltcg_callees": [
+      "versus-d3d-render-interface-cache-texture",
+      "versus-vd-68e50",
+      "versus-vd-6cdd0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-d3d-lit-specular-material",
+        "inputs": [
+          "src/versus_d3d_lit_specular_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_lit_specular_material_ctx.obj src/versus_d3d_lit_specular_material.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-stage-texture",
+        "inputs": [
+          "src/versus_d3d_stage_texture.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_stage_texture_ctx.obj src/versus_d3d_stage_texture.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-stage-setup",
+        "inputs": [
+          "src/versus_d3d_stage_setup.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_stage_setup_ctx.obj src/versus_d3d_stage_setup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-detail-stage",
+        "inputs": [
+          "src/versus_d3d_detail_stage.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_detail_stage_ctx.obj src/versus_d3d_detail_stage.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-material-stages",
+        "inputs": [
+          "src/versus_d3d_material_stages.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_material_stages_ctx.obj src/versus_d3d_material_stages.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-material-lookup",
+        "inputs": [
+          "src/versus_d3d_material_lookup.cpp",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_material_lookup_ctx.obj src/versus_d3d_material_lookup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-bitmap-material",
+        "inputs": [
+          "src/versus_d3d_bitmap_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_bitmap_material_ctx.obj src/versus_d3d_bitmap_material.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "4ac4ec4c2566882d38f170f83227b91884009292a4a82aeb62159bda18314950",
+      "inputs_sha256": "73903168ed7eae7c3e616bf8b89054e19c13709b37ddaae981f189b80baabec8"
     }
   },
   {
@@ -5248,6 +6125,1091 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-d3d-set-stage-specular",
+    "offset": 448864,
+    "size": 98,
+    "inputs": [
+      "src/versus_d3d_stage_setup.cpp",
+      "src/versus_d3d_material_stages.h",
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h",
+      "src/versus_d3d_lit_specular_material.cpp",
+      "src/versus_d3d_stage_texture.cpp",
+      "src/versus_d3d_modifier_setup.cpp",
+      "src/versus_d3d_detail_stage.cpp",
+      "src/versus_d3d_material_stages.cpp",
+      "src/versus_d3d_material_lookup.cpp",
+      "src/versus_d3d_bitmap_material.cpp",
+      "src/versus_d3d_shader_material.cpp"
+    ],
+    "rebuilt_symbol": "?SetStageSpecular@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@HH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_stage_setup_70lob1.obj src/versus_d3d_stage_setup.cpp",
+    "identification": "Stage presets called by the material setups",
+    "link_bindings": {
+      "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z": {
+        "va": 278319968,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_SetBitmapMaterial@@YAHPAVFD3DRenderInterface@@PAVUMaterial@@ABUFModifierInfo@@@Z",
+        "?Driver_SetLitSpecularMaterial@@YAHPAVFD3DRenderInterface@@PAVULitSpecularMaterial@@ABUFModifierInfo@@@Z",
+        "?Driver_SetShaderMaterial@@YAHPAVFD3DRenderInterface@@PAVUShader@@ABUFModifierInfo@@@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@H@@QAE@XZ",
+        "??1FD3DResource@@UAE@XZ",
+        "??1FD3DTexture@@UAE@XZ",
+        "??2@YAPAXI@Z",
+        "??3@YAXPAX@Z",
+        "?AddZeroed@FArray@@QAGHHH@Z",
+        "?CalculateFootprint@FD3DTexture@@UAEHXZ",
+        "?ConvertDXT@UTexture@@QAE?AW4ETextureFormat@@HKKPAPAE@Z",
+        "?D3DMaterialStateTag@@3QBGB",
+        "?Escape@@YAXPAX@Z",
+        "?FArray_EmptyTag@@3QBGB",
+        "?FArray_ReallocTag@@3QBGB",
+        "?FMatrix_Identity@@3UFMatrix@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Identity@FMatrix@@2U1@A",
+        "?PrivateStaticClass@UBitmapMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UColorModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UCombiner@@2VUClass@@A",
+        "?PrivateStaticClass@UConstantMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UOpacityModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UParticleMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UTexModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UTexture@@2VUClass@@A",
+        "?PrivateStaticClass@UVertexColor@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?UnnamedIdentity_6ce90@@3UUnnamedMatrix_6ce90@@A",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "_D3DXMatrixInverse@12",
+        "_D3DXMatrixMultiply@12",
+        "_D3DXMatrixTranspose@8"
+      ],
+      "rebuilt_offset": 1472,
+      "rebuilt_address": 268440000,
+      "fields": [
+        [
+          4,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z": 268447440
+      }
+    },
+    "ltcg_callees": [
+      "versus-d3d-render-interface-cache-texture",
+      "versus-vd-68e50",
+      "versus-vd-6cdd0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-d3d-lit-specular-material",
+        "inputs": [
+          "src/versus_d3d_lit_specular_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_lit_specular_material_ctx.obj src/versus_d3d_lit_specular_material.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-stage-texture",
+        "inputs": [
+          "src/versus_d3d_stage_texture.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_stage_texture_ctx.obj src/versus_d3d_stage_texture.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-modifier-setup",
+        "inputs": [
+          "src/versus_d3d_modifier_setup.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_modifier_setup_ctx.obj src/versus_d3d_modifier_setup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-detail-stage",
+        "inputs": [
+          "src/versus_d3d_detail_stage.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_detail_stage_ctx.obj src/versus_d3d_detail_stage.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-material-stages",
+        "inputs": [
+          "src/versus_d3d_material_stages.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_material_stages_ctx.obj src/versus_d3d_material_stages.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-material-lookup",
+        "inputs": [
+          "src/versus_d3d_material_lookup.cpp",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_material_lookup_ctx.obj src/versus_d3d_material_lookup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-bitmap-material",
+        "inputs": [
+          "src/versus_d3d_bitmap_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_bitmap_material_ctx.obj src/versus_d3d_bitmap_material.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-shader-material",
+        "inputs": [
+          "src/versus_d3d_shader_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_shader_material_ctx.obj src/versus_d3d_shader_material.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5b38aa5accb23ebccf0bdeb23988593f78a8d0a4c36f93b55773e0cd72ebfdbc",
+      "inputs_sha256": "95b700df6e8ea9b28f906323ccd5f4b512edcb6b4f389f347a7e0d1486a071f0"
+    }
+  },
+  {
+    "id": "versus-d3d-set-material-stages",
+    "offset": 448976,
+    "size": 4290,
+    "inputs": [
+      "src/versus_d3d_material_stages.cpp",
+      "src/versus_d3d_material_stages.h",
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h",
+      "src/versus_d3d_lit_specular_material.cpp",
+      "src/versus_d3d_stage_texture.cpp",
+      "src/versus_d3d_stage_setup.cpp",
+      "src/versus_d3d_modifier_setup.cpp",
+      "src/versus_d3d_detail_stage.cpp",
+      "src/versus_d3d_material_lookup.cpp",
+      "src/versus_d3d_bitmap_material.cpp"
+    ],
+    "rebuilt_symbol": "?SetMaterialStages@FD3DRenderInterface@@QAEHPAVUMaterial@@AAH11UFModifierInfo@@HH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_material_stages_70l.obj src/versus_d3d_material_stages.cpp",
+    "identification": "FD3DRenderInterface member that adds the stages of one material (texture, vertex color, combiner, constant); member name invented",
+    "link_bindings": {
+      "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": {
+        "va": 278345776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z": {
+        "va": 278319968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z": {
+        "va": 278320880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckMaterial@?$@VUVertexColor@@@@YAPAVUVertexColor@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": {
+        "va": 278346528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckMaterial@?$@VUCombiner@@@@YAPAVUCombiner@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": {
+        "va": 278347280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckMaterial@?$@VUConstantMaterial@@@@YAPAVUConstantMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": {
+        "va": 278348032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$cases_0": {
+        "va": 278325908,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$cases_1": {
+        "va": 278325936,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_SetBitmapMaterial@@YAHPAVFD3DRenderInterface@@PAVUMaterial@@ABUFModifierInfo@@@Z",
+        "?Driver_SetLitSpecularMaterial@@YAHPAVFD3DRenderInterface@@PAVULitSpecularMaterial@@ABUFModifierInfo@@@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@H@@QAE@XZ",
+        "??1FD3DResource@@UAE@XZ",
+        "??1FD3DTexture@@UAE@XZ",
+        "??2@YAPAXI@Z",
+        "??3@YAXPAX@Z",
+        "?AddZeroed@FArray@@QAGHHH@Z",
+        "?CalculateFootprint@FD3DTexture@@UAEHXZ",
+        "?ConvertDXT@UTexture@@QAE?AW4ETextureFormat@@HKKPAPAE@Z",
+        "?D3DMaterialStateTag@@3QBGB",
+        "?Escape@@YAXPAX@Z",
+        "?FArray_EmptyTag@@3QBGB",
+        "?FArray_ReallocTag@@3QBGB",
+        "?FMatrix_Identity@@3UFMatrix@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Identity@FMatrix@@2U1@A",
+        "?PrivateStaticClass@UBitmapMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UColorModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UCombiner@@2VUClass@@A",
+        "?PrivateStaticClass@UConstantMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UOpacityModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UParticleMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UTexModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UTexture@@2VUClass@@A",
+        "?PrivateStaticClass@UVertexColor@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?UnnamedIdentity_6ce90@@3UUnnamedMatrix_6ce90@@A",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "_D3DXMatrixInverse@12",
+        "_D3DXMatrixMultiply@12",
+        "_D3DXMatrixTranspose@8"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          253,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          330,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          655,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          697,
+          "rel32",
+          "?CheckMaterial@?$@VUVertexColor@@@@YAPAVUVertexColor@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          892,
+          "rel32",
+          "?CheckMaterial@?$@VUCombiner@@@@YAPAVUCombiner@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          922,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          934,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          1234,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          1284,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          1333,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          1630,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          1710,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          1760,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          1809,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          1951,
+          "rel32",
+          "?CheckMaterial@?$@VUVertexColor@@@@YAPAVUVertexColor@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          2047,
+          "rel32",
+          "?CheckMaterial@?$@VUConstantMaterial@@@@YAPAVUConstantMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          2275,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          2325,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          2377,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          2401,
+          "abs",
+          "$cases_0"
+        ],
+        [
+          3311,
+          "abs",
+          "$cases_1"
+        ],
+        [
+          4027,
+          "rel32",
+          "?CheckMaterial@?$@VUConstantMaterial@@@@YAPAVUConstantMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ]
+      ],
+      "symbols": {
+        "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": 268453600,
+        "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z": 268451184,
+        "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z": 268452464,
+        "?CheckMaterial@?$@VUVertexColor@@@@YAPAVUVertexColor@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": 268454352,
+        "?CheckMaterial@?$@VUCombiner@@@@YAPAVUCombiner@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": 268455104,
+        "?CheckMaterial@?$@VUConstantMaterial@@@@YAPAVUConstantMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": 268455856,
+        "$cases_0": 268443844,
+        "$cases_1": 268443872
+      },
+      "tables": {
+        "$cases_0": 7,
+        "$cases_1": 4
+      }
+    },
+    "ltcg_callees": [
+      "versus-d3d-render-interface-cache-texture",
+      "versus-vd-68e50",
+      "versus-vd-6cdd0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-d3d-lit-specular-material",
+        "inputs": [
+          "src/versus_d3d_lit_specular_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_lit_specular_material_ctx.obj src/versus_d3d_lit_specular_material.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-stage-texture",
+        "inputs": [
+          "src/versus_d3d_stage_texture.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_stage_texture_ctx.obj src/versus_d3d_stage_texture.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-stage-setup",
+        "inputs": [
+          "src/versus_d3d_stage_setup.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_stage_setup_ctx.obj src/versus_d3d_stage_setup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-modifier-setup",
+        "inputs": [
+          "src/versus_d3d_modifier_setup.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_modifier_setup_ctx.obj src/versus_d3d_modifier_setup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-detail-stage",
+        "inputs": [
+          "src/versus_d3d_detail_stage.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_detail_stage_ctx.obj src/versus_d3d_detail_stage.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-material-lookup",
+        "inputs": [
+          "src/versus_d3d_material_lookup.cpp",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_material_lookup_ctx.obj src/versus_d3d_material_lookup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-bitmap-material",
+        "inputs": [
+          "src/versus_d3d_bitmap_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_bitmap_material_ctx.obj src/versus_d3d_bitmap_material.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0603f79b9314306bedaa671eb2985e4598a7891fd036e6a1ec0fc0cb22030e98",
+      "inputs_sha256": "c7a58ea1cfec4e85b9ce471c3563c6151d3b3b11600f5364bb82b920d0bd208b"
+    }
+  },
+  {
+    "id": "versus-d3d-set-shader-material",
+    "offset": 453312,
+    "size": 6541,
+    "inputs": [
+      "src/versus_d3d_shader_material.cpp",
+      "src/versus_d3d_material_stages.h",
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h",
+      "src/versus_d3d_lit_specular_material.cpp",
+      "src/versus_d3d_stage_texture.cpp",
+      "src/versus_d3d_stage_setup.cpp",
+      "src/versus_d3d_modifier_setup.cpp",
+      "src/versus_d3d_detail_stage.cpp",
+      "src/versus_d3d_material_stages.cpp",
+      "src/versus_d3d_material_lookup.cpp",
+      "src/versus_d3d_bitmap_material.cpp"
+    ],
+    "rebuilt_symbol": "?SetShaderMaterial@FD3DRenderInterface@@QAEHPAVUShader@@UFModifierInfo@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_shader_material_70lob1.obj src/versus_d3d_shader_material.cpp",
+    "identification": "Reads the UShader members, chosen for a shader by the material dispatch; linked with its callees",
+    "link_bindings": {
+      "?SetMaterialStages@FD3DRenderInterface@@QAEHPAVUMaterial@@AAH11UFModifierInfo@@HH@Z": {
+        "va": 278321616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStageDiffuseModulate@FD3DRenderInterface@@QAEXPAUFD3DStageState@@H@Z": {
+        "va": 278319584,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStageLightmap@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAVFD3DTexture@@@Z": {
+        "va": 278319488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStageCurrentModulate@FD3DRenderInterface@@QAEXPAUFD3DStageState@@H@Z": {
+        "va": 278319712,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Get@FD3DMaterialStateArray@@QAEPAVFD3DMaterialState@@PAV2@@Z": {
+        "va": 278302288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStageLightmapAlone@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAVFD3DTexture@@H@Z": {
+        "va": 278319856,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": {
+        "va": 278345776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z": {
+        "va": 278319968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z": {
+        "va": 278320880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStageEnvironment@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z": {
+        "va": 278321456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckMaterial@?$@VUTexture@@@@YAPAVUTexture@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": {
+        "va": 278348784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Scale@UnnamedTransform_6cdd0@@QAEXM@Z": {
+        "va": 278318544,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetDetailStage@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@AAH11UFModifierInfo@@H@Z": {
+        "va": 278318928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckMaterial@?$@VUConstantMaterial@@@@YAPAVUConstantMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": {
+        "va": 278348032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetFramebufferBlending@FD3DRenderInterface@@QAEXPAUFModifierInfo@@@Z": {
+        "va": 278320176,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStageSpecular@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@HH@Z": {
+        "va": 278321504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FModifierInfo@@QAE@XZ": {
+        "va": 278318448,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckMaterial@?$@VUVertexColor@@@@YAPAVUVertexColor@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": {
+        "va": 278346528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStageVertexColor@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAVUVertexColor@@@Z": {
+        "va": 278349888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "$cases_0": {
+        "va": 278332496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetStageTextureFactor@FD3DRenderInterface@@QAEXPAUFD3DStageState@@@Z": {
+        "va": 278319776,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_SetShaderMaterial@@YAHPAVFD3DRenderInterface@@PAVUShader@@ABUFModifierInfo@@@Z",
+        "?Driver_SetBitmapMaterial@@YAHPAVFD3DRenderInterface@@PAVUMaterial@@ABUFModifierInfo@@@Z",
+        "?Driver_SetLitSpecularMaterial@@YAHPAVFD3DRenderInterface@@PAVULitSpecularMaterial@@ABUFModifierInfo@@@Z"
+      ],
+      "stubs": [
+        "??1?$TArray@H@@QAE@XZ",
+        "??1FD3DResource@@UAE@XZ",
+        "??1FD3DTexture@@UAE@XZ",
+        "??2@YAPAXI@Z",
+        "??3@YAXPAX@Z",
+        "?AddZeroed@FArray@@QAGHHH@Z",
+        "?CalculateFootprint@FD3DTexture@@UAEHXZ",
+        "?ConvertDXT@UTexture@@QAE?AW4ETextureFormat@@HKKPAPAE@Z",
+        "?D3DMaterialStateTag@@3QBGB",
+        "?Escape@@YAXPAX@Z",
+        "?FArray_EmptyTag@@3QBGB",
+        "?FArray_ReallocTag@@3QBGB",
+        "?FMatrix_Identity@@3UFMatrix@@A",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?Identity@FMatrix@@2U1@A",
+        "?PrivateStaticClass@UBitmapMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UColorModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UCombiner@@2VUClass@@A",
+        "?PrivateStaticClass@UConstantMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UOpacityModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UParticleMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@UTexModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UTexture@@2VUClass@@A",
+        "?PrivateStaticClass@UVertexColor@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?UnnamedIdentity_6ce90@@3UUnnamedMatrix_6ce90@@A",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?appMemcpy@@YAXPAXPBXH@Z",
+        "_D3DXMatrixInverse@12",
+        "_D3DXMatrixMultiply@12",
+        "_D3DXMatrixTranspose@8"
+      ],
+      "rebuilt_offset": 1024,
+      "rebuilt_address": 268439552,
+      "fields": [
+        [
+          470,
+          "rel32",
+          "?SetMaterialStages@FD3DRenderInterface@@QAEHPAVUMaterial@@AAH11UFModifierInfo@@HH@Z"
+        ],
+        [
+          528,
+          "rel32",
+          "?SetStageDiffuseModulate@FD3DRenderInterface@@QAEXPAUFD3DStageState@@H@Z"
+        ],
+        [
+          593,
+          "rel32",
+          "?SetStageLightmap@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAVFD3DTexture@@@Z"
+        ],
+        [
+          711,
+          "rel32",
+          "?SetStageLightmap@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAVFD3DTexture@@@Z"
+        ],
+        [
+          788,
+          "rel32",
+          "?SetStageCurrentModulate@FD3DRenderInterface@@QAEXPAUFD3DStageState@@H@Z"
+        ],
+        [
+          876,
+          "rel32",
+          "?Get@FD3DMaterialStateArray@@QAEPAVFD3DMaterialState@@PAV2@@Z"
+        ],
+        [
+          958,
+          "rel32",
+          "?SetStageLightmapAlone@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAVFD3DTexture@@H@Z"
+        ],
+        [
+          1290,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          1314,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          1398,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          1469,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          1513,
+          "rel32",
+          "?SetStageEnvironment@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          1555,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          1620,
+          "rel32",
+          "?Get@FD3DMaterialStateArray@@QAEPAVFD3DMaterialState@@PAV2@@Z"
+        ],
+        [
+          1744,
+          "rel32",
+          "?SetMaterialStages@FD3DRenderInterface@@QAEHPAVUMaterial@@AAH11UFModifierInfo@@HH@Z"
+        ],
+        [
+          1898,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          1969,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          2124,
+          "rel32",
+          "?CheckMaterial@?$@VUTexture@@@@YAPAVUTexture@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          2187,
+          "rel32",
+          "?Scale@UnnamedTransform_6cdd0@@QAEXM@Z"
+        ],
+        [
+          2203,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          2265,
+          "rel32",
+          "?SetDetailStage@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@AAH11UFModifierInfo@@H@Z"
+        ],
+        [
+          2325,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          2349,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          2371,
+          "rel32",
+          "?CheckMaterial@?$@VUConstantMaterial@@@@YAPAVUConstantMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          2508,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          2579,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          2624,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          2696,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          2724,
+          "rel32",
+          "?SetFramebufferBlending@FD3DRenderInterface@@QAEXPAUFModifierInfo@@@Z"
+        ],
+        [
+          2870,
+          "rel32",
+          "?SetStageSpecular@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@HH@Z"
+        ],
+        [
+          2923,
+          "rel32",
+          "?Get@FD3DMaterialStateArray@@QAEPAVFD3DMaterialState@@PAV2@@Z"
+        ],
+        [
+          3047,
+          "rel32",
+          "?SetMaterialStages@FD3DRenderInterface@@QAEHPAVUMaterial@@AAH11UFModifierInfo@@HH@Z"
+        ],
+        [
+          3281,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          3352,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          3564,
+          "rel32",
+          "?SetMaterialStages@FD3DRenderInterface@@QAEHPAVUMaterial@@AAH11UFModifierInfo@@HH@Z"
+        ],
+        [
+          3618,
+          "rel32",
+          "?SetStageDiffuseModulate@FD3DRenderInterface@@QAEXPAUFD3DStageState@@H@Z"
+        ],
+        [
+          3683,
+          "rel32",
+          "?SetStageCurrentModulate@FD3DRenderInterface@@QAEXPAUFD3DStageState@@H@Z"
+        ],
+        [
+          3767,
+          "rel32",
+          "?SetStageLightmap@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAVFD3DTexture@@@Z"
+        ],
+        [
+          3810,
+          "rel32",
+          "??0FModifierInfo@@QAE@XZ"
+        ],
+        [
+          3839,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          3903,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          3972,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          3998,
+          "rel32",
+          "?CheckMaterial@?$@VUConstantMaterial@@@@YAPAVUConstantMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          4246,
+          "rel32",
+          "?CheckMaterial@?$@VUVertexColor@@@@YAPAVUVertexColor@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          4310,
+          "rel32",
+          "?SetStageVertexColor@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAVUVertexColor@@@Z"
+        ],
+        [
+          4389,
+          "rel32",
+          "?Get@FD3DMaterialStateArray@@QAEPAVFD3DMaterialState@@PAV2@@Z"
+        ],
+        [
+          4480,
+          "rel32",
+          "??0FModifierInfo@@QAE@XZ"
+        ],
+        [
+          4509,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          4562,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          4632,
+          "rel32",
+          "?SetMaterialStages@FD3DRenderInterface@@QAEHPAVUMaterial@@AAH11UFModifierInfo@@HH@Z"
+        ],
+        [
+          4704,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          4778,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          4823,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          4896,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          5029,
+          "rel32",
+          "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          5054,
+          "rel32",
+          "?CheckMaterial@?$@VUConstantMaterial@@@@YAPAVUConstantMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z"
+        ],
+        [
+          5119,
+          "rel32",
+          "?Get@FD3DMaterialStateArray@@QAEPAVFD3DMaterialState@@PAV2@@Z"
+        ],
+        [
+          5246,
+          "rel32",
+          "?SetMaterialStages@FD3DRenderInterface@@QAEHPAVUMaterial@@AAH11UFModifierInfo@@HH@Z"
+        ],
+        [
+          5339,
+          "rel32",
+          "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z"
+        ],
+        [
+          5411,
+          "rel32",
+          "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z"
+        ],
+        [
+          5613,
+          "abs",
+          "$cases_0"
+        ],
+        [
+          6421,
+          "rel32",
+          "?SetStageTextureFactor@FD3DRenderInterface@@QAEXPAUFD3DStageState@@@Z"
+        ]
+      ],
+      "symbols": {
+        "?SetMaterialStages@FD3DRenderInterface@@QAEHPAVUMaterial@@AAH11UFModifierInfo@@HH@Z": 268456288,
+        "?SetStageDiffuseModulate@FD3DRenderInterface@@QAEXPAUFD3DStageState@@H@Z": 268453584,
+        "?SetStageLightmap@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAVFD3DTexture@@@Z": 268453488,
+        "?SetStageCurrentModulate@FD3DRenderInterface@@QAEXPAUFD3DStageState@@H@Z": 268453632,
+        "?Get@FD3DMaterialStateArray@@QAEPAVFD3DMaterialState@@PAV2@@Z": 268450528,
+        "?SetStageLightmapAlone@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAVFD3DTexture@@H@Z": 268453776,
+        "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": 268460624,
+        "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z": 268453280,
+        "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z": 268454864,
+        "?SetStageEnvironment@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z": 268453888,
+        "?CheckMaterial@?$@VUTexture@@@@YAPAVUTexture@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": 268463632,
+        "?Scale@UnnamedTransform_6cdd0@@QAEXM@Z": 268456096,
+        "?SetDetailStage@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@AAH11UFModifierInfo@@H@Z": 268455440,
+        "?CheckMaterial@?$@VUConstantMaterial@@@@YAPAVUConstantMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": 268462880,
+        "?SetFramebufferBlending@FD3DRenderInterface@@QAEXPAUFModifierInfo@@@Z": 268454080,
+        "?SetStageSpecular@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@HH@Z": 268453936,
+        "??0FModifierInfo@@QAE@XZ": 268456000,
+        "?CheckMaterial@?$@VUVertexColor@@@@YAPAVUVertexColor@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": 268461376,
+        "?SetStageVertexColor@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAVUVertexColor@@@Z": 268454048,
+        "$cases_0": 268446096,
+        "?SetStageTextureFactor@FD3DRenderInterface@@QAEXPAUFD3DStageState@@@Z": 268453696
+      },
+      "tables": {
+        "$cases_0": 7
+      }
+    },
+    "ltcg_callees": [
+      "versus-d3d-render-interface-cache-texture",
+      "versus-vd-68e50",
+      "versus-vd-6cdd0"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-d3d-lit-specular-material",
+        "inputs": [
+          "src/versus_d3d_lit_specular_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_lit_specular_material_ctx.obj src/versus_d3d_lit_specular_material.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-stage-texture",
+        "inputs": [
+          "src/versus_d3d_stage_texture.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_stage_texture_ctx.obj src/versus_d3d_stage_texture.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-stage-setup",
+        "inputs": [
+          "src/versus_d3d_stage_setup.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_stage_setup_ctx.obj src/versus_d3d_stage_setup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-modifier-setup",
+        "inputs": [
+          "src/versus_d3d_modifier_setup.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_modifier_setup_ctx.obj src/versus_d3d_modifier_setup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-detail-stage",
+        "inputs": [
+          "src/versus_d3d_detail_stage.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_detail_stage_ctx.obj src/versus_d3d_detail_stage.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-material-stages",
+        "inputs": [
+          "src/versus_d3d_material_stages.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_material_stages_ctx.obj src/versus_d3d_material_stages.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-material-lookup",
+        "inputs": [
+          "src/versus_d3d_material_lookup.cpp",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_material_lookup_ctx.obj src/versus_d3d_material_lookup.cpp"
+      },
+      {
+        "id": "ctx-versus-d3d-bitmap-material",
+        "inputs": [
+          "src/versus_d3d_bitmap_material.cpp",
+          "src/versus_d3d_material_stages.h",
+          "src/versus_d3d_material_types.h",
+          "src/versus_d3d_material_state.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_d3d_bitmap_material_ctx.obj src/versus_d3d_bitmap_material.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "4868c2af162c8a648a76607ff16ec5593d485b192f05f737ff282bfb2a0931fd",
+      "inputs_sha256": "5ffd8c567b767fc57141460fdf67a61823857f83de26c4a1cd34ca8c763313fd"
     }
   }
 ]

@@ -36,7 +36,7 @@ INT WListBox::SetCurrent(INT Index, UBOOL bScrollIntoView)
         return Result;
     } else {
         INT Result = SendMessageX(*this, LB_SETCURSEL, Index, 0);
-        SendMessageX(*this, LB_SETCARETINDEX, Index, bScrollIntoView);
+        SetCaret(Index, bScrollIntoView);
         return Result;
     }
 }

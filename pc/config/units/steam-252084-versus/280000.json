@@ -5020,6 +5020,50 @@
     }
   },
   {
+    "id": "versus-d3dx-assemble-shader",
+    "offset": 2650880,
+    "size": 100,
+    "inputs": [
+      "src/versus_d3dx_assemble_shader.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "_D3DXAssembleShader@24",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /Oi /c /Folocal/versus_d3dx_assemble_shader_70soi.obj src/versus_d3dx_assemble_shader.cpp",
+    "identification": "D3DXAssembleShader: name and argument count from the known symbol _D3DXAssembleShader@24; it builds the assembler on the stack and runs it",
+    "link_bindings": {
+      "??0CShaderAssembler@@QAE@XZ": {
+        "va": 280537182,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Assemble@CShaderAssembler@@QAEJPBDI0KKPAPAUID3DXBuffer@@11@Z": {
+        "va": 280545922,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1CShaderAssembler@@QAE@XZ": {
+        "va": 280537336,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "cb837e2ebcc189339084980014c45bd9e8125e421940902f886ccb60ceb59975",
+      "inputs_sha256": "b7ce405c695bbd704cf3f771004d2931d17fa726751513026dc7a9128117528e"
+    }
+  },
+  {
     "id": "versus-d3dx-287364",
     "offset": 2650980,
     "size": 45,
@@ -5797,6 +5841,39 @@
     "match": {
       "bytes_sha256": "5e542c4586bb5ec8e20ed723dcd8752431c7bc9dff7378810ef159001939a0d1",
       "inputs_sha256": "4f49fbb5280dc1c22eb0bb48afd9d1ccb04b9381feedb31caf36c44805d19e26"
+    }
+  },
+  {
+    "id": "versus-d3dx-matrix-inverse-scalar",
+    "offset": 2654575,
+    "size": 909,
+    "inputs": [
+      "src/versus_d3dx_matrix_inverse.cpp",
+      "src/d3dx_math_types.h"
+    ],
+    "rebuilt_symbol": "?c_D3DXMatrixInverse@@YGPAUD3DXMATRIX@@PAU1@PAMPBU1@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_d3dx_matrix_inverse_70s.obj src/versus_d3dx_matrix_inverse.cpp",
+    "identification": "scalar c_D3DXMatrixInverse, slot 18 of the D3DX fast table: adjugate from 2-by-2 minors, returns null when the reciprocal determinant is not finite; name from the known symbol",
+    "system_headers": {
+      "float.h": "0edf1f2ae0b5ba7b684d83beeb02bb33dca0f57f0894927da966ce83d5c38b8a"
+    },
+    "link_bindings": {
+      "__finite": {
+        "va": 280769820,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "047d6e4e87426e40a5fed1886527aaedaf364837c53d986681e4d890b3b56d9f",
+      "inputs_sha256": "2bc72efa9c1b525fa6a6885e4d33a765e13ca73d57c631a02a2f81bdbd55aa0f"
     }
   },
   {
@@ -6896,6 +6973,30 @@
     "match": {
       "bytes_sha256": "431d0f2aa2c8ec9127468dd5a83ab16511b470bf890ff112f4b1d541a8fdca7d",
       "inputs_sha256": "cc30a93f6e04532d10265357900fbe8e70199b3e59202e603c4e6582ed993fd7"
+    }
+  },
+  {
+    "id": "versus-d3dx-plane-transform-scalar",
+    "offset": 2659366,
+    "size": 159,
+    "inputs": [
+      "src/versus_d3dx_plane_transform.cpp",
+      "src/d3dx_math_types.h"
+    ],
+    "rebuilt_symbol": "?c_D3DXPlaneTransform@@YGPAUD3DXPLANE@@PAU1@PBU1@PBUD3DXMATRIX@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_d3dx_plane_transform_70s.obj src/versus_d3dx_plane_transform.cpp",
+    "identification": "scalar c_D3DXPlaneTransform, slot 34 of the D3DX fast table: multiplies the plane by the matrix; name from the known symbol",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "30dd1b68a0439a3469e88255bb6443444434877caba5e20d513685a713265b4e",
+      "inputs_sha256": "2b15ca4b52cf946395c0e5f4b43f7fd359295a27039d7e049f741f9f58cdfe22"
     }
   },
   {
@@ -9343,6 +9444,978 @@
     "match": {
       "bytes_sha256": "04b8e5629a2a616fc834bfa0e772d7d46210b32d83b19c70636b4cfa3a6b1e63",
       "inputs_sha256": "9b253b949e2e124f0753f14d18b4eb24708fbb46f627eeb07ba50154eca42185"
+    }
+  },
+  {
+    "id": "versus-d3dx-shader-assembler-constructor",
+    "offset": 2664542,
+    "size": 154,
+    "inputs": [
+      "src/versus_d3dx_shader_assembler.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "??0CShaderAssembler@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "$L2330": {
+        "va": 280796884,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__EH_prolog": {
+        "va": 280769828,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0CD3DXSzStack@@QAE@XZ": {
+        "va": 280547844,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0CD3DXDwStack@@QAE@XZ": {
+        "va": 280547652,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GShaderAssembler@@3PAVCShaderAssembler@@A": {
+        "va": 281500816,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "c50906ff9718aaca7a9993dc65f07bc59670e4933aaaee71b5c422c30ce144b1",
+      "inputs_sha256": "4c521943ce01598649689dd6eeb7baadb0cd1a8a6bf59d15b1f8a1db7fd72fab"
+    }
+  },
+  {
+    "id": "versus-d3dx-shader-assembler-destructor",
+    "offset": 2664696,
+    "size": 128,
+    "inputs": [
+      "src/versus_d3dx_shader_assembler.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "??1CShaderAssembler@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "$L2348": {
+        "va": 280796884,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__EH_prolog": {
+        "va": 280769828,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1CD3DXSzStack@@QAE@XZ": {
+        "va": 280547863,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1CD3DXDwStack@@QAE@XZ": {
+        "va": 280547668,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "fcb7f2834b4b27ca24e096e9a276717bc3fed3f32a1fbe3ed76f2ffd0e26e2b3",
+      "inputs_sha256": "7cb7e672a0650782d0fad413a300172ba93fdbb26cf07f7e2726c54e51745bb7"
+    }
+  },
+  {
+    "id": "versus-d3dx-shader-assembler-error",
+    "offset": 2664824,
+    "size": 135,
+    "inputs": [
+      "src/versus_d3dx_shader_assembler.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?Error@CShaderAssembler@@SAXPAV1@PBDZZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "__vsnprintf": {
+        "va": 280508664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0BN@BDCKJMH@?$CFs?$CI?$CFd?$CJ?5?3?5?$CIAssembly?5Error?$CJ?5?$CFs?$AA@": {
+        "va": 280935876,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__snprintf": {
+        "va": 280509000,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Push@CD3DXSzStack@@QAEJPAD@Z": {
+        "va": 280547912,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7c975db3344472bc421a710b105d70ab364ff794f3b4ad1db344cb71f01855ab",
+      "inputs_sha256": "38b7d6b84d499ea19501e2338557ed1d63b9e390b5a819ed9f8a52b9b818ec35"
+    }
+  },
+  {
+    "id": "versus-d3dx-shader-assembler-write-mask",
+    "offset": 2666774,
+    "size": 169,
+    "inputs": [
+      "src/versus_d3dx_shader_assembler.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?GetWriteMask@CShaderAssembler@@QAEKPBD@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "??_C@_0BC@OLOFEEHK@invalid?5mask?5?8?$CFs?8?$AA@": {
+        "va": 280936316,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Error@CShaderAssembler@@SAXPAV1@PBDZZ": {
+        "va": 280537464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "56d75627f0029a439bd056ff13f4fc21bc63103d655f2e3f34f799ed40aff204",
+      "inputs_sha256": "1092be7aca100058d03d7fa89ee7041556a7a97f77dca37492adaa1309cb86e5"
+    }
+  },
+  {
+    "id": "versus-d3dx-shader-assembler-swizzle",
+    "offset": 2666943,
+    "size": 161,
+    "inputs": [
+      "src/versus_d3dx_shader_assembler.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?GetSwizzle@CShaderAssembler@@QAEKPBD@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "??_C@_0BF@HCOGMEGH@invalid?5swizzle?5?8?$CFs?8?$AA@": {
+        "va": 280936336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Error@CShaderAssembler@@SAXPAV1@PBDZZ": {
+        "va": 280537464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2fd6857a753f12f757c5496d2507eec4c8dd8e9283f6f4c48c341df453eb428f",
+      "inputs_sha256": "0d02b90ed7f43edc96c30243d151931db1e1a50a53528a0ea6308ee4e1533c49"
+    }
+  },
+  {
+    "id": "versus-d3dx-shader-assembler-register",
+    "offset": 2667104,
+    "size": 989,
+    "inputs": [
+      "src/versus_d3dx_shader_assembler.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?GetRegister@CShaderAssembler@@QAEKPADKH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "_isalpha": {
+        "va": 280769866,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_isdigit": {
+        "va": 280769860,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_05FLDOPDPI@_bias?$AA@": {
+        "va": 280936528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_04KFCDACOJ@_bx2?$AA@": {
+        "va": 280936520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03PKEHFCIO@_x2?$AA@": {
+        "va": 280936516,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03NHNLMNJH@_dz?$AA@": {
+        "va": 280936512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03FFMAFFMO@_db?$AA@": {
+        "va": 280936508,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03GCHFLDNK@_dw?$AA@": {
+        "va": 280936504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03HOONAGAN@_da?$AA@": {
+        "va": 280936500,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_atoi": {
+        "va": 280508970,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_01MHEDDDHA@v?$AA@": {
+        "va": 280936496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_01KDCPPGHE@r?$AA@": {
+        "va": 280936492,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_01PAPGNFGE@c?$AA@": {
+        "va": 280936488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_01PFHFFBPC@t?$AA@": {
+        "va": 280936484,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_04KOCLEBPE@oPos?$AA@": {
+        "va": 280936476,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_04LOFIANGF@oPts?$AA@": {
+        "va": 280936468,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_04PFPHJOOC@oFog?$AA@": {
+        "va": 280936460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_01MCMALHOG@a?$AA@": {
+        "va": 280936456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_02NHCACAPB@oD?$AA@": {
+        "va": 280936452,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_02JNOCDCKA@oT?$AA@": {
+        "va": 280936448,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0BG@CDEBKFJO@invalid?5register?5?8?$CFs?8?$AA@": {
+        "va": 280936424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Error@CShaderAssembler@@SAXPAV1@PBDZZ": {
+        "va": 280537464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CB@OLJIFADM@invalid?5register?5?8?$CFs?$FLa0?4x?5?$CL?5?$CFd?$FN?8@": {
+        "va": 280936388,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0BK@LGANAEDG@invalid?5register?5?8?$CFs?$FL?$CFd?$FN?8?$AA@": {
+        "va": 280936360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6abb64f069fcf39b7719fc983eb8e9255f7d7ff72a4745d7dd85e8c4eec609fc",
+      "inputs_sha256": "a013fe511d3520b1951301aab2c6618c364d7e3c44a588f0ef309d7942e9d077"
+    }
+  },
+  {
+    "id": "versus-d3dx-shader-assembler-define-constant",
+    "offset": 2668093,
+    "size": 169,
+    "inputs": [
+      "src/versus_d3dx_shader_assembler.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?DefineConstant@CShaderAssembler@@QAEXKPBK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "??_C@_0BB@DKNONOPK@invalid?5constant?$AA@": {
+        "va": 280936536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Error@CShaderAssembler@@SAXPAV1@PBDZZ": {
+        "va": 280537464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Push@CD3DXDwStack@@QAEJK@Z": {
+        "va": 280547682,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6b2c97ec5f1bc979e01dbf7824dbb24063dc1caf531ae13ad1f274e9134fab49",
+      "inputs_sha256": "3383bca82d391ca02dacd3c1fd16e28ff6220ab3c9e5b1321be16150eb215efc"
+    }
+  },
+  {
+    "id": "versus-d3dx-shader-assembler-emit-source",
+    "offset": 2668262,
+    "size": 214,
+    "inputs": [
+      "src/versus_d3dx_shader_assembler.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?EmitSource@CShaderAssembler@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "?Push@CD3DXDwStack@@QAEJK@Z": {
+        "va": 280547682,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d9f0b097c8037756ccc965a518bb6e541a820020a3b2534e01667bbc559f9c15",
+      "inputs_sha256": "2bc0de786502f90f4b3dc2e250277b4f6777a70c070d473d3e4078edaa4a2f2b"
+    }
+  },
+  {
+    "id": "versus-d3dx-shader-assembler-emit-line",
+    "offset": 2668476,
+    "size": 369,
+    "inputs": [
+      "src/versus_d3dx_shader_assembler.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?EmitLine@CShaderAssembler@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "?Push@CD3DXDwStack@@QAEJK@Z": {
+        "va": 280547682,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "ed09adbdcaeb2773757375df611e2290c995c41954f181260377964d8a2fdbf7",
+      "inputs_sha256": "10e3860d86231eafb5cddfadc0d8f7504f5973d75132b6ff2aa2544a60698229"
+    }
+  },
+  {
+    "id": "versus-d3dx-shader-assembler-production",
+    "offset": 2670088,
+    "size": 1996,
+    "inputs": [
+      "src/versus_d3dx_shader_assembler.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?Production@CShaderAssembler@@QAEXK@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "?Pop@CD3DXDwStack@@QAEJPAK@Z": {
+        "va": 280547792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0BA@HADFIBON@invalid?5version?$AA@": {
+        "va": 280936940,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Error@CShaderAssembler@@SAXPAV1@PBDZZ": {
+        "va": 280537464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DefineConstant@CShaderAssembler@@QAEXKPBK@Z": {
+        "va": 280540733,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Push@CD3DXDwStack@@QAEJK@Z": {
+        "va": 280547682,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Pop@CD3DXSzStack@@QAEJPAPAD@Z": {
+        "va": 280547792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetWriteMask@CShaderAssembler@@QAEKPBD@Z": {
+        "va": 280539414,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0DA@IEBFGCLK@Negate?5and?5divide?5modifiers?5cann@": {
+        "va": 280936892,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CL@DIIPPLJG@complement?5not?5supported?5in?5vert@": {
+        "va": 280936848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CP@LILJCPPC@complement?5cannot?5be?5used?5with?5o@": {
+        "va": 280936800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetSwizzle@CShaderAssembler@@QAEKPBD@Z": {
+        "va": 280539583,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetRegister@CShaderAssembler@@QAEKPADKH@Z": {
+        "va": 280539744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??3@YAXPAX@Z": {
+        "va": 279251072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0N@MNJHOOI@syntax?5error?$AA@": {
+        "va": 280936784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CF@GFHCMKJJ@illegal?5register?5in?5index?5expres@": {
+        "va": 280936744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0DB@DKAPLPGN@a0?4x?5can?5only?5appear?5once?5in?5an?5@": {
+        "va": 280936692,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?EmitLine@CShaderAssembler@@QAEXXZ": {
+        "va": 280541116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@4f800000": {
+        "va": 281086500,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Push@CD3DXSzStack@@QAEJPAD@Z": {
+        "va": 280547912,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_atoi": {
+        "va": 280508970,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_02NJPGOMH@?$CFf?$AA@": {
+        "va": 280936688,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_sscanf": {
+        "va": 280769884,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetLastError@CD3DXSzStack@@QAEJXZ": {
+        "va": 280548091,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetLastError@CD3DXDwStack@@QAEJXZ": {
+        "va": 280548091,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0BN@CFIOMDHG@Internal?5assembler?5error?$CB?5?$CFd?$AA@": {
+        "va": 280936656,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d6e45049b9f36c8b48eb9f33f40a2fcdaf5c1ad382b86451009673ad6ba89c75",
+      "inputs_sha256": "2db742042587ec4f4edf69ee9cc20650580fac322ed3ba73cbc9bc6faa1dfd1c"
+    }
+  },
+  {
+    "id": "versus-d3dx-shader-assembler-yyparse",
+    "offset": 2672084,
+    "size": 1198,
+    "inputs": [
+      "src/versus_d3dx_shader_assembler.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?yyparse@@YAHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "?yynerrs@@3HA": {
+        "va": 281500808,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yyerrflag@@3HA": {
+        "va": 281500804,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yyssp@@3PAFA": {
+        "va": 281500796,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yyss@@3PAFA": {
+        "va": 281499784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yyvsp@@3PAHA": {
+        "va": 281500792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yyvs@@3PAHA": {
+        "va": 281497784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yychar@@3HA": {
+        "va": 281500800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yydefred@@3PAFA": {
+        "va": 281264664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GShaderAssembler@@3PAVCShaderAssembler@@A": {
+        "va": 281500816,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Lex@CShaderAssembler@@QAEHXZ": {
+        "va": 280541485,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yysindex@@3PAFA": {
+        "va": 281264904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yycheck@@3PAFA": {
+        "va": 281265872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yytable@@3PAFA": {
+        "va": 281265344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yylval@@3HA": {
+        "va": 281500784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yyrindex@@3PAFA": {
+        "va": 281265104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yylen@@3PAFA": {
+        "va": 281264560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yyval@@3HA": {
+        "va": 281500788,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Production@CShaderAssembler@@QAEXK@Z": {
+        "va": 280542728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yylhs@@3PAFA": {
+        "va": 281264456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yygindex@@3PAFA": {
+        "va": 281265300,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yydgoto@@3PAFA": {
+        "va": 281264860,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0N@MNJHOOI@syntax?5error?$AA@": {
+        "va": 280936784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Error@CShaderAssembler@@SAXPAV1@PBDZZ": {
+        "va": 280537464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0BE@CHCCDJIL@yacc?5stack?5overflow?$AA@": {
+        "va": 280936956,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "4a807e1c2f606b0cf0c7dd39cf3401b74fba7b83cdd3d778f69ffc85ec09f4c6",
+      "inputs_sha256": "2dce753996aadb01bccc7bba4f92110bfdeb78c9f31c5d40b566c6b0afa3dc1c"
+    }
+  },
+  {
+    "id": "versus-d3dx-shader-assembler-assemble",
+    "offset": 2673282,
+    "size": 1039,
+    "inputs": [
+      "src/versus_d3dx_shader_assembler.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?Assemble@CShaderAssembler@@QAEJPBDI0KKPAPAUID3DXBuffer@@11@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "$L2543": {
+        "va": 280796914,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__EH_prolog": {
+        "va": 280769828,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?EmitSource@CShaderAssembler@@QAEXXZ": {
+        "va": 280540902,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_setlocale": {
+        "va": 280769896,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__strdup": {
+        "va": 280769890,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_01GFHCPBMG@C?$AA@": {
+        "va": 280937068,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?yyparse@@YAHXZ": {
+        "va": 280544724,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_free": {
+        "va": 280507978,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??2@YAPAXI@Z": {
+        "va": 277889760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0CD3DXBuffer@@QAE@XZ": {
+        "va": 280548554,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Pop@CD3DXDwStack@@QAEJPAK@Z": {
+        "va": 280547792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CE@DCMOJBEO@D3DX8?5Shader?5Assembler?5Version?50@": {
+        "va": 280937032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_08MGNLGFIP@d3d8?4dll?$AA@": {
+        "va": 280937020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__GetModuleHandleA@4": {
+        "va": 280883528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__LoadLibraryA@4": {
+        "va": 280883524,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0BE@NEMHJEKI@ValidatePixelShader?$AA@": {
+        "va": 280937000,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__GetProcAddress@8": {
+        "va": 281496480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0BF@KGBNOCOP@ValidateVertexShader?$AA@": {
+        "va": 280936976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Push@CD3DXSzStack@@QAEJPAD@Z": {
+        "va": 280547912,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__GetProcessHeap@0": {
+        "va": 280883636,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__HeapFree@12": {
+        "va": 280883420,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GenerateStringBuffer@CD3DXSzStack@@QAEJPAPAUID3DXBuffer@@@Z": {
+        "va": 280548099,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5900f8f9acdf19d5d8fa4ac4896779ad161702da814498f73807ee1acf5310de",
+      "inputs_sha256": "142d1de79c627ea807d174bbd2133c85ded2261a71efbc41e94ae5ab87131892"
     }
   },
   {

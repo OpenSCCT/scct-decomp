@@ -18,6 +18,8 @@ void UGameServiceSubsystem::CreateMatch(INT A, FString B, FString C, INT D)
         Client->MatchInfo.bPassword = 1;
     else
         Client->MatchInfo.bPassword = 0;
+    // FAKEMATCH: the original is most likely an inlined setter of the client's state (0x16c66d). A
+    // plain store through Client gives other registers.
     FGameServiceClient *Service = Client;
     Service->unk_157c = STATE_HOSTING;
     Client->MatchInfo.unk_cc = Client->GetFinishedPercent();

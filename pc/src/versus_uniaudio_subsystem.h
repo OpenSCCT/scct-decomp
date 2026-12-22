@@ -65,6 +65,7 @@ public:
     ~TSArray() { FSArray::Remove(0, ArrayNum, sizeof(T)); }
     T &operator()(INT i) { return *(T *)((BYTE *)Data + i * sizeof(T)); }
     INT Num() const { return ArrayNum; }
+    // FAKEMATCH: the original is FSArray::Add(Count, sizeof(T)), which the link expands here.
     INT Add(INT Count = 1)
     {
         INT Index = ArrayNum;
@@ -76,6 +77,8 @@ public:
             Data = GMalloc->Realloc(Data, Bytes, FSArray_Tag);
         return Index;
     }
+    // FAKEMATCH: the original is a plain inline member. FSoundDevice::AllocateStream (0x20d110)
+    // matches only with this keyword.
     __forceinline INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
     void Remove(INT Index)
     {
@@ -221,6 +224,8 @@ public:
 struct FSoundSequence;
 
 // The sounds a sound object chooses from. The accessor stays a call in the executable.
+// FAKEMATCH: the original is the plain TArray<USound *>. The specialization keeps operator() out
+// of line.
 template<> class TArray<USound *> : public FArray {
 public:
     USound *&operator()(INT Index);     // RVA 0xe59f0

@@ -236,11 +236,12 @@ void UESoftBody::UpdateAttachments()
     }
 }
 
-// Scaffolding for the link, not part of the unit. MoveActor stands in for the real one (RVA 0x11b780):
-// the link has to see that it does not keep the address of the step it is given.
+// Scaffolding for the link, not part of the unit.
 void Escape(void *);
 FLOAT UseMove(const FVector &Delta, const FRotator &Rotation, UBOOL A, UBOOL B, UBOOL C, UBOOL D,
               UBOOL E);
+// FAKEMATCH: the original is ULevel::MoveActor (0x11b780). This body is invented so that the link
+// sees that the address of the step is not kept.
 __declspec(noinline) UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta,
                                              const FRotator &NewRotation, FCheckResult &Hit,
                                              UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases,

@@ -5,7 +5,8 @@
 #include "versus_ubi_client.h"
 
 // The CD key library.
-int __stdcall UnkFunc_10b357b0(void *Client, void *Game, const FAuthId *AuthId, const ANSICHAR *Name, INT Version);
+int __stdcall UnkFunc_10b357b0(void *Client, void *Game, const FAuthId *AuthId,
+                               const ANSICHAR *Name, INT Version);
 int __stdcall UnkFunc_10b357c0(void *Client, void *Game, const FAuthId *AuthId);
 int __stdcall UnkFunc_10b357d0(void *Client, void *Game, const FAuthId *AuthId, INT State);
 
@@ -39,7 +40,7 @@ void FUbiClient::AnswerAuthState(INT Unused, const FAuthId *InAuthId)
             }
         }
     }
-    UnkFunc_10b357d0(CDKeyClient, CDKeyGame, InAuthId, Answer);
+    UnkFunc_10b357d0(CDKeyClient, &CDKeyServer, InAuthId, Answer);
 }
 
 // FUbiClient::RefuseCDKey: removes the player whose CD key the service refused.
@@ -76,11 +77,11 @@ void FUbiClient::CheckWaitingCDKeys()
 {
     for (INT i = 0; i < Players.Num(); i++) {
         if (Players(i).AuthState == 2) {
-            UnkFunc_10b357c0(CDKeyClient, CDKeyGame, &Players(i).AuthId);
+            UnkFunc_10b357c0(CDKeyClient, &CDKeyServer, &Players(i).AuthId);
             Players(i).AuthState = 1;
         }
     }
-    UnkFunc_10b357c0(CDKeyClient, CDKeyGame, &AuthId);
+    UnkFunc_10b357c0(CDKeyClient, &CDKeyServer, &AuthId);
     UnkFunc_10a708a0();
 }
 
@@ -96,7 +97,7 @@ void FUbiClient::SetAuthId(const FAuthId *InAuthId)
     AuthId = *InAuthId;
     if (bAuthIdPending) {
         DisconnectedPlayers &= ~1;
-        UnkFunc_10b357b0(CDKeyClient, CDKeyGame, InAuthId, UBI_CD_KEY_GAME_NAME, 3);
+        UnkFunc_10b357b0(CDKeyClient, &CDKeyServer, InAuthId, UBI_CD_KEY_GAME_NAME, 3);
         bAuthIdPending = 0;
     }
 }
@@ -133,7 +134,7 @@ void FUbiClient::CheckCDKey(const FAuthId *InAuthId)
             return;
         }
     }
-    UnkFunc_10b357c0(CDKeyClient, CDKeyGame, InAuthId);
+    UnkFunc_10b357c0(CDKeyClient, &CDKeyServer, InAuthId);
 }
 
 // FUbiClient::GetGlobalIdText
@@ -146,7 +147,8 @@ struct FCDKeyHeader { BYTE unk_0[4]; BYTE Kind; BYTE unk_5; _WORD Code; };
 void ReportCDKeyError(FUbiClient *Client, INT Code);
 // Scaffolding for the link, not part of the unit.
 static FUbiClient *GUbiClient;
-void __stdcall Driver_Status(FCDKeyHeader *Header, INT B, FAuthId *InAuthId, INT Result, FGlobalId *InGlobalId)
+void __stdcall Driver_Status(FCDKeyHeader *Header, INT B, FAuthId *InAuthId, INT Result,
+                             FGlobalId *InGlobalId)
 {
     FAuthId Own;
     FUbiClient *Client = GUbiClient;
@@ -186,9 +188,13 @@ void __stdcall Driver_Status(FCDKeyHeader *Header, INT B, FAuthId *InAuthId, INT
     if (bOwn) ReportCDKeyError(Client, 0x9e);
     else Client->RefuseCDKey(InAuthId, 2);
 }
-void __stdcall Driver_Question(INT A, FAuthId *InAuthId) { GUbiClient->AnswerAuthState(A, InAuthId); }
+void __stdcall Driver_Question(INT A, FAuthId *InAuthId)
+{
+    GUbiClient->AnswerAuthState(A, InAuthId);
+}
 void Driver_Set(FUbiClient *C) { GUbiClient = C; }
-void Driver_CDKeys(FUbiClient *Client, FAuthId *AuthId, FGlobalId *GlobalId, INT *Values, FString *Texts)
+void Driver_CDKeys(FUbiClient *Client, FAuthId *AuthId, FGlobalId *GlobalId, INT *Values,
+                   FString *Texts)
 {
     for (INT i = 0; i < 2; i++) {
         Values[0] = Client->GetAuthState(Texts[0]);

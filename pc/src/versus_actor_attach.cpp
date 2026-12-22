@@ -24,8 +24,8 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-// (0, 0, 1), which the retail code reaches through a pointer as it does imported data
-__declspec(dllimport) extern const FVector UnitZVector;
+// The pointer at 0x10ccacbc to (0, 0, 1). The name is invented.
+extern const FVector *GMath_UnitZ;
 
 // AActor::AttachToBone
 UBOOL AActor::AttachToBone(AActor *Attachment, FName BoneName)
@@ -34,7 +34,7 @@ UBOOL AActor::AttachToBone(AActor *Attachment, FName BoneName)
         if (Mesh->MeshGetInstance(this)->FindBoneIndex(BoneName) > -1 && Attachment
             && Attachment->IsValid()) {
             Attachment->AttachmentBone = BoneName;
-            Attachment->SetBase(this, UnitZVector, 1);
+            Attachment->SetBase(this, *GMath_UnitZ, 1);
             return 1;
         }
     }
@@ -42,7 +42,9 @@ UBOOL AActor::AttachToBone(AActor *Attachment, FName BoneName)
 }
 
 // Scaffolding for the link, not part of the unit.
+void Escape(void *);
 void Driver_AttachToBone(AActor *Actor, AActor *Attachment, FName BoneName)
 {
+    Escape(&GMath_UnitZ);
     Actor->AttachToBone(Attachment, BoneName);
 }

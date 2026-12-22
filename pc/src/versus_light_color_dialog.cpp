@@ -28,8 +28,9 @@ extern "C" __declspec(dllimport) INT __stdcall ChooseColorW(tagCHOOSECOLORW *Cho
 
 extern COLORREF CustomColors[16];
 
-// FTreeItem::OnChooseColor: the colour dialog opens on the light's colour and its choice becomes
-// the hue, saturation and brightness of the item's children.
+// FTreeItem::OnChooseColor: the colour dialog opens on the light's colour and its choice goes
+// to the item's children. Retail gives LightSaturation the lightness (Z) that RGBToHSV returns and
+// LightBrightness the saturation (Y).
 void FTreeItem::OnChooseColor()
 {
     Collapse();

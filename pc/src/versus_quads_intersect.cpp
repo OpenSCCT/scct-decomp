@@ -20,15 +20,14 @@ struct FVector {
 };
 
 // The range of four points along an axis (0x510f0), defined here so that the link gives it the
-// convention of the executable. It is compared on its own elsewhere.
+// convention of the executable. Its own bytes are compared in versus_vd3_item_0207.cpp, which
+// spells two of the products differently for their operand order. The name is invented.
 __declspec(noinline) void ProjectPoints_510f0(const FVector &Axis, const FVector *Points,
                                               FLOAT &Min, FLOAT &Max)
 {
     FLOAT Dots[4];
-    Dots[0] = Points[0] | Axis;
-    Dots[1] = Points[1].X * Axis.X + Points[1].Y * Axis.Y + Points[1].Z * Axis.Z;
-    Dots[2] = Points[2].X * Axis.X + Points[2].Y * Axis.Y + Points[2].Z * Axis.Z;
-    Dots[3] = Points[3] | Axis;
+    for (INT p = 0; p < 4; p++)
+        Dots[p] = Points[p] | Axis;
     Max = Min = Dots[0];
     for (INT i = 1; i < 4; i++) {
         if (Dots[i] < Min)

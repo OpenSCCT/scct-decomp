@@ -12,18 +12,20 @@ void FUbiClient::NameBanned(const ANSICHAR *Name)
 {
     INT Index = -1;
     for (INT i = 0; i < BannedNames.Num(); i++) {
-        if (appStricmp(appFromAnsi(Name, 0), BannedNames(i).Name) == 0) {
+        if (appStricmp(appAnsiToText(Name, 0), BannedNames(i).Name) == 0) {
             Index = i;
             break;
         }
     }
     if (Index == -1) {
+        // FAKEMATCH: the original is most likely BannedNames.AddZeroed(). That form stays a call
+        // here, where retail has the two steps inline.
         FArray *Names = &BannedNames;
         INT New = Names->Add(1, sizeof(FUbiBannedName));
         Names->ZeroItems(New, 1, sizeof(FUbiBannedName));
         Index = New;
     }
-    appStrncpy(BannedNames(Index).Name, appFromAnsi(Name, 0), BANNED_NAME_LENGTH);
+    appStrncpy(BannedNames(Index).Name, appAnsiToText(Name, 0), BANNED_NAME_LENGTH);
     bEvents[4] = 1;
 }
 

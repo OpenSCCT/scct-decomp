@@ -149,7 +149,9 @@ public:
 class FCollisionOctreeA {
 public:
     void AddActor(class AActor *Actor);                     // RVA 0x1198a0
-    void __stdcall RemoveActor(class AActor *Actor);        // RVA 0x119a20
+    // FAKEMATCH: the original is an ordinary member (0x119a20); __stdcall stands for the convention
+    // the link chose for it.
+    void __stdcall RemoveActor(class AActor *Actor);
 };
 
 class ULevel : public UObject {
@@ -341,6 +343,8 @@ FMatrix &AActor::LocalToWorld(FMatrix &Result) const
     return Result;
 }
 
+// FAKEMATCH: the original is 0x1198a0, matched in versus_vd9_item_0377.cpp. This body only gives
+// the call its register convention. FilterActor and the conditions are invented.
 void FilterActor(AActor *Actor, FCollisionOctreeA *Hash, const FBox &Box);
 void FCollisionOctreeA::AddActor(AActor *Actor)
 {

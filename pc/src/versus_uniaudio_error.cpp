@@ -3,8 +3,7 @@
 
 extern UUNIAudioSubsystem *GVoiceEngine;                // the sound subsystem in use
 
-// The DirectSound results looked at, by their published names. The executable shows the last four.
-// guess: three smaller ones come before them, which is what the order of the tests needs.
+// The DirectSound results looked at, by their published names. The executable tests the last four.
 #define DSERR_UNSUPPORTED    ((HRESULT)0x80004001)
 #define DSERR_GENERIC        ((HRESULT)0x80004005)
 #define DSERR_NOAGGREGATION  ((HRESULT)0x80040110)
@@ -13,8 +12,10 @@ extern UUNIAudioSubsystem *GVoiceEngine;                // the sound subsystem i
 #define DSERR_INVALIDCALL    ((HRESULT)0x88780032)
 #define DSERR_NODRIVER       ((HRESULT)0x88780078)
 
-// ReportSoundError: names the failure and opens the device again when it was lost. The text went
-// to something that is not in this build, so the names below are the published ones.
+// ReportSoundError: opens the device again for one of the results. The name is invented.
+// FAKEMATCH: the original is a switch over DirectSound results whose other cases did something
+// that this build drops. The first three cases and every assignment to Text are invented to get
+// the retail order of the tests. guess: the original named the failure in a log line.
 void ReportSoundError(HRESULT Result)
 {
     const TCHAR *Text = 0;

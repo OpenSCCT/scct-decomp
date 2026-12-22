@@ -4,10 +4,19 @@
 
 #include "versus_actor_members.h"
 
-// The array of actors an actor touches.
+// AActor::Touching with the array methods its users need. The class and its name are invented.
+// FAKEMATCH: these are methods of TArray<AActor *> itself; Touching is a plain TArray<AActor *>
+// and is cast to this class to reach them.
 class FTouchingArray : public TArray<AActor *> {
 public:
     AActor *operator()(INT Index) const { return ((AActor **)Data)[Index]; }
+    INT Add(INT Count, INT ElementSize);    // the engine's FArray::Add
+    INT AddItem(AActor *const &Item)
+    {
+        INT Index = Add(1, sizeof(AActor *));
+        ((AActor **)Data)[Index] = Item;
+        return Index;
+    }
     UBOOL ContainsItem(AActor *const &Item) const
     {
         for (INT Index = 0; Index < ArrayNum; Index++) {

@@ -1,7 +1,9 @@
 // versus_game_service_room.h -- a game room as the ubi.com game service lists it
 //
 // The room record is 0x414 bytes; the lists carry it with two links ("[GAMESERVICE] New Room
-// object" is the tag of the 0x41c byte allocation). Member names are ours.
+// object" is the tag of the 0x41c byte allocation). Member names are ours,
+// and two of them are wrong: GroupId holds the number of the room and RoomId that of its lobby. The
+// callbacks of the service that take a room and a lobby compare them with these two members.
 #ifndef VERSUS_GAME_SERVICE_ROOM_H
 #define VERSUS_GAME_SERVICE_ROOM_H
 
@@ -24,9 +26,9 @@ struct FUbiAddress {
 };
 
 struct FRoomInfo {
-    INT GroupId;                           // 0x0: guess: compared together with RoomId
-    INT unk_4;                             // 0x4
-    INT RoomId;                            // 0x8
+    INT GroupId;                           // 0x0: the number of the room, not of a group
+    INT unk_4;                             // 0x4: the number of the lobby's group
+    INT RoomId;                            // 0x8: the number of the lobby, not of the room
     INT NumPlayers;                        // 0xc: guess: equal to MaxPlayers when the room is full
     INT MaxPlayers;                        // 0x10
     DWORD Flags;                           // 0x14

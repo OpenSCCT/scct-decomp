@@ -66,7 +66,9 @@
 #define SW_SHOW 5
 #define SW_RESTORE 9
 
-// The Window package is built for a Unicode system; the ANSI call of each pair is never made.
+// The executable makes only the wide call of each pair. All it shows of the other half is the ebp
+// frame that an _alloca leaves in the calling function, so that half is a guess. No evidence is on
+// file for the names GUnicodeOS, winGetSizeANSI, winToANSI, TCHAR_TO_ANSI and TCHAR_CALL_OS.
 #define GUnicodeOS 1
 INT winGetSizeANSI(const TCHAR *Source);
 ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);

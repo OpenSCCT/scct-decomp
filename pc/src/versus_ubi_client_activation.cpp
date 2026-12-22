@@ -17,8 +17,10 @@ struct FCDKeyAuthorization {
 };
 
 // The CD key library.
-int __stdcall UnkFunc_10b357e0(void *Client, void *Game, const FCDKeyActivation *Request, INT Kind) throw();
-int __stdcall UnkFunc_10b357f0(void *Client, void *Game, const FCDKeyAuthorization *Request, INT Kind);
+int __stdcall UnkFunc_10b357e0(void *Client, void *Game,
+                               const FCDKeyActivation *Request, INT Kind) throw();
+int __stdcall UnkFunc_10b357f0(void *Client, void *Game,
+                               const FCDKeyAuthorization *Request, INT Kind);
 
 // FUbiClient::ActivateCDKey: takes a new key, or renews the one the client has.
 void FUbiClient::ActivateCDKey(FString Key, BYTE bRenew)
@@ -34,7 +36,7 @@ void FUbiClient::ActivateCDKey(FString Key, BYTE bRenew)
     FCDKeyActivation Request;
     strncpy(Request.Key, CDKey, sizeof(Request.Key));
     strncpy(Request.Game, UBI_CD_KEY_GAME_NAME, sizeof(Request.Game));
-    UnkFunc_10b357e0(CDKeyClient, CDKeyGame, &Request, Kind);
+    UnkFunc_10b357e0(CDKeyClient, &CDKeyServer, &Request, Kind);
 }
 
 // FUbiClient::AuthorizeCDKey
@@ -49,12 +51,13 @@ BYTE FUbiClient::AuthorizeCDKey(BYTE bServer)
     FCDKeyAuthorization Request;
     strncpy(Request.Key, CDKey, sizeof(Request.Key));
     Request.ActivationId = ActivationId;
-    UnkFunc_10b357f0(CDKeyClient, CDKeyGame, &Request, Kind);
+    UnkFunc_10b357f0(CDKeyClient, &CDKeyServer, &Request, Kind);
     return 1;
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_Activation(FUbiClient *Client, INT *Values, FString *Texts)
+void Driver_Activation(FUbiClient *Client, INT *Values,
+                   FString *Texts)
 {
     Client[0].ActivateCDKey(Texts[0], Values[0]);
     Client[1].ActivateCDKey(Texts[1], Values[1]);

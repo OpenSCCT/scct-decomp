@@ -70,7 +70,8 @@ public:
         }
         return Index;
     }
-    INT AddCalled(INT Count, INT ElementSize);              // RVA 0x44e0, where it is called
+    // FAKEMATCH: the original is FArray::Add. This second name stands where the link calls it.
+    INT AddCalled(INT Count, INT ElementSize);              // RVA 0x44e0
     INT AddZeroed(INT ElementSize, INT Count);              // RVA 0x15400
     void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
     void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x119c0

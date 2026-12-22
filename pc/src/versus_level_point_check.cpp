@@ -2,6 +2,7 @@
 //
 // SinglePointCheck finds the world geometry or actor nearest to a point. MultiPointCheck and the
 // memory stack functions are here because the link takes register conventions from their bodies.
+// The octree query (0x11a0a0) follows its unit in versus_vd6_item_0379.cpp.
 #include "versus_level_trace_vector.h"
 #include "versus_level_trace_types.h"
 
@@ -9,7 +10,9 @@ struct FBox
 {
     FVector Min;
     FVector Max;
-    BYTE IsValid;
+
+    FBox() {}
+    FBox(const FVector &InMin, const FVector &InMax); // 0x81ad0
 };
 
 struct FName
@@ -19,7 +22,8 @@ struct FName
     FName(INT InIndex) : Index(InIndex) {}
 };
 
-// Memory allocator / stack (UnMem.h).
+// Memory allocator and stack. The layout follows the retail code of AllocateNewChunk (0x577c0)
+// and FreeChunks (0x57830). No evidence is on file for the names of the types and their members.
 class FMalloc
 {
 public:
@@ -80,18 +84,18 @@ public:
     {
         Mem = &InMem;
         Top = Mem->Top;
-        SavedChunk = Mem->TopChunk;
+        MarkedChunk = Mem->TopChunk;
     }
     void Pop()
     {
-        if (SavedChunk != Mem->TopChunk)
-            Mem->FreeChunks(SavedChunk);
+        if (MarkedChunk != Mem->TopChunk)
+            Mem->FreeChunks(MarkedChunk);
         Mem->Top = Top;
     }
 private:
     FMemStack *Mem;
     BYTE *Top;
-    FTaggedMemory *SavedChunk;
+    FTaggedMemory *MarkedChunk;
 };
 
 class AActor;
@@ -182,27 +186,38 @@ class ALevelInfo : public AActor
 };
 
 extern FVector *GZeroVector_10ccacc0;
-extern DWORD HashConst_10c73c9c;
-FBox MakeBox_81ad0(const FVector &A, const FVector &B);
-void HashQuery_19360(void *Root, void *Hash, void *ConstPtr);
+class FCollisionOctree;
 
-class FCollisionHash
+struct FOctreeNodeBounds
+{
+    FVector Center;
+    FLOAT HalfExtent;
+};
+extern FOctreeNodeBounds RootNodeBounds; // 0x373c9c
+
+struct FOctreeNode
+{
+    void ActorPointCheck(FCollisionOctree *Octree, const FOctreeNodeBounds *Bounds); // 0x119360
+};
+
+class FCollisionOctree
 {
 public:
-    void *Root;                 // 0x00
-    INT Tag;                    // 0x04
-    FCheckResult *Result;       // 0x08
-    FMemStack *Mem;             // 0x0c
-    BYTE unk_10[0x18];
-    FVector Location;           // 0x28
-    FVector Extent;             // 0x34
-    FBox Box;                   // 0x40
-    DWORD TraceFlags;           // 0x58
-    DWORD ExtraNodeFlags;       // 0x5c
+    FOctreeNode *RootNode;      // 0x00
+    INT CheckTag;               // 0x04
+    FCheckResult *ChkResult;    // 0x08
+    FMemStack *ChkMem;          // 0x0c
+    BYTE unk_10[0x1c - 0x10];
+    FVector ChkStart;           // 0x1c
+    BYTE unk_28[0x4c - 0x28];
+    FVector ChkExtent;          // 0x4c
+    DWORD ChkTraceFlags;        // 0x58
+    DWORD ChkExtraNodeFlags;    // 0x5c
+    BYTE unk_60[0x68 - 0x60];
+    FBox ChkBox;                // 0x68
 
-    FCheckResult *ActorOverlapCheck(FMemStack &InMem, const FVector &InLocation,
-                                    const FVector &InExtent, DWORD InTraceFlags,
-                                    DWORD InExtraNodeFlags, UBOOL bSingleResult);
+    FCheckResult *ActorPointCheck(FMemStack &Mem, const FVector &Location, const FVector &Extent,
+                                  DWORD TraceFlags, DWORD ExtraNodeFlags, UBOOL bSingleResult);
 };
 
 class ULevel
@@ -213,7 +228,7 @@ public:
     BYTE unk_38[0x13c - 0x38];
     UModel *Model;              // 0x13c
     BYTE unk_140[0x3a48 - 0x140];
-    FCollisionHash *Hash;       // 0x3a48
+    FCollisionOctree *Hash;     // 0x3a48
 
     ALevelInfo *GetLevelInfo() { return (ALevelInfo *)Actors(0); }
 
@@ -281,10 +296,10 @@ __declspec(noinline) void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 {
     while (TopChunk != NewTopChunk)
     {
-        FTaggedMemory *RemoveChunk = TopChunk;
+        FTaggedMemory *Released = TopChunk;
         TopChunk = TopChunk->Next;
-        RemoveChunk->Next = FMemStack_UnusedChunks;
-        FMemStack_UnusedChunks = RemoveChunk;
+        Released->Next = FMemStack_UnusedChunks;
+        FMemStack_UnusedChunks = Released;
     }
     if (TopChunk)
     {
@@ -312,22 +327,23 @@ __declspec(noinline) FCheckResult::FCheckResult(const FCheckResult &Other)
     bNonBlocking = Other.bNonBlocking;
 }
 
-__declspec(noinline) FCheckResult *FCollisionHash::ActorOverlapCheck(
-    FMemStack &InMem, const FVector &InLocation, const FVector &InExtent,
-    DWORD InTraceFlags, DWORD InExtraNodeFlags, UBOOL bSingleResult)
+// FCollisionOctree::ActorPointCheck (0x11a0a0)
+__declspec(noinline) FCheckResult *FCollisionOctree::ActorPointCheck(
+    FMemStack &Mem, const FVector &Location, const FVector &Extent,
+    DWORD TraceFlags, DWORD ExtraNodeFlags, UBOOL bSingleResult)
 {
-    Tag++;
-    Mem = &InMem;
-    Result = 0;
-    Location = InLocation;
-    Extent = InExtent;
-    ExtraNodeFlags = InExtraNodeFlags;
-    TraceFlags = InTraceFlags;
+    CheckTag++;
+    ChkMem = &Mem;
+    ChkResult = 0;
+    ChkStart = Location;
+    ChkExtent = Extent;
+    ChkExtraNodeFlags = ExtraNodeFlags;
+    ChkTraceFlags = TraceFlags;
     if (bSingleResult)
-        TraceFlags |= 0x200;
-    Box = MakeBox_81ad0(Location - Extent, Location - Extent);
-    HashQuery_19360(Root, this, &HashConst_10c73c9c);
-    return Result;
+        ChkTraceFlags |= 0x200;
+    ChkBox = FBox(ChkStart - ChkExtent, ChkStart + ChkExtent);
+    RootNode->ActorPointCheck(this, &RootNodeBounds);
+    return ChkResult;
 }
 
 // FAKEMATCH: MultiPointCheck uses FCheckResult(1.f) itself. The retail link kept that call out of
@@ -371,8 +387,8 @@ __declspec(noinline) FCheckResult *ULevel::MultiPointCheck(FMemStack &Mem, const
     }
     if (bActors && Hash)
     {
-        Result = Hash->ActorOverlapCheck(Mem, Location, Extent, bOnlyWorld ? 0x86 : 0x9f,
-                                         ExtraNodeFlags, bSingleResult);
+        Result = Hash->ActorPointCheck(Mem, Location, Extent, bOnlyWorld ? 0x86 : 0x9f,
+                                       ExtraNodeFlags, bSingleResult);
     }
     return Result;
 }

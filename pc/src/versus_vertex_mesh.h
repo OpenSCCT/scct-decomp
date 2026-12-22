@@ -249,21 +249,16 @@ public:
     FVector Scale;
     FVector Origin;
     FRotator RotOrigin;
-    TArray<_WORD> FaceLevel;
+    TArray<_WORD> unk_98;
     TArray<FMeshFace> Faces;
-    TArray<_WORD> CollapseWedgeThus;
+    TArray<_WORD> unk_b0;
     TArray<FMeshWedge> Wedges;
     TArray<FMeshMaterial> Materials;
-    FLOAT LodStrength;
-    FLOAT LodScale;
-    INT LodMinVerts;
-    INT unk_e0;
-    FLOAT LodDistanceOffset;
-    BYTE unk_e8[0xf4 - 0xe8];
+    BYTE unk_d4[0xf4 - 0xd4];
 };
 
-// Retail names no class for this mesh; the functions that use it keep every animation frame as a
-// full list of vertices.
+// Engine.VertMesh, named by its class registration (RVA 0xa2214). It keeps every animation frame as
+// a full list of vertices.
 class UVertMesh : public ULodMesh {
 public:
     INT BuildSections();

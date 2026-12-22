@@ -11,7 +11,7 @@
 void FUbiClient::PlayerInfoChanged(const ANSICHAR *Name, const FUbiPlayerInfo *Info, INT Size)
 {
     for (INT i = 0; i < Players.Num(); i++) {
-        if (appStricmp(Players(i).Name, appFromAnsi(Name, 0)) == 0) {
+        if (appStricmp(Players(i).Name, appAnsiToText(Name, 0)) == 0) {
             Players(i).AuthId = Info->AuthId;
             Players(i).Addresses[0].Address = Info->Addresses[0].Address;
             Players(i).Addresses[0].Port = Info->Addresses[0].Port;
@@ -41,7 +41,7 @@ void FUbiClient::PlayerFound(const ANSICHAR *Name, INT GroupId, INT LobbyId)
         INT New = List->Add(1, sizeof(FUbiFriend));
         List->ZeroItems(New, 1, sizeof(FUbiFriend));
         Index = New;
-        appStrncpy(Friends(Index).Name, appFromAnsi(Name, 0), PLAYER_NAME_LENGTH);
+        appStrncpy(Friends(Index).Name, appAnsiToText(Name, 0), PLAYER_NAME_LENGTH);
         bEvents[3] = 1;
     }
     if (GroupId > 0) {
@@ -52,7 +52,7 @@ void FUbiClient::PlayerFound(const ANSICHAR *Name, INT GroupId, INT LobbyId)
         Stats.unk_8[0] = GroupId;
     }
     Stats.unk_8[2] = LobbyId;
-    appStrncpy(Stats.PlayerName, appFromAnsi(Name, 0), PLAYER_NAME_LENGTH);
+    appStrncpy(Stats.PlayerName, appAnsiToText(Name, 0), PLAYER_NAME_LENGTH);
     if (GroupId < 0) {
         if (Room.unk_410 && LobbyId != Room.RoomId)
             Owner->NotifyOnLineEvent(0x20);

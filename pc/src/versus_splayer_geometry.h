@@ -86,6 +86,15 @@ struct FVector {
     FVector() {}
     FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
+#ifdef GEOMETRY_ASSIGN
+    FVector &operator=(const FVector &V)
+    {
+        X = V.X;
+        Y = V.Y;
+        Z = V.Z;
+        return *this;
+    }
+#endif
     friend FVector operator^(const FVector &A, const FVector &B)
     {
         return FVector(A.Y * B.Z - A.Z * B.Y, A.Z * B.X - A.X * B.Z, A.X * B.Y - A.Y * B.X);
@@ -379,6 +388,7 @@ struct FStateFrame : public FFrame {
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
 #define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
+#define P_GET_UBOOL_OPTX(Var, Def) UBOOL Var = Def; Stack.Step(Stack.Object, &Var)
 #define P_GET_BYTE(Var) BYTE Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_BYTE_OPTX(Var, Def) BYTE Var = Def; Stack.Step(Stack.Object, &Var)
 #define P_GET_INT(Var) INT Var = 0; Stack.Step(Stack.Object, &Var)

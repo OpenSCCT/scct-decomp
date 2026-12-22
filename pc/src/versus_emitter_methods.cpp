@@ -33,12 +33,12 @@ struct FBox {
     }
 };
 
-// A random range. This build stores the upper bound first.
+// Core.Object.Range
 struct FRange {
-    FLOAT Max;
     FLOAT Min;
+    FLOAT Max;
 
-    FLOAT GetRand() const { return Min + (Max - Min) * appFrand(); }
+    FLOAT GetRand() const { return Max + (Min - Max) * appFrand(); }
 };
 
 struct FRangeVector {

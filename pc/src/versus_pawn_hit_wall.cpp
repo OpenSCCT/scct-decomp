@@ -2,7 +2,7 @@
 // react to a wall, unless the pawn can get past it by crouching.
 #include "versus_actor_physics_layout.h"
 
-#define MAXSTEPHEIGHT 34.f      // name invented
+#define MAXSTEPHEIGHT 34.f      // the script constant Engine.Actor.MAXSTEPHEIGHT
 
 // APawn::processHitWall, 0x12ced0
 void APawn::processHitWall(FVector &HitNormal, AActor *HitActor)

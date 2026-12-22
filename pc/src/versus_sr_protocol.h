@@ -158,6 +158,12 @@ public:
     void EnterConnected();
     bool EnterConnecting();
 
+    // BreakOff: ends the connection the way its state says.
+    void BreakOff()
+    {
+        ( this->*Abort )();
+    }
+
     // UpdateMaxPayload: what a packet holds beside its header.
     void UpdateMaxPayload()
     {

@@ -1,16 +1,14 @@
 // versus_engine_exec.cpp -- UEngine::Exec, the engine's console commands
 //
 // The declarations follow versus_vd4_item_0342.cpp, which holds the engine's other functions.
-// The bodies marked "stand-in" are only here to give the callees the register conventions of the
-// retail link; members whose role is not evident are named after their offset.
+// The other bodies are only here to give the callees the register conventions of the retail link;
+// members whose role is not evident are named after their offset.
 typedef unsigned short TCHAR;
 typedef int INT;
 typedef unsigned long DWORD;
 typedef DWORD UBOOL;
 typedef float FLOAT;
 typedef unsigned __int64 QWORD;
-extern "C" void* memset(void* Dest, int Value, unsigned int Count);
-#pragma intrinsic(memset)
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR* S);
 extern "C" __declspec(dllimport) int _wcsnicmp(const TCHAR* A, const TCHAR* B, unsigned int Count);
 inline INT appStrlen(const TCHAR* S) { return (INT)wcslen(S); }
@@ -69,7 +67,7 @@ extern FUnnamedLogOwner* GLogOwner;                // stand-in use only
 extern TCHAR GCmdLine[];                           // stand-in use only
 extern const TCHAR GUnnamedLogParam[];             // stand-in use only
 const TCHAR* appStrfind(const TCHAR* Str, const TCHAR* Find);
-// RVA 0x121c0 (Stream in EDI, Param in ESI): stand-in body.
+// RVA 0x121c0 (Stream in EDI, Param in ESI), the function of the unit versus-vd-121c0.
 __declspec(noinline) UBOOL ParseParam(const TCHAR* Stream, const TCHAR* Param)
 {
     const TCHAR* Start = Stream;
@@ -90,7 +88,7 @@ class FOutputDevice
 public:
     virtual void Serialize(const TCHAR* V, INT Event);
     virtual void Flush();
-    // RVA 0x117a0 (this in EBX, text on the stack): stand-in body.
+    // RVA 0x117a0 (this in EBX, text on the stack), as the unit versus-outputdevice-log.
     __declspec(noinline) void Log(const TCHAR* S)
     {
         if (!GLogGate || !(GLogOwner->Settings->Flags & 0x1000))
@@ -98,7 +96,7 @@ public:
         if (!ParseParam(GCmdLine, GUnnamedLogParam))
             Flush();
     }
-    // RVA 0x117f0 (this in EBX, string in EAX): stand-in body.
+    // RVA 0x117f0 (this in EBX, string in EAX), as the unit versus-outputdevice-log-string.
     __declspec(noinline) void Log(const FString& S)
     {
         if (!GLogGate || !(GLogOwner->Settings->Flags & 0x1000))
@@ -203,23 +201,6 @@ public:
     class UInteractionMaster* InteractionMaster;   // 0xa4
 };
 
-// Client+0xa4. RVA 0x10fa00 (this in ESI, arguments on the stack).
-UBOOL UnnamedKeyHandler(INT Key, INT Unicode);
-void UnnamedKeyNotify(class UInteractionMaster* Master);
-class UInteractionMaster
-{
-public:
-    INT Field0;
-    __declspec(noinline) UBOOL MasterProcessKeyType(INT Key, INT Unicode) // stand-in body
-    {
-        UnnamedKeyNotify(this);
-        Field0 = UnnamedKeyHandler(Key, Unicode);
-        UnnamedKeyNotify(this);
-        return Field0;
-    }
-};
-
-void FArray_Remove(void* Array, INT Index, INT Count, INT ElementSize);
 extern const TCHAR GUnnamedCommand[];              // stand-in use only
 
 struct FCacheItem
@@ -239,13 +220,8 @@ struct FMemCache
     struct FCacheItem* Last;                       // 0x1c
     unsigned char Data20[0x10004];
     void* Buffer10024;                             // 0x10024
-    // RVA 0x21fec0 (this in EDX): stand-in body.
-    __declspec(noinline) void Exit()
-    {
-        memset(Data20, 0, sizeof(Data20));
-        Fields04[0] = 0;
-    }
-    // RVA 0x220440 (this in EDI, arguments on the stack): stand-in body.
+    // FAKEMATCH: the original is FMemCache::Exec (0x220440, this in EDI, arguments on the stack),
+    // which lists the state of every item for the DUMPCACHE command. This body is invented.
     __declspec(noinline) UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar)
     {
         if (ParseCommand(&Cmd, GUnnamedCommand))
@@ -258,57 +234,18 @@ struct FMemCache
     }
 };
 extern FMemCache GCache;
-// RVA 0x21ffd0, FMemCache::Flush(QWORD Id, DWORD Mask, UBOOL IgnoreLocked);
-// link-time code generation passes `this` on the stack, written as __stdcall.
-void __stdcall FMemCache_Flush(FMemCache* This, QWORD Id, DWORD Mask, UBOOL IgnoreLocked);
 
 extern FExec* GExec;                               // retail 0x10c946c8
 extern USubsystem* GPlatformInfo;        // retail 0x10c946cc
-extern INT GUnnamed_9690c;                         // retail 0x10c9690c
 
-// TArray<UObject*> (RVA 0x10bd60: RemoveItem, this in EDI).
-struct FObjectArray
-{
-    UObject** Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    __declspec(noinline) INT RemoveItem(UObject* const& Item)
-    {
-        INT OriginalNum = ArrayNum;
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if (Data[Index] == Item)
-                FArray_Remove(this, Index--, 1, sizeof(UObject*));
-        return OriginalNum - ArrayNum;
-    }
-};
-extern FObjectArray GUnnamedEngineList;            // retail 0x10cc9ea4
-
-void UnnamedShutdown_33390();                      // RVA 0x133390
-
-// Global at retail 0x10c8bbe0 (RVA 0x57780 cleans it up, this on the stack).
-struct FUnnamedGlobal_c8bbe0
-{
-    DWORD Fields[6];
-    __declspec(noinline) void Cleanup()            // stand-in body
-    {
-        UnnamedShutdown_33390();
-        FArray_Remove(this, 0, 1, 4);
-    }
-};
-extern FUnnamedGlobal_c8bbe0 GUnnamedGlobal_c8bbe0;
-
-// Object at retail 0x10c8bbf8 (destructor RVA 0x1346b0 and Exec RVA
-// 0x134dc0, both with this on the stack).
+// Object at retail 0x10c8bbf8.
 class FStatGraph
 {
 public:
     DWORD Field0;
-    __declspec(noinline) ~FStatGraph() // stand-in body
-    {
-        UnnamedShutdown_33390();
-        FArray_Remove(this, 0, 0, 4);
-    }
-    __declspec(noinline) UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar) // stand-in body
+    // FAKEMATCH: the original is the 652-byte FStatGraph::Exec (0x134dc0, this on the stack),
+    // which reads the GRAPH command. This body is invented.
+    __declspec(noinline) UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar)
     {
         if (ParseCommand(&Cmd, GUnnamedCommand))
         {

@@ -11,6 +11,11 @@
 
 typedef __int64 SQWORD;
 
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+
+inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
+
 struct FCoords;
 
 struct FVector {
@@ -28,6 +33,7 @@ struct FVector {
     FVector &operator+=(const FVector &V) { X += V.X; Y += V.Y; Z += V.Z; return *this; }
     FVector &operator-=(const FVector &V) { X -= V.X; Y -= V.Y; Z -= V.Z; return *this; }
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
+    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); } // 0x40750
     UBOOL Normalize();                                      // 0x4f7a0
     FVector SafeNormal() const;                             // 0x50d30
     FVector TransformPointBy(const FCoords &Coords) const;  // 0x40b20
@@ -56,6 +62,13 @@ struct FScale {
 
 struct FQuat {
     FLOAT X, Y, Z, W;
+
+    FQuat() {}
+    UBOOL Normalize();                                      // 0x4f940
+};
+
+struct FMatrix {
+    FLOAT M[4][4];
 };
 
 struct FCoords {
@@ -79,8 +92,13 @@ struct FCoords {
     FCoords operator*(const FVector &Point) const;          // 0x862a0
     FCoords operator*(const FRotator &Rot) const;           // 0x40f40
     FCoords operator*(const FScale &Scale) const;           // 0x86360
+    FCoords operator/(const FRotator &Rot) const;           // 0x40e90
     FCoords Transpose() const;                              // 0x92c40
     FCoords ApplyPivot(const FCoords &CoordsB) const;       // 0x503c0
+    FCoords Inverse() const;                                // 0x50220
+    FLOAT Determinant() const;
+    FCoords GetInverse() const;                             // 0x50580
+    FMatrix Matrix() const;                                 // 0x50830
     FRotator OrthoRotation() const;                         // 0x50770
 };
 
@@ -129,6 +147,7 @@ public:
         ArrayNum = ArrayMax = 0;
     }
     INT Add(INT Count, INT ElementSize);                    // 0x44e0
+    INT AddZeroed(INT ElementSize, INT Count);              // 0x15400
     void Empty(INT ElementSize, INT Slack);                 // 0x4550
     void Remove(INT Index, INT Count, INT ElementSize);     // 0x119c0
     // The slack-free form frees the block itself.
@@ -150,6 +169,8 @@ public:
     const T &operator()(INT i) const { return ((const T *)Data)[i]; }
     INT Num() const { return ArrayNum; }
     INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
+    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
+    void Shrink();
     void Empty() { FArray::Empty(); }
     void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
     void Remove(INT Index, INT Count = 1)
@@ -160,10 +181,43 @@ public:
     }
 };
 
+template <class T> void TArray<T>::Shrink()
+{
+    if (ArrayMax != ArrayNum) {
+        ArrayMax = ArrayNum;
+        Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
+    }
+}
+
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
+}
+
+// An array without slack: 8 bytes.
+template <class T> class TSimpleArray {
+public:
+    T *Data;
+    INT ArrayNum;
+
+    T &operator()(INT i) { return Data[i]; }
+    INT Num() const { return ArrayNum; }
+    INT Add(INT Count);                                     // 0xc0d80 for FCoords
+};
+
+template <class T> INT TSimpleArray<T>::Add(INT Count)
+{
+    INT Index = ArrayNum;
+    ArrayNum += Count;
+    INT Size = ArrayNum * sizeof(T);
+    if (Data)
+        Data = (T *)GMalloc->Realloc(Data, Size, L"FSArray");
+    else if (Size > 0)
+        Data = (T *)GMalloc->Malloc(Size, L"FSArrayAdd");
+    else
+        Data = 0;
+    return Index;
 }
 
 class UClass : public UObject {
@@ -227,6 +281,7 @@ class UMesh : public UPrimitive {
 public:
     virtual void VirtualSlot30();
     UMeshInstance *MeshGetInstance(const AActor *Owner);    // 0xdf4e0
+    UBOOL IsA(UClass *SomeBase) const;                      // UObject's, out of line (0x4bc0)
     UMeshInstance *DefaultInstance;
 };
 
@@ -262,6 +317,7 @@ public:
     TArray<struct FCollisionPoint> CollisionPoints;         // +0x294
     TArray<struct FCollisionCapsule> CollisionCapsules;     // +0x2a0
     TArray<struct FCollisionSphere> CollisionSpheres;       // +0x2ac
+    TSimpleArray<FCoords> InverseReferencePose;             // +0x2b8
 };
 
 struct MotionChunk {
@@ -269,11 +325,24 @@ struct MotionChunk {
     virtual void SampleTrack(INT TrackIndex, FLOAT Time, FQuat &Orientation, FVector &Position,
                              USkeletalMeshInstance *Instance, INT SampleFlags,
                              UBOOL bBackwards, UBOOL bLoop);
+    virtual void SampleRootTrack(FLOAT Time, FQuat &Orientation, FVector &Position,
+                                 USkeletalMeshInstance *Instance, INT SampleFlags,
+                                 UBOOL bBackwards, UBOOL bLoop);
+    virtual UBOOL IsReady();
+
+    BYTE unk_04[0x10 - 0x04];
+    FLOAT TrackTime;
+    BYTE unk_14[0x48 - 0x14];
+    INT NumRootKeys;
 };
 struct FBoneMap { BYTE unk_00[0xc]; INT *Map; INT Num; };
 
 class UMeshAnimation : public UObject {
 public:
+    virtual struct FMeshAnimSeq *GetAnimSeq(FName Sequence); // slot 22
+    virtual void VirtualSlot23();
+    virtual MotionChunk *GetMovement(FName Sequence);       // slot 24
+
     INT InternalVersion;
     TArray<FNamedBone> RefBones;
 };
@@ -290,7 +359,7 @@ struct MeshAnimChannel {
     INT MeshAnimIndex;
     FName AnimSequence;
     FLOAT AnimRate, AnimFrame, LastFrame, TweenRate;
-    INT unk_1c;
+    FLOAT RateAfterTween;
     FLOAT OrigRate;
     INT unk_24[2];
     UBOOL bAnimFinished, bAnimLoop, bNotifies;
@@ -330,6 +399,17 @@ enum EGetFrameTask {
     GetFrame_Render, GetFrame_Positions, GetFrame_Bones, GetFrame_RootMotion
 };
 
+class UAnimNotify : public UObject {
+public:
+    virtual void Notify(UMeshInstance *Instance, AActor *Owner); // slot 22
+    UBOOL IsA(UClass *SomeBase) const;                      // UObject's, out of line (0x4bc0)
+};
+
+class UAnimNotify_Script : public UAnimNotify {
+public:
+    static UClass PrivateStaticClass;
+};
+
 class UMeshInstance : public UPrimitive {
 public:
     virtual AActor *GetActor();                             // slot 30
@@ -338,9 +418,9 @@ public:
     virtual void VirtualSlot33();
     virtual void SetStatus(INT Status);                     // slot 34
     virtual INT GetStatus();                                // slot 35
-    virtual void VirtualSlot36();
+    virtual UBOOL UpdateAnimation(FLOAT DeltaSeconds);      // slot 36
     virtual UBOOL PlayAnim(INT Channel, FName Sequence, FLOAT Rate, FLOAT TweenTime,
-                           UBOOL bLoop, UBOOL bNotify, INT Option7, INT Option8); // slot 37
+                           UBOOL bLoop, UBOOL bBackwards, UBOOL bKeepFrame, INT Mirror); // slot 37
     virtual void VirtualSlot38();
     virtual INT GetAnimCount();
     virtual void *GetAnimIndexed(INT Index);
@@ -394,7 +474,7 @@ public:
     virtual void VirtualSlot63();
     virtual void SetActor(AActor *Owner);
     virtual void LinkupsChanged();      // slot 72
-    virtual void VirtualSlot73();
+    virtual UMeshAnimation *FindAnimForSequence(FName Sequence); // slot 73
     virtual void ForceBoneRefresh();
     virtual UMeshAnimation *CurrentSkelAnim(INT Channel);
 
@@ -407,12 +487,13 @@ public:
     TArray<FBoneScaler> Scalers;        // +0x10c
     TArray<FBoneControl> BoneAdjustments; // +0x118
     TArray<FBoneControl> BoneDirections;  // +0x124
-    BYTE unk_130[4];
+    INT ScriptNotifyChannel;            // +0x130, the channel whose notify runs
     INT NotifyChannel;                  // +0x134
     TArray<FQuat> CachedOrientations;   // +0x138
     TArray<FVector> CachedPositions;    // +0x144
     TArray<FName> unk_150;              // +0x150
-    BYTE unk_15c[0x170 - 0x15c];
+    BYTE unk_15c[0x16c - 0x15c];
+    INT unk_16c;
     INT unk_170;
     BYTE unk_174[4];
     TArray<FCoords> SpaceBases;         // +0x178
@@ -425,29 +506,107 @@ public:
     INT bRootDirty;                     // +0x1e8
     INT unk_1ec;
     FCoords unk_1f0, unk_220, unk_250, unk_280;
-    BYTE unk_2b0[0x358 - 0x2b0];
+    FCoords unk_2b0;
+    BYTE unk_2e0[0x308 - 0x2e0];
+    FLOAT LastDeltaSeconds;             // +0x308
+    BYTE unk_30c[0x358 - 0x30c];
     SQWORD CollisionFrame;              // +0x358
     TArray<FVector> CollisionPoints;    // +0x360
 
     UBOOL ValidateAnimChannel(INT Channel);                 // 0xb5910
     FCoords GetBoneCoords(DWORD BoneIndex, UBOOL bForce);   // 0xb7b50
     UBOOL EnableChannelNotify(INT Channel, UBOOL bEnable);  // 0xb8500
+    virtual UBOOL UpdateAnimation(FLOAT DeltaSeconds);      // 0xb7420
+    virtual UBOOL PlayAnim(INT Channel, FName Sequence, FLOAT Rate, FLOAT TweenTime,
+                           UBOOL bLoop, UBOOL bBackwards, UBOOL bKeepFrame, INT Mirror); // 0xb6320
+    void __stdcall UpdateAimAngles();                       // 0xbe8a0
+    UBOOL ApplyBlendParams(INT Stage, FLOAT Alpha, FLOAT InTime, FLOAT OutTime, FName Bone,
+                           UBOOL bGlobal);                  // 0xb6de0
+    void BlendToAlpha(INT Channel, FLOAT Target, FLOAT Seconds); // 0xc03c0
     UBOOL __stdcall LockRootMotion(UBOOL bLock);            // 0xb82b0
+    void __stdcall UpdateRootMotion(AActor *Owner, BYTE bLocked); // 0xb9c40
     INT GetBoneLines(AActor *Owner, INT Unused, TArray<FVector> &Out); // 0xb8100
 };
 #pragma pack(pop)
 
+typedef char MotionChunk_size[sizeof(MotionChunk) == 0x4c ? 1 : -1];
 typedef char FMeshBone_size[sizeof(FMeshBone) == 0x40 ? 1 : -1];
 typedef char MeshAnimChannel_size[sizeof(MeshAnimChannel) == 0x90 ? 1 : -1];
 typedef char ULodMesh_size[sizeof(ULodMesh) == 0xf4 ? 1 : -1];
-typedef char USkeletalMesh_size[sizeof(USkeletalMesh) == 0x2b8 ? 1 : -1];
+typedef char USkeletalMesh_size[sizeof(USkeletalMesh) == 0x2c0 ? 1 : -1];
 typedef char USkeletalMeshInstance_size[sizeof(USkeletalMeshInstance) == 0x36c ? 1 : -1];
 
 // The frame counter that dates cached bones and collision points.
 extern SQWORD GFrameCounter;
 
+struct FAnimRep {
+    FName AnimSequence;
+    BYTE bAnimLoop, AnimRate, AnimFrame, TweenRate;
+};
+
+enum EPhysics {
+    PHYS_None, PHYS_Walking, PHYS_Falling, PHYS_Rotating, PHYS_Projectile, PHYS_RootMotion
+};
+enum EDrawType { DT_None, DT_Sprite, DT_Mesh };
+
 class AActor : public UObject {
 public:
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+    virtual void VirtualSlot45();
+    virtual void VirtualSlot46();
+    virtual void VirtualSlot47();
+    virtual void AnimEnd(INT Channel);  // slot 48
+    virtual void VirtualSlot49();
+    virtual void VirtualSlot50();
+    virtual void VirtualSlot51();
+    virtual void VirtualSlot52();
+    virtual void VirtualSlot53();
+    virtual void VirtualSlot54();
+    virtual void VirtualSlot55();
+    virtual void VirtualSlot56();
+    virtual void VirtualSlot57();
+    virtual void VirtualSlot58();
+    virtual void VirtualSlot59();
+    virtual void VirtualSlot60();
+    virtual void VirtualSlot61();
+    virtual void VirtualSlot62();
+    virtual void VirtualSlot63();
+    virtual void VirtualSlot64();
+    virtual void VirtualSlot65();
+    virtual void VirtualSlot66();
+    virtual void VirtualSlot67();
+    virtual void VirtualSlot68();
+    virtual void VirtualSlot69();
+    virtual void VirtualSlot70();
+    virtual void VirtualSlot71();
+    virtual void VirtualSlot72();
+    virtual void VirtualSlot73();
+    virtual void VirtualSlot74();
+    virtual void VirtualSlot75();
+    virtual void VirtualSlot76();
+
     BYTE unk_28[0x80 - 0x28];
     FVector Location;                   // +0x80
     FVector Velocity;                   // +0x8c
@@ -456,10 +615,50 @@ public:
     FVector PrePivot;                   // +0xbc
     BYTE unk_c8[0xe0 - 0xc8];
     FRotator Rotation;                  // +0xe0
-    BYTE unk_ec[0x23c - 0xec];
+    BYTE unk_ec[0x104 - 0xec];
+    AActor *Owner;                      // +0x104
+    BYTE unk_108[0x1bc - 0x108];
+    UMesh *Mesh;                        // +0x1bc
+    BYTE unk_1c0[0x1d4 - 0x1c0];
+    UMeshInstance *MeshInstance;        // +0x1d4
+    BYTE unk_1d8[0x23c - 0x1d8];
     FLOAT DrawScale;                    // +0x23c
-    BYTE unk_240[0x2f8 - 0x240];
+    BYTE unk_240[0x2a8 - 0x240];
+    FAnimRep SimAnim;                   // +0x2a8
+    BYTE unk_2b0[0x2d8 - 0x2b0];
+    BYTE Physics;                       // +0x2d8
+    BYTE DrawType;                      // +0x2d9
+    BYTE unk_2da[0x2e8 - 0x2da];
+    DWORD Flags_2e8;
+    DWORD bNetTemporary : 1;            // +0x2ec
+    DWORD bOnlyRelevantToOwner : 1;
+    DWORD bNetDirty : 1;
+    DWORD unk_2ec_3 : 7;
+    DWORD bReplicateAnimations : 1;
+    DWORD unk_2ec_11 : 21;
+    DWORD bGameRelevant : 1;            // +0x2f0
+    DWORD bCollideWhenPlacing : 1;
+    DWORD bTravel : 1;
+    DWORD bMovable : 1;
+    DWORD unk_2f0_4 : 3;
+    DWORD bAnimByOwner : 1;
+    DWORD bOwnerNoSee : 1;
+    DWORD unk_2f0_9 : 23;
+    DWORD Flags_2f4;
+
+    inline UBOOL IsAnimating(INT Channel); // 0x8ef00
+    void ReplicateAnim(INT Channel, FName Sequence, FLOAT Rate, FLOAT Frame, FLOAT TweenRate,
+                       FLOAT Last, UBOOL bLooping);         // 0x8ecc0
 };
+
+inline UBOOL AActor::IsAnimating(INT Channel)
+{
+    if (DrawType == DT_Mesh && Mesh) {
+        Mesh->MeshGetInstance(this);
+        return MeshInstance->IsAnimating(Channel);
+    }
+    return 0;
+}
 
 class APawn : public AActor {
 public:

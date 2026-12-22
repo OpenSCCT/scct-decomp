@@ -1,7 +1,8 @@
 // versus_pawn_crouch_walk_link.cpp -- APawn::CanCrouchWalk, linked in as context for its callers
 #include "versus_actor_physics_layout.h"
 
-// The sum, expanded here while its callers call the ordinary copy.
+// FAKEMATCH: the original is FVector::operator+ (0x405a0), which the link expands here while the
+// callers of CanCrouchWalk call the ordinary copy. The helper and its name are invented.
 inline FVector Offset(const FVector &A, const FVector &B)
 {
     return FVector(A.X + B.X, A.Y + B.Y, A.Z + B.Z);

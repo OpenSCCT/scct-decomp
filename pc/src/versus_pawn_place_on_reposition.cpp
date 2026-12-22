@@ -1,5 +1,8 @@
 // versus_pawn_place_on_reposition.cpp -- puts a pawn at the end of its reposition move
+
+// FAKEMATCH: the original has one FVector. This source needs the compiler's own copy constructor.
 #define PAWN_VECTOR_PLAIN_COPY
+// FAKEMATCH: the original reads the const FVector &GMath_Zero. The pointer forces a second load.
 #define PAWN_ZERO_THROUGH_POINTER
 #include "versus_pawn_physics_layout.h"
 

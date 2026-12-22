@@ -90,6 +90,12 @@ public:
 
     static UObject *StaticFindObject(UClass *ObjectClass, UObject *InOuter, FName Package,
                                      FName Group, FName ObjectName, UBOOL ExactClass);
+    static UObject *StaticAllocateObject(UClass *ObjectClass, UObject *InOuter, FName InName,
+                                         DWORD SetFlags, UObject *Template, FOutputDevice *Error,
+                                         UObject *Ptr, UObject *SubobjectRoot);
+    static UObject *StaticLoadObject(UClass *ObjectClass, UObject *InOuter, FName PackageName,
+                                     FName GroupName, FName ObjectName, const TCHAR *Filename,
+                                     DWORD LoadFlags, UPackageMap *Sandbox);
     UFunction *FindFunctionChecked(FName InName, UBOOL Global = 0);
     UBOOL IsA(UClass *SomeBase) const;
     UBOOL IsValid();
@@ -103,7 +109,8 @@ public:
     INT Index;
     UObject *HashNext;
     FStateFrame *StateFrame;
-    BYTE unk_10[8];
+    UObject *Linker;            // the package file the object came from
+    INT LinkerIndex;
     UObject *Outer;
     DWORD ObjectFlags;
     FName Name;
@@ -128,7 +135,9 @@ class UClass : public UField {
 public:
     BYTE unk_30[0xac - 0x30];
     TArray<BYTE> Defaults;
-    BYTE unk_b8[0x114 - 0xb8];
+    BYTE unk_b8[0x104 - 0xb8];
+    void (*ClassConstructor)(void *Memory);     // +0x104
+    BYTE unk_108[0x114 - 0x108];
 };
 
 #include "versus_property.h"

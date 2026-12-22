@@ -66,8 +66,6 @@ DOUBLE __cdecl appSeconds();
 void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
 
-extern const TCHAR FArray_ProtectedCstorTag[];
-
 // The untyped storage of every dynamic array.
 class FArray {
 public:
@@ -79,7 +77,7 @@ public:
     FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
     {
         if (ArrayMax)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, FArray_ProtectedCstorTag);
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
         else
             Data = 0;
     }
@@ -466,7 +464,8 @@ struct FGameServiceMatchInfo {
     BYTE                unk_cd[0x3];
     INT                 unk_d0;
     INT                 unk_d4;
-    BYTE                unk_d8[0x10];
+    INT                 unk_d8;
+    BYTE                unk_dc[0xc];
 };
 
 // The routines of the client's base class, at RVA 0x23c900 to 0x23cde0. Each forwards to the

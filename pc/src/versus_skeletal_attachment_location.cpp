@@ -23,6 +23,8 @@ public:
 class AActor;
 class UMeshInstance;
 
+// FAKEMATCH: the original is one class with both methods. It is split, and RemoveActor is
+// __stdcall, to give each call the convention the link gives it.
 class FCollisionOctreeA {
 public:
     void AddActor(AActor *Actor);                           // 0x1198a0
@@ -114,8 +116,7 @@ UBOOL USkeletalMesh::SetAttachmentLocation(AActor *Parent, AActor *Child)
             MeshGetInstance(Parent);
             if (Parent->MeshInstance->CachedCoords.Num() > Bone) {
                 BoneCoords = Parent->MeshInstance->CachedCoords(Bone);
-                FCoords &Found = TagCoords(Tag);
-                TagOffset = Found;
+                TagOffset = TagCoords(Tag);
             } else {
                 return 0;
             }
@@ -142,6 +143,8 @@ UBOOL USkeletalMesh::SetAttachmentLocation(AActor *Parent, AActor *Child)
     FCoords RelativeCoords = GMath.UnitCoords / Child->RelativeRotation;
     if (Child->bCollideActors && Child->XLevel->Hash)
         Child->XLevel->Hash->RemoveActor(Child);
+    // FAKEMATCH: the original is most likely one vector addition, Coords.Origin += Position. That
+    // form loads the two X components in the other order (0xc0655).
     FVector &Origin = Coords.Origin;
     Origin.X = Position.X + Origin.X;
     Origin.Y = Position.Y + Origin.Y;

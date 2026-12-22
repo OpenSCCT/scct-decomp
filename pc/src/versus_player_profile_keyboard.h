@@ -41,7 +41,7 @@ extern FConfigCache *GConfig;
 
 enum EFindName { FNAME_Find, FNAME_Add };
 
-// A name made from text; the constructor is FName's in retail.
+// FAKEMATCH: the original is FName's own constructor (0x1ff70); this class only wraps it.
 class FNameFromText : public FName {
 public:
     FNameFromText(const TCHAR *Name, EFindName FindType);

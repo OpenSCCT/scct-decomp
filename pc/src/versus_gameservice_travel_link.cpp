@@ -14,8 +14,9 @@ void ParseTravelURL(FString *Host, UEngine *Engine, const TCHAR *URL, ETravelTyp
 UObject *FindTravelDriver(APlayerController *Actor, ULevel *&Level);
 UObject *ConnectTo(FTravelLauncher *Launcher, UObject *Driver, const FString &Host);
 
-// FTravelLauncher::FTravelLauncher. The search for the net driver and the connection are left to
-// calls; the retail constructor has both in place.
+// FTravelLauncher::FTravelLauncher
+// FAKEMATCH: the original (0x184060) has the driver search and the connection in place. The calls
+// to ParseTravelURL, FindTravelDriver and ConnectTo are invented and stand for that code.
 FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItems,
                                  ETravelType InTravelType, UEngine *InEngine, UBOOL bExtra)
 {

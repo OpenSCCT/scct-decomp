@@ -1,10 +1,6 @@
 // versus_skeletal_line_check.cpp -- a line against a skeletal mesh's collision primitives
 #include "versus_skeletal_pose_types.h"
 
-extern "C" double __cdecl sqrt(double);
-#pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
-
 FLOAT SegmentSegmentDist(const FVector &P0, const FVector &P1, const FVector &Q0,
                          const FVector &Q1);                // 0x524f0
 UBOOL SegmentHitsCylinder_53930(const FVector &Start, const FVector &End, const FVector &CylEnd,

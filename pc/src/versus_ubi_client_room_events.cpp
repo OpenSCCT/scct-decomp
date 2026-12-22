@@ -64,7 +64,7 @@ void FUbiClient::PlayerLeft(const ANSICHAR *Name, INT RoomId, INT LobbyId)
             if (appStricmp(Players(i).Name, appFromAnsi(Name, 0)) == 0) {
                 if (State == 4) {
                     if (Players(i).AuthState == 2)
-                        UnkFunc_10b357c0(CDKeyClient, CDKeyGame, &Players(i).AuthId);
+                        UnkFunc_10b357c0(CDKeyClient, &CDKeyServer, &Players(i).AuthId);
                     Owner->VirtualSlot94();
                 }
                 Players.Remove(i);

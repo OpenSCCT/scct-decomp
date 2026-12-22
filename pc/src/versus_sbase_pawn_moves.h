@@ -99,7 +99,11 @@ struct FVector {
 #endif
     FVector operator-() const { return FVector(-X, -Y, -Z); }
     UBOOL operator==(const FVector &V) const { return X == V.X && Y == V.Y && Z == V.Z; }
+#ifdef VERSUS_VECTOR_NOT_EQUAL_CALLED   // set where retail calls the out-of-line copy
+    UBOOL operator!=(const FVector &V) const;
+#else
     UBOOL operator!=(const FVector &V) const { return X != V.X || Y != V.Y || Z != V.Z; }
+#endif
     FVector operator+=(const FVector &V)
     {
         X += V.X;
@@ -646,6 +650,10 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
+    struct FCheckResult TraceBone(FVector TraceEnd, FVector TraceStart, bool bTraceActors,
+                                  bool bGetMaterial);
+    void eventTakeDamage(INT Damage, APawn *EventInstigator, FVector HitLocation,
+                         FVector Momentum, BYTE DamageType, INT PillTag);
     ULevel *GetLevel() const { return XLevel; }
     void SetCollision(UBOOL bNewCollideActors, UBOOL bNewBlockActors, UBOOL bNewBlockPlayers);
     void UnkFunc_109b04d0(INT First, INT Last, FLOAT Step);   // fades animation channels
@@ -1135,7 +1143,8 @@ public:
     UBOOL FindSHLStart(class FGeometricElement *Ledge, FVector &Start, FVector &Direction,
                        UBOOL bThroughPawns);    // name invented
     void FindClimbables(class FGeometricElement *&Current, class FGeometricElement *&Next);
-    BYTE GetHoistType(FVector Start, FRotator Facing);    // name invented
+    INT GetHoistType(class FGeometricElement *Ledge, FVector Start, FRotator Facing,
+                     UBOOL bThroughPawns);    // name invented
     virtual UBOOL IsNetRelevantFor(APlayerController *RealViewer, AActor *Viewer,
                                    const FVector &SrcLocation);
     virtual void processLanded(const FVector &HitNormal, AActor *HitActor, FLOAT RemainingTime,
@@ -1740,6 +1749,10 @@ public:
     virtual void VirtualSlot81();
     virtual void VirtualSlot82();
     void eventOtherTeamCantHearMe();
+    INT eventMyNotifyLanded(FVector HitNormal, FLOAT RemainingTime, AActor *HitActor);
+    void eventPawnTakeDamage(INT Damage, APawn *EventInstigator, FVector HitLocation,
+                             FVector Momentum, BYTE DamageType, INT PillTag,
+                             INT PercentDamageRefillable);
 
     FName PreviousState;
     APawn *Pawn;
@@ -2418,7 +2431,6 @@ public:
     UBOOL FarMoveActor(AActor *Actor, const FVector &DestLocation, UBOOL bTest, UBOOL bNoCheck,
                        UBOOL bAttachedMove);
     UBOOL FindSpot(const FVector &Extent, FVector &Location);
-    UBOOL __stdcall DestroyActor(AActor *Actor, UBOOL bNetForce);
 
     BYTE                      unk_28[0x5c - 0x28];
     TArray<AActor *>          Actors;

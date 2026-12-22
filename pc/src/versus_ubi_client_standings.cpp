@@ -7,14 +7,14 @@
 // FUbiClient::ReadStanding: reads one ladder's columns of a query's answer.
 void FUbiClient::ReadStanding(const FUbiStandingAnswer *Answer)
 {
-    const ANSICHAR *Name = Answer->Name;
+    INT Query = Answer->Query;
     FUbiStanding *Standing = &Standings[Answer->Ladder];
-    UnkFunc_10b3cd70(Name, "GEN_GAMES", &Standing->NumGames);
-    UnkFunc_10b3cd70(Name, "NB_DISC", &Standing->NumDisconnections);
-    UnkFunc_10b3cd70(Name, "GEN_SCORE", &Standing->Score);
-    UnkFunc_10b3cd70(Name, "GEN_LEVEL", &Standing->Level);
-    UnkFunc_10b3cd70(Name, "SPY_SCORE", &Standing->SpyScore);
-    UnkFunc_10b3cd70(Name, "SEN_SCORE", &Standing->MercenaryScore);
+    UnkFunc_10b3cd70(Query, "GEN_GAMES", &Standing->NumGames);
+    UnkFunc_10b3cd70(Query, "NB_DISC", &Standing->NumDisconnections);
+    UnkFunc_10b3cd70(Query, "GEN_SCORE", &Standing->Score);
+    UnkFunc_10b3cd70(Query, "GEN_LEVEL", &Standing->Level);
+    UnkFunc_10b3cd70(Query, "SPY_SCORE", &Standing->SpyScore);
+    UnkFunc_10b3cd70(Query, "SEN_SCORE", &Standing->MercenaryScore);
 }
 
 // FUbiClient::AddMatchResult: adds a finished match to a standing that is known.

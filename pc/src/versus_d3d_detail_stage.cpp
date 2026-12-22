@@ -82,7 +82,7 @@ FModifierInfo::FModifierInfo()
     AlphaTest = 0;
     TwoSided = 0;
     AlphaRef = 0;
-    Color = FColor(0, 0, 0, 0);
+    Color = FColor((DWORD)0);
     AlphaBlend = 0;
     UsedModifier = 0;
     Opacity = 0;

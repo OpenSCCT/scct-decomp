@@ -12,18 +12,28 @@ public:
     void *CubeTexture;                  // 0x30
 };
 
+struct IDirect3DDevice8;
+
 class UD3DRenderDevice {
 public:
+    void SetBorderColor(DWORD Stage, DWORD Color);
+
     BYTE unk_0[0x4c];
     UBOOL DetailTextures;               // 0x4c
-    BYTE unk_50[0x412c - 0x50];
+    BYTE unk_50[0x4100 - 0x50];
+    UBOOL unk_4100;                     // 0x4100
+    BYTE unk_4104[0x412c - 0x4104];
     FLOAT DetailTexMipBias;             // 0x412c
     BYTE unk_4130[0x41d0 - 0x4130];
     DWORD MaxTextureBlendStages;        // 0x41d0
     DWORD MaxSimultaneousTextures;      // 0x41d4
     BYTE unk_41d8[0x4658 - 0x41d8];
     DWORD DefaultTexAddress;            // 0x4658
-    BYTE unk_465c[0x30fa4 - 0x465c];
+    BYTE unk_465c[0x46a4 - 0x465c];
+    IDirect3DDevice8 *Direct3DDevice8;  // 0x46a4
+    BYTE unk_46a8[0x30d20 - 0x46a8];
+    DWORD BorderColors[8];              // 0x30d20
+    BYTE unk_30d40[0x30fa4 - 0x30d40];
     DWORD LitSpecularLightmapShader;    // 0x30fa4
     DWORD LitSpecularBlendShader;       // 0x30fa8
     DWORD LitSpecularAmbientShader;     // 0x30fac

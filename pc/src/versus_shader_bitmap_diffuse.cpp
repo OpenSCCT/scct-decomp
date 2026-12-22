@@ -65,7 +65,8 @@ public:
     BYTE OutputBlending;             // +0x6c
 };
 
-// The cast to UModifier, as the first use below calls it. The name is invented.
+// FAKEMATCH: the original is Cast<UModifier>; this copy keeps the first use below out of line. The
+// name is invented.
 __declspec(noinline) UModifier *FindModifier(UObject *Object)
 {
     return Object && Object->IsA(UModifier::StaticClass()) ? (UModifier *)Object : 0;

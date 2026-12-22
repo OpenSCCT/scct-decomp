@@ -5,9 +5,10 @@
 // external, because retail reaches it through the ordinary convention. The bodies follow the
 // recorded units in versus_vd4_item_0338.cpp, versus_vd4_item_0315.cpp, versus_vd3_item_0155.cpp,
 // versus_vd5_item_0144.cpp and versus_vd4_item_0204.cpp.
-#include "versus_skeletal_pose_types.h"
+#include "versus_quat_coords.h"
 
-// Copies in place, without the out-of-line copy constructor.
+// FAKEMATCH: a plain copy of the coordinates (return FCoords(*this) *= X). Copying axis by axis
+// keeps the out-of-line copy constructor away.
 #define COPY(C) FCoords((C).Origin, (C).XAxis, (C).YAxis, (C).ZAxis)
 
 extern const FVector &GMath_UnitY;
@@ -38,11 +39,11 @@ __declspec(noinline) FCoords &FCoords::operator*=(const FRotator &Rot)
 {
     FLOAT S, C;
     GMath.SinCos(Rot.Yaw, &S, &C);
-    *this *= FCoords(GMath_Zero, FVector(+C, +S, 0.f), FVector(-S, +C, 0.f), GMath_UnitZ);
+    *this *= FCoords(GMath_Zero, FVector(C, S, 0.f), FVector(-S, C, 0.f), GMath_UnitZ);
     GMath.SinCos(Rot.Pitch, &S, &C);
-    *this *= FCoords(GMath_Zero, FVector(+C, 0.f, +S), GMath_UnitY, FVector(-S, 0.f, +C));
+    *this *= FCoords(GMath_Zero, FVector(C, 0.f, S), GMath_UnitY, FVector(-S, 0.f, C));
     GMath.SinCos(Rot.Roll, &S, &C);
-    *this *= FCoords(GMath_Zero, GMath_UnitX, FVector(0.f, +C, -S), FVector(0.f, +S, +C));
+    *this *= FCoords(GMath_Zero, GMath_UnitX, FVector(0.f, C, -S), FVector(0.f, S, C));
     return *this;
 }
 
@@ -89,27 +90,6 @@ __declspec(noinline) FCoords FCoords::operator*(const FScale &Scale) const
     FCoords Result(Origin, XAxis, YAxis, ZAxis);
     Result *= Scale;
     return COPY(Result);
-}
-
-__declspec(noinline) FCoords::FCoords(const FQuat &Quat)
-{
-    FLOAT wx, wy, wz, xx, yy, yz, xy, xz, zz, x2, y2, z2;
-    x2 = Quat.X + Quat.X; y2 = Quat.Y + Quat.Y; z2 = Quat.Z + Quat.Z;
-    xx = Quat.X * x2; xy = Quat.X * y2; xz = Quat.X * z2;
-    yy = Quat.Y * y2; yz = Quat.Y * z2; zz = Quat.Z * z2;
-    wx = Quat.W * x2; wy = Quat.W * y2; wz = Quat.W * z2;
-    Origin.X = 0.0f;
-    Origin.Y = 0.0f;
-    Origin.Z = 0.0f;
-    XAxis.X = 1.0f - (yy + zz);
-    XAxis.Y = xy - wz;
-    XAxis.Z = xz + wy;
-    YAxis.X = xy + wz;
-    YAxis.Y = 1.0f - (xx + zz);
-    YAxis.Z = yz - wx;
-    ZAxis.X = xz - wy;
-    ZAxis.Y = yz + wx;
-    ZAxis.Z = 1.0f - (xx + yy);
 }
 
 __declspec(noinline) FCoords FCoords::ApplyPivot(const FCoords &CoordsB) const

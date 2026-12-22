@@ -8,6 +8,7 @@
 
 void ActorMoved(AActor *Actor);
 
+// FAKEMATCH: the original is the 4338-byte function at 0x11b780. This body is invented.
 __declspec(noinline) UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta,
                                              const FRotator &NewRotation, FCheckResult &Hit,
                                              UBOOL Test, UBOOL IgnorePawns, UBOOL IgnoreBases,
@@ -22,6 +23,8 @@ __declspec(noinline) UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta
     return Hit.Time > 0.f;
 }
 
+// FAKEMATCH: the original is the function at 0x11b4b0, matched in versus_vd6_item_0383.cpp. This
+// body is invented.
 __declspec(noinline) UBOOL ULevel::FarMoveActor(AActor *Actor, const FVector &Destination,
                                                 UBOOL bTest, UBOOL bNoCheck, UBOOL bAttachedMove)
 {

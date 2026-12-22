@@ -70,6 +70,8 @@ struct FVector {
     FLOAT X, Y, Z;
 
     FVector() {}
+// FAKEMATCH: the original has a single FVector. The switch takes the copy constructor away from one
+// unit, versus_pawn_place_on_reposition.cpp.
 #ifndef PAWN_VECTOR_PLAIN_COPY
     FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
 #endif
@@ -173,17 +175,18 @@ struct FGlobalMath {
     FCoords UnitCoords;
 };
 extern FGlobalMath GMath;
-// The zero vector. The retail link reads the pointer to it again after a store through another
-// pointer. A source that needs that names the pointer itself.
+// FAKEMATCH: the original has a single const FVector &GMath_Zero (0x10ccacc0), not an import and not
+// a macro. The retail link reads the pointer to it again after a store through another pointer. The
+// import reproduces that in most units, and a source that needs more names the pointer itself.
 #ifdef PAWN_ZERO_THROUGH_POINTER
 extern FVector *GMath_ZeroPtr;
 #define GMath_Zero (*GMath_ZeroPtr)
 #else
 __declspec(dllimport) extern const FVector GMath_Zero;
 #endif
-__declspec(dllimport) extern const FVector GMath_UnitX;
-__declspec(dllimport) extern const FVector GMath_UnitY;
-__declspec(dllimport) extern const FVector GMath_UnitZ;
+extern const FVector &GMath_UnitX;
+extern const FVector &GMath_UnitY;
+extern const FVector &GMath_UnitZ;
 
 inline FVector FRotator::Vector() { return (GMath.UnitCoords / *this).XAxis; }
 
@@ -440,6 +443,7 @@ class UI3DL2Listener;
 class ULevel;
 class ULevelSummary;
 class UMaterial;
+class FGeometricElement;
 class UMesh;
 class UMeshInstance;
 class UModel;
@@ -1078,8 +1082,12 @@ public:
     INT ChooseDeathDirection(INT Direction);
     INT CheckFence(FVector &Normal, AActor **Wall, const FVector &Position, FVector *HitLocation);
     void eventEndCrouch(FLOAT HeightAdjust);
-    void physZipLine(FLOAT DeltaTime, INT Iterations);
+    void physLinear(FLOAT DeltaTime, INT Iterations);
     void physReposition(FLOAT DeltaTime);
+    void physOnVerticalPlane(FLOAT DeltaTime, INT Iterations);
+    void physOnPipeH(FLOAT DeltaTime);
+    void physOnPipe(FLOAT DeltaTime);
+    void FindClimbables(FGeometricElement *&Current, FGeometricElement *&Next);
     void placeOnVandammePos();
     void execClientDistantMoveSmooth(FFrame &Stack, RESULT_DECL);
     void execCanUnCrouch(FFrame &Stack, RESULT_DECL);
@@ -1570,6 +1578,10 @@ public:
 class AController : public AActor {
 public:
     void eventTopSynchro();
+    UBOOL eventMyNotifyLanded(FVector HitNormal, FLOAT TimeLeft, AActor *LandedOn);
+    void eventFenceTop(FVector Position, FRotator Facing);
+    UBOOL TryFenceTop(FGeometricElement *Fence, const FVector &Arms, FGeometricElement *Next,
+                      FLOAT Radius);
     void eventNoGE();
     void eventDropAttack(ASBasePawn *PawnToAttack);
     UBOOL eventNotifyHitWall(FVector HitNormal, AActor *Wall);
@@ -2145,6 +2157,34 @@ struct FCheckResult {
     FCheckResult(FLOAT InTime, FCheckResult *InNext = 0);
 };
 
+// The kinds a pawn can hold on to. The names of the kinds are the level's own (its log names them).
+enum { GEO_Fence2D = 2, GEO_PipeH = 4, GEO_Ledge = 8, GEO_Pipe = 0x20, GEO_Fence = 0x40 };
+
+// A pole, fence, ledge, ladder or pipe of the level, known by two or three points. The names are
+// those of versus_geometric_element.h, FindNearest (its slot 12) is invented.
+class FGeometricElement {
+public:
+    virtual UBOOL VirtualSlot0(INT, INT, INT, INT);
+    virtual void GetBounds(FVector &Min, FVector &Max);
+    virtual UBOOL IsDisabled();
+    virtual void Enable();
+    virtual void GetPoints(FVector *&First, FVector *&Second, FVector *&Third);
+    virtual UBOOL Touches(FGeometricElement *Other);
+    virtual FLOAT Distance(const FVector &Point);
+    virtual INT GetKind();
+    virtual UBOOL IsSame(FGeometricElement *Other);
+    virtual void Log(class FOutputDevice *Out);
+    virtual void VirtualSlot10(INT);
+    virtual void Serialize(class FArchive &Ar);
+    virtual void FindNearest(FVector &Nearest, FVector &Normal, const FVector &Point);
+    virtual void GetEnds(FVector &First, FVector &Second);
+
+    DWORD   Flags;
+    INT     unk_8[3];
+    FVector First;
+    FVector Second;
+};
+
 class ULevel : public UObject {
 public:
     UBOOL MoveActor(AActor *Actor, const FVector &Delta, const FRotator &NewRotation,
@@ -2167,7 +2207,9 @@ public:
 void ASMTransformPoint(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
-// V in the space of Coords. Free functions, because the link also sees the out-of-line members.
+// FAKEMATCH: the originals of the next two are FVector::TransformPointBy (0x40b20) and
+// TransformVectorBy (0x40b60), which the link expands. They are free functions here because the
+// link also sees the out-of-line members.
 inline FVector TransformPoint(const FVector &V, const FCoords &Coords)
 {
     FVector Temp;
@@ -2175,6 +2217,7 @@ inline FVector TransformPoint(const FVector &V, const FCoords &Coords)
     return Temp;
 }
 
+// FAKEMATCH: the original is FVector::TransformVectorBy (0x40b60).
 inline FVector TransformVector(const FVector &V, const FCoords &Coords)
 {
     FVector Temp;
