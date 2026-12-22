@@ -14772,49 +14772,48 @@
     "inputs": [
       "src/d3dx_stack.cpp",
       "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
-      "src/windows_dispatch_types.h",
-      "src/windows_iunknown.h"
+      "src/windows_dispatch_types.h"
     ],
     "rebuilt_symbol": "?GenerateStringBuffer@CD3DXSzStack@@QAEJPAPAUID3DXBuffer@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O1 /Gy /GX /c /Folocal/d3dx_stack.obj src/d3dx_stack.cpp",
+    "build_command": "cl /nologo /O1 /Gy /GX /c /Folocal/d3dx_stack_70sgx.obj src/d3dx_stack.cpp",
     "identification": "The shader assembler at RVA 0x28ce61 asks its string stack to generate the output diagnostics buffer. The DirectX 8.1 release library names the full CD3DXSzStack method and its ID3DXBuffer ** output; its code matches the complete retail range. Each nonnull string is copied and followed by a newline. The new buffer is destroyed on failed initialization.",
     "link_bindings": {
       "$L721": {
         "va": 280796944,
-        "basis": "The owning exception-handler stub loads the FuncInfo at VA 0x10c1aee8 and jumps to the C++ frame handler. Its only unwind action releases the unconstructed CD3DXBuffer allocation."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "__EH_prolog": {
         "va": 280769828,
-        "basis": "The runtime prolog at RVA 0x2c3524 saves the exception-chain head and installs this frame on FS:[0]."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??2@YAPAXI@Z": {
         "va": 277889760,
-        "basis": "The receipted scalar operator new at RVA 0x42e0 allocates the 16-byte CD3DXBuffer."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??0CD3DXBuffer@@QAE@XZ": {
         "va": 280548554,
-        "basis": "The complete receipted constructor sets the reference count to one and installs the CD3DXBuffer vtable."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "__except_list": {
         "va": 0,
-        "basis": "The x86 Windows thread exception list is at FS:[0]."
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "match": {
-      "bytes_sha256": "1d342e642180830ea0307daeb72d97b2576f99f1b59eae8743a21f35bcc58de1",
-      "inputs_sha256": "6300e446b7395d23d1eadb3cab5be40bce42c51e81f0cc8e74f1dbce98730c76"
-    },
     "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "original_compiler": "Microsoft C/C++ 13.00.9176 frontend and 13.00.9178 backend for x86",
       "flags": [
         "/O1",
         "/GX"
-      ],
-      "basis": "evidence/versus-d3dx81-stack-buffer.md"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "1d342e642180830ea0307daeb72d97b2576f99f1b59eae8743a21f35bcc58de1",
+      "inputs_sha256": "3809853bb87fc43833edfedc4384ad1daa8c8f0a2d0c7e81ff67579ae5b1bff2"
     }
   },
   {
