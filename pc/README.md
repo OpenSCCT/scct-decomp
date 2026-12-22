@@ -73,7 +73,7 @@ python workflow.py steam-252084-campaign $game diff sound-texture-count local/so
 
 The comparison puts a single-function retail COFF target and the objdiff JSON report under `local/steam-252084-campaign/sound-texture-count/`. Open this directory's [objdiff project](objdiff.json) to inspect the named target and rebuilt instructions. The CLI also checks the entire rebuilt function for byte equality and pending relocations. Comparison output can guide the next source change.
 
-The campaign experiment reproduced three retail bytes under two different compiler settings. The [original toolchain investigation](TOOLCHAIN.md) explains the evidence needed before counting this toward matching progress. The [central progress workflow](../README.md) owns verified receipts and published totals.
+The campaign experiment reproduced three retail bytes under two different compiler settings. The [original toolchain investigation](TOOLCHAIN.md) explains the evidence needed before counting this toward matching progress. The [project guide](../AGENTS.md#receipts) explains verified receipts.
 
 ## Verify the complete Steam pass
 
