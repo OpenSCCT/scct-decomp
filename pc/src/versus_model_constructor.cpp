@@ -7,7 +7,9 @@
 extern const FVector *GMath_UnitX;
 extern const FVector *GMath_Zero;
 
-// One corner of a primitive's bounds, copied component by component.
+// One corner of a primitive's bounds.
+// FAKEMATCH: the original is FVector with a copy constructor that copies each component; the shared
+// FVector has none.
 struct FBoundsCorner {
     FLOAT X, Y, Z;
     FBoundsCorner(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
@@ -35,25 +37,6 @@ struct FElement_c { BYTE unk_0[0xc]; };
 struct FElement_10 { BYTE unk_0[0x10]; };
 struct FElement_18 { BYTE unk_0[0x18]; };
 
-// An array whose elements have destructors.
-template<class T> class TModelArray : public FArray {
-public:
-    TModelArray() {}
-    explicit TModelArray(INT InNum) : FArray(InNum, sizeof(T)) {}
-    ~TModelArray();
-};
-
-template<class T> class TModelTransArray : public TModelArray<T> {
-public:
-    UObject *Owner;
-    TModelTransArray(UObject *InOwner, INT InNum = 0) : TModelArray<T>(InNum), Owner(InOwner) {}
-};
-
-template<class T> class TModelSimpleArray : public FSimpleArray {
-public:
-    ~TModelSimpleArray();
-};
-
 struct FModelRecord_5c { BYTE unk_0[0x5c]; };
 struct FModelRecord_2c { BYTE unk_0[0x2c]; };
 struct FModelRecord_38 { BYTE unk_0[0x38]; };
@@ -70,23 +53,23 @@ public:
     void EmptyModel(INT EmptySurfInfo, INT EmptyPolys);
 
     UPolys *Polys;
-    TModelTransArray<FModelRecord_5c> unk_54;
-    TModelTransArray<FElement_2> unk_64;
-    TModelTransArray<FElement_c> unk_74;
-    TModelTransArray<FElement_c> unk_84;
-    TModelTransArray<FModelRecord_2c> unk_94;
-    TModelArray<FElement_18> unk_a4;
-    TModelArray<FElement_4> unk_b0;
-    TModelArray<FElement_4> unk_bc;
-    TModelArray<FElement_4> unk_c8;
-    TModelArray<FModelRecord_38> unk_d4;
-    TModelArray<FModelRecord_70> unk_e0;
-    TModelArray<FModelRecord_a4> unk_ec;
-    TModelArray<FElement_4> unk_f8;
+    TTransArray<FModelRecord_5c> unk_54;
+    TTransArray<FElement_2> unk_64;
+    TTransArray<FElement_c> unk_74;
+    TTransArray<FElement_c> unk_84;
+    TTransArray<FModelRecord_2c> unk_94;
+    TArray<FElement_18> unk_a4;
+    TArray<FElement_4> unk_b0;
+    TArray<FElement_4> unk_bc;
+    TArray<FElement_4> unk_c8;
+    TArray<FModelRecord_38> unk_d4;
+    TArray<FModelRecord_70> unk_e0;
+    TArray<FModelRecord_a4> unk_ec;
+    TArray<FElement_4> unk_f8;
     INT unk_104;
     BYTE unk_108[0x8];
     INT unk_110;
-    TModelSimpleArray<FElement_10> unk_114;
+    TSimpleArray<FElement_10> unk_114;
 };
 
 // UModel::UModel

@@ -20,23 +20,18 @@ extern FMalloc *GMalloc;
 inline void *__cdecl operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 inline void __cdecl operator delete(void *Data) { GMalloc->Free(Data); }
 
-// The elements a search has found.
-struct FGeometricResults;
+// A level's elements with their tree, and what a search of it has found.
+class FGeometricIndex;
 
 class FGeometricNode {
 public:
     virtual ~FGeometricNode() {}
-    virtual void Find(FGeometricResults *Results, const FVector &Min, const FVector &Max) = 0;
-    virtual void FindSegment(INT, INT, INT) = 0;
+    virtual void Find(FGeometricIndex *Index, const FVector &Min, const FVector &Max) = 0;
+    // Takes the node's box.
+    virtual void Draw(const FVector &Min, const FVector &Max, FGeometricCanvas *Canvas) = 0;
     virtual INT GetKind() = 0;
     virtual void Sort() {}
     virtual void Serialize(FArchive &Ar) {}
-
-    // Slot 2 takes the node's box and the interface the tree draws itself with.
-    void Draw(const FVector &Min, const FVector &Max, class FGeometricCanvas *Canvas)
-    {
-        FindSegment((INT)&Min, (INT)&Max, (INT)Canvas);
-    }
 };
 
 FArchive &operator<<(FArchive &Ar, FGeometricNode *&Node);
@@ -58,24 +53,24 @@ public:
 class FGeometricSplitX : public FGeometricSplit {
 public:
     virtual ~FGeometricSplitX() {}
-    virtual void Find(FGeometricResults *Results, const FVector &Min, const FVector &Max);
-    virtual void FindSegment(INT, INT, INT);
+    virtual void Find(FGeometricIndex *Index, const FVector &Min, const FVector &Max);
+    virtual void Draw(const FVector &Min, const FVector &Max, FGeometricCanvas *Canvas);
     virtual INT GetKind();
 };
 
 class FGeometricSplitY : public FGeometricSplit {
 public:
     virtual ~FGeometricSplitY() {}
-    virtual void Find(FGeometricResults *Results, const FVector &Min, const FVector &Max);
-    virtual void FindSegment(INT, INT, INT);
+    virtual void Find(FGeometricIndex *Index, const FVector &Min, const FVector &Max);
+    virtual void Draw(const FVector &Min, const FVector &Max, FGeometricCanvas *Canvas);
     virtual INT GetKind();
 };
 
 class FGeometricSplitZ : public FGeometricSplit {
 public:
     virtual ~FGeometricSplitZ() {}
-    virtual void Find(FGeometricResults *Results, const FVector &Min, const FVector &Max);
-    virtual void FindSegment(INT, INT, INT);
+    virtual void Find(FGeometricIndex *Index, const FVector &Min, const FVector &Max);
+    virtual void Draw(const FVector &Min, const FVector &Max, FGeometricCanvas *Canvas);
     virtual INT GetKind();
 };
 
@@ -86,8 +81,8 @@ public:
     FGeometricElement **Last;
 
     virtual ~FGeometricLeaf() {}
-    virtual void Find(FGeometricResults *Results, const FVector &Min, const FVector &Max);
-    virtual void FindSegment(INT, INT, INT);
+    virtual void Find(FGeometricIndex *Index, const FVector &Min, const FVector &Max);
+    virtual void Draw(const FVector &Min, const FVector &Max, FGeometricCanvas *Canvas);
     virtual INT GetKind();
     virtual void Sort();
     virtual void Serialize(FArchive &Ar);

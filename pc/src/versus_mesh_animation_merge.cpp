@@ -232,7 +232,7 @@ struct FMeshBone {
 
 class USkeletalMeshInstance : public UMeshInstance {
 public:
-    INT FindAnimIndex(INT Name);                            // RVA 0xb57b0
+    INT FindAnimIndex(FName Name);                          // RVA 0xb57b0
 };
 
 class UMesh : public UObject {
@@ -345,7 +345,7 @@ void UMeshAnimation::MergeBones(UMeshAnimation *Other, UMesh *Mesh)
                 if (Mesh) {
                     USkeletalMeshInstance *Instance =
                         (USkeletalMeshInstance *)Mesh->MeshGetDefaultInstance();
-                    INT Bone = Instance->FindAnimIndex(*(INT *)&Other->RefBones(Track).Name);
+                    INT Bone = Instance->FindAnimIndex(Other->RefBones(Track).Name);
                     if (Bone > 0) {
                         Orientation = Mesh->RefSkeleton(Bone).Orientation;
                         Position = Mesh->RefSkeleton(Bone).Position;

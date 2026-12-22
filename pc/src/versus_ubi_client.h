@@ -315,10 +315,14 @@ struct FUbiPlayerResult {
     const FUbiMatchResult *Result;
 };
 
+class APlayerReplicationInfo;
+
 class AGameReplicationInfo {
 public:
     BYTE unk_0[0x310];
-    BYTE Flags;
+    BYTE Flags;                            // 0x310
+    BYTE unk_311[0x3ac - 0x311];
+    TArray<APlayerReplicationInfo *> PRIArray;     // 0x3ac
 };
 
 // The subsystem that owns the client, UGameServiceSubsystem, without its notifications.
@@ -479,12 +483,12 @@ public:
     virtual void VirtualSlot2();
     virtual void VirtualSlot3();
     virtual void SetSuspended(INT bSuspended);
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
+    virtual INT GetExitCode(DWORD *OutCode);
+    virtual bool IsStopping(DWORD Milliseconds);
     virtual void SignalStop();
     virtual INT WaitForStop(DWORD Milliseconds);
     virtual INT Close();
-    virtual void VirtualSlot10();
+    virtual void SetPriority(INT InPriority);
     virtual DWORD Run();
 
     void *StopEvent;               // 0x4
@@ -696,6 +700,8 @@ public:
     void SaveCDKey();
     BYTE LoadCDKey();
     void ActivateCDKey(FString Key, BYTE bRenew);
+    void AuthorizeServerCDKey();
+    void UnkFunc_10a78ca0(BYTE bSet);
     BYTE AuthorizeCDKey(BYTE bServer);
 
     void ReadStanding(const FUbiStandingAnswer *Answer);
@@ -844,7 +850,7 @@ public:
     BYTE unk_9c[0x4b4 - 0x9c];
     BYTE unk_4b4;                          // 0x4b4
     BYTE bAuthIdPending;                   // 0x4b5
-    BYTE unk_4b6[0x4b7 - 0x4b6];
+    BYTE unk_4b6;                          // 0x4b6
     BYTE unk_4b7;                          // 0x4b7
     BYTE unk_4b8;                          // 0x4b8
     BYTE unk_4b9[0x4bc - 0x4b9];

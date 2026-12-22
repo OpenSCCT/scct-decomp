@@ -120,9 +120,10 @@ UBOOL TestCanSeeMe(AController *Player, AActor *Actor)
         && Player->LineOfSightTo(Actor);
 }
 
-// Scaffolding for the link, not part of the unit. The body only gives the call the register
-// convention retail has.
+// Scaffolding for the link, not part of the unit.
 UBOOL CheckLine(AController *Player, AActor *Other, AActor *View, FVector *Point);
+// FAKEMATCH: the original is the 1456-byte function at 0xf14a0. This body and CheckLine are
+// invented and only give the call the register convention retail has.
 UBOOL AController::LineOfSightTo(AActor *Other, INT bUseLOSFlag)
 {
     if (!Other)

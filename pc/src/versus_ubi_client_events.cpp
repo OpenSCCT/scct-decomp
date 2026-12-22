@@ -209,8 +209,12 @@ void FUbiClient::KickAnswered(BYTE Result, INT Reason, const ANSICHAR *Name, INT
 void FUbiClient::RoomClosed(INT RoomId, INT LobbyId, INT C)
 {
     if (Room.unk_410) {
+        // FAKEMATCH: the original most likely tests Room.GroupId directly, as Kicked does; the
+        // local sets the operand order of the comparison.
         INT CurrentRoom = Room.GroupId;
         if (RoomId == CurrentRoom && LobbyId == GetLobbyId()) {
+            // FAKEMATCH: the original most likely calls through GTravelNotifyObject directly, as
+            // Kicked does; the local sets the register it is loaded in.
             UTravelNotify *Notify = GTravelNotifyObject;
             Notify->eventErrorEventLAN(0x11);
         }
@@ -231,7 +235,7 @@ void FUbiClient::PlayerFlagsChanged(const ANSICHAR *Name, _WORD Flags)
 {
     if (Room.unk_410) {
         for (INT i = 0; i < Players.Num(); i++) {
-            if (appStricmp(Players(i).Name, appFromAnsi(Name, 0)) == 0) {
+            if (appStricmp(Players(i).Name, appAnsiToText(Name, 0)) == 0) {
                 Players(i).Flags = Flags;
                 if (!(Flags & PLAYER_Waiting))
                     ConfirmPlayers();

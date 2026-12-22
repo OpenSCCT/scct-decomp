@@ -100,11 +100,11 @@ void DecayPairToZero(USkeletalMeshInstance *Owner, FLOAT *A, FLOAT *B)
 void USkeletalMeshInstance::TrackPitch(FLOAT Scale, FLOAT *Pitch, FLOAT MaxRate)
 {
     FLOAT Delta = appAsin(ClampInline(AimDirection.Z, -1.f, 1.f)) * Scale - *Pitch;
-    MaxRate *= AimDeltaTime;
-    Delta = ClampInline(Delta, -MaxRate, MaxRate);
-    MaxRate = Scale * MaxPitch;
-    Scale = Scale * MinPitch;
-    *Pitch = ClampInline(Delta + *Pitch, Scale, MaxRate);
+    FLOAT MaxStep = MaxRate * AimDeltaTime;
+    Delta = ClampInline(Delta, -MaxStep, MaxStep);
+    FLOAT High = Scale * MaxPitch;
+    FLOAT Low = Scale * MinPitch;
+    *Pitch = ClampInline(Delta + *Pitch, Low, High);
 }
 
 // 0xbe020: turns a yaw and pitch pair toward the aim direction, relative to the base direction.
@@ -136,17 +136,17 @@ void USkeletalMeshInstance::TrackDirection(FLOAT Scale, FLOAT *Yaw, FLOAT *Pitch
             RateYaw = Abs(Ratio * MaxRate);
     }
 
-    MaxRate = RateYaw * AimDeltaTime;
-    DeltaYaw = ClampInline(DeltaYaw, -MaxRate, MaxRate);
+    FLOAT YawStep = RateYaw * AimDeltaTime;
+    DeltaYaw = ClampInline(DeltaYaw, -YawStep, YawStep);
     FLOAT High = Scale * MaxYaw;
     FLOAT Low = Scale * MinYaw;
     *Yaw = ClampInline(DeltaYaw + *Yaw, Low, High);
 
-    MaxRate = RatePitch * AimDeltaTime;
-    DeltaPitch = ClampInline(DeltaPitch, -MaxRate, MaxRate);
-    MaxRate = Scale * MaxPitch;
-    Scale = Scale * MinPitch;
-    *Pitch = ClampInline(DeltaPitch + *Pitch, Scale, MaxRate);
+    FLOAT PitchStep = RatePitch * AimDeltaTime;
+    DeltaPitch = ClampInline(DeltaPitch, -PitchStep, PitchStep);
+    FLOAT PitchHigh = Scale * MaxPitch;
+    FLOAT PitchLow = Scale * MinPitch;
+    *Pitch = ClampInline(DeltaPitch + *Pitch, PitchLow, PitchHigh);
 }
 
 // 0xbe8a0: tracks the angles of the current mode and lets the others return to rest.

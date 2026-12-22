@@ -3,7 +3,7 @@
 #include "unreal_object.h"
 #include "versus_canvas_matrix.h"
 
-// The engine's header has the product inline; the compiler emits one copy of it (RVA 0x7b110).
+// guess: the product is an inline function. Retail has one copy of it on its own (RVA 0x7b110).
 inline
 #include "versus_matrix_product.inl"
 
@@ -41,6 +41,8 @@ FMatrix AActor::WorldToLocal() const
 struct FScaffoldPlane : public FPlane {
     FScaffoldPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW);
 };
+// FAKEMATCH: the original is the scale matrix at 0x81910, which has the scale on its diagonal. This
+// body puts the scale in the fourth row; with the diagonal the link no longer gives retail's code.
 FScaleMatrix::FScaleMatrix(const FVector &Scale)
     : FMatrix(FScaffoldPlane(1.f, 0.f, 0.f, 0.f), FScaffoldPlane(0.f, 1.f, 0.f, 0.f),
               FScaffoldPlane(0.f, 0.f, 1.f, 0.f),

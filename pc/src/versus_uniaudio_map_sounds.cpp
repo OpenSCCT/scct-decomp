@@ -29,7 +29,9 @@ public:
     void   *HeaderFile;
 
     UBOOL SetPath(FString InPath);                      // RVA 0x20dd30
-    UBOOL __stdcall LoadPackage(const FString &Name);             // RVA 0x20de30
+    // FAKEMATCH: the original is an ordinary member; __stdcall imitates the convention the link
+    // gives it, with `this` on the stack.
+    UBOOL __stdcall LoadPackage(const FString &Name);   // RVA 0x20de30
     void Close()
     {
         if (HeaderFile != INVALID_HANDLE_VALUE)

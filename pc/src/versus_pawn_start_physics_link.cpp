@@ -1,9 +1,12 @@
 // versus_pawn_start_physics_link.cpp -- link context of startNewPhysics: a stand-in body for each
 // movement mode, which gives the call the register that the retail function takes the pawn in
+//
+// None of the bodies is a reconstruction. Their statements are invented.
 #include "versus_pawn_modes_layout.h"
 
 INT Outside(ASBasePawn *Pawn, INT Value);
 
+// FAKEMATCH: the original is 0x12e960, matched in versus_pawn_flying_physics.cpp.
 __declspec(noinline) void ASBasePawn::physFlying(FLOAT DeltaTime, INT Iterations)
 {
     INT Sum = 0;
@@ -18,6 +21,7 @@ __declspec(noinline) void ASBasePawn::physFlying(FLOAT DeltaTime, INT Iterations
     Location.X += DeltaTime;
 }
 
+// FAKEMATCH: the original is 0x1cac40, matched in versus_pawn_root_motion.cpp.
 void ASBasePawn::physRootMotion(FLOAT DeltaTime)
 {
     FVector ToTarget = vVandammePos - Location;
@@ -34,6 +38,7 @@ void ASBasePawn::physRootMotion(FLOAT DeltaTime)
     Velocity = (Location - OldLocation) * DeltaTime;
 }
 
+// FAKEMATCH: the original is 0x1d10c0, 4438 bytes, not matched.
 void ASBasePawn::physOnPipe(FLOAT DeltaTime)
 {
     FVector ToTarget = vVandammePos - Location;
@@ -50,6 +55,7 @@ void ASBasePawn::physOnPipe(FLOAT DeltaTime)
     Velocity = (Location - OldLocation) * DeltaTime;
 }
 
+// FAKEMATCH: the original is 0x1cf860, 1762 bytes, not matched.
 __declspec(noinline) void ASBasePawn::physLinear(FLOAT DeltaTime, INT Iterations)
 {
     for (INT i = Outside(0, 7); i > 0; i--) {
@@ -58,6 +64,7 @@ __declspec(noinline) void ASBasePawn::physLinear(FLOAT DeltaTime, INT Iterations
     }
 }
 
+// FAKEMATCH: the original is 0x1cf3e0, 997 bytes, not matched.
 void ASBasePawn::physOnVerticalPlane(FLOAT DeltaTime, INT Iterations)
 {
     FVector ToTarget = vVandammePos - Location;
@@ -74,6 +81,7 @@ void ASBasePawn::physOnVerticalPlane(FLOAT DeltaTime, INT Iterations)
     Velocity = (Location - OldLocation) * DeltaTime;
 }
 
+// FAKEMATCH: the original is 0x1c9400, 5846 bytes, not matched.
 __declspec(noinline) void ASBasePawn::physLedge(FLOAT DeltaTime, INT Iterations)
 {
     INT Sum = 0;
@@ -88,6 +96,7 @@ __declspec(noinline) void ASBasePawn::physLedge(FLOAT DeltaTime, INT Iterations)
     Location.X += DeltaTime;
 }
 
+// FAKEMATCH: the original is 0x1d2220, matched in versus_pawn_reposition_physics.cpp.
 void ASBasePawn::physRepositionnal(FLOAT DeltaTime)
 {
     FVector ToTarget = vVandammePos - Location;
@@ -104,12 +113,14 @@ void ASBasePawn::physRepositionnal(FLOAT DeltaTime)
     Velocity = (Location - OldLocation) * DeltaTime;
 }
 
+// FAKEMATCH: the original is 0x1d2750, matched in versus_pawn_follow_attacker.cpp.
 __declspec(noinline) void ASBasePawn::physFollowParent(FLOAT DeltaTime, INT Iterations, INT Unknown)
 {
     Outside(this, 1);
     Location.X += DeltaTime;
 }
 
+// FAKEMATCH: the original is 0x1d2a40, 2148 bytes, not matched.
 void ASBasePawn::physOnLadder(FLOAT DeltaTime)
 {
     FVector ToTarget = vVandammePos - Location;
@@ -126,6 +137,7 @@ void ASBasePawn::physOnLadder(FLOAT DeltaTime)
     Velocity = (Location - OldLocation) * DeltaTime;
 }
 
+// FAKEMATCH: the original is 0x1cff50, 4452 bytes, not matched.
 void ASBasePawn::physOnPipeH(FLOAT DeltaTime)
 {
     FVector ToTarget = vVandammePos - Location;

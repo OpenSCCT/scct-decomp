@@ -134,6 +134,8 @@ struct FCoords {
     FRotator OrthoRotation() const;
 };
 
+// Retail's own functions are at 0x40a30 and 0x40ab0, hand-written x87 blocks. No evidence is
+// recorded for these two names: neither the executable nor the script packages have them.
 void ASMTransformPoint(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 

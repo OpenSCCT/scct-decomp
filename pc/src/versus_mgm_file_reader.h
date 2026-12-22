@@ -71,7 +71,21 @@ class MgmFileList;
 
 MgmFile *FindMgmFile(MgmFileList *Files, const char *Name);
 
+class MgmKeyInterpolation;
+class MgmPositionKeyframe;
+struct MgmPoint;
+
 class MgmKeyframe : public MgmReadable {
+public:
+    virtual void Interpolate(const MgmKeyInterpolation &Blend);
+    virtual void CopyFrom(const MgmKeyframe &Other);
+    virtual void Translate(const MgmPositionKeyframe &Offset);
+    virtual void GetPosition(MgmPoint &Position) const;
+    virtual void SetPosition(const MgmPoint &Position);
+    virtual void SetRotation(FLOAT Value);
+
+    FLOAT Rotation;
+    DWORD StateColor;
 };
 
 class MgmContent : public MgmReadable {
@@ -249,6 +263,7 @@ public:
     std::vector<MgmElement *, MagmaAllocator<MgmElement *> > Elements;
     FLOAT Time;
     INT MillisecondsPerFrame;
+    BYTE Playing, Visible;
 };
 
 // Makes the objects a file names by kind.
@@ -287,6 +302,23 @@ public:
     virtual ~MgmReader() {}
 };
 
+// The objects versus_mgm_reader_objects.h lays out.
+class MgmListContent;
+class MgmTextEntry;
+class MgmPage;
+class MgmStateArea;
+class MgmToggleArea;
+class MgmCursor;
+class MgmRectKeyframe;
+class MgmTextKeyframe;
+class MgmImageKeyframe;
+class MgmNamedMaterial;
+class MgmFrameAction;
+class MgmPageAction;
+class MgmClosePagesAction;
+class MgmSoundAction;
+class MgmFontBase;
+
 // Fills a menu file's objects from its document. Vtable at VA 0x10bf1730; the methods are named
 // for the class each one fills.
 class MgmFileReader : public MgmReader {
@@ -295,8 +327,8 @@ public:
     virtual void ReadFile(MgmFile &InFile);
     virtual void ReadTextContent(MgmTextContent &Content);
     virtual void ReadImageContent(MgmImageContent &Content);
-    virtual void ReaderSlot4();
-    virtual void ReaderSlot5();
+    virtual void ReadListContent(MgmListContent &Content);
+    virtual void ReadTextEntry(MgmTextEntry &Entry);
     virtual void ReaderSlot6();
     virtual void ReadSlider(MgmSlider &Slider);
     virtual void ReadAreaContent(MgmAreaContent &Content);
@@ -304,32 +336,32 @@ public:
     virtual void ReaderSlot10();
     virtual void ReaderSlot11();
     virtual void ReadArea(MgmArea &InArea);
-    virtual void ReaderSlot13();
-    virtual void ReaderSlot14();
-    virtual void ReaderSlot15();
-    virtual void ReaderSlot16();
+    virtual void ReadPage(MgmPage &Page);
+    virtual void ReadStateArea(MgmStateArea &InArea);
+    virtual void ReadToggleArea(MgmToggleArea &InArea);
+    virtual void ReadCursor(MgmCursor &Cursor);
     virtual void ReadElement(MgmElement &InElement);
     virtual void ReadTimedKey(MgmTimedKey &Key);
-    virtual void ReaderSlot19();
-    virtual void ReaderSlot20();
-    virtual void ReaderSlot21();
-    virtual void ReaderSlot22();
-    virtual void ReaderSlot23();
+    virtual void ReadKeyframe(MgmKeyframe &Keyframe);
+    virtual void ReadRectKeyframe(MgmRectKeyframe &Keyframe);
+    virtual void ReadPositionKeyframe(MgmPositionKeyframe &Keyframe);
+    virtual void ReadTextKeyframe(MgmTextKeyframe &Keyframe);
+    virtual void ReadImageKeyframe(MgmImageKeyframe &Keyframe);
     virtual void ReadWidget(MgmWidget &Widget);
-    virtual void ReaderSlot25();
+    virtual void ReadCheckButton(MgmWidget &Button);
     virtual void ReaderSlot26();
     virtual void ReadAreaLink(MgmAreaLink &Link);
-    virtual void ReaderSlot28();
-    virtual void ReaderSlot29();
+    virtual void ReadMaterial(MgmNamedMaterial &Material);
+    virtual void ReadFrameAction(MgmFrameAction &Action);
     virtual void ReadLinkAction(MgmLinkAction &Action);
     virtual void ReaderSlot31();
-    virtual void ReaderSlot32();
-    virtual void ReaderSlot33();
-    virtual void ReaderSlot34();
+    virtual void ReadPageAction(MgmPageAction &Action);
+    virtual void ReadClosePagesAction(MgmClosePagesAction &Action);
+    virtual void ReadSoundAction(MgmSoundAction &Action);
     virtual void ReadActionTable(MgmActionTable &Table);
     virtual void ReaderSlot36();
     virtual void ReaderSlot37();
-    virtual void ReaderSlot38();
+    virtual void ReadFont(MgmFontBase &Font);
     virtual bool Load(const char *Name);
 
     CMarkup Document;

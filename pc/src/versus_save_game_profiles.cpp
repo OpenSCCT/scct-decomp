@@ -32,7 +32,8 @@ void UPCSaveGameDevice::Tick(FLOAT DeltaTime)
     }
 }
 
-// UPCSaveGameDevice::UseProfile
+// UPCSaveGameDevice::UseProfile. The member LogFile (+0x138) holds the path of the profile's .pro
+// file here, not of a log. No evidence supports that name and it does not fit.
 void UPCSaveGameDevice::UseProfile()
 {
     LogFile = GPlatformInfo->unk_34;

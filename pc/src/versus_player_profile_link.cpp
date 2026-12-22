@@ -4,6 +4,8 @@
 // the convention it has in retail (this in ESI, the text on the stack).
 #include "versus_player_profile_natives.h"
 
+// FAKEMATCH: the original is the member FString::Right (0x40310), which the shared header does not
+// declare.
 FString MapNumberText(const FString &Map, INT Count);
 
 // USPlayerProfile::HasPlayedMap: a map's number is the last two characters of its name.

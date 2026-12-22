@@ -61,16 +61,27 @@ public:
     T &operator()(INT Index) { return Data[Index]; }
 };
 
-class FVector {
-public:
+template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
+template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
+template<class T> inline T Max3(const T A, const T B, const T C) { return Max(Max(A, B), C); }
+
+struct FVector {
     FLOAT X;
     FLOAT Y;
     FLOAT Z;
 
     FVector() {}
+#ifdef VECTOR_COPY_CONSTRUCTOR
+    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
+#endif
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
     FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
+    FVector operator-() const { return FVector(-X, -Y, -Z); }
+#ifdef VECTOR_SUBTRACT_CALLED
+    FVector operator-(const FVector &V) const;              // RVA 0x405d0
+#else
     FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
+#endif
     FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
     FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
     FVector operator^(const FVector &V) const
@@ -80,11 +91,11 @@ public:
     UBOOL Normalize();
 };
 
-struct FPlane {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
+struct FPlane : public FVector {
     FLOAT W;
+
+    FPlane() {}
+    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
 };
 
 struct FRotator {
@@ -100,18 +111,76 @@ struct FColor {
     BYTE A;
 };
 
+// Constants the engine reaches through pointers.
+extern const FVector *GMath_UnitX;
+extern const FVector *GMath_Zero;
+
+struct FMatrix {
+    union {
+        struct {
+            FPlane XPlane;
+            FPlane YPlane;
+            FPlane ZPlane;
+            FPlane WPlane;
+        };
+        FLOAT M[4][4];
+    };
+
+    FMatrix() {}
+    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
+    FPlane TransformFPlane(const FPlane &P) const;
+    FVector TransformFVector(const FVector &V) const
+    {
+        return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.0f));
+    }
+    FMatrix operator*(const FMatrix &Other) const;          // RVA 0x7b110
+};
+
+struct FTranslationMatrix : public FMatrix {
+    FTranslationMatrix(const FVector &Delta);               // RVA 0x819b0
+};
+
+struct FRotationMatrix : public FMatrix {
+    FRotationMatrix(const FRotator &Rotation);              // RVA 0x81810
+};
+
+// A box between two corners. An empty box has the unit vector X for its lower corner and zero for
+// its upper one, which no real box can have.
 struct FBox {
     FVector Min;
     FVector Max;
-};
 
-extern const FVector &GMath_Zero;
+    FBox() {}
+    FBox(INT) : Min(*GMath_UnitX), Max(*GMath_Zero) {}
+    FBox(const FVector &InMin, const FVector &InMax) : Min(*GMath_UnitX), Max(*GMath_Zero)
+    {
+        *this += InMin;
+        *this += InMax;
+    }
+    void Init()
+    {
+        Min = *GMath_UnitX;
+        Max = *GMath_Zero;
+    }
+    UBOOL IsValid() const { return Min.X - Max.X != 1.0f; }
+    const FVector &GetExtrema(INT i) const { return (&Min)[i]; }
+    FBox &operator+=(const FVector &Other);                 // RVA 0x4f820
+    __forceinline FBox ExpandBy(FLOAT W) const
+    {
+        return FBox(Min - FVector(W, W, W), Max + FVector(W, W, W));
+    }
+    FBox TransformBy(const FMatrix &M) const;               // RVA 0x50da0
+};
 
 // A random range. This build stores the upper bound first.
 struct FRange {
     FLOAT Max;
     FLOAT Min;
 
+    FLOAT GetMax() const { return ::Max(Max, Min); }
+    FLOAT GetMin() const { return ::Min(Max, Min); }
+    FLOAT Size() const { return GetMax() - GetMin(); }
+    FLOAT GetRand() const;
     void operator*=(FLOAT Scale)
     {
         Max *= Scale;
@@ -124,6 +193,7 @@ struct FRangeVector {
     FRange Y;
     FRange Z;
 
+    __forceinline FLOAT GetMaxSize() const { return Max3(X.Size(), Y.Size(), Z.Size()); }
     FVector GetRand();                                      // RVA 0xaf050
     void operator*=(FLOAT Scale)
     {
@@ -227,7 +297,7 @@ public:
     virtual void VirtualSlot27();
     virtual void SpawnParticle(INT Index, FLOAT SpawnTime, INT Flags, INT SpawnFlags,
                                const FVector &LocalLocationOffset);     // slot 28
-    virtual void UpdateParticles(FLOAT DeltaTime);          // slot 29
+    virtual INT UpdateParticles(FLOAT DeltaTime);           // slot 29
     virtual void VirtualSlot30();
     virtual INT RenderParticles(FDynamicActor *DynamicActor, FLevelSceneNode *SceneNode,
                                 void *Lights, FRenderInterface *RI);    // slot 31
@@ -381,6 +451,7 @@ public:
     virtual void VirtualSlot25(FLOAT Scale);
     virtual void SpawnParticle(INT Index, FLOAT SpawnTime, INT Flags, INT SpawnFlags,
                                const FVector &LocalLocationOffset);
+    virtual INT UpdateParticles(FLOAT DeltaTime);
     virtual INT RenderParticles(FDynamicActor *DynamicActor, FLevelSceneNode *SceneNode,
                                 void *Lights, FRenderInterface *RI);
     virtual void UpdateActorHitList();                      // slot 32

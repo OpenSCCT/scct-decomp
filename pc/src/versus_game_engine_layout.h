@@ -29,7 +29,32 @@ enum ENetRole { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousP
                 ROLE_Authority };
 enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
 
-class FTravelInfo;                  // what players carry along; layout unknown
+struct FTravelPair {
+    INT     HashNext;
+    FString Key;
+    FString Value;
+};
+
+// FAKEMATCH: the original is TArray<TMap<FString, FString>::TPair>, whose assignment is at 0x150f0.
+class FTravelPairs : public TArray<FTravelPair> {
+public:
+    FTravelPairs &operator=(const FTravelPairs &Other);
+};
+
+// What players carry along, by player name.
+// FAKEMATCH: the original is TMap<FString, FString>, constructor at 0x14200, destructor at 0xab0d0.
+class FTravelInfo {
+public:
+    FTravelPairs Pairs;             // +0x00
+    INT         *Hash;              // +0x0c
+    INT          HashCount;         // +0x10
+
+    FTravelInfo();
+    ~FTravelInfo();
+    void Rehash();
+    FTravelInfo &operator=(const FTravelInfo &Other);
+    FString &Set(const TCHAR *Key, const TCHAR *Value);
+};
 
 // The address of a level: protocol://host:port/map?option#portal
 // TArray<FString>, whose copies copy the strings.
@@ -118,6 +143,7 @@ extern FPlatformInfo_46cc *GPlatformInfo;
 class FMemCache {
 public:
     void Flush(QWORD Id = 0, DWORD Mask = ~0, UBOOL bIgnoreLocked = 0);
+    void Tick();
 };
 
 extern FMemCache GCache;
@@ -136,7 +162,8 @@ public:
 
     BYTE              unk_28[0x1a0 - 0x28];
     class ALevelInfo *Level;        // +0x1a0
-    BYTE              unk_1a4[0x1d4 - 0x1a4];
+    class ULevel     *XLevel;       // +0x1a4
+    BYTE              unk_1a8[0x1d4 - 0x1a8];
     UObject          *unk_1d4;      // +0x1d4: deleted along with the actor
     BYTE              unk_1d8[0x1f4 - 0x1d8];
     AActor           *Deleted;      // +0x1f4: the next destroyed actor
@@ -161,18 +188,59 @@ class ALevelInfo : public AActor {
 public:
     BYTE  unk_2f4[0x3b0 - 0x2f4];
     FLOAT TimeSeconds;              // +0x3b0
-    BYTE  unk_3b4[0x49c - 0x3b4];
+    BYTE  unk_3b4[0x434 - 0x3b4];
+    BITFIELD bLonePlayer : 1;       // +0x434
+    BITFIELD bBegunPlay : 1;
+    BITFIELD bPlayersOnly : 1;
+    BITFIELD bDropDetail : 1;
+    BITFIELD bAggressiveLOD : 1;
+    BYTE  unk_438[0x49c - 0x438];
     INT   HubStackLevel;            // +0x49c
     BYTE  LevelAction;              // +0x4a0
     BYTE  unk_4a1[0x4a8 - 0x4a1];
     BYTE  NetMode;                  // +0x4a8
+    BYTE  unk_4a9[0x518 - 0x4a9];
+    FString NextURL;                // +0x518
+    BITFIELD bNextItems : 1;        // +0x524
+    FLOAT NextSwitchCountdown;      // +0x528
+    INT   waitedClients;            // +0x52c
 };
 
 enum ENetMode { NM_Standalone, NM_DedicatedServer, NM_ListenServer, NM_Client };
 
 enum { LEVACT_None, LEVACT_Loading, LEVACT_Saving, LEVACT_Connecting };
 
+class APlayerReplicationInfo : public AActor {
+public:
+    BYTE    unk_2f4[0x310 - 0x2f4];
+    FString PlayerName;             // +0x310
+};
+
+class AGameReplicationInfo : public AActor {
+public:
+    BYTE     unk_2f4[0x310 - 0x2f4];
+    BITFIELD bTeamGame : 1;         // +0x310
+    BITFIELD bStopCountDown : 1;
+    BITFIELD bMatchHasBegun : 1;
+    BITFIELD bMatchLaunching : 1;
+    BITFIELD bMatchLaunchingNow : 1;
+    BITFIELD bTeamSymbolsUpdated : 1;
+    BITFIELD ServerOnly : 1;
+};
+
 class APlayerController : public AActor {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BYTE                    unk_2f4[0x2fc - 0x2f4];
+    AActor                 *Pawn;                   // +0x2fc
+    BYTE                    unk_300[0x388 - 0x300];
+    APlayerReplicationInfo *PlayerReplicationInfo;  // +0x388
+    BYTE                    unk_38c[0x4a4 - 0x38c];
+    UPlayer                *Player;                 // +0x4a4
+    BYTE                    unk_4a8[0x598 - 0x4a8];
+    AGameReplicationInfo   *GameReplicationInfo;    // +0x598
 };
 
 // Engine.Player: the owner of a player controller, a viewport or a connection.
@@ -182,6 +250,7 @@ public:
 };
 
 class UNetDriver;
+class FNetworkNotify;               // who hears about new connections
 
 class UChannel : public UObject {
 public:
@@ -220,13 +289,20 @@ struct FNetSpeedLimits {
 class UNetDriver : public UObject {
 public:
     virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
-    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
+    virtual UBOOL InitConnect(FNetworkNotify *InNotify, FURL &URL, FString &Error);     // +0x64
+    virtual UBOOL InitListen(FNetworkNotify *InNotify, FURL &URL, FString &Error);      // +0x68
+    virtual void VirtualSlot27();
     virtual void TickDispatch(FLOAT DeltaTime);     // +0x70
+    virtual void NotifyActorDestroyed(AActor *Actor);   // +0x74, name inferred
 
     BYTE                     unk_28[0x4];
     TArray<UNetConnection *> ClientConnections;     // +0x2c
     UNetConnection          *ServerConnection;      // +0x38
-    BYTE                     unk_3c[0x90 - 0x3c];
+    FNetworkNotify          *Notify;                // +0x3c
+    BYTE                     unk_40[0x4c - 0x40];
+    FLOAT                    ConnectionTimeout;     // +0x4c, role inferred
+    FLOAT                    InitialConnectTimeout; // +0x50, role inferred
+    BYTE                     unk_54[0x90 - 0x54];
     INT                      MaxClientRate;         // +0x90, role inferred
     INT                      unk_94;                // +0x94
     FNetSpeedLimits          ClientLimits;          // +0x98
@@ -234,9 +310,13 @@ public:
     FNetSpeedLimits          DedicatedLimits;       // +0xd0
     BYTE                     unk_ec[0x4];
     double                   PingResetTime;         // +0xf0, name invented
+    BYTE                     unk_f8[0x4];
+    UBOOL                    bLan;                  // +0xfc, name inferred
 
     void ResetConnectionPing();
 };
+
+enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
 
 class ULevelBase : public UObject, public FExec {
 public:
@@ -251,26 +331,73 @@ public:
 
 class ULevel : public ULevelBase {
 public:
-    BYTE    unk_138[0x3a4c - 0x138];
-    AActor *FirstDeleted;           // +0x3a4c
+    BYTE        unk_138[0x198 - 0x138];
+    FTravelInfo TravelInfo;         // +0x198
+    BYTE        unk_1ac[0x3a4c - 0x1ac];
+    AActor     *FirstDeleted;       // +0x3a4c
 
     ALevelInfo *GetLevelInfo() { return (ALevelInfo *)Actors(0); }
     ULevel();
+    // FAKEMATCH: the original is an ordinary member at RVA 0x130cc0, which the link passes `this`
+    // on the stack.
+    void __stdcall Tick(ELevelTick TickType, FLOAT DeltaSeconds);
+    UBOOL IsPaused();
     void CompactLists();            // name invented, RVA 0x11aa80
     void CleanupDestroyed(UBOOL bForce);
     APlayerController *SpawnPlayActor(UPlayer *Player, ENetRole RemoteRole, const FURL &URL,
                                       FString &Error);
 };
 
+class UCanvas;
+
 class UViewport : public UPlayer {
 public:
-    BYTE unk_34[0x114 - 0x34];
-    INT  unk_114;                   // +0x114
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
+    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
+    virtual void VirtualSlot28(); virtual void VirtualSlot29(); virtual void VirtualSlot30();
+    virtual void VirtualSlot31(); virtual void VirtualSlot32(); virtual void VirtualSlot33();
+    virtual void VirtualSlot34(); virtual void VirtualSlot35(); virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual UBOOL IsFullscreen();                   // +0x98, name inferred
+    virtual void VirtualSlot39(); virtual void VirtualSlot40(); virtual void VirtualSlot41();
+    virtual void VirtualSlot42(); virtual void VirtualSlot43(); virtual void VirtualSlot44();
+    virtual void VirtualSlot45(); virtual void VirtualSlot46();
+    // Name inferred: takes the mouse from the desktop or gives it back.
+    virtual void SetMouseCapture(UBOOL unk_1, UBOOL unk_2, UBOOL unk_3);    // +0xbc
+
+    BYTE        unk_34[0x38 - 0x34];
+    BITFIELD    unk_38_0 : 1;       // +0x38
+    BITFIELD    bShowMouse : 1;     // name inferred
+    BYTE        unk_3c[0x64 - 0x3c];
+    UObject    *Controller;         // +0x64: the menu controller of the viewport
+    UCanvas    *Canvas;             // +0x68, type inferred
+    BYTE        unk_6c[0x114 - 0x6c];
+    INT         unk_114;            // +0x114
+    BYTE        unk_118[0x11c - 0x118];
+    ETravelType TravelType;         // +0x11c
+    FString     TravelURL;          // +0x120
+    UBOOL       bTravelItems;       // +0x12c
+};
+
+class UInteractionMaster : public UObject {
+public:
+    void MasterProcessTick(FLOAT DeltaTime);
 };
 
 class UClient : public UObject, public FExec {
 public:
-    TArray<UViewport *> Viewports;  // +0x2c
+    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
+    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
+    virtual void Tick();                // +0x70
+
+    TArray<UViewport *> Viewports;      // +0x2c
+    BYTE                unk_38[0x64 - 0x38];
+    FLOAT               MinDesiredFrameRate;    // +0x64, role inferred
+    BYTE                unk_68[0xa4 - 0x68];
+    UInteractionMaster *InteractionMaster;      // +0xa4
 };
 
 // Engine.AudioSubsystem: 49 virtual functions, then its viewport's accessor.
@@ -289,6 +416,20 @@ public:
     virtual void VirtualSlot45(); virtual void VirtualSlot46(); virtual void VirtualSlot47();
     virtual void VirtualSlot48();
     virtual UViewport *GetViewport();               // +0xc4
+    virtual void VirtualSlot50(); virtual void VirtualSlot51(); virtual void VirtualSlot52();
+    virtual void VirtualSlot53(); virtual void VirtualSlot54(); virtual void VirtualSlot55();
+    virtual void VirtualSlot56(); virtual void VirtualSlot57(); virtual void VirtualSlot58();
+    virtual void VirtualSlot59(); virtual void VirtualSlot60(); virtual void VirtualSlot61();
+    virtual void VirtualSlot62(); virtual void VirtualSlot63(); virtual void VirtualSlot64();
+    virtual void VirtualSlot65(); virtual void VirtualSlot66(); virtual void VirtualSlot67();
+    virtual void VirtualSlot68();
+    virtual void unk_114();                         // +0x114: called when travel begins
+};
+
+// A part of the engine that takes a turn each frame.
+class USubsystem : public UObject, public FExec {
+public:
+    virtual void Tick(FLOAT DeltaSeconds);          // +0x58
 };
 
 // Engine.Engine. The slot names follow what the game engine's own functions do.
@@ -310,13 +451,25 @@ public:
     BYTE             unk_2c[0x4];
     UClient         *Client;        // +0x30
     UAudioSubsystem *Audio;         // +0x34
-    BYTE             unk_38[0x130 - 0x38];
+    BYTE             unk_38[0x3c - 0x38];
+    USubsystem      *unk_3c;        // +0x3c
+    USubsystem      *unk_40;        // +0x40
+    BYTE             unk_44[0x9c - 0x44];
+    INT              unk_9c;        // +0x9c: cleared each frame
+    BYTE             unk_a0[0x130 - 0xa0];
 };
 
 // A level that is still being joined over the network.
 class UPendingLevel : public ULevelBase {
 public:
-    BYTE    unk_138[0x10];
+    virtual void Tick(FLOAT DeltaSeconds);  // +0x58
+    virtual void VirtualSlot23();
+    virtual void SendJoin();        // +0x60, name inferred
+
+    BYTE    unk_138[0x13c - 0x138];
+    UBOOL   bSuccess;               // +0x13c, name inferred
+    UBOOL   unk_140;                // +0x140
+    UBOOL   unk_144;                // +0x144
     FString Error;                  // +0x148
 
     UPendingLevel(UEngine *InEngine, const FURL &InURL);
@@ -335,6 +488,7 @@ public:
 
 class UGameEngine : public UEngine {
 public:
+    virtual void Tick(FLOAT DeltaSeconds);
     virtual UBOOL Browse(FURL URL, const FTravelInfo *TravelInfo, FString &Error);      // +0xc0
     virtual ULevel *LoadMap(const FURL &URL, UPendingLevel *Pending,
                             const FTravelInfo *TravelInfo, FString &Error, UBOOL unk_5);  // +0xc4

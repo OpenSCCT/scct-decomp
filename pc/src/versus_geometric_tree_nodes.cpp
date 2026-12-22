@@ -40,30 +40,30 @@ FArchive &operator<<(FArchive &Ar, FGeometricNode *&Node)
 }
 
 // FGeometricSplitX::Find
-void FGeometricSplitX::Find(FGeometricResults *Results, const FVector &Min, const FVector &Max)
+void FGeometricSplitX::Find(FGeometricIndex *Index, const FVector &Min, const FVector &Max)
 {
     if (Below && Min.X < Split)
-        Below->Find(Results, Min, Max);
+        Below->Find(Index, Min, Max);
     if (Above && Max.X >= Split)
-        Above->Find(Results, Min, Max);
+        Above->Find(Index, Min, Max);
 }
 
 // FGeometricSplitY::Find
-void FGeometricSplitY::Find(FGeometricResults *Results, const FVector &Min, const FVector &Max)
+void FGeometricSplitY::Find(FGeometricIndex *Index, const FVector &Min, const FVector &Max)
 {
     if (Below && Min.Y < Split)
-        Below->Find(Results, Min, Max);
+        Below->Find(Index, Min, Max);
     if (Above && Max.Y >= Split)
-        Above->Find(Results, Min, Max);
+        Above->Find(Index, Min, Max);
 }
 
 // FGeometricSplitZ::Find
-void FGeometricSplitZ::Find(FGeometricResults *Results, const FVector &Min, const FVector &Max)
+void FGeometricSplitZ::Find(FGeometricIndex *Index, const FVector &Min, const FVector &Max)
 {
     if (Below && Min.Z < Split)
-        Below->Find(Results, Min, Max);
+        Below->Find(Index, Min, Max);
     if (Above && Max.Z >= Split)
-        Above->Find(Results, Min, Max);
+        Above->Find(Index, Min, Max);
 }
 
 // FGeometricSplit::Serialize

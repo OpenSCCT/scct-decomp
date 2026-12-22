@@ -2,7 +2,7 @@
 //
 // FSmoothSection, FStreamVertex and FMeshVert are invented names for a 0x5c-byte section record,
 // a 32-byte vertex and a packed 4-byte vertex; the two stream classes are those of
-// versus_mesh_class_constructors.cpp.
+// versus_vertex_mesh.h.
 #pragma pack(push, 4)
 typedef unsigned short TCHAR;
 typedef unsigned short _WORD;
@@ -135,7 +135,8 @@ struct FStreamVertex {
 FArchive &operator<<(FArchive &Ar, FStreamVertex &V);
 FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A);
 
-// Neither vertex has a destructor, so emptying their arrays is only a resize.
+// FAKEMATCH: the original is the plain TArray<T>::Empty above. These two specializations drop its
+// loop over the empty destructor, which retail does not have at 0x86aa0 and 0x1fd420.
 template <> inline void TArray<FMeshVert>::Empty(INT Slack)
 {
     FArray::Empty(sizeof(FMeshVert), Slack);
@@ -151,10 +152,10 @@ public:
     FMeshVertexStream();
     virtual void VirtualSlot0();
 
-    INT Revision;
+    INT unk_4;
     TArray<FStreamVertex> Vertices;
     unsigned __int64 CacheId;
-    INT unk_1c;
+    INT Revision;
     INT unk_20;
     INT unk_24;
     INT unk_28;
@@ -195,7 +196,7 @@ FArchive &operator<<(FArchive &Ar, FSmoothSection &S)
     Ar << S.Fields[7];
     Ar << S.Fields[8];
     if (!Ar.ArIsPersistent)
-        Ar << S.VertexStream.Vertices << S.VertexStream.unk_1c << S.IndexBuffer.Indices
+        Ar << S.VertexStream.Vertices << S.VertexStream.Revision << S.IndexBuffer.Indices
            << S.IndexBuffer.Revision;
     return Ar;
 }
@@ -271,10 +272,10 @@ FArchive &operator<<(FArchive &Ar, FStreamVertex &V)
     return Ar << V.Position << V.Normal << V.U << V.V;
 }
 extern unsigned __int64 GCacheIdCounter;
-FMeshVertexStream::FMeshVertexStream() : Revision(0)
+FMeshVertexStream::FMeshVertexStream() : unk_4(0)
 {
     CacheId = GCacheIdCounter++ * 0x100 + 0xe1;
-    unk_1c = 0;
+    Revision = 0;
     unk_20 = 0;
     unk_24 = 0;
 }

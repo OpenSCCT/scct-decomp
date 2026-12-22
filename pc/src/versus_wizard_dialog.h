@@ -15,6 +15,7 @@ __declspec(dllimport) void *__stdcall LoadIconX(void *Instance, const TCHAR *Nam
 
 class WDialog : public WWindow {
 public:
+    virtual void Show(UBOOL bShow);
     virtual void VirtualSlot57();
     virtual void VirtualSlot58();
     virtual void LocalizeText(const TCHAR *Section, const TCHAR *Package);
@@ -25,23 +26,30 @@ class WWizardPage : public WDialog {
 public:
     virtual void VirtualSlot60();
     virtual WWizardPage *GetNext();
-    virtual void VirtualSlot62();
-    virtual UBOOL IsReady();
-    virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
+    virtual const TCHAR *GetBackText();
+    virtual const TCHAR *GetNextText();
+    virtual const TCHAR *GetFinishText();
+    virtual const TCHAR *GetCancelText();
     virtual UBOOL GetShow();
+    virtual void OnCancel();
 };
 
 class WWizardDialog : public WDialog {
 public:
+    WCoolButton BackButton;
+    WCoolButton NextButton;
+    WCoolButton FinishButton;
+    WCoolButton CancelButton;
     WLabel PageHolder;
-    unsigned char unk_7c[0x2ec - 0x7c];
     TArray<WWizardPage *> Pages;
 
     virtual void Advance(WWizardPage *NewPage);
     virtual void RefreshPage();
-    virtual void VirtualSlot62();
+    virtual void OnBack();
     virtual void OnNext();
+    virtual void VirtualSlot64();
+    virtual void OnCancel();
+    virtual UBOOL VirtualSlot55();
     virtual void OnDestroy();
     void OnInitDialog();
 };

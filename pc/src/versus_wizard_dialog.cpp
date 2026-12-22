@@ -31,7 +31,7 @@ void WWizardDialog::OnDestroy()
 // WWizardDialog::OnNext
 void WWizardDialog::OnNext()
 {
-    if (Pages.Num() && Pages.Last()->IsReady()) {
+    if (Pages.Num() && Pages.Last()->GetNextText()) {
         WWizardPage *NewPage = Pages.Last()->GetNext();
         if (NewPage)
             Advance(NewPage);

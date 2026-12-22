@@ -107,10 +107,6 @@ struct FSphere : public FPlane {
     FSphere(const FVector *Points, INT Count);
 };
 
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
 // A vertex packed into four bytes.
 struct FMeshVert {
     INT X : 11;
@@ -131,11 +127,6 @@ struct FMeshWedge {
 struct FMeshFace {
     _WORD WedgeIndex[3];
     _WORD MaterialIndex;
-};
-
-struct FMeshMaterial {
-    DWORD PolyFlags;
-    INT TextureIndex;
 };
 
 // One vertex of a vertex stream.
@@ -243,18 +234,13 @@ public:
 class ULodMesh : public UMesh {
 public:
     INT unk_54;
-    INT VertexCount;
+    INT unk_58;
     TArray<FMeshVert> Verts;
-    BYTE unk_68[0x74 - 0x68];
-    FVector Scale;
-    FVector Origin;
-    FRotator RotOrigin;
-    TArray<_WORD> unk_98;
+    BYTE unk_68[0xa4 - 0x68];
     TArray<FMeshFace> Faces;
-    TArray<_WORD> unk_b0;
+    BYTE unk_b0[0xbc - 0xb0];
     TArray<FMeshWedge> Wedges;
-    TArray<FMeshMaterial> Materials;
-    BYTE unk_d4[0xf4 - 0xd4];
+    BYTE unk_c8[0xf4 - 0xc8];
 };
 
 // Engine.VertMesh, named by its class registration (RVA 0xa2214). It keeps every animation frame as

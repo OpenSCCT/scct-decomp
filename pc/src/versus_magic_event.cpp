@@ -130,6 +130,20 @@ UBOOL ASMagicEvent::Tick(FLOAT DeltaTime, ELevelTick TickType)
     return 1;
 }
 
+// ASMagicEvent::UpdateEventQueue: sends the queued events whose time has come. Name invented.
+void ASMagicEvent::UpdateEventQueue()
+{
+    for (INT i = 0; i < EventQueue.Num();) {
+        TArray<FWaitingEvent> &Queue = EventQueue;
+        if (XLevel->TimeSeconds >= Queue(i).Time) {
+            SendEvent(Queue(i).Event, Queue(i).Other, Queue(i).EventInstigator);
+            EventQueue.Remove(i);
+        } else {
+            i++;
+        }
+    }
+}
+
 // Scaffolding for the link, not part of the unit.
 void Driver_MagicEvent(Native *Table)
 {

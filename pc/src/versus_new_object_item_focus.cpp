@@ -24,7 +24,7 @@ inline FRect FRect::operator+(const FRect &R) const
 // property accepts.
 void FNewObjectItem::OnItemSetFocus()
 {
-    FTreeItem::OnItemSetFocus();
+    FHeaderItem::OnItemSetFocus();
     AddButton(L"New", FDelegate(this, (TDelegate)&FNewObjectItem::OnNew));
 
     FRect Rect = GetRect() + FRect(0, 0, -1 - ButtonWidth, -1);

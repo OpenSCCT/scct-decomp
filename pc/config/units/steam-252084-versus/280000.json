@@ -130,6 +130,29 @@
     }
   },
   {
+    "id": "versus-atl-string-manager-reallocate",
+    "offset": 2638010,
+    "size": 46,
+    "inputs": [
+      "src/versus_atl_string_reallocate.cpp"
+    ],
+    "rebuilt_symbol": "?Reallocate@CAtlStringMgr@@UAEPAUCStringData@@PAU2@HH@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_atl_string_reallocate_70s.obj src/versus_atl_string_reallocate.cpp",
+    "identification": "slot 2 of the ATL string manager vtable at 0x2e4f34, beside the recorded constructor and Allocate; member name follows its role",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "46b9cc514b9a56040e188c0ea0e1b8ca17f5984e518ab2018ca40f4e20c72ee9",
+      "inputs_sha256": "99d06cf539863761f30a17a2548f71261011a92da422627316fc37d5cc8d9ff8"
+    }
+  },
+  {
     "id": "windows-dispatch-widechartomultibyte",
     "size": 37,
     "offset": 2638064,
@@ -5060,7 +5083,7 @@
     },
     "match": {
       "bytes_sha256": "cb837e2ebcc189339084980014c45bd9e8125e421940902f886ccb60ceb59975",
-      "inputs_sha256": "b7ce405c695bbd704cf3f771004d2931d17fa726751513026dc7a9128117528e"
+      "inputs_sha256": "acb57a3833fac3fc668b9925b66fd532e3fdbb7ca52b12c3d316d5ff005a937b"
     }
   },
   {
@@ -7182,6 +7205,39 @@
     }
   },
   {
+    "id": "versus-d3dx-vec2-transform-coord-scalar",
+    "offset": 2659901,
+    "size": 128,
+    "inputs": [
+      "src/versus_d3dx_coordinate_transform.cpp",
+      "src/d3dx_math_types.h"
+    ],
+    "rebuilt_symbol": "?c_D3DXVec2TransformCoord@@YGPAUD3DXVECTOR2@@PAU1@PBU1@PBUD3DXMATRIX@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_d3dx_coordinate_transform_70s.obj src/versus_d3dx_coordinate_transform.cpp",
+    "identification": "scalar point transforms of the D3DX fast table, names from the known symbols; the matrix product was hand-scheduled x87 assembly in the original and is kept as an asm block, the rest is C++",
+    "system_headers": {
+      "float.h": "0edf1f2ae0b5ba7b684d83beeb02bb33dca0f57f0894927da966ce83d5c38b8a"
+    },
+    "link_bindings": {
+      "?WithinEpsilon@@YAHMM@Z": {
+        "va": 280523620,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "1c7ad06768f78cd0b527ee0ec40c9e6f92287db8034a1371c915c06b280d1ff3",
+      "inputs_sha256": "30cc769f9c3d00cda4751560306c8eff8ff3b7a95afd775df4acaebad0efa476"
+    }
+  },
+  {
     "id": "versus-d3dx-vec2-transform-normal-scalar",
     "offset": 2660029,
     "size": 60,
@@ -7398,6 +7454,39 @@
     "match": {
       "bytes_sha256": "83a0c83289bc3f79b8ecca14a1f7309896ce5908c95fba128b598e49259af709",
       "inputs_sha256": "359617a63ec8e364b093c600784fc2dcfa8a0f0c29145cd5d388529357951f5a"
+    }
+  },
+  {
+    "id": "versus-d3dx-vec3-transform-coord-scalar",
+    "offset": 2660389,
+    "size": 191,
+    "inputs": [
+      "src/versus_d3dx_coordinate_transform.cpp",
+      "src/d3dx_math_types.h"
+    ],
+    "rebuilt_symbol": "?c_D3DXVec3TransformCoord@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_d3dx_coordinate_transform_70s.obj src/versus_d3dx_coordinate_transform.cpp",
+    "identification": "scalar point transforms of the D3DX fast table, names from the known symbols; the matrix product was hand-scheduled x87 assembly in the original and is kept as an asm block, the rest is C++",
+    "system_headers": {
+      "float.h": "0edf1f2ae0b5ba7b684d83beeb02bb33dca0f57f0894927da966ce83d5c38b8a"
+    },
+    "link_bindings": {
+      "?WithinEpsilon@@YAHMM@Z": {
+        "va": 280523620,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6e571501da8f5402ef736a173241e5aabf07d355c8c5326de9631133ed1df286",
+      "inputs_sha256": "d63b403f0365f34707f446f2c5b3398cc6a50ca67fb4746fcfc186553248ecef"
     }
   },
   {
@@ -9461,7 +9550,7 @@
     ],
     "rebuilt_symbol": "??0CShaderAssembler@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sgxoi.obj src/versus_d3dx_shader_assembler.cpp",
     "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
     "system_headers": {
       "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
@@ -9472,7 +9561,7 @@
       "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
     },
     "link_bindings": {
-      "$L2330": {
+      "$L2334": {
         "va": 280796884,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -9508,7 +9597,7 @@
     },
     "match": {
       "bytes_sha256": "c50906ff9718aaca7a9993dc65f07bc59670e4933aaaee71b5c422c30ce144b1",
-      "inputs_sha256": "4c521943ce01598649689dd6eeb7baadb0cd1a8a6bf59d15b1f8a1db7fd72fab"
+      "inputs_sha256": "4efb7a646e8a902986bb7d81381c8b2a32420afd312cfed9880c3ca5777a115c"
     }
   },
   {
@@ -9526,7 +9615,7 @@
     ],
     "rebuilt_symbol": "??1CShaderAssembler@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sgxoi.obj src/versus_d3dx_shader_assembler.cpp",
     "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
     "system_headers": {
       "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
@@ -9537,7 +9626,7 @@
       "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
     },
     "link_bindings": {
-      "$L2348": {
+      "$L2352": {
         "va": 280796884,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -9569,7 +9658,7 @@
     },
     "match": {
       "bytes_sha256": "fcb7f2834b4b27ca24e096e9a276717bc3fed3f32a1fbe3ed76f2ffd0e26e2b3",
-      "inputs_sha256": "7cb7e672a0650782d0fad413a300172ba93fdbb26cf07f7e2726c54e51745bb7"
+      "inputs_sha256": "63d631d30c43286abd7fcf239db57cf3d78e0c72e1dafe969a30755b29148695"
     }
   },
   {
@@ -9626,7 +9715,279 @@
     },
     "match": {
       "bytes_sha256": "7c975db3344472bc421a710b105d70ab364ff794f3b4ad1db344cb71f01855ab",
-      "inputs_sha256": "38b7d6b84d499ea19501e2338557ed1d63b9e390b5a819ed9f8a52b9b818ec35"
+      "inputs_sha256": "c80eb02a6b96d9d1ffb810e849f31ff71624589e3f1b2836f522c2e5b7f97f09"
+    }
+  },
+  {
+    "id": "versus-d3dx-shader-assembler-decode-opcode",
+    "offset": 2664959,
+    "size": 1815,
+    "inputs": [
+      "src/versus_d3dx_shader_opcodes.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?DecodeOpcode@CShaderAssembler@@QAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_opcodes_70sxoi.obj src/versus_d3dx_shader_opcodes.cpp",
+    "identification": "mnemonic decoder of the D3DX8 shader assembler, called by its lexer: the table of opcode names, Direct3D opcode numbers and parser tokens, plus the _x2/_sat style suffixes; function names are invented",
+    "system_headers": {
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "??_C@_03GJPGFFDI@nop?$AA@": {
+        "va": 280936312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03CNBJFNFA@mov?$AA@": {
+        "va": 280936308,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03BDGOHNNK@add?$AA@": {
+        "va": 280936304,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03KCMAIMAP@sub?$AA@": {
+        "va": 280936300,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03FPHDAAIJ@mad?$AA@": {
+        "va": 280936296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03IMIFIBCN@mul?$AA@": {
+        "va": 280936292,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03MKGFENNH@dp3?$AA@": {
+        "va": 280936288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03IFCENLBA@dp4?$AA@": {
+        "va": 280936284,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03NJFDAMGG@frc?$AA@": {
+        "va": 280936280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03NHABKNJA@lrp?$AA@": {
+        "va": 280936276,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03LEPADAIH@cnd?$AA@": {
+        "va": 280936272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_02ENMDKDPO@x8?$AA@": {
+        "va": 280936268,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03JIBIFJIL@cmp?$AA@": {
+        "va": 280936264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_08FDJGCBLL@texcoord?$AA@": {
+        "va": 280936252,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_07KMHBLLCI@texkill?$AA@": {
+        "va": 280936244,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03JDBMONBN@tex?$AA@": {
+        "va": 280936240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_06OEEPMCPH@texbem?$AA@": {
+        "va": 280936232,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_07OKHFAMNG@texbeml?$AA@": {
+        "va": 280936224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_09IMHEICFK@texreg2ar?$AA@": {
+        "va": 280936212,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_09MCDLOMLJ@texreg2gb?$AA@": {
+        "va": 280936200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0L@GLHIAAFM@texm3x2pad?$AA@": {
+        "va": 280936188,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0L@FGEGCIK@texm3x2tex?$AA@": {
+        "va": 280936176,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0L@FGBICJOM@texm3x3pad?$AA@": {
+        "va": 280936164,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0L@DIAEELDK@texm3x3tex?$AA@": {
+        "va": 280936152,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0M@EJPNKOAD@texm3x3spec?$AA@": {
+        "va": 280936140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0N@KDLHKEAM@texm3x3vspec?$AA@": {
+        "va": 280936124,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0N@FKGOHOIG@texm3x2depth?$AA@": {
+        "va": 280936108,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_06PPPBIMGK@texdp3?$AA@": {
+        "va": 280936100,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0L@IELIFMKH@texreg2rgb?$AA@": {
+        "va": 280936088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_07KBINOLHJ@texm3x3?$AA@": {
+        "va": 280936080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_09FFGLJGDK@texdp3tex?$AA@": {
+        "va": 280936068,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_05CBPKLGJM@phase?$AA@": {
+        "va": 280936060,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_06JEFIKLCO@texcrd?$AA@": {
+        "va": 280936052,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_08KEGBHNNF@texdepth?$AA@": {
+        "va": 280936040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_05GBILPNCC@texld?$AA@": {
+        "va": 280936032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03NBNLADEK@bem?$AA@": {
+        "va": 280936028,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03HKCDEEHL@rcp?$AA@": {
+        "va": 280936024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03HPBONGEK@rsq?$AA@": {
+        "va": 280936020,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03KLIPLJLL@min?$AA@": {
+        "va": 280936016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03LJAEFNNE@max?$AA@": {
+        "va": 280936012,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03KNKPKBCH@slt?$AA@": {
+        "va": 280936008,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03PCCDGNNG@sge?$AA@": {
+        "va": 280936004,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03KHJOGHMM@exp?$AA@": {
+        "va": 280936000,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03MGHMBJCF@log?$AA@": {
+        "va": 280935996,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03KDBOCEAF@lit?$AA@": {
+        "va": 280935992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03HHBLCKEM@dst?$AA@": {
+        "va": 280935988,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_04MGPOBOPH@m4x4?$AA@": {
+        "va": 280935980,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_04IJLPIIDA@m4x3?$AA@": {
+        "va": 280935972,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_04FLCJCGEO@m3x4?$AA@": {
+        "va": 280935964,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_04BEGILAIJ@m3x3?$AA@": {
+        "va": 280935956,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_04NHDIBMI@m3x2?$AA@": {
+        "va": 280935948,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_04LNEKGJAK@expp?$AA@": {
+        "va": 280935940,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_04GEPNNBKI@logp?$AA@": {
+        "va": 280935932,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_02OBHGOMPC@x4?$AA@": {
+        "va": 280935928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_02LHCMELHE@x2?$AA@": {
+        "va": 280935924,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_02KCBABBGA@d2?$AA@": {
+        "va": 280935920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_02PEEKLGOG@d4?$AA@": {
+        "va": 280935916,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_02FIPPPJOK@d8?$AA@": {
+        "va": 280935912,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03KFHHDCHE@sat?$AA@": {
+        "va": 280935908,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5e2993f6b6f6b3cb68fd17df045f28759a972930abbdb14980d58581d241b448",
+      "inputs_sha256": "9a36154f5c2a8719e574a2b3f0d6f8c02425a756452fa8908ca4f5f79aab0988"
     }
   },
   {
@@ -9675,7 +10036,7 @@
     },
     "match": {
       "bytes_sha256": "56d75627f0029a439bd056ff13f4fc21bc63103d655f2e3f34f799ed40aff204",
-      "inputs_sha256": "1092be7aca100058d03d7fa89ee7041556a7a97f77dca37492adaa1309cb86e5"
+      "inputs_sha256": "98f5a5c407115fc990e55681ab11ffa0b3bb2c112ded188132e42890c16f0f6a"
     }
   },
   {
@@ -9724,7 +10085,7 @@
     },
     "match": {
       "bytes_sha256": "2fd6857a753f12f757c5496d2507eec4c8dd8e9283f6f4c48c341df453eb428f",
-      "inputs_sha256": "0d02b90ed7f43edc96c30243d151931db1e1a50a53528a0ea6308ee4e1533c49"
+      "inputs_sha256": "fe7dca14382f4f6fdbb4afe392bce100b37a0d0b5dfc4e2946af1a494e4ffc3a"
     }
   },
   {
@@ -9861,7 +10222,7 @@
     },
     "match": {
       "bytes_sha256": "6abb64f069fcf39b7719fc983eb8e9255f7d7ff72a4745d7dd85e8c4eec609fc",
-      "inputs_sha256": "a013fe511d3520b1951301aab2c6618c364d7e3c44a588f0ef309d7942e9d077"
+      "inputs_sha256": "93caf37e326821d2c9e1bf825d26170696f040ccaf795a82962efb10e7b7141d"
     }
   },
   {
@@ -9914,7 +10275,7 @@
     },
     "match": {
       "bytes_sha256": "6b2c97ec5f1bc979e01dbf7824dbb24063dc1caf531ae13ad1f274e9134fab49",
-      "inputs_sha256": "3383bca82d391ca02dacd3c1fd16e28ff6220ab3c9e5b1321be16150eb215efc"
+      "inputs_sha256": "133bc7068bc3ae5893b8b493c1d6b5d0ec785523aba65cff34b7f989e820284e"
     }
   },
   {
@@ -9959,7 +10320,7 @@
     },
     "match": {
       "bytes_sha256": "d9f0b097c8037756ccc965a518bb6e541a820020a3b2534e01667bbc559f9c15",
-      "inputs_sha256": "2bc0de786502f90f4b3dc2e250277b4f6777a70c070d473d3e4078edaa4a2f2b"
+      "inputs_sha256": "a137a9399e09ae1732ad209800139bdf637b46488d9e5bebf8bf0612b19c6264"
     }
   },
   {
@@ -10004,7 +10365,97 @@
     },
     "match": {
       "bytes_sha256": "ed09adbdcaeb2773757375df611e2290c995c41954f181260377964d8a2fdbf7",
-      "inputs_sha256": "10e3860d86231eafb5cddfadc0d8f7504f5973d75132b6ff2aa2544a60698229"
+      "inputs_sha256": "8e0ef8b656ceffc80105f2172beda96452b034dae2bb7c06a973416bee134117"
+    }
+  },
+  {
+    "id": "versus-d3dx-shader-assembler-lex",
+    "offset": 2668845,
+    "size": 1243,
+    "inputs": [
+      "src/versus_d3dx_shader_lexer.cpp",
+      "src/versus_d3dx_shader_assembler.h",
+      "src/d3dx_buffer.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?Lex@CShaderAssembler@@QAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_lexer_70sxoi.obj src/versus_d3dx_shader_lexer.cpp",
+    "identification": "lexer of the D3DX8 shader assembler, called by its yyparse: skips space and comments, reads #line directives, returns the parser tokens; the name is invented",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "_isspace": {
+        "va": 280769878,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_05IPCKHCMJ@?$CDline?$AA@": {
+        "va": 280936648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_atoi": {
+        "va": 280508970,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CL@POHKFIF@preprocessor?5directives?5are?5not?5@": {
+        "va": 280936604,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CB@MKEABDCI@comment?5extends?5past?5end?9of?9file@": {
+        "va": 280936568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Error@CShaderAssembler@@SAXPAV1@PBDZZ": {
+        "va": 280537464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_isalpha": {
+        "va": 280769866,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_isalnum": {
+        "va": 280769872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_02FENABIDK@vs?$AA@": {
+        "va": 280936564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_02FAFNGEII@ps?$AA@": {
+        "va": 280936560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_03BHEEIFFN@def?$AA@": {
+        "va": 280936556,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DecodeOpcode@CShaderAssembler@@QAEHXZ": {
+        "va": 280537599,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_isdigit": {
+        "va": 280769860,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX",
+        "/Oi"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7f41c0b0423a925183b5bc6dc9a51b2aebdec75edad1d24dabf7cc398dff6eda",
+      "inputs_sha256": "540ca3033b8152dee8f34b09b284bcc8d175937625a03356075929d329404e2c"
     }
   },
   {
@@ -10145,7 +10596,7 @@
     },
     "match": {
       "bytes_sha256": "d6e45049b9f36c8b48eb9f33f40a2fcdaf5c1ad382b86451009673ad6ba89c75",
-      "inputs_sha256": "2db742042587ec4f4edf69ee9cc20650580fac322ed3ba73cbc9bc6faa1dfd1c"
+      "inputs_sha256": "42e53796e4994e2df36ecbffd2244542bf25db4403316b3b55e3509aa045720f"
     }
   },
   {
@@ -10282,7 +10733,7 @@
     },
     "match": {
       "bytes_sha256": "4a807e1c2f606b0cf0c7dd39cf3401b74fba7b83cdd3d778f69ffc85ec09f4c6",
-      "inputs_sha256": "2dce753996aadb01bccc7bba4f92110bfdeb78c9f31c5d40b566c6b0afa3dc1c"
+      "inputs_sha256": "437e080d0c53be833686d3e53317e3bd365222951a06014a27a03ad83bc62ca1"
     }
   },
   {
@@ -10300,7 +10751,7 @@
     ],
     "rebuilt_symbol": "?Assemble@CShaderAssembler@@QAEJPBDI0KKPAPAUID3DXBuffer@@11@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sxoi.obj src/versus_d3dx_shader_assembler.cpp",
+    "build_command": "cl /nologo /O1 /Gy /GX /Oi /c /Folocal/versus_d3dx_shader_assembler_70sgxoi.obj src/versus_d3dx_shader_assembler.cpp",
     "identification": "D3DX8 shader assembler, reached from D3DXAssembleShader; class and member names are invented, roles come from the messages, the register and opcode tokens and the yacc tables; yyparse is the driver Berkeley yacc generates (names from that generator, tables read from the data)",
     "system_headers": {
       "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
@@ -10311,7 +10762,7 @@
       "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
     },
     "link_bindings": {
-      "$L2543": {
+      "$L2547": {
         "va": 280796914,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -10415,7 +10866,7 @@
     },
     "match": {
       "bytes_sha256": "5900f8f9acdf19d5d8fa4ac4896779ad161702da814498f73807ee1acf5310de",
-      "inputs_sha256": "142d1de79c627ea807d174bbd2133c85ded2261a71efbc41e94ae5ab87131892"
+      "inputs_sha256": "e8d187c3f9c6162be66a28be7f63eb91c3f3c22c98c0f34c47f0436c57605864"
     }
   },
   {
@@ -10525,6 +10976,54 @@
     "match": {
       "bytes_sha256": "33ab0b335193e7c08122d5e55aefd977797375160ece63675fc288a93a9b2282",
       "inputs_sha256": "9002f6d667988729ef192cc97ada538b4ee5ba569cc50927866bf426ea3fcee2"
+    }
+  },
+  {
+    "id": "versus-d3dx-is-intel-sse-processor",
+    "offset": 2674626,
+    "size": 165,
+    "inputs": [
+      "src/versus_d3dx_intel_sse_processor.cpp",
+      "src/d3dx_math_cpu_control.h",
+      "src/d3dx_fast_table.h",
+      "src/d3dx_math_types.h",
+      "src/d3d8_viewport.h",
+      "src/windows_dispatch_types.h"
+    ],
+    "rebuilt_symbol": "?IsIntelSSEProcessor@@YAKXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O1 /Gy /GX /c /Folocal/versus_d3dx_intel_sse_processor_70sgx.obj src/versus_d3dx_intel_sse_processor.cpp",
+    "identification": "name from the known D3DX symbols; reads CPUID inside catch-all and returns the SSE and SSE2 bits; the function covers its catch block and the code after it",
+    "link_bindings": {
+      "$L864": {
+        "va": 280796924,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__EH_prolog": {
+        "va": 280769828,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0N@BDDFKIGD@GenuineIntel?$AA@": {
+        "va": 280937112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_code_labels": true,
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O1",
+        "/GX"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "d4ca65a4d6d77c3304be6298dc6f6b264176c72e2a6725c6c146e6247d825d5f",
+      "inputs_sha256": "1b2113e96ee5ebb794d718442bac052dc5a6dbca4530cdd0554141ab79ba6d4d"
     }
   },
   {

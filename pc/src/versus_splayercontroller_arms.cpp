@@ -29,6 +29,8 @@ UBOOL ASPlayerController::CheckNarrowLadder(FGeometricElement *Element, FGeometr
             }
         } else {
             FVector ToBack = First - Pawn->Location - Direction * 35.0f;
+            // FAKEMATCH: the original is most likely ToBack.Size2D(), as for ToLadder above.
+            // The order of the operands is steered.
             if ((FLOAT)sqrt(ToBack.Y * ToBack.Y + ToBack.X * ToBack.X) < 20.0f) {
                 FVector Speed = Pawn->Velocity;
                 Speed.Z = 0.0f;

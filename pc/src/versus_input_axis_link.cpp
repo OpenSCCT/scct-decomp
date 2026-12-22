@@ -2,6 +2,9 @@
 //
 // Its callers pass the item in ebx and the alignment in eax, as link-time code generation chose.
 // The function is a unit of versus_vd5_item_0286.cpp; noinline stands for its other callers.
+// The executable names neither the class nor its members. FMemCache, Get and COST_INFINITE follow
+// common usage for this engine and are not confirmed by evidence. The code shows only that Get adds
+// 0x1000000 to an item's cost, which the item keeps until Unlock takes it off again.
 #include "versus_input_axis_properties.h"
 
 template <class T> inline T Align(const T Ptr, INT Alignment)
@@ -9,7 +12,7 @@ template <class T> inline T Align(const T Ptr, INT Alignment)
     return (T)(((DWORD)Ptr + Alignment - 1) & ~(Alignment - 1));
 }
 
-// FMemCache::Get
+// FMemCache::Get (0xff220)
 __declspec(noinline) BYTE *FMemCache::Get(QWORD Id, FCacheItem *&Item, INT Alignment)
 {
     if (Id == MruId) {

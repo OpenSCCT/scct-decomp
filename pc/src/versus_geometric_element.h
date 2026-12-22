@@ -28,10 +28,14 @@ struct FVector {
         Z *= Scale;
     }
     FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
+    DWORD Normalize();
+    FVector SafeNormal() const;
 };
 
 // The engine's zero vector is reached through a pointer. A source that needs that pointer reloaded
 // (the serializer, whose constructors read it twice) names it itself before including this header.
+// FAKEMATCH: the original has one declaration of the zero vector. The switch lets each source take
+// it as a reference or as a pointer to decide when it is loaded.
 #ifndef GEOMETRIC_ELEMENT_ZERO
 extern const FVector &GMath_Zero;
 #define GEOMETRIC_ELEMENT_ZERO GMath_Zero
@@ -82,7 +86,9 @@ public:
     void Logf(const TCHAR *Format, ...);
 };
 
-UBOOL PointsAreNear(const FVector &A, const FVector &B, FLOAT Tolerance);
+
+// The interface an element draws itself with.
+class FGeometricCanvas;
 
 // An element, and the kind with two points that every other kind extends or replaces.
 class FGeometricElement {
@@ -94,7 +100,9 @@ public:
 
     FGeometricElement() : Flags(0), unk_c(0), unk_10(0) {}
 
-    virtual UBOOL VirtualSlot0(INT, INT, INT, INT) = 0;
+    // Gives the bounds of the part of the element inside a box, if there is any.
+    virtual UBOOL Clip(FVector &OutMin, FVector &OutMax, const FVector &Min,
+        const FVector &Max) = 0;
     virtual void GetBounds(FVector &Min, FVector &Max) = 0;
     virtual UBOOL IsDisabled();
     virtual void Enable();
@@ -104,20 +112,11 @@ public:
     virtual INT GetKind() = 0;
     virtual UBOOL IsSame(FGeometricElement *Other) = 0;
     virtual void Log(FOutputDevice *Out);
-    virtual void VirtualSlot10(INT) = 0;
+    virtual void Draw(FGeometricCanvas *Canvas) = 0;
     virtual void Serialize(FArchive &Ar) = 0;
-    virtual void VirtualSlot12(INT, INT, INT) = 0;
+    // Gives the element's point closest to another, and the direction the element is used from.
+    virtual void FindClosest(FVector &OutPoint, FVector &OutNormal, const FVector &Point) = 0;
     virtual void GetEnds(FVector &First, FVector &Second) = 0;
-
-#ifdef GEOMETRIC_ELEMENT_FROM_POINTS
-    // Slot 10 takes the interface the element draws itself with.
-    void Draw(class FGeometricCanvas *Canvas) { VirtualSlot10((INT)Canvas); }
-    // Slot 0 gives the ends of the part of the element inside a box, if there is any.
-    UBOOL Clip(FVector &First, FVector &Second, const FVector &Min, const FVector &Max)
-    {
-        return VirtualSlot0((INT)&First, (INT)&Second, (INT)&Min, (INT)&Max);
-    }
-#endif
 };
 
 // "LG"
@@ -139,7 +138,7 @@ public:
     }
 #endif
 
-    virtual UBOOL VirtualSlot0(INT, INT, INT, INT);
+    virtual UBOOL Clip(FVector &OutMin, FVector &OutMax, const FVector &Min, const FVector &Max);
     virtual void GetBounds(FVector &Min, FVector &Max);
     virtual void GetPoints(FVector *&First, FVector *&Second, FVector *&Third);
     virtual UBOOL Touches(FGeometricElement *Other);
@@ -147,9 +146,9 @@ public:
     virtual INT GetKind();
     virtual UBOOL IsSame(FGeometricElement *Other);
     virtual void Log(FOutputDevice *Out);
-    virtual void VirtualSlot10(INT);
+    virtual void Draw(FGeometricCanvas *Canvas);
     virtual void Serialize(FArchive &Ar);
-    virtual void VirtualSlot12(INT, INT, INT);
+    virtual void FindClosest(FVector &OutPoint, FVector &OutNormal, const FVector &Point);
     virtual void GetEnds(FVector &First, FVector &Second);
 };
 
@@ -162,8 +161,8 @@ public:
 
     virtual INT GetKind();
     virtual void Log(FOutputDevice *Out);
-    virtual void VirtualSlot10(INT);
-    virtual void VirtualSlot12(INT, INT, INT);
+    virtual void Draw(FGeometricCanvas *Canvas);
+    virtual void FindClosest(FVector &OutPoint, FVector &OutNormal, const FVector &Point);
 };
 
 // "FENCE"
@@ -175,7 +174,7 @@ public:
 
     virtual INT GetKind();
     virtual void Log(FOutputDevice *Out);
-    virtual void VirtualSlot10(INT);
+    virtual void Draw(FGeometricCanvas *Canvas);
 };
 
 // "HOH"
@@ -188,7 +187,7 @@ public:
 
     virtual INT GetKind();
     virtual void Log(FOutputDevice *Out);
-    virtual void VirtualSlot10(INT);
+    virtual void Draw(FGeometricCanvas *Canvas);
 };
 
 // "ZL"
@@ -200,8 +199,8 @@ public:
 
     virtual INT GetKind();
     virtual void Log(FOutputDevice *Out);
-    virtual void VirtualSlot10(INT);
-    virtual void VirtualSlot12(INT, INT, INT);
+    virtual void Draw(FGeometricCanvas *Canvas);
+    virtual void FindClosest(FVector &OutPoint, FVector &OutNormal, const FVector &Point);
 };
 
 // "LADDER"
@@ -221,7 +220,7 @@ public:
     }
 #endif
 
-    virtual UBOOL VirtualSlot0(INT, INT, INT, INT);
+    virtual UBOOL Clip(FVector &OutMin, FVector &OutMax, const FVector &Min, const FVector &Max);
     virtual void GetBounds(FVector &Min, FVector &Max);
     virtual void GetPoints(FVector *&First, FVector *&Second, FVector *&Third);
     virtual UBOOL Touches(FGeometricElement *Other);
@@ -229,9 +228,9 @@ public:
     virtual INT GetKind();
     virtual UBOOL IsSame(FGeometricElement *Other);
     virtual void Log(FOutputDevice *Out);
-    virtual void VirtualSlot10(INT);
+    virtual void Draw(FGeometricCanvas *Canvas);
     virtual void Serialize(FArchive &Ar);
-    virtual void VirtualSlot12(INT, INT, INT);
+    virtual void FindClosest(FVector &OutPoint, FVector &OutNormal, const FVector &Point);
     virtual void GetEnds(FVector &First, FVector &Second);
 };
 
@@ -258,7 +257,7 @@ public:
 
     virtual INT GetKind();
     virtual void Log(FOutputDevice *Out);
-    virtual void VirtualSlot10(INT);
+    virtual void Draw(FGeometricCanvas *Canvas);
 };
 
 #endif // VERSUS_GEOMETRIC_ELEMENT_H

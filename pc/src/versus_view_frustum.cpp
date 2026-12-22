@@ -20,6 +20,7 @@ void FViewFrustum::Set(const FMatrix &Matrix)
         Vertices[VertexIndex].Y = Projected.Y / Projected.W;
         Vertices[VertexIndex].Z = Projected.Z / Projected.W;
     }
+    // FAKEMATCH: Bounds = FSphere(Vertices, 8). The alias only changes the order of operands below.
     FSphere &Sphere = Bounds;
     Sphere = FSphere(Vertices, 8);
 

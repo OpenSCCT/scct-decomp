@@ -95,9 +95,17 @@ struct FVector {
         return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
     }
     FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
+#ifdef VERSUS_VECTOR_NATIVE_TICK_CALLS   // set where retail calls the out-of-line copies
+    FLOAT SizeSquared() const;
+#else
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
 #endif
+#endif
+#ifdef VERSUS_VECTOR_NATIVE_TICK_CALLS
+    FVector operator-() const;
+#else
     FVector operator-() const { return FVector(-X, -Y, -Z); }
+#endif
     UBOOL operator==(const FVector &V) const { return X == V.X && Y == V.Y && Z == V.Z; }
 #ifdef VERSUS_VECTOR_NOT_EQUAL_CALLED   // set where retail calls the out-of-line copy
     UBOOL operator!=(const FVector &V) const;
@@ -189,6 +197,7 @@ public:
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
     ~FArray();
     INT Num() const { return ArrayNum; }
+    INT Add(INT Count, INT ElementSize);
     void Insert(INT Index, INT Count, INT ElementSize);
     void Remove(INT Index, INT Count, INT ElementSize);
 };
@@ -208,6 +217,7 @@ public:
             ArrayMax = 0;
         }
     }
+    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
     void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
     void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
 };
@@ -454,7 +464,11 @@ class UEchelonLightingMaterial;
 class UI3DL2Listener;
 class ULevel;
 class ULevelSummary;
-class UMaterial;
+class UMaterial : public UObject {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+};
 class UMesh;
 class UMeshInstance;
 class UModel;
@@ -1160,6 +1174,7 @@ public:
     void UnCompressActions(INT Low, INT High, INT &ActionA, INT &ActionB, INT &ActionC,
                            INT &ActionD, INT &ActionE, INT &ActionF, BYTE &Extra);
     BYTE StartActionRootMotion(INT Action, FVector MoveAfter, FLOAT Yaw);
+    BYTE CheckPipeTop(UBOOL bUnused, FLOAT Up, BYTE bCrouched);    // name invented
     INT CheckLedgeGrab(BYTE Mode);
     UBOOL CanStandOnLedge(FLOAT Height, UBOOL bCrouched, UBOOL Unused);  // name invented
     UBOOL LandFrom(const FVector &HitNormal, AActor *HitActor, FLOAT RemainingTime,
@@ -1181,6 +1196,10 @@ public:
     void eventSetEMF();
     void eventTestAndSetEMFVisible();
     void eventBeginPhosphoSkin(FLOAT Duration);
+    void eventRestoreSkins()
+    {
+        ProcessEvent(FindFunctionChecked(NAME_RestoreSkins, 0), 0, 0);
+    }
 
     FVector vGrabOffset;
     FVector vMoveAfterRM;

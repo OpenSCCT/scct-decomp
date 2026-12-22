@@ -23,7 +23,7 @@ void EmptyText()
 void DiagnosticLog::AppendMessage( clDataText& Text, unsigned char Message, clDataList* Data )
 {
     clDataList* Content;
-    unsigned short Lobby;
+    unsigned short ShortKind; // a message's kind read as a short: the answered or the lobby one
     unsigned char Answered;
     int Kind;
 
@@ -34,8 +34,8 @@ void DiagnosticLog::AppendMessage( clDataText& Text, unsigned char Message, clDa
     case MessageSuccess:
     case MessageFail:
         if ( !Data->GetBytes( &Answered, 1, 0 ) ) {
-            Data->GetShort( &Lobby, 0 );
-            Answered = (unsigned char)Lobby;
+            Data->GetShort( &ShortKind, 0 );
+            Answered = (unsigned char)ShortKind;
         }
         Text << "[ ";
         AppendMessageName( Answered, Text );
@@ -46,14 +46,14 @@ void DiagnosticLog::AppendMessage( clDataText& Text, unsigned char Message, clDa
         Text << "]\n";
         break;
     case MessageLobby:
-        Data->GetShort( &Lobby, 0 );
-        if ( Lobby == 0 ) {
+        Data->GetShort( &ShortKind, 0 );
+        if ( ShortKind == 0 ) {
             clDataString Name;
             clDataList* Inner;
 
             Data->GetText( &Name, 0 );
             Data->GetList( &Inner, 1 );
-            Inner->GetShort( &Lobby, 0 );
+            Inner->GetShort( &ShortKind, 0 );
             Inner->GetList( &Content, 1 );
             Text << "[\"" << Name << "\" ";
         } else if ( !Data->GetList( &Content, 1 ) ) {
@@ -61,9 +61,9 @@ void DiagnosticLog::AppendMessage( clDataText& Text, unsigned char Message, clDa
             Data->push_back( Content );
         }
         Text << "[ ";
-        AppendLobbyName( Lobby, Text );
+        AppendLobbyName( ShortKind, Text );
         Text << ' ';
-        Kind = Lobby;
+        Kind = ShortKind;
         if ( Kind >= MessageSuccess && Kind <= MessageFail ) {
             unsigned short LobbyAnswered;
             clDataList* Reason;

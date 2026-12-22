@@ -6,7 +6,7 @@
 
 void AnyMemory(FCheckResult Hit);
 
-// ULevel::MoveActor (retail 0x11b780)
+// FAKEMATCH: the original is ULevel::MoveActor, 0x11b780
 __declspec(noinline) UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta,
                                              const FRotator &NewRotation, FCheckResult &Hit,
                                              UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases,

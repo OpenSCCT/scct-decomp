@@ -62,8 +62,48 @@ class TSrpMap : public _STL::hash_map<unsigned short, T>,
 public:
 };
 
+namespace _STL {
+    // queue: the first-in, first-out side of a deque.
+    template <class T, class C = deque<T> >
+    class queue {
+    public:
+        queue()
+            : Items()
+        {
+        }
+
+        bool empty() const
+        {
+            return Items.empty();
+        }
+
+        size_t size() const
+        {
+            return Items.size();
+        }
+
+        T& front()
+        {
+            return Items.front();
+        }
+
+        void push( const T& Value )
+        {
+            Items.push_back( Value );
+        }
+
+        void pop()
+        {
+            Items.pop_front();
+        }
+
+        C Items;
+    };
+}
+
+// guess: the same queue with the library's allocator.
 template <class T>
-class TSrpQueue : public _STL::deque<T>, public virtual ExtAlloc::OverrideAllocOperators {
+class TSrpFifo : public _STL::queue<T>, public virtual ExtAlloc::OverrideAllocOperators {
 public:
 };
 
@@ -93,7 +133,7 @@ public:
     unsigned int BufferSize;
     ConnectionMap Connections;
     TUbiOwnedQueue<SrpPacket> Packets;
-    TSrpQueue<unsigned short> FreeIds;
+    TSrpFifo<unsigned short> FreeIds;
     unsigned char* Buffer;
 };
 

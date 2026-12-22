@@ -32,6 +32,7 @@ struct FVector {
     FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
     FVector &operator+=(const FVector &V) { X += V.X; Y += V.Y; Z += V.Z; return *this; }
     FVector &operator-=(const FVector &V) { X -= V.X; Y -= V.Y; Z -= V.Z; return *this; }
+    FVector &operator*=(const FVector &V) { X *= V.X; Y *= V.Y; Z *= V.Z; return *this; }
     FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
     FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); } // 0x40750
     UBOOL Normalize();                                      // 0x4f7a0
@@ -81,18 +82,19 @@ struct FCoords {
 #ifdef VERSUS_COORDS_COPY_LINK
     __declspec(noinline) FCoords(const FCoords &Other)
         : Origin(Other.Origin), XAxis(Other.XAxis), YAxis(Other.YAxis), ZAxis(Other.ZAxis) {}
-#else
+#elif !defined(VERSUS_COORDS_COPY_INLINE)
     FCoords(const FCoords &Other);                          // 0x40890
 #endif
     FCoords &operator*=(const FCoords &Coords);             // 0x40ca0
     FCoords &operator*=(const FVector &Point) { Origin -= Point; return *this; }
     FCoords &operator*=(const FRotator &Rot);               // 0x40d90
+    FCoords &operator/=(const FRotator &Rot);               // 0x40ff0
     FCoords &operator*=(const FScale &Scale);               // 0x86410
     FCoords operator*(const FCoords &Coords) const;         // 0x92d00
     FCoords operator*(const FVector &Point) const;          // 0x862a0
     FCoords operator*(const FRotator &Rot) const;           // 0x40f40
     FCoords operator*(const FScale &Scale) const;           // 0x86360
-    FCoords operator/(const FRotator &Rot) const;           // 0x40e90
+    FCoords operator/(const FRotator &Rot) const;           // 0x411a0
     FCoords Transpose() const;                              // 0x92c40
     FCoords ApplyPivot(const FCoords &CoordsB) const;       // 0x503c0
     FCoords Inverse() const;                                // 0x50220
@@ -482,7 +484,8 @@ public:
     TArray<MeshAnimLinkup> AnimLinkups; // +0xa8
     TArray<FCoords> CachedCoords;       // +0xb4
     FCoords MeshCoords;                 // +0xc0
-    BYTE unk_f0[0x100 - 0xf0];
+    INT CurrentLOD;                     // +0xf0
+    BYTE unk_f4[0x100 - 0xf4];
     TArray<MeshAnimChannel> Channels;   // +0x100
     TArray<FBoneScaler> Scalers;        // +0x10c
     TArray<FBoneControl> BoneAdjustments; // +0x118

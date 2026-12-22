@@ -1,8 +1,14 @@
 // versus_property_items.h -- the property windows' tree items, with all their virtual functions
 //
 // The slots and offsets are the ones the retail vtables (0x10bf2298, 0x10bf2440, 0x10bf24e8,
-// 0x10bf2590) and code show. Virtual functions carry names taken from what they do; the ones
-// nothing identifies keep their slot numbers.
+// 0x10bf2590) and code show. Functions and members nothing identifies keep their slot numbers and
+// offsets.
+//
+// The executable holds the names of many of these window and item classes as text, and the script
+// packages have EdFindable and the EditInline flags. No evidence is recorded for the other names
+// here. SubEval, GrabChar, _Offset, PersistentName, MdiChild, NotifyHook and PerformCreateWindowEx
+// say more than the code shows, and the executable and the script packages have none of them. Where
+// they came from is an open question: do not cite them as evidence. NextControlId is invented.
 #ifndef VERSUS_PROPERTY_ITEMS_H
 #define VERSUS_PROPERTY_ITEMS_H
 
@@ -35,6 +41,8 @@ struct tagSIZE {
 };
 typedef tagSIZE SIZE;
 struct tagDRAWTEXTPARAMS;
+struct tagCOPYDATASTRUCT;
+typedef tagCOPYDATASTRUCT COPYDATASTRUCT;
 
 #define EM_SETSEL 0x00b1
 #define EM_SETMODIFY 0x00b9
@@ -76,6 +84,9 @@ __declspec(dllimport) INT __stdcall UpdateWindow(HWND Window);
 __declspec(dllimport) INT __stdcall InvalidateRect(HWND Window, const RECT *Rect, INT Erase);
 __declspec(dllimport) INT __stdcall MoveWindow(HWND Window, INT X, INT Y, INT Width, INT Height,
     INT bRepaint);
+__declspec(dllimport) INT __stdcall GetCursorPos(POINT *Point);
+__declspec(dllimport) INT __stdcall ScreenToClient(HWND Window, POINT *Point);
+__declspec(dllimport) INT __stdcall GetClientRect(HWND Window, RECT *Rect);
 __declspec(dllimport) INT __stdcall ShowWindow(HWND Window, INT Command);
 __declspec(dllimport) INT __stdcall DestroyWindow(HWND Window);
 __declspec(dllimport) INT __stdcall GetTextExtentPoint32W(HDC DC, const TCHAR *Text, INT Count,
@@ -87,7 +98,9 @@ __declspec(dllimport) INT __stdcall DrawTextExW(HDC DC, TCHAR *Text, INT Count, 
 __declspec(dllimport) LONG __stdcall SendMessageX(HWND Window, UINT Message, UINT wParam,
     LONG lParam);
 
-// The Window package is built for a Unicode system; the ANSI call of each pair is never made.
+// guess: each text call also had an ANSI form that is never made here. Retail does not show that
+// call, only the stack frame its _alloca needs: without it the item drawing functions do not match.
+// No evidence is recorded for the names of these macros and conversion functions.
 #define GUnicodeOS 1
 extern "C" {
 __declspec(dllimport) INT __stdcall TextOutA(HDC DC, INT X, INT Y, const ANSICHAR *Text,
@@ -192,7 +205,7 @@ class WWindow : public FCommandTarget {
 public:
     HWND hWnd;
     FName PersistentName;
-    _WORD ControlId, TopControlId;
+    _WORD ControlId, NextControlId;
     BITFIELD Destroyed : 1;
     BITFIELD MdiChild : 1;
     WWindow *OwnerWindow;
@@ -203,7 +216,7 @@ public:
     INT unk_38;
 
     WWindow(WWindow *InOwnerWindow = 0, FName InPersistentName = NAME_None)
-        : hWnd(0), PersistentName(InPersistentName), ControlId(0), TopControlId(0x2000),
+        : hWnd(0), PersistentName(InPersistentName), ControlId(0), NextControlId(0x2000),
           Destroyed(0), MdiChild(0), OwnerWindow(InOwnerWindow), NotifyHook(0), Snoop(0), unk_38(0)
     {
     }
@@ -217,27 +230,27 @@ public:
     virtual void GetWindowClassName(TCHAR *Result);
     virtual LONG WndProc(UINT Message, UINT wParam, LONG lParam);
     virtual LONG CallDefaultProc(UINT Message, UINT wParam, LONG lParam);
-    virtual UBOOL InterceptControlCommand(UINT Message, UINT wParam, LONG lParam);
+    virtual UBOOL VirtualSlot9(UINT Message, UINT wParam, LONG lParam);
     virtual FString GetText();
     virtual void SetText(const TCHAR *Text);
     virtual INT GetLength();
-    virtual void VirtualSlot13();
+    virtual void VirtualSlot13(HWND Sender, COPYDATASTRUCT *Data);
     virtual void VirtualSlot14();
     virtual void VirtualSlot15();
     virtual void VirtualSlot16();
     virtual void VirtualSlot17();
     virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void VirtualSlot19(INT Command);
+    virtual UBOOL VirtualSlot20(INT Command);
+    virtual void VirtualSlot21(UBOOL bActive);
+    virtual void VirtualSlot22(TCHAR Char);
+    virtual void VirtualSlot23(TCHAR Key);
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
     virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
+    virtual void VirtualSlot27(UBOOL bShow);
     virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
+    virtual UBOOL VirtualSlot29();
     virtual void VirtualSlot30();
     virtual void VirtualSlot31();
     virtual void VirtualSlot32();
@@ -253,7 +266,7 @@ public:
     virtual void VirtualSlot42();
     virtual void VirtualSlot43();
     virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
+    virtual void VirtualSlot45(DWORD Flags, FPoint Location);
     virtual void VirtualSlot46();
     virtual void VirtualSlot47();
     virtual void VirtualSlot48();
@@ -262,12 +275,32 @@ public:
     virtual void VirtualSlot51();
     virtual void VirtualSlot52();
     virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
+    virtual UBOOL VirtualSlot54();
+    virtual UBOOL VirtualSlot55();
     virtual void OnDestroy();
 
     void PerformCreateWindowEx(DWORD ExStyle, const TCHAR *WindowName, DWORD Style, INT X, INT Y,
         INT Width, INT Height, HWND Parent, HMENU Menu, HINSTANCE Instance);
+    FPoint ScreenToClient(const FPoint &InP)
+    {
+        POINT P;
+        P.x = InP.X;
+        P.y = InP.Y;
+        ::ScreenToClient(hWnd, &P);
+        return FPoint(P.x, P.y);
+    }
+    FPoint GetCursorPos()
+    {
+        FPoint Mouse;
+        ::GetCursorPos((POINT *)&Mouse);
+        return ScreenToClient(Mouse);
+    }
+    FRect GetClientRect() const
+    {
+        RECT R;
+        ::GetClientRect(hWnd, &R);
+        return FRect(R.left, R.top, R.right, R.bottom);
+    }
     void MoveWindow(FRect Rect, UBOOL bRepaint)
     {
         ::MoveWindow(hWnd, Rect.Min.X, Rect.Min.Y, Rect.Width(), Rect.Height(), bRepaint);
@@ -384,20 +417,27 @@ public:
     virtual INT FindString(const TCHAR *Text);
 };
 
-// A list of tree items: each item's data is the item itself.
-class WItemBox : public WControl {
+// A list box. The names of its members are ours, after the messages they send.
+class WListBox : public WControl {
 public:
+    INT SetCurrent(INT Index, UBOOL bScrollIntoView);
+    INT ItemFromPoint(FPoint Point);
+
     FDelegate unk_40;
     FDelegate unk_4c;
     FDelegate unk_58;
     FDelegate unk_64;
     FDelegate unk_70;
     FDelegate unk_7c;
-    INT unk_88;
+    UBOOL bMultiSelect;
+};
 
+// A list of tree items: each item's data is the item itself.
+class WItemBox : public WListBox {
+public:
     void OpenWindow(DWORD Style)
     {
-        unk_88 = 0;
+        bMultiSelect = 0;
         PerformCreateWindowEx(WS_EX_CLIENTEDGE, 0, Style, 0, 0, 0, 0, *OwnerWindow,
             (HMENU)ControlId, hInstanceWindow);
         SendMessageX(*this, WM_SETFONT, (UINT)GetStockObject(DEFAULT_GUI_FONT), 0);
@@ -434,6 +474,13 @@ public:
     WItemBox List;
     FTreeItem *FocusItem;
 
+    virtual void VirtualSlot21(UBOOL bActive);
+    virtual void VirtualSlot33();
+    virtual UBOOL VirtualSlot54();
+    virtual void SnoopChar(WWindow *Window, INT Char);
+    virtual void SnoopKeyDown(WWindow *Window, INT Key);
+    virtual void SnoopLeftMouseDown(WWindow *Window, FPoint Location);
+    virtual void SnoopRightMouseDown(WWindow *Window, FPoint Location);
     virtual void VirtualSlot57();
     virtual FTreeItem *GetRoot();
     virtual INT GetDividerWidth();
@@ -441,6 +488,9 @@ public:
     virtual void SetItemFocus(UBOOL bFocus);
     virtual void ForceRefresh();
     virtual void BeginSplitterDrag();
+    virtual void VirtualSlot64();
+    virtual void SetValue(const TCHAR *Value);
+    virtual void ExpandAll();
     virtual void OnDestroy();
 };
 
@@ -448,30 +498,44 @@ public:
 class WDragInterceptor : public WWindow {
 public:
     FPoint OldMouseLocation;
-    FPoint DragIntervals;
+    FPoint unk_44;
     FPoint DragPos;
     FPoint DragStart;
     FPoint DrawWidth;
     FRect DragClamp;
     UBOOL Success;
 
-    WDragInterceptor(WWindow *InOwner, FPoint InDragIntervals, FRect InDragClamp,
+    WDragInterceptor(WWindow *InOwner, FPoint InUnk44, FRect InDragClamp,
         FPoint InDrawWidth)
-        : WWindow(InOwner), DragIntervals(InDragIntervals), DragPos(0, 0),
+        : WWindow(InOwner), unk_44(InUnk44), DragPos(0, 0),
           DrawWidth(InDrawWidth), DragClamp(InDragClamp), Success(1)
     {
     }
-    virtual void VirtualSlot13();
+    virtual void GetWindowClassName(TCHAR *Result);
+    virtual void VirtualSlot23(TCHAR Key);
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot45(DWORD Flags, FPoint Location);
+    virtual void VirtualSlot57();
+    virtual void VirtualSlot58();
+    virtual void VirtualSlot59(HDC DC);
 };
 
 // The window that shows a set of properties.
 class WProperties : public WPropertiesBase {
 public:
-    INT unk_d4[7];
+    TArray<QWORD> Remembered;
+    QWORD RememberedTop;
+    QWORD RememberedCurrent;
     WDragInterceptor *DragInterceptor;
     INT DividerWidth;
+    UBOOL unk_f8;
+    UBOOL unk_fc;
+    WWindow *unk_100;
 
     virtual void DoDestroy();
+    virtual void ResizeList();
+    virtual void ForceRefresh();
+    virtual void BeginSplitterDrag();
     void OpenWindow(HWND ParentWindow);
     void OnFinishSplitterDrag(WDragInterceptor *Drag, UBOOL bSuccess);
 };
@@ -496,6 +560,9 @@ public:
     INT ButtonWidth;
     TArray<WControl *> Buttons;
     TArray<FTreeItem *> Children;
+
+    virtual void SnoopChar(WWindow *Window, INT Char);
+    virtual void SnoopKeyDown(WWindow *Window, INT Key);
 
     FTreeItem(WPropertiesBase *InOwnerProperties, FTreeItem *InParent, UBOOL InExpandable = 0)
         : OwnerProperties(InOwnerProperties), Parent(InParent), Expandable(InExpandable),
@@ -532,7 +599,7 @@ public:
     virtual void OnItemHelp();
     virtual void SetFocusToItem();
     virtual void SetValue(const TCHAR *Value);
-    virtual void VirtualSlot37();
+    virtual UObject *GetParentObject();
 
     BYTE *GetParentReadAddress(UBOOL bRequireSingle = 0)
     {
@@ -549,8 +616,8 @@ public:
 // An item drawn as a raised bar above the items it heads.
 class FHeaderItem : public FTreeItem {
 public:
-    FHeaderItem(WPropertiesBase *InOwnerProperties, FTreeItem *InParent)
-        : FTreeItem(InOwnerProperties, InParent, 1) {}
+    FHeaderItem(WPropertiesBase *InOwnerProperties, FTreeItem *InParent, UBOOL InExpandable = 1)
+        : FTreeItem(InOwnerProperties, InParent, InExpandable) {}
     virtual void Draw(HDC DC);
     virtual INT GetHeight();
     virtual void OnItemSetFocus();
@@ -582,6 +649,11 @@ public:
     virtual void Expand();
     virtual BYTE *GetReadAddress(FTreeItem *Child, UBOOL bRequireSingle = 0);
     virtual void NotifyChange();
+    virtual void SetProperty(FTreeItem *Child, const TCHAR *Value);
+    virtual void GetCategories(TArray<FName> &Names);
+    virtual UBOOL AcceptFlags(DWORD Flags);
+    virtual FString GetCaption();
+    virtual void SetObjects(UObject **InObjects, INT Count);
 };
 
 // The configuration window's item for the defaults of one class.
@@ -595,8 +667,14 @@ public:
 
     FObjectConfigItem(WPropertiesBase *InOwnerProperties, FTreeItem *InParent,
         const TCHAR *InCaption, const TCHAR *InClassName, INT InUnk68, UBOOL InImmediate);
+    virtual void Serialize(FArchive &Ar);
     virtual void OnItemSetFocus();
+    virtual void Expand();
+    virtual BYTE *GetReadAddress(FTreeItem *Child, UBOOL bRequireSingle = 0);
     virtual void SetProperty(FTreeItem *Child, const TCHAR *Value);
+    virtual void GetCategories(TArray<FName> &Names);
+    virtual UBOOL AcceptFlags(DWORD Flags);
+    virtual FString GetCaption();
     void LazyLoadClass();
     void OnResetToDefaults();
 };
@@ -614,6 +692,7 @@ public:
     }
     virtual void Serialize(FArchive &Ar);
     virtual void Expand();
+    virtual FString GetCaption();
 };
 
 // The line of one property.
@@ -640,10 +719,16 @@ public:
 
     virtual void Draw(HDC DC);
     virtual void Serialize(FArchive &Ar);
+    virtual UBOOL SetCursor();
     virtual void OnItemSetFocus();
     virtual void OnItemKillFocus(UBOOL bAbort);
+    virtual void OnItemLeftMouseDown(FPoint Point);
+    virtual void Expand();
     virtual BYTE *GetBase(BYTE *Base);
     virtual BYTE *GetContents(BYTE *Base);
+    virtual FString GetCaption();
+    virtual void SetFocusToItem();
+    virtual void SnoopChar(WWindow *Window, INT Char);
     virtual void Advance();
     virtual void ReceiveFromControl();
     virtual void SendToControl();
@@ -654,6 +739,12 @@ public:
     FString GrabChar(FString *pStr);
     FLOAT Val(FString Value);
     void OnTrackBarThumbTrack();
+    void OnTrackBarThumbPosition();
+    void OnArrayAdd();
+    void OnArrayInsert();
+    void OnArrayDelete();
+    void OnBrowse();
+    void OnUseCurrent();
     void OnArrayEmpty();
     void OnUseColor();
     void OnFindActor();
@@ -663,7 +754,7 @@ public:
 void ResetConfig(UClass *Class);
 
 // The line that offers to make a new object for an empty object property.
-class FNewObjectItem : public FTreeItem {
+class FNewObjectItem : public FHeaderItem {
 public:
     UObjectProperty *Property;
     WComboBox *ComboControl;
@@ -676,6 +767,7 @@ public:
     virtual INT GetHeight();
     virtual void OnItemSetFocus();
     virtual void OnItemKillFocus(UBOOL bAbort);
+    virtual FString GetCaption();
 
     void OnNew();
     void OnComboSelectionEndOk();

@@ -6,8 +6,9 @@
 
 #include "versus_member_array_types.h"
 
-// The array and string members of a script class. The class object constructs them, so the C++
-// types have no constructor work of their own; the destructor is the parent's.
+// The array and string members of a script class. The class object gives them their values, so the
+// original constructors leave the members alone. The ones declared here still clear them through
+// the parent's constructor, which no unit of this header compiles. The destructor is the parent's.
 template<class T> class TArrayNoInit : public TArray<T> {
 public:
     TArrayNoInit() {}

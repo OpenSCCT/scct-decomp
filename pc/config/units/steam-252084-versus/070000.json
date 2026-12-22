@@ -605,6 +605,68 @@
     }
   },
   {
+    "id": "versus-normalization-face-get-cache-id",
+    "offset": 465776,
+    "size": 5,
+    "inputs": [
+      "src/versus_normalization_cubemap.cpp",
+      "src/versus_normalization_cubemap.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_normalization_cubemap_link.cpp"
+    ],
+    "rebuilt_symbol": "?GetCacheId@FNormalizationCubemapFace@@UAE_KXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_70l.obj src/versus_normalization_cubemap.cpp",
+    "identification": "Virtual function of the normalization cube map or its face, from the vtable slot it fills (tables at 0x30bd74 and 0x30bdb0); class names invented",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_FNormalizationCubemap@@YAXPAXH@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GCacheIdCounter@@3_KA",
+        "?GMath_Zero@@3PBUFVector@@B",
+        "?LogTwoTable@@3QBEB",
+        "__allmul",
+        "__ftol2",
+        "__imp__floor",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1056,
+      "rebuilt_address": 268439584,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-normalization-cubemap-link",
+        "inputs": [
+          "src/versus_normalization_cubemap_link.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_link_ctx.obj src/versus_normalization_cubemap_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0f5354b5a0db191bbae062c98e5c2eabeceb980e2e34ae2d1f0fc9a9204dac6f",
+      "inputs_sha256": "00ed55754d2e19f6374399c038b2c5915a966f2d7e2972f6dd93a6ff02f6e0f6"
+    }
+  },
+  {
     "id": "virtual-uenum-23-071b80",
     "size": 6,
     "offset": 465792,
@@ -687,12 +749,13 @@
       "src/versus_render_resource.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_texture_format.h"
+      "src/versus_texture_format.h",
+      "src/versus_normalization_cubemap_link.cpp"
     ],
     "rebuilt_symbol": "?GetTextureData@FNormalizationCubemapFace@@UAEXHPAXHW4ETextureFormat@@K@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_70l.obj src/versus_normalization_cubemap.cpp",
-    "identification": "normalization cube map: constructor of its six faces and the texels of one face (slot 15 of the face vtable, the texture interface's GetTextureData); class names invented from what the code computes",
+    "identification": "Constructor of the cube map that turns a direction into a normal stored as a color, and the texel writer of one face (vtable slot 15); both class names invented, the slot names follow the texture interface",
     "link_bindings": {
       "__real@3f800000": {
         "va": 281086460,
@@ -731,14 +794,14 @@
         "?Escape@@YAXPAX@Z",
         "?GCacheIdCounter@@3_KA",
         "?GMath_Zero@@3PBUFVector@@B",
+        "?LogTwoTable@@3QBEB",
         "__allmul",
-        "__fltused",
         "__ftol2",
         "__imp__floor",
         "__purecall"
       ],
-      "rebuilt_offset": 1216,
-      "rebuilt_address": 268439744,
+      "rebuilt_offset": 1328,
+      "rebuilt_address": 268439856,
       "fields": [
         [
           47,
@@ -827,13 +890,13 @@
         ]
       ],
       "symbols": {
-        "__real@3f800000": 268443780,
-        "__real@3f000000": 268443792,
-        "__real@322bcc77": 268443784,
-        "?GMath_Zero@@3PBUFVector@@B": 268441522,
-        "__real@437f0000": 268443788,
-        "__imp__floor": 268441526,
-        "__ftol2": 268441525
+        "__real@3f800000": 268443788,
+        "__real@3f000000": 268443800,
+        "__real@322bcc77": 268443792,
+        "?GMath_Zero@@3PBUFVector@@B": 268441714,
+        "__real@437f0000": 268443796,
+        "__imp__floor": 268441718,
+        "__ftol2": 268441717
       },
       "constants": {
         "__real@3f800000": 4,
@@ -842,6 +905,17 @@
         "__real@437f0000": 4
       }
     },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-normalization-cubemap-link",
+        "inputs": [
+          "src/versus_normalization_cubemap_link.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_link_ctx.obj src/versus_normalization_cubemap_link.cpp"
+      }
+    ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -852,7 +926,82 @@
     },
     "match": {
       "bytes_sha256": "cf884f65c4842b02a9d199560fbc60e759a9632ec87e20c9704bf85495812c1d",
-      "inputs_sha256": "0b4f82db159697c4e77a62a970827ab1d94cb3a4e37469696ce405dbf84b1c90"
+      "inputs_sha256": "3260f987817040041180835376d7e1dff6d3ad13056eb35018c764146c29ad50"
+    }
+  },
+  {
+    "id": "versus-normalization-face-width-bits",
+    "offset": 466544,
+    "size": 12,
+    "inputs": [
+      "src/versus_normalization_cubemap.cpp",
+      "src/versus_normalization_cubemap.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_normalization_cubemap_link.cpp"
+    ],
+    "rebuilt_symbol": "?GetWidthBits@FNormalizationCubemapFace@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_70l.obj src/versus_normalization_cubemap.cpp",
+    "identification": "Virtual function of the normalization cube map or its face, from the vtable slot it fills (tables at 0x30bd74 and 0x30bdb0); class names invented",
+    "link_bindings": {
+      "?CeilLogTwo@@YAEK@Z": {
+        "va": 277946448,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_FNormalizationCubemap@@YAXPAXH@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GCacheIdCounter@@3_KA",
+        "?GMath_Zero@@3PBUFVector@@B",
+        "?LogTwoTable@@3QBEB",
+        "__allmul",
+        "__ftol2",
+        "__imp__floor",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1136,
+      "rebuilt_address": 268439664,
+      "fields": [
+        [
+          4,
+          "rel32",
+          "?CeilLogTwo@@YAEK@Z"
+        ]
+      ],
+      "symbols": {
+        "?CeilLogTwo@@YAEK@Z": 268441632
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-normalization-cubemap-link",
+        "inputs": [
+          "src/versus_normalization_cubemap_link.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_link_ctx.obj src/versus_normalization_cubemap_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "3457cb5dca614c33aa91b79b33bf3b31005f04f409e9190d1a9762f64718856d",
+      "inputs_sha256": "e904849e2f1fbb78478aced7381f70f15bdb40c1668dec37cc24693e0c9b6ce6"
     }
   },
   {
@@ -866,12 +1015,13 @@
       "src/versus_render_resource.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/versus_texture_format.h"
+      "src/versus_texture_format.h",
+      "src/versus_normalization_cubemap_link.cpp"
     ],
     "rebuilt_symbol": "??0FNormalizationCubemap@@QAE@H@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_70l.obj src/versus_normalization_cubemap.cpp",
-    "identification": "normalization cube map: constructor of its six faces and the texels of one face (slot 15 of the face vtable, the texture interface's GetTextureData); class names invented from what the code computes",
+    "identification": "Constructor of the cube map that turns a direction into a normal stored as a color, and the texel writer of one face (vtable slot 15); both class names invented, the slot names follow the texture interface",
     "link_bindings": {
       "??_7FNormalizationCubemap@@6B@": {
         "va": 281066868,
@@ -902,14 +1052,14 @@
         "?Escape@@YAXPAX@Z",
         "?GCacheIdCounter@@3_KA",
         "?GMath_Zero@@3PBUFVector@@B",
+        "?LogTwoTable@@3QBEB",
         "__allmul",
-        "__fltused",
         "__ftol2",
         "__imp__floor",
         "__purecall"
       ],
-      "rebuilt_offset": 1904,
-      "rebuilt_address": 268440432,
+      "rebuilt_offset": 2016,
+      "rebuilt_address": 268440544,
       "fields": [
         [
           5,
@@ -948,15 +1098,26 @@
         ]
       ],
       "symbols": {
-        "?GCacheIdCounter@@3_KA+0x4": 268441525,
-        "?GCacheIdCounter@@3_KA": 268441521,
-        "__allmul": 268441523
+        "?GCacheIdCounter@@3_KA+0x4": 268441717,
+        "?GCacheIdCounter@@3_KA": 268441713,
+        "__allmul": 268441716
       },
       "exported_vtables": [
         "??_7FNormalizationCubemap@@6B@",
         "??_7FNormalizationCubemapFace@@6B@"
       ]
     },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-normalization-cubemap-link",
+        "inputs": [
+          "src/versus_normalization_cubemap_link.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_link_ctx.obj src/versus_normalization_cubemap_link.cpp"
+      }
+    ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -967,7 +1128,271 @@
     },
     "match": {
       "bytes_sha256": "19d890681758bf200c935e773d33a8e9f3ef7c7138ccf4e2841af44201f59630",
-      "inputs_sha256": "da107d8241acb69b7d7a044ed5f9c9c155493172a44b355bed2744af82e212b0"
+      "inputs_sha256": "fa525205eb7ba9f1eeb8fdac6608458056829d6b9feea10f86161598f56ed05f"
+    }
+  },
+  {
+    "id": "versus-normalization-cubemap-get-cache-id",
+    "offset": 467600,
+    "size": 13,
+    "inputs": [
+      "src/versus_normalization_cubemap.cpp",
+      "src/versus_normalization_cubemap.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_normalization_cubemap_link.cpp"
+    ],
+    "rebuilt_symbol": "?GetCacheId@FNormalizationCubemap@@UAE_KXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_70l.obj src/versus_normalization_cubemap.cpp",
+    "identification": "Virtual function of the normalization cube map or its face, from the vtable slot it fills (tables at 0x30bd74 and 0x30bdb0); class names invented",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_FNormalizationCubemap@@YAXPAXH@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GCacheIdCounter@@3_KA",
+        "?GMath_Zero@@3PBUFVector@@B",
+        "?LogTwoTable@@3QBEB",
+        "__allmul",
+        "__ftol2",
+        "__imp__floor",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1152,
+      "rebuilt_address": 268439680,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-normalization-cubemap-link",
+        "inputs": [
+          "src/versus_normalization_cubemap_link.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_link_ctx.obj src/versus_normalization_cubemap_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a8fc65e419c672bee761383fa20a954e3723fae86add0c3028493bcc1e3f0b14",
+      "inputs_sha256": "31238ffe1abd74bba891dd6527628373c1ebb26cdb74b8ca16a38f0477364e63"
+    }
+  },
+  {
+    "id": "versus-normalization-cubemap-get-revision",
+    "offset": 467616,
+    "size": 7,
+    "inputs": [
+      "src/versus_normalization_cubemap.cpp",
+      "src/versus_normalization_cubemap.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_normalization_cubemap_link.cpp"
+    ],
+    "rebuilt_symbol": "?GetRevision@FNormalizationCubemap@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_70l.obj src/versus_normalization_cubemap.cpp",
+    "identification": "Virtual function of the normalization cube map or its face, from the vtable slot it fills (tables at 0x30bd74 and 0x30bdb0); class names invented",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_FNormalizationCubemap@@YAXPAXH@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GCacheIdCounter@@3_KA",
+        "?GMath_Zero@@3PBUFVector@@B",
+        "?LogTwoTable@@3QBEB",
+        "__allmul",
+        "__ftol2",
+        "__imp__floor",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1168,
+      "rebuilt_address": 268439696,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-normalization-cubemap-link",
+        "inputs": [
+          "src/versus_normalization_cubemap_link.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_link_ctx.obj src/versus_normalization_cubemap_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "635be9f3bd65fc0494537cb14200544ac6e92464121b7b2630a81c006bd3653e",
+      "inputs_sha256": "a6e10a9fd3787022d2c968f140c1c70906130277cf1aa8844be08f5ae801eec0"
+    }
+  },
+  {
+    "id": "versus-normalization-cubemap-get-width",
+    "offset": 467632,
+    "size": 7,
+    "inputs": [
+      "src/versus_normalization_cubemap.cpp",
+      "src/versus_normalization_cubemap.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_normalization_cubemap_link.cpp"
+    ],
+    "rebuilt_symbol": "?GetWidth@FNormalizationCubemap@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_70l.obj src/versus_normalization_cubemap.cpp",
+    "identification": "Virtual function of the normalization cube map or its face, from the vtable slot it fills (tables at 0x30bd74 and 0x30bdb0); class names invented",
+    "link_bindings": {},
+    "ltcg_link": {
+      "roots": [
+        "?Driver_FNormalizationCubemap@@YAXPAXH@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GCacheIdCounter@@3_KA",
+        "?GMath_Zero@@3PBUFVector@@B",
+        "?LogTwoTable@@3QBEB",
+        "__allmul",
+        "__ftol2",
+        "__imp__floor",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1184,
+      "rebuilt_address": 268439712,
+      "fields": [],
+      "symbols": {}
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-normalization-cubemap-link",
+        "inputs": [
+          "src/versus_normalization_cubemap_link.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_link_ctx.obj src/versus_normalization_cubemap_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "6ed25eb8a7d10fcb21f3fec73f75962d5ed8731050d02d47ba684e54803859b7",
+      "inputs_sha256": "6c370af1285355500edd5a066e970e7a5cbbbcd6aa59ab99c8136a6348d57548"
+    }
+  },
+  {
+    "id": "versus-normalization-cubemap-get-face",
+    "offset": 467648,
+    "size": 66,
+    "inputs": [
+      "src/versus_normalization_cubemap.cpp",
+      "src/versus_normalization_cubemap.h",
+      "src/versus_base_texture.h",
+      "src/versus_render_resource.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_texture_format.h",
+      "src/versus_normalization_cubemap_link.cpp"
+    ],
+    "rebuilt_symbol": "?GetFace@FNormalizationCubemap@@UAEPAVFTexture@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_70l.obj src/versus_normalization_cubemap.cpp",
+    "identification": "Virtual function of the normalization cube map or its face, from the vtable slot it fills (tables at 0x30bd74 and 0x30bdb0); class names invented",
+    "link_bindings": {
+      "$cases_0": {
+        "va": 278340356,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_FNormalizationCubemap@@YAXPAXH@Z"
+      ],
+      "stubs": [
+        "?Escape@@YAXPAX@Z",
+        "?GCacheIdCounter@@3_KA",
+        "?GMath_Zero@@3PBUFVector@@B",
+        "?LogTwoTable@@3QBEB",
+        "__allmul",
+        "__ftol2",
+        "__imp__floor",
+        "__purecall"
+      ],
+      "rebuilt_offset": 1232,
+      "rebuilt_address": 268439760,
+      "fields": [
+        [
+          12,
+          "abs",
+          "$cases_0"
+        ]
+      ],
+      "symbols": {
+        "$cases_0": 268439828
+      },
+      "tables": {
+        "$cases_0": 6
+      }
+    },
+    "ltcg_context": [
+      {
+        "id": "ctx-versus-normalization-cubemap-link",
+        "inputs": [
+          "src/versus_normalization_cubemap_link.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_normalization_cubemap_link_ctx.obj src/versus_normalization_cubemap_link.cpp"
+      }
+    ],
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f4b8951900d464ad2365125aa42a1161c3ea84e4d288c749f4f2c221726b21f9",
+      "inputs_sha256": "2251fb0b804fd42bb5d6fc8e9eee43412c794dbc1d8559ee5788754277dd7aa5"
     }
   },
   {
@@ -1001,6 +1426,7 @@
       "src/versus_build.h",
       "src/unreal_types.h",
       "src/versus_texture_format.h",
+      "src/versus_normalization_cubemap_link.cpp",
       "src/versus_d3d_projector_link.cpp"
     ],
     "rebuilt_symbol": "?SetProjectorMaterial@FD3DRenderInterface@@QAEHPAVUProjectorMaterial@@UFModifierInfo@@@Z",
@@ -1060,11 +1486,11 @@
         "va": 280525956,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "__real@3b808081+0x1028": {
+      "__real@3b808081+0x1020": {
         "va": 282400004,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "__real@3b808081+0xf0c": {
+      "__real@3b808081+0xf04": {
         "va": 282399720,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -1110,6 +1536,7 @@
         "?GMalloc@@3PAVFMalloc@@A",
         "?GMath_Zero@@3PBUFVector@@B",
         "?Identity@FMatrix@@2U1@A",
+        "?LogTwoTable@@3QBEB",
         "?PrivateStaticClass@UBitmapMaterial@@2VUClass@@A",
         "?PrivateStaticClass@UColorModifier@@2VUClass@@A",
         "?PrivateStaticClass@UCombiner@@2VUClass@@A",
@@ -1331,17 +1758,17 @@
         [
           4445,
           "abs",
-          "__real@3b808081+0x1028"
+          "__real@3b808081+0x1020"
         ],
         [
           4459,
           "abs",
-          "__real@3b808081+0x1028"
+          "__real@3b808081+0x1020"
         ],
         [
           4469,
           "abs",
-          "__real@3b808081+0xf0c"
+          "__real@3b808081+0xf04"
         ],
         [
           4474,
@@ -1351,7 +1778,7 @@
         [
           4502,
           "abs",
-          "__real@3b808081+0xf0c"
+          "__real@3b808081+0xf04"
         ],
         [
           4508,
@@ -1380,25 +1807,25 @@
         ]
       ],
       "symbols": {
-        "?PrivateStaticClass@UShader@@2VUClass@@A": 268473786,
-        "?PrivateStaticClass@ULitSpecularMaterial@@2VUClass@@A": 268473782,
-        "?PrivateStaticClass@UTexture@@2VUClass@@A": 268473788,
+        "?PrivateStaticClass@UShader@@2VUClass@@A": 268473979,
+        "?PrivateStaticClass@ULitSpecularMaterial@@2VUClass@@A": 268473975,
+        "?PrivateStaticClass@UTexture@@2VUClass@@A": 268473981,
         "?CastCalled@?$@VUTexture@@@@YAPAVUTexture@@PAVUObject@@@Z": 268445040,
-        "??0FModifierInfo@@QAE@XZ": 268455088,
-        "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": 268459712,
-        "?SetMaterialStages@FD3DRenderInterface@@QAEHPAVUMaterial@@AAH11UFModifierInfo@@HH@Z": 268455376,
-        "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z": 268452368,
-        "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z": 268453952,
+        "??0FModifierInfo@@QAE@XZ": 268455104,
+        "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": 268459728,
+        "?SetMaterialStages@FD3DRenderInterface@@QAEHPAVUMaterial@@AAH11UFModifierInfo@@HH@Z": 268455392,
+        "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z": 268452384,
+        "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z": 268453968,
         "?SetBorderColor@UD3DRenderDevice@@QAEXKK@Z": 268439552,
-        "?CheckMaterial@?$@VUCombiner@@@@YAPAVUCombiner@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": 268461216,
-        "_D3DXMatrixInverse@12": 268473794,
-        "_D3DXMatrixMultiply@12": 268473795,
-        "__real@3b808081+0x1028": 268480796,
-        "__real@3b808081+0xf0c": 268480512,
-        "??0FNormalizationCubemap@@QAE@H@Z": 268472624,
-        "?CacheTexture@FD3DRenderInterface@@QAEPAVFD3DTexture@@PAVFBaseTexture@@@Z": 268448688,
-        "?Coords@FMatrix@@QAE?AUFCoords@@XZ": 268450480,
-        "?Normalize@FVector@@QAEHXZ": 268473664
+        "?CheckMaterial@?$@VUCombiner@@@@YAPAVUCombiner@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@H@Z": 268461232,
+        "_D3DXMatrixInverse@12": 268473987,
+        "_D3DXMatrixMultiply@12": 268473988,
+        "__real@3b808081+0x1020": 268480796,
+        "__real@3b808081+0xf04": 268480512,
+        "??0FNormalizationCubemap@@QAE@H@Z": 268472736,
+        "?CacheTexture@FD3DRenderInterface@@QAEPAVFD3DTexture@@PAVFBaseTexture@@@Z": 268448704,
+        "?Coords@FMatrix@@QAE?AUFCoords@@XZ": 268450496,
+        "?Normalize@FVector@@QAEHXZ": 268473856
       }
     },
     "ltcg_callees": [
@@ -1511,6 +1938,15 @@
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_normalization_cubemap_ctx.obj src/versus_normalization_cubemap.cpp"
       },
       {
+        "id": "ctx-versus-normalization-cubemap-link",
+        "inputs": [
+          "src/versus_normalization_cubemap_link.cpp",
+          "src/versus_build.h",
+          "src/unreal_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_normalization_cubemap_link_ctx.obj src/versus_normalization_cubemap_link.cpp"
+      },
+      {
         "id": "ctx-versus-d3d-projector-link",
         "inputs": [
           "src/versus_d3d_projector_link.cpp",
@@ -1531,7 +1967,7 @@
     },
     "match": {
       "bytes_sha256": "64cfe2fb85e0b1377c6f592af9e6a85c87f7aba69b1a1fba07c396fe03f99dea",
-      "inputs_sha256": "58065b0f248ec60826512f34aded50ae1194e6256bc1608d82eceed0354317a5"
+      "inputs_sha256": "f0136ce0c1d80ebddddc79345cc87c9a3ea099f6ca6c8b413919d6fb940088c5"
     }
   },
   {
@@ -2346,6 +2782,63 @@
     }
   },
   {
+    "id": "versus-cast-final-blend",
+    "offset": 476944,
+    "size": 34,
+    "inputs": [
+      "src/versus_d3d_material_casts.cpp",
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h"
+    ],
+    "rebuilt_symbol": "?CastCalled@?$@VUFinalBlend@@@@YAPAVUFinalBlend@@PAVUObject@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_material_casts_70l.obj src/versus_d3d_material_casts.cpp",
+    "identification": "checked cast to a material class, out-of-line copy; class name from the class object it compares with, function name from its role",
+    "link_bindings": {
+      "?PrivateStaticClass@UFinalBlend@@2VUClass@@A": {
+        "va": 281822320,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Casts@@YAPAVUObject@@PAV1@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@UEMFChannelTextures@@2VUClass@@A",
+        "?PrivateStaticClass@UEMFTextureModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UHeatTextureModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@USpecialVisionTextureModifier@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1104,
+      "rebuilt_address": 268439632,
+      "fields": [
+        [
+          18,
+          "abs",
+          "?PrivateStaticClass@UFinalBlend@@2VUClass@@A"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A": 268439922
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "a69505ff27f8ed6f06b55aa158bf5c28619103ff4d29292670251a1584007639",
+      "inputs_sha256": "023ebde54a254896550196c1f19b3bd505aca7c8c8f1dc493275f256d1a9bc1b"
+    }
+  },
+  {
     "id": "versus-vd-74740",
     "offset": 476992,
     "size": 145,
@@ -2777,6 +3270,177 @@
     }
   },
   {
+    "id": "versus-cast-emf-texture-modifier",
+    "offset": 481616,
+    "size": 34,
+    "inputs": [
+      "src/versus_d3d_material_casts.cpp",
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h"
+    ],
+    "rebuilt_symbol": "?CastCalled@?$@VUEMFTextureModifier@@@@YAPAVUEMFTextureModifier@@PAVUObject@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_material_casts_70l.obj src/versus_d3d_material_casts.cpp",
+    "identification": "checked cast to a material class, out-of-line copy; class name from the class object it compares with, function name from its role",
+    "link_bindings": {
+      "?PrivateStaticClass@UEMFTextureModifier@@2VUClass@@A": {
+        "va": 281823440,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Casts@@YAPAVUObject@@PAV1@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@UEMFChannelTextures@@2VUClass@@A",
+        "?PrivateStaticClass@UEMFTextureModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UHeatTextureModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@USpecialVisionTextureModifier@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1152,
+      "rebuilt_address": 268439680,
+      "fields": [
+        [
+          18,
+          "abs",
+          "?PrivateStaticClass@UEMFTextureModifier@@2VUClass@@A"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@UEMFTextureModifier@@2VUClass@@A": 268439921
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "72a964748eb2574f520b2f1407fe2178d0530b3cee7793c163ac56223c2c4a27",
+      "inputs_sha256": "848c1e8c346d5b8f847a8d05ad0cbae60a66bcc21cd20bd631c7ea5259bdf9d8"
+    }
+  },
+  {
+    "id": "versus-cast-heat-texture-modifier",
+    "offset": 481664,
+    "size": 34,
+    "inputs": [
+      "src/versus_d3d_material_casts.cpp",
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h"
+    ],
+    "rebuilt_symbol": "?CastCalled@?$@VUHeatTextureModifier@@@@YAPAVUHeatTextureModifier@@PAVUObject@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_material_casts_70l.obj src/versus_d3d_material_casts.cpp",
+    "identification": "checked cast to a material class, out-of-line copy; class name from the class object it compares with, function name from its role",
+    "link_bindings": {
+      "?PrivateStaticClass@UHeatTextureModifier@@2VUClass@@A": {
+        "va": 281823160,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Casts@@YAPAVUObject@@PAV1@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@UEMFChannelTextures@@2VUClass@@A",
+        "?PrivateStaticClass@UEMFTextureModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UHeatTextureModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@USpecialVisionTextureModifier@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1200,
+      "rebuilt_address": 268439728,
+      "fields": [
+        [
+          18,
+          "abs",
+          "?PrivateStaticClass@UHeatTextureModifier@@2VUClass@@A"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@UHeatTextureModifier@@2VUClass@@A": 268439923
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "89fc5ab25def6c9f7113d23e8e844b4caba5fd37e9622749a409e9e4ac98403b",
+      "inputs_sha256": "032add57b448750106416fb15cf32193612e50c575778174fafdb53a22efca06"
+    }
+  },
+  {
+    "id": "versus-cast-special-vision-texture-modifier",
+    "offset": 481712,
+    "size": 34,
+    "inputs": [
+      "src/versus_d3d_material_casts.cpp",
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h"
+    ],
+    "rebuilt_symbol": "?CastCalled@?$@VUSpecialVisionTextureModifier@@@@YAPAVUSpecialVisionTextureModifier@@PAVUObject@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_material_casts_70l.obj src/versus_d3d_material_casts.cpp",
+    "identification": "checked cast to a material class, out-of-line copy; class name from the class object it compares with, function name from its role",
+    "link_bindings": {
+      "?PrivateStaticClass@USpecialVisionTextureModifier@@2VUClass@@A": {
+        "va": 281823720,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Casts@@YAPAVUObject@@PAV1@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@UEMFChannelTextures@@2VUClass@@A",
+        "?PrivateStaticClass@UEMFTextureModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UHeatTextureModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@USpecialVisionTextureModifier@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1248,
+      "rebuilt_address": 268439776,
+      "fields": [
+        [
+          18,
+          "abs",
+          "?PrivateStaticClass@USpecialVisionTextureModifier@@2VUClass@@A"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@USpecialVisionTextureModifier@@2VUClass@@A": 268439925
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "57ef11ee7e9644606faa83a3ce9fd44ca0b2610d8b1f369ebe220cfce35e7b09",
+      "inputs_sha256": "55c208007a170823ebfd64a2959ee79123d3d69632fc13205a5f001f668bf479"
+    }
+  },
+  {
     "id": "versus-vd-75ce0",
     "offset": 482528,
     "size": 233,
@@ -3016,6 +3680,63 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-cast-emf-channel-textures",
+    "offset": 490096,
+    "size": 34,
+    "inputs": [
+      "src/versus_d3d_material_casts.cpp",
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h"
+    ],
+    "rebuilt_symbol": "?CastCalled@?$@VUEMFChannelTextures@@@@YAPAVUEMFChannelTextures@@PAVUObject@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_material_casts_70l.obj src/versus_d3d_material_casts.cpp",
+    "identification": "checked cast to a material class, out-of-line copy; class name from the class object it compares with, function name from its role",
+    "link_bindings": {
+      "?PrivateStaticClass@UEMFChannelTextures@@2VUClass@@A": {
+        "va": 281824000,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Casts@@YAPAVUObject@@PAV1@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@UEMFChannelTextures@@2VUClass@@A",
+        "?PrivateStaticClass@UEMFTextureModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UHeatTextureModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@USpecialVisionTextureModifier@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1296,
+      "rebuilt_address": 268439824,
+      "fields": [
+        [
+          18,
+          "abs",
+          "?PrivateStaticClass@UEMFChannelTextures@@2VUClass@@A"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@UEMFChannelTextures@@2VUClass@@A": 268439920
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "7b0be4204078d820bc7b70b13addfda267d9fb3446d9f84cb8885470e942fe2c",
+      "inputs_sha256": "3e3ef7c53ba49c2502cd40980d8850fba95cf90101895958a185d15ea132f561"
     }
   },
   {
@@ -3426,6 +4147,63 @@
         "/GL"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    }
+  },
+  {
+    "id": "versus-cast-material",
+    "offset": 502016,
+    "size": 34,
+    "inputs": [
+      "src/versus_d3d_material_casts.cpp",
+      "src/versus_d3d_material_types.h",
+      "src/versus_d3d_material_state.h"
+    ],
+    "rebuilt_symbol": "?CastCalled@?$@VUMaterial@@@@YAPAVUMaterial@@PAVUObject@@@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_d3d_material_casts_70l.obj src/versus_d3d_material_casts.cpp",
+    "identification": "checked cast to a material class, out-of-line copy; class name from the class object it compares with, function name from its role",
+    "link_bindings": {
+      "?PrivateStaticClass@UMaterial@@2VUClass@@A": {
+        "va": 281815040,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "ltcg_link": {
+      "roots": [
+        "?Driver_Casts@@YAPAVUObject@@PAV1@@Z"
+      ],
+      "stubs": [
+        "?PrivateStaticClass@UEMFChannelTextures@@2VUClass@@A",
+        "?PrivateStaticClass@UEMFTextureModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UFinalBlend@@2VUClass@@A",
+        "?PrivateStaticClass@UHeatTextureModifier@@2VUClass@@A",
+        "?PrivateStaticClass@UMaterial@@2VUClass@@A",
+        "?PrivateStaticClass@USpecialVisionTextureModifier@@2VUClass@@A"
+      ],
+      "rebuilt_offset": 1344,
+      "rebuilt_address": 268439872,
+      "fields": [
+        [
+          18,
+          "abs",
+          "?PrivateStaticClass@UMaterial@@2VUClass@@A"
+        ]
+      ],
+      "symbols": {
+        "?PrivateStaticClass@UMaterial@@2VUClass@@A": 268439924
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "f104bbf8348b659cda4244232b35985e2b9957fc6d2f6cedad738c72dc3bfd6f",
+      "inputs_sha256": "d61deb36cd5c4d05c19f06b5b7669feb7454c7e27cf6fc5ced694794992baf3f"
     }
   },
   {

@@ -33,51 +33,6 @@ struct SrpSetup {
     unsigned short MaxPayload;
 };
 
-namespace _STL {
-    // queue: the first-in, first-out side of a deque.
-    template <class T, class C = deque<T> >
-    class queue {
-    public:
-        queue()
-            : Items()
-        {
-        }
-
-        bool empty() const
-        {
-            return Items.empty();
-        }
-
-        size_t size() const
-        {
-            return Items.size();
-        }
-
-        T& front()
-        {
-            return Items.front();
-        }
-
-        void push( const T& Value )
-        {
-            Items.push_back( Value );
-        }
-
-        void pop()
-        {
-            Items.pop_front();
-        }
-
-        C Items;
-    };
-}
-
-// guess: the same queue with the library's allocator.
-template <class T>
-class TSrpFifo : public _STL::queue<T>, public virtual ExtAlloc::OverrideAllocOperators {
-public:
-};
-
 // guess: a queue of bytes. Its members are the library's own, at 0x26fff0 to 0x2702d0.
 class SrpDataQueue : public virtual ExtAlloc::OverrideAllocOperators {
 public:

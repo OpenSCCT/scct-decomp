@@ -1,4 +1,4 @@
-// versus_sbase_mission.cpp -- behaviour of the missions, objectives made of other objectives
+// versus_sbase_mission_taken.cpp -- how a mission counts an objective that was taken
 #include "versus_sbase_mission_types.h"
 
 struct ASMission_eventNotifyTaken_Parms {

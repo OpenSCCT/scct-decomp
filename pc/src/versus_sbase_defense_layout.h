@@ -193,6 +193,7 @@ public:
     INT   ArrayMax;
 
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
+    FArray(INT InNum, INT ElementSize);
     ~FArray();
     INT Num() const { return ArrayNum; }
     void Insert(INT Index, INT Count, INT ElementSize);
@@ -202,6 +203,8 @@ public:
 // A dynamic array of T.
 template<class T> class TArray : public FArray {
 public:
+    TArray() {}
+    TArray(const TArray &Other);
     ~TArray();
     T &operator()(INT Index) { return ((T *)Data)[Index]; }
     INT Num() const { return ArrayNum; }
@@ -1940,7 +1943,9 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
-    virtual void VirtualSlot78();
+    virtual void CheckHearSound(AActor *SoundMaker, INT Id, USound *Sound,
+                                const FVector &Parameters, FLOAT Radius, UBOOL bAttenuate,
+                                UBOOL bUnused);
     virtual void VirtualSlot79();
     virtual void VirtualSlot80();
     virtual void VirtualSlot81();
@@ -3251,12 +3256,22 @@ enum { EVT_Trigger, EVT_Untrigger, EVT_TriggerUntrigger, EVT_UntriggerTrigger };
 struct FCheckResult;
 class ULevel : public UObject {
 public:
+    AActor *SpawnActor(UClass *Class, FName InName, const FVector &Location,
+                       const FRotator &Rotation, AActor *Template, UBOOL bNoCollisionFail,
+                       UBOOL bRemoteOwned, AActor *Owner, APawn *Instigator);
+    UBOOL MoveActor(AActor *Actor, const FVector &Delta, const FRotator &NewRotation,
+                    FCheckResult &Hit, UBOOL bTest, UBOOL bIgnorePawns, UBOOL bIgnoreBases,
+                    UBOOL bNoFail, UBOOL bUnk8);
+    UBOOL FarMoveActor(AActor *Actor, const FVector &Destination, UBOOL bTest, UBOOL bNoCheck,
+                       UBOOL bUnk5);
     UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
                           const FVector &Start, DWORD TraceFlags, const FVector &Extent);
     UBOOL __stdcall DestroyActor(AActor *Actor, UBOOL bNetForce);
 
-    BYTE                      unk_28[0x5c - 0x28];
+    BYTE                      unk_28[0x4];
     TArray<AActor *>          Actors;
+    BYTE                      unk_38[0x5c - 0x38];
+    TArray<AActor *>          Pawns;            // name invented: it holds pawns only
     BYTE                      unk_68[0x6c - 0x68];
     TArray<ASPlayerController *> PlayerControllers;   // name invented
     BYTE                      unk_78[0x190 - 0x78];

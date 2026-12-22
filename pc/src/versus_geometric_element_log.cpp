@@ -3,6 +3,7 @@
 // The base class writes the end of every line. Each kind writes its own points first.
 
 #include "versus_geometric_element.h"
+#include "versus_geometric_points.h"
 
 class FString {
 public:
@@ -14,23 +15,6 @@ public:
     ~FString();
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
-
-static inline FLOAT Abs(FLOAT Value)
-{
-    return Value >= 0.f ? Value : -Value;
-}
-
-// Whether two points lie within a tolerance on every axis.
-UBOOL PointsAreNear(const FVector &A, const FVector &B, FLOAT Tolerance)
-{
-    if (Abs(A.X - B.X) >= Tolerance)
-        return 0;
-    if (Abs(A.Y - B.Y) >= Tolerance)
-        return 0;
-    if (Abs(A.Z - B.Z) >= Tolerance)
-        return 0;
-    return 1;
-}
 
 // FGeometricElement::Log
 void FGeometricElement::Log(FOutputDevice *Out)

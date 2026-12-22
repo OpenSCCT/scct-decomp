@@ -1125,7 +1125,7 @@ public:
     void SetFenceAnimations();
     void SetHorizontalPipeAnimations();
     void SetProneHorizontalPipeAnimations();
-    void ReleaseFromGrab();             // name invented
+    void StandUp();                     // name invented
     void ChooseLeftPart();              // name invented
     BYTE StartActionRootMotion(INT Action, FVector MoveAfter, FLOAT Yaw);
     void MyDoJump();
@@ -2274,14 +2274,14 @@ public:
     virtual void PlayAnim(INT Channel, FName Sequence, FLOAT Rate, FLOAT TweenTime, UBOOL bLoop,
                           UBOOL bBackwards, UBOOL bContinueAtFrame, INT Extra);
     virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
+    virtual INT GetAnimCount();
     virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
+    virtual void *GetAnimNamed(FName Name);
     virtual void VirtualSlot42();
     virtual void VirtualSlot43();
     virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
+    virtual FLOAT AnimGetFrameCount(void *Anim);
+    virtual FLOAT AnimGetRate(void *Anim);
     virtual void VirtualSlot47();
     virtual void VirtualSlot48();
     virtual void VirtualSlot49();

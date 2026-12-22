@@ -160,6 +160,8 @@ extern "C" double __cdecl atan2(double Y, double X);
 
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 
+// A unit that links the function from its own unit says so before including this file.
+#ifndef VERSUS_ROTATION_ELSEWHERE
 inline FRotator FVector::Rotation()
 {
     FRotator R;
@@ -168,6 +170,7 @@ inline FRotator FVector::Rotation()
     R.Roll = 0;
     return R;
 }
+#endif
 
 struct FPlane : public FVector {
     FLOAT W;
@@ -284,6 +287,7 @@ public:
     FName GetFName() const { return Name; }
     UClass *GetClass() const { return Class; }
     UBOOL IsA(UClass *SomeBase) const;
+    UBOOL IsValid();
     UBOOL IsInState(FName StateName) const;
     UObject *FindInStateOrClass(FName InName, INT Global);
     UFunction *FindFunctionChecked(FName InName, INT Global);
@@ -627,6 +631,7 @@ public:
     void EndTouch(AActor *Other, UBOOL bNoNotify);
     void SetCollision(UBOOL bNewCollideActors, UBOOL bNewBlockActors, UBOOL bNewBlockPlayers);
     UBOOL AttachToBone(AActor *Attachment, FName BoneName);
+    void AttachProjector(class AProjector *Projector);
     ULevel *GetLevel() const { return XLevel; }
     FRotator GetViewRotation();
     void SetDrawScale3D(FVector NewScale3D);
@@ -640,7 +645,7 @@ public:
     struct FCheckResult TraceBone(FVector TraceEnd, FVector TraceStart, bool bTraceActors,
                                   bool bGetMaterial);
 
-    virtual void VirtualSlot22();
+    virtual void VirtualSlot22(FVector &ViewLocation, FRotator &ViewRotation);
     virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
                                      UPackageMap *Map, UActorChannel *Channel);
     virtual void VirtualSlot24();
@@ -666,7 +671,7 @@ public:
     virtual UPrimitive *GetPrimitive();
     virtual void VirtualSlot45();
     virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
+    virtual void SetBase(AActor *NewBase, const FVector &NewFloor, UBOOL bNotifyActor);
     virtual void VirtualSlot48();
     virtual void VirtualSlot49();
     virtual void VirtualSlot50();
@@ -1673,7 +1678,7 @@ public:
                                 const FVector &Parameters, FLOAT Radius, UBOOL bAttenuate,
                                 UBOOL bUnused);
     virtual void VirtualSlot79();
-    virtual void VirtualSlot80();
+    virtual UBOOL VirtualSlot80();
     virtual void VirtualSlot81();
     virtual void VirtualSlot82();
 
@@ -1737,6 +1742,8 @@ public:
 // Engine.PlayerController: 0x604 bytes
 class APlayerController : public AController {
 public:
+    void eventPunkBusterCheckPlayer(const FString &_globalId);
+
     virtual void VirtualSlot83();
     DECLARE_NATIVE(execStartFadeEffect)
 
@@ -1857,6 +1864,9 @@ public:
     DECLARE_NATIVE(execbCanTakeLedgeFromPipe)
     DECLARE_NATIVE(execbTestCanFireInBTW)
     DECLARE_NATIVE(execGetBestMineIndexToRemove)
+    void eventScriptBigServerMove(FLOAT TimeStamp, FVector InAccel, FVector ClientLoc, FVector Vel,
+                                  INT View, BYTE DiversInfos, INT Action1, INT Action2,
+                                  INT Action3, INT Action4, INT Action5, INT Action6, INT NbAction);
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
@@ -2757,6 +2767,40 @@ public:
     BITFIELD bShouldContinue : 1;
 };
 
+// Engine.Projector; only the slots the weapon calls are declared here.
+class AProjector : public AActor {
+public:
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79(UBOOL bUnknown);
+    virtual void VirtualSlot80();
+    virtual void VirtualSlot81();
+    void AttachToActor(AActor *Actor);          // name invented
+
+    BYTE   unk_2f8[0x460 - 0x2f8];
+    INT    MaxTraceDistance;
+    struct FProjectorRenderInfo *RenderInfo;
+    UTexture  *GradientTexture;
+    UMaterial *ProjTexture;
+    FName  ProjectTag;
+    BYTE   MaterialBlendingOp;
+    BITFIELD bProjectBSP : 1;
+    BITFIELD bProjectTerrain : 1;
+    BITFIELD bProjectStaticMesh : 1;
+    BITFIELD bProjectParticles : 1;
+    BITFIELD bProjectActor : 1;
+    BITFIELD bLevelStatic : 1;
+    BITFIELD bClipBSP : 1;
+    BITFIELD bClipStaticMesh : 1;
+    BITFIELD bProjectOnUnlit : 1;
+    BITFIELD bGradient : 1;
+    BITFIELD bProjectOnBackfaces : 1;
+    BITFIELD bProjectOnAlpha : 1;
+    BITFIELD bProjectOnParallelBSP : 1;
+    BITFIELD bDynamicAttach : 1;
+    BITFIELD bBorderClampMode : 1;
+};
+typedef char SizeOfAProjector[sizeof(AProjector) == 0x47c ? 1 : -1];
+
 // SBase.SWeaponAttaque: 0x3b0 bytes
 class ASWeaponAttaque : public ASWeapon {
 public:
@@ -2766,6 +2810,8 @@ public:
     virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
                                      UPackageMap *Map, UActorChannel *Channel);
     DECLARE_NATIVE(execTickSWeaponAttaque)
+    void UpdateLaser();                         // name invented
+    void eventEventServerSound(USound *MySound, BYTE Slot, INT Radius);
 
     FLOAT ReloadTime;
     FLOAT RateOfFire;

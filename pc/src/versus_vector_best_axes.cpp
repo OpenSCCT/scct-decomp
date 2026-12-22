@@ -28,6 +28,7 @@ struct FVector {
     void FindBestAxisVectors(FVector &Axis1, FVector &Axis2) const;
 };
 
+extern const FVector &GMath_Zero;
 extern const FVector &GMath_UnitX;
 extern const FVector &GMath_UnitZ;
 
@@ -37,7 +38,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return FVector(0.0f, 0.0f, 0.0f);
+        return GMath_Zero;
     FLOAT Scale = 1.0f / appSqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }

@@ -42,7 +42,9 @@ __declspec(noinline) void ASPawnAttaque::eventSetDesiredGlassValue(BYTE Value, F
     ProcessEvent(FindFunctionChecked(NAME_SetDesiredGlassValue, 0), &Parms, 0);
 }
 
-// Invalidate: the actor's cached render data is out of date. The body here is a shortened one.
+// Invalidate: the actor's cached render data is out of date.
+// FAKEMATCH: the original (0x90de0) removes the actor from the actor list of each of its leaves, as
+// in versus_vd3_item_0329.cpp. DestroyActor is a stand-in call: retail destroys nothing here.
 __declspec(noinline) void AActor::Invalidate()
 {
     RenderRevision++;

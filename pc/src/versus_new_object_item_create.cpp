@@ -9,7 +9,7 @@ extern FString GLastNewObjectClass;
 // first class that can be made.
 FNewObjectItem::FNewObjectItem(WPropertiesBase *InOwnerProperties, FTreeItem *InParent,
     UObjectProperty *InProperty)
-    : FTreeItem(InOwnerProperties, InParent), Property(InProperty), ComboControl(0),
+    : FHeaderItem(InOwnerProperties, InParent, 0), Property(InProperty), ComboControl(0),
       HolderControl(0)
 {
     UBOOL bLastFits = 0;

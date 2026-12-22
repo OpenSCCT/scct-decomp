@@ -7,24 +7,25 @@ public:
     DECLARE_NATIVE(execHandleDisconnectionAtTheEndOfTheMatch)
 };
 
-// Set when the server cancelled the match.
+// Set when the server cancelled the match. The name is invented.
 extern bool GMatchCancelled;
 
-struct UTravelNotify_eventErrorEventLAN_Parms {
+struct ULANErrorHandler_eventErrorEventLAN_Parms {
     BYTE EventType;
 };
 
-// The engine object that shows travel errors; its class is not known beyond this event.
-class UTravelNotify : public UObject {
+// Engine.LANErrorHandler, the script class that declares the event ErrorEventLAN; only the event is
+// declared. The name of the global is invented.
+class ULANErrorHandler : public UObject {
 public:
     void eventErrorEventLAN(BYTE EventType)
     {
-        UTravelNotify_eventErrorEventLAN_Parms Parms;
+        ULANErrorHandler_eventErrorEventLAN_Parms Parms;
         Parms.EventType = EventType;
         ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN, 0), &Parms, 0);
     }
 };
-extern UTravelNotify *GTravelNotifyObject;
+extern ULANErrorHandler *GTravelNotifyObject;
 
 // USXBoxLiveRef::execHandleDisconnectionAtTheEndOfTheMatch: whether the match was cancelled; shows
 // the disconnection error once
@@ -34,7 +35,7 @@ void USXBoxLiveRef::execHandleDisconnectionAtTheEndOfTheMatch(FFrame &Stack, RES
     bool bCancelled = GMatchCancelled;
     *(UBOOL *)Result = bCancelled;
     if (bCancelled) {
-        UTravelNotify *Notify = GTravelNotifyObject;
+        ULANErrorHandler *Notify = GTravelNotifyObject;
         GMatchCancelled = false;
         Notify->eventErrorEventLAN(12);
     }

@@ -3345,6 +3345,9 @@ public:
                       FLOAT StartTime, FLOAT EndTime, UBOOL bDontKillAfterTimeIsOver);
     void SetHudProjection(INT Splash, INT SnowToStay, INT Clean);
     void SetHudPerturbationLength(FLOAT Length);
+    void HudAtt(class UCanvas *Canvas);
+    void UnkFunc_10afb090(class UCanvas *Canvas);
+    void UnkFunc_10af8c00(class UCanvas *Canvas, UBOOL unk_2);
 
     BYTE Sfx_Type[8];
     BYTE Sfx_Evolution[8];

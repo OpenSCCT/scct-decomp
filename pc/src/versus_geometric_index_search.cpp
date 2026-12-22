@@ -4,6 +4,7 @@
 // over the elements the current kind mask lets through.
 
 #include "versus_geometric_index.h"
+#include "versus_geometric_canvas.h"
 
 template<class T> T Min(const T A, const T B);
 template<class T> T Max(const T A, const T B);
@@ -36,30 +37,13 @@ void FGeometricIndex::Collect(const FVector &BoxMin, const FVector &BoxMax,
     FVector OverlapMin, OverlapMax;
     Found.Last = Found.First;
     if (GetBoxOverlap(OverlapMin, OverlapMax, Min, Max, BoxMin, BoxMax))
-        Node->Find((FGeometricResults *)this, OverlapMin, OverlapMax);
+        Node->Find(this, OverlapMin, OverlapMax);
     for (FGeometricElement **Each = Found.First; Each != Found.Last; Each++) {
         FGeometricElement *Element = *Each;
         if (!Element->unk_10 || (*KindMask & Element->unk_10))
             Out.AddCopy(Element);
     }
 }
-
-// A colour with its opacity.
-struct FGeometricColor {
-    FLOAT R, G, B, A;
-
-    FGeometricColor(FLOAT InR, FLOAT InG, FLOAT InB, FLOAT InA) : R(InR), G(InG), B(InB), A(InA) {}
-};
-
-// What the index draws itself with. Slot 1 is not used here.
-class FGeometricCanvas {
-public:
-    virtual void DrawLine(INT unk_0, const FVector &Start, const FVector &End,
-        const FGeometricColor &Color) = 0;
-    virtual void VirtualSlot1() = 0;
-    virtual void DrawQuad(INT unk_0, const FVector &A, const FVector &B, const FVector &C,
-        const FVector &D, const FGeometricColor &Color) = 0;
-};
 
 // FGeometricIndex::Draw
 // Draws the box with the tree's splits, or every element, or both.

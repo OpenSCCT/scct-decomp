@@ -128,6 +128,7 @@ struct FMeshAnimSeq {
     INT unk_28;
 };
 FArchive &operator<<(FArchive &Ar, FMeshAnimSeq &S);
+FArchive &operator<<(FArchive &Ar, TArray<FMeshAnimNotify> &A);     // RVA 0xdf6e0
 
 // The array serializer instantiated here is TArray<FMeshAnimSeq>.
 
@@ -208,6 +209,7 @@ FArchive &operator<<(FArchive &Ar, FMeshAnimSeq &S)
     Ar << S.Groups;
     Ar << S.StartFrame;
     Ar << S.NumFrames;
+    Ar << S.Notifys;
     Ar << S.Rate;
     return Ar;
 }

@@ -26,10 +26,17 @@ namespace ExtAlloc {
     };
 }
 
+// The deque with the library's allocation operators. The run-time type information names
+// this layer ExtAlloc::deque; the name here is invented.
+template <class T>
+class TSrpQueue : public _STL::deque<T>, public virtual ExtAlloc::OverrideAllocOperators {
+public:
+};
+
 // guess: the queue counterpart of the library's list of owned objects. The class and
 // member names are descriptive and invented.
 template <class T>
-class TUbiOwnedQueue : public _STL::deque<T*>, public virtual ExtAlloc::OverrideAllocOperators {
+class TUbiOwnedQueue : public TSrpQueue<T*> {
 public:
     typedef _STL::deque_iterator<T*> iterator;
 

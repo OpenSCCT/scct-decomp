@@ -27,6 +27,9 @@ from manifests import load_target, save_receipts
 
 CLANG_X86_TARGET = "i686-pc-windows-msvc"
 CLANG_RELEASE_19_1_0_SHA256 = "e6936af3d8a4e2badd139699816f40235e724e2131ee05651c94c1c371f7fb53"
+# The optimizing back end of the Visual C++ 6 Processor Pack, which "Microsoft C/C++ 12.00.8804 for
+# x86" means in every record (pc/TOOLCHAIN.md).
+VC6_PROCESSOR_PACK_C2_SHA256 = "6c8e3988a5ccd69a9f9829b5c7512848d71c018b8d24be3928d7b00b5f79f231"
 
 
 def compiler_identity(cl, env, *, clang=False):
@@ -47,7 +50,14 @@ def compiler_identity(cl, env, *, clang=False):
     banner = subprocess.run([cl], env=env, capture_output=True, text=True, errors="replace")
     legacy = re.search(r"Microsoft .*Compiler Version ((?:12|13)\.\d+\.\d+) for 80x86\b", banner.stderr + banner.stdout)
     if legacy:
-        return f"Microsoft C/C++ {legacy[1]} for x86"
+        name = f"Microsoft C/C++ {legacy[1]} for x86"
+        if legacy[1].startswith("12."):
+            # VC6's banner is the driver's. It does not tell which back end generates the code, so any
+            # other than the Processor Pack's is named by the SHA-256 of the C2.DLL beside the driver.
+            backend = hashlib.sha256(Path(cl).with_name("c2.dll").read_bytes()).hexdigest()
+            if backend != VC6_PROCESSOR_PACK_C2_SHA256:
+                name += f" with C2.DLL {backend}"
+        return name
     result = subprocess.run([cl, "/Bv", "/?"], env=env, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, text=True, errors="replace", check=True)
     version = re.search(r"(?im)[\\/]cl\.exe:\s*Version (\d+\.\d+\.\d+\.\d+)", result.stdout)

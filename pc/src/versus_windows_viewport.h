@@ -1,7 +1,13 @@
 // versus_windows_viewport.h -- the Windows driver's client, viewport and window classes
 //
 // Layouts recovered from the functions at file offsets 0x20f480 to 0x212b00. Class names come
-// from the class registrations; member and method names are ours unless a script class has them.
+// from the class registrations, and many member names from the script classes.
+//
+// No evidence is recorded for the other names. CauseInputEvent, TryRenderDevice, SetTopness,
+// ViewportWndProc, UpdateWindowFrame, SetModeCursor, EdGetCursor, PerformCreateWindowEx, HoldCount
+// and SavedCaps say more than the code shows. The executable has none of them, and the script
+// packages only have CauseInputEvent, on the GUI controller. Where they came from is an open
+// question: do not cite them as evidence. WindowName and NextControlId are invented.
 #ifndef VERSUS_WINDOWS_VIEWPORT_H
 #define VERSUS_WINDOWS_VIEWPORT_H
 
@@ -292,7 +298,7 @@ public:
     virtual void Show(UBOOL bShow);
     virtual void VirtualSlot3();
     virtual void VirtualSlot4();
-    virtual void MaybeDestroy();
+    virtual void VirtualSlot5();
     virtual void VirtualSlot6();
     virtual void VirtualSlot7();
     virtual void VirtualSlot8();
@@ -301,29 +307,29 @@ public:
     virtual void SetText(const TCHAR *Text);
 
     HWND hWnd;
-    FName PersistentName;
-    _WORD ControlId, TopControlId;
+    FName WindowName;
+    _WORD ControlId, NextControlId;
     BITFIELD Destroyed : 1;
-    BITFIELD MdiChild : 1;
+    BITFIELD unk_10_1 : 1;
     WWindow *OwnerWindow;
-    class FNotifyHook *NotifyHook;
+    class FNotifyHook *unk_18;
     DWORD unk_1c;
     TArray<WWindow *> Controls;
     UBOOL bShown;
-    UINT LastwParam;
-    LONG LastlParam;
+    UINT unk_30;
+    LONG unk_34;
     LONG unk_38;
 
-    WWindow(FName InPersistentName = NAME_None, WWindow *InOwnerWindow = 0)
-        : hWnd(0), PersistentName(InPersistentName), ControlId(0), TopControlId(0x2000),
-          Destroyed(0), MdiChild(0), OwnerWindow(InOwnerWindow), NotifyHook(0), unk_1c(0),
+    WWindow(FName InWindowName = NAME_None, WWindow *InOwnerWindow = 0)
+        : hWnd(0), WindowName(InWindowName), ControlId(0), NextControlId(0x2000),
+          Destroyed(0), unk_10_1(0), OwnerWindow(InOwnerWindow), unk_18(0), unk_1c(0),
           unk_38(0) {}
     // Destroys the window once: marks it, then calls its destroy function.
     void ConditionalDestroy()
     {
         if (!Destroyed) {
             Destroyed = 1;
-            MaybeDestroy();
+            VirtualSlot5();
         }
     }
     FRect GetWindowRect(UBOOL bConvert = 1);

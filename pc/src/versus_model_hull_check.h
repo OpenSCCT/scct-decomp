@@ -1,7 +1,10 @@
 // versus_model_hull_check.h -- BSP model collision against the convex hulls of the nodes (Versus)
 //
-// Classes used by the UModel point and line checks at 0x140e80-0x142fff. The names of the two
-// check classes and their members are invented from what the code does with them.
+// Types used by the UModel point and line checks at 0x140e80-0x142fff. The names here are not
+// evidence: no string, script package or symbol list shows ChildOutside, FBoxPushOut,
+// TransformByUsingAdjointT or TransposeAdjoint, and where they were taken from is not recorded.
+// IsDividing, the node flags and the hull constants are invented from what the code does with them,
+// as are the check classes and their members in versus_model_hull_check.cpp.
 #ifndef VERSUS_MODEL_HULL_CHECK_H
 #define VERSUS_MODEL_HULL_CHECK_H
 
@@ -119,9 +122,11 @@ struct FBspSurf {
     BYTE unk_14[0x18];       // 0x14
 };
 
-enum ENodeFlags {
-    NF_NotCsg = 0x01,
-    NF_IsNew = 0x20
+// Bits of NodeFlags that keep a node from dividing solid from empty space. Their own meaning is
+// open.
+enum {
+    NODEFLAG_Unk01 = 0x01,
+    NODEFLAG_Unk20 = 0x20
 };
 
 struct FBspNode {
@@ -137,13 +142,13 @@ struct FBspNode {
     BYTE NumVertices;        // 0x5a
     BYTE NodeFlags;          // 0x5b
 
-    UBOOL IsCsg(DWORD ExtraFlags = 0) const
+    UBOOL IsDividing(DWORD ExtraFlags = 0) const
     {
-        return NumVertices > 0 && !(NodeFlags & (NF_IsNew | NF_NotCsg | ExtraFlags));
+        return NumVertices > 0 && !(NodeFlags & (NODEFLAG_Unk20 | NODEFLAG_Unk01 | ExtraFlags));
     }
     UBOOL ChildOutside(INT Child, UBOOL Outside, DWORD ExtraFlags = 0) const
     {
-        return Child ? (Outside || IsCsg(ExtraFlags)) : (Outside && !IsCsg(ExtraFlags));
+        return Child ? (Outside || IsDividing(ExtraFlags)) : (Outside && !IsDividing(ExtraFlags));
     }
 };
 

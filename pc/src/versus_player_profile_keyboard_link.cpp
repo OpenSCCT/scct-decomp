@@ -1,12 +1,16 @@
 // versus_player_profile_keyboard_link.cpp -- loading and saving a keyboard, linked in as context
 //
-// Never a unit of its own: shortened bodies of versus-player-profile-load-keyboard and
-// versus-player-profile-save-keyboard, which use registers the same way. They give the link the
-// conventions the two have in retail.
+// Never a unit of its own. The two bodies are stand-ins that give the link the conventions the two
+// functions have in the executable.
 #include "versus_player_profile_keyboard.h"
 
+// Stands for the work on each input object. The name is invented.
 void KeyboardPart(UObject *Input, const TCHAR *Filename);
 
+// USPlayerProfile::LoadKeyboard
+// FAKEMATCH: the original is 0x18d320, 2424 bytes, matched in versus_player_profile_keyboard.cpp.
+// This body goes over all objects, where the original goes over the input objects and loads their
+// keys.
 void USPlayerProfile::LoadKeyboard(const TCHAR *ProfileName, BYTE ConfigNumber)
 {
     bKeyboardConfigHasChanged = 1;
@@ -27,6 +31,9 @@ void USPlayerProfile::LoadKeyboard(const TCHAR *ProfileName, BYTE ConfigNumber)
     }
 }
 
+// USPlayerProfile::SaveKeyboard
+// FAKEMATCH: the original is 0x18dd60, matched in versus_player_profile_keyboard_save.cpp. This
+// body is shortened.
 void USPlayerProfile::SaveKeyboard(const TCHAR *ProfileName, BYTE ConfigNumber)
 {
     TCHAR Filename[400];

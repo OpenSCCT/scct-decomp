@@ -63,6 +63,7 @@ public:
     CShaderAssembler();
     ~CShaderAssembler();
     static void Error(CShaderAssembler *assembler, const char *format, ...);
+    BOOL LookUpOpcode(const char *name, DWORD &opcode, int &token);
     int DecodeOpcode();
     DWORD GetWriteMask(const char *text);
     DWORD GetSwizzle(const char *text);

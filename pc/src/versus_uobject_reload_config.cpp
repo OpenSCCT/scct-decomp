@@ -20,8 +20,8 @@ public:
 };
 extern FConfigStore *GConfigStore;
 
-// The registered name of the user's configuration file.
-const INT NAME_User = 0x256;
+// The registered name that stands for the system's configuration file.
+const INT NAME_System = 0x256;
 
 // Retail keeps these texts in writable data, apart from the pooled literals.
 TCHAR DefaultConfigFile[] = L"Default.ini";
@@ -35,12 +35,12 @@ inline UBOOL IsChildOf(UClass *Class, UClass *Base)
     return 0;
 }
 
-// ResetConfig: only for classes kept in the user's configuration file. Copies the class's section
+// ResetConfig: only for classes kept in the system's configuration file. Copies the class's section
 // of Default.ini over the current one, then reloads the class's defaults and its live objects.
 // The function's name is invented from that role.
 __declspec(noinline) void ResetConfig(UClass *Class)
 {
-    if (Class->ClassConfigName.Index != NAME_User)
+    if (Class->ClassConfigName.Index != NAME_System)
         return;
 
     TCHAR Buffer[32000];

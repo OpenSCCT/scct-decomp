@@ -62,6 +62,8 @@ struct FColor {
     FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
 };
 
+BYTE CeilLogTwo(DWORD Value);
+
 // One face: the direction of its first corner and the two edges that leave it.
 class FNormalizationCubemapFace : public FTexture {
 public:
@@ -81,7 +83,7 @@ public:
     virtual INT GetWidth() { return Size; }
     virtual INT GetHeight() { return Size; }
     virtual INT GetFirstMip() { return 0; }
-    virtual INT GetNumMips() { return 1; }
+    virtual INT GetNumMips() { return 2; }
     virtual ETextureFormat GetFormat() { return TEXF_RGBA8; }
     virtual ETexClampMode GetUClamp() { return TC_Clamp; }
     virtual ETexClampMode GetVClamp() { return TC_Clamp; }
@@ -90,6 +92,8 @@ public:
         UBOOL ColoredMips);
     virtual void UnloadRawTextureData(INT MipIndex) {}
     virtual UTexture *GetUTexture() { return 0; }
+    virtual INT GetWidthBits() { return CeilLogTwo(Size); }
+    virtual INT GetHeightBits() { return CeilLogTwo(Size); }
 };
 
 #pragma pack(push, 4)
@@ -113,11 +117,29 @@ public:
     virtual INT GetWidth() { return Size; }
     virtual INT GetHeight() { return Size; }
     virtual INT GetFirstMip() { return 0; }
-    virtual INT GetNumMips() { return 1; }
+    virtual INT GetNumMips() { return 2; }
     virtual ETextureFormat GetFormat() { return TEXF_RGBA8; }
     virtual ETexClampMode GetUClamp() { return TC_Clamp; }
     virtual ETexClampMode GetVClamp() { return TC_Clamp; }
-    virtual FTexture *GetFace(INT Face) { return &Face0 + Face; }
+    virtual FTexture *GetFace(INT Face)
+    {
+        switch (Face) {
+        case 0:
+            return &Face0;
+        case 1:
+            return &Face1;
+        case 2:
+            return &Face2;
+        case 3:
+            return &Face3;
+        case 4:
+            return &Face4;
+        case 5:
+            return &Face5;
+        default:
+            return 0;
+        }
+    }
 };
 #pragma pack(pop)
 

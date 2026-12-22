@@ -64,7 +64,7 @@ public:
     FStringNoInit      sStatPlayerName[4];
 };
 
-// SZoneTips. What its two pairs of strings hold is not recovered.
+// SBase.SZoneTips
 class ASZoneTips : public AActor {
 public:
     ASZoneTips() {}
@@ -72,27 +72,47 @@ public:
     static void InternalConstructor(void *Storage);
 
     BYTE          unk_2f8[0x4];
-    FStringNoInit unk_2fc[2];
-    FStringNoInit unk_314[2];
+    FStringNoInit sMessage_ATT[2];
+    FStringNoInit sMessage_DEF[2];
 };
 
-class ASGadStickyCam : public AActor {
+// Engine.Inventory
+class AInventory : public AActor {
+public:
+    AInventory() {}
+    virtual ~AInventory();
+
+    BYTE unk_2f8[0x338 - 0x2f8];
+};
+
+// SBase.SGadget
+class ASGadget : public AInventory {
+public:
+    ASGadget() {}
+    virtual ~ASGadget();
+
+    BYTE unk_338[0x350 - 0x338];
+};
+
+// SBase.SGadStickyCam
+class ASGadStickyCam : public ASGadget {
 public:
     ASGadStickyCam() {}
     virtual ~ASGadStickyCam();
     static void InternalConstructor(void *Storage);
 
-    BYTE          unk_2f8[0x358 - 0x2f8];
+    BYTE          unk_350[0x358 - 0x350];
     FStringNoInit TextMenu[3];
 };
 
-class ASGadMultiMinesLauncher : public AActor {
+// SBase.SGadMultiMinesLauncher
+class ASGadMultiMinesLauncher : public ASGadget {
 public:
     ASGadMultiMinesLauncher() {}
     virtual ~ASGadMultiMinesLauncher();
     static void InternalConstructor(void *Storage);
 
-    BYTE          unk_2f8[0x37c - 0x2f8];
+    BYTE          unk_350[0x37c - 0x350];
     FStringNoInit MineName[5];
     FStringNoInit SpawnText[4];
 };

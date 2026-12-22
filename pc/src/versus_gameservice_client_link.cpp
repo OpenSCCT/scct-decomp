@@ -7,7 +7,7 @@
 
 extern INT GClientLinkSink;
 
-// Stands for the constructor at 0x171520: only its signature and what it can throw matter here.
+// FAKEMATCH: the original is the constructor at 0x171520, which this only stands for: only its signature and what it can throw matter here.
 __declspec(noinline) FGameServiceClient::FGameServiceClient(UGameServiceSubsystem *InOwner)
     : unk_88((INT)GMalloc->Malloc(sizeof(INT), L"new"))
 {

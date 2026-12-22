@@ -67,7 +67,7 @@ bool SrpEndpoint::NewId( unsigned short* Id )
 {
     if ( FreeIds.size() != 0 ) {
         *Id = FreeIds.front();
-        FreeIds.pop_front();
+        FreeIds.pop();
         return true;
     } else {
         unsigned int Next = Connections.size() + 1;
@@ -84,7 +84,7 @@ bool SrpEndpoint::NewId( unsigned short* Id )
 void SrpEndpoint::Release( unsigned short Id )
 {
     if ( Connections.size() != Connections.erase( Id ) && Id != 0 ) {
-        FreeIds.push_back( Id );
+        FreeIds.push( Id );
     }
     if ( Connections.size() == 0 ) {
         Endpoints->erase( Port );

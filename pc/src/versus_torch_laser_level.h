@@ -18,7 +18,8 @@ public:
     AActor *SpawnActor(UClass *Class, FName InName, const FVector &Location,
                        const FRotator &Rotation, AActor *Template, UBOOL bNoCollisionFail,
                        UBOOL bRemoteOwned, AActor *Owner, APawn *Instigator);
-    // Its link-time convention passes the level on the stack, which __stdcall declares here.
+    // FAKEMATCH: the original is an ordinary member; __stdcall stands for the convention the link
+    // chose, which passes the level on the stack.
     UBOOL __stdcall DestroyActor(AActor *Actor, UBOOL bNetForce);
 };
 

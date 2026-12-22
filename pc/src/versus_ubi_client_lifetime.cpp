@@ -117,8 +117,8 @@ FUbiClient::FUbiClient(UGameServiceSubsystem *InOwner)
     HostAddress.Address = 0;
     HostAddress.Port = 0xffff;
     HostAddress.Text[0] = 0;
-    INT *AllHandles = (INT *)QueryHandles;
-    *AllHandles = -1;
+    for (i = 0; i < 4; i++)
+        QueryHandles[i] = 0xff;
     for (i = 0; i < 3; i++) {
         QueriedAddresses[i].Address = HostAddress.Address = 0;
         QueriedAddresses[i].Port = HostAddress.Port = 0xffff;
