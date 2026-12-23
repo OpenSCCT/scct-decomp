@@ -13,6 +13,7 @@ typedef unsigned __int64 QWORD;
 #include "versus_texture_format.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_cache_ids.h"
 
 extern "C" double __cdecl tan(double);
 extern "C" double __cdecl pow(double, double);
@@ -74,9 +75,8 @@ struct FColor {
     FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
 };
 
-extern QWORD GCacheCounter;
 enum ECacheIDBase { CID_RenderTexture = 0xe0, CID_RenderVertices = 0xe1 };
-inline QWORD MakeCacheID(ECacheIDBase Base) { return GCacheCounter++ * 256 + Base; }
+inline QWORD MakeCacheID(ECacheIDBase Base) { return GCacheIdCounter++ * 256 + Base; }
 
 class FArray {
 public:

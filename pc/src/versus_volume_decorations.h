@@ -3,6 +3,7 @@
 #define VERSUS_VOLUME_DECORATIONS_H
 
 #include "versus_array_storage.h"
+#include "versus_core_names.h"
 
 #define MAXWORD 0xffff
 
@@ -52,13 +53,6 @@ inline FLOAT appFrand() { return rand() / 32768.0f; }
 
 template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
-
-struct FName {
-    INT Index;
-
-    FName() {}
-    FName(INT N) : Index(N) {}
-};
 
 template <class T> class TArray : public FArray {
 public:

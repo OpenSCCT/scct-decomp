@@ -1,5 +1,6 @@
 // versus_crash_box_buttons.cpp -- what the critical error dialog shows and what its buttons do
 #include "versus_wizard_dialog.h"
+#include "versus_machine_info.h"
 
 #define ENGINE_VERSION 2110
 
@@ -16,10 +17,6 @@ extern HANDLE WindowDefaultFont;
 
 // What the report begins with. The program writes over the texts at its start; the names are ours,
 // except GWindowsName's, which versus_app_os_version.cpp gives.
-extern TCHAR GBuildLabel[];                 // "No Label"
-extern TCHAR GWindowsName[];                // "No OS"
-extern TCHAR GProcessorName[];              // "No CPU"
-extern TCHAR GVideoName[];                  // "No Video"
 
 // The dialog that reports a critical error: the text, three buttons and the two strings to show.
 class WCrashBoxDialog : public WDialog {
@@ -55,7 +52,7 @@ void WCrashBoxDialog::VirtualSlot37()
     Text += GProcessorName;
     Text += L"\r\n";
     Text += L"Video: ";
-    Text += GVideoName;
+    Text += GVideoCardName;
     Text += L"\r\n";
     Text += L"\r\n";
     Text += *Message;

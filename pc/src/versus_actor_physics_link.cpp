@@ -36,14 +36,14 @@ __declspec(noinline) void AActor::TwoWallAdjust(const FVector &DesiredDir, FVect
 // 0x12f760
 __declspec(noinline) void AActor::eventHitWall(FVector HitNormal, AActor *HitWall)
 {
-    if (IsProbing((EName)0x135)) {
+    if (IsProbing(NAME_HitWall)) {
         struct FHitWallParms {
             FVector  HitNormal;
             AActor  *HitWall;
         } Parms;
         Parms.HitNormal = HitNormal;
         Parms.HitWall = HitWall;
-        ProcessEvent(FindFunctionChecked((EName)0x135, 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_HitWall, 0), &Parms, 0);
     }
 }
 
@@ -56,10 +56,10 @@ __declspec(noinline) UBOOL AController::eventNotifyHitWall(FVector HitNormal, AA
         UBOOL    ReturnValue;
     } Parms;
     Parms.ReturnValue = 0;
-    if (IsProbing((EName)0x161)) {
+    if (IsProbing(NAME_NotifyHitWall)) {
         Parms.HitNormal = HitNormal;
         Parms.HitActor = HitActor;
-        ProcessEvent(FindFunctionChecked((EName)0x161, 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_NotifyHitWall, 0), &Parms, 0);
     }
     return Parms.ReturnValue;
 }

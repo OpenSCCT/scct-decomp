@@ -6,7 +6,6 @@
 
 #define VOICE_RECIPIENTS 8
 
-#define NAME_VoiceEvent ((EName)0xf27)      // runs on the speaking player; its text is not known
 
 class UFunction;
 class ULevel;
@@ -38,7 +37,7 @@ public:
     void eventVoice()
     {
         UScriptObject *Object = (UScriptObject *)this;
-        Object->ProcessEvent(Object->FindFunctionChecked(NAME_VoiceEvent), 0);
+        Object->ProcessEvent(Object->FindFunctionChecked(NAME_PlayerIsChatting), 0);
     }
 
     ULevel *GetLevel() const { return XLevel; }

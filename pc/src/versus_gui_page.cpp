@@ -164,7 +164,7 @@ UBOOL UGUIPage::NativeKeyEvent(BYTE &iKey, BYTE &State, FLOAT Delta)
     if (!UGUIMultiComponent::NativeKeyEvent(iKey, State, Delta) && State == IST_Release
         && delegateOnCanClose(1)
         && (iKey == IK_RightMouse || iKey == IK_Escape || iKey == Controller->PadCancel))
-        Controller->eventCloseMenu(1, FName(NAME_None), "", "");
+        Controller->eventCloseMenu(1, NAME_None, "", "");
     return 1;
 }
 

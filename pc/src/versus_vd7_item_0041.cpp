@@ -4,6 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -43,21 +44,6 @@ enum EPhysics
     PHYS_Projectile  = 4,
     PHYS_Trailer     = 5,
     PHYS_MovingBrush = 15,
-};
-
-enum EName
-{
-    NAME_PROBEMIN  = 300,
-    NAME_PostTouch = 0x14b,
-};
-
-class FName
-{
-public:
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
 };
 
 struct FRotator
@@ -280,11 +266,11 @@ struct AActor_eventPostTouch_Parms
 // and called out of line in AActor::performPhysics.
 void AActor::eventPostTouch(AActor *Other)
 {
-    if (!StateFrame || (StateFrame->ProbeMask & ((QWORD)1 << (NAME_PostTouch - NAME_PROBEMIN))))
+    if (!StateFrame || (StateFrame->ProbeMask & ((QWORD)1 << (NAME_PostTouch - NAME_ProbeFirst))))
     {
         AActor_eventPostTouch_Parms Parms;
         Parms.Other = Other;
-        ProcessEvent(FindFunctionChecked(FName(NAME_PostTouch)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_PostTouch), &Parms);
     }
 }
 

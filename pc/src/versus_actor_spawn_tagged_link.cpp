@@ -1,7 +1,7 @@
 // versus_actor_spawn_tagged_link.cpp -- AActor::SpawnTagged kept a call, as link context
 //
 // Never a unit of its own. The recorded source is versus_actor_spawn_tagged.cpp.
-struct FName;
+class FName;
 
 #include "versus_sbase_launchers_layout.h"
 

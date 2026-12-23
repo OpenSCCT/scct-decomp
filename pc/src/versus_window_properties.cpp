@@ -1,21 +1,15 @@
 // versus_window_properties.cpp -- the property windows and the items they show
 #include "versus_window_properties.h"
 #include "versus_core_config_cache.h"
+#include "versus_core_names.h"
+#include "versus_core_name_table.h"
 
-struct FNameEntry
-{
-    INT Index;
-    FNameEntry *HashNext;
-    DWORD Flags;
-    TCHAR Name[64];
-};
-extern TArray<FNameEntry *> FName_Names;
 
 extern TArray<WProperties *> PropertiesWindows;
 
 // WControl::WControl: registers the control with its owner, under the next free id when none is given.
 __declspec(noinline) WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)
-    : WWindow(FName(0), InOwnerWindow), WindowDefWndProc(InSuperProc)
+    : WWindow(FName(NAME_None), InOwnerWindow), WindowDefWndProc(InSuperProc)
 {
     ControlId = InId ? InId : InOwnerWindow->TopControlId++;
     OwnerWindow->Controls.AddItem(this);
@@ -58,7 +52,7 @@ WProperties::WProperties(FName InPersistentName, WWindow *InOwnerWindow)
 {
     if (PersistentName.Index)
         GConfig->GetInt(L"WindowPositions", 0,
-            *(FString(FName_Names(PersistentName.Index)->Name) + L".Split"), DividerWidth, 0);
+            *(FString(FName::Names(PersistentName.Index)->Name) + L".Split"), DividerWidth, 0);
     PropertiesWindows.AddItem(this);
     List.DoubleClickDelegate = FDelegate(this, (TDelegate)&WProperties::OnDoubleClick);
     List.SelectionChangeDelegate = FDelegate(this, (TDelegate)&WProperties::OnSelectionChange);

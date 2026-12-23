@@ -2,8 +2,7 @@
 //
 // The link derives the registers a function takes its arguments in from its body.
 #include "versus_scripted_texture.h"
-
-extern QWORD GCacheIdCounter;
+#include "versus_cache_ids.h"
 
 // FScriptedTextureTarget::FScriptedTextureTarget, 0xe62f0
 __declspec(noinline) FScriptedTextureTarget::FScriptedTextureTarget(UScriptedTexture *InTexture)

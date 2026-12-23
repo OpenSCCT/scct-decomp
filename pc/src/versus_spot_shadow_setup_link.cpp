@@ -1,6 +1,7 @@
 // versus_spot_shadow_setup_link.cpp -- link context for versus_spot_shadow_setup.cpp: the functions
 // it calls, with bodies that give them the retail register conventions
 #include "versus_spot_shadow_setup.h"
+#include "versus_clipping_planes.h"
 
 extern "C" DOUBLE __cdecl fabs(DOUBLE X);
 extern "C" DOUBLE __cdecl atan(DOUBLE X);
@@ -125,9 +126,6 @@ public:
     FMatrix WorldToCamera;
     FMatrix CameraToWorld;
 };
-
-extern FLOAT GNearClippingPlane;
-extern FLOAT GFarClippingPlane;
 
 struct FPerspectiveMatrix : public FMatrix {
     FPerspectiveMatrix(FLOAT HalfFOV, FLOAT Width, FLOAT Height, FLOAT MinZ, FLOAT MaxZ);

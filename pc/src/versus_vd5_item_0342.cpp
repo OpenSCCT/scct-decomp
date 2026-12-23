@@ -14,6 +14,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_names.h"
 
 
 extern const TCHAR TEXT_ProtectedCstor[];          // L"Farray::protectedcstor"
@@ -87,13 +88,6 @@ public:
 
 struct FFrame;
 class UFunction;
-
-class FName
-{
-public:
-    INT Index;
-    FName(INT InIndex) : Index(InIndex) {}
-};
 
 class UObject
 {
@@ -179,11 +173,6 @@ public:
     TArray<UViewport*> Viewports;                  // 0x2c
 };
 
-enum {
-#define REGISTER_NAME(symbol, index, flags, text) NAME_##symbol = index,
-#include "versus_hardcoded_names.inl"
-#undef REGISTER_NAME
-};
 
 // Strings live in writable .data in retail.
 

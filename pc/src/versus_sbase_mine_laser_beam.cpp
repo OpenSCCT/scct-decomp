@@ -1,9 +1,6 @@
 // versus_sbase_mine_laser_beam.cpp -- the beam of a laser mine: its spawning, its upkeep and the
 // search for a pawn that crosses it
 
-// ULevel::SpawnActor was compiled with FName declared a structure.
-struct FName;
-
 #include "versus_sbase_hud_layout.h"
 
 extern "C" double __cdecl atan2(double Y, double X);

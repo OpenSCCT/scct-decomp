@@ -1,4 +1,6 @@
 // versus_static_mesh_uv_stream.cpp -- constructor of a static mesh's texture coordinate stream
+#include "versus_cache_ids.h"
+
 typedef int INT;
 typedef unsigned long DWORD;
 typedef float FLOAT;
@@ -6,7 +8,6 @@ typedef float FLOAT;
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 // The next cache identifier; each cached resource takes one.
-extern unsigned __int64 GCacheIdCounter;
 
 inline unsigned __int64 MakeCacheId(INT Kind)
 {

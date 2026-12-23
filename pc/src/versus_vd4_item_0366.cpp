@@ -4,6 +4,7 @@
 // recovered, so it is called FRenderResource_A2F40.
 #include "versus_build.h"
 #include "unreal_containers.h"
+#include "versus_cache_ids.h"
 typedef unsigned long DWORD;
 typedef int INT;
 typedef unsigned __int64 QWORD;
@@ -69,7 +70,6 @@ UERainPrimitive::~UERainPrimitive() { ConditionalDestroy(); }
 // ---------------------------------------------------------------------------
 // 0xa2f40: render-resource constructor. The cache id is the global counter
 // shifted into the high bits plus the resource type 0xE1 (UE2 MakeCacheID).
-extern QWORD GCacheIdCounter;   // 0x10c96930
 inline QWORD MakeCacheID(INT Base)
 {
     return GCacheIdCounter++ * 256 + Base;

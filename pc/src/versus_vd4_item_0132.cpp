@@ -1,14 +1,15 @@
 // Work item 0132: Versus RVA 0x3c4d0, UStruct::SerializeBin (UE2 UnClass.cpp, LTCG code).
 // Vtable slot 29 (+0x74) of UStruct/UState/UClass/UFunction. Calls
-// TFieldIterator<UProperty>::IterateToNext (RVA 0x1f850, this in ESI).
+// TFieldIterator<UProperty, CLASS_IsAUProperty>::IterateToNext (RVA 0x1f850, this in ESI).
 // Old packages (ArVer < 0x73) of the TerrainInfo-like "DecorationLayer" struct skip the
 // LitDirectional and DisregardTerrainLighting members that were added later.
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_names.h"
+#include "versus_core_field_iterator.h"
 
-enum { CLASS_IsAUProperty = 0x8000 };
 enum
 {
     CPF_Native     = 0x00001000,
@@ -19,14 +20,6 @@ enum
 extern "C" __declspec(dllimport) INT __cdecl wcscmp(const TCHAR *, const TCHAR *);
 inline INT appStrcmp(const TCHAR *A, const TCHAR *B) { return wcscmp(A, B); }
 
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[64];
-};
-
 template <class T> class TArray
 {
 public:
@@ -36,13 +29,7 @@ public:
     T &operator()(INT i) { return Data[i]; }
 };
 
-class FName
-{
-public:
-    INT Index;
-    const TCHAR *operator*() const { return Names(Index)->Name; }
-    static TArray<FNameEntry *> Names;
-};
+#include "versus_core_name_table.h"
 
 class UClass;
 class UStruct;
@@ -94,29 +81,14 @@ public:
     DWORD ClassFlags;       // +0x88
 };
 
-class TFieldIterator_UProperty
-{
-public:
-    UStruct *Struct;
-    UField *Field;
-    TFieldIterator_UProperty(UStruct *InStruct)
-        : Struct(InStruct), Field(InStruct ? InStruct->Children : 0)
-    {
-        IterateToNext();
-    }
-    void operator++() { Field = Field->Next; IterateToNext(); }
-    operator UBOOL() { return Field != 0; }
-    UProperty *operator*() { return (UProperty *)Field; }
-    void IterateToNext();
-};
-
 // RVA 0x1f850, bound separately (published with item 0098); defined so the link
 // gives it its retail register convention (this in ESI).
-void TFieldIterator_UProperty::IterateToNext()
+template <class T, DWORD ClassFlag>
+void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
     while (Struct) {
         while (Field) {
-            if (Field->Class->ClassFlags & CLASS_IsAUProperty)
+            if (Field->Class->ClassFlags & ClassFlag)
                 return;
             Field = Field->Next;
         }
@@ -130,7 +102,7 @@ void UStruct::SerializeBin(FArchive &Ar, BYTE *Data, INT MaxReadBytes)
 {
     INT StartPos = Ar.Tell() + MaxReadBytes;
     UBOOL OldDecorationLayer = Ar.Ver() < 0x73 && appStrcmp(GetName(), L"DecorationLayer") == 0;
-    for (TFieldIterator_UProperty It(this); It; ++It)
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(this); It; ++It)
     {
         UProperty *Property = *It;
         FName PropertyName = Property->Name;

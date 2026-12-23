@@ -12,13 +12,11 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 #include "versus_core_globals.h"
-
+#include "versus_object_globals.h"
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 class FLazyLoader;
-
-extern UBOOL GLazyLoad;          // 0xc96924
 
 class FArray
 {

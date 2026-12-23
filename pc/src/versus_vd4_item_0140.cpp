@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_core_field_iterator.h"
 
 
 class UClass;
@@ -61,25 +62,21 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-template<class T> class TFieldIterator
+template <class T, DWORD ClassFlag>
+void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
-public:
-    UStruct *Struct;
-    UField *Field;
-    void IterateToNext()
-    {
-        while (Struct) {
-            while (Field) {
-                if (Field->IsA(T::StaticClass()))
-                    return;
-                Field = Field->Next;
-            }
-            Struct = Struct->GetInheritanceSuper();
-            if (Struct)
-                Field = Struct->Children;
+    while (Struct) {
+        while (Field) {
+            if (Field->IsA(T::StaticClass()))
+                return;
+            Field = Field->Next;
         }
+        Struct = Struct->GetInheritanceSuper();
+        if (Struct)
+            Field = Struct->Children;
     }
-};
+}
+
 // RVA 0x3e170
 template class TFieldIterator<UnnamedClass_10cc97d0>;
 

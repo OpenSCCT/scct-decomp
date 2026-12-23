@@ -6,6 +6,7 @@
 
 #include "versus_stat_graph.h"
 #include "versus_core_names.h"
+#include "versus_timing.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *Text, const TCHAR *Find);
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
@@ -178,6 +179,5 @@ public:
     Values<DWORD> Integers;
 };
 extern FStats GStats;
-extern double GSecondsPerCycle;
 
 #endif // VERSUS_STAT_GRAPH_RENDER_H

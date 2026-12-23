@@ -83,7 +83,7 @@ bool FTravelListener::ReceivedText(const TCHAR *ServerURL, UNetConnection *From,
         } else if (ParseCommand(&Text, L"INFOREQUEST")) {
             From->Out().Logf(L"%s %s roomid=%d lobbyid=%d parentlobbyid=%d pwd=%d version=%d pb=%d "
                              L"mapname=%s servername=%s",
-                             L"TRAVELLAUNCHER", L"INFOANSWER", GKnownRoom, GKnownLobby,
+                             L"TRAVELLAUNCHER", L"INFOANSWER", GKnownMatch, GKnownLobby,
                              GKnownGroup, _server_locked, TRAVEL_VERSION, _server_punkbuster,
                              *GKnownMapName, *GKnownServerName);
             From->FlushNet();

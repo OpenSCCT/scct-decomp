@@ -3,6 +3,7 @@
 // Link context: these bodies give the calls their register conventions. Each one is recorded in a
 // unit of its own at the RVA given above it.
 #include "versus_beam_emitter_render_types.h"
+#include "versus_cache_ids.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 inline FLOAT appFrand() { return rand() * (1.0f / 32767.0f); }
@@ -47,7 +48,6 @@ __declspec(noinline) FVector FVector::RotateAngleAxis(const INT Angle, const FVe
         (ZX - YS) * X + (YZ + XS) * Y + ((Axis.Z * Axis.Z) * OMC + C) * Z);
 }
 
-extern unsigned __int64 GCacheIdCounter;
 inline unsigned __int64 MakeCacheId(INT Kind) { return GCacheIdCounter++ * 0x100 + Kind; }
 
 // RVA 0xb29a0

@@ -3,6 +3,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_guid_text.h"
+#include "versus_core_names.h"
 
 typedef unsigned int UINT;
 
@@ -52,6 +53,8 @@ public:
     }
 };
 
+#include "versus_core_name_table.h"
+
 // A loop over the items of an array.
 template <class T> class TArrayIterator {
 public:
@@ -78,24 +81,6 @@ public:
     }
     FString Mid(INT Start, INT Count = 0x7fffffff) const;
 };
-
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[64];
-};
-
-class FName {
-public:
-    const TCHAR *operator*() const { return Names(Index)->Name; }
-    INT GetIndex() const { return Index; }
-
-    static TArray<FNameEntry *> Names;
-    INT Index;
-};
-
-enum EName { NAME_None = 0 };
 
 class FOutputDevice {
 public:

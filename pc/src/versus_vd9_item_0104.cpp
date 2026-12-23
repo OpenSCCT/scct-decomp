@@ -214,7 +214,7 @@ __declspec(noinline) void AActor::eventProbe144(INT A)
     {
         Probe144_Parms Parms;
         Parms.A = A;
-        ProcessEvent(FindFunctionChecked(FName((EName)0x144)), &Parms);
+        ProcessEvent(FindFunctionChecked(FName(NAME_AnimEnd)), &Parms);
     }
 }
 
@@ -222,7 +222,7 @@ __declspec(noinline) void AActor::eventProbe144(INT A)
 // for it, otherwise raises it on the pawn itself. Unnamed in the evidence.
 void APawn::ForwardProbe144(INT A)
 {
-    if (Controller && Controller->IsProbing(FName((EName)0x144)))
+    if (Controller && Controller->IsProbing(FName(NAME_AnimEnd)))
     {
         Controller->eventProbe144(A);
         return;
@@ -231,7 +231,7 @@ void APawn::ForwardProbe144(INT A)
     {
         Probe144_Parms Parms;
         Parms.A = A;
-        ProcessEvent(FindFunctionChecked(FName((EName)0x144)), &Parms);
+        ProcessEvent(FindFunctionChecked(FName(NAME_AnimEnd)), &Parms);
     }
 }
 

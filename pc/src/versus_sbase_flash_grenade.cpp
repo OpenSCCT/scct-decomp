@@ -1,9 +1,6 @@
 // versus_sbase_flash_grenade.cpp -- how the flash grenade of SBase meets walls and pawns, and its
 // explosion
 
-// ULevel::SpawnActor was compiled with FName declared a structure.
-struct FName;
-
 #include "versus_sbase_flash_grenade.h"
 
 // The same global as GMath_UnitZ, whose address something in the program takes.

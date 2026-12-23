@@ -5,25 +5,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 #define NULL 0
 #define INDEX_NONE -1
 #define RESULT_DECL void *const Result
-
-enum EName {
-    NAME_None = 0,
-    ENGINE_ClientSetVoiceChatQuality = 0xfaf6e,
-    ENGINE_ServerSetVoiceChatQuality = 0xfd28d
-};
-
-struct FName {
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -65,7 +51,8 @@ struct FGlobalMath {
 extern FGlobalMath GMath;
 __declspec(dllimport) extern const FVector GZeroVector;
 
-template<class T> struct TArray {
+template<class T> class TArray {
+public:
     T  *Data;
     INT ArrayNum;
     INT ArrayMax;
@@ -307,14 +294,14 @@ public:
     {
         APlayerController_eventClientSetVoiceChatQuality_Parms Parms;
         Parms.Quality = Quality;
-        ProcessEvent(FindFunctionChecked(ENGINE_ClientSetVoiceChatQuality), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_ClientSetGameVoiceChatQuality), &Parms);
     }
 
     void eventServerSetVoiceChatQuality(BYTE Quality)
     {
         APlayerController_eventServerSetVoiceChatQuality_Parms Parms;
         Parms.Quality = Quality;
-        ProcessEvent(FindFunctionChecked(ENGINE_ServerSetVoiceChatQuality), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_ServerSetVoiceChatQuality), &Parms);
     }
 
     void execSetVoiceChatQuality(FFrame &Stack, RESULT_DECL);

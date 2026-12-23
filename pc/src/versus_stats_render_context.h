@@ -3,7 +3,7 @@
 
 #include "versus_build.h"
 #include "versus_stats_arrays.h"
-#include "versus_name.h"
+#include "versus_core_names.h"
 #include "versus_pawn_action_events.h"
 #include "versus_engine_stats.h"
 #include "versus_canvas.h"

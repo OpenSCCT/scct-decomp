@@ -128,7 +128,7 @@ __declspec(noinline) void ASPlayerController::eventTargetChanged(AActor *NewTarg
 {
     TargetChanged_Parms Parms;
     Parms.NewTarget = NewTarget;
-    ProcessEvent(FindFunctionChecked(FName(0xf29)), &Parms);
+    ProcessEvent(FindFunctionChecked(FName(NAME_ClientSetViewTarget)), &Parms);
 }
 typedef void (AController::*ControllerNative)(FFrame &, void *);
 void Driver_f1110() { ControllerNative N = &AController::execPollFinishRotation; Escape(&N); }

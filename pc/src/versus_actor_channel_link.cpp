@@ -86,7 +86,7 @@ __declspec(noinline) UFunction *UObject::FindFunctionChecked(FName InName, INT G
     return CastToFunction(Field);
 }
 
-// TFieldIterator<UProperty>::IterateToNext, 0x1f850
+// TFieldIterator<UProperty, CLASS_IsAUProperty>::IterateToNext, 0x1f850
 __declspec(noinline) void TPropertyIterator::IterateToNext()
 {
     while (Struct) {

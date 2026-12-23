@@ -22,8 +22,8 @@ void Driver_Events(UGUIMultiColumnList *Columns, UGUISlider *Slider, UGUIList *L
     B = Controller->eventGetStringGameMode(4);
     if (Page->delegateOnCanClose(0))
         Page->Tag += Page->delegateOnCanClose(1);
-    Page->Tag += Controller->eventCloseMenu(0, FName(1), A, B);
-    Page->Tag += Controller->eventCloseMenu(1, FName(2), B, A);
+    Page->Tag += Controller->eventCloseMenu(0, NAME_ByteProperty, A, B);
+    Page->Tag += Controller->eventCloseMenu(1, NAME_IntProperty, B, A);
     Page->delegateOnKeyType(Key, A);
     Page->delegateOnKeyType(Key, B);
 }

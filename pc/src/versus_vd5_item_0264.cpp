@@ -32,6 +32,8 @@ public:
     }
 };
 
+#include "versus_core_name_table.h"
+
 class UClass;
 class UField;
 
@@ -192,13 +194,12 @@ public:
     __declspec(noinline) FString& operator=(const TCHAR* Other);
 };
 
-extern TArray<FNameEntry*> FName_Names; // FName::Names
 
 class UObjectPL : public UObject
 {
 public:
     __declspec(noinline) void UnnamedPostLoadHelper_16f70();
-    const TCHAR* GetName() const { return FName_Names(Name)->Name; }
+    const TCHAR* GetName() const { return FName::Names(Name)->Name; }
     UObjectPL* GetOuter() const { return (UObjectPL*)Outer; }
     void PostLoad()
     {
@@ -407,7 +408,7 @@ inline void* operator new(unsigned int, void* Mem) { return Mem; }
 ULevelSummary* GetSummary(INT);
 void Driver_f8390()
 {
-    Escape(&FName_Names);
+    Escape(&FName::Names);
     new (GetPtr(9)) ULevelSummary;
     ((UObject*)GetSummary(0))->PostLoad();
     UseI((INT)Localize(TEXT_Fmt, TEXT_int, L"", (const TCHAR*)GetPtr(1), 0));

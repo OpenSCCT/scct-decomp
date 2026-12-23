@@ -12,6 +12,7 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
+#include "versus_timing.h"
 
 #pragma pack(push, 4)
 typedef void *HANDLE;
@@ -197,8 +198,6 @@ public:
 };
 extern WLog *GLogWindow;                              // 0x10c91c88
 extern UEngine *GWindowManager;                     // 0x10c966d8 (UE2 MainLoop ticks it too)
-extern UBOOL GTimestamp;                              // 0x10c94688 (use QueryPerformanceCounter)
-extern INT GFrameCounter;                             // 0x10ccb43c (unidentified)
 
 struct FStats
 {
@@ -306,7 +305,7 @@ void FEngineLoop::Tick()
 {
     if (!GIsRunning || GIsRequestingExit)
         return;
-    GFrameCounter++;
+    unk_10ccb43c++;
     FStats_Clear(&GStats);
     DOUBLE Now = appSeconds();
     FLOAT DeltaTime = Now - LastTime;
@@ -401,7 +400,7 @@ void Driver_8240(UEngine *Engine)
 {
     Escape(&GMalloc); Escape(&GLogWindow); Escape(&GIsRunning); Escape(&GTimestamp);
     Escape(GCmdLine);
-    Escape(&GIsRequestingExit); Escape(&GFrameCounter); Escape(&GWindowManager);
+    Escape(&GIsRequestingExit); Escape(&unk_10ccb43c); Escape(&GWindowManager);
     Escape(&GStats); Escape(&GLog);
     MainLoop(Engine);
 }

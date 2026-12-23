@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned __int64 QWORD;
 #define RESULT_DECL void *const Result
@@ -191,7 +192,6 @@ public:
     virtual QWORD GetCacheId();
 };
 
-extern QWORD GCacheCounter;
 extern const FLOAT GOne;
 
 class FCanvasUtil : public FVertexStream
@@ -216,8 +216,8 @@ public:
 
 FCanvasUtil::FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI)
 {
-    CacheId = GCacheCounter * 256 + 0xe1;
-    GCacheCounter++;
+    CacheId = GCacheIdCounter * 256 + 0xe1;
+    GCacheIdCounter++;
     PrimitiveType = 4;
     Material = NULL;
     NumPrimitives = 0;

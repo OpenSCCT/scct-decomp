@@ -9,6 +9,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -56,55 +57,6 @@ template<class T> inline T Clamp(const T Value, const T Low, const T High)
 {
     return Value < Low ? Low : Value < High ? Value : High;
 }
-
-// Names of the GUI package, by their index in the name table: the executable registers them
-// before it loads packages.
-enum EName {
-    NAME_CloseMenu                 = 0x13d3,
-    NAME_SetFocus                  = 0xabaa,
-    NAME_OnPreDraw                 = 0xce72,
-    NAME_OnDraw                    = 0xce74,
-    NAME_OnHitTest                 = 0xce7c,
-    NAME_OnClick                   = 0xce86,
-    NAME_OnDblClick                = 0xce88,
-    NAME_OnMousePressed            = 0xce8c,
-    NAME_OnMouseRelease            = 0xce8f,
-    NAME_OnChange                  = 0xce91,
-    NAME_OnKeyType                 = 0xce93,
-    NAME_OnKeyEvent                = 0xce95,
-    NAME_OnCapturedMouseMove       = 0xce97,
-    NAME_MenuStateChange           = 0xcea4,
-    NAME_NextControl               = 0xceae,
-    NAME_PrevControl               = 0xceaf,
-    NAME_NextPage                  = 0xceb0,
-    NAME_PrevPage                  = 0xceb1,
-    NAME_OnCanClose                = 0xcfab,
-    NAME_ChangeHint                = 0xcfb6,
-    NAME_CompareItem               = 0xd0d9,
-    NAME_GetSortString             = 0xd115,
-    NAME_OnColumnSized             = 0xd116,
-    NAME_OnSortChanged             = 0xd118,
-    NAME_OnDrawCaption             = 0xd13f,
-    NAME_OnDrawText                = 0xd196,
-    NAME_GetFont                   = 0xd19c,
-    NAME_GetMenuFont               = 0xd1db,
-    NAME_OnNeedRawKeyPress         = 0xd1fc,
-    NAME_MoveFocused               = 0xd20c,
-    NAME_AddItem                   = 0x10afd5,
-    NAME_GetStringGameMode         = 0x10b2cd
-};
-
-// An index into the global name table.
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(INT N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -166,6 +118,8 @@ public:
     void Remove(INT Index, INT Count = 1);
     void Empty(INT Slack = 0);
 };
+
+#include "versus_core_name_table.h"
 
 template<class T> TArray<T>::~TArray() { Remove(0, ArrayNum); }
 
@@ -248,12 +202,6 @@ struct FmoListEditBox_AddItem_Parms {
     __declspec(noinline) ~FmoListEditBox_AddItem_Parms() {}     // out of line in retail
 };
 
-// One entry of the global name table.
-struct FNameEntry {
-    BYTE  unk_0[0xc];
-    TCHAR Name[64];
-};
-extern TArray<FNameEntry *> FName_Names;
 
 // Core.Object: 0x28 bytes, 22 virtual functions
 class UObject {
@@ -293,7 +241,7 @@ public:
     UClass      *Class;
 
     FName GetFName() const { return Name; }
-    const TCHAR *GetName() const { return FName_Names(Name.Index)->Name; }
+    const TCHAR *GetName() const { return FName::Names(Name.Index)->Name; }
     UClass *GetClass() const { return Class; }
     UBOOL IsA(UClass *SomeBase) const;
     const TCHAR *GetFullName(TCHAR *Text = 0) const;
@@ -547,7 +495,7 @@ public:
         Parms.fnameParam = fnameParam;
         Parms.Param1 = Param1;
         Parms.Param2 = Param2;
-        ProcessEvent(FindFunctionChecked(FName(NAME_CloseMenu), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_CloseMenu, 0), &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -687,21 +635,21 @@ public:
     {
         FGUIComponent_SetFocus_Parms Parms;
         Parms.Who = Who;
-        ProcessEvent(FindFunctionChecked(FName(NAME_SetFocus), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_SetFocus, 0), &Parms, 0);
     }
 
     void eventMenuStateChange(BYTE NewState)
     {
         FGUIComponent_MenuStateChange_Parms Parms;
         Parms.NewState = NewState;
-        ProcessEvent(FindFunctionChecked(FName(NAME_MenuStateChange), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_MenuStateChange, 0), &Parms, 0);
     }
 
     BITFIELD eventNextPage()
     {
         FGUIComponent_NextPage_Parms Parms;
         Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(FName(NAME_NextPage), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_NextPage, 0), &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -709,7 +657,7 @@ public:
     {
         FGUIComponent_PrevPage_Parms Parms;
         Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(FName(NAME_PrevPage), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_PrevPage, 0), &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -718,7 +666,7 @@ public:
         FGUIComponent_NextControl_Parms Parms;
         Parms.Sender = Sender;
         Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(FName(NAME_NextControl), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_NextControl, 0), &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -727,7 +675,7 @@ public:
         FGUIComponent_PrevControl_Parms Parms;
         Parms.Sender = Sender;
         Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(FName(NAME_PrevControl), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_PrevControl, 0), &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -736,14 +684,14 @@ public:
         FGUIComponent_OnMousePressed_Parms Parms;
         Parms.Sender = Sender;
         Parms.bRepeat = bRepeat;
-        ProcessDelegate(FName(NAME_OnMousePressed), &__OnMousePressed__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnMousePressed, &__OnMousePressed__Delegate, &Parms, 0);
     }
 
     void delegateOnMouseRelease(UGUIComponent *Sender)
     {
         FGUIComponent_OnMouseRelease_Parms Parms;
         Parms.Sender = Sender;
-        ProcessDelegate(FName(NAME_OnMouseRelease), &__OnMouseRelease__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnMouseRelease, &__OnMouseRelease__Delegate, &Parms, 0);
     }
 
     BITFIELD delegateOnClick(UGUIComponent *Sender)
@@ -751,7 +699,7 @@ public:
         FGUIComponent_OnClick_Parms Parms;
         Parms.ReturnValue = 0;
         Parms.Sender = Sender;
-        ProcessDelegate(FName(NAME_OnClick), &__OnClick__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnClick, &__OnClick__Delegate, &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -760,7 +708,7 @@ public:
         FGUIComponent_OnDblClick_Parms Parms;
         Parms.Sender = Sender;
         Parms.ReturnValue = 0;
-        ProcessDelegate(FName(NAME_OnDblClick), &__OnDblClick__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnDblClick, &__OnDblClick__Delegate, &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -768,7 +716,7 @@ public:
     {
         FGUIComponent_OnChange_Parms Parms;
         Parms.Sender = Sender;
-        ProcessDelegate(FName(NAME_OnChange), &__OnChange__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnChange, &__OnChange__Delegate, &Parms, 0);
     }
 
     BITFIELD delegateOnPreDraw(UCanvas *Canvas)
@@ -776,7 +724,7 @@ public:
         FGUIComponent_OnPreDraw_Parms Parms;
         Parms.ReturnValue = 0;
         Parms.Canvas = Canvas;
-        ProcessDelegate(FName(NAME_OnPreDraw), &__OnPreDraw__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnPreDraw, &__OnPreDraw__Delegate, &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -785,7 +733,7 @@ public:
         FGUIComponent_OnDraw_Parms Parms;
         Parms.ReturnValue = 0;
         Parms.Canvas = Canvas;
-        ProcessDelegate(FName(NAME_OnDraw), &__OnDraw__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnDraw, &__OnDraw__Delegate, &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -794,7 +742,7 @@ public:
         FGUIComponent_OnHitTest_Parms Parms;
         Parms.MouseX = MouseX;
         Parms.MouseY = MouseY;
-        ProcessDelegate(FName(NAME_OnHitTest), &__OnHitTest__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnHitTest, &__OnHitTest__Delegate, &Parms, 0);
     }
 
     BITFIELD delegateOnCapturedMouseMove(FLOAT DeltaX, FLOAT DeltaY)
@@ -803,7 +751,7 @@ public:
         Parms.ReturnValue = 0;
         Parms.DeltaX = DeltaX;
         Parms.DeltaY = DeltaY;
-        ProcessDelegate(FName(NAME_OnCapturedMouseMove), &__OnCapturedMouseMove__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnCapturedMouseMove, &__OnCapturedMouseMove__Delegate, &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -814,7 +762,7 @@ public:
         Parms.State = State;
         Parms.Delta = Delta;
         Parms.ReturnValue = 0;
-        ProcessDelegate(FName(NAME_OnKeyEvent), &__OnKeyEvent__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnKeyEvent, &__OnKeyEvent__Delegate, &Parms, 0);
         Key = Parms.Key;
         State = Parms.State;
         return Parms.ReturnValue;
@@ -826,7 +774,7 @@ public:
         Parms.ReturnValue = 0;
         Parms.Key = Key;
         Parms.Unicode = Unicode;
-        ProcessDelegate(FName(NAME_OnKeyType), &__OnKeyType__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnKeyType, &__OnKeyType__Delegate, &Parms, 0);
         Key = Parms.Key;
         return Parms.ReturnValue;
     }
@@ -926,7 +874,7 @@ public:
         FGUIPage_OnCanClose_Parms Parms;
         Parms.bCanceled = bCanceled;
         Parms.ReturnValue = 0;
-        ProcessDelegate(FName(NAME_OnCanClose), &__OnCanClose__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnCanClose, &__OnCanClose__Delegate, &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -1086,7 +1034,7 @@ public:
     {
         FGUIController_GetStringGameMode_Parms Parms;
         Parms.idMode = idMode;
-        ProcessEvent(FindFunctionChecked(FName(NAME_GetStringGameMode), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_GetStringGameMode, 0), &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -1096,7 +1044,7 @@ public:
         FGUIController_GetMenuFont_Parms Parms;
         Parms.ReturnValue = 0;
         Parms.FontName = FontName;
-        ProcessEvent(FindFunctionChecked(FName(NAME_GetMenuFont), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_GetMenuFont, 0), &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -1276,7 +1224,7 @@ public:
         Parms.ReturnValue = 0;
         Parms.ElemA = ElemA;
         Parms.ElemB = ElemB;
-        ProcessDelegate(FName(NAME_CompareItem), &__CompareItem__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_CompareItem, &__CompareItem__Delegate, &Parms, 0);
         return Parms.ReturnValue;
     }
 

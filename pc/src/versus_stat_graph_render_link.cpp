@@ -3,6 +3,7 @@
 // The bodies are those of the units at the offsets given here. They give the caller retail's
 // register conventions, and the linker expands two of them. Never a unit of its own.
 #include "versus_stat_graph_render.h"
+#include "versus_cache_ids.h"
 
 class FRenderState
 {
@@ -46,11 +47,10 @@ extern FMatrix GIdentityMatrix;
 extern FVector *GAmbientLight;
 
 typedef unsigned __int64 QWORD;
-extern QWORD GCacheCounter;
 enum ECacheIDBase { CID_RenderTexture = 0xe0, CID_RenderVertices = 0xe1 };
 inline QWORD MakeCacheID(ECacheIDBase Base)
 {
-    return GCacheCounter++ * 256 + Base;
+    return GCacheIdCounter++ * 256 + Base;
 }
 
 class FTexture
@@ -104,8 +104,8 @@ FSolidColorTexture::FSolidColorTexture(FColor InColor)
 {
     Color = InColor;
     Revision = 1;
-    CacheId = GCacheCounter * 256 + 0xe0;
-    GCacheCounter++;
+    CacheId = GCacheIdCounter * 256 + 0xe0;
+    GCacheIdCounter++;
 }
 
 // 0xe4780

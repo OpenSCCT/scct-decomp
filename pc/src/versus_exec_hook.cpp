@@ -11,6 +11,7 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_notify_hook.h"
+#include "versus_core_names.h"
 
 typedef struct HWND__ *HWND;
 
@@ -37,22 +38,8 @@ public:
     T &operator()(INT Index) { return Data[Index]; }
 };
 
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[1];
-};
-extern TArray<FNameEntry *> FName_Names;
+#include "versus_core_name_table.h"
 
-enum EFindName { FNAME_Find, FNAME_Add };
-struct FName {
-    INT Index;
-    FName() {}
-    FName(const FName &Other) : Index(Other.Index) {}
-    FName(const TCHAR *Name, EFindName FindType = FNAME_Add);
-    const TCHAR *operator*() const { return FName_Names(Index)->Name; }
-};
 
 struct FVector {
     FLOAT X, Y, Z;

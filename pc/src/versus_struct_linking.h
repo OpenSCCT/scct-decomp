@@ -8,6 +8,7 @@
 #include "versus_core_base.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_archive.h"
+#include "versus_core_field_iterator.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -287,39 +288,19 @@ template <class T> inline T *Cast(UObject *Object)
     return Object && Object->IsA(T::StaticClass()) ? static_cast<T *>(Object) : 0;
 }
 
-// Walks the fields of class T in a structure and the structures it inherits from.
-template <class T> class TFieldIterator {
-public:
-    TFieldIterator(UStruct *InStruct)
-        : Struct(InStruct), Field(InStruct ? InStruct->Children : 0)
-    {
-        IterateToNext();
-    }
-    operator UBOOL() { return Field != 0; }
-    void operator++()
-    {
-        Field = Field->Next;
-        IterateToNext();
-    }
-    T *operator*() { return static_cast<T *>(Field); }
-    T *operator->() { return static_cast<T *>(Field); }
-    __declspec(noinline) void IterateToNext()
-    {
-        while (Struct) {
-            while (Field) {
-                if (Field->IsA(T::StaticClass()))
-                    return;
-                Field = Field->Next;
-            }
-            Struct = Struct->GetInheritanceSuper();
-            if (Struct)
-                Field = Struct->Children;
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
+{
+    while (Struct) {
+        while (Field) {
+            if (Field->IsA(T::StaticClass()))
+                return;
+            Field = Field->Next;
         }
+        Struct = Struct->GetInheritanceSuper();
+        if (Struct)
+            Field = Struct->Children;
     }
-
-protected:
-    UStruct *Struct;
-    UField *Field;
-};
+}
 
 #endif

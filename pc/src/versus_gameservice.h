@@ -13,6 +13,7 @@
 #include "versus_core_unknown.h"
 #include "versus_core_exec.h"
 #include "versus_core_archive.h"
+#include "versus_core_names.h"
 
 extern "C" __declspec(dllimport) char *__cdecl strncpy(char *Dest, const char *Src,
                                                         unsigned int Count);
@@ -158,14 +159,6 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
     INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
     void Empty() { FArray::Empty(sizeof(TCHAR), 0); }
-};
-
-// An index into the engine's name table.
-class FName {
-public:
-    INT Index;
-    FName() {}
-    FName(INT InIndex) : Index(InIndex) {}
 };
 
 // Core.Object: 0x28 bytes, 22 virtual functions

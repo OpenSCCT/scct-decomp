@@ -10,7 +10,7 @@ __declspec(noinline) UFont *UGUIFont::eventGetFont(INT XRes)
     struct { INT XRes; UFont *ReturnValue; } Parms;
     Parms.XRes = XRes;
     Parms.ReturnValue = 0;
-    ProcessEvent(FindFunctionChecked(FName(NAME_GetFont), 0), &Parms, 0);
+    ProcessEvent(FindFunctionChecked(NAME_GetFont, 0), &Parms, 0);
     return Parms.ReturnValue;
 }
 
@@ -51,7 +51,7 @@ UBOOL UGUIStyles::delegateOnDrawText(UCanvas *Canvas, BYTE State, FLOAT Left, FL
     Parms.Height = Height;
     Parms.Align = Align;
     Parms.Text = Text;
-    ProcessDelegate(FName(NAME_OnDrawText), &__OnDrawText__Delegate, &Parms, 0);
+    ProcessDelegate(NAME_OnDrawText, &__OnDrawText__Delegate, &Parms, 0);
     return Parms.ReturnValue;
 }
 

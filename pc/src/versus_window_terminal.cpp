@@ -21,7 +21,7 @@ ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);
 
 // WControl::WControl: registers the control with its owner, under the next free id when none is given.
 __declspec(noinline) WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)
-    : WWindow(FName(0), InOwnerWindow), WindowDefWndProc(InSuperProc)
+    : WWindow(FName(NAME_None), InOwnerWindow), WindowDefWndProc(InSuperProc)
 {
     ControlId = InId ? InId : InOwnerWindow->TopControlId++;
     OwnerWindow->Controls.AddItem(this);

@@ -1,12 +1,10 @@
 // versus_scene_node_matrices.cpp -- the view and projection matrices of a camera scene node
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_clipping_planes.h"
 
 class UViewport;
 class FRenderInterface;
-
-extern FLOAT NEAR_CLIPPING_PLANE;
-extern FLOAT FAR_CLIPPING_PLANE;            // 0x10c73b0c
 
 #define PI (3.1415926535897932)
 
@@ -126,7 +124,7 @@ void FCameraSceneNode::UpdateMatrices()
     FLOAT HalfFov = FovAngle * (FLOAT)(PI / 360.0);
     CameraToScreen = FPerspectiveMatrix(HalfFov, HalfFov, 1.f,
                                         (FLOAT)RenderTarget->GetWidth() / RenderTarget->GetHeight(),
-                                        NEAR_CLIPPING_PLANE, FAR_CLIPPING_PLANE);
+                                        GNearClippingPlane, GFarClippingPlane);
     ScreenToCamera = CameraToScreen.Inverse();
     WorldToScreen = WorldToCamera * CameraToScreen;
     ScreenToWorld = ScreenToCamera * CameraToWorld;

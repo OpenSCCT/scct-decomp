@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
+#include "versus_core_field_iterator.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
@@ -295,7 +296,7 @@ public:
     FFieldHash FieldHash;
 };
 
-enum { CLASS_NativeReplication = 0x800, CLASS_IsAUFunction = 0x80000 };  // second name invented
+enum { CLASS_NativeReplication = 0x800 };  // second name invented
 
 class UClass : public UState {
 public:
@@ -1400,12 +1401,11 @@ public:
 };
 
 enum { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy, ROLE_Authority };
-enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
 
 inline UBOOL UObject::IsProbing(FName ProbeName) const
 {
-    return ProbeName.Index < NAME_PROBEMIN || ProbeName.Index >= NAME_PROBEMAX || !StateFrame
-        || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.Index - NAME_PROBEMIN)));
+    return ProbeName.Index < NAME_ProbeFirst || ProbeName.Index >= NAME_ProbeEnd || !StateFrame
+        || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.Index - NAME_ProbeFirst)));
 }
 
 // The result of a trace against the level.
@@ -1439,41 +1439,21 @@ public:
 
 enum { CPF_Input = 4 };
 
-// Walks the fields of class T of a structure and of those it extends.
-template<class T> class TFieldIterator {
-public:
-    TFieldIterator(UStruct *InStruct)
-        : Struct(InStruct), Field(InStruct ? InStruct->Children : 0)
-    {
-        IterateToNext();
-    }
-    operator UBOOL() const { return Field != 0; }
-    void operator++()
-    {
-        Field = Field->Next;
-        IterateToNext();
-    }
-    T *operator->() const { return (T *)Field; }
-
-    void IterateToNext()
-    {
-        while (Struct) {
-            while (Field) {
-                for (UStruct *Cls = Field->Class; Cls; Cls = Cls->GetSuperStruct())
-                    if (Cls == &T::PrivateStaticClass)
-                        return;
-                Field = Field->Next;
-            }
-            Struct = Struct->GetInheritanceSuper();
-            if (Struct)
-                Field = Struct->Children;
+template <class T, DWORD ClassFlag>
+void TFieldIterator<T, ClassFlag>::IterateToNext()
+{
+    while (Struct) {
+        while (Field) {
+            for (UStruct *Cls = Field->Class; Cls; Cls = Cls->GetSuperStruct())
+                if (Cls == &T::PrivateStaticClass)
+                    return;
+            Field = Field->Next;
         }
+        Struct = Struct->GetInheritanceSuper();
+        if (Struct)
+            Field = Struct->Children;
     }
-
-private:
-    UStruct *Struct;
-    UField  *Field;
-};
+}
 
 class UPrimitive : public UObject {
 public:

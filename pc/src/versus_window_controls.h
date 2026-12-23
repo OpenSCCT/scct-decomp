@@ -12,6 +12,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned short WORD;
 typedef struct HWND__ *HWND;
@@ -68,17 +69,8 @@ public:
 };
 
 #ifdef WINDOW_WIZARD
-enum EFindName { FNAME_Find, FNAME_Add };
 
 #endif
-struct FName
-{
-    INT Index;
-    FName(INT N) : Index(N) {}
-#ifdef WINDOW_WIZARD
-    FName(const TCHAR *Name, EFindName FindType = FNAME_Add);
-#endif
-};
 
 class FCommandTarget
 {
@@ -114,7 +106,7 @@ public:
     INT unk_2c[3];
     INT unk_38;
 
-    WWindow(FName InPersistentName = FName(0), WWindow *InOwnerWindow = 0)
+    WWindow(FName InPersistentName = FName(NAME_None), WWindow *InOwnerWindow = 0)
         : hWnd(0), PersistentName(InPersistentName), ControlId(0), TopControlId(0x2000),
           Destroyed(0), MdiChild(0), OwnerWindow(InOwnerWindow), NotifyHook(0), Snoop(0),
           unk_38(0)

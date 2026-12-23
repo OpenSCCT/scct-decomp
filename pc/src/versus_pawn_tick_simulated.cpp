@@ -4,8 +4,6 @@
 extern "C" int __cdecl abs(int);
 #pragma intrinsic(abs)
 
-// Script functions with a bit of their own in the state frame's probe mask.
-enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
 
 // The parameters in the order of the recorded function, 0x53200.
 INT FixedTurnTo(INT Desired, FLOAT Rate, INT Current);
@@ -20,8 +18,8 @@ enum { SMOOTH_Move = 1, SMOOTH_Rotation = 2, SMOOTH_Error = 4, SMOOTH_NoErrorSte
 
 inline UBOOL UObject::IsProbing(FName ProbeName) const
 {
-    return ProbeName.Index < NAME_PROBEMIN || ProbeName.Index >= NAME_PROBEMAX || !StateFrame
-        || (StateFrame->ProbeMask & ((unsigned __int64)1 << (ProbeName.Index - NAME_PROBEMIN)));
+    return ProbeName.Index < NAME_ProbeFirst || ProbeName.Index >= NAME_ProbeEnd || !StateFrame
+        || (StateFrame->ProbeMask & ((unsigned __int64)1 << (ProbeName.Index - NAME_ProbeFirst)));
 }
 
 inline INT PackYawPitch(INT Pitch, INT Yaw) { return (Pitch << 16) | (Yaw & 0xffff); }

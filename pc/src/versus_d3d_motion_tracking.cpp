@@ -10,6 +10,8 @@
 #include "versus_d3d_motion_tracking.h"
 
 #include <math.h>
+#include "versus_clipping_planes.h"
+#include "versus_d3d_shadow_globals.h"
 
 #define PI (3.1415926535897932f)
 
@@ -20,11 +22,6 @@
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 
 // The size of the smallest blur textures. Names invented.
-extern INT GBlurWidth;                  // 0x10c78bc0
-extern INT GBlurHeight;                 // 0x10c78ba8
-
-extern FLOAT NEAR_CLIPPING_PLANE;
-extern FLOAT FAR_CLIPPING_PLANE;        // 0x10c73b0c
 
 struct D3DXVECTOR2 {
     FLOAT x, y;
@@ -271,8 +268,8 @@ void FD3DRenderInterface::DrawMotionTracking(INT SizeX, INT SizeY)
         RenDev->DeferredState.Commit();
         RenDev->Direct3DDevice8->SetPixelShaderConstant(0, Constants, 6);
         Vertices[0].Z = Vertices[1].Z = Vertices[2].Z = Vertices[3].Z =
-            (1.f - NEAR_CLIPPING_PLANE / Viewport->Actor->unk_520) *
-            (FAR_CLIPPING_PLANE / (FAR_CLIPPING_PLANE - NEAR_CLIPPING_PLANE));
+            (1.f - GNearClippingPlane / Viewport->Actor->unk_520) *
+            (GFarClippingPlane / (GFarClippingPlane - GNearClippingPlane));
         Vertices[0].RHW = Vertices[1].RHW = Vertices[2].RHW = Vertices[3].RHW = 1.f;
         RenDev->Direct3DDevice8->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, Vertices,
             sizeof(FMotionVertex));

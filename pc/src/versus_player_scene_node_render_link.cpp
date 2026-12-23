@@ -18,7 +18,7 @@ void UGlobalTempObjects::AddReference(UObject **Ref)
 static const DWORD CID_RenderTexture = 0xe0;
 static const DWORD CID_RenderVertices = 0xe1;
 
-inline unsigned __int64 MakeCacheID(DWORD Base) { return GCacheCounter++ * 256 + Base; }
+inline unsigned __int64 MakeCacheID(DWORD Base) { return GCacheIdCounter++ * 256 + Base; }
 
 // Retail expands FArray::Empty in both functions that call this. Here it is a function of its own,
 // because a visible body of that member would change how other callers are compiled.

@@ -1,5 +1,6 @@
 // versus_linker_save_opens.cpp -- opening a package file for saving
 #include "versus_linker_tables.h"
+#include "versus_core_name_table.h"
 
 // ULinkerSave::ULinkerSave: opens the file and starts the summary.
 ULinkerSave::ULinkerSave(UObject *InParent, const TCHAR *InFilename, DWORD unk_3)
@@ -22,7 +23,7 @@ ULinkerSave::ULinkerSave(UObject *InParent, const TCHAR *InFilename, DWORD unk_3
     ArForServer = 1;
 
     ObjectIndices.AddZeroed(GObjObjects.Num());
-    NameIndices.AddZeroed(FName_Names.Num());
+    NameIndices.AddZeroed(FName::Names.Num());
     Success = 1;
 }
 

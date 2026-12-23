@@ -25,7 +25,7 @@ void FPropertyItem::Expand()
                 Children.AddItem(new(L"FPropertyItem") FPropertyItem(OwnerProperties, this,
                     ArrayProperty->Inner, Name, i * ArrayProperty->Inner->ElementSize, i, 666));
     } else if (UStructProperty *StructProperty = Cast<UStructProperty>(Property)) {
-        for (TFieldIterator<UProperty> It(StructProperty->Struct); It; ++It)
+        for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(StructProperty->Struct); It; ++It)
             if (AcceptFlags(It->PropertyFlags))
                 Children.AddItem(new(L"FPropertyItem") FPropertyItem(OwnerProperties, this, *It,
                     It->GetFName(), It->Offset, -1, 666));

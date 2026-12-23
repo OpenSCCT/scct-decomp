@@ -37,7 +37,7 @@ FConvexVolume FLevelSceneNode::GetViewFrustum()
     FLOAT Signs[2] = { -1.f, 1.f };
     for (INT X = 0; X < 2; X++)
         for (INT Y = 0; Y < 2; Y++)
-            Points[X][Y] = Deproject(FPlane(Signs[X], Signs[Y], 0.f, NEAR_CLIPPING_PLANE));
+            Points[X][Y] = Deproject(FPlane(Signs[X], Signs[Y], 0.f, GNearClippingPlane));
 
     if (ScreenDeterminant < 0.f) {
         Result.BoundingPlanes[0] = FPlane(ViewOrigin, Points[0][1], Points[0][0]);
@@ -56,9 +56,9 @@ FConvexVolume FLevelSceneNode::GetViewFrustum()
     if (Zone->bDistanceFog && Viewport->Actor->RendMap != 0x24 && Viewport->Actor->RendMap != 0x26)
         FarDistance = Max(Zone->DistanceFogEnd, Viewport->Actor->CurrentDistanceFogEnd);
     else
-        FarDistance = WorldFogDistance;
+        FarDistance = GFarClippingPlane;
     FVector Direction =
-        (Deproject(FPlane(0.f, 0.f, 0.f, NEAR_CLIPPING_PLANE)) - ViewOrigin).SafeNormal();
+        (Deproject(FPlane(0.f, 0.f, 0.f, GNearClippingPlane)) - ViewOrigin).SafeNormal();
     Result.BoundingPlanes[4] = FPlane(ViewOrigin + Direction * FarDistance, Direction);
     Result.NumPlanes = 5;
     return Result;

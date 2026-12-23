@@ -2,18 +2,12 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned short WORD;
 typedef unsigned int SOCKET;
 
 enum { INVALID_SOCKET = 0xffffffff, SOCKET_ERROR = -1 };
-
-enum EName { NAME_None };
-
-struct FName {
-    INT Index;
-    FName(EName N) : Index(N) {}
-};
 
 struct FVector {
     FLOAT X, Y, Z;

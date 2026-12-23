@@ -11,6 +11,8 @@
 #include "unreal_types.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_globals.h"
+#include "versus_core_names.h"
+#include "versus_core_class_flags.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl cos(double Value);
@@ -28,22 +30,6 @@ class ALevelInfo;
 class AActor;
 class APawn;
 class AController;
-
-// Hardcoded names, by their index in the name table.
-enum EName {
-#define REGISTER_NAME(Symbol, Index, Flags, Text) NAME_##Symbol = Index,
-#include "versus_hardcoded_names.inl"
-#undef REGISTER_NAME
-};
-
-// An index into the global name table.
-struct FName {
-    INT Index;
-
-    FName(EName N) : Index(N) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
 
 struct FRotator;
 
@@ -145,7 +131,6 @@ public:
     FFieldHash FieldHash;
 };
 
-enum { CLASS_IsAUFunction = 0x80000 };  // name invented
 
 class UClass : public UState {
 public:

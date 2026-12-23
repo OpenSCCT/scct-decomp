@@ -4,7 +4,6 @@
 // this header's classes, so that the link gives the caller the registers retail uses.
 #include "versus_pawn_walking_step_layout.h"
 
-enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };      // names invented
 
 // 0x407a0
 inline UBOOL FVector::IsZero() const
@@ -29,12 +28,12 @@ __declspec(noinline) UBOOL UObject::IsA(UClass *SomeBase) const
 // 0x40450
 __declspec(noinline) UBOOL UObject::IsProbing(FName ProbeName) const
 {
-    if (ProbeName.Index < NAME_PROBEMIN || ProbeName.Index >= NAME_PROBEMAX)
+    if (ProbeName.Index < NAME_ProbeFirst || ProbeName.Index >= NAME_ProbeEnd)
         return 1;
     if (!StateFrame)
         return 1;
     return (StateFrame->ProbeMask
-            & ((unsigned __int64)1 << (ProbeName.Index - NAME_PROBEMIN))) != 0;
+            & ((unsigned __int64)1 << (ProbeName.Index - NAME_ProbeFirst))) != 0;
 }
 
 struct AController_eventStickyBlast_Parms {
@@ -78,7 +77,7 @@ __declspec(noinline) UBOOL AController::eventCanBeDropAttacked()
 inline UBOOL Listens(UObject *Object, INT Name)
 {
     return !Object->StateFrame
-        || (Object->StateFrame->ProbeMask & ((unsigned __int64)1 << (Name - NAME_PROBEMIN))) != 0;
+        || (Object->StateFrame->ProbeMask & ((unsigned __int64)1 << (Name - NAME_ProbeFirst))) != 0;
 }
 
 // 0x1e77f0

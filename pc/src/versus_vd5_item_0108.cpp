@@ -3,11 +3,10 @@
 // 0xb2a00 / 0xb2a40 range helpers over two floats.
 // 0xb2a60 a probe-gated script event with two INT parameters (FName index 0x132).
 // 0xb2ab0 SlerpQuat, 0xb2c30 quaternion + origin to FCoords.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_cache_ids.h"
+#include "versus_core_names.h"
+
 typedef unsigned __int64 QWORD;
-typedef float FLOAT;
 
 #pragma pack(push, 4) // Unreal packs structures to 4 bytes
 
@@ -22,7 +21,6 @@ extern "C" double __cdecl sqrt(double);
 #pragma auto_inline(on)
 // ---------------------------------------------------------------- 0xb29a0
 // Name not recovered; vtable 0x10c049fc.
-extern QWORD UnnamedClass_b29a0_NextSerial; // 0x10c96930
 class FArray {
 public:
     void *Data;
@@ -45,7 +43,7 @@ public:
 #pragma auto_inline(off)
 UnnamedClass_b29a0::UnnamedClass_b29a0()
 {
-    QWORD NewId = UnnamedClass_b29a0_NextSerial++ * 256 + 0xe1;
+    QWORD NewId = GCacheIdCounter++ * 256 + 0xe1;
     Id = NewId;
 }
 
@@ -72,13 +70,6 @@ FLOAT FRangePair::GetMin()
 
 #pragma auto_inline(on)
 // ---------------------------------------------------------------- 0xb2a60
-enum EName { NAME_Unnamed_132 = 0x132 }; // probe event name index; real name not recovered
-class FName {
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-};
 class UFunction;
 struct FStateFrame {
     void *VfTable;      // FFrame
@@ -114,7 +105,7 @@ void UnnamedClass_b2a60::eventUnnamed_b2a60(INT A, INT B)
         struct { INT A; INT B; } Parms;
         Parms.A = A;
         Parms.B = B;
-        ProcessEvent(FindFunctionChecked(FName(NAME_Unnamed_132)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_Trigger), &Parms);
     }
 }
 

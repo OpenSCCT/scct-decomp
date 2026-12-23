@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_cache_ids.h"
 
 #pragma pack(push, 4)
 typedef unsigned int size_t;
@@ -235,7 +236,6 @@ FArchive &operator<<(FArchive &Ar, FStreamVertex &V)
 {
     return Ar << V.Position << V.Normal << V.U << V.V;
 }
-extern unsigned __int64 GCacheIdCounter;
 FMeshVertexStream::FMeshVertexStream() : unk_4(0)
 {
     CacheId = GCacheIdCounter++ * 0x100 + 0xe1;

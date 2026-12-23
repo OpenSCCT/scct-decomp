@@ -3,18 +3,18 @@
 // rounding inline (floor(x + 0.5)) in the Vector and Plane cases but calls
 // appRound (0xf4d0) in the CompressedPosition case, so those cases are written
 // with appFloor(x + 0.5f) and appRound is kept out of line. appCeilLogTwo
-// (0x12050) gets its argument in EDX and TFieldIterator<UProperty> (0x1f260,
+// (0x12050) gets its argument in EDX and TFieldIterator<UProperty, CLASS_IsAUProperty> (0x1f260,
 // 0x1f850) gets register conventions from the linker.
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_field_iterator.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
 enum { INDEX_NONE = -1 };
-enum { CLASS_IsAUProperty = 0x8000 };
 
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
 // 0xf4d0
@@ -125,32 +125,13 @@ public:
     UBOOL NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Data) const;
 };
 
-class TFieldIterator_UProperty
-{
-public:
-    UStruct *Struct;
-    UField *Field;
-    TFieldIterator_UProperty(UStruct *InStruct);
-    void IterateToNext();
-    operator UBOOL() { return Field != 0; }
-    UProperty *operator*() { return (UProperty *)Field; }
-    UProperty *operator->() { return (UProperty *)Field; }
-    void operator++() { Field = Field->Next; IterateToNext(); }
-};
-
-// 0x1f260
-TFieldIterator_UProperty::TFieldIterator_UProperty(UStruct *InStruct)
-    : Struct(InStruct), Field(InStruct ? InStruct->Children : 0)
-{
-    IterateToNext();
-}
-
 // 0x1f850
-void TFieldIterator_UProperty::IterateToNext()
+template <class T, DWORD ClassFlag>
+void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
     while (Struct) {
         while (Field) {
-            if (Field->Class->ClassFlags & CLASS_IsAUProperty)
+            if (Field->Class->ClassFlags & ClassFlag)
                 return;
             Field = Field->Next;
         }
@@ -243,7 +224,7 @@ UBOOL UStructProperty::NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Da
     }
     else
     {
-        for (TFieldIterator_UProperty It(Struct); It; ++It)
+        for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Struct); It; ++It)
             if (Map->ObjectToIndex(*It) != INDEX_NONE)
                 for (INT i = 0; i < It->ArrayDim; i++)
                     It->NetSerializeItem(Ar, Map, (BYTE *)Data + It->Offset + i * It->ElementSize);

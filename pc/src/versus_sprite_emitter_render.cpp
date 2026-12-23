@@ -1,9 +1,8 @@
 // versus_sprite_emitter_render.cpp -- drawing the live particles of a sprite emitter
 #include "versus_sprite_emitter.h"
+#include "versus_cache_ids.h"
 
 #pragma pack(push, 4)
-
-extern QWORD GCacheIdCounter;
 
 // A vertex stream that owns its vertices.
 class FSpriteVertexStreamBase : public FVertexStream {

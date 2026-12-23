@@ -154,7 +154,7 @@ template <class T> inline T *Cast(UObject *Src)
 
 template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer)
 {
-    UObject *Result = UObject::StaticAllocateObject(Class, Outer, FName(0), 0, 0, GError, 0, 0);
+    UObject *Result = UObject::StaticAllocateObject(Class, Outer, FName(NAME_None), 0, 0, GError, 0, 0);
     if (Result)
         (*Class->ClassConstructor)(Result);
     return (T *)Result;

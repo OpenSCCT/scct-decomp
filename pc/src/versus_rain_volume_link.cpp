@@ -2,12 +2,12 @@
 //
 // Context for the link, never a unit of its own. Each comment gives the address of the recorded
 // body in retail.
+#include "versus_cache_ids.h"
+
 typedef int INT;
 typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)
-
-extern QWORD GCacheIdCounter;
 
 class FArray {
 public:

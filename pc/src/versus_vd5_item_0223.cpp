@@ -146,8 +146,8 @@ UnnamedSubsystem_ee520::UnnamedSubsystem_ee520()
     Field8C = 0;
     FieldFC = 0;
     Field100 = 0;
-    Found78 = FindObjectFast<UFound_ee520>(&Object_10cc52a8, FName(0), FName(0), FName(0x254), 0);
-    Found7C = FindObjectFast<UFound_ee520>(&Object_10cc52a8, FName(0), FName(0), FName(0x255), 0);
+    Found78 = FindObjectFast<UFound_ee520>(&Object_10cc52a8, FName(NAME_None), FName(NAME_None), FName(NAME_Role), 0);
+    Found7C = FindObjectFast<UFound_ee520>(&Object_10cc52a8, FName(NAME_None), FName(NAME_None), FName(NAME_RemoteRole), 0);
     Helper = new UHelper_ee520;
     bSwitch = ParseParam(GCmdLine, L"profilestats");
 }

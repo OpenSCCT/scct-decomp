@@ -10,7 +10,7 @@ TCHAR LocalizedArrayFormat[] = L"%s[%d]";
 __declspec(noinline) void LoadLocalizedStruct(UStruct *Struct, const TCHAR *IntName, FName Prefix,
     FName SectionName, FName KeyPrefix, BYTE *Data)
 {
-    for (TFieldIterator<UProperty> It(Struct); It; ++It) {
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Struct); It; ++It) {
         UProperty *Property = *It;
         UStruct *InnerStruct = 0;
         UBOOL bIsStruct = Property->IsA(UStructProperty::StaticClass());

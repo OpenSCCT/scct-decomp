@@ -1,11 +1,12 @@
 #include "versus_build.h"
 #include "versus_stats_render_context.h"
-#include "versus_name_table.h"
+#include "versus_core_names.h"
+#include "versus_timing.h"
+#include "versus_core_name_table.h"
 
-extern DOUBLE GSecondsPerCycle;
 extern FLOAT GActorStatMinimum;
 
-inline const TCHAR *UObject::GetName() const { return FName_Names(Name.Index)->Name; }
+inline const TCHAR *UObject::GetName() const { return FName::Names(Name.Index)->Name; }
 
 #define POSITION_STAT_LINE() \
     do \

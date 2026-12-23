@@ -111,7 +111,7 @@ void UStruct::SerializeTaggedProperties(FArchive &Ar, BYTE *Data, UClass *Defaul
             }
         }
     } else {
-        for (TFieldIterator<UProperty> It(this); It; ++It) {
+        for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(this); It; ++It) {
             if (ShouldSerializeValue(*It, Ar)) {
                 for (INT Index = 0; Index < It->ArrayDim; Index++) {
                     INT Offset = It->Offset + Index * It->ElementSize;

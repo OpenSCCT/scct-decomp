@@ -44,12 +44,6 @@ static const DWORD RF_Public = 4;
 static const DWORD CPF_Config = 0x4000;
 #define STRUCT_OFFSET(type, member) ((INT)&((type *)0)->member)
 
-static const EName NAME_EInputKey = (EName)214;
-static const EName NAME_Alias = (EName)446;
-static const EName NAME_Command = (EName)447;
-static const EName NAME_Aliases = (EName)448;
-static const EName NAME_IK_None = (EName)702;
-static const EName NAME_RawKeys = (EName)962;
 
 template <class T>
 inline T *FindObject(UObject *Outer, FName Package, FName Group, FName Name, UBOOL ExactClass)

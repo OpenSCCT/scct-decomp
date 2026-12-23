@@ -18,6 +18,7 @@
 #include "unreal_types.h"
 #include "versus_core_notify_hook.h"
 #include "versus_core_archive.h"
+#include "versus_app_instance.h"
 
 typedef unsigned __int64 QWORD;
 typedef unsigned int UINT;
@@ -125,8 +126,6 @@ ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);
     TCHAR_CALL_OS(DrawTextExW(DC, Text, Count, Rect, Format, Params), \
         DrawTextExA(DC, TCHAR_TO_ANSI(Text), Count, Rect, Format, Params))
 
-extern void *hInstance;
-extern HINSTANCE hInstanceWindow;
 extern HBRUSH BrushBlack;
 extern HBRUSH BrushGrayA0;
 extern HBRUSH BrushGrayC5;

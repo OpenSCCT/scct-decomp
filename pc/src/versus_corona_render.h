@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -471,8 +472,6 @@ struct FCoronaVertex {
         Color = InColor;
     }
 };
-
-extern QWORD GCacheIdCounter;
 
 inline QWORD MakeCacheID(INT Base) { return GCacheIdCounter++ * 256 + Base; }
 

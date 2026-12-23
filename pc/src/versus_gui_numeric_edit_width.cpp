@@ -7,7 +7,7 @@ inline UFont *UGUIFont::eventGetFont(INT XRes)
     struct { INT XRes; UFont *ReturnValue; } Parms;
     Parms.XRes = XRes;
     Parms.ReturnValue = 0;
-    ProcessEvent(FindFunctionChecked(FName(NAME_GetFont), 0), &Parms, 0);
+    ProcessEvent(FindFunctionChecked(NAME_GetFont, 0), &Parms, 0);
     return Parms.ReturnValue;
 }
 

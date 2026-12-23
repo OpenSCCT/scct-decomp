@@ -11,6 +11,8 @@
 #include "versus_malloc.h"
 #include "versus_core_unknown.h"
 #include "versus_core_globals.h"
+#include "versus_cache_ids.h"
+#include "versus_object_globals.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);         // 0x40a0
 
@@ -139,8 +141,6 @@ public:
     }
 };
 
-extern UBOOL GLazyLoad;
-
 // An array read from its package only when it is needed.
 class FLazyLoader {
 public:
@@ -233,7 +233,6 @@ public:
 #pragma pack(push, 4)
 
 // The next cache identifier; each cached resource takes one.
-extern unsigned __int64 GCacheIdCounter;                        // 0x10c96930
 
 inline unsigned __int64 MakeCacheId(DWORD Kind)
 {

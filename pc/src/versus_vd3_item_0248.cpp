@@ -108,7 +108,7 @@ public:
     INT IndexE[22];                 // +0x30f68
 
     static UClass PrivateStaticClass;
-    static FName StaticConfigName() { return FName(0x256); }
+    static FName StaticConfigName() { return FName(NAME_System); }
     static void InternalConstructor(void *X) { new((EInternal *)X) UnnamedObject_5b100; }
 };
 

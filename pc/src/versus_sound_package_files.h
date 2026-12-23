@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_windows_critical_section.h"
+#include "versus_core_names.h"
 
 typedef void *HANDLE;
 typedef int BOOL;
@@ -132,6 +133,8 @@ public:
         }
     }
 };
+
+#include "versus_core_name_table.h"
 inline void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 inline void *operator new(unsigned int Size, FArray *Array)
 {
@@ -168,20 +171,6 @@ public:
     }
     FString operator+(const TCHAR *Text) const;
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
-
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[64];
-};
-class FName {
-public:
-    INT Index;
-
-    const TCHAR *operator*() const { return Names(Index)->Name; }
-    static TArray<FNameEntry *> Names;
 };
 
 // The object classes, as far as these functions use them.

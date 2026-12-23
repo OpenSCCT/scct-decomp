@@ -4,16 +4,8 @@
 // recovered, so the class is UObject and the event is eventUnnamed_10ed60.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
-
-enum EName { NAME_None = 0 };
-class FName
-{
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-};
 
 class UFunction;
 
@@ -33,7 +25,7 @@ void UObject::eventUnnamed_10ed60(INT A)
 {
     struct { INT A; } Parms;
     Parms.A = A;
-    ProcessEvent(FindFunctionChecked(FName((EName)0x83f93)), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_RecoveredServerConnection), &Parms);
 }
 
 // Scaffolding for the LTCG link, not part of the unit.

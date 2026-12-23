@@ -5,41 +5,23 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_names.h"
 
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
 
-enum EName { NAME_None = 0, NAME_BoolProperty = 3, NAME_StructProperty = 10 };
 enum { NAME_SIZE = 64 };
 
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[NAME_SIZE];
-};
-
-template <class T> struct TArray
-{
+template <class T> class TArray {
+public:
     T *Data;
     INT ArrayNum;
     INT ArrayMax;
     T &operator()(INT i) { return Data[i]; }
 };
 
-class FName
-{
-public:
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
-    const TCHAR *operator*() const { return Names(Index)->Name; }
-    bool operator==(EName N) const { return Index == N; }
-    static TArray<FNameEntry *> Names; // 0x10cc9e5c
-};
+#include "versus_core_name_table.h"
 
 // Counts the bytes serialized into it; constructor at 0x3b8d0 (LTCG: this in
 // EAX, source archive in EDX). That constructor belongs to work item 0128 and is

@@ -1,9 +1,6 @@
 // versus_sbase_game_play_object_damage.cpp -- what damage does to a game play object: at no hit
 // points left it hurts and shakes those near it, and with the damage its look changes
 
-// ULevel::SpawnActor was compiled with FName declared a structure.
-struct FName;
-
 #define VECTOR_MINUS_OUT_OF_LINE
 #include "versus_sbase_game_play_object_events.h"
 

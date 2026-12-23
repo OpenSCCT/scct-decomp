@@ -1,5 +1,7 @@
 // w4_item_0096.cpp -- Versus RVA 0x14f4a0 (FIndexBuffer subclass constructor)
 
+#include "versus_cache_ids.h"
+
 typedef int INT;
 typedef unsigned short _WORD;
 typedef unsigned __int64 QWORD;
@@ -8,10 +10,8 @@ enum ECacheIDBase {
     CID_RenderIndices = 0xe2,
 };
 
-extern QWORD GNextCacheId;
-
 static inline QWORD MakeCacheID(ECacheIDBase Base) {
-    return (GNextCacheId++) * 0x100 + Base;
+    return (GCacheIdCounter++) * 0x100 + Base;
 }
 
 class FRenderResource {

@@ -17,6 +17,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_travel_globals.h"
 
 enum { INDEX_NONE = -1 };
 enum ENoInit { E_NoInit };
@@ -70,6 +71,8 @@ public:
     void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
 };
 
+#include "versus_core_name_table.h"
+
 // Most members of the string are recorded units of their own.
 class FString : public TArray<TCHAR> {
 public:
@@ -84,7 +87,6 @@ public:
     FString Mid(INT Start, INT Count = 0x7fffffff) const;
 };
 
-extern TArray<FNameEntry *> FName_Names;
 
 class FOutputDevice {
 public:
@@ -359,7 +361,6 @@ class UTravelNotify : public UObject {
 public:
     void eventUnknown1411(BYTE A);      // name index 0x1411, not recovered
 };
-extern UTravelNotify *GTravelNotifyObject;
 
 class AActor : public UObject {
 public:

@@ -1,8 +1,5 @@
 // versus_sbase_mine_prox_explosion.cpp -- the explosion of a proximity mine
 
-// ULevel::SpawnActor was compiled with FName declared a structure.
-struct FName;
-
 #include "versus_sbase_mission_types.h"
 
 extern "C" double __cdecl sqrt(double);

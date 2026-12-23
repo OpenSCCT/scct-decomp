@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -78,7 +79,6 @@ struct FRainBounds
 };
 
 // Global cache-id counter (0x10c96930).
-extern QWORD GCacheIdCounter;
 inline QWORD MakeCacheID(INT Base) { return GCacheIdCounter++ * 256 + Base; }
 
 struct FRainVertex { BYTE Raw[0x18]; friend FArchive& operator<<(FArchive& Ar, FRainVertex& V); };

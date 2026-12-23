@@ -152,12 +152,12 @@ inline void *operator new(unsigned int Size, UObject *Outer, FName Name, DWORD F
 }
 void Driver_e3050(UObject *Outer, DWORD X)
 {
-    new (Outer, (EName)0x32, 4) UnnamedProperty_e3050(EC_CppProperty, 0x412c, (EName)0x3c0, 0x4000, X);
-    new (Outer, (EName)0x33, 4) UnnamedProperty_e3050(EC_CppProperty, 0x4130, (EName)0x3c0, 0x4000, X);
-    new (Outer, (EName)0x34, 4) UnnamedProperty_e3050(EC_CppProperty, 0x4134, (EName)0x3c0, 0x4000, X);
-    new (Outer, (EName)0x35, 4) UnnamedProperty_e3050(EC_CppProperty, 0x4138, (EName)0x3c0, 0x4000, X);
-    new (Outer, (EName)0x36, 4) UnnamedProperty_e3050(EC_CppProperty, 0x413c, (EName)0x3c0, 0x4000, X);
-    new (Outer, (EName)0x37, 4) UnnamedProperty_e3050(EC_CppProperty, 0x4140, (EName)0x3c0, 0x4000, X);
-    new (Outer, (EName)0x38, 4) UnnamedProperty_e3050(EC_CppProperty, 0x4144, (EName)0x3c0, 0x4000, X);
-    new (Outer, (EName)0x39, 4) UnnamedProperty_e3050(EC_CppProperty, 0x4148, (EName)0x3c0, 0x4000, X);
+    new (Outer, NAME_SavePath, 4) UnnamedProperty_e3050(EC_CppProperty, 0x412c, NAME_Options, 0x4000, X);
+    new (Outer, NAME_CachePath, 4) UnnamedProperty_e3050(EC_CppProperty, 0x4130, NAME_Options, 0x4000, X);
+    new (Outer, NAME_CacheExt, 4) UnnamedProperty_e3050(EC_CppProperty, 0x4134, NAME_Options, 0x4000, X);
+    new (Outer, NAME_Paths, 4) UnnamedProperty_e3050(EC_CppProperty, 0x4138, NAME_Options, 0x4000, X);
+    new (Outer, NAME_Platform, 4) UnnamedProperty_e3050(EC_CppProperty, 0x413c, NAME_Options, 0x4000, X);
+    new (Outer, NAME_SpecificPackage, 4) UnnamedProperty_e3050(EC_CppProperty, 0x4140, NAME_Options, 0x4000, X);
+    new (Outer, NAME_UseHardwareTL, 4) UnnamedProperty_e3050(EC_CppProperty, 0x4144, NAME_Options, 0x4000, X);
+    new (Outer, NAME_UseHardwareVS, 4) UnnamedProperty_e3050(EC_CppProperty, 0x4148, NAME_Options, 0x4000, X);
 }

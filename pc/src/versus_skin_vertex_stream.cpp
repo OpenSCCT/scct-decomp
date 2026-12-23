@@ -3,9 +3,9 @@
 // The class is not identified. Its vtable is at 0x10c0a020; the skeletal mesh instance and the
 // skeletal mesh's model at each level of detail hold one.
 #include "versus_primitive_construction.h"
+#include "versus_cache_ids.h"
 
 // The next cache identifier; each cached resource takes one.
-extern unsigned __int64 GCacheIdCounter;
 
 inline unsigned __int64 MakeCacheId(DWORD Kind)
 {

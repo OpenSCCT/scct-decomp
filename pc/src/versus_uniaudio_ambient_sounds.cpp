@@ -1,7 +1,6 @@
 // versus_uniaudio_ambient_sounds.cpp -- which ambient sounds ask for a source this frame
 #include "versus_uniaudio_ambient_scene.h"
-
-extern FLOAT GSoundRadiusScale;         // RVA 0x371afc, invented name
+#include "versus_sound_radius.h"
 
 // UUNIAudioSubsystem::RequestAmbientSound: the shipped editor traces it as UpdateAmbientSounds.
 void UUNIAudioSubsystem::RequestAmbientSound(TSArray<FSoundRequest> &Requests, AActor *Actor,

@@ -4,8 +4,7 @@
 // ours.
 #include "versus_build.h"
 #include "versus_ubi_client.h"
-
-extern FUbiClient *GUbiClient;
+#include "versus_ubi_globals.h"
 
 // How the service answered a request.
 struct FCDKeyReply {

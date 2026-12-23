@@ -3,9 +3,8 @@
 // holding four TArrays and two 16-element FString arrays.
 // 0x15730 is a script event thunk: it copies a TArray into the event parameters and
 // runs ProcessEvent on the function named by FName index 0x214.
-typedef unsigned short TCHAR;
-typedef int INT;
-typedef unsigned long DWORD;
+#include "versus_core_names.h"
+
 
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
@@ -27,15 +26,6 @@ public:
 class FString : public TArray<TCHAR> {
 public:
     ~FString();
-};
-
-enum EName { NAME_Unnamed_214 = 0x214 }; // event name index; real name not recovered
-
-class FName {
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
 };
 
 class UFunction;
@@ -104,6 +94,6 @@ INT UnnamedClass_15650::eventUnnamed_15730(const TArray<INT> &Items)
         INT ReturnValue;
     } Parms;
     Parms.Items = Items;
-    ProcessEvent(FindFunctionChecked(FName(NAME_Unnamed_214)), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_Main), &Parms);
     return Parms.ReturnValue;
 }

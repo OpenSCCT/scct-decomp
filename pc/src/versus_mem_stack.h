@@ -2,8 +2,7 @@
 #define VERSUS_MEM_STACK_H
 
 #include "versus_core_memory.h"
-
-extern FLOAT NEAR_CLIPPING_PLANE;
+#include "versus_clipping_planes.h"
 
 inline void *operator new(unsigned int Size, FMemStack &Mem)
 {

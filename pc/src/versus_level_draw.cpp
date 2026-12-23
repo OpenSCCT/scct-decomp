@@ -257,7 +257,7 @@ FConvexVolume *BuildPortalVolume(
             SceneNode->Viewport->Actor->RendMap != 0x24)
         {
             FLOAT FogEnd = ZoneInfo->DistanceFogEnd;
-            FVector ViewNormal = (SceneNode->Deproject(FPlane(0.f, 0.f, 0.f, NEAR_CLIPPING_PLANE)) - SceneNode->ViewOrigin).SafeNormal();
+            FVector ViewNormal = (SceneNode->Deproject(FPlane(0.f, 0.f, 0.f, GNearClippingPlane)) - SceneNode->ViewOrigin).SafeNormal();
             Volume->BoundingPlanes[Volume->NumPlanes++] = FPlane(Context->SceneNode->ViewOrigin + ViewNormal * FogEnd, ViewNormal);
         }
     }

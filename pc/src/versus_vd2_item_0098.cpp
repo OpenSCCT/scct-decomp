@@ -16,12 +16,13 @@
 #include "versus_malloc.h"
 #include "versus_core_config_cache.h"
 #include "versus_core_globals.h"
+#include "versus_core_field_iterator.h"
 
 
 enum { INDEX_NONE = -1 };
 enum EName { NAME_None = 0 };
 enum EFindName { FNAME_Find = 0, FNAME_Add = 1, FNAME_Intrinsic = 2 };
-enum { CLASS_Localized = 0x20, CLASS_IsAUProperty = 0x8000 };
+enum { CLASS_Localized = 0x20 };
 enum { CPF_Localized = 0x8000 };
 enum { RF_PerObjectLocalized = 0x100 };   // neutral name; retail tests ObjectFlags & 0x100
 enum { RF_Native = 0x4000000 };
@@ -146,18 +147,6 @@ template <class T> inline T *Cast(UObject *Src)
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
 }
 
-class TFieldIterator_UProperty
-{
-public:
-    UStruct *Struct;
-    UField *Field;
-    TFieldIterator_UProperty(UStruct *InStruct) : Struct(InStruct), Field(InStruct ? InStruct->Children : 0) { IterateToNext(); }
-    operator UBOOL() { return Field != 0; }
-    void operator++() { Field = Field->Next; IterateToNext(); }
-    UProperty *operator*() { return (UProperty *)Field; }
-    void IterateToNext();
-};
-
 INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
 const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt, UBOOL Optional);
 // RVA 0x20080: maps a package name to the localization file name. Neutral names.
@@ -194,7 +183,7 @@ void LoadLocalizedProp(UProperty *Prop, const TCHAR *IntName, const TCHAR *KeyNa
 // RVA 0x16d30
 void LoadLocalizedStruct(UStruct *Struct, const TCHAR *IntName, FName Prefix, FName SectionName, FName KeyPrefix, BYTE *Data)
 {
-    for (TFieldIterator_UProperty It(Struct); It; ++It) {
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Struct); It; ++It) {
         UProperty *Prop = *It;
         UStruct *SubStruct = 0;
         UBOOL IsStruct = 0;
@@ -253,12 +242,13 @@ const TCHAR *GetLocalizedPackageName(FName Name)
     return *Name;
 }
 
-// RVA 0x1f850: TFieldIterator<UProperty>::IterateToNext (this in ESI).
-void TFieldIterator_UProperty::IterateToNext()
+// RVA 0x1f850: TFieldIterator<UProperty, CLASS_IsAUProperty>::IterateToNext (this in ESI).
+template <class T, DWORD ClassFlag>
+void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
     while (Struct) {
         while (Field) {
-            if (Field->Class->ClassFlags & CLASS_IsAUProperty)
+            if (Field->Class->ClassFlags & ClassFlag)
                 return;
             Field = Field->Next;
         }

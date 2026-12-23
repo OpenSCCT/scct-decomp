@@ -1,8 +1,8 @@
 // versus_object_goto_state.cpp -- UObject::GotoState, which moves an object to another script state
 #include "versus_core_natives.h"
+#include "versus_core_field_iterator.h"
 
 enum {
-    CLASS_IsAUState = 0x00040000,   // ClassFlags bit; name inferred
     STATE_Auto = 0x00000002         // StateFlags bit; name inferred
 };
 
@@ -18,11 +18,6 @@ enum EGotoState {
     GOTOSTATE_Preempted = 2
 };
 
-// The two notifications of a state change, by their index in the name table.
-enum {
-    NAME_BeginState = 0x13c,
-    NAME_EndState = 0x13d
-};
 
 // A script state.
 class UState : public UStruct {
@@ -36,39 +31,20 @@ struct FStateFrameLatent : public FStateFrame {
     INT LatentAction;           // +0x24: the latent function the state waits for; name inferred
 };
 
-// Walks the fields of one kind in a struct and in what it extends.
-template <class T, DWORD ClassFlag> class TFieldIterator {
-public:
-    TFieldIterator(UStruct *InStruct)
-        : Struct(InStruct), Field(InStruct ? InStruct->Children : 0)
-    {
-        IterateToNext();
-    }
-    operator UBOOL() { return Field != 0; }
-    void operator++()
-    {
-        Field = Field->Next;
-        IterateToNext();
-    }
-    T *operator*() { return (T *)Field; }
-    T *operator->() { return (T *)Field; }
-    __declspec(noinline) void IterateToNext()
-    {
-        while (Struct) {
-            while (Field) {
-                if (Field->Class->ClassFlags & ClassFlag)
-                    return;
-                Field = Field->Next;
-            }
-            Struct = Struct->GetInheritanceSuper();
-            if (Struct)
-                Field = Struct->Children;
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
+{
+    while (Struct) {
+        while (Field) {
+            if (Field->Class->ClassFlags & ClassFlag)
+                return;
+            Field = Field->Next;
         }
+        Struct = Struct->GetInheritanceSuper();
+        if (Struct)
+            Field = Struct->Children;
     }
-
-    UStruct *Struct;
-    UField  *Field;
-};
+}
 
 // UObject with the members GotoState uses beside those of the shared header.
 class UStateObject : public UObject {

@@ -1,8 +1,8 @@
 // versus_player_hud_players.cpp -- the scoreboard: spies, then mercenaries, then spectators
 #include "versus_hud_page_screens.h"
 #include "versus_core_names.h"
+#include "versus_core_name_table.h"
 
-extern TArray<FNameEntry *> FName_Names;
 extern const TCHAR *GMgmLocalizationPackage;
 extern const TCHAR *GMgmLocalizationSection;
 
@@ -10,7 +10,7 @@ const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Packa
 
 inline const TCHAR *LocalizeMgm(FName Name)
 {
-    return Localize(GMgmLocalizationSection, FName_Names(Name.Index)->Name, GMgmLocalizationPackage);
+    return Localize(GMgmLocalizationSection, FName::Names(Name.Index)->Name, GMgmLocalizationPackage);
 }
 
 // MgmPlayerHud::UpdateConnectedPlayers

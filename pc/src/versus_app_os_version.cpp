@@ -1,6 +1,7 @@
 // versus_app_os_version.cpp -- the name and version of the running Windows
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_machine_info.h"
 
 struct OSVERSIONINFOW {
     DWORD dwOSVersionInfoSize;
@@ -25,7 +26,6 @@ enum EWindowsVersion {
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
-extern TCHAR GWindowsName[];                // "No OS" until the version is known
 extern EWindowsVersion GWindowsVersion;
 
 // Writes the name of the Windows version. The function's name is invented.

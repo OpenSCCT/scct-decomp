@@ -1,5 +1,6 @@
 // versus_splayercontroller_tick.cpp -- the per-frame work of the game's player controller
 #include "versus_splayercontroller_tick_layout.h"
+#include "versus_travel_globals.h"
 
 #define GLOBAL_ID_SIZE 16
 
@@ -13,9 +14,6 @@ class UTravelNotify : public UObject {
 public:
     void eventInfoEventLAN(BYTE Info);
 };
-extern UTravelNotify *GTravelNotifyObject;
-extern INT GTravelKey1;
-extern INT GTravelKey2;
 
 // The host's side of travelling, as in versus_travel.h
 class FTravelListener {
@@ -24,7 +22,6 @@ public:
     INT  unk_4;
     bool bLetIn;
 };
-extern FTravelListener *GTravelListener;    // 0x10c8bbf0
 
 struct FGlobalFlags {
     BYTE  unk_0[0x58];

@@ -8,6 +8,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_config_cache.h"
+#include "versus_core_names.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -92,6 +93,8 @@ public:
     }
 };
 
+#include "versus_core_name_table.h"
+
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
@@ -117,25 +120,6 @@ public:
         UBOOL bRight = 0) const;
 };
 
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[64];
-};
-extern TArray<FNameEntry *> FName_Names;
-
-enum EFindName { FNAME_Find, FNAME_Add };
-
-class FName {
-public:
-    FName() : Index(0) {}
-    FName(const TCHAR *Name, EFindName FindType = FNAME_Add);
-    const TCHAR *operator*() const { return FName_Names(Index)->Name; }
-    void SetFlags(DWORD Flags) const { FName_Names(Index)->Flags |= Flags; }
-
-    INT Index;
-};
 
 enum { RF_4000000 = 0x4000000 };
 
@@ -170,7 +154,7 @@ struct FPreferencesInfo {
     FName Category;
     UBOOL Immediate;
 
-    FPreferencesInfo() : Immediate(0) {}
+    FPreferencesInfo() : Category(NAME_None), Immediate(0) {}
 };
 
 // A class that a package registers. The member names are guesses, as above.

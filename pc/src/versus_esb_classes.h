@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -120,13 +121,6 @@ public:
 };
 typedef UnnamedBox_4f800 FBox;
 
-class FName {
-public:
-    INT Index;
-
-    FName(INT InIndex) : Index(InIndex) {}
-};
-enum { NAME_None = 0 };
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
 

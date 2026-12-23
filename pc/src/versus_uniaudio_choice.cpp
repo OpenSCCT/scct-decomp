@@ -1,9 +1,8 @@
 // versus_uniaudio_choice.cpp -- which sound the UNIAudio subsystem plays, and how important it is
 #include "versus_uniaudio_subsystem.h"
+#include "versus_sound_radius.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand();
-
-extern FLOAT GSoundRadiusScale;         // RVA 0x371afc, invented name
 
 template<class T> inline T Square(const T A) { return A * A; }
 

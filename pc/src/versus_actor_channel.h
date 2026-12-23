@@ -10,11 +10,10 @@
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
 #include "versus_core_field_hash.h"
+#include "versus_core_names.h"
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
-enum EName { NAME_None = 0, NAME_Role = 596, NAME_RemoteRole = 597, NAME_ReadyOnClient = 2522,
-       NAME_TornOff = 2547, NAME_PostNetBeginPlay = 2622 };
 enum ENetRole { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy,
                 ROLE_Authority };
 enum ENetMode { NM_Standalone, NM_DedicatedServer, NM_ListenServer, NM_Client };
@@ -37,14 +36,6 @@ public:
     void Logf(const TCHAR *Format, ...);
 };
 extern FOutputDevice *GWarn;
-
-struct FName {
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-};
 
 class FArray {
 public:

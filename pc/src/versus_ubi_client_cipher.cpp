@@ -5,14 +5,13 @@
 #include "versus_build.h"
 #include "versus_ubi_client.h"
 #include "versus_core_config_cache.h"
+#include "versus_ubi_globals.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 
 #define ACCOUNTS_FILE L"UbiAccounts.ini"
 #define CIPHER_KEY "SomeMacAddress"
 #define CIPHER_KEY_LENGTH 4
-
-extern TCHAR GUbiAccountsDir[];
 
 // FUbiClient::Crypt: encrypts or decrypts data in place.
 void FUbiClient::Crypt(void *Data, const void *Key, DWORD Length, DWORD KeyLength)

@@ -6,6 +6,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_object_globals.h"
 
 typedef unsigned short UNICHAR;
 #define UNICODE_BOM 0xfeff
@@ -74,7 +75,6 @@ inline ANSICHAR ToAnsi(TCHAR In) { return (_WORD)In < 0x100 ? In : 0x7f; }
 inline TCHAR FromAnsi(ANSICHAR In) { return (BYTE)In; }
 
 // Neutral name: a global flag that forces the byte-order-marked UTF-16 save path.
-extern UBOOL GForceUnicodeSave;
 
 UBOOL appSaveStringToFile(const FString &String, const TCHAR *Filename, FFileManager *FileManager)
 {

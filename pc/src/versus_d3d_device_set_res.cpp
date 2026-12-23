@@ -28,17 +28,8 @@ template <class T> inline T Max(const T A, const T B)
 }
 
 // The shadow map settings, chosen in UD3DRenderDevice::SetShadowDetail.
-extern INT GShadowMapSize;
-extern INT GShadowBlurSize;
-extern INT GShadowDetail;
-extern INT GShadowMapPitch;
 
 // Widths and heights of the glow targets: twice the base size, the base size, and the halves.
-extern INT unk_10c78bc0, unk_10c78b5c, unk_10c78b6c, unk_10c78b54, unk_10c78b7c;
-extern INT unk_10c78b70, unk_10c78ba8, unk_10c78b58, unk_10c78b60, unk_10c78b78;
-extern INT unk_10c78b80, unk_10c78ba0;
-extern INT unk_10c78b98;
-extern INT unk_10c78b94;
 
 // Compiled shaders.
 extern const DWORD VertexShaderCode_10c4e018[];
@@ -103,11 +94,11 @@ UBOOL UD3DRenderDevice::SetRes(UViewport *Viewport, INT NewX, INT NewY, UBOOL Fu
         unk_10c78ba0 = 256;
     }
     unk_10c78b5c = unk_10c78b80;
-    unk_10c78bc0 = unk_10c78b80 * 2;
+    GBlurWidth = unk_10c78b80 * 2;
     unk_10c78b6c = unk_10c78b80 / 2;
     unk_10c78b54 = unk_10c78b80 / 4;
     unk_10c78b7c = unk_10c78b80 / 8;
-    unk_10c78ba8 = unk_10c78ba0;
+    GBlurHeight = unk_10c78ba0;
     unk_10c78b70 = unk_10c78ba0 * 2;
     unk_10c78b58 = unk_10c78ba0 / 2;
     unk_10c78b60 = unk_10c78ba0 / 4;
@@ -496,13 +487,13 @@ UBOOL UD3DRenderDevice::SetRes(UViewport *Viewport, INT NewX, INT NewY, UBOOL Fu
         ShadowColorTexture->GetSurfaceLevel(0, &ShadowDepthSurface);
     }
 
-    if (FAILED(GetDevice()->CreateTexture(unk_10c78bc0, unk_10c78b70, 1,
+    if (FAILED(GetDevice()->CreateTexture(GBlurWidth, unk_10c78b70, 1,
             D3DUSAGE_RENDERTARGET, D3DFMT_A8R8G8B8, D3DPOOL_DEFAULT, &GlowTextures[0])))
         return 0;
-    if (FAILED(GetDevice()->CreateTexture(unk_10c78bc0, unk_10c78ba8, 1,
+    if (FAILED(GetDevice()->CreateTexture(GBlurWidth, GBlurHeight, 1,
             D3DUSAGE_RENDERTARGET, D3DFMT_A8R8G8B8, D3DPOOL_DEFAULT, &GlowTextures[1])))
         return 0;
-    if (FAILED(GetDevice()->CreateTexture(unk_10c78b5c, unk_10c78ba8, 1,
+    if (FAILED(GetDevice()->CreateTexture(unk_10c78b5c, GBlurHeight, 1,
             D3DUSAGE_RENDERTARGET, D3DFMT_A8R8G8B8, D3DPOOL_DEFAULT, &GlowTextures[2])))
         return 0;
     if (FAILED(GetDevice()->CreateTexture(unk_10c78b5c, unk_10c78b58, 1,
@@ -533,7 +524,7 @@ UBOOL UD3DRenderDevice::SetRes(UViewport *Viewport, INT NewX, INT NewY, UBOOL Fu
             || DeviceIdentifier.DeviceId == 0x5940 || DeviceIdentifier.DeviceId == 0x5960
             || DeviceIdentifier.DeviceId == 0x5964 || DeviceIdentifier.DeviceId == 0x54dd
             || DeviceIdentifier.DeviceId == 0x5c61 || DeviceIdentifier.DeviceId == 0x5c63)) {
-        if (FAILED(GetDevice()->CreateTexture(unk_10c78bc0, unk_10c78bc0, 1,
+        if (FAILED(GetDevice()->CreateTexture(GBlurWidth, GBlurWidth, 1,
                 D3DUSAGE_RENDERTARGET, D3DFMT_A8R8G8B8, D3DPOOL_DEFAULT, &ScratchTexture)))
             return 0;
         if (FAILED(ScratchTexture->GetSurfaceLevel(0, &ScratchSurface)))

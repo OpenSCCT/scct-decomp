@@ -7,9 +7,8 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_core_names.h"
 
-enum EName { NAME_None = 0 };
-enum EFindName { FNAME_Find = 0, FNAME_Add = 1, FNAME_Intrinsic = 2 };
 enum { LOAD_NoWarn = 0x0002, LOAD_Quiet = 0x2000 };
 enum { RF_Native = 0x4000000 };
 
@@ -29,14 +28,6 @@ class UObject;
 class UClass;
 class UPackageMap;
 class USound;
-
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[1];
-};
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
@@ -189,20 +180,6 @@ template<> __forceinline INT TArray<USound *>::Add(INT Count)
 {
     return FArray::Add(Count, sizeof(USound *));
 }
-
-struct FName
-{
-    INT Index;
-    FName();
-    FName(EName N);
-    FName(const TCHAR *Name, EFindName FindType);
-    INT GetIndex() const { return Index; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-    static FNameEntry *NameHash[4096];
-    static TArray<FNameEntry *> Names;
-    static TArray<INT> Available;
-};
 
 __declspec(noinline) DWORD appStrihash(const TCHAR *Data)
 {

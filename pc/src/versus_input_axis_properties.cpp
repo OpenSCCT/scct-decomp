@@ -18,7 +18,7 @@ FInputPropertyList *GetInputProperties(UClass *Class, FMemCache::FCacheItem *&It
     FInputPropertyList *List = reinterpret_cast<FInputPropertyList *>(GCache.Get(Id, Item, 8));
     if (!List) {
         INT Count = 0;
-        TFieldIterator<UProperty> It(Class);
+        TFieldIterator<UProperty, CLASS_IsAUProperty> It(Class);
         for (; It; ++It)
             if (It->PropertyFlags & CPF_Input)
                 Count++;
@@ -26,7 +26,7 @@ FInputPropertyList *GetInputProperties(UClass *Class, FMemCache::FCacheItem *&It
             GCache.Create(Id, Item, sizeof(INT) + Count * sizeof(UProperty *), 8, 0));
         List->Count = Count;
         INT Index = 0;
-        for (It = TFieldIterator<UProperty>(Class); It; ++It)
+        for (It = TFieldIterator<UProperty, CLASS_IsAUProperty>(Class); It; ++It)
             if (It->PropertyFlags & CPF_Input)
                 List->Properties[Index++] = *It;
     }
@@ -81,8 +81,8 @@ void UInput::ReadInput(FLOAT DeltaSeconds, FOutputDevice &Ar)
 void Escape(const void *Value);
 void Driver_InputAxes(UInput *Input, UStruct *Struct, UClass *Class, FMemCache::FCacheItem *Item)
 {
-    TFieldIterator<UProperty> It(Struct);
-    TFieldIterator<UProperty> ItNext(Struct + 1);
+    TFieldIterator<UProperty, CLASS_IsAUProperty> It(Struct);
+    TFieldIterator<UProperty, CLASS_IsAUProperty> ItNext(Struct + 1);
     Escape(&It);
     Escape(&ItNext);
     Escape(GetInputProperties(Class, Item));

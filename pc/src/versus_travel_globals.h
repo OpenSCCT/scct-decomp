@@ -1,0 +1,21 @@
+// versus_travel_globals.h -- the state of a travel to another map or server
+#ifndef VERSUS_TRAVEL_GLOBALS_H
+#define VERSUS_TRAVEL_GLOBALS_H
+
+#include "unreal_types.h"
+
+class FTravelLauncher;
+class FTravelListener;
+class UTravelNotify;
+
+extern FTravelListener *GTravelListener;
+extern FTravelLauncher *GTravelLauncher;
+extern INT GTravelKey1;
+extern INT GTravelKey2;
+extern UBOOL GTravelPending;
+extern double GTravelStartTime;
+extern UTravelNotify *GTravelNotifyObject;
+extern TCHAR GJoinIpAddress[64];
+extern INT GJoinIpPort;
+
+#endif

@@ -1,6 +1,7 @@
 // versus_soft_body_exec.cpp -- the ATTACH command of a soft body
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *String);
@@ -9,19 +10,10 @@ __declspec(dllimport) int __cdecl _wtoi(const TCHAR *String);
 inline INT appStrlen(const TCHAR *String) { return (INT)wcslen(String); }
 inline INT appAtoi(const TCHAR *String) { return _wtoi(String); }
 
-struct FName;
-
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);           // RVA 0x125e0
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);            // RVA 0x11f90
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FName &Name);       // RVA 0x12310
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, INT &Value);        // RVA 0x12440
-
-struct FName {
-    INT Index;
-
-    FName() {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-};
 
 class UObject {
 public:

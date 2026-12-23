@@ -203,7 +203,7 @@ void UStruct::Link(FArchive &Ar, UBOOL bLinkProperties)
 
     // The properties whose values own memory.
     UProperty **ConstructorLinkEnd = &ConstructorLink;
-    for (TFieldIterator<UProperty> ItC(this); ItC; ++ItC) {
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> ItC(this); ItC; ++ItC) {
         if (ItC->IsA(UObjectProperty::StaticClass()) || ItC->IsA(UStructProperty::StaticClass())
             || ItC->IsA(UArrayProperty::StaticClass())
             || ItC->IsA(UnnamedProperty_10cc8958::StaticClass())) {
@@ -219,7 +219,7 @@ void UStruct::Link(FArchive &Ar, UBOOL bLinkProperties)
     UProperty **PropertyLinkEnd = &PropertyLink;
     UProperty **ConfigLinkEnd = &ConfigLink;
     UProperty **unk_64End = &unk_64;
-    for (TFieldIterator<UProperty> It(this); It; ++It) {
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(this); It; ++It) {
         UProperty *Property = *It;
         if (Property->PropertyFlags & CPF_Net) {
             Property->RepOwner = Property;
@@ -227,7 +227,7 @@ void UStruct::Link(FArchive &Ar, UBOOL bLinkProperties)
             INT Code = Property->RepOffset;
             It->GetOwnerClass()->SerializeExpr(Code, Ar);
             ConditionEnds.Set(Property, Code);
-            for (TFieldIterator<UProperty> Other(this); *Other != Property; ++Other) {
+            for (TFieldIterator<UProperty, CLASS_IsAUProperty> Other(this); *Other != Property; ++Other) {
                 if ((Other->PropertyFlags & CPF_Net)
                     && Code - Property->RepOffset == *ConditionEnds.Find(*Other) - Other->RepOffset
                     && appMemcmp(&Property->GetOwnerClass()->Script(Property->RepOffset),

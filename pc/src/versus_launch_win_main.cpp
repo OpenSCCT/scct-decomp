@@ -13,6 +13,10 @@
 #include "versus_core_config_cache.h"
 #include "versus_core_globals.h"
 #include "versus_d3d_shadow_globals.h"
+#include "versus_app_instance.h"
+#include "versus_object_globals.h"
+#include "versus_travel_globals.h"
+#include "versus_core_names.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -102,17 +106,6 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
-enum EName { NAME_Title = 0x245 };
-enum EFindName { FNAME_Find, FNAME_Add };
-struct FName {
-    INT Index;
-    FName() {}
-    // Inferred: retail builds the FName argument in place, which this constructor brings about.
-    // Other recorded units declare the class without it.
-    FName(const FName &Other) : Index(Other.Index) {}
-    FName(const TCHAR *Name, EFindName FindType = FNAME_Add);
-};
-
 class FOutputDevice {
 public:
     virtual void Serialize(const TCHAR *Text, EName Event);
@@ -187,25 +180,12 @@ extern FFileManager FileManager;
 
 extern FFileManager *GFileManager;
 extern WLog *GLogWindow;
-extern TCHAR GJoinIpAddress[64];
-extern INT GJoinIpPort;
 extern UBOOL unk_10c92328;
 extern UBOOL unk_10c923b0;
 extern UBOOL unk_10c96908;
-extern UBOOL GLazyLoad;
-extern HANDLE hInstance;
-extern HINSTANCE hInstanceWindow;
-extern HWND hWndSplash;
 extern BYTE *unk_10c9775c;
 
 // Settings that later code overwrites. What the unnamed ones are for is not known.
-extern INT GShadowMapSize;
-extern INT GShadowMapPitch;
-extern INT GShadowBlurSize;
-extern INT GShadowDetail;
-extern INT dat_10c78b5c, dat_10c78ba8, dat_10c78bc0, unk_10c78b54, unk_10c78b58, unk_10c78b60;
-extern INT unk_10c78b6c, unk_10c78b70, unk_10c78b78, unk_10c78b7c, unk_10c78b80, unk_10c78ba0;
-extern FLOAT GShadowDepthScale;
 
 // Classes that engine code looks up by pointer.
 extern UClass *GClass_f5250_A, *GClass_f5250_B;
@@ -299,13 +279,13 @@ extern "C" INT __stdcall WinMain(HINSTANCE hInInstance, HINSTANCE hPrevInstance,
     GShadowBlurSize = 512;
     unk_10c78b80 = 256;
     unk_10c78ba0 = 256;
-    dat_10c78bc0 = 512;
-    dat_10c78b5c = 256;
+    GBlurWidth = 512;
+    unk_10c78b5c = 256;
     unk_10c78b6c = 128;
     unk_10c78b54 = 64;
     unk_10c78b7c = 32;
     unk_10c78b70 = 512;
-    dat_10c78ba8 = 256;
+    GBlurHeight = 256;
     unk_10c78b58 = 128;
     unk_10c78b60 = 64;
     unk_10c78b78 = 32;
@@ -423,7 +403,7 @@ extern "C" INT __stdcall WinMain(HINSTANCE hInInstance, HINSTANCE hPrevInstance,
     }
 
     InitWindowing();
-    GLogWindow = new (L"new") WLog(GLogFile.Filename, GLogFile.LogAr, FName(L"GameLog"));
+    GLogWindow = new (L"new") WLog(GLogFile.Filename, GLogFile.LogAr, L"GameLog");
     GLogWindow->OpenWindow(0, 0);
     GLogWindow->Log(NAME_Title, L"Start");
     if (GIsClient)

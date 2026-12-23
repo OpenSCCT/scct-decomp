@@ -4,7 +4,7 @@
 
 // WControl::WControl: registers the control with its owner, under the next free id when none is given.
 __declspec(noinline) WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)
-    : WWindow(FName(0), InOwnerWindow), WindowDefWndProc(InSuperProc)
+    : WWindow(FName(NAME_None), InOwnerWindow), WindowDefWndProc(InSuperProc)
 {
     ControlId = InId ? InId : InOwnerWindow->TopControlId++;
     OwnerWindow->Controls.AddItem(this);
@@ -20,7 +20,7 @@ WEdit::~WEdit() { MaybeDestroy(); }
 
 // WCrashBoxDialog::WCrashBoxDialog
 WCrashBoxDialog::WCrashBoxDialog(const TCHAR *InCaption, const TCHAR *InMessage)
-    : WDialog(FName(0x225), 0x97), Display(this, 1000),
+    : WDialog(FName(NAME_CrashBox), 0x97), Display(this, 1000),
       CopyButton(this, 1, FDelegate(this, (TDelegate)&WCrashBoxDialog::OnCopy)),
       OkButton(this, 2, FDelegate(this, (TDelegate)&WCrashBoxDialog::EndDialogTrue)),
       CancelButton(this, 3, FDelegate(this, (TDelegate)&WCrashBoxDialog::EndDialogFalse)),

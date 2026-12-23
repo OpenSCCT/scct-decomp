@@ -2,8 +2,8 @@
 //
 // Context for the link, never a unit of its own. The body follows the recorded unit at 0xc5270.
 #include "versus_trail_emitter_render_types.h"
+#include "versus_cache_ids.h"
 
-extern unsigned __int64 GCacheIdCounter;
 inline unsigned __int64 MakeCacheId(INT Kind) { return GCacheIdCounter++ * 0x100 + Kind; }
 
 // RVA 0xc5270

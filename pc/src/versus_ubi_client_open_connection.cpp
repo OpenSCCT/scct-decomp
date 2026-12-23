@@ -8,8 +8,6 @@
 enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
 
 // Guessed from the class they load: the package and the name of the configured driver.
-#define NAME_NetDriverPackage ((EName)0x19)
-#define NAME_NetDriverClass ((EName)0xd1)
 
 class FURL {
 public:
@@ -67,8 +65,8 @@ BYTE FUbiClient::OpenConnection(const TCHAR *Address, _WORD Port)
     appSprintf(Text, L"unreal://%s:%d/Empty.unr", Address, Port);
     FURL URL(0, Text, TRAVEL_Absolute);
     FString Error;
-    UClass *Class = UObject::StaticLoadClass(&UNetDriver::PrivateStaticClass, 0, NAME_NetDriverPackage,
-        NAME_None, NAME_NetDriverClass, 0, 1, 0);
+    UClass *Class = UObject::StaticLoadClass(&UNetDriver::PrivateStaticClass, 0, NAME_IpDrv,
+        NAME_None, NAME_TcpNetDriver, 0, 1, 0);
     if (AddressDriver)
         delete AddressDriver;
     AddressDriver = ConstructObject<UNetDriver>(Class, GObjTransientPkg);

@@ -3,6 +3,7 @@
 // UAnimNotify_Script::Notify looks up the function its NotifyName names on the actor. A delegate is
 // called through the property that the script compiler names "__<name>__Delegate".
 #include "versus_core_natives.h"
+#include "versus_core_field_iterator.h"
 
 class UMeshInstance;
 class AActor;
@@ -44,31 +45,9 @@ inline UBOOL IsA(const UObject *Object, const UStruct *Base)
     return 0;
 }
 
-// Walks the fields of class T in a structure and the structures it inherits from.
-template <class T> class TFieldIterator {
-public:
-    TFieldIterator(UStruct *InStruct)
-        : Struct(InStruct), Field(InStruct ? InStruct->Children : 0)
-    {
-        IterateToNext();
-    }
-    operator UBOOL() { return Field != 0; }
-    void operator++()
-    {
-        Field = Field->Next;
-        IterateToNext();
-    }
-    T *operator*() { return static_cast<T *>(Field); }
-    T *operator->() { return static_cast<T *>(Field); }
-    void IterateToNext();
-
-protected:
-    UStruct *Struct;
-    UField *Field;
-};
-
 // 0xc2380
-template <class T> __declspec(noinline) void TFieldIterator<T>::IterateToNext()
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
     while (Struct) {
         while (Field) {

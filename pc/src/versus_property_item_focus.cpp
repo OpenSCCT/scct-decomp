@@ -1,13 +1,11 @@
 // versus_property_item_focus.cpp -- the controls and buttons of the property line with the focus
 #include "versus_property_item_focus.h"
+#include "versus_localize_globals.h"
 
 // Property flags, named by their values: the first keeps a property from getting any control or
 // button, the second an array from being resized.
 #define CPF_00020000 0x20000
 #define CPF_00000040 0x40
-
-extern TCHAR GTrue[];                // localized "True"
-extern TCHAR GFalse[];               // localized "False"
 
 inline void *operator new(unsigned int Size)
 {

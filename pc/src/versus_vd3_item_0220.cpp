@@ -2,13 +2,12 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_archive.h"
+#include "versus_localize_globals.h"
 
 
 #define FIRST_BITFIELD 1
 #define NEXT_BITFIELD(b) ((b)<<1)
 
-extern TCHAR GTrue[];
-extern TCHAR GFalse[];
 TCHAR* __cdecl appSprintf( TCHAR* Dest, const TCHAR* Fmt, ... );
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCHAR* B );
 // RVA 0x53ec0. Built with /GL; the linker gave it a register convention

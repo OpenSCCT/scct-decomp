@@ -1,15 +1,8 @@
 // Work item 0325: Versus RVA 0x8fc90 (APlayerReplicationInfo vtable slot 36).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
-
-enum EName { NAME_None = 0 };
-class FName {
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-};
 
 class FString {
 public:
@@ -85,11 +78,11 @@ void APlayerReplicationInfo::UnnamedVirtual36(INT Arg)
             FString &Old = String334;
             Old = String340;
             String340 = String310;
-            ProcessEvent(FindFunctionChecked(FName((EName)0xbba)), 0);
+            ProcessEvent(FindFunctionChecked(NAME_ClientNameChange), 0);
         }
         if (String31C != String328) {
             String328 = String31C;
-            ProcessEvent(FindFunctionChecked(FName((EName)0xbb7)), 0);
+            ProcessEvent(FindFunctionChecked(NAME_UpdateCharacter), 0);
         }
     }
 }
@@ -140,7 +133,7 @@ void UnnamedOwner_8fdb0::SetItem(UnnamedItem_8fdb0 *NewItem)
     Item = NewItem;
     NewItem->Owner = this;
     if (NewItem->IsA(&UnnamedClass_cbc930))
-        ProcessEvent(FindFunctionChecked(FName((EName)0xf2c)), 0);
+        ProcessEvent(FindFunctionChecked(NAME_InitInputSystem), 0);
 }
 
 // Scaffolding for the link, not part of the unit.

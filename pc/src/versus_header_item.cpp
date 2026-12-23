@@ -1,7 +1,6 @@
 // versus_header_item.cpp -- the items that head a group of properties
 #include "versus_property_items.h"
-
-extern TCHAR LocalizeDefaultLanguage[];
+#include "versus_localize_globals.h"
 
 // FTreeItem::GetDepth, a unit of its own. The link expands it here.
 inline INT FTreeItem::GetDepth()

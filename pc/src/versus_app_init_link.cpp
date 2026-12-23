@@ -2,7 +2,8 @@
 //
 // The link keeps the stack aligned to eight bytes at a call to such a function. It pads the frame of
 // the caller for it, and gives that caller no tail jump. Never a unit of its own.
-extern double GSecondsPerCycle;
+#include "versus_timing.h"
+
 void Escape(double *Value);
 
 #pragma optimize("", off)

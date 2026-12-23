@@ -6,6 +6,7 @@
 //           neutral name UUnnamedField_9c30 is used.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_field_iterator.h"
 
 
 class FArray
@@ -94,25 +95,20 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-template<class T> class TFieldIterator
+template <class T, DWORD ClassFlag>
+void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
-public:
-    UStruct *Struct;
-    UField *Field;
-    void IterateToNext()
-    {
-        while (Struct) {
-            while (Field) {
-                if (Field->IsA(T::StaticClass()))
-                    return;
-                Field = Field->Next;
-            }
-            Struct = Struct->GetInheritanceSuper();
-            if (Struct)
-                Field = Struct->Children;
+    while (Struct) {
+        while (Field) {
+            if (Field->IsA(T::StaticClass()))
+                return;
+            Field = Field->Next;
         }
+        Struct = Struct->GetInheritanceSuper();
+        if (Struct)
+            Field = Struct->Children;
     }
-};
+}
 
 // RVA 0x57660
 template UBOOL TArray<UObject *>::FindItem(UObject *const &, INT &) const;

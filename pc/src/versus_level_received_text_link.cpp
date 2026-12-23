@@ -5,6 +5,8 @@
 #include "versus_level_received_text.h"
 #include "versus_malloc.h"
 #include "versus_core_globals.h"
+#include "versus_core_names.h"
+#include "versus_core_name_table.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
 
@@ -31,21 +33,11 @@ UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
     return 0;
 }
 
-struct FNameEntry {
-    INT   Index;
-    DWORD Flags;
-    BYTE  unk_8[0x4];
-    TCHAR Name[1];
-};
-extern TArray<FNameEntry *> FName_Names;
-extern UBOOL GNamesInitialized;
-
-enum { NAME_Log = 588, NameFlag_Suppressed = 0x1000 };
 
 // 0x118d0
 void FOutputDevice::Logf(const TCHAR *Format, ...)
 {
-    if (!GNamesInitialized || !(FName_Names(NAME_Log)->Flags & NameFlag_Suppressed)) {
+    if (!FName::Initialized || !(FName::Names(NAME_Log)->Flags & NameFlag_Suppressed)) {
         TCHAR *Buffer = (TCHAR *)GMalloc->Malloc(0x10000, L"new");
         va_list Args;
         va_start(Args, Format);

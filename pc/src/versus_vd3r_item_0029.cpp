@@ -83,7 +83,7 @@ public:
     INT Unknown2c[3];
     INT Unknown38;
 
-    WWindow(FName InPersistentName = FName(0), WWindow *InOwnerWindow = 0)
+    WWindow(FName InPersistentName = FName(NAME_None), WWindow *InOwnerWindow = 0)
         : hWnd(0), PersistentName(InPersistentName), ControlId(0), TopControlId(0x2000),
           Destroyed(0), MdiChild(0), OwnerWindow(InOwnerWindow), NotifyHook(0), Snoop(0),
           Unknown38(0)
@@ -166,7 +166,7 @@ public:
     INT Unknown2f8;
 
     UnnamedDialog_66b0()
-        : WDialog(FName(0x226), 0x68),
+        : WDialog(FName(NAME_WizardDialog), 0x68),
           Check3(this, 3, FDelegate(this, (TDelegate)&UnnamedDialog_66b0::OnCheck3)),
           Check1004(this, 1004, FDelegate(this, (TDelegate)&UnnamedDialog_66b0::OnCheck1004)),
           Check1005(this, 1005, FDelegate(this, (TDelegate)&UnnamedDialog_66b0::OnCheck1005)),
@@ -186,7 +186,7 @@ public:
 
 // Out-of-line callees, defined here so the link gives them their LTCG conventions.
 __declspec(noinline) WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)
-    : WWindow(FName(0), InOwnerWindow), WindowDefWndProc(InSuperProc)
+    : WWindow(FName(NAME_None), InOwnerWindow), WindowDefWndProc(InSuperProc)
 {
     ControlId = InId ? InId : InOwnerWindow->TopControlId++;
     OwnerWindow->Controls.AddItem(this);

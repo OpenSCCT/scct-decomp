@@ -1,9 +1,6 @@
 // versus_sbase_mine_laser_event_link.cpp -- the script event of a laser mine (retail 0x194770),
 // kept a call, as context for ASMineLaser::execCheckPresence
 
-// ULevel::SpawnActor was compiled with FName declared a structure, which its caller follows.
-class FName;
-
 #include "versus_sbase_hud_layout.h"
 
 // ASMineLaser::eventDetectedPawnInLaser

@@ -1,5 +1,6 @@
 // versus_gameservice_tick.cpp -- UGameServiceSubsystem::Tick
 #include "versus_gameservice.h"
+#include "versus_ubi_globals.h"
 
 #define LOGIN_TIMEOUT 12.0          // seconds
 
@@ -14,9 +15,6 @@ public:
     void Tick();
     BYTE StartAddressService();
 };
-
-extern FGameServiceClient *GSocketClient;   // 0x10c9224c
-extern ANSICHAR GServiceVersion[];          // 0x10c91240
 
 // UGameServiceSubsystem::Tick
 void UGameServiceSubsystem::Tick(FLOAT DeltaTime)

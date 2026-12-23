@@ -1,28 +1,14 @@
 #include "versus_native_properties.h"
 #include "versus_archive.h"
+#include "versus_core_field_iterator.h"
 
-static const EName NAME_Vector = (EName)87;
-static const EName NAME_Rotator = (EName)88;
-static const EName NAME_Color = (EName)90;
-enum { CLASS_IsAUProperty = 0x8000 };
 
-template<class T> class TFieldIterator {
-    UStruct *Struct;
-    UField *Field;
-public:
-    TFieldIterator(UStruct *InStruct)
-        : Struct(InStruct), Field(InStruct ? InStruct->Children : 0) { IterateToNext(); }
-    operator UBOOL() const { return Field != 0; }
-    T *operator->() const { return (T *)Field; }
-    void operator++() { Field = Field->Next; IterateToNext(); }
-    void IterateToNext();
-};
-
-template<> void TFieldIterator<UProperty>::IterateToNext()
+template <class T, DWORD ClassFlag>
+void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
     while (Struct) {
         while (Field) {
-            if (Field->Class->ClassFlags & CLASS_IsAUProperty)
+            if (Field->Class->ClassFlags & ClassFlag)
                 return;
             Field = Field->Next;
         }
@@ -31,10 +17,11 @@ template<> void TFieldIterator<UProperty>::IterateToNext()
             Field = Struct->Children;
     }
 }
+template void TFieldIterator<UProperty, CLASS_IsAUProperty>::IterateToNext();
 
 UBOOL UStructProperty::Identical(const void *A, const void *B) const
 {
-    for (TFieldIterator<UProperty> It(Struct); It; ++It)
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Struct); It; ++It)
         for (INT i = 0; i < It->ArrayDim; ++i)
             if (!It->Matches(A, B, i))
                 return 0;

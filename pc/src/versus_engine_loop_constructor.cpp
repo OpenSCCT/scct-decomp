@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
+#include "versus_timing.h"
 
 typedef void *HANDLE;
 
@@ -97,7 +98,6 @@ public:
 };
 
 extern WLog *GLogWindow;
-extern UBOOL GTimestamp;        // non-zero when the performance counter stands in for rdtsc
 
 DOUBLE appSeconds();
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);

@@ -6,6 +6,8 @@
 #define VERSUS_GAMESERVICE_MATCH_H
 
 #include "versus_gameservice.h"
+#include "versus_core_names.h"
+#include "versus_core_name_table.h"
 
 // SBase.STeamInfo
 class ASTeamInfo : public UObject {
@@ -121,12 +123,6 @@ struct UMapFile {
     FMapGuid Guid;                               // 0x50
 };
 
-// A name of the engine's name table
-struct FNameEntry {
-    BYTE  unk_0[0xc];
-    TCHAR Name[1];                               // 0xc: as long as the name
-};
-extern TArray<FNameEntry *> FName_Names;
 
 // UClass with the number that says which classes it is made from; see versus_class_primes.h.
 class UPrimeClass : public UStruct {

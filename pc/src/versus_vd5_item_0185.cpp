@@ -100,8 +100,8 @@ public:
     void eventUnnamed_a3e();
 };
 #pragma auto_inline(off)
-void UEventObject_e1ba0::eventUnnamed_9da() { ProcessEvent(FindFunctionChecked((EName)0x9da), 0); }
-void UEventObject_e1ba0::eventUnnamed_a3e() { ProcessEvent(FindFunctionChecked((EName)0xa3e), 0); }
+void UEventObject_e1ba0::eventUnnamed_9da() { ProcessEvent(FindFunctionChecked(NAME_ReadyOnClient), 0); }
+void UEventObject_e1ba0::eventUnnamed_a3e() { ProcessEvent(FindFunctionChecked(NAME_PostNetBeginPlay), 0); }
 
 // ---------------------------------------------------------------------------
 // 0xe1be0: find the 8-byte entry for Index in a chain of ranged blocks.

@@ -1,8 +1,5 @@
 // versus_sbase_mine_laser_explosion.cpp -- the explosion of a laser mine
 
-// ULevel::SpawnActor was compiled with FName declared a structure.
-struct FName;
-
 #include "versus_sbase_hud_layout.h"
 
 extern "C" double __cdecl sqrt(double);

@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_clipping_planes.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -217,9 +218,6 @@ public:
         return GetLevelInfo();
     }
 };
-
-extern FLOAT NEAR_CLIPPING_PLANE;
-extern FLOAT WorldFogDistance;
 
 struct FConvexVolume {
     FPlane BoundingPlanes[32];

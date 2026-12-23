@@ -7,6 +7,8 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
+#include "versus_machine_info.h"
+#include "versus_timing.h"
 
 #define NULL 0
 typedef void *HANDLE;
@@ -141,13 +143,6 @@ __forceinline UObject *GetTransientPackage()
 }
 
 extern USystem *GSys;
-extern DWORD GPageSize;
-extern DWORD GProcessorCount;
-extern TCHAR GMachineCPU[];
-extern UBOOL GHasCMov;
-extern UBOOL GTimestamp;
-extern DOUBLE GSecondsPerCycle;
-extern DWORD GPhysicalMemory;
 extern DWORD GSharedTableThreadId;
 
 void __stdcall UnnamedListAdd_1d1a0(INT Item);
@@ -214,7 +209,7 @@ void appPlatformInit()
     GProcessorCount = Info.dwNumberOfProcessors;
     NoLog();
 
-    appSprintf(GMachineCPU, L"%sXBox CPU", Info.dwNumberOfProcessors > 1 ? L"SMP " : L"");
+    appSprintf(GProcessorName, L"%sXBox CPU", Info.dwNumberOfProcessors > 1 ? L"SMP " : L"");
     try {
         DWORD A = 0, B = 0, C = 0, D = 0;
         ReadProcessorId(0, &A, &B, &C, &D);
@@ -277,10 +272,10 @@ void appPlatformInit()
         }
         NoLog();
         NoLog();
-        appSprintf(GMachineCPU, L"%s %s", Brand, Model);
+        appSprintf(GProcessorName, L"%s %s", Brand, Model);
     } catch (...) {
         NoLog();
-        appSprintf(GMachineCPU, L"Unknown CPU");
+        appSprintf(GProcessorName, L"Unknown CPU");
     }
 
     {
@@ -333,18 +328,18 @@ void appPlatformInit()
                 timeEndPeriod(1);
             }
             NoLog();
-            appStrcat(GMachineCPU,
+            appStrcat(GProcessorName,
                       *FString::Printf(L" @ %d MHz", appRound(0.000001 / GSecondsPerCycle)));
         } catch (...) {
             NoLog();
-            appStrcat(GMachineCPU, L" Unknown clock");
+            appStrcat(GProcessorName, L" Unknown clock");
             GSecondsPerCycle = 1.0;
         }
 
         if (Parse(appCmdLine(), L"CPUSPEED=", CpuSpeed)) {
             GSecondsPerCycle = 0.000001 / CpuSpeed;
             NoLog();
-            appStrcat(GMachineCPU,
+            appStrcat(GProcessorName,
                       *FString::Printf(L" @ %d MHz", appRound(0.000001 / GSecondsPerCycle)));
         }
     }
@@ -354,7 +349,7 @@ void appPlatformInit()
         GlobalMemoryStatus(&Memory);
         GPhysicalMemory = Memory.dwTotalPhys;
         NoLog();
-        appStrcat(GMachineCPU, *FString::Printf(L" with %dMB RAM", Memory.dwTotalPhys >> 20));
+        appStrcat(GProcessorName, *FString::Printf(L" with %dMB RAM", Memory.dwTotalPhys >> 20));
     }
 
     {

@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_sound_radius.h"
 
 #pragma pack(push, 4)
 
@@ -14,7 +15,6 @@ typedef unsigned __int64 QWORD;
 
 #define RESULT_DECL void *const Result
 
-enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
 
 enum EDrawType {
     DT_None = 0,
@@ -277,7 +277,6 @@ BYTE ModelFastLineCheck(void *Model, const FVector &Start, const FVector &End);
 struct FPointRegion { BYTE Data[12]; };
 FPointRegion *PointRegionQuery(void *Model, FPointRegion *Out, ALevelInfo *Level,
                                const FVector *Pos);
-extern FLOAT GSoundRadiusScale;
 extern DOUBLE GSoundAttenBase;
 DOUBLE appPow(DOUBLE X, DOUBLE Y);
 
@@ -338,7 +337,7 @@ void AController::eventAIHearSound(AActor *Actor, INT Id, USound *S, FVector Sou
         UBOOL Attenuate;
     } Parms;
     if (StateFrame
-        && !(StateFrame->ProbeMask & ((QWORD)1 << (NAME_AIHearSound - NAME_PROBEMIN))))
+        && !(StateFrame->ProbeMask & ((QWORD)1 << (NAME_AIHearSound - NAME_ProbeFirst))))
         return;
     Parms.Actor = Actor;
     Parms.Id = Id;

@@ -7,6 +7,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_globals.h"
+#include "versus_app_instance.h"
+#include "versus_timing.h"
 
 typedef unsigned int UINT;
 typedef struct HWND__ *HWND;
@@ -15,8 +17,6 @@ extern "C" __declspec(dllimport) INT __stdcall UpdateWindow(HWND Window);
 
 class UEngine;
 class UGameEngine;
-
-extern DOUBLE GSecondsPerCycle;
 
 DOUBLE appSeconds();
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
@@ -115,8 +115,6 @@ extern INT (__stdcall *ShellNotifyIconW)(DWORD Message, NOTIFYICONDATAW *Data);
 extern "C" int __cdecl atexit(void (__cdecl *Function)());
 void __cdecl RemoveIcon();
 
-extern HINSTANCE hInstance;
-extern HINSTANCE hInstanceWindow;
 extern NOTIFYICONDATAW NID;
 extern UBOOL GNotify;
 

@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "versus_ubi_client.h"
 #include "versus_core_config_cache.h"
+#include "versus_ubi_globals.h"
 
 extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 #pragma intrinsic(memset)
@@ -44,7 +45,6 @@ void __cdecl UnkFunc_10a7a750();
 void UnkFunc_10a708a0();
 
 // The one client, for the callbacks.
-extern FUbiClient *GUbiClient;
 
 #define UBI_MATCH_INFO_SIZE 0xe8       // MatchInfo and the members after it, up to Owner
 

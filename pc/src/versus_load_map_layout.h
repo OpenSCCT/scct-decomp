@@ -11,6 +11,10 @@
 #include "versus_core_guid.h"
 #include "versus_core_exec.h"
 #include "versus_core_config_cache.h"
+#include "versus_object_globals.h"
+#include "versus_travel_globals.h"
+#include "versus_core_names.h"
+#include "versus_core_field_iterator.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -122,6 +126,8 @@ public:
     }
 };
 
+#include "versus_core_name_table.h"
+
 class FString : public TArray<TCHAR> {
 public:
     FString() {}
@@ -201,35 +207,6 @@ template <> struct TArrayItem<TMapBase<FString, DWORD>::TPair> {
 
 // What players carry along to the next level, by player name.
 typedef TMapBase<FString, FString> FTravelInfo;
-
-// Hardcoded names, by their index in the name table.
-enum EName {
-#define REGISTER_NAME(Symbol, Index, Flags, Text) NAME_##Symbol = Index,
-#include "versus_hardcoded_names.inl"
-#undef REGISTER_NAME
-    FIRST_PROBE_NAME = 0x12c,       // invented: the names a state can switch off
-    LAST_PROBE_NAME = 0x16c
-};
-
-struct FNameEntry {
-    INT         Index;
-    DWORD       Flags;
-    FNameEntry *HashNext;
-    TCHAR       Name[1];
-};
-
-struct FName {
-    FName() {}
-    FName(EName N) : Index(N) {}
-    const TCHAR *operator*() const { return Names(Index)->Name; }
-    INT GetIndex() const { return Index; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-
-    INT Index;
-
-    static TArray<FNameEntry *> Names;
-};
 
 // The renamed packages: pairs of package name and file name, ended by NAME_None.
 struct FPackageFileName {
@@ -433,13 +410,11 @@ public:
 // Whether an event reaches the object: events without a probe bit always do (0x40450).
 inline UBOOL UObject::IsProbing(FName ProbeName)
 {
-    if (ProbeName.GetIndex() < FIRST_PROBE_NAME || ProbeName.GetIndex() >= LAST_PROBE_NAME)
+    if (ProbeName.GetIndex() < NAME_ProbeFirst || ProbeName.GetIndex() >= NAME_ProbeEnd)
         return 1;
     return !StateFrame
-        || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - FIRST_PROBE_NAME)));
+        || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
 }
-
-extern UBOOL GNoGarbageCollection;
 
 inline void UObject::BeginLoad()
 {
@@ -563,27 +538,6 @@ public:
 protected:
     TArray<UObject *> *Objects;
     INT                Index;
-};
-
-// Walks the fields of one kind in a structure and in what it inherits from.
-template <class T> class TFieldIterator {
-public:
-    TFieldIterator(UStruct *InStruct) : Struct(InStruct), Field(InStruct ? InStruct->Children : 0)
-    {
-        IterateToNext();
-    }
-    operator UBOOL() { return Field != 0; }
-    void operator++()
-    {
-        Field = Field->Next;
-        IterateToNext();
-    }
-    T *operator->() { return (T *)Field; }
-    void IterateToNext();
-
-protected:
-    UStruct *Struct;
-    UField  *Field;
 };
 
 class UPlayer;
@@ -1061,7 +1015,6 @@ public:
         ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN), &Parms);
     }
 };
-extern UTravelNotify *GTravelNotifyObject;
 
 struct _SYSTEMTIME {
     _WORD wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds;

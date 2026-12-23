@@ -5,7 +5,7 @@
 #include "versus_cubemap.h"
 #include "versus_malloc.h"
 
-unsigned __int64 GCacheCounter;
+unsigned __int64 GCacheIdCounter;
 
 enum ECacheIDBase {
     CID_RenderTexture = 0xe0
@@ -14,7 +14,7 @@ enum ECacheIDBase {
 // MakeCacheID reserves the low eight bits for the resource kind.
 static inline unsigned __int64 MakeCacheID(ECacheIDBase Base)
 {
-    return GCacheCounter++ * 256 + Base;
+    return GCacheIdCounter++ * 256 + Base;
 }
 
 // FSolidColorTexture::FSolidColorTexture assigns the one-texel resource a fresh cache ID.

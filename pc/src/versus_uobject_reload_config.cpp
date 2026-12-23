@@ -21,7 +21,6 @@ public:
 extern FConfigStore *GConfigStore;
 
 // The registered name that stands for the system's configuration file.
-const INT NAME_System = 0x256;
 
 // Retail keeps these texts in writable data, apart from the pooled literals.
 TCHAR DefaultConfigFile[] = L"Default.ini";

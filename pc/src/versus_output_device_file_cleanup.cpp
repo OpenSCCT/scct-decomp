@@ -6,7 +6,6 @@
 const TCHAR *appTimestamp();
 
 // Event 0x24c marks the line that says the log file was closed. The name is invented.
-static const EName NAME_LogClosed = static_cast<EName>(0x24c);
 
 // The class is not named in the program. Its other methods are in versus_output_device_file.cpp.
 class FOutputDeviceFile : public FOutputDevice {
@@ -15,7 +14,7 @@ public:
     ~FOutputDeviceFile()
     {
         if (LogAr) {
-            Logf(NAME_LogClosed, L"Log file closed, %s", appTimestamp());
+            Logf(NAME_Log, L"Log file closed, %s", appTimestamp());
             delete LogAr;
             LogAr = 0;
         }

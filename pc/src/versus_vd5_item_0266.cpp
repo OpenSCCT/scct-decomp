@@ -12,6 +12,7 @@
 #include "versus_malloc.h"
 #include "versus_core_guid.h"
 #include "versus_core_archive.h"
+#include "versus_core_names.h"
 
 
 class UObject;
@@ -158,12 +159,6 @@ FArchive &operator<<(FArchive &Ar, TPairArray &A)
 // RVA 0xf8750: a script event thunk (UE2 eventXxx pattern). The class, the
 // event (FName index 0xcfc) and the parameter names are not recovered.
 class UFunction;
-struct FName
-{
-    INT Index;
-    FName(INT N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-};
 class UnnamedObject_f8750
 {
 public:
@@ -192,7 +187,7 @@ void UnnamedObject_f8750::eventUnnamed_f8750(const FString &A, const FString &B,
     Parms.A = A;
     Parms.B = B;
     Parms.C = C;
-    ProcessEvent(FindFunctionChecked(FName(0xcfc)), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_PreLogin), &Parms);
     C = Parms.C;
 }
 

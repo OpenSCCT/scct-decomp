@@ -1,9 +1,7 @@
 // versus_object_purge_garbage.cpp -- destruction of the objects the garbage collector tagged
 
 #include "versus_core_objects.h"
-
-extern UBOOL GNoGarbageCollection_10c97144; // name invented; at 0x10c97144
-extern UBOOL GPurgeNativeObjects_10c9714c;  // name invented; at 0x10c9714c
+#include "versus_object_globals.h"
 
 enum { RF_DebugDestroy = 0x80000000 };
 
@@ -22,7 +20,7 @@ inline UBOOL ConditionalDestroy(UObject *Object)
 // UObject::PurgeGarbage
 void UObject::PurgeGarbage()
 {
-    if (GNoGarbageCollection_10c97144)
+    if (GNoGarbageCollection)
         return;
 
     // Finish the unreachable objects, then free those that are not built into the program.
@@ -30,7 +28,7 @@ void UObject::PurgeGarbage()
     for (i = 0; i < GObjObjects.Num(); i++) {
         UObject *Object = GObjObjects(i);
         if (Object && (Object->GetFlags() & RF_Unreachable)
-            && (!(Object->GetFlags() & RF_Native) || GPurgeNativeObjects_10c9714c))
+            && (!(Object->GetFlags() & RF_Native) || GPurgeNativeObjects))
             ConditionalDestroy(Object);
     }
     for (i = 0; i < GObjObjects.Num(); i++)

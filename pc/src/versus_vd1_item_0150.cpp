@@ -44,7 +44,6 @@ FString FString::Right(INT Count) const
 	return FString(**this + Len() - Clamp(Count, 0, Len()));
 }
 
-enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
 
 struct FStateFrame
 {
@@ -65,9 +64,9 @@ public:
 // RVA 0x40450
 UBOOL UObject::IsProbing(FName ProbeName)
 {
-	return ProbeName.GetIndex() < NAME_PROBEMIN
-		|| ProbeName.GetIndex() >= NAME_PROBEMAX
+	return ProbeName.GetIndex() < NAME_ProbeFirst
+		|| ProbeName.GetIndex() >= NAME_ProbeEnd
 		|| !StateFrame
-		|| (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+		|| (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
 }
 #pragma pack(pop)

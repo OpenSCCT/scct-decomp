@@ -1,18 +1,11 @@
 // versus_static_import_object.cpp -- finds a factory for a file and lets it make an object
 #include "versus_array_storage.h"
+#include "versus_core_names.h"
 
 class UObject;
 class UClass;
 class ULevel;
 
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(INT InIndex) : Index(InIndex) {}
-};
-enum { NAME_None = 0 };
 
 template <class T> class TArray : public FArray {
 public:

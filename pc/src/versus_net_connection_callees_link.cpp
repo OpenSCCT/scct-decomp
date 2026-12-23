@@ -62,7 +62,7 @@ __declspec(noinline) void AActor::eventUnknown83f93(INT A)
 {
     struct { INT A; } Parms;
     Parms.A = A;
-    ProcessEvent(FindFunctionChecked(FName((EName)0x83f93)), &Parms);
+    ProcessEvent(FindFunctionChecked(FName(NAME_RecoveredServerConnection)), &Parms);
 }
 
 // 0xcab00
@@ -70,7 +70,7 @@ __declspec(noinline) void UTravelNotify::eventUnknown1411(BYTE A)
 {
     struct { BYTE A; } Parms;
     Parms.A = A;
-    ProcessEvent(FindFunctionChecked(FName((EName)0x1411)), &Parms);
+    ProcessEvent(FindFunctionChecked(FName(NAME_ErrorEventLAN)), &Parms);
 }
 
 // 0x14a580

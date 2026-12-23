@@ -4,6 +4,7 @@
 #include "versus_app_from_ansi.h"
 #include "versus_d3d_shadow_globals.h"
 #include "versus_core_globals.h"
+#include "versus_machine_info.h"
 
 extern "C" __declspec(dllimport) HWND __stdcall GetDesktopWindow();
 extern "C" __declspec(dllimport) HDC __stdcall GetDC(HWND Window);
@@ -30,10 +31,6 @@ const DWORD D3DTEXOPCAPS_BLENDDIFFUSEALPHA = 0x00000800;
 const DWORD D3DUSAGE_DEPTHSTENCIL = 2;
 
 // The shadow map settings and the card's description for the log. The names are invented.
-extern INT GShadowMapSize;
-extern INT GShadowMapPitch;
-extern FLOAT GShadowDepthScale;
-extern TCHAR GVideoCardName[];
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);

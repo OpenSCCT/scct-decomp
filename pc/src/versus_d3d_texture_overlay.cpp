@@ -8,6 +8,7 @@
 #include "versus_d3d_texture_overlay.h"
 
 #include <math.h>
+#include "versus_d3d_shadow_globals.h"
 
 #define PI (3.1415926535897932f)
 
@@ -16,8 +17,6 @@
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 
 // The width and the height of the first blur texture.
-extern INT dat_10c78bc0;
-extern INT dat_10c78ba8;
 
 struct D3DXVECTOR2 {
     FLOAT x, y;
@@ -92,7 +91,7 @@ void FD3DRenderInterface::DrawTextureOverlay(INT SizeX, INT SizeY, UBitmapMateri
     SetMaterialState(CurrentState->Passes[0], CurrentState->CullMode);
     CurrentState->NumPasses = 1;
 
-    FScreenRect SmallRect(0, 0, dat_10c78bc0, dat_10c78ba8);
+    FScreenRect SmallRect(0, 0, GBlurWidth, GBlurHeight);
     Blur(RenDev->GlowTextures[1], RenDev->unk_30e24, RenDev->GlowTextures[2], 0, &SmallRect, 0);
     Blur(RenDev->GlowTextures[3], RenDev->GlowTextures[2], RenDev->GlowTextures[4], 0, 0, 0);
     BlendTextures(0, 0, RenDev->unk_30e24, RenDev->GlowTextures[2], RenDev->GlowTextures[4],

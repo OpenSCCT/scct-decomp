@@ -1,7 +1,4 @@
 // versus_sbase_smoke_explosion.cpp -- how a smoke grenade opens
-// ULevel::SpawnActor was compiled with FName declared a structure.
-struct FName;
-
 #include "versus_sbase_mine_types.h"
 
 // ASProjSmoke::Explode: puts a cloud of smoke just above the spot, lets

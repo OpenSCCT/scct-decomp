@@ -4,29 +4,12 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 #ifndef VERSUS_PAWN_COLLISION_MATH_H
 #include "unreal_math.h"
 #endif
 #if !defined(VERSUS_ARRAYS_H) && !defined(VERSUS_STATS_ARRAYS_H)
 #include "unreal_containers.h"
-#endif
-
-#ifndef VERSUS_NAME_H
-enum EName {
-#define REGISTER_NAME(symbol, index, flags, text) NAME_##symbol = index,
-#include "versus_hardcoded_names.inl"
-#undef REGISTER_NAME
-};
-
-class FName {
-public:
-    INT Index;
-    FName() {}
-    INT GetIndex() const { return Index; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    FName(EName Name) : Index(Name) {}
-};
-
 #endif
 
 class UFunction;

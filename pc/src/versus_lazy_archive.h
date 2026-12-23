@@ -4,8 +4,7 @@
 
 #include "versus_archive.h"
 #include "versus_core_globals.h"
-
-extern UBOOL GLazyLoad;
+#include "versus_object_globals.h"
 
 template<class T> class TArray;
 

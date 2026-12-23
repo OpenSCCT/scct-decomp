@@ -7,18 +7,14 @@
 
 #include "versus_build.h"
 #include "versus_ubi_client.h"
+#include "versus_travel_globals.h"
+#include "versus_core_names.h"
 
 #define UBI_RESULT_Ok 0x26                 // the first argument of an answer
 #define UBI_ROOM_PASSWORD_FLAGS 0x80
 
-enum { NAME_ErrorEventLAN = 5137 };        // index of the engine's hard-coded name
 
 class UFunction;
-class FName {
-public:
-    FName(INT InIndex) : Index(InIndex) {}
-    INT Index;
-};
 class UObject {
 public:
     virtual void VirtualSlot0();
@@ -42,7 +38,6 @@ public:
         ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN, 0), &Parms, 0);
     }
 };
-extern UTravelNotify *GTravelNotifyObject;
 
 extern const FLOAT GTimeNever;             // 1e30 seconds
 

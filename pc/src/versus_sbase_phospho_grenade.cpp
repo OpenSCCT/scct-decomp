@@ -1,9 +1,6 @@
 // versus_sbase_phospho_grenade.cpp -- how the phosphorus grenade of SBase bursts, and the tick of
 // the cloud it leaves
 
-// ULevel::SpawnActor was compiled with FName declared a structure.
-struct FName;
-
 #include "versus_sbase_effect_projectiles.h"
 
 // ASProjPhospho::Explode: replaces the launch smoke with a phosphorus cloud and tells every player

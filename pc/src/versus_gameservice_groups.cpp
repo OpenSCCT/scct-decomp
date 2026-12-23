@@ -1,5 +1,6 @@
 // versus_gameservice_groups.cpp -- sending groups of numbers about a match to the service
 #include "versus_gameservice_match.h"
+#include "versus_core_name_table.h"
 
 // One number of a group.
 struct FUbiGroupItem {
@@ -79,8 +80,8 @@ void UGameServiceSubsystem::AddObjectiveStats(ASObjective *Objective, TArray<INT
         for (INT i = 0; i < Objective->Triggers.Num(); i++) {
             ASObjectiveTrigger *Trigger = Objective->Triggers(i);
             // The number at the end of the object's name, which starts with the class's.
-            const TCHAR *ClassName = FName_Names(Trigger->Class->Name.Index)->Name;
-            const TCHAR *Name = FName_Names(Trigger->Name.Index)->Name;
+            const TCHAR *ClassName = FName::Names(Trigger->Class->Name.Index)->Name;
+            const TCHAR *Name = FName::Names(Trigger->Name.Index)->Name;
             INT Number = appAtoi(Name + appStrlen(ClassName));
             INT Percent;
             if (Trigger->IsA(&ASFlag::PrivateStaticClass)) {

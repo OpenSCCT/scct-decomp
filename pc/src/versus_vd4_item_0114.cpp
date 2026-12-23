@@ -2,6 +2,7 @@
 // LTCG unit: FArchiveTagUsed's constructor (0x1d8d0) takes `this` in EAX.
 
 #include "versus_core_archive.h"
+#include "versus_object_globals.h"
 
 class UObject;
 
@@ -29,7 +30,6 @@ extern DWORD** GObjRoots_Data;
 extern INT GObjRoots_Num;
 extern UObject* GSerializedObject_10c925fc;
 // Unnamed global at 0x10c97144: garbage collection is skipped while it is set.
-extern DWORD GNoGarbageCollection_10c97144;
 
 enum { RF_Unreachable = 0x02, RF_TagGarbage = 0x40 };
 
@@ -61,7 +61,7 @@ __declspec(noinline) FArchiveTagUsed::FArchiveTagUsed()
 // RVA 0x1db10.
 void UObject::CollectGarbage( DWORD KeepFlags )
 {
-	if( !GNoGarbageCollection_10c97144 )
+	if( !GNoGarbageCollection )
 	{
 		FArchiveTagUsed TagUsedAr;
 		SerializeRootSet( TagUsedAr, KeepFlags, RF_TagGarbage );
@@ -73,6 +73,6 @@ void UObject::CollectGarbage( DWORD KeepFlags )
 void Escape( void* );
 void Driver_1db10( DWORD KeepFlags )
 {
-	Escape( &GNoGarbageCollection_10c97144 );
+	Escape( &GNoGarbageCollection );
 	UObject::CollectGarbage( KeepFlags );
 }

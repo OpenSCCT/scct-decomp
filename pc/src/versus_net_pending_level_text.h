@@ -11,6 +11,7 @@
 #include "versus_core_guid.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_travel_globals.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -61,6 +62,8 @@ public:
     void Remove(INT Index, INT Count = 1);
 };
 
+#include "versus_core_name_table.h"
+
 template <class T> void TArray<T>::Remove(INT Index, INT Count)
 {
     for (INT i = Index; i < Index + Count; i++)
@@ -110,7 +113,6 @@ public:
     FString String(UBOOL bFullyQualified = 0) const;
 };
 
-extern TArray<FNameEntry *> FName_Names;    // the global name table
 
 class FOutputDevice {
 public:
@@ -302,7 +304,6 @@ public:
         ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN), &Parms);
     }
 };
-extern UTravelNotify *GTravelNotifyObject;
 
 // Contacts a host for a player who wants to travel there.
 class FTravelLauncher {

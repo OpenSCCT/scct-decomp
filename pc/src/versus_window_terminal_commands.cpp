@@ -3,6 +3,7 @@
 // The names of the members are ours, taken from what the functions do.
 #include "versus_window_control_events.h"
 #include "versus_core_exec.h"
+#include "versus_app_instance.h"
 
 typedef HANDLE HGDIOBJ;
 #define WM_SETFONT 0x0030
@@ -24,7 +25,6 @@ inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Source) { return wcscpy(Dest, Source); }
 inline INT Max(INT A, INT B) { return A >= B ? A : B; }
 FString appClipboardPaste();
-extern void *hInstance;
 
 // Appends as much of Source as MaxLen characters allow.
 inline void appStrncat(TCHAR *Dest, const TCHAR *Source, INT MaxLen)

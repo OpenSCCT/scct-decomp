@@ -4,23 +4,11 @@
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
 #define INDEX_NONE (-1)
-
-enum EName {
-    NAME_None           = 0,
-    ENGINE_ActorEntered = 0x141,
-    ENGINE_ActorLeaving = 0x142,
-    ENGINE_ZoneChange   = 0x143
-};
-
-struct FName {
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-};
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -117,7 +105,8 @@ struct FZoneProperties {
     BYTE       unk_04[0xc];
 };
 
-template<class T> struct TArray {
+template<class T> class TArray {
+public:
     T  *Data;
     INT ArrayNum;
     INT ArrayMax;
@@ -264,7 +253,7 @@ void AZoneInfo::eventActorEntered(AActor *Other)
     struct { AActor *Other; } Parms;
     if (IsProbing(21)) {
         Parms.Other = Other;
-        ProcessEvent(FindFunctionChecked(ENGINE_ActorEntered), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_ActorEntered), &Parms);
     }
 }
 
@@ -274,7 +263,7 @@ void AActor::eventZoneChange(AZoneInfo *NewZone)
     struct { AZoneInfo *NewZone; } Parms;
     if (IsProbing(23)) {
         Parms.NewZone = NewZone;
-        ProcessEvent(FindFunctionChecked(ENGINE_ZoneChange), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_ZoneChange), &Parms);
     }
 }
 
@@ -284,7 +273,7 @@ void AZoneInfo::eventActorLeaving(AActor *Other)
     struct { AActor *Other; } Parms;
     if (IsProbing(22)) {
         Parms.Other = Other;
-        ProcessEvent(FindFunctionChecked(ENGINE_ActorLeaving), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_ActorLeaving), &Parms);
     }
 }
 

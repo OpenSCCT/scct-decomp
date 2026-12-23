@@ -4,6 +4,7 @@
 // expands it. This copy is the one the link left out of line.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -15,8 +16,6 @@ class FVertexStream {
 public:
     virtual QWORD GetCacheId();
 };
-
-extern QWORD GCacheIdCounter;
 
 inline QWORD MakeCacheID(INT Base) { return GCacheIdCounter++ * 256 + Base; }
 

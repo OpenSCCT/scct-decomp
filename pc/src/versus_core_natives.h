@@ -9,6 +9,10 @@
 #include "unreal_types.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_globals.h"
+#include "versus_localize_globals.h"
+#include "versus_object_globals.h"
+#include "versus_core_names.h"
+#include "versus_core_class_flags.h"
 
 class UObject;
 class UClass;
@@ -30,12 +34,8 @@ extern BYTE      *GPropAddr;
 extern UObject   *GPropObject;
 extern UProperty *GProperty;
 
-
 ANSICHAR *appToAnsi(const TCHAR *Text, ANSICHAR *Buffer = 0);
 TCHAR *appFromAnsi(const ANSICHAR *Text, TCHAR *Buffer = 0);
-
-extern TCHAR GTrue[];           // localized "True"
-extern TCHAR GFalse[];          // localized "False"
 
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
 extern "C" __declspec(dllimport) double __cdecl atof(const char *Text);
@@ -46,16 +46,6 @@ inline INT appAtoi(const TCHAR *Text) { return _wtoi(Text); }
 inline FLOAT appAtof(const TCHAR *Text) { return (FLOAT)atof(appToAnsi(Text)); }
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 inline const TCHAR *appStrstr(const TCHAR *Text, const TCHAR *Find) { return wcsstr(Text, Find); }
-
-// One entry of the global name table; each is allocated to fit its text.
-struct FNameEntry {
-    INT   Index;
-    DWORD Flags;
-    BYTE  unk_8[0x4];
-    TCHAR Name[1];
-};
-
-class FName;
 
 template <class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 template <class T> inline T Clamp(const T X, const T Min, const T Max)
@@ -84,31 +74,8 @@ public:
     INT Num() const { return ArrayNum; }
 };
 
-extern TArray<FNameEntry *> FName_Names;    // the global name table
+#include "versus_core_name_table.h"
 
-// Names the natives test for, by their index in the name table.
-enum EName {
-    NAME_None     = 0,
-    NAME_Begin    = 100,        // the label a state starts at; name inferred from its use
-    NAME_ProbeMin = 300,
-    NAME_ProbeMax = 364,
-    NAME_ScriptWarning = 569,   // the log types of the interpreter's messages; names inferred
-    NAME_Critical = 589,
-    NAME_Auto     = 690         // name inferred: GotoState accepts it without a message
-};
-
-// An index into the global name table.
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
-    const TCHAR *operator*() const { return FName_Names(Index)->Name; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
 
 // A dynamic string: an array of TCHAR that includes the terminating zero.
 class FString : public FArray {
@@ -407,7 +374,6 @@ public:
 
 UProperty *FindObjectProperty(UStruct *Struct, const TCHAR *Name);  // name invented
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
-extern UBOOL GNoGarbageCollection_10c97144;     // name invented
 
 class UProperty : public UField {
 public:
@@ -501,7 +467,6 @@ struct FStateFrame : public FFrame {
 };
 #pragma pack(pop)
 
-enum { CLASS_IsAUFunction = 0x00080000 };   // ClassFlags bit; name inferred
 
 // Finds a field in the object's state, then in its class.
 inline UObject *UObject::FindObjectField(FName InName, UBOOL bGlobal)

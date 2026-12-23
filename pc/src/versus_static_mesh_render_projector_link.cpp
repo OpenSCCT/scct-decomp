@@ -2,10 +2,9 @@
 //
 // Never a unit of its own. The body follows the recorded unit at 0xc5360
 // (versus_vd5_item_0152.cpp) under the class names of versus_static_mesh_render_types.h.
+#include "versus_core_names.h"
+
 inline void *operator new(unsigned int, void *P) { return P; }
-typedef unsigned long DWORD;
-typedef int INT;
-typedef float FLOAT;
 
 // 0xc52d0 (LTCG, object in EAX): resolve an object to its owning object.
 // Classes are unlabelled; names are neutral.
@@ -84,7 +83,6 @@ UObject *ResolveOwner_c52d0(UObject *Obj)
 // ---------------------------------------------------------------------------
 // 0xc5360 (LTCG: this on the stack and unused, Info in EBX, Obj on the stack,
 // ret 8): build or refresh a chain of three cached projector materials.
-struct FName { INT Index; FName(INT N) : Index(N) {} };
 class FOutputDevice;
 extern FOutputDevice *GError;
 extern UObject *GTransientPackage_Unnamed;  // UObject::GetTransientPackage() inlined
@@ -95,7 +93,8 @@ struct FArray {
     INT ArrayMax;
     INT Add(INT Count, INT ElementSize);   // @add_array@12
 };
-template <class T> struct TArray : public FArray {
+template <class T> class TArray : public FArray {
+public:
     T &operator()(INT i) { return ((T *)Data)[i]; }
     INT AddItem(const T &Item)
     {
@@ -269,4 +268,3 @@ UMaterial *FLevelSceneNode::GetProjectorMaterial(FProjectorRenderInfo *Info,
     return GProjMaterial0_Unnamed;
 }
 #pragma auto_inline(on)
-

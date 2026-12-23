@@ -4,29 +4,20 @@
 // the convention it has in retail (this in EBX, the text in EAX).
 #include "versus_player_profile_keyboard.h"
 #include "versus_malloc.h"
+#include "versus_core_name_table.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 
-struct FHashedNameEntry {
-    INT               Index;
-    DWORD             Flags;
-    FHashedNameEntry *HashNext;
-    TCHAR             Name[64];
-};
-
-extern FHashedNameEntry *FName_NameHash[4096];
-extern TArray<INT> FName_Available;
 DWORD appStrihash(const TCHAR *Text);
 
-// The value of FindType that has the name flagged, and that flag. The names are invented.
-enum { FINDNAME_2 = 2 };
+// The flag that FNAME_Intrinsic gives a name. The name is invented.
 enum { NAMEFLAG_4000000 = 0x04000000 };
 
-FHashedNameEntry *AllocateNameEntry(const TCHAR *Name, DWORD Index, DWORD Flags,
-                                    FHashedNameEntry *HashNext)
+FNameEntry *AllocateNameEntry(const TCHAR *Name, DWORD Index, DWORD Flags,
+                              FNameEntry *HashNext)
 {
-    FHashedNameEntry *Entry = (FHashedNameEntry *)GMalloc->Malloc(
-        sizeof(FHashedNameEntry) - (64 - wcslen(Name) - 1) * sizeof(TCHAR), L"FNameEntry");
+    FNameEntry *Entry = (FNameEntry *)GMalloc->Malloc(
+        sizeof(FNameEntry) - (64 - wcslen(Name) - 1) * sizeof(TCHAR), L"FNameEntry");
     Entry->Index = Index;
     Entry->Flags = Flags;
     Entry->HashNext = HashNext;
@@ -42,11 +33,11 @@ FNameFromText::FNameFromText(const TCHAR *Name, EFindName FindType)
         return;
     }
     INT iHash = appStrihash(Name) & 4095;
-    for (FHashedNameEntry *Hash = FName_NameHash[iHash]; Hash; Hash = Hash->HashNext) {
+    for (FNameEntry *Hash = FName::NameHash[iHash]; Hash; Hash = Hash->HashNext) {
         if (_wcsicmp(Name, Hash->Name) == 0) {
             Index = Hash->Index;
-            if (FindType == FINDNAME_2)
-                FName_Names(Index)->Flags |= NAMEFLAG_4000000;
+            if (FindType == FNAME_Intrinsic)
+                FName::Names(Index)->Flags |= NAMEFLAG_4000000;
             return;
         }
     }
@@ -54,14 +45,14 @@ FNameFromText::FNameFromText(const TCHAR *Name, EFindName FindType)
         Index = 0;
         return;
     }
-    if (FName_Available.Num()) {
-        Index = FName_Available(FName_Available.Num() - 1);
-        FName_Available.FArray::Remove(FName_Available.Num() - 1, 1, sizeof(INT));
+    if (FName::Available.Num()) {
+        Index = FName::Available(FName::Available.Num() - 1);
+        FName::Available.FArray::Remove(FName::Available.Num() - 1, 1, sizeof(INT));
     } else {
-        Index = FName_Names.Add(1, sizeof(FNameEntry *));
+        Index = FName::Names.Add(1, sizeof(FNameEntry *));
     }
-    FName_NameHash[iHash] = AllocateNameEntry(Name, Index, 0, FName_NameHash[iHash]);
-    FName_Names(Index) = (FNameEntry *)FName_NameHash[iHash];
-    if (FindType == FINDNAME_2)
-        FName_Names(Index)->Flags |= NAMEFLAG_4000000;
+    FName::NameHash[iHash] = AllocateNameEntry(Name, Index, 0, FName::NameHash[iHash]);
+    FName::Names(Index) = FName::NameHash[iHash];
+    if (FindType == FNAME_Intrinsic)
+        FName::Names(Index)->Flags |= NAMEFLAG_4000000;
 }

@@ -7,12 +7,8 @@
 
 #include "versus_ipdrv_sockets.h"
 #include "versus_malloc.h"
+#include "versus_core_names.h"
 
-// Hardcoded script event names, by their index in the global name table.
-enum {
-    NAME_ResolveFailed = 0xaf3e,
-    NAME_Resolved = 0xaf3d
-};
 
 // The script function lookup every object has.
 class UScriptObject : public UObject {

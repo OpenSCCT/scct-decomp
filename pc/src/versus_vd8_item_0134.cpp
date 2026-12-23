@@ -2,6 +2,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 enum EMenuState
 {
@@ -21,28 +22,6 @@ enum EInputAction
 {
     IST_Press  = 1,
     IST_Repeat = 2,
-};
-
-// Versus registers these GUI script names before it loads packages.
-enum {
-    GUI_OnHitTest = 0xce7c,
-    GUI_OnCapturedMouseMove = 0xce97,
-    GUI_OnDblClick = 0xce88,
-    GUI_OnKeyEvent = 0xce95,
-    GUI_MenuStateChange = 0xcea4,
-    GUI_NextControl = 0xceae,
-    GUI_PrevControl = 0xceaf,
-    GUI_NextPage = 0xceb0,
-    GUI_PrevPage = 0xceb1,
-};
-
-class FName
-{
-public:
-    INT Index;
-    FName() {}
-    FName(INT InIndex) : Index(InIndex) {}
-    FName(const FName &Other) : Index(Other.Index) {}
 };
 
 class FArray
@@ -402,14 +381,14 @@ public:
     {
         UGUIComponent_eventSetFocus_Parms Parms;
         Parms.Who = Who;
-        ProcessEvent(FindFunctionChecked(FName(0xabaa), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_SetFocus, 0), &Parms, 0);
     }
 
     void eventMenuStateChange(BYTE NewState)
     {
         UGUIComponent_eventMenuStateChange_Parms Parms;
         Parms.NewState = NewState;
-        ProcessEvent(FindFunctionChecked(FName(GUI_MenuStateChange), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_MenuStateChange, 0), &Parms, 0);
     }
 
     void delegateOnMousePressed(UGUIComponent *Sender, BITFIELD bRepeat)
@@ -417,14 +396,14 @@ public:
         UGUIComponent_eventOnMousePressed_Parms Parms;
         Parms.Sender = Sender;
         Parms.bRepeat = bRepeat;
-        ProcessDelegate(FName(0xce8c), &__OnMousePressed__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnMousePressed, &__OnMousePressed__Delegate, &Parms, 0);
     }
 
     void delegateOnMouseRelease(UGUIComponent *Sender)
     {
         UGUIComponent_eventOnMouseRelease_Parms Parms;
         Parms.Sender = Sender;
-        ProcessDelegate(FName(0xce8f), &__OnMouseRelease__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnMouseRelease, &__OnMouseRelease__Delegate, &Parms, 0);
     }
 
     BITFIELD delegateOnClick(UGUIComponent *Sender)
@@ -432,7 +411,7 @@ public:
         UGUIComponent_eventOnClick_Parms Parms;
         Parms.ReturnValue = 0;
         Parms.Sender = Sender;
-        ProcessDelegate(FName(0xce86), &__OnClick__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnClick, &__OnClick__Delegate, &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -441,7 +420,7 @@ public:
         UGUIComponent_eventOnDblClick_Parms Parms;
         Parms.Sender = Sender;
         Parms.ReturnValue = 0;
-        ProcessDelegate(FName(GUI_OnDblClick), &__OnDblClick__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnDblClick, &__OnDblClick__Delegate, &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -455,7 +434,7 @@ public:
         Parms.State = State;
         Parms.delta = delta;
         Parms.ReturnValue = 0;
-        ProcessDelegate(FName(GUI_OnKeyEvent), &__OnKeyEvent__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnKeyEvent, &__OnKeyEvent__Delegate, &Parms, 0);
         Key = Parms.Key;
         State = Parms.State;
         return Parms.ReturnValue;
@@ -467,7 +446,7 @@ public:
         Parms.Key = Key;
         Parms.Unicode = Unicode;
         Parms.ReturnValue = 0;
-        ProcessDelegate(FName(0xce93), &__OnKeyType__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnKeyType, &__OnKeyType__Delegate, &Parms, 0);
         Key = Parms.Key;
         return Parms.ReturnValue;
     }
@@ -476,7 +455,7 @@ public:
     {
         UGUIComponent_eventNextPage_Parms Parms;
         Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(FName(GUI_NextPage), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_NextPage, 0), &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -484,7 +463,7 @@ public:
     {
         UGUIComponent_eventPrevPage_Parms Parms;
         Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(FName(GUI_PrevPage), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_PrevPage, 0), &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -493,7 +472,7 @@ public:
         UGUIComponent_eventNextControl_Parms Parms;
         Parms.Sender = Sender;
         Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(FName(GUI_NextControl), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_NextControl, 0), &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -502,7 +481,7 @@ public:
         UGUIComponent_eventPrevControl_Parms Parms;
         Parms.Sender = Sender;
         Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(FName(GUI_PrevControl), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_PrevControl, 0), &Parms, 0);
         return Parms.ReturnValue;
     }
 };
@@ -664,7 +643,7 @@ void UGUIComponent::delegateOnHitTest(FLOAT MouseX, FLOAT MouseY)
     UGUIComponent_eventOnHitTest_Parms Parms;
     Parms.MouseX = MouseX;
     Parms.MouseY = MouseY;
-    ProcessDelegate(FName(GUI_OnHitTest), &__OnHitTest__Delegate, &Parms, 0);
+    ProcessDelegate(NAME_OnHitTest, &__OnHitTest__Delegate, &Parms, 0);
 }
 
 BITFIELD UGUIComponent::delegateOnCapturedMouseMove(FLOAT deltaX, FLOAT deltaY)
@@ -673,7 +652,7 @@ BITFIELD UGUIComponent::delegateOnCapturedMouseMove(FLOAT deltaX, FLOAT deltaY)
     Parms.ReturnValue = 0;
     Parms.deltaX = deltaX;
     Parms.deltaY = deltaY;
-    ProcessDelegate(FName(GUI_OnCapturedMouseMove), &__OnCapturedMouseMove__Delegate, &Parms, 0);
+    ProcessDelegate(NAME_OnCapturedMouseMove, &__OnCapturedMouseMove__Delegate, &Parms, 0);
     return Parms.ReturnValue;
 }
 

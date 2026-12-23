@@ -1,8 +1,5 @@
 // versus_noise_emitter_spawn.cpp -- spawns a noise emitter where the launcher's shot hit
 //
-// ULevel::SpawnActor was compiled with FName declared a structure, which its caller here follows.
-struct FName;
-
 #include "versus_sbase_launchers_layout.h"
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);

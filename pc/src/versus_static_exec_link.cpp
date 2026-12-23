@@ -4,22 +4,7 @@
 // bodies. noinline stands for the callers this link does not have. A body that does not rebuild
 // retail's own bytes in this link is marked.
 #include "versus_static_exec.h"
-
-// StripNumberSuffix: removes a trailing number from a name. Name invented.
-INT StripNumberSuffix_11960(TCHAR *Text);
-
-// FAKEMATCH: the original is Parse for an FName, 0x12310. The number helper gets its argument in a
-// register there.
-// Parse
-__declspec(noinline) UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FName &Name)
-{
-    TCHAR Text[64];
-    if (!Parse(Stream, Match, Text, 64))
-        return 0;
-    StripNumberSuffix_11960(Text);
-    Name = FName(Text, FNAME_Add);
-    return 1;
-}
+#include "versus_core_field_iterator.h"
 
 // UObject::IsA, 0x4bc0
 __declspec(noinline) UBOOL UObject::IsA(UClass *Base) const
@@ -88,46 +73,25 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B)
     return _wcsicmp(A, B);
 }
 
-// Walks the fields of one kind through a structure and the structures it extends.
-template <class T> class TFieldIterator {
-public:
-    TFieldIterator(UStruct *InStruct)
-        : Struct(InStruct), Field(InStruct ? InStruct->Children : 0)
-    {
-        IterateToNext();
-    }
-    operator UBOOL() { return Field != 0; }
-    void operator++()
-    {
-        Field = Field->Next;
-        IterateToNext();
-    }
-    T *operator*() { return static_cast<T *>(Field); }
-    T *operator->() { return static_cast<T *>(Field); }
-
-protected:
-    __declspec(noinline) void IterateToNext()
-    {
-        while (Struct) {
-            while (Field) {
-                if (Field->IsA(T::StaticClass()))
-                    return;
-                Field = Field->Next;
-            }
-            Struct = Struct->GetInheritanceSuper();
-            if (Struct)
-                Field = Struct->Children;
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
+{
+    while (Struct) {
+        while (Field) {
+            if (Field->IsA(T::StaticClass()))
+                return;
+            Field = Field->Next;
         }
+        Struct = Struct->GetInheritanceSuper();
+        if (Struct)
+            Field = Struct->Children;
     }
-
-    UStruct *Struct;
-    UField *Field;
-};
+}
 
 // FindObjectProperty, 0x1fc60
 __declspec(noinline) UProperty *FindObjectProperty(UStruct *Struct, const TCHAR *Name)
 {
-    for (TFieldIterator<UProperty> It(Struct); It; ++It)
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Struct); It; ++It)
         if (appStricmp(It->GetName(), Name) == 0)
             return *It;
     return 0;

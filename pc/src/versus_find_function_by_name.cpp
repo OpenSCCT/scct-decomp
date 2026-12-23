@@ -1,5 +1,6 @@
 // versus_find_function_by_name.cpp -- the function of a structure that has a given name
 #include "versus_core_natives.h"
+#include "versus_core_field_iterator.h"
 
 class UFunction : public UField {
 public:
@@ -15,31 +16,9 @@ inline UBOOL IsA(const UObject *Object, const UStruct *Base)
     return 0;
 }
 
-// Walks the fields of class T in a structure and the structures it inherits from.
-template <class T> class TFieldIterator {
-public:
-    TFieldIterator(UStruct *InStruct)
-        : Struct(InStruct), Field(InStruct ? InStruct->Children : 0)
-    {
-        IterateToNext();
-    }
-    operator UBOOL() { return Field != 0; }
-    void operator++()
-    {
-        Field = Field->Next;
-        IterateToNext();
-    }
-    T *operator*() { return static_cast<T *>(Field); }
-    T *operator->() { return static_cast<T *>(Field); }
-    void IterateToNext();
-
-protected:
-    UStruct *Struct;
-    UField *Field;
-};
-
 // The copy at 0x57690.
-template <class T> __declspec(noinline) void TFieldIterator<T>::IterateToNext()
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
     while (Struct) {
         while (Field) {

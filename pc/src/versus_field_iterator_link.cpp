@@ -4,12 +4,13 @@
 // versus_struct_property_fields.cpp; noinline stands for the callers this link does not have.
 #include "versus_core_class.h"
 
-// TFieldIterator<UProperty>::IterateToNext
-template <> __declspec(noinline) void TFieldIterator<UProperty>::IterateToNext()
+// TFieldIterator<UProperty, CLASS_IsAUProperty>::IterateToNext
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
     while (Struct) {
         while (Field) {
-            if (Field->Class->ClassFlags & CLASS_IsAUProperty)
+            if (Field->Class->ClassFlags & ClassFlag)
                 return;
             Field = Field->Next;
         }
@@ -18,3 +19,4 @@ template <> __declspec(noinline) void TFieldIterator<UProperty>::IterateToNext()
             Field = Struct->Children;
     }
 }
+template void TFieldIterator<UProperty, CLASS_IsAUProperty>::IterateToNext();

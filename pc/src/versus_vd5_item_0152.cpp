@@ -1,8 +1,8 @@
 // Work item 0152: Versus RVA 0xc5270-0xc56d0.
+#include "versus_cache_ids.h"
+#include "versus_core_names.h"
+
 inline void *operator new(unsigned int, void *P) { return P; }
-typedef unsigned long DWORD;
-typedef int INT;
-typedef float FLOAT;
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -38,7 +38,6 @@ FProjectorExtent UProjectorPrimitive::GetExtent(AProjector_Unnamed *Owner)
 // Neutral name: vtable at 0x10c04908 is unlabelled. The 64-bit field at 0x10
 // is a cache id made from a global 64-bit counter and type tag 0xE1.
 typedef unsigned __int64 QWORD;
-extern QWORD GCacheIdCounter_Unnamed;
 
 // Unreal headers pack to 4, so the QWORD follows the three ints directly.
 #pragma pack(push, 4)
@@ -46,7 +45,7 @@ struct FArray_Unnamed {
     void *Data; INT ArrayNum; INT ArrayMax;
     FArray_Unnamed() : Data(0), ArrayNum(0), ArrayMax(0) {}
 };
-inline QWORD MakeCacheID_Unnamed(QWORD Type) { return GCacheIdCounter_Unnamed++ * 256 + Type; }
+inline QWORD MakeCacheID_Unnamed(QWORD Type) { return GCacheIdCounter++ * 256 + Type; }
 class FUnnamedResource_c5270 {
 public:
     FUnnamedResource_c5270();
@@ -170,7 +169,6 @@ void Driver_c52d0(UObject **Out, UObject *Obj)
 // ret 8): build or refresh a chain of three cached projector materials.
 // The material layout matches UE2's UMaterial (FallbackMaterial, UseFallback)
 // but the classes are unlabelled, so names are neutral.
-struct FName { INT Index; FName(INT N) : Index(N) {} };
 class FOutputDevice;
 extern FOutputDevice *GError;
 extern UObject *GTransientPackage_Unnamed;  // UObject::GetTransientPackage() inlined
@@ -181,7 +179,8 @@ struct FArray {
     INT ArrayMax;
     INT Add(INT Count, INT ElementSize);   // @add_array@12
 };
-template <class T> struct TArray : public FArray {
+template <class T> class TArray : public FArray {
+public:
     T &operator()(INT i) { return ((T *)Data)[i]; }
     INT AddItem(const T &Item)
     {

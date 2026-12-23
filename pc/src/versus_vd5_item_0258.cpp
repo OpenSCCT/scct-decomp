@@ -229,7 +229,7 @@ public:
     UFunction *FindFunctionChecked(FName InName, INT Global = 0);                     // retail 0x16830
     void eventUnnamed_c84()
     {
-        ProcessEvent(FindFunctionChecked((EName)0xc84), 0);
+        ProcessEvent(FindFunctionChecked(NAME_DetailChange), 0);
     }
 };
 

@@ -1,5 +1,6 @@
 // versus_gameservice_constructor.cpp -- UGameServiceSubsystem::UGameServiceSubsystem
 #include "versus_gameservice_match.h"
+#include "versus_ubi_globals.h"
 
 #define GAME_VERSION 1.2f
 #define MAX_RESULTS 4
@@ -7,8 +8,6 @@
 extern "C" __declspec(dllimport) int __cdecl sprintf(ANSICHAR *Dest, const ANSICHAR *Fmt, ...);
 
 BYTE __stdcall UnkFunc_10b6ea00(const ANSICHAR *Host);
-
-extern ANSICHAR GServiceVersion[];      // 0x10c91240
 
 // UGameServiceSubsystem::UGameServiceSubsystem
 UGameServiceSubsystem::UGameServiceSubsystem()

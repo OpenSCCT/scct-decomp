@@ -3,6 +3,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_clipping_planes.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
@@ -13,9 +14,6 @@ extern "C" double __cdecl atan(double);
 inline FLOAT appSqrt(FLOAT V) { return (FLOAT)sqrt(V); }
 inline FLOAT appTan(FLOAT V) { return (FLOAT)tan(V); }
 inline FLOAT appAtan(FLOAT V) { return (FLOAT)atan(V); }
-
-extern FLOAT GNearClippingPlane; // 0x10c73b08 (2.0f)
-extern FLOAT GFarClippingPlane;  // 0x10c73b0c (32765.0f)
 
 struct FVector
 {

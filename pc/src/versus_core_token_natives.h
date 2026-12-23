@@ -10,6 +10,7 @@
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
+#include "versus_core_class_flags.h"
 
 class UObject;
 class UClass;
@@ -54,6 +55,8 @@ public:
     T &operator()(INT Index) { return ((T *)Data)[Index]; }
 };
 
+#include "versus_core_name_table.h"
+
 class FString : public FArray {
 public:
     ~FString();
@@ -61,7 +64,6 @@ public:
     UBOOL operator==(const FString &Other) const { return appStricmp(**this, *Other) == 0; }
 };
 
-extern TArray<FNameEntry *> FName_Names;    // the global name table
 
 // The root of the object classes: 0x28 bytes, 22 virtual functions.
 class UObject {
@@ -263,7 +265,6 @@ struct FStateFrame : public FFrame {
 };
 #pragma pack(pop)
 
-enum { CLASS_IsAUFunction = 0x00080000 };   // ClassFlags bit; name inferred
 
 // Finds a field in the object's state, then in its class.
 inline UObject *UObject::FindObjectField(FName InName, UBOOL bGlobal)

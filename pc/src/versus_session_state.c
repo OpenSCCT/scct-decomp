@@ -1,10 +1,10 @@
+#include "versus_lan_settings.h"
+
 typedef struct Object Object;
 struct Frame { unsigned char prefix[12]; unsigned char *code; };
 #define HANDLER(name, type) \
     void __fastcall name(Object *self, unsigned unused_edx, struct Frame *frame, type *result)
-extern int lan_mode;
 extern Object *lan_error_handler;
-extern unsigned server_locked, server_punkbuster, server_version;
 struct PendingClients { unsigned char prefix[8]; unsigned char accepting; unsigned char unk_9[7]; int count; };
 extern struct PendingClients *pending_clients;
 

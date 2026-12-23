@@ -8,6 +8,7 @@
 class FURL;             // before versus_travel.h, which first names it as a struct
 #include "versus_travel.h"
 #include "versus_ipdrv_sockets.h"
+#include "versus_core_names.h"
 
 class UPackageMap;
 
@@ -16,8 +17,6 @@ extern UObject       *GObjTransientPkg;
 extern SOCKET         GSpareSockets[];
 
 // Guessed from the class they load: the package and the name of the configured driver.
-#define NAME_NetDriverPackage ((EName)0x19)
-#define NAME_NetDriverClass ((EName)0xd1)
 
 UClass *StaticLoadClass(UClass *BaseClass, UObject *InOuter, FName PackageName, FName GroupName,
                         FName ObjectName, const TCHAR *Filename, DWORD LoadFlags,

@@ -8,6 +8,7 @@
 #include "versus_engine_stats.h"
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
+#include "versus_timing.h"
 
 typedef void *HANDLE;
 
@@ -120,8 +121,6 @@ class UWindowManager : public USubsystem {
 
 extern UWindowManager *GWindowManager;
 extern FOutputDevice *GLog;
-extern UBOOL GTimestamp;        // non-zero when the performance counter stands in for rdtsc
-extern INT GFrameCounter;       // 0x10ccb43c, an invented name: goes up by one with every frame
 
 DOUBLE appSeconds();
 
@@ -174,7 +173,7 @@ void FEngineLoop::Tick()
 {
     if (!GIsRunning || GIsRequestingExit)
         return;
-    GFrameCounter++;
+    unk_10ccb43c++;
     GStats.Clear();
     DOUBLE Now = appSeconds();
     FLOAT DeltaTime = Now - LastTime;
@@ -237,7 +236,7 @@ void Driver_7ef0(FEngineLoop *Loop)
 {
     Escape(&GIsRunning);
     Escape(&GIsRequestingExit);
-    Escape(&GFrameCounter);
+    Escape(&unk_10ccb43c);
     Escape(&GWindowManager);
     Escape(&GTimestamp);
     Escape(&GStats);

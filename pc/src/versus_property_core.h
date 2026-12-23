@@ -10,6 +10,7 @@
 #include "versus_malloc.h"
 #include "versus_core_config_cache.h"
 #include "versus_core_globals.h"
+#include "versus_core_names.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -21,15 +22,6 @@ __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
 __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, unsigned int Count);
 }
-
-enum EName { NAME_None = 0, NAME_Color = 90, NAME_InitialState = 526, NAME_Log = 588 };
-
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[64];
-};
 
 enum { RF_Suppress = 0x1000 };
 
@@ -109,6 +101,8 @@ public:
     }
 };
 
+#include "versus_core_name_table.h"
+
 // What an empty FString reads as: the pooled L"" of the whole program. The window code's own
 // literals are not pooled, so its units cannot spell this one as a literal.
 // FAKEMATCH: the original is the literal L""; this name is invented.
@@ -136,27 +130,6 @@ public:
     INT InStr(const TCHAR *Find, UBOOL bRight = 0) const;
     UBOOL Split(const FString &Separator, FString *LeftPart, FString *RightPart,
         UBOOL bRight = 0) const;
-};
-
-enum EFindName { FNAME_Find, FNAME_Add, FNAME_Intrinsic };
-
-class FName {
-public:
-    FName() {}
-    FName(EName Name) : Index(Name) {}
-    FName(const TCHAR *Name, EFindName FindType = FNAME_Add);
-    const TCHAR *operator*() const { return Names(Index)->Name; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-
-    static DWORD Initialized;
-    static TArray<FNameEntry *> Names;
-    static UBOOL SafeSuppressed(EName Event)
-    {
-        return Initialized && (Names(Event)->Flags & RF_Suppress);
-    }
-
-    INT Index;
 };
 
 class FOutputDevice {

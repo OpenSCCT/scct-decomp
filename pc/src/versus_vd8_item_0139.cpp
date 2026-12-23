@@ -3,6 +3,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
+#include "versus_core_names.h"
+
+// The name of the style's OnDrawText delegate; the retail table has no text at this index.
+static const EName NAME_unk_ce75 = (EName)0xce75;
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -23,19 +27,6 @@ class UFunction;
 class UCanvas;
 class UFont;
 class UMaterial;
-
-enum EName {
-    NAME_None      = 0,
-    GUI_OnDraw     = 0xce74,
-    GUI_OnDrawText = 0xce75,
-    GUI_GetFont    = 0xd19c
-};
-
-struct FName {
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-};
 
 struct FColor {
     BYTE B, G, R, A;
@@ -425,7 +416,7 @@ UFont *UGUIFont::eventGetFont(INT XRes)
     UGUIFont_eventGetFont_Parms Parms;
     Parms.XRes = XRes;
     Parms.ReturnValue = 0;
-    ProcessEvent(FindFunctionChecked(GUI_GetFont), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_GetFont), &Parms);
     return Parms.ReturnValue;
 }
 
@@ -439,7 +430,7 @@ UBOOL UGUIStyles::delegateOnDraw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FL
     Parms.Width = Width;
     Parms.Height = Height;
     Parms.ReturnValue = 0;
-    ProcessDelegate(GUI_OnDraw, &__OnDraw__Delegate, &Parms);
+    ProcessDelegate(NAME_OnDraw, &__OnDraw__Delegate, &Parms);
     return Parms.ReturnValue;
 }
 
@@ -456,7 +447,7 @@ UBOOL UGUIStyles::delegateOnDrawText(UCanvas *Canvas, BYTE MenuState, FLOAT Left
     Parms.Align = Align;
     Parms.Text = Text;
     Parms.ReturnValue = 0;
-    ProcessDelegate(GUI_OnDrawText, &__OnDrawText__Delegate, &Parms);
+    ProcessDelegate(NAME_unk_ce75, &__OnDrawText__Delegate, &Parms);
     return Parms.ReturnValue;
 }
 

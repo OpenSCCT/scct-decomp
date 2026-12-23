@@ -10,7 +10,6 @@
 #include "versus_d3d_setups.h"
 #include "versus_d3d_shadow_globals.h"
 
-extern INT GShadowDetail;
 extern const FVector *GMath_Zero;
 
 // FAKEMATCH: the original has one constructor of FModifierInfo. The retail link expands the first use

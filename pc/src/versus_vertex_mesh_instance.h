@@ -11,6 +11,8 @@
 #include "versus_static_mesh_arrays.h"
 #include "versus_core_unknown.h"
 #include "versus_scene_list.h"
+#include "versus_core_names.h"
+#include "versus_core_name_table.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -19,26 +21,6 @@ extern "C" __declspec(dllimport) double __cdecl floor(double);
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 template <class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[64];
-};
-extern TArray<FNameEntry *> FName_Names;    // the global name table
-
-enum EName { NAME_None };
-
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    const TCHAR *operator*() const { return FName_Names(Index)->Name; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
 
 // The records of versus_animation_sequence.h, on this header's FName.
 struct FMeshAnimNotify {

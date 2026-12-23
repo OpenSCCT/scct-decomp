@@ -6,6 +6,7 @@
 #define VERSUS_UDP_LINK_H
 
 #include "versus_ipdrv_sockets.h"
+#include "versus_core_names.h"
 
 enum { SO_BROADCAST = 0x20 };
 
@@ -15,12 +16,6 @@ int __stdcall sendto(SOCKET Socket, const char *Buffer, int Length, int Flags, c
 ULONG __stdcall ntohl(ULONG Value);
 }
 
-// Hardcoded script event names, by their index in the global name table.
-enum {
-    NAME_ReceivedText = 0xaf49,
-    NAME_ReceivedLine = 0xaf4a,
-    NAME_ReceivedBinary = 0xaf4c
-};
 
 // The script function lookup every object has.
 class UScriptObject : public UObject {

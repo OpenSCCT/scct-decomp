@@ -8,8 +8,9 @@
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_names.h"
+#include "versus_core_field_iterator.h"
 
-enum { CLASS_IsAUProperty = 0x8000 };
 enum { PPF_Delimited = 2 };
 enum { NAME_TagExport = 0x20000000 }; // FNameEntry flag set by Versus export.
 
@@ -32,21 +33,7 @@ public:
 	T& operator()( INT i ) { return ((T*)Data)[i]; }
 };
 
-struct FNameEntry
-{
-	INT Index;
-	DWORD Flags;
-	FNameEntry* HashNext;
-	TCHAR Name[1];
-};
-struct FName
-{
-	INT Index;
-	static TArray<FNameEntry*> Names;
-	void SetFlags( DWORD F ) const { Names( Index )->Flags |= F; }
-	INT GetIndex() const { return Index; }
-	const TCHAR* operator*() const { return Names( Index )->Name; }
-};
+#include "versus_core_name_table.h"
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscat( TCHAR* D, const TCHAR* S );
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen( const TCHAR* S );
@@ -146,42 +133,22 @@ public:
 	void ExportTextItem( TCHAR* ValueStr, BYTE* PropertyValue, BYTE* DefaultValue, INT PortFlags );
 };
 
-template<class T> class TFieldIterator
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
-public:
-	TFieldIterator( UStruct* InStruct )
-	:	Struct( InStruct )
-	,	Field( InStruct ? InStruct->Children : 0 )
+	while( Struct )
 	{
-		IterateToNext();
-	}
-	operator UBOOL() { return Field != 0; }
-	void operator++()
-	{
-		Field = Field->Next;
-		IterateToNext();
-	}
-	T* operator*() { return (T*)Field; }
-	T* operator->() { return (T*)Field; }
-	// RVA 0x1f850 (out of line, this in ESI).
-	__declspec(noinline) void IterateToNext()
-	{
-		while( Struct )
+		while( Field )
 		{
-			while( Field )
-			{
-				if( ((UClass*)Field->Class)->ClassFlags & CLASS_IsAUProperty )
-					return;
-				Field = Field->Next;
-			}
-			Struct = Struct->GetInheritanceSuper();
-			if( Struct )
-				Field = Struct->Children;
+			if( ((UClass*)Field->Class)->ClassFlags & ClassFlag )
+				return;
+			Field = Field->Next;
 		}
+		Struct = Struct->GetInheritanceSuper();
+		if( Struct )
+			Field = Struct->Children;
 	}
-	UStruct* Struct;
-	UField* Field;
-};
+}
 
 // RVA 0x56f20
 void UStructProperty::Serialize( FArchive& Ar )
@@ -194,7 +161,7 @@ void UStructProperty::Serialize( FArchive& Ar )
 void UStructProperty::ExportTextItem( TCHAR* ValueStr, BYTE* PropertyValue, BYTE* DefaultValue, INT PortFlags )
 {
 	INT Count = 0;
-	for( TFieldIterator<UProperty> It( Struct ); It; ++It )
+	for( TFieldIterator<UProperty, CLASS_IsAUProperty> It( Struct ); It; ++It )
 	{
 		if( It->Port() )
 		{

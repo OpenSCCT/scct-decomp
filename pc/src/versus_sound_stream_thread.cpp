@@ -1,5 +1,6 @@
 // versus_sound_stream_thread.cpp -- the thread that keeps the buffers of the streamed sounds full
 #include "versus_uniaudio_subsystem.h"
+#include "versus_stream_thread_globals.h"
 
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(DWORD Milliseconds);
@@ -15,7 +16,6 @@ public:
 };
 extern FSoundPackageFiles GSoundPackageFiles;
 
-extern UBOOL GStopStreamThread;                         // RVA 0x391d18, invented name
 bool FillSoundBuffer(IDirectSoundBuffer *Buffer, DWORD Offset, const BYTE *Data, DWORD Bytes);
 
 // A stream's buffer holds four parts of this size, and one part is read ahead at a time.

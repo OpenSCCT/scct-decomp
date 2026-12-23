@@ -1,5 +1,6 @@
 // versus_texture_constructor.cpp -- the texture constructor
 #include "versus_texture_layout.h"
+#include "versus_cache_ids.h"
 
 __declspec(nothrow) DOUBLE appSeconds();    // 0x4030
 
@@ -29,14 +30,12 @@ public:
 };
 #pragma pack(pop)
 
-extern unsigned __int64 GCacheCounter;
-
 // FAKEMATCH: the original is the constructor at 0xf3c10, which lives in another source file;
 // noinline keeps it out of line here.
 __declspec(noinline) FStaticTexture::FStaticTexture(UTexture *InOwner)
     : Owner(InOwner)
 {
-    CacheId = GCacheCounter++ * 256 + 0xe0;
+    CacheId = GCacheIdCounter++ * 256 + 0xe0;
     Revision = 1;
 }
 
@@ -63,7 +62,7 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_f26e0(void *Mem, void *Mem2)
 {
     Escape(&GMalloc);
-    Escape(&GCacheCounter);
+    Escape(&GCacheIdCounter);
     Escape(new(Mem) UTexture);
     Escape(new(Mem2) UTexture);
 }

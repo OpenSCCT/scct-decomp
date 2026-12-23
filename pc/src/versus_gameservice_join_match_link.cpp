@@ -4,6 +4,8 @@
 // function it calls, so the functions that join a match name this file as ltcg_context. The bodies
 // follow the functions at 0x1747a0, 0x1727f0 and 0x174d00.
 #include "versus_gameservice.h"
+#include "versus_known_match.h"
+#include "versus_lan_settings.h"
 
 extern INT GMatchAfterLobby;                     // 0x10d519f0
 
@@ -33,10 +35,6 @@ void FGameServiceClient::JoinLobby(INT Lobby)
 
 extern "C" int __stdcall Resolve(const ANSICHAR *Host);
 extern "C" _WORD __stdcall SwapPort(INT Port);
-extern INT GKnownMatch;                          // 0x10cbca48
-extern INT GKnownLobby;                          // 0x10cbca4c
-extern INT GKnownGroup;                          // 0x10cbca50
-extern INT GServerPort;                          // 0x10cbca54
 extern FString GServerAddress;                   // 0x10cbca5c
 extern FGameServiceClient *GServiceClient;       // 0x10c92248
 

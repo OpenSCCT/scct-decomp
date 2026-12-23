@@ -1,19 +1,8 @@
 // Work item 0221: script event thunk at RVA 0xee1c0 (LTCG: this in ESI).
 // The class and event are unnamed: the event name is FName index 0x13f4,
 // two FLOAT parameters and a DWORD parameter and a DWORD return value.
-typedef int INT;
-typedef unsigned long DWORD;
-typedef float FLOAT;
+#include "versus_core_names.h"
 
-enum EName { NAME_None = 0 };
-
-class FName
-{
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-};
 
 class UFunction;
 
@@ -46,7 +35,7 @@ DWORD UnnamedClass_ee1c0::eventUnnamed_13f4(FLOAT A, FLOAT B, DWORD C)
     Parms.B = B;
     Parms.ReturnValue = 0;
     Parms.C = C;
-    ProcessEvent(FindFunctionChecked(FName((EName)0x13f4)), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_AddInteraction), &Parms);
     return Parms.ReturnValue;
 }
 

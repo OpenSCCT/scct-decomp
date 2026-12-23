@@ -5,8 +5,7 @@
 // names are invented from that calculation.
 
 #include "versus_normalization_cubemap.h"
-
-extern unsigned __int64 GCacheIdCounter;
+#include "versus_cache_ids.h"
 
 // The low eight bits of a cache identifier. The names here are invented.
 #define CACHE_KIND_CUBEMAP 0xe0

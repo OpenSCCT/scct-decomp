@@ -1,9 +1,8 @@
 // versus_spark_emitter_render.cpp -- drawing the live particles of a spark emitter as lines
 #include "versus_sprite_emitter.h"
+#include "versus_cache_ids.h"
 
 #pragma pack(push, 4)
-
-extern QWORD GCacheIdCounter;
 
 struct FSparkVertex {
     FVector Position;

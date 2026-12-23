@@ -1,7 +1,7 @@
 // versus_trail_emitter_render.cpp -- drawing the live trails of a trail emitter
 #include "versus_trail_emitter_render_types.h"
+#include "versus_cache_ids.h"
 
-extern unsigned __int64 GCacheIdCounter;
 inline unsigned __int64 MakeCacheId(INT Kind) { return GCacheIdCounter++ * 0x100 + Kind; }
 
 // The index buffer of one emitter's trails

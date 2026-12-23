@@ -1,6 +1,7 @@
 // versus_app_clock.cpp -- the processor clock, as cycles and as seconds
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_timing.h"
 
 struct LARGE_INTEGER {
     DWORD LowPart;
@@ -8,9 +9,6 @@ struct LARGE_INTEGER {
 };
 
 extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
-
-extern UBOOL GTimestamp;        // non-zero when the performance counter stands in for rdtsc
-extern DOUBLE GSecondsPerCycle;
 
 #pragma warning(disable : 4035)
 

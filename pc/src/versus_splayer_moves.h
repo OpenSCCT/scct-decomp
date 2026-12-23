@@ -14,6 +14,7 @@
 #include "versus_core_field_hash.h"
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
+#include "versus_core_class_flags.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl fabs(double Value);
@@ -318,7 +319,7 @@ public:
     FFieldHash FieldHash;
 };
 
-enum { CLASS_NativeReplication = 0x800, CLASS_IsAUFunction = 0x80000 };  // second name invented
+enum { CLASS_NativeReplication = 0x800 };  // second name invented
 
 class UClass : public UState {
 public:

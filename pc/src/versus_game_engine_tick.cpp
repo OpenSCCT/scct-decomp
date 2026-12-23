@@ -1,6 +1,8 @@
 // versus_game_engine_tick.cpp -- UGameEngine::Tick
 #include "versus_game_engine_layout.h"
 #include "versus_core_globals.h"
+#include "versus_timing.h"
+#include "versus_travel_globals.h"
 
 #define TRAVEL_DELAY 0.75           // seconds between asking for a level and leaving for it
 #define JOIN_DELAY 0.25
@@ -14,7 +16,6 @@ enum ETravelNotice {
     TRAVELNOTICE_ClientsMissing = 8
 };
 
-enum { NAME_TravelError = 0x1411, NAME_TravelInfo = 0x1412 };
 
 extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(INT ExitCode);
 
@@ -30,9 +31,7 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 // FAKEMATCH: the original is FString::operator!=, RVA 0x15460.
 UBOOL __stdcall TextDiffers(const FString &Text, const TCHAR *Other);
 
-extern UBOOL GTravelPending;
 extern INT   GUnk_10ccad68;         // cleared while no level is pending
-extern __int64 GFrameCounter;       // name inferred
 
 class UFunction;
 
@@ -49,12 +48,10 @@ public:
     {
         struct { BYTE Reason; } Parms;
         Parms.Reason = Reason;
-        ProcessEvent(FindFunctionChecked((EName)NAME_TravelError), &Parms, 0);
+        ProcessEvent(FindFunctionChecked((EName)NAME_ErrorEventLAN), &Parms, 0);
     }
     void eventTravelInfo(BYTE Reason);
 };
-
-extern UTravelNotify *GTravelNotifyObject;
 
 struct FTravelRequest {
     BYTE unk_0[0xc0];
@@ -78,9 +75,6 @@ public:
     ~FTravelLauncher();
     bool Tick(FLOAT DeltaTime);
 };
-
-extern FTravelListener *GTravelListener;    // 0x10c8bbf0
-extern FTravelLauncher *GTravelLauncher;    // 0x10c8bbf4
 
 // The menu controller of a viewport.
 class UGUIController : public UObject {
@@ -127,7 +121,6 @@ public:
 void DumpActor(FOutputDevice &Ar, AActor *Actor);
 
 extern UBOOL  GMouseReleased;       // 0x10c74810
-extern double GTravelStartTime;     // 0x10c92478: 0 while nobody travels
 
 // UGameEngine::Tick: one frame of the game. Ticks the levels, then carries out travel that the
 // server or this machine's player asked for, then drives a level that is still being joined.

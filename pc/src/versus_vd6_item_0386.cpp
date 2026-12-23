@@ -9,19 +9,13 @@
 #include "versus_level_trace_vector.h"
 #include "versus_level_trace_types.h"
 #include "versus_malloc.h"
+#include "versus_core_names.h"
 
 struct FBox
 {
     FVector Min;
     FVector Max;
     BYTE IsValid;
-};
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(INT InIndex) : Index(InIndex) {}
 };
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
@@ -91,8 +85,8 @@ struct FBspSurf
     BYTE unk_18[0x2c - 0x18];
 };
 
-template <class T> struct TArray
-{
+template <class T> class TArray {
+public:
     T *Data;
     INT ArrayNum;
     INT ArrayMax;
@@ -382,7 +376,7 @@ __declspec(noinline) void AActor::Event_11db70(AActor *SourceActor, FVector HitL
     Parms.HitLocation = HitLocation;
     Parms.HitNormal = HitNormal;
     Parms.Dir = Dir;
-    ProcessEvent(FindFunctionChecked(FName(0x9e7)), &Parms);
+    ProcessEvent(FindFunctionChecked(FName(NAME_BulletWentTru)), &Parms);
 }
 
 __declspec(noinline) FCheckResult *ULevel::MultiLineCheck(

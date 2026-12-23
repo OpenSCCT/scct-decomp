@@ -6,6 +6,7 @@
 #include "versus_core_natives.h"
 #include "versus_malloc.h"
 #include "versus_core_globals.h"
+#include "versus_core_name_table.h"
 
 typedef char *va_list;
 #define va_start(List, Last) (List = (va_list)&Last + sizeof(Last))
@@ -13,7 +14,6 @@ typedef char *va_list;
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Buffer, unsigned int Count,
                                                          const TCHAR *Format, va_list Args);
 
-extern UBOOL GNamesInitialized;
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 
 // 0x121c0
@@ -29,12 +29,11 @@ UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
     return 0;
 }
 
-enum { NAME_Log = 588, NameFlag_Suppressed = 0x1000 };
 
 // 0x118d0
 void FOutputDevice::Logf(const TCHAR *Format, ...)
 {
-    if (!GNamesInitialized || !(FName_Names(NAME_Log)->Flags & NameFlag_Suppressed)) {
+    if (!FName::Initialized || !(FName::Names(NAME_Log)->Flags & NameFlag_Suppressed)) {
         TCHAR *Buffer = (TCHAR *)GMalloc->Malloc(0x10000, L"new");
         va_list Args;
         va_start(Args, Format);

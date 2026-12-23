@@ -3,21 +3,10 @@
 // Both functions were compiled without optimisation. The inline members they call were not.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
-
-// Index of the hard-coded name "PS2".
-enum EName { NAME_PS2 = 0x224 };
-
-class FName {
-public:
-    FName(EName N);
-    UBOOL operator==(const FName &Other) const;
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-
-    INT Index;
-};
 
 class FArray {
 public:

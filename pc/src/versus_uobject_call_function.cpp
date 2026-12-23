@@ -53,7 +53,7 @@ UBOOL UObject::CallFunctionByName(const TCHAR *Text, FOutputDevice &Ar, UObject 
 
     UBOOL bFailed = 0;
     INT ParmCount = 0;
-    for (TFieldIterator<UProperty> It(Function);
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Function);
          It && (It->PropertyFlags & (CPF_Param | CPF_ReturnParam)) == CPF_Param;
          ++It, ParmCount++) {
         if (ParmCount == 0 && Executor) {
@@ -77,7 +77,7 @@ UBOOL UObject::CallFunctionByName(const TCHAR *Text, FOutputDevice &Ar, UObject 
     if (!bFailed)
         ProcessEvent(Function, Parms, 0);
 
-    for (TFieldIterator<UProperty> ItParm(Function);
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> ItParm(Function);
          ItParm && (ItParm->PropertyFlags & (CPF_Param | CPF_ReturnParam)) == CPF_Param;
          ++ItParm)
         ItParm->DestroyValue(Parms + ItParm->Offset);
@@ -88,8 +88,8 @@ UBOOL UObject::CallFunctionByName(const TCHAR *Text, FOutputDevice &Ar, UObject 
 void Escape(const void *Value);
 void Driver_CallFunctionByName(UStruct *Struct, const TCHAR *Text, UObject *Object)
 {
-    TFieldIterator<UProperty> It(Struct);
-    TFieldIterator<UProperty> ItNext(Struct + 1);
+    TFieldIterator<UProperty, CLASS_IsAUProperty> It(Struct);
+    TFieldIterator<UProperty, CLASS_IsAUProperty> ItNext(Struct + 1);
     Escape(&It);
     Escape(&ItNext);
     ParseNext(&Text);

@@ -4,6 +4,8 @@
 #include "versus_malloc.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
+#include "versus_sound_radius.h"
+#include "versus_core_field_iterator.h"
 
 
 // FName::Names, a TArray<FNameEntry*> (0x10cc9e5c).
@@ -14,8 +16,6 @@ struct FNameEntryArray
     INT ArrayMax;
     FNameEntry *&operator()(INT i) { return Data[i]; }
 };
-extern FNameEntryArray FName_Names;
-inline const TCHAR *FName::operator*() const { return FName_Names(Index)->Name; }
 
 struct FVector { FLOAT X, Y, Z; };
 
@@ -144,7 +144,6 @@ public:
 };
 
 // Global default sound radius (0x10c71b00).
-extern FLOAT GAudioDefaultRadius;
 
 class UAnimNotify : public UObject
 {
@@ -246,31 +245,6 @@ UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InNa
     }
 }
 
-template <class T> class TFieldIterator
-{
-public:
-    TFieldIterator(UStruct *InStruct) : Struct(InStruct), Field(InStruct ? InStruct->Children : 0) { IterateToNext(); }
-    operator UBOOL() { return Field != 0; }
-    void operator++() { Field = Field->Next; IterateToNext(); }
-    T *operator->() { return (T *)Field; }
-    T *operator*() { return (T *)Field; }
-    __declspec(noinline) void IterateToNext()      // RVA 0xc2380
-    {
-        while (Struct) {
-            while (Field) {
-                if (Field->Class->ClassCastFlags & 0x4000)
-                    return;
-                Field = Field->Next;
-            }
-            Struct = (UStruct *)Struct->SuperField;
-            if (Struct)
-                Field = Struct->Children;
-        }
-    }
-    UStruct *Struct;
-    UField *Field;
-};
-
 // RVA 0xc2150.
 template <class T> __declspec(noinline) T *FindField(UStruct *Owner, const TCHAR *FieldName)
 {
@@ -371,6 +345,8 @@ public:
     __declspec(noinline) void Shrink() { FArray::Shrink(sizeof(T)); }
 };
 
+#include "versus_core_name_table.h"
+
 // 0x28-byte element whose destructor is retail 0xc39d0 (name unknown).
 struct UnnamedElement_c39d0
 {
@@ -399,7 +375,7 @@ void Driver_c0d50(TArray<UnnamedElement_90> *A)
 void *operator new(unsigned int Size);
 void Driver_c0b90()
 {
-    Escape(&FName_Names);
+    Escape(&FName::Names);
     // Retail reaches Notify only through the vtable; building an object emits it.
     Escape(new UAnimNotify_Script);
 }

@@ -5,6 +5,7 @@
 #include "versus_name_registry.h"
 #include "versus_app_memzero.h"
 #include "versus_core_archive.h"
+#include "versus_core_name_table.h"
 
 class FOutputDevice;
 extern FOutputDevice *GNull;
@@ -90,8 +91,8 @@ void SaveNamesToFile()
     FArchive *Ar = GFileManager->CreateFileWriter(L"FNames.txt", 4, GNull, 0);
     if (!Ar)
         return;
-    for (INT i = 0; i < FName_Names.Num(); i++) {
-        FNameEntry *Entry = FName_Names(i);
+    for (INT i = 0; i < FName::Names.Num(); i++) {
+        FNameEntry *Entry = FName::Names(i);
         if (!Entry)
             continue;
         DWORD Flags = Entry->Flags;

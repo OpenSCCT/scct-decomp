@@ -76,7 +76,7 @@ Rehash:
         }
     }
     if (appStricmp(*ClassName, L"Mesh") == 0) {
-        ClassName = NAME_MeshAlias;
+        ClassName = NAME_LodMesh;
         goto Rehash;
     }
     return -1;
@@ -92,14 +92,14 @@ UObject *ULinkerLoad::CreateExport(INT Index)
             INT Import = -Export.ClassIndex - 1;
             if (Import >= 0 && Import < ImportMap.Num()) {
                 FObjectImport &ClassImport = ImportMap(-Export.ClassIndex - 1);
-                if (ClassImport.ObjectName == NAME_Unk3BE
-                    || ClassImport.ObjectName == NAME_Unk3BF)
+                if (ClassImport.ObjectName == NAME_KMeshProps
+                    || ClassImport.ObjectName == NAME_KarmaParamsSkel)
                     return 0;
             }
             LoadClass = UClass::StaticClass();
         }
         if (LoadClass->GetFName() == NAME_Camera
-            || LoadClass->GetFName() == NAME_UnkA3)
+            || LoadClass->GetFName() == NAME_PlayerInput)
             return 0;
         Preload(LoadClass);
         UObject *ThisParent = Export.PackageIndex ? IndexToObject(Export.PackageIndex) : LinkerRoot;

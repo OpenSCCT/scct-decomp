@@ -9,6 +9,8 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_memory.h"
+#include "versus_timing.h"
+#include "versus_travel_globals.h"
 
 struct LARGE_INTEGER {
     DWORD LowPart;
@@ -17,7 +19,6 @@ struct LARGE_INTEGER {
 extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
 extern "C" __declspec(dllimport) void __cdecl srand(unsigned int Seed);
 
-extern UBOOL GTimestamp;        // non-zero when the performance counter stands in for rdtsc
 extern FOutputDevice *GError;
 extern UObject *GObjTransientPkg;
 // The array of all live objects, with the accessors the iterator uses.
@@ -207,7 +208,6 @@ public:
 
 // Globals of the engine. The names are invented except GEngineStats.
 extern FMemStack GEngineMem;
-extern FTravelListener *GTravelListener;
 extern INT GUnknown_10c8bbf4;
 extern FEngineStats GEngineStats;
 extern FStatGraph *GStatGraph;

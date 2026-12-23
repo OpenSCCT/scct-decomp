@@ -41,7 +41,7 @@ extern INT DefaultSoundLocation;
 // UGUIScrollBarBase::eventAlignThumb
 __declspec(noinline) void UGUIScrollBarBase::eventAlignThumb()
 {
-    ProcessEvent(FindFunctionChecked(FName(0xcf6c), 0), 0, 0);
+    ProcessEvent(FindFunctionChecked(NAME_AlignThumb, 0), 0, 0);
 }
 
 // UGUIController::PlaySound

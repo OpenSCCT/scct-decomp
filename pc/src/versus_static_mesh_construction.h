@@ -6,6 +6,7 @@
 #define VERSUS_STATIC_MESH_CONSTRUCTION_H
 
 #include "versus_object_construction.h"
+#include "versus_cache_ids.h"
 
 class FArchive;
 
@@ -47,7 +48,6 @@ struct FElement_18 { BYTE unk_0[0x18]; };
 #pragma pack(push, 4)
 
 // The next cache identifier; each cached resource takes one.
-extern unsigned __int64 GCacheIdCounter;
 
 inline unsigned __int64 MakeCacheId(DWORD Kind)
 {

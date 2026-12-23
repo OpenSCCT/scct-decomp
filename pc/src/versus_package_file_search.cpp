@@ -5,6 +5,7 @@
 #include "versus_array_storage.h"
 #include "versus_core_guid_text.h"
 #include "versus_core_archive.h"
+#include "versus_localize_globals.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -105,7 +106,6 @@ struct FPlatformInfo_46cc {
 extern FPlatformInfo_46cc *GPlatformInfo;
 
 extern TCHAR UserPath[];                // the user's own folder, or empty
-extern TCHAR LocalizeDefaultLanguage[];
 
 inline UBOOL FileExists(const TCHAR *Filename)
 {

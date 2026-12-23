@@ -43,6 +43,7 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT Count)
 #include "versus_malloc.h"
 #include "versus_core_guid.h"
 #include "versus_core_archive.h"
+#include "versus_core_names.h"
 
 template <class T> inline void Exchange(T &A, T &B)
 {
@@ -179,6 +180,14 @@ public:
     }
 };
 
+#include "versus_core_name_table.h"
+
+// FName::GetMaxNames
+inline INT FName::GetMaxNames() { return Names.Num(); }
+
+// FName::GetEntry
+inline FNameEntry *FName::GetEntry(INT InIndex) { return Names(InIndex); }
+
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
@@ -224,30 +233,6 @@ protected:
 template <class TK, class TI> class TMap : public TMapBase<TK, TI> {
 };
 
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[64];
-};
-extern TArray<FNameEntry *> FName_Names;
-
-enum EName { NAME_None = 0, NAME_Warning = 0x237 };
-
-class FName {
-public:
-    FName() {}
-    FName(EName InIndex) : Index(InIndex) {}
-    const TCHAR *operator*() const { return FName_Names(Index)->Name; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    INT GetIndex() const { return Index; }
-    DWORD GetFlags() const { return FName_Names(Index)->Flags; }
-    void SetFlags(DWORD Flags) const { FName_Names(Index)->Flags |= Flags; }
-    static INT GetMaxNames() { return FName_Names.Num(); }
-    static FNameEntry *GetEntry(INT i) { return FName_Names(i); }
-
-    INT Index;
-};
 
 class FOutputDevice {
 public:

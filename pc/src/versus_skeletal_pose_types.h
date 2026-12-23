@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_object.h"
 #include "versus_malloc.h"
+#include "versus_timing.h"
 
 typedef __int64 SQWORD;
 
@@ -533,7 +534,6 @@ typedef char USkeletalMesh_size[sizeof(USkeletalMesh) == 0x2c0 ? 1 : -1];
 typedef char USkeletalMeshInstance_size[sizeof(USkeletalMeshInstance) == 0x36c ? 1 : -1];
 
 // The frame counter that dates cached bones and collision points.
-extern SQWORD GFrameCounter;
 
 struct FAnimRep {
     FName AnimSequence;

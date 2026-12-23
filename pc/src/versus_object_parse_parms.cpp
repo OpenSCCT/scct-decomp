@@ -13,7 +13,7 @@ void __stdcall ParseParms(UObject *Object, const TCHAR *Parms)
 {
     if (!Parms)
         return;
-    for (TFieldIterator<UProperty> It(Object->GetClass()); It; ++It) {
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Object->GetClass()); It; ++It) {
         // Properties of the object class itself keep their values.
         if (It->GetOuter() != &UObject_PrivateStaticClass) {
             FString Value;

@@ -1,6 +1,7 @@
 // versus_app_directories.cpp -- the program's folder and the name of its package
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_app_instance.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -13,8 +14,6 @@ extern "C" __declspec(dllimport) DWORD __stdcall GetModuleFileNameW(void *Module
 inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Source) { return wcscpy(Dest, Source); }
 inline TCHAR *appStrchr(const TCHAR *Text, INT Character) { return wcschr(Text, Character); }
-
-extern void *hInstance;
 
 // The function's own buffer, declared outside it so that the link names it.
 extern TCHAR BaseDirResult[256];

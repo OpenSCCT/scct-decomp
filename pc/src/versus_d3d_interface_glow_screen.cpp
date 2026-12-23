@@ -2,10 +2,7 @@
 // the shared effect texture glow and darkens the screen's texture by the result
 #include "versus_build.h"
 #include "versus_d3d_interface.h"
-
-extern INT dat_10c78b5c;
-extern INT dat_10c78ba8;
-extern INT dat_10c78bc0;
+#include "versus_d3d_shadow_globals.h"
 
 // A corner of a rectangle with one set of texture coordinates.
 struct FGlowVertex {
@@ -21,15 +18,15 @@ void FD3DRenderInterface::GlowHeat(INT SizeX, INT SizeY)
     FScreenRect Screen(0, 0, RenDev->BackBufferWidth, RenDev->BackBufferHeight);
     GlowPass(RenDev->unk_30fb8, RenDev->unk_30e5c, RenDev->unk_30e24, 0.8941f, 0, &Screen, 0,
         &Screen);
-    FScreenRect BlurRect(0, 0, dat_10c78b5c, dat_10c78ba8);
+    FScreenRect BlurRect(0, 0, unk_10c78b5c, GBlurHeight);
     Blur(RenDev->GlowTextures[1], RenDev->unk_30e5c, RenDev->GlowTextures[2], &BlurRect,
-        &FScreenRect(0, 0, dat_10c78bc0, dat_10c78ba8), &Screen);
+        &FScreenRect(0, 0, GBlurWidth, GBlurHeight), &Screen);
     Blur(RenDev->GlowTextures[3], RenDev->GlowTextures[2], RenDev->GlowTextures[4], 0, 0, 0);
     Blur(RenDev->GlowTextures[5], RenDev->GlowTextures[4], RenDev->GlowTextures[6], 0, 0, 0);
     Blur(RenDev->GlowTextures[7], RenDev->GlowTextures[6], RenDev->GlowTextures[8], 0, 0, 0);
 
     if (RenDev->unk_30e8c) {
-        FScreenRect Rect(0, 0, dat_10c78bc0, dat_10c78bc0);
+        FScreenRect Rect(0, 0, GBlurWidth, GBlurWidth);
         DrawToTexture(RenDev->unk_30e8c, RenDev->unk_30e5c);
         CombineGlow(RenDev->unk_30e8c, RenDev->GlowTextures[2], RenDev->GlowTextures[4],
             RenDev->GlowTextures[6], RenDev->GlowTextures[8], &Rect, 0, 0, 0, 0, 1);

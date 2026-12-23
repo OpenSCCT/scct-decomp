@@ -9,6 +9,7 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 #include "versus_core_globals.h"
+#include "versus_object_globals.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -261,8 +262,6 @@ public:
     virtual void Load() = 0;
     virtual void Unload() = 0;
 };
-
-extern UBOOL GLazyLoad;
 
 template <class T> class TLazyArray : public TArray<T>, public FLazyLoader
 {

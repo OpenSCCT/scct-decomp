@@ -4,6 +4,7 @@
 // The functions of the units at the addresses given, under the names the handler calls them by.
 // They give it retail's register conventions. Never a unit of its own.
 #include "versus_net_pending_level_text.h"
+#include "versus_localize_globals.h"
 
 extern "C" __declspec(dllimport) unsigned long __cdecl wcstoul(const TCHAR *Text, TCHAR **End,
                                                                int Base);
@@ -29,7 +30,6 @@ inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src
 inline INT appStrlen(const TCHAR *Text) { return (INT)wcslen(Text); }
 
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
-extern TCHAR GTrue[];                       // localized "True"
 
 // 0x12210
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FString &Value)

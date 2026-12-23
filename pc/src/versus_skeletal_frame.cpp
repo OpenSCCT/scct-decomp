@@ -1,6 +1,7 @@
 // versus_skeletal_frame.cpp -- poses every bone of a skeletal mesh instance
 #include "versus_skeletal_frame_types.h"
 #include "versus_app_memzero.h"
+#include "versus_timing.h"
 
 FQuat RotatorToQuat(const FRotator &Rotation);              // 0x52df0
 FQuat FMatrixToQuat(const FMatrix &Matrix);                 // 0x530c0
@@ -19,7 +20,6 @@ struct LARGE_INTEGER {
 };
 extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
 
-extern UBOOL GTimestamp;        // non-zero when the performance counter stands in for rdtsc
 extern DWORD GFrameCycles;
 
 // The processor clock. Its result is left in EAX by rdtsc.

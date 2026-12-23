@@ -131,8 +131,8 @@ void UObject::ProcessEvent(UFunction *Function, void *Parms, void *Result)
 // definition in another object) is open.
 UBOOL UObject::IsProbing(FName ProbeName)
 {
-    return ProbeName.Index < NAME_PROBEMIN
-        || ProbeName.Index >= NAME_PROBEMAX
+    return ProbeName.Index < NAME_ProbeFirst
+        || ProbeName.Index >= NAME_ProbeEnd
         || !StateFrame
-        || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.Index - NAME_PROBEMIN)));
+        || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.Index - NAME_ProbeFirst)));
 }

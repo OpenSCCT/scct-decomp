@@ -2,7 +2,7 @@
 #include "versus_input_commands.h"
 
 // Retail walks a class with a second iterator here, one that asks IsA of every field where
-// TFieldIterator<UProperty> tests a class flag. Name invented.
+// TFieldIterator<UProperty, CLASS_IsAUProperty> tests a class flag. Name invented.
 class FPropertyWalker {
 public:
     FPropertyWalker(UStruct *InStruct)

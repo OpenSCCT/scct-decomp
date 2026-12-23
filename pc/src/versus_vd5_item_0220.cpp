@@ -6,20 +6,7 @@
 //          (this in ESI). Event names not recovered; EName indices kept.
 // 0xee0c0: FString::FString(const ANSICHAR*), with ANSI_TO_TCHAR expanded.
 #include "versus_ansi_fstring.h"
-
-enum EName {
-    NAME_Unnamed_B19 = 0xb19,
-    NAME_Unnamed_C90 = 0xc90,
-    NAME_Unnamed_D3D = 0xd3d,
-    NAME_Unnamed_F86 = 0xf86,
-};
-
-class FName {
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-};
+#include "versus_core_names.h"
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -83,7 +70,7 @@ void UnnamedClass_edef0::eventUnnamed_edef0(INT A, const FString &S, INT B)
     Parms.A = A;
     Parms.S = S;
     Parms.B = B;
-    ProcessEvent(FindFunctionChecked(FName(NAME_Unnamed_D3D)), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_Broadcast), &Parms);
 }
 
 void UnnamedClass_edef0::eventUnnamed_edf80(const FString &S, INT B)
@@ -94,7 +81,7 @@ void UnnamedClass_edef0::eventUnnamed_edf80(const FString &S, INT B)
     } Parms;
     Parms.S = S;
     Parms.B = B;
-    ProcessEvent(FindFunctionChecked(FName(NAME_Unnamed_C90)), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_ServerTravel), &Parms);
 }
 
 void UnnamedClass_edef0::eventUnnamed_ee010(INT A, const FString &S, INT B)
@@ -107,12 +94,12 @@ void UnnamedClass_edef0::eventUnnamed_ee010(INT A, const FString &S, INT B)
     Parms.A = A;
     Parms.S = S;
     Parms.B = B;
-    ProcessEvent(FindFunctionChecked(FName(NAME_Unnamed_F86)), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_SetProgressMessage), &Parms);
 }
 
 void UnnamedClass_edef0::eventUnnamed_ee0a0()
 {
-    ProcessEvent(FindFunctionChecked(FName(NAME_Unnamed_B19)), 0);
+    ProcessEvent(FindFunctionChecked(NAME_ShowUpgradeMenu), 0);
 }
 
 // Scaffolding for the link, not part of the unit.

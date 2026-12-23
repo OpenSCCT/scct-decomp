@@ -1,8 +1,8 @@
 // versus_uobject_static_init.cpp -- the object system's start-up
 #include "versus_core_misc.h"
+#include "versus_object_globals.h"
 
 // Names the engine registers in a fixed order.
-const EName NAME_TransientPackage = (EName)0x6b;
 
 template<class T> class TObjectList {
 public:
@@ -64,9 +64,6 @@ public:
     }
 };
 
-extern UBOOL GShowConflicts;
-extern UBOOL GNoGarbageCollection;
-
 // UObject::StaticInit
 __declspec(noinline) void UObject::StaticInit()
 {
@@ -77,7 +74,7 @@ __declspec(noinline) void UObject::StaticInit()
         GObjHash[i] = 0;
     GObjInitialized = 1;
     ProcessRegistrants();
-    GObjTransientPkg = new(0, NAME_TransientPackage) UPackage;
+    GObjTransientPkg = new(0, NAME_Transient) UPackage;
     GObjTransientPkg->AddToRoot();
 }
 

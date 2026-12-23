@@ -5,6 +5,7 @@
 
 #include "campaign_import_GUID.h"
 #include "versus_core_config_cache.h"
+#include "versus_timing.h"
 
 typedef long HRESULT;
 
@@ -199,7 +200,5 @@ struct IDirect3D8 {
 };
 
 extern "C" IDirect3D8 *__stdcall Direct3DCreate8(DWORD SDKVersion);
-
-extern DOUBLE GSecondsPerCycle;
 
 #endif // VERSUS_HARDWARE_CONFIG_DEFAULTS_H

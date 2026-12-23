@@ -1,13 +1,12 @@
 // versus_gameservice_group_answer.cpp -- the service's answer to a group of numbers
 #include "versus_gameservice_match.h"
+#include "versus_ubi_globals.h"
 
 extern "C" {
 __declspec(dllimport) int __cdecl sprintf(char *Dest, const char *Format, ...);
 unsigned int __cdecl strlen(const char *Text);
 int __cdecl strcmp(const char *A, const char *B);
 }
-
-extern ANSICHAR GServiceVersion[];      // 0x10c91240
 
 enum { GROUP_Ladder = 1, GROUP_Empty = 4 };
 enum { LOGON_Failed = 1, LOGON_OldVersion = 0x5e };     // NotifyLogonEvent's argument

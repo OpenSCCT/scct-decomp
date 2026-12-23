@@ -12,15 +12,11 @@
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
 #include "versus_core_unknown.h"
+#include "versus_travel_globals.h"
+#include "versus_core_names.h"
 
 typedef unsigned int UINT;
 typedef unsigned int size_t;
-
-enum EName {
-    NAME_None = 0,
-    NAME_ScriptWarning = 0x24c,
-    NAME_TravelError = 0x1411
-};
 
 enum ETravelType {
     TRAVEL_Absolute = 0,
@@ -79,23 +75,7 @@ public:
     const T &operator()(INT i) const { return ((const T *)Data)[i]; }
 };
 
-struct FNameEntry {
-    INT   Index;
-    DWORD Flags;
-};
-
-struct FName {
-    INT Index;
-    FName() {}
-    FName(EName InIndex) : Index(InIndex) {}
-
-    static UBOOL Initialized;
-    static FNameEntry **Names;
-    static UBOOL SafeSuppressed(EName Index)
-    {
-        return Initialized && (Names[Index]->Flags & 0x1000);
-    }
-};
+#include "versus_core_name_table.h"
 
 class __declspec(novtable) FOutputDevice {
 public:
@@ -278,11 +258,9 @@ public:
     {
         struct { BYTE Reason; } Parms;
         Parms.Reason = Reason;
-        ProcessEvent(FindFunctionChecked(NAME_TravelError, 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN, 0), &Parms, 0);
     }
 };
-
-extern UTravelNotify  *GTravelNotifyObject; // 0x10c9253c
 
 // Neutral name: 0x48-byte travel launcher object constructed in execClientTravel (0x10a84060).
 class FTravelLauncher {
@@ -310,8 +288,6 @@ public:
 
     FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItems, ETravelType InTravelType, UEngine *InEngine, UBOOL bExtra);
 };
-
-extern FTravelLauncher *GTravelLauncher; // 0x10c8bbf4
 
 class AActor : public UObject {
 public:
@@ -478,8 +454,8 @@ __declspec(noinline) INT LogHelperCall(BYTE *A, BYTE *B)
 
 __declspec(noinline) void FOutputDevice::Log(const TCHAR *S)
 {
-    if (!FName::SafeSuppressed(NAME_ScriptWarning))
-        Serialize(S, NAME_ScriptWarning);
+    if (!FName::SafeSuppressed(NAME_Log))
+        Serialize(S, NAME_Log);
     if (!LogHelperCall(GLogHelperA, GLogHelperB))
         Flush();
 }

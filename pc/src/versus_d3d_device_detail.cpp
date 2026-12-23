@@ -49,10 +49,6 @@ const DWORD VENDOR_Nvidia = 0x10de;
 const INT SHADOWFORMAT_D16 = 80;            // D3DFMT_D16
 
 // The shadow map settings. The names are invented; the format global holds a D3DFORMAT, 21 or 80.
-extern INT GShadowMapSize;
-extern INT GShadowBlurSize;
-extern INT GShadowDetail;
-extern INT GShadowMapPitch;
 
 // UD3DRenderDevice::GetVideoMemory: megabytes of texture or local video memory, whichever is
 // smaller, rounded up to a power of two.

@@ -5,6 +5,7 @@
 
 #include "versus_core_objects.h"
 #include "versus_core_archive.h"
+#include "versus_core_name_table.h"
 
 // Walks every live object; expanded in place by the constructor below.
 class FRawObjectIterator {
@@ -40,9 +41,9 @@ FArchiveTagUsed::FArchiveTagUsed() : Context(0)
     GSerializedObject_10c925fc = 0;
     for (FRawObjectIterator It; It; ++It)
         It->SetFlags(RF_Unreachable | RF_TagGarbage);
-    for (INT i = 0; i < FName_Names.Num(); i++)
-        if (FName_Names(i))
-            FName_Names(i)->Flags |= RF_Unreachable;
+    for (INT i = 0; i < FName::Names.Num(); i++)
+        if (FName::Names(i))
+            FName::Names(i)->Flags |= RF_Unreachable;
 }
 
 // Scaffolding for the link, not part of the unit.

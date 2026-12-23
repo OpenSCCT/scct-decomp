@@ -4,6 +4,7 @@
 // convention. noinline stands for the callers this link does not have. Never a unit of its own.
 
 #include "versus_name_registry.h"
+#include "versus_core_name_table.h"
 
 DWORD appStrihash(const TCHAR *Data);
 
@@ -15,17 +16,17 @@ inline INT appStrcmp(const TCHAR *A, const TCHAR *B)
 // FName::Hardcode
 __declspec(noinline) void FName::Hardcode(FNameEntry *AutoName)
 {
-    for (INT i = FName_Names.Num(); i <= AutoName->Index; i++)
-        FName_Names(FName_Names.AddInline(1)) = 0;
+    for (INT i = FName::Names.Num(); i <= AutoName->Index; i++)
+        FName::Names(FName::Names.AddInline(1)) = 0;
 
-    if (FName_Names(AutoName->Index)
-        && appStrcmp(FName_Names(AutoName->Index)->Name, AutoName->Name) == 0) {
+    if (FName::Names(AutoName->Index)
+        && appStrcmp(FName::Names(AutoName->Index)->Name, AutoName->Name) == 0) {
         GMalloc->Free(AutoName);
         return;
     }
-    FName_Names(AutoName->Index) = AutoName;
+    FName::Names(AutoName->Index) = AutoName;
 
     INT Hash = appStrihash(AutoName->Name) & 4095;
-    AutoName->HashNext = FName_NameHash[Hash];
-    FName_NameHash[Hash] = AutoName;
+    AutoName->HashNext = FName::NameHash[Hash];
+    FName::NameHash[Hash] = AutoName;
 }

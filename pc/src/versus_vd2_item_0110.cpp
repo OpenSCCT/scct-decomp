@@ -8,7 +8,7 @@
 // byte for byte (0xf6b0, 0x3b590, 0x1ff70, 0xa32b0, 0xa3320, 0xa3370).
 // 0x1d1a0 is plain __stdcall in retail (callee pops, no LTCG register use).
 #include "versus_build.h"
-#include "versus_name.h"
+#include "versus_core_names.h"
 #include "versus_malloc.h"
 
 class FArray
@@ -45,6 +45,8 @@ public:
     void Remove(INT Index, INT Count = 1);
     ~TArray();
 };
+
+#include "versus_core_name_table.h"
 
 // Out of line in retail: 0x109a3320 for TArray<FUnnamedEntry_14>.
 template<class T> void TArray<T>::Remove(INT Index, INT Count)
@@ -132,9 +134,6 @@ UnnamedClass_1d130::~UnnamedClass_1d130()
 }
 
 // ---- 0x1d1e0: make a unique object name ----
-extern TArray<FNameEntry *> FName_Names;         // 0x10cc9e5c, FName::Names
-extern TArray<INT> FName_Available;              // 0x10cc9e68, FName::Available
-extern FNameEntry *FName_NameHash[4096];         // 0x10c7d4d8, FName::NameHash
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern DWORD GCRCTable[256];                    // 0x10c78cd0
 inline TCHAR appToUpper(TCHAR c)
@@ -177,11 +176,11 @@ FName::FName(const TCHAR *Name, EFindName FindType)
         return;
     }
     INT iHash = appStrihash(Name) & 4095;
-    for (FNameEntry *Hash = FName_NameHash[iHash]; Hash; Hash = Hash->HashNext) {
+    for (FNameEntry *Hash = FName::NameHash[iHash]; Hash; Hash = Hash->HashNext) {
         if (_wcsicmp(Name, Hash->Name) == 0) {
             Index = Hash->Index;
             if (FindType == FNAME_Intrinsic)
-                FName_Names(Index)->Flags |= RF_Native;
+                FName::Names(Index)->Flags |= RF_Native;
             return;
         }
     }
@@ -189,15 +188,15 @@ FName::FName(const TCHAR *Name, EFindName FindType)
         Index = 0;
         return;
     }
-    if (FName_Available.Num()) {
-        Index = FName_Available(FName_Available.Num() - 1);
-        FName_Available.FArray::Remove(FName_Available.Num() - 1, 1, sizeof(INT));
+    if (FName::Available.Num()) {
+        Index = FName::Available(FName::Available.Num() - 1);
+        FName::Available.FArray::Remove(FName::Available.Num() - 1, 1, sizeof(INT));
     } else {
-        Index = FName_Names.Add(1, sizeof(FNameEntry *));
+        Index = FName::Names.Add(1, sizeof(FNameEntry *));
     }
-    FName_Names(Index) = FName_NameHash[iHash] = AllocateNameEntry(Name, Index, 0, FName_NameHash[iHash]);
+    FName::Names(Index) = FName::NameHash[iHash] = AllocateNameEntry(Name, Index, 0, FName::NameHash[iHash]);
     if (FindType == FNAME_Intrinsic)
-        FName_Names(Index)->Flags |= RF_Native;
+        FName::Names(Index)->Flags |= RF_Native;
 }
 
 class UObject
@@ -212,7 +211,7 @@ public:
     UObject *Outer;
     DWORD ObjectFlags;
     FName Name;          // +0x20
-    const TCHAR *GetName() { return FName_Names(Name.Index)->Name; }
+    const TCHAR *GetName() { return FName::Names(Name.Index)->Name; }
 };
 class UClass : public UObject {};
 
@@ -248,4 +247,4 @@ void Escape(void *);
 void Driver_1d1a0(INT Item) { Escape(&GUnnamedList_10cc9ea4); UnnamedListAdd_1d1a0(Item); }
 void Driver_1d1c0(INT *P) { Escape(&GUnnamedList_10cc9ea4); UnnamedListRemove_1d1c0(P[0]); UnnamedListRemove_1d1c0(P[1]); }
 void Driver_1d130(UnnamedClass_1d130 *P) { P->~UnnamedClass_1d130(); }
-void Driver_1d1e0(UClass *C, FName *Out) { Escape(&GUniqueNameCounter); Escape(&FName_Names); *Out = MakeUniqueObjectName(C); }
+void Driver_1d1e0(UClass *C, FName *Out) { Escape(&GUniqueNameCounter); Escape(&FName::Names); *Out = MakeUniqueObjectName(C); }

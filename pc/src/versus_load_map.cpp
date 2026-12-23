@@ -1,11 +1,11 @@
 // versus_load_map.cpp -- UGameEngine::LoadMap
 #include "versus_load_map_layout.h"
 #include "versus_core_globals.h"
+#include "versus_localize_globals.h"
+#include "versus_travel_globals.h"
 
 // Globals of the engine; names inferred from their use.
 extern INT GPendingFlushCount;              // 0x10c92470
-extern double GTravelStartTime;             // 0x10c92478
-extern TCHAR LocalizeDefaultLanguage[];
 extern TArray<BYTE> GArray_cbcdcc;          // 0x10cbcdcc
 extern UClass *GSortedClass_c92424;
 extern UClass *GSortedClass_c9242c;
@@ -164,21 +164,21 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
 
         // Search the script classes for four of their members. Nothing is done with what is found.
         {
-            for (TFieldIterator<UProperty> It(FindObject<UClass>(AActor::StaticClass()->GetOuter(),
+            for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(FindObject<UClass>(AActor::StaticClass()->GetOuter(),
                                                                  NAME_None, NAME_None, NAME_Actor));
                  It; ++It)
                 if (appStricmp(It->GetName(), L"Owner") == 0)
                     ;
         }
         {
-            for (TFieldIterator<UProperty> It(FindObject<UClass>(AActor::StaticClass()->GetOuter(),
+            for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(FindObject<UClass>(AActor::StaticClass()->GetOuter(),
                                                                  NAME_None, NAME_None, NAME_Actor));
                  It; ++It)
                 if (appStricmp(It->GetName(), L"TimerCounter") == 0)
                     ;
         }
         {
-            for (TFieldIterator<UProperty> It(
+            for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(
                      FindObject<UClass>(APlayerController::StaticClass()->GetOuter(), NAME_None,
                                         NAME_None, NAME_PlayerController));
                  It; ++It)
@@ -186,7 +186,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
                     ;
         }
         {
-            for (TFieldIterator<UProperty> It(FindObject<UClass>(APawn::StaticClass()->GetOuter(),
+            for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(FindObject<UClass>(APawn::StaticClass()->GetOuter(),
                                                                  NAME_None, NAME_None, NAME_Pawn));
                  It; ++It)
                 if (appStricmp(It->GetName(), L"Health") == 0)

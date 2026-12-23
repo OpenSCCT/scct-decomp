@@ -5,9 +5,9 @@
 // versus_vector_array_archive.cpp, versus_vd3_item_0314.cpp and versus_vd3_item_0350.cpp.
 #include "versus_vertex_mesh_archive_types.h"
 #include "versus_compact_index.inl"
+#include "versus_cache_ids.h"
 
 extern const TCHAR ArrayArchiveTag[];
-extern unsigned __int64 GCacheIdCounter;
 
 inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 inline FArchive &operator<<(FArchive &Ar, FMeshVert &V) { return Ar << V.Packed; }

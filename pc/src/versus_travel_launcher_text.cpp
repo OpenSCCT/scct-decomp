@@ -49,7 +49,7 @@ bool FTravelLauncher::ReceivedText(UNetConnection *From, const TCHAR *Text)
             Parse(Text, L"pb=", PunkBuster);
             Parse(Text, L"mapname=", MapName);
             Parse(Text, L"servername=", ServerName);
-            GKnownRoom = Room;
+            GKnownMatch = Room;
             GKnownLobby = Lobby;
             GKnownGroup = Group;
             _server_locked = Locked;

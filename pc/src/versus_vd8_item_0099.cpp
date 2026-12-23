@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_integer_types.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -44,8 +45,6 @@ inline INT appFloor(FLOAT F)
 
 void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
-extern QWORD GNextCacheID; // 0x10c96930
-
 enum ECacheIDBase
 {
     CID_RenderVertices = 0xe1
@@ -53,7 +52,7 @@ enum ECacheIDBase
 
 inline QWORD MakeCacheID(ECacheIDBase Base)
 {
-    return GNextCacheID++ * 0x100 + Base;
+    return GCacheIdCounter++ * 0x100 + Base;
 }
 
 struct FVector

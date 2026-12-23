@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_globals.h"
+#include "versus_timing.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
 
@@ -106,7 +107,6 @@ void NoLog()
 
 // Scaffolding for the driver: three functions that keep a double local.
 void Escape(DOUBLE *Value);
-extern DOUBLE GSecondsPerCycle;
 
 __declspec(noinline) void DoubleUser1()
 {

@@ -1,12 +1,11 @@
 // versus_uobject_load_config.cpp -- an object's configured properties, read from their files
 #include "versus_core_class.h"
+#include "versus_ubi_globals.h"
 
 // Retail keeps these texts in writable data, apart from the pooled literals.
 TCHAR UserAccountsFolder[] = L"UbiAccounts";
 TCHAR UserAccountsPathFormat[] = L"%s\\UbiAccounts";
 TCHAR ConfigArrayFormat[] = L"%s[%i]";
-
-extern TCHAR GUbiAccountsDir[];
 
 // UObject::LoadConfig
 void UObject::LoadConfig(UBOOL bPropagate, UClass *InClass, const TCHAR *InFilename)
@@ -26,7 +25,7 @@ void UObject::LoadConfig(UBOOL bPropagate, UClass *InClass, const TCHAR *InFilen
     if (wcsstr(Filename, UserAccountsFolder))
         appSprintf(Filename, UserAccountsPathFormat, GUbiAccountsDir);
 
-    for (TFieldIterator<UProperty> It(InClass); It; ++It) {
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(InClass); It; ++It) {
         if (!(It->PropertyFlags & CPF_Config))
             continue;
         UClass *Base = InClass;

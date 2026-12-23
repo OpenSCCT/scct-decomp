@@ -39,20 +39,6 @@ typedef char USystemSizeCheck[sizeof(USystem) == 0x84 ? 1 : -1];
 #define STRUCT_OFFSET(type, member) ((INT)&((type *)0)->member)
 static const DWORD RF_Public = 4;
 static const DWORD CPF_Config = 0x4000;
-static const EName NAME_Formats = (EName)44;
-static const EName NAME_StrProperty0 = (EName)45;
-static const EName NAME_Description = (EName)46;
-static const EName NAME_InContextCommand = (EName)47;
-static const EName NAME_OutOfContextCommand = (EName)48;
-static const EName NAME_PurgeCacheDays = (EName)49;
-static const EName NAME_SavePath = (EName)50;
-static const EName NAME_CachePath = (EName)51;
-static const EName NAME_CacheExt = (EName)52;
-static const EName NAME_Paths = (EName)53;
-static const EName NAME_Platform = (EName)54;
-static const EName NAME_SpecificPackage = (EName)55;
-static const EName NAME_useAlternateTimer = (EName)260;
-static const EName NAME_Options = (EName)960;
 
 void UFactory::StaticConstructor()
 {

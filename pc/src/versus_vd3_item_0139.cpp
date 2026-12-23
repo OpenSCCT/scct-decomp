@@ -8,6 +8,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_field_iterator.h"
 
 class UObject;
 class UClass;
@@ -521,29 +522,22 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-template <class T> class TFieldIterator
+template <class T, DWORD ClassFlag>
+void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
-public:
-    UStruct *Struct;
-    UField *Field;
-
-    // RVA 0x3e110
-    void IterateToNext()
+    while (Struct)
     {
-        while (Struct)
+        while (Field)
         {
-            while (Field)
-            {
-                if (Field->IsA(T::StaticClass()))
-                    return;
-                Field = Field->Next;
-            }
-            Struct = Struct->GetInheritanceSuper();
-            if (Struct)
-                Field = Struct->Children;
+            if (Field->IsA(T::StaticClass()))
+                return;
+            Field = Field->Next;
         }
+        Struct = Struct->GetInheritanceSuper();
+        if (Struct)
+            Field = Struct->Children;
     }
-};
+}
 
 // ---------------------------------------------------------------------------
 // Scaffolding for the LTCG link, not part of the unit.

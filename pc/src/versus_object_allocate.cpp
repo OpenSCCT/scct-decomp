@@ -1,6 +1,7 @@
 // versus_object_allocate.cpp -- makes room for a new object, or takes over one of the same name
 
 #include "versus_struct_linking.h"
+#include "versus_object_globals.h"
 
 enum {
     CLASS_Abstract = 0x1,
@@ -12,9 +13,6 @@ enum {
     RF_Transient = 0x4000,
     RF_Keep = 0xc000100             // the flags an object keeps when a new one takes its place
 };
-
-extern INT GRegistrationDepth;
-extern UBOOL GShowConflicts;
 
 // The packages' class.
 class UPackage : public UObject {

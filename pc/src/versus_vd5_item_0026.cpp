@@ -12,6 +12,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
+#include "versus_clipping_planes.h"
 
 typedef long HRESULT;
 typedef unsigned int size_t;
@@ -119,8 +120,6 @@ public:
     IDirect3DDevice8 *Direct3DDevice8;             // 0x46a4
     UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 };
-
-extern FLOAT NEAR_CLIPPING_PLANE;                  // 0x10c73b08
 
 // ---- Stand-ins: callees from other /GL units, defined only for their
 // ---- link-time calling conventions. Not part of the unit.
@@ -235,7 +234,7 @@ UBOOL UD3DRenderDevice::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
     else if (ParseCommand(&Cmd, L"NEARCLIP"))
     {
         if (appStrcmp(Cmd, L"") != 0)
-            NEAR_CLIPPING_PLANE = appAtof(Cmd);
+            GNearClippingPlane = appAtof(Cmd);
         return 1;
     }
     else if (ParseCommand(&Cmd, L"D3DRESOURCES"))
@@ -284,7 +283,7 @@ void Escape(void *);
 inline void *operator new(size_t, void *Mem) { return Mem; }
 UBOOL Driver_5dd90(void *Mem, const TCHAR *Cmd, FOutputDevice &Ar)
 {
-    Escape(&NEAR_CLIPPING_PLANE); Escape(&GMalloc); Escape(&GLogFilterActive);
+    Escape(&GNearClippingPlane); Escape(&GMalloc); Escape(&GLogFilterActive);
     FExec *E = new (Mem) UD3DRenderDevice;
     Escape(E);
     return E->Exec(Cmd, Ar);

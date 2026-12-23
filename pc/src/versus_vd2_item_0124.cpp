@@ -6,6 +6,8 @@
 //   0x20080 GetLocalizedPackageName              (cdecl, Name on the stack)
 #include "versus_build.h"
 #include "versus_name_registry.h"
+#include "versus_core_name_table.h"
+#include "versus_core_field_iterator.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
@@ -45,20 +47,20 @@ inline INT appStrcmp(const TCHAR *A, const TCHAR *B) { return wcscmp(A, B); }
 void FName::Hardcode(FNameEntry *AutoName)
 {
     // Expand the table if needed.
-    for (INT i = FName_Names.Num(); i <= AutoName->Index; i++)
-        FName_Names(FName_Names.AddInline(1)) = 0;
+    for (INT i = FName::Names.Num(); i <= AutoName->Index; i++)
+        FName::Names(FName::Names.AddInline(1)) = 0;
 
     // A name hardcoded twice: drop the duplicate entry.
-    if (FName_Names(AutoName->Index) && appStrcmp(FName_Names(AutoName->Index)->Name, AutoName->Name) == 0) {
+    if (FName::Names(AutoName->Index) && appStrcmp(FName::Names(AutoName->Index)->Name, AutoName->Name) == 0) {
         GMalloc->Free(AutoName);
         return;
     }
-    FName_Names(AutoName->Index) = AutoName;
+    FName::Names(AutoName->Index) = AutoName;
 
     // Add name to name hash.
     INT iHash = appStrihash(AutoName->Name) & 4095;
-    AutoName->HashNext = FName_NameHash[iHash];
-    FName_NameHash[iHash] = AutoName;
+    AutoName->HashNext = FName::NameHash[iHash];
+    FName::NameHash[iHash] = AutoName;
 }
 
 // RVA 0x1ff70
@@ -69,11 +71,11 @@ FName::FName(const TCHAR *Name, EFindName FindType)
         return;
     }
     INT iHash = appStrihash(Name) & 4095;
-    for (FNameEntry *Hash = FName_NameHash[iHash]; Hash; Hash = Hash->HashNext) {
+    for (FNameEntry *Hash = FName::NameHash[iHash]; Hash; Hash = Hash->HashNext) {
         if (_wcsicmp(Name, Hash->Name) == 0) {
             Index = Hash->Index;
             if (FindType == FNAME_Intrinsic)
-                FName_Names(Index)->Flags |= RF_Native;
+                FName::Names(Index)->Flags |= RF_Native;
             return;
         }
     }
@@ -81,15 +83,15 @@ FName::FName(const TCHAR *Name, EFindName FindType)
         Index = 0;
         return;
     }
-    if (FName_Available.Num()) {
-        Index = FName_Available(FName_Available.Num() - 1);
-        FName_Available.Remove(FName_Available.Num() - 1, 1, sizeof(INT));
+    if (FName::Available.Num()) {
+        Index = FName::Available(FName::Available.Num() - 1);
+        FName::Available.Remove(FName::Available.Num() - 1, 1, sizeof(INT));
     } else {
-        Index = FName_Names.Add(1, sizeof(FNameEntry *));
+        Index = FName::Names.Add(1, sizeof(FNameEntry *));
     }
-    FName_Names(Index) = FName_NameHash[iHash] = AllocateNameEntry(Name, Index, 0, FName_NameHash[iHash]);
+    FName::Names(Index) = FName::NameHash[iHash] = AllocateNameEntry(Name, Index, 0, FName::NameHash[iHash]);
     if (FindType == FNAME_Intrinsic)
-        FName_Names(Index)->Flags |= RF_Native;
+        FName::Names(Index)->Flags |= RF_Native;
 }
 
 // RVA 0x20080: maps a package name to its localization file name, falling
@@ -109,7 +111,7 @@ __declspec(noinline) const TCHAR *GetLocalizedPackageName(FName Name)
     for (FLocalizedPackageRemap *Next = Remap; Next->Name; Remap = ++Next)
         if (Next->Name == Name.Index)
             return Remap->FileName;
-    return FName_Names(Name.Index)->Name;
+    return FName::Names(Name.Index)->Name;
 }
 
 // ---- 0x1fe20: field iterator over a class whose static class sits at
@@ -168,30 +170,26 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-template<class T> class TFieldIterator
+template <class T, DWORD ClassFlag>
+void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
-public:
-    UStruct *Struct;
-    UField *Field;
-    void IterateToNext()
-    {
-        while (Struct) {
-            while (Field) {
-                if (Field->IsA(T::StaticClass()))
-                    return;
-                Field = Field->Next;
-            }
-            Struct = Struct->GetInheritanceSuper();
-            if (Struct)
-                Field = Struct->Children;
+    while (Struct) {
+        while (Field) {
+            if (Field->IsA(T::StaticClass()))
+                return;
+            Field = Field->Next;
         }
+        Struct = Struct->GetInheritanceSuper();
+        if (Struct)
+            Field = Struct->Children;
     }
-};
+}
+
 template class TFieldIterator<UnnamedClass_10cc8610>;
 
 // ---- Scaffolding for the link, not part of the unit ----
 void Escape(void *);
-void Driver_1fe80(FNameEntry *E) { Escape(&FName_Names); Escape(&FName_NameHash); Escape(&GMalloc); FName::Hardcode(E); }
-void Driver_1ff70(FName *Out, const TCHAR *N, EFindName T) { Escape(&FName_Names); Escape(&FName_Available); Escape(&FName_NameHash); new (Out) FName(N, T); }
-const TCHAR *Driver_20080(INT N) { Escape(&FName_Names); FName F; F.Index = N; return GetLocalizedPackageName(F); }
+void Driver_1fe80(FNameEntry *E) { Escape(&FName::Names); Escape(&FName::NameHash); Escape(&GMalloc); FName::Hardcode(E); }
+void Driver_1ff70(FName *Out, const TCHAR *N, EFindName T) { Escape(&FName::Names); Escape(&FName::Available); Escape(&FName::NameHash); new (Out) FName(N, T); }
+const TCHAR *Driver_20080(INT N) { Escape(&FName::Names); FName F; F.Index = N; return GetLocalizedPackageName(F); }
 void Driver_1fe20(TFieldIterator<UnnamedClass_10cc8610> *It) { It->IterateToNext(); Escape(It); }

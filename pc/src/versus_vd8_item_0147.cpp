@@ -251,7 +251,7 @@ UFont *UGUIFont::eventGetFont(INT XRes)
     UGUIFont_eventGetFont_Parms Parms;
     Parms.XRes = XRes;
     Parms.ReturnValue = 0;
-    ProcessEvent(FindFunctionChecked(FName(0xd19c)), &Parms);
+    ProcessEvent(FindFunctionChecked(FName(NAME_GetFont)), &Parms);
     return Parms.ReturnValue;
 }
 

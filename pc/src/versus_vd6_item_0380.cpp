@@ -4,23 +4,10 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
-
-enum EName
-{
-    NAME_None = 0,
-    NAME_PROBEMIN = 0x14c,
-    NAME_PROBEMAX = 0x18c,
-    NAME_GainedChild = 0x14e,
-    NAME_LostChild = 0x14f,
-    NAME_PreBeginPlay = 0x163,
-    NAME_BeginPlay = 0x164,
-    NAME_PostBeginPlay = 0x165,
-    NAME_SetInitialState = 0xa3d,
-    NAME_PostNetBeginPlay = 0xa3e,
-};
 
 enum EClassFlags
 {
@@ -53,14 +40,6 @@ enum EPhysics
 };
 
 enum { INDEX_NONE = -1 };
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
-};
 
 struct FVector
 {
@@ -124,7 +103,7 @@ class ULevel;
 
 struct FStateFrame
 {
-    BYTE unk_0[0x20];
+    BYTE unk_0[0x1c];
     QWORD ProbeMask;
 };
 
@@ -173,10 +152,10 @@ public:
     UFunction *FindFunctionChecked(FName InName, INT Global = 0);
     UBOOL IsProbing(FName ProbeName)
     {
-        return ProbeName.GetIndex() < NAME_PROBEMIN
-            || ProbeName.GetIndex() >= NAME_PROBEMAX
+        return ProbeName.GetIndex() < NAME_ProbeFirst
+            || ProbeName.GetIndex() >= NAME_ProbeEnd
             || !StateFrame
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
     }
 
     static UObject *StaticAllocateObject(UClass *Class, UObject *InOuter, FName Name, DWORD SetFlags,
@@ -319,18 +298,18 @@ public:
 
     void eventLostChild(AActor *Other)
     {
-        if (IsProbing(NAME_LostChild)) {
+        if (IsProbing(NAME_PawnLeavingVolume)) {
             struct { AActor *Other; } Parms;
             Parms.Other = Other;
-            ProcessEvent(FindFunctionChecked(NAME_LostChild), &Parms);
+            ProcessEvent(FindFunctionChecked(NAME_PawnLeavingVolume), &Parms);
         }
     }
     void eventGainedChild(AActor *Other)
     {
-        if (IsProbing(NAME_GainedChild)) {
+        if (IsProbing(NAME_CheckDirectionChange)) {
             struct { AActor *Other; } Parms;
             Parms.Other = Other;
-            ProcessEvent(FindFunctionChecked(NAME_GainedChild), &Parms);
+            ProcessEvent(FindFunctionChecked(NAME_CheckDirectionChange), &Parms);
         }
     }
 };

@@ -4,14 +4,12 @@
 // versus_gameservice_join_match_link.cpp.
 #include "versus_ubi_client_events.h"
 #include "versus_ubi_client_addresses.h"
+#include "versus_known_match.h"
+#include "versus_lan_settings.h"
+#include "versus_ubi_globals.h"
 
 extern INT GMatchAfterLobby;
-extern INT GKnownMatch;                    // these three: the match the player was told of
-extern INT GKnownLobby;
-extern INT GKnownGroup;
-extern INT GServerPort;
 extern FString GServerAddress;
-extern FUbiClient *GUbiClient;
 
 // FUbiClient::JoinMatch
 void FUbiClient::JoinMatch(INT Group, INT Lobby, INT Match, INT bKnown)

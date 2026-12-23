@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "versus_native_subsystem.h"
 #include "windows_dispatch_types.h"
+#include "versus_app_instance.h"
 
 struct HBRUSH__;
 typedef HBRUSH__ *HBRUSH;
@@ -21,7 +22,6 @@ struct tagWNDCLASSEXW {
     HICON hIconSm;
 };
 
-extern HINSTANCE hInstanceWindow;
 extern "C" {
 __declspec(dllimport) void __stdcall InitCommonControls();
 __declspec(dllimport) HBRUSH __stdcall CreateSolidBrush(COLORREF Color);

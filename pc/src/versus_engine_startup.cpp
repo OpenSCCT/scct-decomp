@@ -6,6 +6,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_notify_hook.h"
 #include "versus_core_globals.h"
+#include "versus_app_instance.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -34,8 +35,6 @@ const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 void InitSplash(const TCHAR *Filename);
 
 extern const TCHAR Text_Empty[];        // L"", kept in writable data
-extern HWND hWndSplash;
-extern HINSTANCE hInstanceWindow;
 extern FOutputDevice *GLog;
 extern UObject *GObjTransientPkg;
 
@@ -149,7 +148,6 @@ public:
 void CreatePersistentData(UGameEngine *Engine);
 void MakeProfileDirectory();
 
-enum { NAME_Engine = 0x15, NAME_GameEngine = 0xc4 };
 
 inline UObject *StaticConstructObject(UClass *Class, UObject *InOuter, FName InName,
                                       DWORD SetFlags, UObject *Template, FOutputDevice *Error,

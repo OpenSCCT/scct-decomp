@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -249,8 +250,6 @@ struct FBspVertex {
     FLOAT U, V;
     FLOAT U2, V2;
 };
-
-extern QWORD GCacheIdCounter;
 
 #pragma pack(push, 4)
 // The vertices of the nodes that are drawn together.

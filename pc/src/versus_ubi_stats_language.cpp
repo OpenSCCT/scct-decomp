@@ -3,8 +3,7 @@
 // Class and method names are ours.
 #include "versus_build.h"
 #include "versus_ubi_client.h"
-
-extern TCHAR LocalizeDefaultLanguage[];
+#include "versus_localize_globals.h"
 
 // FUbiStats::GetLanguage: the service's code for the game's language, English for any other.
 FString FUbiStats::GetLanguage()

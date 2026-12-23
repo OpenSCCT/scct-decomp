@@ -3,6 +3,7 @@
 // and execIsInState.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 class UObject;
@@ -12,17 +13,8 @@ class UState;
 class UPackageMap;
 struct FFrame;
 
-enum EName { NAME_None = 0 };
-
-class FName {
+template <class T> class TArray {
 public:
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-};
-
-template <class T> struct TArray {
     T *Data;
     INT ArrayNum;
     INT ArrayMax;

@@ -5,6 +5,7 @@
 // LevelInfo names the background and the noise texture.
 #include "versus_build.h"
 #include "versus_d3d_sound_vision.h"
+#include "versus_d3d_shadow_globals.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand();
 extern "C" double __cdecl cos(double);
@@ -28,9 +29,6 @@ extern "C" D3DXVECTOR4 *__stdcall D3DXVec2Transform(D3DXVECTOR4 *Out, const D3DX
     const FMatrix *M);
 
 #define PI 3.1415926535897932f
-
-extern INT dat_10c78ba8;
-extern INT dat_10c78bc0;
 
 inline FLOAT appFrand() { return rand() / 32768.0f; }
 
@@ -96,7 +94,7 @@ void FD3DRenderInterface::DrawSoundVision(INT SizeX, INT SizeY, UTexture *Textur
     SetMaterialState(CurrentState->Passes[0], CurrentState->CullMode);
 
     Blur(RenDev->GlowTextures[1], RenDev->unk_30e24, RenDev->GlowTextures[2], 0,
-        &FScreenRect(0, 0, dat_10c78bc0, dat_10c78ba8), 0);
+        &FScreenRect(0, 0, GBlurWidth, GBlurHeight), 0);
     Blur(RenDev->GlowTextures[3], RenDev->GlowTextures[2], RenDev->GlowTextures[4], 0, 0, 0);
     BlendTextures(0, 0, RenDev->unk_30e24, RenDev->GlowTextures[2], RenDev->GlowTextures[4], 200,
         128, 0);

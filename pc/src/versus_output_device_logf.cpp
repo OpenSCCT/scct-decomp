@@ -3,10 +3,10 @@
 #include "versus_output_device.h"
 #include <stdarg.h>
 #include "versus_core_globals.h"
+#include "versus_core_name_table.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _vsnwprintf(TCHAR *Buffer, unsigned int Count,
     const TCHAR *Format, va_list Args);
-extern TArray<FNameEntry *> FName_Names;
 extern const TCHAR ObjectAllocationTag[] = L"new";
 TCHAR NoFlushParameter[] = L"NOFLUSH";
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
@@ -15,7 +15,7 @@ void FOutputDevice::Logf(EName Event, const TCHAR *Format, ...)
 {
     const DWORD RF_Suppress = 0x1000;
     const INT BufferChars = 32768;
-    if (!FName::Initialized || !(FName_Names(Event)->Flags & RF_Suppress)) {
+    if (!FName::Initialized || !(FName::Names(Event)->Flags & RF_Suppress)) {
         TCHAR *Buffer = static_cast<TCHAR *>(GMalloc->Malloc(BufferChars * sizeof(TCHAR),
             ObjectAllocationTag));
         va_list Args;
@@ -36,7 +36,6 @@ struct FFrame : public FOutputDevice {
     BYTE *Locals;
 };
 
-static const EName NAME_Critical = static_cast<EName>(589);
 
 void UObject::execUndefined(FFrame &Stack, void *const Result)
 {

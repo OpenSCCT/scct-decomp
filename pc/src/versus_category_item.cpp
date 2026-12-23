@@ -15,7 +15,7 @@ FString FCategoryItem::GetCaption()
 // FCategoryItem::Expand: a line for each property of the category.
 void FCategoryItem::Expand()
 {
-    for (TFieldIterator<UProperty> It(BaseClass); It; ++It)
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(BaseClass); It; ++It)
         if (It->Category == Category && AcceptFlags(It->PropertyFlags))
             Children.AddItem(new(L"FPropertyItem") FPropertyItem(OwnerProperties, this, *It,
                 It->GetFName(), It->Offset, -1, 666));

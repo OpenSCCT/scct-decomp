@@ -2,6 +2,6 @@
 //
 // Never a unit of its own. The recorded source as it is, for callers that see FName declared a
 // structure as ULevel::SpawnActor does.
-struct FName;
+class FName;
 
 #include "versus_vd2_item_0091.cpp"

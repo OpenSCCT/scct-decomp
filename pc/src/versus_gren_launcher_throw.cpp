@@ -1,7 +1,4 @@
 // versus_gren_launcher_throw.cpp -- spawns the grenade a launcher throws
-// ULevel::SpawnActor was compiled with FName declared a structure, which its caller here follows.
-struct FName;
-
 #include "versus_sbase_launchers_layout.h"
 
 struct ASProjGrenade_eventLaunch_Parms {

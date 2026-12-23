@@ -13,7 +13,6 @@ extern "C" int __cdecl abs(int);
 #pragma intrinsic(abs)
 
 // The one event of the class that returns a number and takes nothing.
-#define NAME_GetSpeedMode ((EName)0xf2a9e)
 
 inline FLOAT ASPlayerController::eventGetSpeedMode()
 {

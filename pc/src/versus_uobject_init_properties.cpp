@@ -24,7 +24,7 @@ __declspec(noinline) void UObject::InitProperties(BYTE *Data, INT DataCount,
     // A copied object still takes its transient properties from its class.
     if (SuperObject) {
         BYTE *ClassDefaults = &DefaultsClass->Defaults(0);
-        for (TFieldIterator<UProperty> It(DestObject->GetClass()); It; ++It)
+        for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(DestObject->GetClass()); It; ++It)
             if (It->PropertyFlags & CPF_Transient) {
                 if (It->IsA(UBoolProperty::StaticClass()))
                     It->CopySingleValue(Data + It->Offset, ClassDefaults + It->Offset, 0);

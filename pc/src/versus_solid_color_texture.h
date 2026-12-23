@@ -3,8 +3,7 @@
 
 #include "versus_base_texture.h"
 #include "unreal_math.h"
-
-extern unsigned __int64 GCacheCounter;
+#include "versus_cache_ids.h"
 
 // A one-texel RGBA texture. The retail vtable supplies all eighteen resource methods.
 #pragma pack(push, 4)

@@ -3,7 +3,7 @@
 #define VERSUS_TORCH_LASER_LEVEL_H
 
 // The level's functions were compiled with FName declared a structure.
-struct FName;
+class FName;
 
 #include "versus_sbase_actor_layout.h"
 

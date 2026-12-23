@@ -1,7 +1,7 @@
 #ifndef VERSUS_NAME_REGISTRY_H
 #define VERSUS_NAME_REGISTRY_H
 
-#include "versus_name.h"
+#include "versus_core_names.h"
 #include "versus_build.h"
 #include "versus_malloc.h"
 
@@ -49,9 +49,9 @@ public:
     }
 };
 
-#include "versus_name_table.h"
-extern TArray<INT> FName_Available;              // 0x10cc9e68, FName::Available
-extern FNameEntry *FName_NameHash[4096];         // 0x10c7d4d8, FName::NameHash
+#include "versus_core_name_table.h"
+
+#include "versus_core_names.h"
 
 FNameEntry *AllocateNameEntry(const TCHAR *Name, DWORD Index, DWORD Flags, FNameEntry *HashNext);
 

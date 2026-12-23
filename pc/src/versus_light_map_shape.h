@@ -7,6 +7,7 @@
 
 #include "versus_mem_stack.h"
 #include "versus_malloc.h"
+#include "versus_fast_math_tables.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 extern "C" double __cdecl sin(double);
@@ -151,10 +152,6 @@ public:
     FVector Base;
     FVector StepX, StepY;
 };
-
-extern DWORD GFastSqrtTable[2048];              // 0x10c89be0
-extern FLOAT GFastInvSqrtMantTable[1024];       // 0x10c88be0
-extern FLOAT GFastInvSqrtExpTable[512];         // 0x10c873e0
 
 // The square root of Value from a table. The original is this assembly; it is recorded from
 // versus_vd6_item_0392.cpp at 0x11e890, where the compiler kept a copy out of line.

@@ -1,5 +1,6 @@
 // versus_uniaudio_device_setup.cpp -- the UNIAudio sound device: shutdown, EAX and sounds
 #include "versus_uniaudio_subsystem.h"
+#include "versus_stream_thread_globals.h"
 
 extern "C" double log(double Value);
 extern "C" {
@@ -24,8 +25,6 @@ struct EAXOCCLUSIONPROPERTIES {
     FLOAT flOcclusionRoomRatio;
     FLOAT flOcclusionDirectRatio;
 };
-
-extern UBOOL GStopStreamThread;                         // RVA 0x391d18, invented name
 
 HRESULT ReportSoundError(HRESULT Result);               // RVA 0x20d170, invented name
 

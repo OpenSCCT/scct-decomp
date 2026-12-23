@@ -5,6 +5,7 @@
 #include "versus_core_names.h"
 #include "versus_core_config_cache.h"
 #include "versus_core_globals.h"
+#include "versus_core_field_iterator.h"
 
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -114,31 +115,20 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
-template <class T> class TFieldIterator
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
-public:
-    UStruct *Struct;
-    UField *Field;
-    TFieldIterator(UStruct *InStruct) : Struct(InStruct), Field(InStruct ? InStruct->Children : 0) { IterateToNext(); }
-    operator UBOOL() { return Field != 0; }
-    void operator++() { Field = Field->Next; IterateToNext(); }
-    T *operator->() { return (T *)Field; }
-    // 0x109ff050 (UByteProperty) and 0x109ff0b0 (UFloatProperty): outside this
-    // item; defined here only so the link passes the iterator in ESI.
-    __declspec(noinline) void IterateToNext()
-    {
-        while (Struct) {
-            while (Field) {
-                if (Field->IsA(T::StaticClass()))
-                    return;
-                Field = Field->Next;
-            }
-            Struct = Struct->GetInheritanceSuper();
-            if (Struct)
-                Field = Struct->Children;
+    while (Struct) {
+        while (Field) {
+            if (Field->IsA(T::StaticClass()))
+                return;
+            Field = Field->Next;
         }
+        Struct = Struct->GetInheritanceSuper();
+        if (Struct)
+            Field = Struct->Children;
     }
-};
+}
 
 // UEnum: the EInputKey enumeration, its names at +0x30.
 class UEnum : public UField

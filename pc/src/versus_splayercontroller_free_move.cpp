@@ -4,20 +4,11 @@
 // used here are laid out.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 class UClass;
 class ULevel;
 class APawn;
-
-enum EName { NAME_None = 0 };
-
-// An index into the global name table. ULevel::SpawnActor was compiled with it declared a
-// structure.
-struct FName {
-    INT Index;
-
-    FName(EName N) : Index(N) {}
-};
 
 struct FVector {
     FLOAT X, Y, Z;

@@ -4,6 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_localize_globals.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR*);
 extern "C" __declspec(dllimport) double __cdecl atof(const char*);
@@ -14,7 +15,6 @@ extern "C" __declspec(dllimport) TCHAR* __cdecl wcsncpy(TCHAR*, const TCHAR*, un
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr(const TCHAR*, const TCHAR*);
 
 char* appToAnsi(const TCHAR* Str, char* Buffer);               // 0x14120
-extern TCHAR GTrue[64];
 // Literals retail keeps in writable .data.
 extern const TCHAR TEXT_Quote[];
 extern const TCHAR TEXT_Space[];

@@ -2,9 +2,6 @@
 #include "versus_core_objects.h"
 
 // Read from the class they load and the event they name; the texts are in the name table.
-#define NAME_PersistentDataPackage ((EName)0xb4)
-#define NAME_PersistentDataClass ((EName)0xcadcf)
-#define NAME_PersistentDataCreated ((EName)0x24e)
 
 class UFunction;
 
@@ -40,7 +37,7 @@ class UPersistentData : public UScriptObject {
 public:
     static UClass PrivateStaticClass;
 
-    void eventCreated() { ProcessEvent(FindFunctionChecked(NAME_PersistentDataCreated, 0), 0, 0); }
+    void eventCreated() { ProcessEvent(FindFunctionChecked(NAME_Init, 0), 0, 0); }
 };
 
 class UGameEngine : public UObject {
@@ -53,8 +50,8 @@ public:
 void CreatePersistentData(UGameEngine *Engine)
 {
     UClass *Class = UObject::StaticLoadClass(&UPersistentData::PrivateStaticClass, 0,
-                                             NAME_PersistentDataPackage, NAME_None,
-                                             NAME_PersistentDataClass, 0, 0x40, 0);
+                                             NAME_SBase, NAME_None,
+                                             NAME_SPersistentData, 0, 0x40, 0);
     Engine->PersistentData = ConstructObject<UPersistentData>(Class, GObjTransientPkg);
     Engine->PersistentData->eventCreated();
 }

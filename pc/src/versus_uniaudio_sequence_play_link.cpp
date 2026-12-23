@@ -5,14 +5,13 @@
 #include "versus_uniaudio_start_types.h"
 #include "versus_level_trace_types.h"
 #include "versus_leaf_0746e0.h"
+#include "versus_sound_radius.h"
 
 inline FVector operator-(const FVector &V) { return FVector(-V.X, -V.Y, -V.Z); }
 
 extern "C" double pow(double X, double Y);
 extern "C" double sqrt(double X);
 #pragma intrinsic(pow, sqrt)
-
-extern FLOAT GSoundRadiusScale;         // RVA 0x371afc, invented name
 
 template<class T> inline T Square(const T A) { return A * A; }
 

@@ -4,8 +4,7 @@
 // function it calls, so CreateMatch names this file as ltcg_context. The bodies follow the units
 // of versus_ubi_client_*.cpp.
 #include "versus_gameservice.h"
-
-extern _WORD GListenPort;                        // 0x10c91282
+#include "versus_ubi_globals.h"
 
 // Code outside link-time code generation may store the port, as the socket code in retail does.
 _WORD *GListenPortLinkAddress = &GListenPort;

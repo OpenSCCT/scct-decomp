@@ -7,6 +7,7 @@
 #include "d3d8_viewport.h"
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_timing.h"
 
 typedef unsigned int UINT;
 typedef unsigned short WORD;
@@ -27,7 +28,6 @@ extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INT
 extern "C" __declspec(dllimport) INT __stdcall GetClientRect(HWND, RECT *);
 extern "C" __declspec(dllimport) void __stdcall Sleep(DWORD);
 
-extern UBOOL GTimestamp;
 DOUBLE appSeconds();
 
 #pragma warning(disable : 4035)

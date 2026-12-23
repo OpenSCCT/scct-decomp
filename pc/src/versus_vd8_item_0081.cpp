@@ -1,5 +1,7 @@
 // w4_item_0081.cpp -- Versus RVA 0x146620-0x1466bc
 
+#include "versus_cache_ids.h"
+
 typedef unsigned short _WORD;
 typedef int INT;
 typedef unsigned long DWORD;
@@ -48,12 +50,10 @@ struct UnnamedItem_146620 {
     }
 };
 
-extern QWORD GNextCacheID;
-
 // MakeCacheID -- allocates the next unique render resource cache identifier.
 inline QWORD MakeCacheID(DWORD Base)
 {
-    return (GNextCacheID++ * 0x100) + Base;
+    return (GCacheIdCounter++ * 0x100) + Base;
 }
 
 // Neutral name; chain node whose deleting destructor is at 0x146700 (versus_node_chain_deletion.c).

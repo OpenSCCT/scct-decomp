@@ -1,5 +1,6 @@
 // versus_net_pending_level_text.cpp -- what the server tells a player who is joining
 #include "versus_net_pending_level_text.h"
+#include "versus_travel_globals.h"
 
 enum { ENGINE_NET_VERSION = 2110 };
 enum { MAX_PATH_TEXT = 256 };
@@ -13,9 +14,6 @@ enum ETravelNotice {
     TRAVELNOTICE_NeedPassword = 18,
     TRAVELNOTICE_WrongPassword = 19
 };
-
-extern FTravelLauncher *GTravelLauncher;    // 0x10c8bbf4
-extern FTravelListener *GTravelListener;    // 0x10c8bbf0
 
 // UNetPendingLevel::NotifyReceivedText
 void UNetPendingLevel::NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text)

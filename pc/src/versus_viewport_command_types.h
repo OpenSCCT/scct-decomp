@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_exec.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -40,6 +41,8 @@ public:
     const T &operator()(INT i) const { return ((T *)Data)[i]; }
 };
 
+#include "versus_core_name_table.h"
+
 class FString : public TArray<TCHAR> {
 public:
     FString() {}
@@ -50,24 +53,6 @@ public:
     static FString __cdecl Printf(const TCHAR *Format, ...);
     UBOOL operator!=(const FString &Other) const;
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
-
-struct FNameEntry {
-    INT         Index;
-    DWORD       Flags;
-    FNameEntry *HashNext;
-    TCHAR       Name[64];
-};
-
-enum EName { NAME_None = 0, NAME_Log = 588 };
-
-class FName {
-public:
-    const TCHAR *operator*() const { return Names(Index)->Name; }
-
-    INT Index;
-
-    static TArray<FNameEntry *> Names;
 };
 
 struct FColor {

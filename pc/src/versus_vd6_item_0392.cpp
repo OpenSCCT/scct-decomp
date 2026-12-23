@@ -4,6 +4,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_fast_math_tables.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
@@ -151,9 +152,6 @@ FLOAT FDynamicLight::SampleIntensity(FVector InPosition, FVector InNormal)
 }
 
 // Fast math lookup tables (BSS, initialized by FUN_10a1e8c0 / FUN_10a1e9f0).
-extern FLOAT GFastInvSqrtExpTable[512];
-extern FLOAT GFastInvSqrtMantTable[1024];
-extern DWORD GFastSqrtTable[2048];
 
 // RVA 0x11e860: fast table-based inverse square root.
 // Original used inline __asm with ebx and an fstp/fld parameter-slot round-trip.

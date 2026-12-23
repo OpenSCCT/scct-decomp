@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_timing.h"
 
 typedef __int64 SQWORD;
 
@@ -158,8 +159,6 @@ class UMeshInstance : public UObject
 {
 public:
 };
-
-extern SQWORD GFrameCounter;
 
 #pragma pack(push, 4)
 class USkeletalMeshInstance : public UMeshInstance

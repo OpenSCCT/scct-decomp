@@ -12,6 +12,7 @@
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
+#include "versus_core_class_flags.h"
 
 class UObject;
 class UClass;
@@ -103,7 +104,6 @@ public:
     UObject *FindField(FName InName) { return FindFieldInHash(this, &FieldHash, InName); }
 };
 
-enum { CLASS_IsAUFunction = 0x80000 };  // name inferred
 
 class UClass : public UStruct {
 public:

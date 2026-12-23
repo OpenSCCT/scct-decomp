@@ -1,6 +1,7 @@
 // versus_sbase_game_play_object_script_call.cpp -- how a script object calls script functions by name
 #include "versus_sbase_hud_layout.h"
 #include "versus_core_names.h"
+#include "versus_core_name_table.h"
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 
@@ -30,9 +31,8 @@ public:
 };
 extern FOutputDevice *GLog;
 
-extern TArray<FNameEntry *> FName_Names;
 
-inline const TCHAR *GetNameText(FName Name) { return FName_Names(Name.Index)->Name; }
+inline const TCHAR *GetNameText(FName Name) { return FName::Names(Name.Index)->Name; }
 
 // ASGamePlayObject::CallScriptFunc: runs a script function of an object by its name.
 void ASGamePlayObject::CallScriptFunc(UObject *Object, FName FunctionName, void *Parms)

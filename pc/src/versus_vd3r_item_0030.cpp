@@ -11,6 +11,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_app_instance.h"
 
 typedef int BOOL, INT, INT_PTR;
 typedef unsigned short WORD;
@@ -81,7 +82,7 @@ public:
     INT Unknown2c[3];
     INT Unknown38;
 
-    WWindow(FName InPersistentName = FName(0), WWindow *InOwnerWindow = 0)
+    WWindow(FName InPersistentName = FName(NAME_None), WWindow *InOwnerWindow = 0)
         : hWnd(0), PersistentName(InPersistentName), ControlId(0), TopControlId(0x2000),
           Destroyed(0), MdiChild(0), OwnerWindow(InOwnerWindow), NotifyHook(0), Snoop(0),
           Unknown38(0)
@@ -164,7 +165,7 @@ public:
     INT Unknown2f8;
 
     __declspec(noinline) UnnamedDialog_66b0()
-        : WDialog(FName(0x226), 0x68),
+        : WDialog(FName(NAME_WizardDialog), 0x68),
           Check3(this, 3, FDelegate(this, (TDelegate)&UnnamedDialog_66b0::OnCheck3)),
           Check1004(this, 1004, FDelegate(this, (TDelegate)&UnnamedDialog_66b0::OnCheck1004)),
           Check1005(this, 1005, FDelegate(this, (TDelegate)&UnnamedDialog_66b0::OnCheck1005)),
@@ -184,7 +185,7 @@ public:
 
 // Out-of-line callees, defined here so the link gives them their LTCG conventions.
 __declspec(noinline) WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)
-    : WWindow(FName(0), InOwnerWindow), WindowDefWndProc(InSuperProc)
+    : WWindow(FName(NAME_None), InOwnerWindow), WindowDefWndProc(InSuperProc)
 {
     ControlId = InId ? InId : InOwnerWindow->TopControlId++;
     OwnerWindow->Controls.AddItem(this);
@@ -309,8 +310,6 @@ __declspec(dllimport) LONG __stdcall SendMessageX(HWND hWnd, UINT Msg, WPARAM wP
 #define MAKEINTRESOURCEW(i) ((const TCHAR *)((DWORD)((unsigned short)(i))))
 #define IDDIALOG_Splash  119
 
-extern HINSTANCE hInstance;
-extern HWND hWndSplash;
 INT __stdcall SplashDialogProc(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam);
 
 // RVA 0x68b0: Unreal's InitSplash (link-time generated, ordinary cdecl).

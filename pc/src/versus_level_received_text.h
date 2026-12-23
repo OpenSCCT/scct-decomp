@@ -10,6 +10,8 @@
 #include "unreal_types.h"
 #include "versus_core_guid.h"
 #include "versus_core_exec.h"
+#include "versus_travel_globals.h"
+#include "versus_core_names.h"
 
 typedef unsigned int UINT;
 
@@ -33,17 +35,6 @@ class UPlayer;
 class UNetDriver;
 class UNetConnection;
 class ULevel;
-
-// Names by their index in the global name table.
-enum EName { NAME_None = 0, NAME_PreLogin = 0xcfc, NAME_TravelError = 0x1411 };
-
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-};
 
 class FArray {
 public:
@@ -137,10 +128,9 @@ public:
     {
         struct { BYTE Reason; } Parms;
         Parms.Reason = Reason;
-        ProcessEvent(FindFunctionChecked(NAME_TravelError), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN), &Parms);
     }
 };
-extern UTravelNotify *GTravelNotifyObject;
 
 enum { TRAVELNOTICE_InvalidCDKey = 11 };        // name invented
 
@@ -149,13 +139,11 @@ class FTravelLauncher {
 public:
     bool ReceivedText(UNetConnection *From, const TCHAR *Text);
 };
-extern FTravelLauncher *GTravelLauncher;        // 0x10c8bbf4
 
 class FTravelListener {
 public:
     bool ReceivedText(const TCHAR *ServerURL, UNetConnection *From, const TCHAR *Text);
 };
-extern FTravelListener *GTravelListener;        // 0x10c8bbf0
 
 extern UBOOL GConnectionAsServerOnly;           // the host itself does not play
 extern INT _lan_mode;

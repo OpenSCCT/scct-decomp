@@ -3,9 +3,6 @@
 #include "versus_native_properties.h"
 
 // Property names and categories, by their index in the global name table.
-static const EName NAME_AllowPlayerPortUnreach = (EName)442;
-static const EName NAME_LogPortUnreach = (EName)443;
-static const EName NAME_Client = (EName)611;
 
 enum { RF_Public = 4, CPF_Config = 0x4000 };
 

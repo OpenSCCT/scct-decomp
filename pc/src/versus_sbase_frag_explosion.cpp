@@ -1,8 +1,5 @@
 // versus_sbase_frag_explosion.cpp -- the explosion of a fragmentation grenade
 
-// ULevel::SpawnActor was compiled with FName declared a structure.
-struct FName;
-
 #define VERSUS_ROTATION_ELSEWHERE       // defined below
 #include "versus_sbase_frag_grenade.h"
 #include "versus_malloc.h"

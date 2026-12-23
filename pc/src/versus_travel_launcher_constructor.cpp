@@ -66,8 +66,8 @@ FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItem
     if (!NetDriver) {
         bOwnNetDriver = true;
         unk_2d = true;
-        UClass *Class = StaticLoadClass(&PrivateStaticClass_UNetDriver, 0, NAME_NetDriverPackage,
-                                        NAME_None, NAME_NetDriverClass, 0, 1, 0);
+        UClass *Class = StaticLoadClass(&PrivateStaticClass_UNetDriver, 0, NAME_IpDrv,
+                                        NAME_None, NAME_TcpNetDriver, 0, 1, 0);
         NetDriver = ConstructObject<UNetDriver>(Class, GObjTransientPkg);
         FString Error;
         if (!NetDriver->InitConnect(this, Target, Error)) {

@@ -4,14 +4,13 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
 
 #define NULL 0
 #define MAXINT 0x7fffffff
-
-extern QWORD GCacheIdCounter;
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
@@ -123,7 +122,6 @@ __declspec(noinline) FVertexPool *GetVertexPool(FVertexStream *Stream)
 
     return BestPool;
 }
-
 
 FVertexPool *Driver_146750(FVertexStream *Stream)
 {

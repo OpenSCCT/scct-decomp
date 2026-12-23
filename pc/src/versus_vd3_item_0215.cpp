@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_names.h"
 
 enum ECppProperty { EC_CppProperty };
 
@@ -17,14 +18,6 @@ enum EPropertyFlags
     CPF_Transient = 0x00002000,
 };
 
-enum { NAME_None = 0, NAME_Class = 0x2a5 };
-
-class FName
-{
-public:
-    INT Index;
-    INT GetIndex() const { return Index; }
-};
 
 class UObject;
 

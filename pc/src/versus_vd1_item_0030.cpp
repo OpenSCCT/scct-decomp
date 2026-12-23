@@ -1,6 +1,7 @@
 // Work item 0030: Versus RVA 0x68b0-0x6c86 (launcher/splash window code).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_app_instance.h"
 
 typedef int BOOL, INT, INT_PTR;
 typedef unsigned int UINT, WPARAM;
@@ -45,8 +46,6 @@ __declspec(dllimport) HWND __stdcall CreateDialogParamX(HINSTANCE hInstance, con
 __declspec(dllimport) LONG __stdcall SendMessageX(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam);
 __declspec(dllimport) HICON __stdcall LoadIconX(HINSTANCE hInstance, const TCHAR* IconName);
 
-extern HINSTANCE hInstance;
-extern HWND hWndSplash;
 INT __stdcall SplashDialogProc(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam);
 HBITMAP LoadFileToBitmap(const TCHAR* Filename, INT& SizeX, INT& SizeY);
 

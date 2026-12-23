@@ -4,7 +4,6 @@
 extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 #pragma intrinsic(memset)
 
-enum { NAME_598 = 598 };    // the name "System" by its use; not read from the name table
 
 // UClass::Serialize
 void UClass::Serialize(FArchive &Ar)
@@ -26,7 +25,7 @@ void UClass::Serialize(FArchive &Ar)
     if (Ar.Ver() >= 62)
         Ar << ClassWithin << ClassConfigName;
     else
-        ClassConfigName.Index = NAME_598;
+        ClassConfigName.Index = NAME_System;
     if (Ar.Ver() >= 99)
         Ar << HideCategories;
 

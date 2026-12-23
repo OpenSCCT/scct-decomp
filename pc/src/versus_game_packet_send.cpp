@@ -3,6 +3,7 @@
 // The packets go around the engine's connections. Names are ours.
 #include "versus_build.h"
 #include "versus_ubi_client.h"
+#include "versus_ubi_globals.h"
 
 typedef unsigned int SOCKET;
 
@@ -23,7 +24,6 @@ extern "C" int __stdcall sendto(SOCKET Socket, const char *Data, int Size, int F
     const sockaddr_in *To, int ToSize);
 
 // Sockets opened beside the driver's own.
-extern SOCKET GSpareSockets[];
 
 class UNetDriver {
 public:

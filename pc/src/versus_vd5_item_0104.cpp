@@ -3,18 +3,9 @@
 // AActor::execPlayerCanSeeMe with its TestCanSeeMe helper (LTCG).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
-
-enum EName { NAME_None = 0 };
-
-class FName
-{
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-};
 
 // UE2 FStateFrame: probe mask lives at +0x1c.
 #pragma pack(push, 4)
@@ -223,7 +214,7 @@ __declspec(noinline) void AActor::eventProbe144(INT A)
     {
         Probe144_Parms Parms;
         Parms.A = A;
-        ProcessEvent(FindFunctionChecked(FName((EName)0x144)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_AnimEnd), &Parms);
     }
 }
 
@@ -231,7 +222,7 @@ __declspec(noinline) void AActor::eventProbe144(INT A)
 // for it, otherwise raises it on the pawn itself. Unnamed in the evidence.
 void APawn::ForwardProbe144(INT A)
 {
-    if (Controller && Controller->IsProbing(FName((EName)0x144)))
+    if (Controller && Controller->IsProbing(NAME_AnimEnd))
     {
         Controller->eventProbe144(A);
         return;
@@ -240,7 +231,7 @@ void APawn::ForwardProbe144(INT A)
     {
         Probe144_Parms Parms;
         Parms.A = A;
-        ProcessEvent(FindFunctionChecked(FName((EName)0x144)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_AnimEnd), &Parms);
     }
 }
 

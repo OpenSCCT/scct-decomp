@@ -1,5 +1,6 @@
 // versus_splayercontroller_client_travel.cpp -- the host lets clients in and drops them
 #include "versus_splayer_moves.h"
+#include "versus_travel_globals.h"
 
 extern "C" __declspec(dllimport) int __cdecl wcsncmp(const TCHAR *A, const TCHAR *B,
                                                      unsigned int Count);
@@ -14,7 +15,6 @@ public:
 
     void TakeRequest(INT Key1, INT Key2, TCHAR *OutHost, INT *OutPort);
 };
-extern FTravelListener *GTravelListener;    // 0x10c8bbf0
 
 struct FGlobalFlags {
     BYTE  unk_0[0x58];

@@ -13,7 +13,7 @@ void FObjectConfigItem::Expand()
     if (Class) {
         if (!Children.Num()) {
             ((UObject *)&Class->Defaults(0))->LoadConfig(1);
-            for (TFieldIterator<UProperty> It(Class); It; ++It)
+            for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Class); It; ++It)
                 if (AcceptFlags(It->PropertyFlags)
                     && (Class == It->GetOwnerClass() || !(It->PropertyFlags & CPF_GlobalConfig))
                     && (Category == NAME_None || It->Category == Category))

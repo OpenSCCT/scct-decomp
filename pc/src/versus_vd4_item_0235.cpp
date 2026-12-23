@@ -9,16 +9,11 @@
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_core_archive.h"
+#include "versus_core_names.h"
 
 class UObject;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-};
 
 template <class T> class TArray
 {
@@ -29,16 +24,10 @@ public:
     T &operator()(INT i) { return Data[i]; }
 };
 
+#include "versus_core_name_table.h"
+
 // Name flag set on names written by a saving archive (value from retail).
 #define NAME_FLAG_SAVED 0x20000000
-
-class FName
-{
-public:
-    INT Index;
-    static TArray<FNameEntry *> Names;   // 0x10cc9e5c
-    void SetFlags(DWORD Set) const { Names(Index)->Flags |= Set; }
-};
 
 // RVA 0x1ea40 (not part of this item; defined for its register convention).
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)

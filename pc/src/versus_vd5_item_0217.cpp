@@ -12,6 +12,8 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
+#include "versus_travel_globals.h"
+#include "versus_core_field_iterator.h"
 
 typedef unsigned int size_t;
 typedef char *va_list;
@@ -221,30 +223,16 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-template<class T> class TFieldIterator
-{
-public:
-    TFieldIterator(UStruct *InStruct) : Struct(InStruct), Field(InStruct ? InStruct->Children : 0) { IterateToNext(); }
-    operator UBOOL() { return Field != 0; }
-    void operator++() { Field = Field->Next; IterateToNext(); }
-    T *operator*() { return (T *)Field; }
-    T *operator->() { return (T *)Field; }
-    void IterateToNext();
-protected:
-    UStruct *Struct;
-    UField *Field;
-};
-
-enum { CLASS_IsAUProperty = 0x8000 };
 
 // Retail 0x1f850 (out of line, `this` in ESI).
-template<class T> __declspec(noinline) void TFieldIterator<T>::IterateToNext()
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
     while (Struct)
     {
         while (Field)
         {
-            if (Field->GetClass()->ClassFlags & CLASS_IsAUProperty)
+            if (Field->GetClass()->ClassFlags & ClassFlag)
                 return;
             Field = Field->Next;
         }
@@ -276,7 +264,7 @@ void DumpActorProperties(FOutputDevice &Ar, AActor *Actor)
         return;
     TCHAR Value[1024];
     Ar.Logf(Text_ClassName, Actor->GetClass()->GetPathName(), Actor->GetName());
-    for (TFieldIterator<UProperty> It(Actor->GetClass()); It; ++It)
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Actor->GetClass()); It; ++It)
     {
         for (INT i = 0; i < It->ArrayDim; i++)
         {
@@ -334,8 +322,6 @@ public:
     FString TravelURL;       // 0x120
     UBOOL bTravelItems;      // 0x12c
 };
-
-extern UBOOL GTravelPending;  // 0x10c924a8, set when a client travel is queued (neutral name)
 
 template<class T> inline T Clamp(T X, T Min, T Max) { return X < Min ? Min : X < Max ? X : Max; }
 template<class T> inline T Min(T A, T B) { return A <= B ? A : B; }

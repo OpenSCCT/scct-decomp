@@ -1,5 +1,6 @@
 // versus_gameservice_create.cpp -- opening a match on the game service
 #include "versus_gameservice.h"
+#include "versus_ubi_globals.h"
 
 #define STATE_HOSTING 2
 
@@ -7,7 +8,6 @@ extern "C" DWORD __stdcall inet_addr(const ANSICHAR *Text);
 BYTE __stdcall UnkFunc_10b6eae0(ANSICHAR *Address, ANSICHAR *Netmask, INT C, INT D);
 
 // The port the game listens on, in network byte order.
-extern _WORD GListenPort;                        // 0x10c91282
 
 // UGameServiceSubsystem::CreateMatch
 void UGameServiceSubsystem::CreateMatch(INT A, FString B, FString C, INT D)

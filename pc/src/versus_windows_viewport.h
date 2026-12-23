@@ -20,6 +20,7 @@
 #include "versus_core_unknown.h"
 #include "versus_core_notify_hook.h"
 #include "versus_core_globals.h"
+#include "versus_app_instance.h"
 
 struct FGuid;
 class UClass;
@@ -121,7 +122,6 @@ public:
 };
 extern FOutputDevice *GLog;
 extern FOutputDevice *GError;
-extern HINSTANCE hInstanceWindow;
 
 class UObject : public FUnknown {
 public:

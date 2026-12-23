@@ -9,6 +9,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_names.h"
+#include "versus_core_field_iterator.h"
 
 #pragma pack(push, 4)
 typedef unsigned __int64 QWORD;
@@ -102,17 +104,6 @@ FString FString::Caps() const
     return New;
 }
 
-enum EName { NAME_None = 0 };
-enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
-
-class FName
-{
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName& Other) : Index(Other.Index) {}
-    INT GetIndex() const { return Index; }
-};
 
 struct FStateFrame
 {
@@ -136,17 +127,17 @@ public:
     // Script event for name index 0x13d; the name is not recovered (neutral name).
     __declspec(noinline) void eventUnnamed_13d()
     {
-        ProcessEvent(FindFunctionChecked(FName((EName)0x13d)), 0);
+        ProcessEvent(FindFunctionChecked(NAME_EndState), 0);
     }
 };
 
 // RVA 0x40450
 UBOOL UObject::IsProbing(FName ProbeName)
 {
-    return ProbeName.GetIndex() < NAME_PROBEMIN
-        || ProbeName.GetIndex() >= NAME_PROBEMAX
+    return ProbeName.GetIndex() < NAME_ProbeFirst
+        || ProbeName.GetIndex() >= NAME_ProbeEnd
         || !StateFrame
-        || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+        || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
 }
 
 class UStruct;
@@ -197,27 +188,15 @@ public:
     DWORD ClassFlags;       // +0x88
 };
 
-class TFieldIterator_UProperty
-{
-public:
-    UStruct* Struct;
-    UField* Field;
-    TFieldIterator_UProperty(UStruct* InStruct) : Struct(InStruct), Field(InStruct ? InStruct->Children : 0) { IterateToNext(); }
-    operator UBOOL() { return Field != 0; }
-    void operator++() { Field = Field->Next; IterateToNext(); }
-    UProperty* operator->() { return (UProperty*)Field; }
-    __declspec(noinline) void IterateToNext();
-};
-
-enum { CLASS_IsAUProperty = 0x8000 };
 
 // RVA 0x1f850, reproduced here only so the link passes the iterator in ESI
 // (it belongs to another item).
-void TFieldIterator_UProperty::IterateToNext()
+template <class T, DWORD ClassFlag>
+void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
     while (Struct) {
         while (Field) {
-            if (Field->Class->ClassFlags & CLASS_IsAUProperty)
+            if (Field->Class->ClassFlags & ClassFlag)
                 return;
             Field = Field->Next;
         }
@@ -230,7 +209,7 @@ void TFieldIterator_UProperty::IterateToNext()
 // RVA 0x404a0
 UBOOL UStruct::StructCompare(const void* A, const void* B)
 {
-    for (TFieldIterator_UProperty It(this); It; ++It)
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(this); It; ++It)
         for (INT i = 0; i < It->ArrayDim; i++)
         {
             INT Ofs = It->Offset + i * It->ElementSize;

@@ -2,8 +2,7 @@
 
 #define VECTOR_MINUS_OUT_OF_LINE
 #include "versus_sbase_hud_layout.h"
-
-extern FLOAT GSoundRadiusScale;
+#include "versus_sound_radius.h"
 
 inline FLOAT Square(FLOAT Value) { return Value * Value; }
 

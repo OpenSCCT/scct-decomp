@@ -59,11 +59,12 @@ public:
     void Shrink() { FArray::Shrink(sizeof(T)); }
 };
 
+#include "versus_core_name_table.h"
+
 class FOutputDevice;
 class UObject;
 class UClass;
 
-extern TArray<FNameEntry *> FName_Names;   // FName::Names, 0x10cc9e5c
 
 enum EObjectFlags
 {
@@ -213,9 +214,9 @@ FArchiveTagUsed::FArchiveTagUsed()
         It->SetFlags(RF_Unreachable | RF_TagGarbage);
 
     // Tag all names as unreachable.
-    for (INT n = 0; n < FName_Names.Num(); n++)
-        if (FName_Names(n))
-            FName_Names(n)->Flags |= RF_Unreachable;
+    for (INT n = 0; n < FName::Names.Num(); n++)
+        if (FName::Names(n))
+            FName::Names(n)->Flags |= RF_Unreachable;
 }
 
 FArchive &SerializeIndex(FArchive &Ar, INT &Value);   // RVA 0x1ea40
@@ -316,6 +317,6 @@ void Driver_1d7c0()
 }
 void Driver_1d8d0(void *Mem)
 {
-    Escape(&UObject::GObjObjects); Escape(&FName_Names); Escape(&GGarbageRefCount);
+    Escape(&UObject::GObjObjects); Escape(&FName::Names); Escape(&GGarbageRefCount);
     new (Mem) FArchiveTagUsed;
 }

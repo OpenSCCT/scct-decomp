@@ -9,8 +9,6 @@ extern const BYTE GEngineKeyBytes[];
 extern const ANSICHAR *GEngineCopyright;
 extern TArray<const BYTE *> GEncryptionKeySources;
 
-static const EName NAME_Engine = (EName)21;
-static const EName NAME_PC_input = (EName)239;
 static const DWORD NativeClassObjectFlags = 0x04084004;
 extern "C" void place_UObject(void *Storage);
 

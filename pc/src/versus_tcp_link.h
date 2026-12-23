@@ -5,6 +5,7 @@
 #define VERSUS_TCP_LINK_H
 
 #include "versus_ipdrv_links.h"
+#include "versus_core_names.h"
 
 enum ELinkMode {
     MODE_Text,
@@ -29,15 +30,6 @@ enum ELinkState {
     STATE_ConnectClosing
 };
 
-// Hardcoded script event names, by their index in the global name table.
-enum {
-    NAME_ReceivedText = 0xaf49,
-    NAME_ReceivedLine = 0xaf4a,
-    NAME_ReceivedBinary = 0xaf4c,
-    NAME_Accepted = 0xaf5d,
-    NAME_Opened = 0xaf5e,
-    NAME_Closed = 0xaf5f
-};
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 

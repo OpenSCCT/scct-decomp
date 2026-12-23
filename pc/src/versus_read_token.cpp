@@ -70,7 +70,7 @@ const TCHAR *ReadToken(const TCHAR *Buffer, TCHAR *String, INT MaxLen, UBOOL Dot
         if (Count == MaxLen - 1)
             return 0;
         if (*Buffer++ != '"') {
-            GWarn->Logf((EName)0x237, L"ReadToken: Bad quoted string");
+            GWarn->Logf(NAME_Warning, L"ReadToken: Bad quoted string");
             return 0;
         }
     } else if (IsAlnum(*Buffer) || *Buffer == TEXT_Marker) {

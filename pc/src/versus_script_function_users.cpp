@@ -12,6 +12,6 @@ public:
 void Escape(void *Pointer);
 void Driver_script_function_users(UObject *Object)
 {
-    Escape(Object->FindFunctionChecked(FName(1), 0));
-    Escape(Object->FindFunctionChecked(FName(2), 1));
+    Escape(Object->FindFunctionChecked(FName(NAME_ByteProperty), 0));
+    Escape(Object->FindFunctionChecked(FName(NAME_IntProperty), 1));
 }

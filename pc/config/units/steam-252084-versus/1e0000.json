@@ -5,14 +5,16 @@
     "size": 23,
     "inputs": [
       "src/versus_pawn_jump_physics.cpp",
-      "src/versus_pawn_action_events.h",
       "src/versus_pawn_collision_math.h",
       "src/versus_level_trace_vector.h",
-      "src/versus_global_math.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_pawn_action_events.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_global_math.h"
     ],
     "rebuilt_symbol": "?execMyDoJump@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -50,7 +52,7 @@
     },
     "match": {
       "bytes_sha256": "68300cd2eb1d30e411bfd90c46df30fc8f53e9f025497bb4582d5a467b06671e",
-      "inputs_sha256": "6764a62902409f6fd8052e2aa599a16ec874d360f03a074b2d9a05b4570d6b63"
+      "inputs_sha256": "25b525b7a471f0e836142a7ffdb51fface258dfd4b2548595f8791b3a0b50b3e"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -69,13 +71,14 @@
     "inputs": [
       "src/versus_pawn_movement_animations.cpp",
       "src/versus_pawn_action_events.h",
-      "src/versus_mesh_instance_types.h",
-      "src/versus_skeletal_animation_types.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
       "src/unreal_math.h",
       "src/unreal_containers.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_mesh_instance_types.h",
+      "src/versus_skeletal_animation_types.h"
     ],
     "identification": "The SA_ONLEDGE case at 0x1d94e3 calls this method after playing LedgStAlNt0. SBasePawn properties fBlendCoeffWalkAnim, RightAnim and LeftAnim receive 80 and the two registered lateral ledge sequences. The method name is descriptive. The recorded compiler and flags reproduce the entire function; original-toolchain attribution is open.",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -126,7 +129,7 @@
     },
     "match": {
       "bytes_sha256": "5c9960766fe5f922b1cdb2037f1d41312c7fe77edadedbac059dd3c4745fd40a",
-      "inputs_sha256": "88b153428ac28029d14e0ab80bdf4f5b2086da26d54eaedc4ffcf10ce9a05f4d"
+      "inputs_sha256": "6386b79c73fba75db0655aecde7e39b39323488a0d9eeecd3cc98d04c7de9d2d"
     }
   },
   {
@@ -136,13 +139,14 @@
     "inputs": [
       "src/versus_pawn_movement_animations.cpp",
       "src/versus_pawn_action_events.h",
-      "src/versus_mesh_instance_types.h",
-      "src/versus_skeletal_animation_types.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
       "src/unreal_math.h",
       "src/unreal_containers.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_mesh_instance_types.h",
+      "src/versus_skeletal_animation_types.h"
     ],
     "identification": "The SA_ONFENCE case at 0x1d9ac9 and a second caller at 0x1e4896 install the same fence animation set. SBase.u identifies the walk coefficient, walk and run speed limits, RightAnim and ForwardAnim. The method name is descriptive. The recorded compiler and flags reproduce the entire function; original-toolchain attribution is open.",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -184,7 +188,7 @@
     "link_bindings": {},
     "match": {
       "bytes_sha256": "72454fd7532abb50ad7ceee5b2dd605097f31bec48912ff74ee360ae5aa36eca",
-      "inputs_sha256": "243e4325e44e6a71f4b70cb8256618218f078b979701927358709dd6f9534449"
+      "inputs_sha256": "39bc02508e49fea00a94b9056c11829bb18c9eda8bf75c85864307523b0bfc32"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -202,13 +206,14 @@
     "inputs": [
       "src/versus_pawn_movement_animations.cpp",
       "src/versus_pawn_action_events.h",
-      "src/versus_mesh_instance_types.h",
-      "src/versus_skeletal_animation_types.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
       "src/unreal_math.h",
       "src/unreal_containers.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_mesh_instance_types.h",
+      "src/versus_skeletal_animation_types.h"
     ],
     "identification": "The SA_ROLLING case at 0x1d9e78 selects walking physics and calls this method. The named engine animation natives identify mesh virtuals +0xec and +0xf4 as GetActiveAnimSequence and GetActiveAnimFrame. Channel 4 selects RollStAlFdL or RollStAlFdR for channel 15. The method name is descriptive. The recorded compiler and flags reproduce the entire function; original-toolchain attribution is open.",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -296,7 +301,7 @@
     },
     "match": {
       "bytes_sha256": "9f133c1301c3777d7516a16c50f205dd0a5e6a22fa74f592093f8053a38ffe11",
-      "inputs_sha256": "3df2156178437dd259acd15b3976b10db2f3befe52b4d72ebcb194e2eca9524c"
+      "inputs_sha256": "4a30b58840b6e5fe21dddafc1bb6dda56c73689736f86d62d1a20c96816cf126"
     }
   },
   {
@@ -306,13 +311,14 @@
     "inputs": [
       "src/versus_pawn_movement_animations.cpp",
       "src/versus_pawn_action_events.h",
-      "src/versus_mesh_instance_types.h",
-      "src/versus_skeletal_animation_types.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
       "src/unreal_math.h",
       "src/unreal_containers.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_mesh_instance_types.h",
+      "src/versus_skeletal_animation_types.h"
     ],
     "identification": "The SA_ROLLINGUP case at 0x1d9e99 selects walking physics and calls this method. Mesh virtuals +0xec and +0xf4 read channel 4. The pair of names registered by FName::StaticInit is RollStJpFdL and RollStJpFdR. The frame window, channel and blend settings are shared with SA_ROLLING. The method name is descriptive. The recorded compiler and flags reproduce the entire function; original-toolchain attribution is open.",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -400,7 +406,7 @@
     },
     "match": {
       "bytes_sha256": "94b38cb57efd30e81b1978ffc941b289c9b94d58cea02ceb8e9d6243ad0b0484",
-      "inputs_sha256": "ae5a7f11c6f4a53b55ab4ddf330a54e0e6e9a985cff0c7b8c512362b95a49eb2"
+      "inputs_sha256": "baa284e01ae98d325c1025b3ae824c3ebd49be60cde6b8b2e4911aed82d38478"
     }
   },
   {
@@ -410,13 +416,14 @@
     "inputs": [
       "src/versus_pawn_movement_animations.cpp",
       "src/versus_pawn_action_events.h",
-      "src/versus_mesh_instance_types.h",
-      "src/versus_skeletal_animation_types.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
       "src/unreal_math.h",
       "src/unreal_containers.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_mesh_instance_types.h",
+      "src/versus_skeletal_animation_types.h"
     ],
     "identification": "The SA_ROLLING and SA_ROLLINGUP methods call this helper at 0x1e0184 and 0x1e0234. SBase.u identifies fBlendTimeWithC0 and ChannelForBlendWithC0 at +0xa48 and +0xa4c. The observed AActor::PlayAnim slot is +0x124. A zero play rate defaults to one. The method name is descriptive. The recorded compiler and flags reproduce the entire function; original-toolchain attribution is open.",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -483,7 +490,7 @@
     },
     "match": {
       "bytes_sha256": "fec9da9b3a76f65fffa7d90b8a0d0eb831dbf67ce6f59a1a195cd0d19781eb63",
-      "inputs_sha256": "493e7d4f682f982eca612b9be96afc9aa75a43aec3a0c8acca1408d7d37b8627"
+      "inputs_sha256": "c63671989ca90ff264f03aa888918dd95e3abda33e93d2749efd377fdd8b2d33"
     }
   },
   {
@@ -493,13 +500,14 @@
     "inputs": [
       "src/versus_pawn_movement_animations.cpp",
       "src/versus_pawn_action_events.h",
-      "src/versus_mesh_instance_types.h",
-      "src/versus_skeletal_animation_types.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
       "src/unreal_math.h",
       "src/unreal_containers.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_mesh_instance_types.h",
+      "src/versus_skeletal_animation_types.h"
     ],
     "identification": "The SA_ON_PIPEH case at 0x1dcf68 calls this method before playing PipHStAlNt0. SBase.u names fBlendCoeffWalkAnim and ForwardAnim. FName::StaticInit registers the forward sequence PipHStAlFdRL. The method name is descriptive. The recorded compiler and flags reproduce the entire function; original-toolchain attribution is open.",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -550,7 +558,7 @@
     },
     "match": {
       "bytes_sha256": "4bf9791f338fdd236a565c9094d0228ddf6b0f32379c49fbb310b0984f3fe3e9",
-      "inputs_sha256": "387576f5be8d840403cbe8033446f6b4642873eb4824e72bae8d457bfcfef29b"
+      "inputs_sha256": "5bc709996fecce3f0a33d749a1404cb33dba6460c1213d79106d4ab979ad6db2"
     }
   },
   {
@@ -560,13 +568,14 @@
     "inputs": [
       "src/versus_pawn_movement_animations.cpp",
       "src/versus_pawn_action_events.h",
-      "src/versus_mesh_instance_types.h",
-      "src/versus_skeletal_animation_types.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
       "src/unreal_math.h",
       "src/unreal_containers.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_mesh_instance_types.h",
+      "src/versus_skeletal_animation_types.h"
     ],
     "identification": "The SA_ON_PIPEH_4 case at 0x1dd00e calls this method before playing PipHPrAlNt0. SBase.u names fBlendCoeffWalkAnim and ForwardAnim. FName::StaticInit registers the prone forward sequence PipHPrAlFd0. The method name is descriptive. The recorded compiler and flags reproduce the entire function; original-toolchain attribution is open.",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -617,7 +626,7 @@
     },
     "match": {
       "bytes_sha256": "ef25d7616ba4db41273d8c39f83b19677110a0c8f6096c075d6f3f800fd97b3d",
-      "inputs_sha256": "5d028258bb34ce8d2fffda69aca1e6a77b7556912dbf1ff44be584ee5634f103"
+      "inputs_sha256": "8be93b6e299dc978d258f8e25fe39cb37c5b3d548684dbb33aa60326a4a75c0a"
     }
   },
   {
@@ -634,6 +643,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_replication_compare_link.cpp",
       "src/versus_vector_is_zero_link.cpp",
       "src/versus_sbase_pawn_replication_link.cpp",
@@ -4021,7 +4031,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_replication_compare_link_ctx.obj src/versus_replication_compare_link.cpp"
       },
@@ -4044,7 +4055,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_pawn_replication_link_ctx.obj src/versus_sbase_pawn_replication_link.cpp"
       },
@@ -4067,7 +4079,7 @@
     },
     "match": {
       "bytes_sha256": "d0640817dadc0e96442aefa5b509f2eda9be6f780d2c2c9790042cad9b8281ea",
-      "inputs_sha256": "2244ac390b9e18892384787f28f4a792678ada7cc54a2d129e267a15525a0a53"
+      "inputs_sha256": "a73b60185e4713d7d01c1b8b048b66d987586e4260401c30a762a99df38c1afa"
     }
   },
   {
@@ -4084,6 +4096,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_replication_compare_link.cpp",
       "src/versus_vector_is_zero_link.cpp",
       "src/versus_sbase_pawn_replication_link.cpp",
@@ -4127,7 +4140,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_replication_compare_link_ctx.obj src/versus_replication_compare_link.cpp"
       },
@@ -4150,7 +4164,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_pawn_replication_link_ctx.obj src/versus_sbase_pawn_replication_link.cpp"
       },
@@ -4173,7 +4188,7 @@
     },
     "match": {
       "bytes_sha256": "44889e306bf527ce19a537cc13c5c42dcc425cddfb40fabaf7073a6f9515bdff",
-      "inputs_sha256": "84940cab1dba26a3dfde1de8f0269abc85bc2e992791031f5d32c5ec30019f80"
+      "inputs_sha256": "33161fdde7847a9db1ac3e1c3c0156c76a3174455a20f94455545f9f8e77ccc8"
     }
   },
   {
@@ -4189,6 +4204,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_level_move_result_link.cpp",
       "src/versus_level_move_users.cpp"
     ],
@@ -4309,7 +4325,7 @@
     },
     "match": {
       "bytes_sha256": "e8d9d05697e6024e19be86abc8301b18a23356d38d35d88de1c8a6d159f054e8",
-      "inputs_sha256": "2c110b7d981e118be760318e03c8f1454aa5f8ab85cc0af838001a31a17dada6"
+      "inputs_sha256": "3b1127770bed83241d86129052acd953199e2fc279bda1c8935c7f7909c8c8de"
     }
   },
   {
@@ -4325,6 +4341,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_mesh_instance_types.h",
       "src/versus_sbase_pawn_actions.h",
       "src/versus_sbase_pawn_action_helper_users.cpp",
@@ -4430,6 +4447,7 @@
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
           "src/versus_sbase_pawn_actions.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_sbase_pawn_action_helper_users_ctx.obj src/versus_sbase_pawn_action_helper_users.cpp"
@@ -4444,7 +4462,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_sbase_pawn_root_motion_link_ctx.obj src/versus_sbase_pawn_root_motion_link.cpp"
       },
@@ -4458,7 +4477,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_sbase_pawn_ledge_grab_ctx.obj src/versus_sbase_pawn_ledge_grab.cpp"
       },
@@ -4472,7 +4492,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_sbase_pawn_ledge_link_ctx.obj src/versus_sbase_pawn_ledge_link.cpp"
       },
@@ -4485,7 +4506,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_climbables_ctx.obj src/versus_pawn_climbables.cpp"
       },
@@ -4498,7 +4520,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/versus_coords_rotate_users_ctx.obj src/versus_coords_rotate_users.cpp"
       }
@@ -4514,7 +4537,7 @@
     },
     "match": {
       "bytes_sha256": "821a93d2220244dd443cad507408747965bfa4861a7657af35f331545f2c2efc",
-      "inputs_sha256": "aed6b9b3e425e45cd428d233e3d4e035538fd772cbbd19822aac3542cb76d003"
+      "inputs_sha256": "30dd93c3890b6bba9b568d319c4c767cbedc245e0aceb88a0d690e1a19482234"
     }
   },
   {
@@ -4530,6 +4553,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_level_trace_result_link.cpp",
       "src/versus_pawn_physics_layout.h",
       "src/versus_level_trace_users.cpp",
@@ -4684,7 +4708,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_trace_result_link_ctx.obj src/versus_level_trace_result_link.cpp"
       },
@@ -4697,7 +4722,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_trace_users_ctx.obj src/versus_level_trace_users.cpp"
       },
@@ -4710,7 +4736,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_coords_rotate_users_ctx.obj src/versus_coords_rotate_users.cpp"
       },
@@ -4724,7 +4751,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_coords_divided_link_ctx.obj src/versus_coords_divided_link.cpp"
       }
@@ -4739,7 +4767,7 @@
     },
     "match": {
       "bytes_sha256": "999ba3d661788eff221a8459e2a59671f85711616682567cde1465b782fb1e2c",
-      "inputs_sha256": "d876313464c242e0f91ce5e923163f6e4d805e3d53aa83c634c3b05d0862699d"
+      "inputs_sha256": "0420bbed67ab9beb9cf8289d01a31fb50053f9f351ed2fc7cc1d251f84f92837"
     }
   },
   {
@@ -4755,6 +4783,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_pawn_ledge_link.cpp",
       "src/versus_pawn_climbables.cpp",
       "src/versus_pawn_modes_layout.h",
@@ -5241,7 +5270,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_ledge_link_ctx.obj src/versus_sbase_pawn_ledge_link.cpp"
       },
@@ -5254,7 +5284,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_climbables_ctx.obj src/versus_pawn_climbables.cpp"
       },
@@ -5267,7 +5298,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_trace_result_link_ctx.obj src/versus_level_trace_result_link.cpp"
       },
@@ -5280,7 +5312,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_coords_rotate_users_ctx.obj src/versus_coords_rotate_users.cpp"
       },
@@ -5293,7 +5326,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_trace_users_ctx.obj src/versus_level_trace_users.cpp"
       }
@@ -5308,7 +5342,7 @@
     },
     "match": {
       "bytes_sha256": "a84c375f0f1c8a4ae9e95b7874fb8a46a79504a5432e867b1761d9cb2e65daa5",
-      "inputs_sha256": "709c4e7794a8bfc14ca41b8c73d69f240aeab0b6ed64b5017bb7e2f5bac9b8c1"
+      "inputs_sha256": "f57141e001c9feb71ed3f25b839048199dac461589c346d1a4baa519ba044353"
     }
   },
   {
@@ -5325,6 +5359,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_pawn_native_tick_link.cpp"
     ],
     "rebuilt_symbol": "?execNativeTick@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
@@ -5572,7 +5607,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_native_tick_link_ctx.obj src/versus_sbase_pawn_native_tick_link.cpp"
       }
@@ -5587,7 +5623,7 @@
     },
     "match": {
       "bytes_sha256": "18e4f150c35cc1699571783801bf14869248895cca05107df284bf0c40ef712c",
-      "inputs_sha256": "d6d21698dd4b152fe186185e4f25068008a2fd366398e336a03b610aa99f7043"
+      "inputs_sha256": "3c9f95cc458b9bb96b175d083f881f546d419522c0f7425ef2ccae5f75964e18"
     }
   },
   {
@@ -5602,7 +5638,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?ExecuteReceivedActions@ASBasePawn@@QAEXPAHH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -5653,7 +5690,7 @@
     },
     "match": {
       "bytes_sha256": "3eec60ba460177e15d099ab9d1f22f68f49f2d15f25906f7e2234724375ad550",
-      "inputs_sha256": "fbcb16e0951f89bc6334c246928bd933e85456414e8b7f4b44ed9f5c991b96a2"
+      "inputs_sha256": "ee0fff8ac5b9f5ddb4722afc18d88d7f658ac45e0a430889deb043305753a48e"
     }
   },
   {
@@ -5668,7 +5705,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?execNativeExecuteReceivedActionForServer@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -5744,7 +5782,7 @@
     },
     "match": {
       "bytes_sha256": "13dccb895318afc868b63f9cf1ec2231d35054e3ee15a9e5da78d67216b57ac7",
-      "inputs_sha256": "a85461193cc28a26a1fbde6d969dddeb0f621e8d94ac70c83260d23f21f3a328"
+      "inputs_sha256": "676f424de1f80f1ed102262d88173d6cf19bc8c357b3c2cebfc9645f4148fcfd"
     }
   },
   {
@@ -5760,6 +5798,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_mesh_instance_types.h",
       "src/versus_sbase_pawn_actions.h",
       "src/versus_sbase_pawn_action_helper_users.cpp"
@@ -5828,6 +5867,7 @@
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
           "src/versus_sbase_pawn_actions.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_sbase_pawn_action_helper_users_ctx.obj src/versus_sbase_pawn_action_helper_users.cpp"
@@ -5844,7 +5884,7 @@
     },
     "match": {
       "bytes_sha256": "dbf687e422d57b9392506a30395820f1cf8962d3fe6df2c1064e00e50cd668e8",
-      "inputs_sha256": "65f642c107886ce525f7af549ee4e565e0ec53d6b70484e1549e607d936c8042"
+      "inputs_sha256": "a11d46a352337d0c51a453792273e8b7dff8bb188574c527a1db79502225e94c"
     }
   },
   {
@@ -5884,6 +5924,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_mesh_instance_types.h",
       "src/versus_sbase_pawn_actions.h",
       "src/versus_sbase_pawn_action_helper_users.cpp"
@@ -5925,6 +5966,7 @@
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
           "src/versus_sbase_pawn_actions.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_sbase_pawn_action_helper_users_ctx.obj src/versus_sbase_pawn_action_helper_users.cpp"
@@ -5941,7 +5983,7 @@
     },
     "match": {
       "bytes_sha256": "1819fdb9a6ae009648f66202f53f7f84238a208aa3133616d399c926e5c6094d",
-      "inputs_sha256": "b33e5e77f6d506886773d92fe9ea0c3a6408ecfb424140ad3e083d277dcf7d27"
+      "inputs_sha256": "0334cd3bd40274b23b7910a0869d6b376b593433c6b31d72cd0261f835d2b190"
     }
   },
   {
@@ -5956,7 +5998,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?IsNetRelevantFor@ASBasePawn@@UAEKPAVAPlayerController@@PAVAActor@@ABUFVector@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6040,7 +6083,7 @@
     },
     "match": {
       "bytes_sha256": "613ca6b4193dc12159179271ae881a665e1a7504d7891d8016358a80a7245912",
-      "inputs_sha256": "5ae2074beb22880ea53dbbed73cd076d383a2c3038d67f267bae15653f2f84a1"
+      "inputs_sha256": "9f8b2324e595baf2162d3d3aff517e479d00f58404e139b79187de4c10ea4e3f"
     }
   },
   {
@@ -6056,6 +6099,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_pawn_landing_link.cpp"
     ],
     "rebuilt_symbol": "?LandFrom@ASBasePawn@@QAEKABUFVector@@PAVAActor@@MH@Z",
@@ -6181,7 +6225,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_landing_link_ctx.obj src/versus_sbase_pawn_landing_link.cpp"
       }
@@ -6196,7 +6241,7 @@
     },
     "match": {
       "bytes_sha256": "c0439bb6907be7e05966e9e5a6ff9c394cab4c7c69a31b2fa998211695319bfb",
-      "inputs_sha256": "1ba7937c14a16ce28cbb55edf9c9b995451223f9866919d5f27df17ff02d16c6"
+      "inputs_sha256": "940386b4182b62a22a6080402dea3ded33d29088ab92f8f06f798172f7ab35f0"
     }
   },
   {
@@ -6212,6 +6257,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_pawn_landing_link.cpp"
     ],
     "rebuilt_symbol": "?processLanded@ASBasePawn@@UAEXABUFVector@@PAVAActor@@MH@Z",
@@ -6388,7 +6434,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_landing_link_ctx.obj src/versus_sbase_pawn_landing_link.cpp"
       }
@@ -6403,7 +6450,7 @@
     },
     "match": {
       "bytes_sha256": "9bdeac206cbd9fff8e46c662d65a588cd0406c510bdd630edf41fbdfca657540",
-      "inputs_sha256": "6731a0afe1f8e7134ce8ece7b0c61f1288102c510a488843477d7d6523c730a4"
+      "inputs_sha256": "d2aee2168e44fe3d1243240d98d976c9aea0723117d3505751fd921730c77be0"
     }
   },
   {
@@ -6420,6 +6467,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_pawn_actions.h",
       "src/versus_pawn_set_collision_link.cpp",
       "src/versus_pawn_action_layout.h",
@@ -6579,6 +6627,7 @@
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
           "src/versus_mem_mark.h",
           "src/versus_core_memory.h"
         ],
@@ -6594,7 +6643,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_basic_actions_link_ctx.obj src/versus_sbase_pawn_basic_actions_link.cpp"
       }
@@ -6609,7 +6659,7 @@
     },
     "match": {
       "bytes_sha256": "772b73dc591b5be3f44fe0b946e96f945a6c97b4ed56e6438e2bd71753f99fb5",
-      "inputs_sha256": "c36a45b016136dbaa9d4443f0fb97557ec16fdf54cf5975301d34ed35cfb739a"
+      "inputs_sha256": "7d865ada3b1609b6177ba1f08d0086ac069f942e1c9ae146a31d640d544a216f"
     }
   },
   {
@@ -6625,7 +6675,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?StandUp@ASBasePawn@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6705,7 +6756,7 @@
     },
     "match": {
       "bytes_sha256": "68ef67dc3cc56e9dab2dac875507328c855c8196393c35cff546c081e34e9c4d",
-      "inputs_sha256": "28bf4631394e6de1eb0b33a4b4c0a4471382e3aeb2f9c59e9e7cf0a27463d738"
+      "inputs_sha256": "6e72df9350917e2623a59345f2feb4c78ddb6249d06bdcb0ca2305777ca09591"
     }
   },
   {
@@ -6721,7 +6772,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?VirtualSlot26@ASBasePawn@@UAEKPAVAActor@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6766,7 +6818,7 @@
     },
     "match": {
       "bytes_sha256": "ecd1716c33b6fc58c2ed3adf76308bdfb47797394d9b860741499e229c7ffb8c",
-      "inputs_sha256": "2045b70ede579c05b449ce05b40b2e1b88bb3f7ca208fc543b02a72da42e1d21"
+      "inputs_sha256": "5c69e7373462a9a08d2a445cdaccab1578aa25f887f59b1f24d29f21bc0da9a1"
     }
   },
   {
@@ -6783,6 +6835,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_pawn_walk_animation.cpp",
       "src/versus_sbase_pawn_moves.h",
       "src/versus_mesh_instance_types.h",
@@ -6911,6 +6964,7 @@
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
           "src/versus_mesh_instance_types.h",
           "src/versus_skeletal_animation_types.h",
           "src/versus_sbase_pawn_actions.h"
@@ -6928,7 +6982,7 @@
     },
     "match": {
       "bytes_sha256": "6c9bb28092bb4079213c7afffd79487a9baf17a203251427d553f3166b518f71",
-      "inputs_sha256": "19725d447b1a92cf9aaa9c14bcac6a60c391d40ebface32acceb59439cff5cab"
+      "inputs_sha256": "bd494e88b2a9cec5559a9c52d15631195646f952dac15c90385fe85e9a179450"
     }
   },
   {
@@ -6940,8 +6994,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?execReinitBecauseOfDivergences@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
@@ -6995,7 +7050,7 @@
     },
     "match": {
       "bytes_sha256": "6abb553773aad2611ac81f7f4020012bea903571aa8bb8dde24f4f6259f6878a",
-      "inputs_sha256": "b03efd7721b7d6e17fb01d96a3ea05ad10db89702a6605e5c3228f9531b15da1"
+      "inputs_sha256": "8befe601127ec7497429fdd14ba62cac65c2fbf18e475de0b7ba18ca340f1575"
     }
   },
   {
@@ -7011,7 +7066,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?execFindHoistClimbType@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -7137,7 +7193,7 @@
     },
     "match": {
       "bytes_sha256": "6cd9e914ace72155cea529c9ea5d0ed7c697f72abca8bc5cf3dbe4c1f8e14c48",
-      "inputs_sha256": "de730f595f4fcef9f869d4e1ccf0d02eeb7ecba62f85509f58c717913f530c5b"
+      "inputs_sha256": "9e71362c8d13106397d6fd0b0315a96dc421d76c9a865c5d1f907744b210646a"
     }
   },
   {
@@ -7155,6 +7211,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_pawn_hoist_type_link.cpp",
       "src/versus_sbase_pawn_vector_add_link.cpp",
       "src/versus_cam_network_fire_users.cpp",
@@ -7609,7 +7666,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_hoist_type_link_ctx.obj src/versus_sbase_pawn_hoist_type_link.cpp"
       },
@@ -7625,7 +7683,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_vector_add_link_ctx.obj src/versus_sbase_pawn_vector_add_link.cpp"
       },
@@ -7639,7 +7698,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_cam_network_fire_users_ctx.obj src/versus_cam_network_fire_users.cpp"
       },
@@ -7652,7 +7712,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_climbables_ctx.obj src/versus_pawn_climbables.cpp"
       },
@@ -7668,7 +7729,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_sbase_pawn_users_ctx.obj src/versus_sbase_pawn_users.cpp"
       },
@@ -7681,7 +7743,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_trace_escape_link_ctx.obj src/versus_level_trace_escape_link.cpp"
       },
@@ -7694,7 +7757,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_trace_users_ctx.obj src/versus_level_trace_users.cpp"
       },
@@ -7711,6 +7775,7 @@
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
           "src/versus_sbase_default_object.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_hoist_climb_ctx.obj src/versus_sbase_pawn_hoist_climb.cpp"
@@ -7726,7 +7791,7 @@
     },
     "match": {
       "bytes_sha256": "b102e51df16666fb292133330296db760f834b7eb083eb94a4190967fa96b32b",
-      "inputs_sha256": "396978bc6b23fea634bd3a6235be6fca82ca0eb73c93a97ebf6bd427834769b8"
+      "inputs_sha256": "6d49f46cc714a604f38086165ffe7f3f810f0d6242c5219fb4e4fc8371f6cde3"
     }
   },
   {
@@ -7744,6 +7809,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_default_object.h",
       "src/versus_sbase_pawn_hoist_type.cpp",
       "src/versus_sbase_pawn_hoist_type_link.cpp",
@@ -8224,7 +8290,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_hoist_type_ctx.obj src/versus_sbase_pawn_hoist_type.cpp"
       },
@@ -8240,7 +8307,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_hoist_type_link_ctx.obj src/versus_sbase_pawn_hoist_type_link.cpp"
       },
@@ -8254,7 +8322,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_cam_network_fire_users_ctx.obj src/versus_cam_network_fire_users.cpp"
       },
@@ -8267,7 +8336,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_climbables_ctx.obj src/versus_pawn_climbables.cpp"
       },
@@ -8283,7 +8353,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_sbase_pawn_users_ctx.obj src/versus_sbase_pawn_users.cpp"
       },
@@ -8296,7 +8367,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_trace_escape_link_ctx.obj src/versus_level_trace_escape_link.cpp"
       },
@@ -8309,7 +8381,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_trace_users_ctx.obj src/versus_level_trace_users.cpp"
       },
@@ -8323,7 +8396,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_ledge_grab_ctx.obj src/versus_sbase_pawn_ledge_grab.cpp"
       },
@@ -8339,7 +8413,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_vector_scale_link_ctx.obj src/versus_sbase_pawn_vector_scale_link.cpp"
       },
@@ -8355,7 +8430,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_sbase_pawn_vector_scale_users_ctx.obj src/versus_sbase_pawn_vector_scale_users.cpp"
       },
@@ -8371,7 +8447,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_hoist_climb_link_ctx.obj src/versus_sbase_pawn_hoist_climb_link.cpp"
       }
@@ -8386,7 +8463,7 @@
     },
     "match": {
       "bytes_sha256": "6866d1e63671a02267160fe9984885038e885abc305946d696488a84acf812e8",
-      "inputs_sha256": "bbf3a19ee0b9fc8360582039a699cfb2bfcd532a6ac81a5df94672583bcf76a8"
+      "inputs_sha256": "5dda7672e50a335ea2ba5ef871fa4d86e06e35cdcec8290d7c8eb0d8ad65cf5c"
     }
   },
   {
@@ -8404,6 +8481,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_default_object.h",
       "src/versus_sbase_pawn_shl.cpp",
       "src/versus_sbase_pawn_shl_start.cpp",
@@ -8479,7 +8557,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_shl_ctx.obj src/versus_sbase_pawn_shl.cpp"
       },
@@ -8495,7 +8574,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_shl_start_ctx.obj src/versus_sbase_pawn_shl_start.cpp"
       },
@@ -8511,7 +8591,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_sbase_pawn_users_ctx.obj src/versus_sbase_pawn_users.cpp"
       },
@@ -8524,7 +8605,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_trace_escape_link_ctx.obj src/versus_level_trace_escape_link.cpp"
       },
@@ -8537,7 +8619,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_trace_users_ctx.obj src/versus_level_trace_users.cpp"
       }
@@ -8552,7 +8635,7 @@
     },
     "match": {
       "bytes_sha256": "663f4486edf42040c5807bd393bbc514094eef7b886efcd65d8c73d2d962f892",
-      "inputs_sha256": "d1f1f3af11675959aead31d904fa6a59c609de1f2b0a0b8ba02e198f561a9813"
+      "inputs_sha256": "6d0016d25bd9d6919c7fc17ab09ab659e4a44f030b9363839e3c8fe224a801f3"
     }
   },
   {
@@ -8570,6 +8653,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_pawn_shl.cpp",
       "src/versus_sbase_pawn_hoist.cpp",
       "src/versus_sbase_default_object.h",
@@ -8953,7 +9037,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_shl_ctx.obj src/versus_sbase_pawn_shl.cpp"
       },
@@ -8970,6 +9055,7 @@
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
           "src/versus_sbase_default_object.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_hoist_ctx.obj src/versus_sbase_pawn_hoist.cpp"
@@ -8986,7 +9072,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_sbase_pawn_users_ctx.obj src/versus_sbase_pawn_users.cpp"
       },
@@ -9009,7 +9096,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_ledge_link_ctx.obj src/versus_sbase_ledge_link.cpp"
       }
@@ -9024,7 +9112,7 @@
     },
     "match": {
       "bytes_sha256": "94000a659fe426dde34c58ee3879f4554cc99dd2888bdab73e12d1ae6b67207c",
-      "inputs_sha256": "a985b882c91f2e9b578199a43bf5518c368bde798a0f31076fc7ae1c84460fbb"
+      "inputs_sha256": "65fbbce0240b73a86c9bd9691dfda2f47a500f6160052e6424fe40957b469650"
     }
   },
   {
@@ -9042,6 +9130,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_pawn_shl_start.cpp",
       "src/versus_sbase_pawn_hoist.cpp",
       "src/versus_sbase_default_object.h",
@@ -9133,7 +9222,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_shl_start_ctx.obj src/versus_sbase_pawn_shl_start.cpp"
       },
@@ -9150,6 +9240,7 @@
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
           "src/versus_sbase_default_object.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_hoist_ctx.obj src/versus_sbase_pawn_hoist.cpp"
@@ -9166,7 +9257,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_sbase_pawn_users_ctx.obj src/versus_sbase_pawn_users.cpp"
       },
@@ -9189,7 +9281,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_ledge_link_ctx.obj src/versus_sbase_ledge_link.cpp"
       },
@@ -9202,7 +9295,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_climbables_ctx.obj src/versus_pawn_climbables.cpp"
       }
@@ -9217,7 +9311,7 @@
     },
     "match": {
       "bytes_sha256": "45248dd819450f9bf08fb04c5b1bb93fcf1cece9305c9f5666abca25a20154fe",
-      "inputs_sha256": "a0601068a3c9e4c085ed8a299d841722e2560ff48019a4cb3c9d0b981521f8f9"
+      "inputs_sha256": "183c89c754b6d69443d43586e992ecf015d422a8bae75b15cadd4189a3ffb5dc"
     }
   },
   {
@@ -9233,7 +9327,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?execCheckIfCanStartSHL@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9361,7 +9456,7 @@
     },
     "match": {
       "bytes_sha256": "0582f77841d3a4b98607ab7a689d50278945255b80b4f7c83b693d54ff4fe1c5",
-      "inputs_sha256": "e62baaad1f48c2b7d32b07bde3266c44ace67c820ea18e3f6ed74511bede267d"
+      "inputs_sha256": "4f07528f84a1628cb369fb3cbd08210be0199837e40ddbabbd050871b67b0751"
     }
   },
   {
@@ -9377,7 +9472,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?execDetectedByMarqueurSpy@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9455,7 +9551,7 @@
     },
     "match": {
       "bytes_sha256": "2676d6a4509cc9b9838d0298904cc6d39e02d220b8bc1348d20ecf605d60a680",
-      "inputs_sha256": "2478617fa131f279150e0b5cf21b645d07149efe35e5cb146099125685f9f998"
+      "inputs_sha256": "b0de8d445b853bc1ba05c4e62207a3dedefb686251b18a78a65667119584b376"
     }
   },
   {
@@ -9471,7 +9567,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?execFinishReloadAnimation@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9559,7 +9656,7 @@
     },
     "match": {
       "bytes_sha256": "30aa09eb2ca2d5fa216334c82d1c15ea64f56a90b7bff40b105deafd9a4438be",
-      "inputs_sha256": "0704241ab3389e75be7f7a6f61112abdeb2280a1cc8817df881e4f05d011d265"
+      "inputs_sha256": "feaedbd6659e575d87ddf8ebf03362a0aab6fa9e18d093474ecee606d3e5fabd"
     }
   },
   {
@@ -9571,8 +9668,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventClientStopRM@ASPlayerController@@QAEXH@Z",
@@ -9617,7 +9715,7 @@
     },
     "match": {
       "bytes_sha256": "7d25bb97a35978b855e4d8896f6c5ede8f954b0be4375b88332fe29ad2e231e2",
-      "inputs_sha256": "cc079805ea123154562eccb540fd67b38a8a84bbcf2d2f85dc2694e54779dffa"
+      "inputs_sha256": "09d30b4112951996f88db04d239c344761e44e02e9bbcb4f25c544f60755c91c"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -9637,8 +9735,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventSendPawnActions@UnkType_10ae7380@@QAEXHHHMEMMM@Z",
@@ -9682,7 +9781,7 @@
     },
     "match": {
       "bytes_sha256": "ec3584bab6ca19db266ed96947ea1869859cf9a0fafdef8e8fa1cf964043e343",
-      "inputs_sha256": "a8693d617b798b50d483af46c38f7e0014360c6d88a0127aaded52323c0a4d2b"
+      "inputs_sha256": "b6d33876cf541ff0e3b3b020903492e1b8da86d9f784e62c569cd21fe28768e6"
     }
   },
   {
@@ -9694,8 +9793,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventSendPawnPosition@UnkType_10ae73e0@@QAEXHUUnkType_10ae73e0_Parameter@@@Z",
@@ -9739,7 +9839,7 @@
     },
     "match": {
       "bytes_sha256": "a5b1691346af54cd340c05051e0777b1570ced0108d3f2d4c43cb91abc06fb42",
-      "inputs_sha256": "dd855fdd0f99181ef6069314d488b45564b34bbf1f8b6e9caddc9df3d50a4500"
+      "inputs_sha256": "9868d5b90086c3f613e6cf0993978a27714db33504413e97c9e974332ca69bc9"
     }
   },
   {
@@ -9751,8 +9851,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventSendPawnPositionAndActions@UnkType_10ae7430@@QAEXHUUnkType_10ae73e0_Parameter@@MHMEMMM@Z",
@@ -9796,7 +9897,7 @@
     },
     "match": {
       "bytes_sha256": "271d5dbde0cd6bc097fe889511080ab81025fd2d2ad15ee1226976c4a81ab0f8",
-      "inputs_sha256": "c8802c5b06cf56ca95a634d794a27c29850f71ee5415e77279f8b37bf9230e68"
+      "inputs_sha256": "84bf7ac3511c6b647d502426f5430ac929aa2e604a5eb669cfc785353a6436c3"
     }
   },
   {
@@ -9808,8 +9909,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventReliableSendPawnPositionAndActions@UnkType_10ae74b0@@QAEXHUUnkType_10ae73e0_Parameter@@MHMEMMM@Z",
@@ -9853,7 +9955,7 @@
     },
     "match": {
       "bytes_sha256": "3b92d8345af95804e98f354dcc4eed19b85c9a6b026ee6d0aebc4b254598bc53",
-      "inputs_sha256": "759b6815dd2b3023a90f410e960896fe766df3b462e913268115b510b6d34b4c"
+      "inputs_sha256": "ffe96067002a52d1150b3c7d3d6d79900a9f565e10aa4034c012c43440e02b9b"
     }
   },
   {
@@ -9865,8 +9967,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventRemoveBTWArmControl@UnkType_10ae7530@@QAEXXZ",
@@ -9909,7 +10012,7 @@
     },
     "match": {
       "bytes_sha256": "5451d2c00d46753d4cb967a08dac0d4029705f7bed5a222c2b1602c31b10cf81",
-      "inputs_sha256": "86b2b4f76a06135fdccc29e62289141079130dd561ee10e3630baa2e50c8f78d"
+      "inputs_sha256": "b535b6c3b9e80ca1cad32e9fcb941dd8868810550bcb665a2b6bcb02c9b23dc4"
     }
   },
   {
@@ -9921,8 +10024,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventAnimateBTW@UnkType_10ae7530@@QAEXXZ",
@@ -9965,7 +10069,7 @@
     },
     "match": {
       "bytes_sha256": "fccbd19af6687988e7245b7d0156b31f87b099beee60202503b0fd74af83e713",
-      "inputs_sha256": "ea51b5ddd34698252cd2a0d12118f2981ff1a97ba4d09e689d7db74e12e959e0"
+      "inputs_sha256": "dfe15a74b347d7a6ddb8f108c551d3fbd708700eca5f2436664f13cee0b5f538"
     }
   },
   {
@@ -9977,8 +10081,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventNotifyQuickLaunch@ASBasePawn@@QAEXXZ",
@@ -10025,7 +10130,7 @@
     },
     "match": {
       "bytes_sha256": "36d044bbda1f4857bf3e3e9158fa5a73f19963e15a7645891d37227fbda64536",
-      "inputs_sha256": "c26a16e01a57c2f5a2c691a45613fffb5338692e9896f6535366d9e317dae5de"
+      "inputs_sha256": "6ca16d01a2b14b8d31e78ebfc4eeb929e69560860267df69f3b94ccccabf412a"
     }
   },
   {
@@ -10037,13 +10142,14 @@
     "inputs": [
       "src/versus_pawn_damage_animation.cpp",
       "src/versus_pawn_action_events.h",
-      "src/versus_mesh_instance_types.h",
-      "src/versus_skeletal_animation_types.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
       "src/unreal_math.h",
       "src/unreal_containers.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_mesh_instance_types.h",
+      "src/versus_skeletal_animation_types.h"
     ],
     "rebuilt_symbol": "?eventBeginStickySkin@ASBasePawn@@QAEXXZ",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_pawn_damage_animation.obj src/versus_pawn_damage_animation.cpp",
@@ -10078,7 +10184,7 @@
     },
     "match": {
       "bytes_sha256": "68765cec09b755abbc1f99980c4b00c5b43affc9f5085a75dc17b31405dd8563",
-      "inputs_sha256": "888fa6dd926eef7163d842b9120faf4a20bf233472934cab1bdca0f767446a49"
+      "inputs_sha256": "bb182d29ce715bd81a123c36f9edca6195b866cfe9a6c2e3f6afd2854665ce3b"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -10099,13 +10205,14 @@
     "inputs": [
       "src/versus_pawn_damage_animation.cpp",
       "src/versus_pawn_action_events.h",
-      "src/versus_mesh_instance_types.h",
-      "src/versus_skeletal_animation_types.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
       "src/unreal_math.h",
       "src/unreal_containers.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_mesh_instance_types.h",
+      "src/versus_skeletal_animation_types.h"
     ],
     "rebuilt_symbol": "?eventevStickyShockSfx@ASBasePawn@@QAEXK@Z",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_pawn_damage_animation.obj src/versus_pawn_damage_animation.cpp",
@@ -10140,7 +10247,7 @@
     },
     "match": {
       "bytes_sha256": "3e3b52d72d035aee24a6ef0550c6b2bd47f40d751e74477f992db1976c785a8b",
-      "inputs_sha256": "7219b6074a75678a4a96ccb3f16dc6b47a18de95af903db37c0148c97905e20e"
+      "inputs_sha256": "0e7ab9c03df8ddb34f37bb4fba47b7cc179a9f55d25c4fc347e8b71e9b76801e"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -10161,8 +10268,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventExecuteActionForGoggle@UnkType_10ae7530@@QAEXH@Z",
@@ -10205,7 +10313,7 @@
     },
     "match": {
       "bytes_sha256": "562af016429fc8fcde629013371d491837594ed4689de74c8885c24971348b53",
-      "inputs_sha256": "fce91e6edf69d1479c6236fc792cc257a04675a1afa121c56e3c50dededf2229"
+      "inputs_sha256": "4804c1e56304413531e5f69b1151420f24f9f01d1709e1f1e7a124d621d7ee21"
     }
   },
   {
@@ -10217,8 +10325,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventEvSetWeaponLoaded@ASBasePawn@@QAEXH@Z",
@@ -10272,7 +10381,7 @@
     },
     "match": {
       "bytes_sha256": "843f92c7da3e6b36c3375c125cf0e1546559ca190dd5b95d32f8801ba262f303",
-      "inputs_sha256": "365bdf674c10b4ac30e7416d2118a1f65a49c4bdfe311bdedfa3f56adc44da05"
+      "inputs_sha256": "560f60e236383c712a15ec4013728936a9fdea4637ea4091fa457b33ddeb5c19"
     }
   },
   {
@@ -10284,8 +10393,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventTopPipeCrouch@UnkType_10ae7530@@QAEXH@Z",
@@ -10328,7 +10438,7 @@
     },
     "match": {
       "bytes_sha256": "664010f7f0b49d76ab55391f2511bfc6f602460e47c70b40a9e9575835b35693",
-      "inputs_sha256": "08ec719c0ec776eb3d9456582c5587bdd2e10ad7409ddf0cc9fb18d9223336a3"
+      "inputs_sha256": "b56fdda79a172878c340d77dff76a93d1f64152e5c74beb96ad44a17d01f62ae"
     }
   },
   {
@@ -10340,8 +10450,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventOrthoPipeH@UnkType_10ae7530@@QAEXH@Z",
@@ -10384,7 +10495,7 @@
     },
     "match": {
       "bytes_sha256": "8d66057c7bae3f979f7aac468989f36a1c3ca2edbc727b894518296f19724e0f",
-      "inputs_sha256": "269656b88700083e97a4fa7a7210a7dee99f1b1d3486323bb11b78eb70c8355d"
+      "inputs_sha256": "fddabcc3fd8ea793fc8016fcfa038cfbeaf94acc88cc8b1c55b60404145c2906"
     }
   },
   {
@@ -10396,8 +10507,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventRestoreSkins@UnkType_10ae7530@@QAEXXZ",
@@ -10440,7 +10552,7 @@
     },
     "match": {
       "bytes_sha256": "8b474a8107a5f32c65be9b44dba3c72c6f69c149a80112af05fffe9e8a278bb2",
-      "inputs_sha256": "f388c5e6dae864f1953461817d6c87e2429da6e6121c8db38dfe2ddbae2418d4"
+      "inputs_sha256": "bb510a3744427ddc34494771105dcd4b82d6f5c85e3795939de25a92243dcb44"
     }
   },
   {
@@ -10452,8 +10564,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventChangeLedge@UnkType_10ae76c0@@QAEXHUFVector@@0@Z",
@@ -10497,7 +10610,7 @@
     },
     "match": {
       "bytes_sha256": "1e58e647cc93ffebaec5fb5a5d44737d4243ee04081a24ee7ab27a2b9c416e70",
-      "inputs_sha256": "45a046c0d6e2def94d62507f649fa5066ee7c25181d3a815cf9558065add2d1f"
+      "inputs_sha256": "a7da771cb135ca2acf73f0c8a992ae9a046ee0dd7fa8b223427c46600d75b2fd"
     }
   },
   {
@@ -10509,8 +10622,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventMyNotifyLanded@UnkType_10ae7720@@QAEHMMMMM@Z",
@@ -10554,7 +10668,7 @@
     },
     "match": {
       "bytes_sha256": "23bcd9660e4a15e79093ad944e7382ed298da97b4beabdfa413731e686bdb211",
-      "inputs_sha256": "107549497640d803621b0ed7fade25e71a7e399757509d27110e2d055d5b4362"
+      "inputs_sha256": "22e5b6fcfccdbcd2ce814dc77d1f634307b2355baf5b750a38781f92753af088"
     }
   },
   {
@@ -10566,8 +10680,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventNoGE@UnkType_10ae7530@@QAEXXZ",
@@ -10610,7 +10725,7 @@
     },
     "match": {
       "bytes_sha256": "584b3e964bf81ff99315cae53c229fd659ab7d479810b79eed54a407f5164a74",
-      "inputs_sha256": "d4d0d9009854d9a591ecc988d0614862ae1394a332a71d53f3a61efcfac63280"
+      "inputs_sha256": "171288c267b6070e968a56044887d3a669fc4ad0c186f5d9db62482755702316"
     }
   },
   {
@@ -10622,8 +10737,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventTopSynchro@UnkType_10ae7530@@QAEXXZ",
@@ -10666,7 +10782,7 @@
     },
     "match": {
       "bytes_sha256": "9c853167575cd9f30604097d7bb3fa86e33d49efddae22197c43dfef83715eee",
-      "inputs_sha256": "b42f18222649c0cb07a3d0c767c95346eb36d2f3eba1813d0a77d5071d63bbdc"
+      "inputs_sha256": "e492689063a82b6c8ab7125dd9d5e3acef83a76209be8ede0b674c4dcdbf3c3b"
     }
   },
   {
@@ -10678,9 +10794,10 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
       "src/unreal_math.h",
-      "src/unreal_containers.h",
-      "src/versus_hardcoded_names.inl"
+      "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventMyFalling@UnkType_10ae77c0@@QAEXM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -10724,7 +10841,7 @@
     },
     "match": {
       "bytes_sha256": "f145d0e4100f5f96233d14e24170c8a2b4b297b4ef1b275bf6a6cff2935d6a5c",
-      "inputs_sha256": "6750c0db30a56e0a8665b29f20983fb10ff662f5da4aa5339ce403f78fd1ce27"
+      "inputs_sha256": "93c78ffb4cdbfeafc4b2c8cfb17fc68d115f88b7b296cbf51a6eb830aea2a09c"
     }
   },
   {
@@ -10736,9 +10853,10 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
       "src/unreal_math.h",
-      "src/unreal_containers.h",
-      "src/versus_hardcoded_names.inl"
+      "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventFalling@UnkType_10ae77c0@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -10782,7 +10900,7 @@
     },
     "match": {
       "bytes_sha256": "c01532419fe935d0d65900d627b1f53858f0929198e2b9b4579297a9b0240b69",
-      "inputs_sha256": "7727b430f5cab038b672d382537b3ebcabdedc5f1f328ff29e89208755363c29"
+      "inputs_sha256": "5be265b237e63954a3025587ac967e4de9c2f369647d6d7ee0e81610713b6c16"
     }
   },
   {
@@ -10794,8 +10912,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventDropAttack@UnkType_10ae7530@@QAEXH@Z",
@@ -10838,7 +10957,7 @@
     },
     "match": {
       "bytes_sha256": "00fcc6eec521c521ff63ff8a1f4b339b8deabc7f38d467bf25c982cb0c82cd77",
-      "inputs_sha256": "5004341a34b4aae29915199158988e23c3dd3fc8e5da9f3f7370b42f4c8a2dd0"
+      "inputs_sha256": "487b2370b059c431c0d3eeda8c25ff4edc7d8ca1b83eb7c16d8345463f41b5fe"
     }
   },
   {
@@ -10850,8 +10969,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventStickyBlast@UnkType_10ae7530@@QAEXH@Z",
@@ -10894,7 +11014,7 @@
     },
     "match": {
       "bytes_sha256": "b16376979fbd6f66a0d06326835d0c22d4dc48807bc6d26eaf6b282644d6cb20",
-      "inputs_sha256": "7ecd2ed22daffcebc2bd26d78f79628f642526e9d794865184b3ae365c87b684"
+      "inputs_sha256": "09d13d4b098b66d6af3a3ca43c5487f0be9bfb08cdaaa5a3c121c3c4bec5c324"
     }
   },
   {
@@ -10906,9 +11026,10 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
       "src/unreal_math.h",
-      "src/unreal_containers.h",
-      "src/versus_hardcoded_names.inl"
+      "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventCanBeDropAttacked@UnkType_10ae77c0@@QAEKXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -10952,7 +11073,7 @@
     },
     "match": {
       "bytes_sha256": "99c91d879831e0183e92fb87288380227d827010e6d337dbbd6513e7ccd93300",
-      "inputs_sha256": "934c4cd536d18a85cd6321787fdb133de807cc88e0f420988e377b7edfe27eb3"
+      "inputs_sha256": "bc2de17e263b0110ba487a1d9c19c9dd23fb993e53904d1ae13586f107187ec9"
     }
   },
   {
@@ -10968,6 +11089,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_pawn_hoist_climb_link.cpp",
       "src/versus_sbase_ledge_types.h",
       "src/versus_sbase_items_helpers.h",
@@ -11067,7 +11189,7 @@
       "symbols": {
         "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z": 268443602,
         "?Rotation@FVector@@QAE?AUFRotator@@XZ": 268443520,
-        "?PrivateStaticClass@ASPhosphoEmitter@@2VUClass@@A": 268443614,
+        "?PrivateStaticClass@ASPhosphoEmitter@@2VUClass@@A": 268443613,
         "?SpawnActor@ULevel@@QAEPAVAActor@@PAVUClass@@UFName@@ABUFVector@@ABUFRotator@@PAV2@KK4PAVAPawn@@@Z": 268440352
       }
     },
@@ -11088,7 +11210,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_hoist_climb_link_ctx.obj src/versus_sbase_pawn_hoist_climb_link.cpp"
       }
@@ -11103,7 +11226,7 @@
     },
     "match": {
       "bytes_sha256": "003c473996ddfef0ed4a811f57ced24242117b3d0c349ed379eb19501dea1ec9",
-      "inputs_sha256": "69b9dd5a25f46cea4e1613cc2390e16be9d261c68c6d3712172d4103fa063dde"
+      "inputs_sha256": "a2667659a3d2e37829efc28703f634bdb7ab74e383eb71d2723503f6fd039b2b"
     }
   },
   {
@@ -11119,6 +11242,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_pawn_hoist_climb_link.cpp",
       "src/versus_sbase_ledge_types.h",
       "src/versus_sbase_items_helpers.h",
@@ -11193,7 +11317,7 @@
         ]
       ],
       "symbols": {
-        "__imp_?GMath_Zero@@3UFVector@@B": 268443628,
+        "__imp_?GMath_Zero@@3UFVector@@B": 268443626,
         "?DestroyActor@ULevel@@QAGKPAVAActor@@K@Z": 268443602
       }
     },
@@ -11214,7 +11338,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_hoist_climb_link_ctx.obj src/versus_sbase_pawn_hoist_climb_link.cpp"
       }
@@ -11229,7 +11354,7 @@
     },
     "match": {
       "bytes_sha256": "9f6478bebfd847fda45162cbd60cab3369f63d482cc12e373cdfaab03052a14c",
-      "inputs_sha256": "0266844d913d1d4e56395218595e45c0fa73fe2193c5a00e6eeb90cab75165e4"
+      "inputs_sha256": "c11182532699b5dd6101d8d2449c143c7bf83742a6e5caec26979746632b2409"
     }
   },
   {
@@ -11245,7 +11370,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?ProcessTouch@ASProjPhospho@@UAEXPAVAActor@@ABUFVector@@1@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11283,7 +11409,7 @@
     },
     "match": {
       "bytes_sha256": "e841df5b358628a7be0dcfb9939fa61c09dcc5552683e91429ce3910b1d44345",
-      "inputs_sha256": "704fbf795a5f40e5f84cca8ff12679ea88d2452a45e46c785d3a6c29f16048d2"
+      "inputs_sha256": "c92863d529f736cb1ee31081810a7105f7d8fb81fbff896f3f2285a20eda4c25"
     }
   },
   {
@@ -11299,6 +11425,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_pawn_hoist_climb_link.cpp",
       "src/versus_sbase_ledge_types.h",
       "src/versus_sbase_items_helpers.h",
@@ -11373,7 +11500,7 @@
         ]
       ],
       "symbols": {
-        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z": 268443618,
+        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z": 268443616,
         "?AffectPawns@ASPhosphoEmitter@@QAEXXZ": 268439920
       }
     },
@@ -11394,7 +11521,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_hoist_climb_link_ctx.obj src/versus_sbase_pawn_hoist_climb_link.cpp"
       }
@@ -11409,7 +11537,7 @@
     },
     "match": {
       "bytes_sha256": "1b7d08bb77ddfa57b60f736f9d9282b6469f6d5b9b361cd3f3cb63fb8a571b9b",
-      "inputs_sha256": "e7ac7dea8c49983a717663d4b32556182dd7af9de6d9dce167f71d98aaf79430"
+      "inputs_sha256": "39749367f58a6452ad86c98f7585eea400a75c82a1ffa861f272c77973dd7602"
     }
   },
   {
@@ -11425,7 +11553,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?AffectPawns@ASPhosphoEmitter@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11524,7 +11653,7 @@
     },
     "match": {
       "bytes_sha256": "45ea3806f284267b05cee3da2c9b428f8bb67b45f384aa992392fe719ce7fd21",
-      "inputs_sha256": "9fa2e0281b893f9835420b5862fbf9ebf43fcaed5f65cad7f7952531a2a8808b"
+      "inputs_sha256": "90cb08222ba43267d5c507b29e9bd7e0d69dd68869a16049839cc7c06e3b5d76"
     }
   },
   {
@@ -11540,7 +11669,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?CanUse@ASShareObjectInteraction@@UAEKPAVASPlayerController@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11597,7 +11727,7 @@
     },
     "match": {
       "bytes_sha256": "c20fc992769af5dd7576e84309925790824ffd460cf085c329a54be3d6847c13",
-      "inputs_sha256": "cdac3a4e858258371ea0be2f778cf71621b46b4de9761523688c2598c9942fc3"
+      "inputs_sha256": "2e0be7b47588c386a5c3023a005a426062fb4ad3747c7e05af0c9a309bdb5515"
     }
   },
   {
@@ -11613,7 +11743,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASWeaponDefenseDummy@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11744,7 +11875,7 @@
     },
     "match": {
       "bytes_sha256": "beb4234b847a1671ff0329b1a9d115f0d9c13928e7bcca2890c9ef0bc6445361",
-      "inputs_sha256": "638c8289854a8a80ad2bdd6a7ac853c195f3eacb8258a475bf691670d6d9d50b"
+      "inputs_sha256": "38575e6ef1ab54492e29b8bda4ba6418ddf215bebd52ea4cd1460cc6ae50aa22"
     }
   },
   {
@@ -11761,6 +11892,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_items_link.cpp",
       "src/versus_vector_users.cpp"
     ],
@@ -11925,7 +12057,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_items_link_ctx.obj src/versus_sbase_items_link.cpp"
       },
@@ -11947,7 +12080,7 @@
     },
     "match": {
       "bytes_sha256": "6054b59eed60bbd12c717c5e1f24ec6c8a2ed119893190d57f136986d7dc896e",
-      "inputs_sha256": "3aac8c593d6312f5e4de5c05f13ed0e9547db78da50cf846564a7f7696a96185"
+      "inputs_sha256": "5759fd55cbed16b81d721cd211c4f34fdba91802ecacfbbd353a58b4aa7b40d6"
     }
   },
   {
@@ -11962,7 +12095,8 @@
       "src/unreal_types.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASFireTrace@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -12092,7 +12226,7 @@
     },
     "match": {
       "bytes_sha256": "1c3c6722fca3aa319eef7fe5bb33d5e15001ae7e49cc45d0370223b853869b45",
-      "inputs_sha256": "b3e9d949b3b2fffa447a40e8ca3f1450cea3e40a67532fbd2b2602c7e89f4609"
+      "inputs_sha256": "6b9d3dc30955edaddd16feb33f125f19ed5d4d7f6465f5b133f515700893094f"
     }
   },
   {
@@ -12108,6 +12242,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_pawn_hoist_climb_link.cpp",
       "src/versus_sbase_ledge_types.h",
       "src/versus_sbase_items_helpers.h",
@@ -12386,7 +12521,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_hoist_climb_link_ctx.obj src/versus_sbase_pawn_hoist_climb_link.cpp"
       },
@@ -12400,7 +12536,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_landing_link_ctx.obj src/versus_sbase_pawn_landing_link.cpp"
       }
@@ -12415,7 +12552,7 @@
     },
     "match": {
       "bytes_sha256": "a0e96f47a00b9ba28d93664bae243d197c2ca51f2bd59c08182effbe0d1d70c7",
-      "inputs_sha256": "ec5cd59c515317b5ab617a778c67139b535301d3be83603e139b4e0eeb137006"
+      "inputs_sha256": "62519aa4a4feaaf41464b82dd44c7d138447f9f094ce1d3c241327e929790f28"
     }
   },
   {
@@ -12430,7 +12567,8 @@
       "src/unreal_types.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASNotifyNoise@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -12550,7 +12688,7 @@
     },
     "match": {
       "bytes_sha256": "2c4d28296b75b3576d67d76162343fd70b6ddef3299245330cad81476777ab73",
-      "inputs_sha256": "06128fc284a8771ecfbe1d1f683014f066610bde5c796068836a9dd3f5ff243c"
+      "inputs_sha256": "7e2546ff8d6e7a2dda64230a8a2695ead46c4573bd51c5ac9cd0ff53ce2c12e2"
     }
   },
   {
@@ -12566,7 +12704,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASObjectiveTrigger@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13062,7 +13201,7 @@
     },
     "match": {
       "bytes_sha256": "c040b7994ef62a373d6efa1956bef59a3c9322f337d13fc44d4cf80e685ae6f5",
-      "inputs_sha256": "4fad0388375c481df1d325b7b48e20b7932778f3c3f1f474f397132cfc7b6639"
+      "inputs_sha256": "010a7ec10e84079a61b43aa04c7de7959b89a6b2c7de4b1c649406b1c6766dfb"
     }
   },
   {
@@ -13128,7 +13267,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?Desactivate@ASObjectiveTrigger@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13150,7 +13290,7 @@
     },
     "match": {
       "bytes_sha256": "07735409e9156ecf9b282d7ee360855e93e7981865b46e02c85c8720706aa855",
-      "inputs_sha256": "220bf1a69c6183408667714c3c6de627ce25ba508a6836d5e05a9ea9de155b40"
+      "inputs_sha256": "1bf176c179b7ebc90d73a1c06cbd7af09ed614e38d5b65eb65b31c81993654ee"
     }
   },
   {
@@ -13165,7 +13305,8 @@
       "src/unreal_types.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?HitWall@ASProjFlare@@UAEXABUFVector@@PAVAActor@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13255,7 +13396,7 @@
     },
     "match": {
       "bytes_sha256": "b6bc8375e0b08d5a19a082ff7f97752e165d48f44a63aec64feb62a94d446589",
-      "inputs_sha256": "4754f832a78d778ac0848600c110ad163510c1e50ce1732ab186ddb56f048ce1"
+      "inputs_sha256": "4faaf708463801568c600f1670845d7073d961a33ca75a52ad134de8f01e930d"
     }
   },
   {
@@ -13270,7 +13411,8 @@
       "src/unreal_types.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?ProcessTouch@ASProjFlare@@UAEXPAVAActor@@ABUFVector@@1@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13343,7 +13485,7 @@
     },
     "match": {
       "bytes_sha256": "61e340a19ccd15c5e13031326d1e2f750b70a7fd4b7b5e76ebd997b497a56107",
-      "inputs_sha256": "5e99d6ad0167487f5f61fe305d32dd9919c12c45c3ac07075bf20e49470d2bf5"
+      "inputs_sha256": "b64e141311888f6e4708d0fbe9ff504654b4ac84fcd76ccf03b1972bf035880b"
     }
   },
   {
@@ -13352,17 +13494,20 @@
     "size": 286,
     "inputs": [
       "src/versus_replistc_cam_network.cpp",
-      "src/unreal_containers.h",
-      "src/unreal_math.h",
-      "src/unreal_types.h",
       "src/versus_build.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_info.h",
-      "src/versus_net_channel.h",
-      "src/versus_pawn_action_events.h",
+      "src/versus_replistc_cam_network.h",
       "src/versus_player_replication_info.h",
+      "src/versus_pawn_action_events.h",
+      "src/unreal_types.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
+      "src/unreal_containers.h",
+      "src/versus_info.h",
       "src/versus_property.h",
-      "src/versus_replistc_cam_network.h"
+      "src/versus_net_channel.h",
+      "src/unreal_object.h",
+      "src/unreal_name.h"
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASCamNetwork@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13520,7 +13665,7 @@
     },
     "match": {
       "bytes_sha256": "150473380f32aea5df4680182e3d4cbf1da450fc05ff6c09e84b3e710872686d",
-      "inputs_sha256": "63437d58c3a4532b870071ce3f0980488ed2f7359e0583de0d86a20370069e09"
+      "inputs_sha256": "85856315619255655a1086db105507a6c82d5a8987994e310fb49b86afdf4463"
     }
   },
   {
@@ -13536,7 +13681,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?execComputeEnergyLevel@ASCamNetwork@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13562,7 +13708,7 @@
     },
     "match": {
       "bytes_sha256": "f3047ca580ba184a4267b39eb5d2c27107ec58396bcec08c2a587c41e172fd19",
-      "inputs_sha256": "f5ebfbb3150260d81d115deaaa551541570ef71996d698c152da0652fc23aac6"
+      "inputs_sha256": "b9c36f428cff3c6c1cd43408901656749b8d6baef80ad6226b49a2f55fa42bd7"
     }
   },
   {
@@ -13580,6 +13726,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_cam_network_fire_link.cpp",
       "src/versus_cam_network_fire_users.cpp"
     ],
@@ -13974,7 +14121,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_cam_network_fire_link_ctx.obj src/versus_cam_network_fire_link.cpp"
       },
@@ -13988,7 +14136,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_cam_network_fire_users_ctx.obj src/versus_cam_network_fire_users.cpp"
       }
@@ -14003,7 +14152,7 @@
     },
     "match": {
       "bytes_sha256": "ecf4555f3b84cc09c1f60709e521b82384b7d0e82591d98bcda4b5319829e795",
-      "inputs_sha256": "5e6377c16a9157f1b00d8174e868cd762c28a4fd637844358c11a8554e693606"
+      "inputs_sha256": "1fdb4653ae2fd65babaff66cafd399b1a55750761318c7c8c3129ba1856513db"
     }
   },
   {
@@ -14040,8 +14189,9 @@
       "src/versus_pawn_action_events.h",
       "src/versus_build.h",
       "src/unreal_types.h",
-      "src/unreal_math.h",
+      "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?eventAddImpact@UnkType_10ae9590@@QAEXHUFVector@@0@Z",
@@ -14085,7 +14235,7 @@
     },
     "match": {
       "bytes_sha256": "07b1b45b9afc0177a32073b7a4f8c945b5c2d8930e0f709d23d88295e937cfa9",
-      "inputs_sha256": "884e03b469f9b8dad76607fc1c697cc5c85219e89aa6574007933aae084b1f3d"
+      "inputs_sha256": "7ecde6ddbffcb8d45cb1de6ceb493a02dacdba619a6577efd53df11a07cc6c1f"
     }
   },
   {
@@ -14101,7 +14251,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASFlag@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14452,7 +14603,7 @@
     },
     "match": {
       "bytes_sha256": "77fd320aba6bc47000b28e58fab0d2bfd5733381064fd02866736b70aa34338e",
-      "inputs_sha256": "bcfdbafab239c8ddeda48272b50a4482b566ab6b279e51e845f9b8c652154516"
+      "inputs_sha256": "4d130fa1d8c220df5b7d9868d5b6c5ed34a640c3160778f1035fc20aee2400c8"
     }
   },
   {
@@ -14468,7 +14619,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASFlagDropZone@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14589,7 +14741,7 @@
     },
     "match": {
       "bytes_sha256": "a17b8a23faac79a87a844f9a1dcd59d705933a134c7d002bea55aed580528645",
-      "inputs_sha256": "8a077193d9fff7382f608933766f8f9cd96ea4b83e2992329fd2a5f21ab1f6d2"
+      "inputs_sha256": "7fdbf17bc35a9841970b30ff5bfd25ca6c48f4e4cfb6251b9cd6e3c375af11dd"
     }
   },
   {
@@ -14605,7 +14757,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?IsNetRelevantFor@ASFlag@@UAEKPAVAPlayerController@@PAVAActor@@ABUFVector@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14631,7 +14784,7 @@
     },
     "match": {
       "bytes_sha256": "3c86dab73744af5eda6d0fe299d7bb926154606e5d4cb7594ce18577ea484766",
-      "inputs_sha256": "40c52514c863bf14419fad2926deb40b96ffa788d75abed03d5f145d33dbac69"
+      "inputs_sha256": "d7e933f2ff6599f1fd530284b8bff672a88a91bfbefa40f703d5d07dafe59d96"
     }
   },
   {
@@ -14647,7 +14800,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?Tick@ASFlag@@UAEKMW4ELevelTick@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14672,7 +14826,7 @@
     },
     "match": {
       "bytes_sha256": "2313113d37fffb12762c60a4b329c3e47c1d152caeb370f1c46b2e0d6c28c2e4",
-      "inputs_sha256": "b70f7a52740505eaea426e1d399a975f3e2e788106b86cebf1b9597b034618e2"
+      "inputs_sha256": "2613bf9d20a8a220759ba3f24a6e9fca71c738c42d41c799d0f62cc93efb24e1"
     }
   },
   {
@@ -14713,7 +14867,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?Desactivate@ASFlag@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14739,7 +14894,7 @@
     },
     "match": {
       "bytes_sha256": "a603086cb0fa2f49b9dbe7a7267df767252c226033486bcb76381c068a5fd253",
-      "inputs_sha256": "9af4cf7166633e034e592366e335657a414406bc98f8b9cf61462339df43e623"
+      "inputs_sha256": "e6b77da7a4a59a0ddfbb48ce99a4ff453b5b26590fbb03727fd942c33081e57c"
     }
   },
   {
@@ -14756,6 +14911,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_core_link.cpp",
       "src/versus_magic_event_link.cpp"
     ],
@@ -14884,7 +15040,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_magic_event_link_ctx.obj src/versus_magic_event_link.cpp"
       }
@@ -14900,7 +15057,7 @@
     },
     "match": {
       "bytes_sha256": "f30cad3fb3bdf083ce8907ea3f66bbee717836d25f45c0a9b48483b9c1966e42",
-      "inputs_sha256": "8ce2957a02f306705046ff99fdf93ec96d187be07bf0f14891552d056d353f53"
+      "inputs_sha256": "f811025d40c6c359c44cff48484ca733dd27acfd68024e480ff3e9f1ce19fe4b"
     }
   },
   {
@@ -14917,6 +15074,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_core_link.cpp",
       "src/versus_magic_event_link.cpp"
     ],
@@ -15002,7 +15160,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_magic_event_link_ctx.obj src/versus_magic_event_link.cpp"
       }
@@ -15018,7 +15177,7 @@
     },
     "match": {
       "bytes_sha256": "25d9bf7f6ed888c475b0c5a390942d1791528965128f33d21c89c7835dd99f3d",
-      "inputs_sha256": "b3f77303ab8977a4df494f95e546b4b280381c71cfb11669a2e35615c1e69e57"
+      "inputs_sha256": "fc4df180f7e243b99fd01ee21b421031f661669c3598b8921f851bd758d87426"
     }
   },
   {
@@ -15035,6 +15194,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_core_link.cpp",
       "src/versus_magic_event_link.cpp"
     ],
@@ -15123,7 +15283,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_magic_event_link_ctx.obj src/versus_magic_event_link.cpp"
       }
@@ -15139,7 +15300,7 @@
     },
     "match": {
       "bytes_sha256": "e295f2be5c6d08533fc4df7678fd1fdac06a9d80b6bb70ca6c312982e4240291",
-      "inputs_sha256": "829854fd5af38a9437d6c59ecb55b4d94fbf70730e7c78ca1be42f0faf2605bf"
+      "inputs_sha256": "54cdffbdd18573c940a30469a94401ddd93f6cc0e2f0daf49adf48f67bbdb540"
     }
   },
   {
@@ -15156,6 +15317,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_core_link.cpp",
       "src/versus_magic_event_link.cpp"
     ],
@@ -15229,7 +15391,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_magic_event_link_ctx.obj src/versus_magic_event_link.cpp"
       }
@@ -15245,7 +15408,7 @@
     },
     "match": {
       "bytes_sha256": "5167cb5aa45e1c6b2f48b2fc25b232ac80b3fc6beb2274cf6af9f290610d0fe0",
-      "inputs_sha256": "78689f485cdaa177e348fb69ca5fc64b07f33330e77bc3e9148557a310b12600"
+      "inputs_sha256": "57b1054a3c4f3dc5d33005f548efa2affb6f9a647f2ede799f266536420cd855"
     }
   },
   {
@@ -15262,6 +15425,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_core_link.cpp",
       "src/versus_magic_event_link.cpp"
     ],
@@ -15332,7 +15496,8 @@
           "src/versus_malloc.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_magic_event_link_ctx.obj src/versus_magic_event_link.cpp"
       }
@@ -15348,7 +15513,7 @@
     },
     "match": {
       "bytes_sha256": "5418009482d136fea60b55f36972091f1b1e0173f8d40f58c950b91b44a28f3c",
-      "inputs_sha256": "b1245c46801de1611b54c59b5b846571dbd6ff838f6f05823d39167a433fbe3a"
+      "inputs_sha256": "5687b8cd5690339f975efb1a85b9cac464716843255849c8515f416ea51db2ac"
     }
   },
   {
@@ -15364,7 +15529,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASInterrupteur@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15655,7 +15821,7 @@
     },
     "match": {
       "bytes_sha256": "343e477b1d983711233e958629ce2e293cf31b420036ddb316220d77098a1113",
-      "inputs_sha256": "93129e58ef6561221a2137e5101357ec058099891bac27cdaad7c50c28484dda"
+      "inputs_sha256": "b0587f452e9ecb12a16351d26bbfd0d52103dae5fb6e626bb003aae9ac7ef7b6"
     }
   },
   {
@@ -15671,7 +15837,8 @@
       "src/versus_malloc.h",
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl"
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h"
     ],
     "rebuilt_symbol": "?IsNetRelevantFor@ASInterrupteur@@UAEKPAVAPlayerController@@PAVAActor@@ABUFVector@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15693,7 +15860,7 @@
     },
     "match": {
       "bytes_sha256": "2528fbe140beacb681c8c9c691911d467995051e6cc2ffd78c57b11833246fe2",
-      "inputs_sha256": "bc4be2e292dfdc44842cf2a8dbc9f09122d73a12d472591d4ab8cb33fc114f58"
+      "inputs_sha256": "87d88dee2d75d12425fb4fb788b6be0bb0e5e6e949d7abec9d7a56a82c7492d5"
     }
   },
   {
@@ -15710,6 +15877,7 @@
       "src/versus_core_field_hash.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
       "src/versus_sbase_damage_hud.cpp",
       "src/versus_sbase_damage_hud_calls_link.cpp",
       "src/versus_player_cam_camera_users.cpp",
@@ -15904,7 +16072,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_damage_hud_ctx.obj src/versus_sbase_damage_hud.cpp"
       },
@@ -15919,7 +16088,8 @@
           "src/unreal_types.h",
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl"
+          "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_damage_hud_calls_link_ctx.obj src/versus_sbase_damage_hud_calls_link.cpp"
       },
@@ -15933,6 +16103,7 @@
           "src/versus_core_field_hash.h",
           "src/versus_core_names.h",
           "src/versus_hardcoded_names.inl",
+          "src/versus_core_class_flags.h",
           "src/versus_player_cam_level.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_player_cam_camera_users_ctx.obj src/versus_player_cam_camera_users.cpp"
@@ -15948,7 +16119,7 @@
     },
     "match": {
       "bytes_sha256": "ad4244e965a7b8ff4eacc483da4ab5345ae13f042077e010b977225018a4992f",
-      "inputs_sha256": "e26e92eff1380e583922fc594302af0b0fa1346af5a94199e738dbc0432bb9a2"
+      "inputs_sha256": "3d0d42c255bb396b7b63d61f7ff4eaabbdfed6b9476278a0f5889d99210cb1b1"
     }
   },
   {
@@ -17216,7 +17387,7 @@
     },
     "match": {
       "bytes_sha256": "d9d8024e188eb8b30420ce46d3db15a0828ccfb85b0658f45bfe064b8b53f74b",
-      "inputs_sha256": "0e121cb59d7bc6d85a2027ae90f2768ec326e3e796ccd42f716ae09a60210b7e"
+      "inputs_sha256": "9f7850076a8b765764509042ec0d0dc1699627f48cfd78621109aec5409f1c10"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

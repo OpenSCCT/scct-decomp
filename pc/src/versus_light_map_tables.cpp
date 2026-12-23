@@ -5,6 +5,7 @@
 // all invented.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_fast_math_tables.h"
 
 extern "C" double __cdecl pow(double, double);
 extern "C" double __cdecl sqrt(double);
@@ -21,12 +22,6 @@ enum {
     NUM_EXPONENTS = 512,
     NUM_MANTISSAS = 1024
 };
-
-extern DWORD GFastSqrtTable[2 * NUM_MANTISSAS];         // 0x10c89be0
-extern FLOAT GFastInvSqrtMantTable[NUM_MANTISSAS];      // 0x10c88be0
-extern FLOAT GFastInvMantTable[NUM_MANTISSAS];          // 0x10c87be0
-extern FLOAT GFastInvSqrtExpTable[NUM_EXPONENTS];       // 0x10c873e0
-extern FLOAT GFastInvExpTable[NUM_EXPONENTS];           // 0x10c86be0
 
 struct FLightTables {
     FLightTables();

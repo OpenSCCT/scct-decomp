@@ -35,7 +35,7 @@ __declspec(noinline) void UGUIController::eventMoveFocused(UGUIComponent *Ctrl, 
     Parms.bmHeight = bmHeight;
     Parms.ClipX = ClipX;
     Parms.ClipY = ClipY;
-    ProcessEvent(FindFunctionChecked(FName(NAME_MoveFocused), 0), &Parms, 0);
+    ProcessEvent(FindFunctionChecked(NAME_MoveFocused, 0), &Parms, 0);
 }
 
 // UGUIController::delegateOnNeedRawKeyPress
@@ -44,7 +44,7 @@ __declspec(noinline) BITFIELD UGUIController::delegateOnNeedRawKeyPress(BYTE New
     FGUIController_OnNeedRawKeyPress_Parms Parms;
     Parms.NewKey = NewKey;
     Parms.ReturnValue = 0;
-    ProcessDelegate(FName(NAME_OnNeedRawKeyPress), &__OnNeedRawKeyPress__Delegate, &Parms, 0);
+    ProcessDelegate(NAME_OnNeedRawKeyPress, &__OnNeedRawKeyPress__Delegate, &Parms, 0);
     return Parms.ReturnValue;
 }
 
@@ -53,7 +53,7 @@ __declspec(noinline) void UGUIPage::eventChangeHint(const FString &NewHint)
 {
     FGUIPage_ChangeHint_Parms Parms;
     Parms.NewHint = NewHint;
-    ProcessEvent(FindFunctionChecked(FName(NAME_ChangeHint), 0), &Parms, 0);
+    ProcessEvent(FindFunctionChecked(NAME_ChangeHint, 0), &Parms, 0);
 }
 
 // Every map name the game found on disk.

@@ -42,17 +42,17 @@ void FObjectsItem::Expand()
         if (BaseClass && (BaseClass->ClassFlags & CLASS_CollapseCategories)) {
             Sorted = 0;
             FCategoryNames Categories;
-            for (TFieldIterator<UProperty> It(BaseClass); It; ++It)
+            for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(BaseClass); It; ++It)
                 if (BaseClass->HideCategories.FindItemIndex(It->Category) == -1)
                     Categories.AddUniqueItem(It->Category);
             for (INT i = 0; i < Categories.Num(); i++)
-                for (TFieldIterator<UProperty> It(BaseClass); It; ++It)
+                for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(BaseClass); It; ++It)
                     if (It->Category == Categories(i) && AcceptFlags(It->PropertyFlags))
                         AddChild(Children, new(L"FPropertyItem") FPropertyItem(OwnerProperties,
                             this, *It, It->GetFName(), It->Offset, -1, 666));
         } else {
             TArray<FName> Categories;
-            for (TFieldIterator<UProperty> It(BaseClass); It; ++It)
+            for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(BaseClass); It; ++It)
                 if (AcceptFlags(It->PropertyFlags)
                     && BaseClass->HideCategories.FindItemIndex(It->Category) == -1)
                     Categories.AddUniqueItem(It->Category);
@@ -61,7 +61,7 @@ void FObjectsItem::Expand()
                     BaseClass, Categories(i)));
         }
     } else {
-        for (TFieldIterator<UProperty> It(BaseClass); It; ++It)
+        for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(BaseClass); It; ++It)
             if (AcceptFlags(It->PropertyFlags)
                 && BaseClass->HideCategories.FindItemIndex(It->Category) == -1
                 && It->GetOwnerClass() != UObject::StaticClass())

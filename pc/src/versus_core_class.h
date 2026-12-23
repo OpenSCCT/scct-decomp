@@ -6,6 +6,7 @@
 #define VERSUS_CORE_CLASS_H
 
 #include "versus_core_base.h"
+#include "versus_core_field_iterator.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
 
@@ -20,9 +21,8 @@ enum {
 };
 enum {
     CLASS_Config = 0x4,
-    CLASS_PerObjectConfig = 0x400,
-    CLASS_IsAUProperty = 0x8000,
-    CLASS_IsAUFunction = 0x80000
+    CLASS_PerObjectConfig = 0x400
+
 };
 
 class UClass;
@@ -187,29 +187,6 @@ template <class T> inline T *Cast(UObject *Object)
 {
     return Object && Object->IsA(T::StaticClass()) ? static_cast<T *>(Object) : 0;
 }
-
-// Walks the fields of class T in a structure and the structures it inherits from.
-template <class T> class TFieldIterator {
-public:
-    TFieldIterator(UStruct *InStruct)
-        : Struct(InStruct), Field(InStruct ? InStruct->Children : 0)
-    {
-        IterateToNext();
-    }
-    operator UBOOL() { return Field != 0; }
-    void operator++()
-    {
-        Field = Field->Next;
-        IterateToNext();
-    }
-    T *operator*() { return static_cast<T *>(Field); }
-    T *operator->() { return static_cast<T *>(Field); }
-    void IterateToNext();
-
-protected:
-    UStruct *Struct;
-    UField *Field;
-};
 
 const TCHAR *GetLocalizedPackageName(FName Name);
 void LoadLocalizedProp(UProperty *Property, const TCHAR *IntName, const TCHAR *KeyName,

@@ -5,6 +5,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -12,10 +13,6 @@ extern "C" double __cdecl sqrt(double);
 inline FLOAT appSqrt(FLOAT A) { return (FLOAT)sqrt(A); }
 
 template <class T> inline T Square(const T A) { return A * A; }
-
-enum EName {
-    NAME_None = 0
-};
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -37,7 +34,8 @@ struct FRotator {
     FVector Vector();
 };
 
-template <class T> struct TArray {
+template <class T> class TArray {
+public:
     T  *Data;
     INT ArrayNum;
     INT ArrayMax;

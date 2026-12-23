@@ -31,15 +31,6 @@ template<class T> inline void *operator new (unsigned int, TArray<T> &Array) {
     return &Array(Index);
 }
 
-static const EName NAME_Object = (EName)151;
-static const EName NAME_UseSimpleLineCollision = (EName)37;
-static const EName NAME_UseSimpleBoxCollision = (EName)38;
-static const EName NAME_UseVertexColor = (EName)39;
-static const EName NAME_StaticMeshMaterial = (EName)40;
-static const EName NAME_EnableCollision = (EName)41;
-static const EName NAME_Materials = (EName)42;
-static const EName NAME_StructProperty0 = (EName)43;
-static const EName NAME_Material = (EName)157817;
 
 enum { RF_Public = 4, CPF_Edit = 1, CPF_EditConstArray = 0x40 };
 

@@ -3,7 +3,7 @@
 #define VERSUS_PROCESS_INTERNAL_H
 
 #include "unreal_types.h"
-#include "versus_name.h"
+#include "versus_core_names.h"
 
 #define RESULT_DECL void *const Result
 
@@ -12,8 +12,6 @@ class UFunction;
 
 typedef unsigned __int64 QWORD;
 
-// The names whose events an object can probe, as a range of name indices.
-enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
 
 // The state frame of an object: only its probe mask is read here.
 struct FStateFrame {

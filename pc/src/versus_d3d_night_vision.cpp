@@ -1,6 +1,7 @@
 // versus_d3d_night_vision.cpp -- the screen effect that adds blurred light and noise to the picture
 #include "versus_build.h"
 #include "versus_d3d_screen_effects.h"
+#include "versus_d3d_shadow_globals.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand();
 extern "C" double __cdecl cos(double);
@@ -30,9 +31,6 @@ inline void TransformCorner(FScreenVertex &Corner, FLOAT U, FLOAT V, const FMatr
 }
 
 #define PI 3.1415926535897932f
-
-extern INT dat_10c78ba8;
-extern INT dat_10c78bc0;
 
 inline FLOAT appFrand() { return rand() / 32768.0f; }
 
@@ -155,7 +153,7 @@ void FD3DRenderInterface::DrawNightVision(INT SizeX, INT SizeY)
     }
 
     Blur(RenDev->GlowTextures[1], RenDev->unk_30e24, RenDev->GlowTextures[2], 0,
-        &FScreenRect(0, 0, dat_10c78bc0, dat_10c78ba8), 0);
+        &FScreenRect(0, 0, GBlurWidth, GBlurHeight), 0);
 
     Pass->ZTest = 0;
     Pass->ZWrite = 0;

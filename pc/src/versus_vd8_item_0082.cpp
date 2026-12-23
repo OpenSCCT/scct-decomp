@@ -9,14 +9,13 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
 
 #define NULL 0
 #define MAXINT 0x7fffffff
-
-extern QWORD GNextCacheID;
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
@@ -360,7 +359,7 @@ void Escape(void *);
 // Retail 0x146650: this in ESI, InSize & InNextPool on stack (ret 8).
 __declspec(noinline) FVertexPool::FVertexPool(INT InSize, FVertexPool *InNextPool)
 {
-    CacheId = (GNextCacheID++ * 0x100) + 0xe1;
+    CacheId = (GCacheIdCounter++ * 0x100) + 0xe1;
     Size = InSize;
     unk_14 = 0;
     Stream = NULL;
@@ -494,7 +493,7 @@ FVertexPool *Driver_146750(FVertexStream *Stream)
 {
     Escape(&GMalloc);
     Escape(&GFirstVertexPool);
-    Escape(&GNextCacheID);
+    Escape(&GCacheIdCounter);
     return GetVertexPool(Stream);
 }
 

@@ -3,15 +3,14 @@
 // here is counted.
 #include "versus_esb_patch_render.h"
 #include "versus_core_names.h"
-
-extern QWORD GCacheId;
+#include "versus_cache_ids.h"
 
 // 0x1116c0. This body and the two below follow versus_vd5_item_0349.cpp.
 __declspec(noinline) FLineBatcher::FLineBatcher(FRenderInterface *InRI, UBOOL InZTest)
 {
     RI = InRI;
     ZTest = InZTest;
-    CacheId = GCacheId++ * 256 + 0xe1;
+    CacheId = GCacheIdCounter++ * 256 + 0xe1;
 }
 
 class FOutputDevice;
@@ -42,7 +41,7 @@ public:
     QWORD CacheId;
     FSolidColorTexture(FColor InColor) : Color(InColor), Revision(1)
     {
-        CacheId = GCacheId++ * 256 + 0xe0;
+        CacheId = GCacheIdCounter++ * 256 + 0xe0;
     }
 };
 struct UClassLayout {
@@ -263,7 +262,6 @@ __declspec(noinline) UMaterial *FProjectorRenderInfo::GetMaterial(FSceneNode *Sc
     Materials[2]->Bit4 = 1;
     return GProjectorMaterial0;
 }
-
 
 // The program exports IsA, so its callers keep the declared convention.
 UBOOL (UObject::*GIsAExport)(UClass *) const = &UObject::IsA;

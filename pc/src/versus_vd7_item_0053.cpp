@@ -12,26 +12,13 @@
 #include "versus_build.h"
 #include "unreal_containers.h"
 #include "versus_core_unknown.h"
+#include "versus_core_names.h"
 #pragma pack(push, 4)
 
 typedef unsigned __int64 QWORD;
 
 #define RESULT_DECL void *const Result
 #define P_FINISH Stack.Code++
-
-enum EName {
-    NAME_None = 0,
-    NAME_PROBEMIN = 300,
-    NAME_PROBEMAX = 364
-};
-
-class FName {
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-    INT GetIndex() const { return Index; }
-};
 
 class __declspec(novtable) FOutputDevice {
 public:
@@ -68,10 +55,10 @@ public:
 
     UBOOL IsProbing(FName ProbeName)
     {
-        return ProbeName.GetIndex() < NAME_PROBEMIN
-            || ProbeName.GetIndex() >= NAME_PROBEMAX
+        return ProbeName.GetIndex() < NAME_ProbeFirst
+            || ProbeName.GetIndex() >= NAME_ProbeEnd
             || !StateFrame
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
     }
 
     __declspec(noinline) void eventUnnamed_134();
@@ -115,33 +102,33 @@ public:
 // UObject::eventUnnamed_134 (RVA 0x131260; probe event 0x134)
 void UObject::eventUnnamed_134()
 {
-    if (IsProbing(FName((EName)0x134)))
-        ProcessEvent(FindFunctionChecked(FName((EName)0x134)), 0);
+    if (IsProbing(NAME_Timer))
+        ProcessEvent(FindFunctionChecked(NAME_Timer), 0);
 }
 
 // UObject::eventUnnamed_151 (RVA 0x1312a0; probe event 0x151)
 void UObject::eventUnnamed_151(FLOAT Arg)
 {
-    if (IsProbing(FName((EName)0x151))) {
+    if (IsProbing(NAME_PlayerTick)) {
         struct { FLOAT Arg; } Parms;
         Parms.Arg = Arg;
-        ProcessEvent(FindFunctionChecked(FName((EName)0x151)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_PlayerTick), &Parms);
     }
 }
 
 // UObject::eventUnnamed_e79 (RVA 0x1312e0; event 0xe79)
 void UObject::eventUnnamed_e79()
 {
-    ProcessEvent(FindFunctionChecked(FName((EName)0xe79)), 0);
+    ProcessEvent(FindFunctionChecked(NAME_MonitoredPawnAlert), 0);
 }
 
 // UObject::eventUnnamed_157 (RVA 0x131300; probe event 0x157)
 void UObject::eventUnnamed_157(FLOAT Arg)
 {
-    if (IsProbing(FName((EName)0x157))) {
+    if (IsProbing(NAME_UpdateEyeHeight)) {
         struct { FLOAT Arg; } Parms;
         Parms.Arg = Arg;
-        ProcessEvent(FindFunctionChecked(FName((EName)0x157)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_UpdateEyeHeight), &Parms);
     }
 }
 
@@ -150,7 +137,7 @@ void UObject::eventUnnamed_11f5(DWORD Arg)
 {
     struct { DWORD Arg; } Parms;
     Parms.Arg = Arg;
-    ProcessEvent(FindFunctionChecked(FName((EName)0x11f5)), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_PlayerSeesMe), &Parms);
 }
 
 // AActor::execGetURLMap (RVA 0x131380)

@@ -1,6 +1,7 @@
 // versus_spot_shadow_projection.cpp -- the scene node's world-to-screen matrix, pushed back from
 // the viewer so that a spot light's perspective shadow keeps its near geometry (Versus)
 #include "versus_spot_shadow_setup.h"
+#include "versus_clipping_planes.h"
 
 extern "C" DOUBLE __cdecl fabs(DOUBLE X);
 extern "C" DOUBLE __cdecl atan(DOUBLE X);
@@ -31,9 +32,6 @@ public:
     BYTE unk_08[0x14 - 0x08];
     FMatrix WorldToCamera; // 0x14
 };
-
-extern FLOAT GNearClippingPlane; // 0x10c73b08
-extern FLOAT GFarClippingPlane;  // 0x10c73b0c
 
 // 0x13c200, name invented: whether Point is on the side of the camera that the camera faces.
 bool IsPointInFrontOfCamera_13c200(FSceneNode *SceneNode, FPlane Point, FMatrix WorldToCamera);

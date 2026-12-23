@@ -5,14 +5,8 @@
 #define VERSUS_PROPERTY_TAG_H
 
 #include "versus_struct_linking.h"
+#include "versus_core_names.h"
 
-// The kinds of property, as the tags number them.
-enum {
-    NAME_ByteProperty = 1,
-    NAME_FloatProperty = 4,
-    NAME_ArrayProperty = 9,
-    NAME_StructProperty = 10
-};
 
 class UBoolProperty : public UProperty {
 public:

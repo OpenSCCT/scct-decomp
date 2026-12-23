@@ -4,6 +4,7 @@
 // (this in EAX, TestOwner in ECX) and is proved read-only across the call.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_sound_radius.h"
 
 #define NULL 0
 
@@ -134,7 +135,6 @@ public:
 };
 
 // Global default sound radius (0x10c71b00).
-extern FLOAT GAudioDefaultRadius;
 
 // RVA 0x122ee0
 void APlayerController::execClientHearSound(FFrame &Stack, void *const Result)

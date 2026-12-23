@@ -15,6 +15,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_core_field_iterator.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -198,27 +199,22 @@ inline UBOOL IsAInline(const UObject *Obj, UClass *SomeBase)
     return SomeBase == 0;
 }
 
-template <class T> class TFieldIterator
+template <class T, DWORD ClassFlag>
+void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
-public:
-    UStruct *Struct;
-    UField *Field;
-    void IterateToNext()
+    while (Struct)
     {
-        while (Struct)
+        while (Field)
         {
-            while (Field)
-            {
-                if (IsAInline(Field, T::StaticClass()))
-                    return;
-                Field = Field->Next;
-            }
-            Struct = Struct->GetInheritanceSuper();
-            if (Struct)
-                Field = Struct->Children;
+            if (IsAInline(Field, T::StaticClass()))
+                return;
+            Field = Field->Next;
         }
+        Struct = Struct->GetInheritanceSuper();
+        if (Struct)
+            Field = Struct->Children;
     }
-};
+}
 
 // ---------------------------------------------------------------------------
 // 0xc23e0. FArchive slot 0x1c is operator<<(FName&): MSVC lays overloaded

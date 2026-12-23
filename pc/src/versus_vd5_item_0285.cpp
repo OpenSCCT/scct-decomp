@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_field_iterator.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -150,28 +151,22 @@ inline UBOOL IsA(const UObject *Obj, UClass *SomeBase)
     return 0;
 }
 
-template<class T> class TFieldIterator
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
-public:
-    // RVA 0xff050 / 0xff0b0
-    __declspec(noinline) void IterateToNext()
+    while (Struct)
     {
-        while (Struct)
+        while (Field)
         {
-            while (Field)
-            {
-                if (IsA(Field, T::StaticClass()))
-                    return;
-                Field = Field->Next;
-            }
-            Struct = Struct->GetInheritanceSuper();
-            if (Struct)
-                Field = Struct->Children;
+            if (IsA(Field, T::StaticClass()))
+                return;
+            Field = Field->Next;
         }
+        Struct = Struct->GetInheritanceSuper();
+        if (Struct)
+            Field = Struct->Children;
     }
-    UStruct *Struct;
-    UField *Field;
-};
+}
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);

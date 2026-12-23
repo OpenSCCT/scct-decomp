@@ -1,8 +1,7 @@
 // versus_sbase_placed_objects_tick.cpp -- the frame update of the volumetric sensor and of the
 // lightning generator, and which clients hear about the sensor
 #include "versus_sbase_placed_objects_layout.h"
-
-extern FLOAT GSoundRadiusScale;
+#include "versus_sound_radius.h"
 
 FLOAT appFrand();
 

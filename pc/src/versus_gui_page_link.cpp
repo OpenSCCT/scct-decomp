@@ -10,7 +10,7 @@ __declspec(noinline) BITFIELD UGUIPage::delegateOnCanClose(BITFIELD bCanceled)
     FGUIPage_OnCanClose_Parms Parms;
     Parms.bCanceled = bCanceled;
     Parms.ReturnValue = 0;
-    ProcessDelegate(FName(NAME_OnCanClose), &__OnCanClose__Delegate, &Parms, 0);
+    ProcessDelegate(NAME_OnCanClose, &__OnCanClose__Delegate, &Parms, 0);
     return Parms.ReturnValue;
 }
 
@@ -24,6 +24,6 @@ __declspec(noinline) BITFIELD UBaseGUIController::eventCloseMenu(BITFIELD bCance
     Parms.fnameParam = fnameParam;
     Parms.Param1 = Param1;
     Parms.Param2 = Param2;
-    ProcessEvent(FindFunctionChecked(FName(NAME_CloseMenu), 0), &Parms, 0);
+    ProcessEvent(FindFunctionChecked(NAME_CloseMenu, 0), &Parms, 0);
     return Parms.ReturnValue;
 }

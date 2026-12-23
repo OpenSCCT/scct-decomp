@@ -5,6 +5,7 @@
 // (check with try_ltcg.py, root Driver_e47e0).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 
 /* 0xe4750: three-way double clamp (name unknown, UnnamedClamp_e4750). */
@@ -81,17 +82,6 @@ void Driver_e4780(UnnamedClass_e4780 *O, UnnamedClass_e4780 *P, UnnamedInterface
 /* ---- FSoundData ---- */
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
-
-enum EName { NAME_224 = 0x224 }; // name text unknown
-
-class FName
-{
-public:
-	INT Index;
-	FName(EName N);
-	UBOOL operator==(const FName &Other) const;
-	UBOOL operator!=(const FName &Other) const;
-};
 
 class FArray
 {
@@ -195,7 +185,6 @@ public:
 
 // The engine headers' inline members were optimised; this unit was not.
 #pragma optimize("gt", on)
-inline UBOOL FName::operator!=(const FName &Other) const { return Index != Other.Index; }
 inline FWaveModInfo::FWaveModInfo() { NoiseGate = 0; SampleLoopsNum = 0; }
 #pragma optimize("", on)
 
@@ -204,7 +193,7 @@ void FSoundData::Load()
 {
 	UBOOL Loaded = SavedPos > 0;
 	TLazyArray<BYTE>::Load();
-	if (Loaded && Owner->FileType != FName(NAME_224))
+	if (Loaded && Owner->FileType != FName(NAME_PS2))
 	{
 		Owner->Duration = GetPeriod();
 		INT Force8Bit = 0;
@@ -235,7 +224,7 @@ void FSoundData::Load()
 		if (GAudio)
 			GAudio->RegisterSound(Owner);
 	}
-	else if (Loaded && Owner->FileType == FName(NAME_224))
+	else if (Loaded && Owner->FileType == FName(NAME_PS2))
 	{
 		Owner->Duration = GetPeriod();
 		Owner->OriginalSize = Num();
@@ -248,7 +237,7 @@ void FSoundData::Load()
 FLOAT FSoundData::GetPeriod()
 {
 	FLOAT Period = 0.f;
-	if (Owner->FileType != FName(NAME_224))
+	if (Owner->FileType != FName(NAME_PS2))
 	{
 		TLazyArray<BYTE>::Load();
 		FWaveModInfo WavData;

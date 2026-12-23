@@ -82,7 +82,7 @@ Rehash:
     }
 
     if (appStricmp(*Import.ClassName, L"Mesh") == 0) {
-        Import.ClassName = NAME_MeshAlias;
+        Import.ClassName = NAME_LodMesh;
         goto Rehash;
     }
 

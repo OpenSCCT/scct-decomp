@@ -45,7 +45,7 @@ Rehash:
         }
     }
     if (_wcsicmp(*ClassName, L"Mesh") == 0) {
-        ClassName = NAME_MeshAlias;
+        ClassName = NAME_LodMesh;
         goto Rehash;
     }
     return -1;

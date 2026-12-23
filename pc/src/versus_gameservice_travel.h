@@ -5,6 +5,7 @@
 #define VERSUS_GAMESERVICE_TRAVEL_H
 
 #include "versus_gameservice.h"
+#include "versus_travel_globals.h"
 
 enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
 
@@ -43,7 +44,5 @@ public:
                     UEngine *InEngine, UBOOL InUnk28);
     void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 };
-
-extern FTravelLauncher *GTravelLauncher;    // 0x10c8bbf4
 
 #endif // VERSUS_GAMESERVICE_TRAVEL_H

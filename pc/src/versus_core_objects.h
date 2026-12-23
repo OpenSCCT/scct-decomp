@@ -11,6 +11,7 @@
 #include "versus_malloc.h"
 #include "versus_core_guid.h"
 #include "versus_core_config_cache.h"
+#include "versus_core_names.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -57,6 +58,8 @@ public:
     void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
 };
 
+#include "versus_core_name_table.h"
+
 // The dynamic string; its members are recorded units of their own.
 class FString {
 public:
@@ -76,31 +79,6 @@ public:
     INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
 };
 
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[1];
-};
-
-extern TArray<FNameEntry *> FName_Names;
-
-// NAME_MeshAlias is our name for the class name that stands in for "Mesh".
-enum EName { NAME_None = 0, NAME_Core = 0x14, NAME_Class = 0x2a5, NAME_MeshAlias = 0x2a9d8 };
-enum EFindName { FNAME_Find, FNAME_Add, FNAME_Intrinsic };
-
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    FName(const TCHAR *Name, EFindName FindType = FNAME_Add);
-    const TCHAR *operator*() const { return FName_Names(Index)->Name; }
-    INT GetIndex() const { return Index; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
 
 class FOutputDevice {
 public:

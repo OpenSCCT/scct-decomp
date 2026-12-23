@@ -10,11 +10,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned int UINT;
 typedef char *va_list;
 
-enum EName { NAME_None = 0, GUI_OnDraw = 0xce74 };
 enum { LOAD_NoWarn = 0x0002 };
 
 extern "C" __declspec(dllimport) UINT __cdecl wcslen(const TCHAR *);
@@ -67,6 +67,8 @@ public:
     INT AddZeroed(INT n = 1) { return FArray::AddZeroed(sizeof(T), n); }
 };
 
+#include "versus_core_name_table.h"
+
 class FString : public FArray
 {
 public:
@@ -78,24 +80,6 @@ public:
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
-struct FNameEntry
-{
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[1];
-};
-
-extern FArray FName_Names;
-
-class FName
-{
-public:
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    const TCHAR *operator*() const { return ((FNameEntry **)FName_Names.Data)[Index]->Name; }
-};
 
 class UClass;
 class UPackageMap;
@@ -452,7 +436,7 @@ UBOOL UGUIStyles::delegateOnDraw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FL
     Parms.Width = Width;
     Parms.Height = Height;
     Parms.ReturnValue = 0;
-    ProcessDelegate(GUI_OnDraw, &__OnDraw__Delegate, &Parms, 0);
+    ProcessDelegate(NAME_OnDraw, &__OnDraw__Delegate, &Parms, 0);
     return Parms.ReturnValue;
 }
 
@@ -588,7 +572,7 @@ void Driver_1585f0(UGUIFont *F, FFrame *S, void *R, FOutputDevice *Log, const TC
 {
     Escape(&GMalloc);
     Escape(&GWarn);
-    Escape(&FName_Names);
+    Escape(&FName::Names);
     Escape(GNatives);
     void (UGUIFont::*Fn)(FFrame &, void *const) = &UGUIFont::execGetFont;
     Escape(&Fn);

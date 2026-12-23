@@ -2,6 +2,7 @@
 // vtable UStructProperty@30c628 slot 33. LTCG object (callees take registers).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_field_iterator.h"
 
 
 #define NAME_SIZE 64
@@ -120,43 +121,22 @@ public:
 	const TCHAR* ImportText( const TCHAR* Buffer, BYTE* Data, INT PortFlags ) const;
 };
 
-#define CLASS_IsAUProperty 0x8000
-template<class T> class TFieldIterator
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
-public:
-	TFieldIterator( UStruct* InStruct )
-	:	Struct( InStruct )
-	,	Field( InStruct ? InStruct->Children : 0 )
+	while( Struct )
 	{
-		IterateToNext();
-	}
-	operator UBOOL() { return Field != 0; }
-	void operator++()
-	{
-		Field = Field->Next;
-		IterateToNext();
-	}
-	T* operator*() { return (T*)Field; }
-	T* operator->() { return (T*)Field; }
-	// RVA 0x1f850 (out of line, this in ESI); scaffolding body, not compared.
-	__declspec(noinline) void IterateToNext()
-	{
-		while( Struct )
+		while( Field )
 		{
-			while( Field )
-			{
-				if( Field->Class->ClassCastFlags & CLASS_IsAUProperty )
-					return;
-				Field = Field->Next;
-			}
-			Struct = Struct->GetInheritanceSuper();
-			if( Struct )
-				Field = Struct->Children;
+			if( Field->Class->ClassCastFlags & ClassFlag )
+				return;
+			Field = Field->Next;
 		}
+		Struct = Struct->GetInheritanceSuper();
+		if( Struct )
+			Field = Struct->Children;
 	}
-	UStruct* Struct;
-	UField* Field;
-};
+}
 
 INT ExtractNumberMarker_11960( TCHAR* Str );   // RVA 0x11960 (Str in EAX)
 
@@ -205,7 +185,7 @@ const TCHAR* UStructProperty::ImportText( const TCHAR* InBuffer, BYTE* Data, INT
 			FName ItemName( Name, FNAME_Find );
 			if( ItemName != NAME_None )
 			{
-				for( TFieldIterator<UProperty> It(Struct); It; ++It )
+				for( TFieldIterator<UProperty, CLASS_IsAUProperty> It(Struct); It; ++It )
 				{
 					UProperty* Property = *It;
 					if( Property->Name == ItemName && Property->GetSize() && Property->Port() )

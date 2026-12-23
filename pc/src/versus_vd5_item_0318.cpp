@@ -13,6 +13,7 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_archive.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -127,13 +128,11 @@ struct UnnamedStruct_10a6b0
     BYTE unk_0[0x18];
 };
 
-extern QWORD UnnamedClass_10a5c0_NextCacheId;   // 0x10c96930
-
 // UE2 MakeCacheID shape, inlined: counter * 256 + type.
 inline QWORD MakeCacheID_10a5c0(INT Type)
 {
-    QWORD Result = UnnamedClass_10a5c0_NextCacheId * 0x100 + Type;
-    UnnamedClass_10a5c0_NextCacheId++;
+    QWORD Result = GCacheIdCounter * 0x100 + Type;
+    GCacheIdCounter++;
     return Result;
 }
 

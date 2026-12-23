@@ -34,12 +34,12 @@ static void SendFunctionCall(AActor *Actor, UNetConnection *Connection, UFunctio
 
     if (Stack) {
         appMemzero(Parms, Function->ParmsSize);
-        for (TFieldIterator<UProperty> It(Function);
+        for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Function);
              It && (It->PropertyFlags & (CPF_Param | CPF_ReturnParam)) == CPF_Param; ++It)
             Stack->Step(Stack->Object, Parms + It->Offset);
     }
 
-    for (TFieldIterator<UProperty> It(Function);
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Function);
          It && (It->PropertyFlags & (CPF_Param | CPF_ReturnParam)) == CPF_Param; ++It) {
         if (Connection->PackageMap->ObjectToIndex(*It) != INDEX_NONE) {
             UBOOL bSend = 1;

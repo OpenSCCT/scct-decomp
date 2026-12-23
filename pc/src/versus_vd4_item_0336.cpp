@@ -4,6 +4,7 @@
 // compiled with /GL and linked with /LTCG (custom register conventions).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -76,17 +77,6 @@ inline FCoords FCoords::operator/(const FVector &Point) const { return FCoords(*
 inline FCoords FCoords::operator*(const FRotator &Rot) const { return FCoords(*this) *= Rot; }
 
 
-
-// RVA 0x92810: a script event thunk guarded by an inlined UObject::IsProbing.
-// Event name index 0x12f (NAME_PROBEMIN is 0x12c, so probe bit 3).
-struct FName
-{
-    INT Index;
-    FName(INT InIndex) : Index(InIndex) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-    INT GetIndex() const { return Index; }
-};
-enum { NAME_PROBEMIN = 0x12c, NAME_PROBEMAX = 0x16c };
 struct UFunction;
 #pragma pack(push, 4)
 struct FStateFrame
@@ -110,10 +100,10 @@ struct UObject
     UFunction *FindFunctionChecked(FName InName, INT Global = 0);
     UBOOL IsProbing(FName ProbeName)
     {
-        return (ProbeName.GetIndex() < NAME_PROBEMIN)
-            || (ProbeName.GetIndex() >= NAME_PROBEMAX)
+        return (ProbeName.GetIndex() < NAME_ProbeFirst)
+            || (ProbeName.GetIndex() >= NAME_ProbeEnd)
             || (!StateFrame)
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
     }
 };
 struct AActor : UObject
@@ -192,11 +182,11 @@ struct UnnamedClass_92810 : UObject
 };
 __declspec(noinline) void UnnamedClass_92810::eventUnnamed_92810(DWORD Arg)
 {
-    if (IsProbing(FName(0x12f)))
+    if (IsProbing(NAME_LostChild))
     {
         UnnamedEvent_92810_Parms Parms;
         Parms.Arg = Arg;
-        ProcessEvent(FindFunctionChecked(FName(0x12f)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_LostChild), &Parms);
     }
 }
 

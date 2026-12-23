@@ -10,6 +10,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -76,15 +77,6 @@ public:
     ~TArray();
 };
 
-enum EName { NAME_None = 0 };
-class FName
-{
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-};
-
 #pragma pack(push, 4)
 struct FStateFrame
 {
@@ -133,7 +125,7 @@ void AActor::eventUnnamed_13a(INT A)
     {
         struct { INT A; } Parms;
         Parms.A = A;
-        ProcessEvent(FindFunctionChecked(FName((EName)0x13a)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_UnTouch), &Parms);
     }
 }
 
@@ -146,7 +138,7 @@ void AActor::eventUnnamed_139(INT A, FVector B, FVector C)
         Parms.A = A;
         Parms.B = B;
         Parms.C = C;
-        ProcessEvent(FindFunctionChecked(FName((EName)0x139)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_Touch), &Parms);
     }
 }
 

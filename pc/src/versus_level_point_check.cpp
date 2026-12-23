@@ -6,6 +6,7 @@
 #include "versus_level_trace_vector.h"
 #include "versus_level_trace_types.h"
 #include "versus_malloc.h"
+#include "versus_core_names.h"
 
 struct FBox
 {
@@ -14,13 +15,6 @@ struct FBox
 
     FBox() {}
     FBox(const FVector &InMin, const FVector &InMax); // 0x81ad0
-};
-
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(INT InIndex) : Index(InIndex) {}
 };
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
@@ -90,8 +84,8 @@ struct FBspSurf
     BYTE unk_18[0x2c - 0x18];
 };
 
-template <class T> struct TArray
-{
+template <class T> class TArray {
+public:
     T *Data;
     INT ArrayNum;
     INT ArrayMax;

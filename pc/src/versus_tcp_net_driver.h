@@ -10,6 +10,8 @@
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
+#include "versus_ubi_globals.h"
+#include "versus_core_class_flags.h"
 
 typedef unsigned int SOCKET;
 
@@ -121,7 +123,6 @@ __declspec(dllimport) int __stdcall WSAGetLastError();
 }
 
 FString AddressText(in_addr Addr, INT Port = 0);
-extern SOCKET GSpareSockets[];
 extern INT GSocketState_10c74730;       // cleared when the socket fails; name invented
 
 class UStruct;
@@ -132,7 +133,6 @@ struct FStateFrame {
     UStruct *StateNode;
 };
 
-enum { CLASS_IsAUFunction = 0x80000 };
 
 class UObject {
 public:

@@ -12,6 +12,7 @@
 #include "versus_core_guid.h"
 #include "versus_core_unknown.h"
 #include "versus_core_config_cache.h"
+#include "versus_core_names.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -66,6 +67,8 @@ public:
     void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
 };
 
+#include "versus_core_name_table.h"
+
 template<class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
@@ -108,45 +111,6 @@ public:
 
 enum { NAME_SIZE = 64 };
 
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[NAME_SIZE];
-};
-
-extern TArray<FNameEntry *> FName_Names;
-
-// NAME_MeshAlias is our name for the class name that stands in for "Mesh"; the names called
-// Unk are known by their index alone.
-enum EName {
-    NAME_None = 0,
-    NAME_Core = 0x14,
-    NAME_Engine = 0x15,
-    NAME_Camera = 0xa2,
-    NAME_UnkA3 = 0xa3,
-    NAME_Package = 0x2a2,
-    NAME_Class = 0x2a5,
-    NAME_Unk3BE = 0x3be,
-    NAME_Unk3BF = 0x3bf,
-    NAME_Material = 0x26879,
-    NAME_MeshAlias = 0x2a9d8
-};
-enum EFindName { FNAME_Find, FNAME_Add, FNAME_Intrinsic };
-
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    FName(const TCHAR *Name, EFindName FindType = FNAME_Add);
-    const TCHAR *operator*() const { return FName_Names(Index)->Name; }
-    INT GetIndex() const { return Index; }
-    void SetFlags(DWORD Flags) const { FName_Names(Index)->Flags |= Flags; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
 
 class FOutputDevice {
 public:

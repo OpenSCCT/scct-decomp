@@ -2,7 +2,6 @@
 #include "versus_pawn_tick.h"
 #include "versus_core_globals.h"
 
-enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
 enum { MAX_CARRIED_GADGETS = 4 };       // name invented
 
 // SBase.SGadTorche: a flashlight. Its own members are not needed here.
@@ -32,8 +31,8 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
 
 inline UBOOL UObject::IsProbing(FName ProbeName) const
 {
-    return ProbeName.Index < NAME_PROBEMIN || ProbeName.Index >= NAME_PROBEMAX || !StateFrame
-        || (StateFrame->ProbeMask & ((unsigned __int64)1 << (ProbeName.Index - NAME_PROBEMIN)));
+    return ProbeName.Index < NAME_ProbeFirst || ProbeName.Index >= NAME_ProbeEnd || !StateFrame
+        || (StateFrame->ProbeMask & ((unsigned __int64)1 << (ProbeName.Index - NAME_ProbeFirst)));
 }
 
 inline UFunction *CastFunction(UObject *Found)

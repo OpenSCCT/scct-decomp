@@ -6,6 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
@@ -13,23 +14,6 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
 }
 
 // Name index as FindPropertyChecked (0x17720) takes it.
-struct FName
-{
-    INT Index;
-    FName() {}
-    FName(INT InIndex) : Index(InIndex) {}
-};
-inline UBOOL operator!=(const FName &A, const FName &B) { return A.Index != B.Index; }
-
-// Name argument of the property lookup wrapper at 0x92280. Retail builds these
-// arguments in place with a tracked temporary, which needs a copy constructor.
-// Neutral name.
-struct FRepName
-{
-    INT Index;
-    FRepName(INT InIndex) : Index(InIndex) {}
-    FRepName(const FRepName &Other) : Index(Other.Index) {}
-};
 
 class UObject {};
 class UClass;
@@ -69,9 +53,9 @@ extern UClass AZoneInfo_PrivateStaticClass;   // 0x10cc5938
 extern UClass Class_10cc76c0;                 // outer of property 0xdf0 (neutral name)
 
 // 0x10992280: FindPropertyChecked for UProperty, kept out of line in retail.
-__declspec(noinline) UProperty *FindRepProperty(UClass *Outer, FRepName A, FRepName B, FRepName Name, INT Flags)
+__declspec(noinline) UProperty *FindRepProperty(UClass *Outer, FName A, FName B, FName Name, INT Flags)
 {
-    return FindPropertyChecked(&UProperty_PrivateStaticClass, Outer, FName(A.Index), FName(B.Index), FName(Name.Index), Flags);
+    return FindPropertyChecked(&UProperty_PrivateStaticClass, Outer, A, B, Name, Flags);
 }
 
 inline UBOOL NEQ(UObject *A, UObject *B, UPackageMap *Map, UActorChannel *Channel)
@@ -130,7 +114,7 @@ INT *UnnamedActor_8e8e0::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *
     {
         if (RepValue != ((UnnamedActor_8e8e0 *)Recent)->RepValue)
         {
-            static UProperty *spRepValue = FindRepProperty(&Class_10cc76c0, FRepName(0), FRepName(0), FRepName(0xdf0), 0);
+            static UProperty *spRepValue = FindRepProperty(&Class_10cc76c0, NAME_None, NAME_None, NAME_Charge, 0);
             *Ptr++ = spRepValue->RepIndex;
         }
     }
@@ -168,7 +152,7 @@ INT *ASBulletImpact::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Reti
     {
         if (bReplicatedFlag != ((AActor *)Recent)->bReplicatedFlag)
         {
-            static UProperty *spReplicatedFlag = FindPropertyChecked(&UProperty_PrivateStaticClass, &Class_10cc52a8, FName(0), FName(0), FName(0x7f6), 0);
+            static UProperty *spReplicatedFlag = FindPropertyChecked(&UProperty_PrivateStaticClass, &Class_10cc52a8, FName(NAME_None), FName(NAME_None), FName(NAME_bHidden), 0);
             *Ptr++ = spReplicatedFlag->RepIndex;
         }
     }
@@ -189,7 +173,7 @@ INT *ASImpactEffectBase::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *
     {
         if (bReplicatedFlag != ((AActor *)Recent)->bReplicatedFlag)
         {
-            static UProperty *spReplicatedFlag = FindPropertyChecked(&UProperty_PrivateStaticClass, &Class_10cc52a8, FName(0), FName(0), FName(0x7f6), 0);
+            static UProperty *spReplicatedFlag = FindPropertyChecked(&UProperty_PrivateStaticClass, &Class_10cc52a8, FName(NAME_None), FName(NAME_None), FName(NAME_bHidden), 0);
             *Ptr++ = spReplicatedFlag->RepIndex;
         }
     }
@@ -213,7 +197,7 @@ INT *AZoneInfo::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, I
     {
         if (NEQ(ZoneObject, ((AZoneInfo *)Recent)->ZoneObject, Map, Channel))
         {
-            static UProperty *spZoneObject = FindPropertyChecked(&UProperty_PrivateStaticClass, &AZoneInfo_PrivateStaticClass, FName(0), FName(0), FName(0xbc2), 0);
+            static UProperty *spZoneObject = FindPropertyChecked(&UProperty_PrivateStaticClass, &AZoneInfo_PrivateStaticClass, FName(NAME_None), FName(NAME_None), FName(NAME_SkyZone), 0);
             *Ptr++ = spZoneObject->RepIndex;
         }
     }

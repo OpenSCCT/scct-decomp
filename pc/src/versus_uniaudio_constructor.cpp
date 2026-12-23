@@ -1,8 +1,8 @@
 // versus_uniaudio_constructor.cpp -- constructing the UNIAudio subsystem
 #include "versus_uniaudio_playback.h"
+#include "versus_stream_thread_globals.h"
 
 extern FVector *GZeroVector;                            // RVA 0x3cacc0, the zero vector
-extern UBOOL GStopStreamThread;                         // RVA 0x391d18, invented name
 
 enum EInternal { EC_Internal };
 inline void *operator new(unsigned int, EInternal *Storage) { return Storage; }

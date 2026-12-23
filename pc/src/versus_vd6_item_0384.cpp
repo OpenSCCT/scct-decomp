@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -13,25 +14,6 @@ class UObject;
 class UStruct;
 class UState;
 class UFunction;
-
-enum EName
-{
-    NAME_None     = 0,
-    NAME_PROBEMIN = 300,
-    NAME_Probe13b = 0x13b,
-    NAME_PROBEMAX = 364
-};
-
-class FName
-{
-public:
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-    INT GetIndex() const { return Index; }
-};
 
 class __declspec(novtable) FOutputDevice
 {
@@ -70,10 +52,10 @@ public:
 
     UBOOL IsProbing(FName ProbeName)
     {
-        return ProbeName.GetIndex() < NAME_PROBEMIN
-            || ProbeName.GetIndex() >= NAME_PROBEMAX
+        return ProbeName.GetIndex() < NAME_ProbeFirst
+            || ProbeName.GetIndex() >= NAME_ProbeEnd
             || !StateFrame
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
     }
 };
 
@@ -87,11 +69,11 @@ class AActor : public UObject
 public:
     void eventProbe13b(AActor *Other)
     {
-        if (IsProbing(NAME_Probe13b))
+        if (IsProbing(NAME_Bump))
         {
             AActor_eventProbe13b_Parms Parms;
             Parms.Other = Other;
-            ProcessEvent(FindFunctionChecked(FName(NAME_Probe13b)), &Parms);
+            ProcessEvent(FindFunctionChecked(NAME_Bump), &Parms);
         }
     }
 

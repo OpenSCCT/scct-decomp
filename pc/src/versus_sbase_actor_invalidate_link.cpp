@@ -2,9 +2,6 @@
 // context for it: the field lookup of the script functions, what drops an actor's render data, and
 // AActor::SetCollisionSize
 
-// ULevel::SpawnActor was compiled with FName declared a structure, which its caller follows.
-struct FName;
-
 #include "versus_sbase_hud_layout.h"
 
 // FindFieldInHash (retail 0x158d0): looks a field up by name in a structure's field hash and then

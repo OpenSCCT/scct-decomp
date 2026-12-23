@@ -7,6 +7,7 @@
 // are neutral guesses.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_timing.h"
 
 typedef __int64 SQWORD;
 
@@ -60,8 +61,6 @@ struct FGlobalMath
 };
 extern FGlobalMath GMath;                           // retail 0x10ccac00
 extern const FVector &GZeroVector_acc0;             // retail 0x10ccacc0 (reference to a zero vector)
-
-extern SQWORD GUnnamedFrame_c71ae0;                 // retail 0x10c71ae0
 
 struct FBox { FVector Min, Max; };
 
@@ -164,7 +163,7 @@ FCoords USkeletalMeshInstance::GetBoneCoords(DWORD BoneIdx, UBOOL bForce)
     AActor *Actor = GetActor();
     if (!Actor)
         return GMath.UnitCoords;
-    if (!SpaceBases.Num() || (LastFrame < GUnnamedFrame_c71ae0 && bForce))
+    if (!SpaceBases.Num() || (LastFrame < GFrameCounter && bForce))
         UpdateAnimation(Actor, 0, 0, 0, (INT *)&bForce, 2);
     if (SpaceBases.Num() && BoneIdx < (DWORD)SpaceBases.Num())
     {
@@ -179,7 +178,7 @@ FCoords USkeletalMeshInstance::GetBoneCoords(DWORD BoneIdx, UBOOL bForce)
 // unused stack argument (ret 4), modelled as Unused.
 FRotator USkeletalMeshInstance::GetBoneRotation(DWORD BoneIdx, INT Unused)
 {
-    if (!CachedCoords.Num() || LastFrame < GUnnamedFrame_c71ae0)
+    if (!CachedCoords.Num() || LastFrame < GFrameCounter)
     {
         AActor *Actor = GetActor();
         if (Actor)
@@ -301,7 +300,7 @@ void Driver_b7b10(USkeletalMeshInstance *M, FBox *Out)
 void Driver_b7b50(USkeletalMeshInstance *M, FCoords *Out, DWORD I, UBOOL B)
 {
     Escape(&GMath);
-    Escape(&GUnnamedFrame_c71ae0);
+    Escape(&GFrameCounter);
     CoordsMethod F = &USkeletalMeshInstance::GetBoneCoords;
     Escape(&F);
     Escape(&(M->*F)(I, B));
@@ -309,7 +308,7 @@ void Driver_b7b50(USkeletalMeshInstance *M, FCoords *Out, DWORD I, UBOOL B)
 
 void Driver_b7c50(USkeletalMeshInstance *M, FRotator *Out, DWORD I)
 {
-    Escape(&GUnnamedFrame_c71ae0);
+    Escape(&GFrameCounter);
     *Out = M->GetBoneRotation(I, 0);
 }
 

@@ -67,7 +67,7 @@ void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 }
 
 FMemStack GSceneMem = { 0, 0, 32768, 0 };
-FLOAT NEAR_CLIPPING_PLANE = 2.f;
+FLOAT GNearClippingPlane = 2.f;
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);

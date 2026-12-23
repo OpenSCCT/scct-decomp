@@ -29,8 +29,6 @@ extern UProxyBitmapMaterial *FlashProxy;    // 0x10ccad34, invented name
 extern UFinalBlend *FlashBlend;             // 0x10ccad30, invented name
 
 // Indices of the two script events in the name table.
-static const EName NAME_FirstPersonRender = (EName)2843;
-static const EName NAME_PostRender = (EName)2844;
 
 // APawn::eventFirstPersonRender
 void APawn::eventFirstPersonRender(UCanvas *Canvas)

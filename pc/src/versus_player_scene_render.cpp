@@ -22,8 +22,6 @@ extern const FVector &GMath_One;
 extern const FVector &GMath_Zero;
 void UpdateVertexPools(UViewport *Viewport);
 
-static const EName NAME_FirstPersonRender = (EName)2843;
-static const EName NAME_PostRender = (EName)2844;
 
 void APawn::eventFirstPersonRender(UCanvas *Canvas)
 {

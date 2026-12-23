@@ -1,7 +1,6 @@
 // versus_pawn_net_relevant.cpp -- for which players a pawn is replicated
 #include "versus_pawn_net_relevant.h"
-
-extern FLOAT GSoundRadiusScale;
+#include "versus_sound_radius.h"
 
 inline FLOAT Square(FLOAT Value) { return Value * Value; }
 

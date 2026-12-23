@@ -3,6 +3,7 @@
 // Function names are ours; versus_ase_server_update.cpp calls them. Class
 // and member names are those of the script packages.
 #include "versus_gameservice.h"
+#include "versus_ubi_globals.h"
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(ANSICHAR *Dest, const ANSICHAR *Fmt, ...);
 
@@ -99,7 +100,6 @@ public:
     UPersistentData *GPersistentData;    // 0x184
 };
 
-extern FGameServiceClient *GSocketClient;       // 0x10c9224c
 extern UViewport *GViewport;                    // 0x10c92250
 extern UGameEngine *GEngine;                    // 0x10c923c4
 

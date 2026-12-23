@@ -25,9 +25,9 @@ public:
 };
 
 // A property iterator that tells which structure it has reached.
-class FStructPropertyIterator : public TFieldIterator<UProperty> {
+class FStructPropertyIterator : public TFieldIterator<UProperty, CLASS_IsAUProperty> {
 public:
-    FStructPropertyIterator(UStruct *InStruct) : TFieldIterator<UProperty>(InStruct) {}
+    FStructPropertyIterator(UStruct *InStruct) : TFieldIterator<UProperty, CLASS_IsAUProperty>(InStruct) {}
     UStruct *GetStruct() const { return Struct; }
 };
 

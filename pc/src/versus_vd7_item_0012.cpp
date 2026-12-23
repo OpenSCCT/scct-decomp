@@ -410,7 +410,7 @@ __declspec(noinline) void ASPlayerController::eventClientHearSound(
     Parms.Parameters = Parameters;
     Parms.Attenuate = Attenuate;
     Parms.Occluded = Occluded;
-    ProcessEvent(FindFunctionChecked(FName(0xf25)), &Parms);
+    ProcessEvent(FindFunctionChecked(FName(NAME_ClientHearSound)), &Parms);
 }
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }

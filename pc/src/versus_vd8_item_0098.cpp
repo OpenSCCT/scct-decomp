@@ -8,6 +8,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -70,11 +71,9 @@ enum ECacheIDBase
     CID_RenderVertices = 0xe1
 };
 
-extern QWORD GNextCacheID;
-
 inline QWORD MakeCacheID(ECacheIDBase Base)
 {
-    return (GNextCacheID++) * 0x100 + Base;
+    return (GCacheIdCounter++) * 0x100 + Base;
 }
 
 class FVertexStream

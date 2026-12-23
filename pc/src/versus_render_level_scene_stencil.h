@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -37,7 +38,6 @@ struct FColor {
 };
 
 extern const FVector &GMath_Zero;
-extern QWORD GCacheIdCounter;
 
 // The low byte of a cache ID tells the kind of resource.
 enum { CID_RenderTexture = 0xe0, CID_RenderVertices = 0xe1, CID_RenderIndices = 0xe2 };

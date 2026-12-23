@@ -13,8 +13,6 @@ public:
 
 #define STRUCT_OFFSET(Type, Member) ((INT)&((Type *)0)->Member)
 static const DWORD RF_Public = 4;
-static const EName NAME_Formats = (EName)44;
-static const EName NAME_StrProperty0 = (EName)45;
 
 // UExporter::StaticConstructor
 void UExporter::StaticConstructor()

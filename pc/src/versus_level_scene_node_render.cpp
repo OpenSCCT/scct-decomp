@@ -1,8 +1,8 @@
 // versus_level_scene_node_render.cpp -- drawing a level through one scene node (Versus)
 #include "versus_level_scene_node.h"
+#include "versus_clipping_planes.h"
 
 // The distance, 32765, that fog ends at in a zone without distance fog.
-extern FLOAT WorldFogDistance;
 
 // Static pointers of the function below in the original. They are named here because the build
 // binds public symbols only.
@@ -43,7 +43,7 @@ void FLevelSceneNode::Render(FRenderInterface *RI, UBOOL Nested)
         AZoneInfo *Zone = Level->GetZoneActor(ViewZone);
         if (!Parent && Player) {
             if (Player->LastZone != ViewZone) {
-                if (Zone->bDistanceFog && Player->LastDistanceFogStart == WorldFogDistance)
+                if (Zone->bDistanceFog && Player->LastDistanceFogStart == GFarClippingPlane)
                     Player->LastDistanceFogColor = Zone->DistanceFogColor;
                 if (Player->LastZone == 0) {
                     Player->TimeSinceLastFogChange = Zone->DistanceFogBlendTime;
@@ -90,8 +90,8 @@ void FLevelSceneNode::Render(FRenderInterface *RI, UBOOL Nested)
                 TargetEnd = Zone->DistanceFogEnd;
                 TargetColor = Zone->DistanceFogColor;
             } else {
-                TargetStart = WorldFogDistance - 1.f;
-                TargetEnd = WorldFogDistance;
+                TargetStart = GFarClippingPlane - 1.f;
+                TargetEnd = GFarClippingPlane;
                 TargetColor = Player->LastDistanceFogColor;
             }
             if (Alpha >= 1.f || ViewZone == 0) {

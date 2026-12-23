@@ -9,6 +9,7 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 #include "versus_core_globals.h"
+#include "versus_object_globals.h"
 
 class UnnamedClass_4bc0
 {
@@ -69,7 +70,6 @@ UnnamedClass_4bc0* UnnamedCast_e5b30(UnnamedClass_4bc0* Src)
 }
 #pragma optimize("", on)
 
-
 // ---------------------------------------------------------------------------
 // RVA 0xe5b80: TLazyArray<BYTE> serialisation (UE2 UnTemplate.h shape, with
 // SCCT's version 0xaf format and a GUglyHackFlags bit that loads at once).
@@ -101,8 +101,6 @@ public:
 };
 
 template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {};
-
-extern UBOOL GLazyLoad;          // 0xc96924
 
 // Retail callees given register conventions by LTCG; defined here so the
 // linker can choose them (scaffolding, matched elsewhere).

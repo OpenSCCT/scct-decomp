@@ -38,20 +38,6 @@ static const DWORD RF_Public = 4;
 static const DWORD CPF_Config = 0x4000;
 #define STRUCT_OFFSET(type, member) ((INT)&((type *)0)->member)
 
-static const EName NAME_UseEAX = (EName)165;
-static const EName NAME_UsePrecache = (EName)166;
-static const EName NAME_UseHardwareMixing = (EName)167;
-static const EName NAME_ReverseStereo = (EName)168;
-static const EName NAME_Channels = (EName)169;
-static const EName NAME_MusicVolume = (EName)170;
-static const EName NAME_SoundVolume = (EName)171;
-static const EName NAME_AmbientVolume = (EName)172;
-static const EName NAME_VoiceVolume = (EName)173;
-static const EName NAME_DopplerFactor = (EName)174;
-static const EName NAME_RollOff = (EName)175;
-static const EName NAME_TimeBetweenHWUpdates = (EName)176;
-static const EName NAME_DisablePitch = (EName)177;
-static const EName NAME_LowQualitySound = (EName)178;
 
 void UUNIAudioSubsystem::StaticConstructor()
 {

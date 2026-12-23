@@ -10,6 +10,8 @@
 #include "unreal_types.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
+#include "versus_travel_globals.h"
+#include "versus_core_class_flags.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl fabs(double Value);
@@ -324,7 +326,7 @@ public:
     FFieldHash FieldHash;
 };
 
-enum { CLASS_NativeReplication = 0x800, CLASS_IsAUFunction = 0x80000 };  // second name invented
+enum { CLASS_NativeReplication = 0x800 };  // second name invented
 
 class UClass : public UState {
 public:
@@ -2474,7 +2476,6 @@ public:
         ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN, 0), &Parms, 0);
     }
 };
-extern UTravelNotify *GTravelNotifyObject;
 
 // The level's index of the actors that collide; only the calls are known.
 class FCollisionHash {

@@ -16,6 +16,6 @@ void Escape(void *Pointer);
 
 void Driver_travel_users(UTravelNotify *Notify)
 {
-    Escape(Notify->FindFunctionChecked(FName(1), 0));
-    Escape(Notify->FindFunctionChecked(FName(2), 1));
+    Escape(Notify->FindFunctionChecked(FName(NAME_ByteProperty), 0));
+    Escape(Notify->FindFunctionChecked(FName(NAME_IntProperty), 1));
 }

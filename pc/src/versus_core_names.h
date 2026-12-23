@@ -2,6 +2,9 @@
 #ifndef VERSUS_CORE_NAMES_H
 #define VERSUS_CORE_NAMES_H
 
+// unreal_name.h declares the Campaign's names. What still reaches it must not declare them again.
+#define UNREAL_NAME_H
+
 #include "versus_build.h"
 #include "unreal_types.h"
 
@@ -44,7 +47,10 @@ public:
 
     // These read the table: versus_core_name_table.h has their bodies.
     const TCHAR *operator*() const;
+    DWORD GetFlags() const;
     void SetFlags(DWORD Flags) const;
+    static INT GetMaxNames();                   // the size of the table, free entries included
+    static FNameEntry *GetEntry(INT InIndex);
     static UBOOL SafeSuppressed(EName Event);   // whether log output under this name is off
 
     static void StaticInit();

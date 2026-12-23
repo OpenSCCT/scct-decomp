@@ -5,6 +5,7 @@
 #define VERSUS_UBI_CLIENT_ADDRESSES_H
 
 #include "versus_ubi_client.h"
+#include "versus_ubi_globals.h"
 
 typedef unsigned int SOCKET;
 
@@ -79,8 +80,5 @@ void __stdcall SendAddressPacket(INT A, const INT *Slot, const void *Data, INT S
 void __stdcall AddressAnswer(BYTE Handle, INT Result, const INT *Slot, const FUbiMappedAddress *Address);
 
 INT SendGamePacket(const void *Data, INT Size, in_addr Address, _WORD Port, INT Socket);
-
-extern FUbiClient *GUbiClient;
-extern _WORD GListenPort;
 
 #endif

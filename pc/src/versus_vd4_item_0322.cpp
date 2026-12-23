@@ -186,7 +186,7 @@ void AActor::eventProbe144(INT A)
     {
         Probe144_Parms Parms;
         Parms.A = A;
-        ProcessEvent(FindFunctionChecked(FName((EName)0x144)), &Parms);
+        ProcessEvent(FindFunctionChecked(FName(NAME_AnimEnd)), &Parms);
     }
 }
 

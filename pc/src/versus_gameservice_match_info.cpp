@@ -1,7 +1,7 @@
 // versus_gameservice_match_info.cpp -- UGameServiceSubsystem::RequestMatchInfo
 #include "versus_gameservice_travel.h"
+#include "versus_lan_settings.h"
 
-extern INT     GServerPort;         // 0x10cbca54
 extern FString GServerAddress;      // 0x10cbca5c
 
 // UGameServiceSubsystem::RequestMatchInfo: asks the host at an address about its match. The

@@ -3,6 +3,7 @@
 // The method's name is ours. The launcher's class and member names follow
 // versus_gameservice_travel.h.
 #include "versus_ubi_client_events.h"
+#include "versus_travel_globals.h"
 
 enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
 
@@ -19,7 +20,6 @@ public:
     DWORD unk_0[0x48 / sizeof(DWORD)];
 };
 
-extern FTravelLauncher *GTravelLauncher;
 extern UEngine *unk_3923c0;
 
 // FUbiClient::EnterRoom

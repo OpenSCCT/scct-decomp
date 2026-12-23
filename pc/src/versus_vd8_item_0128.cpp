@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
+#include "versus_travel_globals.h"
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
@@ -232,8 +233,6 @@ public:
 };
 
 extern UnkType_3923C0 *unk_3923c0;       // 0x10c923c0 (versus_matchmaking.h)
-extern TCHAR GJoinIpAddress[];           // 0x10c9232c (name inferred from execGetJoinIpIp)
-extern INT GJoinIpPort;                  // 0x10c923ac (name inferred from execGetJoinIpPort)
 
 // UGUIController::execTryJoinIp (RVA 0x158320)
 void UGUIController::execTryJoinIp(FFrame &Stack, RESULT_DECL)

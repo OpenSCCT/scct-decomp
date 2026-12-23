@@ -1,17 +1,7 @@
 // versus_gameservice_events.cpp -- what UGameServiceSubsystem reports to its script listener
 #include "versus_gameservice.h"
+#include "versus_travel_globals.h"
 
-// Indices of the engine's hard-coded names
-enum {
-    NAME_ErrorEventLAN = 5137,
-    NAME_LogonEvent    = 12006,
-    NAME_MatchEvent    = 12007,
-    NAME_FriendEvent   = 12008,
-    NAME_StatEvent     = 12012,
-    NAME_OnOnLineEvent = 545522,
-    NAME_OnCDKeyEvent  = 638597,
-    NAME_OnlineKickAck = 1209711
-};
 
 // The parameters of the listener's events and delegates
 struct USXBoxLiveRef_eventEvent_Parms {
@@ -96,7 +86,6 @@ public:
         ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN, 0), &Parms, 0);
     }
 };
-extern UTravelNotify *GTravelNotifyObject;
 
 // USXBoxLiveRef::eventOnlineKickAck
 void USXBoxLiveRef::eventOnlineKickAck(UBOOL _ban, const FString &_playerName)

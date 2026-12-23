@@ -1,13 +1,12 @@
 // versus_uniaudio_exec.cpp -- the console commands of the UNIAudio subsystem
 #include "versus_uniaudio_subsystem.h"
+#include "versus_sound_radius.h"
 
 extern "C" __declspec(dllimport) INT __cdecl wcscmp(const TCHAR *A, const TCHAR *B);
 extern "C" __declspec(dllimport) INT __cdecl _wtoi(const TCHAR *Text);
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);   // RVA 0x125e0
 double appAtof(const TCHAR *Text);                              // RVA 0xf550
 FLOAT ClampFloat(FLOAT X, FLOAT Min, FLOAT Max);                // RVA 0x4f040
-
-extern FLOAT GAudioDefaultRadius;
 
 // UUNIAudioSubsystem::Exec
 UBOOL UUNIAudioSubsystem::Exec(const TCHAR *Cmd, FOutputDevice &Ar)

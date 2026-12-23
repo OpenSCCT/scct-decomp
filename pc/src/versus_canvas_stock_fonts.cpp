@@ -2,8 +2,6 @@
 #include "versus_core_objects.h"
 
 // The names the engine package registers. The values are retail's; the names follow their use.
-#define NAME_Engine ((EName)0x183)
-#define NAME_DefaultFont ((EName)0xda)
 #define ANY_PACKAGE ((UObject *)-1)
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
@@ -62,20 +60,20 @@ void UCanvas::Init(UViewport *InViewport)
     Viewport = InViewport;
     pCanvasUtil = new(L"new") FCanvasUtil(&Viewport->RenderTarget, Viewport->RI);
 
-    TinyFont = LoadObject(UFont, 0, NAME_Engine, NAME_None, TinyFontName, 0, 2, 0);
+    TinyFont = LoadObject(UFont, 0, NAME_GUIFont, NAME_None, TinyFontName, 0, 2, 0);
     if (!TinyFont) {
         GWarn->Logf(L"Could not load stock Tiny font %s", *TinyFontName);
-        TinyFont = FindObject<UFont>(ANY_PACKAGE, NAME_Engine, NAME_None, NAME_DefaultFont);
+        TinyFont = FindObject<UFont>(ANY_PACKAGE, NAME_GUIFont, NAME_None, NAME_GUIDefaultFont);
     }
-    SmallFont = LoadObject(UFont, 0, NAME_Engine, NAME_None, SmallFontName, 0, 2, 0);
+    SmallFont = LoadObject(UFont, 0, NAME_GUIFont, NAME_None, SmallFontName, 0, 2, 0);
     if (!SmallFont) {
         GWarn->Logf(L"Could not load stock Small font %s", *SmallFontName);
-        SmallFont = FindObject<UFont>(ANY_PACKAGE, NAME_Engine, NAME_None, NAME_DefaultFont);
+        SmallFont = FindObject<UFont>(ANY_PACKAGE, NAME_GUIFont, NAME_None, NAME_GUIDefaultFont);
     }
-    MedFont = LoadObject(UFont, 0, NAME_Engine, NAME_None, MedFontName, 0, 2, 0);
+    MedFont = LoadObject(UFont, 0, NAME_GUIFont, NAME_None, MedFontName, 0, 2, 0);
     if (!MedFont) {
         GWarn->Logf(L"Could not load stock Medium font %s", *MedFontName);
-        MedFont = FindObject<UFont>(ANY_PACKAGE, NAME_Engine, NAME_None, NAME_DefaultFont);
+        MedFont = FindObject<UFont>(ANY_PACKAGE, NAME_GUIFont, NAME_None, NAME_GUIDefaultFont);
     }
 }
 

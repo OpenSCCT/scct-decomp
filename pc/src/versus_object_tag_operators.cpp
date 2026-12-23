@@ -1,6 +1,7 @@
 // versus_object_tag_operators.cpp -- how the archives that mark objects and names treat what they meet
 
 #include "versus_object_archive.h"
+#include "versus_core_name_table.h"
 
 void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -43,7 +44,7 @@ private:
 // FArchiveSaveTagImports::operator<<
 FArchive &FArchiveSaveTagImports::operator<<(FName &Name)
 {
-    FName_Names(Name.GetIndex())->Flags |= RF_TagExp | ContextFlags;
+    FName::Names(Name.GetIndex())->Flags |= RF_TagExp | ContextFlags;
     Linker->NameIndices[Name.GetIndex()]++;
     return *this;
 }
@@ -74,6 +75,6 @@ FArchive &FArchiveTagUsed::operator<<(UObject *&Res)
 // FArchiveTagUsed::operator<<
 FArchive &FArchiveTagUsed::operator<<(FName &Name)
 {
-    FName_Names(Name.GetIndex())->Flags &= ~RF_Unreachable;
+    FName::Names(Name.GetIndex())->Flags &= ~RF_Unreachable;
     return *this;
 }

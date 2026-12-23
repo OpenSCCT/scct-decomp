@@ -2,6 +2,7 @@
 #include "versus_build.h"
 #include "versus_native_properties.h"
 #include "versus_archive.h"
+#include "versus_core_name_table.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wtoi(const TCHAR *Text);
 extern "C" __declspec(dllimport) double __cdecl atof(const char *Text);
@@ -16,11 +17,10 @@ extern const TCHAR NoneObjectFormat[] = L"None\xa7(%i)";
 
 static const DWORD CPF_Parm = 0x00000080;
 
-extern TArray<FNameEntry *> FName_Names;
 
 static const TCHAR *NameText(FName Name)
 {
-    return FName_Names(Name.Index)->Name;
+    return FName::Names(Name.Index)->Name;
 }
 
 UBOOL UIntProperty::Identical(const void *A, const void *B) const

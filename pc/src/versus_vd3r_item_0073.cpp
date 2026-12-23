@@ -9,12 +9,11 @@
 #include "unreal_types.h"
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
+#include "versus_core_names.h"
+#include "versus_core_field_iterator.h"
 
-enum EName { NAME_None = 0 };
-enum EFindName { FNAME_Find = 0, FNAME_Add = 1, FNAME_Intrinsic = 2 };
 enum { INDEX_NONE = -1 };
 enum { CPF_Transient = 0x2000, CPF_Config = 0x4000 };
-enum { CLASS_IsAUProperty = 0x8000 };
 enum { RF_Native = 0x4000000 };
 
 class UObject;
@@ -47,28 +46,6 @@ public:
 		return Result;
 	}
 };
-
-struct FNameEntry
-{
-	INT Index;
-	DWORD Flags;
-	FNameEntry* HashNext;
-	TCHAR Name[1];
-};
-
-struct FName
-{
-	INT Index;
-	FName( EName N ) : Index( N ) {}
-	FName( const TCHAR* Name, EFindName FindType );
-	INT GetIndex() const { return Index; }
-	UBOOL operator==( const FName& Other ) const { return Index == Other.Index; }
-	UBOOL operator!=( const FName& Other ) const { return Index != Other.Index; }
-	static FNameEntry* NameHash[4096];
-	static TArray<FNameEntry*> Names;
-	static TArray<INT> Available;
-};
-
 
 extern DWORD GCRCTable[256];
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCHAR* B );
@@ -317,42 +294,22 @@ __declspec(noinline) FObjectIterator::FObjectIterator()
 	++*this;
 }
 
-template<class T> class TFieldIterator
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
-public:
-	TFieldIterator( UStruct* InStruct )
-	:	Struct( InStruct )
-	,	Field( InStruct ? InStruct->Children : 0 )
+	while( Struct )
 	{
-		IterateToNext();
-	}
-	operator UBOOL() { return Field != 0; }
-	void operator++()
-	{
-		Field = Field->Next;
-		IterateToNext();
-	}
-	T* operator*() { return (T*)Field; }
-	T* operator->() { return (T*)Field; }
-	// RVA 0x1f850 (out of line, this in ESI).
-	__declspec(noinline) void IterateToNext()
-	{
-		while( Struct )
+		while( Field )
 		{
-			while( Field )
-			{
-				if( ((UClass*)Field->Class)->ClassFlags & CLASS_IsAUProperty )
-					return;
-				Field = Field->Next;
-			}
-			Struct = Struct->GetInheritanceSuper();
-			if( Struct )
-				Field = Struct->Children;
+			if( ((UClass*)Field->Class)->ClassFlags & ClassFlag )
+				return;
+			Field = Field->Next;
 		}
+		Struct = Struct->GetInheritanceSuper();
+		if( Struct )
+			Field = Struct->Children;
 	}
-	UStruct* Struct;
-	UField* Field;
-};
+}
 
 // The two ResolveName overloads live in the same link-time-generated program
 // in retail; the optimiser sees that neither keeps the package reference,

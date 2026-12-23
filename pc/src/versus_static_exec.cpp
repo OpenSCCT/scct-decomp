@@ -84,10 +84,10 @@ UBOOL UObject::StaticExec(const TCHAR *Cmd, FOutputDevice &Ar)
         return 1;
     } else if (ParseCommand(&Str, L"OBJ")) {
         if (ParseCommand(&Str, L"GARBAGE")) {
-            DWORD SavedNoGarbageCollection = GNoGarbageCollection_10c97144;
-            GNoGarbageCollection_10c97144 = 0;
+            DWORD SavedNoGarbageCollection = GNoGarbageCollection;
+            GNoGarbageCollection = 0;
             CollectGarbage(RF_Native);
-            GNoGarbageCollection_10c97144 = SavedNoGarbageCollection;
+            GNoGarbageCollection = SavedNoGarbageCollection;
             return 1;
         } else if (ParseCommand(&Str, L"MARK")) {
             for (FObjectIterator It; It; ++It)

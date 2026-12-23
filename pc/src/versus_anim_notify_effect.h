@@ -6,17 +6,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-
-enum EName { NAME_None = 0 };
-
-struct FName {
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
+#include "versus_core_names.h"
 
 struct FCoords;
 

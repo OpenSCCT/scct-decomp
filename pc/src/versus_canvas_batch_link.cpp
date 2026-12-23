@@ -2,14 +2,13 @@
 //
 // Never a unit of its own. The bodies are those of the recorded functions.
 #include "versus_canvas_batch.h"
-
-extern QWORD GCacheCounter;
+#include "versus_cache_ids.h"
 
 // 0x1129b0
 __declspec(noinline) FSolidColorTexture::FSolidColorTexture(FColor InColor)
     : Color(InColor), Revision(1)
 {
-    CacheId = GCacheCounter++ * 256 + 0xe0;
+    CacheId = GCacheIdCounter++ * 256 + 0xe0;
 }
 
 // 0x111c60

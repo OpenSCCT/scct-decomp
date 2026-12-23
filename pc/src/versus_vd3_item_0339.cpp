@@ -3,21 +3,12 @@
 // by-value comparison helpers.
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
-
-enum EName { NAME_None = 0 };
-
-class FName
-{
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-};
 
 // UE2 FStateFrame: probe mask lives at +0x1c.
 #pragma pack(push, 4)
@@ -62,7 +53,7 @@ __declspec(noinline) void AActor::eventProbe13b(INT A)
     {
         ProbeEvent_Parms Parms;
         Parms.A = A;
-        ProcessEvent(FindFunctionChecked(FName((EName)0x13b)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_Bump), &Parms);
     }
 }
 
@@ -73,7 +64,7 @@ __declspec(noinline) void AActor::eventProbe144(INT A)
     {
         ProbeEvent_Parms Parms;
         Parms.A = A;
-        ProcessEvent(FindFunctionChecked(FName((EName)0x144)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_AnimEnd), &Parms);
     }
 }
 

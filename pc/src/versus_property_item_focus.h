@@ -12,6 +12,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_notify_hook.h"
+#include "versus_app_instance.h"
 
 class UClass;
 class UStruct;
@@ -261,8 +262,6 @@ __declspec(dllimport) INT __stdcall MoveWindow(HWND Window, INT X, INT Y, INT Wi
 }
 __declspec(dllimport) LONG __stdcall SendMessageX(HWND Window, UINT Message, UINT wParam,
     LONG lParam);
-
-extern void *hInstance;
 
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 

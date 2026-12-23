@@ -1,7 +1,6 @@
 // versus_gameservice_join.cpp -- leaving and locking a match
 #include "versus_gameservice_match.h"
-
-extern "C" INT server_locked;
+#include "versus_lan_settings.h"
 
 // UGameServiceSubsystem::UnlockMatch
 void UGameServiceSubsystem::UnlockMatch()

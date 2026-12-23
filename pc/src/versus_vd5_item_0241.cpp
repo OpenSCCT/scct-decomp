@@ -9,7 +9,6 @@
 #pragma pack(push, 4)
 typedef unsigned __int64 QWORD;
 
-enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
 
 struct FVector
 {
@@ -50,10 +49,10 @@ public:
 // RVA 0x40450 (published separately; defined here so the link sees its body).
 UBOOL UObject::IsProbing(FName ProbeName)
 {
-	return ProbeName.GetIndex() < NAME_PROBEMIN
-		|| ProbeName.GetIndex() >= NAME_PROBEMAX
+	return ProbeName.GetIndex() < NAME_ProbeFirst
+		|| ProbeName.GetIndex() >= NAME_ProbeEnd
 		|| !StateFrame
-		|| (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+		|| (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
 }
 
 class APawn;

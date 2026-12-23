@@ -3,6 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_scene_list.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -273,11 +274,10 @@ struct FBspProjectorDrawList {
 class FBspDrawList;
 
 #pragma pack(push, 4)
-extern QWORD GNextCacheID;
 
 inline QWORD MakeCacheID(BYTE Base)
 {
-    return Base + 0x100 * GNextCacheID++;
+    return Base + 0x100 * GCacheIdCounter++;
 }
 
 class FIndexBuffer {
@@ -426,7 +426,7 @@ void Driver_14f5d0(
     FBspDrawList *DrawList, FLevelSceneNode *SceneNode, FRenderInterface *RI, DWORD Flags)
 {
     Escape(&GDefaultVectorPtr);
-    Escape(&GNextCacheID);
+    Escape(&GCacheIdCounter);
     DrawList->Render(SceneNode, RI, Flags);
     FBspNodeIndexBuffer Buf(DrawList);
     RI->SetDynamicIndexBuffer(&Buf, 0);

@@ -3,8 +3,7 @@
 // This file is never a unit of its own. It shows the link which arguments the constructor uses.
 // That gives the call its register convention.
 #include "versus_gameservice_travel.h"
-
-extern INT GServerPort;             // 0x10cbca54
+#include "versus_lan_settings.h"
 
 // Code outside link-time code generation may store the port.
 INT *GServerPortLinkAddress = &GServerPort;

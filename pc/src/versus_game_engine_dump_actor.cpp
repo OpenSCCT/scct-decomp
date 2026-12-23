@@ -1,20 +1,20 @@
 // versus_game_engine_dump_actor.cpp -- writes the exported properties of an actor to a log
 #include "versus_core_objects.h"
 #include "versus_core_globals.h"
+#include "versus_core_name_table.h"
+#include "versus_core_field_iterator.h"
 
 #define MAX_VALUE_TEXT 1024
 #define ACTOR_DUMP 4                // bit of AActor::unk_2f0 that asks for the dump
 #define CPF_DUMPED 0x10000          // the property flag it needs; name invented
-#define NAME_Log ((EName)0x24c)
 #define RF_Suppress 0x00001000
 
-extern UBOOL FName_Initialized;
 
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
 
 inline UBOOL IsSuppressed(EName Event)
 {
-    return FName_Initialized && (FName_Names(Event)->Flags & RF_Suppress) != 0;
+    return FName::Initialized && (FName::Names(Event)->Flags & RF_Suppress) != 0;
 }
 
 // FOutputDevice::Log
@@ -69,28 +69,6 @@ public:
     DWORD unk_2f0;                  // +0x2f0
 };
 
-template <class T> class TFieldIterator {
-public:
-    TFieldIterator(UStruct *InStruct)
-        : Struct(InStruct), Field(InStruct ? InStruct->Children : 0)
-    {
-        IterateToNext();
-    }
-    operator UBOOL() { return Field != 0; }
-    void operator++()
-    {
-        Field = Field->Next;
-        IterateToNext();
-    }
-    T *operator*() { return (T *)Field; }
-    T *operator->() { return (T *)Field; }
-    void IterateToNext();
-
-protected:
-    UStruct *Struct;
-    UField  *Field;
-};
-
 // Writes every element of one property of an actor. An object property that holds an actor is
 // written by the actor's name first.
 __forceinline void DumpProperty(FOutputDevice &Ar, AActor *Actor, UProperty *Property, TCHAR *Value)
@@ -122,7 +100,7 @@ void DumpActor(FOutputDevice &Ar, AActor *Actor)
     TCHAR Value[MAX_VALUE_TEXT];
     Ar.Logf(L"Class=%s Name=%s\r\n{\r\n", Actor->GetClass()->GetPathName(0, 0),
             Actor->GetName());
-    for (TFieldIterator<UProperty> It(Actor->GetClass()); It; ++It)
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Actor->GetClass()); It; ++It)
         DumpProperty(Ar, Actor, *It, Value);
     Ar.Logf(L"}\r\n");
 }

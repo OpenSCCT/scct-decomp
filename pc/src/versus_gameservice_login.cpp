@@ -1,7 +1,6 @@
 // versus_gameservice_login.cpp -- UGameServiceSubsystem::Login
 #include "versus_gameservice.h"
-
-extern ANSICHAR GServiceVersion[];       // 0x10c91240
+#include "versus_ubi_globals.h"
 
 // The client as versus_ubi_client.h declares it; FGameServiceClient is the same class.
 class FUbiClient {

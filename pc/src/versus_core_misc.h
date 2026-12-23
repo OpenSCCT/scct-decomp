@@ -7,6 +7,7 @@
 #include "versus_malloc.h"
 #include "versus_core_config_cache.h"
 #include "versus_core_globals.h"
+#include "versus_core_names.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -18,15 +19,6 @@ __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
 __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, unsigned int Count);
 }
-
-enum EName { NAME_None = 0, NAME_Log = 588 };
-
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[64];
-};
 
 enum { RF_Suppress = 0x1000 };
 
@@ -52,6 +44,8 @@ public:
     void Empty() { FArray::Empty(sizeof(T), 0); }
 };
 
+#include "versus_core_name_table.h"
+
 class FString : public FArray {
 public:
     FString(const FString &Other);
@@ -63,21 +57,6 @@ public:
     static FString __cdecl Printf(const TCHAR *Format, ...);
 
     const TCHAR *operator*() const { return ArrayNum ? static_cast<const TCHAR *>(Data) : L""; }
-};
-
-class FName {
-public:
-    FName() {}
-    FName(EName Name) : Index(Name) {}
-
-    static DWORD Initialized;
-    static TArray<FNameEntry *> Names;
-    static UBOOL SafeSuppressed(EName Event)
-    {
-        return Initialized && (Names(Event)->Flags & RF_Suppress);
-    }
-
-    INT Index;
 };
 
 class FOutputDevice {

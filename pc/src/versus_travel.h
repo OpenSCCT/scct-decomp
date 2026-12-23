@@ -8,6 +8,9 @@
 
 #include "versus_core_natives.h"
 #include "versus_malloc.h"
+#include "versus_known_match.h"
+#include "versus_travel_globals.h"
+#include "versus_core_names.h"
 
 double __cdecl appSeconds();
 
@@ -22,12 +25,6 @@ inline void appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
 
 enum { TRAVEL_VERSION = 167 };      // both sides send it as "pandoraversion"
 
-// Script events, by their index in the global name table.
-enum {
-    NAME_PreClientTravel = 0xf5d,
-    NAME_TravelError = 0x1411,
-    NAME_TravelInfo = 0x1412
-};
 
 // Why travelling failed or what the host answered.
 enum ETravelNotice {
@@ -50,17 +47,15 @@ public:
     {
         struct { BYTE Reason; } Parms;
         Parms.Reason = Reason;
-        ProcessEvent(FindFunctionChecked((EName)NAME_TravelError), &Parms, 0);
+        ProcessEvent(FindFunctionChecked((EName)NAME_ErrorEventLAN), &Parms, 0);
     }
     void eventTravelInfo(BYTE Reason)
     {
         struct { BYTE Reason; } Parms;
         Parms.Reason = Reason;
-        ProcessEvent(FindFunctionChecked((EName)NAME_TravelInfo), &Parms, 0);
+        ProcessEvent(FindFunctionChecked((EName)NAME_InfoEventLAN), &Parms, 0);
     }
 };
-
-extern UTravelNotify *GTravelNotifyObject;
 
 enum ETravelType { TRAVEL_Absolute };
 
@@ -202,9 +197,6 @@ public:
     void Launch(INT Key1, INT Key2);
 };
 
-extern INT GTravelKey1;             // 0x10c92200: what the host let the player in with
-extern INT GTravelKey2;             // 0x10c92204
-
 // An array that gives its storage back. The array of versus_core_natives.h has no destructor.
 class FOwnedArray : public FArray {
 public:
@@ -237,9 +229,6 @@ public:
 };
 
 // What the host announces about itself.
-extern INT     GKnownRoom;          // 0x10cbca48
-extern INT     GKnownLobby;         // 0x10cbca4c
-extern INT     GKnownGroup;         // 0x10cbca50
 extern INT     _server_locked;
 extern INT     _server_punkbuster;
 extern FString GKnownMapName;       // 0x10cbca68

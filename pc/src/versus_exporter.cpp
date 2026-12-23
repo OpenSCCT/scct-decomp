@@ -1,27 +1,11 @@
 // versus_exporter.cpp -- UExporter: finds the exporter of an object and writes the object with it
 #include "versus_array_storage.h"
 #include "versus_core_globals.h"
+#include "versus_core_names.h"
 
 class UObject;
 class UClass;
 
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(INT InIndex) : Index(InIndex) {}
-    const TCHAR *operator*() const;
-};
-enum { NAME_None = 0 };
-
-// One entry of the global name table; each is allocated to fit its text.
-struct FNameEntry {
-    INT   Index;
-    DWORD Flags;
-    BYTE  unk_8[0x4];
-    TCHAR Name[1];
-};
 
 template <class T> class TArray : public FArray {
 public:
@@ -39,9 +23,8 @@ public:
     }
 };
 
-extern TArray<FNameEntry *> FName_Names;    // the global name table
+#include "versus_core_name_table.h"
 
-inline const TCHAR *FName::operator*() const { return FName_Names(Index)->Name; }
 
 class FString : public TArray<TCHAR> {
 public:
@@ -60,7 +43,6 @@ typedef char *va_list;
 
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Buffer, unsigned int Count,
                                                          const TCHAR *Format, va_list Args);
-extern UBOOL GNamesInitialized;
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 
 // ParseParam (0x121c0), here for the same reason as Logf.
@@ -76,13 +58,12 @@ UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
     return 0;
 }
 
-enum { NAME_Log = 588, NameFlag_Suppressed = 0x1000 };
 
 // FOutputDevice::Logf (0x118d0), defined here so that the link gives it the convention of the
 // executable. It is compared on its own elsewhere.
 void FOutputDevice::Logf(const TCHAR *Format, ...)
 {
-    if (!GNamesInitialized || !(FName_Names(NAME_Log)->Flags & NameFlag_Suppressed)) {
+    if (!FName::Initialized || !(FName::Names(NAME_Log)->Flags & NameFlag_Suppressed)) {
         TCHAR *Buffer = (TCHAR *)GMalloc->Malloc(0x10000, L"new");
         va_list Args;
         va_start(Args, Format);

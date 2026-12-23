@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_scene_list.h"
+#include "versus_timing.h"
 
 typedef __int64 SQWORD;
 typedef unsigned __int64 QWORD;
@@ -488,7 +489,6 @@ public:
 };
 
 // The counter that dates the frame a level of detail was chosen in.
-extern SQWORD GFrameCounter;
 
 class UMeshInstance : public UObject {
 public:

@@ -12,6 +12,8 @@
 #include "versus_malloc.h"
 #include "versus_core_notify_hook.h"
 #include "versus_core_config_cache.h"
+#include "versus_app_instance.h"
+#include "versus_core_names.h"
 
 struct tagRECT {
     LONG left, top, right, bottom;
@@ -107,6 +109,8 @@ public:
     INT RemoveItem(const T &Item);
 };
 
+#include "versus_core_name_table.h"
+
 // Takes every copy of Item out of the array; returns how many there were.
 template<class T> INT TArray<T>::RemoveItem(const T &Item)
 {
@@ -126,28 +130,6 @@ public:
     ~FString();
     const TCHAR *operator*() const { return Num() ? &(*this)(0) : L""; }
     static FString __cdecl Printf(const TCHAR *Format, ...);
-};
-
-enum EName {
-    NAME_None = 0,
-    NAME_Title = 0x245
-};
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[64];
-};
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
-    const TCHAR *operator*() const { return Names(Index)->Name; }
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-    static TArray<FNameEntry *> Names;
 };
 
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
@@ -283,6 +265,5 @@ public:
 extern TArray<WWindow *> GWindows;
 extern TArray<WWindow *> GWindowsToDelete;
 extern TArray<WWindow *> GUnnamedWindows;
-extern HINSTANCE hInstanceWindow;
 
 #endif // VERSUS_WINDOW_OBJECTS_H

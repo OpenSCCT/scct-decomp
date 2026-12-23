@@ -9,6 +9,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -56,52 +57,6 @@ template<class T> inline T Clamp(const T Value, const T Low, const T High)
 {
     return Value < Low ? Low : Value < High ? Value : High;
 }
-
-// Names of the GUI package, by their index in the name table: the executable registers them
-// before it loads packages.
-enum EName {
-    NAME_CloseMenu                 = 0x13d3,
-    NAME_SetFocus                  = 0xabaa,
-    NAME_OnPreDraw                 = 0xce72,
-    NAME_OnDraw                    = 0xce74,
-    NAME_OnHitTest                 = 0xce7c,
-    NAME_OnClick                   = 0xce86,
-    NAME_OnDblClick                = 0xce88,
-    NAME_OnMousePressed            = 0xce8c,
-    NAME_OnMouseRelease            = 0xce8f,
-    NAME_OnChange                  = 0xce91,
-    NAME_OnKeyType                 = 0xce93,
-    NAME_OnKeyEvent                = 0xce95,
-    NAME_OnCapturedMouseMove       = 0xce97,
-    NAME_MenuStateChange           = 0xcea4,
-    NAME_NextControl               = 0xceae,
-    NAME_PrevControl               = 0xceaf,
-    NAME_NextPage                  = 0xceb0,
-    NAME_PrevPage                  = 0xceb1,
-    NAME_OnCanClose                = 0xcfab,
-    NAME_CompareItem               = 0xd0d9,
-    NAME_GetSortString             = 0xd115,
-    NAME_OnColumnSized             = 0xd116,
-    NAME_OnSortChanged             = 0xd118,
-    NAME_OnDrawCaption             = 0xd13f,
-    NAME_OnDrawText                = 0xd196,
-    NAME_GetFont                   = 0xd19c,
-    NAME_GetMenuFont               = 0xd1db,
-    NAME_AddItem                   = 0x10afd5,
-    NAME_GetStringGameMode         = 0x10b2cd
-};
-
-// An index into the global name table.
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(INT N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
 
 struct FColor {
     union {
@@ -561,7 +516,7 @@ public:
 // GUI.GUIScrollBarBase: 0x1a4 bytes
 class UGUIScrollBarBase : public UGUIMultiComponent {
 public:
-    void eventAlignThumb() { ProcessEvent(FindFunctionChecked(FName(0xcf6c), 0), 0, 0); }
+    void eventAlignThumb() { ProcessEvent(FindFunctionChecked(NAME_AlignThumb, 0), 0, 0); }
 
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }

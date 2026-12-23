@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -127,8 +128,7 @@ public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
 };
 
-extern QWORD GCacheId;   // 0x10c96930
-inline QWORD MakeCacheID(INT Type) { return GCacheId++ * 256 + Type; }
+inline QWORD MakeCacheID(INT Type) { return GCacheIdCounter++ * 256 + Type; }
 
 class FLineBatcher : public FVertexStream
 {

@@ -1,14 +1,14 @@
 // versus_object_registry_query.cpp -- the registered classes of one kind
 
 #include "versus_object_registry.h"
+#include "versus_core_name_table.h"
 
 class UClass;
-extern TArray<FNameEntry *> FName_Names;
 
 class UObject {
 public:
     const TCHAR *GetPathName(UObject *StopOuter = 0, TCHAR *Buffer = 0) const;
-    const TCHAR *GetName() const { return FName_Names(Name.Index)->Name; }
+    const TCHAR *GetName() const { return FName::Names(Name.Index)->Name; }
 
     void *VTable;
     INT unk_4[7];

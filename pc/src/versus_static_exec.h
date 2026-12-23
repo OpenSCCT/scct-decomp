@@ -10,6 +10,8 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
+#include "versus_object_globals.h"
+#include "versus_core_names.h"
 
 extern "C" {
 unsigned int __cdecl strlen(const char *Text);
@@ -21,8 +23,6 @@ __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Count, unsigne
 }
 #pragma intrinsic(strlen, strcpy)
 
-enum EName { NAME_None = 0, NAME_ExecWarning = 568 };
-enum EFindName { FNAME_Find, FNAME_Add, FNAME_Intrinsic };
 enum { RF_Native = 0x4000000, RF_Marked = 0x8000000 };
 
 class FArray {
@@ -57,6 +57,8 @@ public:
     INT AddItem(const T &Item);
 };
 
+#include "versus_core_name_table.h"
+
 inline void *operator new(unsigned int Size, FArray &Array)
 {
     INT Index = Array.Add(1, Size);
@@ -66,26 +68,6 @@ inline void *operator new(unsigned int Size, FArray &Array)
 class FString : public FArray {
 public:
     const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
-};
-
-struct FNameEntry {
-    INT Index;
-    DWORD Flags;
-    FNameEntry *HashNext;
-    TCHAR Name[64];
-};
-
-class FName {
-public:
-    FName() {}
-    FName(EName Name) : Index(Name) {}
-    FName(const TCHAR *Name, EFindName FindType = FNAME_Add);
-    const TCHAR *operator*() const { return Names(Index)->Name; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-
-    static TArray<FNameEntry *> Names;
-
-    INT Index;
 };
 
 class FOutputDevice {
@@ -340,8 +322,6 @@ class TObjectArrays {
 public:
     static TArray<UObject *> Loaders;
 };
-
-extern DWORD GNoGarbageCollection_10c97144;     // name invented
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 ANSICHAR *appToAnsi(const TCHAR *Text, ANSICHAR *Buffer);

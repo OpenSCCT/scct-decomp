@@ -35,7 +35,6 @@ extern UBOOL GInCriticalLog;                // the function's own guard
 extern FOutputDevice *GLogHook;             // a second device that gets every line
 
 // Event 0x245 goes to the window's title, not to the file.
-static const EName NAME_Title = static_cast<EName>(0x245);
 enum { FILEWRITE_Flags = 0x28, FILEWRITE_Append = 0x10 };
 
 // The class is not named in the program.

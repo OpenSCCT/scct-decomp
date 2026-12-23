@@ -10,17 +10,6 @@ enum EStockClassFlags
     ClassFlag_00400000 = 0x00400000
 };
 
-enum ESoftBodyClassName
-{
-    NAME_ESBChainActor = 26,
-    NAME_ESBPatchActor = 27,
-    NAME_ESBRopeActor = 28,
-    NAME_ESBStripDoorActor = 29,
-    NAME_ESBPatch = 30,
-    NAME_ESBRope = 31,
-    NAME_ESBStripDoor = 32,
-    NAME_ESBChain = 33
-};
 
 inline void UObject::InitNative(ENativeConstructor, UClass *InClass, FName InName,
                                 FName InPackageName, DWORD InFlags)

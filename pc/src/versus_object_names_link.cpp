@@ -10,10 +10,10 @@
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_core_class_flags.h"
 
 enum { INDEX_NONE = -1 };
 enum { CPF_Transient = 0x2000, CPF_Config = 0x4000 };
-enum { CLASS_IsAUProperty = 0x8000 };
 enum { RF_Native = 0x4000000 };
 
 class UObject;

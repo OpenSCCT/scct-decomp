@@ -3,11 +3,10 @@
 // Members come from the retail script classes.
 #pragma once
 #include "versus_core_natives.h"
+#include "versus_core_names.h"
 
 DOUBLE __cdecl appSeconds();
 
-enum { NAME_PawnTakeDamage = 964, NAME_TakeDamage = 2531 };
-enum { NAME_bIsDamageVolumeSensitive = 1136897 };
 enum { ROLE_Authority = 4 };
 
 // Every class has a prime, and a product of its own prime with those of its super classes.

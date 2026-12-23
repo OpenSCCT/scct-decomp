@@ -8,6 +8,7 @@
 
 #include "versus_ipdrv_links.h"
 #include "versus_blowfish.h"
+#include "versus_ubi_globals.h"
 
 enum { SPARE_SOCKET_COUNT = 3 };
 
@@ -16,7 +17,6 @@ extern "C" int __stdcall sendto(SOCKET Socket, const char *Data, int Length, int
 
 extern FOutputDevice *GError;
 extern UObject       *GObjTransientPkg;
-extern SOCKET         GSpareSockets[SPARE_SOCKET_COUNT];
 extern sockaddr_in    GSpareAddresses[SPARE_SOCKET_COUNT];
 extern sockaddr_in    GListenAddress;
 

@@ -15,42 +15,6 @@ template<class T> inline void *operator new(unsigned int, TArray<T> &Array)
     return &Array(Index);
 }
 
-static const EName NAME_Brightness = (EName)411;
-static const EName NAME_CaptureMouse = (EName)414;
-static const EName NAME_Client = (EName)611;
-static const EName NAME_Contrast = (EName)412;
-static const EName NAME_Coronas = (EName)427;
-static const EName NAME_Decals = (EName)425;
-static const EName NAME_DecoLayers = (EName)428;
-static const EName NAME_Display = (EName)961;
-static const EName NAME_ETextureDetail = (EName)431;
-static const EName NAME_FullscreenViewportX = (EName)409;
-static const EName NAME_FullscreenViewportY = (EName)410;
-static const EName NAME_Gamma = (EName)413;
-static const EName NAME_High = (EName)434;
-static const EName NAME_Higher = (EName)435;
-static const EName NAME_Low = (EName)438;
-static const EName NAME_Lower = (EName)437;
-static const EName NAME_MinDesiredFrameRate = (EName)424;
-static const EName NAME_NoFractalAnim = (EName)426;
-static const EName NAME_NoLighting = (EName)423;
-static const EName NAME_Normal = (EName)436;
-static const EName NAME_Projectors = (EName)429;
-static const EName NAME_ReportDynamicUploads = (EName)430;
-static const EName NAME_ScreenFlashes = (EName)422;
-static const EName NAME_TextureDetailInterface = (EName)419;
-static const EName NAME_TextureDetailLightmap = (EName)421;
-static const EName NAME_TextureDetailPlayerSkin = (EName)416;
-static const EName NAME_TextureDetailRenderMap = (EName)420;
-static const EName NAME_TextureDetailTerrain = (EName)418;
-static const EName NAME_TextureDetailWeaponSkin = (EName)417;
-static const EName NAME_TextureDetailWorld = (EName)415;
-static const EName NAME_UltraHigh = (EName)432;
-static const EName NAME_UltraLow = (EName)440;
-static const EName NAME_VeryHigh = (EName)433;
-static const EName NAME_VeryLow = (EName)439;
-static const EName NAME_WindowedViewportX = (EName)407;
-static const EName NAME_WindowedViewportY = (EName)408;
 
 #include "versus_client_types.h"
 

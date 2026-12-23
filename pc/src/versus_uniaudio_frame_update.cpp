@@ -1,10 +1,8 @@
 // versus_uniaudio_frame_update.cpp -- the UNIAudio subsystem's work for every frame
 #include "versus_uniaudio_frame_scene.h"
+#include "versus_sound_radius.h"
 
 extern "C" double log(double X);
-
-extern FLOAT GSoundRadiusScale;         // RVA 0x371afc, invented name
-extern FLOAT GAudioDefaultRadius;       // RVA 0x371b00
 
 // FSoundDevice::SetVolume and SetPitch, which the link inlined into the function below. The copies
 // that other callers use are in versus_uniaudio_device.cpp.

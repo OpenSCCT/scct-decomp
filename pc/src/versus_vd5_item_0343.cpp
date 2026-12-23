@@ -7,6 +7,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_names.h"
 
 typedef unsigned int size_t;
 
@@ -82,15 +83,6 @@ public:
     FString(const FString &Other);            // RVA 0x4640
     ~FString();                               // RVA 0x48b0
     FString &operator=(const FString &Other); // RVA 0x4800
-};
-
-struct FName
-{
-    INT Index;
-    FName(INT N) : Index(N) {}
-    // A user-written copy constructor: retail builds the by-value FName in
-    // the argument slot rather than pushing a plain DWORD.
-    FName(const FName &Other) : Index(Other.Index) {}
 };
 
 class UObject
@@ -172,7 +164,7 @@ void UnnamedClass_10fe50::Notify_10ffa0(const FString &Name, FLOAT Value, TArray
     Parms.Name = Name;
     Parms.Value = Value;
     Parms.List = List;
-    VFunc10(Func_16830(FName(0x1404), 0, &Parms, 0));
+    VFunc10(Func_16830(NAME_Process_Message, 0, &Parms, 0));
 }
 
 // RVA 0x10fe50

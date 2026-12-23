@@ -1,7 +1,7 @@
 #ifndef VERSUS_NATIVE_CLASS_TYPES_H
 #define VERSUS_NATIVE_CLASS_TYPES_H
 
-#include "versus_name.h"
+#include "versus_core_names.h"
 #include "versus_registration_arrays.h"
 
 class FArchive;
@@ -28,7 +28,6 @@ struct FGuid {
 };
 
 enum ENativeConstructor { EC_NativeConstructor };
-static const EName NAME_System = (EName)598;
 typedef void (UObject::*StaticConstructorType)();
 
 // The package registrar initializes live stock objects before they join the object table.

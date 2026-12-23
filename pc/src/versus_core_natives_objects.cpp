@@ -29,11 +29,11 @@ void UObject::execGotoState(FFrame &Stack, RESULT_DECL)
 void UObject::execEnable(FFrame &Stack, RESULT_DECL)
 {
     P_GET_NAME(N);
-    if (N.GetIndex() >= NAME_ProbeMin && N.GetIndex() < NAME_ProbeMax && StateFrame) {
+    if (N.GetIndex() >= NAME_ProbeFirst && N.GetIndex() < NAME_ProbeEnd && StateFrame) {
         QWORD BaseProbeMask = (Class->ProbeMask | StateFrame->StateNode->ProbeMask)
             & StateFrame->StateNode->IgnoreMask;
         QWORD &ProbeMask = StateFrame->ProbeMask;
-        ProbeMask |= BaseProbeMask & ((QWORD)1 << (N.GetIndex() - NAME_ProbeMin));
+        ProbeMask |= BaseProbeMask & ((QWORD)1 << (N.GetIndex() - NAME_ProbeFirst));
     } else {
         Stack.Logf(L"Enable: '%s' is not a probe function", *N);
     }
@@ -45,9 +45,9 @@ void UObject::execDisable(FFrame &Stack, RESULT_DECL)
 {
     P_GET_NAME(N);
     P_FINISH;
-    if (N.GetIndex() >= NAME_ProbeMin && N.GetIndex() < NAME_ProbeMax && StateFrame) {
+    if (N.GetIndex() >= NAME_ProbeFirst && N.GetIndex() < NAME_ProbeEnd && StateFrame) {
         QWORD &ProbeMask = StateFrame->ProbeMask;
-        ProbeMask &= ~((QWORD)1 << (N.GetIndex() - NAME_ProbeMin));
+        ProbeMask &= ~((QWORD)1 << (N.GetIndex() - NAME_ProbeFirst));
     } else {
         Stack.Logf(L"Enable: '%s' is not a probe function", *N);
     }
@@ -57,10 +57,10 @@ void UObject::execDisable(FFrame &Stack, RESULT_DECL)
 void UObject::execObjGarbage(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
-    UBOOL SavedFlag = GNoGarbageCollection_10c97144;
-    GNoGarbageCollection_10c97144 = 0;
+    UBOOL SavedFlag = GNoGarbageCollection;
+    GNoGarbageCollection = 0;
     CollectGarbage(0x04000000);
-    GNoGarbageCollection_10c97144 = SavedFlag;
+    GNoGarbageCollection = SavedFlag;
 }
 
 // UObject::execGetPropertyText

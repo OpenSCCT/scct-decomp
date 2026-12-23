@@ -2,9 +2,9 @@
 #include "versus_object_iterator.h"
 
 #include "versus_object_arrays.h"
+#include "versus_object_globals.h"
 
 // Set once the native objects may go too.
-extern UBOOL GPurgeNativeObjects;
 
 inline void RemoveFromRoot(UObject *Object)
 {

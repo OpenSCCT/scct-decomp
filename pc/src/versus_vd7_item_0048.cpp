@@ -3,24 +3,9 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
-
-enum EName
-{
-    NAME_None     = 0,
-    NAME_PROBEMIN = 0x12c,
-    NAME_PROBEMAX = 0x16c
-};
-
-class FName
-{
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-    INT GetIndex() const { return Index; }
-};
 
 class FVector
 {
@@ -77,10 +62,10 @@ public:
 
     UBOOL IsProbing(FName ProbeName)
     {
-        return (ProbeName.GetIndex() < NAME_PROBEMIN)
-            || (ProbeName.GetIndex() >= NAME_PROBEMAX)
+        return (ProbeName.GetIndex() < NAME_ProbeFirst)
+            || (ProbeName.GetIndex() >= NAME_ProbeEnd)
             || (!StateFrame)
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
     }
 };
 
@@ -214,23 +199,23 @@ void AActor::physRootMotion(FLOAT DeltaTime)
 // RVA 0x12f560 (LTCG: this in ESI). Probe event for name index 0x137 (probe bit 11).
 void AActor::eventProbe137(FVector V)
 {
-    if (IsProbing(FName((EName)0x137)))
+    if (IsProbing(NAME_Landed))
     {
         AActor_eventProbe137_Parms Parms;
         Parms.V = V;
-        ProcessEvent(FindFunctionChecked(FName((EName)0x137)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_Landed), &Parms);
     }
 }
 
 // RVA 0x12f5c0 (LTCG: this in ESI). Probe event for name index 0x152 (probe bit 38).
 void AActor::eventProbe152(FVector V, AActor *Other)
 {
-    if (IsProbing(FName((EName)0x152)))
+    if (IsProbing(NAME_ModifyVelocity))
     {
         AActor_eventProbe152_Parms Parms;
         Parms.V = V;
         Parms.Other = Other;
-        ProcessEvent(FindFunctionChecked(FName((EName)0x152)), &Parms);
+        ProcessEvent(FindFunctionChecked(NAME_ModifyVelocity), &Parms);
     }
 }
 

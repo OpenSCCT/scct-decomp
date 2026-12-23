@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_names.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -64,8 +65,7 @@ struct FColor
         : B(InB), G(InG), R(InR), A(InA) {}
 };
 
-extern QWORD GCacheId;
-inline QWORD MakeCacheID(INT Type) { return GCacheId++ * 256 + Type; }
+inline QWORD MakeCacheID(INT Type) { return GCacheIdCounter++ * 256 + Type; }
 
 class FVertexStream
 {
@@ -382,7 +382,7 @@ void Driver_1505e0(FBspStencilListNode *Head, FLevelSceneNode *SceneNode, FRende
     Escape(&GZeroVector);
     Escape(&GObjTransientPkg);
     Escape(&GError);
-    Escape(&GCacheId);
+    Escape(&GCacheIdCounter);
     Escape(&RenderBspStencil_GreyTexture_Init);
     Escape(&RenderBspStencil_GreyTexture);
     for (FBspStencilListNode *It = Head; It; It = It->Next)

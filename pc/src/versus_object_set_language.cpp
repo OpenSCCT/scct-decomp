@@ -1,10 +1,7 @@
 // versus_object_set_language.cpp -- changes the language of the engine's texts
 
 #include "versus_core_objects.h"
-
-extern TCHAR GTrue[];
-extern TCHAR GFalse[];
-extern TCHAR LocalizeDefaultLanguage[];     // UObject::GLanguage by its use
+#include "versus_localize_globals.h"
 
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src)
 {

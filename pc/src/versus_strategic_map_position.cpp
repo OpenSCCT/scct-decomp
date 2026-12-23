@@ -113,7 +113,7 @@ void UStrategicMap::execUpdateStrategicMapPosition(FFrame &Stack, RESULT_DECL)
             + StrategicMapImage->ActualTop()) - YouAreHereDot->ActualHeight() * 0.5f;
 
         FCoords Coords;
-        if (PlayerController->IsInState(FName(0x192)))
+        if (PlayerController->IsInState(NAME_s_UseObject_StickyCam))
             Coords = GMath.UnitCoords / PlayerController->Pawn->Rotation;
         else
             Coords = GMath.UnitCoords / PlayerController->Rotation;

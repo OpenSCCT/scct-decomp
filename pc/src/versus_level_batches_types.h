@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned int size_t;
 
@@ -292,12 +293,11 @@ public:
     virtual void GetRawStreamData(void **Dest, INT FirstVertex);
 };
 
-extern unsigned __int64 GCacheCounter;
 enum ECacheIDBase { CID_RenderData = 0xe1 };
 
 inline unsigned __int64 MakeCacheID(ECacheIDBase Base)
 {
-    return GCacheCounter++ * 256 + Base;
+    return GCacheIdCounter++ * 256 + Base;
 }
 
 class FStaticMeshBatchIndexBuffer : public FIndexBuffer {

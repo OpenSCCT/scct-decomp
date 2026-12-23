@@ -7,6 +7,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned __int64 QWORD;
 #define NULL 0
@@ -184,11 +185,10 @@ public:
 };
 extern UnnamedRefHolder_1a50 *GUnnamedRefHolder_1a50;
 
-extern QWORD GCacheCounter;                                        // 0x10c96930
 enum ECacheIDBase { CID_RenderTexture = 0xe0, CID_RenderVertices = 0xe1 };
 inline QWORD MakeCacheID(ECacheIDBase Base)
 {
-    return GCacheCounter++ * 256 + Base;
+    return GCacheIdCounter++ * 256 + Base;
 }
 
 // FTexture interface (UE2 UnRenDev.h); only the slots used here are named.
@@ -363,8 +363,8 @@ __declspec(noinline) FSolidColorTexture::FSolidColorTexture(FColor InColor)
 {
     Color = InColor;
     Revision = 1;
-    CacheId = GCacheCounter * 256 + 0xe0;
-    GCacheCounter++;
+    CacheId = GCacheIdCounter * 256 + 0xe0;
+    GCacheIdCounter++;
 }
 
 __declspec(noinline) void UProxyBitmapMaterial::SetTextureInterface(FTexture *InTextureInterface)

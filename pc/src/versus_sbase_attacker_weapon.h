@@ -3,7 +3,7 @@
 #define VERSUS_SBASE_ATTACKER_WEAPON_H
 
 // The level's functions were compiled with FName declared a structure.
-struct FName;
+class FName;
 
 #include "versus_sbase_devices_layout.h"
 

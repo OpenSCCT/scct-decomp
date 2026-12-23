@@ -8,6 +8,8 @@
 #include "versus_app_memzero.h"
 #include "versus_malloc.h"
 #include "versus_core_globals.h"
+#include "versus_core_name_table.h"
+#include "versus_core_class_flags.h"
 
 typedef char *va_list;
 #define va_start(List, Last) (List = (va_list)&Last + sizeof(Last))
@@ -17,7 +19,6 @@ extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Buffer, unsigned
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src,
                                                        unsigned int Count);
 
-extern UBOOL GNamesInitialized;
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 
 // ParseParam (versus-vd-121c0)
@@ -33,11 +34,10 @@ UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
     return 0;
 }
 
-enum { NAME_Log = 588, NameFlag_Suppressed = 0x1000 };
 
 void FOutputDevice::Logf(const TCHAR *Format, ...)
 {
-    if (!GNamesInitialized || !(FName_Names(NAME_Log)->Flags & NameFlag_Suppressed)) {
+    if (!FName::Initialized || !(FName::Names(NAME_Log)->Flags & NameFlag_Suppressed)) {
         TCHAR *Buffer = (TCHAR *)GMalloc->Malloc(0x10000, L"new");
         va_list Args;
         va_start(Args, Format);
@@ -51,7 +51,7 @@ void FOutputDevice::Logf(const TCHAR *Format, ...)
 
 void FOutputDevice::Logf(EName Event, const TCHAR *Format, ...)
 {
-    if (!GNamesInitialized || !(FName_Names(Event)->Flags & NameFlag_Suppressed)) {
+    if (!FName::Initialized || !(FName::Names(Event)->Flags & NameFlag_Suppressed)) {
         TCHAR *Buffer = (TCHAR *)GMalloc->Malloc(0x10000, L"new");
         va_list Args;
         va_start(Args, Format);
@@ -90,7 +90,6 @@ __declspec(noinline) UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldH
     }
 }
 
-enum { CLASS_IsAUProperty = 0x8000 };
 
 class FPropertyIterator {
 public:

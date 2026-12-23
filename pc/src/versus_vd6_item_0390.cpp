@@ -9,6 +9,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
+#include "versus_core_names.h"
 
 #pragma pack(push, 4)
 
@@ -17,23 +18,6 @@ typedef unsigned __int64 QWORD;
 struct FGuid;
 class UFunction;
 
-enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
-
-// Event name indices; real EName identifiers are not yet recovered.
-enum EName
-{
-    NAME_Event_12d = 0x12d,
-    NAME_Event_d03 = 0xd03
-};
-
-class FName
-{
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-    INT GetIndex() const { return Index; }
-};
 
 class FArray
 {
@@ -71,10 +55,10 @@ public:
 
     UBOOL IsProbing(FName ProbeName)
     {
-        return ProbeName.GetIndex() < NAME_PROBEMIN
-            || ProbeName.GetIndex() >= NAME_PROBEMAX
+        return ProbeName.GetIndex() < NAME_ProbeFirst
+            || ProbeName.GetIndex() >= NAME_ProbeEnd
             || !StateFrame
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
     }
 };
 
@@ -109,7 +93,7 @@ UBOOL UnnamedClass_11dd60::eventUnnamed_11dd60(const FString &InA, const FString
     Parms.InA = InA;
     Parms.InB = InB;
     Parms.OutC = OutC;
-    ProcessEvent(FindFunctionChecked(FName(NAME_Event_d03)), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_Login), &Parms);
     OutC = Parms.OutC;
     return Parms.ReturnValue;
 }
@@ -117,8 +101,8 @@ UBOOL UnnamedClass_11dd60::eventUnnamed_11dd60(const FString &InA, const FString
 // RVA 0x11de30: UnnamedClass_11dd60::eventUnnamed_11de30
 void UnnamedClass_11dd60::eventUnnamed_11de30()
 {
-    if (IsProbing(NAME_Event_12d))
-        ProcessEvent(FindFunctionChecked(FName(NAME_Event_12d)), 0);
+    if (IsProbing(NAME_Destroyed))
+        ProcessEvent(FindFunctionChecked(NAME_Destroyed), 0);
 }
 
 #pragma pack(pop)

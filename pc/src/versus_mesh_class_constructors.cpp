@@ -3,9 +3,9 @@
 // A class or record named after an address or a size is not identified. The members listed are
 // the ones the constructors set or the destructors destroy.
 #include "versus_primitive_construction.h"
+#include "versus_cache_ids.h"
 
 // The next cache identifier; each cached resource takes one.
-extern unsigned __int64 GCacheIdCounter;
 
 inline unsigned __int64 MakeCacheId(DWORD Kind)
 {

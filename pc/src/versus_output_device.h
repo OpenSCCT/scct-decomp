@@ -1,7 +1,7 @@
 #ifndef VERSUS_OUTPUT_DEVICE_H
 #define VERSUS_OUTPUT_DEVICE_H
 
-#include "versus_name.h"
+#include "versus_core_names.h"
 
 class FOutputDevice {
 public:

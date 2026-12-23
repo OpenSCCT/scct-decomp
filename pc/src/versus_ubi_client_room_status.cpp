@@ -3,10 +3,8 @@
 // Names are ours; those of the globals follow versus_travel.h.
 #include "versus_build.h"
 #include "versus_ubi_client.h"
+#include "versus_known_match.h"
 
-extern INT GKnownRoom;                     // these three: the numbers of the player's room
-extern INT GKnownLobby;
-extern INT GKnownGroup;
 extern INT _server_locked;
 extern INT _server_punkbuster;
 extern FString GKnownMapName;
@@ -15,7 +13,7 @@ extern FString GKnownServerName;
 // FUbiClient::ReadRoomStatus
 void FUbiClient::ReadRoomStatus()
 {
-    GKnownRoom = Room.GroupId;
+    GKnownMatch = Room.GroupId;
     GKnownLobby = Room.RoomId;
     GKnownGroup = Room.unk_4;
     {
@@ -35,7 +33,7 @@ void Driver_ReadRoomStatus(FUbiClient *Client)
 }
 void Driver_Addresses(INT **Addresses)
 {
-    Addresses[0] = &GKnownRoom;
+    Addresses[0] = &GKnownMatch;
     Addresses[1] = &GKnownLobby;
     Addresses[2] = &GKnownGroup;
     Addresses[3] = &_server_locked;

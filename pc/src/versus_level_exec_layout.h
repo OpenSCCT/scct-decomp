@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_exec.h"
+#include "versus_core_names.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -44,15 +45,6 @@ public:
     FString(const TCHAR *Text);
     FString(const FString &Other);
     ~FString();
-};
-
-enum EName { NAME_None = 0 };
-
-struct FName {
-    INT Index;
-
-    FName() {}
-    FName(EName N) : Index(N) {}
 };
 
 struct FVector {

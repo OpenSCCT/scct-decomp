@@ -4,9 +4,6 @@
 #include "versus_d3d_interface.h"
 #include "versus_d3d_shadow_globals.h"
 
-extern INT dat_10c78ba8;
-extern INT dat_10c78bc0;
-
 // Draws to the texture of the effect source's channel from now on, and clears it.
 void FD3DRenderInterface::Slot70()
 {
@@ -64,7 +61,7 @@ void FD3DRenderInterface::Slot80(INT SizeX, INT SizeY)
     CurrentState->Passes[0]->TwoSided = 1;
     SetMaterialState(CurrentState->Passes[0], CurrentState->CullMode);
     Blur(RenDev->GlowTextures[1], RenDev->unk_30e24, RenDev->unk_30e64, 0,
-        &FScreenRect(0, 0, dat_10c78bc0, dat_10c78ba8), 0);
+        &FScreenRect(0, 0, GBlurWidth, GBlurHeight), 0);
     UpdateEffects();
     PopState();
     RenDev->EffectActive = Fading;

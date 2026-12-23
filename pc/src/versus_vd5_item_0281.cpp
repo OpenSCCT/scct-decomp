@@ -28,6 +28,8 @@ public:
     T &operator()(INT i) { return ((T *)Data)[i]; }
 };
 
+#include "versus_core_name_table.h"
+
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
@@ -40,9 +42,6 @@ inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 inline void appMemmove(void *D, const void *S, INT C) { memmove(D, S, C); }
 
 // ---- FName (retail 0x1091ff70: this in EBX, Name in EAX, FindType pushed) ----
-extern TArray<FNameEntry *> FName_Names;         // 0x10cc9e5c, FName::Names
-extern TArray<INT> FName_Available;              // 0x10cc9e68, FName::Available
-extern FNameEntry *FName_NameHash[4096];         // 0x10c7d4d8, FName::NameHash
 extern DWORD GCRCTable[256];                     // 0x10c78cd0
 #define RF_Native 0x04000000
 inline TCHAR appToUpper(TCHAR c)
@@ -80,11 +79,11 @@ __declspec(noinline) FName::FName(const TCHAR *Name, EFindName FindType)
         return;
     }
     INT iHash = appStrihash(Name) & 4095;
-    for (FNameEntry *Hash = FName_NameHash[iHash]; Hash; Hash = Hash->HashNext) {
+    for (FNameEntry *Hash = FName::NameHash[iHash]; Hash; Hash = Hash->HashNext) {
         if (_wcsicmp(Name, Hash->Name) == 0) {
             Index = Hash->Index;
             if (FindType == FNAME_Intrinsic)
-                FName_Names(Index)->Flags |= RF_Native;
+                FName::Names(Index)->Flags |= RF_Native;
             return;
         }
     }
@@ -92,15 +91,15 @@ __declspec(noinline) FName::FName(const TCHAR *Name, EFindName FindType)
         Index = 0;
         return;
     }
-    if (FName_Available.Num()) {
-        Index = FName_Available(FName_Available.Num() - 1);
-        FName_Available.FArray::Remove(FName_Available.Num() - 1, 1, sizeof(INT));
+    if (FName::Available.Num()) {
+        Index = FName::Available(FName::Available.Num() - 1);
+        FName::Available.FArray::Remove(FName::Available.Num() - 1, 1, sizeof(INT));
     } else {
-        Index = FName_Names.Add(1, sizeof(FNameEntry *));
+        Index = FName::Names.Add(1, sizeof(FNameEntry *));
     }
-    FName_Names(Index) = FName_NameHash[iHash] = AllocateNameEntry(Name, Index, 0, FName_NameHash[iHash]);
+    FName::Names(Index) = FName::NameHash[iHash] = AllocateNameEntry(Name, Index, 0, FName::NameHash[iHash]);
     if (FindType == FNAME_Intrinsic)
-        FName_Names(Index)->Flags |= RF_Native;
+        FName::Names(Index)->Flags |= RF_Native;
 }
 
 // UnMisc.cpp (retail 0x109126c0; LTCG: &Str in EAX, Result in EBX).
@@ -394,7 +393,7 @@ void UInput::Init(UViewport *InViewport)
 void Escape(void *);
 UBOOL Driver_fe020(UInput *Input, const TCHAR *Str, INT *Index, TCHAR *Buf, INT Len, UBOOL Esc, EFindName Find)
 {
-    Escape(&FName_Names); Escape(&FName_Available); Escape(FName_NameHash); Escape(&GMalloc);
+    Escape(&FName::Names); Escape(&FName::Available); Escape(FName::NameHash); Escape(&GMalloc);
     Escape((void *)ParseToken(Str, Buf, Len, Esc));
     FName N(Buf, Find);
     Escape(&N);

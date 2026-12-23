@@ -3,12 +3,11 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_unknown.h"
+#include "versus_sound_radius.h"
+#include "versus_core_names.h"
+#include "versus_core_class_flags.h"
 
 #define RESULT_DECL void *const Result
-
-enum EName {
-    NAME_None = 0
-};
 
 enum ENetMode {
     NM_Standalone = 0,
@@ -22,20 +21,9 @@ enum ESoundSlot {
     SLOT_Misc = 1
 };
 
-enum EClassCastFlags {
-    CLASS_IsAUFunction = 0x00080000
-};
 
 enum EFunctionFlags {
     FUNC_Simulated = 0x00000100
-};
-
-struct FName {
-    INT Index;
-    FName() {}
-    FName(EName N) : Index(N) {}
-    INT GetIndex() const { return Index; }
-    UBOOL operator!=(EName N) const { return Index != N; }
 };
 
 struct FVector {
@@ -44,7 +32,8 @@ struct FVector {
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
 };
 
-template<class T> struct TArray {
+template<class T> class TArray {
+public:
     T *Data;
     INT ArrayNum;
     INT ArrayMax;
@@ -283,8 +272,6 @@ public:
     BYTE     unk_28[0xc8];
     UEngine *Engine; // 0xf0
 };
-
-extern FLOAT GAudioDefaultRadius;
 
 // AActor::execPlaySound
 void AActor::execPlaySound(FFrame &Stack, RESULT_DECL)

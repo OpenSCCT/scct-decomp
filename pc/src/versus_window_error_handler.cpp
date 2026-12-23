@@ -4,6 +4,7 @@
 #include "versus_message_box.h"
 #include "versus_core_globals.h"
 #include "versus_core_config_cache.h"
+#include "versus_app_instance.h"
 
 struct HINSTANCE__;
 
@@ -16,10 +17,8 @@ class FOutputDevice;
 
 extern UBOOL unk_10c96908;              // cleared with GIsRunning; not identified
 extern FOutputDevice *GLogHook;
-extern struct HINSTANCE__ *hInstanceWindow;
 extern TCHAR GErrorHist[4096];
 
-static const INT NAME_FriendlyError = 0x249;
 static const UINT MB_ICONERROR_TASKMODAL = 0x2010;
 
 // The class is not named in the program: an output device that keeps the error text.

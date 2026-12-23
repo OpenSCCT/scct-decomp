@@ -53,7 +53,7 @@ void FFunctionCommand::Execute(UInput *Input)
     UBOOL bFailed = 0;
     INT ParmCount = 0;
     const TCHAR *Text = static_cast<const TCHAR *>(Arguments.Data);
-    for (TFieldIterator<UProperty> It(Function);
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Function);
          It && (It->PropertyFlags & (CPF_Param | CPF_ReturnParam)) == CPF_Param;
          ++It, ParmCount++) {
         if (ParmCount == 0 && Executor) {
@@ -81,7 +81,7 @@ void FFunctionCommand::Execute(UInput *Input)
     if (!bFailed)
         Input->Viewport->Actor->ProcessEvent(Function, Parms, 0);
 
-    for (TFieldIterator<UProperty> ItParm(Function);
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> ItParm(Function);
          ItParm && (ItParm->PropertyFlags & (CPF_Param | CPF_ReturnParam)) == CPF_Param;
          ++ItParm)
         ItParm->DestroyValue(Parms + ItParm->Offset);
@@ -93,8 +93,8 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_FunctionCommand(void *Mem, UStruct *Struct, const TCHAR *Text, UObject *Object)
 {
     Escape(::new(Mem) FFunctionCommand);
-    TFieldIterator<UProperty> It(Struct);
-    TFieldIterator<UProperty> ItNext(Struct + 1);
+    TFieldIterator<UProperty, CLASS_IsAUProperty> It(Struct);
+    TFieldIterator<UProperty, CLASS_IsAUProperty> ItNext(Struct + 1);
     Escape(&It);
     Escape(&ItNext);
     ParseNext(&Text);

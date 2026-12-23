@@ -10,6 +10,7 @@
 #include "versus_archive.h"
 #include "versus_malloc.h"
 #include "versus_app_memzero.h"
+#include "versus_core_field_iterator.h"
 
 class UClass;
 class UStruct;
@@ -185,7 +186,6 @@ public:
     _WORD ParmsSize;
 };
 
-enum { CLASS_IsAUProperty = 0x8000, CLASS_IsAUBoolProperty = 0x20000 };
 
 class UClass : public UStruct {
 public:
@@ -218,29 +218,6 @@ struct FFrame : public FOutputDevice {
         INT B = *Code++;
         (Context->*GNatives[B])(*this, Result);
     }
-};
-
-// Walks the fields of class T in a structure and the structures it inherits from.
-template <class T> class TFieldIterator {
-public:
-    TFieldIterator(UStruct *InStruct)
-        : Struct(InStruct), Field(InStruct ? InStruct->Children : 0)
-    {
-        IterateToNext();
-    }
-    operator UBOOL() { return Field != 0; }
-    void operator++()
-    {
-        Field = Field->Next;
-        IterateToNext();
-    }
-    T *operator*() { return static_cast<T *>(Field); }
-    T *operator->() { return static_cast<T *>(Field); }
-    void IterateToNext();
-
-protected:
-    UStruct *Struct;
-    UField  *Field;
 };
 
 // The number under which a class sends one of its fields.

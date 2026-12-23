@@ -11,6 +11,7 @@
 #include "unreal_types.h"
 #include "versus_core_field_hash.h"
 #include "versus_core_names.h"
+#include "versus_core_class_flags.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl atan2(double Y, double X);
@@ -287,7 +288,7 @@ public:
     FFieldHash FieldHash;
 };
 
-enum { CLASS_NativeReplication = 0x800, CLASS_IsAUFunction = 0x80000 };  // second name invented
+enum { CLASS_NativeReplication = 0x800 };  // second name invented
 
 class UClass : public UState {
 public:
@@ -2105,7 +2106,6 @@ public:
 
 enum { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy, ROLE_Authority };
 enum { PHYS_None, PHYS_Walking, PHYS_Falling };
-enum { NAME_PROBEMIN = 300, NAME_PROBEMAX = 364 };
 
 inline FLOAT appFabs(FLOAT Value)
 {
@@ -2128,8 +2128,8 @@ inline FRotator FVector::Rotation()
 
 inline UBOOL UObject::IsProbing(FName ProbeName) const
 {
-    return ProbeName.Index < NAME_PROBEMIN || ProbeName.Index >= NAME_PROBEMAX || !StateFrame
-        || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.Index - NAME_PROBEMIN)));
+    return ProbeName.Index < NAME_ProbeFirst || ProbeName.Index >= NAME_ProbeEnd || !StateFrame
+        || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.Index - NAME_ProbeFirst)));
 }
 
 // The result of a trace against the level.

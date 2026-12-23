@@ -5,8 +5,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_field_iterator.h"
 
-enum { CLASS_IsAUProperty = 0x8000 };
 
 class UClass;
 class UStruct;
@@ -90,28 +90,13 @@ public:
     virtual void CopyCompleteValue(void *Dest, void *Src, UObject *Obj);
 };
 
-class TFieldIterator_UProperty
-{
-public:
-    UStruct *Struct;
-    UField *Field;
-    TFieldIterator_UProperty(UStruct *InStruct)
-        : Struct(InStruct), Field(InStruct ? InStruct->Children : 0)
-    {
-        IterateToNext();
-    }
-    operator UBOOL() { return Field != 0; }
-    UProperty *operator->() { return (UProperty *)Field; }
-    void operator++() { Field = Field->Next; IterateToNext(); }
-    void IterateToNext();
-};
-
 // RVA 0x1f850, bound separately (published with item 0098).
-void TFieldIterator_UProperty::IterateToNext()
+template <class T, DWORD ClassFlag>
+void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
     while (Struct) {
         while (Field) {
-            if (Field->Class->ClassFlags & CLASS_IsAUProperty)
+            if (Field->Class->ClassFlags & ClassFlag)
                 return;
             Field = Field->Next;
         }
@@ -123,7 +108,7 @@ void TFieldIterator_UProperty::IterateToNext()
 
 void UStructProperty::CopyCompleteValue(void *Dest, void *Src, UObject *Obj)
 {
-    for (TFieldIterator_UProperty It(Struct); It; ++It)
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Struct); It; ++It)
         It->CopyCompleteValue((BYTE *)Dest + It->Offset, (BYTE *)Src + It->Offset, Obj);
 }
 

@@ -129,7 +129,7 @@ public:
     void eventTimer()
     {
         if (!StateFrame || (StateFrame->ProbeMask & ((QWORD)1 << 8)))
-            ProcessEvent(FindFunctionChecked(FName(0x134)), 0);
+            ProcessEvent(FindFunctionChecked(FName(NAME_Timer)), 0);
     }
 };
 
@@ -255,5 +255,5 @@ void UGUIPage::eventOnTick(FLOAT DeltaTime)
     struct { FLOAT DeltaTime; } Parms;
     Parms.DeltaTime = DeltaTime;
     if (!StateFrame || (StateFrame->ProbeMask & ((QWORD)1 << 36)))
-        ProcessEvent(FindFunctionChecked(FName(0x150)), &Parms);
+        ProcessEvent(FindFunctionChecked(FName(NAME_Tick)), &Parms);
 }

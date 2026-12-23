@@ -1,3 +1,5 @@
+#include "versus_localize_globals.h"
+
 extern FNameEntry **GNames;
 extern TCHAR GFullNameBuffer[1024];
 static UBOOL IsChildOf(UClass *Type, UClass *Base)
@@ -46,8 +48,6 @@ extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 extern TArray<UObject *> GObjObjects;    // 0x10cc9e80
 extern TCHAR GLanguage[];                // 0x10c6f868
-extern TCHAR GTrue[];                    // 0x10c71ab8
-extern TCHAR GFalse[];                   // 0x10c71ac8
 
 // Iterator over every live object (no class filter in this build).
 class FObjectIterator

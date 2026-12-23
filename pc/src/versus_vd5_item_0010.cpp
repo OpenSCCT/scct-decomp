@@ -8,10 +8,13 @@
 #include "versus_integer_types.h"
 #include "versus_malloc.h"
 #include "versus_core_config_cache.h"
+#include "versus_ubi_globals.h"
+#include "versus_core_names.h"
+#include "versus_core_field_iterator.h"
 
 enum { INDEX_NONE = -1 };
 enum { CPF_Config = 0x4000, CPF_GlobalConfig = 0x40000 };
-enum { CLASS_Config = 0x4, CLASS_PerObjectConfig = 0x400, CLASS_IsAUProperty = 0x8000 };
+enum { CLASS_Config = 0x4, CLASS_PerObjectConfig = 0x400 };
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscpy( TCHAR* D, const TCHAR* S );
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr( const TCHAR* S, const TCHAR* Find );
@@ -34,19 +37,7 @@ public:
 	T& operator()( INT i ) { return ((T*)Data)[i]; }
 };
 
-struct FNameEntry
-{
-	INT Index;
-	DWORD Flags;
-	FNameEntry* HashNext;
-	TCHAR Name[1];
-};
-struct FName
-{
-	INT Index;
-	const TCHAR* operator*() const { return Names( Index )->Name; }
-	static TArray<FNameEntry*> Names;
-};
+#include "versus_core_name_table.h"
 
 class UClass;
 class UStruct;
@@ -195,8 +186,6 @@ public:
 // RVA 0x20080: maps a package name to its file name (published with item 0098).
 const TCHAR* GetLocalizedPackageName( FName Name );
 
-extern TCHAR GUbiAccountsDir[];           // 0x10c91f98
-
 class FObjectIterator
 {
 public:
@@ -233,42 +222,22 @@ public:
 	T* operator->() { return (T*)(*Array)( Index ); }
 };
 
-template<class T> class TFieldIterator
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
-public:
-	TFieldIterator( UStruct* InStruct )
-	:	Struct( InStruct )
-	,	Field( InStruct ? InStruct->Children : 0 )
+	while( Struct )
 	{
-		IterateToNext();
-	}
-	operator UBOOL() { return Field != 0; }
-	void operator++()
-	{
-		Field = Field->Next;
-		IterateToNext();
-	}
-	T* operator*() { return (T*)Field; }
-	T* operator->() { return (T*)Field; }
-	// RVA 0x1f850 (out of line, this in ESI).
-	__declspec(noinline) void IterateToNext()
-	{
-		while( Struct )
+		while( Field )
 		{
-			while( Field )
-			{
-				if( Field->Class->ClassFlags & CLASS_IsAUProperty )
-					return;
-				Field = Field->Next;
-			}
-			Struct = Struct->GetInheritanceSuper();
-			if( Struct )
-				Field = Struct->Children;
+			if( Field->Class->ClassFlags & ClassFlag )
+				return;
+			Field = Field->Next;
 		}
+		Struct = Struct->GetInheritanceSuper();
+		if( Struct )
+			Field = Struct->Children;
 	}
-	UStruct* Struct;
-	UField* Field;
-};
+}
 
 // RVA 0x17010
 void __stdcall UObject::SaveConfig( DWORD Flags, const TCHAR* InFilename, UBOOL Flush )
@@ -284,7 +253,7 @@ void __stdcall UObject::SaveConfig( DWORD Flags, const TCHAR* InFilename, UBOOL 
 	if( wcsstr( FilenameBuf, L"UbiAccounts" ) )
 		appSprintf( FilenameBuf, L"%s\\UbiAccounts", GUbiAccountsDir );
 
-	for( TFieldIterator<UProperty> It( GetClass() ); It; ++It )
+	for( TFieldIterator<UProperty, CLASS_IsAUProperty> It( GetClass() ); It; ++It )
 	{
 		DWORD PropertyFlags = It->PropertyFlags;
 		if( (PropertyFlags & Flags) == Flags && PropertyFlags )

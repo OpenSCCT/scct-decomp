@@ -1,8 +1,9 @@
 // versus_package_map.cpp -- numbering packages, names and replicated fields for the network
 #include "versus_package_map.h"
+#include "versus_core_name_table.h"
+#include "versus_core_class_flags.h"
 
 const DWORD PKG_ServerSideOnly = 0x00000004;
-const DWORD CLASS_IsAUProperty = 0x00008000;
 
 // UPackageMap::SerializeName: sends a name as its shared number, or one past the last number.
 UBOOL UPackageMap::SerializeName(FArchive &Ar, FName &Name)
@@ -84,8 +85,8 @@ INT UPackageMap::AddLinker(ULinkerLoad *Linker)
 void UPackageMap::Compute()
 {
     INT i = 0;
-    NameIndices.Empty(FName_Names.Num());
-    NameIndices.Add(FName_Names.Num());
+    NameIndices.Empty(FName::Names.Num());
+    NameIndices.Add(FName::Names.Num());
     for (; i < NameIndices.Num(); i++)
         NameIndices(i) = -1;
     LinkerMap.Empty();

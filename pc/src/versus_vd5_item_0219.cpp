@@ -1,33 +1,14 @@
 // Work item 0219 (w3): Versus RVA 0xedce0-0xede92.
 // Six script event thunks (UnrealScript-generated eventXxx wrappers) on
-// UObject-derived classes, compiled with /GL (this in ESI or EDI). The event
-// names and owning classes are not recovered; the EName indices are kept.
+// UObject-derived classes, compiled with /GL (this in ESI or EDI). The owning
+// classes are not recovered; the retail name table gives the events' names.
 // 0xedd30/0xedd70/0xeddb0 are probe events guarded by an inline IsProbing
-// test (StateFrame->ProbeMask is a QWORD; probe base index 0x14c).
+// test (StateFrame->ProbeMask is a QWORD; the first probe name is Spawned).
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 typedef unsigned __int64 QWORD;
-
-enum EName {
-    NAME_Unnamed_163 = 0x163,  // probe event names; real names not recovered
-    NAME_Unnamed_164 = 0x164,
-    NAME_Unnamed_165 = 0x165,
-    NAME_Unnamed_A3D = 0xa3d,
-    NAME_Unnamed_CF4 = 0xcf4,
-    NAME_Unnamed_1412 = 0x1412,
-    NAME_PROBEMIN = 0x14c,
-    NAME_PROBEMAX = 0x18c,
-};
-
-class FName {
-public:
-    INT Index;
-    FName(EName N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-    INT GetIndex() const { return Index; }
-};
-
 
 class FString {
 public:
@@ -40,7 +21,7 @@ public:
 };
 
 struct FStateFrame {
-    BYTE unk_0[0x20];
+    BYTE unk_0[0x1c];
     QWORD ProbeMask;
 };
 
@@ -60,10 +41,10 @@ public:
     UFunction *FindFunctionChecked(FName InName, INT Global = 0);
     UBOOL IsProbing(FName ProbeName)
     {
-        return ProbeName.GetIndex() < NAME_PROBEMIN
-            || ProbeName.GetIndex() >= NAME_PROBEMAX
+        return ProbeName.GetIndex() < NAME_ProbeFirst
+            || ProbeName.GetIndex() >= NAME_ProbeEnd
             || !StateFrame
-            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_PROBEMIN)));
+            || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
     }
 };
 
@@ -84,30 +65,30 @@ void UnnamedClass_edce0::eventUnnamed_edce0(BYTE Value)
         BYTE Value;
     } Parms;
     Parms.Value = Value;
-    ProcessEvent(FindFunctionChecked(FName(NAME_Unnamed_1412)), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_InfoEventLAN), &Parms);
 }
 
 void UnnamedClass_edce0::eventUnnamed_edd10()
 {
-    ProcessEvent(FindFunctionChecked(FName(NAME_Unnamed_A3D)), 0);
+    ProcessEvent(FindFunctionChecked(NAME_SetInitialState), 0);
 }
 
 void UnnamedClass_edce0::eventUnnamed_edd30()
 {
-    if (IsProbing(FName(NAME_Unnamed_165)))
-        ProcessEvent(FindFunctionChecked(FName(NAME_Unnamed_165)), 0);
+    if (IsProbing(NAME_PostBeginPlay))
+        ProcessEvent(FindFunctionChecked(NAME_PostBeginPlay), 0);
 }
 
 void UnnamedClass_edce0::eventUnnamed_edd70()
 {
-    if (IsProbing(FName(NAME_Unnamed_164)))
-        ProcessEvent(FindFunctionChecked(FName(NAME_Unnamed_164)), 0);
+    if (IsProbing(NAME_BeginPlay))
+        ProcessEvent(FindFunctionChecked(NAME_BeginPlay), 0);
 }
 
 void UnnamedClass_edce0::eventUnnamed_eddb0()
 {
-    if (IsProbing(FName(NAME_Unnamed_163)))
-        ProcessEvent(FindFunctionChecked(FName(NAME_Unnamed_163)), 0);
+    if (IsProbing(NAME_PreBeginPlay))
+        ProcessEvent(FindFunctionChecked(NAME_PreBeginPlay), 0);
 }
 
 struct UnnamedClass_edce0_eventUnnamed_eddf0_Parms {
@@ -121,7 +102,7 @@ void UnnamedClass_edce0::eventUnnamed_eddf0(const FString &InValue, FString &Out
     UnnamedClass_edce0_eventUnnamed_eddf0_Parms Parms;
     Parms.InValue = InValue;
     Parms.OutValue = OutValue;
-    ProcessEvent(FindFunctionChecked(FName(NAME_Unnamed_CF4)), &Parms);
+    ProcessEvent(FindFunctionChecked(NAME_InitGame), &Parms);
     OutValue = Parms.OutValue;
 }
 

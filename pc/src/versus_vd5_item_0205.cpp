@@ -4,6 +4,7 @@
 #include "versus_build.h"
 #include "unreal_containers.h"
 #include "versus_memory_operators.h"
+#include "versus_cache_ids.h"
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
 
@@ -67,7 +68,6 @@ UnnamedClass304338::~UnnamedClass304338() { ConditionalDestroy(); }
 
 // RVA 0xe62f0: constructor; this arrives in ESI and the argument in EAX (LTCG).
 // The serial counter was a global shared by every instance.
-extern QWORD GUnnamedSerial_e62f0;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
@@ -85,7 +85,7 @@ public:
 FUnnamedRecord3042CC::FUnnamedRecord3042CC(INT InValue)
     : Value(InValue)
 {
-    QWORD NewId = GUnnamedSerial_e62f0++ * 0x100 + 0xe0;
+    QWORD NewId = GCacheIdCounter++ * 0x100 + 0xe0;
     Id = NewId;
 }
 #pragma auto_inline(on)

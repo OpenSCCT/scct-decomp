@@ -2,6 +2,7 @@
 // the functions it
 // calls, with bodies that give them the retail register conventions
 #include "versus_spot_shadow_setup.h"
+#include "versus_clipping_planes.h"
 
 extern "C" DOUBLE __cdecl fabs(DOUBLE X);
 extern "C" DOUBLE __cdecl atan(DOUBLE X);
@@ -35,9 +36,6 @@ public:
     FMatrix WorldToCamera; // 0x14
     FMatrix CameraToWorld; // 0x54
 };
-
-extern FLOAT GNearClippingPlane; // 0x10c73b08
-extern FLOAT GFarClippingPlane;  // 0x10c73b0c
 
 // FMatrix::FMatrix
 // FAKEMATCH: a copy for the link; the original is the same function at 0x4fbc0, a unit of its own.

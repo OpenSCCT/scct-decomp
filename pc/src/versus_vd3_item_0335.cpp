@@ -235,8 +235,8 @@ void Driver_92200(Caller_92200 *C, INT K)
 extern UObject *GFindOuter;
 void Driver_92280(INT N, UUnnamedClass_92280 **Out)
 {
-    Out[0] = FindObjectFast<UUnnamedClass_92280>(GFindOuter, FName(0), FName(0), FName(N), 0);
-    Out[1] = FindObjectFast<UUnnamedClass_92280>(GFindOuter, FName(1), FName(0), FName(N), 0);
+    Out[0] = FindObjectFast<UUnnamedClass_92280>(GFindOuter, FName(NAME_None), FName(NAME_None), FName(N), 0);
+    Out[1] = FindObjectFast<UUnnamedClass_92280>(GFindOuter, FName(NAME_ByteProperty), FName(NAME_None), FName(N), 0);
 }
 
 void Driver_92300(FVector *A, FVector *B)

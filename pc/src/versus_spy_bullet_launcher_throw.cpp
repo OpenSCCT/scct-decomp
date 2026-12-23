@@ -1,8 +1,5 @@
 // versus_spy_bullet_launcher_throw.cpp -- a spy bullet's flight and what it hits
 //
-// ULevel::SpawnActor was compiled with FName declared a structure, which its caller here follows.
-struct FName;
-
 #define VERSUS_CHECK_RESULT_CLEARS
 #define VERSUS_IS_A_CALL __declspec(noinline)
 #define VERSUS_ROTATION_ELSEWHERE

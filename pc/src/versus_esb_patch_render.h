@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_scene_list.h"
+#include "versus_timing.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -20,7 +21,6 @@ union LARGE_INTEGER {
     __int64 QuadPart;
 };
 extern "C" __declspec(dllimport) INT __stdcall QueryPerformanceCounter(LARGE_INTEGER *Count);
-extern DWORD GTimestamp;
 
 // The processor's cycle counter, or the system's counter where that is in use.
 inline DWORD appCycles()

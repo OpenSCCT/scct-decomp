@@ -18,6 +18,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_memory_operators.h"
+#include "versus_app_instance.h"
 
 typedef unsigned short WORD;
 typedef struct HWND__ *HWND;
@@ -241,7 +242,6 @@ public:
 extern FFileManager *GFileManager;       // retail 0x10c71ab4
 
 const TCHAR *appPackage();          // RVA 0xe6d0
-extern void *hInstance;                                     // retail 0x10c78b50
 extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameX(void *, TCHAR *, unsigned long);  // 0x10c74b98
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern const TCHAR *const PATH_SEPARATOR;                   // retail 0x10c71704

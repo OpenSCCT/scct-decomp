@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_names.h"
+#include "versus_cache_ids.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -268,8 +269,7 @@ struct FLineVertex
     FLineVertex(FVector InPosition, FColor InColor) { Position = InPosition; Color = InColor; }
 };
 
-extern QWORD GCacheId;
-inline QWORD MakeCacheID(INT Type) { return GCacheId++ * 256 + Type; }
+inline QWORD MakeCacheID(INT Type) { return GCacheIdCounter++ * 256 + Type; }
 
 class FLineBatcher : public FVertexStream
 {
@@ -622,7 +622,7 @@ void Driver_12a130(AHUD *H, FFrame *S, void *R, UViewport *V, FVector A, FVector
 {
     Escape(&AHUD::execDraw3DLine);
     Escape(&GMalloc);
-    Escape(&GCacheId);
+    Escape(&GCacheIdCounter);
     H->execDraw3DLine(*S, R);
     for (INT i = 0; i < 4; i++)
     {

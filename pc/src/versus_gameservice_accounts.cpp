@@ -1,8 +1,8 @@
 // versus_gameservice_accounts.cpp -- starting the ubi.com client and logging an account in
 #include "versus_gameservice.h"
+#include "versus_lan_settings.h"
 
 enum { LANMODE_None = 0, LANMODE_Online = 3 };
-extern "C" INT lan_mode;                 // 0x10c88e84
 
 // TArray<FGameServiceAccount>::Remove: the accounts have strings to free.
 template<> void TArray<FGameServiceAccount>::Remove(INT Index, INT Count)

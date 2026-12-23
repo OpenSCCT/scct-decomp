@@ -12,8 +12,7 @@
 #include "versus_app_memzero.h"
 #include "versus_core_unknown.h"
 #include "versus_core_globals.h"
-
-extern UBOOL GLazyLoad;
+#include "versus_object_globals.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Data, const TCHAR *) { GMalloc->Free(Data); }
@@ -57,7 +56,6 @@ template<class T> inline void *operator new(unsigned int, TArray<T> &Array)
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
 
 template<> class TArray<BYTE> : public FArray {
 public:

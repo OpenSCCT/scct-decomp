@@ -12,6 +12,7 @@
 #include "versus_malloc.h"
 #include "versus_core_names.h"
 #include "versus_core_globals.h"
+#include "versus_core_field_iterator.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -25,7 +26,6 @@ enum EObjectFlags
     RF_InEndState   = 0x00002000,
 };
 
-enum EClassCastFlags { CLASS_IsAUState = 0x00040000 };
 enum EStateFlags { STATE_Auto = 0x00000002 };
 
 enum EGotoState
@@ -43,6 +43,8 @@ public:
     INT ArrayMax;
     T &operator()(INT i) { return Data[i]; }
 };
+
+#include "versus_core_name_table.h"
 
 class UObject;
 class UField;
@@ -192,37 +194,14 @@ public:
     DWORD ClassCastFlags;
 };
 
-template <class T, DWORD TClassCastFlags> class TFieldIterator
-{
-public:
-    TFieldIterator(UStruct *InStruct)
-        : Struct(InStruct), Field(InStruct ? InStruct->Children : NULL)
-    {
-        IterateToNext();
-    }
-    operator UBOOL() { return Field != NULL; }
-    void operator++()
-    {
-        Field = Field->Next;
-        IterateToNext();
-    }
-    T *operator*() { return (T *)Field; }
-    T *operator->() { return (T *)Field; }
-    void IterateToNext();
-
-protected:
-    UStruct *Struct;
-    UField *Field;
-};
-
-template <class T, DWORD TClassCastFlags>
-void TFieldIterator<T, TClassCastFlags>::IterateToNext()
+template <class T, DWORD ClassFlag>
+void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
     while (Struct)
     {
         while (Field)
         {
-            if (Field->GetClass()->ClassCastFlags & TClassCastFlags)
+            if (Field->GetClass()->ClassCastFlags & ClassFlag)
                 return;
             Field = Field->Next;
         }
@@ -391,7 +370,6 @@ void Driver_41810() { KeepUndefined = &UObject::execUndefined; }
 typedef char *va_list;
 extern "C" int _vsnwprintf(TCHAR *, unsigned int, const TCHAR *, va_list);
 extern const TCHAR Logf_Tag[];
-extern UBOOL GNamesInitialized;
 extern FNameEntry **GNameTable;
 extern const TCHAR Logf_FlushParam[];
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
@@ -410,7 +388,7 @@ UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
 }
 void FOutputDevice::Logf(EName Event, const TCHAR *Fmt, ...)
 {
-    if (!GNamesInitialized || !(GNameTable[Event]->Flags & 0x1000))
+    if (!FName::Initialized || !(GNameTable[Event]->Flags & 0x1000))
     {
         TCHAR *TempStr = (TCHAR *)GMalloc->Malloc(0x10000, Logf_Tag);
         _vsnwprintf(TempStr, 0x8000, Fmt, (va_list)(&Fmt + 1));

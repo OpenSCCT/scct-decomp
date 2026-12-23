@@ -10,6 +10,7 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
+#include "versus_core_names.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -57,53 +58,6 @@ template<class T> inline T Clamp(const T Value, const T Low, const T High)
 {
     return Value < Low ? Low : Value < High ? Value : High;
 }
-
-// Names of the GUI package, by their index in the name table: the executable registers them
-// before it loads packages.
-enum EName {
-    NAME_None                      = 0,
-    NAME_CloseMenu                 = 0x13d3,
-    NAME_SetFocus                  = 0xabaa,
-    NAME_OnPreDraw                 = 0xce72,
-    NAME_OnDraw                    = 0xce74,
-    NAME_OnHitTest                 = 0xce7c,
-    NAME_OnClick                   = 0xce86,
-    NAME_OnDblClick                = 0xce88,
-    NAME_OnMousePressed            = 0xce8c,
-    NAME_OnMouseRelease            = 0xce8f,
-    NAME_OnChange                  = 0xce91,
-    NAME_OnKeyType                 = 0xce93,
-    NAME_OnKeyEvent                = 0xce95,
-    NAME_OnCapturedMouseMove       = 0xce97,
-    NAME_MenuStateChange           = 0xcea4,
-    NAME_NextControl               = 0xceae,
-    NAME_PrevControl               = 0xceaf,
-    NAME_NextPage                  = 0xceb0,
-    NAME_PrevPage                  = 0xceb1,
-    NAME_OnCanClose                = 0xcfab,
-    NAME_CompareItem               = 0xd0d9,
-    NAME_GetSortString             = 0xd115,
-    NAME_OnColumnSized             = 0xd116,
-    NAME_OnSortChanged             = 0xd118,
-    NAME_OnDrawCaption             = 0xd13f,
-    NAME_OnDrawText                = 0xd196,
-    NAME_GetFont                   = 0xd19c,
-    NAME_GetMenuFont               = 0xd1db,
-    NAME_AddItem                   = 0x10afd5,
-    NAME_GetStringGameMode         = 0x10b2cd
-};
-
-// An index into the global name table.
-class FName {
-public:
-    INT Index;
-
-    FName() {}
-    FName(INT N) : Index(N) {}
-    FName(const FName &Other) : Index(Other.Index) {}
-    UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
-    UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-};
 
 struct FVector {
     FLOAT X, Y, Z;
@@ -550,14 +504,14 @@ public:
     {
         FGUIComponent_SetFocus_Parms Parms;
         Parms.Who = Who;
-        ProcessEvent(FindFunctionChecked(FName(NAME_SetFocus), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_SetFocus, 0), &Parms, 0);
     }
 
     void eventMenuStateChange(BYTE NewState)
     {
         FGUIComponent_MenuStateChange_Parms Parms;
         Parms.NewState = NewState;
-        ProcessEvent(FindFunctionChecked(FName(NAME_MenuStateChange), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_MenuStateChange, 0), &Parms, 0);
     }
 
     BITFIELD delegateOnClick(UGUIComponent *Sender)
@@ -565,7 +519,7 @@ public:
         FGUIComponent_OnClick_Parms Parms;
         Parms.ReturnValue = 0;
         Parms.Sender = Sender;
-        ProcessDelegate(FName(NAME_OnClick), &__OnClick__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnClick, &__OnClick__Delegate, &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -574,7 +528,7 @@ public:
         FGUIComponent_OnDraw_Parms Parms;
         Parms.ReturnValue = 0;
         Parms.Canvas = Canvas;
-        ProcessDelegate(FName(NAME_OnDraw), &__OnDraw__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnDraw, &__OnDraw__Delegate, &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -831,7 +785,7 @@ public:
         FGUIController_GetMenuFont_Parms Parms;
         Parms.ReturnValue = 0;
         Parms.FontName = FontName;
-        ProcessEvent(FindFunctionChecked(FName(NAME_GetMenuFont), 0), &Parms, 0);
+        ProcessEvent(FindFunctionChecked(NAME_GetMenuFont, 0), &Parms, 0);
         return Parms.ReturnValue;
     }
 
@@ -1173,7 +1127,7 @@ public:
     FString delegateOnDrawCaption()
     {
         FGUISlider_OnDrawCaption_Parms Parms;
-        ProcessDelegate(FName(NAME_OnDrawCaption), &__OnDrawCaption__Delegate, &Parms, 0);
+        ProcessDelegate(NAME_OnDrawCaption, &__OnDrawCaption__Delegate, &Parms, 0);
         return Parms.ReturnValue;
     }
 
