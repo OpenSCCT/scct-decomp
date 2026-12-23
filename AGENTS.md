@@ -32,6 +32,7 @@ confident name, a merged variable). Review decides those; see "Review" below.
 | --- | --- | --- |
 | Campaign (`System/splintercell3.exe`) | Microsoft C/C++ 13.10.3077 (Visual Studio .NET 2003), linker 7.10, static C runtime; see [pc/TOOLCHAIN.md](pc/TOOLCHAIN.md) | Visual C++ Toolkit 2003, 13.10.3052, shown code-identical in [the Campaign basis](pc/evidence/campaign-vc71-o2.md) |
 | Versus (`Versus/System/SCCT_Versus.ex`) | linker 7.00.9466 with `/LTCG`; mostly Microsoft C/C++ 13.00.9466 (Visual Studio .NET 2002) objects, many compiled `/GL`, beside some from 13.10.3077; see [versus-vc70-9466.md](pc/evidence/versus-vc70-9466.md) and [versus-vc70-switches.md](pc/evidence/versus-vc70-switches.md) | 13.00.9466 for the units recorded with it (through a link step where the unit has `ltcg_link`), 13.10.3052 where [the Versus basis](pc/evidence/versus-vc71-o2.md) covers the unit |
+| Versus, the server reporting library for The All-Seeing Eye (file offsets `0x2b9a80`-`0x2ba870`) | Visual C++ 5 with `/G6`, service pack unknown; see [versus-vc5.md](pc/evidence/versus-vc5.md) | the passes of Visual C++ 5.0 Service Pack 3, 11.00.7303, started by the VC6 `cl.exe`; see [pc/TOOLCHAIN.md](pc/TOOLCHAIN.md#recovered-toolsets-2026-11-22) |
 | PS2 programs | not yet established | nothing verified |
 
 Write only what Microsoft C/C++ 13.10 accepts with the unit's recorded flags:
@@ -44,6 +45,7 @@ Write only what Microsoft C/C++ 13.10 accepts with the unit's recorded flags:
   A variable declared in a `for` header stays in scope after the loop unless the unit's flags
   say `/Zc:forScope`. `wchar_t` is `unsigned short` unless the flags say `/Zc:wchar_t`: the
   Campaign exports mangle wide strings as `PBG`.
+- **The Visual C++ 5 unit** must also build with that compiler, which has no `__forceinline`.
 - **Rejected outright:** `__attribute__`, `regparm` and every other GCC or Clang spelling. A
   unit that needs one was not written the way the original was.
 
@@ -180,10 +182,10 @@ stale receipt, which CI rejects: never edit a source whose units you cannot rebu
 A unit that uses the compiler's own library (`#include <vector>`, `<map>`, `<list>`, `<string>`)
 says so with `"system_headers": {}` in its record. Its build then sees the toolchain's own
 `include` folder through `INCLUDE` (the nearest `include/yvals.h` above the recorded `cl.exe`;
-for VC6 and VC7.0 put the period headers beside `local/toolchain/<toolset>/bin`). The first
+for VC5, VC6 and VC7.0 put the period headers beside `local/toolchain/<toolset>/bin`). The first
 `--update-receipts` run (which also records a unit that has no receipt yet) fills the field with
 the headers the compile read and their SHA-256; later gates stage only those headers and require
-the compile to read exactly them (`/showIncludes`, or `/E` for VC6), so another header set fails.
+the compile to read exactly them (`/showIncludes`, or `/E` for VC5 and VC6), so another header set fails.
 bindgen never lists a system header as an input and binds the library's out-of-line calls like
 any other. Write the library as the original did: `std::` types, explicit instantiation for a
 library function emitted on its own, no retyped containers.
@@ -322,6 +324,18 @@ revisit it. It extends the ruling of 2026-11-29 to VC6. The checker is unchanged
   The compiler emits it together with its function. The linker placed it outside the blocks.
 - Other VC6 units outside those blocks, MSVC 19.x units and `ORIGINAL-ASM` units stay uncounted.
 - The [match] rules are untouched: these units are `MATCH-PENDING` when their source fails one.
+
+### Decision, 2026-12-23: Visual C++ 5
+
+Follows the orchestrator's instruction to record these units under a note of their own. The owner can revisit
+it. The checker is unchanged.
+
+- **A byte-exact Versus unit recorded with Visual C++ 5 counts as verified** when it lies at file offsets
+  `0x2b9a80`-`0x2ba870`, and it cites [versus-vc5.md](pc/evidence/versus-vc5.md). Reason: five of its seven
+  functions, 3,475 of 3,538 bytes, differ with every other compiler tried. For that range the note replaces
+  the third block of [versus-vc6-9044.md](pc/evidence/versus-vc6-9044.md), which starts at the same offset.
+- Units recorded with Visual C++ 5 anywhere else stay uncounted until evidence names it there.
+- The [match] rules are untouched.
 
 ### Ruling, 2026-12-22: padding
 

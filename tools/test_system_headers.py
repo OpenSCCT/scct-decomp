@@ -47,6 +47,15 @@ class SystemHeaderTests(unittest.TestCase):
             nested.mkdir(parents=True)
             self.assertEqual(verify_build.system_include_dir(str(nested / "cl.exe")), tool.include.resolve())
 
+    def test_visual_c_5_headers_are_found_without_yvals(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tool = Toolchain(Path(tmp), {"string.h": b"s\n"})
+            (tool.include / "yvals.h").unlink()
+            with self.assertRaisesRegex(ValueError, "include/yvals.h"):
+                verify_build.system_include_dir(tool.cl)
+            Path(tool.cl).with_name("c2.exe").write_bytes(b"")
+            self.assertEqual(verify_build.system_include_dir(tool.cl), tool.include.resolve())
+
     def test_headers_read_are_keyed_under_include_and_hashed_as_inputs(self):
         with tempfile.TemporaryDirectory() as tmp:
             tool = Toolchain(Path(tmp) / "tk", {"VECTOR": b"v\r\n", "sys/types.h": b"t\n"})

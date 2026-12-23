@@ -72,7 +72,8 @@ compiles the fixture from its recorded `build_command`.
   and a PE image must have that image base; any other layout is refused. Only the Campaign manifest
   has been run.
 - **Microsoft C/C++ units only**, compiled with `--cl`, which must be the record's toolchain: the
-  Toolkit 2003 and VC6 banners are checked. Any other compiler (Clang, MSVC 19.x) needs `--object`.
+  Toolkit 2003 and VC6 banners are checked. Any other compiler (Visual C++ 5.0, Clang,
+  MSVC 19.x) needs `--object`.
   `ltcg_link`, `coff_alignment` and `rebuilt_offset` records are not handled.
 - **Refused, not guessed:** static data references (the verifier cannot link them), absolute
   symbols, common symbols, C++ funcinfo (`$T`) references and relocation types other than DIR32 and

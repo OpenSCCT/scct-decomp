@@ -267,5 +267,20 @@ convention.
 
 `vcpp5.exe` (SHA-256 `96817df1bb0cb58e5b1d0fbcc5b993a63548182add1fbff66365401203ecfb6c`) is on the zx.net.nz mirror at `pub/Patches/microsoft-dev-tools/VisualC++6ProcessorPack/vcpp5.exe`. Its `c2.dll` reports file version 13.00.9044.0, so identify it by hash, not by version. The installers were read with `expand.exe` and never run. With this set, all 229 VC6 units (112 Campaign, 117 Versus) rebuild to the retail bytes with zero failures. The VC98 `c1.dll` (SHA-256 `0792033fc3d2fec262ff95478c6a9e70a06e836ed55f0a9710200fa06c204754`) also passes all 229, but it is not the recorded frontend.
 
+**Visual C++ 5.0 Service Pack 3 (Versus, one library).** The passes come from the Visual Studio 97 Service Pack 3 files, `enu\vc\bin`, and are unmodified. [versus-vc5.md](evidence/versus-vc5.md) shows which code needs them. The service pack has no `cl.exe`, so the VC6 one starts them. Put these six files, and no others, into a folder `bin`, with the service pack's headers in `include` beside it:
+
+| File | Version | SHA-256 |
+| --- | --- | --- |
+| `cl.exe`, from VC6 | 12.00.8804.0 | `1bf99f206271ecdbd13da2829192ea2c02e2a44c740b8d72935d5d9cb753b156` |
+| `mspdb60.dll`, from VC6 | 6.00.8168.0 | `2d34d62baaff74375715c416d28b2c9d2c1f952a066feb3ed93d801b9acade30` |
+| `c1.dll` | 11.00.7113 | `7f12a4a889c5a0277f12c391ca462657dc81ef7be769faf629331bd117983d5d` |
+| `c1xx.dll` | 11.00.7303 | `e27df3bb9a37058c85dad3fb7d1ed30b9e52d38fb6c0f66c8fdba0a11111d3d9` |
+| `c2.exe` | 11.00.7303 | `e75aecaf4073b0817ffb638cae5fff636b2e2d1a090daabf8f68dbc954515fae` |
+| `mspdb50.dll` | 5.00.7113 | `730497a2cc447ad0ea91c52ed9aa1b9d21572f4ca37ce686937946c5a98f7f8c` |
+
+No program or library of our own stands between them. The VC6 driver loads `c1xx.dll` as it loads its own, and when it finds no `C2.DLL` in its folder it runs `c2.exe` from there. It looks for a pass on `PATH` only when its own folder lacks it, and it prefers a `C2.DLL` to a `c2.exe`. The verifier therefore takes the folder as `Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)` only when it holds exactly these six files with these hashes. A wrong, missing or additional file is an error, not another name. `cl /Bd` prints the path of each pass it starts. The switches `/B1`, `/Bx` and `/B2` give the driver another path for a pass. The verifier refuses them, and response files, in every Microsoft C/C++ recipe.
+
+The driver defines `_MSC_VER` as 1200 and `_MSC_FULL_VER`. The verifier adds `/D_MSC_VER=1100 /U_MSC_FULL_VER` in front of the recorded switches of every such unit, so records do not repeat them. A folder with only `c2.exe` never gets a VC6 name, and the names of the VC6 toolsets are unchanged.
+
 **Clang 19.1.0, official release build (37 Campaign units).** The official Windows x64 build, `clang+llvm-19.1.0-x86_64-pc-windows-msvc.tar.xz` (844,572,776 bytes) from the `llvmorg-19.1.0` GitHub release that llvm.org links to, has `clang.exe` SHA-256 `e6936af3d8a4e2badd139699816f40235e724e2131ee05651c94c1c371f7fb53`. Its `--version` prints `clang version 19.1.0` with no revision, and The verifier accepts that exact banner only with this binary's SHA-256, as `compiler_identity` checks. Rebuilt through the verifier's own rebuild and compare functions, all 37 units (in `campaign_virtual_base_events.c`, `campaign_adjusted_destructors.c` and `campaign_virtual_base_flags.c`) reproduce their recorded bytes and receipts. That probe was a scratch script that wrote no receipts and is not committed. The earlier-recorded revision `2cfe42ea` binary is not available, and this official build reproduces all 37 units byte for byte; the 37 records now name it `Clang 19.1.0 for i686-pc-windows-msvc`. The release tag points at commit `a4bf6cd`, so this equivalence covers the bytes of these functions, not the source revision `2cfe42ea`.
 

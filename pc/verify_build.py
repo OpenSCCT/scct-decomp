@@ -31,6 +31,36 @@ CLANG_RELEASE_19_1_0_SHA256 = "e6936af3d8a4e2badd139699816f40235e724e2131ee05651
 # The optimizing back end of the Visual C++ 6 Processor Pack, which "Microsoft C/C++ 12.00.8804 for
 # x86" means in every record (pc/TOOLCHAIN.md).
 VC6_PROCESSOR_PACK_C2_SHA256 = "6c8e3988a5ccd69a9f9829b5c7512848d71c018b8d24be3928d7b00b5f79f231"
+# The passes of Visual C++ 5.0 Service Pack 3, started by the unmodified cl.exe of VC6: the service
+# pack has no cl.exe. The folder holds these six files, by SHA-256, and nothing else (pc/TOOLCHAIN.md).
+VC5_SP3 = "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)"
+VC5_SP3_FILES = {
+    "cl.exe": "1bf99f206271ecdbd13da2829192ea2c02e2a44c740b8d72935d5d9cb753b156",
+    "mspdb60.dll": "2d34d62baaff74375715c416d28b2c9d2c1f952a066feb3ed93d801b9acade30",
+    "c1.dll": "7f12a4a889c5a0277f12c391ca462657dc81ef7be769faf629331bd117983d5d",
+    "c1xx.dll": "e27df3bb9a37058c85dad3fb7d1ed30b9e52d38fb6c0f66c8fdba0a11111d3d9",
+    "c2.exe": "e75aecaf4073b0817ffb638cae5fff636b2e2d1a090daabf8f68dbc954515fae",
+    "mspdb50.dll": "730497a2cc447ad0ea91c52ed9aa1b9d21572f4ca37ce686937946c5a98f7f8c",
+}
+# The driver defines VC6's version macros. These options put VC5's in their place.
+VC5_SP3_ARGUMENTS = ["/D_MSC_VER=1100", "/U_MSC_FULL_VER"]
+
+
+def vc5_identity(cl):
+    """The name of the VC5 toolset, after checking every file in its folder.
+
+    cl.exe takes a pass from its own folder first, C2.DLL before c2.exe, and searches PATH for a
+    pass it does not find there. With all six files present and no other, only VC5 can compile."""
+    if Path(cl).name.lower() != "cl.exe":
+        raise ValueError(f"expected cl.exe in the Visual C++ 5.0 folder, not {cl}")
+    found = {path.name.lower(): path for path in Path(cl).parent.iterdir()}
+    if found.keys() != VC5_SP3_FILES.keys():
+        names = ", ".join(sorted(found.keys() ^ VC5_SP3_FILES.keys()))
+        raise ValueError(f"the Visual C++ 5.0 folder of {cl} must hold its six files alone (missing or extra: {names})")
+    for name, expected in VC5_SP3_FILES.items():
+        if hashlib.sha256(found[name].read_bytes()).hexdigest() != expected:
+            raise ValueError(f"{found[name]} is not the file recorded for {VC5_SP3}")
+    return VC5_SP3
 
 
 def compiler_identity(cl, env, *, clang=False):
@@ -47,6 +77,10 @@ def compiler_identity(cl, env, *, clang=False):
                 and digest == CLANG_RELEASE_19_1_0_SHA256):
             return f"Clang 19.1.0 for {CLANG_X86_TARGET}"
         raise ValueError(f"cannot identify revision and x86 target of Clang at {cl}")
+    # VC5's back end is a program, where every later one is a DLL.
+    folder = Path(cl).parent
+    if (folder / "c2.exe").is_file() and not (folder / "c2.dll").is_file():
+        return vc5_identity(cl)
     # VC6 and the Visual C++ Toolkit 2003 report their x86 builds in the banner.
     banner = subprocess.run([cl], env=env, capture_output=True, text=True, errors="replace")
     legacy = re.search(r"Microsoft .*Compiler Version ((?:12|13)\.\d+\.\d+) for 80x86\b", banner.stderr + banner.stdout)
@@ -80,6 +114,9 @@ def run_tool(command, streams, *, cwd, env, stdout=subprocess.PIPE):
 
 
 SHOW_INCLUDES = "Note: including file:"
+# /B1, /Bx and /B2 make cl.exe run a pass from a path of the recipe's choice, and a response file (@)
+# could hide such a switch. The identity of the compiler would then say nothing about the passes used.
+OTHER_PASS = re.compile(r"[-/]B|@")
 LINE_DIRECTIVE = re.compile(r'^#line \d+ "(.*)"\s*$')
 
 
@@ -87,11 +124,13 @@ def system_include_dir(cl):
     """The toolchain's own header folder: the nearest include folder above the compiler.
 
     It is beside the bin folder in the Toolkit 2003 and VC6 layouts, and three folders up from
-    MSVC 19.x's bin/Host*/x86. The folder must hold yvals.h, which every Microsoft C++ library has."""
+    MSVC 19.x's bin/Host*/x86. The folder must hold yvals.h, which every Microsoft C++ library has.
+    VC5's holds string.h instead: a service pack brings only the headers it changed."""
+    marker = "string.h" if Path(cl).with_name("c2.exe").is_file() else "yvals.h"
     for parent in Path(cl).resolve().parents[:4]:
-        if (parent / "include" / "yvals.h").is_file():
+        if (parent / "include" / marker).is_file():
             return parent / "include"
-    raise ValueError(f"no system header folder (include/yvals.h) above {cl}")
+    raise ValueError(f"no system header folder (include/{marker}) above {cl}")
 
 
 def header_digest(path):
@@ -100,8 +139,8 @@ def header_digest(path):
 
 
 def reports_includes(toolchain):
-    """True when the compiler prints the headers it reads (/showIncludes, from 13.00 on); VC6 does not."""
-    return not toolchain.startswith("Microsoft C/C++ 12.")
+    """True when the compiler prints the headers it reads (/showIncludes, from 13.00 on); VC5 and VC6 do not."""
+    return not toolchain.startswith(("Microsoft C/C++ 11.", "Microsoft C/C++ 12."))
 
 
 def stage_system_headers(unit, cl, stage):
@@ -145,7 +184,7 @@ def compile_unit(unit, cl, env, build_dir, streams, found=None, *, context=False
 
     A unit with a system_headers record compiles against its toolchain's own headers through
     INCLUDE, and the headers the compile reads must be exactly the recorded ones: a compiler from
-    13.00 on lists them with /showIncludes, and for VC6 a preprocessing run (/E) names them in its
+    13.00 on lists them with /showIncludes, and for VC5 and VC6 a preprocessing run (/E) names them in its
     #line directives. With found, a dictionary, the compile reads the whole include folder and
     found receives the headers it read; otherwise only the recorded headers are staged."""
     # Recipes use relative forward-slash paths, even on Windows.
@@ -153,6 +192,9 @@ def compile_unit(unit, cl, env, build_dir, streams, found=None, *, context=False
     if not context and "rebuilt_symbol" not in unit:
         raise ValueError("expected a named x86 COFF function")
     if program.lower() in ("cl", "cl.exe") and "/c" in args and unit["toolchain"].startswith("Microsoft C/C++ "):
+        refused = [arg for arg in args if OTHER_PASS.match(arg)]
+        if refused:
+            raise ValueError(f"{unit['id']}: {refused[0]} can replace the passes of the identified compiler")
         outputs = [arg[3:] or args[i + 1] for i, arg in enumerate(args) if arg.startswith("/Fo")]
     elif (program in ("clang", "clang.exe") and "-c" in args and unit["toolchain"].startswith("Clang ")
           and [a for a in args if a.startswith("--target=")] == ["--target=" + CLANG_X86_TARGET]):
@@ -168,6 +210,8 @@ def compile_unit(unit, cl, env, build_dir, streams, found=None, *, context=False
         destination = build_dir / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(PC / relative, destination)
+    if unit["toolchain"] == VC5_SP3:
+        args = [*VC5_SP3_ARGUMENTS, *args]
     obj.parent.mkdir(parents=True, exist_ok=True)
     if obj.exists():
         raise ValueError("the expected object already exists in the fresh build directory")

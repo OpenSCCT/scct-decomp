@@ -16775,9 +16775,12 @@
       "src/versus_ase_server.h"
     ],
     "rebuilt_symbol": "?AseStop@@YAXXZ",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /G6 /c /Folocal/versus_ase_server_6g6.obj src/versus_ase_server.cpp",
-    "identification": "Server reporting library for The All-Seeing Eye: the full form of the start function resolves master.udpsoft.com and the replies start with EYE1. Names are invented. The library's other functions keep a separate idiv and multiply for a digit and leave loops unaligned, which is the Visual C++ 6 backend with /G6.",
+    "toolchain": "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)",
+    "build_command": "cl /nologo /O2 /Gy /G6 /c /Folocal/versus_ase_server_5g6.obj src/versus_ase_server.cpp",
+    "system_headers": {
+      "string.h": "fa5d354eff96131813efb2ec76dc26d571e55e053a15e3f00f9f44e71c93e0a7"
+    },
+    "identification": "Server reporting library for The All-Seeing Eye: the start function resolves master.udpsoft.com and the replies start with EYE1. Names are invented. Closes the socket if the library runs. Every compiler tried reproduces it; the Visual C++ 5 toolset is that of the file it stands in.",
     "coff_alignment": 16,
     "link_bindings": {
       "?GAseRunning@@3HA": {
@@ -16793,17 +16796,168 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "match": {
-      "bytes_sha256": "7e8a28ce056801b13fc4e0bd4d527f858f1c48d9442ecb2e463981610cf851de",
-      "inputs_sha256": "c259267ab529129f6289fd054815418297998f571dfb9cf9e6fffae28f9591e1"
-    },
     "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "basis": "evidence/versus-vc5.md",
+      "compiler": "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)",
       "flags": [
         "/O2",
         "/G6"
       ]
+    },
+    "match": {
+      "bytes_sha256": "7e8a28ce056801b13fc4e0bd4d527f858f1c48d9442ecb2e463981610cf851de",
+      "inputs_sha256": "25fd85af266b3310d61ceff1ca75cec0f2ec6e2198be62f6713facf26244e4b9"
+    }
+  },
+  {
+    "id": "ase-server-start",
+    "offset": 2857632,
+    "size": 889,
+    "inputs": [
+      "src/versus_ase_server.cpp",
+      "src/versus_ase_server.h"
+    ],
+    "rebuilt_symbol": "?AseStart@@YAHHHPBDH0II@Z",
+    "toolchain": "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)",
+    "build_command": "cl /nologo /O2 /Gy /G6 /c /Folocal/versus_ase_server_5g6.obj src/versus_ase_server.cpp",
+    "system_headers": {
+      "string.h": "fa5d354eff96131813efb2ec76dc26d571e55e053a15e3f00f9f44e71c93e0a7"
+    },
+    "identification": "Server reporting library for The All-Seeing Eye: the start function resolves master.udpsoft.com and the replies start with EYE1. Names are invented. Opens the socket on a free port, shuffles the key table and finds the master servers.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GAseRunning@@3HA": {
+        "va": 281512760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseSocket@@3IA": {
+        "va": 281282848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_closesocket@4": {
+        "va": 280512430,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_inet_addr@4": {
+        "va": 280512412,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAsePort@@3HA": {
+        "va": 281510660,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseGame@@3PADA": {
+        "va": 281282856,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_strncpy": {
+        "va": 280508994,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseKeyLow@@3IA": {
+        "va": 281282888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseKeyHigh@@3IA": {
+        "va": 281282892,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseQueryPort@@3HA": {
+        "va": 281512752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_htons@4": {
+        "va": 280512418,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseKeyTable@@3PATFAseKey@@A": {
+        "va": 281510672,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseSeed@@3HA": {
+        "va": 281282900,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_socket@12": {
+        "va": 280512406,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_bind@12": {
+        "va": 280512520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseError@@3PBDB": {
+        "va": 281282896,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0M@OKJC@bind?5failed?$AA@": {
+        "va": 281283012,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseBlocking@@3HA": {
+        "va": 281512772,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_ioctlsocket@12": {
+        "va": 280512460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseMaster@@3Usockaddr_in@@A": {
+        "va": 281512720,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseMaster2@@3Usockaddr_in@@A": {
+        "va": 281512736,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0BD@PLPD@master?4udpsoft?4com?$AA@": {
+        "va": 281282992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_gethostbyname@4": {
+        "va": 280512442,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0BE@CKMB@master2?4udpsoft?4com?$AA@": {
+        "va": 281282972,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseFallback@@3HA": {
+        "va": 281512764,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0BA@CCDP@195?4156?4109?4234?$AA@": {
+        "va": 281282956,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseHeartbeatDelay@@3HA": {
+        "va": 281282852,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CB@CPOB@unable?5to?5resolve?5master?5address@": {
+        "va": 281282920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseHeartbeat@@3HA": {
+        "va": 281510656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0O@PDHF@socket?5failed?$AA@": {
+        "va": 281282904,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc5.md",
+      "compiler": "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)",
+      "flags": [
+        "/O2",
+        "/G6"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5d1cae6cafee891106969712c078aacd3df01458ffd8efc17f30bcb21ef39b9f",
+      "inputs_sha256": "a0fed5a4a329c9c91d2b04324b834fa12c2ea5b0ac42d2082dfb5f9541daf2bf"
     }
   },
   {
@@ -16815,26 +16969,296 @@
       "src/versus_ase_server.h"
     ],
     "rebuilt_symbol": "?AseStart@@YAHHHPBD@Z",
-    "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /G6 /c /Folocal/versus_ase_server_6g6.obj src/versus_ase_server.cpp",
-    "identification": "Server reporting library for The All-Seeing Eye: the full form of the start function resolves master.udpsoft.com and the replies start with EYE1. Names are invented. The library's other functions keep a separate idiv and multiply for a digit and leave loops unaligned, which is the Visual C++ 6 backend with /G6.",
+    "toolchain": "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)",
+    "build_command": "cl /nologo /O2 /Gy /G6 /c /Folocal/versus_ase_server_5g6.obj src/versus_ase_server.cpp",
+    "system_headers": {
+      "string.h": "fa5d354eff96131813efb2ec76dc26d571e55e053a15e3f00f9f44e71c93e0a7"
+    },
+    "identification": "Server reporting library for The All-Seeing Eye: the start function resolves master.udpsoft.com and the replies start with EYE1. Names are invented. The short form of the start function, with default arguments. Every compiler tried reproduces it; the Visual C++ 5 toolset is that of the file it stands in.",
     "link_bindings": {
       "?AseStart@@YAHHHPBDH0II@Z": {
         "va": 280730272,
         "basis": "Retail operand at the same position of the complete function."
       }
     },
-    "match": {
-      "bytes_sha256": "25431f8093b7edb0833def7ec8c2a6fccca4398293c2bfb2cbd0d2b2ada3fd0e",
-      "inputs_sha256": "fe014ac5a0aad55ae7e470d4095a5100e32ec51ad37245f1c063e75e179c85d8"
-    },
     "recipe_evidence": {
-      "basis": "evidence/versus-vc6-9044.md",
-      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "basis": "evidence/versus-vc5.md",
+      "compiler": "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)",
       "flags": [
         "/O2",
         "/G6"
       ]
+    },
+    "match": {
+      "bytes_sha256": "25431f8093b7edb0833def7ec8c2a6fccca4398293c2bfb2cbd0d2b2ada3fd0e",
+      "inputs_sha256": "73ab2f0b95a578daff4d3fd8893709f4e20b4e5f0ea38b10f28bd0963c82ef2a"
+    }
+  },
+  {
+    "id": "ase-server-write-server",
+    "offset": 2858560,
+    "size": 633,
+    "inputs": [
+      "src/versus_ase_server.cpp",
+      "src/versus_ase_server.h"
+    ],
+    "rebuilt_symbol": "?AseWriteServer@@YAXPBD000HHH@Z",
+    "toolchain": "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)",
+    "build_command": "cl /nologo /O2 /Gy /G6 /c /Folocal/versus_ase_server_5g6.obj src/versus_ase_server.cpp",
+    "system_headers": {
+      "string.h": "fa5d354eff96131813efb2ec76dc26d571e55e053a15e3f00f9f44e71c93e0a7"
+    },
+    "identification": "Server reporting library for The All-Seeing Eye: the start function resolves master.udpsoft.com and the replies start with EYE1. Names are invented. Writes the fields of the server into the reply.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GAseWrite@@3PADA": {
+        "va": 281510664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseWriteLimit@@3PADA": {
+        "va": 281512756,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc5.md",
+      "compiler": "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)",
+      "flags": [
+        "/O2",
+        "/G6"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "0d11aab401529f35f01aebcdf23da0e95f98041bbb5ec1e065d580d441d9f296",
+      "inputs_sha256": "e1e50b747718abc38c063e455e40699e4de2c103aa2163ee865ec3f19b832599"
+    }
+  },
+  {
+    "id": "ase-server-write-rule",
+    "offset": 2859200,
+    "size": 112,
+    "inputs": [
+      "src/versus_ase_server.cpp",
+      "src/versus_ase_server.h"
+    ],
+    "rebuilt_symbol": "?AseWriteRule@@YAXPBD0@Z",
+    "toolchain": "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)",
+    "build_command": "cl /nologo /O2 /Gy /G6 /c /Folocal/versus_ase_server_5g6.obj src/versus_ase_server.cpp",
+    "system_headers": {
+      "string.h": "fa5d354eff96131813efb2ec76dc26d571e55e053a15e3f00f9f44e71c93e0a7"
+    },
+    "identification": "Server reporting library for The All-Seeing Eye: the start function resolves master.udpsoft.com and the replies start with EYE1. Names are invented. Writes the name and the value of one rule into the reply. Of the compilers tried, only Visual C++ 5 saves edi before esi here.",
+    "link_bindings": {
+      "?GAseWriteLimit@@3PADA": {
+        "va": 281512756,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseWrite@@3PADA": {
+        "va": 281510664,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc5.md",
+      "compiler": "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)",
+      "flags": [
+        "/O2",
+        "/G6"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "016b59cc62e2d001b87ff439f92561378a5aa43d0a846124dab70dafd442a2f0",
+      "inputs_sha256": "28adf5c3934a1047a138eafa28d8a0a82395795b3f70ff8c9d31f47b837aed5b"
+    }
+  },
+  {
+    "id": "ase-server-write-player",
+    "offset": 2859312,
+    "size": 379,
+    "inputs": [
+      "src/versus_ase_server.cpp",
+      "src/versus_ase_server.h"
+    ],
+    "rebuilt_symbol": "?AseWritePlayer@@YAXPBD00000@Z",
+    "toolchain": "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)",
+    "build_command": "cl /nologo /O2 /Gy /G6 /c /Folocal/versus_ase_server_5g6.obj src/versus_ase_server.cpp",
+    "system_headers": {
+      "string.h": "fa5d354eff96131813efb2ec76dc26d571e55e053a15e3f00f9f44e71c93e0a7"
+    },
+    "identification": "Server reporting library for The All-Seeing Eye: the start function resolves master.udpsoft.com and the replies start with EYE1. Names are invented. Writes the fields of one player into the reply.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GAseWrite@@3PADA": {
+        "va": 281510664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseWriteLimit@@3PADA": {
+        "va": 281512756,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc5.md",
+      "compiler": "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)",
+      "flags": [
+        "/O2",
+        "/G6"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "23aee853d9b903a420d16149a95fdc55a42815b8a7d3573ae2062ff7a474c64c",
+      "inputs_sha256": "8697258e384a48c2c5fd826bc0b12d01023dadf0fd757b2e6b3924af61748a87"
+    }
+  },
+  {
+    "id": "ase-server-update",
+    "offset": 2859696,
+    "size": 1462,
+    "inputs": [
+      "src/versus_ase_server.cpp",
+      "src/versus_ase_server.h"
+    ],
+    "rebuilt_symbol": "?AseUpdate@@YAHXZ",
+    "toolchain": "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)",
+    "build_command": "cl /nologo /O2 /Gy /G6 /c /Folocal/versus_ase_server_5g6.obj src/versus_ase_server.cpp",
+    "system_headers": {
+      "string.h": "fa5d354eff96131813efb2ec76dc26d571e55e053a15e3f00f9f44e71c93e0a7"
+    },
+    "identification": "Server reporting library for The All-Seeing Eye: the start function resolves master.udpsoft.com and the replies start with EYE1. Names are invented. Answers the queries that have come (ping, server state, game name, challenge of a master server) and reports to the master servers when that is due.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "?GAseRunning@@3HA": {
+        "va": 281512760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseError@@3PBDB": {
+        "va": 281282896,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0BA@JLPM@not?5initialized?$AA@": {
+        "va": 281283024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseBlocking@@3HA": {
+        "va": 281512772,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseSocket@@3IA": {
+        "va": 281282848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_select@20": {
+        "va": 280512484,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAsePacket@@3PADA": {
+        "va": 281502464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_recvfrom@24": {
+        "va": 280512448,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseHeartbeat@@3HA": {
+        "va": 281510656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseGame@@3PADA": {
+        "va": 281282856,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAsePort@@3HA": {
+        "va": 281510660,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseWrite@@3PADA": {
+        "va": 281510664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseWriteLimit@@3PADA": {
+        "va": 281512756,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AseReportServer@@YAXXZ": {
+        "va": 279382224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AseReportRules@@YAXXZ": {
+        "va": 279382480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AseReportPlayers@@YAXXZ": {
+        "va": 279383344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseNextHeartbeat@@3HA": {
+        "va": 281512768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseSequence@@3HA": {
+        "va": 281502456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_sendto@24": {
+        "va": 280512424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseMaster@@3Usockaddr_in@@A": {
+        "va": 281512720,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseKeyLow@@3IA": {
+        "va": 281282888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseKeyHigh@@3IA": {
+        "va": 281282892,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseKeyAdd1@@3IB": {
+        "va": 280960756,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseKeyTable@@3PATFAseKey@@A": {
+        "va": 281510672,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseKeyAdd2@@3IB": {
+        "va": 280960760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseQueryPort@@3HA": {
+        "va": 281512752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__GetTickCount@0": {
+        "va": 280883460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseHeartbeatDelay@@3HA": {
+        "va": 281282852,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseFallback@@3HA": {
+        "va": 281512764,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAseMaster2@@3Usockaddr_in@@A": {
+        "va": 281512736,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "basis": "evidence/versus-vc5.md",
+      "compiler": "Microsoft C/C++ 11.00.7303 for x86 (Visual C++ 5.0 SP3)",
+      "flags": [
+        "/O2",
+        "/G6"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "2ec27a0f22af8f4ecb9cf172f32b47dc2cf997662bb52d4624ea026ecebe2143",
+      "inputs_sha256": "b149cfce14e851372726364190999f015daff1626ce9a84a152f493381c8449b"
     }
   },
   {
