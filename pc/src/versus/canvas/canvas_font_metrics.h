@@ -11,39 +11,4 @@
 
 class UMaterial;
 
-template <class T> class TFontArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-    const T &operator()(INT Index) const { return Data[Index]; }
-};
-
-inline DWORD GetTypeHash(const TCHAR Key) { return Key; }
-
-// The engine's hash map, read only.
-template <class TK, class TI> class TFontMap {
-public:
-    struct TPair {
-        INT HashNext;
-        TK Key;
-        TI Value;
-    };
-
-    TFontArray<TPair> Pairs;
-    INT *Hash;
-    INT HashCount;
-
-    const TI *Find(const TK &Key) const
-    {
-        for (INT i = Hash[GetTypeHash(Key) & (HashCount - 1)]; i != -1; i = Pairs(i).HashNext)
-            if (Pairs(i).Key == Key)
-                return &Pairs(i).Value;
-        return 0;
-    }
-};
-
 #endif

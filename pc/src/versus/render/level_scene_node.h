@@ -16,6 +16,7 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
+#include "../materials/material.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -69,11 +70,6 @@ public:
     FSolidColorTexture(FColor InColor);
 };
 #pragma pack(pop)
-
-class UMaterial : public UObject {
-public:
-    BYTE unk_28[0x4c - 0x28];
-};
 
 class UProxyBitmapMaterial : public UMaterial {
 public:

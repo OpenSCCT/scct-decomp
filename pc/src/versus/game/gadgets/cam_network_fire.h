@@ -3,17 +3,11 @@
 #define VERSUS_GAME_GADGETS_CAM_NETWORK_FIRE_H
 
 #include "items_helpers.h"
+#include "../../materials/material.h"
 
 // Engine.Actor.SDamageType and Core.Object.ESurfaceType; the values the camera uses.
 enum { SDTStickyShocker = 12 };
 enum { SURFACE_MetalHard = 14, SURFACE_MetalReverb = 16, SURFACE_MetalSheet = 17 };
-
-// Engine.Material, up to the kind of surface it stands for.
-class UMaterial : public UObject {
-public:
-    BYTE unk_28[0x48 - 0x28];
-    BYTE SurfaceType;
-};
 
 class ASImpactEffectShocker {
 public:

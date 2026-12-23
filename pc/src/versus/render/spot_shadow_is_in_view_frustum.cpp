@@ -1,12 +1,6 @@
-// Work item 0065: Versus RVA 0x137460 (70 bytes)
+// spot_shadow_is_in_view_frustum.cpp -- whether the view reaches the volume of a spot shadow
 //
-// Retail 0x137460 tests whether a dynamic light's frustum (at +0x50) intersects
-// a view frustum, caching the result in bitfields at +0x34 (bit 7 = tested,
-// bit 8 = intersects), unless the scene viewport flag at +0x14c overrides it.
-// Type names UnnamedSceneContext_137460, UnnamedLight_137460, and
-// UnnamedFrustum_137460 are neutral names; UViewport and FSceneNode follow
-// nearby published Versus sources (canvas/canvas_portal.cpp,
-// particles/rain_volume_draw_rain_volume.cpp).
+// The answer is kept for the frame. While the level is precached every light counts as seen.
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -16,7 +10,7 @@ class UViewport
 {
 public:
     BYTE unk_00[0x14c];
-    INT Flag_14c;
+    INT Precaching;
 };
 
 class FSceneNode
@@ -26,42 +20,33 @@ public:
     UViewport *Viewport;
 };
 
-struct UnnamedSceneContext_137460
+struct FLevelRenderState
 {
     FSceneNode *SceneNode;
 };
 
-struct UnnamedFrustum_137460
-{
-    FVector Vertices[8];
-    FPlane Planes[6];
-    FSphere Bounds;
+#include "../math/core_view_frustum.h"
 
-    UBOOL Intersects(const UnnamedFrustum_137460 &Other) const; // 0x51870
-};
-
-struct UnnamedLight_137460
+struct FSpotShadowLight
 {
     BYTE unk_00[0x34];
     BITFIELD unk_34_0 : 7;
-    BITFIELD bFrustumTested : 1; // 0x80
-    BITFIELD bInFrustum : 1;     // 0x100
+    BITFIELD bFrustumTested : 1;    // 0x80
+    BITFIELD bInFrustum : 1;        // 0x100
     BYTE unk_38[0x18];
-    UnnamedFrustum_137460 Frustum; // +0x50
+    FViewFrustum Frustum;           // +0x50
 
-    // 0x137460
     UBOOL IsInViewFrustum(
-        UnnamedSceneContext_137460 *Context,
-        const UnnamedFrustum_137460 &ViewFrustum);
+        FLevelRenderState *State,
+        const FViewFrustum &ViewFrustum);
 };
 
-// UnnamedLight_137460::IsInViewFrustum (0x137460)
-// __declspec(noinline) keeps it out of line for the link, as retail did at 0x137ac1.
-__declspec(noinline) UBOOL UnnamedLight_137460::IsInViewFrustum(
-    UnnamedSceneContext_137460 *Context,
-    const UnnamedFrustum_137460 &ViewFrustum)
+// FSpotShadowLight::IsInViewFrustum
+__declspec(noinline) UBOOL FSpotShadowLight::IsInViewFrustum(
+    FLevelRenderState *State,
+    const FViewFrustum &ViewFrustum)
 {
-    if (Context->SceneNode->Viewport->Flag_14c)
+    if (State->SceneNode->Viewport->Precaching)
         return 1;
     if (bFrustumTested)
         return bInFrustum;
@@ -78,8 +63,9 @@ UBOOL CheckFaceOverlap(
 void SomeCall(void *P);
 
 extern FVector *GFaceTable;
-__declspec(noinline) UBOOL UnnamedFrustum_137460::Intersects(
-    const UnnamedFrustum_137460 &Other) const
+// FViewFrustum::Intersects
+__declspec(noinline) UBOOL FViewFrustum::Intersects(
+    const FViewFrustum &Other) const
 {
     FVector *T = GFaceTable;
     if (CheckFaceOverlap(&Other.Vertices[0], &Other.Vertices[1], &Other.Vertices[2], &T[0], &T[1]))
@@ -92,12 +78,12 @@ __declspec(noinline) UBOOL UnnamedFrustum_137460::Intersects(
 }
 
 void Driver_137460(
-    UnnamedLight_137460 **Lights, INT Count,
-    UnnamedSceneContext_137460 *Ctx, const UnnamedFrustum_137460 *View, INT Mode)
+    FSpotShadowLight **Lights, INT Count,
+    FLevelRenderState *Ctx, const FViewFrustum *View, INT Mode)
 {
     for (INT i = 0; i < Count; i++)
     {
-        UnnamedLight_137460 *L = Lights[i];
+        FSpotShadowLight *L = Lights[i];
         SomeCall(L);
         if (Mode == 1 && L->IsInViewFrustum(Ctx, *View))
             Escape(L);
@@ -107,7 +93,7 @@ void Driver_137460(
             Escape((void *)View);
         else if (Mode == 4)
         {
-            const UnnamedFrustum_137460 *F = &L->Frustum;
+            const FViewFrustum *F = &L->Frustum;
             SomeCall((void *)F);
             if (F->Intersects(*View))
                 Escape((void *)F);

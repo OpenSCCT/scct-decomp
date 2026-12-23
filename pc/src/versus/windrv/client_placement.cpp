@@ -10,7 +10,7 @@ public:
     static void InternalConstructor(void *Storage);
 };
 
-// 0x212b80: UWindowsClient::InternalConstructor
+// UWindowsClient::InternalConstructor
 void UWindowsClient::InternalConstructor(void *Storage)
 {
     new(Storage) UWindowsClient;

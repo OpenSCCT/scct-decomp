@@ -2,21 +2,7 @@
 #include "../math/engine_math.h"
 #include "../actor/actor_members.h"
 #include "../actor/draw_type.h"
-
-class UMaterial : public UObject {
-public:
-    virtual void CheckCircularReferences();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void MaterialUSize();
-    virtual void MaterialVSize();
-    virtual void VirtualSlot28();
-    virtual void IsTransparent();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual UBOOL VirtualSlot32();
-};
+#include "../materials/material.h"
 
 class UEngine : public UObject {
 public:
@@ -86,11 +72,11 @@ UBOOL AActor::HasUnsortedMaterials()
         ULodMesh *LodMesh = Cast<ULodMesh>((UObject *)Mesh);
         if (LodMesh) {
             for (INT i = 0; i < LodMesh->Materials.ArrayNum; i++)
-                if (Item(LodMesh->Materials, i) && !Item(LodMesh->Materials, i)->VirtualSlot32())
+                if (Item(LodMesh->Materials, i) && !Item(LodMesh->Materials, i)->IsEchelonLightFriendly())
                     return 0;
         }
         for (INT i = 0; i < Skins.ArrayNum; i++)
-            if (Item(Skins, i) && !Item(Skins, i)->VirtualSlot32())
+            if (Item(Skins, i) && !Item(Skins, i)->IsEchelonLightFriendly())
                 return 0;
         for (INT i = 0; i < Attached.ArrayNum; i++)
             if (Item(Attached, i) && !Item(Attached, i)->HasUnsortedMaterials())
@@ -102,7 +88,7 @@ UBOOL AActor::HasUnsortedMaterials()
             return 0;
         for (INT i = 0; i < StaticMesh->Materials.ArrayNum; i++) {
             UMaterial *Material = StaticMesh->GetSkin(this, i);
-            if (Material && !Material->VirtualSlot32())
+            if (Material && !Material->IsEchelonLightFriendly())
                 return 0;
         }
         return 1;
@@ -113,11 +99,11 @@ UBOOL AActor::HasUnsortedMaterials()
             return 0;
         if (Skins.ArrayNum) {
             for (INT i = 0; i < Skins.ArrayNum; i++)
-                if (Item(Skins, i) && !Item(Skins, i)->VirtualSlot32())
+                if (Item(Skins, i) && !Item(Skins, i)->IsEchelonLightFriendly())
                     return 0;
         } else {
             if (Texture)
-                return Texture->VirtualSlot32();
+                return Texture->IsEchelonLightFriendly();
             for (INT i = 0; i < Body->Parts.ArrayNum; i++)
                 if (!Item(Body->Parts, i).Actor->HasUnsortedMaterials())
                     return 0;

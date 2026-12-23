@@ -1,5 +1,4 @@
 // zone_visibility_constructor.cpp -- a zone before the level renderer has looked into it
-// (Versus)
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "scene_list.h"
@@ -16,7 +15,7 @@ struct FZoneVisibility {
     ~FZoneVisibility() {}
 };
 
-// FZoneVisibility::FZoneVisibility, 0x135af0
+// FZoneVisibility::FZoneVisibility
 FZoneVisibility::FZoneVisibility()
 {
     Portals = AntiPortals = 0;

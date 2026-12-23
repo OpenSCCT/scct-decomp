@@ -14,10 +14,10 @@ void FUbiClient::CreateRoomFailed()
         if (Requests(i).Type == 3)
             break;
     if (i < 0) {
-        SendLeave(0, 0);
+        SendLeaveGroup(0, 0);
         return;
     }
-    SendLeave(Room.RoomId, GetLobbyId());
+    SendLeaveGroup(Room.RoomId, GetLobbyId());
     Requests(i).Timeout = appSeconds() + GMatchRequestTimeout;
     if (State == UBISTATE_Hosting) {
         INT Index = Requests.AddZeroed();

@@ -11,7 +11,6 @@ extern "C" __declspec(dllimport) int __cdecl _isnan(double);
 #pragma intrinsic(pow, sqrt)
 
 inline FLOAT appPow(FLOAT A, FLOAT B) { return (FLOAT)pow(A, B); }
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 inline INT appIsNan(double Value) { return _isnan(Value); }
 template <class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 

@@ -210,11 +210,11 @@ void clLoginCB::OnPlayerInfo( unsigned char Result, const char* First, const cha
 }
 
 // clLoginCB::OnJoinWaitModule
-void clLoginCB::OnJoinWaitModule( unsigned char Result, const char* Address, unsigned char Flag,
+void clLoginCB::OnJoinWaitModule( unsigned char Result, const char* Address, unsigned short Port,
     int Error )
 {
     if ( JoinWaitModuleCallback != 0 ) {
-        JoinWaitModuleCallback( Result, Address, Flag, Error );
+        JoinWaitModuleCallback( Result, Address, Port, Error );
     }
 }
 

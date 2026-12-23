@@ -1,6 +1,6 @@
 // Voice recipient selection and the PlayerController voice natives.
 #include "../build.h"
-#include "../actor/actor.h"
+#include "../actor/actor_partial.h"
 #include "../script/script_frame.h"
 #include "../object/field.h"
 #include "../sound/audio_subsystem.h"

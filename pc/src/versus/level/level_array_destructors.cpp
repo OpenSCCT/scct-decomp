@@ -7,12 +7,23 @@
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
 
-template <class T> void TArray<T>::Remove(INT Index, INT Count)
+// FArray from Unreal Engine 2; Remove is.
+
+template<class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Count)
 {
     for (INT i = Index; i < Index + Count; i++)
         (&(*this)(i))->~T();
     FArray::Remove(Index, Count, sizeof(T));
 }
+
+// The 0x48-byte element; destructor.
+struct FRegistrationEntry
+{
+    DWORD Fields[18];
+    ~FRegistrationEntry();
+};
+
+template class TArray<FRegistrationEntry>;
 
 struct FTransRecord {
     INT A, B, C;
@@ -23,6 +34,12 @@ template class TArray<FTransRecord>;
 
 // Scaffolding for the link, not part of the units.
 void Escape(void *);
+void Driver_ab180(TArray<FRegistrationEntry>* A)
+{
+    Escape(&GMalloc);
+    A->~TArray();
+}
+
 void Driver_0ab2a0(TArray<FTransRecord> *A, INT I, INT N)
 {
     Escape(&GMalloc);

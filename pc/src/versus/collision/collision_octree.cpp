@@ -1,5 +1,6 @@
-// octree_overlap_check.cpp -- the actors of the collision octree whose boxes meet a box
+// collision_octree.cpp -- making the collision octree, and finding the actors whose boxes meet a box
 #include "level_collision_layout.h"
+#include "../core/memory_allocator.h"
 
 UBOOL BoxesOverlap(const FBox &A, const FBox &B);
 INT GetOverlappingChildren(const FOctreeNodeBounds *Bounds, const FBox *Box, INT *Out);
@@ -39,6 +40,24 @@ void FOctreeNode::ActorOverlapCheck(FCollisionOctree *Octree, const FOctreeNodeB
     }
 }
 
+// operator new
+inline void *operator new(unsigned int Size, const TCHAR *Tag)
+{
+    return GMalloc->Malloc(Size, Tag);
+}
+
+// FCollisionOctree::FCollisionOctree
+__declspec(noinline) FCollisionOctree::FCollisionOctree()
+{
+    // an empty box: no real one is a unit wider at its lower corner
+    ChkBox.Min.X = 1.f;
+    ChkBox.Max.X = 0.f;
+    CollisionTag = 0x1fffffff;
+    RootNode = new(L"FCollisionOctree RootNode") FOctreeNode;
+}
+
+inline void *operator new(unsigned int, void *Where) { return Where; }
+
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
 void Driver_FOctreeNode_ActorOverlapCheck(FOctreeNode *Node, FCollisionOctree *Octree, const FOctreeNodeBounds *Bounds)
@@ -46,4 +65,11 @@ void Driver_FOctreeNode_ActorOverlapCheck(FOctreeNode *Node, FCollisionOctree *O
     Node[0].ActorOverlapCheck(Octree, Bounds);
     Node[1].ActorOverlapCheck(Octree, Bounds + 1);
     Escape(Octree);
+}
+
+void Driver_119860(void **Where)
+{
+    Escape(&GMalloc);
+    Escape(new(Where[0]) FCollisionOctree);
+    Escape(new(Where[1]) FCollisionOctree);
 }

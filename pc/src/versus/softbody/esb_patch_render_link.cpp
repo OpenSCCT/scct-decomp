@@ -188,7 +188,6 @@ public:
 };
 class UOwnedMaterial : public UMaterial {
 public:
-    BYTE unk_28[0x4c - 0x28];
     UMaterial *OwnerMaterial;
     DWORD Flags;
 };

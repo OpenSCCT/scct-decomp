@@ -16,14 +16,14 @@ inline void FString::Empty()
     }
 }
 
-// FUbiClient::ServiceLogonAnswered
-void FUbiClient::ServiceLogonAnswered(BYTE Result, INT Reason)
+// FUbiClient::OnLoginWaitModule
+void FUbiClient::OnLoginWaitModule(BYTE Result, INT Reason)
 {
     if (Result == UBI_RESULT_Ok) {
         if (LogonPurpose == LOGONFOR_NewPassword)
-            RequestAccountInfo(appToAnsi(*Owner->Accounts(Owner->CurrentAccount).Name, 0));
+            SendPlayerInfo(appToAnsi(*Owner->Accounts(Owner->CurrentAccount).Name, 0));
         else
-            bLobbyService = OpenLobbies(UBI_GAME_NAME, 1, 0);
+            bLobbyService = OpenLobby(UBI_GAME_NAME, 1, 0);
     } else {
         Owner->Accounts.Remove(Owner->CurrentAccount);
         if (LogonPurpose == LOGONFOR_NewPassword) {
@@ -36,8 +36,8 @@ void FUbiClient::ServiceLogonAnswered(BYTE Result, INT Reason)
     }
 }
 
-// FUbiClient::AccountChangeAnswered
-void FUbiClient::AccountChangeAnswered(BYTE Result, INT Reason)
+// FUbiClient::OnModifyUser
+void FUbiClient::OnModifyUser(BYTE Result, INT Reason)
 {
     INT Event;
     if (Result == UBI_RESULT_Ok) {

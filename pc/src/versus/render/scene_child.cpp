@@ -1,4 +1,4 @@
-// Recursive scene construction for portal and mirror rendering.
+// scene_child.cpp -- Recursive scene construction for portal and mirror rendering.
 #include "../build.h"
 #include "../object/native_class_types.h"
 #include "../core/output_device_includes.h"

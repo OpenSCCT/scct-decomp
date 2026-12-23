@@ -10,7 +10,7 @@
 #include "interface/allocator.h"
 #include <vector>
 
-// Virtual key codes. The two buttons are the library's own.
+// Virtual key codes. The buttons are the library's own.
 enum EMgmKey {
     MGMKEY_None = 0,
     MGMKEY_Backspace = 0x08,
@@ -24,7 +24,10 @@ enum EMgmKey {
     MGMKEY_Down = 0x28,
     MGMKEY_Delete = 0x7f,
     MGMKEY_ConfirmButton = 0x80,
-    MGMKEY_CancelButton = 0x81
+    MGMKEY_CancelButton = 0x81,
+    MGMKEY_EndButton = 0x82,
+    MGMKEY_HomeButton = 0x83,
+    MGMKEY_ExtraButton = 0x84
 };
 
 enum EMgmEvent {

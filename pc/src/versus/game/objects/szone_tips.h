@@ -3,7 +3,7 @@
 #define VERSUS_GAME_OBJECTS_SZONE_TIPS_H
 
 #include "../../build.h"
-#include "../../actor/actor.h"
+#include "../../actor/actor_partial.h"
 #include "../../core/containers.h"
 #include "../../core/string_no_init.h"
 

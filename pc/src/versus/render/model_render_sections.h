@@ -16,6 +16,7 @@
 #include "../core/array_empty_all.h"
 #include "../level/model_vertex.h"
 #include "../level/primitive.h"
+#include "../materials/material.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -44,21 +45,6 @@ struct FPlatformInfo {
     INT unk_78;
 };
 extern FPlatformInfo *GPlatformInfo;
-
-class UMaterial : public UObject {
-public:
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual INT MaterialUSize();
-    virtual INT MaterialVSize();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual UBOOL Slot32();
-};
 
 class UEngine : public UObject {
 public:

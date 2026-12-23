@@ -1833,6 +1833,7 @@
       "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
+      "src/versus/materials/material.h",
       "src/versus/render/actor_light_render_data_link.cpp"
     ],
     "rebuilt_symbol": "?GetLightRenderData@AActor@@QAEPAVFDynamicLight@@XZ",
@@ -1947,7 +1948,8 @@
           "src/versus/object/object_flags.h",
           "src/versus/core/output_device.h",
           "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h"
+          "src/versus/core/memory_allocator.h",
+          "src/versus/materials/material.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/dynamic_light_update_ctx.obj src/versus/render/dynamic_light_update.cpp"
       },
@@ -1976,7 +1978,7 @@
     },
     "match": {
       "bytes_sha256": "d85623ead0f7d9f4a1131bba59674bb4a3bdf451219ee59ed447c43296f013f9",
-      "inputs_sha256": "893432d0b8f2f175ae132a50cbb3c5171c8f0be9a4bdb340a9bcc2592de64901"
+      "inputs_sha256": "ae973fb73179f9db1ed76ac1d9a23adb494d3f5988902f3448e47b4bb15040c8"
     }
   },
   {
@@ -3483,7 +3485,8 @@
       "src/versus/core/output_device.h",
       "src/versus/object/property_core.h",
       "src/versus/object/script_members_actor.inl",
-      "src/versus/actor/draw_type.h"
+      "src/versus/actor/draw_type.h",
+      "src/versus/materials/material.h"
     ],
     "rebuilt_symbol": "?HasUnsortedMaterials@AActor@@QAEKXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3535,9 +3538,9 @@
         ]
       ],
       "symbols": {
-        "?Cast@?$@VAESoftBodyActor@@@@YAPAVAESoftBodyActor@@PAVUObject@@@Z": 268440432,
-        "?GEngine@@3PAVUEngine@@A": 268440577,
-        "?Cast@?$@VULodMesh@@@@YAPAVULodMesh@@PAVUObject@@@Z": 268440480
+        "?Cast@?$@VAESoftBodyActor@@@@YAPAVAESoftBodyActor@@PAVUObject@@@Z": 268440544,
+        "?GEngine@@3PAVUEngine@@A": 268440785,
+        "?Cast@?$@VULodMesh@@@@YAPAVULodMesh@@PAVUObject@@@Z": 268440592
       }
     },
     "ltcg_callees": [
@@ -3553,7 +3556,7 @@
     },
     "match": {
       "bytes_sha256": "0375f79f5e8b1344531309014463ccc002fbbae8bc0c8eb35758afde509057d3",
-      "inputs_sha256": "b26186a064a082e5f39c757e1702f8042bcb1bf4fa9825ca5057bd1583ce0834"
+      "inputs_sha256": "1d82de8b8e9b52ac84dab29c373bb32875eaf9bbf45eb0a556350151f0c32406"
     }
   },
   {
@@ -3710,13 +3713,14 @@
     "offset": 598272,
     "size": 75,
     "inputs": [
-      "src/versus/classes/actor_placement.c",
+      "src/versus/classes/class_placement.c",
+      "src/versus/core/global_context.h",
       "src/versus/object/object_records.h",
       "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_initialize_actor",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/actor_placement.obj src/versus/classes/actor_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "Stock AActor::PrivateStaticClass at RVA 0x3c52a8 is registered at RVA 0x9ed70. Its placement callback at RVA 0xae2f0 passes storage in EAX to base initializer RVA 0x92100. Installs the AActor vtable, sets members +0xc8 and +0xd4, clears four consecutive two-word records, and clears flag bit zero at +0x2e8. The full comparison includes the alignment gap before its four-iteration loop.",
     "link_bindings": {
       "_vtable_AActor": {
@@ -3726,7 +3730,7 @@
     },
     "match": {
       "bytes_sha256": "452b9dc2bb8c79c76b2f39d820bd697695aa40e132f1811e7f7d583e9a00bc74",
-      "inputs_sha256": "07db83531e5534f953f04ad16291f794d02abdcc9b270147f81cf8dd3bd75e21"
+      "inputs_sha256": "eca69c5ac98663b77993128a79ab56438637ff22531a5131e9734974e04642de"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4112,6 +4116,21 @@
     "id": "versus-cast-viewport",
     "offset": 598832,
     "size": 34,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "One instantiation of the engine's Cast template, named by the registered UClass it compares the super-class chain with.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "15ea954aeb767d5c40ac714495dfe944b4d5b58e8abfbe4e54d93e83a146b79e",
+      "inputs_sha256": "20ee49e86827bd0b8ee36e683d17ba981f25dea466d5674fee3173166d017df8"
+    },
     "inputs": [
       "src/versus/actor/actor_casts.cpp",
       "src/versus/math/engine_math.h",
@@ -4140,9 +4159,7 @@
       "src/versus/object/object_flags.h"
     ],
     "rebuilt_symbol": "?Cast@?$@VUViewport@@@@YAPAVUViewport@@PAVUObject@@@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/actor_casts_70lob1.obj src/versus/actor/actor_casts.cpp",
-    "identification": "One instantiation of the engine's Cast template, named by the registered UClass it compares the super-class chain with.",
     "link_bindings": {
       "?PrivateStaticClass@UViewport@@2VUClass@@A": {
         "va": 281790768,
@@ -4157,11 +4174,13 @@
         "?Escape@@YAXPAX@Z",
         "?PrivateStaticClass@AController@@2VUClass@@A",
         "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A",
+        "?PrivateStaticClass@AEmitter@@2VUClass@@A",
+        "?PrivateStaticClass@APawn@@2VUClass@@A",
         "?PrivateStaticClass@ULodMesh@@2VUClass@@A",
         "?PrivateStaticClass@UViewport@@2VUClass@@A"
       ],
-      "rebuilt_offset": 1264,
-      "rebuilt_address": 268439792,
+      "rebuilt_offset": 1376,
+      "rebuilt_address": 268439904,
       "fields": [
         [
           18,
@@ -4170,21 +4189,8 @@
         ]
       ],
       "symbols": {
-        "?PrivateStaticClass@UViewport@@2VUClass@@A": 268439988
+        "?PrivateStaticClass@UViewport@@2VUClass@@A": 268440198
       }
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GL",
-        "/Ob1"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "15ea954aeb767d5c40ac714495dfe944b4d5b58e8abfbe4e54d93e83a146b79e",
-      "inputs_sha256": "4a9cc02272cbd7618e680b585c1a8bf3ef5030af1ec64cdbd69a3614e8cb8ad8"
     }
   },
   {
@@ -4371,6 +4377,21 @@
     "id": "versus-cast-soft-body-actor",
     "offset": 599312,
     "size": 34,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "One instantiation of the engine's Cast template, named by the registered UClass it compares the super-class chain with.",
+    "recipe_evidence": {
+      "basis": "evidence/versus-recorded-recipe.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
+      "flags": [
+        "/O2",
+        "/GL",
+        "/Ob1"
+      ]
+    },
+    "match": {
+      "bytes_sha256": "5cc34a0bc73486181f37dd7fdf65efe026a29138004835379fc9c414c355647b",
+      "inputs_sha256": "98d101f1ae417f167b98d9186b9e6f31deffc2af04f05438cc2371cefec53dbf"
+    },
     "inputs": [
       "src/versus/actor/actor_casts.cpp",
       "src/versus/math/engine_math.h",
@@ -4399,9 +4420,7 @@
       "src/versus/object/object_flags.h"
     ],
     "rebuilt_symbol": "?Cast@?$@VAESoftBodyActor@@@@YAPAVAESoftBodyActor@@PAVUObject@@@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/actor_casts_70lob1.obj src/versus/actor/actor_casts.cpp",
-    "identification": "One instantiation of the engine's Cast template, named by the registered UClass it compares the super-class chain with.",
     "link_bindings": {
       "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A": {
         "va": 281800080,
@@ -4416,11 +4435,13 @@
         "?Escape@@YAXPAX@Z",
         "?PrivateStaticClass@AController@@2VUClass@@A",
         "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A",
+        "?PrivateStaticClass@AEmitter@@2VUClass@@A",
+        "?PrivateStaticClass@APawn@@2VUClass@@A",
         "?PrivateStaticClass@ULodMesh@@2VUClass@@A",
         "?PrivateStaticClass@UViewport@@2VUClass@@A"
       ],
-      "rebuilt_offset": 1312,
-      "rebuilt_address": 268439840,
+      "rebuilt_offset": 1424,
+      "rebuilt_address": 268439952,
       "fields": [
         [
           18,
@@ -4429,9 +4450,16 @@
         ]
       ],
       "symbols": {
-        "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A": 268439986
+        "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A": 268440194
       }
-    },
+    }
+  },
+  {
+    "id": "versus-cast-lod-mesh",
+    "offset": 599360,
+    "size": 34,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "One instantiation of the engine's Cast template, named by the registered UClass it compares the super-class chain with.",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -4442,14 +4470,9 @@
       ]
     },
     "match": {
-      "bytes_sha256": "5cc34a0bc73486181f37dd7fdf65efe026a29138004835379fc9c414c355647b",
-      "inputs_sha256": "c2b811d7f9b59b8682f242fde912e8ed3570462e84b42aff7a5e5bfd6c105e00"
-    }
-  },
-  {
-    "id": "versus-cast-lod-mesh",
-    "offset": 599360,
-    "size": 34,
+      "bytes_sha256": "e5b29c310ad09f0c36aa9bdd22ae5571ea5ff68f4113d6c04933f859a00f7825",
+      "inputs_sha256": "88331ee73235419c34d98c0f9f068786fede8c55a70e44089a2301fb6d0742d4"
+    },
     "inputs": [
       "src/versus/actor/actor_casts.cpp",
       "src/versus/math/engine_math.h",
@@ -4478,9 +4501,7 @@
       "src/versus/object/object_flags.h"
     ],
     "rebuilt_symbol": "?Cast@?$@VULodMesh@@@@YAPAVULodMesh@@PAVUObject@@@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/actor_casts_70lob1.obj src/versus/actor/actor_casts.cpp",
-    "identification": "One instantiation of the engine's Cast template, named by the registered UClass it compares the super-class chain with.",
     "link_bindings": {
       "?PrivateStaticClass@ULodMesh@@2VUClass@@A": {
         "va": 281811400,
@@ -4495,11 +4516,13 @@
         "?Escape@@YAXPAX@Z",
         "?PrivateStaticClass@AController@@2VUClass@@A",
         "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A",
+        "?PrivateStaticClass@AEmitter@@2VUClass@@A",
+        "?PrivateStaticClass@APawn@@2VUClass@@A",
         "?PrivateStaticClass@ULodMesh@@2VUClass@@A",
         "?PrivateStaticClass@UViewport@@2VUClass@@A"
       ],
-      "rebuilt_offset": 1360,
-      "rebuilt_address": 268439888,
+      "rebuilt_offset": 1472,
+      "rebuilt_address": 268440000,
       "fields": [
         [
           18,
@@ -4508,9 +4531,16 @@
         ]
       ],
       "symbols": {
-        "?PrivateStaticClass@ULodMesh@@2VUClass@@A": 268439987
+        "?PrivateStaticClass@ULodMesh@@2VUClass@@A": 268440197
       }
-    },
+    }
+  },
+  {
+    "id": "versus-cast-controller",
+    "offset": 599408,
+    "size": 34,
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "identification": "One instantiation of the engine's Cast template, named by the registered UClass it compares the super-class chain with.",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -4521,14 +4551,9 @@
       ]
     },
     "match": {
-      "bytes_sha256": "e5b29c310ad09f0c36aa9bdd22ae5571ea5ff68f4113d6c04933f859a00f7825",
-      "inputs_sha256": "7abe5cb2ddda49114f98141c9083a07a3679ad041e5fe008a70f62890ce94d92"
-    }
-  },
-  {
-    "id": "versus-cast-controller",
-    "offset": 599408,
-    "size": 34,
+      "bytes_sha256": "63997c45246ad7cbce9ec17691ca3c29920cb94521b3dbe2a7a121923f1f79f3",
+      "inputs_sha256": "ae592bf7ba3b83d0c650a95c2bfdaf5c3761ab449bfe988ccae65080b161c454"
+    },
     "inputs": [
       "src/versus/actor/actor_casts.cpp",
       "src/versus/math/engine_math.h",
@@ -4557,9 +4582,7 @@
       "src/versus/object/object_flags.h"
     ],
     "rebuilt_symbol": "?Cast@?$@VAController@@@@YAPAVAController@@PAVUObject@@@Z",
-    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/actor_casts_70lob1.obj src/versus/actor/actor_casts.cpp",
-    "identification": "One instantiation of the engine's Cast template, named by the registered UClass it compares the super-class chain with.",
     "link_bindings": {
       "?PrivateStaticClass@AController@@2VUClass@@A": {
         "va": 281832400,
@@ -4574,11 +4597,13 @@
         "?Escape@@YAXPAX@Z",
         "?PrivateStaticClass@AController@@2VUClass@@A",
         "?PrivateStaticClass@AESoftBodyActor@@2VUClass@@A",
+        "?PrivateStaticClass@AEmitter@@2VUClass@@A",
+        "?PrivateStaticClass@APawn@@2VUClass@@A",
         "?PrivateStaticClass@ULodMesh@@2VUClass@@A",
         "?PrivateStaticClass@UViewport@@2VUClass@@A"
       ],
-      "rebuilt_offset": 1408,
-      "rebuilt_address": 268439936,
+      "rebuilt_offset": 1520,
+      "rebuilt_address": 268440048,
       "fields": [
         [
           18,
@@ -4587,21 +4612,8 @@
         ]
       ],
       "symbols": {
-        "?PrivateStaticClass@AController@@2VUClass@@A": 268439985
+        "?PrivateStaticClass@AController@@2VUClass@@A": 268440193
       }
-    },
-    "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
-      "flags": [
-        "/O2",
-        "/GL",
-        "/Ob1"
-      ]
-    },
-    "match": {
-      "bytes_sha256": "63997c45246ad7cbce9ec17691ca3c29920cb94521b3dbe2a7a121923f1f79f3",
-      "inputs_sha256": "c1fc2d57353152ada2ea635cd233caf20ea088805eb6655b791b848c4e570c8b"
     }
   },
   {
@@ -4622,7 +4634,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "2ce31ac02279170457d5eb27164bcbcd97827b8aea2a3307fae23055f653c6fb"
+      "inputs_sha256": "74371c9cea1f2b86db515baaad9b0ff60907a276a2612a3fe94fb6631d399d2e"
     },
     "inputs": [
       "src/versus/classes/engine_array_member_destructors.cpp",
@@ -4657,6 +4669,7 @@
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
       "src/versus/sound/sound.h",
+      "src/versus/materials/material.h",
       "src/versus/engine/engine_array_member_users.cpp"
     ],
     "rebuilt_symbol": "??_GAActor@@UAEPAXI@Z",
@@ -4689,6 +4702,8 @@
         "??6@YAAAVFArchive@@AAV0@AAUFSphere@@@Z",
         "?AddRef@FUnknown@@UAGKXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEHAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Destroy@UObject@@UAEXXZ",
         "?Destroy@USound@@UAEXXZ",
         "?GMalloc@@3PAVFMalloc@@A",
@@ -4698,17 +4713,24 @@
         "?GetEncroachExtent@UPrimitive@@UAE?AUFVector@@PAVAActor@@@Z",
         "?GetRenderBoundingBox@UPrimitive@@UAE?AUFBox@@PBVAActor@@@Z",
         "?GetRenderBoundingSphere@UPrimitive@@UAE?AUFSphere@@PBVAActor@@@Z",
+        "?GetValidated@UMaterial@@UAEHXZ",
         "?GotoLabel@UObject@@UAEHVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEHXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEHXZ",
         "?IsPendingKill@UObject@@UAEHXZ",
+        "?IsTransparent@UMaterial@@UAEHXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?LineCheck@UPrimitive@@UAEHAAUFCheckResult@@PAVAActor@@ABUFVector@@22KK@Z",
+        "?MaterialUSize@UMaterial@@UAEHXZ",
+        "?MaterialVSize@UMaterial@@UAEHXZ",
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PointCheck@UPrimitive@@UAEHAAUFCheckResult@@PAVAActor@@ABUFVector@@2K@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
         "?PostLoad@USound@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEHPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -4718,11 +4740,16 @@
         "?Release@FUnknown@@UAGKXZ",
         "?Remove@FArray@@QAEXHHH@Z",
         "?Remove@FSArray@@QAEXHHH@Z",
+        "?RequiredUVStreams@UMaterial@@UAEEXZ",
+        "?RequiresSorting@UMaterial@@UAEHXZ",
         "?ScriptConsoleExec@UObject@@UAEHPBGAAVFOutputDevice@@PAV1@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
         "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
         "?Serialize@USound@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXH@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UseCylinderCollision@UPrimitive@@UAEHPBVAActor@@@Z",
+        "?VirtualSlot31@UMaterial@@UAEHXZ",
         "___CxxFrameHandler",
         "__except_list"
       ],
@@ -4742,7 +4769,7 @@
       ],
       "symbols": {
         "??1AActor@@UAE@XZ": 268440112,
-        "?GMalloc@@3PAVFMalloc@@A": 268441165
+        "?GMalloc@@3PAVFMalloc@@A": 268441167
       }
     },
     "ltcg_context": [
@@ -4811,6 +4838,7 @@
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
       "src/versus/sound/sound.h",
+      "src/versus/materials/material.h",
       "src/versus/engine/engine_array_member_users.cpp"
     ],
     "rebuilt_symbol": "??1AActor@@UAE@XZ",
@@ -4864,6 +4892,8 @@
         "??6@YAAAVFArchive@@AAV0@AAUFSphere@@@Z",
         "?AddRef@FUnknown@@UAGKXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEHAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Copy@UObject@@UAEXXZ",
         "?Delete@UObject@@UAEXXZ",
         "?DeleteDirectory@UObject@@UAEXXZ",
@@ -4877,19 +4907,26 @@
         "?GetFileTime@UObject@@UAEXXZ",
         "?GetRenderBoundingBox@UPrimitive@@UAE?AUFBox@@PBVAActor@@@Z",
         "?GetRenderBoundingSphere@UPrimitive@@UAE?AUFSphere@@PBVAActor@@@Z",
+        "?GetValidated@UMaterial@@UAEHXZ",
         "?GotoLabel@UObject@@UAEHVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEHXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEHXZ",
         "?IsPendingKill@UObject@@UAEHXZ",
+        "?IsTransparent@UMaterial@@UAEHXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?LineCheck@UPrimitive@@UAEHAAUFCheckResult@@PAVAActor@@ABUFVector@@22KK@Z",
         "?MakeDirectory@UObject@@UAEXXZ",
+        "?MaterialUSize@UMaterial@@UAEHXZ",
+        "?MaterialVSize@UMaterial@@UAEHXZ",
         "?Move@UObject@@UAEXXZ",
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PointCheck@UPrimitive@@UAEHAAUFCheckResult@@PAVAActor@@ABUFVector@@2K@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
         "?PostLoad@USound@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEHPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -4899,11 +4936,16 @@
         "?Release@FUnknown@@UAGKXZ",
         "?Remove@FArray@@QAEXHHH@Z",
         "?Remove@FSArray@@QAEXHHH@Z",
+        "?RequiredUVStreams@UMaterial@@UAEEXZ",
+        "?RequiresSorting@UMaterial@@UAEHXZ",
         "?ScriptConsoleExec@UObject@@UAEHPBGAAVFOutputDevice@@PAV1@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
         "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
         "?Serialize@USound@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXH@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UseCylinderCollision@UPrimitive@@UAEHPBVAActor@@@Z",
+        "?VirtualSlot31@UMaterial@@UAEHXZ",
         "___CxxFrameHandler",
         "__except_list"
       ],
@@ -4977,7 +5019,7 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$??1AActor@@UAE@XZ": 268440607,
+        "__ehhandler$??1AActor@@UAE@XZ": 268440623,
         "??_7AActor@@6B@+0x24": 268443684,
         "??1?$TArray@PAVAActor@@@@QAE@XZ": 268440080,
         "??1?$TArray@H@@QAE@XZ": 268439968,
@@ -5028,7 +5070,7 @@
     },
     "match": {
       "bytes_sha256": "b2c9f60cbc3f2ab0f4f02e7e726bf0e6a816840bc3663226d8fda9338c0c2b68",
-      "inputs_sha256": "8f0f38376676ac95b8f9d61c22813689b99255ce89c2d15b719a68a8074d012e"
+      "inputs_sha256": "74394c0127912f40b96fdfb6955fe0de0bad6ec15868e5f9a1844a3d993679f4"
     }
   },
   {
@@ -5037,14 +5079,16 @@
     "size": 13,
     "rebuilt_symbol": "@AActor_IsDeleted@4",
     "inputs": [
-      "src/versus/actor/actor_presentation.c"
+      "src/versus/actor/actor_animation_more.c",
+      "src/versus/script/vm_argument.h",
+      "src/versus/script/c_script_frame.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/actor_presentation.obj src/versus/actor/actor_presentation.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/actor_animation_more.obj src/versus/actor/actor_animation_more.c",
     "identification": "The project reflection annotations identify AActor vftable RVA 0x30bbb8. Its constructor store, table through zero-based slot 11, and the complete body at RVA 0x0926e0 agree between the locked Enhanced and Steam images. The locked runtime reflection capture records Engine.Actor.bDeleteMe at +0x2e8 mask 0x8000.",
     "match": {
       "bytes_sha256": "22c795e2d1815896e090cf5b7ab51f4091ae4904041a1bac2a278620ab28df84",
-      "inputs_sha256": "9f57eb7e2488b5334b8ffd3c8aa71c5d3cf688128f504bafe980c3ee26b6f7b2"
+      "inputs_sha256": "a25b8155617411c2e7ec56219a34a490b493dba0c1d2392aeea6ea41134f0f85"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6157,14 +6201,17 @@
     "offset": 601040,
     "size": 23,
     "inputs": [
-      "src/versus/core/mem_mark_pop.cpp",
+      "src/versus/core/mem_stack.cpp",
+      "src/versus/core/mem_stack_includes.h",
       "src/versus/core/mem_stack.h",
       "src/versus/build.h",
-      "src/unreal_types.h"
+      "src/unreal_types.h",
+      "src/versus/math/clipping_planes.h",
+      "src/versus/core/app_memzero.h"
     ],
     "rebuilt_symbol": "?Pop@FMemMark@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/mem_mark_pop_70lob1.obj src/versus/core/mem_mark_pop.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/mem_stack_70lob1.obj src/versus/core/mem_stack.cpp",
     "identification": "FMemMark::Pop: frees the chunks a memory stack gained since the mark and restores its top, name from its role.",
     "link_bindings": {
       "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z": {
@@ -6210,7 +6257,7 @@
     },
     "match": {
       "bytes_sha256": "f64611d48a96ddabbaf5fc5ace7f33038b037718cf5d7c8dab17a65cd03380f4",
-      "inputs_sha256": "2836e6e8bdd725587a00d7d5f704be880a896f6a4d203e6982e86d9e57e5245b"
+      "inputs_sha256": "ad099a8142f8a46b303fa83d487d77b0f94ef41e7e9e8872b7983b066005b9f0"
     }
   },
   {
@@ -6769,13 +6816,13 @@
     "rebuilt_symbol": "_register_engine_natives",
     "identification": "The call at VA 0x1090b357 enters this Engine registrar at VA 0x10992fa0. It installs 263 native slots in the shared VM dispatch table. The final RET precedes alignment at VA 0x1099682e.",
     "inputs": [
-      "src/versus/script/register_engine_natives.c",
+      "src/versus/script/native_registration.c",
       "src/versus/script/native_registration.h",
       "src/versus/script/c_script_frame.h",
       "src/versus/script/native_handlers.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /G6 /Gy /c /Folocal/register_engine_natives.obj src/versus/script/register_engine_natives.c",
+    "build_command": "cl /nologo /O2 /G6 /Gy /c /Folocal/native_registration.obj src/versus/script/native_registration.c",
     "link_bindings": {
       "_native_table": {
         "va": 281549272,
@@ -7848,7 +7895,7 @@
     },
     "match": {
       "bytes_sha256": "c75eee5a76695ee3195631d0d7f933237b005afe121e19cb92d4619e2d933553",
-      "inputs_sha256": "1bc7c8e2bdb8204b65c588362286e71475777031be4157a33ca400ed82ccbdc3"
+      "inputs_sha256": "816cd2bd91be2792765c45ea7113d6e425f1ce466e995781ab170b701168e43a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -8052,6 +8099,8 @@
       "src/versus/engine/travel_type.h",
       "src/versus/net/network_notify.h",
       "src/versus/engine/url.h",
+      "src/versus/engine/engine_stats_data.h",
+      "src/versus/engine/stats_data.h",
       "src/versus/core/operator_delete_users.cpp"
     ],
     "rebuilt_symbol": "?Init@UEngine@@UAEXXZ",
@@ -8614,7 +8663,7 @@
     },
     "match": {
       "bytes_sha256": "6932bb119cdc30310fb40a9f1c2ca59597280eaabd8d6586b019135d0d3dd421",
-      "inputs_sha256": "5a60496d094f743654d9675854f7688e4283f09839998f1d249fe5e319ab700f"
+      "inputs_sha256": "a8744c40d58d5ddb19afda206f69917750581152d8a6bd2a47efb901bcb5737b"
     }
   },
   {
@@ -9069,6 +9118,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/engine/engine_globals.h",
       "src/versus/render/render_globals.h"
     ],
@@ -9085,7 +9135,7 @@
     },
     "match": {
       "bytes_sha256": "72a6190db25877781e6047b36dddd24245dca50738835bc2a89459fe61335247",
-      "inputs_sha256": "ab389b356988c209f132c9f37f4c42d9b23cf9f83ddc6fed7d4ec1b9caba443e"
+      "inputs_sha256": "f6e3deaf4d269ded45e5f658732a539b2aea8239594e93111d27a91732ce6465"
     }
   },
   {
@@ -9121,6 +9171,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/engine/engine_globals.h",
       "src/versus/render/render_globals.h"
     ],
@@ -9137,7 +9188,7 @@
     },
     "match": {
       "bytes_sha256": "aee8d6446f8d5ecdc2000907536e3f6791ba13a14de7f7e1b1d139ca550b11a7",
-      "inputs_sha256": "be210e1467c9be52631ee3312027d5adc20a7144688731c57b2948d5e07b57ff"
+      "inputs_sha256": "174ae9c788c420800379d504e92b74d70285f65d9bc69c32b44d92bf08a5a087"
     }
   },
   {
@@ -9172,6 +9223,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/engine/engine_globals.h",
       "src/versus/render/render_globals.h"
     ],
@@ -9195,7 +9247,7 @@
     },
     "match": {
       "bytes_sha256": "af6497e27deb0c29b1537687d9181ad00d31f4a8c60525177739219a68e25e58",
-      "inputs_sha256": "379604c8fea819eeb896bd98ae6d38a824a438c9d9963ec49c42c61921feb555"
+      "inputs_sha256": "477a9f9bbe3045e7b1b4b8c987afafb62bc3fb95689328cd8174bc30e5aafbf5"
     }
   },
   {
@@ -9544,20 +9596,20 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?Exec@UGameEngine@@UAEKPBGAAVFOutputDevice@@@Z": 268442072,
-        "?GPlatformInfo@@3PAVUSubsystem@@A": 268441982,
-        "?StaticExec@UObject@@SAKPBGAAVFOutputDevice@@@Z": 268442006,
-        "?GCache@@3VFMemCache@@A": 268441977,
+        "__ehhandler$?Exec@UGameEngine@@UAEKPBGAAVFOutputDevice@@@Z": 268442216,
+        "?GPlatformInfo@@3PAVUSubsystem@@A": 268442126,
+        "?StaticExec@UObject@@SAKPBGAAVFOutputDevice@@@Z": 268442149,
+        "?GCache@@3VFMemCache@@A": 268442121,
         "?Exec@FMemCache@@QAEKPBGAAVFOutputDevice@@@Z": 268439552,
-        "?GExec@@3PAVFExec@@A": 268441979,
-        "?GStatGraph@@3PAVFStatGraph@@A": 268441981,
+        "?GExec@@3PAVFExec@@A": 268442123,
+        "?GStatGraph@@3PAVFStatGraph@@A": 268442125,
         "?Exec@FStatGraph@@QAEKPBGAAVFOutputDevice@@@Z": 268439712,
         "?TEXT_VER@@3QBGB": 268447844,
-        "?ParseCommand@@YAKPAPBGPBG@Z": 268440992,
+        "?ParseCommand@@YAKPAPBGPBG@Z": 268441136,
         "?TEXT_VerFormat@@3QBGB": 268447852,
-        "?Printf@FString@@SA?AV1@PBGZZ": 268441994,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268442137,
         "?Log@FOutputDevice@@QAEXABVFString@@@Z": 268440592,
-        "??1FString@@QAE@XZ": 268441968,
+        "??1FString@@QAE@XZ": 268442112,
         "?TEXT_FLUSH@@3QBGB": 268447868,
         "?TEXT_FlushedEngineCaches@@3QBGB": 268447880,
         "?Log@FOutputDevice@@QAEXPBG@Z": 268440512
@@ -9575,7 +9627,7 @@
     },
     "match": {
       "bytes_sha256": "d1abf60ae1fcd0eb0d80fc4cc081764472045b3206bd2e9b9d7561d9bac037a3",
-      "inputs_sha256": "899f84e6745dba7255c37d18e20833b14a405ebb3aa0dd70891abf9d3592348e"
+      "inputs_sha256": "7429d9b6a99e3b314411ef949937e3df0e97517e147267a4174126d37772c56b"
     },
     "ltcg_callees": [
       "versus-outputdevice-log",
@@ -10844,7 +10896,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -10855,7 +10907,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -10872,7 +10924,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -10919,7 +10971,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "554f56cfde8869a7fc37f57440b986a9d23eb07d783b62c4d63874e3d5331912"
+      "inputs_sha256": "cff45faef73a47cab78df2b7b9878f5e5df4d5e60179ccada202039c58ad0a2f"
     }
   },
   {
@@ -10945,7 +10997,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -10956,7 +11008,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -10973,7 +11025,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -11028,7 +11080,7 @@
     },
     "match": {
       "bytes_sha256": "25ab35b9103911671b5c85fa9ad962e2c44ea288fddae99aff6b4fbb6761c97b",
-      "inputs_sha256": "5b060e8520933ab75d27b59a52c1863fdae366848362dd27ae6ca9b161da5605"
+      "inputs_sha256": "0a8741a62668fa79df5c450c67d9315e62411adfac97a9f9975baf1affa7d242"
     }
   },
   {
@@ -11036,7 +11088,7 @@
     "offset": 619456,
     "size": 33,
     "inputs": [
-      "src/versus/classes/subsystem_destructors.cpp",
+      "src/versus/classes/multibase_object_destructors.cpp",
       "src/versus/build.h",
       "src/versus/object/subsystem_includes.h",
       "src/versus/object/object_unmerged.h",
@@ -11048,22 +11100,24 @@
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
       "src/versus/object/subsystem.h",
-      "src/versus/core/memory_operators.h",
+      "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/core/exec.h",
+      "src/versus/core/memory_operators.h",
       "src/versus/object/object_destroy.h"
     ],
-    "rebuilt_symbol": "??_GUSubsystem_c0ba20@@UAEPAXI@Z",
+    "rebuilt_symbol": "??_GUEngine@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/subsystem_destructors_71gx.obj src/versus/classes/subsystem_destructors.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/multibase_object_destructors_71gx.obj src/versus/classes/multibase_object_destructors.cpp",
     "identification": "The read-only pointer at RVA 0x30ba2c resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
     "link_bindings": {
-      "??1USubsystem_c0ba20@@UAE@XZ": {
-        "va": 278492144,
-        "basis": "Retail operand at the same position of the complete function."
-      },
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 281492464,
         "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1UEngine@@UAE@XZ": {
+        "va": 278492144,
+        "basis": "The address that every other unit records for this symbol."
       }
     },
     "recipe_evidence": {
@@ -11077,7 +11131,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "ca336dd5637c8f7c4d1d5cf84a448c259cd8e2de2a6cbeba465a287d383d1658"
+      "inputs_sha256": "6cf270b99e2098f15eb230105b86a482227afc9158fb729acdc7105d7624ccd1"
     }
   },
   {
@@ -11085,48 +11139,7 @@
     "offset": 619504,
     "size": 116,
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/subsystem_destructors.obj src/versus/classes/subsystem_destructors.cpp",
-    "inputs": [
-      "src/versus/classes/subsystem_destructors.cpp",
-      "src/versus/build.h",
-      "src/versus/object/subsystem_includes.h",
-      "src/versus/object/object_unmerged.h",
-      "src/unreal_types.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
-      "src/versus/object/object.h",
-      "src/versus/core/unknown.h",
-      "src/versus/object/object_flags.h",
-      "src/versus/core/output_device.h",
-      "src/versus/object/subsystem.h",
-      "src/versus/core/memory_operators.h",
-      "src/versus/core/memory_allocator.h",
-      "src/versus/object/object_destroy.h"
-    ],
-    "rebuilt_symbol": "??1USubsystem_c0ba20@@UAE@XZ",
     "identification": "Destructor at 0x973f0 of a class that derives from a subsystem class and from a second base with one vtable pointer at 0x28: it stores both vtables, runs the inlined UObject::ConditionalDestroy and calls the parent destructor. Copy 1 of 5, identical apart from the two vtables, the parent destructor and the frame handler. The matched USubsystem::~USubsystem at 0xcac0 is the parent destructor of the copies at 0x973f0, 0x16a9f0 and 0x2084e0; the copies at 0xa8020 and 0x1835a0 call other parent destructors, at 0xa7f60 and 0xef740, which are not matched. The classes are not identified: every copy is rebuilt from one placeholder class, USubsystem_c0ba20, named after the vtable address of the first copy, and its second base is a guess at the engine FExec. Microsoft C/C++ 13.00.9466 emits the same 116 bytes with the same command, so the compiler cannot be told apart and the unit stays a candidate.",
-    "link_bindings": {
-      "__ehhandler$??1USubsystem_c0ba20@@UAE@XZ": {
-        "va": 280807832,
-        "basis": "The frame handler of this copy, read from the operand of the second push of the function; it loads the FuncInfo of this copy and jumps to __CxxFrameHandler."
-      },
-      "__except_list": {
-        "va": 0,
-        "basis": "The x86 C runtime defines __except_list as the absolute zero offset of the thread exception chain read and written through FS."
-      },
-      "??_7USubsystem_c0ba20@@6BUSubsystem@@@": {
-        "va": 281066016,
-        "basis": "Read from the store to the start of the object in this copy: the primary vtable of the class this copy destroys. The devirtualized Destroy call reads the slot at 0x24 of the same table."
-      },
-      "??_7USubsystem_c0ba20@@6BFSubsystemBase_c0bae0@@@": {
-        "va": 281066208,
-        "basis": "Read from the store at 0x28 of the object in this copy: the vtable of the second base of the class this copy destroys."
-      },
-      "??1USubsystem@@UAE@XZ": {
-        "va": 277924544,
-        "basis": "Read from the call operand of this copy: the destructor of the parent class. For the copies at 0x973f0, 0x16a9f0 and 0x2084e0 it is the matched USubsystem::~USubsystem at 0xcac0; the copies at 0xa8020 and 0x1835a0 call the destructors of other parent classes, at 0xa7f60 and 0xef740."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -11138,7 +11151,50 @@
     },
     "match": {
       "bytes_sha256": "d71a1fbb090241128247d901c0661bbff7aa9b5eeadd074d25e9ed2759ebf684",
-      "inputs_sha256": "ab5c623224b493dcafca159b0bda1867c51e0f26f2061b7c70abc592920816aa"
+      "inputs_sha256": "875509f4d1272dea5dbe674a6ddf04e59d86aaa314ff94f2fa4d3f95ea4b9a9b"
+    },
+    "inputs": [
+      "src/versus/classes/multibase_object_destructors.cpp",
+      "src/versus/build.h",
+      "src/versus/object/subsystem_includes.h",
+      "src/versus/object/object_unmerged.h",
+      "src/unreal_types.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/object/subsystem.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/memory_allocator.h",
+      "src/versus/core/exec.h",
+      "src/versus/core/memory_operators.h",
+      "src/versus/object/object_destroy.h"
+    ],
+    "rebuilt_symbol": "??1UEngine@@UAE@XZ",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/multibase_object_destructors_71gx.obj src/versus/classes/multibase_object_destructors.cpp",
+    "link_bindings": {
+      "__ehhandler$??1UEngine@@UAE@XZ": {
+        "va": 280807832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UEngine@@6BUSubsystem@@@": {
+        "va": 281066016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UEngine@@6BFExec@@@": {
+        "va": 281066208,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1USubsystem@@UAE@XZ": {
+        "va": 277924544,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -11248,7 +11304,8 @@
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
       "src/versus/object/object_unmerged.h",
-      "src/versus/math/core_math.h"
+      "src/versus/math/core_math.h",
+      "src/versus/materials/material.h"
     ],
     "rebuilt_symbol": "?ClearFallbacks@UMaterial@@SAXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11305,7 +11362,7 @@
     },
     "match": {
       "bytes_sha256": "d7afe4118dd6732417b0edfbd6b8c194a4ce78ce9728a83ef5f70a2490f10eea",
-      "inputs_sha256": "44e02cba19db2b12382af4151fa66e851748fa88c8f24d29460c9cd224ebb867"
+      "inputs_sha256": "901dc0dcdc8e31e85e30904dab425c3806bf82680d5d80fb9cc6bb005f39ce07"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11461,7 +11518,8 @@
       "src/versus/core/array_count.h",
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
-      "src/versus/core/lazy_array_unload.h"
+      "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h"
     ],
     "rebuilt_symbol": "?IsTransparent@UShader@@UAEKXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11477,7 +11535,7 @@
     },
     "match": {
       "bytes_sha256": "00a81309ff8291e41c95575508b727d3bdc56db405c3eaac3f0d3d8ab36a7f0b",
-      "inputs_sha256": "5ac9b9224e700a485a3cf150029583836248696afcf38979b24ebcfe8dc6d7c5"
+      "inputs_sha256": "ea31243065af1b54e704eba23f9f0278827191971423936d5f031b3c38dda303"
     }
   },
   {
@@ -11599,9 +11657,10 @@
       "src/versus/object/object.h",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/object/property_core.h"
+      "src/versus/object/property_core.h",
+      "src/versus/materials/material.h"
     ],
-    "rebuilt_symbol": "?VirtualSlot32@UShader@@UAEKXZ",
+    "rebuilt_symbol": "?IsEchelonLightFriendly@UShader@@UAEKXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/shader_bitmap_diffuse_70l.obj src/versus/materials/shader_bitmap_diffuse.cpp",
     "identification": "UShader's override of the UMaterial virtual in slot 32; the vtable is the one of versus_lit_specular_has_fallback and the members are the script's Diffuse, Opacity and OutputBlending. The slot has no recovered name; ShowsOneBitmap and FindModifier are invented.",
@@ -11624,12 +11683,15 @@
         "?Driver_Shader@@YAXPAX@Z"
       ],
       "stubs": [
+        "??1UMaterial@@UAE@XZ",
         "??1UObject@@UAE@XZ",
         "??3@YAXPAX@Z",
         "?AddCppProperty@UMaterial@@UAEXXZ",
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Copy@UObject@@UAEXXZ",
         "?Delete@UObject@@UAEXXZ",
         "?DeleteDirectory@UObject@@UAEXXZ",
@@ -11637,10 +11699,14 @@
         "?Escape@@YAXPAX@Z",
         "?GetFileTime@UObject@@UAEXXZ",
         "?GetOwnerClass@UMaterial@@UAEXXZ",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -11649,6 +11715,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?PrivateStaticClass@UBitmapMaterial@@2VUClass@@A",
         "?PrivateStaticClass@UModifier@@2VUClass@@A",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
@@ -11661,17 +11728,12 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
         "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEKXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ"
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
+        "__fltused"
       ],
       "rebuilt_offset": 1072,
       "rebuilt_address": 268439600,
@@ -11698,9 +11760,9 @@
         ]
       ],
       "symbols": {
-        "?PrivateStaticClass@UBitmapMaterial@@2VUClass@@A": 268439897,
+        "?PrivateStaticClass@UBitmapMaterial@@2VUClass@@A": 268439921,
         "?FindModifier@@YAPAVUModifier@@PAVUObject@@@Z": 268439552,
-        "?PrivateStaticClass@UModifier@@2VUClass@@A": 268439898
+        "?PrivateStaticClass@UModifier@@2VUClass@@A": 268439922
       }
     },
     "recipe_evidence": {
@@ -11713,7 +11775,7 @@
     },
     "match": {
       "bytes_sha256": "9585b69f3efd8d8aad25a567b7179398b1932d2084ca4a0e4d4d802b1732e52f",
-      "inputs_sha256": "5eaf96be229badb40bd370234cf1b058504ce03616344e0fd0a1a345b9729676"
+      "inputs_sha256": "44325946ba5af11629cfe7288f66c230e61438529a4982e033be7c71603883b8"
     }
   },
   {
@@ -12002,7 +12064,16 @@
       "src/versus/materials/fade_color.cpp",
       "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus/math/core_math.h"
+      "src/versus/math/core_math.h",
+      "src/versus/materials/material.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "?GetColor@UFadeColor@@UAE?AUFColor@@M@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -12043,35 +12114,68 @@
         "?Driver_FadeColor@@YAXPAX@Z"
       ],
       "stubs": [
+        "??1UMaterial@@UAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?AddRef@FUnknown@@UAGKXZ",
+        "?AddRef@UMaterial@@UAEXXZ",
+        "?CallFunction@UMaterial@@UAEXXZ",
+        "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
+        "?Destroy@UMaterial@@UAEXXZ",
+        "?Destroy@UObject@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GetColor@UConstantMaterial@@UAE?AUFColor@@M@Z",
-        "?Sink@@YAXPAUFColor@@@Z",
-        "?VirtualSlot0@UMaterial@@UAEXXZ",
-        "?Serialize@UMaterial@@UAEXXZ",
-        "?VirtualSlot11@UMaterial@@UAEXXZ",
-        "?GotoState@UMaterial@@UAEXXZ",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UMaterial@@UAEXXZ",
+        "?GotoLabel@UObject@@UAEKVFName@@@Z",
+        "?GotoState@UMaterial@@UAEXXZ",
+        "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UMaterial@@UAEXXZ",
-        "?ShutdownAfterError@UMaterial@@UAEXXZ",
-        "?PostEditChange@UMaterial@@UAEXXZ",
-        "?VirtualSlot17@UMaterial@@UAEXXZ",
-        "?ScriptConsoleExec@UMaterial@@UAEXXZ",
-        "?Register@UMaterial@@UAEXXZ",
-        "?VirtualSlot1@UMaterial@@UAEXXZ",
+        "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
+        "?IsPendingKill@UMaterial@@UAEXXZ",
+        "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UMaterial@@UAEXXZ",
-        "?VirtualSlot21@UMaterial@@UAEXXZ",
-        "?CheckCircularReferences@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot2@UMaterial@@UAEXXZ",
-        "?VirtualSlot3@UMaterial@@UAEXXZ",
-        "?ProcessEvent@UMaterial@@UAEXXZ",
-        "?ProcessDelegate@UMaterial@@UAEXXZ",
-        "?ProcessState@UMaterial@@UAEXXZ",
-        "?ProcessRemoteFunction@UMaterial@@UAEXXZ",
+        "?LanguageChange@UObject@@UAEXXZ",
+        "?MaterialUSize@UMaterial@@UAEHXZ",
+        "?MaterialVSize@UMaterial@@UAEHXZ",
+        "?NetDirty@UMaterial@@UAEXXZ",
+        "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
+        "?PostEditChange@UMaterial@@UAEXXZ",
+        "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UMaterial@@UAEXXZ",
-        "?Destroy@UMaterial@@UAEXXZ",
+        "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
+        "?ProcessDelegate@UMaterial@@UAEXXZ",
+        "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
+        "?ProcessEvent@UMaterial@@UAEXXZ",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?ProcessRemoteFunction@UMaterial@@UAEXXZ",
+        "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
+        "?ProcessState@UMaterial@@UAEXXZ",
+        "?ProcessState@UObject@@UAEXM@Z",
+        "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
+        "?QueryInterface@UMaterial@@UAEXXZ",
+        "?Register@UMaterial@@UAEXXZ",
+        "?Register@UObject@@UAEXXZ",
+        "?Release@FUnknown@@UAGKXZ",
+        "?Release@UMaterial@@UAEXXZ",
+        "?RequiredUVStreams@UMaterial@@UAEEXZ",
+        "?RequiresSorting@UMaterial@@UAEKXZ",
+        "?ScriptConsoleExec@UMaterial@@UAEXXZ",
+        "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
+        "?ShutdownAfterError@UMaterial@@UAEXXZ",
+        "?ShutdownAfterError@UObject@@UAEXXZ",
+        "?Sink@@YAXPAUFColor@@@Z",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
+        "?VirtualSlot3@UMaterial@@UAEXXZ",
         "__ftol2",
         "__imp__floor"
       ],
@@ -12150,13 +12254,13 @@
         ]
       ],
       "symbols": {
-        "__real@3fc90fdb": 268443768,
-        "__real@3f800000": 268443764,
-        "__real@3f000000": 268443760,
-        "?Brighten@FColor@@QBE?AU1@M@Z": 268439904,
-        "??HFColor@@QBE?AU0@U0@@Z": 268440208,
-        "__imp__floor": 268440462,
-        "__ftol2": 268440461
+        "__real@3fc90fdb": 268443804,
+        "__real@3f800000": 268443800,
+        "__real@3f000000": 268443796,
+        "?Brighten@FColor@@QBE?AU1@M@Z": 268439952,
+        "??HFColor@@QBE?AU0@U0@@Z": 268440256,
+        "__imp__floor": 268440522,
+        "__ftol2": 268440521
       },
       "constants": {
         "__real@3fc90fdb": 4,
@@ -12178,7 +12282,7 @@
     },
     "match": {
       "bytes_sha256": "8f5eae2b7956f65adac1d44b534e4eeadd1a8b3175826a7c0c893111e9eec580",
-      "inputs_sha256": "dfa3ec25dd2ab920f54ececf4781de8103326bea16ae57dffe3e08026f46c351"
+      "inputs_sha256": "a5e538117a4da9b8fd357fda0bfab4f94675b25c3831e0e52c6171f22a9d3282"
     }
   },
   {
@@ -12353,7 +12457,16 @@
       "src/versus/materials/tex_triggered_matrix.cpp",
       "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus/math/core_math.h"
+      "src/versus/math/core_math.h",
+      "src/versus/materials/material.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "?GetMatrix@UTexPannerTriggered@@UAEPAUFMatrix@@M@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -12374,36 +12487,69 @@
         "?Driver_TriggeredTextures@@YAXPAX@Z"
       ],
       "stubs": [
+        "??1UMaterial@@UAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?AddRef@FUnknown@@UAGKXZ",
+        "?AddRef@UMaterial@@UAEXXZ",
+        "?CallFunction@UMaterial@@UAEXXZ",
+        "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
+        "?Destroy@UMaterial@@UAEXXZ",
+        "?Destroy@UObject@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GetMatrix@UTexModifier@@UAEPAUFMatrix@@M@Z",
         "?GetMatrix@UTexOscillator@@UAEPAUFMatrix@@M@Z",
         "?GetMatrix@UTexPanner@@UAEPAUFMatrix@@M@Z",
-        "?VirtualSlot0@UMaterial@@UAEXXZ",
-        "?Serialize@UMaterial@@UAEXXZ",
-        "?VirtualSlot11@UMaterial@@UAEXXZ",
-        "?GotoState@UMaterial@@UAEXXZ",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UMaterial@@UAEXXZ",
+        "?GotoLabel@UObject@@UAEKVFName@@@Z",
+        "?GotoState@UMaterial@@UAEXXZ",
+        "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UMaterial@@UAEXXZ",
-        "?ShutdownAfterError@UMaterial@@UAEXXZ",
-        "?PostEditChange@UMaterial@@UAEXXZ",
-        "?VirtualSlot17@UMaterial@@UAEXXZ",
-        "?ScriptConsoleExec@UMaterial@@UAEXXZ",
-        "?Register@UMaterial@@UAEXXZ",
-        "?VirtualSlot1@UMaterial@@UAEXXZ",
+        "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
+        "?IsPendingKill@UMaterial@@UAEXXZ",
+        "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UMaterial@@UAEXXZ",
-        "?VirtualSlot21@UMaterial@@UAEXXZ",
-        "?CheckCircularReferences@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot2@UMaterial@@UAEXXZ",
-        "?VirtualSlot3@UMaterial@@UAEXXZ",
-        "?ProcessEvent@UMaterial@@UAEXXZ",
-        "?ProcessDelegate@UMaterial@@UAEXXZ",
-        "?ProcessState@UMaterial@@UAEXXZ",
-        "?ProcessRemoteFunction@UMaterial@@UAEXXZ",
+        "?LanguageChange@UObject@@UAEXXZ",
+        "?MaterialUSize@UMaterial@@UAEHXZ",
+        "?MaterialVSize@UMaterial@@UAEHXZ",
+        "?NetDirty@UMaterial@@UAEXXZ",
+        "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
+        "?PostEditChange@UMaterial@@UAEXXZ",
+        "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UMaterial@@UAEXXZ",
-        "?Destroy@UMaterial@@UAEXXZ",
+        "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
+        "?ProcessDelegate@UMaterial@@UAEXXZ",
+        "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
+        "?ProcessEvent@UMaterial@@UAEXXZ",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?ProcessRemoteFunction@UMaterial@@UAEXXZ",
+        "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
+        "?ProcessState@UMaterial@@UAEXXZ",
+        "?ProcessState@UObject@@UAEXM@Z",
+        "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
+        "?QueryInterface@UMaterial@@UAEXXZ",
+        "?Register@UMaterial@@UAEXXZ",
+        "?Register@UObject@@UAEXXZ",
+        "?Release@FUnknown@@UAGKXZ",
+        "?Release@UMaterial@@UAEXXZ",
+        "?RequiredUVStreams@UMaterial@@UAEEXZ",
+        "?RequiresSorting@UMaterial@@UAEKXZ",
+        "?ScriptConsoleExec@UMaterial@@UAEXXZ",
+        "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
+        "?ShutdownAfterError@UMaterial@@UAEXXZ",
+        "?ShutdownAfterError@UObject@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
+        "?VirtualSlot3@UMaterial@@UAEXXZ",
         "__fltused"
       ],
       "rebuilt_offset": 1024,
@@ -12436,8 +12582,8 @@
         ]
       ],
       "symbols": {
-        "__real@00000000": 268443868,
-        "?GetMatrix@UTexPanner@@UAEPAUFMatrix@@M@Z": 268439939
+        "__real@00000000": 268443936,
+        "?GetMatrix@UTexPanner@@UAEPAUFMatrix@@M@Z": 268440030
       },
       "constants": {
         "__real@00000000": 4
@@ -12453,7 +12599,7 @@
     },
     "match": {
       "bytes_sha256": "1b227d648291e67259bb9197cba8b46b8c5af8e2e36f906df4d19ce10dcffa66",
-      "inputs_sha256": "6b4a1e0eba483014f4a8df5211eed2d8f4f17fb47792dbf92331de4015330cb3"
+      "inputs_sha256": "5acbbcdb2051ebc686ca42cc231a69a45cb0fab51556bda298dc5d84c3ad8cdc"
     }
   },
   {
@@ -12465,6 +12611,15 @@
       "src/versus/build.h",
       "src/unreal_types.h",
       "src/versus/math/core_math.h",
+      "src/versus/materials/material.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/memory_allocator.h",
       "src/versus/core/program_size_link.cpp"
     ],
     "rebuilt_symbol": "?GetMatrix@UTexPanner@@UAEPAUFMatrix@@M@Z",
@@ -12563,7 +12718,7 @@
     },
     "match": {
       "bytes_sha256": "dbdb816bb98ce13a9eec30cd60491280adb438fee4e737a8b1b8a1fb901b2119",
-      "inputs_sha256": "fe9bf6c55258900289d9faaecdada8c82f3e6a50048bbfabe8b219423e792c32"
+      "inputs_sha256": "95122eb3549152197078db98c8cd3228d9aafb38d780a5cbe7e199f2ecea9b0f"
     },
     "ltcg_context": [
       {
@@ -12584,6 +12739,15 @@
       "src/versus/build.h",
       "src/unreal_types.h",
       "src/versus/math/core_math.h",
+      "src/versus/materials/material.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/memory_allocator.h",
       "src/versus/core/program_size_link.cpp"
     ],
     "rebuilt_symbol": "?GetMatrix@UTexFriendlyPanner@@UAEPAUFMatrix@@M@Z",
@@ -12654,7 +12818,7 @@
     },
     "match": {
       "bytes_sha256": "ce9f2683811e820452b4a800567cf704ae4e5f005e3b7f8c594fa327dc1ca427",
-      "inputs_sha256": "a7a8df9027fdb0a11fd891aa2426d76157099db3ed824352fc73c47030598e76"
+      "inputs_sha256": "b23ea8fc14e314584f8d48ef702dccae87480dda20f6dcaf5ddf4f6373c01dea"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -12683,6 +12847,15 @@
       "src/versus/build.h",
       "src/unreal_types.h",
       "src/versus/math/core_math.h",
+      "src/versus/materials/material.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/memory_allocator.h",
       "src/versus/core/program_size_link.cpp"
     ],
     "rebuilt_symbol": "?GetMatrix@UTexScaler@@UAEPAUFMatrix@@M@Z",
@@ -12738,7 +12911,7 @@
     },
     "match": {
       "bytes_sha256": "0a0a934586a66af35ba2bab4ef71b8e77dcad88dc381edecf36aca3eac442166",
-      "inputs_sha256": "798d0c0fe31874eb059c2dab9022aad3a7fc52f7d88fccdcbeb2683cfdccd48f"
+      "inputs_sha256": "91a8b427fab66ef8e26007b0b49b2606eedd8c6186bfabee470465f17f8720b0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -12767,6 +12940,15 @@
       "src/versus/build.h",
       "src/unreal_types.h",
       "src/versus/math/core_math.h",
+      "src/versus/materials/material.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/memory_allocator.h",
       "src/versus/core/program_size_link.cpp"
     ],
     "rebuilt_symbol": "?GetMatrix@UTexRotator@@UAEPAUFMatrix@@M@Z",
@@ -12962,7 +13144,7 @@
     },
     "match": {
       "bytes_sha256": "e384866ead7f5c6ad759d772696b105e56790f0e3db75cfa794ce29ba45c85d4",
-      "inputs_sha256": "5fb841fc096015fe5629fd83d2bdecf3747e4ba206defa9c26ac713286820f0b"
+      "inputs_sha256": "f07c77af1c71c0eb8a4a60ec04fda3c9c941edd45e754efb5e13ae18c50a5b93"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -12990,7 +13172,16 @@
       "src/versus/materials/tex_triggered_matrix.cpp",
       "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus/math/core_math.h"
+      "src/versus/math/core_math.h",
+      "src/versus/materials/material.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "?GetMatrix@UTexOscillatorTriggered@@UAEPAUFMatrix@@M@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13011,36 +13202,69 @@
         "?Driver_TriggeredTextures@@YAXPAX@Z"
       ],
       "stubs": [
+        "??1UMaterial@@UAE@XZ",
+        "??1UObject@@UAE@XZ",
+        "??3@YAXPAX@Z",
+        "?AddRef@FUnknown@@UAGKXZ",
+        "?AddRef@UMaterial@@UAEXXZ",
+        "?CallFunction@UMaterial@@UAEXXZ",
+        "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
+        "?Destroy@UMaterial@@UAEXXZ",
+        "?Destroy@UObject@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?GetMatrix@UTexModifier@@UAEPAUFMatrix@@M@Z",
         "?GetMatrix@UTexOscillator@@UAEPAUFMatrix@@M@Z",
         "?GetMatrix@UTexPanner@@UAEPAUFMatrix@@M@Z",
-        "?VirtualSlot0@UMaterial@@UAEXXZ",
-        "?Serialize@UMaterial@@UAEXXZ",
-        "?VirtualSlot11@UMaterial@@UAEXXZ",
-        "?GotoState@UMaterial@@UAEXXZ",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UMaterial@@UAEXXZ",
+        "?GotoLabel@UObject@@UAEKVFName@@@Z",
+        "?GotoState@UMaterial@@UAEXXZ",
+        "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UMaterial@@UAEXXZ",
-        "?ShutdownAfterError@UMaterial@@UAEXXZ",
-        "?PostEditChange@UMaterial@@UAEXXZ",
-        "?VirtualSlot17@UMaterial@@UAEXXZ",
-        "?ScriptConsoleExec@UMaterial@@UAEXXZ",
-        "?Register@UMaterial@@UAEXXZ",
-        "?VirtualSlot1@UMaterial@@UAEXXZ",
+        "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
+        "?IsPendingKill@UMaterial@@UAEXXZ",
+        "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UMaterial@@UAEXXZ",
-        "?VirtualSlot21@UMaterial@@UAEXXZ",
-        "?CheckCircularReferences@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot2@UMaterial@@UAEXXZ",
-        "?VirtualSlot3@UMaterial@@UAEXXZ",
-        "?ProcessEvent@UMaterial@@UAEXXZ",
-        "?ProcessDelegate@UMaterial@@UAEXXZ",
-        "?ProcessState@UMaterial@@UAEXXZ",
-        "?ProcessRemoteFunction@UMaterial@@UAEXXZ",
+        "?LanguageChange@UObject@@UAEXXZ",
+        "?MaterialUSize@UMaterial@@UAEHXZ",
+        "?MaterialVSize@UMaterial@@UAEHXZ",
+        "?NetDirty@UMaterial@@UAEXXZ",
+        "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
+        "?PostEditChange@UMaterial@@UAEXXZ",
+        "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UMaterial@@UAEXXZ",
-        "?Destroy@UMaterial@@UAEXXZ",
+        "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
+        "?ProcessDelegate@UMaterial@@UAEXXZ",
+        "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
+        "?ProcessEvent@UMaterial@@UAEXXZ",
+        "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
+        "?ProcessRemoteFunction@UMaterial@@UAEXXZ",
+        "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
+        "?ProcessState@UMaterial@@UAEXXZ",
+        "?ProcessState@UObject@@UAEXM@Z",
+        "?QueryInterface@FUnknown@@UAGKABUFGuid@@PAPAX@Z",
+        "?QueryInterface@UMaterial@@UAEXXZ",
+        "?Register@UMaterial@@UAEXXZ",
+        "?Register@UObject@@UAEXXZ",
+        "?Release@FUnknown@@UAGKXZ",
+        "?Release@UMaterial@@UAEXXZ",
+        "?RequiredUVStreams@UMaterial@@UAEEXZ",
+        "?RequiresSorting@UMaterial@@UAEKXZ",
+        "?ScriptConsoleExec@UMaterial@@UAEXXZ",
+        "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
+        "?ShutdownAfterError@UMaterial@@UAEXXZ",
+        "?ShutdownAfterError@UObject@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
+        "?VirtualSlot3@UMaterial@@UAEXXZ",
         "__fltused"
       ],
       "rebuilt_offset": 1168,
@@ -13073,8 +13297,8 @@
         ]
       ],
       "symbols": {
-        "__real@00000000": 268443868,
-        "?GetMatrix@UTexOscillator@@UAEPAUFMatrix@@M@Z": 268439938
+        "__real@00000000": 268443936,
+        "?GetMatrix@UTexOscillator@@UAEPAUFMatrix@@M@Z": 268440029
       },
       "constants": {
         "__real@00000000": 4
@@ -13090,7 +13314,7 @@
     },
     "match": {
       "bytes_sha256": "b95fcf8bb49e4c644cc359ec59e0984506749333cd8df62678489cb236650eb7",
-      "inputs_sha256": "f892edb8f6e110cc0a682d5269c78c563d01a97bb478c6c969a93674b80c538d"
+      "inputs_sha256": "d2c7f25b2eae2a14db4c6ab5cc6035533b03a72c04c1bb375874e79be135c15b"
     }
   },
   {
@@ -13806,7 +14030,8 @@
       "src/versus/core/output_device.h",
       "src/versus/object/property_core.h",
       "src/versus/math/core_math_functions.h",
-      "src/versus/engine/engine_globals.h"
+      "src/versus/engine/engine_globals.h",
+      "src/versus/materials/material.h"
     ],
     "rebuilt_symbol": "?PreSetMaterial@UMaterialSequence@@UAEXM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13885,6 +14110,7 @@
       "stubs": [
         "??1?$TArray@UFMaterialSequenceItem@@@@QAE@XZ",
         "??1FArray@@QAE@XZ",
+        "??1UMaterial@@UAE@XZ",
         "??1UObject@@UAE@XZ",
         "??3@YAXPAX@Z",
         "?Add@FArray@@QAEHHH@Z",
@@ -13893,6 +14119,7 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
         "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Copy@UObject@@UAEXXZ",
         "?Delete@UObject@@UAEXXZ",
@@ -13903,10 +14130,14 @@
         "?GGlobalTempObjects@@3PAVUGlobalTempObjects@@A",
         "?GObjTransientPkg@UObject@@2PAV1@A",
         "?GetFileTime@UObject@@UAEXXZ",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -13928,16 +14159,12 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
         "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEKXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "__fltused",
         "__ftol2",
         "__imp__floor"
@@ -14123,19 +14350,19 @@
       ],
       "symbols": {
         "__real@00000000": 268443796,
-        "__imp__floor": 268440473,
-        "__ftol2": 268440472,
+        "__imp__floor": 268440491,
+        "__ftol2": 268440490,
         "?GFadeColor@@3PAVUConstantColor@@A": 268447748,
-        "?GError@@3PAVFOutputDevice@@A": 268440432,
-        "?GObjTransientPkg@UObject@@2PAV1@A": 268440434,
-        "?PrivateStaticClass@UConstantColor@@2VUClass@@A": 268440450,
-        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": 268440463,
-        "?PrivateStaticClass@UConstantColor@@2VUClass@@A+0x104": 268440710,
-        "?GGlobalTempObjects@@3PAVUGlobalTempObjects@@A": 268440433,
-        "?Add@FObjectPointerArray@@QAEHHH@Z": 268440420,
+        "?GError@@3PAVFOutputDevice@@A": 268440450,
+        "?GObjTransientPkg@UObject@@2PAV1@A": 268440452,
+        "?PrivateStaticClass@UConstantColor@@2VUClass@@A": 268440472,
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": 268440487,
+        "?PrivateStaticClass@UConstantColor@@2VUClass@@A+0x104": 268440732,
+        "?GGlobalTempObjects@@3PAVUGlobalTempObjects@@A": 268440451,
+        "?Add@FObjectPointerArray@@QAEHHH@Z": 268440437,
         "?GFadeCombiner@@3PAVUCombiner@@A": 268447744,
-        "?PrivateStaticClass@UCombiner@@2VUClass@@A": 268440449,
-        "?PrivateStaticClass@UCombiner@@2VUClass@@A+0x104": 268440709,
+        "?PrivateStaticClass@UCombiner@@2VUClass@@A": 268440471,
+        "?PrivateStaticClass@UCombiner@@2VUClass@@A+0x104": 268440731,
         "__real@437f0000": 268443792,
         "__real@3f000000": 268443788
       },
@@ -14155,7 +14382,7 @@
     },
     "match": {
       "bytes_sha256": "0cd070e3fbc45021cdc6992f5e25419139ca21baef2df9d04273eb3b0d3fc080",
-      "inputs_sha256": "b442474c08ca0fc0363fba174eceabd3daed610e7bcb3cb5461f1d393e32bb3c"
+      "inputs_sha256": "9d65bfcf3a496007233be83e803e5494408d85aaf229d7987364b7b08bb06d34"
     }
   },
   {
@@ -14354,7 +14581,8 @@
       "src/versus/object/object.h",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/object/property_core.h"
+      "src/versus/object/property_core.h",
+      "src/versus/materials/material.h"
     ],
     "rebuilt_symbol": "??0?$TObjectIterator@VUMaterial@@@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14409,7 +14637,7 @@
     },
     "match": {
       "bytes_sha256": "9dae8686da07c3ef64393bb1fd6b897faeacacb1b119c5a7f8528c204bc44b91",
-      "inputs_sha256": "5c1c0badd2124a95d64c357bc3f1a17d15263c75c04dd49fc390bfdcbdef71e9"
+      "inputs_sha256": "f1956a95d546af9ef14e783bc4d8a200eb3b30b818834246c4c8ed9cac7f2e66"
     }
   },
   {
@@ -14578,7 +14806,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -14589,7 +14817,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -14606,7 +14834,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -14653,7 +14881,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "3f0436d7b2651d5b29773b7a6d32c45e51a5dbbf449fdd02974f31a991c3ccdc"
+      "inputs_sha256": "dbd025d03928f91f61b8769adfc91ab31623c909d557a985cd7590f7a79d4c97"
     }
   },
   {
@@ -14679,7 +14907,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -14690,7 +14918,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -14707,7 +14935,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -14762,7 +14990,7 @@
     },
     "match": {
       "bytes_sha256": "aeae34a0b97409a31026598f375b52c02b2728c82f14bace8e54366c8400421a",
-      "inputs_sha256": "d5c429cb3f46d970994d4d5ed4bfe8c343af285802be64e9f52642e448e43804"
+      "inputs_sha256": "434b934f5d47229207b5598b02b1477d27adff1d4b67f91f438a13f57e251c01"
     }
   },
   {
@@ -16008,7 +16236,7 @@
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
       "src/versus/core/array_no_init.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/softbody/softbody.h",
       "src/versus/render/dynamic_actor.h",
       "src/versus/render/scene_list.h",
@@ -16275,7 +16503,7 @@
     },
     "match": {
       "bytes_sha256": "fb405bca376ab79bf1557c544231f22f0c43074685199a0781fe456af5523e80",
-      "inputs_sha256": "84729154594f7d143bc2afda8576795aeeb8741bbc3f0ee8bd040c11c05a1249"
+      "inputs_sha256": "faac96db4e9c3c3e326cde0fefb9167fee98aabe7ecf65997d5553f5321fd739"
     }
   },
   {
@@ -16305,6 +16533,7 @@
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/softbody/soft_body_records.h",
+      "src/versus/materials/material.h",
       "src/versus/softbody/esb_patch_render_link.cpp",
       "src/versus/object/cache_ids.h"
     ],
@@ -16617,6 +16846,7 @@
           "src/versus/core/array_add_item.h",
           "src/versus/core/array_remove.h",
           "src/versus/softbody/soft_body_records.h",
+          "src/versus/materials/material.h",
           "src/versus/object/cache_ids.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/esb_patch_render_link_ctx.obj src/versus/softbody/esb_patch_render_link.cpp"
@@ -16633,7 +16863,7 @@
     },
     "match": {
       "bytes_sha256": "1d6b5f4094328d8e945b6c3be795d5d8496c237b634a0d5d927dd86eb0c8d1dd",
-      "inputs_sha256": "443b9a384b9a03c2ddc8b7a74361f0e48f5e770c6ea2bfc29d13c459805db78e"
+      "inputs_sha256": "0bf9e21fc1c986bb82bc55b1292c58c9731e9744e21e067870da1eaef3655a3c"
     }
   },
   {
@@ -20732,7 +20962,7 @@
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
       "src/versus/core/array_no_init.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/softbody/softbody.h",
       "src/versus/render/dynamic_actor.h",
       "src/versus/render/scene_list.h",
@@ -20839,7 +21069,7 @@
     },
     "match": {
       "bytes_sha256": "3036a6b6e298d434764fe5275c4f1c1adbe2e004efd973f93c2a61eb8374c1de",
-      "inputs_sha256": "b6cf47f926dbda444808634c13b97dde0605e20db6948c76d9bd3fd95e93f3bc"
+      "inputs_sha256": "f7472e21c1e8fa60fed6333bcbb30115fdcb51a9a654de4a3fc4531c410338be"
     }
   },
   {
@@ -22830,7 +23060,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "9d17b90697bd8ea94c99272e98fddbae92aac1a23337649798db6696deaed971"
+      "inputs_sha256": "e67b09fe204c5f748aa9025969c40f72c3a5c511e29d69f275e4a799b2f9898a"
     },
     "inputs": [
       "src/versus/classes/engine_array_member_destructors.cpp",
@@ -22864,7 +23094,8 @@
       "src/versus/engine/interactions.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/sound/sound.h"
+      "src/versus/sound/sound.h",
+      "src/versus/materials/material.h"
     ],
     "rebuilt_symbol": "??_GUESoftBody@@UAEPAXI@Z",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /c /Folocal/engine_array_member_destructors_70lgxob1.obj src/versus/classes/engine_array_member_destructors.cpp",
@@ -22898,6 +23129,8 @@
         "??6@YAAAVFArchive@@AAV0@AAUFSphere@@@Z",
         "?AddRef@FUnknown@@UAGKXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEHAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Destroy@UObject@@UAEXXZ",
         "?Destroy@USound@@UAEXXZ",
         "?GMalloc@@3PAVFMalloc@@A",
@@ -22907,17 +23140,24 @@
         "?GetEncroachExtent@UPrimitive@@UAE?AUFVector@@PAVAActor@@@Z",
         "?GetRenderBoundingBox@UPrimitive@@UAE?AUFBox@@PBVAActor@@@Z",
         "?GetRenderBoundingSphere@UPrimitive@@UAE?AUFSphere@@PBVAActor@@@Z",
+        "?GetValidated@UMaterial@@UAEHXZ",
         "?GotoLabel@UObject@@UAEHVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEHXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEHXZ",
         "?IsPendingKill@UObject@@UAEHXZ",
+        "?IsTransparent@UMaterial@@UAEHXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?LineCheck@UPrimitive@@UAEHAAUFCheckResult@@PAVAActor@@ABUFVector@@22KK@Z",
+        "?MaterialUSize@UMaterial@@UAEHXZ",
+        "?MaterialVSize@UMaterial@@UAEHXZ",
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PointCheck@UPrimitive@@UAEHAAUFCheckResult@@PAVAActor@@ABUFVector@@2K@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
         "?PostLoad@USound@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEHPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -22927,11 +23167,16 @@
         "?Release@FUnknown@@UAGKXZ",
         "?Remove@FArray@@QAEXHHH@Z",
         "?Remove@FSArray@@QAEXHHH@Z",
+        "?RequiredUVStreams@UMaterial@@UAEEXZ",
+        "?RequiresSorting@UMaterial@@UAEHXZ",
         "?ScriptConsoleExec@UObject@@UAEHPBGAAVFOutputDevice@@PAV1@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
         "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
         "?Serialize@USound@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXH@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UseCylinderCollision@UPrimitive@@UAEHPBVAActor@@@Z",
+        "?VirtualSlot31@UMaterial@@UAEHXZ",
         "___CxxFrameHandler",
         "__except_list"
       ],
@@ -22951,7 +23196,7 @@
       ],
       "symbols": {
         "??1UESoftBody@@UAE@XZ": 268440192,
-        "?GMalloc@@3PAVFMalloc@@A": 268442269
+        "?GMalloc@@3PAVFMalloc@@A": 268442271
       }
     }
   },
@@ -22973,7 +23218,7 @@
     },
     "match": {
       "bytes_sha256": "2870e1cbcbee20d1ca8957ad7bc7d9c473d8e05c533fcbca2212e7005faa23e7",
-      "inputs_sha256": "9fa8ef6848b9574a51768eca7b1077c9655e8ccf4d4864e0515910a38bd31526"
+      "inputs_sha256": "f84470e03b7f680a8305825efb2d9ee7c7ae5b349581d4cf538f039071b7ff22"
     },
     "inputs": [
       "src/versus/classes/engine_array_member_destructors.cpp",
@@ -23007,7 +23252,8 @@
       "src/versus/engine/interactions.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/sound/sound.h"
+      "src/versus/sound/sound.h",
+      "src/versus/materials/material.h"
     ],
     "rebuilt_symbol": "??1UESoftBody@@UAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /Ob1 /c /Folocal/engine_array_member_destructors_70lgxob1.obj src/versus/classes/engine_array_member_destructors.cpp",
@@ -23065,6 +23311,8 @@
         "??6@YAAAVFArchive@@AAV0@AAUFSphere@@@Z",
         "?AddRef@FUnknown@@UAGKXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEHAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Copy@UObject@@UAEXXZ",
         "?Delete@UObject@@UAEXXZ",
         "?DeleteDirectory@UObject@@UAEXXZ",
@@ -23078,19 +23326,26 @@
         "?GetFileTime@UObject@@UAEXXZ",
         "?GetRenderBoundingBox@UPrimitive@@UAE?AUFBox@@PBVAActor@@@Z",
         "?GetRenderBoundingSphere@UPrimitive@@UAE?AUFSphere@@PBVAActor@@@Z",
+        "?GetValidated@UMaterial@@UAEHXZ",
         "?GotoLabel@UObject@@UAEHVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEHXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEHXZ",
         "?IsPendingKill@UObject@@UAEHXZ",
+        "?IsTransparent@UMaterial@@UAEHXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?LineCheck@UPrimitive@@UAEHAAUFCheckResult@@PAVAActor@@ABUFVector@@22KK@Z",
         "?MakeDirectory@UObject@@UAEXXZ",
+        "?MaterialUSize@UMaterial@@UAEHXZ",
+        "?MaterialVSize@UMaterial@@UAEHXZ",
         "?Move@UObject@@UAEXXZ",
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PointCheck@UPrimitive@@UAEHAAUFCheckResult@@PAVAActor@@ABUFVector@@2K@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
         "?PostLoad@USound@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEHPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -23100,11 +23355,16 @@
         "?Release@FUnknown@@UAGKXZ",
         "?Remove@FArray@@QAEXHHH@Z",
         "?Remove@FSArray@@QAEXHHH@Z",
+        "?RequiredUVStreams@UMaterial@@UAEEXZ",
+        "?RequiresSorting@UMaterial@@UAEHXZ",
         "?ScriptConsoleExec@UObject@@UAEHPBGAAVFOutputDevice@@PAV1@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
         "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
         "?Serialize@USound@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXH@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UseCylinderCollision@UPrimitive@@UAEHPBVAActor@@@Z",
+        "?VirtualSlot31@UMaterial@@UAEHXZ",
         "___CxxFrameHandler",
         "__except_list"
       ],
@@ -23168,7 +23428,7 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$??1UESoftBody@@UAE@XZ": 268440749,
+        "__ehhandler$??1UESoftBody@@UAE@XZ": 268440765,
         "??_7UESoftBody@@6B@+0x24": 268443684,
         "??1?$TArray@UFElement_1c@@@@QAE@XZ": 268440352,
         "??1?$TArray@UFElement_10@@@@QAE@XZ": 268440128,
@@ -23899,7 +24159,7 @@
       "src/versus/core/containers.h",
       "src/versus/core/array_empty_all.h"
     ],
-    "rebuilt_symbol": "?UnkFunc_1099eae0@UNullRenderDevice@@QAEKXZ",
+    "rebuilt_symbol": "?Init@UNullRenderDevice@@QAEKXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/null_render_device_methods_70.obj src/versus/render/null_render_device_methods.cpp",
     "identification": "Method of the null render device, reached only through a vtable: 0x10c0b7f8 (the device, slots +0x5c and +0x70) or 0x10c0b7c8 (its embedded interface part, slot +0x20). The class name comes from the registration; the methods are named by address.",
@@ -23923,7 +24183,7 @@
     },
     "match": {
       "bytes_sha256": "057bf502e5275207832aa821ecaeca52517322f6065ba4faf51babc6707fe9fa",
-      "inputs_sha256": "04b68f7a18619b04098ee3ad965e5da74ff0995d8215f2a1acdc62d5b6f648fe"
+      "inputs_sha256": "73954da2b3688466bc9eae2c708a59ce71ef3d23c3af12d40b6c0e03e6cc2207"
     }
   },
   {
@@ -23945,7 +24205,7 @@
       "src/versus/core/containers.h",
       "src/versus/core/array_empty_all.h"
     ],
-    "rebuilt_symbol": "?UnkFunc_1099eb30@UNullRenderDevice@@QAEKPAVUViewport@@HHHHH@Z",
+    "rebuilt_symbol": "?SetRes@UNullRenderDevice@@QAEKPAVUViewport@@HHHHH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/null_render_device_methods_70.obj src/versus/render/null_render_device_methods.cpp",
     "identification": "Method of the null render device, reached only through a vtable: 0x10c0b7f8 (the device, slots +0x5c and +0x70) or 0x10c0b7c8 (its embedded interface part, slot +0x20). The class name comes from the registration; the methods are named by address.",
@@ -23959,7 +24219,7 @@
     },
     "match": {
       "bytes_sha256": "44eaa182e1157e9b39812a1e3197707574ededcad38a0d3fd15f8aa2a48d3de4",
-      "inputs_sha256": "8532348d0148342629d544271b23ccecbef2ad12e2b95689e536acdf74c5afaa"
+      "inputs_sha256": "89f6a31a2f8e25c4929e492e0dc552ef1adee7a88d88b1413c2dbc11daad3ce4"
     }
   },
   {

@@ -19,13 +19,6 @@ inline INT HashNames(FName ClassName, FName ClassPackage, FName ObjectName)
     return (ClassName.GetIndex() * 7 + ClassPackage.GetIndex() * 31 + ObjectName.GetIndex()) & 255;
 }
 
-// FAKEMATCH: the original is a plain FArray::Add (0x44e0), which the link expands in the later loops
-// and calls in the first one.
-class FCalledArray : public FArray {
-public:
-    INT Add(INT Count, INT ElementSize);
-};
-
 // ULinkerLoad::ULinkerLoad: opens the package, reads its tables and registers the linker.
 ULinkerLoad::ULinkerLoad(UObject *InParent, const TCHAR *InFilename, DWORD InLoadFlags)
     : ULinker(InParent, InFilename), LoadFlags(InLoadFlags)
@@ -82,9 +75,9 @@ ULinkerLoad::ULinkerLoad(UObject *InParent, const TCHAR *InFilename, DWORD InLoa
             if (NameEntry.Flags & ContextFlags) {
                 FName Name(NameEntry.Name, FNAME_Add);
                 Name.SetFlags(RF_LoadedName);
-                NameMap(((FCalledArray &)NameMap).Add(1, sizeof(FName))) = Name;
+                NameMap(NameMap.Add()) = Name;
             } else {
-                NameMap(((FCalledArray &)NameMap).Add(1, sizeof(FName))) = NAME_None;
+                NameMap(NameMap.Add()) = NAME_None;
             }
         }
     }

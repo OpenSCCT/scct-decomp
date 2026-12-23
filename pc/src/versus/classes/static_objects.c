@@ -100,3 +100,13 @@ void __cdecl register_vertex_pool_cleanup(void)
 {
     atexit(finalize_first_vertex_pool);
 }
+
+// cleanup_install_2de4b4: gives an object back the vtable of its base class at exit
+struct StaticMethodsRecord { const void *methods; };
+extern struct StaticMethodsRecord static_install_37509c;
+extern const void *const methods_2e4f34[];
+
+void cleanup_install_2de4b4(void)
+{
+    static_install_37509c.methods = methods_2e4f34;
+}

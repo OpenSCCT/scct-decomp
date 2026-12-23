@@ -41,13 +41,13 @@ public:
     virtual void VirtualSlot36();
     virtual void VirtualSlot37();
     virtual void VirtualSlot38();
-    virtual void UnkVirtual_9c(INT Option, INT X, INT Y, INT Option4);
+    virtual void ResizeViewport(INT Option, INT X, INT Y, INT Option4);
 };
 
 class UNullRenderDevice : public UObject {
 public:
-    UBOOL UnkFunc_1099eae0();
-    UBOOL UnkFunc_1099eb30(UViewport *Viewport, INT X, INT Y, INT Option4, INT Option5,
+    UBOOL Init();
+    UBOOL SetRes(UViewport *Viewport, INT X, INT Y, INT Option4, INT Option5,
                            INT Option6);
 
     BYTE unk_28[0xe4 - 0x28];
@@ -65,19 +65,19 @@ public:
     INT UnkFunc_109af5d0(FNullRenderInterface *Interface, INT Option2, FRenderStream *Stream);
 };
 
-// UNullRenderDevice::UnkFunc_1099eae0 -- makes the block of memory 64 kilobytes
-UBOOL UNullRenderDevice::UnkFunc_1099eae0()
+// UNullRenderDevice::Init -- makes the block of memory 64 kilobytes
+UBOOL UNullRenderDevice::Init()
 {
     unk_e4.Empty();
     unk_e4.Add(0x10000);
     return 1;
 }
 
-// UNullRenderDevice::UnkFunc_1099eb30 -- tells the viewport its size
-UBOOL UNullRenderDevice::UnkFunc_1099eb30(UViewport *Viewport, INT X, INT Y, INT Option4,
+// UNullRenderDevice::SetRes -- tells the viewport its size
+UBOOL UNullRenderDevice::SetRes(UViewport *Viewport, INT X, INT Y, INT Option4,
                                           INT Option5, INT Option6)
 {
-    Viewport->UnkVirtual_9c(0x10, X, Y, 1);
+    Viewport->ResizeViewport(0x10, X, Y, 1);
     return 1;
 }
 

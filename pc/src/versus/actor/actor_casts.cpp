@@ -1,5 +1,4 @@
-// actor_casts.cpp -- checked casts from UObject to a viewport, actor or mesh type, and
-// the exchange of two vectors
+// actor_casts.cpp -- checked casts from UObject to an actor, viewport or mesh type
 //
 // Each cast is one instantiation of the engine's Cast template: it follows the super-class chain
 // of the object's class and returns the object, or 0 when it is not of the asked type.
@@ -18,11 +17,15 @@ DECLARE_CAST_TARGET(UViewport)
 DECLARE_CAST_TARGET(AESoftBodyActor)
 DECLARE_CAST_TARGET(ULodMesh)
 DECLARE_CAST_TARGET(AController)
+DECLARE_CAST_TARGET(APawn)
+DECLARE_CAST_TARGET(AEmitter)
 
 template UViewport *Cast<UViewport>(UObject *Src);
 template AESoftBodyActor *Cast<AESoftBodyActor>(UObject *Src);
 template ULodMesh *Cast<ULodMesh>(UObject *Src);
 template AController *Cast<AController>(UObject *Src);
+template APawn *Cast<APawn>(UObject *Src);
+template AEmitter *Cast<AEmitter>(UObject *Src);
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
@@ -37,4 +40,6 @@ void Driver_Casts(UObject **Objects)
     USE_CAST(AESoftBodyActor)
     USE_CAST(ULodMesh)
     USE_CAST(AController)
+    USE_CAST(APawn)
+    USE_CAST(AEmitter)
 }

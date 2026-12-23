@@ -51,7 +51,7 @@ public:
                                  AActor *SourceActor);
 };
 
-#include "../actor/info.h"
+#include "../actor/info_partial.h"
 
 // Engine.ZoneInfo: 0x340 bytes, 78 virtual functions
 class AZoneInfo : public AInfo {

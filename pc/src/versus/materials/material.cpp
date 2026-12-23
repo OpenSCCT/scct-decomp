@@ -8,6 +8,7 @@
 #include "../object/object.h"
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"
+#include "material.h"
 
 class UClass : public UObject
 {
@@ -24,19 +25,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
 }
 
 extern TArray<UObject *> GObjObjects;
-
-class UMaterial : public UObject
-{
-public:
-    char unk_28[0x14];
-    UMaterial *FallbackMaterial;         // +0x3c
-    UMaterial *DefaultMaterial;          // +0x40
-    BITFIELD Validated : 1;              // +0x44 bit 0
-    BITFIELD UseFallback : 1;            // +0x44 bit 1
-    static UClass PrivateStaticClass;    // retail 0x10cc2800
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-    static void ClearFallbacks();
-};
 
 class FObjectIterator
 {
@@ -92,8 +80,8 @@ __declspec(noinline) __stdcall FObjectIterator::~FObjectIterator()
 void UMaterial::ClearFallbacks()
 {
     for (TObjectIterator<UMaterial> It; It; ++It) {
-        It->Validated = 0;
         It->UseFallback = 0;
+        It->Validated = 0;
     }
 }
 

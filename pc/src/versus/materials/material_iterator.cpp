@@ -2,6 +2,7 @@
 //
 // The iterator visits every live object that is a material.
 #include "../object/script_object_types.h"
+#include "material.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -11,12 +12,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
     }
     return 0;
 }
-
-class UMaterial : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 extern TArray<UObject *> GObjObjects;
 

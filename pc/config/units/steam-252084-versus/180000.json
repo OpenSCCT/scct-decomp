@@ -985,51 +985,7 @@
     "offset": 1574288,
     "size": 123,
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/multibase_object_destructors.obj src/versus/classes/multibase_object_destructors.cpp",
-    "inputs": [
-      "src/versus/classes/multibase_object_destructors.cpp",
-      "src/versus/build.h",
-      "src/versus/object/object_unmerged.h",
-      "src/unreal_types.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
-      "src/versus/object/object.h",
-      "src/versus/core/unknown.h",
-      "src/versus/object/object_flags.h",
-      "src/versus/core/output_device.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h",
-      "src/versus/core/memory_operators.h",
-      "src/versus/object/object_destroy.h"
-    ],
-    "rebuilt_symbol": "??1UObject_bff3c8@@UAE@XZ",
     "identification": "Destructor at 0x180590 of an object class with two further bases (one vtable pointer each, at 0x28 and 0x2c): it stores the three vtables, runs the inlined UObject::ConditionalDestroy and calls the parent destructor. Copy 1 of 2, identical apart from the three vtables, the parent destructor and the frame handler. The classes and their parents are not identified: both copies are rebuilt from one placeholder class, UObject_bff3c8, named after the vtable address of the first copy, with a placeholder parent of 0x28 bytes. Microsoft C/C++ 13.00.9466 emits the same 123 bytes with the same command, so the compiler cannot be told apart and the unit stays a candidate.",
-    "link_bindings": {
-      "__ehhandler$??1UObject_bff3c8@@UAE@XZ": {
-        "va": 280840152,
-        "basis": "The frame handler of this copy, read from the operand of the second push of the function; it loads the FuncInfo of this copy and jumps to __CxxFrameHandler."
-      },
-      "__except_list": {
-        "va": 0,
-        "basis": "The x86 C runtime defines __except_list as the absolute zero offset of the thread exception chain read and written through FS."
-      },
-      "??_7UObject_bff3c8@@6BUObject_10edc0@@@": {
-        "va": 281015240,
-        "basis": "Read from the vtable stores of this copy: one of the vtables of the class this copy destroys. The devirtualized Destroy call reads the slot at 0x24 of the primary table."
-      },
-      "??_7UObject_bff3c8@@6BFObjectBase_bff3bc@@@": {
-        "va": 281015228,
-        "basis": "Read from the vtable stores of this copy: one of the vtables of the class this copy destroys. The devirtualized Destroy call reads the slot at 0x24 of the primary table."
-      },
-      "??_7UObject_bff3c8@@6BFObjectBase_bff3b8@@@": {
-        "va": 281015224,
-        "basis": "Read from the vtable stores of this copy: one of the vtables of the class this copy destroys. The devirtualized Destroy call reads the slot at 0x24 of the primary table."
-      },
-      "??1UObject_10edc0@@UAE@XZ": {
-        "va": 278982080,
-        "basis": "Read from the call operand of this copy: the destructor of the parent class, at 0x10edc0 for the copy at 0x180590 and at 0x10be30 for the copy at 0x20efb0. Neither is matched."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1041,16 +997,12 @@
     },
     "match": {
       "bytes_sha256": "7d31a1c1e9c6ce9f5aacf8e7917e3e52066e00e933daa47329902e6df5b4449d",
-      "inputs_sha256": "e89752e164302a55365edfbba3f3654585d7b906849a53da7928680c3675b6d9"
-    }
-  },
-  {
-    "id": "delete-utcpipconnection",
-    "offset": 1574416,
-    "size": 33,
+      "inputs_sha256": "c647b66386c9941f4f351b4fe14b1f8ba5b6223d7de1a5e11d46c1ed74bd1220"
+    },
     "inputs": [
       "src/versus/classes/multibase_object_destructors.cpp",
       "src/versus/build.h",
+      "src/versus/object/subsystem_includes.h",
       "src/versus/object/object_unmerged.h",
       "src/unreal_types.h",
       "src/versus/core/name.h",
@@ -1059,25 +1011,48 @@
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
+      "src/versus/object/subsystem.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/core/exec.h",
       "src/versus/core/memory_operators.h",
       "src/versus/object/object_destroy.h"
     ],
-    "rebuilt_symbol": "??_GUObject_bff3c8@@UAEPAXI@Z",
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "rebuilt_symbol": "??1UTcpipConnection@@UAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/multibase_object_destructors_71gx.obj src/versus/classes/multibase_object_destructors.cpp",
-    "identification": "Stock UTcpipConnection vtable at RVA 0x2ff3c8, slot 3, points to entry RVA 0x180610. Registration at RVA 0x1837aa passes placement callback RVA 0x183540, which installs the table at RVA 0x183571. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
-      "??1UObject_bff3c8@@UAE@XZ": {
-        "va": 279446928,
+      "__ehhandler$??1UTcpipConnection@@UAE@XZ": {
+        "va": 280840152,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 281492464,
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UTcpipConnection@@6BUNetConnection@@@": {
+        "va": 281015240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UTcpipConnection@@6BFOutputDevice@@@": {
+        "va": 281015228,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UTcpipConnection@@6BFExec@@@": {
+        "va": 281015224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1UNetConnection@@UAE@XZ": {
+        "va": 278982080,
         "basis": "Retail operand at the same position of the complete function."
       }
-    },
+    }
+  },
+  {
+    "id": "delete-utcpipconnection",
+    "offset": 1574416,
+    "size": 33,
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "identification": "Stock UTcpipConnection vtable at RVA 0x2ff3c8, slot 3, points to entry RVA 0x180610. Registration at RVA 0x1837aa passes placement callback RVA 0x183540, which installs the table at RVA 0x183571. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1089,7 +1064,38 @@
     },
     "match": {
       "bytes_sha256": "fa8cbaf21ed652b38789f7831d0975f729efbdec62184fb4325991fe7637a751",
-      "inputs_sha256": "8d08158bee4065e622f13e3b5d2c274fe31dd7b66084344877ba22810b540e5c"
+      "inputs_sha256": "8eba3e442007f458624f6648b1e32a721f87c9059369e7c65275809116e81450"
+    },
+    "inputs": [
+      "src/versus/classes/multibase_object_destructors.cpp",
+      "src/versus/build.h",
+      "src/versus/object/subsystem_includes.h",
+      "src/versus/object/object_unmerged.h",
+      "src/unreal_types.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/object/subsystem.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/memory_allocator.h",
+      "src/versus/core/exec.h",
+      "src/versus/core/memory_operators.h",
+      "src/versus/object/object_destroy.h"
+    ],
+    "rebuilt_symbol": "??_GUTcpipConnection@@UAEPAXI@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/multibase_object_destructors_71gx.obj src/versus/classes/multibase_object_destructors.cpp",
+    "link_bindings": {
+      "??1UTcpipConnection@@UAE@XZ": {
+        "va": 279446928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -4147,7 +4153,7 @@
     },
     "match": {
       "bytes_sha256": "7172e5d1d0ff2d17b2a752754329a722c3a6d6e281ad444209d4e26dd596bc5d",
-      "inputs_sha256": "0cc93ed2826f4ed54271835f851e0c547920be1bf94509288de3df800120b908"
+      "inputs_sha256": "3819699491a5e8fc52fdf9fe9e51ca2e1eff806ece828417bddc38d80b2d5f59"
     }
   },
   {
@@ -4708,6 +4714,11 @@
       "src/versus/service/ubi_client.h",
       "src/versus/service/game_service_room.h",
       "src/versus/ubi/ubi_account.h",
+      "src/versus/ubi/gl_client.h",
+      "src/versus/ubi/ubi_callbacks.h",
+      "src/versus/ubi/cl_extalloc.h",
+      "src/versus/ubi/allocation.h",
+      "src/versus/ubi/algorithm_value.h",
       "src/versus/service/game_service_pinger.h",
       "src/versus/core/windows_critical_section.h",
       "src/versus/service/live_events.h",
@@ -4789,7 +4800,7 @@
     },
     "match": {
       "bytes_sha256": "b84a7a203b08d855d8bdcb073bc93d15fae2183b3aaf79e9ce54e650e69fe338",
-      "inputs_sha256": "4036364c87f357b2fdebd9501dba55c5b87252d46a7e3d83e73c4a88ad99f2b4"
+      "inputs_sha256": "ab2c899ace7d3a42addd0f1be2ef6d9677890cfdabdbce2a036380258adba084"
     }
   },
   {
@@ -9997,7 +10008,7 @@
       "src/versus/build.h",
       "src/versus/ipdrv/ipdrv_classes.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/unreal_types.h",
       "src/versus/core/memory_allocator.h",
@@ -10016,7 +10027,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/canvas/canvas_constants.h",
@@ -10035,7 +10046,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -10055,7 +10066,7 @@
     "identification": "ATcpLink destructor: known from the class registration's vtable (0x10bff280); it runs ConditionalDestroy, then destroys the SendFIFO byte array and AInternetLink.",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L12773": {
+      "$L12813": {
         "va": 280844998,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -10086,7 +10097,7 @@
     },
     "match": {
       "bytes_sha256": "dfa51a52c5f53644e8639890a64110c32426db19ba09fc4adfa4868a4b612506",
-      "inputs_sha256": "b720c523e873175e8ff065a564bc371a63f50f5caa066df753e1b80f893d9828"
+      "inputs_sha256": "af2a79419c9f15963f80fa7ce76ba66225da47acc6e8580b4f8b2f2ef992f9a1"
     }
   },
   {
@@ -10098,7 +10109,7 @@
       "src/versus/build.h",
       "src/versus/ipdrv/ipdrv_classes.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/unreal_types.h",
       "src/versus/core/memory_allocator.h",
@@ -10117,7 +10128,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/canvas/canvas_constants.h",
@@ -10136,7 +10147,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -10175,7 +10186,7 @@
     },
     "match": {
       "bytes_sha256": "fa8cbaf21ed652b38789f7831d0975f729efbdec62184fb4325991fe7637a751",
-      "inputs_sha256": "043e015680b7451f420aa51a35de15ffa4202ae6a9ca7df288849e8e8587d571"
+      "inputs_sha256": "21197fb4fc178d7770207515bfad6197826666aee1036c0ed2224f8adb34749b"
     }
   },
   {
@@ -16377,48 +16388,7 @@
     "offset": 1586592,
     "size": 116,
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/subsystem_destructors.obj src/versus/classes/subsystem_destructors.cpp",
-    "inputs": [
-      "src/versus/classes/subsystem_destructors.cpp",
-      "src/versus/build.h",
-      "src/versus/object/subsystem_includes.h",
-      "src/versus/object/object_unmerged.h",
-      "src/unreal_types.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
-      "src/versus/object/object.h",
-      "src/versus/core/unknown.h",
-      "src/versus/object/object_flags.h",
-      "src/versus/core/output_device.h",
-      "src/versus/object/subsystem.h",
-      "src/versus/core/memory_operators.h",
-      "src/versus/core/memory_allocator.h",
-      "src/versus/object/object_destroy.h"
-    ],
-    "rebuilt_symbol": "??1USubsystem_c0ba20@@UAE@XZ",
     "identification": "Destructor at 0x1835a0 of a class that derives from a subsystem class and from a second base with one vtable pointer at 0x28: it stores both vtables, runs the inlined UObject::ConditionalDestroy and calls the parent destructor. Copy 5 of 5, identical apart from the two vtables, the parent destructor and the frame handler. The matched USubsystem::~USubsystem at 0xcac0 is the parent destructor of the copies at 0x973f0, 0x16a9f0 and 0x2084e0; the copies at 0xa8020 and 0x1835a0 call other parent destructors, at 0xa7f60 and 0xef740, which are not matched. The classes are not identified: every copy is rebuilt from one placeholder class, USubsystem_c0ba20, named after the vtable address of the first copy, and its second base is a guess at the engine FExec. Microsoft C/C++ 13.00.9466 emits the same 116 bytes with the same command, so the compiler cannot be told apart and the unit stays a candidate.",
-    "link_bindings": {
-      "__ehhandler$??1USubsystem_c0ba20@@UAE@XZ": {
-        "va": 280810136,
-        "basis": "The frame handler of this copy, read from the operand of the second push of the function; it loads the FuncInfo of this copy and jumps to __CxxFrameHandler."
-      },
-      "__except_list": {
-        "va": 0,
-        "basis": "The x86 C runtime defines __except_list as the absolute zero offset of the thread exception chain read and written through FS."
-      },
-      "??_7USubsystem_c0ba20@@6BUSubsystem@@@": {
-        "va": 281014792,
-        "basis": "Read from the store to the start of the object in this copy: the primary vtable of the class this copy destroys. The devirtualized Destroy call reads the slot at 0x24 of the same table."
-      },
-      "??_7USubsystem_c0ba20@@6BFSubsystemBase_c0bae0@@@": {
-        "va": 281014784,
-        "basis": "Read from the store at 0x28 of the object in this copy: the vtable of the second base of the class this copy destroys."
-      },
-      "??1USubsystem@@UAE@XZ": {
-        "va": 278853440,
-        "basis": "Read from the call operand of this copy: the destructor of the parent class. For the copies at 0x973f0, 0x16a9f0 and 0x2084e0 it is the matched USubsystem::~USubsystem at 0xcac0; the copies at 0xa8020 and 0x1835a0 call the destructors of other parent classes, at 0xa7f60 and 0xef740."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16430,7 +16400,50 @@
     },
     "match": {
       "bytes_sha256": "c19de72f3b541439fb489dcd970d616b2a828b0f5d773a2a5507ac3bb90b2fa3",
-      "inputs_sha256": "31abdac81419bbda55cdedaa3f892e70969e2d3f855a6437d1814e26302c15f2"
+      "inputs_sha256": "b83de4cba2634973e0d53a98357711a426e96a536368f2e366b53b1ae007da02"
+    },
+    "inputs": [
+      "src/versus/classes/multibase_object_destructors.cpp",
+      "src/versus/build.h",
+      "src/versus/object/subsystem_includes.h",
+      "src/versus/object/object_unmerged.h",
+      "src/unreal_types.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/object/subsystem.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/memory_allocator.h",
+      "src/versus/core/exec.h",
+      "src/versus/core/memory_operators.h",
+      "src/versus/object/object_destroy.h"
+    ],
+    "rebuilt_symbol": "??1UTcpNetDriver@@UAE@XZ",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/multibase_object_destructors_71gx.obj src/versus/classes/multibase_object_destructors.cpp",
+    "link_bindings": {
+      "__ehhandler$??1UTcpNetDriver@@UAE@XZ": {
+        "va": 280810136,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UTcpNetDriver@@6BUNetDriver@@@": {
+        "va": 281014792,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UTcpNetDriver@@6BFExec@@@": {
+        "va": 281014784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1UNetDriver@@UAE@XZ": {
+        "va": 278853440,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -16616,37 +16629,8 @@
     "id": "delete-utcpnetdriver",
     "offset": 1586800,
     "size": 33,
-    "inputs": [
-      "src/versus/classes/subsystem_destructors.cpp",
-      "src/versus/build.h",
-      "src/versus/object/subsystem_includes.h",
-      "src/versus/object/object_unmerged.h",
-      "src/unreal_types.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
-      "src/versus/object/object.h",
-      "src/versus/core/unknown.h",
-      "src/versus/object/object_flags.h",
-      "src/versus/core/output_device.h",
-      "src/versus/object/subsystem.h",
-      "src/versus/core/memory_operators.h",
-      "src/versus/core/memory_allocator.h",
-      "src/versus/object/object_destroy.h"
-    ],
-    "rebuilt_symbol": "??_GUSubsystem_c0ba20@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/subsystem_destructors_71gx.obj src/versus/classes/subsystem_destructors.cpp",
     "identification": "Stock UTcpNetDriver vtable at RVA 0x2ff208, slot 3, points to entry RVA 0x183670. Registration at RVA 0x183803 passes placement callback RVA 0x183620, which installs the table at RVA 0x183651. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
-    "link_bindings": {
-      "??1USubsystem_c0ba20@@UAE@XZ": {
-        "va": 279459232,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?GMalloc@@3PAVFMalloc@@A": {
-        "va": 281492464,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16658,7 +16642,38 @@
     },
     "match": {
       "bytes_sha256": "6bdaa31558a5f26dbf13bd8b16e9b843640cd7e34c8b145a10b766b2cf0bdf1a",
-      "inputs_sha256": "85c1a79e4c9cdc64cba714437ec2abc392e329975becc71b115162b0562b8bc8"
+      "inputs_sha256": "cfc34253693dab8b86db7524929ff45e943ee34e6722824ed81368fae43a0521"
+    },
+    "inputs": [
+      "src/versus/classes/multibase_object_destructors.cpp",
+      "src/versus/build.h",
+      "src/versus/object/subsystem_includes.h",
+      "src/versus/object/object_unmerged.h",
+      "src/unreal_types.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/object/subsystem.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/memory_allocator.h",
+      "src/versus/core/exec.h",
+      "src/versus/core/memory_operators.h",
+      "src/versus/object/object_destroy.h"
+    ],
+    "rebuilt_symbol": "??_GUTcpNetDriver@@UAEPAXI@Z",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/multibase_object_destructors_71gx.obj src/versus/classes/multibase_object_destructors.cpp",
+    "link_bindings": {
+      "??1UTcpNetDriver@@UAE@XZ": {
+        "va": 279459232,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -16777,13 +16792,13 @@
     "rebuilt_symbol": "_register_ipdrv_natives",
     "identification": "The call at VA 0x1090b361 enters this IpDrv registrar at VA 0x10a83870. It installs 22 native slots in the shared VM dispatch table. The final RET precedes alignment at VA 0x10a83d37.",
     "inputs": [
-      "src/versus/script/register_ipdrv_natives.c",
+      "src/versus/script/native_registration.c",
       "src/versus/script/native_registration.h",
       "src/versus/script/c_script_frame.h",
       "src/versus/script/native_handlers.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /G6 /Gy /c /Folocal/register_ipdrv_natives.obj src/versus/script/register_ipdrv_natives.c",
+    "build_command": "cl /nologo /O2 /G6 /Gy /c /Folocal/native_registration.obj src/versus/script/native_registration.c",
     "link_bindings": {
       "_native_table": {
         "va": 281549272,
@@ -16892,7 +16907,7 @@
     },
     "match": {
       "bytes_sha256": "9335fc90a5ed4202dddc010afecc76f2ad595c7ef9ce50303633426f78389d59",
-      "inputs_sha256": "1eed290e184742c269e3be232badbb04192c954d9db37a66d51c8c8f260e8125"
+      "inputs_sha256": "8ea982f9607adf7783ec6865f52b190eff6767249b5ffd49397423190da1a321"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -30483,7 +30498,7 @@
     },
     "match": {
       "bytes_sha256": "7378120568ccf88c497067d8572a7b4959fa60ceabcd90ad6c152bb9fb44bfc6",
-      "inputs_sha256": "7f0be9ba993aae7add087a9c3175de0fe240632f0de7309b4ab87955dc6b0b54"
+      "inputs_sha256": "870bf61a0818d32d681b155fa2937e627f2fecd020e47ef9b19218d2e72085b8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -37171,7 +37186,7 @@
       "src/unreal_math.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/object/property_core.h",
       "src/versus/net/net_channel.h",
       "src/versus/object/object_unmerged.h",
@@ -37420,7 +37435,7 @@
     },
     "match": {
       "bytes_sha256": "a91a11e733cd245df498a5b165facfcfd2e3a9498e317bd63f5ffe5f33b49c9d",
-      "inputs_sha256": "e2260a843e461b860aaaca265a3187d6a65c92e11125defee3d658cdbc4c5afc"
+      "inputs_sha256": "2c50fdf3a244a6f7ab631de63582764adebf78fccc0a8c474865756d911ac412"
     }
   },
   {
@@ -39331,7 +39346,7 @@
     },
     "match": {
       "bytes_sha256": "95e31166e3814f20c5a96a402599457ca6a0e794c2b1da926a2b571c8f5fb62d",
-      "inputs_sha256": "82b185520668366f8a01dd18f113e34058166999657e0f334ea3fe3dead78763"
+      "inputs_sha256": "fc61171d83e951de2bad7174dbfc66ad5ac960955b6a67b4ed046306912157f4"
     }
   },
   {
@@ -39383,6 +39398,7 @@
       "src/versus/service/travel_globals.h",
       "src/versus/geometric/geometric_base.h",
       "src/versus/geometric/ledge.h",
+      "src/versus/materials/material.h",
       "src/versus/core/mem_mark.h",
       "src/versus/core/mem_stack.h",
       "src/versus/game/objects/actor_invalidate_link.cpp",
@@ -39570,6 +39586,7 @@
           "src/versus/sound/audio_subsystem.h",
           "src/versus/core/exec.h",
           "src/versus/object/subsystem.h",
+          "src/versus/materials/material.h",
           "src/versus/core/mem_mark.h",
           "src/versus/core/mem_stack.h"
         ],
@@ -39791,7 +39808,7 @@
     },
     "match": {
       "bytes_sha256": "2f6441a4379f41058bf0299f61988d2f2d4dc45050f1dc98203a6bf1f7badea4",
-      "inputs_sha256": "826ff745b3bcf581addc0d4fa921937e5b1983dfa417d851f33b608871d5ef5c"
+      "inputs_sha256": "129debbdaa6b37b5c079cd51d31e0bc6cf671b0463ab99842f68ba84784c9ff6"
     }
   },
   {
@@ -39843,6 +39860,7 @@
       "src/versus/service/travel_globals.h",
       "src/versus/geometric/geometric_base.h",
       "src/versus/geometric/ledge.h",
+      "src/versus/materials/material.h",
       "src/versus/core/mem_mark.h",
       "src/versus/core/mem_stack.h",
       "src/versus/game/objects/actor_invalidate_link.cpp",
@@ -40465,6 +40483,7 @@
           "src/versus/sound/audio_subsystem.h",
           "src/versus/core/exec.h",
           "src/versus/object/subsystem.h",
+          "src/versus/materials/material.h",
           "src/versus/core/mem_mark.h",
           "src/versus/core/mem_stack.h"
         ],
@@ -40686,7 +40705,7 @@
     },
     "match": {
       "bytes_sha256": "ac58b9681fcd37a0edc919afa63a72753e6cb4ac2e47716f9a11880cbbc9bf0a",
-      "inputs_sha256": "606f886abc752f7b2a9671eb4ae9c9abee946726d25a1ccd92dc751987dcaab3"
+      "inputs_sha256": "5e380e3d217b2ede13de13efe22e96afe38b74c9b96248ea9720a5a616ff038c"
     }
   }
 ]

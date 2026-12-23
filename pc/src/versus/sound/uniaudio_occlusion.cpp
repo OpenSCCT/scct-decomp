@@ -2,6 +2,7 @@
 #include "uniaudio_subsystem.h"
 #include "../collision/level_trace_types.h"
 #include "../actor/actor_types.h"
+#include "../materials/material.h"
 
 extern "C" double pow(double X, double Y);
 extern "C" double sqrt(double X);
@@ -22,12 +23,6 @@ public:
     UModel *Model;                          // +0x13c
     BYTE    unk_140[0x3928];
     BYTE    ZoneDistance[64][64];           // +0x3a68, guess: the zones between two zones
-};
-
-class UMaterial {
-public:
-    BYTE unk_0[0x49];
-    BYTE SurfaceType;                       // +0x49
 };
 
 // A trace result whose last members start at zero, as the original's default constructor has it.
@@ -64,10 +59,10 @@ UBOOL UUNIAudioSubsystem::GetOcclusion(BYTE &Surface, FLOAT &Volume, AActor *Act
             * (1.0 / 700.0);
         Volume = 2.f - Thickness;
         if (Near.Material)
-            Surface = Near.Material->SurfaceType;
+            Surface = Near.Material->OcclusionType;
         else
             Surface = 0;
-        BYTE FarSurface = Far.Material ? Far.Material->SurfaceType : 0;
+        BYTE FarSurface = Far.Material ? Far.Material->OcclusionType : 0;
         if (Surfaces[FarSurface].Volume < Surfaces[Surface].Volume)
             Surface = FarSurface;
         Volume *= Surfaces[Surface].Volume;

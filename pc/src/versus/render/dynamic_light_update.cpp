@@ -8,6 +8,7 @@
 #include "render_globals.h"
 #include "../object/field.h"
 #include "../core/containers.h"
+#include "../materials/material.h"
 
 #define PI (3.1415926535897932f)
 
@@ -59,29 +60,10 @@ public:
 TArray<FColor> Colors;          // 0x28
 };
 
-class UMaterial : public UObject
-{
-public:
-    virtual void V58();
-    virtual void V5c();
-    virtual void V60();
-    virtual void V64();
-    virtual void V68();
-    virtual void V6c();
-    virtual FLOAT WorldLightRadius() const;
-};
-
 class UTexture : public UMaterial
 {
 public:
-    virtual void V58();
-    virtual void V5c();
-    virtual void V60();
-    virtual void V64();
-    virtual void V68();
-    virtual void V6c();
-    virtual FLOAT WorldLightRadius() const;
-BYTE unk_28[0x9c - 0x28];
+BYTE unk_4c[0x9c - 0x4c];
     UPalette *Palette;              // 0x9c
     static UClass PrivateStaticClass; // 0x10cbd8c8
     static UClass *StaticClass() { return &PrivateStaticClass; }

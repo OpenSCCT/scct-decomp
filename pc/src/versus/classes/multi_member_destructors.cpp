@@ -3,9 +3,9 @@
 // Each destructor runs UObject::ConditionalDestroy before the members and the parent class
 // are destroyed.
 #include "../build.h"
-#include "../actor/actor.h"
+#include "../actor/actor_partial.h"
 #include "../object/class.h"
-#include "../actor/pawn.h"
+#include "../actor/pawn_partial.h"
 #include "../engine/engine_classes.h"
 #include "../gui/gui_classes.h"
 #include "../game/sbase_classes.h"

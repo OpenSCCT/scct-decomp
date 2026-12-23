@@ -17,6 +17,7 @@
 #include "../core/array_add_item.h"
 #include "../core/array_remove.h"
 #include "soft_body_records.h"
+#include "../materials/material.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -38,7 +39,6 @@ public:
     virtual void VirtualSlot0();
 };
 
-class UMaterial;
 class FDynamicLight;
 class FRenderInterface;
 
@@ -133,9 +133,6 @@ public:
 };
 
 class UClass;
-
-class UMaterial : public UObject {
-};
 
 class UClass : public UObject {
 public:

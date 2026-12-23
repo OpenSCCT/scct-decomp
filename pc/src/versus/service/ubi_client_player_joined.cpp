@@ -13,10 +13,10 @@ enum { AUTH_Checked = 1, AUTH_Waiting = 2 };       // FUbiPlayer::AuthState
 int __stdcall UbiCdKeyValidate(void *Client, void *Game, const FAuthId *AuthId,
                                const ANSICHAR *Name, INT Version);
 
-// FUbiClient::PlayerJoined
-void FUbiClient::PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, INT D, INT LobbyId,
-                              INT F, INT G, _WORD H, const FUbiPlayerInfo *Info, INT InfoSize,
-                              INT K, _WORD Flags)
+// FUbiClient::OnPlayerJoined
+void FUbiClient::OnPlayerJoined(const ANSICHAR *Name, bool bFlag, INT *GroupId, _WORD Count,
+    INT LobbyId, const ANSICHAR *Address, const ANSICHAR *LocalAddress, _WORD Ping,
+    ANSICHAR *Info, INT InfoSize, bool bSingle, _WORD Flags)
 {
     INT i;
     INT Lobby;
@@ -33,10 +33,10 @@ void FUbiClient::PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, I
         INT Index = Players.AddZeroed();
         wcscpy(Players(Index).Name, appFromAnsi(Name, 0));
         Players(Index).Flags = Flags;
-        Players(Index).Ping = H;
+        Players(Index).Ping = Ping;
         Players(Index).JoinTime = appSeconds();
         if (InfoSize == sizeof(FUbiPlayerInfo)) {
-            const FUbiPlayerInfo *Data = Info;
+            const FUbiPlayerInfo *Data = (const FUbiPlayerInfo *)Info;
             Players(Index).AuthId = Data->AuthId;
             Players(Index).Addresses[0].Address = Data->Addresses[0].Address;
             Players(Index).Addresses[0].Port = Data->Addresses[0].Port;
@@ -83,7 +83,7 @@ void FUbiClient::PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, I
                 Index = New;
                 wcscpy(RecentPlayers(Index).Name, appAnsiToText(Name, 0));
                 RecentPlayers(Index).Flags = Flags;
-                RecentPlayers(Index).Ping = H;
+                RecentPlayers(Index).Ping = Ping;
                 bListChanged[UBILIST_Players] = 1;
             }
         }

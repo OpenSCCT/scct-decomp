@@ -10,9 +10,4 @@
 
 class UMaterial;
 
-struct FCharRemapPair {
-    INT HashNext;
-    TCHAR Key, Value;
-};
-
 #endif

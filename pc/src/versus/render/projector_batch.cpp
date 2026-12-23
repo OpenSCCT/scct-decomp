@@ -1,3 +1,5 @@
+// projector_batch.cpp -- the vertices of projected triangles, collected into batches
+
 #include "../build.h"
 #include "../object/native_class_init.h"
 #include "../object/construct_object.h"
@@ -11,27 +13,31 @@
 #include "../math/sphere.h"
 #include "../engine/engine_globals.h"
 
+// FRenderInterface::EnableLighting
 inline void FRenderInterface::EnableLighting(INT Dynamic, INT Static, INT Modulate, INT LightingOnly, FSphere LightSphere)
 {
     TransformTarget->EnableLighting(this, Dynamic, Static, Modulate, LightingOnly, LightSphere);
 }
 
+// FRenderInterface::SetMaterial
 inline void FRenderInterface::SetMaterial(UMaterial *Material, INT Flags)
 {
     TransformTarget->SetMaterial(this, Material, Flags);
 }
 
+// FRenderInterface::SetDynamicStream
 inline INT FRenderInterface::SetDynamicStream(INT Index, FVertexStream *Stream)
 {
     return TransformTarget->SetDynamicStream(this, Index, Stream);
 }
 
 extern FVector *GZeroVector;
-// The CRT constructs this object at 0x2d9bb0. The Engine registrar initializes its class metadata later.
+// The Engine registrar initializes its class metadata later.
 UClass UProjectorMaterial::PrivateStaticClass(0);
 
 enum { PT_TriangleList = 0 };
 
+// CastVisionMaterial
 template<class T> inline T *CastVisionMaterial(UMaterial *Material)
 {
     return Material && Material->IsA(&T::PrivateStaticClass) ? static_cast<T *>(Material) : 0;
@@ -55,18 +61,20 @@ UMaterial *UnwrapVisionMaterial(UMaterial *Material)
     return Material;
 }
 
+// FCompositeVertexStream::FCompositeVertexStream
 inline FCompositeVertexStream::FCompositeVertexStream(FProjectorRenderBatch *InInfo)
     : Info(InInfo), Size(InInfo->VertexDataSize)
 {
     Stride = Info->BaseMaterial ? 0x24 : 0x1c;
 }
 
+// FCompositeIndexBuffer::FCompositeIndexBuffer
 inline FCompositeIndexBuffer::FCompositeIndexBuffer(FProjectorRenderBatch *InInfo)
     : Info(InInfo), Size((INT)InInfo->IndexDataSize)
 {
 }
 
-// Retail RVA 0x14a9c0
+// FProjectorRenderBatch::Render
 void FProjectorRenderBatch::Render(FLevelSceneNode *SceneNode, FRenderInterface *RI)
 {
     static UProjectorMaterial *Material;

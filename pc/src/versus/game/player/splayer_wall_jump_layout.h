@@ -13,6 +13,7 @@
 #include "../../core/debug_log.h"
 #include "../../object/object.h"
 #include "../../core/containers.h"
+#include "../../materials/material.h"
 
 extern "C" double __cdecl sqrt(double Value);
 #pragma intrinsic(sqrt)
@@ -73,13 +74,6 @@ struct FFrame {
     } \
     FVector *Var = GPropAddr ? (FVector *)GPropAddr : &Var##T
 #define P_FINISH Stack.Code++
-
-// Engine.Material, as far as the traces need it.
-class UMaterial : public UObject {
-public:
-    BYTE unk_28[0x34 - 0x28];
-    INT  bNoSplitJump;
-};
 
 // Engine.Actor
 class AActor : public UObject {

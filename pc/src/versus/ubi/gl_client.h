@@ -6,7 +6,10 @@
 #ifndef VERSUS_UBI_GL_CLIENT_H
 #define VERSUS_UBI_GL_CLIENT_H
 
-#include "clients.h"
+#include "ubi_callbacks.h"
+#include "algorithm_value.h"
+
+class UbiClients;
 
 // clGLClient: the front object. Everything it is asked goes to the clients behind it.
 class clGLClient : public clLoginCallbacks,

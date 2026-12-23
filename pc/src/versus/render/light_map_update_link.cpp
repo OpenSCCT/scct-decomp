@@ -9,16 +9,18 @@ extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
+// Clamp
 template <class T> inline T Clamp(const T X, const T Min, const T Max)
 {
     return X < Min ? Min : X < Max ? X : Max;
 }
+// Lerp
 template <class T, class U> inline T Lerp(const T &A, const T &B, const U &Alpha)
 {
     return A + (B - A) * Alpha;
 }
 
-// 0xff220 (core/mem_cache_get.cpp)
+// as in core/mem_cache_get.cpp
 BYTE *FMemCache::Get(QWORD Id, FCacheItem *&Item, INT Alignment)
 {
     if (Id == MruId) {
@@ -41,7 +43,7 @@ BYTE *FMemCache::Get(QWORD Id, FCacheItem *&Item, INT Alignment)
 }
 
 
-// 0xf22d0 (math/color_f_get_hsv.cpp)
+// as in math/color_f_get_hsv.cpp
 FPlane FGetHSV(BYTE H, BYTE S, BYTE V)
 {
     FLOAT FH = H;
@@ -55,7 +57,7 @@ FPlane FGetHSV(BYTE H, BYTE S, BYTE V)
     return FPlane(Lerp(Hue, *GMath_One.Vector, FS * (1.f / 255.f)) * Brightness, 1.f);
 }
 
-// 0xf8870 (level/level_connection.cpp)
+// as in level/level_connection.cpp
 __declspec(noinline) FColor::FColor(const FPlane &P)
     : B((BYTE)Clamp(appFloor(P.Z * 256.f), 0, 255)),
       G((BYTE)Clamp(appFloor(P.Y * 256.f), 0, 255)),
@@ -64,8 +66,8 @@ __declspec(noinline) FColor::FColor(const FPlane &P)
 {
 }
 
-BYTE *NewZeroed(FMemStack &Mem, INT Count, INT Alignment);  // 0x1217d0
-BYTE *NewOned(FMemStack &Mem, INT Count, INT Alignment);    // 0x121770
+BYTE *NewZeroed(FMemStack &Mem, INT Count, INT Alignment);
+BYTE *NewOned(FMemStack &Mem, INT Count, INT Alignment);
 
 // FAKEMATCH: the original is the spreading of a light's bits over its samples, 0x11f030. This one
 // follows it closely enough to take its arguments in the same registers.
@@ -111,8 +113,8 @@ __declspec(noinline) BYTE *SpreadLightBits(FLightBitmap *Bitmap, INT MinX, INT M
     return Result;
 }
 
-BYTE CeilLog2(DWORD N);                     // 0x12050
-void AddSaturated(FColor *Dest, FColor C);  // 0x121880
+BYTE CeilLog2(DWORD N);
+void AddSaturated(FColor *Dest, FColor C);
 
 // FAKEMATCH: the original is the adding of a light's shaped samples to the colours, 0x11ede0.
 // This one follows it closely enough to take its arguments in the same places.

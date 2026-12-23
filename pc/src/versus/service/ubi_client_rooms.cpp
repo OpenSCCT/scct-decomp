@@ -12,8 +12,9 @@ void __stdcall UbiCdKeyDisconnect(void *Client, void *Game, const FAuthId *AuthI
 
 void StartServerReport(FUbiClient *Client);
 
-// FUbiClient::JoinLobbyAnswered
-void FUbiClient::JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, INT LobbyId)
+// FUbiClient::OnJoinLobby
+void FUbiClient::OnJoinLobby(BYTE Result, INT Reason, const ANSICHAR *Name, INT GroupId,
+    INT LobbyId)
 {
     if (WantedLobby == -1)
         return;
@@ -44,8 +45,8 @@ void FUbiClient::JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, 
     WantedLobby = -1;
 }
 
-// FUbiClient::PlayerLeft: someone left the player's own room, or a lobby.
-void FUbiClient::PlayerLeft(const ANSICHAR *Name, INT RoomId, INT LobbyId)
+// FUbiClient::OnPlayerLeft: someone left the player's own room, or a lobby.
+void FUbiClient::OnPlayerLeft(const ANSICHAR *Name, INT RoomId, INT LobbyId)
 {
     INT Lobby;
     if (Room.bValid && Room.RoomId == RoomId && Room.LobbyId == LobbyId) {
@@ -75,8 +76,9 @@ void FUbiClient::PlayerLeft(const ANSICHAR *Name, INT RoomId, INT LobbyId)
     }
 }
 
-// FUbiClient::CreateRoomAnswered
-void FUbiClient::CreateRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId)
+// FUbiClient::OnCreateRoom
+void FUbiClient::OnCreateRoom(BYTE Result, INT Reason, const ANSICHAR *Name, INT RoomId,
+    INT LobbyId)
 {
     ANSICHAR Version[0x21];
     if (Result == UBI_RESULT_Ok) {
@@ -93,9 +95,9 @@ void FUbiClient::CreateRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, 
     }
 }
 
-// FUbiClient::MatchResults: every player's part of a finished match.
-void FUbiClient::MatchResults(INT Query, BYTE Result, INT C, const FUbiPlayerResult *Results,
-                              INT Count)
+// FUbiClient::OnMatchResults: every player's part of a finished match.
+void FUbiClient::OnMatchResults(INT Query, BYTE Result, INT Error, LobbyNumberList *Results,
+    INT Count)
 {
     INT i;
     for (i = Requests.Num() - 1; i >= 0; i--) {
@@ -112,7 +114,8 @@ void FUbiClient::MatchResults(INT Query, BYTE Result, INT C, const FUbiPlayerRes
         Scores.AddZeroed(Count);
         BYTE bFound = 0;
         for (INT Player = 0; Player < Count; Player++) {
-            const FUbiMatchResult *PlayerResult = Results[Player].Result;
+            const FUbiMatchResult *PlayerResult =
+                (const FUbiMatchResult *)Results[Player].Numbers;
             if (appStricmp(appFromAnsi(Results[Player].Name, 0),
                            *Owner->Accounts(Owner->CurrentAccount).Name) == 0) {
                 bFound = 1;

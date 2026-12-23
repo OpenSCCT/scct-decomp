@@ -8,6 +8,7 @@
 #include "../math/core_math.h"
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
+#include "../materials/material.h"
 
 inline void *operator new(unsigned int, void *P) { return P; }
 
@@ -98,14 +99,6 @@ public:
 extern URootHolder_Unnamed *GRootHolder_Unnamed;
 extern void (*GObjectCreatedHook_Unnamed)(UObject *);
 
-class UMaterial : public UObject {
-public:
-    char MaterialPad[0x3c - 0x28];
-    UMaterial *FallbackMaterial;   // 0x3c
-    INT unk_40;
-    DWORD UseFallback : 1;                 // 0x44
-    INT unk_48;
-};
 class UProjMaterial_Unnamed : public UMaterial {
 public:
     static UClass PrivateStaticClass;

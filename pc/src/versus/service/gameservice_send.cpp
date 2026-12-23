@@ -85,7 +85,7 @@ INT UGameServiceSubsystem::SendResults(BYTE bAborted)
         }
         INT Lobby = Client->GetLobbyId();
         INT Room = Client->Room.RoomId;
-        if (!Client->SendResultsToService(Room, Lobby))
+        if (!Client->SendResults(Room, Lobby))
             Sent = 0;
     }
     if (bAborted) {

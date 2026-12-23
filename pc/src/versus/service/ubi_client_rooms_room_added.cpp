@@ -14,12 +14,12 @@ inline INT Min(INT A, INT B)
     return A < B ? A : B;
 }
 
-// FUbiClient::RoomAdded
-void FUbiClient::RoomAdded(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId,
-                           INT Flags, INT G, const ANSICHAR *Host, INT I, INT J,
-                           const ANSICHAR *Version, const ANSICHAR *Game, const void *Info,
-                           INT InfoSize, INT MaxPlayers, INT NumPlayers, INT Q, INT R,
-                           const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port)
+// FUbiClient::OnRoomAdded
+void FUbiClient::OnRoomAdded(_WORD Kind, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId,
+    INT Flags, _WORD unk_a6, const ANSICHAR *Host, const ANSICHAR *unk_a8, const ANSICHAR *unk_a9,
+    const ANSICHAR *Version, const ANSICHAR *Game, ANSICHAR *Info, INT InfoSize, INT MaxPlayers,
+    INT NumPlayers, INT MaxVisitors, INT NumVisitors, const ANSICHAR *Address,
+    const ANSICHAR *LocalAddress, INT Port)
 {
     if (!Info)
         return;

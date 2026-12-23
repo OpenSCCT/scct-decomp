@@ -7,7 +7,7 @@
 #ifdef SCCT_VERSUS
 #include "../../unreal_math.h"
 #include "../core/global_context.h"
-#include "../actor/actor.h"
+#include "../actor/actor_partial.h"
 
 class UPrimitive;
 class UMaterial;

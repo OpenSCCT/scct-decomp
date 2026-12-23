@@ -7,15 +7,10 @@
 #define VERSUS_GAME_HUD_HUD_SCENE_H
 
 #include "hud_layout.h"
+#include "../../materials/material.h"
 
 class FRenderInterface;
 class UModel;
-
-// Engine.Material, Engine.BitmapMaterial and Engine.Texture
-class UMaterial : public UObject {
-public:
-    BYTE unk_28[0x4c - 0x28];
-};
 
 class UBitmapMaterial : public UMaterial {
 public:

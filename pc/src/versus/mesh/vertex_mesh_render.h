@@ -20,6 +20,7 @@
 #include "../core/array_add_item.h"
 #include "../level/primitive.h"
 #include "lod_mesh_records.h"
+#include "../materials/material.h"
 
 typedef unsigned int size_t;
 
@@ -101,9 +102,6 @@ struct FSmoothSection {
     _WORD NumFaces;
     FMeshVertexStream VertexStream;
     FRawIndexBuffer IndexBuffer;
-};
-
-class UMaterial : public UObject {
 };
 
 class FRenderInterface;

@@ -1,61 +1,144 @@
-// multibase_object_destructors.cpp -- destructors of object classes with further bases
+// multibase_object_destructors.cpp -- destructors of the object classes with a second or third base
 //
-// Each destructor runs UObject::ConditionalDestroy before the members and the parent class
-// are destroyed.
+// Each destructor runs UObject::ConditionalDestroy before the members and the parent class are
+// destroyed. The classes list only what their destructors reach.
 #include "../build.h"
-#include "../object/object_unmerged.h"
+#include "../object/subsystem_includes.h"
 #include "../core/containers.h"
+#include "../core/exec.h"
+#include "../core/output_device.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
 
-// A second base: one vtable pointer and no destructor. Not identified.
-class FObjectBase_c0d18c {
+// Only its one table pointer matters here.
+class FNetworkNotify {
 public:
     virtual void VirtualSlot0() = 0;
 };
 
-// An object class with one string. It is not identified.
-class UObject_c0d198 : public UObject, public FObjectBase_c0d18c {
+class UTextBuffer : public UObject, public FOutputDevice {
 public:
-    virtual ~UObject_c0d198();
+    virtual ~UTextBuffer();
+
+    INT Pos;
+    INT Top;
+    FString Text;
+};
+
+class URenderDevice : public USubsystem, public FExec {
+public:
+    virtual ~URenderDevice();
 
     DWORD unk_2c;
     DWORD unk_30;
     FString unk_34;
 };
 
-// The parent of the class below. It is not identified.
-class UObject_10edc0 : public UObject {
+class UEngine : public USubsystem, public FExec {
 public:
-    virtual ~UObject_10edc0();
+    virtual ~UEngine();
 };
 
-// Two further bases: one vtable pointer each and no destructor. Not identified.
-class FObjectBase_bff3bc {
+class UAudioSubsystem : public USubsystem, public FExec {
 public:
-    virtual void VirtualSlot0() = 0;
+    virtual ~UAudioSubsystem();
 };
 
-class FObjectBase_bff3b8 {
+class UMatchmakingSubsystem : public USubsystem, public FExec {
 public:
-    virtual void VirtualSlot0() = 0;
+    virtual ~UMatchmakingSubsystem();
 };
 
-// An object class with three bases. It is not identified.
-class UObject_bff3c8 : public UObject_10edc0, public FObjectBase_bff3bc,
-                       public FObjectBase_bff3b8 {
+class UPendingLevel : public UObject {
 public:
-    virtual ~UObject_bff3c8();
+    virtual ~UPendingLevel();
 };
 
-// UObject_c0d198::~UObject_c0d198
-UObject_c0d198::~UObject_c0d198()
+class UNetPendingLevel : public UPendingLevel, public FNetworkNotify {
+public:
+    virtual ~UNetPendingLevel();
+};
+
+class UNetDriver : public USubsystem {
+public:
+    virtual ~UNetDriver();
+};
+
+class UTcpNetDriver : public UNetDriver, public FExec {
+public:
+    virtual ~UTcpNetDriver();
+};
+
+class UNetConnection : public UObject {
+public:
+    virtual ~UNetConnection();
+};
+
+class UTcpipConnection : public UNetConnection, public FOutputDevice, public FExec {
+public:
+    virtual ~UTcpipConnection();
+};
+
+class UViewport : public UObject {
+public:
+    virtual ~UViewport();
+};
+
+class UWindowsViewport : public UViewport, public FOutputDevice, public FExec {
+public:
+    virtual ~UWindowsViewport();
+};
+
+// UTextBuffer::~UTextBuffer
+UTextBuffer::~UTextBuffer()
 {
     ConditionalDestroy();
 }
 
-// UObject_bff3c8::~UObject_bff3c8
-UObject_bff3c8::~UObject_bff3c8()
+// URenderDevice::~URenderDevice
+URenderDevice::~URenderDevice()
+{
+    ConditionalDestroy();
+}
+
+// UEngine::~UEngine
+UEngine::~UEngine()
+{
+    ConditionalDestroy();
+}
+
+// UNetPendingLevel::~UNetPendingLevel
+UNetPendingLevel::~UNetPendingLevel()
+{
+    ConditionalDestroy();
+}
+
+// UMatchmakingSubsystem::~UMatchmakingSubsystem
+UMatchmakingSubsystem::~UMatchmakingSubsystem()
+{
+    ConditionalDestroy();
+}
+
+// UTcpipConnection::~UTcpipConnection
+UTcpipConnection::~UTcpipConnection()
+{
+    ConditionalDestroy();
+}
+
+// UTcpNetDriver::~UTcpNetDriver
+UTcpNetDriver::~UTcpNetDriver()
+{
+    ConditionalDestroy();
+}
+
+// UAudioSubsystem::~UAudioSubsystem
+UAudioSubsystem::~UAudioSubsystem()
+{
+    ConditionalDestroy();
+}
+
+// UWindowsViewport::~UWindowsViewport
+UWindowsViewport::~UWindowsViewport()
 {
     ConditionalDestroy();
 }

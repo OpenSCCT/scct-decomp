@@ -1,13 +1,17 @@
+// registration.cpp -- registering a window class with Windows
+
 #include "registration.h"
 #include "../object/subsystem_construct.h"
 #include "procedures.inl"
 
+// RegisterWindowMessage
 inline UINT RegisterWindowMessage(const TCHAR *Message)
 {
     return TCHAR_CALL_OS(RegisterWindowMessageW(Message), RegisterWindowMessageA(TCHAR_TO_ANSI(Message)));
 }
 
 const TCHAR WindowClassFormat[] = L"%sUnreal%s";
+// MakeWindowClassName
 inline void MakeWindowClassName(TCHAR *Dest, const TCHAR *ClassName)
 {
     appSprintf(Dest, WindowClassFormat, appPackage(), ClassName);
@@ -92,6 +96,7 @@ UWindowManager::UWindowManager()
 #undef WINDOW_WIDE_LITERAL_INNER
 
 inline void *operator new(unsigned int, void *Storage) { return Storage; }
+// UWindowManager::InternalConstructor
 void UWindowManager::InternalConstructor(void *Storage)
 {
     ::new(Storage) UWindowManager;

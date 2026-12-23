@@ -124,7 +124,7 @@ LightsDone:
             if (Section.TotalFaces) {
                 UMaterial *Material
                     = GetMaterial(Mesh->Materials(Section.MaterialIndex).TextureIndex, Owner);
-                if (RI->CurrentPass == 8 && Material && Material->VirtualSlot28())
+                if (RI->CurrentPass == 8 && Material && Material->RequiresSorting())
                     continue;
                 RI->SetMaterial(Material);
                 RI->DrawPrimitive(0, FirstIndex, Section.TotalFaces, Section.MinIndex,
@@ -222,7 +222,7 @@ LightsDone:
                 if (Section.MaterialIndex != LastMaterial) {
                     Material = GetMaterial(Mesh->Materials(Section.MaterialIndex).TextureIndex,
                                            Owner);
-                    if (RI->CurrentPass == 8 && Material->VirtualSlot28())
+                    if (RI->CurrentPass == 8 && Material->RequiresSorting())
                         continue;
                     LastMaterial = Section.MaterialIndex;
                     RI->SetMaterial(Material);

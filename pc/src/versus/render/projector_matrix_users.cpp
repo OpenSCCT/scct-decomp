@@ -3,11 +3,13 @@
 #define VERSUS_COORDS_AXES_CALLED   // retail calls the copy out of line
 #include "projector_matrix.h"
 
+// UseCoordsRotate
 void UseCoordsRotate(FCoords *Coords, const FRotator &Rotation)
 {
     Coords[1] = Coords[0] / Rotation;
 }
 
+// UseCoordsConstruct
 void UseCoordsConstruct(FCoords *Coords, const FVector *Axes)
 {
     *Coords = FCoords(Axes[0], Axes[1], Axes[2], Axes[3]);

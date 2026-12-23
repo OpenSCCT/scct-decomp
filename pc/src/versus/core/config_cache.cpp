@@ -1,4 +1,5 @@
 // config_cache.cpp -- whole sections of the configuration cache
+
 #include "config_cache_sections.h"
 #include "array_free.h"
 
@@ -74,12 +75,39 @@ void FConfigCacheIni::Init(const TCHAR *InSystem, const TCHAR *InUser, UBOOL bUn
     UserIni = InUser;
 }
 
+// FConfigCacheIni::UnloadFile
+void FConfigCacheIni::UnloadFile(const TCHAR *Filename)
+{
+    FConfigFile *File = Find(Filename, 1);
+    if (File)
+        Remove(Filename);
+}
+
+// FConfigCacheIni::Detach
+void FConfigCacheIni::Detach(const TCHAR *Filename)
+{
+    FConfigFile *File = Find(Filename, 1);
+    if (File)
+        File->NoSave = 1;
+}
+
+// FConfigCacheIni's slot 15, between Init and Dump.
+void FConfigCacheIni::Virtual15()
+{
+    Flush(1, 0);
+}
+
 // Scaffolding for the link, not part of the units.
 inline void *operator new(unsigned int, void *Storage) { return Storage; }
 inline FConfigCacheIni::FConfigCacheIni(const TCHAR *InSystem, const TCHAR *InUser)
     : SystemIni(InSystem), UserIni(InUser) {}
 void Escape(void *);
 void Driver_Sections(void *Storage, const TCHAR *Text)
+{
+    Escape(new (Storage) FConfigCacheIni(Text, Text));
+}
+
+void Driver_Files(void *Storage, const TCHAR *Text)
 {
     Escape(new (Storage) FConfigCacheIni(Text, Text));
 }

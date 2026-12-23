@@ -17,6 +17,7 @@
 #include "../core/array_empty_all.h"
 #include "../render/projector_uv.h"
 #include "static_mesh_records.h"
+#include "../materials/material.h"
 
 #define NULL 0
 #define PI 3.1415926535897932f
@@ -68,18 +69,11 @@ template <class T> inline T *Cast(UObject *Object)
     return Object && Object->IsA(&T::PrivateStaticClass) ? (T *)Object : NULL;
 }
 
-class UMaterial : public UObject {
-public:
-    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual INT MaterialUSize();
-};
-
 class UShader : public UMaterial {
 public:
     static UClass PrivateStaticClass;
 
-    BYTE unk_28[0x50 - 0x28];
+    BYTE unk_4c[0x50 - 0x4c];
     UMaterial *Opacity;
     BYTE unk_54[0x70 - 0x54];
     BITFIELD TwoSided : 1;
@@ -89,7 +83,7 @@ class ULitSpecularMaterial : public UMaterial {
 public:
     static UClass PrivateStaticClass;
 
-    BYTE unk_28[0x60 - 0x28];
+    BYTE unk_4c[0x60 - 0x4c];
     BITFIELD TwoSided : 1;
 };
 
@@ -97,7 +91,7 @@ class UTexture : public UMaterial {
 public:
     static UClass PrivateStaticClass;
 
-    BYTE unk_28[0xb4 - 0x28];
+    BYTE unk_4c[0xb4 - 0x4c];
     BITFIELD bMasked : 1;
     BITFIELD bAlphaTexture : 1;
 };
@@ -110,7 +104,7 @@ class UFinalBlend : public UMaterial {
 public:
     static UClass PrivateStaticClass;
 
-    BYTE unk_28[0x50 - 0x28];
+    BYTE unk_4c[0x50 - 0x4c];
     BYTE FrameBufferBlending;
     BITFIELD ZWrite : 1;
     BITFIELD ZTest : 1;

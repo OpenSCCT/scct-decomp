@@ -1,5 +1,6 @@
 // device_flush.cpp -- dropping everything the Direct3D device has cached
 #include "device_detail.h"
+#include "../materials/material.h"
 
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
@@ -8,11 +9,6 @@ inline void operator delete(void *Original)
 {
     GMalloc->Free(Original);
 }
-
-class UMaterial {
-public:
-    static void ClearFallbacks();
-};
 
 // UD3DRenderDevice::Flush: every resource and shader unlinks itself from its list when deleted.
 void UD3DRenderDevice::Flush(UViewport *Viewport)

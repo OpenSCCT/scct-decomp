@@ -1,13 +1,7 @@
 // wall_jump_check_ge_for_wall_jump.cpp -- is there a ledge a jump to the wall ahead can reach
 #define VERSUS_COORDS_SUBTRACT_POINT_CALLED   // retail calls the copy out of line
 #include "splayer_geometry.h"
-
-// Engine.Material, as far as the wall jump needs it.
-class UMaterial : public UObject {
-public:
-    BYTE  unk_28[0x8];
-    UBOOL unk_30;
-};
+#include "../../materials/material.h"
 
 #define P_GET_FLOAT_REF(Var) \
     FLOAT Var##T = 0.0f; \
@@ -44,7 +38,7 @@ void ASPlayerController::execCheckGEForWallJump(FFrame &Stack, RESULT_DECL)
     if (FacingAhead > 0.0f) {
         WallNormal = -Hit.Normal;
     }
-    if (Hit.Material && Hit.Material->unk_30) {
+    if (Hit.Material && Hit.Material->bClimbable) {
         return;
     }
     FLOAT AlongAhead = WallNormal | X;

@@ -1,15 +1,14 @@
-// actor_light_collection_link.cpp -- link context for render/actor_light_collection.cpp: the
-// direct callees under the class names of render/level_render_layout.h, for their register
-// conventions. Nothing here is counted.
+// actor_light_collection_link.cpp -- what render/actor_light_collection.cpp calls, linked in as
+// context
 #include "level_render_layout.h"
 
-// 0x86200 (render/level_draw.cpp)
+// as in render/level_draw.cpp
 AActor *AActor::GetLightingActor()
 {
     return bUseLightingFromBase && Base ? Base->GetLightingActor() : this;
 }
 
-// 0x117ca0 (render/view_frustum_sphere_check.cpp)
+// as in render/view_frustum_sphere_check.cpp
 __declspec(noinline) UBOOL FViewFrustum::SphereCheck(const FSphere &S) const
 {
     FLOAT NegRadius = -S.W;
@@ -19,7 +18,7 @@ __declspec(noinline) UBOOL FViewFrustum::SphereCheck(const FSphere &S) const
     return 1;
 }
 
-// 0x137310 (render/actor_lighting_update_light_fade.cpp)
+// as in render/actor_lighting_update_light_fade.cpp
 UBOOL CanActorReceiveLight(AActor *Actor, AActor *LightActor)
 {
     if (!LightActor->bDynamicLight && Actor->bIgnoreEchelonLighting)
@@ -32,13 +31,13 @@ UBOOL CanActorReceiveLight(AActor *Actor, AActor *LightActor)
     return Actor->GlassEffect == 0;
 }
 
-// 0x9e4d0 (math/perlin_noise.cpp)
+// as in math/perlin_noise.cpp
 __declspec(noinline) void *operator new(unsigned int Size, FMemStack &Mem, INT Count, INT Align)
 {
     return Mem.PushBytes(Size * Count, Align);
 }
 
-// 0x137460 (render/spot_shadow_is_in_view_frustum.cpp)
+// as in render/spot_shadow_is_in_view_frustum.cpp
 __declspec(noinline) UBOOL FSpotShadowLight::IsInViewFrustum(
     FLevelRenderState *Context, const FViewFrustum &ViewVolume)
 {

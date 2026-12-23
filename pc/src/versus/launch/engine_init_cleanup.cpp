@@ -133,10 +133,7 @@ __declspec(noinline) FTravelListener::FTravelListener(bool bInLetIn)
     Requests.Empty();
 }
 
-class FEngineStats {
-public:
-    void Init();
-};
+#include "../engine/engine_stats_data.h"
 
 class FStatGraph {
 public:
@@ -146,7 +143,6 @@ public:
 };
 
 // Globals of the engine. The names are invented except GEngineStats.
-extern FEngineStats GEngineStats;
 
 class UEngine : public UObject, public FExec {
 public:

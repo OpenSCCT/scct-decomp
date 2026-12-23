@@ -2,7 +2,11 @@
 //
 // Core math helpers for FRotator::operator+= and FVector transforms by FCoords.
 
+#include "../build.h"
 #include "core_math.h"
+#include "../../unreal_types.h"
+
+// The body is the inline one of math/core_math.h.
 
 // These are UnMath.h's ASMTransformPoint and ASMTransformVector: their bodies are whole __asm
 // blocks in the original, so they are declared here and not reproduced in C.
@@ -26,6 +30,13 @@ FVector FVector::TransformVectorBy(const FCoords &Coords) const
 }
 
 // Scaffolding for the link, not part of the units.
+#pragma inline_depth(0)
+void Driver_FRotator_Subtract(FRotator *A, FRotator *B, FRotator *Out)
+{
+    *Out = *A - *B;
+}
+#pragma inline_depth()
+
 // This is the out-of-line FRotator::operator+=.
 #pragma inline_depth(0)
 void Driver_40910(FRotator *A, const FRotator *B, FRotator *Out)

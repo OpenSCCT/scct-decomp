@@ -19,6 +19,7 @@ inline void MgmArea::SetFrame(INT Frame, bool bUpdate)
     SetTime(Frame * MillisecondsPerFrame * 0.001f, bUpdate);
 }
 
+// GetLevel
 static inline ULevel *GetLevel(AActor *Actor)
 {
     return Actor->XLevel;

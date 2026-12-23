@@ -6,6 +6,7 @@
 #include "../collision/level_trace_types.h"
 #include "leaf_0746e0.h"
 #include "../lib/directx/directsound_guids.h"
+#include "../materials/material.h"
 
 DOUBLE appSeconds();
 extern "C" double pow(double X, double Y);
@@ -170,12 +171,6 @@ FLOAT ULevel::GetZoneAttenuation(INT From, INT To, FLOAT Base)
     return pow(Base, Distance * Distance);
 }
 
-class UMaterial {
-public:
-    BYTE unk_0[0x49];
-    BYTE SurfaceType;                       // +0x49
-};
-
 // A trace result whose last members start at zero, as the original's default constructor has it.
 struct FSoundTrace : public FCheckResult {
     FSoundTrace()
@@ -205,10 +200,10 @@ UBOOL UUNIAudioSubsystem::GetOcclusion(FLOAT &Volume, BYTE &Surface,
             * (1.0 / 700.0);
         Volume = 2.f - Thickness;
         if (Near.Material)
-            Surface = Near.Material->SurfaceType;
+            Surface = Near.Material->OcclusionType;
         else
             Surface = 0;
-        BYTE FarSurface = Far.Material ? Far.Material->SurfaceType : 0;
+        BYTE FarSurface = Far.Material ? Far.Material->OcclusionType : 0;
         if (Surfaces[FarSurface].Volume < Surfaces[Surface].Volume)
             Surface = FarSurface;
         Volume *= Surfaces[Surface].Volume;

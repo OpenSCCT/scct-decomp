@@ -14,6 +14,7 @@
 #include "../engine/engine_globals.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../materials/material.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -62,17 +63,6 @@ __forceinline UObject *ConstructObject(UClass *Type, UObject *Outer, FName Name 
 class UGlobalTempObjects : public UObject {
 public:
     void AddReference(UObject **Ref); // 0x81a50
-};
-
-class UMaterial : public UObject {
-public:
-    virtual void Slot58();
-    virtual void Slot5c();
-    virtual void Slot60();
-    virtual void Slot64();
-    virtual INT MaterialUSize(); // 0x68
-
-    BYTE unk_28[0x4c - 0x28];
 };
 
 class UTexture : public UMaterial {

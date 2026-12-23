@@ -2,12 +2,6 @@
 #include "gameservice_match.h"
 #include "../core/name_table.h"
 
-// One number of a group.
-struct FUbiGroupItem {
-    INT unk_0;
-    INT Value;
-};
-void __cdecl OnGroupAnswer();
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
 inline INT appAtoi(const TCHAR *Text) { return _wtoi(Text); }
 inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }
@@ -27,15 +21,15 @@ enum { REQUEST_Match = 3 };              // FUbiRequest::Type
 INT UGameServiceSubsystem::SendGroup(const INT *Values, INT Count, INT Kind)
 {
     ANSICHAR Text[0x20];
-    INT Id;
-    FUbiGroupItem *Items;
+    unsigned int Id;
+    AlgorithmValue *Items;
     if (Values && Count)
-        Items = (FUbiGroupItem *)GMalloc->Malloc(Count * sizeof(FUbiGroupItem), L"new");
+        Items = (AlgorithmValue *)GMalloc->Malloc(Count * sizeof(AlgorithmValue), L"new");
     else
         Items = 0;
     for (INT i = 0; i < Count; i++) {
         Items[i].Value = Values[i];
-        Items[i].unk_0 = 0;
+        Items[i].Type = AlgorithmValue::Number;
     }
     Id = 0;
     if (Client->CallAlgorithm(Kind, Items, Count, &OnGroupAnswer, this, &Id) < 0)

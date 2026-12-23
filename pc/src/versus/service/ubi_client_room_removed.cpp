@@ -6,8 +6,8 @@
 #include "../core/array_iterator.h"
 #include "gameservice_subsystem.h"
 
-// FUbiClient::RoomRemoved: a room closed, or a whole lobby.
-void FUbiClient::RoomRemoved(INT RoomId, INT LobbyId)
+// FUbiClient::OnGroupRemoved: a room closed, or a whole lobby.
+void FUbiClient::OnGroupRemoved(INT RoomId, INT LobbyId)
 {
     if (CurrentLobby >= 0 && Lobbies->Num() && CurrentLobby < Lobbies->Num()) {
         if (LobbyId == GetLobbyId()) {

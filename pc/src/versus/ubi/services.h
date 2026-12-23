@@ -8,6 +8,7 @@
 #define VERSUS_UBI_SERVICES_H
 
 #include "ubi_callbacks.h"
+#include "algorithm_value.h"
 #include "../lib/stlport/stlport_tree.h"
 #include "message_data.h"
 #include "pointer_map.h"
@@ -19,17 +20,6 @@
 extern "C" void* __cdecl memset( void* Memory, int Value, size_t Count );
 extern "C" int __cdecl strcmp( const char* A, const char* B );
 #pragma intrinsic( memset, strcmp )
-
-// AlgorithmValue: a value an algorithm takes or gives back.
-struct AlgorithmValue {
-    enum { Number = 0 };
-
-    int Type;
-    int Value;
-};
-
-typedef void ( __stdcall* AlgorithmCallback )( void* UserData, unsigned int CallId, int Result,
-    AlgorithmValue* Values, int Count );
 
 // AlgorithmCall: a call that waits to be sent or to be answered.
 class AlgorithmCall : public virtual ExtAlloc::OverrideAllocOperators {

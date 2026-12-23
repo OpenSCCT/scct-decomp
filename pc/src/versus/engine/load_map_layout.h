@@ -91,6 +91,7 @@ inline FString::~FString()
 #include "url.h"
 #include "../net/network_notify.h"
 #include "../sound/audio_subsystem.h"
+#include "../materials/material.h"
 
 // FAKEMATCH: the original is a plain FString. The link that built the game called its destructor
 // (0x48b0) here and expanded it for the string before it; this class makes the first a call.
@@ -540,21 +541,6 @@ public:
     virtual void Compute();         // +0x70
 
     TArray<FPackageInfo> List;      // +0x28
-};
-
-class UMaterial : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual UBOOL VirtualSlot32();  // +0x80
 };
 
 // A batch of level triangles with one material; name inferred.

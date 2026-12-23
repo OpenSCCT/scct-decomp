@@ -3,12 +3,12 @@
 #define VERSUS_ENGINE_ENGINE_CLASSES_H
 
 #include "../build.h"
-#include "../actor/actor.h"
+#include "../actor/actor_partial.h"
 #include "../object/commandlet.h"
 #include "../core/containers.h"
 #include "interaction.h"
 #include "../object/object_unmerged.h"
-#include "../actor/pawn.h"
+#include "../actor/pawn_partial.h"
 #include "../core/classes.h"
 #include "../canvas/canvas_constants.h"
 #include "../render/projector_material.h"

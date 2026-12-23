@@ -38,11 +38,11 @@ void FUbiClient::Reset()
     }
     StopAddressService();
     if (Services & SERVICE_Friends) {
-        CloseFriends();
+        SendDisconnectFriends();
         Services &= ~SERVICE_Friends;
     }
     if (Services & SERVICE_Lobbies) {
-        CloseLobbies();
+        CloseLobby();
         Services &= ~SERVICE_Lobbies;
     }
     CloseRouter();

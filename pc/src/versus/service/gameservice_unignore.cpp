@@ -8,7 +8,7 @@ inline FString::~FString() { Empty(); }
 // UGameServiceSubsystem::BLUnIgnorePlayer: takes a player off the ignored ones and lists him.
 void UGameServiceSubsystem::BLUnIgnorePlayer(FString PlayerName)
 {
-    Client->SendUnignorePlayer(appToAnsi(*PlayerName, 0));
+    Client->SendDelIgnoreFriend(appToAnsi(*PlayerName, 0));
     INT Friend = -1;
     for (INT i = 0; i < Client->RecentPlayers.Num(); i++)
         if (appStricmp(Client->RecentPlayers(i).Name, *PlayerName) == 0) {

@@ -12,14 +12,10 @@
 #include "../../menus/mgm_menu_system.h"
 #include "../../math/core_math.h"
 #include "../../object/object.h"
+#include "../../materials/material.h"
 
 class UClass;
 class UPackageMap;
-
-class UMaterial : public UObject {
-public:
-    BYTE unk_28[0x24];
-};
 
 // A batch of tiles, text and lines in canvas coordinates.
 class FCanvasUtil {

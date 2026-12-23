@@ -25,7 +25,7 @@ inline FLOAT FDistSquared(const FVector &V1, const FVector &V2)
 class AActor {
 public:
     BYTE unk_0[0x174];
-    FLOAT LightRadius; // 0x174
+    FLOAT HeatRadius; // 0x174
 };
 
 class FDynamicLight {
@@ -61,9 +61,9 @@ struct FLevelRenderState {
 __declspec(noinline) void AddLightToNode(
     FDynamicLight *Light, FBspNode *Node, FLevelRenderState *State)
 {
-    if (Abs(Node->Plane.PlaneDot(Light->Position)) < Light->Actor->LightRadius &&
+    if (Abs(Node->Plane.PlaneDot(Light->Position)) < Light->Actor->HeatRadius &&
         FDistSquared(Node->ExclusiveSphere, Light->Position) <
-            Square(Node->ExclusiveSphere.W + Light->Actor->LightRadius)) {
+            Square(Node->ExclusiveSphere.W + Light->Actor->HeatRadius)) {
         for (FDynamicLightLink *Link = State->LightLists[Node->iSection]; Link;
              Link = Link->Next) {
             if (Link->Light == Light)

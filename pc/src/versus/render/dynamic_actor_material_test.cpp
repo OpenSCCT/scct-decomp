@@ -10,6 +10,7 @@
 #include "../static_mesh/static_mesh_records.h"
 #include "../softbody/soft_body_records.h"
 #include "../actor/draw_type.h"
+#include "../materials/material.h"
 
 class UClass;
 
@@ -33,17 +34,6 @@ template <class T> inline T *Cast(UObject *Src)
 {
     return Src && Src->IsA(&T::PrivateStaticClass) ? (T *)Src : 0;
 }
-
-class UMaterial : public UObject {
-public:
-    virtual void unk_v58();
-    virtual void unk_v5c();
-    virtual void unk_v60();
-virtual void unk_v64();
-    virtual void unk_v68();
-    virtual void unk_v6c();
-    virtual UBOOL RequiresSorting();                    // 0x70
-};
 
 class UMesh : public UObject {
 public:

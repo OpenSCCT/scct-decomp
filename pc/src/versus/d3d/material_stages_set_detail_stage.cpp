@@ -5,6 +5,7 @@
 #include "../../unreal_types.h"
 #include "shadow_globals.h"
 #include "../math/core_math.h"
+#include "../materials/material.h"
 
 struct UnnamedSettings_7ebc0 {
     char unk_0[0x30e48];
@@ -74,8 +75,6 @@ enum ETexCoordSrc
     TCS_CameraEnvMapCoords, TCS_ProjectorCoords, TCS_NoChange
 };
 
-class UMaterial;
-
 struct FD3DModifierInfo
 {
     UBOOL ModifyTextureTransforms;  // 0x00
@@ -128,25 +127,12 @@ struct FD3DDeviceState
 };
 
 class UClass;
-class UMaterial
+class UBitmapMaterial : public UMaterial
 {
 public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
-    virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
-    virtual void Slot08(); virtual void Slot09(); virtual void Slot10(); virtual void Slot11();
-    virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15();
-    virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19();
-    virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23();
-    virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27();
-    virtual void Slot28(); virtual void Slot29(); virtual void Slot30(); virtual void Slot31();
-    virtual void Slot32();
-    virtual UMaterial *CheckFallback();                         // 0x84
-    virtual UBOOL Slot34();                                     // 0x88
     virtual void *GetRenderInterface();                         // 0x8c
-    virtual UMaterial *Get(INT A, INT B, void *Owner);          // 0x90
-    BYTE unk_4[0x20];
-    UClass *Class;          // 0x24
-    BYTE unk_28[0x35];
+    virtual UBitmapMaterial *Get(INT A, INT B, void *Owner);    // 0x90
+    BYTE unk_4c[0x11];
     BYTE UClampMode;        // 0x5d
     BYTE VClampMode;        // 0x5e
 };
@@ -246,7 +232,7 @@ __declspec(noinline) UMaterial *CheckBitmapMaterial_73830(FD3DRenderInterface *R
             Result = Inner;
         if (ModifierInfo && IsA(M, UTexModifier_StaticClass))
         {
-            if (M->Get(0, 0, ((UnnamedLevel_3b0 *)RI->Viewport->Actor->Level)->TimeSource))
+            if (((UBitmapMaterial *)M)->Get(0, 0, ((UnnamedLevel_3b0 *)RI->Viewport->Actor->Level)->TimeSource))
                 ModifierInfo->ModifyTextureTransforms = 1;
             ModifierInfo->TexCoordSource = Mod->TexCoordSource;
             ModifierInfo->TexCoordCount = Mod->TexCoordCount;
@@ -274,7 +260,7 @@ __declspec(noinline) UMaterial *CheckConstantMaterial_74100(FD3DRenderInterface 
             Result = Inner;
         if (ModifierInfo && IsA(M, UTexModifier_StaticClass))
         {
-            if (M->Get(0, 0, ((UnnamedLevel_3b0 *)RI->Viewport->Actor->Level)->TimeSource))
+            if (((UBitmapMaterial *)M)->Get(0, 0, ((UnnamedLevel_3b0 *)RI->Viewport->Actor->Level)->TimeSource))
                 ModifierInfo->ModifyTextureTransforms = 1;
             ModifierInfo->TexCoordSource = Mod->TexCoordSource;
             ModifierInfo->TexCoordCount = Mod->TexCoordCount;
@@ -382,7 +368,7 @@ __declspec(noinline) void SetStageTexture_6d360(FD3DRenderInterface *Device, UMa
     }
     UnnamedViewport_10c *Viewport = Device->Viewport;
     UnnamedCachedTexture *Cached = CacheTexture_620f0(Device,
-        Texture->Get(Viewport->X, Viewport->Y, Viewport)->GetRenderInterface());
+        ((UBitmapMaterial *)Texture)->Get(Viewport->X, Viewport->Y, Viewport)->GetRenderInterface());
     Stage->Texture = Cached;
     if (Cached->IsRenderTarget)
     {
@@ -391,12 +377,12 @@ __declspec(noinline) void SetStageTexture_6d360(FD3DRenderInterface *Device, UMa
         Stage->AddressW = Device->Client->DefaultAddress;
         return;
     }
-    switch (Texture->UClampMode)
+    switch (((UBitmapMaterial *)Texture)->UClampMode)
     {
     case 0: Stage->AddressU = 1; break;
     case 1: Stage->AddressU = 3; break;
     }
-    switch (Texture->VClampMode)
+    switch (((UBitmapMaterial *)Texture)->VClampMode)
     {
     case 0: Stage->AddressV = 1; break;
     case 1: Stage->AddressV = 3; break;
@@ -447,7 +433,7 @@ void FD3DRenderInterface::SetDetailStage(void *Unused, UMaterial *Material, FD3D
         UnnamedViewport_10c *VP = Viewport;
         UnnamedActor_30 *Actor = VP->Actor;
         State->Passes[0]->Stages[Stage].Texture = CacheTexture_620f0(this,
-            Actor->Level->DefaultTexture->Get(VP->X, VP->Y, VP)->GetRenderInterface());
+            ((UBitmapMaterial *)Actor->Level->DefaultTexture)->Get(VP->X, VP->Y, VP)->GetRenderInterface());
     }
     State->Passes[0]->StagesUsed = Stage + 1;
 }

@@ -54,7 +54,7 @@ void FUbiClient::GetGamePassword(ANSICHAR *Password)
 void FUbiClient::LeaveRoom()
 {
     bRoomLeft = 1;
-    SendLeave(Room.RoomId, Room.LobbyId);
+    SendLeaveGroup(Room.RoomId, Room.LobbyId);
     bRefillLobbies = 1;
     PreviousLobby = CurrentLobby;
     SendLobbyRequest6d(UBI_GAME_NAME);

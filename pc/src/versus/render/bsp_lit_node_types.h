@@ -67,6 +67,7 @@ enum {
 #include "../core/array_remove.h"
 #include "projector_uv.h"
 #include "../level/model_vertex.h"
+#include "../materials/material.h"
 
 void operator delete(void *Memory);
 
@@ -91,14 +92,11 @@ template <class T> inline T *Cast(UObject *Object)
     return Object && Object->IsA(&T::PrivateStaticClass) ? (T *)Object : 0;
 }
 
-class UMaterial : public UObject {
-};
-
 class UShader : public UMaterial {
 public:
     static UClass PrivateStaticClass;
 
-    BYTE unk_28[0x50 - 0x28];
+    BYTE unk_4c[0x50 - 0x4c];
     UMaterial *Opacity;
     BYTE unk_54[0x70 - 0x54];
     BITFIELD TwoSided : 1;
@@ -108,7 +106,7 @@ class UTexture : public UMaterial {
 public:
     static UClass PrivateStaticClass;
 
-    BYTE unk_28[0xb4 - 0x28];
+    BYTE unk_4c[0xb4 - 0x4c];
     BITFIELD bMasked : 1;
     BITFIELD bAlphaTexture : 1;
 };
@@ -121,7 +119,7 @@ class UFinalBlend : public UMaterial {
 public:
     static UClass PrivateStaticClass;
 
-    BYTE unk_28[0x50 - 0x28];
+    BYTE unk_4c[0x50 - 0x4c];
     BYTE FrameBufferBlending;
     BITFIELD ZWrite : 1;
     BITFIELD ZTest : 1;

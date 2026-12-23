@@ -1,6 +1,6 @@
 // render_level_scene_translucent_link.cpp -- the translucent list, as context
 //
-// Never a unit. The defines keep its types apart from those of render/render_level_scene.h.
+// The defines keep its types apart from those of render/render_level_scene.h.
 class FLevelSceneNode;
 struct FDynamicActor;
 #define DrawActor DrawActor_13bc40

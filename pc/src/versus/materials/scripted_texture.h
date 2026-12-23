@@ -14,6 +14,7 @@
 #include "../core/containers.h"
 #include "../canvas/font.h"
 #include "../canvas/character_map_find.h"
+#include "material.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -34,18 +35,6 @@ enum { ANY_PACKAGE = -1 };
 class UClass : public UObject {
 public:
     BYTE unk_28[0x108 - 0x28];
-};
-
-class UMaterial : public UObject {
-public:
-    SLOT(22) SLOT(23) SLOT(24) SLOT(25)
-    virtual INT MaterialUSize();
-    virtual INT MaterialVSize();
-    SLOT(28) SLOT(29) SLOT(30) SLOT(31) SLOT(32) SLOT(33) SLOT(34)
-
-    BYTE       unk_28[0x18];
-    UMaterial *FallbackMaterial;                // 0x40
-    BYTE       unk_44[0x8];
 };
 
 class UBitmapMaterial : public UMaterial {

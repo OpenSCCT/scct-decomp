@@ -1,5 +1,6 @@
 // shader_bitmap_diffuse.cpp -- UShader asks its diffuse bitmap through any modifiers
 #include "../object/script_object_types.h"
+#include "material.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -14,26 +15,6 @@ template<class T> inline T *Cast(UObject *Object)
 {
     return Object && Object->IsA(T::StaticClass()) ? (T *)Object : 0;
 }
-
-// Engine.Material: 0x4c bytes, 35 virtual functions
-class UMaterial : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual INT MaterialUSize();
-    virtual INT MaterialVSize();
-    virtual UBOOL RequiresSorting();
-    virtual void VirtualSlot29();
-    virtual BYTE RequiredUVStreams();
-    virtual void VirtualSlot31();
-    virtual UBOOL VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-
-    BYTE unk_28[0x24];
-};
 
 class UBitmapMaterial : public UMaterial {
 public:
@@ -52,7 +33,7 @@ enum EOutputBlending { OB_Normal, OB_Masked };
 
 class UShader : public UMaterial {
 public:
-    virtual UBOOL VirtualSlot32();
+    virtual UBOOL IsEchelonLightFriendly();
 
     UMaterial *Diffuse;              // +0x4c
     UMaterial *Opacity;              // +0x50
@@ -91,13 +72,13 @@ __forceinline UBOOL ShowsOneBitmap(UMaterial *Material)
 }
 
 // UShader::VirtualSlot32: a shader whose picture is one bitmap passes the question on to it.
-UBOOL UShader::VirtualSlot32()
+UBOOL UShader::IsEchelonLightFriendly()
 {
     if (OutputBlending != OB_Normal && OutputBlending != OB_Masked)
         return 0;
     if (Opacity && Opacity != Diffuse)
         return 0;
-    return ShowsOneBitmap(Diffuse) ? Diffuse->VirtualSlot32() : 0;
+    return ShowsOneBitmap(Diffuse) ? Diffuse->IsEchelonLightFriendly() : 0;
 }
 
 // Scaffolding for the link, not part of the unit.

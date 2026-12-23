@@ -16,7 +16,6 @@ static inline FLOAT Abs(FLOAT Value) { return (FLOAT)fabs(Value); }
 
 #define PI (3.1415926535897932)
 
-
 // MgmPlayerHud::PositionRadarIcons
 bool MgmPlayerHud::PositionRadarIcons(MgmChild *Icon, MgmChild *Higher, MgmChild *Lower,
                                       MgmChild *Arrow, FVector Location, FLOAT Sine, FLOAT Cosine)

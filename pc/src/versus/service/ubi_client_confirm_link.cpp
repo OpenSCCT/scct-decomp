@@ -22,7 +22,7 @@ void FUbiClient::ConfirmPlayers()
                 if (Requests(i).Type == UBIREQ_CreateRoomAnswer)
                     break;
             if (i >= 0) {
-                SendPlayersReady(Room.RoomId, GetLobbyId());
+                SendFinishMatch(Room.RoomId, GetLobbyId());
                 Requests.Remove(i);
             }
         }

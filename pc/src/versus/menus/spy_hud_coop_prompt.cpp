@@ -1,3 +1,5 @@
+// spy_hud_coop_prompt.cpp -- the spy's HUD page: the prompt for a cooperative move
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
@@ -7,12 +9,14 @@
 
 enum { PHYS_Walking = 1, PHYS_Ledge = 9 };
 
+// HideCoopMove
 static __forceinline void HideCoopMove(MgmArea *Area)
 {
     if (Area->Visible)
         Area->SetVisible(0, 1);
 }
 
+// SpyHud::ShowCoopMove
 __forceinline void SpyHud::ShowCoopMove(INT Slot)
 {
     if (!CoopMove[Slot]->Visible) {
@@ -23,6 +27,7 @@ __forceinline void SpyHud::ShowCoopMove(INT Slot)
     }
 }
 
+// SpyHud::UpdateCoopMove
 void SpyHud::UpdateCoopMove()
 {
     const FLOAT HoistOffsetZ = 296.7f;

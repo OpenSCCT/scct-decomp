@@ -13,6 +13,7 @@
 #include "../../math/core_math.h"
 #include "../../object/object.h"
 #include "../../sound/audio_subsystem.h"
+#include "../../materials/material.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl atan2(double Y, double X);
@@ -56,13 +57,6 @@ struct FFrame {
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
 #define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
-
-// Engine.Material, declared here up to bNoStickyCam
-class UMaterial : public UObject {
-public:
-    BYTE unk_28[0x38 - 0x28];
-    INT  bNoStickyCam;
-};
 
 class UMesh : public UObject {
 public:

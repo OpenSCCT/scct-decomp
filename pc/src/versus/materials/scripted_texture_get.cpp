@@ -35,8 +35,8 @@ UBitmapMaterial *UScriptedTexture::Get(DOUBLE Time, UViewport *Viewport)
             Client->eventRenderTexture(this);
         } else {
             FCanvasUtil Canvas(RenderTarget, RenderViewport->RI);
-            Canvas.DrawTile(0.f, 0.f, USize, VSize, 0.f, 0.f, FallbackMaterial->MaterialUSize(),
-                            FallbackMaterial->MaterialVSize(), 0.f, FallbackMaterial,
+            Canvas.DrawTile(0.f, 0.f, USize, VSize, 0.f, 0.f, DefaultMaterial->MaterialUSize(),
+                            DefaultMaterial->MaterialVSize(), 0.f, DefaultMaterial,
                             FColor(128, 128, 128, 128));
             UFont *Font = FindObject<UFont>((UObject *)ANY_PACKAGE, NAME_None, NAME_None,
                                             NAME_GUIDefaultFont);

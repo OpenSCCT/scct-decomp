@@ -1,4 +1,4 @@
-// w4_item_0131.cpp -- UGUIComponent::PerformInBounds (Versus RVA 0x158f70)
+// component_perform_in_bounds.cpp -- UGUIComponent::PerformHitTest
 
 #include "../build.h"
 #include "../../unreal_types.h"

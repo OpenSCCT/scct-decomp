@@ -39,7 +39,7 @@ void FD3DLitOpacitySetup::SetMaterial(FD3DRenderInterface *RI, UMaterial *Materi
         UShader *Shader;
         UBOOL Result;
 
-        Material->CheckFallback()->VirtualSlot25(RI->LockedViewport->Actor->Level->TimeSeconds);
+        Material->CheckFallback()->PreSetMaterial(RI->LockedViewport->Actor->Level->TimeSeconds);
         if ((Rendered = CheckMaterial<UBitmapMaterial>(RI, Material, &ModifierInfo, 1)) != 0) {
             Result = SetBitmapStages(RI, Rendered, ModifierInfo);
         } else if ((Rendered = LitSpecular =
@@ -64,7 +64,7 @@ void FD3DLitOpacitySetup::SetMaterial(FD3DRenderInterface *RI, UMaterial *Materi
 
         if (ModifierInfo.UsedModifier) {
             ModifierInfo.UsedModifier->UseFallback = 1;
-        } else if (Rendered->VirtualSlot34()) {
+        } else if (Rendered->HasFallback()) {
             Rendered->UseFallback = 1;
         } else {
             Material =

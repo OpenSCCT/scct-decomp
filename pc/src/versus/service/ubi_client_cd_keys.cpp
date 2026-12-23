@@ -67,7 +67,7 @@ void FUbiClient::RefuseCDKey(const FAuthId *InAuthId, INT Reason)
                 break;
             }
             const ANSICHAR *Name = appToAnsi(Players(i).Name, 0);
-            SendKick(Room.RoomId, GetLobbyId(), Name, Text);
+            SendKickPlayer(Room.RoomId, GetLobbyId(), Name, Text);
             Players(i).AuthState = 0;
             return;
         }

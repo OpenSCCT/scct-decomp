@@ -1,4 +1,5 @@
-// The game screen copies lobby equipment availability to and from the replicated match settings.
+// mgm_player_settings.cpp -- The game screen copies lobby equipment availability to and from the
+// replicated match settings.
 #include "../build.h"
 #include "../game/pawn/pawn_action_events.h"
 #include "../engine/viewport_types.h"
@@ -9,11 +10,13 @@
 #include "../core/global_context.h"
 #include "../object/stock_class_objects.h"
 
+// GetMgmPlayerController
 APlayerController *GetMgmPlayerController()
 {
     return GetMgmViewport()->Actor;
 }
 
+// GetMgmGameReplicationInfo
 AGameReplicationInfo *GetMgmGameReplicationInfo()
 {
     return GetMgmPlayerController()->GameReplicationInfo;
@@ -52,17 +55,20 @@ struct MgmMatchSettings {
     BYTE NumGadgets[2];
 };
 
+// GetMatchSettings
 static inline MgmMatchSettings *GetMatchSettings()
 {
     return static_cast<MgmMatchSettings *>(GGlobalContext->unk_184);
 }
 
+// GetTeamSettings
 static inline ASTeamInfo *GetTeamSettings(INT TeamIndex)
 {
     ATeamInfo *Team = GetMgmGameReplicationInfo()->Teams[TeamIndex];
     return Team && Team->IsA(&ASTeamInfo_PrivateStaticClass) ? static_cast<ASTeamInfo *>(Team) : 0;
 }
 
+// MgmGameScreen::ApplyPlayerSettings
 void MgmGameScreen::ApplyPlayerSettings()
 {
     GetMgmGameReplicationInfo()->bAvlb_SPY_ThermalVision = GetMatchSettings()->bAvlb_SPY_ThermalVision;
@@ -84,6 +90,7 @@ void MgmGameScreen::ApplyPlayerSettings()
     GetTeamSettings(1)->iNBGadgets = GetMatchSettings()->NumGadgets[1];
 }
 
+// MgmGameScreen::ReadPlayerSettings
 void MgmGameScreen::ReadPlayerSettings()
 {
     GetMatchSettings()->bAvlb_SPY_ThermalVision = GetMgmGameReplicationInfo()->bAvlb_SPY_ThermalVision;

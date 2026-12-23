@@ -8,34 +8,21 @@
 #include "../service/ubi_client.h"
 #include "../service/gameservice_subsystem.h"
 
-struct FUbiGroupItem {
-    INT unk_0;
-    INT Value;
-};
-void __cdecl OnGroupAnswer();
-
-class FUbiGroupSender {
-public:
-    INT CallAlgorithm(INT Kind, const FUbiGroupItem *Items, INT Count, void (__cdecl *Callback)(),
-        UGameServiceSubsystem *Owner, INT *Id);
-};
-
 INT UGameServiceSubsystem::SendGroup(const INT *Values, INT Count, INT Kind)
 {
     ANSICHAR Text[0x20];
-    INT Id;
-    FUbiGroupItem *Items;
+    unsigned int Id;
+    AlgorithmValue *Items;
     if (Values && Count)
-        Items = (FUbiGroupItem *)GMalloc->Malloc(Count * sizeof(FUbiGroupItem), L"new");
+        Items = (AlgorithmValue *)GMalloc->Malloc(Count * sizeof(AlgorithmValue), L"new");
     else
         Items = 0;
     for (INT i = 0; i < Count; i++) {
         Items[i].Value = Values[i];
-        Items[i].unk_0 = 0;
+        Items[i].Type = AlgorithmValue::Number;
     }
     Id = 0;
-    if (((FUbiGroupSender *)Client)->CallAlgorithm(Kind, Items, Count, &OnGroupAnswer, this,
-            &Id) < 0)
+    if (Client->CallAlgorithm(Kind, Items, Count, &OnGroupAnswer, this, &Id) < 0)
         Id = 0;
     if (Items)
         GMalloc->Free(Items);

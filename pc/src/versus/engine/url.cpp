@@ -7,6 +7,7 @@
 #include "../core/config_cache.h"
 #include "../core/containers.h"
 #include "url.h"
+#include "../core/string_compare.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
@@ -144,6 +145,25 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FString &S)
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Escape(void *);
 
+// FURL::String, FURL::IsInternal, FURL::IsLocalInternal.
+
+extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
+
+inline INT appStricmp(const TCHAR *S1, const TCHAR *S2) { return _wcsicmp(S1, S2); }
+
+// FURL::IsInternal
+UBOOL FURL::IsInternal() const
+{
+    return appStricmp(*Protocol, *DefaultProtocol) == 0;
+}
+
+// FURL::IsLocalInternal
+UBOOL FURL::IsLocalInternal() const
+{
+    return IsInternal() && Host.Len() == 0;
+}
+
+// Scaffolding for the link, not part of the units.
 void Driver_1331f0(FString *S, const TCHAR *T)
 {
     Escape(&GConfig);
@@ -179,3 +199,22 @@ void Driver_133490(void *Mem1, void *Mem2, const TCHAR *Filename)
     Escape(A);
     Escape(B);
 }
+
+void SinkBool(UBOOL);
+
+#pragma inline_depth(0)
+void Driver_1343a0(const FURL *U1, const FURL *U2)
+{
+    Escape(&FURL::DefaultProtocol);
+    SinkBool(U1->IsInternal());
+    SinkBool(U2->IsInternal());
+}
+
+void Driver_1343f0(const FURL *U1)
+{
+    Escape(&FURL::DefaultProtocol);
+    SinkBool(0);
+    SinkBool(U1->IsLocalInternal());
+    SinkBool(U1->IsLocalInternal());
+}
+#pragma inline_depth()

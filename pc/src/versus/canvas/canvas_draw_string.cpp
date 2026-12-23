@@ -1,12 +1,13 @@
 // canvas_draw_string.cpp -- FCanvasUtil::DrawString: one line of text with underlined keys
 #include "canvas_draw_string.h"
 
+// Min
 static inline INT Min(INT A, INT B)
 {
     return A <= B ? A : B;
 }
 
-// 0x112420: FCanvasUtil::DrawString. A character after an ampersand is drawn, then underlined.
+// FCanvasUtil::DrawString. A character after an ampersand is drawn, then underlined.
 INT FCanvasUtil::DrawString(INT StartX, INT StartY, const TCHAR *Text, UFont *Font, FColor Color)
 {
     INT LineX = 0;

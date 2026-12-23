@@ -1,4 +1,4 @@
-// level_pass.cpp -- draws one pass over a level's surfaces and actors (Versus)
+// level_pass.cpp -- draws one pass over a level's surfaces and actors
 #include "../build.h"
 #include "../core/arrays.h"
 #include "../game/pawn/pawn_action_events.h"
@@ -38,16 +38,16 @@ enum ELevelPass {
 // The surface flag that light-friendly sections carry. The name is invented.
 enum { PF_LightFriendly = 0x80000 };
 
+// IsLightFriendlySection
 inline UBOOL IsLightFriendlySection(const UModel *Model, INT Section)
 {
     const FBspSection *Sections = (const FBspSection *)Model->Sections.Data;
     return (Sections[Section].PolyFlags & PF_LightFriendly) != 0;
 }
 
-// DrawActor, 0x1371d0 (render/level_render_list.cpp)
 void DrawActor(FLevelRenderState *State, FDynamicActor *Actor, UBOOL UpdateLights, INT Pass);
 
-// DrawLevelPass, 0x13af80
+// DrawLevelPass
 void DrawLevelPass(FLevelRenderState &State, INT Pass, UBOOL LightFriendly,
                    FLevelSceneNode *VisibilityScene)
 {
@@ -185,8 +185,7 @@ void DrawLevelPass(FLevelRenderState &State, INT Pass, UBOOL LightFriendly,
 
 void Escape(void *);
 
-// Scaffolding for the link, not part of the unit. The double makes the linker align the stack
-// here and pad the functions below, as retail's are padded.
+// Scaffolding for the link, not part of the unit.
 void Driver_LevelPass(FLevelRenderState *State, UBOOL LightFriendly, INT Pass,
                       FLevelSceneNode *Scene)
 {

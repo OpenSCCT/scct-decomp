@@ -6,6 +6,7 @@
 
 #include "image.h"
 #include "../../object/object.h"
+#include "../../materials/material.h"
 
 class UClass;
 class UPackageMap;
@@ -29,16 +30,6 @@ inline T *Cast(UObject *Source)
 {
     return Source && Source->IsA(T::StaticClass()) ? (T *)Source : 0;
 }
-
-class UMaterial : public UObject {
-public:
-    virtual void unk_vf58();
-    virtual void unk_vf5c();
-    virtual void unk_vf60();
-    virtual void unk_vf64();
-    virtual INT MaterialUSize();    // 0x68
-    virtual INT MaterialVSize();    // 0x6c
-};
 
 class UTexture : public UMaterial {
 public:

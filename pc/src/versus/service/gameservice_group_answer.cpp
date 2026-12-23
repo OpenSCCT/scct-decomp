@@ -19,12 +19,6 @@ struct FGroupRequest {
     INT  Count;
 };
 
-// One number of a group.
-struct FUbiGroupItem {
-    INT unk_0;
-    INT Value;
-};
-
 // TArray::Remove: a request can own the numbers it sent.
 template<> void TArray<FUbiRequest>::Remove(INT Index, INT Count)
 {
@@ -36,19 +30,20 @@ template<> void TArray<FUbiRequest>::Remove(INT Index, INT Count)
 // OnGroupAnswer: the callback SendGroup leaves with the service. The answer to the ladder group
 // is the number of the session. The answer to the empty group is the version the service asks for;
 // a program older than that is logged out.
-void __stdcall OnGroupAnswer(UGameServiceSubsystem *Service, INT Id, INT Result,
-                                const FUbiGroupItem *Items, INT Count)
+void __stdcall OnGroupAnswer(void *UserData, unsigned int CallId, INT Result, AlgorithmValue *Items,
+    INT Count)
 {
+    UGameServiceSubsystem *Service = (UGameServiceSubsystem *)UserData;
     INT i;
     for (i = Service->Client->Requests.Num() - 1; i >= 0; i--)
         if (Service->Client->Requests(i).Type == UBIREQ_Group
-            && Service->Client->Requests(i).Group.Query == Id)
+            && Service->Client->Requests(i).Group.Query == CallId)
             break;
     if (i >= 0) {
         const FGroupRequest &Request = (FGroupRequest &)Service->Client->Requests(i).Group;
         if (Result >= 0) {
             if (Request.Kind == GROUP_Ladder) {
-                if (Service->GameInfo && Service->SessionQuery == Id) {
+                if (Service->GameInfo && Service->SessionQuery == CallId) {
                     Service->GameInfo->sessionId = Items[0].Value;
                     Service->SessionQuery = 0;
                 }
@@ -69,9 +64,7 @@ void __stdcall OnGroupAnswer(UGameServiceSubsystem *Service, INT Id, INT Result,
 }
 
 // Scaffolding for the link, not part of the unit.
-typedef void (__stdcall *FGroupAnswer)(UGameServiceSubsystem *, INT, INT, const FUbiGroupItem *,
-                                       INT);
-FGroupAnswer Driver_GroupAnswer()
+AlgorithmCallback Driver_GroupAnswer()
 {
     return &OnGroupAnswer;
 }

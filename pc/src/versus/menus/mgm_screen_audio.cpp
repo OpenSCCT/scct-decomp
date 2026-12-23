@@ -1,3 +1,5 @@
+// mgm_screen_audio.cpp -- MgmScreen: the sounds it plays
+
 #include "../game/pawn/pawn_action_events.h"
 #include "../engine/viewport_types.h"
 #include "../render/scene_level_types.h"
@@ -7,6 +9,7 @@
 
 extern const FVector &GMath_Zero;
 
+// MgmScreen::PlaySound
 void MgmScreen::PlaySound(USound *Sound)
 {
     APlayerController *Actor = GMgmMenuSystem->Viewport->Actor;

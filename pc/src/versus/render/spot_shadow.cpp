@@ -1,3 +1,5 @@
+// spot_shadow.cpp -- the shadow map of a spot light
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "../game/pawn/pawn_action_events.h"
@@ -6,6 +8,7 @@
 #include "dynamic_light.h"
 #include "../core/mem_stack_includes.h"
 
+// InsertSortedLight
 void InsertSortedLight(TList<FSpotShadowLight *> **List, FSpotShadowLight *Light)
 {
     while (*List && Light->ShadowSlot >= (*List)->Element->ShadowSlot)
@@ -13,6 +16,7 @@ void InsertSortedLight(TList<FSpotShadowLight *> **List, FSpotShadowLight *Light
     *List = new(GSceneMem) TList<FSpotShadowLight *>(Light, *List);
 }
 
+// AssignLightSlots
 INT AssignLightSlots(TList<FSpotShadowLight *> *Node)
 {
     if (!Node)
@@ -30,6 +34,7 @@ INT AssignLightSlots(TList<FSpotShadowLight *> *Node)
 
 enum { LE_ESpotShadow = 22, MaxSpotShadowLights = 20 };
 
+// CollectSpotShadowLights
 void CollectSpotShadowLights(FLevelRenderState *Context, const FConvexVolume &ViewVolume,
                             INT &NumLights, INT &NumBeamLights)
 {

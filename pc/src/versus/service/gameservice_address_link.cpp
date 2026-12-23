@@ -69,7 +69,7 @@ void FUbiClient::JoinLobby(INT Lobby)
         PreviousLobby = -1;
     }
     if (CurrentLobby != -1)
-        SendLeave(GetLobbyGroup(), GetLobbyId());
+        SendLeaveGroup(GetLobbyGroup(), GetLobbyId());
     else if (Lobby != -1)
         SendJoinLobby(Wanted->GroupId, Wanted->LobbyId, "", 0x140);
 }

@@ -28,6 +28,8 @@
 #include "../../sound/audio_subsystem.h"
 #include "../../canvas/font.h"
 
+class UMaterial;
+
 extern "C" double __cdecl sqrt(double Value);
 
 class UClass;
@@ -212,7 +214,6 @@ class UEchelonLightingMaterial;
 class UI3DL2Listener;
 class ULevel;
 class ULevelSummary;
-class UMaterial;
 class UMesh;
 class UMeshInstance;
 class UModel;
@@ -2526,7 +2527,6 @@ class ASInteractObject;
 class ASObjective;
 class ASPlayerController;
 class ASWeaponAttaque;
-class UMaterial;
 class USound;
 class UTexture;
 
@@ -2756,7 +2756,6 @@ class ASLaserBeam_MineLaser;
 class ASObjectiveTrigger;
 class AScoreBoard;
 class UClass;
-class UMaterial;
 class USound;
 class UTexRotator;
 class UTexScaler;
@@ -2828,6 +2827,7 @@ public:
 };
 
 #include "../../ubi/stacked_message.h"
+#include "../../materials/material.h"
 
 struct FObjectiveAndTriggerERState {
     AActor *objactor;
@@ -3206,12 +3206,6 @@ public:
     INT SaveMode;
     BITFIELD bTorcheOn : 1;
     BITFIELD bNoThermalAvailable : 1;
-};
-
-// Engine.Material, Engine.BitmapMaterial and Engine.Texture
-class UMaterial : public UObject {
-public:
-    BYTE unk_28[0x4c - 0x28];
 };
 
 class UBitmapMaterial : public UMaterial {

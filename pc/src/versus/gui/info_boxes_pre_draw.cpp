@@ -9,20 +9,10 @@
 #include "../core/name.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../materials/material.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
-
-class UMaterial : public UObject
-{
-public:
-    virtual void V22();
-    virtual void V23();
-    virtual void V24();
-    virtual void V25();
-    virtual INT MaterialUSize(); // +0x68
-    virtual INT MaterialVSize(); // +0x6c
-};
 
 #include "../canvas/canvas.h"
 #include "gui_controls.h"

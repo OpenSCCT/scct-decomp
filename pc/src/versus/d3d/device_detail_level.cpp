@@ -3,6 +3,7 @@
 #include "../build.h"
 #include "../lib/directx/d3d8_device.h"
 #include "../object/object_iterator.h"
+#include "../materials/material.h"
 
 struct _D3DGAMMARAMP {
     WORD red[256];
@@ -23,11 +24,6 @@ static UClass PrivateStaticClass;
 
     BYTE unk_28[0x9c - 0x28];
     UBOOL unk_9c;                       // 0x9c
-};
-
-class UMaterial {
-public:
-    static void ClearFallbacks();
 };
 
 // A cached resource that knows whether it is a texture.

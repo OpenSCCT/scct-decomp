@@ -3,8 +3,8 @@
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client.h"
 
-// 0x176ae0: FUbiClient::LobbyServiceLost
-void FUbiClient::LobbyServiceLost()
+// 0x176ae0: FUbiClient::OnDisconnected
+void FUbiClient::OnDisconnected()
 {
     CloseRouter();
 }

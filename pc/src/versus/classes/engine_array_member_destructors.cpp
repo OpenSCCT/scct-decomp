@@ -15,6 +15,7 @@
 #include "../actor/actor_types.h"
 #include "../engine/interactions.h"
 #include "../sound/sound.h"
+#include "../materials/material.h"
 
 // An array without a capacity field; its allocation tag is "FSArray".
 class FSArray {
@@ -40,13 +41,6 @@ public:
 template<class T> class TSArrayNoInit : public TSArray<T> {
 public:
     TSArrayNoInit() {}
-};
-
-// Engine.EMFChannelTextures
-class UMaterial : public UObject {
-public:
-    virtual ~UMaterial();                                   // RVA 0x99450
-    BYTE unk_28[0x4c - 0x28];
 };
 
 class UEMFChannelTextures : public UMaterial {

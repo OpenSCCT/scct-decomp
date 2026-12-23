@@ -1,5 +1,4 @@
 // collision_link.cpp -- bodies the static mesh checks call, for the link only.
-// Each one is matched in its own unit; linking them gives the callers retail's register use.
 
 #define VERSUS_MATRIX_TRANSFORM_NORMAL_CALLED   // retail calls the copy out of line
 #include "../math/core_math.h"
@@ -22,7 +21,7 @@ UBOOL FVector::Normalize()
     return 0;
 }
 
-// FVector::SafeNormal (0x50d30).
+// FVector::SafeNormal.
 __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
@@ -32,7 +31,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
-// FBox::operator+= (0x4f820).
+// FBox::operator+=.
 __declspec(noinline) FBox &FBox::operator+=(const FVector &Other)
 {
     if (Min.X - Max.X != 1.f)
@@ -62,13 +61,13 @@ struct FBoxCall : public FBox
     }
 };
 
-// FMatrix::TransformNormal (0x9e330).
+// FMatrix::TransformNormal.
 __declspec(noinline) FPlane FMatrix::TransformNormal(const FVector &V) const
 {
     return TransformFPlane(FPlane(V.X, V.Y, V.Z, 0.f));
 }
 
-// FLinePlaneIntersection (0x147e00).
+// FLinePlaneIntersection.
 __declspec(noinline) FVector FLinePlaneIntersection(
     const FVector &Point1,
     const FVector &Point2,
@@ -78,7 +77,7 @@ __declspec(noinline) FVector FLinePlaneIntersection(
     return Point1 + Delta * ((Plane.W - (Point1 | Plane)) / (Delta | Plane));
 }
 
-// DecompressBoundingBox (0x14a2f0).
+// DecompressBoundingBox.
 __declspec(noinline) void DecompressBoundingBox(const FBox &Parent, DWORD Packed, FBox &OutBox)
 {
     FVector Min, Max;
@@ -101,7 +100,7 @@ __declspec(noinline) void DecompressBoundingBox(const FBox &Parent, DWORD Packed
     OutBox = FBoxCall(Min, Max);
 }
 
-// FindMinMax (0x149e50).
+// FindMinMax.
 __declspec(noinline) void FindMinMax(FLOAT X0, FLOAT X1, FLOAT X2, FLOAT &OutMin, FLOAT &OutMax)
 {
     if (X0 < X1)
@@ -132,7 +131,7 @@ __declspec(noinline) void FindMinMax(FLOAT X0, FLOAT X1, FLOAT X2, FLOAT &OutMin
     }
 }
 
-// FLineBoxIntersection (0x149ee0).
+// FLineBoxIntersection.
 __declspec(noinline) UBOOL FLineBoxIntersection(
     const FBox &Box,
     const FVector &Start,
@@ -182,9 +181,9 @@ __declspec(noinline) UBOOL FLineBoxIntersection(
     return 0;
 }
 
-// Face planes of the unit box (0x10c73bf8, 0x10c73c28).
+// Face planes of the unit box.
 
-// TestSeparatingPlane (0x148700).
+// TestSeparatingPlane.
 __declspec(noinline) UBOOL TestSeparatingPlane(
     const FPlane &Plane,
     const FVector &Start,
@@ -235,7 +234,7 @@ __declspec(noinline) UBOOL TestSeparatingPlane(
     return 0;
 }
 
-// TestBoxAxes (0x148b40).
+// TestBoxAxes.
 __declspec(noinline) UBOOL TestBoxAxes(
     const FBox &Box,
     const FVector &Start,

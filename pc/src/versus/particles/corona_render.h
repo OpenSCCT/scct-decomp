@@ -17,6 +17,7 @@
 #include "../core/array_add_item.h"
 #include "../core/array_pop.h"
 #include "../math/core_math.h"
+#include "../materials/material.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -108,11 +109,6 @@ public:
     TArray<UObject **> GlobalObjectPtrs;
 
     void AddReference(UObject **Object) { GlobalObjectPtrs.AddItem(Object); }
-};
-
-class UMaterial : public UObject {
-public:
-    BYTE unk_28[0x4c - 0x28];
 };
 
 class UTexture : public UMaterial {

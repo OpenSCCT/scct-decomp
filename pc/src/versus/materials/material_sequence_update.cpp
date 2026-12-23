@@ -3,6 +3,7 @@
 #include "../math/core_math_functions.h"
 #include "../core/output_device.h"
 #include "../engine/engine_globals.h"
+#include "material.h"
 
 extern "C" __declspec(dllimport) double floor(double);
 
@@ -49,26 +50,6 @@ public:
 class UGlobalTempObjects : public UObject {
 public:
     FObjectPointerArray GlobalObjectPtrs;
-};
-
-// Engine.Material: 0x4c bytes
-class UMaterial : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void PreSetMaterial(FLOAT TimeSeconds);
-    virtual INT MaterialUSize();
-    virtual INT MaterialVSize();
-    virtual UBOOL RequiresSorting();
-    virtual void VirtualSlot29();
-    virtual BYTE RequiredUVStreams();
-    virtual void VirtualSlot31();
-    virtual UBOOL VirtualSlot32();
-    virtual UMaterial *CheckFallback();
-    virtual void VirtualSlot34();
-
-    BYTE unk_28[0x24];
 };
 
 // Engine.ConstantColor

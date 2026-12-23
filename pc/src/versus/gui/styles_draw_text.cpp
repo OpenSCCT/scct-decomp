@@ -36,6 +36,7 @@ template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; 
 
 #include "../core/name_table.h"
 #include "../canvas/font.h"
+#include "../materials/material.h"
 
 class UClass;
 class UPackageMap;
@@ -97,15 +98,6 @@ template<class T> T *Cast(UObject *Src)
 {
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
 }
-
-class UMaterial : public UObject
-{
-public:
-      virtual void Vf58(); virtual void Vf5c();
-    virtual void Vf60(); virtual void Vf64();
-    virtual INT MaterialUSize(); // +0x68
-    virtual INT MaterialVSize(); // +0x6c
-};
 
 #include "../canvas/canvas.h"
 

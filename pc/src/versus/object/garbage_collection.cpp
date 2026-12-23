@@ -1,10 +1,13 @@
-// Work item 0114: UObject::CollectGarbage (RVA 0x1db10).
-// LTCG unit: FArchiveTagUsed's constructor (0x1d8d0) takes `this` in EAX.
-
+// garbage_collection.cpp -- finding and destroying the objects that nothing refers to
 #include "../core/archive.h"
 #include "../classes/object_globals.h"
 #include "../engine/engine_globals.h"
 #include "object.h"
+#include "objects.h"
+#include "object_flags.h"
+#include "object_destroy.h"
+#include "../build.h"
+#include "../core/memory_allocator.h"
 
 // GObjObjects (0x10cc9e80) and a second object list (0x10cc9e5c).
 extern UObject** GObjObjects_Data;
@@ -12,7 +15,6 @@ extern INT GObjObjects_Num;
 extern DWORD** GObjRoots_Data;
 extern INT GObjRoots_Num;
 // Unnamed global at 0x10c97144: garbage collection is skipped while it is set.
-
 
 class FArchiveTagUsed : public FArchive
 {
@@ -39,6 +41,41 @@ __declspec(noinline) FArchiveTagUsed::FArchiveTagUsed()
 			GObjRoots_Data[j][1] |= 2;
 }
 
+inline void operator delete(void *Ptr)
+{
+    GMalloc->Free(Ptr);
+}
+
+// Neutral name; one of the FArchive subclasses with an implicit destructor.
+class FArchive_1da30 : public FArchive
+{
+public:
+    FArchive_1da30() {}
+};
+
+// RVA 0x1da30 is the compiler-generated FArchive_1da30::`scalar deleting
+// destructor' (??_G).
+
+// UObject::PurgeGarbage
+void UObject::PurgeGarbage()
+{
+    if (GNoGarbageCollection)
+        return;
+
+    // Finish the unreachable objects, then free those that are not built into the program.
+    INT i;
+    for (i = 0; i < GObjObjects.Num(); i++) {
+        UObject *Object = GObjObjects(i);
+        if (Object && (Object->GetFlags() & RF_Unreachable)
+            && (!(Object->GetFlags() & RF_Native) || GPurgeNativeObjects))
+            Object->ConditionalDestroy();
+    }
+    for (i = 0; i < GObjObjects.Num(); i++)
+        if (GObjObjects(i) && (GObjObjects(i)->GetFlags() & RF_Unreachable)
+            && !(GObjObjects(i)->GetFlags() & RF_Native))
+            delete GObjObjects(i);
+}
+
 // RVA 0x1db10.
 void UObject::CollectGarbage( DWORD KeepFlags )
 {
@@ -50,10 +87,23 @@ void UObject::CollectGarbage( DWORD KeepFlags )
 	}
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape( void* );
 void Driver_1db10( DWORD KeepFlags )
 {
 	Escape( &GNoGarbageCollection );
 	UObject::CollectGarbage( KeepFlags );
+}
+
+void Driver_1da60()
+{
+    UObject::PurgeGarbage();
+}
+
+void Escape(void *);
+void Driver_1da30(FArchive_1da30 *A, void *Mem)
+{
+    Escape(&GMalloc);
+    new (Mem) FArchive_1da30;
+    delete A;
 }

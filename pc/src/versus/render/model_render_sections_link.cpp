@@ -31,7 +31,7 @@ __declspec(noinline) FBspSection::FBspSection(UMaterial *InMaterial, DWORD InPol
     : NumNodes(0), Material(InMaterial), PolyFlags(InPolyFlags),
       iLightMapTexture(InLightMapTexture), unk_2c(In2c)
 {
-    if (Material->Slot32())
+    if (Material->IsEchelonLightFriendly())
         PolyFlags |= 0x80000;
     else
         PolyFlags &= ~0x80000;

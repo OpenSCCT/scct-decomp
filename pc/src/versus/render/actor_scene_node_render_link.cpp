@@ -1,6 +1,5 @@
-// actor_scene_node_render_link.cpp -- link context for render/actor_scene_node_render.cpp:
-// the functions it calls, so that link-time code generation gives them the register conventions of
-// the executable. Nothing here is counted.
+// actor_scene_node_render_link.cpp -- what render/actor_scene_node_render.cpp calls, linked in as
+// context
 #include "actor_scene_node_render.h"
 #include "../core/memory_allocator.h"
 
@@ -11,7 +10,7 @@ template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B;
 
 #pragma auto_inline(off)
 
-// FMemStack::AllocateNewChunk, 0x577c0
+// FMemStack::AllocateNewChunk
 BYTE *FMemStack::AllocateNewChunk(INT MinSize)
 {
     FTaggedMemory *Chunk = 0;
@@ -34,7 +33,7 @@ BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     return Top;
 }
 
-// FMemStack::FreeChunks, 0x57830
+// FMemStack::FreeChunks
 void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 {
     while (TopChunk != NewTopChunk) {
@@ -52,7 +51,7 @@ void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
     }
 }
 
-// FViewFrustum::SphereCheck, 0x117ca0
+// FViewFrustum::SphereCheck
 UBOOL FViewFrustum::SphereCheck(const FSphere &Sphere) const
 {
     FLOAT NegRadius = -Sphere.W;
@@ -62,10 +61,12 @@ UBOOL FViewFrustum::SphereCheck(const FSphere &Sphere) const
     return 1;
 }
 
+// operator new
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);
 }
+// operator delete
 inline void operator delete(void *Memory, const TCHAR *)
 {
     GMalloc->Free(Memory);
@@ -124,7 +125,7 @@ void RebuildDynamicActor(AActor *Actor)
     Actor->ActorRenderData->Revision = Actor->RenderRevision + A + B + C + D;
 }
 
-// AActor::GetActorRenderData, 0x90c90
+// AActor::GetActorRenderData
 FDynamicActor *AActor::GetActorRenderData()
 {
     if (!ActorRenderData)

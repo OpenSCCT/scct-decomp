@@ -22,7 +22,7 @@ void UGameServiceSubsystem::GetGroupInfo(INT Index)
     if (Client->Room.bValid && Client->Room.LobbyId != Client->Stats.InviteRoom.Lobby)
         NotifyOnLineEvent(EVTGS_INVITE_MATCHFOUND);
     else
-        Client->RequestRoomInfo(Client->Invites(Index).RoomId, Client->Invites(Index).LobbyId,
+        Client->SendGetGroupInfo(Client->Invites(Index).RoomId, Client->Invites(Index).LobbyId,
             0x40);
 }
 
@@ -31,7 +31,7 @@ void UGameServiceSubsystem::SendInvitationToAFriend(INT Index)
 {
     if (Index > -1 && Index < Client->Friends.Num()) {
         const ANSICHAR *Name = appToAnsi(Client->Friends(Index).Name, 0);
-        Client->SendUnban(Client->Room.RoomId, Client->GetLobbyId(), Name);
+        Client->SendUnbanPlayer(Client->Room.RoomId, Client->GetLobbyId(), Name);
         ANSICHAR Password[0x80];
         FGameServiceInvitation Invitation;
         Invitation.LobbyId = Client->Room.LobbyId;
@@ -44,7 +44,7 @@ void UGameServiceSubsystem::SendInvitationToAFriend(INT Index)
             memcpy(Invitation.Password, Password, Invitation.PasswordLength + 1);
             Size += Invitation.PasswordLength + 1;
         }
-        Client->SendInvitation(appToAnsi(Client->Friends(Index).Name, 0), &Invitation, Size);
+        Client->SendPeerPlayer(appToAnsi(Client->Friends(Index).Name, 0), &Invitation, Size);
     }
 }
 
@@ -67,7 +67,7 @@ void UGameServiceSubsystem::RemoveFriend(INT Index)
 {
     if (Index >= 0 && Index < Client->Friends.Num()) {
         const TCHAR *Name = Client->Friends(Index).Name;
-        Client->SendRemoveFriend(appToAnsi(Name, 0));
+        Client->SendDelFriend(appToAnsi(Name, 0));
         INT Friend = -1;
         for (INT i = 0; i < Client->RecentPlayers.Num(); i++)
             if (appStricmp(Client->RecentPlayers(i).Name, Name) == 0) {

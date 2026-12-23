@@ -68,7 +68,7 @@ void FD3DSetup50::SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT 
     RI->CurrentState->Passes[0]->Stages[Stage].UseMatrix = 0;
 
     FModifierInfo ModifierInfo;
-    Material->CheckFallback()->VirtualSlot25(RI->LockedViewport->Actor->Level->TimeSeconds);
+    Material->CheckFallback()->PreSetMaterial(RI->LockedViewport->Actor->Level->TimeSeconds);
     UBitmapMaterial *Bitmap = CheckMaterial<UBitmapMaterial>(RI, Material, &ModifierInfo, 1);
     if (Bitmap) {
         SetFlatStage(this, RI, Bitmap, ModifierInfo);

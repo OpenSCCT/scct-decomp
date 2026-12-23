@@ -11,6 +11,7 @@
 #include "../math/matrix_types.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../materials/material.h"
 
 extern const FVector &GMath_UnitX;
 extern const FVector &GMath_Zero;
@@ -61,17 +62,6 @@ template <class T> struct TList;
 class UClass : public UObject {
 public:
     UClass *SuperField;                                 // 0x28
-};
-
-class UMaterial : public UObject {
-public:
-    virtual void unk_v58();
-    virtual void unk_v5c();
-    virtual void unk_v60();
-    virtual void unk_v64();
-    virtual void unk_v68();
-    virtual void unk_v6c();
-    virtual UBOOL RequiresSorting();                    // 0x70
 };
 
 class UPrimitive : public UObject {

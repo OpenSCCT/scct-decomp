@@ -1,3 +1,5 @@
+// merc_hud_reticule.cpp -- the mercenary's HUD page: the reticule
+
 #include "../build.h"
 #include "../game/sbase_classes.h"
 #include "player_hud_classes.h"
@@ -18,6 +20,7 @@ static inline MgmContent *GetContent(MgmChild *Child)
     return Child->Content;
 }
 
+// MercHud::UpdateReticule
 void MercHud::UpdateReticule()
 {
     ASPAWNDEFENSE *Pawn = static_cast<ASPAWNDEFENSE *>(Controller->Pawn);

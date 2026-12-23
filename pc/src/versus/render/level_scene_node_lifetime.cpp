@@ -4,15 +4,17 @@ typedef int INT;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-struct UModel
+class UModel
 {
+public:
     char unk_0[0xd8];
     INT NumSurfs;                              // +0xd8
     void BuildRenderData();
 };
 
-struct ULevel
+class ULevel
 {
+public:
     char unk_0[0x13c];
     UModel *Model;  // +0x13c
     char unk_140[0x4ae0 - 0x140];
@@ -22,21 +24,24 @@ struct ULevel
 // object on the stack, which __stdcall imitates here.
 void __stdcall PrepareLevel(ULevel *Level);
 
-struct APlayerController
+class APlayerController
 {
+public:
     char unk_0[0x1a4];
     ULevel *XLevel;             // +0x1a4
 };
 
-struct UViewport
+class UViewport
 {
+public:
     char unk_0[0x30];
     APlayerController *Actor;          // +0x30
 };
 
 // The part of a scene node behind the vtable.
-struct FSceneNode
+class FSceneNode
 {
+public:
     UViewport *Viewport;    // +0x04
     void *RenderTarget;     // +0x08
     INT Parent;             // +0x0c

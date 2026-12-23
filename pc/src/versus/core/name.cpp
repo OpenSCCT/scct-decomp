@@ -7,8 +7,8 @@
 #include "archive.h"
 #include "name_table.h"
 #include "file_manager.h"
-
-class FOutputDevice;
+#include "output_device.h"
+#include "core_globals.h"
 
 extern "C" __declspec(dllimport) char *__cdecl strchr(const char *Text, int Find);
 extern "C" __declspec(dllimport) int __cdecl atoi(const char *Text);
@@ -95,9 +95,55 @@ void SaveNamesToFile()
     delete Ar;
 }
 
+// The run's mode; the names file is written in modes 1 and 6.
+
+// Frees an array's memory and leaves it empty.
+template<class T> inline void EmptyArray(TArray<T> &Array)
+{
+    Array.ArrayNum = 0;
+    if (Array.Data) {
+        GMalloc->Free(Array.Data);
+        Array.Data = 0;
+        Array.ArrayMax = 0;
+    }
+}
+
+// ExitNames: FName::StaticExit, name invented for the function
+void ExitNames()
+{
+    if (GUnknown_96910 == 1 || GUnknown_96910 == 6)
+        SaveNamesToFile();
+    for (INT i = 0; i < FName::Names.Num(); i++)
+        if (FName::Names(i))
+            GMalloc->Free(FName::Names(i));
+    EmptyArray(FName::Names);
+    EmptyArray(FName::Available);
+    FName::Initialized = 0;
+}
+
+// LogNameHashStatistics, name invented
+void LogNameHashStatistics(FOutputDevice &Ar)
+{
+    INT UsedBins = 0;
+    INT NameCount = 0;
+    for (INT i = 0; i < sizeof(FName::NameHash) / sizeof(FName::NameHash[0]); i++) {
+        if (FName::NameHash[i])
+            UsedBins++;
+        for (FNameEntry *Entry = FName::NameHash[i]; Entry; Entry = Entry->HashNext)
+            NameCount++;
+    }
+    Ar.Logf(L"Hash: %i names, %i/%i hash bins", NameCount, UsedBins, 4096);
+}
+
 // Scaffolding for the link, not part of the units.
 void Driver_NameFile()
 {
     LoadNamesFromFile();
     SaveNamesToFile();
+}
+
+void Driver_NameExit(FOutputDevice &Ar)
+{
+    ExitNames();
+    LogNameHashStatistics(Ar);
 }

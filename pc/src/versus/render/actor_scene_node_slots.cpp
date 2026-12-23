@@ -1,9 +1,6 @@
-// actor_scene_node_slots.cpp -- slot 1 of the scene node vtable 0x10c04304
-//
-// The class, member and slot names are invented from their roles.
+// actor_scene_node_slots.cpp -- The class, member and slot names are invented from their roles.
 #include "../build.h"
 #include "../../unreal_types.h"
-
 
 class FSceneNode;
 
@@ -26,7 +23,7 @@ public:
     virtual FSceneNode *GetViewportSceneNode();
 };
 
-// FCameraSceneNode::GetViewportSceneNode (0xe3d80): the node the viewport draws with, or this one
+// FCameraSceneNode::GetViewportSceneNode: the node the viewport draws with, or this one
 FSceneNode *FCameraSceneNode::GetViewportSceneNode()
 {
     if (Viewport->SceneNode)

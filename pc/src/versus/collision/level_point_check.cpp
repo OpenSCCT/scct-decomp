@@ -1,8 +1,7 @@
 // level_point_check.cpp -- ULevel::SinglePointCheck, with the bodies its link needs
 //
-// SinglePointCheck finds the world geometry or actor nearest to a point. MultiPointCheck and the
-// memory stack functions are here because the link takes register conventions from their bodies.
-// The octree query (0x11a0a0) follows its unit in collision/octree.cpp.
+// SinglePointCheck finds the world geometry or actor nearest to a point. The octree query follows
+// its unit in collision/octree.cpp.
 #include "level_trace_vector.h"
 #include "level_trace_types.h"
 #include "../core/memory_allocator.h"
@@ -14,7 +13,7 @@ struct FBox
     FVector Max;
 
     FBox() {}
-    FBox(const FVector &InMin, const FVector &InMax); // 0x81ad0
+    FBox(const FVector &InMin, const FVector &InMax);
 };
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
@@ -24,6 +23,7 @@ template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B;
 #include "../object/object.h"
 #include "../core/containers.h"
 
+// operator new
 inline void *operator new(unsigned int Size, FMemStack &Mem)
 {
     return Mem.PushBytes(Size, 8);
@@ -72,14 +72,14 @@ public:
     BYTE unk_28[0x1a4 - 0x28];
     ULevel *XLevel;             // 0x1a4
 
-    void Event_11db70(AActor *SourceActor, FVector HitLocation, FVector HitNormal, FVector Dir);
+    void eventBulletWentTru(AActor *SourceActor, FVector HitLocation, FVector HitNormal, FVector Dir);
 };
 
 class ALevelInfo : public AActor
 {
 };
 
-extern FVector *GZeroVector_10ccacc0;
+extern FVector *GZeroVector;
 class FCollisionOctree;
 
 struct FOctreeNodeBounds
@@ -87,7 +87,7 @@ struct FOctreeNodeBounds
     FVector Center;
     FLOAT HalfExtent;
 };
-extern FOctreeNodeBounds RootNodeBounds; // 0x373c9c
+extern FOctreeNodeBounds RootNodeBounds;
 
 class FOctreeNode
 {
@@ -123,7 +123,7 @@ public:
     BYTE unk_38[0x13c - 0x38];
     UModel *Model;              // 0x13c
     BYTE unk_140[0x3a48 - 0x140];
-    FCollisionOctree *Hash;     // 0x3a48
+    FCollisionOctree *Hash;
 
     ALevelInfo *GetLevelInfo() { return (ALevelInfo *)Actors(0); }
 
@@ -163,6 +163,7 @@ UBOOL ULevel::SinglePointCheck(FCheckResult &Hit, const FVector &Location, const
     return 0;
 }
 
+// FMemStack::AllocateNewChunk
 __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
 {
     FTaggedMemory *Chunk = 0;
@@ -188,6 +189,7 @@ __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     return Top;
 }
 
+// FMemStack::FreeChunks
 __declspec(noinline) void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 {
     while (TopChunk != NewTopChunk)
@@ -209,6 +211,7 @@ __declspec(noinline) void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
     }
 }
 
+// FCheckResult::FCheckResult
 __declspec(noinline) FCheckResult::FCheckResult(const FCheckResult &Other)
 {
     Next = Other.Next;
@@ -223,7 +226,7 @@ __declspec(noinline) FCheckResult::FCheckResult(const FCheckResult &Other)
     bNonBlocking = Other.bNonBlocking;
 }
 
-// FCollisionOctree::ActorPointCheck (0x11a0a0)
+// FCollisionOctree::ActorPointCheck
 __declspec(noinline) FCheckResult *FCollisionOctree::ActorPointCheck(
     FMemStack &Mem, const FVector &Location, const FVector &Extent,
     DWORD TraceFlags, DWORD ExtraNodeFlags, UBOOL bSingleResult)
@@ -249,12 +252,13 @@ struct FPointCheckHit : public FCheckResult
     FPointCheckHit(FLOAT InTime);
 };
 
+// FPointCheckHit::FPointCheckHit
 __declspec(noinline) FPointCheckHit::FPointCheckHit(FLOAT InTime)
 {
     Next = 0;
     Actor = 0;
-    Location = *GZeroVector_10ccacc0;
-    Normal = *GZeroVector_10ccacc0;
+    Location = *GZeroVector;
+    Normal = *GZeroVector;
     Primitive = 0;
     Time = InTime;
     Item = -1;

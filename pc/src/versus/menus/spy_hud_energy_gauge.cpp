@@ -1,3 +1,5 @@
+// spy_hud_energy_gauge.cpp -- the spy's HUD page: the energy gauge
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
@@ -11,22 +13,26 @@ public:
     FLOAT EnergyLevel;
 };
 
+// GetRegionPosition
 static inline void GetRegionPosition(const MgmImageRegion &Region, MgmPoint &Position)
 {
     Position.X = Region.Left;
     Position.Y = Region.Top;
 }
 
+// RegionHeight
 static inline INT RegionHeight(const MgmImageRegion &Region)
 {
     return Region.Bottom - Region.Top;
 }
 
+// SetRegionHeight
 static inline void SetRegionHeight(MgmImageRegion &Region, short Height)
 {
     Region.Bottom = Region.Top + Height;
 }
 
+// SpyHud::UpdateEnergyGauge
 void SpyHud::UpdateEnergyGauge()
 {
     ASPawnAttaque *Pawn = static_cast<ASPawnAttaque *>(Controller->Pawn);

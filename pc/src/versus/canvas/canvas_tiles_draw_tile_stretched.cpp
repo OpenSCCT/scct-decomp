@@ -9,6 +9,7 @@
 #include "../math/core_math.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../materials/material.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -37,15 +38,6 @@ struct FFrame
 #define P_GET_FLOAT(var) FLOAT var = 0.f; Stack.Step(Stack.Object, &var);
 #define P_GET_OBJECT(cls, var) cls *var = 0; Stack.Step(Stack.Object, &var);
 #define P_FINISH Stack.Code++;
-
-class UMaterial : public UObject
-{
-public:
-     virtual void V22(); virtual void V23(); virtual void V24();
-    virtual void V25();
-    virtual INT MaterialUSize();    // +0x68
-    virtual INT MaterialVSize();    // +0x6c
-};
 
 #include "canvas.h"
 

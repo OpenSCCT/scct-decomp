@@ -5,15 +5,15 @@
     "size": 27,
     "rebuilt_symbol": "@APlayerController_execDisconnect@16",
     "inputs": [
-      "src/versus/actor/player_disconnect.c",
+      "src/versus/actor/controller_natives.c",
       "src/versus/script/c_script_frame.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/player_disconnect.obj src/versus/actor/player_disconnect.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/controller_natives.obj src/versus/actor/controller_natives.c",
     "identification": "Retail registration at RVA 0x095574 assigns GNatives[1182] to RVA 0x0f0000. The class and function name PlayerController.Disconnect agree with the project inventory at this native index. The complete body ends before alignment.",
     "match": {
       "bytes_sha256": "212b9e12a12e692c140f629b1896515f0dedaabde978ce0128f420a52905e418",
-      "inputs_sha256": "5db59897e475a73d7c47a149c413f07983399c0e49dca97da5a28d8a8a2525bc"
+      "inputs_sha256": "04658f22ccaf4162e9f007689985af4844fcfc214dc6f4a079f609ea61f41d32"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -170,11 +170,11 @@
     "size": 32,
     "rebuilt_symbol": "@AController_execStopWaiting@16",
     "inputs": [
-      "src/versus/actor/stop_waiting.c",
+      "src/versus/actor/controller_natives.c",
       "src/versus/script/c_script_frame.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/stop_waiting.obj src/versus/actor/stop_waiting.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/controller_natives.obj src/versus/actor/controller_natives.c",
     "identification": "Retail registration at RVA 0x09572c assigns GNatives[1176] to RVA 0x0f0060. The class and function name Controller.StopWaiting agree with the project inventory at this native index. The complete body ends before alignment.",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -186,7 +186,7 @@
     },
     "match": {
       "bytes_sha256": "e58990b566889de6f2fbe474037b174f066f35a27716ce1f7f3ccd41c48186ee",
-      "inputs_sha256": "a2ea6ad474215cf9f3b6d4fcf3911f3bfe72a3f17d96ad9396c9e98d59d77bf9"
+      "inputs_sha256": "89714ea3691d2b3d6e86f9d8a72f6954f70e30042eaf37c92d3fcb42615aaa99"
     }
   },
   {
@@ -1593,11 +1593,11 @@
     "size": 20,
     "rebuilt_symbol": "@AController_execFinishRotation@16",
     "inputs": [
-      "src/versus/actor/latent_movement.c",
+      "src/versus/actor/controller_natives.c",
       "src/versus/script/c_script_frame.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /c /Folocal/latent_movement.obj src/versus/actor/latent_movement.c",
+    "build_command": "cl /nologo /O2 /c /Folocal/controller_natives.obj src/versus/actor/controller_natives.c",
     "identification": "Retail registration at RVA 0x095952 assigns GNatives[508] to RVA 0x0f10f0. The class and function name Controller.FinishRotation agree with the project inventory at this native index. The complete body ends before alignment.",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -1609,7 +1609,7 @@
     },
     "match": {
       "bytes_sha256": "8257101940b034f107dd7a1bf87f8dabd9cca4270ee20375a80222d7e61d3601",
-      "inputs_sha256": "43c212c3660b323efdaced1948d75d813506f24c02ed1065e84f087b07af5ef9"
+      "inputs_sha256": "fbd6fcf40089a92d1fb2b3132193e9438939964947f4503cd742579ea33e2f5c"
     }
   },
   {
@@ -2086,6 +2086,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/engine/engine_globals.h",
       "src/versus/render/render_globals.h"
     ],
@@ -2103,7 +2104,7 @@
     },
     "match": {
       "bytes_sha256": "dc6dd480ee0ec235b16362751bcefc46849ff6cbfe9f3ea34c2a30944287bfd1",
-      "inputs_sha256": "1b8b28f973c21b85279632a2d2bd7a2d1d401942934427daf2b243a043f5709b"
+      "inputs_sha256": "81d5404eeecc3d5c41d978872ec124aa5bd79e87a73f12af4586069af1f9b766"
     }
   },
   {
@@ -3569,7 +3570,7 @@
     },
     "match": {
       "bytes_sha256": "c2b2edeb215fb814d980c56ff7a3095e57db778c4ae186e8a400d88bd6c9585e",
-      "inputs_sha256": "21bbbacae4ad3a89da5eca74ed6a5e580f6d080359f59593306b8a60576f381d"
+      "inputs_sha256": "1e78268ee0ae43caf2133ab47fa8051e0f54a582cbfca30e054b03f93dc8f3d1"
     }
   },
   {
@@ -4618,6 +4619,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/object/cache_ids.h"
     ],
     "rebuilt_symbol": "??0UTexture@@QAE@XZ",
@@ -4661,12 +4663,16 @@
       "stubs": [
         "??1?$TArray@UFMipmap@@@@QAE@XZ",
         "??1FArray@@QAE@XZ",
+        "??1UMaterial@@UAE@XZ",
         "??1UObject@@UAE@XZ",
+        "??1URenderedMaterial@@UAE@XZ",
         "??3@YAXPAX@Z",
         "?AddCppProperty@UMaterial@@UAEXXZ",
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?ConstantTimeTick@UTexture@@UAEXXZ",
@@ -4692,11 +4698,14 @@
         "?GetUClamp@FStaticTexture@@UAE?AW4ETexClampMode@@XZ",
         "?GetUTexture@FStaticTexture@@UAEPAVUTexture@@XZ",
         "?GetVClamp@FStaticTexture@@UAE?AW4ETexClampMode@@XZ",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GetWidth@FStaticTexture@@UAEHXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?Init@UTexture@@UAEXHH@Z",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
         "?IsTransparent@UMaterial@@UAEKXZ",
         "?IsTransparent@UTexture@@UAEKXZ",
@@ -4708,6 +4717,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?Prime@UTexture@@UAEXXZ",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
@@ -4719,19 +4729,14 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
         "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
         "?Serialize@UTexture@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?Tick@UTexture@@UAEXM@Z",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot42@UTexture@@UAEXXZ",
         "?VirtualSlot43@UTexture@@UAEXXZ",
         "?VirtualSlot44@UTexture@@UAEXXZ",
@@ -4783,11 +4788,11 @@
       ],
       "symbols": {
         "__ehhandler$??0UTexture@@QAE@XZ": 268440291,
-        "?GMalloc@@3PAVFMalloc@@A": 268440161,
+        "?GMalloc@@3PAVFMalloc@@A": 268440165,
         "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 268443904,
         "??0FStaticTexture@@QAE@PAVUTexture@@@Z": 268439584,
-        "?GUglyHackFlags@@3KA": 268440162,
-        "?appSeconds@@YANXZ": 268440220
+        "?GUglyHackFlags@@3KA": 268440166,
+        "?appSeconds@@YANXZ": 268440223
       },
       "constants": {
         "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 8
@@ -4807,7 +4812,7 @@
     },
     "match": {
       "bytes_sha256": "7b5631d0e5a9dde42080aeb432260d103d3f2a9948cc01d5a7cf51f59b555b91",
-      "inputs_sha256": "38e584415df0d3867968ce66d18a820d896fab5148d2360fbb7ea8b151b9d892"
+      "inputs_sha256": "71916c6c57eb5d32369378fcf681ae1716dee479dd2f1afa477061d3d939906a"
     }
   },
   {
@@ -4842,6 +4847,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/materials/texture_serialize_link.cpp"
     ],
     "rebuilt_symbol": "?SerializeMips@@YAXAAVFArchive@@PAVUTexture@@AAV?$TArray@UFMipmap@@@@@Z",
@@ -5014,7 +5020,8 @@
           "src/versus/core/array_count.h",
           "src/versus/core/array_empty_all.h",
           "src/versus/core/lazy_array.h",
-          "src/versus/core/lazy_array_unload.h"
+          "src/versus/core/lazy_array_unload.h",
+          "src/versus/materials/material.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/texture_serialize_link_ctx.obj src/versus/materials/texture_serialize_link.cpp"
       }
@@ -5030,7 +5037,7 @@
     },
     "match": {
       "bytes_sha256": "7ab687a642960c411a378cc9a63019348641efe237342f1f311c3eb23b885675",
-      "inputs_sha256": "8522d2d2006109e2950a263ddc6b78995ea6670c63451fde981e1c72aa49a198"
+      "inputs_sha256": "12cefd590dce3c323e9683845de6cc136a154ac4943cd5aa9bdf92e7bef8e669"
     }
   },
   {
@@ -5065,6 +5072,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/core/array_add_link.cpp",
       "src/versus/materials/texture_serialize_link.cpp"
     ],
@@ -5227,7 +5235,8 @@
           "src/versus/core/array_count.h",
           "src/versus/core/array_empty_all.h",
           "src/versus/core/lazy_array.h",
-          "src/versus/core/lazy_array_unload.h"
+          "src/versus/core/lazy_array_unload.h",
+          "src/versus/materials/material.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/texture_serialize_link_ctx.obj src/versus/materials/texture_serialize_link.cpp"
       }
@@ -5243,7 +5252,7 @@
     },
     "match": {
       "bytes_sha256": "1c1145f1416ea51b0d142431a30b0b43cc8090d015e85753a78c11d0704ee207",
-      "inputs_sha256": "280e430ba65dfd3c899783e1ad9139a27563dd4a9db79d0fca50317f1cb58059"
+      "inputs_sha256": "f056b6f7ca8e34a46ef299448684058b0642d1fb52dbd77931d431cc53429673"
     }
   },
   {
@@ -5583,6 +5592,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/materials/texture_mipmap_link.cpp"
     ],
     "rebuilt_symbol": "?Init@UTexture@@UAEXHH@Z",
@@ -5716,7 +5726,8 @@
           "src/versus/core/array_count.h",
           "src/versus/core/array_empty_all.h",
           "src/versus/core/lazy_array.h",
-          "src/versus/core/lazy_array_unload.h"
+          "src/versus/core/lazy_array_unload.h",
+          "src/versus/materials/material.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/texture_mipmap_link_ctx.obj src/versus/materials/texture_mipmap_link.cpp"
       }
@@ -5732,7 +5743,7 @@
     },
     "match": {
       "bytes_sha256": "5f171f2573caab534e8f6513fde5b8fb2bf4ddd5abdfd2b641caadf5b2120aca",
-      "inputs_sha256": "6e3666258a17976762ae585afec6ccbd6253b73cfe7ea518d93fda3cac09b059"
+      "inputs_sha256": "f4074f21b16dedb723e0aed4bf802204cd542b2f05278701d4f2f8341f5f785b"
     }
   },
   {
@@ -5757,11 +5768,10 @@
       "src/versus/core/array_add_unique.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
       "src/versus/materials/texture_format.h",
@@ -5779,7 +5789,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "6d2a8fea93f473d3850529a52d13731e635f03b0ab31307b46e0653dcd953496",
-      "inputs_sha256": "1190f9fab78f205d31f681c902d71206d0cba4782558d84a2b43a7640e79135f"
+      "inputs_sha256": "bea37230b979adcee43d4565a325ddbf2dca556b566409057f46bf2cc5fa332a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -5811,11 +5821,10 @@
       "src/versus/core/array_add_unique.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
       "src/versus/materials/texture_format.h",
@@ -5833,7 +5842,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "8e98a8355057c30c5fc4fd502060b306d1f4194086f2b9d4c184f133f38cf0c8",
-      "inputs_sha256": "f37fca521d0680fdaa0af6001f367115a007f18905dcdccc72dc0f5d93d26be2"
+      "inputs_sha256": "f0d06a72e0dae5206a9dfaf77997dbe740d3035c227023ebf45327711579d60e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6062,7 +6071,6 @@
       "src/versus/object/object_flags.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
       "src/versus/materials/texture_format.h",
       "src/versus/materials/mipmap.h",
       "src/versus/core/lazy_archive.h",
@@ -6164,7 +6172,7 @@
     },
     "match": {
       "bytes_sha256": "1c355befd63fa5c05faaa06cefb6abd3aa2e510e882fe86072b923fc94966d68",
-      "inputs_sha256": "d78871b1cecc61cb26b4c5e16aacca5c59c068ffbb6827003eac1ebae94cc774"
+      "inputs_sha256": "477c62173780c8d10da2de60db0f58e2864dcfa110544e6dfd11ab4ed681cc7b"
     }
   },
   {
@@ -6193,7 +6201,6 @@
       "src/versus/object/object_flags.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
       "src/versus/materials/texture_format.h",
       "src/versus/materials/mipmap.h",
       "src/versus/core/lazy_archive.h",
@@ -6272,7 +6279,7 @@
     },
     "match": {
       "bytes_sha256": "c2ba006cb17a4e0ce9969e4dd166894585a5f6e7c9a23a6924e173c87862c071",
-      "inputs_sha256": "ad6761699a00b920edf30fd544637f8f634424e586e2048dd74693e0421568e7"
+      "inputs_sha256": "4e6adb433d92639a1cedf9bd14fca2c639c49a782a205607c9d2c9eed1967de2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6310,7 +6317,6 @@
       "src/versus/object/object_flags.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
       "src/versus/materials/texture_format.h",
       "src/versus/materials/mipmap.h",
       "src/versus/core/lazy_archive.h",
@@ -6389,7 +6395,7 @@
     },
     "match": {
       "bytes_sha256": "3fc64794fd2115ec3a0365d50199692fdb8e53c2199c33fc3f3dfb180e974eae",
-      "inputs_sha256": "675dd5490a653da573216ccf4626567ec675c1a5fd82da6a07c9736453905c6d"
+      "inputs_sha256": "b33637db25ed26932c2bb388ac684d3ccc65483a673331c7a2439d57d59965dc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6427,7 +6433,6 @@
       "src/versus/object/object_flags.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
       "src/versus/materials/texture_format.h",
       "src/versus/materials/mipmap.h",
       "src/versus/core/lazy_archive.h",
@@ -6460,7 +6465,7 @@
     },
     "match": {
       "bytes_sha256": "bd9ebc72642b34546029695ad0aa861a4dcc51d5631fd0e9f79b9fc24a4dd19b",
-      "inputs_sha256": "6a6c9f24e7356d0159bb73a59cefde8cd35525278a162031c7b3e0b2c364a31e"
+      "inputs_sha256": "48859a12af7d264a5f577366773426c4fa016d3e8d1f09067d790cdb28a1a477"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6578,17 +6583,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -6615,6 +6619,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -6626,10 +6632,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -6637,6 +6647,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -6647,18 +6658,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -6742,7 +6746,7 @@
     },
     "match": {
       "bytes_sha256": "e64bcb1d99c9aa1d46fba9f0c929a121ebfcd7857e2f37a1059c22eb1e2e7709",
-      "inputs_sha256": "52eeae3514ec68bd50fc5bb85e2e3e7c5575518bb424f3aaf798900b17838347"
+      "inputs_sha256": "33844978e227b195d1297773050375b704f190f8f867f9018e5f56564cd9662c"
     }
   },
   {
@@ -6759,17 +6763,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -6796,6 +6799,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -6807,10 +6812,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -6818,6 +6827,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -6828,18 +6838,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -6868,7 +6871,7 @@
     },
     "match": {
       "bytes_sha256": "98e783772d139a76e887428b04bacb04c06b5195205f1557ae6a7b9142186f67",
-      "inputs_sha256": "8b42ce5abc9def05e544d5a6593f6fc989a8d47b34538f44493cbb65728ff737"
+      "inputs_sha256": "e3a9a834406aaf446d0261d7793557d8c65d6dc568779672666e2086a81dacbc"
     }
   },
   {
@@ -6885,17 +6888,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -6922,6 +6924,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -6933,10 +6937,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -6944,6 +6952,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -6954,18 +6963,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -6994,7 +6996,7 @@
     },
     "match": {
       "bytes_sha256": "5eef1475a575f1f955723ff483ffe8bbf6e9046aa9ac28de2b9a9c77684f8f22",
-      "inputs_sha256": "a00c9568ec89c6131add13acef12651253ff02bdab186b45ab60f452789ed59a"
+      "inputs_sha256": "fed8dbf136444712c155d5b5e5f6f89fbcc3277ee8b85e9a6a12987b8dc03484"
     }
   },
   {
@@ -7011,17 +7013,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -7048,6 +7049,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -7059,10 +7062,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -7070,6 +7077,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -7080,18 +7088,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -7120,7 +7121,7 @@
     },
     "match": {
       "bytes_sha256": "ba01a886061d4c4c4e3183d83026c51273ba83b1b0ead22c33a7a6c91879b61c",
-      "inputs_sha256": "56db48162aa4282801ba223c085fe7be42de7368bb9e35fcf0f869b744f11fe3"
+      "inputs_sha256": "9f5e2ee97dfa1980278644a079870ee5a07fa9f0fc7cedba01cfa3822e7b9b35"
     }
   },
   {
@@ -7137,17 +7138,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -7174,6 +7174,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -7185,10 +7187,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -7196,6 +7202,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -7206,18 +7213,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -7246,7 +7246,7 @@
     },
     "match": {
       "bytes_sha256": "78abbb8601727ce8748039372006203231869494279c7a502573645f7ec86f5d",
-      "inputs_sha256": "66c5a864edf978aa3190090f356372a95ef5a7ce3565a615465ee4a28e291b74"
+      "inputs_sha256": "30c59ef751f9eacad0af6e96f4bb488f7dc2e9d8e2c00806e3a02b47d7abe869"
     }
   },
   {
@@ -7387,17 +7387,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -7424,6 +7423,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -7435,10 +7436,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -7446,6 +7451,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -7456,18 +7462,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -7496,7 +7495,7 @@
     },
     "match": {
       "bytes_sha256": "91bfb9d2dc7b75f5ed5ae41fcb038402a0e4854a5144b8b1ef94f1f55c40ce6e",
-      "inputs_sha256": "f8f3decdf1d525aeac69b686698a87db6c5f10ad6604f3fb8f47d42849b0de7b"
+      "inputs_sha256": "ddd66dd36af3ed5b995c92013858fe61b434d30f6101e6852b43e8a903540ad7"
     }
   },
   {
@@ -7513,17 +7512,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -7550,6 +7548,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -7561,10 +7561,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -7572,6 +7576,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -7582,18 +7587,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -7622,7 +7620,7 @@
     },
     "match": {
       "bytes_sha256": "c6f396c613c668f64a93bb25797792b07bb5cca03dd8f04d37de35f4bf991d49",
-      "inputs_sha256": "a70069b01ea0a1414d7c28535ac7a6eaf25887055b642561d80f3c88513eed33"
+      "inputs_sha256": "bfcadcfcfc0c762dd55d1403d1886176bdf2bdaa11f5e4323f6391b2444e8724"
     }
   },
   {
@@ -7639,17 +7637,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -7676,6 +7673,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -7687,10 +7686,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -7698,6 +7701,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -7708,18 +7712,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -7748,7 +7745,7 @@
     },
     "match": {
       "bytes_sha256": "a7bbfc6c968f5b26260d43f70802e19d121d5f6487b7704b6c67f121a1d2c0c2",
-      "inputs_sha256": "58ba6ed61cb847a929746c0eeb45f6db27a83fd24f3f876093f31c116aecbb08"
+      "inputs_sha256": "abc5b1c8f53a4809f9aca34d53bc791e4e111f4303353e7feaff63e12960c794"
     }
   },
   {
@@ -7765,17 +7762,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -7802,6 +7798,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -7813,10 +7811,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -7824,6 +7826,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -7834,18 +7837,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -7874,7 +7870,7 @@
     },
     "match": {
       "bytes_sha256": "1b2566e13cbd14f08fda32ecd28bfac2e0226aedddc39b8142191e90e1d353fb",
-      "inputs_sha256": "da69451d2297f664ee6d3c7039d2870cd3f714b2887a66019ff7f9421bc4c794"
+      "inputs_sha256": "a5b3dfc0f73d955932e8463ad17710da5e043666c3c04c1a37ecb4b0d8304846"
     }
   },
   {
@@ -7921,11 +7917,10 @@
       "src/versus/core/array_add_unique.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
       "src/versus/materials/texture_format.h",
@@ -7948,7 +7943,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "7573f63784bee0fc2c2904940c5fd02308ed0f444e987d669e83bbe7f2d862f7",
-      "inputs_sha256": "2b6ef0b152490a1d093fb2f70c69d8f618cc8c31c707cab0f3f0bff18529be0e"
+      "inputs_sha256": "1b55b98856107da493dfa866e01c2b653f8f1c686244d10cd8da050b6b74cde6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -7976,11 +7971,10 @@
       "src/versus/core/array_add_unique.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
       "src/versus/materials/texture_format.h",
@@ -8003,7 +7997,7 @@
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "979c69d794e69c135b4f66e65dfd0c3a423c8fa2e1566bf237df19dce0e69c6b",
-      "inputs_sha256": "fe49587596ae1914e97a4c22214d3cded8e37ed2e390fd1e744457bd7b19f340"
+      "inputs_sha256": "21fbed61a184a1de1f44df3c1b809b965163f94629da81d2b4223bad3186300f"
     },
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
@@ -8051,6 +8045,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/materials/static_textures.h",
       "src/versus/core/link_bss_base.cpp"
     ],
@@ -8315,7 +8310,7 @@
     },
     "match": {
       "bytes_sha256": "3184af036ac361b1e08f37084dc6f47b827ad78167fa7993b6cc75b24baa2a58",
-      "inputs_sha256": "a3adcfad0485dbda2abea096617bf4c05e8f22f873cbd39aaeb7a8828e772113"
+      "inputs_sha256": "773ae27785e766e5566b07b91a18fb0c7ee510b0d242749d12d4a02b5759aeee"
     }
   },
   {
@@ -8332,17 +8327,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -8369,6 +8363,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -8380,10 +8376,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -8391,6 +8391,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -8401,18 +8402,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -8496,7 +8490,7 @@
     },
     "match": {
       "bytes_sha256": "481671ba142a2909f9efe9b831c347b32370eee3df417c132f59d936079c29f9",
-      "inputs_sha256": "31e4b044fd6d73f0878f1410f33233c4ecd10905f8f3fd480682244aa1a7b275"
+      "inputs_sha256": "1ab3019a040898ad5a51ec43927fecd1d25c0388c79e309844f95c36811014b4"
     }
   },
   {
@@ -8530,7 +8524,8 @@
       "src/versus/core/array_count.h",
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
-      "src/versus/core/lazy_array_unload.h"
+      "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h"
     ],
     "rebuilt_symbol": "?GetFace@FStaticCubemap@@UAEPAVFTexture@@H@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -8546,7 +8541,7 @@
     },
     "match": {
       "bytes_sha256": "4cd9ebefd82b0a76d589c29b6828da9a84f54ca1e171ef58649b1f9a3984e399",
-      "inputs_sha256": "5da9eaab9e157c187bbcbf07d2cae8de2af88a73e9edb512b7fc11d21c46cf7e"
+      "inputs_sha256": "92f4909fdce17efb4975d0ea35016b69a72f52a68570370241072aa2f20c5093"
     }
   },
   {
@@ -8563,17 +8558,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -8600,6 +8594,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -8611,10 +8607,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -8622,6 +8622,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -8632,18 +8633,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -8672,7 +8666,7 @@
     },
     "match": {
       "bytes_sha256": "d0bd9bac5cd1df8c15822ccbe16fa5601e4655f01e05278d5935aa82d9f92958",
-      "inputs_sha256": "56b515a799a630343fe547af3048f98bc21d7cae78f646db2f2caf6a957fac4e"
+      "inputs_sha256": "a093147e01ce420d8f75c1b2b4dc71ce754f959ccdb9e8fb81973e0ee29e4bd5"
     }
   },
   {
@@ -8689,17 +8683,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -8726,6 +8719,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -8737,10 +8732,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -8748,6 +8747,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -8758,18 +8758,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -8811,7 +8804,7 @@
     },
     "match": {
       "bytes_sha256": "dd37962eb9d741a4a9c17e0c764a3fc828d779efcbbf87e9a1e45e8287912ca1",
-      "inputs_sha256": "2045bdbbc874ca2aaad5e1bdea2bbc83ad5f4ee90296420896ac295b2a6cda16"
+      "inputs_sha256": "3d657fd8b72c16e5e7033ecb1afb08fdf65ff62f95ab60b8accec25a7be94e94"
     }
   },
   {
@@ -8828,17 +8821,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -8865,6 +8857,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -8876,10 +8870,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -8887,6 +8885,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -8897,18 +8896,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -8950,7 +8942,7 @@
     },
     "match": {
       "bytes_sha256": "57d3d00cbd08bbccb4cea8f12bacb9ac1fa401e99827cf06d8888a964eb2249c",
-      "inputs_sha256": "0bba084d2615074a36faad084abd1836738e4cd75ef4be3022483e585e864f41"
+      "inputs_sha256": "a0fb62d1e920a7c18ff68d5c0fef376ad4fedb17e9c8df573381fc1a2b75a1eb"
     }
   },
   {
@@ -8967,17 +8959,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -9004,6 +8995,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -9015,10 +9008,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -9026,6 +9023,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -9036,18 +9034,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -9089,7 +9080,7 @@
     },
     "match": {
       "bytes_sha256": "7640cccb58669e53999e3f85a5d0bdd79f314e97effe7eda8a17e9c11e79f0c4",
-      "inputs_sha256": "42386558e2c406003a650ee6b26fc39a528fd7354196d573e8e2518fe172c50f"
+      "inputs_sha256": "9fc19d58eb9690e05eb4ef6df6d55f794eb529daca27e81e4284ee9a9f272237"
     }
   },
   {
@@ -9106,17 +9097,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -9143,6 +9133,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -9154,10 +9146,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -9165,6 +9161,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -9175,18 +9172,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -9228,7 +9218,7 @@
     },
     "match": {
       "bytes_sha256": "e0fa3194d0f17903608534365cd624f4c12eb055488b0d74a03f2c8a44e113f8",
-      "inputs_sha256": "753e6d949aa005b7f48c7a7a1098ffb82f1adb64553fa6a953b71c1730856441"
+      "inputs_sha256": "c161eae0ad8767e841dc003ba342a2e05b23848c17457e0b8d11a55aa2f57214"
     }
   },
   {
@@ -9245,17 +9235,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -9282,6 +9271,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -9293,10 +9284,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -9304,6 +9299,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -9314,18 +9310,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -9367,7 +9356,7 @@
     },
     "match": {
       "bytes_sha256": "cd9bcbc11669e31c5fb44149746f5545aa6f748094f5ab2daa04362a2262c448",
-      "inputs_sha256": "da7537e10570b6dfe7631b1e6f0cc13929729fa2a3b6d12b3b1b15afc64571df"
+      "inputs_sha256": "1e836ff77baefb9483786d00da377e62d1b9acfe8ef575a850c7a2eaa00e612e"
     }
   },
   {
@@ -9384,17 +9373,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -9421,6 +9409,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -9432,10 +9422,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -9443,6 +9437,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -9453,18 +9448,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -9506,7 +9494,7 @@
     },
     "match": {
       "bytes_sha256": "c7a9cbd47376f966fce5b871324f6ea543e49c0e687b27395f07fbb5348580a3",
-      "inputs_sha256": "8726528d99f0ad723f05993cadc33881b83e0e57c926c7a67a13770a9795c341"
+      "inputs_sha256": "31f8467793d9bc22787e2a345bb6c9efb45c3e958656dc9b20d615328475539e"
     }
   },
   {
@@ -9523,17 +9511,16 @@
       "src/unreal_types.h",
       "src/versus/canvas/canvas_materials.h",
       "src/versus/materials/material.h",
-      "src/versus/object/object_unmerged.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/materials/texture_format.h",
-      "src/versus/core/arrays.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/array_clear.h",
@@ -9560,6 +9547,8 @@
         "?AddRef@FUnknown@@UAGKXZ",
         "?Bind@UMaterial@@UAEXXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
+        "?CheckCircularReferences@UMaterial@@UAEKAAV?$TArray@PAVUMaterial@@@@@Z",
+        "?CheckFallback@UMaterial@@UAEPAV1@XZ",
         "?Clear@UTexture@@UAEXK@Z",
         "?ClearColor@UTexture@@UAEXUFColor@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -9571,10 +9560,14 @@
         "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
         "?GetRenderInterface@UBitmapMaterial@@UAEPAVFRenderResource@@XZ",
         "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@K@Z",
+        "?GetValidated@UMaterial@@UAEKXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasFallback@UMaterial@@UAEKXZ",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsEchelonLightFriendly@UMaterial@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsTransparent@UMaterial@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?MaterialUSize@UMaterial@@UAEHXZ",
         "?MaterialVSize@UMaterial@@UAEHXZ",
@@ -9582,6 +9575,7 @@
         "?NetDirty@UObject@@UAEXPAVUProperty@@@Z",
         "?PostEditChange@UObject@@UAEXXZ",
         "?PostLoad@UObject@@UAEXXZ",
+        "?PreSetMaterial@UMaterial@@UAEXM@Z",
         "?ProcessDelegate@UObject@@UAEXVFName@@PAUFScriptDelegate@@PAX2@Z",
         "?ProcessEvent@UObject@@UAEXPAVUFunction@@PAX1@Z",
         "?ProcessRemoteFunction@UObject@@UAEKPAVUFunction@@PAXPAUFFrame@@@Z",
@@ -9592,18 +9586,11 @@
         "?RequiredUVStreams@UMaterial@@UAEEXZ",
         "?RequiresSorting@UMaterial@@UAEKXZ",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
-        "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?Serialize@UMaterial@@UAEXAAVFArchive@@@Z",
+        "?SetValidated@UMaterial@@UAEXK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?UnloadRawTextureData@FStaticTexture@@UAEXH@Z",
-        "?VirtualSlot22@UMaterial@@UAEXXZ",
-        "?VirtualSlot23@UMaterial@@UAEXXZ",
-        "?VirtualSlot24@UMaterial@@UAEXXZ",
-        "?VirtualSlot25@UMaterial@@UAEXXZ",
-        "?VirtualSlot29@UMaterial@@UAEXXZ",
-        "?VirtualSlot31@UMaterial@@UAEXXZ",
-        "?VirtualSlot32@UMaterial@@UAEXXZ",
-        "?VirtualSlot33@UMaterial@@UAEXXZ",
-        "?VirtualSlot34@UMaterial@@UAEXXZ",
+        "?VirtualSlot31@UMaterial@@UAEKXZ",
         "?VirtualSlot39@UTexture@@UAEXXZ",
         "?VirtualSlot40@UTexture@@UAEXXZ",
         "?VirtualSlot41@UTexture@@UAEXXZ",
@@ -9645,7 +9632,7 @@
     },
     "match": {
       "bytes_sha256": "d1f8c97045e957ad4d00056f9c9d2e2f8d5e852961991b5c551474af2168247b",
-      "inputs_sha256": "c156159f0d13915cc9c61e5c69fb948a105cd0caa484e5dd74291398ed944d98"
+      "inputs_sha256": "561fe33a041138ea47e78a4d87a69fba8a6079bb6e037c8e144dd22ff94ef910"
     }
   },
   {
@@ -10337,7 +10324,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -10348,7 +10335,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -10365,7 +10352,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -10412,7 +10399,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "ab910d8e3c502b43ae3bebab26a1563135d51c2f8908cc300f600013130f93fb"
+      "inputs_sha256": "febcedb41a311fef06135975a0100b3c19239e843806f06910532c040a6e06d9"
     }
   },
   {
@@ -10438,7 +10425,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -10449,7 +10436,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -10466,7 +10453,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -10521,7 +10508,7 @@
     },
     "match": {
       "bytes_sha256": "2f6f1df59da335328a73d85c9ef30ce3388c67e3f88fea1332f976067f237016",
-      "inputs_sha256": "86b6c4ed4812e48e7dc1c624d7f99216b913f72a452433cf480aaf453fdf9143"
+      "inputs_sha256": "6ee08437669d88d29e6690f77962221a10209aff820cf7e17c9604a863d4d736"
     }
   },
   {
@@ -10579,7 +10566,8 @@
       "src/versus/core/array_count.h",
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
-      "src/versus/core/lazy_array_unload.h"
+      "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h"
     ],
     "rebuilt_symbol": "?IsTransparent@UTexture@@UAEKXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -10595,7 +10583,7 @@
     },
     "match": {
       "bytes_sha256": "44ba54f9619d18e82a1e2004594485cff331d56dc944a6fff239ba2ef0d75236",
-      "inputs_sha256": "95601c38c948409585f33711145b4fab0850240bcd03822d904169053eb1f0fb"
+      "inputs_sha256": "42f86f1620478f5cddfd169ea3a79d67ba0a170208caca3251d0aa3a1dfcc268"
     }
   },
   {
@@ -10774,8 +10762,8 @@
     "inputs": [
       "src/versus/classes/member_destructors.cpp",
       "src/versus/build.h",
-      "src/versus/actor/pawn.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/pawn_partial.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/unreal_types.h",
       "src/versus/core/memory_allocator.h",
@@ -10813,7 +10801,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -11049,7 +11037,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "31b69cbc3b8538b13854866b5250778b1b237774f441be07d294bdbe5a09252e"
+      "inputs_sha256": "81c323118c6aa66289b1b1af74e42ecae4544815efa3981e2ceef02973d0b6e7"
     }
   },
   {
@@ -11059,8 +11047,8 @@
     "inputs": [
       "src/versus/classes/member_destructors.cpp",
       "src/versus/build.h",
-      "src/versus/actor/pawn.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/pawn_partial.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/unreal_types.h",
       "src/versus/core/memory_allocator.h",
@@ -11098,7 +11086,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -11366,7 +11354,7 @@
     },
     "match": {
       "bytes_sha256": "c7af8a15c27d905b27888337e153fdb9acdc2598cae60b6a0bb5f1089e202aab",
-      "inputs_sha256": "1389fc03c5dc69febd6f380ef437a77ef8347d37d0cf2c2cb5995305a535682d"
+      "inputs_sha256": "4d2d575af3ea2f1e0f1d8eedcf5fb253f0b171c7f35b36f4f5e29c0390909d76"
     }
   },
   {
@@ -13372,7 +13360,12 @@
       "src/versus/actor/actor_types.h",
       "src/versus/core/name.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/level/level_batches_link.cpp"
+      "src/versus/level/level_batches_link.cpp",
+      "src/versus/materials/material.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h"
     ],
     "rebuilt_symbol": "?InitRenderData@ULevel@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -13633,7 +13626,12 @@
           "src/versus/static_mesh/static_mesh_records.h",
           "src/versus/actor/actor_types.h",
           "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl"
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/materials/material.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/level_batches_link_ctx.obj src/versus/level/level_batches_link.cpp"
       }
@@ -13649,7 +13647,7 @@
     },
     "match": {
       "bytes_sha256": "86229e4c21dd402b12161d942994f6bcb8f2a68e5c8356eb9de94d72313c45ba",
-      "inputs_sha256": "54dac7f2c8fa063ed327364591481f0addb3f23a493c38603943952a555fae5e"
+      "inputs_sha256": "1dbd061044cceb3dc1a9f51bbdc18a7926df18d022fef05b714c3c931aea0815"
     }
   },
   {
@@ -16599,7 +16597,7 @@
     },
     "match": {
       "bytes_sha256": "711872a0c41b6585f1810bfa3bb2cc903c1d1c63f19530c8f400be7909147c87",
-      "inputs_sha256": "a8b3b11b60fc1de8fd9ec0e6c0dc88015840f094751fdb2a5d5655451ffb00d2"
+      "inputs_sha256": "8c86e7ba713c90c9d5cf7dc752bc9976b585408c5ce03a86e78b764c493e9e49"
     }
   },
   {
@@ -23967,6 +23965,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/engine/engine_globals.h",
       "src/versus/render/render_globals.h"
     ],
@@ -23984,7 +23983,7 @@
     },
     "match": {
       "bytes_sha256": "7464c387e5b764accabc015a476f2a69ceadcbbb0b17131e975fd3eff076fbc5",
-      "inputs_sha256": "d74e8df95063bfbaf150ad71ff43b581fce5c586b64940d1a803030cad1282b5"
+      "inputs_sha256": "efea6f37796295f262529d583d0485447ea3bb944ff0e35af72ef34889189bcb"
     }
   },
   {
@@ -24281,6 +24280,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/input/input_command_types.h",
       "src/versus/input/input.h",
       "src/versus/core/exec.h",
@@ -24302,7 +24302,7 @@
     },
     "match": {
       "bytes_sha256": "8fec597e23f439d7bbabc3e96faa3df44c06226618e558375dc0ca0fa49bca2a",
-      "inputs_sha256": "49b9c9f062dfab26e8263fcfd9a559c78accc716c071b2c7b95d55ee75819933"
+      "inputs_sha256": "ec77ead19e86ea2eb5bf31816e4e386b7222348c323c74b5865e181c5ba0b374"
     }
   },
   {
@@ -24443,6 +24443,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/input/input_command_types.h",
       "src/versus/input/input.h",
       "src/versus/core/exec.h",
@@ -24464,7 +24465,7 @@
     },
     "match": {
       "bytes_sha256": "17f18dc01b84e241afb16c2cddac4ef48161bcec6d9273f2a8c96e8a62f2040d",
-      "inputs_sha256": "46d708133f2910725e7b48793349fe77a3138bee4055ac9c833f908b39a339cd"
+      "inputs_sha256": "09b6acb584f5421d37dee29ee71add0bc0137b3eb3f33eb14dde1c18ca5cc6e2"
     }
   },
   {
@@ -24791,6 +24792,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/input/input_command_types.h",
       "src/versus/input/input.h",
       "src/versus/core/exec.h",
@@ -24813,7 +24815,7 @@
     },
     "match": {
       "bytes_sha256": "b35caac991eb0d06657c3fbba49c85de5f83e8cf4de0b07b70fa4b90cb5770fd",
-      "inputs_sha256": "3511df59ed33c2f5c8ea337b9aa446bb82f1e21ae5095ceb453fe9e4d86692bb"
+      "inputs_sha256": "0dc2470b3de6bd8714261cec497dec75e3583769b1bea1bcb4d7bc65827dd728"
     }
   },
   {
@@ -24848,6 +24850,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/input/input_command_types.h",
       "src/versus/input/input.h",
       "src/versus/core/exec.h",
@@ -24869,7 +24872,7 @@
     },
     "match": {
       "bytes_sha256": "a92df67f8418ff5fdb50f9664374fbd3ea6e3497e201a997bc2685ce2dc55d2c",
-      "inputs_sha256": "386a1436f9ab389113e6ba2ec78eb3d10efa03fb8d1f97c5496c10eca736a71a"
+      "inputs_sha256": "54014fcc4b0c614aaf4681b950d5316aa737261dde9995f12a886271f85672b5"
     }
   },
   {
@@ -25788,6 +25791,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/lazy_array.h",
       "src/versus/core/lazy_array_unload.h",
+      "src/versus/materials/material.h",
       "src/versus/input/input_command_types.h",
       "src/versus/input/input.h",
       "src/versus/core/exec.h",
@@ -25809,7 +25813,7 @@
     },
     "match": {
       "bytes_sha256": "00326bc6d616e4dcdeef1579f337f1fb98b12a46fecb5aebcec444f5bb284c8f",
-      "inputs_sha256": "3dd3004cf637c57d3a85c55e0ebfa4084c016bd07b16c0ca2a80741a1e21b0a7"
+      "inputs_sha256": "bb86216f999631c6797f2b56feabc2b600efe45734f91fcc68e62fd393682af7"
     }
   },
   {
@@ -26232,7 +26236,7 @@
     },
     "match": {
       "bytes_sha256": "ed9d58d7e6d453b4888042be5c946674b546f143f85e82cc23f82224802c3f45",
-      "inputs_sha256": "4f61ee7190de0eaeddd0eeaaa1dc9043e2acfb367da2af1a0ac4d5443715d042"
+      "inputs_sha256": "872758aa876593d65eabd90bd3b02feff7cb1fae1a2039b3c48d4e6aa8048b29"
     }
   },
   {
@@ -26939,7 +26943,7 @@
     },
     "match": {
       "bytes_sha256": "e36f991670bc1862dc6d18fb83616d9f0e6e10338aec7c9d7fccebb3858fa3a4",
-      "inputs_sha256": "16117b21a345d15f4fcb8a4db063f6da2ac17afee76e814c79ac62c368c32fab"
+      "inputs_sha256": "e079da3e4488ab1b420cc0b4325b86207c9e0c347d656b70eb2df0b1673d5efe"
     }
   },
   {
@@ -32737,7 +32741,7 @@
     },
     "match": {
       "bytes_sha256": "f67af3ea52a3831b3b2000a28d4f1880dfda2b42513bc61d0707cf1134fa632e",
-      "inputs_sha256": "2642d4aaa5f20ecfed536d5b3b459dd0cfd9fa41be41f440fcffffb434f467f9"
+      "inputs_sha256": "21045ea53dfd3d6931c47374e7b154dbebf04c63ed73f3b316488ed4b4645647"
     }
   },
   {
@@ -33010,7 +33014,7 @@
     },
     "match": {
       "bytes_sha256": "d72a2f79064601ed718a6f355817571c995feed1095f986e861074e0dcf59415",
-      "inputs_sha256": "5958c3fef724bbc2ca9ff0af7e817518fd26c40dd7b2d20a6705456ddbfd2adc"
+      "inputs_sha256": "7d3274084c4946cc3d410113de5fedad896f94604b7c15de62fa09efc40a0f38"
     }
   },
   {
@@ -33282,7 +33286,7 @@
     },
     "match": {
       "bytes_sha256": "f6f275f0ef203106b8756b37e79a613062dd383ada51e6f6f12655f76ba5b163",
-      "inputs_sha256": "b33dd8a803770afbe4be8a1864b09da4a36fb3a711c354b2dda271e02012b346"
+      "inputs_sha256": "1c21349ec76ef19b03f79334197d22f3473de84df18176e093f3587ad72aa3fe"
     }
   },
   {
@@ -34930,7 +34934,7 @@
     },
     "match": {
       "bytes_sha256": "ab0b47d37aa2753f657bbc69243aeab2f527b161e3b2c4b50c81b0143cb5e3d1",
-      "inputs_sha256": "f31dd220f321956c74d8c2fa36d95889a6d7ec4306ba17da165488451d33e426"
+      "inputs_sha256": "e517f910334ed9700b4317a567022d83b6e113802de7bc6527725be285ebdc16"
     }
   },
   {
@@ -35027,7 +35031,7 @@
     },
     "match": {
       "bytes_sha256": "a25e040fc0d34a5f4106b69d1391c324e0e183abee87543b69b5580e3eb6fcd5",
-      "inputs_sha256": "9934fd307d00e4b6f130af429abe07c3db49ddfb7080929d211fa6e2265db902"
+      "inputs_sha256": "fe204ddb3406e5cf18528853d6b6eafdc41de13b55214195ac3ff457c55020a8"
     }
   },
   {
@@ -35391,11 +35395,10 @@
           "src/versus/math/matrix_types.h",
           "src/versus/math/plane.h",
           "src/versus/materials/material.h",
-          "src/versus/object/object_unmerged.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
           "src/versus/object/object.h",
           "src/versus/core/unknown.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
           "src/versus/object/object_flags.h",
           "src/versus/core/output_device.h"
         ],
@@ -35420,7 +35423,8 @@
           "src/versus/core/array_realloc.h",
           "src/versus/core/array_empty.h",
           "src/versus/core/array_free.h",
-          "src/versus/core/array_destroy.h"
+          "src/versus/core/array_destroy.h",
+          "src/versus/materials/material.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/canvas_util_constructor_ctx.obj src/versus/canvas/canvas_util_constructor.cpp"
       }
@@ -35435,7 +35439,7 @@
     },
     "match": {
       "bytes_sha256": "00c0721c1c6849510d6e436dfebdcfd7301108cfd058cf700514f8ca283094e1",
-      "inputs_sha256": "3eed05c2258e4f5740ef67bbdf8c76911bc205846b0d25950d8595b513fee545"
+      "inputs_sha256": "faa2c901e5f4b28bf95ad9ddb0770ac348e34c6111d4dfc22c767decd62e2aa4"
     }
   },
   {
@@ -36017,11 +36021,10 @@
           "src/versus/math/matrix_types.h",
           "src/versus/math/plane.h",
           "src/versus/materials/material.h",
-          "src/versus/object/object_unmerged.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
           "src/versus/object/object.h",
           "src/versus/core/unknown.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
           "src/versus/object/object_flags.h",
           "src/versus/core/output_device.h"
         ],
@@ -36046,7 +36049,8 @@
           "src/versus/core/array_realloc.h",
           "src/versus/core/array_empty.h",
           "src/versus/core/array_free.h",
-          "src/versus/core/array_destroy.h"
+          "src/versus/core/array_destroy.h",
+          "src/versus/materials/material.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/canvas_util_constructor_ctx.obj src/versus/canvas/canvas_util_constructor.cpp"
       },
@@ -36122,7 +36126,7 @@
     },
     "match": {
       "bytes_sha256": "592df3780efd94cd650c52631358b3829e50030a99f71352e1b98d23472438d5",
-      "inputs_sha256": "1833968717bab05d1f878697357644f6b2e7d7f4781364beca7abb4995cf96af"
+      "inputs_sha256": "e6e5c2bc7e6f55acd9556a3b1411bd55dfddb73deaab319a6b4ca896bd6a9b6f"
     }
   },
   {
@@ -36455,7 +36459,7 @@
     },
     "match": {
       "bytes_sha256": "5f86d30bb55c87bf96331303d9c5558a062fa01239ee8accb5ad649482b15c1c",
-      "inputs_sha256": "8df61c7f5b1ef235e383f79c78eac45b28511cd9fe71387d49156a3aa1cb2580"
+      "inputs_sha256": "c96779dc42b1d1610773efcc148708b705410b1e06c2bb47602e2e79569c45c2"
     }
   }
 ]

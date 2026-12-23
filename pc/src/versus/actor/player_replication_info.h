@@ -7,7 +7,7 @@
 #define VERSUS_ACTOR_PLAYER_REPLICATION_INFO_H
 
 #include "../game/pawn/pawn_action_events.h"
-#include "info.h"
+#include "info_partial.h"
 #include "../object/property_core.h"
 #include "../net/net_channel.h"
 #include "net_role.h"

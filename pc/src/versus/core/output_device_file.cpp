@@ -1,10 +1,20 @@
 // output_device_file.cpp -- the output device that writes the log file
+
 #include "../build.h"
 #include "file_manager_global.h"
 #include "core_globals.h"
 #include "file_manager.h"
 #include "../classes/object_globals.h"
 #include "windows_system_types.h"
+#include "../../unreal_types.h"
+#include "output_device_file.h"
+
+// FOutputDeviceFile::Flush
+void FOutputDeviceFile::Flush()
+{
+    if (LogAr)
+        LogAr->Flush();
+}
 
 extern "C" {
 __declspec(dllimport) void __stdcall GetLocalTime(SYSTEMTIME *SystemTime);
@@ -27,8 +37,6 @@ extern UBOOL GInCriticalLog;                // the function's own guard
 
 // Event 0x245 goes to the window's title, not to the file.
 enum { FILEWRITE_Flags = 0x28, FILEWRITE_Append = 0x10 };
-
-#include "output_device_file.h"
 
 inline const TCHAR *SafeString(EName Event)
 {
@@ -87,3 +95,6 @@ void FOutputDeviceFile::Serialize(const TCHAR *Data, EName Event)
         GInCriticalLog = 0;
     }
 }
+
+// The compiler generates the function that destroys the device at exit. The name is invented.
+FOutputDeviceFile GLogFile;

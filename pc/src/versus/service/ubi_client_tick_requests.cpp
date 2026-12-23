@@ -43,7 +43,7 @@ void FUbiClient::TickRequests()
                 Owner->NotifyMatchEvent(EVTGS_MATCH_RESULT_UNAVAILABLE);
                 break;
             case UBIREQ_CreateRoomAnswer:
-                SendPlayersReady(Room.RoomId, GetLobbyId());
+                SendFinishMatch(Room.RoomId, GetLobbyId());
                 break;
             case UBIREQ_JoinRoom:
                 if (Request.Room.bCreating)

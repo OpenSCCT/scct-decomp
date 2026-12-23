@@ -14,6 +14,7 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
+#include "../materials/material.h"
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
@@ -60,11 +61,6 @@ template <class T> inline T *Cast(UObject *Src)
 {
     return Src && Src->IsA(&T::PrivateStaticClass) ? (T *)Src : 0;
 }
-
-class UMaterial : public UObject {
-public:
-    BYTE unk_28[0x4c - 0x28];
-};
 
 class UConstantColor : public UMaterial {
 public:

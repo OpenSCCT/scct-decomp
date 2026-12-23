@@ -1,13 +1,17 @@
+// canvas_render.cpp -- drawing a scene into part of a canvas
+
 #include "../build.h"
 #include "canvas_util.h"
 #include "../materials/material.h"
 
+// operator new
 template<class T> inline void *operator new(size_t, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
 
+// FCanvasUtil::DrawTile
 void FCanvasUtil::DrawTile(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FLOAT U1, FLOAT V1,
     FLOAT U2, FLOAT V2, FLOAT Z, UMaterial *InMaterial, FColor Color)
 {

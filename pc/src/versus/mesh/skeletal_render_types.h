@@ -15,6 +15,7 @@
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
 #include "../math/core_math.h"
+#include "../materials/material.h"
 
 typedef __int64 SQWORD;
 typedef unsigned __int64 QWORD;
@@ -42,17 +43,6 @@ inline UBOOL UObject::IsKindOfClass(UClass *SomeBase) const
         return 1;
     return Class->ClassProduct % SomeBase->ClassPrime == 0;
 }
-
-class UMaterial : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual UBOOL VirtualSlot28();                          // +0x70
-};
 
 class FVertexStream {
 public:

@@ -1,3 +1,5 @@
+// light_visibility.cpp -- whether a light reaches an actor
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "../game/pawn/pawn_action_events.h"
@@ -6,6 +8,7 @@
 #include "level_render_state.h"
 #include "dynamic_light.h"
 
+// FZoneVisibility::FilterBounds
 UBOOL FZoneVisibility::FilterBounds(const FLightFrustum &Frustum) const
 {
     for (TList<FConvexVolume *> *Portal = Portals; Portal; Portal = Portal->Next) {
@@ -15,6 +18,7 @@ UBOOL FZoneVisibility::FilterBounds(const FLightFrustum &Frustum) const
     return 0;
 }
 
+// IsLightVisibleInContext
 UBOOL IsLightVisibleInContext(FSpotShadowLight *Light, FLevelRenderState *Context, const FConvexVolume &ViewVolume)
 {
     if (Context->SceneNode->Viewport->Precaching)

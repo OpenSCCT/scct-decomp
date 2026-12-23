@@ -13,6 +13,7 @@
 #include "../core/containers.h"
 #include "../core/array_add.h"
 #include "../lib/directx/d3d8_device.h"
+#include "../materials/material.h"
 
 class UClass;
 
@@ -46,37 +47,6 @@ template<class T> inline T *Cast(UObject *Src)
 class FBaseTexture;
 class UBitmapMaterial;
 class UViewport;
-
-class UMaterial : public UObject {
-public:
-    virtual void VirtualSlot22();
-static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25(FLOAT TimeSeconds);              // 0x64
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual UMaterial *CheckFallback();                         // 0x84
-    virtual UBOOL VirtualSlot34();                              // 0x88
-
-    BYTE unk_28[0x40 - 0x28];
-    UMaterial *DefaultMaterial;         // 0x40
-    DWORD UseFallback : 1;              // 0x44
-    DWORD Validated : 1;
-    BYTE unk_48[4];
-};
-
-class URenderedMaterial : public UMaterial {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 class UBitmapMaterial : public URenderedMaterial {
 public:

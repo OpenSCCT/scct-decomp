@@ -26,19 +26,7 @@ template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 #include "../render/projector_primitives.h"
 #include "../object/object.h"
 #include "static_mesh_records.h"
-
-class UMaterial : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-virtual UBOOL RequiresSorting();                            // +0x70
-    virtual void VirtualSlot29();
-    virtual BYTE RequiredUVStreams();                           // +0x78
-};
+#include "../materials/material.h"
 
 class UEngine : public UObject {
 public:

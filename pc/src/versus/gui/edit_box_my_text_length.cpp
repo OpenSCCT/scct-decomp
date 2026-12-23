@@ -13,12 +13,6 @@
 struct FGuid;
 class UFunction;
 
-struct FCharRemapPair {
-    INT   HashNext;
-    TCHAR Key;
-    TCHAR Value;
-};
-
 #include "../canvas/canvas.h"
 #include "../canvas/character_map_find.h"
 #include "../canvas/font_char_size.h"

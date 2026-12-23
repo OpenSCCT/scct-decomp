@@ -2,7 +2,7 @@
 
 #include "../static_mesh/edge_types.h"
 
-// FStaticMeshProjectorClipper::ClipEdge (0xc7e80): adds the vertex where the edge crosses the side
+// FStaticMeshProjectorClipper::ClipEdge: adds the vertex where the edge crosses the side
 // of the frustum that Plane names, and returns its index.
 INT FStaticMeshProjectorClipper::ClipEdge(INT IndexA, INT IndexB, BYTE Plane)
 {

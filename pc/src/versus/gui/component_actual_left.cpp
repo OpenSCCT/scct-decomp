@@ -1,4 +1,4 @@
-// w4_item_0132.cpp -- UGUIComponent::ActualLeft (Versus RVA 0x159120)
+// component_actual_left.cpp -- UGUIComponent::ActualLeft
 
 #include "../build.h"
 #include "../../unreal_types.h"

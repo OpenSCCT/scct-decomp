@@ -3,6 +3,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "material.h"
 
 extern "C" __declspec(dllimport) double floor(double);
 
@@ -13,26 +14,11 @@ inline INT appFloor(FLOAT F) { return appTrunc((FLOAT)floor(F)); }
 // The coordinate system passed to FCoords::operator/ lives at 0x10ccac00,
 // the start of GMath in this build.
 
-class UMaterial
-{
-public:
-    // Slots 0-25 are not needed here.
-    virtual void VSlot00(); virtual void VSlot01(); virtual void VSlot02(); virtual void VSlot03();
-    virtual void VSlot04(); virtual void VSlot05(); virtual void VSlot06(); virtual void VSlot07();
-    virtual void VSlot08(); virtual void VSlot09(); virtual void VSlot10(); virtual void VSlot11();
-    virtual void VSlot12(); virtual void VSlot13(); virtual void VSlot14(); virtual void VSlot15();
-    virtual void VSlot16(); virtual void VSlot17(); virtual void VSlot18(); virtual void VSlot19();
-    virtual void VSlot20(); virtual void VSlot21(); virtual void VSlot22(); virtual void VSlot23();
-    virtual void VSlot24(); virtual void VSlot25();
-    virtual INT MaterialUSize();   // slot 26 (+0x68)
-    virtual INT MaterialVSize();   // slot 27 (+0x6c)
-    BYTE unk_4[0x54];
-};
-
 class UTexModifier : public UMaterial
 {
 public:
     virtual FMatrix *GetMatrix(FLOAT TimeSeconds);
+    BYTE unk_4c[0x58 - 0x4c];
 };
 
 // UTexPanner: PanDirection +0x58, PanRate +0x64, M +0x68.

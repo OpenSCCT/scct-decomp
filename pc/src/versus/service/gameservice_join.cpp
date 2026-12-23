@@ -9,7 +9,7 @@ void UGameServiceSubsystem::UnlockMatch()
     Password[0] = 0;
     Client->MatchInfo.bLocked = 0;
     Client->ClearGamePassword();
-    Client->SendRoomChange(Client->Room.RoomId, Client->GetLobbyId(), -1, -1, -1, -1, -1,
+    Client->SendUpdateGroupSettings(Client->Room.RoomId, Client->GetLobbyId(), -1, -1, -1, -1, -1,
         Password,
                              &Client->MatchInfo, sizeof(Client->MatchInfo), 0, 0);
     server_locked = 0;
@@ -24,7 +24,7 @@ void UGameServiceSubsystem::LockMatch()
     if (Length) {
         Client->MatchInfo.bLocked = 1;
         Client->RestoreGamePassword();
-        Client->SendRoomChange(Client->Room.RoomId, Client->GetLobbyId(), -1, -1, -1, -1, -1,
+        Client->SendUpdateGroupSettings(Client->Room.RoomId, Client->GetLobbyId(), -1, -1, -1, -1, -1,
                                  Password, &Client->MatchInfo, sizeof(Client->MatchInfo), 0, 0);
         server_locked = 1;
     }
@@ -36,7 +36,7 @@ void UGameServiceSubsystem::UpdateMatch()
     ANSICHAR Password[0x80];
     if (Client->State == UBI_LADDER_MATCH) {
         Client->GetGamePassword(Password);
-        Client->SendRoomChange(Client->Room.RoomId, Client->GetLobbyId(), -1, -1, -1, -1, -1,
+        Client->SendUpdateGroupSettings(Client->Room.RoomId, Client->GetLobbyId(), -1, -1, -1, -1, -1,
                                  Password, &Client->MatchInfo, sizeof(Client->MatchInfo), 0, 0);
     }
 }

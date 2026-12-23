@@ -12,6 +12,7 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
+#include "../materials/material.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -86,15 +87,6 @@ public:
     // FAKEMATCH: the original is AddReference, which the retail link calls out of line here,
     // 0x81a50.
     __declspec(noinline) void AddReferenceCalled(UObject **Ref) { GlobalObjectPtrs.AddItem(Ref); }
-};
-
-class UMaterial : public UObject {
-public:
-    BYTE unk_28[0x40 - 0x28];
-    UMaterial *DefaultMaterial; // 0x40
-    BYTE unk_44[0x4c - 0x44];
-
-    static UClass PrivateStaticClass;
 };
 
 // Engine.FinalBlend.EFrameBufferBlending

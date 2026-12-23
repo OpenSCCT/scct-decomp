@@ -6,21 +6,25 @@
 #include "../magma/inline_lookups.h"
 #include "../magma/contents.h"
 
+// GetArea
 __forceinline MgmArea *GetArea(MgmPackage *Package, MgmId Id)
 {
     return Package->FindArea(Id);
 }
 
+// FindMgmArea
 __forceinline MgmArea *FindMgmArea(MgmPackage *Package, const ANSICHAR *Name)
 {
     return GetArea(Package, MgmNameId(Name));
 }
 
+// FindMgmChild
 __forceinline MgmChild *FindMgmChild(MgmArea *Area, const ANSICHAR *Name)
 {
     return Area->GetChild(Name);
 }
 
+// GetListContent
 static inline MgmList *GetListContent(const MgmChild *Child)
 {
     return static_cast<MgmList *>(Child->Content);

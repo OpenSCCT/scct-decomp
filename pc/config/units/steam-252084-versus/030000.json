@@ -102,6 +102,9 @@
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
         "?GToAnsiAddress@@3PAXA",
+        "?GUnknown_96910@@3KA",
+        "?Initialized@FName@@2KA",
+        "?Logf@FOutputDevice@@QAAXPBGZZ",
         "?NameHash@FName@@2PAPAUFNameEntry@@A",
         "?NameLineFormat@@3QBDB",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
@@ -185,14 +188,14 @@
       "symbols": {
         "?GFileManager@@3PAVFFileManager@@A": 268441123,
         "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@+0x2c": 268443708,
-        "__imp__strchr": 268441139,
+        "__imp__strchr": 268441142,
         "?appFromAnsi@@YAPAGPBDPAG@Z": 268440784,
-        "__imp__atoi": 268441137,
+        "__imp__atoi": 268441140,
         "??0FName@@QAE@PBGW4EFindName@@@Z": 268440288,
         "?GMalloc@@3PAVFMalloc@@A": 268441124,
-        "?Tag_NameEntry@@3QBGB": 268443772,
-        "__imp__wcslen": 268441142,
-        "__imp__wcscpy": 268441141,
+        "?Tag_NameEntry@@3QBGB": 268443840,
+        "__imp__wcslen": 268441145,
+        "__imp__wcscpy": 268441144,
         "?Hardcode@FName@@SAXPAUFNameEntry@@@Z": 268440880
       },
       "writable_strings": {
@@ -273,7 +276,7 @@
     },
     "match": {
       "bytes_sha256": "9fabc16e113eea8ebc8e5fb4fbf0753045d159394365b3ce8bd40f944f4ec16c",
-      "inputs_sha256": "bae116adac0da0ca947f9755e9cd99197675f4935e5ccbf19c2e537d9028279d"
+      "inputs_sha256": "7e796c94137e7076f4bc7d16eca89518ba924382eb65f64c47ccfb21502f48f3"
     }
   },
   {
@@ -367,6 +370,9 @@
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
         "?GToAnsiAddress@@3PAXA",
+        "?GUnknown_96910@@3KA",
+        "?Initialized@FName@@2KA",
+        "?Logf@FOutputDevice@@QAAXPBGZZ",
         "?NameHash@FName@@2PAPAUFNameEntry@@A",
         "?NameLineFormat@@3QBDB",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
@@ -436,9 +442,9 @@
         "?GNull@@3PAVFOutputDevice@@A": 268441125,
         "?GFileManager@@3PAVFFileManager@@A": 268441123,
         "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@+0x44": 268443732,
-        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A+0x4": 268441135,
-        "__imp__sprintf": 268441138,
-        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": 268441131,
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A+0x4": 268441138,
+        "__imp__sprintf": 268441141,
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": 268441134,
         "?appToAnsi@@YAPADPBGPAD@Z": 268440656,
         "?NameLineFormat@@3QBDB": 268443756
       },
@@ -520,7 +526,7 @@
     },
     "match": {
       "bytes_sha256": "abab249aeb255df7db75923d65520d55d8547294e451357b363e25383e7887c2",
-      "inputs_sha256": "373a6c3d2383e281f094744530b219f69ab44b27ae6bd266593e2d61ead367a1"
+      "inputs_sha256": "4c5afad76b744f7d642b2b2d3ede48a6ebcaed4c08a3e65899529b26f528371a"
     }
   },
   {
@@ -528,7 +534,7 @@
     "offset": 242608,
     "size": 156,
     "inputs": [
-      "src/versus/core/name_exit.cpp",
+      "src/versus/core/name.cpp",
       "src/versus/object/name_registry.h",
       "src/versus/core/name.h",
       "src/versus/build.h",
@@ -538,12 +544,15 @@
       "src/versus/core/containers.h",
       "src/versus/core/array_shrink_items.h",
       "src/versus/core/name_table.h",
+      "src/versus/core/app_memzero.h",
+      "src/versus/core/archive.h",
+      "src/versus/core/file_manager.h",
       "src/versus/core/output_device.h",
       "src/versus/core/core_globals.h"
     ],
     "rebuilt_symbol": "?ExitNames@@YAXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /GF- /c /Folocal/name_exit_70lob1gf.obj src/versus/core/name_exit.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /GF- /c /Folocal/name_70lob1gf.obj src/versus/core/name.cpp",
     "identification": "Frees the name table at exit; reports the name hash's use as 'Hash: %i names, %i/%i hash bins'",
     "link_bindings": {
       "?GUnknown_96910@@3KA": {
@@ -605,10 +614,13 @@
         "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
         "?GCRCTable@@3PAKA",
         "?GCmdLine@@3PAGA",
+        "?GFileManager@@3PAVFFileManager@@A",
         "?GMalloc@@3PAVFMalloc@@A",
+        "?GNull@@3PAVFOutputDevice@@A",
         "?GObjHash@UObject@@2PAPAV1@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GUnknown_96910@@3KA",
+        "?Hardcode@FName@@SAXPAUFNameEntry@@@Z",
         "?Initialized@FName@@2KA",
         "?IsA@UObject@@QBEKPAVUClass@@@Z",
         "?NameHash@FName@@2PAPAUFNameEntry@@A",
@@ -627,13 +639,18 @@
         "?Text_Quote@@3QBGB",
         "?Text_Space@@3QBGB",
         "?Text_Tab@@3QBGB",
+        "?appFromAnsi@@YAPAGPBDPAG@Z",
         "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?appToAnsi@@YAPADPBGPAD@Z",
         "__chkstk",
         "__imp___vsnwprintf",
         "__imp___wcsicmp",
         "__imp___wcsnicmp",
         "__imp___wtoi",
+        "__imp__atoi",
         "__imp__memmove",
+        "__imp__sprintf",
+        "__imp__strchr",
         "__imp__wcschr",
         "__imp__wcscpy",
         "__imp__wcslen",
@@ -641,8 +658,8 @@
         "__imp__wcsstr",
         "__imp__wcstoul"
       ],
-      "rebuilt_offset": 1024,
-      "rebuilt_address": 268439552,
+      "rebuilt_offset": 1216,
+      "rebuilt_address": 268439744,
       "fields": [
         [
           1,
@@ -731,16 +748,16 @@
         ]
       ],
       "symbols": {
-        "?GUnknown_96910@@3KA": 268440315,
-        "?SaveNamesToFile@@YAXXZ": 268440322,
-        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A+0x4": 268440323,
-        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": 268440319,
-        "?GMalloc@@3PAVFMalloc@@A": 268440312,
-        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A+0x8": 268440327,
-        "?FName_Available@@3V?$TArray@H@@A": 268440305,
-        "?FName_Available@@3V?$TArray@H@@A+0x4": 268440309,
-        "?FName_Available@@3V?$TArray@H@@A+0x8": 268440313,
-        "?Initialized@FName@@2KA": 268440316
+        "?GUnknown_96910@@3KA": 268440509,
+        "?SaveNamesToFile@@YAXXZ": 268439552,
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A+0x4": 268440518,
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A": 268440514,
+        "?GMalloc@@3PAVFMalloc@@A": 268440505,
+        "?FName_Names@@3V?$TArray@PAUFNameEntry@@@@A+0x8": 268440522,
+        "?FName_Available@@3V?$TArray@H@@A": 268440497,
+        "?FName_Available@@3V?$TArray@H@@A+0x4": 268440501,
+        "?FName_Available@@3V?$TArray@H@@A+0x8": 268440505,
+        "?Initialized@FName@@2KA": 268440511
       }
     },
     "ltcg_callees": [
@@ -758,7 +775,7 @@
     },
     "match": {
       "bytes_sha256": "0fab90a60edf38bcab8f8c368964e649cb55c954d52d84a204031060173afe15",
-      "inputs_sha256": "06a2f254bdd58259c64b2684e8348e29783946c25a1458d58e4f58ec02d7f7a8"
+      "inputs_sha256": "9e1c92fdbb57005d24a99fce0ae704cff2ea1d8c4e729cc4731d34cdc8727fbb"
     }
   },
   {
@@ -766,7 +783,7 @@
     "offset": 242768,
     "size": 78,
     "inputs": [
-      "src/versus/core/name_exit.cpp",
+      "src/versus/core/name.cpp",
       "src/versus/object/name_registry.h",
       "src/versus/core/name.h",
       "src/versus/build.h",
@@ -776,12 +793,15 @@
       "src/versus/core/containers.h",
       "src/versus/core/array_shrink_items.h",
       "src/versus/core/name_table.h",
+      "src/versus/core/app_memzero.h",
+      "src/versus/core/archive.h",
+      "src/versus/core/file_manager.h",
       "src/versus/core/output_device.h",
       "src/versus/core/core_globals.h"
     ],
     "rebuilt_symbol": "?LogNameHashStatistics@@YAXAAVFOutputDevice@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /GF- /c /Folocal/name_exit_70lob1gf.obj src/versus/core/name_exit.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /GF- /c /Folocal/name_70lob1gf.obj src/versus/core/name.cpp",
     "identification": "Frees the name table at exit; reports the name hash's use as 'Hash: %i names, %i/%i hash bins'",
     "link_bindings": {
       "?FName_NameHash@@3PAPAUFNameEntry@@A": {
@@ -815,10 +835,13 @@
         "?FindPackageByName_1fcf0@@YAKPAVUObject@@UFName@@11@Z",
         "?GCRCTable@@3PAKA",
         "?GCmdLine@@3PAGA",
+        "?GFileManager@@3PAVFFileManager@@A",
         "?GMalloc@@3PAVFMalloc@@A",
+        "?GNull@@3PAVFOutputDevice@@A",
         "?GObjHash@UObject@@2PAPAV1@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
         "?GUnknown_96910@@3KA",
+        "?Hardcode@FName@@SAXPAUFNameEntry@@@Z",
         "?Initialized@FName@@2KA",
         "?IsA@UObject@@QBEKPAVUClass@@@Z",
         "?NameHash@FName@@2PAPAUFNameEntry@@A",
@@ -837,13 +860,18 @@
         "?Text_Quote@@3QBGB",
         "?Text_Space@@3QBGB",
         "?Text_Tab@@3QBGB",
+        "?appFromAnsi@@YAPAGPBDPAG@Z",
         "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "?appToAnsi@@YAPADPBGPAD@Z",
         "__chkstk",
         "__imp___vsnwprintf",
         "__imp___wcsicmp",
         "__imp___wcsnicmp",
         "__imp___wtoi",
+        "__imp__atoi",
         "__imp__memmove",
+        "__imp__sprintf",
+        "__imp__strchr",
         "__imp__wcschr",
         "__imp__wcscpy",
         "__imp__wcslen",
@@ -851,8 +879,8 @@
         "__imp__wcsstr",
         "__imp__wcstoul"
       ],
-      "rebuilt_offset": 1184,
-      "rebuilt_address": 268439712,
+      "rebuilt_offset": 1376,
+      "rebuilt_address": 268439904,
       "fields": [
         [
           18,
@@ -871,9 +899,9 @@
         ]
       ],
       "symbols": {
-        "?FName_NameHash@@3PAPAUFNameEntry@@A": 268440318,
-        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@+0xfd8": 268447744,
-        "?Logf@FOutputDevice@@QAAXPBGZZ": 268439808
+        "?FName_NameHash@@3PAPAUFNameEntry@@A": 268440513,
+        "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@+0xfd8": 268447808,
+        "?Logf@FOutputDevice@@QAAXPBGZZ": 268440000
       },
       "writable_strings": {
         "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@+0xfd8": 64
@@ -894,7 +922,7 @@
     },
     "match": {
       "bytes_sha256": "823a1919e12eeca797b4c9df3ee907d4bcfc5fd1a5ff6e6c40f6b824721a555f",
-      "inputs_sha256": "ec7eb0774a151a40f9f0b626ff4e7515edea3e536fd1181a27d7672984e4e1b1"
+      "inputs_sha256": "3a4eacaff09e8b98fc6c8fc81f952a451bce9242248537a3e713dcdc7a6c4b4b"
     }
   },
   {
@@ -1400,11 +1428,11 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/array_no_init.h",
       "src/unreal_math.h",
       "src/versus/object/commandlet.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -1421,7 +1449,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -1469,7 +1497,7 @@
     "identification": "UFunction::~UFunction at RVA 0x3b630 of the Versus executable. It installs the vtable at RVA 0x30cbe8 (34 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the UStruct destructor at RVA 0xcd20. Name: the UClass registration at RVA 0x400d6 registers Core.Function (hardcoded name table), 0x7c bytes, with the placement constructor at RVA 0x3eba0, which installs this vtable.",
     "match": {
       "bytes_sha256": "551f9d5590260ba91f8ebfce2fd790437a9a56752efa759a2745f5b54cf87ec5",
-      "inputs_sha256": "2f47bfe6de799bd1c8ff7e754908b33c7a20cb0626e038b099ce1e24e5195f2b"
+      "inputs_sha256": "77859083f0d2f41344b751690efc4f20a1e0fb360f3735a545207b7b55e35324"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1510,11 +1538,11 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/array_no_init.h",
       "src/unreal_math.h",
       "src/versus/object/commandlet.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -1531,7 +1559,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -1580,7 +1608,7 @@
     },
     "match": {
       "bytes_sha256": "4976713081c3203033d6cf5011bf33466cf7bb2c34492a6d61a234a11b4530fc",
-      "inputs_sha256": "03b325c751b88b18afc89b343346bfedd7bf6bb2a57fd58b005cf6d10a1f6639"
+      "inputs_sha256": "d3d4a2390e32cc783d28ef417af4fb4688edba4975a17f1a9814d2a313a195b2"
     }
   },
   {
@@ -7014,7 +7042,8 @@
     "inputs": [
       "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UObject",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -7028,7 +7057,7 @@
     },
     "match": {
       "bytes_sha256": "5aa7d74abbc878b5978b083aea51cff44a16b11060e9d09e36e66f1a97f9667d",
-      "inputs_sha256": "db452a7377855b704311681a50765b3f1677fbcdb317a33021b9cff5cc8a63b1"
+      "inputs_sha256": "b6a463a8c3c03c954c51bb5cb62c99bc9a1389e7b708a4e0ecd3791e39c98613"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -7283,7 +7312,7 @@
     "offset": 255024,
     "size": 29,
     "inputs": [
-      "src/versus/object/system_placement.cpp",
+      "src/versus/object/system.cpp",
       "src/versus/object/system_object.h",
       "src/versus/build.h",
       "src/versus/object/subsystem_includes.h",
@@ -7300,11 +7329,20 @@
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/string_no_init.h",
+      "src/versus/core/memory_operators.h",
+      "src/versus/object/object_destroy.h",
+      "src/versus/core/app_memzero.h",
+      "src/versus/core/debug_log.h",
+      "src/versus/core/config_cache.h",
+      "src/versus/core/core_globals.h",
+      "src/versus/core/windows_system_types.h",
+      "src/versus/lib/unicows/windows_dispatch_types.h",
+      "src/versus/core/file_manager.h",
       "src/versus/object/subsystem_construct.h"
     ],
     "rebuilt_symbol": "?PlaceSystem@@YAXPAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/system_placement_71.obj src/versus/object/system_placement.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/system_71.obj src/versus/object/system.cpp",
     "identification": "The reflection annotation for USystem::PrivateStaticClass identifies the stock class at RVA 0x3caae0. The registry call at RVA 0x3ff1e passes its placement callback at RVA 0x3e430. The callback tests its incoming storage, writes the record's fields and installs the methods table.",
     "link_bindings": {
       "??_7FExec@@6B@": {
@@ -7330,7 +7368,7 @@
     },
     "match": {
       "bytes_sha256": "4fa2afb47bfca2e1f3b7219d73f58ebd5cc58a6fbf2e711980cca777b5cc81d9",
-      "inputs_sha256": "856200a5c838d92bee86ef793fa2d4808829f4764709deaf99de817c898db183"
+      "inputs_sha256": "b072bacac001e22bd73d8970c2769fec9aeaabcf231686ae3a660a6fa519d246"
     }
   },
   {
@@ -8751,7 +8789,7 @@
         "??6@YAAAVFArchive@@AAV0@AAUFCompactIndex@@@Z": 268439856,
         "?CreateExport@ULinkerLoad@@QAEPAVUObject@@H@Z": 268441424,
         "?CreateImport@ULinkerLoad@@QAEPAVUObject@@H@Z": 268441792,
-        "?appMemcpy@@YAPAXPAXPBXH@Z": 268445649
+        "?appMemcpy@@YAPAXPAXPBXH@Z": 268445648
       }
     },
     "ltcg_callees": [
@@ -8987,7 +9025,7 @@
     },
     "match": {
       "bytes_sha256": "172ac971767730dd891ff9a9b1d5b3fa778afa0edc8010d2eb3a2d5629875bd7",
-      "inputs_sha256": "f548b5984ea2428f910202b14e5dfd682b284d98f5df9466559a4626b11e0b5c"
+      "inputs_sha256": "8b45b31633526eafd466c850a3b7ab181ecac7d05d0f1bab88c2b3b3801dd802"
     }
   },
   {
@@ -10081,7 +10119,7 @@
     },
     "match": {
       "bytes_sha256": "af9fb0a90bdf74fef3e7f32c78b3af463039c2fa24dab3bcf34b92d16ccace72",
-      "inputs_sha256": "13f24a8af29de333bdd0a7a7095387c63f80f6a867364b2d67bfd2309e2a9566"
+      "inputs_sha256": "56ad1f90ebdffff22016bfd0a9fac333d3941a46129463835eee0948973221d3"
     }
   },
   {
@@ -11063,13 +11101,14 @@
     "offset": 257008,
     "size": 26,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UEnum",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UEnum::PrivateStaticClass identifies the stock UClass instance at RVA 0x3ca108. The registration at RVA 0x3f731 passes the null-checked placement callback at RVA 0x3ebf0 for UClass+0x104. The callback installs the class vtable at RVA 0x30ce60. Initializes the array storage to an empty state.",
     "link_bindings": {
       "_vtable_UEnum": {
@@ -11079,7 +11118,7 @@
     },
     "match": {
       "bytes_sha256": "dc830a6295ff7a1b37d9d71a0031b8a8eda92beabdda3b3c85a2f91ecf0ac67a",
-      "inputs_sha256": "c0c9b0aa46b567c30b92d9d5d9d7a306a7aa4cd3bf9bd5d8da21ef4ca8f76f5b"
+      "inputs_sha256": "0366d3a170872583d4b39d625fe8a701f4cc45a765a450e3385d9db7f895cdb4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -11154,13 +11193,14 @@
     "offset": 257056,
     "size": 26,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UConst",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UConst::PrivateStaticClass identifies the stock UClass instance at RVA 0x3c9d48. The registration at RVA 0x3f5db passes the null-checked placement callback at RVA 0x3ec20 for UClass+0x104. The callback installs the class vtable at RVA 0x30cc70. Initializes the array storage to an empty state.",
     "link_bindings": {
       "_vtable_UConst": {
@@ -11170,7 +11210,7 @@
     },
     "match": {
       "bytes_sha256": "acbb538ce3c2742c01aabe87ceb677d53b8db8a1793d90dd564f5ed1a0405c2a",
-      "inputs_sha256": "fb2a85cbf94e3c29ea510a23f05958b01243dc883145a5e0b492c77febeca603"
+      "inputs_sha256": "deb5555c9cfa0bdb04fb9523c592e6d4fa025ce18670dd2c7859702d670b4c43"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -11204,7 +11244,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -11215,7 +11255,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -11232,7 +11272,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -11287,7 +11327,7 @@
     },
     "match": {
       "bytes_sha256": "0a5e2464303df62b341218d7f170b84c16a80e75b42fabd58d47d7374ccbdabf",
-      "inputs_sha256": "5f733fca73ee8a5192b390124639275028d49233dc4212aa8cb7d22e7d1cb5fb"
+      "inputs_sha256": "272cc607c0ae3c45692543489959808c7974e25e63e778ab5b5177f26cc12d6f"
     }
   },
   {
@@ -11295,13 +11335,14 @@
     "offset": 257200,
     "size": 29,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UByteProperty",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UByteProperty::PrivateStaticClass identifies the stock UClass instance at RVA 0x3c8728. The registration at RVA 0x3fa9d passes the null-checked placement callback at RVA 0x3ecb0 for UClass+0x104. The callback installs the class vtable at RVA 0x30c948. The two-byte array dimension is one, and the four-byte fields at +0x28 and +0x4c are cleared.",
     "link_bindings": {
       "_vtable_UByteProperty": {
@@ -11311,7 +11352,7 @@
     },
     "match": {
       "bytes_sha256": "b7f462060dd29657c1406ff80815b7b66d1a111d04b7903387ae407ee2aedceb",
-      "inputs_sha256": "192e8b3158758afe46d007c864c5132b2bfcb948154bb58427dc5d1151045475"
+      "inputs_sha256": "ff289a390eaa2c2a1fa0591baa601f172d1315d5e97c36323ba6633de419fc96"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -11345,7 +11386,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -11356,7 +11397,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -11373,7 +11414,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -11420,7 +11461,7 @@
     },
     "match": {
       "bytes_sha256": "5ad63a41a9e10e1f9fac9fe8910e2f9f1497aa209447132a97e5c563645e7c7c",
-      "inputs_sha256": "8568c93549cc2d4c35c2fc6ea8c790cf5c27e1ec0a23d2e5e35b21dd3d2c6e00"
+      "inputs_sha256": "192c63e38edb40fc0e370ae9cacf5465071d65a26c479beb44c3e758da5f7a21"
     }
   },
   {
@@ -11428,13 +11469,14 @@
     "offset": 257280,
     "size": 29,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UIntProperty",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UIntProperty::PrivateStaticClass identifies the stock UClass instance at RVA 0x3c8840. The registration at RVA 0x3faf6 passes the null-checked placement callback at RVA 0x3ed00 for UClass+0x104. The callback installs the class vtable at RVA 0x30d560. The two-byte array dimension is one, and the four-byte fields at +0x28 and +0x4c are cleared.",
     "link_bindings": {
       "_vtable_UIntProperty": {
@@ -11444,7 +11486,7 @@
     },
     "match": {
       "bytes_sha256": "9973c90d502cacfee773fc26400a49f33de49eb42bebdb588bba0bec810e6741",
-      "inputs_sha256": "87daa61f1454cb2346192ad27e36d29159d46417bd86b2cd4592fa9c189df95f"
+      "inputs_sha256": "cc471d3b57b63f632779032963915cae40878a19796b022a9708504ec533796e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -11460,13 +11502,14 @@
     "offset": 257312,
     "size": 29,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UBoolProperty",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UBoolProperty::PrivateStaticClass identifies the stock UClass instance at RVA 0x3c8a70. The registration at RVA 0x3fba8 passes the null-checked placement callback at RVA 0x3ed20 for UClass+0x104. The callback installs the class vtable at RVA 0x30d4c0. The two-byte array dimension is one, and the four-byte fields at +0x28 and +0x4c are cleared.",
     "link_bindings": {
       "_vtable_UBoolProperty": {
@@ -11476,7 +11519,7 @@
     },
     "match": {
       "bytes_sha256": "aa9cfdcbad57a79e27bf5327f50a4add7ea9fe014f7c783ff429502e31311ec6",
-      "inputs_sha256": "899122ac77c878d91c8e9d28793c6418a65a0bd2e99e4982bef9c4c0660d9ce9"
+      "inputs_sha256": "77056d3a8a339419f1e51b05671abc8449d5c87c8f94e17806e009586cdd6fd5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -11510,7 +11553,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -11521,7 +11564,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -11538,7 +11581,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -11593,7 +11636,7 @@
     },
     "match": {
       "bytes_sha256": "0037109884199ce277414c92818b2df8c920eeb11033fb370d093eb250318522",
-      "inputs_sha256": "f3849d4df867960605fb484a59fa6e682a08806dcd18cbd9a2fafbeef84222d4"
+      "inputs_sha256": "1b3ab033d243c91477519f5a9bf50f87fa04d5337d5f0f9839873923e4f563d0"
     }
   },
   {
@@ -11601,13 +11644,14 @@
     "offset": 257456,
     "size": 29,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UFloatProperty",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UFloatProperty::PrivateStaticClass identifies the stock UClass instance at RVA 0x3c8b88. The registration at RVA 0x3fc01 passes the null-checked placement callback at RVA 0x3edb0 for UClass+0x104. The callback installs the class vtable at RVA 0x30c8a8. The two-byte array dimension is one, and the four-byte fields at +0x28 and +0x4c are cleared.",
     "link_bindings": {
       "_vtable_UFloatProperty": {
@@ -11617,7 +11661,7 @@
     },
     "match": {
       "bytes_sha256": "2ae3382c3e90fbcbec65438791fb772548e047ba0c7a8a8dc5fbad72e8f5d0ec",
-      "inputs_sha256": "a6c48dbc31b76bfe92e8f59f3adc0cadf15d4f7bdaa95a111a06b08810688be8"
+      "inputs_sha256": "4cb1b3e30ba708c79749bf19574f07d42d6b86c894e734553fb9b9b2b7dfe7a4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -11651,7 +11695,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -11662,7 +11706,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -11679,7 +11723,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -11726,7 +11770,7 @@
     },
     "match": {
       "bytes_sha256": "5ad63a41a9e10e1f9fac9fe8910e2f9f1497aa209447132a97e5c563645e7c7c",
-      "inputs_sha256": "9489646200f4b7fa0f57e76a1cdbbac20180cf52720f48328f3038152e5a683b"
+      "inputs_sha256": "fcdcd979c8c60e2490e66a08a82305a9489d6477de550de608729a24735d2bac"
     }
   },
   {
@@ -11752,7 +11796,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -11763,7 +11807,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -11780,7 +11824,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -11835,7 +11879,7 @@
     },
     "match": {
       "bytes_sha256": "36b741db19051508cc25da739b4a71519e368b64e915dcfe01573e57c5addf66",
-      "inputs_sha256": "8208eba3dedc16cb6fc97fe5fd9e0e98fea71bfc80307699f69d0df1885310b0"
+      "inputs_sha256": "37839e277c5e29cd9ce58477d60982fb0dd2b3ab8977e705e0be7a72a0cac20f"
     }
   },
   {
@@ -11843,13 +11887,14 @@
     "offset": 257648,
     "size": 29,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UObjectProperty",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UObjectProperty::PrivateStaticClass identifies the stock UClass instance at RVA 0x3c8ca0. The registration at RVA 0x3fc5a passes the null-checked placement callback at RVA 0x3ee70 for UClass+0x104. The callback installs the class vtable at RVA 0x30c808. The two-byte array dimension is one, and the four-byte fields at +0x28 and +0x4c are cleared.",
     "link_bindings": {
       "_vtable_UObjectProperty": {
@@ -11859,7 +11904,7 @@
     },
     "match": {
       "bytes_sha256": "970a3d96f7cc6089c43400ea295f00a22ac244a5add796ea47676f253e569955",
-      "inputs_sha256": "7196d0cd08d24fb39e50a1821267337cc5de38ee68b21a12b4446c54aad91210"
+      "inputs_sha256": "5b9ab74f3cf77408e83e05fbbc3a3daffe3934c045e550ac67978f1f0e0d6958"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -11893,7 +11938,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -11904,7 +11949,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -11921,7 +11966,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -11968,7 +12013,7 @@
     },
     "match": {
       "bytes_sha256": "5ad63a41a9e10e1f9fac9fe8910e2f9f1497aa209447132a97e5c563645e7c7c",
-      "inputs_sha256": "8ae35b40022a632001222e3596f879dc601b692f941e005c56ff2a2bb44e9f49"
+      "inputs_sha256": "aed9b943cd11265978cd2e1c9cb48e81c8ee1586f485edd5188bcb55a21b0fd5"
     }
   },
   {
@@ -12000,11 +12045,11 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/array_no_init.h",
       "src/unreal_math.h",
       "src/versus/object/commandlet.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -12021,7 +12066,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -12069,7 +12114,7 @@
     "identification": "UClassProperty::~UClassProperty at RVA 0x3eec0 of the Versus executable. It installs the vtable at RVA 0x30c768 (40 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the UObjectProperty destructor at RVA 0x3ee00. Name: the UClass registration at RVA 0x3fcaf registers Core.ClassProperty (hardcoded name table), 0x60 bytes, with the placement constructor at RVA 0x3ef30, which installs this vtable.",
     "match": {
       "bytes_sha256": "e99ce950a60989ea3919f182c2944de0be403799252802cb6bdcf788d83f9c2c",
-      "inputs_sha256": "ccead74f91c4c9c419014458637dcda8221f3b58ae0d867fca5ee4f575b6a120"
+      "inputs_sha256": "abf082f60ecf2a5c21509f3dd444706a22a44b7e9607150ae5250cb7167877d3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -12086,13 +12131,14 @@
     "offset": 257840,
     "size": 29,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UClassProperty",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UClassProperty::PrivateStaticClass identifies the stock UClass instance at RVA 0x3c8db8. The registration at RVA 0x3fcaf passes the null-checked placement callback at RVA 0x3ef30 for UClass+0x104. The callback installs the class vtable at RVA 0x30c768. The two-byte array dimension is one, and the four-byte fields at +0x28 and +0x4c are cleared.",
     "link_bindings": {
       "_vtable_UClassProperty": {
@@ -12102,7 +12148,7 @@
     },
     "match": {
       "bytes_sha256": "0a8441630ba0e3888f9052f60e325ce304ef0dc67a6a4a81f99a553f39ec6e52",
-      "inputs_sha256": "01bfa20abff6a2f0dfa5c7adb38c2a933bc8d7cbe4fabc218015950a3dbfd963"
+      "inputs_sha256": "1bfd650b848d5b858172457fc8ce7ecbec1128c402c69ae2928ef2b06fffcf2f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -12168,11 +12214,11 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/array_no_init.h",
       "src/unreal_math.h",
       "src/versus/object/commandlet.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -12189,7 +12235,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -12238,7 +12284,7 @@
     },
     "match": {
       "bytes_sha256": "eecb5bf8013169a5c9e7c7b5191687c5e1efa97565950109152693df8a5f8d2f",
-      "inputs_sha256": "0652a3805eb49a01616ea894a21695ee90533be7bd06c71d6008ae311f054c42"
+      "inputs_sha256": "5ed45c881b69cf184c98967d40a7aa107e2239e285fab2cc92bcde5e2e8d6b44"
     }
   },
   {
@@ -12264,7 +12310,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -12275,7 +12321,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -12292,7 +12338,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -12347,7 +12393,7 @@
     },
     "match": {
       "bytes_sha256": "48cade8acf6f24cccd6acb21e2df459946c99c6dd9bb077d96ea2228a17a1659",
-      "inputs_sha256": "ae1a1de69b3f3ab5e9b4d6d87c7ddfabf0004f6ab2dbf91fa9c9c4d741a4e0b3"
+      "inputs_sha256": "2f589af65051fcb4be9a7923b5b88ec343954c3a73b8e2d8e2090281982c9c65"
     }
   },
   {
@@ -12355,13 +12401,14 @@
     "offset": 258048,
     "size": 29,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UNameProperty",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UNameProperty::PrivateStaticClass identifies the stock UClass instance at RVA 0x3c8ed0. The registration at RVA 0x3fd08 passes the null-checked placement callback at RVA 0x3f000 for UClass+0x104. The callback installs the class vtable at RVA 0x30c6c8. The two-byte array dimension is one, and the four-byte fields at +0x28 and +0x4c are cleared.",
     "link_bindings": {
       "_vtable_UNameProperty": {
@@ -12371,7 +12418,7 @@
     },
     "match": {
       "bytes_sha256": "bbdcacc468c1338f863d443bbf9ba960df5d988a4181ce503edd7df8aa0be93c",
-      "inputs_sha256": "82f4b98fb3adac3e4048003f3b456d3770a98d4d330a6148e60f7a3acbca672b"
+      "inputs_sha256": "634586520b5fc9604b67542bb13650ed307c96076def4380764684b4f55e0c1b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -12405,7 +12452,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -12416,7 +12463,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -12433,7 +12480,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -12480,7 +12527,7 @@
     },
     "match": {
       "bytes_sha256": "5ad63a41a9e10e1f9fac9fe8910e2f9f1497aa209447132a97e5c563645e7c7c",
-      "inputs_sha256": "45e4ad4ed6230df8b022e422307edd17596e45f4ce468015e491d2fa2072c3a2"
+      "inputs_sha256": "3fbf64b50693d6d7d62e2b4d4850765b96853c82752a9b48b051ddc4e5110305"
     }
   },
   {
@@ -12488,13 +12535,14 @@
     "offset": 258128,
     "size": 29,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UStrProperty",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UStrProperty::PrivateStaticClass identifies the stock UClass instance at RVA 0x3c8fe8. The registration at RVA 0x3fd61 passes the null-checked placement callback at RVA 0x3f050 for UClass+0x104. The callback installs the class vtable at RVA 0x30d420. The two-byte array dimension is one, and the four-byte fields at +0x28 and +0x4c are cleared.",
     "link_bindings": {
       "_vtable_UStrProperty": {
@@ -12504,7 +12552,7 @@
     },
     "match": {
       "bytes_sha256": "7e20c14ce714e033e183298d96b18384805f290c294e21e7bd92287b3f1028c5",
-      "inputs_sha256": "3cacb85c1770106cbfb17cb7e78c245113b323a91cf995353e353906008069ab"
+      "inputs_sha256": "b493920d35e66aecd4aad8d9652cfac149f701628a5a334abc2801defb7d61bb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -12538,7 +12586,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -12549,7 +12597,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -12566,7 +12614,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -12621,7 +12669,7 @@
     },
     "match": {
       "bytes_sha256": "7dc2d84d35a6e2cb1fc61be3c48d3a114364b0f4b6a6a06b11e3c2e1f3ff70a9",
-      "inputs_sha256": "cdcf74b8baaa837902ac4c62ed0a641ea9b902a108fc60672c39610c16c8d45b"
+      "inputs_sha256": "81ddf8489946c3c51e59ac8fec06d1b61a225e9c5a65c94acdcb14e86b8e58df"
     }
   },
   {
@@ -12629,13 +12677,14 @@
     "offset": 258272,
     "size": 29,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UFixedArrayProperty",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UFixedArrayProperty::PrivateStaticClass identifies the stock UClass instance at RVA 0x3c9100. The registration at RVA 0x3fdba passes the null-checked placement callback at RVA 0x3f0e0 for UClass+0x104. The callback installs the class vtable at RVA 0x30caa8. The two-byte array dimension is one, and the four-byte fields at +0x28 and +0x4c are cleared.",
     "link_bindings": {
       "_vtable_UFixedArrayProperty": {
@@ -12645,7 +12694,7 @@
     },
     "match": {
       "bytes_sha256": "e6096e785bc0fe031778938e6dfe29b32ce2b6da50361edc3841e8308bc899cc",
-      "inputs_sha256": "a041cb5209ae0f715494da9c7fcdee0ebe35255facdfcbd0363493a5a571dc6b"
+      "inputs_sha256": "4081de2a927dade9b386a3606c1cea1e6fa68734982fcbf2c149b698ba5b4360"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -12679,7 +12728,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -12690,7 +12739,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -12707,7 +12756,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -12754,7 +12803,7 @@
     },
     "match": {
       "bytes_sha256": "5ad63a41a9e10e1f9fac9fe8910e2f9f1497aa209447132a97e5c563645e7c7c",
-      "inputs_sha256": "1e1a45492416fa9bcbd47864fab584781c4d3b12f9a98300a1d872b90b7d9a73"
+      "inputs_sha256": "7a4730183cf9d38c78fe7c50657218c8a50d64d7f6e7cfa20f420cd67b44d665"
     }
   },
   {
@@ -12762,13 +12811,14 @@
     "offset": 258352,
     "size": 29,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UArrayProperty",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UArrayProperty::PrivateStaticClass identifies the stock UClass instance at RVA 0x3c9218. The registration at RVA 0x3fe13 passes the null-checked placement callback at RVA 0x3f130 for UClass+0x104. The callback installs the class vtable at RVA 0x30d380. The two-byte array dimension is one, and the four-byte fields at +0x28 and +0x4c are cleared.",
     "link_bindings": {
       "_vtable_UArrayProperty": {
@@ -12778,7 +12828,7 @@
     },
     "match": {
       "bytes_sha256": "a76ce74a61977b5257d6ba442a3878b03805dc4e92e07106c0eada3908e1690a",
-      "inputs_sha256": "85bb0e2d195351a72a75559a137a0e320d49311e7e934812a9db2ebfc513c7ce"
+      "inputs_sha256": "fe8ce4cd0cab26c2519e91e4ab793f259e0694d87e46fe65df26cd8703c2c459"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -12812,7 +12862,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -12823,7 +12873,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -12840,7 +12890,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -12895,7 +12945,7 @@
     },
     "match": {
       "bytes_sha256": "cab3f08b8248bd1b50e4d149dcdee6a7b79e2b233c6547302b6accf17923e7d4",
-      "inputs_sha256": "472e49548fa083e61bca4051164aec13f147ea41584363fc3cc0d88ca165b985"
+      "inputs_sha256": "a6d2b8723206998db984e8dc327c936ea494a3f52c6185227e85b2ade0fb5e94"
     }
   },
   {
@@ -12903,13 +12953,14 @@
     "offset": 258496,
     "size": 29,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UMapProperty",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UMapProperty::PrivateStaticClass identifies the stock UClass instance at RVA 0x3c9330. The registration at RVA 0x3fe6c passes the null-checked placement callback at RVA 0x3f1c0 for UClass+0x104. The callback installs the class vtable at RVA 0x30cb48. The two-byte array dimension is one, and the four-byte fields at +0x28 and +0x4c are cleared.",
     "link_bindings": {
       "_vtable_UMapProperty": {
@@ -12919,7 +12970,7 @@
     },
     "match": {
       "bytes_sha256": "ff0d162be312bf51358ac265b9e8bdd744012436739d7e915e5165876a1763a7",
-      "inputs_sha256": "1226fa4fadfb716448605d5f53be327058648936492cf112ef99e73bd7c94733"
+      "inputs_sha256": "2ceff9052ca3d4a8c066f1753c7559c3d8c020a7c3d9badc200997ed4b561773"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -12953,7 +13004,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -12964,7 +13015,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -12981,7 +13032,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -13028,7 +13079,7 @@
     },
     "match": {
       "bytes_sha256": "5ad63a41a9e10e1f9fac9fe8910e2f9f1497aa209447132a97e5c563645e7c7c",
-      "inputs_sha256": "148ddc8794262c3840ce0cf14dc07b826473876d46e4418933550b0f81d8a0e4"
+      "inputs_sha256": "1ca620e8f1d04f5dd39d5487ab5abe9b4e1f65f70e4d8f5675eea9c37ca6e85e"
     }
   },
   {
@@ -13054,7 +13105,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -13065,7 +13116,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -13082,7 +13133,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -13137,7 +13188,7 @@
     },
     "match": {
       "bytes_sha256": "234dc72d4422026c9933acd92526ce96ce1b5f5b3ff682bf0cd4d3bcb6e604fb",
-      "inputs_sha256": "fd62144c0ac25b01bbf3cd156b214f413b6d8340961e5c8d538a4304f172a8d2"
+      "inputs_sha256": "03da37aff6b973a97778e4d5917d854c9fd4aee7042efa965688a631f4b0cd86"
     }
   },
   {
@@ -13145,13 +13196,14 @@
     "offset": 258688,
     "size": 29,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UStructProperty",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UStructProperty::PrivateStaticClass identifies the stock UClass instance at RVA 0x3c9448. The registration at RVA 0x3fec5 passes the null-checked placement callback at RVA 0x3f280 for UClass+0x104. The callback installs the class vtable at RVA 0x30c628. The two-byte array dimension is one, and the four-byte fields at +0x28 and +0x4c are cleared.",
     "link_bindings": {
       "_vtable_UStructProperty": {
@@ -13161,7 +13213,7 @@
     },
     "match": {
       "bytes_sha256": "df18da0cad73194a1df81de8d8025465a9aa93d377de8383e8315487d643fd0a",
-      "inputs_sha256": "2af4a1a4b1511ae4be2a9f201436e923a15f417d33204350d939a978204d37b5"
+      "inputs_sha256": "6fdbe78b221654fd55aa5dca398d40e16465774d9bc5ca1da7512556fc3d671a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -13195,7 +13247,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -13206,7 +13258,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -13223,7 +13275,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -13270,7 +13322,7 @@
     },
     "match": {
       "bytes_sha256": "5ad63a41a9e10e1f9fac9fe8910e2f9f1497aa209447132a97e5c563645e7c7c",
-      "inputs_sha256": "a872506b1a541895a9228093300b11e98eea1442a9c4e2c884e27e121112c28e"
+      "inputs_sha256": "55f428e8ac0c78577f6f75d70dce63f5751f8861ce6afd51d13bd607cd52b7e2"
     }
   },
   {
@@ -13296,7 +13348,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -13307,7 +13359,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -13324,7 +13376,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -13379,7 +13431,7 @@
     },
     "match": {
       "bytes_sha256": "a77737a9c7cb2da25122eeb342922d0aa8408b10b0e1331afb6012e0e48a694c",
-      "inputs_sha256": "eb805bcaac2cac7251084e69228371b03963054a323e6c223c318942bd4a5bc3"
+      "inputs_sha256": "000853d0639449e595721a39b5f931e62303c07f537250522c5e2a5e7b857d62"
     }
   },
   {
@@ -13387,13 +13439,14 @@
     "offset": 258880,
     "size": 29,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UDelegateProperty",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UDelegateProperty::PrivateStaticClass identifies the stock UClass instance at RVA 0x3c8958. The registration at RVA 0x3fb4f passes the null-checked placement callback at RVA 0x3f340 for UClass+0x104. The callback installs the class vtable at RVA 0x30c588. The two-byte array dimension is one, and the four-byte fields at +0x28 and +0x4c are cleared.",
     "link_bindings": {
       "_vtable_UDelegateProperty": {
@@ -13403,7 +13456,7 @@
     },
     "match": {
       "bytes_sha256": "4a86f05f4be4d5fd117a4f398d947dd06c3d52975457f0c5505bf6f4e609eb23",
-      "inputs_sha256": "173162fd946c57702749cf6a8b00cdaf2c7dce709fcaa2371518aa8fa47b98e7"
+      "inputs_sha256": "cae2560111e1c64db54db157298acfeaf4a465165bc71859c7502c41648b6b05"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -13437,7 +13490,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -13448,7 +13501,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -13465,7 +13518,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -13512,7 +13565,7 @@
     },
     "match": {
       "bytes_sha256": "5ad63a41a9e10e1f9fac9fe8910e2f9f1497aa209447132a97e5c563645e7c7c",
-      "inputs_sha256": "93fc78e9d676c78afe0045e97384241cf6cc537ddbca237f33f6bc96b85607e6"
+      "inputs_sha256": "14b65d8781fbd3edf048caad10ce6f7b744d34f162e7a4b331ba90e90e479153"
     }
   },
   {
@@ -13672,7 +13725,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -13683,7 +13736,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -13700,7 +13753,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -13755,7 +13808,7 @@
     },
     "match": {
       "bytes_sha256": "76be9d84f59fdc36232d9db128b5433c8a65368cc84fbb86bab91dfedf3e3bbf",
-      "inputs_sha256": "b69ca2256ed37978bb0848948c695eaf150fbc9825a6df18f5fe10322155bc18"
+      "inputs_sha256": "2043e6fec69a9b952a48ada4498478c8ad35dea4e42d62aed09b89d5aa5fcf62"
     }
   },
   {
@@ -13765,7 +13818,8 @@
     "inputs": [
       "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UObjectExporterT3D",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -13779,7 +13833,7 @@
     },
     "match": {
       "bytes_sha256": "dd052553154c4df5bb480969fed672de8f01467ea483757bc007e7b7a0e5202a",
-      "inputs_sha256": "c077f1385985207bdd4e5ce67a2d3bd0b7c1dc167fc571daf683e74dcef17f60"
+      "inputs_sha256": "c8fec772fa711043d11ce9fd0eb08252a94db27aca6b67df2a8ca0ef5133e8f7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -13813,7 +13867,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -13824,7 +13878,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -13841,7 +13895,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -13888,7 +13942,7 @@
     },
     "match": {
       "bytes_sha256": "fa8cbaf21ed652b38789f7831d0975f729efbdec62184fb4325991fe7637a751",
-      "inputs_sha256": "65ae46039a0ef5e3a5b842d926f463706a483bab903bdf34f3989693cc4fa29d"
+      "inputs_sha256": "629a2e5c9ec95767102718802521806e224f1f441f506cad02944d754cc650b8"
     }
   },
   {
@@ -13896,13 +13950,14 @@
     "offset": 259328,
     "size": 44,
     "inputs": [
-      "src/versus/classes/render_property_placement.c",
+      "src/versus/classes/class_placement.c",
       "src/versus/core/global_context.h",
-      "src/versus/object/object_records.h"
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h"
     ],
     "rebuilt_symbol": "_place_UTextBufferFactory",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/render_property_placement.obj src/versus/classes/render_property_placement.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_placement.obj src/versus/classes/class_placement.c",
     "identification": "The reflection annotation for UTextBufferFactory::PrivateStaticClass identifies the stock UClass instance at RVA 0x3ca8b0. The registration at RVA 0x3f995 passes the null-checked placement callback at RVA 0x3f500 for UClass+0x104. The callback installs the class vtable at RVA 0x30d128. Initializes the array storage to an empty state.",
     "link_bindings": {
       "_vtable_UTextBufferFactory": {
@@ -13912,7 +13967,7 @@
     },
     "match": {
       "bytes_sha256": "3c25c7fad9335f0852b440fab54997d7e8c76f7a5fc7eee8fe493f005d10ce9f",
-      "inputs_sha256": "adb2df345b0b5734a5dbcb3f2bf51112b017c2dd953acb4a6c692d9e62d31b0d"
+      "inputs_sha256": "1377de689c1bcb91d27bff54ff85c60696c82384028334e12578599be29b7ef5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

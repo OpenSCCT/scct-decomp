@@ -5,12 +5,12 @@
 #include "ubi_client_events.h"
 #include "gameservice_subsystem.h"
 
-// FUbiClient::RouterLogonAnswered
-void FUbiClient::RouterLogonAnswered(BYTE Result, INT Reason)
+// FUbiClient::OnLogin
+void FUbiClient::OnLogin(BYTE Result, INT Reason)
 {
     INT Event;
     if (Result == UBI_RESULT_Ok) {
-        RequestServerAddress();
+        SendJoinWaitModule();
         Owner->NotifyLogonEvent(EVTGS_LOGON_CONNECTING_WAITMODULE);
         return;
     }
@@ -55,8 +55,8 @@ void FUbiClient::RouterLogonAnswered(BYTE Result, INT Reason)
     Owner->NotifyLogonEvent(Event);
 }
 
-// FUbiClient::ServerAddressAnswered
-void FUbiClient::ServerAddressAnswered(BYTE Result, const ANSICHAR *Address, INT Port, INT Reason)
+// FUbiClient::OnJoinWaitModule
+void FUbiClient::OnJoinWaitModule(BYTE Result, const ANSICHAR *Address, _WORD Port, INT Reason)
 {
     if (Result == UBI_RESULT_Ok) {
         if (StartConnecting(Address, Port))
@@ -72,8 +72,8 @@ void FUbiClient::ServerAddressAnswered(BYTE Result, const ANSICHAR *Address, INT
     }
 }
 
-// FUbiClient::CreateAccountAnswered
-void FUbiClient::CreateAccountAnswered(BYTE Result, INT Reason)
+// FUbiClient::OnNewUserRequest
+void FUbiClient::OnNewUserRequest(BYTE Result, INT Reason)
 {
     INT Event;
     if (Result == UBI_RESULT_Ok) {
@@ -111,9 +111,10 @@ void FUbiClient::CreateAccountAnswered(BYTE Result, INT Reason)
     Owner->NotifyLogonEvent(Event);
 }
 
-// FUbiClient::AccountInfoAnswered
-void FUbiClient::AccountInfoAnswered(BYTE Result, const ANSICHAR *Name, INT C, INT D, INT E, INT F,
-    INT G, INT H, INT Reason)
+// FUbiClient::OnPlayerInfo
+void FUbiClient::OnPlayerInfo(BYTE Result, const ANSICHAR *Name, const ANSICHAR *Second,
+    const ANSICHAR *Third, const ANSICHAR *Fourth, const ANSICHAR *Fifth, const ANSICHAR *Sixth,
+    const ANSICHAR *Seventh, INT Reason)
 {
     if (Owner->CurrentAccount == -1)
         return;
@@ -122,7 +123,7 @@ void FUbiClient::AccountInfoAnswered(BYTE Result, const ANSICHAR *Name, INT C, I
     if (LogonPurpose != LOGONFOR_NewPassword)
         return;
     if (Result == UBI_RESULT_Ok) {
-        SendAccountChange(appToAnsi(*Owner->NewPassword, 0), Name, C, F, E);
+        SendModifyUser(appToAnsi(*Owner->NewPassword, 0), Name, Second, Fifth, Fourth);
     } else {
         INT Event;
         if (Reason == 13)
@@ -135,8 +136,9 @@ void FUbiClient::AccountInfoAnswered(BYTE Result, const ANSICHAR *Name, INT C, I
     }
 }
 
-// FUbiClient::MessageOfTheDay
-void FUbiClient::MessageOfTheDay(BYTE Result, const ANSICHAR *Ubi, const ANSICHAR *Game, INT Reason)
+// FUbiClient::OnMessageOfTheDay
+void FUbiClient::OnMessageOfTheDay(BYTE Result, const ANSICHAR *Ubi, const ANSICHAR *Game,
+    INT Reason)
 {
     if (Result == UBI_RESULT_Ok) {
         memset(UbiMOTD, 0, sizeof(UbiMOTD));
@@ -147,19 +149,19 @@ void FUbiClient::MessageOfTheDay(BYTE Result, const ANSICHAR *Ubi, const ANSICHA
     }
 }
 
-// FUbiClient::LobbyServiceAnswered
-void FUbiClient::LobbyServiceAnswered(BYTE Result, INT Reason)
+// FUbiClient::OnLobbyLogin
+void FUbiClient::OnLobbyLogin(BYTE Result, INT Reason)
 {
     if (Result == UBI_RESULT_Ok) {
         bLobbyService = 1;
         LoginState = LOGIN_LoggedOn;
-        bFriendService = OpenFriends(0, 0);
-        RequestBlackList();
+        bFriendService = SendLoginFriends(0, 0);
+        SendIgnoreList();
         bLadderService = OpenLadders("en");
         StartAlgorithms();
         RequestStandings(0, 0);
         FString Language = Stats.GetLanguage();
-        RequestMessageOfTheDay(appToAnsi(*Language, 0));
+        SendMessageOfTheDay(appToAnsi(*Language, 0));
         Owner->SendEmptyGroup();
     } else {
         bLobbyService = 0;

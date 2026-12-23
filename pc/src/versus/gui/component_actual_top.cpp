@@ -1,4 +1,4 @@
-// w4_item_0133.cpp -- Versus RVA 0x1591e0 (UGUIComponent::ActualTop)
+// component_actual_top.cpp -- UGUIComponent::ActualTop
 
 #include "../build.h"
 #include "../../unreal_types.h"

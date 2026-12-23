@@ -27,9 +27,9 @@ void FUbiClient::JoinLobby(INT Lobby)
         PreviousLobby = -1;
     }
     if (CurrentLobby != -1)
-        SendLeave(GetLobbyGroup(), GetLobbyId());
+        SendLeaveGroup(GetLobbyGroup(), GetLobbyId());
     else if (Lobby != -1)
-        RequestRoomInfo((*Lobbies)(Lobby).GroupId, (*Lobbies)(Lobby).LobbyId, 0x140);
+        SendGetGroupInfo((*Lobbies)(Lobby).GroupId, (*Lobbies)(Lobby).LobbyId, 0x140);
 }
 
 extern "C" int __stdcall Resolve(const ANSICHAR *Host);

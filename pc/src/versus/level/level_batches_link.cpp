@@ -1,6 +1,7 @@
 // level_batches_link.cpp -- link context for level/level_batches.cpp: the functions it
 // calls, so that link-time code generation gives them the retail register conventions
 #include "level_batches_types.h"
+#include "../materials/material.h"
 
 INT Sink(INT A, INT B, INT C, INT D, INT E, INT F);
 
@@ -63,41 +64,6 @@ __declspec(noinline) FDynamicActor *AActor::GetActorRenderData()
         RebuildRenderData();
     return ActorRenderData;
 }
-
-class UMaterial {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void ProcessEvent();
-    virtual void ProcessDelegate();
-    virtual void ProcessState();
-    virtual void ProcessRemoteFunction();
-    virtual void PostLoad();
-    virtual void Destroy();
-    virtual void Serialize();
-    virtual void VirtualSlot11();
-    virtual void GotoState();
-    virtual void GotoLabel();
-    virtual void InitExecution();
-    virtual void ShutdownAfterError();
-    virtual void PostEditChange();
-    virtual void VirtualSlot17();
-    virtual void ScriptConsoleExec();
-    virtual void Register();
-    virtual void LanguageChange();
-    virtual void VirtualSlot21();
-    virtual void CheckCircularReferences();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void MaterialUSize();
-    virtual void MaterialVSize();
-    virtual UBOOL RequiresSorting();          // slot 28
-    virtual void VirtualSlot29();
-    virtual BYTE RequiredUVStreams();         // slot 30
-};
 
 // FStaticMeshBatchVertexStream::FStaticMeshBatchVertexStream, 0x14aba0
 __declspec(noinline)

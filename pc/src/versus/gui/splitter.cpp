@@ -8,6 +8,7 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "gui_controls.h"
+#include "../materials/material.h"
 
 // The name of the style's OnDrawText delegate; the retail table has no text at this index.
 static const EName NAME_unk_ce75 = (EName)0xce75;
@@ -30,7 +31,6 @@ class UClass;
 class UFunction;
 class UCanvas;
 class UFont;
-class UMaterial;
 
 enum eMenuState {
     MSAT_Blurry   = 0,
@@ -43,16 +43,6 @@ enum eMenuState {
 enum EGUISplitterType {
     SPLIT_Vertical   = 0,
     SPLIT_Horizontal = 1
-};
-
-class UMaterial : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual INT MaterialUSize();
-    virtual INT MaterialVSize();
 };
 
 #include "../canvas/canvas.h"

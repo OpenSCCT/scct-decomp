@@ -20,6 +20,7 @@
 #include "../core/array_destroy.h"
 #include "../core/array_add_item.h"
 #include "../static_mesh/static_mesh_records.h"
+#include "../materials/material.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -68,7 +69,6 @@ template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer)
     return (T *)Result;
 }
 
-class UMaterial;
 class FDynamicLight;
 
 class APawnController {
@@ -177,11 +177,6 @@ public:
     BYTE unk_4[0x10 - 0x4];
     INT CurrentPass;
     FRenderTransformTarget *TransformTarget;
-};
-
-class UMaterial : public UObject {
-public:
-    BYTE unk_28[0x4c - 0x28];
 };
 
 class UBitmapMaterial : public UMaterial {

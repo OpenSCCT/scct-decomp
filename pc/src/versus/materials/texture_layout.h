@@ -22,6 +22,7 @@
 #include "../core/array_empty_all.h"
 #include "../core/lazy_array.h"
 #include "../core/lazy_array_unload.h"
+#include "material.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Data, const TCHAR *) { GMalloc->Free(Data); }
@@ -66,50 +67,6 @@ class UClass;
 class UViewport;
 
 #pragma pack(push, 4)
-
-class UMaterial : public UObject {
-public:
-    UMaterial()
-    {
-        IsSpecificVersion = 0;
-        IsLinkInitialized = 0;
-        LinkedMaterial = 0;
-        SpecificScaleCoeff = 1.0f;
-    }
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual INT MaterialUSize();
-    virtual INT MaterialVSize();
-    virtual UBOOL RequiresSorting();
-    virtual UBOOL IsTransparent();
-    virtual BYTE RequiredUVStreams();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-
-    UMaterial *LinkedMaterial;
-    FLOAT SpecificScaleCoeff;
-    INT bClimbable;
-    INT bNoSplitJump;
-    INT bNoStickyCam;
-    UMaterial *FallbackMaterial;
-    UMaterial *DefaultMaterial;
-    DWORD UseFallback : 1;
-    DWORD Validated : 1;
-    DWORD IsSpecificVersion : 1;
-    DWORD IsLinkInitialized : 1;
-    DWORD bEchelonLightThrough : 1;
-    DWORD bHideInEMFVision : 1;
-    DWORD bHideInThermalVision : 1;
-    BYTE SurfaceType;
-    BYTE OcclusionType;
-};
-
-class URenderedMaterial : public UMaterial {
-};
 
 class UBitmapMaterial : public URenderedMaterial {
 public:

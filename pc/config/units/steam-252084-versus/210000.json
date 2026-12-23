@@ -5483,8 +5483,12 @@
         "?GetPropertiesSize@USaveGameDevice@@UAEXXZ",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
         "?GotoState@UObject@@UAEHVFName@@@Z",
+        "?HasMemoryCardBeenChanged@USaveGameDevice@@UAEKXZ",
+        "?Init@USaveGameDevice@@UAEXPAX@Z",
         "?InitExecution@UObject@@UAEXXZ",
+        "?IsMemoryCardReady@USaveGameDevice@@UAEKXZ",
         "?IsPendingKill@UObject@@UAEKXZ",
+        "?IsSavingMediaAvailable@USaveGameDevice@@UAEKXZ",
         "?LanguageChange@UObject@@UAEXXZ",
         "?LoadConfig@UObject@@QAEXKPAVUClass@@PBG@Z",
         "?MakeDirectory@UObject@@UAEXXZ",
@@ -5504,16 +5508,12 @@
         "?SaveConfig@UObject@@QAEXKPBGK@Z",
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
         "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+        "?SetMemoryCardActivation@USaveGameDevice@@UAEKK@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
         "?StartNextOperation@UPCSaveGameDevice@@UAEXXZ",
         "?StartNextOperation@USaveGameDevice@@UAEXXZ",
         "?Tick@USubsystem@@UAEXM@Z",
         "?Virtual03@UObject@@UAEXXZ",
-        "?Virtual23@USaveGameDevice@@UAEXXZ",
-        "?Virtual24@USaveGameDevice@@UAEXXZ",
-        "?Virtual25@USaveGameDevice@@UAEXXZ",
-        "?Virtual26@USaveGameDevice@@UAEXXZ",
-        "?Virtual27@USaveGameDevice@@UAEXXZ",
         "?appSprintf@@YAHPAGPBGZZ",
         "___CxxFrameHandler",
         "__except_list",
@@ -5603,7 +5603,7 @@
     },
     "match": {
       "bytes_sha256": "781877220ee7ae1a105254652bbda431eef5a25a4fe4023a1e5e6444be5464d4",
-      "inputs_sha256": "2b8c912b273c667fc81acba99bf0fe6b2ed23cb5d6c256bacb2496b8d853ecf2"
+      "inputs_sha256": "e4ea9d120b2c68986898ea3ab907d7212b0bdfbeba47ab61f315188d6ddada91"
     }
   },
   {
@@ -5800,7 +5800,7 @@
     },
     "match": {
       "bytes_sha256": "16ef4dd901b8d03d72f1cf08040729562c5099ad5f4d2bbfcbd7ec7ed1247ab5",
-      "inputs_sha256": "c64ca1d94c6eba912b1c29f1c1f213314f648118e4c9295a2c39f56f6c571a2d"
+      "inputs_sha256": "bc6f88ad66a331a286cdb5b8ddbe42f55f9c9fdecce65a8325726856d5df423e"
     }
   },
   {
@@ -6260,7 +6260,7 @@
     "identification": "The Window package registrar binds this placement callback for its stock WindowManager UClass object. It initializes the supplied storage with UWindowManager::UWindowManager, whose compiler-produced vtable also appears in the published destructor.",
     "match": {
       "bytes_sha256": "3dd3fdee7dfca4c79dd020635f72604785a0bec1e5dfb23e7cd04cdfe33534ef",
-      "inputs_sha256": "505cf9a11771a0572e6f59ce66db13b9d91dbd7990fb1534ce5c89ffa33cf74b"
+      "inputs_sha256": "3bb0db99380cba4ea8e506757a33b95ab7c1d136ccfb3b0b618d3752b801bebb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -7835,7 +7835,7 @@
     },
     "match": {
       "bytes_sha256": "98bea610b95211151a77ae581d62dbc4ee92b626abb9a66ca03b2650e1c9987e",
-      "inputs_sha256": "c777759acec42c81c969b003da3ad524637297ccc8bd986b36649310aaba72e6"
+      "inputs_sha256": "67ae483528cb74d726dce7d43fd3b24b22ad6e536b2bbcd8d79e366779c321a5"
     }
   },
   {
@@ -7861,7 +7861,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -7872,7 +7872,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -7889,7 +7889,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -7944,7 +7944,7 @@
     },
     "match": {
       "bytes_sha256": "10d3c824edfad99dee3a076dae5b57fb7185daba39d389c6ef528a1cde72b04b",
-      "inputs_sha256": "f16a4ad2b596cf3cee1bd97c68734af1529db3ca20093258484325412c78c90f"
+      "inputs_sha256": "87f3f0604bb3a8811c51e17400cff5cf78c120102f4d0f29c5745207777943c8"
     }
   },
   {
@@ -8109,7 +8109,7 @@
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
-      "src/versus/actor/actor.h",
+      "src/versus/actor/actor_partial.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
@@ -8120,7 +8120,7 @@
       "src/versus/core/string_no_init.h",
       "src/versus/script/script_delegate.h",
       "src/versus/input/input_keys.h",
-      "src/versus/actor/pawn.h",
+      "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
       "src/versus/render/projector_material.h",
@@ -8137,7 +8137,7 @@
       "src/versus/math/plane.h",
       "src/versus/render/scene_level_types.h",
       "src/versus/net/network_notify.h",
-      "src/versus/actor/info.h",
+      "src/versus/actor/info_partial.h",
       "src/versus/actor/game_replication_info.h",
       "src/versus/sound/sound.h",
       "src/versus/core/lazy_array.h",
@@ -8184,7 +8184,7 @@
     },
     "match": {
       "bytes_sha256": "badf59430ff99380ccbf7480943f152cdfaf1aaa1b9b2dfac4c6f8f5454ecafd",
-      "inputs_sha256": "9eb6f5a37422e4eeccbcbf666cbd151cc12717057f205536a4138b46d5858207"
+      "inputs_sha256": "fa20a7c5074ab060c661f9118ad0b1d4a13ef4857d5fc902133c32163b753c8c"
     }
   },
   {
@@ -10562,7 +10562,7 @@
     "identification": "UWindowManager::UWindowManager. Its placement callback at 0x212d50 is named by the Window package registrar. The constructor installs the known 23-slot vtable, registers 24 control classes and 18 window classes, creates the shared brushes and fonts, then registers the two Windows messages. The editor guard names UWindowManager::UWindowManager at 0x10f85e45.",
     "match": {
       "bytes_sha256": "ae7e938fa99263de3c81f714c8c3c9e51b6cd8d071c3f1b7b44a119e13a3c4ae",
-      "inputs_sha256": "2efd732a89e080c63ffaeaa304018228b67e2ad9fd6aab36628bdd55111c333b"
+      "inputs_sha256": "e5e800e800b19fa60b592b6883ed478fe7f40e0dae9864c7782d75559cf24298"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11117,7 +11117,7 @@
     "identification": "InitWindowing, named by its shipped editor guard. It allocates the registered UWindowManager class from the transient package, invokes its constructor, stores the result in GWindowManager, and adds it to the UObject root set through FArray::Add.",
     "match": {
       "bytes_sha256": "e1e44aa574d454be1eed6d889af24b4562c3c241f9fb72e3330044b4299d0187",
-      "inputs_sha256": "f182dfd2d9d37124d12a1aaa8b7f32b723191878d61a0af881f244c07179f52c"
+      "inputs_sha256": "7a2036c75854a4b5fa31c833e79b77e812436757a98cceb95e0bc8cdaa84bcc7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14790,7 +14790,7 @@
     },
     "match": {
       "bytes_sha256": "7ad5c3cd5b1d36d5b9d76b5f1c4e0f41f922c073500c8451e762d65a02d1bd9e",
-      "inputs_sha256": "625a0c5ed0ee36493df0bc8abbdfaa76194e2fee19574f93ad41caf62c1505c5"
+      "inputs_sha256": "542f1cad9063fbf5b594d2463821ff79f17d0752f629d21a58c9630746896966"
     }
   },
   {
@@ -14951,7 +14951,7 @@
     },
     "match": {
       "bytes_sha256": "bc14a45f551477727c059001d2c3a23a310fc73e4e631a461ccec616cec282e8",
-      "inputs_sha256": "cd22ec5dd959276395ab99386bc22aad2cdcf76c930269c3440a195fd738b891"
+      "inputs_sha256": "8f71f6114bed98b86688fc6d18e238091bb8057d6bf6559b9e3d5f10cd38ce3d"
     }
   },
   {
@@ -15112,7 +15112,7 @@
     },
     "match": {
       "bytes_sha256": "25313f82858301d73ec0c2017a96cb9fe54746bed4d15fdda541873d21ec0a3a",
-      "inputs_sha256": "35b3c26a301abdc6db31cb69393f64d8574281de7b34b8edd25da64d07c519b2"
+      "inputs_sha256": "3199ee4c7991cae87a685a3d9822a576749f324adc3362f52c087c108dc9e636"
     }
   },
   {
@@ -15273,7 +15273,7 @@
     },
     "match": {
       "bytes_sha256": "8341263370ab86c85f90b4219bb8bcfb850acda9066bebe03c61643e2bba61dd",
-      "inputs_sha256": "75f6b5bfb01b979aedcef83c605286baa2ab6e8d0f45f5531ed309a3674ca467"
+      "inputs_sha256": "719b49edd48073cdca1cd5fc6aac13901cf4a7665dc63ecf9061ce168ad6bdd5"
     }
   },
   {
@@ -15897,7 +15897,7 @@
     },
     "match": {
       "bytes_sha256": "b521fa7ce432592383b95e5e2867910d1d63523be8c893e4781faece000f71db",
-      "inputs_sha256": "e1ba9fd064d7d0bccca02588695b1327fe521abce931093b8a5394f97eb8769c"
+      "inputs_sha256": "e92a9de688be36d030f05cdeb0fe2e3251ea9ac60936d34ec1f886ff4d3af528"
     }
   },
   {
@@ -16095,7 +16095,7 @@
     },
     "match": {
       "bytes_sha256": "04c02a5b5c52f7672aab6e712471fd49ca5d856a68cb900abd1dff921bf59d6c",
-      "inputs_sha256": "45e0a8795100f11d9e589026bfb1d14f68492be4c9e303272b78a21fe8c4bb2d"
+      "inputs_sha256": "43536572c03afdc553943ef7f0fb487424fe97016f57e39216105fc9a373093b"
     }
   },
   {
@@ -16358,7 +16358,7 @@
     },
     "match": {
       "bytes_sha256": "fc01c96810d4fa708c412c128a1e3144a1888630a76d056de91b186e9ed70b12",
-      "inputs_sha256": "1e601066d83dbc548ea231efd90dd080f839b9274cd0eed7e9869c03fb5be3ee"
+      "inputs_sha256": "584f5ef0721bc001372e1db3e220ff2b0b3288587c514b9558d7c768c989dfc0"
     }
   },
   {
@@ -18924,7 +18924,7 @@
     },
     "match": {
       "bytes_sha256": "d7cb5ba69b25a6441cf2145e783e3cc98dec09d7c6c8b53b7c15844f6f097351",
-      "inputs_sha256": "e8a4274dbaaeb3fb89a340c9483e423f473b9f47549e2ccff8a553111cae1e85"
+      "inputs_sha256": "093bd419f9d60be8ba16e1f000a777dde8a09ceffb7661c0e151ec21f43b86a9"
     }
   },
   {
@@ -23941,7 +23941,7 @@
     },
     "match": {
       "bytes_sha256": "f5d428c9b9579320bb964d13a737830bdcee2edd094ea68e801f0ecb3a2f486f",
-      "inputs_sha256": "85e91648af7fe4da6b61504a6fdec4fcb23eb5441fc46fb2fce0cfa20d512c65"
+      "inputs_sha256": "da5de12f12b58a64043c93b8a1a36aae4498ac4c3c0bc35e6b565b8d40bbbca3"
     }
   },
   {
@@ -26236,7 +26236,7 @@
     },
     "match": {
       "bytes_sha256": "5d02ba79b806754bac200fc8a53ee879289471c9459a82d36fe62122f8edc322",
-      "inputs_sha256": "ef0542fb798379f7dfafa55771c6a5603c68106993287d9fe526e05fa2ab3267"
+      "inputs_sha256": "44815295a9af8836b7d37ff2d1388c917fce3ec5e2f0ac97057d678f90d2ce9f"
     }
   },
   {
@@ -37713,6 +37713,11 @@
       "src/versus/service/ubi_client.h",
       "src/versus/service/game_service_room.h",
       "src/versus/ubi/ubi_account.h",
+      "src/versus/ubi/gl_client.h",
+      "src/versus/ubi/ubi_callbacks.h",
+      "src/versus/ubi/cl_extalloc.h",
+      "src/versus/ubi/allocation.h",
+      "src/versus/ubi/algorithm_value.h",
       "src/versus/service/game_service_pinger.h",
       "src/versus/core/windows_critical_section.h",
       "src/versus/service/live_events.h",
@@ -38230,6 +38235,11 @@
           "src/versus/service/ubi_client.h",
           "src/versus/service/game_service_room.h",
           "src/versus/ubi/ubi_account.h",
+          "src/versus/ubi/gl_client.h",
+          "src/versus/ubi/ubi_callbacks.h",
+          "src/versus/ubi/cl_extalloc.h",
+          "src/versus/ubi/allocation.h",
+          "src/versus/ubi/algorithm_value.h",
           "src/versus/service/game_service_pinger.h",
           "src/versus/core/windows_critical_section.h",
           "src/versus/service/live_events.h",
@@ -38292,7 +38302,7 @@
     },
     "match": {
       "bytes_sha256": "7566a0b9b15e1ef37e187a007d91821dc8a87e37373b86402d4ab38619f9d2ea",
-      "inputs_sha256": "804f5c17f51d5a45ccf0e0a46b23c2099cdd34c6a307d72dc50e62e4fe145230"
+      "inputs_sha256": "6d39ba7b21041f927d55f33b9c1a251f40431350bb086e1cc9d69d4d8f850257"
     }
   },
   {
@@ -40292,7 +40302,7 @@
     },
     "match": {
       "bytes_sha256": "82dacfbdeec8b7c4c172fb5b73529850755823b161b3687bdb6e76ff5afaecfc",
-      "inputs_sha256": "33c055eb15ba626163bb79d6830d666333b17fa9e7def53be44e65584af57a1a"
+      "inputs_sha256": "f312123f35d95873d5283a9d8e2f263a06391cde23d7399b8494c9aeb07f789e"
     }
   },
   {
@@ -41372,6 +41382,11 @@
       "src/versus/service/ubi_client.h",
       "src/versus/service/game_service_room.h",
       "src/versus/ubi/ubi_account.h",
+      "src/versus/ubi/gl_client.h",
+      "src/versus/ubi/ubi_callbacks.h",
+      "src/versus/ubi/cl_extalloc.h",
+      "src/versus/ubi/allocation.h",
+      "src/versus/ubi/algorithm_value.h",
       "src/versus/service/game_service_pinger.h",
       "src/versus/core/windows_critical_section.h",
       "src/versus/service/live_events.h",
@@ -41859,6 +41874,11 @@
           "src/versus/service/ubi_client.h",
           "src/versus/service/game_service_room.h",
           "src/versus/ubi/ubi_account.h",
+          "src/versus/ubi/gl_client.h",
+          "src/versus/ubi/ubi_callbacks.h",
+          "src/versus/ubi/cl_extalloc.h",
+          "src/versus/ubi/allocation.h",
+          "src/versus/ubi/algorithm_value.h",
           "src/versus/service/game_service_pinger.h",
           "src/versus/core/windows_critical_section.h",
           "src/versus/service/live_events.h",
@@ -41899,7 +41919,7 @@
     },
     "match": {
       "bytes_sha256": "dc305d673db623c6233d45d82cd5034077382b4c9d95db99a0e56e6ece569a22",
-      "inputs_sha256": "b93a5be067db0557068439c943163453a94772fc3a653a8c6265f57d59f53f54"
+      "inputs_sha256": "37a5cf0d5de66315e09283ea77371879a6c39e63af65f7f6c1dc3defa438cec7"
     }
   },
   {
@@ -47956,7 +47976,7 @@
     },
     "match": {
       "bytes_sha256": "8c7cc19d589281fe81b6917069b571e8ca377409aa5f4d47fc1f8252e6f36cb5",
-      "inputs_sha256": "4ab77cd37feb9e8d917665d00b3987212552c94117aa28f802f04872ebd83cfe"
+      "inputs_sha256": "9517bbaa3137b821b36db707b290b001f83778965fa98e5103fb9daff6790a8c"
     }
   },
   {
@@ -48133,7 +48153,7 @@
     },
     "match": {
       "bytes_sha256": "06851e39678d9d5f7a0714dc394f6b6ba7edd1025f96db3f9a1316a6e90a8d7d",
-      "inputs_sha256": "4c5c0d6cf33efd4e2175e287191055fae4dddc9617603f873ac0d86bd2303f63"
+      "inputs_sha256": "331bed3d8503713d5c6db8c993edf45e5786aecf60808fe8c0ea20ea82db1daf"
     }
   },
   {
@@ -48614,7 +48634,7 @@
     },
     "match": {
       "bytes_sha256": "20d0d6ed96d3f482480e3f987f3413ab9ecef53a14ab972fbba7ed47eb48dada",
-      "inputs_sha256": "45fc69ea946b069886993da22b7ceeebb83bdde2f46ebe83d85c30a0fcb2bc2b"
+      "inputs_sha256": "f4ac911bf35c58721be9a66a7e16a79cdf48da1af2f69f4ec88e68c581df7a1a"
     }
   },
   {
@@ -49647,7 +49667,7 @@
     },
     "match": {
       "bytes_sha256": "686b45f533b790d3a686e991eeed8d03b543e202772e482a9e62ace1a4de3776",
-      "inputs_sha256": "1de411cd61f5ac5f4840637d112751442ada80c32fe869930224772b208021c5"
+      "inputs_sha256": "ff7766113121eec3231ab8a43698cc46ee603feb28b1a8b6b1dacdf829962127"
     }
   },
   {
@@ -49800,7 +49820,7 @@
     },
     "match": {
       "bytes_sha256": "19963774cf98bbd54d0eb84b3e9a26a9aae4b42d36f4c446ac02f3c716271938",
-      "inputs_sha256": "e95ca0c5046bb8237bb7b8eaf113de9ad1daa7d36fb8137162d79b0379ef586f"
+      "inputs_sha256": "2420bc59a69544e1b4cf7b582daeb75e58b01e138107fa40467efa3f4f3de34f"
     }
   },
   {
@@ -49901,7 +49921,7 @@
     },
     "match": {
       "bytes_sha256": "668bdddacf92810682b9c961058570bb3f1ad0e50986c1fc4e3ee9d9901066a9",
-      "inputs_sha256": "620eab5f871ea7a2eeded1ec5f48793eb67a28b0e4965413c1f818e16e6353c3"
+      "inputs_sha256": "8a550eea8b8d4dfe85c9950fc698b35b0fa5696bc5b13f3eb78796c02910caa9"
     }
   },
   {
@@ -50002,7 +50022,7 @@
     },
     "match": {
       "bytes_sha256": "3d5e5201f070e0befbe51ef9036a7d7d108ea9e2800d06a3a44fbc704ce9f750",
-      "inputs_sha256": "532033da0855be0822f9ce71ba421c01a5f97ea68562f40ba19b9bc606ec826f"
+      "inputs_sha256": "2c65de1f1121cddf3dcb3d9da016d90cb90e40750528baad9e5141ef92eb71ac"
     }
   },
   {
@@ -50104,7 +50124,7 @@
     },
     "match": {
       "bytes_sha256": "0c2929494d8aff258f6a1a2aa22ac985567a5fbea018cc3c1b03291e5fc18590",
-      "inputs_sha256": "66057cb451fd182a13aef327ed2769233c6e846c0d55c158b11f11efa37e26ca"
+      "inputs_sha256": "e85d17154b20791c9644b3345a447b9d2fb795d7dac23ec368fb974edbb3dda8"
     }
   },
   {
@@ -50233,7 +50253,7 @@
     },
     "match": {
       "bytes_sha256": "07b278e0f85e99498091d4e35da3750a80c72955933b8a233cd9fd1daf473c2e",
-      "inputs_sha256": "16ca712fb1d56284f4ce53794cab83bc80d8a85088aa506b81627ec9aa7df20b"
+      "inputs_sha256": "174382cd70621f4a89ecf12b31b0395033e5f6235d11533ea95c7d47bfcfa07b"
     }
   }
 ]

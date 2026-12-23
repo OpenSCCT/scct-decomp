@@ -131,8 +131,8 @@ enum {
 // Has an empty body: a debug report compiled out.
 void VoiceDebugReport(INT Unknown);
 
-// The function at RVA 0x42a0 clears a block of memory.
-void UnkFunc_109042a0(void *Dest, INT Count);
+// Clears a block of memory.
+void appMemzero(void *Dest, INT Count);
 
 class FVoiceChat;
 
@@ -228,7 +228,7 @@ public:
     INT OpenChannel(_WORD ChatterId);
     INT CloseChannel(_WORD ChatterId);
     BYTE *GetWritePointer(INT Channel);
-    void AddMessage(INT Channel, BYTE Header);
+    void AddMessage(INT Channel, INT Header);
     BYTE *GetMessage(INT Channel, INT *Length);
     void OpenDevice();
     void Start();

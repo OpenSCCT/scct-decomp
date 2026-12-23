@@ -6,8 +6,8 @@
 #include "../core/array_iterator.h"
 #include "gameservice_subsystem.h"
 
-// FUbiClient::JoinRoomAnswered
-void FUbiClient::JoinRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId)
+// FUbiClient::OnJoinRoom
+void FUbiClient::OnJoinRoom(BYTE Result, INT Reason, const ANSICHAR *Name, INT RoomId, INT LobbyId)
 {
     if (Result == UBI_RESULT_Ok) {
         bInRoom = 1;
@@ -26,7 +26,7 @@ void FUbiClient::JoinRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, IN
         } else if (State == UBISTATE_Hosting) {
             HostedRoomId = RoomId;
             HostedLobbyId = LobbyId;
-            SendLobbyRequest0f(RoomId, LobbyId);
+            SendStartGame(RoomId, LobbyId);
         }
     } else {
         Room.bValid = 0;

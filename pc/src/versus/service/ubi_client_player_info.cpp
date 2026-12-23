@@ -9,25 +9,26 @@
 
 #define PLAYER_NAME_LENGTH 0x10
 
-// FUbiClient::PlayerInfoChanged
-void FUbiClient::PlayerInfoChanged(const ANSICHAR *Name, const FUbiPlayerInfo *Info, INT Size)
+// FUbiClient::OnPlayerInfoChanged
+void FUbiClient::OnPlayerInfoChanged(const ANSICHAR *Name, ANSICHAR *Info, INT Size)
 {
+    const FUbiPlayerInfo *Player = (const FUbiPlayerInfo *)Info;
     for (INT i = 0; i < Players.Num(); i++) {
         if (appStricmp(Players(i).Name, appAnsiToText(Name, 0)) == 0) {
-            Players(i).AuthId = Info->AuthId;
-            Players(i).Addresses[0].Address = Info->Addresses[0].Address;
-            Players(i).Addresses[0].Port = Info->Addresses[0].Port;
-            Players(i).Addresses[1].Address = Info->Addresses[1].Address;
-            Players(i).Addresses[1].Port = Info->Addresses[1].Port;
-            Players(i).Addresses[2].Address = Info->Addresses[2].Address;
-            Players(i).Addresses[2].Port = Info->Addresses[2].Port;
+            Players(i).AuthId = Player->AuthId;
+            Players(i).Addresses[0].Address = Player->Addresses[0].Address;
+            Players(i).Addresses[0].Port = Player->Addresses[0].Port;
+            Players(i).Addresses[1].Address = Player->Addresses[1].Address;
+            Players(i).Addresses[1].Port = Player->Addresses[1].Port;
+            Players(i).Addresses[2].Address = Player->Addresses[2].Address;
+            Players(i).Addresses[2].Port = Player->Addresses[2].Port;
             return;
         }
     }
 }
 
-// FUbiClient::PlayerFound: a negative number names a group, any other a room.
-void FUbiClient::PlayerFound(const ANSICHAR *Name, INT GroupId, INT LobbyId)
+// FUbiClient::OnGetPlayerGroup: a negative number names a group, any other a room.
+void FUbiClient::OnGetPlayerGroup(const ANSICHAR *Name, INT GroupId, INT LobbyId)
 {
     if (!GroupId)
         return;
@@ -59,7 +60,7 @@ void FUbiClient::PlayerFound(const ANSICHAR *Name, INT GroupId, INT LobbyId)
         if (Room.bValid && LobbyId != Room.LobbyId)
             Owner->NotifyOnLineEvent(EVTLIVE_FRIEND_MATCHFOUND);
         else
-            RequestRoomInfo(GroupId, LobbyId, 0x40);
+            SendGetGroupInfo(GroupId, LobbyId, 0x40);
     }
 }
 

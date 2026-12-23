@@ -11,13 +11,6 @@ class UViewport;
 struct FMipmap;
 struct FColor;
 
-// Engine.RenderedMaterial: 0x4c bytes, 35 virtual functions
-class URenderedMaterial : public UMaterial {
-public:
-    static UClass PrivateStaticClass;
-    virtual ~URenderedMaterial();
-};
-
 // Engine.BitmapMaterial: 0x64 bytes, 37 virtual functions
 class UBitmapMaterial : public URenderedMaterial {
 public:

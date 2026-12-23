@@ -6,125 +6,13 @@
 #include "../core/mem_stack.h"
 #include "../math/core_math.h"
 
-extern "C" double __cdecl sqrt(double);
-extern "C" double __cdecl tan(double);
-extern "C" void * __cdecl memset(void *Dest, int Val, unsigned int Count);
-#pragma intrinsic(sqrt, tan, memset)
-
-inline FLOAT appTan(FLOAT A) { return (FLOAT)tan(A); }
-inline void appMemzero(void *Dest, INT Count) { memset(Dest, 0, Count); }
-
-template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
-template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
-
 // ---- FMemStack (from pc/src/versus_vd3_item_0234.cpp) ----
-
-inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
-
-// FMemStack::AllocateNewChunk
-BYTE *FMemStack::AllocateNewChunk(INT MinSize)
-{
-    FTaggedMemory *Chunk = 0;
-    for (FTaggedMemory **Link = &UnusedChunks; *Link; Link = &(*Link)->Next)
-    {
-        if ((*Link)->DataSize >= MinSize)
-        {
-            Chunk = *Link;
-            *Link = (*Link)->Next;
-            break;
-        }
-    }
-    if (!Chunk)
-    {
-        INT DataSize = Max(MinSize, DefaultChunkSize - (INT)sizeof(FTaggedMemory));
-        Chunk = (FTaggedMemory *)appMalloc(DataSize + sizeof(FTaggedMemory), L"MemChunk");
-        Chunk->DataSize = DataSize;
-    }
-    Chunk->Next = TopChunk;
-    TopChunk = Chunk;
-    Top = Chunk->Data;
-    End = Top + Chunk->DataSize;
-    return Top;
-}
 
 // New
 template <class T>
 __declspec(noinline) T *New(FMemStack &Mem, INT Count, INT Align)
 {
     return (T *)Mem.PushBytes(Count * sizeof(T), Align);
-}
-
-// 0x140950: NewZeroed<T>(FMemStack&, INT, INT) for 4-byte element type (LTCG: eax=&Mem, ecx=Count,
-// stack=Align). Near miss: retail inlines UE2's inline-asm appMemzero (UnVcWin32.h); kept as C memset under no-asm rule.
-template <class T>
-__declspec(noinline) T *NewZeroed(FMemStack &Mem, INT Count, INT Align)
-{
-    BYTE *Result = Mem.PushBytes(Count * sizeof(T), Align);
-    appMemzero(Result, Count * sizeof(T));
-    return (T *)Result;
-}
-
-// ---- Core Math (from pc/src/versus/math/box_sphere_constructor.cpp and math/quaternion.cpp) ----
-
-__declspec(dllimport) extern const FVector GBoxStartMin;
-
-// FDistSquared
-inline FLOAT FDistSquared(const FVector &V1, const FVector &V2)
-{
-    return (V1 - V2).SizeSquared();
-}
-
-// FBox::operator+=
-FBox &FBox::operator+=(const FVector &Other)
-{
-    if (Min.X - Max.X != 1.f)
-    {
-        Min.X = ::Min(Min.X, Other.X); Min.Y = ::Min(Min.Y, Other.Y); Min.Z = ::Min(Min.Z, Other.Z);
-        Max.X = ::Max(Max.X, Other.X); Max.Y = ::Max(Max.Y, Other.Y); Max.Z = ::Max(Max.Z, Other.Z);
-    }
-    else
-    {
-        Min = Max = Other;
-    }
-    return *this;
-}
-
-// FBox::FBox
-FBox::FBox(const FVector *Points, INT Count)
-    : Min(GBoxStartMin), Max(GMath_Zero)
-{
-    for (INT i = 0; i < Count; i++)
-        *this += Points[i];
-}
-
-// FSphere::FSphere
-FSphere::FSphere(const FVector *Pts, INT Count)
-    : FPlane(0, 0, 0, 0)
-{
-    if (Count)
-    {
-        FBox Box(Pts, Count);
-        *this = FSphere(Box.GetCenter(), 0);
-        for (INT i = 0; i < Count; i++)
-        {
-            FLOAT Dist = FDistSquared(*this, Pts[i]);
-            if (Dist > W)
-                W = Dist;
-        }
-        W = (FLOAT)sqrt(W) * 1.001f;
-    }
-}
-
-// FMatrix::Inverse
-FMatrix FMatrix::Inverse() const
-{
-    FMatrix Result;
-    FLOAT Det = Determinant();
-    if (Det == 0.0f)
-        return Identity;
-    FLOAT RDet = 1.0f / Det;
-    Result.M[0][0] = RDet * (M[3][3] * M[2][2] - M[2][3] * M[3][2]);
-    return Result;
 }
 
 // FVector::SafeNormalInPlace
@@ -147,7 +35,6 @@ FVector FVector::SafeNormalInPlace()
 // Scaffolding for the link, not part of the unit.
 
 void Escape(void *);
-void UseMatrix(const FMatrix &M);
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 DWORD *Driver_140910(FMemStack *Mem, INT Count, INT Align)
@@ -156,16 +43,6 @@ DWORD *Driver_140910(FMemStack *Mem, INT Count, INT Align)
     Escape(&FMemStack::UnusedChunks);
     DWORD *A = New<DWORD>(*Mem, Count, Align);
     DWORD *B = New<DWORD>(*Mem, Count + 1, Align);
-    Escape(A);
-    return B;
-}
-
-DWORD *Driver_140950(FMemStack *Mem, INT Count, INT Align)
-{
-    Escape(&GMalloc);
-    Escape(&FMemStack::UnusedChunks);
-    DWORD *A = NewZeroed<DWORD>(*Mem, Count, Align);
-    DWORD *B = NewZeroed<DWORD>(*Mem, Count + 1, Align);
     Escape(A);
     return B;
 }

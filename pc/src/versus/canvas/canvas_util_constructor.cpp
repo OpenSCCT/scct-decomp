@@ -16,6 +16,7 @@
 #include "../core/array_empty.h"
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
+#include "../materials/material.h"
 
 typedef unsigned __int64 QWORD;
 #define NULL 0
@@ -26,7 +27,6 @@ extern FVector *GAmbientLight;
 
 class FRenderInterface;
 class FVertexStream;
-class UMaterial;
 
 class FRenderState
 {
@@ -82,7 +82,6 @@ public:
     BYTE unk_0[0x104];
     void (*ClassConstructor)(void *);                              // +0x104
 };
-class UMaterial : public UObject {};
 
 class FOutputDevice;
 UObject *StaticAllocateObject(UClass *Class, UObject *InOuter, FName Name, DWORD SetFlags,
@@ -153,7 +152,6 @@ BYTE FLogTwo(DWORD Value);                                         // 0x12050
 class UProxyBitmapMaterial : public UMaterial
 {
 public:
-    BYTE unk_28[0x4c - 0x28];
     INT UClamp, VClamp;                                            // +0x4c
     INT USize, VSize;                                              // +0x54
     BYTE Format, UClampMode, VClampMode, UBits, VBits;             // +0x5c
@@ -166,7 +164,6 @@ public:
 class UFinalBlend : public UMaterial
 {
 public:
-    BYTE unk_28[0x4c - 0x28];
     UMaterial *Material;                                           // +0x4c
     static UClass PrivateStaticClass;                              // 0x10cc4470
 };

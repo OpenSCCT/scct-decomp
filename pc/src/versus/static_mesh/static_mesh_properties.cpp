@@ -4,8 +4,7 @@
 #include "../object/object_flags.h"
 #include "static_mesh_records.h"
 #include "../level/primitive.h"
-
-class UMaterial : public UObject { public: static UClass PrivateStaticClass; };
+#include "../materials/material.h"
 
 class UStaticMesh : public UPrimitive {
 public:

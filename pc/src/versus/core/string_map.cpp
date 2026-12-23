@@ -163,6 +163,49 @@ typedef TMap<FString, FConfigSection> FConfigSectionMap;
 // TMapBase<FString,FConfigSection>::Set() TMapBase<FString,FConfigSection>::Find()
 template class TMapBase<FString, FConfigSection>;
 
+// TMapBase destructor for a string map (TMap<FString,FString>-style layout: Pairs TArray at +0,
+// Hash at +0xc, HashCount at +0x10). The Pairs array destructor is called out of line.
+
+inline void appFree(void *Original) { GMalloc->Free(Original); }
+
+struct TPair
+{
+    INT HashNext;
+    FString Key;
+    FString Value;
+};
+
+// TArray<TPair>: its destructor destroys the pairs then frees the array.
+class TPairArray : public FArray
+{
+public:
+    ~TPairArray();
+};
+
+class FStringMap
+{
+public:
+    TPairArray Pairs;
+    INT *Hash;
+    INT HashCount;
+
+    ~FStringMap();
+};
+
+// FStringMap::~FStringMap
+FStringMap::~FStringMap()
+{
+    if (Hash)
+        appFree(Hash);
+    Hash = 0;
+    HashCount = 0;
+}
+
+// TMapBase<FString,INT>::Add from UE2 Core (UnTemplate.h). A pair is 0x14 bytes: HashNext, FString
+// Key, a 4-byte value (INT used here; the value type is not pinned down by this function).
+
+template class TMapBase<FString, INT>;
+
 // Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_14340(void *Mem) { Escape(new (Mem) FConfigSectionMap); }
@@ -175,3 +218,21 @@ FConfigSection *Driver_143f0(FConfigSectionMap *File, const TCHAR *Section)
     return Sec;
 }
 void Driver_14480(FConfigSectionMap *M, const FString *K) { Escape(M->Find(*K)); }
+
+TPairArray::~TPairArray()
+{
+    for (INT i = 0; i < ArrayNum; i++) {
+        ((TPair *)Data)[i].Key.~FString();
+        ((TPair *)Data)[i].Value.~FString();
+    }
+    FArray::Remove(0, ArrayNum, sizeof(TPair));
+}
+void Driver_18620(FStringMap *M) { Escape(&GMalloc); M->~FStringMap(); }
+
+void Driver_1fa70(TMapBase<FString, INT> *M, TMapBase<FString, INT> *N, const TCHAR *K, const INT *V, INT W)
+{
+    Escape(&GMalloc);
+    Escape(&M->Set(K, *V));
+    Escape(&N->Set(L"x", W));
+    Escape(&M->Set(*V ? K : L"", W));
+}

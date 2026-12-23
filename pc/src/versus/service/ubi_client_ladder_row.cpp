@@ -21,31 +21,31 @@ void FUbiClient::ReadLadderRow(const FUbiLadderAnswer *Answer, INT Row)
         Entry.Name = Name;
     }
     if (Answer->Role == 0) {
-        ReadQueryInt(Query, "QUERY_RANK", &Entry.Spy.Rank);
-        ReadQueryInt(Query, "SPY_LEVEL", &Entry.Spy.Level);
-        ReadQueryInt(Query, "SPY_SCORE", &Entry.Spy.Score);
-        ReadQueryInt(Query, "SPY_GAMES", &Entry.Spy.NumGames);
-        ReadQueryInt(Query, "SPY_WON", &Entry.Spy.NumWon);
-        ReadQueryInt(Query, "SPY_WINRATIO", &Entry.Spy.WinRatio);
-        ReadQueryInt(Query, "SPY_TIME", &Entry.Spy.Time);
+        GetLadderResultNumber(Query, "QUERY_RANK", &Entry.Spy.Rank);
+        GetLadderResultNumber(Query, "SPY_LEVEL", &Entry.Spy.Level);
+        GetLadderResultNumber(Query, "SPY_SCORE", &Entry.Spy.Score);
+        GetLadderResultNumber(Query, "SPY_GAMES", &Entry.Spy.NumGames);
+        GetLadderResultNumber(Query, "SPY_WON", &Entry.Spy.NumWon);
+        GetLadderResultNumber(Query, "SPY_WINRATIO", &Entry.Spy.WinRatio);
+        GetLadderResultNumber(Query, "SPY_TIME", &Entry.Spy.Time);
     } else if (Answer->Role == 1) {
-        ReadQueryInt(Query, "QUERY_RANK", &Entry.Mercenary.Rank);
-        ReadQueryInt(Query, "SEN_LEVEL", &Entry.Mercenary.Level);
-        ReadQueryInt(Query, "SEN_SCORE", &Entry.Mercenary.Score);
-        ReadQueryInt(Query, "SEN_GAMES", &Entry.Mercenary.NumGames);
-        ReadQueryInt(Query, "SEN_WON", &Entry.Mercenary.NumWon);
-        ReadQueryInt(Query, "SEN_WINRATIO", &Entry.Mercenary.WinRatio);
-        ReadQueryInt(Query, "SEN_TIME", &Entry.Mercenary.Time);
+        GetLadderResultNumber(Query, "QUERY_RANK", &Entry.Mercenary.Rank);
+        GetLadderResultNumber(Query, "SEN_LEVEL", &Entry.Mercenary.Level);
+        GetLadderResultNumber(Query, "SEN_SCORE", &Entry.Mercenary.Score);
+        GetLadderResultNumber(Query, "SEN_GAMES", &Entry.Mercenary.NumGames);
+        GetLadderResultNumber(Query, "SEN_WON", &Entry.Mercenary.NumWon);
+        GetLadderResultNumber(Query, "SEN_WINRATIO", &Entry.Mercenary.WinRatio);
+        GetLadderResultNumber(Query, "SEN_TIME", &Entry.Mercenary.Time);
     } else {
-        ReadQueryInt(Query, "GLOBAL_RANK", &Entry.Total.Rank);
-        ReadQueryInt(Query, "GEN_LEVEL", &Entry.Total.Level);
-        ReadQueryInt(Query, "GEN_SCORE", &Entry.Total.Score);
-        ReadQueryInt(Query, "GEN_GAMES", &Entry.Total.NumGames);
-        ReadQueryInt(Query, "GEN_WON", &Entry.Total.NumWon);
-        ReadQueryInt(Query, "GEN_WINRATIO", &Entry.Total.WinRatio);
-        ReadQueryInt(Query, "GEN_TIME", &Entry.Total.Time);
-        ReadQueryInt(Query, "SPY_TIME", &Entry.Spy.Time);
-        ReadQueryInt(Query, "SEN_TIME", &Entry.Mercenary.Time);
+        GetLadderResultNumber(Query, "GLOBAL_RANK", &Entry.Total.Rank);
+        GetLadderResultNumber(Query, "GEN_LEVEL", &Entry.Total.Level);
+        GetLadderResultNumber(Query, "GEN_SCORE", &Entry.Total.Score);
+        GetLadderResultNumber(Query, "GEN_GAMES", &Entry.Total.NumGames);
+        GetLadderResultNumber(Query, "GEN_WON", &Entry.Total.NumWon);
+        GetLadderResultNumber(Query, "GEN_WINRATIO", &Entry.Total.WinRatio);
+        GetLadderResultNumber(Query, "GEN_TIME", &Entry.Total.Time);
+        GetLadderResultNumber(Query, "SPY_TIME", &Entry.Spy.Time);
+        GetLadderResultNumber(Query, "SEN_TIME", &Entry.Mercenary.Time);
     }
 }
 

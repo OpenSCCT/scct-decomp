@@ -16,6 +16,7 @@
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
 #include "../core/array_empty_all.h"
+#include "../materials/material.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -49,11 +50,6 @@ inline UObject *UObject::StaticConstructObject(UClass *Class, UObject *InOuter, 
         (*Class->ClassConstructor)(Result);
     return Result;
 }
-
-class UMaterial : public UObject {
-public:
-    BYTE unk_28[0x4c - 0x28];
-};
 
 class FTexture {
 public:

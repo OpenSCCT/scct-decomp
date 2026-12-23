@@ -21,6 +21,7 @@
 #include "../../core/array_empty_all.h"
 #include "../../core/array_insert.h"
 #include "../../core/array_remove.h"
+#include "../../materials/material.h"
 
 extern "C" double __cdecl sqrt(double Value);
 
@@ -225,11 +226,6 @@ class UEchelonLightingMaterial;
 class UI3DL2Listener;
 class ULevel;
 class ULevelSummary;
-class UMaterial : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 class UMesh;
 class UMeshInstance;
 class UModel;

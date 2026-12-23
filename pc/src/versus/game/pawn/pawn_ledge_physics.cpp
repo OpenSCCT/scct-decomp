@@ -1,14 +1,6 @@
 // pawn_ledge_physics.cpp -- whether a pawn stands in front of a fence it can climb
 #include "pawn_physics_layout.h"
-
-// Member names and offsets are those the script packages record.
-class UMaterial : public UObject {
-public:
-    UMaterial *LinkedMaterial;
-    FLOAT      SpecificScaleCoeff;
-    INT        bClimbable;
-    BYTE       unk_34[0x4c - 0x34];
-};
+#include "../../materials/material.h"
 
 class UModifier : public UMaterial {
 public:

@@ -118,7 +118,7 @@ void UnnamedMaterialSetup_10c0bec8::SetMaterial(FD3DRenderInterface *RI, UMateri
 
             if (ModifierInfo.UsedModifier) {
                 ModifierInfo.UsedModifier->UseFallback = 1;
-            } else if (Rendered->VirtualSlot34()) {
+            } else if (Rendered->HasFallback()) {
                 Rendered->UseFallback = 1;
             } else {
                 Material = GetDefault<UMaterial>()->DefaultMaterial;

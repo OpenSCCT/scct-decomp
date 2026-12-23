@@ -11,6 +11,7 @@
 #include "engine_globals.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../materials/material.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *Text, const TCHAR *Find);
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
@@ -46,11 +47,6 @@ public:
 
     BYTE unk_00[0x28];
     TArray<UObject **> GlobalObjectPtrs;
-};
-
-class UMaterial : public UObject {
-public:
-    BYTE unk_28[0x4c - 0x28];
 };
 
 class UConstantColor : public UMaterial {

@@ -1,3 +1,5 @@
+// merc_hud_radar.cpp -- the mercenary's HUD page: the radar
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
@@ -13,17 +15,20 @@ extern "C" double __cdecl fabs(double);
 
 #define PI (3.1415926535897932)
 
+// FVector::Size
 inline FLOAT FVector::Size() const
 {
     const FLOAT SizeSquared = X * X + (Y * Y + Z * Z);
     return (FLOAT)sqrt(SizeSquared);
 }
 
+// Sign
 static inline FLOAT Sign(FLOAT V)
 {
     return V < 0.f ? -1.f : V > 0.f ? 1.f : 0.f;
 }
 
+// MercHud::UpdateRadar
 void MercHud::UpdateRadar()
 {
     bool AnyIconVisible = false;

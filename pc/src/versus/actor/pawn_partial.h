@@ -1,8 +1,8 @@
-// pawn.h -- AController, APawn and APlayerController
-#ifndef VERSUS_ACTOR_PAWN_H
-#define VERSUS_ACTOR_PAWN_H
+// pawn_partial.h -- AController, APawn and APlayerController
+#ifndef VERSUS_ACTOR_PAWN_PARTIAL_H
+#define VERSUS_ACTOR_PAWN_PARTIAL_H
 
-#include "actor.h"
+#include "actor_partial.h"
 #include "../core/containers.h"
 
 #include "../core/array_no_init.h"

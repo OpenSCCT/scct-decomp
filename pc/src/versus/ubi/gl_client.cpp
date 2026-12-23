@@ -3,6 +3,7 @@
 // clGLClient is named by the type information of the image, its members are not: see the header.
 
 #include "gl_client.h"
+#include "clients.h"
 
 // clGLClient::clGLClient: makes the clients and hears from all of them.
 clGLClient::clGLClient()

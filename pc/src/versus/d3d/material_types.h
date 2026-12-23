@@ -9,6 +9,7 @@
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../materials/material.h"
 
 class UClass;
 
@@ -38,33 +39,6 @@ template<class T> inline T *Cast(UObject *Src)
 class FBaseTexture;
 class UBitmapMaterial;
 class UViewport;
-
-class UMaterial : public UObject {
-public:
-    virtual void VirtualSlot22();
-static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual UMaterial *CheckFallback();                         // 0x84
-    virtual UBOOL VirtualSlot34();                              // 0x88
-
-    BYTE unk_28[0x24];
-};
-
-class URenderedMaterial : public UMaterial {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 class UBitmapMaterial : public URenderedMaterial {
 public:

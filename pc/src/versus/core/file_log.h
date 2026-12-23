@@ -13,10 +13,10 @@
 
 #endif // VERSUS_ARRAYS_H
 
-#include "../actor/actor.h"
+#include "../actor/actor_partial.h"
 #include "../script/script_frame.h"
 #include "archive_bytes.h"
-#include "../actor/info.h"
+#include "../actor/info_partial.h"
 
 // The character as one byte; a character that does not fit becomes DEL.
 inline ANSICHAR ToAnsi(TCHAR Ch)

@@ -10,6 +10,7 @@
 #include "../core/memory_allocator.h"
 #include "game_service_room.h"
 #include "../ubi/ubi_account.h"
+#include "../ubi/gl_client.h"
 #include "game_service_pinger.h"
 #include "../core/windows_critical_section.h"
 #include "live_events.h"
@@ -39,6 +40,10 @@ __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION *Sect
 __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION *Section);
 }
 #pragma intrinsic(memcmp, memcpy, memset, strcpy, strlen)
+
+// The callback for the groups of numbers that UGameServiceSubsystem::SendGroup sends.
+void __stdcall OnGroupAnswer(void *UserData, unsigned int CallId, INT Result, AlgorithmValue *Items,
+    INT Count);
 
 class UGameServiceSubsystem;
 struct FGsLadderInfo;
@@ -318,11 +323,6 @@ struct FUbiPlayerInfo {
 };
 
 // One player's line in the service's report of a finished match.
-struct FUbiPlayerResult {
-    ANSICHAR Name[0x24];
-    const FUbiMatchResult *Result;
-};
-
 // The service's own thread class; its methods are in service/ubi_thread.cpp.
 class FUbiThread {
 public:
@@ -365,201 +365,7 @@ public:
     INT unk_20;                    // 0x20
 };
 
-// The interfaces through which the service's library calls the client.
 struct FUbiPlayerInfo;
-
-class FUbiEvents0 {
-public:
-    virtual void AccountInfoAnswered(BYTE Result, const ANSICHAR *Name, INT C, INT D, INT E, INT F,
-        INT G, INT H, INT Reason);
-    virtual void ServerAddressAnswered(BYTE Result, const ANSICHAR *Address, INT Port, INT Reason);
-    virtual void RouterLogonAnswered(BYTE Result, INT Reason);
-    virtual void ServiceLogonAnswered(BYTE Result, INT Reason);
-    virtual void VirtualSlot4(INT A, INT B);
-    virtual void Disconnected();
-    virtual void CreateAccountAnswered(BYTE Result, INT Reason);
-    virtual void AccountChangeAnswered(BYTE Result, INT Reason);
-    virtual void MessageOfTheDay(BYTE Result, const ANSICHAR *Ubi, const ANSICHAR *Game,
-        INT Reason);
-    virtual ~FUbiEvents0();
-};
-class FUbiEvents4 {
-public:
-    virtual void FriendServiceAnswered(BYTE Result, INT Reason);
-    virtual void AddFriendAnswered(BYTE Result, INT Reason, const ANSICHAR *Name);
-    virtual void RemoveFriendAnswered(BYTE Result, INT Reason, const ANSICHAR *Name);
-    virtual void VirtualSlot3(INT A, INT B);
-    virtual void VirtualSlot4(INT A, INT B);
-    virtual void VirtualSlot5(INT A);
-    virtual void NameBanned(const ANSICHAR *Name);
-    virtual void VirtualSlot7(INT A, INT B, INT C);
-    virtual void VirtualSlot8(INT A, INT B, INT C);
-    virtual void Invited(const ANSICHAR *Name, const FUbiInviteMessage *Message, INT C);
-    virtual void VirtualSlot10(INT A, INT B, INT C);
-    virtual void VirtualSlot11(INT A, INT B);
-    virtual void VirtualSlot12(INT A, INT B);
-    virtual void FriendStatus(const ANSICHAR *Name, INT Status, INT C, INT D, INT E,
-                              const ANSICHAR *Game);
-    virtual void VirtualSlot14(INT A, INT B, INT C, INT D, INT E);
-    virtual void VirtualSlot15(INT A, INT B, INT C, INT D, INT E);
-};
-class FUbiEvents8 {
-public:
-    virtual void LobbyServiceAnswered(BYTE Result, INT Reason);
-    virtual void LobbyClosed(INT LobbyId);
-    virtual void LobbyServiceLost();
-    virtual void CreateRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
-    virtual void JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, INT LobbyId);
-    virtual void JoinRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
-    virtual void RoomAdded(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId,
-        INT Flags, INT G, const ANSICHAR *Host, INT I, INT J, const ANSICHAR *Version,
-        const ANSICHAR *Game, const void *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers,
-        INT Q, INT R, const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port);
-    virtual void LobbyAdded(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyId, INT E, INT F,
-        INT G, INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers, INT O);
-    virtual void RoomFound(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId,
-        INT Flags, INT G, const ANSICHAR *Host, INT I, INT J, const ANSICHAR *Version,
-        const ANSICHAR *Game, const void *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers,
-        INT Q, INT R, const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port);
-    virtual void LobbyUpdated(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyId, INT E, INT F,
-        INT G, INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers, INT O);
-    virtual void RoomNotFound(INT A, INT B, INT RoomId);
-    virtual void RoomRemoved(INT RoomId, INT LobbyId);
-    virtual void PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, INT D, INT LobbyId,
-        INT F, INT G, _WORD H, const FUbiPlayerInfo *Info, INT InfoSize, INT K, _WORD Flags);
-    virtual void PlayerLeft(const ANSICHAR *Name, INT RoomId, INT LobbyId);
-    virtual void StartMatchAnswered(BYTE Result, INT Reason, INT C, INT D);
-    virtual void VirtualSlot15(INT A, INT B, INT C, INT D, INT E);
-    virtual void VirtualSlot16(INT A, INT B, INT C, INT D, INT E);
-    virtual void VirtualSlot17(INT A, INT B, INT C, INT D);
-    virtual void Kicked(INT RoomId, INT LobbyId, const ANSICHAR *Why);
-    virtual void KickAnswered(BYTE Result, INT Reason, const ANSICHAR *Name, INT RoomId,
-        INT LobbyId);
-    virtual void VirtualSlot20(INT A, INT B, INT C, INT D, INT E);
-    virtual void VirtualSlot21(INT A, INT B, INT C, INT D, INT E, INT F);
-    virtual void LeaveLobbyAnswered(BYTE Result, INT Reason, INT GroupId, INT LobbyId);
-    virtual void RoomFlagsChanged(INT RoomId, INT LobbyId, INT Flags);
-    virtual void MatchStarted(INT RoomId, INT LobbyId, INT Query);
-    virtual void VirtualSlot25(INT A, INT B, INT C, INT D);
-    virtual void CreateMatchAnswered(INT A, INT B, INT C);
-    virtual void VirtualSlot27(INT A, INT B, INT C, INT D);
-    virtual void LockRoomAnswered(BYTE Result, INT Reason, INT RoomId, INT LobbyId);
-    virtual void UnlockRoomAnswered(BYTE Result, INT Reason, INT RoomId, INT LobbyId);
-    virtual void RoomChanged(INT RoomId, INT LobbyId, INT C, INT D, INT E, INT F, INT G);
-    virtual void VirtualSlot31(INT A, INT B, INT C, INT D);
-    virtual void VirtualSlot32(INT A, INT B, INT C, INT D);
-    virtual void BanAnswered(BYTE Result, INT Reason, INT RoomId, INT LobbyId,
-        const ANSICHAR *Name);
-    virtual void VirtualSlot34(INT A, INT B, INT C, INT D, INT E);
-    virtual void VirtualSlot35(INT A, INT B, INT C);
-    virtual void RoomClosed(INT RoomId, INT LobbyId, INT C);
-    virtual void VirtualSlot37(INT A, INT B);
-    virtual void VirtualSlot38(INT A);
-    virtual void VirtualSlot39(INT A, INT B);
-    virtual void PlayerInfoChanged(const ANSICHAR *Name, const FUbiPlayerInfo *Info, INT Size);
-    virtual void PlayerFound(const ANSICHAR *Name, INT GroupId, INT LobbyId);
-    virtual void PlayerFlagsChanged(const ANSICHAR *Name, _WORD Flags);
-    virtual void MatchResults(INT Query, BYTE Result, INT C, const FUbiPlayerResult *Results,
-        INT Count);
-};
-class FUbiEventsC {
-public:
-    virtual void VirtualSlot0(INT A, INT B);
-};
-class FUbiEvents10 {
-public:
-    virtual void StandingsAnswered(BYTE Result, INT Reason, INT Query);
-};
-
-// The front object of the ubi.com library, which passes everything on to Implementation. The type
-// information of the program names it clGLClient, as ubi/gl_client.h does. The names of its
-// functions are ours.
-class FUbiClientBase : public FUbiEvents0, public FUbiEvents4, public FUbiEvents8,
-                       public FUbiEventsC, public FUbiEvents10 {
-public:
-    FUbiClientBase();
-    virtual ~FUbiClientBase();
-    INT CloseRouter();
-    INT RequestServerAddress();
-    INT RequestAccountInfo(const ANSICHAR *Name);
-    INT SendAccountChange(const ANSICHAR *Password, const ANSICHAR *Name, INT C, INT D, INT E);
-    BYTE OpenLobbies(const ANSICHAR *Game, INT B, INT C);
-    BYTE OpenFriends(INT A, INT B);
-    BYTE RequestBlackList();
-    BYTE OpenLadders(const void *Columns);
-    INT OpenAlgorithms(const ANSICHAR *Game);
-    INT RequestMessageOfTheDay(const ANSICHAR *Language);
-    INT ConfirmLobbyServer(INT LobbyId);
-    INT SendLobbyRequest0f(INT A, INT B);
-    INT RequestRoomInfo(INT RoomId, INT LobbyId, INT Filter);
-    INT OpenResults(INT Query);
-    INT SendMatchStarted(INT RoomId, INT LobbyId);
-    INT SendLobbyRequest21(INT RoomId, INT LobbyId, INT C, INT D, INT E, INT F);
-    INT GetLadderSize(INT Query, INT *Size);
-    INT GetLadderResultCount(INT Query, INT *Count);
-    INT SeekLadderResult(INT Query, INT Row);
-    INT NextLadderResult(INT Query);
-    INT DropLadderResults(INT Query);
-    INT TickAccounts(INT Milliseconds, INT Limit);
-    INT TickFriends(INT Milliseconds, INT Limit);
-    INT TickLobbies(INT Milliseconds, INT Limit);
-    INT SendCreateRoom(INT GroupId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Game,
-                         INT Type, _WORD MaxPlayers, _WORD MaxVisitors, const void *Info,
-                         INT InfoSize, INT K, INT L, const ANSICHAR *Password,
-                         const ANSICHAR *Version, const ANSICHAR *GameVersion);
-    INT SendJoinLobby(INT GroupId, INT LobbyId, const ANSICHAR *Password, INT Flags);
-    INT SendJoinRoom(INT RoomId, INT LobbyId, const ANSICHAR *Password, INT D,
-                         const ANSICHAR *GameVersion, INT Flags);
-    INT SendLeave(INT GroupId, INT LobbyId);
-    INT SendPlayersReady(INT RoomId, INT LobbyId);
-    INT CloseResults();
-    INT SendMatchFinished(INT RoomId, INT LobbyId);
-    INT SendKick(INT RoomId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Reason);
-    INT SendMatchConnected(INT RoomId, INT LobbyId);
-    INT SendPlayerInfo(const void *Info, INT InfoSize);
-    INT SendLobbyRequest6d(const ANSICHAR *Game);
-    INT TickLadders(INT Milliseconds, INT Limit);
-    INT SendLadderRequest();
-    INT AskLadder(const ANSICHAR *Game, INT B, INT Ladder);
-    INT AskPlayers(const ANSICHAR **Names, INT Count);
-    INT SetLadderFields(const ANSICHAR **Columns, INT Count);
-    INT SendLogon(const ANSICHAR *Name, const ANSICHAR *Password, const ANSICHAR *Version,
-        INT D);
-    INT SendServiceLogon(const ANSICHAR *Name);
-    INT SendCreateAccount(const ANSICHAR *Version, const ANSICHAR *Name, const ANSICHAR *Password,
-                         const ANSICHAR *D, const ANSICHAR *E, const ANSICHAR *F,
-                             const ANSICHAR *G);
-    void CloseFriends();
-    INT SendAddFriend(const ANSICHAR *Name, const ANSICHAR *B, INT C);
-    INT SendRemoveFriend(const ANSICHAR *Name);
-    INT SendIgnorePlayer(const ANSICHAR *Name);
-    INT SendUnignorePlayer(const ANSICHAR *Name);
-    INT SendInvitation(const ANSICHAR *Name, const void *Data, INT Size);
-    void CloseLobbies();
-    INT SendStartMatch(INT RoomId, INT LobbyId, INT C);
-    INT SetResult(const ANSICHAR *Name, INT Field, INT Value);
-    BYTE SendResultsToService(INT RoomId, INT LobbyId);
-    INT SendRoomChange(INT RoomId, INT LobbyId, INT C, INT D, INT E, INT F, INT G,
-        const ANSICHAR *Password,
-                         const void *Info, INT InfoSize, INT K, INT L);
-    INT SendLobbyRequest23(INT RoomId, INT LobbyId);
-    INT SendBan(INT RoomId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Reason);
-    INT SendUnban(INT RoomId, INT LobbyId, const ANSICHAR *Name);
-    INT FindPlayer(const ANSICHAR *Name);
-    void CloseLadders();
-    INT AskLadderPlayer(const ANSICHAR *Name, INT Count);
-    INT AskPlayersInfo(const ANSICHAR **Names, INT Count);
-    INT AskLadderRange(INT Rank, INT Count);
-    INT SetLadderGroup(const ANSICHAR *Column, INT B);
-    void CloseAlgorithms();
-    INT CallAlgorithm(INT A, void *Items, INT Count, void *Callback, void *Context, INT *Result);
-    INT ReadQueryInt(INT Query, const ANSICHAR *Column, INT *Value);
-    INT GetLadderResultText(INT Query, const ANSICHAR *Column, ANSICHAR *Value);
-    INT TickAlgorithms(INT Milliseconds, INT Limit);
-    bool OpenRouter(const ANSICHAR *Address, _WORD Port);
-
-    void *Implementation;          // 0x14
-};
 
 struct sockaddr_in;
 class UNetConnection;
@@ -601,7 +407,7 @@ enum EUbiList {
     UBILIST_Max
 };
 
-class FUbiClient : public FUbiClientBase, public FUbiThread {
+class FUbiClient : public clGLClient, public FUbiThread {
 public:
     FUbiClient(UGameServiceSubsystem *InOwner);
     virtual ~FUbiClient();
@@ -642,66 +448,116 @@ public:
     void AddStandingsRequest(INT Query, INT Attempt, INT C, INT Ladder);
     void AddCreateRoomRequest(INT Query);
     void Tick();
-    virtual void AccountInfoAnswered(BYTE Result, const ANSICHAR *Name, INT C, INT D, INT E, INT F,
-        INT G, INT H, INT Reason);
-    virtual void ServerAddressAnswered(BYTE Result, const ANSICHAR *Address, INT Port, INT Reason);
-    virtual void RouterLogonAnswered(BYTE Result, INT Reason);
-    virtual void ServiceLogonAnswered(BYTE Result, INT Reason);
-    virtual void Disconnected();
-    virtual void CreateAccountAnswered(BYTE Result, INT Reason);
-    virtual void AccountChangeAnswered(BYTE Result, INT Reason);
-    virtual void MessageOfTheDay(BYTE Result, const ANSICHAR *Ubi, const ANSICHAR *Game,
+    virtual void OnPlayerInfo(BYTE Result, const ANSICHAR *Name, const ANSICHAR *Second,
+        const ANSICHAR *Third, const ANSICHAR *Fourth, const ANSICHAR *Fifth, const ANSICHAR *Sixth,
+        const ANSICHAR *Seventh, INT Reason);
+    virtual void OnJoinWaitModule(BYTE Result, const ANSICHAR *Address, _WORD Port, INT Reason);
+    virtual void OnLogin(BYTE Result, INT Reason);
+    virtual void OnLoginWaitModule(BYTE Result, INT Reason);
+    virtual void OnRouterLost();
+    virtual void OnNewUserRequest(BYTE Result, INT Reason);
+    virtual void OnModifyUser(BYTE Result, INT Reason);
+    virtual void OnMessageOfTheDay(BYTE Result, const ANSICHAR *Ubi, const ANSICHAR *Game,
         INT Reason);
-    virtual void FriendServiceAnswered(BYTE Result, INT Reason);
-    virtual void AddFriendAnswered(BYTE Result, INT Reason, const ANSICHAR *Name);
-    virtual void RemoveFriendAnswered(BYTE Result, INT Reason, const ANSICHAR *Name);
-    virtual void NameBanned(const ANSICHAR *Name);
-    virtual void Invited(const ANSICHAR *Name, const FUbiInviteMessage *Message, INT C);
-    virtual void FriendStatus(const ANSICHAR *Name, INT Status, INT C, INT D, INT E,
-                              const ANSICHAR *Game);
-    virtual void LobbyServiceAnswered(BYTE Result, INT Reason);
-    virtual void LobbyClosed(INT LobbyId);
-    virtual void LobbyServiceLost();
-    virtual void CreateRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
-    virtual void JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, INT LobbyId);
-    virtual void JoinRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
-    virtual void RoomAdded(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId,
-        INT Flags, INT G, const ANSICHAR *Host, INT I, INT J, const ANSICHAR *Version,
-        const ANSICHAR *Game, const void *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers,
-        INT Q, INT R, const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port);
-    virtual void LobbyAdded(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyId, INT E, INT F,
-        INT G, INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers, INT O);
-    virtual void RoomFound(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId,
-        INT Flags, INT G, const ANSICHAR *Host, INT I, INT J, const ANSICHAR *Version,
-        const ANSICHAR *Game, const void *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers,
-        INT Q, INT R, const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port);
-    virtual void LobbyUpdated(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyId, INT E, INT F,
-        INT G, INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers, INT O);
-    virtual void RoomNotFound(INT A, INT B, INT RoomId);
-    virtual void RoomRemoved(INT RoomId, INT LobbyId);
-    virtual void PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, INT D, INT LobbyId,
-        INT F, INT G, _WORD H, const FUbiPlayerInfo *Info, INT InfoSize, INT K, _WORD Flags);
-    virtual void PlayerLeft(const ANSICHAR *Name, INT RoomId, INT LobbyId);
-    virtual void StartMatchAnswered(BYTE Result, INT Reason, INT C, INT D);
-    virtual void Kicked(INT RoomId, INT LobbyId, const ANSICHAR *Why);
-    virtual void KickAnswered(BYTE Result, INT Reason, const ANSICHAR *Name, INT RoomId,
+    virtual void OnLoginFriends(BYTE Result, INT Reason);
+    virtual void OnAddFriend(BYTE Result, INT Reason, const ANSICHAR *Name);
+    virtual void OnDelFriend(BYTE Result, INT Reason, const ANSICHAR *Name);
+    virtual void OnIgnoreFriend(const ANSICHAR *Name);
+    virtual void OnPeerMsg(const ANSICHAR *Name, void *Info, unsigned int InfoSize);
+    virtual void OnUpdateFriend(const ANSICHAR *Name, INT Status, const ANSICHAR *SecondText,
+        INT Second, INT Third, const ANSICHAR *Game);
+    virtual void OnLobbyLogin(BYTE Result, INT Reason);
+    virtual void OnLobbyServerLeft(INT LobbyId);
+    virtual void OnDisconnected();
+    virtual void OnCreateRoom(BYTE Result, INT Reason, const ANSICHAR *Name, INT RoomId,
         INT LobbyId);
-    virtual void LeaveLobbyAnswered(BYTE Result, INT Reason, INT GroupId, INT LobbyId);
-    virtual void RoomFlagsChanged(INT RoomId, INT LobbyId, INT Flags);
-    virtual void MatchStarted(INT RoomId, INT LobbyId, INT Query);
-    virtual void CreateMatchAnswered(INT A, INT B, INT C);
-    virtual void LockRoomAnswered(BYTE Result, INT Reason, INT RoomId, INT LobbyId);
-    virtual void UnlockRoomAnswered(BYTE Result, INT Reason, INT RoomId, INT LobbyId);
-    virtual void RoomChanged(INT RoomId, INT LobbyId, INT C, INT D, INT E, INT F, INT G);
-    virtual void BanAnswered(BYTE Result, INT Reason, INT RoomId, INT LobbyId,
+    virtual void OnJoinLobby(BYTE Result, INT Reason, const ANSICHAR *Name, INT GroupId,
+        INT LobbyId);
+    virtual void OnJoinRoom(BYTE Result, INT Reason, const ANSICHAR *Name, INT RoomId, INT LobbyId);
+    virtual void OnRoomAdded(_WORD Kind, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId,
+        INT Flags, _WORD unk_a6, const ANSICHAR *Host, const ANSICHAR *unk_a8,
+        const ANSICHAR *unk_a9, const ANSICHAR *Version, const ANSICHAR *Game, ANSICHAR *Info,
+        INT InfoSize, INT MaxPlayers, INT NumPlayers, INT MaxVisitors, INT NumVisitors,
+        const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port);
+    virtual void OnLobbyAdded(_WORD Kind, const ANSICHAR *Name, INT GroupId, INT LobbyId,
+        INT ParentId, INT Flags, _WORD unk_a6, const ANSICHAR *Host, const ANSICHAR *unk_a8,
+        const ANSICHAR *unk_a9, ANSICHAR *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers,
+        INT Port);
+    virtual void OnRoomInfo(_WORD Kind, const ANSICHAR *Name, INT RoomId, INT LobbyId, INT GroupId,
+        INT Flags, _WORD unk_a6, const ANSICHAR *Host, const ANSICHAR *unk_a8,
+        const ANSICHAR *unk_a9, const ANSICHAR *Version, const ANSICHAR *Game, ANSICHAR *Info,
+        INT InfoSize, INT MaxPlayers, INT NumPlayers, INT MaxVisitors, INT NumVisitors,
+        const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port);
+    virtual void OnLobbyInfo(_WORD Kind, const ANSICHAR *Name, INT GroupId, INT LobbyId,
+        INT ParentId, INT Flags, _WORD unk_a6, const ANSICHAR *Host, const ANSICHAR *unk_a8,
+        const ANSICHAR *unk_a9, ANSICHAR *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers,
+        INT Port);
+    virtual void OnGetGroupInfo(BYTE Result, INT Error, INT RoomId);
+    virtual void OnGroupRemoved(INT RoomId, INT LobbyId);
+    virtual void OnPlayerJoined(const ANSICHAR *Name, bool bFlag, INT *GroupId, _WORD Count,
+        INT LobbyId, const ANSICHAR *Address, const ANSICHAR *LocalAddress, _WORD Ping,
+        ANSICHAR *Info, INT InfoSize, bool bSingle, _WORD Flags);
+    virtual void OnPlayerLeft(const ANSICHAR *Name, INT RoomId, INT LobbyId);
+    virtual void OnStartMatch(BYTE Result, INT Reason, INT RoomId, INT ServerId);
+    virtual void OnKicked(INT RoomId, INT LobbyId, const ANSICHAR *Why);
+    virtual void OnKickPlayer(BYTE Result, INT Reason, const ANSICHAR *Name, INT RoomId,
+        INT LobbyId);
+    virtual void OnLeaveGroup(BYTE Result, INT Reason, INT GroupId, INT LobbyId);
+    virtual void OnGroupConfigUpdate(INT RoomId, INT LobbyId, INT Flags);
+    virtual void OnMatchStarted(INT RoomId, INT LobbyId, INT Query);
+    virtual void OnSubmitMatchResults(BYTE Result, INT Error, INT MatchId);
+    virtual void OnStartGame(BYTE Result, INT Reason, INT RoomId, INT LobbyId);
+    virtual void OnGameReady(BYTE Result, INT Reason, INT RoomId, INT LobbyId);
+    virtual void OnGameStarted(INT RoomId, INT LobbyId, ANSICHAR *Info, INT InfoSize,
+        const ANSICHAR *Address, const ANSICHAR *LocalAddress, _WORD Port);
+    virtual void OnBanPlayer(BYTE Result, INT Reason, INT RoomId, INT LobbyId,
         const ANSICHAR *Name);
-    virtual void RoomClosed(INT RoomId, INT LobbyId, INT C);
-    virtual void PlayerInfoChanged(const ANSICHAR *Name, const FUbiPlayerInfo *Info, INT Size);
-    virtual void PlayerFound(const ANSICHAR *Name, INT GroupId, INT LobbyId);
-    virtual void PlayerFlagsChanged(const ANSICHAR *Name, _WORD Flags);
-    virtual void MatchResults(INT Query, BYTE Result, INT C, const FUbiPlayerResult *Results,
+    virtual void OnRoomClosed(INT RoomId, INT LobbyId, const ANSICHAR *Text);
+    virtual void OnPlayerInfoChanged(const ANSICHAR *Name, ANSICHAR *Info, INT Size);
+    virtual void OnGetPlayerGroup(const ANSICHAR *Name, INT GroupId, INT LobbyId);
+    virtual void OnPlayerStatusChanged(const ANSICHAR *Name, _WORD Flags);
+    virtual void OnMatchResults(INT Query, BYTE Result, INT Error, LobbyNumberList *Results,
         INT Count);
-    virtual void StandingsAnswered(BYTE Result, INT Reason, INT Query);
+    virtual void OnAnswer(BYTE Result, INT Reason, INT Query);
+
+    // The answers the game does not listen to.
+    virtual void OnSystemPage(INT Number, const ANSICHAR *Text) {}
+    virtual void OnAddIgnoreFriend(INT Status, const ANSICHAR *Name) {}
+    virtual void OnDelIgnoreFriend(INT Status, const ANSICHAR *Name) {}
+    virtual void OnIgnoreList(INT Status) {}
+    virtual void OnPager(const ANSICHAR *First, const ANSICHAR *Second, const ANSICHAR *Third) {}
+    virtual void OnPagePlayer(BYTE Result, INT Error, const ANSICHAR *Name) {}
+    virtual void OnPeerPlayer(BYTE Result, INT Error, const ANSICHAR *Name) {}
+    virtual void OnChangeFriend(BYTE Result, INT Error) {}
+    virtual void OnStatusChange(BYTE Result, INT Error) {}
+    virtual void OnSearchPlayer(BYTE Result, INT Error, const ANSICHAR *Name, INT Number,
+        const ANSICHAR *SecondText) {}
+    virtual void OnMessage98(BYTE Result, INT Error, const ANSICHAR *First,
+        const ANSICHAR *Second, const ANSICHAR *Third) {}
+    virtual void OnNewMaster(BYTE Result, INT Error, const ANSICHAR *Name, INT RoomId,
+        INT LobbyId) {}
+    virtual void OnMasterChanged(INT RoomId, INT LobbyId, const ANSICHAR *Name,
+        const ANSICHAR *Address, const ANSICHAR *LocalAddress) {}
+    virtual void OnFinishMatch(_WORD Result, INT First, INT Second, INT LobbyId) {}
+    virtual void OnGetParentGroupId(BYTE Result, INT Error, INT GroupId, INT LobbyId,
+        INT ParentId) {}
+    virtual void OnMessage2e(_WORD Result, INT First, ANSICHAR *Block, INT BlockSize, INT Second,
+        INT LobbyId) {}
+    virtual void OnUpdateGroupSettings(BYTE Result, INT Error, INT RoomId, INT LobbyId) {}
+    virtual void OnUpdatePing(INT RoomId, INT LobbyId, const ANSICHAR *Address, _WORD Port) {}
+    virtual void OnMemberList(INT RoomId, INT LobbyId, const ANSICHAR *Name, bool bFlag) {}
+    virtual void OnUpdateGameInfo(BYTE Result, INT Error, INT RoomId, INT LobbyId) {}
+    virtual void OnUnbanPlayer(BYTE Result, INT Error, INT RoomId, INT LobbyId,
+        const ANSICHAR *Name) {}
+    virtual void OnBannedPlayerList(INT RoomId, INT LobbyId, const ANSICHAR *Name) {}
+    virtual void OnMatchReady(INT RoomId, INT LobbyId) {}
+    virtual void OnWakeUp(INT LobbyId) {}
+    virtual void OnChangePlayerInfo(BYTE Result, INT Error) {}
+    virtual void OnReady(BYTE Result, INT Error) {}
+    virtual void OnLost() {}
+    virtual void OnRead(BYTE Result, INT Error, INT RequestId, ANSICHAR *Data, INT Size) {}
+    virtual void OnStored(BYTE Result, INT Error, INT RequestId) {}
+
     void ConfirmPlayers();
     void ReadRoomStatus();
     void JoinFailed(_WORD Reason);

@@ -26,6 +26,8 @@
 #include "../../core/array_empty_all.h"
 #include "../../actor/actor_types.h"
 
+class UMaterial;
+
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl fabs(double Value);
 #pragma intrinsic(sqrt, fabs)
@@ -316,7 +318,6 @@ class UEchelonLightingMaterial;
 class UI3DL2Listener;
 class ULevel;
 class ULevelSummary;
-class UMaterial;
 class UMesh;
 class UMeshInstance;
 class UModel;
@@ -2176,7 +2177,6 @@ class ASInteractObject;
 class ASObjective;
 class ASPlayerController;
 class ASWeaponAttaque;
-class UMaterial;
 class USound;
 class UTexture;
 
@@ -2263,6 +2263,7 @@ enum EGeometricKind {
 #include "../../geometric/ladder.h"
 #include "../../geometric/ledge.h"
 #include "../../sound/audio_subsystem.h"
+#include "../../materials/material.h"
 
 // Engine.Engine
 class UEngine : public UObject {
@@ -2686,27 +2687,6 @@ public:
     UClass *LaunchEffect;
     BITFIELD QuickLaunch : 1;
     BITFIELD bAlreadyRebounded : 1;
-};
-
-// Engine.Material: 0x4c bytes
-class UMaterial : public UObject {
-public:
-    UMaterial *LinkedMaterial;
-    FLOAT SpecificScaleCoeff;
-    INT bClimbable;
-    INT bNoSplitJump;
-    INT bNoStickyCam;
-    UMaterial *FallbackMaterial;
-    UMaterial *DefaultMaterial;
-    BITFIELD UseFallback : 1;
-    BITFIELD Validated : 1;
-    BITFIELD IsSpecificVersion : 1;
-    BITFIELD IsLinkInitialized : 1;
-    BITFIELD bEchelonLightThrough : 1;
-    BITFIELD bHideInEMFVision : 1;
-    BITFIELD bHideInThermalVision : 1;
-    BYTE SurfaceType;
-    BYTE OcclusionType;
 };
 
 // Engine.Modifier: 0x50 bytes

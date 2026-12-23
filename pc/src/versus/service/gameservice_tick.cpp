@@ -33,22 +33,22 @@ void UGameServiceSubsystem::Tick(FLOAT DeltaTime)
             NotifyLogonEvent(EVTLIVE_LOGON_CANNOTACCESSSERVICE);
         } else if (ConnectResult == CONNECT_Connected) {
             if (Client->LoginState != LOGIN_AtRouter) {
-                Client->SendServiceLogon(appToAnsi(*Accounts(CurrentAccount).Name, 0));
+                Client->SendLoginWaitModule(appToAnsi(*Accounts(CurrentAccount).Name, 0));
             } else {
                 switch (Client->LogonPurpose) {
                 case 2:
-                    Client->SendLogon(appToAnsi(*Accounts(CurrentAccount).Name, 0),
+                    Client->SendLogin(appToAnsi(*Accounts(CurrentAccount).Name, 0),
                                              appToAnsi(*NewName, 0), GServiceVersion, 1);
                     break;
                 case 1:
-                    Client->SendCreateAccount(GServiceVersion,
+                    Client->SendNewUserRequest(GServiceVersion,
                                              appToAnsi(*Accounts(CurrentAccount).Name, 0),
                                              appToAnsi(*Accounts(CurrentAccount).Password, 0),
                                              "", "", "", "");
                     break;
                 case 0:
                     Client->StartAddressService();
-                    Client->SendLogon(appToAnsi(*Accounts(CurrentAccount).Name, 0),
+                    Client->SendLogin(appToAnsi(*Accounts(CurrentAccount).Name, 0),
                                              appToAnsi(*Accounts(CurrentAccount).Password, 0),
                                              GServiceVersion, 1);
                     NotifyLogonEvent(EVTGS_LOGON_CONNECTED);

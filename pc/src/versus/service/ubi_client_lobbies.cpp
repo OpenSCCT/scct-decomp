@@ -24,7 +24,7 @@ void FUbiClient::JoinLobby(INT Lobby)
         PreviousLobby = -1;
     }
     if (CurrentLobby != -1)
-        SendLeave(GetLobbyGroup(), GetLobbyId());
+        SendLeaveGroup(GetLobbyGroup(), GetLobbyId());
     else if (Lobby != -1)
         SendJoinLobby(Wanted->GroupId, Wanted->LobbyId, "", 0x140);
 }
@@ -33,7 +33,7 @@ void FUbiClient::JoinLobby(INT Lobby)
 void FUbiClient::LeaveRoom()
 {
     bRoomLeft = 1;
-    SendLeave(Room.RoomId, Room.LobbyId);
+    SendLeaveGroup(Room.RoomId, Room.LobbyId);
     bRefillLobbies = 1;
     PreviousLobby = CurrentLobby;
     SendLobbyRequest6d(UBI_GAME_NAME);
@@ -46,7 +46,7 @@ void FUbiClient::CreateRoom()
     MatchInfo.bPunkBuster = 0;
     _itoa(GAME_VERSION, Version, 10);
     SendCreateRoom(GetLobbyGroup(), GetLobbyId(), RoomName, UBI_GAME_NAME, 5, MaxPlayers,
-        MaxVisitors, &MatchInfo, sizeof(MatchInfo), 0, 0, GamePassword, "1.0", Version);
+        MaxVisitors, (const ANSICHAR *)&MatchInfo, sizeof(MatchInfo), 0, 0, GamePassword, "1.0", Version);
 }
 
 // FUbiClient::FindLobby: the place in the list of the lobby with these two numbers, or -1.
@@ -72,7 +72,7 @@ void FUbiClient::JoinRoom()
 void FUbiClient::SendAddresses()
 {
     appMemcpy(OwnAddresses, QueriedAddresses, sizeof(OwnAddresses));
-    SendPlayerInfo(&AuthId, sizeof(AuthId) + sizeof(OwnAddresses));
+    SendChangePlayerInfo(&AuthId, sizeof(AuthId) + sizeof(OwnAddresses));
 }
 
 // Scaffolding for the link, not part of the unit.

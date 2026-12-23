@@ -8,6 +8,7 @@
 #include "../core/name.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../materials/material.h"
 
 enum EMenuState
 {
@@ -23,20 +24,6 @@ enum ETextAlign
     TXTA_Left   = 0,
     TXTA_Center = 1,
     TXTA_Right  = 2,
-};
-
-class UMaterial
-{
-public:
-    virtual void Vf00(); virtual void Vf04(); virtual void Vf08(); virtual void Vf0c();
-    virtual void Vf10(); virtual void Vf14(); virtual void Vf18(); virtual void Vf1c();
-    virtual void Vf20(); virtual void Vf24(); virtual void Vf28(); virtual void Vf2c();
-    virtual void Vf30(); virtual void Vf34(); virtual void Vf38(); virtual void Vf3c();
-    virtual void Vf40(); virtual void Vf44(); virtual void Vf48(); virtual void Vf4c();
-    virtual void Vf50(); virtual void Vf54(); virtual void Vf58(); virtual void Vf5c();
-    virtual void Vf60(); virtual void Vf64();
-    virtual INT MaterialUSize();   // 0x68
-    virtual INT MaterialVSize();   // 0x6c
 };
 
 #include "../canvas/canvas.h"

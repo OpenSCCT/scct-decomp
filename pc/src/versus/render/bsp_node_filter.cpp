@@ -196,7 +196,7 @@ void FilterBspNodes(FLevelRenderState *State, INT iNode, FDynamicLight **Lights,
             if (!(Surf.PolyFlags & PF_Invisible) ||
                 (!(Surf.PolyFlags & PF_Mirrored) &&
                     State->SceneNode->Viewport->Actor->RendMap != REN_23)) {
-                if (Surf.Material && Surf.Material->VirtualSlot28()) {
+                if (Surf.Material && Surf.Material->RequiresSorting()) {
                     // A translucent surface waits for the back-to-front pass.
                     FTranslucentElement Element;
                     Element.bIsBsp = 1;

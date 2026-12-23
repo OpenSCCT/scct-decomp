@@ -5,8 +5,9 @@
 typedef int INT;
 typedef unsigned long DWORD;
 
-struct AActor
+class AActor
 {
+public:
     char unk_0[0x2e8];
     DWORD Flags2E8; // bit 0x8000 marks the entry for removal (likely bDeleteMe)
 };
@@ -36,8 +37,9 @@ INT __fastcall CompactActorList(FArray *List, INT Out)
 
 struct FListPad { FArray A; INT unk_c; };
 
-struct ULevel
+class ULevel
 {
+public:
     char unk_0[0x2c];
     FArray MainList;          // 0x2c
     char unk_38[0x5c - 0x38];

@@ -14,6 +14,7 @@
 #include "../core/containers.h"
 #include "../core/array_add.h"
 #include "../lib/directx/d3d8_device.h"
+#include "../materials/material.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
@@ -53,48 +54,6 @@ template<class T> inline T *GetDefault()
 {
     return Cast<T>(T::StaticClass()->GetDefaultObject());
 }
-
-class UMaterial : public UObject {
-public:
-    virtual void VirtualSlot22();
-static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual UMaterial *CheckFallback();                         // 0x84
-    virtual UBOOL VirtualSlot34();                              // 0x88
-
-    UMaterial *LinkedMaterial;          // 0x28
-    FLOAT SpecificScaleCoeff;           // 0x2c
-    INT bClimbable;                     // 0x30
-    INT bNoSplitJump;                   // 0x34
-    INT bNoStickyCam;                   // 0x38
-    UMaterial *FallbackMaterial;        // 0x3c
-    UMaterial *DefaultMaterial;         // 0x40
-    DWORD UseFallback : 1;              // 0x44
-    DWORD Validated : 1;
-    DWORD IsSpecificVersion : 1;
-    DWORD IsLinkInitialized : 1;
-    DWORD bEchelonLightThrough : 1;
-    DWORD bHideInEMFVision : 1;
-    DWORD bHideInThermalVision : 1;
-    BYTE SurfaceType;                   // 0x48
-    BYTE OcclusionType;                 // 0x49
-};
-
-class URenderedMaterial : public UMaterial {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 class UBitmapMaterial : public URenderedMaterial {
 public:

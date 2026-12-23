@@ -1,3 +1,5 @@
+// spy_hud_radar.cpp -- the spy's HUD page: the radar
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
@@ -15,11 +17,13 @@ static inline FLOAT appCos(FLOAT Angle) { return (FLOAT)cos(Angle); }
 static inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 static inline FLOAT Abs(FLOAT Value) { return (FLOAT)fabs(Value); }
 
+// Sign
 static inline FLOAT Sign(FLOAT Value)
 {
     return Value < 0.f ? -1.f : (Value > 0.f ? 1.f : 0.f);
 }
 
+// SpyHud::UpdateRadar
 void SpyHud::UpdateRadar()
 {
     bool ShowCompass = false;

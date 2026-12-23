@@ -37,7 +37,7 @@ template<class T> __declspec(noinline) T *CheckMaterial(FD3DRenderInterface *RI,
         Modifier =
             Cast<UModifier>(UseFallback && Material ? Material->CheckFallback() : Material);
         while (Modifier) {
-            if (Modifier->VirtualSlot34() && UseFallback) {
+            if (Modifier->HasFallback() && UseFallback) {
                 ModifierInfo->UsedModifier = Modifier;
             }
 

@@ -31,7 +31,7 @@ __forceinline UBOOL TryMaterial(FD3DRenderInterface *RI, UMaterial *Material,
 {
     UBOOL Success;
 
-    Material->CheckFallback()->VirtualSlot25(RI->LockedViewport->Actor->Level->TimeSeconds);
+    Material->CheckFallback()->PreSetMaterial(RI->LockedViewport->Actor->Level->TimeSeconds);
 
     if ((Supported = CheckMaterial<UBitmapMaterial>(RI, Material, &ModifierInfo, 1)) != 0) {
         Success = RI->SetBitmapMaterial(Supported, ModifierInfo);
@@ -143,7 +143,7 @@ void FD3DLitSetup::SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT
         if (!Success) {
             if (ModifierInfo.UsedModifier) {
                 ModifierInfo.UsedModifier->UseFallback = 1;
-            } else if (Supported->VirtualSlot34()) {
+            } else if (Supported->HasFallback()) {
                 Supported->UseFallback = 1;
             } else {
                 Material = GetDefaultMaterial();

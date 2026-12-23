@@ -4,41 +4,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "material.h"
 
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
-
-// Engine.Material: 0x4c bytes. The slots before the last are not named here.
-class UMaterial {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void ProcessEvent();
-    virtual void ProcessDelegate();
-    virtual void ProcessState();
-    virtual void ProcessRemoteFunction();
-    virtual void PostLoad();
-    virtual void Destroy();
-    virtual void Serialize();
-    virtual void VirtualSlot11();
-    virtual void GotoState();
-    virtual void GotoLabel();
-    virtual void InitExecution();
-    virtual void ShutdownAfterError();
-    virtual void PostEditChange();
-    virtual void VirtualSlot17();
-    virtual void ScriptConsoleExec();
-    virtual void Register();
-    virtual void LanguageChange();
-    virtual void VirtualSlot21();
-    virtual void CheckCircularReferences();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-
-    BYTE unk_04[0x4c - 4];
-};
 
 // Engine.TexModifier: 0x58 bytes
 class UTexModifier : public UMaterial {

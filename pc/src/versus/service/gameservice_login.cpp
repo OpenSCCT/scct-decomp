@@ -8,7 +8,7 @@ void UGameServiceSubsystem::Logon(INT Index, INT PadIndex)
     CurrentAccount = Index;
     if (Client->LoginState == LOGIN_AtRouter) {
         if (Client->LogonPurpose == LOGONFOR_NewAccount) {
-            Client->SendCreateAccount(GServiceVersion, appToAnsi(*Accounts(Index).Name, 0),
+            Client->SendNewUserRequest(GServiceVersion, appToAnsi(*Accounts(Index).Name, 0),
                                      appToAnsi(*Accounts(Index).Password, 0), "", "", "", "");
         } else {
             const TCHAR *Password
@@ -16,7 +16,7 @@ void UGameServiceSubsystem::Logon(INT Index, INT PadIndex)
                     Index).Password;
             if (Client->LogonPurpose == LOGONFOR_Playing)
                 Client->StartAddressService();
-            Client->SendLogon(appToAnsi(*Accounts(Index).Name, 0), appToAnsi(Password, 0),
+            Client->SendLogin(appToAnsi(*Accounts(Index).Name, 0), appToAnsi(Password, 0),
                                      GServiceVersion, 1);
         }
     } else {

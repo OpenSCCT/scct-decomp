@@ -5,7 +5,7 @@
 // UGameServiceSubsystem::BLIgnorePlayer: takes a player off the friends and ignores him.
 void UGameServiceSubsystem::BLIgnorePlayer(FString PlayerName)
 {
-    Client->SendIgnorePlayer(appToAnsi(*PlayerName, 0));
+    Client->SendAddIgnoreFriend(appToAnsi(*PlayerName, 0));
     INT Friend = -1;
     for (INT i = 0; i < Client->RecentPlayers.Num(); i++)
         if (appStricmp(Client->RecentPlayers(i).Name, *PlayerName) == 0) {

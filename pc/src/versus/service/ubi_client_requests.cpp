@@ -57,7 +57,7 @@ void FUbiClient::CreateRoomFailed()
             Owner->NotifyMatchEvent(EVTGS_MATCH_RESULT_UNAVAILABLE);
         return;
     }
-    SendMatchFinished(Room.RoomId, GetLobbyId());
+    SendPlayerMatchFinished(Room.RoomId, GetLobbyId());
     Requests(i).Timeout = (FLOAT)appSeconds() + 10.0f;
     if (State == UBISTATE_Hosting) {
         INT Index = Requests.AddZeroed();

@@ -69,8 +69,9 @@ __declspec(noinline) FBox::FBox(const FVector &A, const FVector &B) : Min(A), Ma
     *this += B;
 }
 
-struct AActor
+class AActor
 {
+public:
     BYTE unk_0[0x148];
     FLOAT NearPlaneRatio;           // 0x148
     FLOAT EchelonRange;             // 0x14c

@@ -19,23 +19,13 @@ template <class T> __declspec(noinline) T *New(FMemStack &Mem, INT Count, INT Al
 
 #include "../level/poly.h"
 #include "../math/core_convex_volume.h"
+#include "../materials/material.h"
 
 struct FZoneVisibility {
     TList<FConvexVolume *> *Portals;
     TList<FConvexVolume *> *AntiPortals;
 
     UBOOL FilterSphere(const FSphere &Sphere) const;
-};
-
-class UMaterial : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual UBOOL VirtualSlot28();
 };
 
 // Bits of FBspSurf::PolyFlags. The names say what this walk does with them.

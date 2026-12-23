@@ -19,6 +19,7 @@ typedef unsigned __int64 QWORD;
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "material.h"
 
 inline FArray::~FArray()
 {
@@ -119,7 +120,6 @@ public:
 
 class UViewport;
 class AActor;
-class UMaterial;
 class FRenderInterface;
 class FVertexStream;
 class FIndexBuffer;
@@ -161,12 +161,6 @@ public:
     ETextureFormat Format;                                  // 0x18
 };
 #pragma pack(pop)
-
-class UMaterial : public UObject {
-public:
-    SLOT(22) SLOT(23) SLOT(24) SLOT(25)
-    BYTE unk_28[0x4c - 0x28];
-};
 
 class UBitmapMaterial : public UMaterial {
 public:

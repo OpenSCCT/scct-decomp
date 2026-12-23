@@ -1,6 +1,4 @@
 // camera_scene_node_link.cpp -- bodies the camera scene node's constructors need in the link
-//
-// Not a reconstruction and never a unit: the link takes register conventions from these bodies.
 #include "../build.h"
 #include "../game/pawn/pawn_action_events.h"
 #include "scene_level_types.h"
@@ -18,7 +16,7 @@ __declspec(noinline) void UModel::BuildRenderData()
     Escape(&Sections);
 }
 
-// FLevelSceneNode::FLevelSceneNode, 0x115450
+// FLevelSceneNode::FLevelSceneNode
 __declspec(noinline) FLevelSceneNode::FLevelSceneNode(UViewport *InViewport,
                                                       FRenderTarget *InTarget)
     : FSceneNode(InViewport, InTarget)

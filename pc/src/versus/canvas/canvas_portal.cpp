@@ -13,6 +13,7 @@
 #include "../math/core_math.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../materials/material.h"
 
 typedef unsigned __int64 QWORD;
 #define RESULT_DECL void *const Result
@@ -27,7 +28,6 @@ extern FVector *GAmbientLight;
 
 class FRenderInterface;
 class FVertexStream;
-class UMaterial;
 
 class FRenderState
 {
@@ -83,15 +83,6 @@ public:
     virtual INT MaterialVSize();
 BYTE unk_28[0x1a0 - 0x28];
     void *Region;                                                  // +0x1a0
-};
-class UMaterial : public UObject {
-public:
-    virtual void GetViewpoint(FVector *Location, FRotator *Rotation);
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual INT MaterialUSize();
-    virtual INT MaterialVSize();
 };
 
 class APlayerController

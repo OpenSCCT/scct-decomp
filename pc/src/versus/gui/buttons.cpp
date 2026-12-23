@@ -8,6 +8,7 @@
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 #include "../object/object_unmerged.h"
+#include "../materials/material.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
@@ -24,20 +25,6 @@ enum EIconPosition
     ICP_Scaled    = 2,
     ICP_Stretched = 3,
     ICP_Bound     = 4,
-};
-
-class UMaterial
-{
-public:
-    virtual void Vf00(); virtual void Vf04(); virtual void Vf08(); virtual void Vf0c();
-    virtual void Vf10(); virtual void Vf14(); virtual void Vf18(); virtual void Vf1c();
-    virtual void Vf20(); virtual void Vf24(); virtual void Vf28(); virtual void Vf2c();
-    virtual void Vf30(); virtual void Vf34(); virtual void Vf38(); virtual void Vf3c();
-    virtual void Vf40(); virtual void Vf44(); virtual void Vf48(); virtual void Vf4c();
-    virtual void Vf50(); virtual void Vf54(); virtual void Vf58(); virtual void Vf5c();
-    virtual void Vf60(); virtual void Vf64();
-    virtual INT MaterialUSize(); // 0x68
-    virtual INT MaterialVSize(); // 0x6c
 };
 
 #include "../canvas/canvas.h"

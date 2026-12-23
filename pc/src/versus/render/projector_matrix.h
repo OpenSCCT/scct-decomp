@@ -15,6 +15,7 @@ extern "C" DOUBLE __cdecl fabs(DOUBLE X);
 
 #include "../core/app_memzero.h"
 #include "../math/core_math.h"
+#include "../materials/material.h"
 
 #define PI (3.1415926535897932f)
 
@@ -24,41 +25,9 @@ __forceinline FLOAT Sgn(FLOAT X) { return X < 0.f ? -1.f : (X > 0.f ? 1.f : 0.f)
 
 extern FMatrix GIdentityMatrix;
 
-class UMaterial {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual INT MaterialUSize(); // slot 26, vtable offset +0x68; the name is a guess
-    virtual INT MaterialVSize(); // slot 27, vtable offset +0x6c; the name is a guess
-};
-
 class UTexture : public UMaterial {
 public:
-    BYTE unk_04[0x50 - 0x04];
+    BYTE unk_4c[0x50 - 0x4c];
     INT VSize; // 0x50
 };
 

@@ -6,8 +6,8 @@
 #include "ubi_ladder.h"
 #include "gameservice_subsystem.h"
 
-// FUbiClient::StandingsAnswered
-void FUbiClient::StandingsAnswered(BYTE Result, INT Reason, INT Query)
+// FUbiClient::OnAnswer
+void FUbiClient::OnAnswer(BYTE Result, INT Reason, INT Query)
 {
     INT i;
     for (i = Requests.Num() - 1; i >= 0; i--) {

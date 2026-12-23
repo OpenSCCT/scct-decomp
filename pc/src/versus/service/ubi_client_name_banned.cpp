@@ -9,8 +9,8 @@
 
 #define BANNED_NAME_LENGTH 0x10
 
-// FUbiClient::NameBanned
-void FUbiClient::NameBanned(const ANSICHAR *Name)
+// FUbiClient::OnIgnoreFriend
+void FUbiClient::OnIgnoreFriend(const ANSICHAR *Name)
 {
     INT Index = -1;
     for (INT i = 0; i < BannedNames.Num(); i++) {

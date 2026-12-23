@@ -11,8 +11,8 @@
 
 enum { FRIEND_InGame = 8 };                // FUbiFriend::Status: in some game, or a later state
 
-// FUbiClient::FriendServiceAnswered
-void FUbiClient::FriendServiceAnswered(BYTE Result, INT Reason)
+// FUbiClient::OnLoginFriends
+void FUbiClient::OnLoginFriends(BYTE Result, INT Reason)
 {
     if (Result == UBI_RESULT_Ok)
         bFriendService = 1;
@@ -20,9 +20,9 @@ void FUbiClient::FriendServiceAnswered(BYTE Result, INT Reason)
         bFriendService = 0;
 }
 
-// FUbiClient::FriendStatus: a friend came, left or changed what he does.
-void FUbiClient::FriendStatus(const ANSICHAR *Name, INT Status, INT C, INT D, INT E,
-                              const ANSICHAR *Game)
+// FUbiClient::OnUpdateFriend: a friend came, left or changed what he does.
+void FUbiClient::OnUpdateFriend(const ANSICHAR *Name, INT Status, const ANSICHAR *SecondText,
+    INT Second, INT Third, const ANSICHAR *Game)
 {
     INT i;
     INT Friend = -1;
@@ -57,8 +57,8 @@ void FUbiClient::FriendStatus(const ANSICHAR *Name, INT Status, INT C, INT D, IN
     }
 }
 
-// FUbiClient::AddFriendAnswered
-void FUbiClient::AddFriendAnswered(BYTE Result, INT Reason, const ANSICHAR *Name)
+// FUbiClient::OnAddFriend
+void FUbiClient::OnAddFriend(BYTE Result, INT Reason, const ANSICHAR *Name)
 {
     bListChanged[UBILIST_Friends] = 1;
     if (Result == UBI_RESULT_Ok) {
@@ -80,8 +80,8 @@ void FUbiClient::AddFriendAnswered(BYTE Result, INT Reason, const ANSICHAR *Name
     }
 }
 
-// FUbiClient::RemoveFriendAnswered
-void FUbiClient::RemoveFriendAnswered(BYTE Result, INT Reason, const ANSICHAR *Name)
+// FUbiClient::OnDelFriend
+void FUbiClient::OnDelFriend(BYTE Result, INT Reason, const ANSICHAR *Name)
 {
     bListChanged[UBILIST_Friends] = 1;
     if (Result == UBI_RESULT_Ok) {

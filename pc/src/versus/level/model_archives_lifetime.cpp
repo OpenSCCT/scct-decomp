@@ -4,6 +4,7 @@
 #include "../core/memory_allocator.h"
 #include "../core/containers.h"
 #include "../core/array_free.h"
+#include "../materials/material.h"
 
 #pragma pack(push, 4)   /* Unreal builds use 4-byte packing (/Zp4) */
 
@@ -32,20 +33,6 @@ public:
     }
 };
 
-class UMaterial
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V0a(); virtual void V0b();
-    virtual void V0c(); virtual void V0d(); virtual void V0e(); virtual void V0f();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13();
-    virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17();
-    virtual void V18(); virtual void V19(); virtual void V1a(); virtual void V1b();
-    virtual void V1c(); virtual void V1d(); virtual void V1e(); virtual void V1f();
-    virtual UBOOL Test80();                          /* vtable +0x80 */
-};
-
 struct FSectionLightData
 {
     INT A, B;
@@ -70,7 +57,7 @@ public:
 FBspSection::FBspSection(UMaterial *InObject, DWORD InFlags, INT In28, INT In2c)
     : unk_1c(0), Object(InObject), Flags(InFlags), unk_28(In28), unk_2c(In2c)
 {
-    if (Object->Test80())
+    if (Object->IsEchelonLightFriendly())
         Flags |= 0x80000;
     else
         Flags &= ~0x80000;

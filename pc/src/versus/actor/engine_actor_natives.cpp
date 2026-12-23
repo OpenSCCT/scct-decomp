@@ -3,7 +3,7 @@
 #include "../script/native_registration.h"
 #include "../../unreal_types.h"
 #include "../core/containers.h"
-#include "actor.h"
+#include "actor_partial.h"
 
 #define NATIVE_DISPATCH ((VmHandler * const *)0x10c819d8u)
 

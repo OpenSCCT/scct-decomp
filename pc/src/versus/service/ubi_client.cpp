@@ -23,12 +23,12 @@ public:
     BYTE Flags;                            // 0x310
 };
 
-// FUbiClient::Disconnected
-void FUbiClient::Disconnected()
+// FUbiClient::OnRouterLost
+void FUbiClient::OnRouterLost()
 {
     BYTE bLoggedOn = Owner->CurrentAccount != -1;
     if (CurrentLobby != -1) {
-        SendLeave((*Lobbies)(CurrentLobby).GroupId, (*Lobbies)(CurrentLobby).LobbyId);
+        SendLeaveGroup((*Lobbies)(CurrentLobby).GroupId, (*Lobbies)(CurrentLobby).LobbyId);
         CurrentLobby = -1;
         WantedLobby = -1;
     }
@@ -40,8 +40,8 @@ void FUbiClient::Disconnected()
         Owner->NotifyLogonEvent(EVTLIVE_LOGON_CONNECTIONLOST);
 }
 
-// FUbiClient::LobbyClosed
-void FUbiClient::LobbyClosed(INT LobbyId)
+// FUbiClient::OnLobbyServerLeft
+void FUbiClient::OnLobbyServerLeft(INT LobbyId)
 {
     for (INT i = 0; i < Lobbies->Num(); i++) {
         if ((*Lobbies)(i).LobbyId == LobbyId) {
@@ -56,8 +56,8 @@ void FUbiClient::LobbyClosed(INT LobbyId)
     }
 }
 
-// FUbiClient::LeaveLobbyAnswered
-void FUbiClient::LeaveLobbyAnswered(BYTE Result, INT Reason, INT GroupId, INT LobbyId)
+// FUbiClient::OnLeaveGroup
+void FUbiClient::OnLeaveGroup(BYTE Result, INT Reason, INT GroupId, INT LobbyId)
 {
     if (GroupId >= 0) {
         INT Lobby = FindLobby(LobbyId, GroupId);
@@ -77,8 +77,8 @@ void FUbiClient::LeaveLobbyAnswered(BYTE Result, INT Reason, INT GroupId, INT Lo
     }
 }
 
-// FUbiClient::StartMatchAnswered
-void FUbiClient::StartMatchAnswered(BYTE Result, INT Reason, INT C, INT D)
+// FUbiClient::OnStartMatch
+void FUbiClient::OnStartMatch(BYTE Result, INT Reason, INT RoomId, INT ServerId)
 {
     if (Result != UBI_RESULT_Ok) {
         Owner->GameInfo = 0;
@@ -105,24 +105,24 @@ void FUbiClient::ConfirmPlayers()
                 if (Requests(i).Type == UBIREQ_CreateRoomAnswer)
                     break;
             if (i >= 0) {
-                SendPlayersReady(Room.RoomId, GetLobbyId());
+                SendFinishMatch(Room.RoomId, GetLobbyId());
                 Requests.Remove(i);
             }
         }
     }
 }
 
-// FUbiClient::LockRoomAnswered
-void FUbiClient::LockRoomAnswered(BYTE Result, INT Reason, INT RoomId, INT LobbyId)
+// FUbiClient::OnStartGame
+void FUbiClient::OnStartGame(BYTE Result, INT Reason, INT RoomId, INT LobbyId)
 {
     if (Result == UBI_RESULT_Ok)
-        SendLobbyRequest21(RoomId, LobbyId, 0, 0, 0, 0);
+        SendGameReady(RoomId, LobbyId, 0, 0, 0, 0);
     else
         Owner->NotifyMatchEvent(EVTLIVE_MATCH_INVALID_MATCH);
 }
 
-// FUbiClient::UnlockRoomAnswered
-void FUbiClient::UnlockRoomAnswered(BYTE Result, INT Reason, INT RoomId, INT LobbyId)
+// FUbiClient::OnGameReady
+void FUbiClient::OnGameReady(BYTE Result, INT Reason, INT RoomId, INT LobbyId)
 {
     if (Result == UBI_RESULT_Ok)
         Owner->NotifyOnLineEvent(EVTLIVE_MATCH_CREATED);
@@ -130,15 +130,16 @@ void FUbiClient::UnlockRoomAnswered(BYTE Result, INT Reason, INT RoomId, INT Lob
         Owner->NotifyOnLineEvent(EVTLIVE_MATCH_INVALID_MATCH);
 }
 
-// FUbiClient::RoomChanged
-void FUbiClient::RoomChanged(INT RoomId, INT LobbyId, INT C, INT D, INT E, INT F, INT G)
+// FUbiClient::OnGameStarted
+void FUbiClient::OnGameStarted(INT RoomId, INT LobbyId, ANSICHAR *Info, INT InfoSize,
+    const ANSICHAR *Address, const ANSICHAR *LocalAddress, _WORD Port)
 {
     if (State == UBISTATE_Hosting && LobbyId == GetLobbyId() && RoomId == Room.RoomId)
-        SendMatchConnected(RoomId, LobbyId);
+        SendGameConnected(RoomId, LobbyId);
 }
 
-// FUbiClient::RoomFlagsChanged
-void FUbiClient::RoomFlagsChanged(INT RoomId, INT LobbyId, INT Flags)
+// FUbiClient::OnGroupConfigUpdate
+void FUbiClient::OnGroupConfigUpdate(INT RoomId, INT LobbyId, INT Flags)
 {
     if (CurrentLobby != -1 && CurrentLobby < Lobbies->Num()
         && (*Lobbies)(CurrentLobby).LobbyId == LobbyId && RoomId < 0) {
@@ -154,19 +155,19 @@ void FUbiClient::RoomFlagsChanged(INT RoomId, INT LobbyId, INT Flags)
     }
 }
 
-// FUbiClient::RoomNotFound
-void FUbiClient::RoomNotFound(INT A, INT B, INT RoomId)
+// FUbiClient::OnGetGroupInfo
+void FUbiClient::OnGetGroupInfo(BYTE Result, INT Error, INT RoomId)
 {
     if (Stats.InviteRoom.Room == RoomId)
         Owner->NotifyOnLineEvent(EVTGS_INVITE_MATCHNOTFOUND);
 }
 
-// FUbiClient::MatchStarted
-void FUbiClient::MatchStarted(INT RoomId, INT LobbyId, INT Query)
+// FUbiClient::OnMatchStarted
+void FUbiClient::OnMatchStarted(INT RoomId, INT LobbyId, INT Query)
 {
     if (Room.bValid && RoomId == Room.RoomId && LobbyId == GetLobbyId()) {
         AddCreateRoomRequest(Query);
-        SendMatchStarted(RoomId, LobbyId);
+        SendPlayerMatchStarted(RoomId, LobbyId);
         CloseResults();
         OpenResults(Query);
         if (Owner->PlayerCount > 1 && State == UBISTATE_Hosting)
@@ -175,15 +176,15 @@ void FUbiClient::MatchStarted(INT RoomId, INT LobbyId, INT Query)
     }
 }
 
-// FUbiClient::CreateMatchAnswered
-void FUbiClient::CreateMatchAnswered(INT A, INT B, INT C)
+// FUbiClient::OnSubmitMatchResults
+void FUbiClient::OnSubmitMatchResults(BYTE Result, INT Error, INT MatchId)
 {
     if (!Owner->GameInfo)
         CreateRoomFailed();
 }
 
-// FUbiClient::Kicked
-void FUbiClient::Kicked(INT RoomId, INT LobbyId, const ANSICHAR *Why)
+// FUbiClient::OnKicked
+void FUbiClient::OnKicked(INT RoomId, INT LobbyId, const ANSICHAR *Why)
 {
     if (Room.bValid && RoomId == Room.RoomId && LobbyId == GetLobbyId()) {
         if (strcmp(Why, "CDKEY_INV") == 0)
@@ -197,17 +198,17 @@ void FUbiClient::Kicked(INT RoomId, INT LobbyId, const ANSICHAR *Why)
     }
 }
 
-// FUbiClient::KickAnswered
-void FUbiClient::KickAnswered(BYTE Result, INT Reason, const ANSICHAR *Name, INT RoomId,
-                              INT LobbyId)
+// FUbiClient::OnKickPlayer
+void FUbiClient::OnKickPlayer(BYTE Result, INT Reason, const ANSICHAR *Name, INT RoomId,
+    INT LobbyId)
 {
     if (Room.bValid && RoomId == Room.RoomId && LobbyId == GetLobbyId()
         && Result == UBI_RESULT_Ok)
         Owner->NotifyKickAck(0, Name);
 }
 
-// FUbiClient::RoomClosed
-void FUbiClient::RoomClosed(INT RoomId, INT LobbyId, INT C)
+// FUbiClient::OnRoomClosed
+void FUbiClient::OnRoomClosed(INT RoomId, INT LobbyId, const ANSICHAR *Text)
 {
     if (Room.bValid) {
         // FAKEMATCH: the original most likely tests Room.RoomId directly, as Kicked does; the
@@ -222,17 +223,16 @@ void FUbiClient::RoomClosed(INT RoomId, INT LobbyId, INT C)
     }
 }
 
-// FUbiClient::BanAnswered
-void FUbiClient::BanAnswered(BYTE Result, INT Reason, INT RoomId, INT LobbyId,
-                             const ANSICHAR *Name)
+// FUbiClient::OnBanPlayer
+void FUbiClient::OnBanPlayer(BYTE Result, INT Reason, INT RoomId, INT LobbyId, const ANSICHAR *Name)
 {
     if (Room.bValid && RoomId == Room.RoomId && LobbyId == GetLobbyId()
         && Result == UBI_RESULT_Ok)
         Owner->NotifyKickAck(1, Name);
 }
 
-// FUbiClient::PlayerFlagsChanged
-void FUbiClient::PlayerFlagsChanged(const ANSICHAR *Name, _WORD Flags)
+// FUbiClient::OnPlayerStatusChanged
+void FUbiClient::OnPlayerStatusChanged(const ANSICHAR *Name, _WORD Flags)
 {
     if (Room.bValid) {
         for (INT i = 0; i < Players.Num(); i++) {

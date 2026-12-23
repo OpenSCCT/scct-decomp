@@ -13,13 +13,13 @@
 
 double appSeconds();
 
-class UDeletable
+class UOwnedObject
 {
 public:
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
-    virtual ~UDeletable();
+    virtual ~UOwnedObject();
 };
 
 class UEngine
@@ -60,8 +60,8 @@ public:
     virtual void Slot32();
     virtual void NotifyViewport(class UViewport *Viewport, INT Code, INT A, INT B);
     BYTE unk_4[0x30];
-    UAudioSubsystem *Audio;        // 0x34
-    URenderDevice *GRenDev;        // 0x38
+    UAudioSubsystem *Audio; // 0x34
+    URenderDevice *GRenDev; // 0x38
 };
 
 class UClient
@@ -71,17 +71,18 @@ public:
     UEngine *Engine;               // 0x28
 };
 
-class AActorLike
+class APlayerController
 {
 public:
     BYTE unk_0[0x1a4];
-    void *XLevel;                  // 0x1a4
+    class ULevel *XLevel;   // 0x1a4
     BYTE unk_1a8[0x4a4 - 0x1a8];
-    INT Field4a4;                  // 0x4a4
+    UObject *Player;        // 0x4a4
 };
 
-void __stdcall DestroyActorLike_10a1a790(void *Level, AActorLike *Actor, INT bNetForce);
+void __stdcall DestroyActor(ULevel *Level, APlayerController *Actor, INT bNetForce);
 
+// TArray::RemoveItem
 template<class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item)
 {
     INT OriginalNum = ArrayNum;
@@ -114,64 +115,66 @@ public:
     virtual void Slot34();
     virtual void Slot35();
     virtual void Slot36();
-    virtual INT SetField_c8(INT New);
+    virtual INT SetField_c8(INT NewMode);
     virtual void Slot38();
     virtual void Slot39();
     virtual void Slot40();
     virtual void Slot41();
     virtual void Slot42();
-    virtual void Slot43Call();
+    virtual void CloseWindow();
 
     void Serialize(FArchive &Ar);
     void Destroy();
     UBOOL Lock(BYTE *HitData, INT *HitSize);
 
     BYTE unk_28[0x30 - 0x28];
-    AActorLike *Actor;             // 0x30
-    UDeletable *Obj34;             // 0x34
+    APlayerController *Actor;           // 0x30
+    UOwnedObject *Console;              // 0x34
     BYTE unk_38[0x68 - 0x38];
-    UDeletable *Obj68;             // 0x68
-    UDeletable *Obj6c;             // 0x6c
-    URenderDevice *RenDev;         // 0x70
+    UOwnedObject *Canvas;               // 0x68
+    UOwnedObject *Input;                // 0x6c
+    URenderDevice *RenDev;              // 0x70
     BYTE unk_74[0x8c - 0x74];
-    UObject *Obj8c;                // 0x8c
+    UObject *unk_8c;                    // 0x8c
     BYTE unk_90[0xbc - 0x90];
-    INT LockCount;                 // 0xbc
+    INT LockCount;                      // 0xbc
     BYTE unk_c0[0xc8 - 0xc0];
-    INT Field_c8;                  // 0xc8
+    INT Field_c8;                       // 0xc8
     BYTE unk_cc[0x130 - 0xcc];
-    DOUBLE LastLockTime;           // 0x130
+    DOUBLE LastLockTime;                // 0x130
     BYTE unk_138[0x140 - 0x138];
-    FRenderInterface *RenderInterface; // 0x140, returned by the render device's Lock
+    FRenderInterface *RenderInterface;  // 0x140, returned by the render device's Lock
     BYTE unk_144[0x148 - 0x144];
-    BYTE bLocked;                  // 0x148
+    BYTE bLocked;                       // 0x148
     BYTE unk_149[0x154 - 0x149];
-    INT bHitTesting;               // 0x154
+    INT bHitTesting;                    // 0x154
 };
 
+// UWindowsViewport::Serialize
 void UWindowsViewport::Serialize(FArchive &Ar)
 {
     UObject::Serialize(Ar);
-    Ar << (UObject *&)Obj34;
-    Ar << Obj8c;
-    Ar << (UObject *&)Obj68 << (UObject *&)RenDev << (UObject *&)Obj6c;
+    Ar << (UObject *&)Console;
+    Ar << unk_8c;
+    Ar << (UObject *&)Canvas << (UObject *&)RenDev << (UObject *&)Input;
 }
 
-INT UWindowsViewport::SetField_c8(INT New)
+// UWindowsViewport::SetField_c8
+INT UWindowsViewport::SetField_c8(INT NewMode)
 {
-    INT Old = Field_c8;
-    Field_c8 = New;
+    INT OldMode = Field_c8;
+    Field_c8 = NewMode;
     if (GIsRunning)
     {
-        if (New)
+        if (NewMode)
         {
-            if (!Old)
+            if (!OldMode)
                 ((UClient *)Outer)->Engine->NotifyViewport(this, 8, 0, 0);
         }
-        else if (Old)
+        else if (OldMode)
             ((UClient *)Outer)->Engine->NotifyViewport(this, 0x10, 0, 0);
     }
-    return Old;
+    return OldMode;
 }
 
 class UClientViewports
@@ -181,16 +184,17 @@ public:
     TArray<UViewport *> Viewports; // 0x2c
 };
 
+// UWindowsViewport::Destroy
 void UWindowsViewport::Destroy()
 {
     UAudioSubsystem *Audio = ((UClient *)Outer)->Engine->Audio;
     if (Audio && Audio->GetViewport() == this)
         ((UClient *)Outer)->Engine->Audio->SetViewport(0);
-    Slot43Call();
-    delete Obj6c;
-    delete Obj34;
-    delete Obj68;
-    Obj68 = 0;
+    CloseWindow();
+    delete Input;
+    delete Console;
+    delete Canvas;
+    Canvas = 0;
     if (RenDev)
     {
         RenDev->UnSetRes(this);
@@ -198,18 +202,19 @@ void UWindowsViewport::Destroy()
             delete RenDev;
         RenDev = 0;
     }
-    UViewport *This = this;
-    ((UClientViewports *)Outer)->Viewports.RemoveItem(This);
+    UViewport *Viewport = this;
+    ((UClientViewports *)Outer)->Viewports.RemoveItem(Viewport);
     if (GIsRunning && Actor)
     {
-        void *Level = Actor->XLevel;
-        Actor->Field4a4 = 0;
-        DestroyActorLike_10a1a790(Level, Actor, 1);
+        ULevel *Level = Actor->XLevel;
+        Actor->Player = 0;
+        DestroyActor(Level, Actor, 1);
         Actor = 0;
     }
     UObject::Destroy();
 }
 
+// UWindowsViewport::Lock
 UBOOL UWindowsViewport::Lock(BYTE *HitData, INT *HitSize)
 {
     LastLockTime = appSeconds();
@@ -220,8 +225,6 @@ UBOOL UWindowsViewport::Lock(BYTE *HitData, INT *HitSize)
     return RenderInterface != 0;
 }
 
-// Scaffolding for the link, not part of the unit: the local object emits the
-// vtable so the virtuals keep their ordinary thiscall convention.
-// RemoveItem is noinline because retail keeps it out of line (0x10bd60).
+// Scaffolding for the link, not part of the unit:
 void Escape(void *);
 void Driver_10adb0() { UWindowsViewport V; Escape(&V); V.Destroy(); }

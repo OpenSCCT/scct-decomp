@@ -12,10 +12,10 @@
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
 #define appAtoi _wtoi
 
-// FUbiClient::LobbyUpdated
-void FUbiClient::LobbyUpdated(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyId, INT E, INT F,
-                              INT G, INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers,
-                              INT O)
+// FUbiClient::OnLobbyInfo
+void FUbiClient::OnLobbyInfo(_WORD Kind, const ANSICHAR *Name, INT GroupId, INT LobbyId,
+    INT ParentId, INT Flags, _WORD unk_a6, const ANSICHAR *Host, const ANSICHAR *unk_a8,
+    const ANSICHAR *unk_a9, ANSICHAR *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers, INT Port)
 {
     INT Index = FindLobby(LobbyId, GroupId);
     if (Index != -1) {
@@ -31,10 +31,10 @@ void FUbiClient::LobbyUpdated(INT A, const ANSICHAR *Name, INT GroupId, INT Lobb
     }
 }
 
-// FUbiClient::LobbyAdded: the lobbies are kept in the order of their numbers.
-void FUbiClient::LobbyAdded(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyId, INT E, INT F,
-                            INT G, INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers,
-                            INT O)
+// FUbiClient::OnLobbyAdded: the lobbies are kept in the order of their numbers.
+void FUbiClient::OnLobbyAdded(_WORD Kind, const ANSICHAR *Name, INT GroupId, INT LobbyId,
+    INT ParentId, INT Flags, _WORD unk_a6, const ANSICHAR *Host, const ANSICHAR *unk_a8,
+    const ANSICHAR *unk_a9, ANSICHAR *Info, INT InfoSize, INT MaxPlayers, INT NumPlayers, INT Port)
 {
     if (bRefillLobbies) {
         bRefillLobbies = 0;

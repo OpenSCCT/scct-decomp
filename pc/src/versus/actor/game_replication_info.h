@@ -2,7 +2,7 @@
 #define VERSUS_ACTOR_GAME_REPLICATION_INFO_H
 
 #if !defined(VERSUS_ACTOR_ACTOR_H) && !defined(VERSUS_GAME_PAWN_PAWN_ACTION_EVENTS_H)
-#include "actor.h"
+#include "actor_partial.h"
 #endif
 class APlayerReplicationInfo;
 struct FPropertyRetirement;
@@ -15,7 +15,7 @@ enum EGameMode {
     GM_DiskHunt, GM_Multi, GM_DeathMatch
 };
 
-#include "info.h"
+#include "info_partial.h"
 
 // Engine.ReplicationInfo: 0x2f8 bytes, 78 virtual functions
 class AReplicationInfo : public AInfo {

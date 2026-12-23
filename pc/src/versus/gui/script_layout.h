@@ -16,6 +16,7 @@
 #include "../core/containers.h"
 #include "multi_column_sort_data.h"
 #include "../core/array_insert.h"
+#include "../materials/material.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -175,17 +176,6 @@ template<class T> inline T *Cast(UObject *Object)
     return 0;
 }
 
-// Engine.Material, as far as the GUI calls it
-class UMaterial : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual INT MaterialUSize();
-    virtual INT MaterialVSize();
-};
-
 // Engine.Texture, as far as the GUI uses it
 class UTexture : public UMaterial {
 };
@@ -218,7 +208,6 @@ class UGUIVertScrollBar;
 class UGUIVertScrollBarLabel;
 class UInteraction;
 class UInteractionMaster;
-class UMaterial;
 class UPlayer;
 class USound;
 class UTexture;

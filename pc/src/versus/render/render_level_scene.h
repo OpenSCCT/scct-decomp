@@ -166,11 +166,11 @@ struct FColor {
 #include "../object/object.h"
 
 #include "../math/core_view_frustum.h"
+#include "../materials/material.h"
 
 class FRenderInterface;
 class FSceneNode;
 class FLevelSceneNode;
-class UMaterial;
 class AActor;
 class ULevel;
 class UModel;
@@ -855,11 +855,6 @@ public:
     virtual QWORD GetCacheId();
 };
 #pragma pack(pop)
-
-class UMaterial : public UObject {
-public:
-    BYTE unk_28[0x4c - 0x28];
-};
 
 class UProxyBitmapMaterial : public UMaterial {
 public:

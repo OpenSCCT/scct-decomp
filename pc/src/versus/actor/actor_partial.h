@@ -1,6 +1,6 @@
-// actor.h -- AActor
-#ifndef VERSUS_ACTOR_ACTOR_H
-#define VERSUS_ACTOR_ACTOR_H
+// actor_partial.h -- AActor
+#ifndef VERSUS_ACTOR_ACTOR_PARTIAL_H
+#define VERSUS_ACTOR_ACTOR_PARTIAL_H
 
 #include "../core/containers.h"
 #include "../object/object_unmerged.h"

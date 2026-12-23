@@ -3,10 +3,10 @@
 #define VERSUS_GAME_SBASE_CLASSES_H
 
 #include "../build.h"
-#include "../actor/actor.h"
+#include "../actor/actor_partial.h"
 #include "../core/containers.h"
 #include "../object/object_unmerged.h"
-#include "../actor/pawn.h"
+#include "../actor/pawn_partial.h"
 #include "../engine/engine_classes.h"
 #include "../ipdrv/ipdrv_classes.h"
 #include "../core/array_no_init.h"

@@ -1,8 +1,7 @@
 // controller_mouse_moved.cpp -- a test of GUI.GUIController's mouse position
 #include "gui_controller_layout.h"
 
-// UGUIController::HasMouseMoved
-// Whether the mouse moved since the last frame. The name is invented.
+// UGUIController::HasMouseMoved: whether the mouse moved since the last frame.
 __declspec(noinline) UBOOL UGUIController::HasMouseMoved()
 {
     if (MouseX == LastMouseX && MouseY == LastMouseY)

@@ -17,9 +17,10 @@ struct FUbiNotices {
 };
 #include "../engine/running_engine.h"
 
-// FUbiClient::Invited
-void FUbiClient::Invited(const ANSICHAR *Name, const FUbiInviteMessage *Message, INT C)
+// FUbiClient::OnPeerMsg
+void FUbiClient::OnPeerMsg(const ANSICHAR *Name, void *Info, unsigned int InfoSize)
 {
+    const FUbiInviteMessage *Message = (const FUbiInviteMessage *)Info;
     FUbiInviteHeader Header;
     Header.LobbyId = Message->LobbyId;
     Header.GroupId = Message->GroupId;

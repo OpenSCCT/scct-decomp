@@ -7,6 +7,7 @@
 #include "../core/name.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../materials/material.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -19,18 +20,6 @@ struct FGuid;
 struct FStateFrame;
 class UClass;
 class UCanvas;
-class UMaterial;
-
-class UMaterial : public UObject {
-public:
-    virtual ~UMaterial();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual INT MaterialUSize();
-    virtual INT MaterialVSize();
-};
 
 #include "../canvas/canvas.h"
 #include "gui_controls.h"

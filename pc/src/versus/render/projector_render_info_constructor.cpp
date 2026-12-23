@@ -14,6 +14,7 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
+#include "../materials/material.h"
 
 #define NULL 0
 
@@ -46,10 +47,6 @@ template <class T> inline T *Cast(UObject *Src)
 {
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : NULL;
 }
-
-class UMaterial : public UObject
-{
-};
 
 struct FFrame;
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);

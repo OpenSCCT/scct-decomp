@@ -97,10 +97,7 @@ FURL::FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type)
         // Two slashes come before a host.
         if (*URL == '/') {
             URL++;
-            // FAKEMATCH: the original is the condition without its first test, which generates no
-            // code. It only halves how often the link expects this block to run, and with that
-            // makes the assignment a call.
-            if (this && *URL++ != '/') {
+            if (*URL++ != '/') {
                 *this = FURL();
                 Valid = 0;
                 return;
@@ -110,13 +107,11 @@ FURL::FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type)
         }
 
         // A name with a dot is a host too, unless it is a map's or a saved game's file.
-        // FAKEMATCH: the original is the condition without its second test of Dot, which generates
-        // no code. It keeps the second appIsAlnum a call.
         TCHAR *Dot = appStrchr(URL, '.');
         if (Dot && Dot - URL > 0
                 && (appStrnicmp(Dot + 1, *DefaultMapExt, DefaultMapExt.Len()) != 0
                     || appIsAlnum(Dot[DefaultMapExt.Len() + 1]))
-                && Dot && (appStrnicmp(Dot + 1, *DefaultSaveExt, DefaultSaveExt.Len()) != 0
+                && (appStrnicmp(Dot + 1, *DefaultSaveExt, DefaultSaveExt.Len()) != 0
                     || appIsAlnum(Dot[DefaultSaveExt.Len() + 1]))) {
             TCHAR *Start = URL;
             URL = appStrchr(URL, '/');

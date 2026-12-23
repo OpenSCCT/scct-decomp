@@ -86,8 +86,8 @@ public:
     virtual void OnPlayerInfo( unsigned char Result, const char* First, const char* Second,
         const char* Third, const char* Fourth, const char* Fifth, const char* Sixth,
         const char* Seventh, int Error ) = 0;
-    virtual void OnJoinWaitModule( unsigned char Result, const char* Address, unsigned char Flag,
-        int Error ) = 0;
+    virtual void OnJoinWaitModule( unsigned char Result, const char* Address,
+        unsigned short Port, int Error ) = 0;
     virtual void OnLogin( unsigned char Result, int Error ) = 0;
     virtual void OnLoginWaitModule( unsigned char Result, int Error ) = 0;
     virtual void OnSystemPage( int Number, const char* Text ) = 0;
@@ -107,8 +107,8 @@ public:
     virtual void OnPlayerInfo( unsigned char Result, const char* First, const char* Second,
         const char* Third, const char* Fourth, const char* Fifth, const char* Sixth,
         const char* Seventh, int Error );
-    virtual void OnJoinWaitModule( unsigned char Result, const char* Address, unsigned char Flag,
-        int Error );
+    virtual void OnJoinWaitModule( unsigned char Result, const char* Address,
+        unsigned short Port, int Error );
     virtual void OnLogin( unsigned char Result, int Error );
     virtual void OnLoginWaitModule( unsigned char Result, int Error );
     virtual void OnSystemPage( int Number, const char* Text );
@@ -120,7 +120,7 @@ public:
 
     void ( __stdcall* PlayerInfoCallback )( unsigned char, const char*, const char*, const char*,
         const char*, const char*, const char*, const char*, int );
-    void ( __stdcall* JoinWaitModuleCallback )( unsigned char, const char*, unsigned char, int );
+    void ( __stdcall* JoinWaitModuleCallback )( unsigned char, const char*, unsigned short, int );
     void ( __stdcall* LoginCallback )( unsigned char, int );
     void ( __stdcall* LoginWaitModuleCallback )( unsigned char, int );
     void ( __stdcall* SystemPageCallback )( int, const char* );

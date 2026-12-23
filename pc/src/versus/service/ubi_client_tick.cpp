@@ -26,7 +26,7 @@ void FUbiClient::Tick()
         Owner->NotifyOnLineEvent(EVTGS_MOTD_RECVD);
     }
     TickAccounts(UBI_TICK_TIME, UBI_TICK_LIMIT);
-    TickLobbies(UBI_TICK_TIME, UBI_TICK_LIMIT);
+    TickLobby(UBI_TICK_TIME, UBI_TICK_LIMIT);
     if (bListChanged[UBILIST_Lobbies]) {
         bListChanged[UBILIST_Lobbies] = 0;
         Owner->NotifyOnLineEvent(EVTGS_LOBBY_LOBBYLISTUPDATED);
@@ -51,7 +51,7 @@ void FUbiClient::Tick()
         UbiCdKeyTick(CDKeyClient, UBI_TICK_TIME);
     if (LoginState == LOGIN_LoggedOn) {
         if (Services & 4)
-            TickFriends(UBI_TICK_TIME, UBI_TICK_LIMIT);
+            TickQueries(UBI_TICK_TIME, UBI_TICK_LIMIT);
         if (Services & 8)
             TickLadders(UBI_TICK_TIME, UBI_TICK_LIMIT);
         if (Services & 0x10)

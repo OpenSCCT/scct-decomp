@@ -498,7 +498,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
                 UMaterial *Material = GLevel->Model->Sections(i).Material;
                 Section.Material = Material;
                 if (Material) {
-                    if (Material->VirtualSlot32())
+                    if (Material->IsEchelonLightFriendly())
                         Section.unk_24 |= 0x80000;
                     else
                         Section.unk_24 &= ~0x80000;
