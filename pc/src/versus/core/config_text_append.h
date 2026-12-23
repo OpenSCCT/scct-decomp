@@ -8,6 +8,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
+#include "containers.h"
+#include "array_free.h"
+#include "array_destroy.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -21,44 +24,6 @@ inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src
 // is inferred from those calls. What each one tests is not known.
 __declspec(noreturn) void FailAssert(const char *Expression);
 #define check(Expression) { if (0) FailAssert(#Expression); }
-
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    inline INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
-    INT Add(INT Count) { return FArray::Add(Count, sizeof(T)); }
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    inline ~FString();
-    inline FString &operator+=(const TCHAR *Str);
-    FString &operator+=(const FString &Str) { return *this += *Str; }
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-
-    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
-};
 
 // FArray::Add, 0x44e0
 INT FArray::Add(INT Count, INT ElementSize)

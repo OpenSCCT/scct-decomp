@@ -6,66 +6,16 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../sound/audio_subsystem.h"
 
 struct FGuid;
 struct FFrame;
 class UStruct;
-class UAudioSubsystem;
 class UEngine;
 class ULevel;
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-// Core.Subsystem: 0x28 bytes, 23 virtual functions in Versus.
-class USubsystem : public UObject {
-public:
-    virtual ~USubsystem();
-    virtual void Tick();
-};
-
-// Engine.AudioSubsystem: slot 59 (0xec) is SetVoiceChatVolume.
-class UAudioSubsystem : public USubsystem {
-public:
-    virtual ~UAudioSubsystem();
-    virtual void Init();
-    virtual void SetViewport();
-    virtual void VirtualSlot25();
-    virtual void RegisterSound();
-    virtual void UnregisterSound();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void PlayMusic();
-    virtual void StopMusic();
-    virtual void StopAllMusic();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void NoteDestroy();
-    virtual void VirtualSlot49();
-    virtual void CleanUp();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    virtual FLOAT GetVoiceChatVolume();
-    virtual void SetVoiceChatVolume(FLOAT Volume);
-};
 
 class UEngine : public USubsystem {
 public:

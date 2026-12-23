@@ -7,6 +7,10 @@
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_assign.h"
+#include "../core/array_new.h"
 
 enum { MAX_BUNCH_OVERHEAD_BITS = 0x51 };
 enum { RELIABLE_BUFFER = 128 };
@@ -19,51 +23,6 @@ inline void appMemzero(void *Dest, INT Count)
 {
     memset(Dest, 0, Count);
 }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray(INT InNum, INT ElementSize)
-        : ArrayNum(InNum)
-        , ArrayMax(InNum)
-    {
-        if (ArrayMax == 0)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    void Empty(INT ElementSize, INT Slack);
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    TArray(INT InNum)
-        : FArray(InNum, sizeof(T))
-    {
-    }
-    ~TArray();
-
-    TArray &operator=(const TArray &Other)
-    {
-        if (this != &Other)
-        {
-            Empty(sizeof(T), Other.ArrayNum);
-            appMemcpy(Data, Other.Data, sizeof(T) * Other.ArrayNum);
-            ArrayNum = Other.ArrayNum;
-        }
-        return *this;
-    }
-
-    T &operator()(INT i)
-    {
-        return ((T *)Data)[i];
-    }
-};
 
 class FName;
 class UClass;

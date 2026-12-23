@@ -13,30 +13,12 @@
 #include "../core/output_device.h"
 #include "../classes/object_globals.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/string_compare.h"
+#include "../core/app_stricmp.h"
 
 DWORD appStrihash(const TCHAR *Data);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);                 // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);              // RVA 0x4550
-};
-
-class FString : public FArray
-{
-public:
-    FString(const FString &Other);                       // RVA 0x4640
-    ~FString();                                          // RVA 0x48b0
-    FString &operator=(const TCHAR *Other);              // RVA 0x4750
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    UBOOL operator==(const TCHAR *Other) const { return _wcsicmp(**this, Other) == 0; }
-};
 
 struct TPairStringString
 {

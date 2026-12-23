@@ -17,6 +17,11 @@
 #include "../core/windows_gdi_types.h"
 #include "geometry.h"
 #include "window_globals.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_add_item.h"
+#include "../core/array_empty_all.h"
 
 extern "C" {
 __declspec(dllimport) BOOL __stdcall GetWindowRect(HWND Window, RECT *Rect);
@@ -52,53 +57,6 @@ ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);
     winToANSI((ANSICHAR *)_alloca(winGetSizeANSI(str)), str, winGetSizeANSI(str))
 #define TCHAR_CALL_OS(funcW, funcA) (GUnicodeOS ? (funcW) : (funcA))
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum, ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray()
-    {
-        for (INT i = 0; i < ArrayNum; ++i)
-            ((T *)Data)[i].~T();
-        FArray::Remove(0, ArrayNum, sizeof(T));
-    }
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT i = FArray::Add(1, sizeof(T));
-        (*this)(i) = Item;
-        return i;
-    }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    INT RemoveItem(const T &Item);
-};
-
 #include "../core/name_table.h"
 
 // Takes every copy of Item out of the array; returns how many there were.
@@ -107,18 +65,9 @@ template<class T> INT TArray<T>::RemoveItem(const T &Item)
     INT OriginalNum = ArrayNum;
     for (INT i = 0; i < ArrayNum; i++)
         if ((*this)(i) == Item)
-            Remove(i--, 1, sizeof(T));
+            FArray::Remove(i--, 1, sizeof(T));
     return OriginalNum - ArrayNum;
 }
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const TCHAR *In);
-    ~FString();
-    const TCHAR *operator*() const { return Num() ? &(*this)(0) : L""; }
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-};
 
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }

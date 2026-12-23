@@ -31,11 +31,34 @@
 #include "../core/archive.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_find.h"
 
 typedef unsigned __int64 QWORD;
 
 #define INDEX_NONE -1
 
+template<class T> inline UBOOL ContainsItem(const TArray<T> &Array, const T &Item)
+{
+    for (INT Index = 0; Index < Array.ArrayNum; Index++)
+        if (Array(Index) == Item)
+            return 1;
+    return 0;
+}
+
+template<class T> __forceinline INT TArray<T>::AddItem(const T &Item)
+{
+    INT Index = ArrayNum;
+    if (++ArrayNum > ArrayMax) {
+        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+        if (!Data)
+            Data = GMalloc->Malloc(ArrayMax * sizeof(T), L"FArray::Add");
+        else
+            Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
+    }
+    (*this)(Index) = Item;
+    return Index;
+}
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 inline INT Abs(INT A) { return A >= 0 ? A : -A; }
@@ -89,88 +112,34 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-class FArray
+template<class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
+    INT OriginalNum = ArrayNum;
+    for (INT Index = 0; Index < ArrayNum; Index++)
+        if (((T *)Data)[Index] == Item)
+            FArray::Remove(Index--, 1, sizeof(T));
+    return OriginalNum - ArrayNum;
+}
 
-    INT Num() const { return ArrayNum; }
-    void Realloc(INT ElementSize)
-    {
-        if (Data == 0)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax)
-        {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            Realloc(ElementSize);
-        }
-        return Index;
-    }
-    INT AddOutOfLine(INT Count, INT ElementSize);       // retail 0x44e0
-    void Empty(INT ElementSize, INT Slack = 0);          // retail 0x4550
-    void Remove(INT Index, INT Count, INT ElementSize);  // retail 0x119c0
-};
-
-template<class T> class TArray : public FArray
+template<class T> inline __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT FindItemIndex(const T &Item) const
+    Ar.CountBytes(A.ArrayNum * sizeof(T), A.ArrayMax * sizeof(T));
+    if (Ar.IsLoading())
     {
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if (((T *)Data)[Index] == Item)
-                return Index;
-        return INDEX_NONE;
+        INT NewNum;
+        Ar << AR_INDEX(NewNum);
+        A.FArray::Empty(sizeof(T), NewNum);
+        for (INT i = 0; i < NewNum; i++)
+            Ar << A(A.FArray::Add(1, sizeof(T)));
     }
-    UBOOL ContainsItem(const T &Item) const
+    else
     {
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if (((T *)Data)[Index] == Item)
-                return 1;
-        return 0;
+        Ar << AR_INDEX(A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
     }
-    __forceinline INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        ((T *)Data)[Index] = Item;
-        return Index;
-    }
-    __declspec(noinline) INT RemoveItem(const T &Item)
-    {
-        INT OriginalNum = ArrayNum;
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if (((T *)Data)[Index] == Item)
-                Remove(Index--, 1, sizeof(T));
-        return OriginalNum - ArrayNum;
-    }
-    friend __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray &A)
-    {
-        Ar.CountBytes(A.ArrayNum * sizeof(T), A.ArrayMax * sizeof(T));
-        if (Ar.IsLoading())
-        {
-            INT NewNum;
-            Ar << AR_INDEX(NewNum);
-            A.Empty(sizeof(T), NewNum);
-            for (INT i = 0; i < NewNum; i++)
-                Ar << A(A.AddOutOfLine(1, sizeof(T)));
-        }
-        else
-        {
-            Ar << AR_INDEX(A.ArrayNum);
-            for (INT i = 0; i < A.ArrayNum; i++)
-                Ar << A(i);
-        }
-        return Ar;
-    }
-};
+    return Ar;
+}
 
 #pragma pack(push, 4)
 struct FStateFrame
@@ -317,11 +286,11 @@ UPrimitive *AVolume::GetPrimitive()
 
 static UBOOL TouchTo(AActor *Actor, AActor *Other, const FVector &HitLocation, const FVector &HitNormal)
 {
-    if (Actor->Touching.ContainsItem(Other))
+    if (ContainsItem(Actor->Touching, Other))
         return 1;
     Actor->Touching.AddItem(Other);
     Actor->eventTouch(Other, HitLocation, HitNormal);
-    return Actor->Touching.ContainsItem(Other);
+    return ContainsItem(Actor->Touching, Other);
 }
 
 void AActor::BeginTouch(AActor *Other, const FVector &HitLocation, const FVector &HitNormal)
@@ -332,10 +301,10 @@ void AActor::BeginTouch(AActor *Other, const FVector &HitLocation, const FVector
 
 void AActor::EndTouch(AActor *Other, UBOOL NoNotifySelf)
 {
-    if (!NoNotifySelf && Touching.ContainsItem(Other))
+    if (!NoNotifySelf && ContainsItem(Touching, Other))
         eventUnTouch(Other);
     Touching.RemoveItem(Other);
-    if (Other->Touching.ContainsItem(this))
+    if (ContainsItem(Other->Touching, this))
     {
         Other->eventUnTouch(this);
         Other->Touching.RemoveItem(this);

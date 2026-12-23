@@ -6,6 +6,8 @@
 #define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
 #include "shadow_bitmap_render.h"
 #include "../render/render_proxy_materials.h"
+#include "../core/array_remove.h"
+#include "../core/array_empty.h"
 
 // Static pointers of UShadowBitmapMaterial::Get in the original (0x10ccad7c and 0x10ccad78). They
 // are named here because the build binds public symbols only.

@@ -1,7 +1,7 @@
 // anim_notify_effect.cpp -- the animation notify that spawns an effect actor
 #include "anim_notify_effect.h"
 
-// UAnimNotify_Effect::Notify (0xc0770): spawns the effect at the bone or at the actor, then sets
+// UAnimNotify_Effect::Notify: spawns the effect at the bone or at the actor, then sets
 // it up and attaches it to the bone when the notify asks for that.
 void UAnimNotify_Effect::Notify(UMeshInstance *Instance, AActor *Owner)
 {
@@ -39,8 +39,8 @@ void UAnimNotify_Effect::Notify(UMeshInstance *Instance, AActor *Owner)
 }
 
 // Scaffolding for the link, not part of the unit.
-typedef void (UAnimNotify_Effect::*NotifyMethod)(UMeshInstance *, AActor *);
-void Driver_NotifyEffect(NotifyMethod *Methods)
+inline void *operator new(size_t, void *Mem) { return Mem; }
+void Driver_NotifyEffect(void *Mem)
 {
-    Methods[0] = &UAnimNotify_Effect::Notify;
+    new(Mem) UAnimNotify_Effect;
 }

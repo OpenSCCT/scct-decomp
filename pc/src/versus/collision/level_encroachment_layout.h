@@ -12,6 +12,8 @@
 #include "../core/mem_mark.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../level/primitive.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -22,22 +24,10 @@ template<class T> inline void Exchange(T &A, T &B)
     B = Temp;
 }
 
-template<class T> class TArray {
-public:
-    T  *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-    const T &operator()(INT Index) const { return Data[Index]; }
-};
-
 class AActor;
 class ALevelInfo;
 class UFunction;
 class ULevel;
-class UPrimitive;
 class UStaticMesh;
 class UModel;
 struct FCheckResult;
@@ -329,18 +319,6 @@ struct FCheckResult {
     {
     }
     FCheckResult *&GetNext() { return Next; }
-};
-
-// Engine.Primitive
-class UPrimitive : public UObject {
-public:
-    // Returns zero when something is touched.
-    virtual UBOOL PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Location,
-                             const FVector &Extent, DWORD ExtraNodeFlags);
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual FBox GetCollisionBoundingBox(const AActor *Owner) const;
 };
 
 class FOctreeNode;

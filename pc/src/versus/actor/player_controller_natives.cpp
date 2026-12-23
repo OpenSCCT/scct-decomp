@@ -14,15 +14,14 @@
 #include "../core/unknown.h"
 #include "../service/travel_globals.h"
 #include "../core/name.h"
+#include "../core/containers.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../engine/url.h"
+#include "../service/travel_classes.h"
 
 typedef unsigned int UINT;
 typedef unsigned int size_t;
-
-enum ETravelType {
-    TRAVEL_Absolute = 0,
-    TRAVEL_Partial  = 1,
-    TRAVEL_Relative = 2
-};
 
 extern "C" __declspec(dllimport) size_t __cdecl wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
@@ -43,46 +42,10 @@ inline void operator delete(void *Ptr)
     GMalloc->Free(Ptr);
 }
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize);
-    ~FArray();
-    INT Num() const { return ArrayNum; }
-};
-
-class FString : public FArray {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Other);
-    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
-    UBOOL operator!=(const TCHAR *Other) const;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-};
-
 #include "../core/name_table.h"
 #include "../object/field.h"
 
-class FStringOutputDevice : public FString, public FOutputDevice {
-public:
-    FStringOutputDevice(const TCHAR *InStr = L"") : FString(InStr) {}
-    void Serialize(const TCHAR *Data, EName Event);
-};
+#include "../core/string_output_device_construct.h"
 
 struct FGuid;
 struct FFrame;
@@ -129,25 +92,6 @@ struct FFrame : public FOutputDevice {
 #define P_GET_BYTE(Var)  BYTE Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_STR(Var)   FString Var; Stack.Step(Stack.Object, &Var)
 #define P_FINISH         Stack.Code++
-
-struct FURL {
-    FString Protocol;
-    FString Host;
-    INT Port;
-    FString Map;
-    TArray<FString> Op;
-    FString Portal;
-    UBOOL Valid;
-
-    static FString DefaultProtocol;
-    static FString DefaultHost;
-    static FString DefaultMap;
-    static FString DefaultPortal;
-    static INT DefaultPort;
-
-    FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type);
-    ~FURL();
-};
 
 class UEngine : public UObject, public FExec {
 public:
@@ -222,31 +166,6 @@ public:
 };
 
 // Neutral name: 0x48-byte travel launcher object constructed in execClientTravel (0x10a84060).
-class FTravelLauncher {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-
-    INT      Field04;       // +0x04
-    void    *Actor;         // +0x08
-    UPlayer *Player;        // +0x0c
-    FString  URL;           // +0x10
-    UBOOL    bItems;        // +0x1c
-    INT      TravelType;    // +0x20
-    UEngine *Engine;        // +0x24
-    UBOOL    bExtraFlag;    // +0x28
-    BYTE     Field2C;       // +0x2c
-    BYTE     Field2D;       // +0x2d
-    BYTE     unk_2e[0xe];
-    INT      Field3C;       // +0x3c
-    BYTE     Field40;       // +0x40
-    BYTE     unk_41[3];
-    INT      Field44;       // +0x44
-
-    FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItems, ETravelType InTravelType, UEngine *InEngine, UBOOL bExtra);
-};
 
 class AActor : public UObject {
 public:
@@ -500,21 +419,21 @@ __declspec(noinline) void FMapListManager::LoadMaps()
 
 // 0x184060: FTravelLauncher::FTravelLauncher (LTCG: InPlayer in ECX, this + rest on stack, ret 0x20)
 void ExternalTravelInit(FTravelLauncher *Self, UPlayer *P, const TCHAR *S, INT *OutA, INT *OutB);
-__declspec(noinline) FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItems, ETravelType InTravelType, UEngine *InEngine, UBOOL bExtra)
+__declspec(noinline) FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItems, ETravelType InTravelType, UEngine *InEngine, UGameServiceSubsystem *InGameService)
 {
-    Field2C = 0;
-    Field2D = 0;
+    bOwnNetDriver = 0;
+    unk_2d = 0;
     Player = InPlayer;
     URL = InURL;
     bItems = bInItems;
     TravelType = InTravelType;
     Engine = InEngine;
-    bExtraFlag = bExtra;
-    Actor = InPlayer->Actor;
-    Field3C = 0;
-    Field40 = 0;
-    Field44 = 0;
-    Field04 = 0;
+    GameService = InGameService;
+    Actor = (APlayerController *)InPlayer->Actor;
+    Connection = 0;
+    bMasterDriver = 0;
+    NetDriver = 0;
+    Level = 0;
     while (InPlayer)
     {
         ExternalTravelInit(this, InPlayer, *InURL, 0, 0);
@@ -522,7 +441,7 @@ __declspec(noinline) FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString
         InPlayer = (UPlayer *)InPlayer->Actor;
     }
     ExternalTravelInit(this, 0, *InURL, (INT *)&bInItems, (INT *)&InEngine);
-    ExternalTravelInit(this, 0, *URL, (INT *)&InTravelType, (INT *)&bExtra);
+    ExternalTravelInit(this, 0, *URL, (INT *)&InTravelType, (INT *)&InGameService);
 }
 
 void Escape(void *);
@@ -562,7 +481,7 @@ void Driver_121f30(APlayerController *PC, FFrame *S, void *R, FString *Str, cons
     Escape(&GTravelNotifyObject);
     Escape(&GTravelLauncher);
     Escape((void *)(*Str != T));
-    Escape(new FTravelLauncher(PC->Player, *Str, 1, TRAVEL_Absolute, PC->XLevel->Engine, 1));
+    Escape(new FTravelLauncher(PC->Player, *Str, 1, TRAVEL_Absolute, PC->XLevel->Engine, (UGameServiceSubsystem *)Str));
     void (APlayerController::*Fn)(FFrame &, void *const) = &APlayerController::execClientTravel;
     Escape(&Fn);
     PC->execClientTravel(*S, R);

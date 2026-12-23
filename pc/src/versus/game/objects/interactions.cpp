@@ -2,6 +2,7 @@
 // selected one and the mine the player aims at
 #define VERSUS_ROTATOR_VECTOR_CALLED
 #include "../gadgets/defense_layout.h"
+#include "interaction_event_parms.h"
 
 // Reads a number passed by reference: the variable the expression addressed, or a temporary when it
 // addressed none. A replicated owner is told that the variable may change.
@@ -12,10 +13,6 @@
     if (GPropObject) \
         GPropObject->NetDirty(GProperty); \
     FLOAT *Var = GPropAddr ? (FLOAT *)GPropAddr : &Var##T
-
-struct ASInteractObject_eventSetFocus_Parms {
-    UBOOL Activate;
-};
 
 struct ASInteractionManager_eventEv_AddObjetOnClient_Parms {
     ASInteractObject *Obj;

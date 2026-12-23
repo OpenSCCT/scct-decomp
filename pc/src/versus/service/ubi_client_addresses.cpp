@@ -25,7 +25,8 @@ BYTE FUbiClient::StartAddressService()
         INT Count = NATServers.Num();
         for (INT i = 0; i < Count; i++) {
             INT Result = UnkFunc_10b6a6a0(&NATServers(i), 8879,
-                appToAnsi(*Owner->Accounts(Owner->CurrentAccount).Name, 0), UBI_GAME_NAME, "1.0", 120);
+                appToAnsi(*Owner->Accounts(Owner->CurrentAccount).Name, 0), UBI_GAME_NAME, "1.0",
+                    120);
             if (Result >= 0 || (Result & 0x8000ffff) == 0x80005000) {
                 Services |= 1;
                 bQueryingAddresses = 1;
@@ -54,7 +55,7 @@ BYTE FUbiClient::QueryAddress(INT Slot, INT Lobby)
     WantedLobby = Lobby;
     if (StartAddressService()) {
         bQueryingAddresses = 1;
-        if (State == 2)
+        if (State == UBISTATE_Creating)
             QueryRoom = 0;
         else
             QueryRoom = &Room;
@@ -65,7 +66,8 @@ BYTE FUbiClient::QueryAddress(INT Slot, INT Lobby)
                 break;
             }
         }
-        if (UnkFunc_10b6a810(&QueryHandles[Slot + 1], SendAddressPacket, Context, AddressAnswer, Context) >= 0) {
+        if (UnkFunc_10b6a810(&QueryHandles[Slot + 1], SendAddressPacket, Context, AddressAnswer,
+            Context) >= 0) {
             QueryTime = time(0);
             NumQueries++;
             return 1;
@@ -86,7 +88,7 @@ void FUbiClient::AddressAnswered(BYTE Handle, INT Result, const INT *Slot,
     QueryHandles[Index + 1] = 0xff;
     NumQueries--;
     FUbiAddress *Answer;
-    if (State == 2)
+    if (State == UBISTATE_Creating)
         Answer = &MatchInfo.HostAddress;
     else
         Answer = &QueriedAddresses[Index];
@@ -97,11 +99,12 @@ void FUbiClient::AddressAnswered(BYTE Handle, INT Result, const INT *Slot,
         in_addr Host;
         Host.s_addr = Answer->Address;
         strcpy(Answer->Text, inet_ntoa(Host));
-        if (State == 1) {
+        if (State == UBISTATE_Joining) {
             INT Local = FindLocalAddress(Index);
             if (Local >= 0) {
                 ResetAddressQueries();
-                strncpy(JoinAddress.Text, Room.LocalAddresses[Local].Text, sizeof(JoinAddress.Text));
+                strncpy(JoinAddress.Text, Room.LocalAddresses[Local].Text,
+                    sizeof(JoinAddress.Text));
                 JoinAddress.Port = ntohs(Room.LocalAddresses[Local].Port);
                 OpenConnection(appFromAnsi(Room.LocalAddresses[Local].Text, 0),
                     ntohs(Room.LocalAddresses[Local].Port));
@@ -117,15 +120,15 @@ void FUbiClient::AddressAnswered(BYTE Handle, INT Result, const INT *Slot,
         }
         ResetAddressQueries();
     }
-    if (State == 2) {
+    if (State == UBISTATE_Creating) {
         JoinLobbyToHost(WantedLobby);
         return;
     }
     if (!AuthorizeCDKey(0)) {
         ResetAddressQueries();
-        Room.unk_410 = 0;
-        State = 0;
-        GUbiClient->NotifyOnLineEvent(0x9f);
+        Room.bValid = 0;
+        State = UBISTATE_None;
+        GUbiClient->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_GENERROR);
     }
 }
 
@@ -133,9 +136,11 @@ void FUbiClient::AddressAnswered(BYTE Handle, INT Result, const INT *Slot,
 void FUbiClient::PacketReceived(const FUbiHolePacket *Packet, INT Size, UNetConnection *Connection,
     const sockaddr_in *Sender)
 {
-    if (strncmp(Packet->Tag, "NAT", 4) == 0 && (State == 4 || State == 3) && State == 3
-        && Size == sizeof(FUbiHolePacket) && Packet->RoomId == Room.RoomId
-        && Packet->GroupId == Room.GroupId && Connection->RemoteAddress.sin_addr.s_addr == Sender->sin_addr.s_addr
+    if (strncmp(Packet->Tag, "NAT", 4) == 0 && (State == UBISTATE_Hosting
+        || State == UBISTATE_Joined) && State == UBISTATE_Joined
+        && Size == sizeof(FUbiHolePacket) && Packet->LobbyId == Room.LobbyId
+        && Packet->RoomId == Room.RoomId
+            && Connection->RemoteAddress.sin_addr.s_addr == Sender->sin_addr.s_addr
         && Connection->RemoteAddress.sin_port != Sender->sin_port) {
         Connection->RemoteAddress.sin_port = Sender->sin_port;
     }
@@ -178,7 +183,8 @@ void Driver_Addresses(FUbiClient *Client, INT *Values, FUbiMappedAddress *Addres
     Client[1].AddressAnswered(Values[6], Values[7], Values + 1, Address + 1);
     Client[0].NotifyOnLineEvent(Values[3]);
 }
-void Driver_Packets(FUbiClient *Client, INT *Values, FUbiHolePacket *Packet, UNetConnection *Connection,
+void Driver_Packets(FUbiClient *Client, INT *Values, FUbiHolePacket *Packet,
+    UNetConnection *Connection,
     sockaddr_in *Sender)
 {
     Client[0].PacketReceived(Packet, Values[0], Connection, Sender);

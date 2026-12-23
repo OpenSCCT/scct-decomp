@@ -1,7 +1,44 @@
 // data_serialize.cpp -- how the ubi.com library writes a list of data as bytes and
 // reads it back
+
 #include "data_list.h"
 #include "data_serialize.h"
+
+extern "C" __declspec(dllimport) unsigned long __stdcall ntohl( unsigned long Value );
+
+// clDataSerialize::LoadBinary
+bool clDataSerialize::LoadBinary( const clDataBin* Source, const char** Position,
+    clDataList* Target )
+{
+    bool bFailed = false;
+    const char* Current = *Position;
+    const char* Last = Source->end();
+    clDataBin* Value = new clDataBin;
+
+    if ( Current != Last && Current + 1 != Last ) {
+        char SizeBytes[4];
+
+        SizeBytes[0] = *Current++;
+        SizeBytes[1] = *Current++;
+        SizeBytes[2] = *Current++;
+        SizeBytes[3] = *Current++;
+
+        unsigned long Size = ntohl( *(unsigned long*)SizeBytes );
+
+        if ( (size_t)( Last - Current ) >= Size && Size <= (size_t)-1 ) {
+            *Position = Current;
+            Current += Size;
+            Value->insert( Value->begin(), *Position, Current );
+        } else {
+            bFailed = true;
+        }
+    } else {
+        bFailed = true;
+    }
+    Target->push_back( Value );
+    *Position = Current;
+    return bFailed ? false : true;
+}
 
 extern "C" __declspec(dllimport) unsigned long __stdcall htonl( unsigned long Value );
 
@@ -187,4 +224,51 @@ bool clDataSerialize::SaveData( const clData* Value, clDataBin* Target )
         break;
     }
     return bSaved;
+}
+
+// clDataSerialize::SaveList: writes one piece of data after another, a nested list between its
+// two marks, and stops at the first one that cannot be written.
+bool clDataSerialize::SaveList( const clDataList* List, clDataBin* Target )
+{
+    bool bFailed = false;
+    clDataList::const_iterator Last = List->end();
+    clDataList::const_iterator Position = List->begin();
+
+    while ( !bFailed && Position != Last ) {
+        const clData* Value = *Position;
+
+        switch ( Value->GetKind() ) {
+        case clData::List:
+            Target->push_back( ListBegin );
+            bFailed = !SaveList( (const clDataList*)Value, Target );
+            Target->push_back( ListEnd );
+            Position++;
+            break;
+        case clData::String:
+            bFailed = !SaveText( (const clDataStr*)Value, Target );
+            Position++;
+            break;
+        case clData::StringReference:
+            bFailed = !SaveTextReference( (const clDataStrRef*)Value, Target );
+            Position++;
+            break;
+        case clData::Long:
+            bFailed = !SaveLong( (const clDataLong*)Value, Target );
+            Position++;
+            break;
+        case clData::Binary:
+            bFailed = !SaveBinary( (const clDataBin*)Value, Target );
+            Position++;
+            break;
+        case clData::Reference:
+            Value = ( (const clDataRef*)Value )->GetTarget();
+            bFailed = !SaveData( Value, Target );
+            Position++;
+            break;
+        default:
+            bFailed = true;
+            break;
+        }
+    }
+    return bFailed ? false : true;
 }

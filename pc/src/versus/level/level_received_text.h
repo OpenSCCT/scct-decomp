@@ -15,6 +15,10 @@
 #include "../core/output_device.h"
 #include "../ubi/ubi_globals.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../actor/net_role.h"
+#include "../service/travel_classes.h"
+#include "../engine/url.h"
 
 typedef unsigned int UINT;
 
@@ -38,25 +42,6 @@ class UNetDriver;
 class UNetConnection;
 class ULevel;
 
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    const T &operator()(INT Index) const { return ((T *)Data)[Index]; }
-    void Remove(INT Index, INT Count = 1);
-};
-
 // A loop over the items of an array. The compiled code shows the object: the array's address is
 // read once, the item's address is worked out from the index on every pass. Names are ours.
 template <class T> class TArrayIterator {
@@ -69,20 +54,6 @@ public:
 private:
     TArray<T> &Array;
     INT        Index;
-};
-
-// A dynamic string: an array of TCHAR that includes the terminating zero.
-class FString : public FArray {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *Text);
-    FString(const ANSICHAR *Text);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Text);
-    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
 };
 
 UBOOL GuidsEqual(const FGuid &First, const FGuid &Second);      // name recorded with 0xf8810
@@ -105,17 +76,6 @@ public:
 
 enum { TRAVELNOTICE_InvalidCDKey = 11 };        // name invented
 
-// Asks another host to be let in; answers players who ask this host.
-class FTravelLauncher {
-public:
-    bool ReceivedText(UNetConnection *From, const TCHAR *Text);
-};
-
-class FTravelListener {
-public:
-    bool ReceivedText(const TCHAR *ServerURL, UNetConnection *From, const TCHAR *Text);
-};
-
 extern INT _lan_mode;
 
 // One package both ends agreed on: 0x44 bytes.
@@ -137,22 +97,6 @@ public:
     void Copy(const UPackageMap &Other);    // 0x5a260
 
     TArray<FPackageInfo> List;      // +0x28
-};
-
-// A game address: protocol, host, port, map and options.
-enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
-
-struct FURL {
-    FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type);
-    ~FURL();
-
-    FString Protocol;
-    FString Host;                   // +0x0c
-    INT     Port;
-    FString Map;                    // +0x1c
-    TArray<FString> Op;             // +0x28
-    FString Portal;
-    INT     Valid;                  // +0x40
 };
 
 class AActor : public UObject {
@@ -288,26 +232,12 @@ public:
     UClient *Client;                // +0x30
 };
 
-// Who hears about new connections: the second base of a level.
-class FNetworkNotify {
-public:
-    virtual INT NotifyAcceptingConnection() = 0;
-    virtual void NotifyAcceptedConnection(UNetConnection *Connection) = 0;
-    virtual UBOOL NotifyAcceptingChannel(void *Channel) = 0;
-    virtual ULevel *NotifyGetLevel() = 0;
-    virtual void NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text) = 0;
-};
-
-enum ENetRole {
-    ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy, ROLE_Authority
-};
-
 class ULevel : public UObject, public FNetworkNotify {
 public:
     ULevel();
     virtual INT NotifyAcceptingConnection();
     virtual void NotifyAcceptedConnection(UNetConnection *Connection);
-    virtual UBOOL NotifyAcceptingChannel(void *Channel);
+    virtual UBOOL NotifyAcceptingChannel(UChannel *Channel);
     virtual ULevel *NotifyGetLevel();
     virtual void NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text);
 

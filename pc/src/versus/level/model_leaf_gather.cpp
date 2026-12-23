@@ -6,6 +6,8 @@
 #include "../../unreal_types.h"
 #include "../core/integer_types.h"
 #include "model_leaf_nodes.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -21,29 +23,6 @@ inline FLOAT appFabs(FLOAT Value)
     *(DWORD *)&Value &= 0x7fffffff;
     return Value;
 }
-
-class FArray {
-public:
-    INT Add(INT Count, INT ElementSize);
-    INT Num() const { return ArrayNum; }
-
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T *GetData() { return (T *)Data; }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
 
 class FVector {
 public:
@@ -88,8 +67,8 @@ void GatherLeaves(UModel *Model, INT iRoot, const FVector &Extent, const FVector
                   TArray<INT> &Leaves)
 {
     if (GLeafNodeStack.Num() < Model->Nodes.Num())
-        GLeafNodeStack.Add(Model->Nodes.Num() - GLeafNodeStack.Num(), sizeof(INT));
-    INT *Stack = GLeafNodeStack.GetData();
+        GLeafNodeStack.FArray::Add(Model->Nodes.Num() - GLeafNodeStack.Num(), sizeof(INT));
+    INT *Stack = (INT *)GLeafNodeStack.Data;
     Stack[0] = iRoot;
     INT Top = 0;
     if (Extent.GetMin() * 2.f > Extent.GetMax()) {

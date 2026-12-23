@@ -11,6 +11,8 @@
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"
 #include "../static_mesh/static_mesh_arrays.h"
+#include "containers.h"
+#include "../level/primitive.h"
 
 struct FElement_2 { BYTE unk_0[0x2]; };
 struct FElement_4 { BYTE unk_0[0x4]; };
@@ -26,22 +28,10 @@ struct FElement_3c { BYTE unk_0[0x3c]; };
 struct FElement_44 { BYTE unk_0[0x44]; };
 struct FElement_90 { BYTE unk_0[0x90]; };
 
-
-class FString : public TArray<TCHAR> {
-public:
-    ~FString();                             // RVA 0x48b0
-};
-
-class UPrimitive : public UObject {
-public:
-    virtual ~UPrimitive();
-    BYTE unk_28[0x54 - 0x28];
-};
-
 class UMesh : public UPrimitive {
 public:
     virtual ~UMesh();
-    BYTE unk_54[0x5c - 0x54];
+    BYTE unk_50[0x5c - 0x50];
 };
 
 class ULodMesh : public UMesh {

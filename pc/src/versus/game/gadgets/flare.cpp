@@ -1,17 +1,6 @@
 // flare.cpp -- how the flare of SBase rebounds and what it does to what it hits
 #include "effect_projectiles.h"
-
-// The parameters of the controllers' PawnTakeDamage, which begin as TakeDamage's do. The flare
-// passes them to TakeDamage and leaves the last one unset.
-struct APlayerController_eventPawnTakeDamage_Parms {
-    INT     Damage;
-    APawn  *EventInstigator;
-    FVector HitLocation;
-    FVector Momentum;
-    DWORD   DamageType;
-    INT     PillTag;
-    INT     PercentDamageRefillable;
-};
+#include "../../actor/event_parms.h"
 
 struct AActor_eventMakeNoise_Parms {
     FLOAT Loudness;
@@ -43,7 +32,7 @@ void ASProjFlare::HitWall(const FVector &HitNormal, AActor *Wall)
             Parms.Momentum.Normalize();
             Parms.Momentum = Parms.Momentum * MomentumTransfer;
             Parms.DamageType = MyDamageType;
-            Parms.EventInstigator = Instigator;
+            Parms.InstigatedBy = Instigator;
             Parms.HitLocation = Location;
             Parms.PillTag = 0;
             CallScriptFunc(Wall, NAME_TakeDamage, &Parms);

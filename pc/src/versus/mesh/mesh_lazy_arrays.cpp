@@ -1,103 +1,27 @@
-// Work item 0384 (RVA 0xa5da0-0xa5fd8): TLazyArray<T> pieces (UE2 UnTemplate.h)
-// for the mesh influence and word arrays. This object was built with
-// /GL and linked with /LTCG, so several functions take arguments in registers.
-//   0xa5da0 TLazyArray<FSkeletalVertexInfluence>::Load
-//   0xa5df0 operator<<(FArchive&, TArray<FSkeletalVertexInfluence>&)  (Ar in EAX, array in EBX)
-//   0xa5ed0 TLazyArray<FSkeletalVertexInfluence>::~TLazyArray         (this on the stack)
-//   0xa5f30 TLazyArray<_WORD>::Load
-//   0xa5f80 TLazyArray<_WORD>::~TLazyArray                         (this on the stack)
-// Layout: FLazyLoader vtable 0x00, SavedAr 0x04, SavedPos 0x08, TArray 0x0c.
-// FArchive slots: Serialize +0x04, CountBytes +0x14, Tell +0x28, Seek +0x3c,
-// DetachLazyLoader +0x44 (Versus has two extra slots before Seek).
+// mesh_lazy_arrays.cpp -- lazy arrays of the bone influences and of words
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "../core/mesh_records.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_remove.h"
+#include "../core/lazy_array.h"
+#include "../core/lazy_array_load.h"
+#include "../core/lazy_array_destroy.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-class FLazyLoader;
+FArchive &SerializeIndex(FArchive &Ar, INT &Value);   // 0x1ea40, Ar in ESI, value in EDI
 
-FArchive &SerializeIndex(FArchive &Ar, INT &Value);   // RVA 0x1ea40, Ar in ESI, value in EDI
+// The destructor of the word array belongs to another module, so it is only declared here.
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayMax = 0;
-        ArrayNum = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
-    void Realloc(INT ElementSize);                          // RVA 0x4600
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x119c0
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
-
-template<class T> TArray<T>::~TArray()
+template<> TArray<FSkeletalVertexInfluence>::~TArray()
 {
     Remove(0, ArrayNum);
 }
-
-// TArray<_WORD> is used by another object too: its destructor is RVA 0xc4e0,
-// compiled there as an ordinary thiscall, so it is only declared here.
-template<> class TArray<_WORD> : public FArray
-{
-public:
-    ~TArray();
-};
-
-class FLazyLoader
-{
-public:
-    virtual void Load() = 0;
-    FArchive *SavedAr;
-    INT SavedPos;
-};
-
-template<class T> class TLazyArray : public TArray<T>, public FLazyLoader
-{
-public:
-    ~TLazyArray()
-    {
-        if (SavedAr)
-            SavedAr->DetachLazyLoader(this);
-    }
-    void Load()
-    {
-        if (SavedPos > 0)
-        {
-            INT PushedPos = SavedAr->Tell();
-            SavedAr->Seek(SavedPos);
-            *SavedAr << (TArray<T> &)*this;
-            SavedPos *= -1;
-            SavedAr->Seek(PushedPos);
-        }
-    }
-};
-
 inline FArchive &operator<<(FArchive &Ar, FSkeletalVertexInfluence &S)
 {
     return Ar << S.Weight << S.VertexIndex << S.BoneIndex;
@@ -110,9 +34,9 @@ FArchive &operator<<(FArchive &Ar, TArray<FSkeletalVertexInfluence> &A)
     {
         INT NewNum;
         SerializeIndex(Ar, NewNum);
-        A.Empty(sizeof(FSkeletalVertexInfluence), NewNum);
+        A.FArray::Empty(sizeof(FSkeletalVertexInfluence), NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << *new(&A(A.Add(1, sizeof(FSkeletalVertexInfluence)))) FSkeletalVertexInfluence;
+            Ar << *new(&A(A.FArray::Add(1, sizeof(FSkeletalVertexInfluence)))) FSkeletalVertexInfluence;
     }
     else
     {
@@ -123,7 +47,7 @@ FArchive &operator<<(FArchive &Ar, TArray<FSkeletalVertexInfluence> &A)
     return Ar;
 }
 
-// RVA 0x99710 (item 0350): bulk serializer for word arrays.
+// An array of words, saved as one block.
 FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
 {
     Ar.CountBytes(A.ArrayNum * sizeof(_WORD), A.ArrayMax * sizeof(_WORD));
@@ -135,7 +59,7 @@ FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
                 return Ar;
             A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(_WORD), L"operator<<(TArray)");
         } else if (A.ArrayNum) {
-            A.Realloc(sizeof(_WORD));
+            A.FArray::Realloc(sizeof(_WORD));
         } else {
             A.ArrayNum = 0;
             A.ArrayMax = 0;
@@ -153,7 +77,7 @@ template class TLazyArray<_WORD>;
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-// SerializeIndex (RVA 0x1ea40) supplies the archive/index register convention.
+// SerializeIndex supplies the archive/index register convention.
 __declspec(noinline) FArchive &SerializeIndex(FArchive &Ar, INT &Value)
 {
     if (!Ar.ArIsLoading && !Ar.ArIsSaving) {

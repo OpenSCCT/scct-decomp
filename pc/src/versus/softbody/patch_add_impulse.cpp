@@ -1,14 +1,8 @@
 // UESBPatch slot 48 (RVA 0x9ca30): adds an impulse, scaled by the inverse of
 // the patch mass, to one particle's velocity. Field names are neutral guesses.
 #include "../math/core_math.h"
+#include "soft_body_records.h"
 
-
-struct FESBParticle // 72 bytes
-{
-    char unk_0[0x34];
-    FVector Velocity;
-    char unk_40[0x08];
-};
 
 class UESBPatch
 {
@@ -23,5 +17,5 @@ public:
 void UESBPatch::AddImpulse(int Index, const FVector &Impulse)
 {
     FVector Delta = Impulse / Mass;
-    Particles[Index].Velocity += Delta;
+    Particles[Index].Force += Delta;
 }

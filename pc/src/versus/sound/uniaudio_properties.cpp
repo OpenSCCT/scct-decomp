@@ -2,13 +2,7 @@
 #include "../build.h"
 #include "../object/native_properties.h"
 #include "../object/object_flags.h"
-
-class USubsystem : public UObject {};
-
-class UAudioSubsystem : public USubsystem {
-public:
-    BYTE unk_28[4];
-};
+#include "audio_subsystem.h"
 
 class UUNIAudioSubsystem : public UAudioSubsystem {
 public:

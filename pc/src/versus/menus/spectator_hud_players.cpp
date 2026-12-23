@@ -1,4 +1,4 @@
-// The spectator scoreboard shows spies, mercenaries, then spectators.
+// spectator_hud_players.cpp -- The spectator scoreboard shows spies, mercenaries, then spectators.
 #include "../build.h"
 #include "../engine/stats_arrays.h"
 #include "../game/pawn/pawn_action_events.h"

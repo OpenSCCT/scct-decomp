@@ -9,57 +9,29 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
+#include "containers.h"
+#include "array_construct.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *, unsigned int, const TCHAR *, va_list);
 void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
-class FArray {
-public:
-    INT Add(INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-class FString : public FArray {
-public:
-    __declspec(noinline) FString(const FString &Other);
-    __declspec(noinline) FString(const TCHAR *In);
-    __declspec(noinline) ~FString();
-    __declspec(noinline) FString &operator=(const FString &Other);
-    __declspec(noinline) FString &operator=(const TCHAR *Other);
-    __declspec(noinline) FString &operator+=(const TCHAR *Str);
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
-
-FString::FString(const FString &Other)
+__declspec(noinline) FString::FString(const FString &Other)
+    : TArray<TCHAR>(Other.ArrayNum)
 {
-    ArrayMax = ArrayNum = Other.ArrayNum;
-    if (!ArrayMax)
-        Data = 0;
-    else
-        Data = GMalloc->Malloc(ArrayMax * sizeof(TCHAR), L"Farray::protectedcstor");
     if (ArrayNum)
         appMemcpy(Data, Other.Data, ArrayNum * sizeof(TCHAR));
 }
 
-FString::FString(const TCHAR *In)
+__declspec(noinline) FString::FString(const TCHAR *In)
+    : TArray<TCHAR>(*In ? (INT)wcslen(In) + 1 : 0)
 {
-    ArrayMax = ArrayNum = *In ? (INT)wcslen(In) + 1 : 0;
-    if (!ArrayMax)
-        Data = 0;
-    else
-        Data = GMalloc->Malloc(ArrayMax * sizeof(TCHAR), L"Farray::protectedcstor");
     if (ArrayNum)
         appMemcpy(Data, In, ArrayNum * sizeof(TCHAR));
 }
 
-FString::~FString()
+__declspec(noinline) FString::~FString()
 {
     ArrayNum = 0;
     if (Data) {
@@ -69,7 +41,7 @@ FString::~FString()
     }
 }
 
-FString &FString::operator=(const FString &Other)
+__declspec(noinline) FString &FString::operator=(const FString &Other)
 {
     if ((Other.Data || Data) && this != &Other) {
         ArrayMax = ArrayNum = Other.ArrayNum;
@@ -90,9 +62,9 @@ FString &FString::operator=(const FString &Other)
     return *this;
 }
 
-FString &FString::operator=(const TCHAR *Other)
+__declspec(noinline) FString &FString::operator=(const TCHAR *Other)
 {
-    if ((const void *)Other != Data) {
+    if ((const void *)Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) {
                 ArrayNum = 0;
@@ -114,16 +86,16 @@ FString &FString::operator=(const TCHAR *Other)
     return *this;
 }
 
-FString &FString::operator+=(const TCHAR *Str)
+__declspec(noinline) FString &FString::operator+=(const TCHAR *Str)
 {
     if (*Str) {
         INT Num = ArrayNum;
         INT Len = (INT)wcslen(Str);
         if (Num) {
-            Add(Len, sizeof(TCHAR));
+            FArray::Add(Len, sizeof(TCHAR));
             wcscpy((TCHAR *)Data + Num - 1, Str);
         } else {
-            Add(Len + 1, sizeof(TCHAR));
+            FArray::Add(Len + 1, sizeof(TCHAR));
             wcscpy((TCHAR *)Data, Str);
         }
     }

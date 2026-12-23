@@ -10,7 +10,7 @@
 
 class UbiDatagramSocket : public virtual ExtAlloc::OverrideAllocOperators {
 public:
-    enum { ErrorConnectionReset = 10054 };
+    enum { ErrorConnectionReset = 10054, MaxDatagramSize = 0x400 };
 
     UbiDatagramSocket( int InSendBufferSize, int InReceiveBufferSize );
     ~UbiDatagramSocket();

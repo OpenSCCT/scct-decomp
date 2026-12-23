@@ -1,5 +1,6 @@
 // flicfloc_emitter_spawn.cpp -- a new drop of the rain that drips off a character
 #include "flicfloc_emitter_types.h"
+#include "drop_bones.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 extern "C" double __cdecl fmod(double, double);
@@ -10,18 +11,6 @@ inline FLOAT appFmod(FLOAT Y, FLOAT X) { return ((FLOAT)fmod((Y), (X))); }
 // What a particle's flags and the caller's spawn flags hold. The names are invented.
 enum { PARTICLE_Active = 1 };
 enum { SPAWN_NoGlobalOffset = 1, SPAWN_NoOwnerLocation = 2 };
-
-// Two bones of a character, the height a drop starts above each when it rains, and how far it may
-// lie from the line between them. The names are invented.
-struct FDropBones {
-    DWORD StartBone;
-    DWORD StartHeight;
-    DWORD EndBone;
-    DWORD EndHeight;
-    DWORD Depth;
-    DWORD Width;
-};
-extern FDropBones DropBones[11];                            // RVA 0x347fa0
 
 // UFlicFlocEmitter::SpawnParticle: puts the drop on a random limb of the owner's owner when that
 // has a skeletal mesh. The rest follows UParticleEmitter::SpawnParticle.
@@ -115,7 +104,7 @@ void UFlicFlocEmitter::SpawnParticle(INT Index, FLOAT SpawnTime, INT Flags, INT 
     Particle.MaxLifetime = LifetimeRange.GetRand();
     Particle.Time = SpawnTime + InitialTimeRange.GetRand();
     Particle.HitCount = 0;
-    Particle.Flags = Flags | PARTICLE_Active;
+    Particle.flags = Flags | PARTICLE_Active;
     Particle.Mass = StartMassRange.GetRand();
     Particle.StartSize = StartSizeRange.GetRand();
     if (UniformSize) {

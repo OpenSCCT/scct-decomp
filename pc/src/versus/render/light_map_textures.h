@@ -22,6 +22,21 @@ public:
     BYTE    unk_8[0x14 - 0x8];
     INT     OffsetX, OffsetY;           // its place in the page
     BYTE    unk_1c[0xa4 - 0x1c];
+
+    virtual unsigned __int64 GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetWidth();
+    virtual INT GetHeight();
+    virtual INT GetFirstMip();
+    virtual INT GetNumMips();
+    virtual ETextureFormat GetFormat();
+    virtual ETexClampMode GetUClamp();
+    virtual ETexClampMode GetVClamp();
+    virtual void *GetRawTextureData(INT MipIndex);
+    virtual void GetTextureData(INT MipIndex, void *Dest, INT Stride, ETextureFormat Format,
+                                UBOOL bColoredMips);
+    virtual void UnloadRawTextureData(INT MipIndex);
+    virtual UTexture *GetUTexture();
 };
 
 class UModel {

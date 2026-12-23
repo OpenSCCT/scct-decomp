@@ -3,6 +3,7 @@
 // The bodies follow the units versus-vd-f7d0, versus-vd-f820 and versus-vd-f890. Never a unit of
 // its own; noinline stands for the callers this link does not have.
 #include "text.h"
+#include "array_construct.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsncpy(TCHAR *Dest, const TCHAR *Src,
     unsigned int Count);
@@ -16,12 +17,8 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
 
 // FString::FString
 __declspec(noinline) FString::FString(INT InCount, const TCHAR *InSrc)
+    : TArray<TCHAR>(InCount ? InCount + 1 : 0)
 {
-    ArrayMax = ArrayNum = InCount ? InCount + 1 : 0;
-    if (!ArrayMax)
-        Data = 0;
-    else
-        Data = GMalloc->Malloc(ArrayMax * sizeof(TCHAR), L"Farray::protectedcstor");
     if (ArrayNum)
         appStrncpy(static_cast<TCHAR *>(Data), InSrc, InCount + 1);
 }

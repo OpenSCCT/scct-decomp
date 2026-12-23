@@ -3,7 +3,9 @@
 #include "../../../unreal_types.h"
 #include "../../core/output_device.h"
 #include "../../object/object.h"
-
+#include "../../core/containers.h"
+#include "../../core/array_find.h"
+#include "../../core/array_remove.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -22,30 +24,6 @@ struct FFrame : public FOutputDevice {
         INT B = *Code++;
         (Context->*GNatives[B])(*this, Result);
     }
-};
-
-class FArray {
-public:
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    const T &operator()(INT Index) const { return ((T *)Data)[Index]; }
-    INT FindItemIndex(const T &Item) const
-    {
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if ((*this)(Index) == Item)
-                return Index;
-        return INDEX_NONE;
-    }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
 };
 
 // SBase.SHud as far as this native reads it.

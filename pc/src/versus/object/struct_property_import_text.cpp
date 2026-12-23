@@ -4,22 +4,12 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "field_iterator.h"
-
+#include "../core/containers.h"
 
 #define NAME_SIZE 64
 #define PPF_Delimited 2
 
-
 extern "C" __declspec(dllimport) int __cdecl _wtoi( const TCHAR* S );
-
-template<class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
-};
 
 #include "../core/name_table.h"
 #include "../core/feedback_context.h"

@@ -3,22 +3,7 @@
 // FStaticLODModel is named by the shipped editor. The names of its member classes are invented.
 #include "../core/archive_bytes.h"
 #include "../core/member_array_types.h"
-
-// The part of a lazy array that remembers where its data is in the package file.
-class FLazyLoader {
-public:
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-    FArchive *SavedAr;
-    INT SavedPos;
-};
-
-template<class T> class TLazyArray : public FLazyLoader, public TArray<T> {
-public:
-    virtual void Load();
-    virtual void Unload();
-    ~TLazyArray();
-};
+#include "../core/lazy_array.h"
 
 template<class T> TLazyArray<T>::~TLazyArray()
 {

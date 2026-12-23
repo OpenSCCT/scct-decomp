@@ -1,11 +1,7 @@
 // particle_array_add.cpp -- growing an emitter's array of particles
 #include "../build.h"
 #include "../core/memory_allocator.h"
-
-// One particle: 200 bytes. No member is needed here.
-struct FParticle {
-    BYTE unk_0[0xc8];
-};
+#include "particle_records.h"
 
 // An array without a separate capacity: every change of the count reallocates it.
 template<class T> class TSArray {

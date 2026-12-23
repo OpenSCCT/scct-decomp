@@ -1,5 +1,5 @@
 // lod_model_point_normals.cpp -- point normals of a skeletal detail level, packed for
-// skinning (Versus 0x1448f0)
+// skinning
 #include "lod_model_point_normals.h"
 
 // PackPointNormals (invented name; the shipped editor traces the same function as
@@ -7,15 +7,15 @@
 // the sums and stores each in ten bits per component.
 void PackPointNormals(FStaticLODModel *Model)
 {
-    if (!Model->Faces.Items.Num())
+    if (!Model->Faces.Num())
         return;
 
     TArray<FVector> Normals;
     Normals.AddZeroed(Model->SkinPoints.Num());
-    for (INT i = 0; i < Model->Faces.Items.Num(); i++) {
+    for (INT i = 0; i < Model->Faces.Num(); i++) {
         INT Point[3];
         for (INT k = 0; k < 3; k++)
-            Point[k] = Model->Wedges.Items(Model->Faces.Items(i).iWedge[k]).iVertex;
+            Point[k] = Model->Wedges(Model->Faces(i).iWedge[k]).iVertex;
         FVector Normal = (Model->SkinPoints(Point[0]).Point - Model->SkinPoints(Point[1]).Point) ^
                          (Model->SkinPoints(Point[2]).Point - Model->SkinPoints(Point[0]).Point);
         Normals(Point[0]) += Normal;

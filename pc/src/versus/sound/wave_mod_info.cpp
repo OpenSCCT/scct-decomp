@@ -7,24 +7,9 @@
 #include "../../unreal_types.h"
 #include "../core/integer_types.h"
 #include "wave_mod_info.h"
+#include "../core/containers.h"
 
 extern "C" void *appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    __forceinline INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count);
-};
 
 #define mmioFOURCC(a, b, c, d) ((DWORD)(BYTE)(a) | ((DWORD)(BYTE)(b) << 8) | ((DWORD)(BYTE)(c) << 16) | ((DWORD)(BYTE)(d) << 24))
 

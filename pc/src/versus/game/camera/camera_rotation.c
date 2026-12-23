@@ -1,3 +1,4 @@
+/* camera_rotation.c -- the player camera turns back to rest */
 #include "../../script/c_script_frame.h"
 
 struct LevelRotation {

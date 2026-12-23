@@ -4,6 +4,7 @@
 // names are invented, except those of the box and the resources that other units share.
 #include "../object/object_construction.h"
 #include "../core/output_device.h"
+#include "../level/primitive.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -27,16 +28,6 @@ struct FBoundsSphere {
     FLOAT X, Y, Z, W;
 
     FBoundsSphere() : X(0.f), Y(0.f), Z(0.f), W(0.f) {}
-};
-
-class UPrimitive : public UObject {
-public:
-    UPrimitive() : BoundsMin(GMath_UnitX), BoundsMax(GMath_Zero) {}
-    virtual ~UPrimitive();
-
-    FBoundsCorner BoundsMin;
-    FBoundsCorner BoundsMax;
-    FBoundsSphere BoundsSphere;
 };
 
 // The vertices of the rain, 24 bytes each.

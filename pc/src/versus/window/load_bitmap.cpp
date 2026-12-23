@@ -3,6 +3,7 @@
 #include "../lib/unicows/windows_dispatch_types.h"
 #include "../core/file_manager.h"
 #include "../core/windows_gdi_types.h"
+#include "../core/containers.h"
 
 #pragma pack(push, 2)
 struct BITMAPFILEHEADER {
@@ -34,18 +35,6 @@ __declspec(dllimport) INT __stdcall ReleaseDC(HWND Window, HDC DC);
 __declspec(dllimport) HBITMAP __stdcall CreateDIBitmap(HDC DC, const BITMAPINFOHEADER *Header,
     DWORD Flags, const void *Bits, const BITMAPINFO *Info, UINT Usage);
 }
-
-template <> class TArray<BYTE> : public FArray {
-public:
-    TArray()
-    {
-        Data = 0;
-        ArrayNum = 0;
-        ArrayMax = 0;
-    }
-    ~TArray();
-    BYTE &operator()(INT Index) { return static_cast<BYTE *>(Data)[Index]; }
-};
 
 class FFileManager;
 UBOOL appLoadFileToArray(TArray<BYTE> &Result, const TCHAR *Filename, FFileManager *FileManager);

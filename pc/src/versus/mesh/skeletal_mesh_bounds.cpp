@@ -1,6 +1,7 @@
 // skeletal_mesh_bounds.cpp -- bounding volumes of a skeletal mesh's reference pose
 // (Versus 0x1456d0).
 #include "skeletal_mesh_bounds.h"
+#include "../core/array_remove.h"
 
 // USkeletalMeshInstance::MeshBuildBounds: fits the box and the sphere around the points of the
 // reference pose, then makes the box twice as large, except downwards, where it grows by a tenth of
@@ -21,9 +22,9 @@ void USkeletalMeshInstance::MeshBuildBounds()
     // no other trace; whether the lower corner had one too cannot be seen.
     FBox Box = Mesh->BoundingBox;
     FVector Center = Box.GetCenter();
-    FVector NewMin = Box.GetMin() + (Box.GetMin() - Center);
-    NewMin.Z = Box.GetMin().Z + (Box.GetMin().Z - Center.Z) * 0.1f;
-    FVector NewMax = Box.GetMax() + (Box.GetMax() - Center) * 1.f;
+    FVector NewMin = Box.GetExtrema(0) + (Box.GetExtrema(0) - Center);
+    NewMin.Z = Box.GetExtrema(0).Z + (Box.GetExtrema(0).Z - Center.Z) * 0.1f;
+    FVector NewMax = Box.GetExtrema(1) + (Box.GetExtrema(1) - Center) * 1.f;
     Mesh->BoundingBox = FBox(NewMin, NewMax);
     Mesh->BoundingSphere.W *= 1.4f;
 }

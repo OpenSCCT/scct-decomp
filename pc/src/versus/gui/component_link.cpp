@@ -1,7 +1,7 @@
 // component_link.cpp -- UGUIComponent members, linked in as context
 #include "control_layout.h"
 
-// UGUIComponent, slot 41 (0x159800): whether the mouse has just come over the control
+// UGUIComponent, slot 41: whether the mouse has just come over the control
 __declspec(noinline) UBOOL UGUIComponent::VirtualSlot41()
 {
     if (bVisible && Controller && this != Controller->ActivePage) {

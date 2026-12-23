@@ -12,7 +12,7 @@ void UGameServiceSubsystem::RequestServerWithIp(const FString &Address, INT Port
     TCHAR URL[0x100];
     appSprintf(URL, L"%s:%i?INFOREQUEST", Address.Num() ? (const TCHAR *)Address.Data : L"", Port);
     GTravelLauncher = new FTravelLauncher((UPlayer *)Viewport, FString(URL), 0, TRAVEL_Absolute,
-                                          (UEngine *)unk_3923c0, (UBOOL)this);
+                                          (UEngine *)unk_3923c0, this);
 }
 
 // Scaffolding for the link, not part of the unit.

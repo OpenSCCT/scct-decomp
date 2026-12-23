@@ -11,23 +11,12 @@
 #include "../core/core_globals.h"
 #include "../core/file_manager.h"
 #include "../engine/engine_globals.h"
-
-class FLazyLoader;
+#include "../core/lazy_array.h"
 
 inline FCompactIndex &CompactIndex(INT &Value) { return *(FCompactIndex *)&Value; }
 
 FArchive &operator<<(FArchive &Ar, TArray<FName> &Array);
 FArchive &operator<<(FArchive &Ar, FNameEntry &Entry);
-
-// Bulk data that is read when it is first used.
-class FLazyLoader {
-public:
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-
-    FArchive *SavedAr;
-    INT SavedPos;
-};
 
 // An imported object: 0x18 bytes.
 struct FObjectImport {

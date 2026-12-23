@@ -1,5 +1,4 @@
 // shud_destructor.cpp -- destructor of the SHud script class and of its message arrays
-//
 // The destructor runs UObject::ConditionalDestroy before the members and the parent class are
 // destroyed.
 #include "shud_members.h"

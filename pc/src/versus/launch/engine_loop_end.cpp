@@ -16,6 +16,10 @@
 #include "../core/output_device.h"
 #include "../core/file_manager.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/string_free.h"
+#include "../core/string_empty.h"
 
 // The three tests in TArray::Remove are the shipped editor's, in its order (UnTemplate.h, lines 835
 // to 837).
@@ -24,60 +28,21 @@
 __declspec(noreturn) void FailAssert(const char *Expression);
 #define check(Expression) { if (0) FailAssert(#Expression); }
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
+template<class T> inline void TArray<T>::Remove(INT Index, INT Count)
+{
+    check(Index >= 0);
+    check(Index <= ArrayNum);
+    check(Index + Count <= ArrayNum);
+    for (INT i = Index; i < Index + Count; i++)
+        (&(*this)(i))->~T();
+    FArray::Remove(Index, Count, sizeof(T));
+}
 
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count)
-    {
-        check(Index >= 0);
-        check(Index <= ArrayNum);
-        check(Index + Count <= ArrayNum);
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString()                                              // 0x48b0
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Other);
-    FString &operator+=(const TCHAR *Text);
-    FString &operator+=(const FString &Text) { return *this += *Text; }
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    FString LeftChop(INT Count) const;                      // all but the last Count; name invented
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-};
-
+// FAKEMATCH: the original has no __forceinline; the link expands it here in retail.
+template<class T> __forceinline TArray<T>::~TArray()
+{
+    Remove(0, ArrayNum);
+}
 class ULevel : public UObject {
 };
 class AActor {

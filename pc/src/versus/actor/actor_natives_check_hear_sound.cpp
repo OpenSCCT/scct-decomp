@@ -11,6 +11,8 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "draw_type.h"
+#include "actor_types.h"
 
 #pragma pack(push, 4)
 
@@ -18,10 +20,6 @@ typedef unsigned __int64 QWORD;
 
 #define RESULT_DECL void *const Result
 
-
-enum EDrawType {
-    DT_None = 0,
-};
 
 class UFunction;
 class UStruct;
@@ -243,7 +241,6 @@ public:
 extern UClass *GPawnStaticClass;
 extern void *GZeroExtent;
 BYTE ModelFastLineCheck(void *Model, const FVector &Start, const FVector &End);
-struct FPointRegion { BYTE Data[12]; };
 FPointRegion *PointRegionQuery(void *Model, FPointRegion *Out, ALevelInfo *Level,
                                const FVector *Pos);
 extern DOUBLE GSoundAttenBase;
@@ -278,13 +275,13 @@ UBOOL AController::CanHearSound(const FVector &HearSource, AActor *SoundMaker, F
                 break;
             }
         }
-        if (!R2.Data[0] && A) {
+        if (!R2.ZoneNumber && A) {
             FVector Alt = SoundMaker->Location;
             FPointRegion R3;
             PointRegionQuery(XLevel->Model, &R3, Level, &Alt);
             R2 = R3;
         }
-        INT Dist = XLevel->ZoneDist[(R1.Data[0] << 6) + R2.Data[0]];
+        INT Dist = XLevel->ZoneDist[(R1.ZoneNumber << 6) + R2.ZoneNumber];
         Radius *= (FLOAT)appPow(GSoundAttenBase, (DOUBLE)(Dist * Dist));
     }
     FLOAT dx = HearSource.X - SoundMaker->Location.X;

@@ -6,6 +6,9 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../engine/interactions.h"
+#include "../canvas/font.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -14,42 +17,11 @@ inline INT appRound(FLOAT F)
     return (INT)floor(F + 0.5f);
 }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-class FString : public FArray
-{
-public:
-    FString() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-};
-
-template <class T>
-class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
 class UFunction;
-class UFont;
 class UCanvas;
 class UGUIController;
 class UGUIStyles;
 class UGUIFont;
-
-struct FScriptDelegate
-{
-    UObject *Object;
-    FName FunctionName;
-};
 
 class UViewport
 {
@@ -64,13 +36,6 @@ class UClient
 public:
     BYTE unk_00[0x2c];
     TArray<UViewport *> Viewports;
-};
-
-class UInteractionMaster
-{
-public:
-    BYTE unk_00[0x28];
-    UClient *Client;
 };
 
 class UGUIController
@@ -261,35 +226,6 @@ void UGUIMultiPageLabel::Draw(UCanvas *Canvas)
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
 
-struct FFontCharacter
-{
-    INT StartU, StartV, USize, VSize;
-    BYTE TextureIndex;
-    BYTE unk_11[3];
-};
-
-struct FFontRemapPair
-{
-    INT HashNext;
-    TCHAR Key;
-    TCHAR Value;
-};
-
-class UFont : public UObject
-{
-public:
-    FFontCharacter *CharactersData; // +0x28
-    INT CharactersNum;              // +0x2c
-    INT CharactersMax;              // +0x30
-    BYTE unk_34[0x0c];
-    FFontRemapPair *CharRemapPairs; // +0x40
-    BYTE unk_44[0x08];
-    INT *CharRemapHash;             // +0x4c
-    INT CharRemapHashCount;         // +0x50
-    UBOOL IsRemapped;               // +0x54
-    INT Kerning;                    // +0x58
-};
-
 void UCanvas::StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL, const TCHAR *Text)
 {
     XL = 0;
@@ -307,24 +243,24 @@ void UCanvas::StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL
         TCHAR Ch = *P;
         if (InFont->IsRemapped)
         {
-            INT Idx = InFont->CharRemapHash[Ch & (InFont->CharRemapHashCount - 1)];
+            INT Idx = InFont->CharRemap.Hash[Ch & (InFont->CharRemap.HashCount - 1)];
             TCHAR *Found = 0;
             while (Idx != -1)
             {
-                if (InFont->CharRemapPairs[Idx].Key == Ch)
+                if (InFont->CharRemap.Pairs(Idx).Key == Ch)
                 {
-                    Found = &InFont->CharRemapPairs[Idx].Value;
+                    Found = &InFont->CharRemap.Pairs(Idx).Value;
                     break;
                 }
-                Idx = InFont->CharRemapPairs[Idx].HashNext;
+                Idx = InFont->CharRemap.Pairs(Idx).HashNext;
             }
             Ch = Found ? *Found : 0x20;
         }
         INT W = 0, H = 0;
-        if ((INT)Ch < InFont->CharactersNum)
+        if ((INT)Ch < InFont->Characters.Num())
         {
-            W = InFont->CharactersData[Ch].USize;
-            H = InFont->CharactersData[Ch].VSize;
+            W = InFont->Characters(Ch).USize;
+            H = InFont->Characters(Ch).VSize;
         }
         if (P[1])
             W += InFont->Kerning;

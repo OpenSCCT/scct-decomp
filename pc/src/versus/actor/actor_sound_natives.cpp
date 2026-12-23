@@ -11,54 +11,16 @@
 #include "../object/property_globals.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_empty.h"
+#include "../core/array_clear.h"
+#include "../sound/audio_subsystem.h"
 
 #define RESULT_DECL void *const Result
 
 class UProperty;
 class USound;
 struct FFrame;
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray();
-    void Empty(INT ElementSize, INT Slack = 0)
-    {
-        ArrayNum = 0;
-        if (Slack)
-        {
-            if (ArrayMax != Slack)
-            {
-                ArrayMax = Slack;
-                if (!Data)
-                    Data = GMalloc->Malloc(ElementSize * Slack, L"FArray::Empty");
-                else
-                    Data = GMalloc->Realloc(Data, ElementSize * Slack, L"FArray");
-            }
-        }
-        else if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    TArray();
-    ~TArray();
-    void Empty(INT Slack = 0)
-    {
-        FArray::Empty(sizeof(T), Slack);
-    }
-};
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
@@ -81,33 +43,6 @@ struct FFrame
         GPropAddr = 0;
         (Context->*GNatives[B])(*this, Result);
     }
-};
-
-class UAudioSubsystem
-{
-public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
-    virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
-    virtual void Slot08(); virtual void Slot09(); virtual void Slot10(); virtual void Slot11();
-    virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15();
-    virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19();
-    virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23();
-    virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27();
-    virtual void Slot28(); virtual void Slot29(); virtual void Slot30();
-    virtual INT PlayMusic(USound *Song, FLOAT FadeInTime);                  // +0x7c (slot 31)
-    virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35();
-    virtual void Slot36(); virtual void Slot37(); virtual void Slot38(); virtual void Slot39();
-    virtual void Slot40(); virtual void Slot41(); virtual void Slot42(); virtual void Slot43();
-    virtual void Slot44(); virtual void Slot45(); virtual void Slot46(); virtual void Slot47();
-    virtual void Slot48(); virtual void Slot49(); virtual void Slot50();
-    // +0xcc (slot 51); guess on parameter types (12-byte POD array and 4-byte POD array).
-    virtual void GetAllPlayingSounds(TArray<FVector> *Locations, TArray<INT> *Ids);
-    virtual void Slot52(); virtual void Slot53(); virtual void Slot54(); virtual void Slot55();
-    virtual void Slot56(); virtual void Slot57(); virtual void Slot58(); virtual void Slot59();
-    virtual void Slot60();
-    virtual void DisableAudioZoom(INT Unused);                              // +0xf4 (slot 61)
-    virtual void SetAudioZoom(FLOAT Zoom);                                  // +0xf8 (slot 62)
-    virtual void SetWeirdEffect(INT Effect);                                // +0xfc (slot 63)
 };
 
 class UEngine
@@ -209,8 +144,8 @@ void AActor::execGetAllPlayingSounds(FFrame &Stack, RESULT_DECL)
     }
     else
     {
-        Locations->Empty();
-        Ids->Empty();
+        Locations->Empty(0);
+        Ids->Empty(0);
     }
 }
 
@@ -224,16 +159,16 @@ void AActor::execSetAudioZoom(FFrame &Stack, RESULT_DECL)
     if (Audio)
     {
         if (Zoom >= 0.0f)
-            Audio->SetAudioZoom(Zoom);
+            Audio->SetZoom(Zoom);
         else
-            Audio->DisableAudioZoom(0);
+            Audio->UpdateRadius(0);
     }
 }
 
 // RVA 0x125c00: AActor::execSetWeirdEffect
 void AActor::execSetWeirdEffect(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_INT(Effect);
+    P_GET_FLOAT(Effect);
     P_FINISH;
 
     UAudioSubsystem *Audio = XLevel->Engine->Audio;

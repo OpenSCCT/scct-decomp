@@ -4,7 +4,7 @@
 // are destroyed.
 #include "../build.h"
 #include "../object/object_unmerged.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
 

@@ -3,21 +3,7 @@
 
 #include "../build.h"
 #include "../../unreal_types.h"
-
-class FArray
-{
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-};
+#include "../core/containers.h"
 
 class UNetConnection;
 class APlayerController;

@@ -6,6 +6,7 @@
 #include "../core/core_globals.h"
 #include "../launch/machine_info.h"
 #include "../core/debug_log.h"
+#include "../core/array_destroy.h"
 
 extern "C" __declspec(dllimport) HWND __stdcall GetDesktopWindow();
 extern "C" __declspec(dllimport) HDC __stdcall GetDC(HWND Window);
@@ -31,7 +32,6 @@ const DWORD D3DPTEXTURECAPS_MIPCUBEMAP = 0x00010000;
 const DWORD D3DPTFILTERCAPS_MIPFPOINT = 0x00010000;
 const DWORD D3DPTFILTERCAPS_MIPFLINEAR = 0x00020000;
 const DWORD D3DTEXOPCAPS_BLENDDIFFUSEALPHA = 0x00000800;
-const DWORD D3DUSAGE_DEPTHSTENCIL = 2;
 
 // The shadow map settings and the card's description for the log. The names are invented.
 
@@ -48,6 +48,12 @@ template<class T> void TArray<T>::Empty()
     }
 }
 
+// The descriptions need no destructor call.
+template <> inline void TArray<D3DADAPTER_IDENTIFIER8>::Empty(INT Slack)
+{
+    FArray::Empty(sizeof(D3DADAPTER_IDENTIFIER8), Slack);
+}
+
 template<class T> inline T Min(const T A, const T B)
 {
     return (A <= B) ? A : B;
@@ -58,7 +64,7 @@ UBOOL UD3DRenderDevice::Init()
 {
     if (CheckForOverflow) {
         OverflowBuffer.Empty();
-        OverflowBuffer.Add(0x80000, sizeof(BYTE));
+        OverflowBuffer.FArray::Add(0x80000, sizeof(BYTE));
     }
 
     HDC DeviceContext = GetDC(GetDesktopWindow());

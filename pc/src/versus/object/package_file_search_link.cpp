@@ -4,25 +4,13 @@
 // stands for the callers this link does not have. Frozen: the unit of
 // object/package.cpp depends on this file.
 #include "../core/array_storage.h"
+#include "../core/containers.h"
 
 inline void *operator new(unsigned int Size, FArray &Array)
 {
     INT Index = Array.Add(1, Size);
     return static_cast<BYTE *>(Array.Data) + Index * Size;
 }
-
-template <class T> class TArray : public FArray {
-public:
-    TArray &operator=(const TArray &Other);
-    const T &operator()(INT Index) const { return static_cast<const T *>(Data)[Index]; }
-    void Empty(INT Slack);
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString(const FString &Other);
-    ~FString();
-};
 
 void __cdecl appMemcpy(void *Dest, const void *Source, INT Count);
 

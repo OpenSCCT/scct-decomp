@@ -3,22 +3,16 @@
 #define VERSUS_MENUS_MENU_MANAGER_H
 
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "mgm_screen_types.h"
 #include "mgm_menu_system.h"
 #include "../core/memory_allocator.h"
 #include "../core/exec.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../object/subsystem.h"
 
 class UClass;
-
-class USubsystem : public UObject {
-public:
-    USubsystem();
-    virtual ~USubsystem();
-    virtual void VirtualSlot22();
-};
 
 // Engine.MenuManagerSubsystem: 0x2c bytes. Method names are invented.
 class UMenuManagerSubsystem : public USubsystem, public FExec {

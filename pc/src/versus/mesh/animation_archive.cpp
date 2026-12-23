@@ -1,4 +1,5 @@
-// Archive operators for mesh animation sequences and their legacy and object notifies.
+// animation_archive.cpp -- mesh animation sequences and their notifies in a package
+
 #include "animation_sequence.h"
 #include "../core/lazy_archive.h"
 
@@ -50,9 +51,9 @@ template<class T> FArchive &operator<<(FArchive &Ar, TArray<T> &Array) {
 
 FArchive &operator<<(FArchive &Ar, FMeshAnimSeq &Sequence) {
     if (Ar.Ver() >= 115)
-        Ar << Sequence.unk_28;
+        Ar << Sequence.Bookmark;
     else
-        Sequence.unk_28 = 0;
+        Sequence.Bookmark = 0;
     Ar << Sequence.Name;
     Ar << Sequence.Groups;
     Ar << Sequence.StartFrame;

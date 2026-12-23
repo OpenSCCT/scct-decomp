@@ -5,7 +5,7 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "object.h"
-
+#include "../core/containers.h"
 
 inline void* appMalloc(DWORD Count, const TCHAR* Tag) { return GMalloc->Malloc(Count, Tag); }
 inline void appFree(void* Original) { GMalloc->Free(Original); }
@@ -13,16 +13,6 @@ inline void appFree(void* Original) { GMalloc->Free(Original); }
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 
 inline DWORD GetTypeHash(const UObject* A) { return A ? A->GetIndex() : 0; }
-
-class FArray
-{
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);      // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);   // RVA 0x4550
-};
 
 // TMap<UObject*,INT> pair (12 bytes).
 struct FObjectPair
@@ -114,16 +104,6 @@ FObjectPairArray& FObjectPairArray::operator=(const FObjectPairArray& Other)
     return *this;
 }
 
-class FString
-{
-public:
-    TCHAR* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FString();                               // RVA 0x48b0
-    FString& operator=(const FString& Other); // RVA 0x4640
-};
-
 // A 0x44-byte record with a string first; names not recovered.
 
 struct FRecordQuad
@@ -183,7 +163,6 @@ void FRecordArray::Empty(INT Slack)
     FArray::Empty(sizeof(FRecord_5ac30), Slack);
 }
 #pragma auto_inline(on)
-
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void*);

@@ -5,34 +5,12 @@
 #include "../core/name.h"
 #include "../core/unknown.h"
 #include "../lib/crt/kept_text.h"
+#include "../core/containers.h"
 
 struct FGuid;
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
 #include "../core/name_table.h"
 #include "../object/object.h"
-
-class FString : public FArray
-{
-public:
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-};
 
 struct FFrame
 {

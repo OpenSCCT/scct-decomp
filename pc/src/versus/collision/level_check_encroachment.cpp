@@ -1,5 +1,6 @@
 // level_check_encroachment.cpp -- ULevel::CheckEncroachment
 #include "level_encroachment_layout.h"
+#include "../core/array_free.h"
 
 // What the query of the octree asks for. The name is invented.
 enum { TRACE_Encroachment = 0x9f };

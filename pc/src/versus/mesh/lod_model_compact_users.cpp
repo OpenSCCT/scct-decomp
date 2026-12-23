@@ -2,14 +2,8 @@
 //
 // Compiled without link-time code generation, as other retail objects that destroy these arrays
 // are, so the destructors keep their ordinary convention in the unwind code of 0x145ec0.
-class FArray {
-public:
-    ~FArray();
-};
-template <class T> class TArray : public FArray {
-public:
-    ~TArray();
-};
+#include "../core/containers.h"
+
 struct FVector;
 
 // Scaffolding for the link, not part of any unit.

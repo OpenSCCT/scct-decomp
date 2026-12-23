@@ -9,6 +9,8 @@
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
 #include "../classes/object_globals.h"
+#include "containers.h"
+#include "string_compare.h"
 
 #define INDEX_NONE -1
 
@@ -32,31 +34,6 @@ DWORD appStrihash(const TCHAR *Data)
     }
     return Hash;
 }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize); // RVA 0x44e0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString(const TCHAR *In); // RVA 0x46c0
-    ~FString();               // RVA 0x48b0
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    UBOOL operator==(const TCHAR *Other) const { return _wcsicmp(**this, Other) == 0; }
-};
 
 inline DWORD GetTypeHash(const TCHAR *S) { return appStrihash(S); }
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }

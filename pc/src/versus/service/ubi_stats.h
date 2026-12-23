@@ -13,6 +13,13 @@ struct FWebAddress {
     _WORD Port;
 };
 
+// The three numbers by which the service knows a room.
+struct FUbiRoomKey {
+    INT Room;
+    INT Group;
+    INT Lobby;
+};
+
 // The object at 0x4bc of the client.
 class FUbiStats {
 public:
@@ -22,10 +29,10 @@ public:
     UBOOL ParseAddress(const ANSICHAR *Address, FWebAddress *Out);
 
     INT Friend;                    // the last one whose status changed
-    INT unk_8[3];                  // the room, the group and the lobby of the player asked for
+    FUbiRoomKey FriendRoom;        // where the player asked for is
     TCHAR PlayerName[0x10];        // 0x14
-    BYTE unk_34[0x38 - 0x34];
-    INT unk_38[3];                 // the room, the group and the lobby of the room asked for
+    INT UpdatedInvite;             // the last invitation that changed
+    FUbiRoomKey InviteRoom;        // the room asked for
     INT Invite;                    // the invitation that named that room
 };
 

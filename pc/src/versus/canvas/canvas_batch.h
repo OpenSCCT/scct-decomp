@@ -13,38 +13,11 @@
 #include "../engine/engine_globals.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
+#include "../core/array_empty_all.h"
 
 typedef unsigned __int64 QWORD;
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
 
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {

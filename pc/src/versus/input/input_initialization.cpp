@@ -3,13 +3,12 @@
 
 #include "../core/archive_bytes.h"
 #include "../core/exec.h"
+#include "../object/subsystem.h"
+#include "../engine/interactions.h"
 
 inline UNameProperty::UNameProperty(ECppProperty, INT InOffset, FName InCategory, DWORD InFlags)
     : UProperty(EC_CppProperty, InOffset, InCategory, InFlags)
 {}
-
-class USubsystem : public UObject {};
-class UInteractions : public UObject { public: static UClass PrivateStaticClass; };
 
 #include "input_alias.h"
 #include "../object/object_flags.h"

@@ -1,37 +1,43 @@
 // page_stack.cpp -- opens and closes pages of the Magma library
-
 #include "magma_allocator.h"
 #include "../menus/mgm_menu_system.h"
+#include "draw_state.h"
 
-void MgmPageStack::PushPage(MgmPage *Page, bool bTopLevel, signed char Priority)
+// MgmPageStack::Draw: every page from the top-level one up, then the cursor.
+void MgmPageStack::Draw()
 {
-    INT Index = Entries.size();
-    while (Index > 0 && Priority < Entries[Index - 1].Priority)
-        --Index;
-
-    bTopLevel = bTopLevel || Entries.empty();
-    if (bActive) {
-        if (bTopLevel) {
-            for (INT i = Index - 1; i >= TopLevelIndex; --i)
-                Entries[i].Page->Deactivate();
-        } else {
-            for (INT i = Index - 1; i >= TopLevelIndex; --i)
-                Entries[i].Page->PagePushed(Page);
-        }
-    }
-
-    Entries.insert(Entries.begin() + Index, MgmPageStackEntry(Page, bTopLevel, Priority));
-    if (bTopLevel && Index > TopLevelIndex)
-        TopLevelIndex = Index;
-    if (bActive)
-        Page->Activate();
-    if (bPlayOnShow) {
-        Page->SetTime(0.0f, true);
-        Page->SetPlaying(true);
-    }
-    Page->UpdateMouse(MgmMouseEvent(0, MousePosition));
+    GMgmRenderState->ResetDepth();
+    GMgmRenderState->unk_1e0 = -1;
+    for (DWORD i = TopLevelIndex; i < Entries.size(); ++i)
+        Entries[i].Page->Render();
+    if (!Entries.empty())
+        Entries.back().Page->DrawCursor(MousePosition);
 }
 
+// MgmPageStack::KeyDown
+bool MgmPageStack::KeyDown(const MgmKeyEvent &Event)
+{
+    if (Entries.empty())
+        return false;
+    return Entries.back().Page->KeyDown(Event);
+}
+
+// MgmPageStack::KeyUp
+bool MgmPageStack::KeyUp(const MgmKeyEvent &Event)
+{
+    if (Entries.empty())
+        return false;
+    return Entries.back().Page->KeyUp(Event);
+}
+
+// MgmPageStack::Tick
+void MgmPageStack::Tick(FLOAT DeltaSeconds)
+{
+    for (DWORD i = TopLevelIndex; i < Entries.size(); ++i)
+        Entries[i].Page->Tick(DeltaSeconds);
+}
+
+// MgmPageStack::PopPage
 void MgmPageStack::PopPage(bool bAll, signed char MaxPriority)
 {
     bool bRemovedTopLevel = false;
@@ -72,4 +78,34 @@ void MgmPageStack::PopPage(bool bAll, signed char MaxPriority)
     }
     if (!Entries.empty())
         Entries.back().Page->UpdateMouse(MgmMouseEvent(0, MousePosition));
+}
+
+// MgmPageStack::PushPage
+void MgmPageStack::PushPage(MgmPage *Page, bool bTopLevel, signed char Priority)
+{
+    INT Index = Entries.size();
+    while (Index > 0 && Priority < Entries[Index - 1].Priority)
+        --Index;
+
+    bTopLevel = bTopLevel || Entries.empty();
+    if (bActive) {
+        if (bTopLevel) {
+            for (INT i = Index - 1; i >= TopLevelIndex; --i)
+                Entries[i].Page->Deactivate();
+        } else {
+            for (INT i = Index - 1; i >= TopLevelIndex; --i)
+                Entries[i].Page->PagePushed(Page);
+        }
+    }
+
+    Entries.insert(Entries.begin() + Index, MgmPageStackEntry(Page, bTopLevel, Priority));
+    if (bTopLevel && Index > TopLevelIndex)
+        TopLevelIndex = Index;
+    if (bActive)
+        Page->Activate();
+    if (bPlayOnShow) {
+        Page->SetTime(0.0f, true);
+        Page->SetPlaying(true);
+    }
+    Page->UpdateMouse(MgmMouseEvent(0, MousePosition));
 }

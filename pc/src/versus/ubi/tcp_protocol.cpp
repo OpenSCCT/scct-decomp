@@ -123,6 +123,13 @@ bool clTCPProtocol::Close()
     return true;
 }
 
+// clTCPProtocol::GetAddress: the local address and port of the connection.
+bool clTCPProtocol::GetAddress( unsigned int* Address, unsigned short* Port )
+{
+    Socket.GetLocalAddress( Address, Port );
+    return true;
+}
+
 // clTCPProtocol::Connect
 bool clTCPProtocol::Connect( unsigned int Address, unsigned short Port )
 {

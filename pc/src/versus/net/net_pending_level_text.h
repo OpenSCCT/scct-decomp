@@ -12,6 +12,11 @@
 #include "../core/name.h"
 #include "../core/archive.h"
 #include "../service/travel_globals.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/string_compare.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -26,45 +31,11 @@ inline INT appAtoi(const TCHAR *Text) { return _wtoi(Text); }
 
 enum { INDEX_NONE = -1 };
 
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    TArray(const TArray &Other);
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    const T &operator()(INT Index) const { return ((T *)Data)[Index]; }
-    void Remove(INT Index, INT Count = 1);
-};
-
 #include "../core/name_table.h"
 #include "../core/file_manager.h"
 #include "../object/object.h"
+#include "../engine/url.h"
+#include "../service/travel_classes.h"
 
 template <class T> void TArray<T>::Remove(INT Index, INT Count)
 {
@@ -78,43 +49,6 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-class FString : public FArray {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(INT Count, const TCHAR *Text);
-    ~FString();
-    FString &operator=(const TCHAR *Other);
-    FString &operator+=(const TCHAR *Text);
-    UBOOL operator==(const TCHAR *Other) const;
-    UBOOL operator!=(const FString &Other) const { return appStricmp(**this, *Other) != 0; }
-    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-    FString Left(INT Count) const;
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-};
-
-// The address of a level: protocol://host:port/map?option#portal
-class FURL {
-public:
-    FString         Protocol;       // +0x00
-    FString         Host;           // +0x0c
-    INT             Port;           // +0x18
-    FString         Map;            // +0x1c
-    TArray<FString> Op;             // +0x28
-    FString         Portal;         // +0x34
-    INT             Valid;          // +0x40
-
-    static FString DefaultProtocol;
-    static FString DefaultHost;
-    static INT     DefaultPort;
-
-    FURL(const FURL &Other);
-    ~FURL();
-    FString String(UBOOL bFullyQualified = 0) const;
-};
-
 
 class UClass;
 class UFunction;
@@ -233,16 +167,6 @@ public:
     virtual void SetProgress(const TCHAR *Title, const TCHAR *Text, FLOAT Seconds);     // +0xa4
 };
 
-// Who hears about new connections. Slot names follow what the retail tables hold.
-class FNetworkNotify {
-public:
-    virtual INT NotifyAcceptingConnection();
-    virtual void NotifyAcceptedConnection(UNetConnection *Connection);
-    virtual UBOOL NotifyAcceptingChannel(void *Channel);
-    virtual class ULevel *NotifyGetLevel();
-    virtual void NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text);
-};
-
 class ULevelBase : public UObject, public FNetworkNotify {
 public:
     BYTE        unk_2c[0xec - 0x2c];
@@ -274,18 +198,6 @@ public:
         Parms.Reason = Reason;
         ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN), &Parms);
     }
-};
-
-// Contacts a host for a player who wants to travel there.
-class FTravelLauncher {
-public:
-    bool ReceivedText(UNetConnection *From, const TCHAR *Text);
-};
-
-// Answers the players who ask the host to be let in.
-class FTravelListener {
-public:
-    bool ReceivedText(const TCHAR *ServerURL, UNetConnection *From, const TCHAR *Text);
 };
 
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);

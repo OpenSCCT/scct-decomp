@@ -3,6 +3,12 @@
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
 #include "windows_file_manager.h"
+#include "containers.h"
+#include "array_construct.h"
+#include "array_free.h"
+#include "array_copy.h"
+#include "array_destroy.h"
+#include "array_assign.h"
 
 // Work item 0043 (LTCG retry): Versus RVA 0xa4f0-0xa725.
 // FFileManagerWindows directory helpers (UE2 FFileManagerWindows.h):
@@ -61,65 +67,6 @@ ANSICHAR *winToANSI(ANSICHAR *ACh, const TCHAR *InUCh, INT Count);
 extern const TCHAR FString_AssignTag[];        // L"FString::=" 0x10c1092c
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);             // RVA 0x4550
-    void Remove(INT Index, INT Count, INT ElementSize); // RVA 0x119c0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    TArray(const TArray &Other) : FArray(Other.ArrayNum, sizeof(T))
-    {
-        ArrayNum = 0;
-        for (INT i = 0; i < Other.ArrayNum; i++)
-            new (*this) T(((T *)Other.Data)[i]);
-    }
-    ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1);
-    void Empty(INT Slack = 0);
-    TArray &operator=(const TArray &Other)
-    {
-        if (this != &Other)
-        {
-            Empty(Other.ArrayNum);
-            for (INT i = 0; i < Other.ArrayNum; i++)
-                new (*this) T(Other(i));
-        }
-        return *this;
-    }
-};
-
 template <class T> void TArray<T>::Remove(INT Index, INT Count)
 {
     for (INT i = Index; i < Index + Count; i++)
@@ -140,16 +87,6 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString() {}
-    FString(const FString &Other); // RVA 0x4640
-    FString(const TCHAR *In);      // RVA 0x46c0
-    ~FString();                    // RVA 0x48b0
-    FString &operator=(const TCHAR *Other); // RVA 0x4750
-};
 
 // RVA 0x4750, defined so the link gives it its register convention (matched
 // separately; see the brief's worked example).

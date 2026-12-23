@@ -5,8 +5,7 @@
 #include "../actor/game_replication_info.h"
 #include "../object/property_core.h"
 #include "net_channel.h"
-
-enum ENetRole { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy, ROLE_Authority };
+#include "../actor/net_role.h"
 
 template<class T> inline T *FindObjectFast(UObject *Outer, FName Package, FName Group, FName Name, UBOOL ExactClass)
 {

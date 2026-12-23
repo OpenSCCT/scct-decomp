@@ -10,6 +10,7 @@
 #include "../core/mem_stack.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "actor_types.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -48,14 +49,6 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
 
 class UFunction;
 class AActor;
-
-struct FActorLink
-{
-    AActor *Actor;
-    FActorLink *Next;
-    FActorLink(AActor *InActor, FActorLink *InNext)
-        : Actor(InActor), Next(InNext) {}
-};
 
 class ULevel
 {

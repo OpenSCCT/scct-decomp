@@ -5,6 +5,7 @@
 #include "../math/fast_math_tables.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -102,7 +103,6 @@ __declspec(noinline) void SerializeMovement_dfab0(FArchive& Ar, FRotator& Rotati
     }
 }
 
-
 // RVA 0xdfb30: neutral names; the node and its link share the UObject flag
 // word at +0x1c (bit 1 tested on the link, bit 23 = pending, bit 31 cleared
 // on relink). Index at +4 compared against INDEX_NONE.
@@ -144,14 +144,6 @@ __declspec(noinline) UBOOL RelinkNode_dfb30(UnnamedNode_dfb30* Node)
 enum EConnectionState { USOCK_Invalid = 0, USOCK_Closed = 1, USOCK_Pending = 2, USOCK_Open = 3 };
 
 // FArray from Unreal Engine 2; Remove is retail 0x109119c0.
-class FArray
-{
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
 
 class UChannel;
 class UNetConnection

@@ -7,23 +7,16 @@
 // math/interpolation.cpp and math/quaternion.cpp.
 #define VERSUS_COORDS_COPY_INLINE
 #include "skeletal_pose_types.h"
+#include "../math/core_math.h"
 
 extern "C" double __cdecl cos(double);
 extern "C" double __cdecl fabs(double);
 extern "C" double __cdecl atan2(double, double);
 #pragma intrinsic(cos, fabs, atan2)
 
-extern const FVector &GMath_UnitY;
-extern const FVector &GMath_UnitZ;
-
 #define PI 3.1415926535897932f
 
 inline FLOAT Square(FLOAT Value) { return Value * Value; }
-
-inline FVector operator*(FLOAT Scale, const FVector &V)
-{
-    return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
-}
 
 inline FLOAT FTriple(const FVector &X, const FVector &Y, const FVector &Z)
 {

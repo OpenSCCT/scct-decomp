@@ -5,21 +5,12 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../object/field.h"
-
+#include "../core/containers.h"
 
 class UClass;
 class UState;
 class UPackageMap;
 struct FFrame;
-
-template <class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
 
 enum { CPF_Config = 0x4000 };
 enum { LOAD_NoWarn = 0x2, LOAD_Quiet = 0x2000 };

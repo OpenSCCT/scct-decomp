@@ -6,11 +6,6 @@
 #include "../build.h"
 #include "interface.h"
 
-enum {
-    D3DUSAGE_WRITEONLY = 8,
-    D3DUSAGE_SOFTWAREPROCESSING = 0x10
-};
-
 // The list of the device's cache that holds an id.
 inline INT GetResourceHashIndex(QWORD CacheId)
 {

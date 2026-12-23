@@ -9,68 +9,14 @@
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "../core/config_cache.h"
+#include "../core/containers.h"
+#include "url.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() : FArray() {}
-    ~TArray();
-};
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const TCHAR *Other);
-};
-
 FArchive &operator<<(FArchive &Ar, FString &S);
 FArchive &operator<<(FArchive &Ar, TArray<FString> &A);
-
-class FURL {
-public:
-    FString Protocol;
-    FString Host;
-    INT Port;
-    FString Map;
-    TArray<FString> Op;
-    FString Portal;
-    INT Valid;
-
-    static FString DefaultProtocol;
-    static FString DefaultProtocolDescription;
-    static FString DefaultName;
-    static FString DefaultMap;
-    static FString DefaultLocalMap;
-    static FString DefaultHost;
-    static FString DefaultPortal;
-    static FString DefaultMapExt;
-    static FString DefaultSaveExt;
-    static INT DefaultPort;
-
-    FURL(const TCHAR *LocalFilename = 0);
-    static void StaticInit();
-    static void StaticExit();
-    friend FArchive &operator<<(FArchive &Ar, FURL &U);
-};
 
 // 0x1331f0: FURL::StaticInit
 void FURL::StaticInit()
@@ -137,7 +83,7 @@ FURL::FURL(const TCHAR *LocalFilename)
 // Exact retail body of FString::operator=(const TCHAR *) (core/string_operators.cpp).
 __declspec(noinline) FString &FString::operator=(const TCHAR *Other)
 {
-    if (Other != Data) {
+    if (Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) {
                 ArrayNum = 0;

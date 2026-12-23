@@ -91,13 +91,13 @@ UBOOL USystem::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
         INT i;
         INT Num = Directories.ArrayNum;
         for (i = 0; i < Directories.ArrayNum; i++)
-            List[i] = &Directories.Data[i];
+            List[i] = &Directories(i);
         qsort(List, Num, sizeof(List[0]), CompareStrings);
         for (i = 0; i < Num; i++)
             Ar.Logf(L"[%s]", *List[i]);
         Num = Files.ArrayNum;
         for (i = 0; i < Files.ArrayNum; i++)
-            List[i] = &Files.Data[i];
+            List[i] = &Files(i);
         qsort(List, Num, sizeof(List[0]), CompareStrings);
         for (i = 0; i < Num; i++)
             Ar.Logf(L"%s", *List[i]);

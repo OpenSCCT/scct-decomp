@@ -4,19 +4,13 @@
 #include "sound_destroy.h"
 
 // The object table, 0x4ba0
-__declspec(noinline) FObjectArray *GetObjectArray()
+__declspec(noinline) TArray<UObject *> *GetObjectArray()
 {
     return &GObjObjects;
 }
 
-// FObjectArray::operator(), 0xac2d0
-__declspec(noinline) UObject *&FObjectArray::operator()(INT i)
-{
-    return ((UObject **)Data)[i];
-}
-
 // The iterator's plain constructor, 0xc700
-__declspec(noinline) void FObjectIteratorBase::Init(FObjectArray *InObjects, INT InIndex)
+__declspec(noinline) void FObjectIteratorBase::Init(TArray<UObject *> *InObjects, INT InIndex)
 {
     Objects = InObjects;
     Index = InIndex;
@@ -59,18 +53,18 @@ void Driver_SoundDestroyCallees(USound *Sound, USound *Other, FObjectIteratorBas
 {
     RemoveListedSound(Sound);
     RemoveListedSound(Other);
-    Sound->SubSoundWeights.Empty();
-    Other->SubSoundWeights.Empty(3);
-    FObjectArray *Objects = GetObjectArray();
+    EmptyWeights(Sound->SubSoundWeights, 0);
+    EmptyWeights(Other->SubSoundWeights, 3);
+    TArray<UObject *> *Objects = GetObjectArray();
     FObjectIteratorBase It;
     It.Init(Objects, 0);
     Escape(&It);
     if (It)
         Escape(0);
-    It.Init(&Other->SubSounds, 5);
+    It.Init((TArray<UObject *> *)&Other->SubSounds, 5);
     Escape(&It);
     Escape((*Objects)(It.Index));
-    Escape(Other->SubSounds.FObjectArray::operator()(It.Index + 1));
+    Escape(&Other->SubSounds(It.Index + 1));
     if (*Place)
         Escape(GetObjectArray());
 }

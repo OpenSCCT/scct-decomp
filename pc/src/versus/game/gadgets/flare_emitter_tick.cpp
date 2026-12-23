@@ -5,17 +5,12 @@
 // out, as only direct calls are made here.
 #include "../../build.h"
 #include "../../../unreal_types.h"
+#include "../../actor/actor_types.h"
 
 template<class T> inline T Max(const T A, const T B)
 {
     return A >= B ? A : B;
 }
-
-enum ELevelTick {
-    LEVELTICK_TimeOnly = 0,
-    LEVELTICK_ViewportsOnly = 1,
-    LEVELTICK_All = 2
-};
 
 class ALevelInfo {
 public:

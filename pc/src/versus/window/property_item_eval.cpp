@@ -1,8 +1,8 @@
 // property_item_eval.cpp -- the value of an equation typed into a property's line
 //
 // The functions stand in binary order. No evidence is on file for the names Eval, SubEval, GrabChar
-// and Val or for their parameters, and a review recognised them as spellings of the licensed engine.
-// They were not made up from what the functions do, whatever the unit records say.
+// and Val or for their parameters, and a review recognised them as spellings of the licensed
+// engine. They were not made up from what the functions do, whatever the unit records say.
 #include "property_items.h"
 
 extern "C" double __cdecl sqrt(double Value);

@@ -5,35 +5,13 @@
 #include "../core/name.h"
 #include "../classes/object_globals.h"
 #include "../lib/crt/kept_text.h"
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscat(TCHAR* Dest, const TCHAR* Src);
 INT appSprintf(TCHAR* Dest, const TCHAR* Fmt, ...);
 
-template<class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
-};
-
 #include "../core/name_table.h"
 #include "object.h"
-
-class FString {
-public:
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const TCHAR* In);                         // RVA 0x46c0
-    ~FString();                                       // RVA 0x48b0
-    FString& operator=(const FString& Other);         // RVA 0x4800
-    FString operator+(const TCHAR* Str) const;        // RVA 0x4990
-    FString operator+(const FString& Str) const;      // RVA 0xca00
-protected:
-    TCHAR* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 // Was a function-local static result buffer.
 

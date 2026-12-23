@@ -6,6 +6,8 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/string_compare.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 
@@ -21,34 +23,6 @@ class UClass;
 class UStruct;
 
 #define RESULT_DECL void *const Result
-
-class FArray
-{
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString() {}
-    ~FString();
-
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : (const TCHAR *)L""; }
-    UBOOL operator==(const FString &Other) const { return appStricmp(**this, *Other) == 0; }
-};
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];

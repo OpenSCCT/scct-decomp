@@ -7,13 +7,14 @@
 #define CPF_00020000 0x20000
 #define CPF_00000040 0x40
 
+// operator new
 inline void *operator new(unsigned int Size)
 {
     return GMalloc->Malloc(Size, L"new");
 }
 void operator delete(void *Object);
 
-// FRect::operator+, a unit of math/rect_add.cpp. The compiler expands it here.
+// FRect::operator+, as in math/rect_add.cpp
 inline FRect FRect::operator+(const FRect &R) const
 {
     return FRect(Min + R.Min, Max + R.Max);

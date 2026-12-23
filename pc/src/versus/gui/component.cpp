@@ -4,6 +4,10 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../input/input_keys.h"
+#include "../sound/audio_subsystem.h"
+#include "../math/core_math.h"
 
 enum EMenuState
 {
@@ -12,41 +16,6 @@ enum EMenuState
     MSAT_Focused  = 2,
     MSAT_Pressed  = 3,
     MSAT_Disabled = 4,
-};
-
-enum EInputKey
-{
-    IK_Tab = 9,
-};
-
-enum EInputAction
-{
-    IST_Press  = 1,
-    IST_Repeat = 2,
-};
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-class FString : public FArray
-{
-public:
-    FString()
-    {
-        Data = 0;
-        ArrayNum = 0;
-        ArrayMax = 0;
-    }
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    static FString __cdecl Printf(const TCHAR *Fmt, ...);
 };
 
 class UClass;
@@ -72,41 +41,6 @@ public:
 
 extern DOUBLE __cdecl appSeconds();
 extern DOUBLE MouseReleased_LastClickTime; // static DOUBLE inside MouseReleased (0x10c91238)
-extern INT GSoundParam_ccacc0;
-
-class UAudioSubsystem
-{
-public:
-    virtual void VSlot00();
-    virtual void VSlot01();
-    virtual void VSlot02();
-    virtual void VSlot03();
-    virtual void VSlot04();
-    virtual void VSlot05();
-    virtual void VSlot06();
-    virtual void VSlot07();
-    virtual void VSlot08();
-    virtual void VSlot09();
-    virtual void VSlot10();
-    virtual void VSlot11();
-    virtual void VSlot12();
-    virtual void VSlot13();
-    virtual void VSlot14();
-    virtual void VSlot15();
-    virtual void VSlot16();
-    virtual void VSlot17();
-    virtual void VSlot18();
-    virtual void VSlot19();
-    virtual void VSlot20();
-    virtual void VSlot21();
-    virtual void VSlot22();
-    virtual void VSlot23();
-    virtual void VSlot24();
-    virtual void VSlot25();
-    virtual void VSlot26();
-    virtual void VSlot27();
-    virtual void PlaySound(void *Actor, INT Id, USound *Sound, INT Location, FLOAT Volume, FLOAT Radius, FLOAT Pitch, INT Flags, FLOAT FadeDuration, FLOAT Priority, INT Channel); // +0x70
-};
 
 class UEngine
 {
@@ -178,7 +112,7 @@ void UGUIController::PlaySound(USound *Sound)
         ViewportOwner->Actor->XLevel->Engine->Audio)
     {
         ViewportOwner->Actor->XLevel->Engine->Audio->PlaySound(
-            0, 0, Sound, GSoundParam_ccacc0, 1.0f, 4096.0f, 1.0f, 0x10, 0.0f, 0.0f, -1);
+            0, 0, Sound, GMath_Zero, 1.0f, 4096.0f, 1.0f, 0x10, 0.0f, 0.0f, -1);
     }
 }
 
@@ -557,7 +491,7 @@ UBOOL UGUIComponent::NativeKeyEvent(BYTE &iKey, BYTE &State, FLOAT Delta)
     if (WinLeft == 0.f)
         WinLeft = ActualLeft();
 
-    if (iKey == IK_Tab && Controller->CtrlPressed && (State == IST_Press || State == IST_Repeat))
+    if (iKey == IK_Tab && Controller->CtrlPressed && (State == IST_Press || State == IST_Hold))
     {
         if (Controller->ShiftPressed)
         {

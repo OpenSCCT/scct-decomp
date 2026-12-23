@@ -93,6 +93,7 @@ __declspec(noinline) void UProxyBitmapMaterial::SetTextureInterface(FTexture *Te
 }
 
 #include "../math/plane_array.h"
+#include "../engine/stats_data.h"
 
 // UnnamedPlaneArray_68dc0::Reset, 0x68dc0
 __declspec(noinline) void UnnamedPlaneArray_68dc0::Reset()
@@ -108,11 +109,6 @@ struct FStatsScope {
 
     FStatsScope(void *InObject) : Object(InObject) { Escape(Object); }
     ~FStatsScope() { Escape(Object); }
-};
-
-class FStats {
-public:
-    void Render(UViewport *Viewport, UEngine *Engine);
 };
 
 // FAKEMATCH: the original is FStats::Render, 0xce3f0, which prints the statistics. Like it, this

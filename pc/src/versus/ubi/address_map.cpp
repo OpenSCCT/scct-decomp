@@ -24,8 +24,3 @@ LobbyServerAddress& AddAddress( UbiAddressMap& Addresses, const int& Id )
     return Addresses[Id];
 }
 
-// CountUsers: how many numbers a list holds.
-int CountUsers( const ExtAlloc::list<int>& Users )
-{
-    return Users.size();
-}

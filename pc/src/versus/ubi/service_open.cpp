@@ -4,7 +4,7 @@
 
 #include "services.h"
 
-// CCurMessage::CCurMessage: recorded from ubi/connection.cpp and repeated here. The exception
+// CCurMessage::CCurMessage: the same as in connection.cpp. The exception
 // states of OnMessage01 show that the compiler had seen a constructor like it before.
 CCurMessage::CCurMessage( unsigned char InType, const clDataList* InData, int InServerId )
 {
@@ -48,7 +48,7 @@ bool ServiceClient::OnMessage01( unsigned char* Result, int* Error )
     if ( !Answer.GetList( &Values, 1 ) ) {
         return false;
     }
-    if ( *Result == ResultFailed ) {
+    if ( *Result == MESSAGE_FAILURE ) {
         if ( !Values.GetText( Name, 1 ) ) {
             return false;
         }

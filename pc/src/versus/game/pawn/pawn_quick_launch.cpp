@@ -1,3 +1,4 @@
+// pawn_quick_launch.cpp -- the pawn's animation when it launches a gadget at once
 #include "pawn_action_events.h"
 
 class USkeletalMeshInstance {

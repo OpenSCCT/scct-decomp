@@ -1,5 +1,6 @@
 // uv_stream.cpp -- constructor of a static mesh's texture coordinate stream
 #include "../object/cache_ids.h"
+#include "../core/containers.h"
 
 typedef int INT;
 typedef unsigned long DWORD;
@@ -16,15 +17,6 @@ inline unsigned __int64 MakeCacheId(INT Kind)
 
 struct FStaticMeshUV {
     FLOAT U, V;
-};
-
-template <class T> class TArray {
-public:
-    TArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-
-    T  *Data;
-    INT ArrayNum;
-    INT ArrayMax;
 };
 
 #pragma pack(push, 4)

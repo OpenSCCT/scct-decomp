@@ -4,44 +4,9 @@
 // arguments that supplies it. The compiler writes one, and 0x10a6b0 is it.
 #include "memory_allocator.h"
 #include "archive_bytes.h"
-
-class FArray {
-public:
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray(INT InNum) : FArray(InNum, sizeof(T)) {}
-};
-
-class FLazyLoader {
-public:
-    FLazyLoader() : SavedAr(0), SavedPos(0) {}
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-
-    FArchive *SavedAr;
-    INT SavedPos;
-};
-
-template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {
-public:
-    __declspec(noinline) TLazyArray(INT InNum = 0) : TArray<T>(InNum) {}
-    ~TLazyArray();                      // 0xa8df0 for bytes
-    void Load();
-    void Unload();
-};
+#include "containers.h"
+#include "array_construct.h"
+#include "lazy_array.h"
 
 // The two mips of a stored page of light maps, whose constructor is 0x10a5c0.
 struct FLightMapMips {

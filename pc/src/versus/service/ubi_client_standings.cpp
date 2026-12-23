@@ -38,7 +38,7 @@ void FUbiClient::AddMatchResult(INT Ladder, const FUbiMatchResult *Result)
 // FUbiClient::UpdateHostStanding: puts the host's level and reliability in the room's description.
 void FUbiClient::UpdateHostStanding()
 {
-    if (State == 4) {
+    if (State == UBISTATE_Hosting) {
         bool bChanged = false;
         INT Level = Standings[0].Level;
         if (Level < 0)
@@ -64,7 +64,8 @@ void FUbiClient::UpdateHostStanding()
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_Standings(FUbiClient *Client, FUbiStandingAnswer *Answer, FUbiMatchResult *Result, INT I)
+void Driver_Standings(FUbiClient *Client, FUbiStandingAnswer *Answer, FUbiMatchResult *Result,
+    INT I)
 {
     Client->ReadStanding(Answer);
     Client->AddMatchResult(I, Result);

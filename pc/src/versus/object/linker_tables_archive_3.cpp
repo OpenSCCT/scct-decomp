@@ -10,19 +10,11 @@
 #include "../core/integer_types.h"
 #include "../core/archive.h"
 #include "../core/name.h"
+#include "../core/containers.h"
 
 class UObject;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-template <class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
-};
 
 #include "../core/name_table.h"
 

@@ -50,7 +50,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FString &Text)
             GMalloc->Free(Text.Data);
             Text.Data = 0;
         } else if (Text.Data)
-            static_cast<FReallocArray &>(static_cast<FArray &>(Text)).Realloc(sizeof(TCHAR));
+            static_cast<FReallocArray &>(static_cast<FArray &>(Text)).FArray::Realloc(sizeof(TCHAR));
         if (SaveNum >= 0) {
             if (Ar.Ver() >= VER_ScrambledText) {
                 for (i = 0; i < Text.Num(); i++) {

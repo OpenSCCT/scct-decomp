@@ -3,20 +3,10 @@
 #include "../../unreal_types.h"
 #include "app_memzero.h"
 #include "memory_allocator.h"
+#include "containers.h"
 
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src,
                                                        unsigned int Count);
-
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void InsertZeroed(INT Index, INT Count, INT ElementSize);
-};
 
 // FArray::Insert (0x4450), defined here so that the link gives it the convention of the
 // executable. It is compared on its own elsewhere.

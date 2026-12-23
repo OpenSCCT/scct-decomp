@@ -1,33 +1,9 @@
-// Work item w3 0136: Versus RVA 0xc0d80-0xc0ef4.
-// Array helpers from an LTCG object (custom calling conventions):
-//  0xc0d80  FSArray-style Add for 0x30-byte elements (this in ESI, Count in EAX)
-//  0xc0de0  TArray<T>::Empty for a 0x68-byte element with a virtual destructor
-//  0xc0e20  TArray<T>::~TArray for a trivial 0x28-byte element
-//  0xc0e90  TArray<T>::~TArray for a trivial 0x40-byte element
-// Element types are unnamed (neutral names); the "FSArray" allocation tags
-// come from retail strings.
+// skeletal_arrays.cpp -- arrays of coordinate systems, motion chunks, tracks and bones
+
 #include "../build.h"
 #include "../core/memory_allocator.h"
-
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Empty(INT ElementSize, INT Slack);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
+#include "../core/containers.h"
+#include "../core/array_free.h"
 
 // Small array (Data, Num) with exact-size allocation; element of 0x30 bytes.
 struct UnnamedElement_c0d80 { INT unk_0[12]; };
@@ -40,7 +16,6 @@ public:
     INT Add(INT Count);
 };
 
-// RVA 0xc0d80
 __declspec(noinline) INT FSArray_c0d80::Add(INT Count)
 {
     INT Index = ArrayNum;
@@ -67,7 +42,6 @@ public:
     void Empty(INT Slack);
 };
 
-// RVA 0xc0de0
 __declspec(noinline) void TArray_c0de0::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)

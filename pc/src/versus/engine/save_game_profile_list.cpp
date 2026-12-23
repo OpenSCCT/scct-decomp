@@ -12,7 +12,7 @@ void UPCSaveGameDevice::GetProfileList()
 {
     TCHAR Pattern[256];
     appSprintf(Pattern, L"*.ini");
-    Profiles.Empty();
+    Profiles.Empty(0);
 
     TCHAR Name[400] = L"";
     wcscat(Name, GProfileDirectory);
@@ -42,7 +42,7 @@ void Escape(void *Place);
 void Driver_Empty(TArray<FString> &A, TArray<FString> &B)
 {
     Escape(&GMalloc);
-    A.Empty();
+    A.Empty(0);
     B.Empty(4);
 }
 

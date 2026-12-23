@@ -5,6 +5,7 @@
 // follows RVA 0x177e0 as far as its parameters are read.
 #include "class_serialize.h"
 #include "../core/archive.h"
+#include "field.h"
 #include "field_iterator.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
@@ -58,12 +59,6 @@ inline FArchive &operator<<(FArchive &Ar, FDependency &Dependency)
     }
 SERIALIZE_ARRAY(FDependency)
 SERIALIZE_ARRAY(FName)
-
-class UField : public UObject {
-public:
-    UField *SuperField;
-    UField *Next;
-};
 
 class UProperty : public UField {
 public:

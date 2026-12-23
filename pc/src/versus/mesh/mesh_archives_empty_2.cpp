@@ -1,16 +1,10 @@
-// Work item 0313 (RVA 0x85d90-0x85e6d): two TArray template instances (UE2
-// UnTemplate.h), both LTCG code.
-//   0x85d90 TArray<UnnamedElement_85d90>::Empty(INT Slack): `this` in ESI,
-//           ret 4. The element is 0x5c bytes with an out-of-line destructor
-//           (0x861a0, takes `this` on the stack); its real type is unknown.
-//   0x85dd0 operator<<(FArchive&, TArray<INT>&): archive in EAX, array in
-//           EBX. Elements are 4-byte values serialized with Ar.Serialize(&V,4)
-//           (FArchive slot 1); the compact-index serializer is 0x1ea40
-//           (archive in ESI, index in EDI).
+// mesh_archives_empty_2.cpp -- the list of a mesh's sections, and an array of integers in a package
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/archive.h"
-
+#include "../core/containers.h"
+#include "../core/array_count.h"
 
 #pragma pack(push, 4)
 
@@ -20,29 +14,12 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray
+template<class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);        // 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    __declspec(noinline) void Empty(INT Slack)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
-
-};
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~T();
+    FArray::Empty(sizeof(T), Slack);
+}
 
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
@@ -67,8 +44,7 @@ template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
     return Ar;
 }
 
-// RVA 0x1ea40 (Core UnCorSc.cpp); defined so the link gives it its LTCG
-// convention (archive in ESI, index in EDI).
+// The compact index of an archive. The link settles its calls from this body.
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.IsSaving()) {
@@ -110,9 +86,7 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-// Neutral names: a 0x5c-byte element whose destructor (0x861a0, `this` on
-// the stack, exception frame) destroys a member at +0x44 (destructor 0x90c4e0)
-// and then a member at +0x1c (destructor 0xaee510).
+// The section's two parts that have destructors: its vertex stream and its index buffer.
 struct UnnamedMember1c_85d90
 {
     BYTE Body[0x28];
@@ -133,8 +107,7 @@ struct UnnamedElement_85d90
     __declspec(noinline) ~UnnamedElement_85d90();
 };
 
-// RVA 0x861a0 (work item 0315; defined here only so the link gives it its
-// stack-this LTCG convention, not verified in this item).
+// Defined here for the link; mesh/mesh_archives_get_abs_max.cpp has the unit.
 UnnamedElement_85d90::~UnnamedElement_85d90()
 {
 }

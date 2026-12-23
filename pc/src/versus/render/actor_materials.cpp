@@ -1,12 +1,7 @@
 // actor_materials.cpp -- whether an actor's materials all allow drawing it unsorted
 #include "../math/engine_math.h"
 #include "../actor/actor_members.h"
-
-enum EDrawType {
-    DT_Mesh = 2,
-    DT_StaticMesh = 8,
-    DT_SoftBody = 13
-};
+#include "../actor/draw_type.h"
 
 class UMaterial : public UObject {
 public:

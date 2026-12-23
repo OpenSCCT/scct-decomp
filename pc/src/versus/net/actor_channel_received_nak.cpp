@@ -5,35 +5,8 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
-
-
-class FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (!Data)
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-            else
-                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-        return Index;
-    }
-
-protected:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    INT AddUniqueItem(const T &Item);
-};
+#include "../core/containers.h"
+#include "../core/array_add.h"
 
 // TArray<T>::AddUniqueItem, 0xc9bb0
 template <class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &Item)
@@ -42,7 +15,7 @@ template <class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &It
     for (Index = 0; Index < Num(); Index++)
         if ((*this)(Index) == Item)
             return Index;
-    Index = Add(1, sizeof(T));
+    Index = FArray::Add(1, sizeof(T));
     (*this)(Index) = Item;
     return Index;
 }

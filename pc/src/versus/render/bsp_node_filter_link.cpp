@@ -1,8 +1,6 @@
-// bsp_node_filter_link.cpp -- link context for render/bsp_node_filter.cpp: the functions it
-// calls, so that link-time code generation gives them the retail register conventions. The other
-// callees come from render/level_draw.cpp, math/convex_volume.cpp, render/mirror_scene_node.cpp,
-// math/global_math_sincos.cpp, render/scene_render_memory.cpp and the _matrix, _volume and
-// _section files next to this one.
+// bsp_node_filter_link.cpp -- The other callees come from render/level_draw.cpp,
+// math/convex_volume.cpp, render/mirror_scene_node.cpp, math/global_math_sincos.cpp,
+// render/scene_render_memory.cpp and the _matrix, _volume and _section files next to this one.
 #include "bsp_node_filter.h"
 #include "../core/core_globals.h"
 
@@ -10,7 +8,7 @@ INT Sink(INT A, INT B, INT C, INT D);
 
 enum { OUTCODE_Inside = 1, OUTCODE_Outside = 2 };
 
-// operator new on a memory stack, 0x9e4d0
+// operator new on a memory stack
 __declspec(noinline) void *operator new(unsigned int Size, FMemStack &Mem, INT Count, INT Align)
 {
     return Mem.PushBytes(Size * Count, Align);
@@ -43,7 +41,8 @@ __declspec(noinline) UBOOL FZoneVisibility::FilterSphere(const FSphere &Sphere) 
     return Visible;
 }
 
-// FAKEMATCH: the original FConvexVolume::SphereCheck (0x110e00) tests four planes at a time with SSE
+// FAKEMATCH: the original FConvexVolume::SphereCheck (0x110e00) tests four planes at a time with
+// SSE
 __declspec(noinline) BYTE FConvexVolume::SphereCheck(const FSphere &Sphere) const
 {
     __declspec(align(16)) FLOAT LocalBuf[8];

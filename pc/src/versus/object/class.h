@@ -2,7 +2,7 @@
 #ifndef VERSUS_OBJECT_CLASS_H
 #define VERSUS_OBJECT_CLASS_H
 
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "field_unmerged.h"
 
 // Core.Class: 0x114 bytes, 34 virtual functions

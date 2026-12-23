@@ -18,6 +18,11 @@
 #include "ds_audio_voice.h"
 #include "../math/core_math.h"
 #include "sound_request.h"
+#include "../core/lazy_array.h"
+#include "../actor/actor_types.h"
+#include "../actor/chatter_state.h"
+#include "../lib/directx/directsound_3d.h"
+#include "audio_subsystem.h"
 
 extern "C" double sqrt(double X);
 
@@ -251,13 +256,6 @@ public:
 class ALevelInfo : public AZoneInfo {
 };
 
-// Where a point is in the level's tree.
-struct FPointRegion {
-    AZoneInfo *Zone;
-    INT        iLeaf;
-    BYTE       ZoneNumber;              // +0x8
-};
-
 class UModel {
 public:
     FPointRegion PointRegion(AZoneInfo *Zone, const FVector &Location) const;   // RVA 0x143370
@@ -337,21 +335,6 @@ public:
 
 struct FSoundSequence;
 
-// The sound object, as far as the subsystem reads it.
-class FLazyLoader {
-public:
-    virtual void Load() = 0;
-    FArchive *SavedAr;
-    INT       SavedPos;
-};
-
-// An array that is read from its package when it is needed.
-template<class T> class TLazyArray : public FLazyLoader, public TArray<T> {
-public:
-    void Load();
-    void Unload();                      // RVA 0xf4860
-};
-
 class USound : public UObject {
 public:
     virtual ~USound();
@@ -385,54 +368,6 @@ struct FSoundSequence {
     DOUBLE  EndTime;                    // +0x2c
 };
 #pragma pack(pop)
-
-struct IDirectSound3DBuffer : public IUnknown {
-    virtual HRESULT __stdcall GetAllParameters(void *Parameters) = 0;
-    virtual HRESULT __stdcall GetConeAngles(DWORD *Inside, DWORD *Outside) = 0;
-    virtual HRESULT __stdcall GetConeOrientation(FVector *Orientation) = 0;
-    virtual HRESULT __stdcall GetConeOutsideVolume(LONG *Volume) = 0;
-    virtual HRESULT __stdcall GetMaxDistance(FLOAT *Distance) = 0;
-    virtual HRESULT __stdcall GetMinDistance(FLOAT *Distance) = 0;
-    virtual HRESULT __stdcall GetMode(DWORD *Mode) = 0;
-    virtual HRESULT __stdcall GetPosition(FVector *Position) = 0;
-    virtual HRESULT __stdcall GetVelocity(FVector *Velocity) = 0;
-    virtual HRESULT __stdcall SetAllParameters(const void *Parameters, DWORD Apply) = 0;
-    virtual HRESULT __stdcall SetConeAngles(DWORD Inside, DWORD Outside, DWORD Apply) = 0;
-    virtual HRESULT __stdcall SetConeOrientation(FLOAT X, FLOAT Y, FLOAT Z, DWORD Apply) = 0;
-    virtual HRESULT __stdcall SetConeOutsideVolume(LONG Volume, DWORD Apply) = 0;
-    virtual HRESULT __stdcall SetMaxDistance(FLOAT Distance, DWORD Apply) = 0;
-    virtual HRESULT __stdcall SetMinDistance(FLOAT Distance, DWORD Apply) = 0;
-    virtual HRESULT __stdcall SetMode(DWORD Mode, DWORD Apply) = 0;
-    virtual HRESULT __stdcall SetPosition(FLOAT X, FLOAT Y, FLOAT Z, DWORD Apply) = 0;
-    virtual HRESULT __stdcall SetVelocity(FLOAT X, FLOAT Y, FLOAT Z, DWORD Apply) = 0;
-};
-
-struct IDirectSound3DListener : public IUnknown {
-    virtual HRESULT __stdcall GetAllParameters(void *Parameters) = 0;
-    virtual HRESULT __stdcall GetDistanceFactor(FLOAT *Factor) = 0;
-    virtual HRESULT __stdcall GetDopplerFactor(FLOAT *Factor) = 0;
-    virtual HRESULT __stdcall GetOrientation(FVector *Front, FVector *Top) = 0;
-    virtual HRESULT __stdcall GetPosition(FVector *Position) = 0;
-    virtual HRESULT __stdcall GetRolloffFactor(FLOAT *Factor) = 0;
-    virtual HRESULT __stdcall GetVelocity(FVector *Velocity) = 0;
-    virtual HRESULT __stdcall SetAllParameters(const void *Parameters, DWORD Apply) = 0;
-    virtual HRESULT __stdcall SetDistanceFactor(FLOAT Factor, DWORD Apply) = 0;
-    virtual HRESULT __stdcall SetDopplerFactor(FLOAT Factor, DWORD Apply) = 0;
-    virtual HRESULT __stdcall SetOrientation(FLOAT FrontX, FLOAT FrontY, FLOAT FrontZ, FLOAT TopX,
-                                             FLOAT TopY, FLOAT TopZ, DWORD Apply) = 0;
-    virtual HRESULT __stdcall SetPosition(FLOAT X, FLOAT Y, FLOAT Z, DWORD Apply) = 0;
-    virtual HRESULT __stdcall SetRolloffFactor(FLOAT Factor, DWORD Apply) = 0;
-    virtual HRESULT __stdcall SetVelocity(FLOAT X, FLOAT Y, FLOAT Z, DWORD Apply) = 0;
-    virtual HRESULT __stdcall CommitDeferredSettings() = 0;
-};
-
-struct IKsPropertySet : public IUnknown {
-    virtual HRESULT __stdcall Get(const GUID &Set, DWORD Id, void *Instance, DWORD InstanceBytes,
-                                  void *Data, DWORD DataBytes, DWORD *Returned) = 0;
-    virtual HRESULT __stdcall Set(const GUID &Set, DWORD Id, void *Instance, DWORD InstanceBytes,
-                                  void *Data, DWORD DataBytes) = 0;
-    virtual HRESULT __stdcall QuerySupport(const GUID &Set, DWORD Id, DWORD *Support) = 0;
-};
 
 #define DS3D_IMMEDIATE 0
 #define DS3D_DEFERRED 1
@@ -517,14 +452,6 @@ struct FSoundStream {
     INT                 bReserved;      // +0x1c
     void               *unk_20;
     INT                 Frequency;      // +0x24
-};
-
-// Whether one remote player's voice is wanted and has a channel.
-struct FChatterState {
-    BYTE  ChatterId;
-    INT   bOpen : 1;            // +0x4
-    INT   bWanted : 1;
-    INT   unk_8;
 };
 
 template<class T> inline T Max(const T A, const T B)
@@ -665,67 +592,6 @@ enum ESourceFade {
 class UUNIAudioSubsystem;
 // The subsystem that plays the sounds, 0 while there is none.
 
-class USubsystem : public UObject {
-public:
-    virtual ~USubsystem();
-    virtual void VirtualSlot22();
-};
-
-// The slots named here are the ones the recorded script functions of the actor call through.
-class UAudioSubsystem : public USubsystem, public FExec {
-public:
-    virtual ~UAudioSubsystem();
-    virtual UBOOL Init();
-    virtual void SetViewport(UViewport *Viewport);
-    virtual void Update(FSceneNode *Scene);
-    virtual void RegisterSound(USound *Sound);                      // slot 26, invented name
-    virtual void UnregisterSound(USound *Sound);                    // slot 27, invented name
-    virtual UBOOL PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,
-                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, DWORD Flags,
-                            FLOAT FadeInTime, FLOAT Priority, INT Bone);
-    virtual UBOOL StopSound(AActor *Actor, USound *Sound);
-    virtual void VirtualSlot30();
-    virtual INT PlayMusic(USound *Song, FLOAT FadeInTime);          // slot 31, invented name
-    virtual UBOOL StopMusic(USound *Song, INT SongHandle, FLOAT FadeOutTime);
-    virtual INT StopAllMusic(FLOAT FadeOutTime);
-    virtual USound *GetCurrentMusic();
-    virtual void VirtualSlot35();
-    virtual void ChangeVoiceChatter(BYTE Id, UBOOL bAdd);
-    virtual void EnterVoiceChat();
-    virtual void LeaveVoiceChat();
-    virtual void MuteVoiceChatter(BYTE Id, UBOOL bMute);
-    virtual UBOOL IsVoiceChatter(BYTE Id);                          // slot 40, invented name
-    virtual void OpenOwnVoice(UBOOL bOpen);                         // slot 41, invented name
-    virtual void SetVoiceMask(INT Mask);                            // slot 42, invented name
-    virtual BYTE GetVoiceMask();
-    virtual void VirtualSlot44();
-    virtual UBOOL IsVoiceToSpeakers();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void NoteDestroy(AActor *Actor);
-    virtual void VirtualSlot49();
-    virtual void RenderAudioGeometry();                             // slot 50, invented name
-    virtual void GetAllPlayingSounds(TArray<FVector> *SoundLocation, TArray<INT> *SoundIntensity);
-    virtual FLOAT GetSoundVolume();
-    virtual void SetSoundVolume(FLOAT Volume);
-    virtual FLOAT GetMusicVolume();
-    virtual void SetMusicVolume(FLOAT Volume);
-    virtual FLOAT GetAmbientVolume();
-    virtual void SetAmbientVolume(FLOAT Volume);
-    virtual FLOAT GetVoiceVolume();
-    virtual void SetVoiceVolume(FLOAT Volume);
-    virtual UBOOL IsEAXEnabled();
-    virtual void UpdateRadius(FSceneNode *SceneNode);              // slot 61, invented name
-    virtual void SetZoom(FLOAT Zoom);                               // slot 62, invented name
-    virtual void SetWeirdSounds(FLOAT Amount);                      // slot 63, invented name
-    virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
-    virtual void Mute();                                            // slot 68, invented name
-    virtual void FadeOut();                                         // slot 69, invented name
-};
-
 #pragma pack(push, 4)
 class UUNIAudioSubsystem : public UAudioSubsystem {
 public:
@@ -747,15 +613,15 @@ public:
     virtual UBOOL StopMusic(USound *Song, INT SongHandle, FLOAT FadeOutTime);
     virtual INT StopAllMusic(FLOAT FadeOutTime);
     virtual void NoteDestroy(AActor *Actor);
-    virtual void RenderAudioGeometry();
+    virtual void CleanUp();
     virtual void UpdateRadius(FSceneNode *SceneNode);
     virtual void SetZoom(FLOAT Zoom);
-    virtual void SetWeirdSounds(FLOAT Amount);
+    virtual void SetWeirdEffect(FLOAT Amount);
     virtual void ChangeVoiceChatter(BYTE Id, UBOOL bAdd);
     virtual void EnterVoiceChat();
     virtual void MuteVoiceChatter(BYTE Id, UBOOL bMute);
     virtual UBOOL IsVoiceChatter(BYTE Id);
-    virtual void OpenOwnVoice(UBOOL bOpen);
+    virtual void SetVoiceLoopBack(UBOOL bOpen);
     virtual void GetAllPlayingSounds(TArray<FVector> *SoundLocation, TArray<INT> *SoundIntensity);
     virtual void SetSoundVolume(FLOAT Volume);
     virtual void SetMusicVolume(FLOAT Volume);

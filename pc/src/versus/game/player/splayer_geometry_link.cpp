@@ -144,7 +144,7 @@ __declspec(noinline) void FGeometricIndex::Collect(const FVector &BoxMin, const 
     for (FGeometricElement **Each = Found.First; Each != Found.Last; Each++) {
         FGeometricElement *Element = *Each;
         if (!Element->unk_10 || (*KindMask & Element->unk_10)) {
-            INT Index = Out.Add(1, sizeof(FGeometricElement *));
+            INT Index = Out.FArray::Add(1, sizeof(FGeometricElement *));
             Out(Index) = Element;
         }
     }

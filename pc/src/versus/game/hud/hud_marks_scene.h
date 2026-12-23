@@ -1,6 +1,5 @@
 // hud_marks_scene.h -- the viewport, the scene and the canvas utility with which
 // ASHud finds where a point of the level is on the screen
-//
 // Their layout is what the engine functions that fill them write. The same types as in
 // game/hud/hud_drawing_scene.h, except that the canvas utility's destructor is not virtual:
 // retail's (0x111c00) takes the object on the stack and stands in no vtable.
@@ -75,12 +74,12 @@ public:
                     AActor *InCameraActor, FLOAT InFovAngle);
 };
 
-// An element of 0x18 bytes, named as in the unit of its array's destructor (0x1edf20).
+// An element of 0x18 bytes, named as in the unit of its array's destructor.
 struct FElement_18 {
     BYTE unk_0[0x18];
 };
 
-// The array of the canvas batch keeps its own destructor (0x1edf20), as in retail.
+// The array of the canvas batch keeps its own destructor, as in retail.
 template<> __declspec(noinline) inline TArray<FElement_18>::~TArray()
 {
     FArray::Remove(0, ArrayNum, sizeof(FElement_18));

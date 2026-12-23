@@ -11,6 +11,10 @@
 #include "../core/mem_cache.h"
 #include "../object/object.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../actor/actor_types.h"
+#include "../actor/draw_type.h"
+#include "../level/primitive.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -32,21 +36,6 @@ inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 struct FVector4 : public FPlane {
     FVector4() {}
     FVector4(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FPlane(InX, InY, InZ, InW) {}
-};
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
 };
 
 // UObject::GetIndexedObject
@@ -87,20 +76,8 @@ template <class T> inline T *Cast(UObject *Object)
     return Object && Object->IsA(&T::PrivateStaticClass) ? (T *)Object : 0;
 }
 
-class UPrimitive : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual FSphere GetRenderBoundingSphere(const AActor *Owner);
-};
-
 class UMeshInstance : public UPrimitive {
 public:
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
     virtual void VirtualSlot30();
     virtual void VirtualSlot31();
     virtual void VirtualSlot32();
@@ -156,12 +133,6 @@ public:
 class USkeletalMesh : public UMesh {
 public:
     static UClass PrivateStaticClass;
-};
-
-struct FPointRegion {
-    class AZoneInfo *Zone;
-    INT iLeaf;
-    BYTE ZoneNumber;
 };
 
 class AActor : public UObject {
@@ -438,10 +409,6 @@ public:
     BITFIELD bCoronaUsesOrientation : 1;
 };
 
-enum EDrawType {
-    DT_Mesh = 2,
-    DT_StaticMesh = 8
-};
 enum ELightEffect {
     LE_Sunlight = 19,
     LE_ESpotShadow = 22

@@ -1,232 +1,780 @@
-// friends_client.cpp -- the ubi.com library's friends and login callbacks
+// friends_client.cpp -- FriendsClient: the requests to the friends service and what it answers
 //
-// clFriendsCB and clLoginCB implement the callback interfaces with one optional function each: a
-// slot passes its arguments on when the function was given. The class names and their bases come
-// from the type information; every other name is invented, and a function is known by its slot.
+// The requests and answers have the names of their messages, which clGSMessage::GetTypeName
+// prints. The class itself has no name in the image: it is invented.
 
-#include "ubi_callbacks.h"
+#include "friends_client.h"
+#include "text_stl.h"
+#include "../service/ubi_empty_text.h"
 
-// clFriendsCB::clFriendsCB: no function is given yet.
-clFriendsCB::clFriendsCB()
+#include <string.h>
+
+// ReadBlock: allocates a block and fills it from a piece of a list. The name is invented; the
+// image shows it only expanded.
+inline bool ReadBlock( const clDataList& List, char** Block, const int* BlockSize,
+    unsigned Index )
 {
-    Friends00 = 0;
-    Friends01 = 0;
-    Friends02 = 0;
-    Friends03 = 0;
-    Friends04 = 0;
-    Friends05 = 0;
-    Friends06 = 0;
-    Friends07 = 0;
-    Friends08 = 0;
-    Friends09 = 0;
-    Friends10 = 0;
-    Friends11 = 0;
-    Friends12 = 0;
-    Friends13 = 0;
-    Friends14 = 0;
-    Friends15 = 0;
+    *Block = (char*)UbiAllocate( *BlockSize );
+    return List.GetBytes( *Block, *BlockSize, Index );
 }
 
-// clFriendsCB::~clFriendsCB: nothing of its own to release.
-clFriendsCB::~clFriendsCB()
+// FriendsClient::SetCallbacks: the game's callbacks replace the ones the library made.
+void FriendsClient::SetCallbacks( clFriendsCB* InCallbacks )
 {
-}
-
-// clFriendsCB::OnFriends01: slot 1.
-void clFriendsCB::OnFriends01( unsigned char Result, int Error, const char* Name )
-{
-    if ( Friends01 != 0 ) {
-        Friends01( Result, Error, Name );
+    if ( !bUserCallbacks ) {
+        delete Callbacks;
     }
+    bUserCallbacks = true;
+    Callbacks = InCallbacks;
 }
 
-// clFriendsCB::OnFriends03: slot 3.
-void clFriendsCB::OnFriends03( int Number, const char* Text )
+// FriendsClient::ReadResult: reads the result of a reply to a request; a refusal carries an error
+// number.
+bool FriendsClient::ReadResult( unsigned char Type, unsigned char* Result, int* Error )
 {
-    if ( Friends03 != 0 ) {
-        Friends03( Number, Text );
+    unsigned char Echo;
+
+    if ( Message ) {
+        *Result = Message->Type;
+        if ( *Result == MESSAGE_SUCCESS || *Result == MESSAGE_FAILURE ) {
+            if ( Message->Data->GetBytes( &Echo, 1, 0 ) && Echo == Type ) {
+                if ( *Result == MESSAGE_FAILURE ) {
+                    clDataList Details;
+
+                    if ( !Message->Data->GetList( &Details, 1 ) ) {
+                        return false;
+                    }
+                    if ( !Details.GetBytes( Error, 4, 0 ) ) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        }
     }
+    return false;
 }
 
-// clFriendsCB::OnFriends04: slot 4.
-void clFriendsCB::OnFriends04( int Number, const char* Text )
+// FriendsClient::ClearConnection
+bool FriendsClient::ClearConnection()
 {
-    if ( Friends04 != 0 ) {
-        Friends04( Number, Text );
+    Connection = 0;
+    Messages = 0;
+    return true;
+}
+
+// FriendsClient::SendDisconnectFriends
+bool FriendsClient::SendDisconnectFriends()
+{
+    if ( !Connection ) {
+        return false;
     }
+
+    clDataList Data;
+
+    Connection->Send( MESSAGE_DISCONNECT_FRIENDS, 1, &Data );
+    return true;
 }
 
-// clFriendsCB::OnFriends05: slot 5.
-void clFriendsCB::OnFriends05( int First )
+// FriendsClient::SendLoginFriends
+bool FriendsClient::SendLoginFriends( int First, int Second )
 {
-    if ( Friends05 != 0 ) {
-        Friends05( First );
+    if ( !Connection ) {
+        return false;
     }
+
+    clDataList Data;
+
+    Data.Add( (const char*)&First, 4 );
+    Data.Add( (const char*)&Second, 4 );
+    Connection->Send( MESSAGE_LOGIN_FRIENDS, 1, &Data );
+    return true;
 }
 
-// clFriendsCB::OnFriends06: slot 6.
-void clFriendsCB::OnFriends06( const char* Text )
+// FriendsClient::SendAddFriend
+bool FriendsClient::SendAddFriend( const char* Name, const char* Text, int Number )
 {
-    if ( Friends06 != 0 ) {
-        Friends06( Text );
+    if ( !Connection ) {
+        return false;
     }
+
+    clDataList Data;
+
+    Data.Add( Name );
+    Data.Add( Text );
+    Data.Add( (const char*)&Number, 4 );
+    Connection->Send( MESSAGE_ADD_FRIEND, 1, &Data );
+    return true;
 }
 
-// clFriendsCB::OnFriends07: slot 7.
-void clFriendsCB::OnFriends07( const char* First, const char* Second, const char* Third )
+// FriendsClient::SendDelFriend
+bool FriendsClient::SendDelFriend( const char* Name )
 {
-    if ( Friends07 != 0 ) {
-        Friends07( First, Second, Third );
+    if ( !Connection ) {
+        return false;
     }
+
+    clDataList Data;
+
+    Data.Add( Name );
+    Connection->Send( MESSAGE_DEL_FRIEND, 1, &Data );
+    return true;
 }
 
-// clFriendsCB::OnFriends08: slot 8.
-void clFriendsCB::OnFriends08( unsigned char Result, int Error, const char* Name )
+// FriendsClient::SendPeerPlayer: sends a text and a block with its size.
+bool FriendsClient::SendPeerPlayer( const char* Name, const void* Info, int InfoSize )
 {
-    if ( Friends08 != 0 ) {
-        Friends08( Result, Error, Name );
+    if ( !Connection ) {
+        return false;
     }
+
+    clDataList Data;
+    clDataList Content;
+
+    Data.Add( Name );
+    Content.Add( (const char*)&InfoSize, 4 );
+    Content.Add( (const char*)Info, InfoSize );
+    Data.Add( Content );
+    Connection->Send( MESSAGE_PEER_PLAYER, 1, &Data );
+    return true;
 }
 
-// clFriendsCB::OnFriends09: slot 9.
-void clFriendsCB::OnFriends09( const char* Name, void* Block, unsigned int BlockSize )
+// FriendsClient::ReadLoginFriends
+bool FriendsClient::ReadLoginFriends( unsigned char* Result, int* Error )
 {
-    if ( Friends09 != 0 ) {
-        Friends09( Name, Block, BlockSize );
+    TakeMessage( MESSAGE_LOGIN_FRIENDS );
+    return ReadResult( MESSAGE_LOGIN_FRIENDS, Result, Error ) ? true : false;
+}
+
+// FriendsClient::ReadAddFriend
+bool FriendsClient::ReadAddFriend( unsigned char* Result, int* Error, char* Text )
+{
+    clDataStr* String;
+
+    TakeMessage( MESSAGE_ADD_FRIEND );
+    if ( !ReadResult( MESSAGE_ADD_FRIEND, Result, Error ) ) {
+        return false;
     }
-}
-
-// clFriendsCB::OnFriends10: slot 10.
-void clFriendsCB::OnFriends10( unsigned char Result, int Error, const char* Name )
-{
-    if ( Friends10 != 0 ) {
-        Friends10( Result, Error, Name );
+    if ( *Result != MESSAGE_FAILURE ) {
+        if ( !Message->Data->GetTextData( &String, 1 ) ) {
+            return false;
+        }
+        CopyText( Text, String->c_str() );
     }
+    return true;
 }
 
-// clFriendsCB::OnFriends11: slot 11.
-void clFriendsCB::OnFriends11( unsigned char Result, int Error )
+// FriendsClient::ReadDelFriend
+bool FriendsClient::ReadDelFriend( unsigned char* Result, int* Error, char* Name )
 {
-    if ( Friends11 != 0 ) {
-        Friends11( Result, Error );
+    clDataStr* String;
+
+    TakeMessage( MESSAGE_DEL_FRIEND );
+    if ( !ReadResult( MESSAGE_DEL_FRIEND, Result, Error ) ) {
+        return false;
     }
-}
-
-// clFriendsCB::OnFriends12: slot 12.
-void clFriendsCB::OnFriends12( unsigned char Result, int Error )
-{
-    if ( Friends12 != 0 ) {
-        Friends12( Result, Error );
+    if ( *Result != MESSAGE_FAILURE ) {
+        if ( !Message->Data->GetTextData( &String, 1 ) ) {
+            return false;
+        }
+        CopyText( Name, String->c_str() );
     }
+    return true;
 }
 
-// clFriendsCB::OnFriends13: slot 13.
-void clFriendsCB::OnFriends13( const char* FirstText, int First, const char* SecondText, int Second,
-    int Third, const char* ThirdText )
+// FriendsClient::ReadPager: three texts.
+bool FriendsClient::ReadPager( char* FirstText, char* SecondText, char* ThirdText )
 {
-    if ( Friends13 != 0 ) {
-        Friends13( FirstText, First, SecondText, Second, Third, ThirdText );
+    TakeMessage( MESSAGE_PAGER );
+    if ( !Message ) {
+        return false;
     }
-}
-
-// clFriendsCB::OnFriends14: slot 14.
-void clFriendsCB::OnFriends14( unsigned char Result, int Error, const char* FirstText, int Number,
-    const char* SecondText )
-{
-    if ( Friends14 != 0 ) {
-        Friends14( Result, Error, FirstText, Number, SecondText );
+    if ( Message->Type != MESSAGE_PAGER ) {
+        return false;
     }
-}
 
-// clFriendsCB::OnFriends15: slot 15.
-void clFriendsCB::OnFriends15( unsigned char Result, int Error, const char* First,
-    const char* Second, const char* Third )
-{
-    if ( Friends15 != 0 ) {
-        Friends15( Result, Error, First, Second, Third );
+    clDataStr* FirstString;
+    clDataStr* SecondString;
+    clDataStr* ThirdString;
+
+    if ( !Message->Data->GetTextData( &FirstString, 0 ) ) {
+        return false;
     }
-}
-
-// clLoginCB::clLoginCB: no function is given yet.
-clLoginCB::clLoginCB()
-{
-    Login00 = 0;
-    Login01 = 0;
-    Login02 = 0;
-    Login03 = 0;
-    Login04 = 0;
-    Login05 = 0;
-    Login06 = 0;
-    Login07 = 0;
-    Login08 = 0;
-}
-
-// clLoginCB::~clLoginCB: nothing of its own to release.
-clLoginCB::~clLoginCB()
-{
-}
-
-// clLoginCB::OnLogin00: slot 0.
-void clLoginCB::OnLogin00( unsigned char Result, int Error, int First, int Second, int Third,
-    int Fourth, int Fifth, int Sixth, int Seventh )
-{
-    if ( Login00 != 0 ) {
-        Login00( Result, Error, First, Second, Third, Fourth, Fifth, Sixth, Seventh );
+    CopyText( FirstText, FirstString->c_str() );
+    if ( !Message->Data->GetTextData( &SecondString, 1 ) ) {
+        return false;
     }
+    CopyText( SecondText, SecondString->c_str() );
+    if ( !Message->Data->GetTextData( &ThirdString, 2 ) ) {
+        return false;
+    }
+    CopyText( ThirdText, ThirdString->c_str() );
+    return true;
 }
 
-// clLoginCB::OnLogin01: slot 1.
-void clLoginCB::OnLogin01( unsigned char Result, const char* Text, unsigned char Flag, int Error )
+// FriendsClient::ReadPagePlayer: a refusal repeats the text in its details.
+bool FriendsClient::ReadPagePlayer( unsigned char* Result, int* Error, char* Text )
 {
-    if ( Login01 != 0 ) {
-        Login01( Result, Text, Flag, Error );
+    clDataList Details;
+    clDataStr* String;
+
+    TakeMessage( MESSAGE_PAGE_PLAYER );
+    if ( !ReadResult( MESSAGE_PAGE_PLAYER, Result, Error ) ) {
+        return false;
     }
+    if ( *Result == MESSAGE_SUCCESS ) {
+        if ( !Message->Data->GetTextData( &String, 1 ) ) {
+            return false;
+        }
+        CopyText( Text, String->c_str() );
+        return true;
+    }
+    if ( !Message->Data->GetList( &Details, 1 ) ) {
+        return false;
+    }
+    if ( !Details.GetTextData( &String, 1 ) ) {
+        return false;
+    }
+    CopyText( Text, String->c_str() );
+    return true;
 }
 
-// clLoginCB::OnLogin02: slot 2.
-void clLoginCB::OnLogin02( unsigned char Result, int Error )
+// FriendsClient::ReadPeerMsg: a text and a block of bytes, which the caller frees.
+bool FriendsClient::ReadPeerMsg( char* Text, char** Block, int* BlockSize )
 {
-    if ( Login02 != 0 ) {
-        Login02( Result, Error );
+    clDataList Content;
+    clDataStr* String;
+
+    TakeMessage( MESSAGE_PEER_MSG );
+    if ( !Message ) {
+        return false;
     }
+    if ( Message->Type != MESSAGE_PEER_MSG ) {
+        return false;
+    }
+    if ( !Message->Data->GetTextData( &String, 0 ) ) {
+        return false;
+    }
+    CopyText( Text, String->c_str() );
+    if ( !Message->Data->GetList( &Content, 1 ) ) {
+        return false;
+    }
+    if ( !Content.GetBytes( BlockSize, 4, 0 ) ) {
+        return false;
+    }
+    if ( !ReadBlock( Content, Block, BlockSize, 1 ) ) {
+        return false;
+    }
+    return true;
 }
 
-// clLoginCB::OnLogin03: slot 3.
-void clLoginCB::OnLogin03( unsigned char Result, int Error )
+// FriendsClient::ReadPeerPlayer: a refusal repeats the text in its details.
+bool FriendsClient::ReadPeerPlayer( unsigned char* Result, int* Error, char* Text )
 {
-    if ( Login03 != 0 ) {
-        Login03( Result, Error );
+    clDataList Details;
+    clDataStr* String;
+
+    TakeMessage( MESSAGE_PEER_PLAYER );
+    if ( !ReadResult( MESSAGE_PEER_PLAYER, Result, Error ) ) {
+        return false;
     }
+    if ( *Result == MESSAGE_SUCCESS ) {
+        if ( !Message->Data->GetTextData( &String, 1 ) ) {
+            return false;
+        }
+        CopyText( Text, String->c_str() );
+        return true;
+    }
+    if ( !Message->Data->GetList( &Details, 1 ) ) {
+        return false;
+    }
+    if ( !Details.GetTextData( &String, 1 ) ) {
+        return false;
+    }
+    CopyText( Text, String->c_str() );
+    return true;
 }
 
-// clLoginCB::OnLogin05: slot 5.
-void clLoginCB::OnLogin05()
+// FriendsClient::ReadChangeFriend
+bool FriendsClient::ReadChangeFriend( unsigned char* Result, int* Error )
 {
-    if ( Login05 != 0 ) {
-        Login05();
-    }
+    TakeMessage( MESSAGE_CHANGE_FRIEND );
+    return ReadResult( MESSAGE_CHANGE_FRIEND, Result, Error ) ? true : false;
 }
 
-// clLoginCB::OnLogin06: slot 6.
-void clLoginCB::OnLogin06( unsigned char Result, int Error )
+// FriendsClient::ReadStatusChange
+bool FriendsClient::ReadStatusChange( unsigned char* Result, int* Error )
 {
-    if ( Login06 != 0 ) {
-        Login06( Result, Error );
-    }
+    TakeMessage( MESSAGE_STATUS_CHANGE );
+    return ReadResult( MESSAGE_STATUS_CHANGE, Result, Error ) ? true : false;
 }
 
-// clLoginCB::OnLogin07: slot 7.
-void clLoginCB::OnLogin07( unsigned char Result, int Error )
+// FriendsClient::ReadUpdateFriend: three texts and three numbers; the last text may be missing.
+bool FriendsClient::ReadUpdateFriend( char* Name, int* Status, char* SecondText, int* Second,
+    int* Third, char* Game )
 {
-    if ( Login07 != 0 ) {
-        Login07( Result, Error );
+    TakeMessage( MESSAGE_UPDATE_FRIEND );
+    if ( !Message ) {
+        return false;
     }
+    if ( Message->Type != MESSAGE_UPDATE_FRIEND ) {
+        return false;
+    }
+
+    clDataStr* FirstString;
+    clDataStr* SecondString;
+
+    if ( !Message->Data->GetTextData( &FirstString, 0 ) ) {
+        return false;
+    }
+    CopyText( Name, FirstString->c_str() );
+    if ( !Message->Data->GetBytes( Status, 4, 1 ) ) {
+        return false;
+    }
+    if ( !Message->Data->GetTextData( &SecondString, 2 ) ) {
+        return false;
+    }
+    CopyText( SecondText, SecondString->c_str() );
+    if ( !Message->Data->GetBytes( Second, 4, 3 ) ) {
+        return false;
+    }
+    if ( !Message->Data->GetBytes( Third, 4, 4 ) ) {
+        return false;
+    }
+    if ( !Message->Data->GetText( Game, 5 ) ) {
+        strncpy( Game, GUbiEmptyText, 0x84 );
+        if ( Game[0x83] != 0 ) {
+            Game[0x83] = 0;
+        }
+    }
+    return true;
 }
 
-// clLoginCB::OnLogin08: slot 8.
-void clLoginCB::OnLogin08( unsigned char Result, const char* First, const char* Second, int Error )
+// FriendsClient::ReadSearchPlayer: two texts and a number; the second text may be missing.
+bool FriendsClient::ReadSearchPlayer( unsigned char* Result, int* Error, char* Name, int* Number,
+    char* SecondText )
 {
-    if ( Login08 != 0 ) {
-        Login08( Result, First, Second, Error );
+    TakeMessage( MESSAGE_SEARCH_PLAYER );
+    if ( !ReadResult( MESSAGE_SEARCH_PLAYER, Result, Error ) ) {
+        return false;
     }
+    if ( *Result == MESSAGE_SUCCESS ) {
+        clDataList Details;
+
+        if ( !Message->Data->GetList( &Details, 1 ) ) {
+            return false;
+        }
+        if ( !Details.GetText( Name, 0 ) ) {
+            return false;
+        }
+        if ( !Details.GetBytes( Number, 4, 1 ) ) {
+            return false;
+        }
+        if ( !Details.GetText( SecondText, 2 ) ) {
+            strcpy( SecondText, GUbiEmptyText );
+        }
+    }
+    return true;
+}
+
+// The rest of the client is in ubi/friends_client_read_reply58.cpp.
+
+// FriendsClient::ReadReply98: a reply with three texts. No request of this client has its type
+bool FriendsClient::ReadReply98( unsigned char* Result, int* Error, char* FirstText,
+    char* SecondText, char* ThirdText )
+{
+    TakeMessage( 0x98 );
+    if ( !ReadResult( 0x98, Result, Error ) ) {
+        return false;
+    }
+    if ( *Result == MESSAGE_SUCCESS ) {
+        clDataList Details;
+
+        if ( !Message->Data->GetList( &Details, 1 ) ) {
+            return false;
+        }
+        if ( !Details.GetText( FirstText, 0 ) ) {
+            return false;
+        }
+        if ( !Details.GetText( SecondText, 1 ) ) {
+            return false;
+        }
+        if ( !Details.GetText( ThirdText, 2 ) ) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// FriendsClient::OnLoginFriends
+bool FriendsClient::OnLoginFriends()
+{
+    unsigned char Result;
+    int Error;
+
+    if ( ReadLoginFriends( &Result, &Error ) ) {
+        Callbacks->OnLoginFriends( Result, Error );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::OnAddFriend
+bool FriendsClient::OnAddFriend()
+{
+    unsigned char Result;
+    int Error;
+    char Text[0x10];
+
+    if ( ReadAddFriend( &Result, &Error, Text ) ) {
+        Callbacks->OnAddFriend( Result, Error, Text );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::OnDelFriend
+bool FriendsClient::OnDelFriend()
+{
+    unsigned char Result;
+    int Error;
+    char Name[0x10];
+
+    if ( ReadDelFriend( &Result, &Error, Name ) ) {
+        Callbacks->OnDelFriend( Result, Error, Name );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::OnPager. The compiler puts the smallest buffer first: the third one holds 13 to
+// 15 characters, not 16.
+bool FriendsClient::OnPager()
+{
+    char FirstText[0x10];
+    char SecondText[0x401];
+    char ThirdText[0xd];
+
+    if ( ReadPager( FirstText, SecondText, ThirdText ) ) {
+        Callbacks->OnPager( FirstText, SecondText, ThirdText );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::OnPagePlayer
+bool FriendsClient::OnPagePlayer()
+{
+    unsigned char Result;
+    int Error;
+    char Text[0x10];
+
+    if ( ReadPagePlayer( &Result, &Error, Text ) ) {
+        Callbacks->OnPagePlayer( Result, Error, Text );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::OnPeerMsg: reports the message's block and releases it.
+bool FriendsClient::OnPeerMsg()
+{
+    char Name[16];
+    char* Info;
+    int InfoSize;
+
+    if ( TakeMessage5a( Name, &Info, &InfoSize ) ) {
+        Callbacks->OnPeerMsg( Name, Info, InfoSize );
+        UbiRelease( Info );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::OnPeerPlayer
+bool FriendsClient::OnPeerPlayer()
+{
+    unsigned char Result;
+    int Error;
+    char Text[0x10];
+
+    if ( ReadPeerPlayer( &Result, &Error, Text ) ) {
+        Callbacks->OnPeerPlayer( Result, Error, Text );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::OnChangeFriend
+bool FriendsClient::OnChangeFriend()
+{
+    unsigned char Result;
+    int Error;
+
+    if ( ReadChangeFriend( &Result, &Error ) ) {
+        Callbacks->OnChangeFriend( Result, Error );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::OnStatusChange
+bool FriendsClient::OnStatusChange()
+{
+    unsigned char Result;
+    int Error;
+
+    if ( ReadStatusChange( &Result, &Error ) ) {
+        Callbacks->OnStatusChange( Result, Error );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::OnUpdateFriend
+bool FriendsClient::OnUpdateFriend()
+{
+    char Name[0x10];
+    int Status;
+    char SecondText[0x21];
+    int Second;
+    int Third;
+    char Game[0x81];
+
+    if ( ReadUpdateFriend( Name, &Status, SecondText, &Second, &Third, Game ) ) {
+        Callbacks->OnUpdateFriend( Name, Status, SecondText, Second, Third, Game );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::OnSearchPlayer
+bool FriendsClient::OnSearchPlayer()
+{
+    unsigned char Result;
+    int Error;
+    char Name[0x10];
+    int Number;
+    char SecondText[0x81];
+
+    if ( ReadSearchPlayer( &Result, &Error, Name, &Number, SecondText ) ) {
+        Callbacks->OnSearchPlayer( Result, Error, Name, Number, SecondText );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::OnMessage98
+bool FriendsClient::OnMessage98()
+{
+    unsigned char Result;
+    int Error;
+    char FirstText[0x10];
+    char SecondText[0x21];
+    char ThirdText[0x400];
+
+    if ( ReadReply98( &Result, &Error, FirstText, SecondText, ThirdText ) ) {
+        Callbacks->OnMessage98( Result, Error, FirstText, SecondText, ThirdText );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::SendAddIgnoreFriend
+int FriendsClient::SendAddIgnoreFriend( const char* Name )
+{
+    if ( !Connection ) {
+        return 0x82256000;
+    }
+    if ( Name && strcmp( GUbiEmptyText, Name ) != 0 ) {
+        clDataList Data;
+
+        Data.Add( Name );
+        Connection->Send( MESSAGE_ADD_IGNORE_FRIEND, 1, &Data );
+        return 0x2250000;
+    }
+    return 0x82256223;
+}
+
+// FriendsClient::SendDelIgnoreFriend
+int FriendsClient::SendDelIgnoreFriend( const char* Name )
+{
+    if ( !Connection ) {
+        return 0x82256000;
+    }
+    if ( Name && strcmp( GUbiEmptyText, Name ) != 0 ) {
+        clDataList Data;
+
+        Data.Add( Name );
+        Connection->Send( MESSAGE_DEL_IGNORE_FRIEND, 1, &Data );
+        return 0x2250000;
+    }
+    return 0x82256223;
+}
+
+// FriendsClient::SendIgnoreList
+int FriendsClient::SendIgnoreList()
+{
+    if ( !Connection ) {
+        return 0x82256000;
+    }
+    clDataList Data;
+
+    Connection->Send( MESSAGE_IGNORE_LIST, 1, &Data );
+    return 0x2250000;
+}
+
+// FriendsClient::ReadAddIgnoreFriend: a refusal carries the text one list deeper
+bool FriendsClient::ReadAddIgnoreFriend( int* Status, char* Name )
+{
+    unsigned char Result;
+    int Code;
+    clDataList Outer;
+    clDataList Inner;
+
+    TakeMessage( MESSAGE_ADD_IGNORE_FRIEND );
+    if ( !ReadResult( MESSAGE_ADD_IGNORE_FRIEND, &Result, &Code ) ) {
+        return false;
+    }
+    if ( !Message->Data->GetList( &Outer, 1 ) ) {
+        return false;
+    }
+    if ( Result == MESSAGE_FAILURE ) {
+        if ( !Outer.GetList( &Inner, 1 ) ) {
+            return false;
+        }
+        if ( !Inner.GetText( Name, 0, 16 ) ) {
+            return false;
+        }
+        switch ( Code ) {
+        case 13:
+            *Status = 0x82256221;
+            break;
+        case 14:
+            *Status = 0x8225621a;
+            break;
+        default:
+            *Status = 0x82254005;
+            break;
+        }
+    } else {
+        if ( !Outer.GetText( Name, 0, 16 ) ) {
+            return false;
+        }
+        *Status = 0x2250000;
+    }
+    return true;
+}
+
+// FriendsClient::ReadDelIgnoreFriend: a refusal carries the text one list deeper
+bool FriendsClient::ReadDelIgnoreFriend( int* Status, char* Name )
+{
+    unsigned char Result;
+    int Code;
+    clDataList Outer;
+    clDataList Inner;
+
+    TakeMessage( MESSAGE_DEL_IGNORE_FRIEND );
+    if ( !ReadResult( MESSAGE_DEL_IGNORE_FRIEND, &Result, &Code ) ) {
+        return false;
+    }
+    if ( !Message->Data->GetList( &Outer, 1 ) ) {
+        return false;
+    }
+    if ( Result == MESSAGE_FAILURE ) {
+        if ( !Outer.GetList( &Inner, 1 ) ) {
+            return false;
+        }
+        if ( !Inner.GetText( Name, 0, 16 ) ) {
+            return false;
+        }
+        *Status = Code == 13 ? 0x82256221 : 0x82254005;
+    } else {
+        if ( !Outer.GetText( Name, 0, 16 ) ) {
+            return false;
+        }
+        *Status = 0x2250000;
+    }
+    return true;
+}
+
+// FriendsClient::ReadIgnoreList
+bool FriendsClient::ReadIgnoreList( int* Status )
+{
+    unsigned char Result;
+    int Code;
+
+    TakeMessage( MESSAGE_IGNORE_LIST );
+    if ( !ReadResult( MESSAGE_IGNORE_LIST, &Result, &Code ) ) {
+        return false;
+    }
+    if ( Result == MESSAGE_FAILURE ) {
+        *Status = Code == 13 ? 0x82256221 : 0x82254005;
+    } else {
+        *Status = 0x2250000;
+    }
+    return true;
+}
+
+// FriendsClient::ReadIgnoreFriend: a text of at most 16 characters
+bool FriendsClient::ReadIgnoreFriend( char* Name )
+{
+    TakeMessage( MESSAGE_IGNORE_FRIEND );
+    if ( !Message ) {
+        return false;
+    }
+    if ( Message->Type != MESSAGE_IGNORE_FRIEND ) {
+        return false;
+    }
+    return Message->Data->GetText( Name, 0, 16 ) ? true : false;
+}
+
+// FriendsClient::OnAddIgnoreFriend
+bool FriendsClient::OnAddIgnoreFriend()
+{
+    int Status;
+    char Name[0x10];
+
+    if ( ReadAddIgnoreFriend( &Status, Name ) ) {
+        Callbacks->OnAddIgnoreFriend( Status, Name );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::OnDelIgnoreFriend
+bool FriendsClient::OnDelIgnoreFriend()
+{
+    int Status;
+    char Name[0x10];
+
+    if ( ReadDelIgnoreFriend( &Status, Name ) ) {
+        Callbacks->OnDelIgnoreFriend( Status, Name );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::OnIgnoreList
+bool FriendsClient::OnIgnoreList()
+{
+    int Status;
+
+    if ( ReadIgnoreList( &Status ) ) {
+        Callbacks->OnIgnoreList( Status );
+        return true;
+    }
+    return false;
+}
+
+// FriendsClient::OnIgnoreFriend
+bool FriendsClient::OnIgnoreFriend()
+{
+    char Name[0x10];
+
+    if ( ReadIgnoreFriend( Name ) ) {
+        Callbacks->OnIgnoreFriend( Name );
+        return true;
+    }
+    return false;
 }

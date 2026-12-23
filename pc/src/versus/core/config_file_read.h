@@ -9,6 +9,8 @@
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
 #include "file_manager.h"
+#include "containers.h"
+#include "array_free.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -16,46 +18,6 @@ __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *Text, const TCHAR *Find
 }
 inline INT appStrlen(const TCHAR *Text) { return (INT)wcslen(Text); }
 inline TCHAR *appStrstr(const TCHAR *Text, const TCHAR *Find) { return wcsstr(Text, Find); }
-
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-class FString : public FArray {
-public:
-    FString() {}
-    FString(const TCHAR *In);
-    ~FString();
-
-    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray();
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    void Empty(INT Slack = 0);
-    void Remove(INT Index, INT Count);
-    void Shrink();
-};
 
 template <class TK, class TI> class TMapBase {
 public:
@@ -73,7 +35,7 @@ public:
     ~TMapBase();
     void Empty()
     {
-        Pairs.Empty();
+        Pairs.Empty(0);
         HashCount = 8;
         Rehash();
     }

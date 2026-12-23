@@ -4,29 +4,8 @@
 // `this` on the stack (ret 4) and Remove takes Index in EDI.
 #include "../build.h"
 #include "memory_allocator.h"
-
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);   // RVA 0x119c0
-};
-
-class FString : public FArray
-{
-public:
-    ~FString();                                          // RVA 0x48b0
-};
+#include "containers.h"
+#include "array_free.h"
 
 // TMap<FString,FString>::TPair (0x1c bytes)
 struct TPairStringString

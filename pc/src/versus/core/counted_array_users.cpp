@@ -1,26 +1,15 @@
-// counted_array_users.cpp -- ordinary callers of the destructors of an array with a count
+// counted_array_users.cpp -- ordinary callers of the array destructors, as context
 //
-// Compiled without /GL, as context for the log window. Retail calls the destructors of
-// TArray<TCHAR> (0xc4e0) and FArray (0x45d0) from ordinary objects too, which keeps the object in
-// ecx where exception clean-up passes it. The class names follow the log window's source.
-typedef unsigned short TCHAR;
+// Compiled without /GL. Retail calls the destructors of TArray<TCHAR> (0xc4e0) and FArray (0x45d0)
+// from ordinary objects too, which keeps the object in ecx where exception clean-up passes it.
+#include "containers.h"
 
-class FFreedArray {
-public:
-    ~FFreedArray();
-};
-
-template<class T> class TCountedArray : public FFreedArray {
-public:
-    ~TCountedArray();
-};
-
-void DestroyStorage(FFreedArray *Array)
+void DestroyStorage(FArray *Array)
 {
-    Array->~FFreedArray();
+    Array->~FArray();
 }
 
-void DestroyCharacters(TCountedArray<TCHAR> *Array)
+void DestroyCharacters(TArray<TCHAR> *Array)
 {
-    Array->~TCountedArray();
+    Array->~TArray();
 }

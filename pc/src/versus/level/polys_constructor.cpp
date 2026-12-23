@@ -7,33 +7,13 @@
 #include "../math/core_math.h"
 #include "poly.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
 typedef unsigned int size_t;
 
 enum EInternal { EC_Internal };
 inline void *operator new(size_t Size, EInternal *Mem) { return (void *)Mem; }
 inline void operator delete(void *Object, EInternal *Mem) {}
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        Data = 0;
-        if (ArrayMax)
-            Realloc(ElementSize);
-    }
-    ~FArray();
-    void Realloc(INT ElementSize);
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray(INT InNum = 0) : FArray(InNum, sizeof(T)) {}
-};
 
 template <class T> class TTransArray : public TArray<T>
 {

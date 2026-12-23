@@ -1,6 +1,6 @@
 // mesh_lazy_archive.cpp -- archive serialization of skeletal-mesh lazy arrays
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "../core/lazy_archive.h"
 
 struct FSkeletalVertexInfluence;
@@ -14,12 +14,12 @@ inline FArchive& operator<<(FArchive& Ar, FCompactIndex& Index) {
     return SerializeIndex(Ar, Index.Value);
 }
 
-// Link root for FStaticLODModel serializing the influence array at RVA 0xc278e.
+// Scaffolding for the link: a level of detail saves its influences.
 FArchive& SerializeMeshInfluences(FArchive& Ar, TLazyArray<FSkeletalVertexInfluence>& Influences) {
     return Ar << Influences;
 }
 
-// Link root for FStaticLODModel serializing the face array at RVA 0xc27a8.
+// Scaffolding for the link: a level of detail saves its faces.
 FArchive& SerializeMeshFaces(FArchive& Ar, TLazyArray<FMeshFace>& Faces) {
     return Ar << Faces;
 }

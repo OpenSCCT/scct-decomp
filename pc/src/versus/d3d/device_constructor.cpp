@@ -4,16 +4,14 @@
 // d3d/device_destructor.cpp; an unk_ member is known by its offset only.
 #include "../core/member_array_types.h"
 #include "../core/exec.h"
+#include "../lib/directx/d3d8_device.h"
+#include "../object/subsystem.h"
+#include "../object/subsystem_construct.h"
 
 extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 #pragma intrinsic(memset)
 
-class USubsystem : public UObject, public FExec {
-public:
-    virtual ~USubsystem();
-};
-
-class URenderDevice : public USubsystem {
+class URenderDevice : public USubsystem, public FExec {
 public:
     virtual ~URenderDevice();                   // 0x605d0
     virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
@@ -21,18 +19,6 @@ public:
     DWORD unk_2c;
     DWORD unk_30;
     FString Description;
-};
-
-struct D3DDISPLAYMODE {
-    DWORD Width, Height;
-    DWORD RefreshRate;
-    INT Format;
-};
-
-struct D3DADAPTER_IDENTIFIER8 {
-    char Driver[512];
-    char Description[512];
-    BYTE unk_400[0x42c - 0x400];
 };
 
 class UD3DRenderDevice;

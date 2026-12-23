@@ -4,6 +4,7 @@
 #include "../math/core_math.h"
 
 #include "lod_model_streams.h"
+#include "skeletal_mesh_records.h"
 
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, unsigned Count);
 extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
@@ -53,34 +54,20 @@ void FArray::Remove(INT Index, INT Count, INT ElementSize)
 
 inline FLOAT appFloor(FLOAT Value) { return (FLOAT)floor(Value); }
 
-struct FPackedNormal {
-    DWORD X : 10;
-    DWORD Y : 10;
-    DWORD Z : 10;
-    DWORD unk_30 : 2;
-
-    FPackedNormal(FLOAT InX, FLOAT InY, FLOAT InZ)
-    {
-        Z = (INT)InZ;
-        Y = (INT)InY;
-        X = (INT)InX;
-    }
-};
-
 // PackPointNormals (invented name): sums the face normals at every skinning point and packs
 // each into three ten-bit fields.
 void PackPointNormals(FStaticLODModel *Model)
 {
-    if (!Model->Faces.Items.Num())
+    if (!Model->Faces.Num())
         return;
     TArray<FVector> Normals;
     Normals.AddZeroed(Model->SkinPoints.Num());
     INT i;
-    for (i = 0; i < Model->Faces.Items.Num(); i++) {
-        const FMeshFace &Face = Model->Faces.Items(i);
-        INT A = Model->Wedges.Items(Face.iWedge[0]).iVertex;
-        INT B = Model->Wedges.Items(Face.iWedge[1]).iVertex;
-        INT C = Model->Wedges.Items(Face.iWedge[2]).iVertex;
+    for (i = 0; i < Model->Faces.Num(); i++) {
+        const FMeshFace &Face = Model->Faces(i);
+        INT A = Model->Wedges(Face.iWedge[0]).iVertex;
+        INT B = Model->Wedges(Face.iWedge[1]).iVertex;
+        INT C = Model->Wedges(Face.iWedge[2]).iVertex;
         FVector Normal = (Model->SkinPoints(C).Point - Model->SkinPoints(A).Point) ^
                          (Model->SkinPoints(A).Point - Model->SkinPoints(B).Point);
         Normals(A) += Normal;
@@ -92,10 +79,14 @@ void PackPointNormals(FStaticLODModel *Model)
         FLOAT Scale = 1.f / (FLOAT)sqrt(Normal.X * Normal.X + Normal.Y * Normal.Y +
                                         Normal.Z * Normal.Z + 0.0001f);
         Normal = FVector(Normal.X * Scale, Normal.Y * Scale, Normal.Z * Scale);
-        FPackedNormal Packed(appFloor((Normals(i).X + 1.f) * 511.f + 0.5f),
-                             appFloor((Normals(i).Y + 1.f) * 511.f + 0.5f),
-                             appFloor((Normals(i).Z + 1.f) * 511.f + 0.5f));
-        Model->SkinPoints(i).Normal = *(DWORD *)&Packed;
+        FLOAT PZ = appFloor((Normals(i).Z + 1.f) * 511.f + 0.5f);
+        FLOAT PY = appFloor((Normals(i).Y + 1.f) * 511.f + 0.5f);
+        FLOAT PX = appFloor((Normals(i).X + 1.f) * 511.f + 0.5f);
+        FPackedNormal Packed;
+        Packed.Z = (INT)PZ;
+        Packed.Y = (INT)PY;
+        Packed.X = (INT)PX;
+        Model->SkinPoints(i).Normal = Packed;
     }
 }
 

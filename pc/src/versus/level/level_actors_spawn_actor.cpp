@@ -7,6 +7,9 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+#include "../actor/detail_mode.h"
+#include "../actor/actor_types.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -24,11 +27,6 @@ enum ENetMode
     NM_Client          = 3,
 };
 
-enum EDetailMode
-{
-    DM_Low = 0,
-};
-
 enum EPhysics
 {
     PHYS_None     = 0,
@@ -43,23 +41,6 @@ template <class T> inline void Exchange(T &A, T &B)
     A = B;
     B = Temp;
 }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize); // RVA 0x44e0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-};
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
@@ -93,24 +74,6 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
         || !StateFrame
         || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
 }
-
-struct FPointRegion
-{
-    AZoneInfo *Zone;
-    INT iLeaf;
-    BYTE ZoneNumber;
-    FPointRegion() {}
-    FPointRegion(AZoneInfo *InZone, INT InLeaf = INDEX_NONE, BYTE InZoneNumber = 0)
-        : Zone(InZone), iLeaf(InLeaf), ZoneNumber(InZoneNumber) {}
-};
-
-struct FActorLink
-{
-    AActor *Actor;
-    FActorLink *Next;
-    FActorLink(AActor *InActor, FActorLink *InNext)
-        : Actor(InActor), Next(InNext) {}
-};
 
 class UStruct : public UField
 {

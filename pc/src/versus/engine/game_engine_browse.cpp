@@ -15,7 +15,7 @@ UBOOL UGameEngine::Browse(FURL URL, const FTravelInfo *TravelInfo, FString &Erro
 
     Error = L"";
     if (Audio)
-        Audio->unk_98();
+        Audio->LeaveVoiceChat();
 
     if (!URL.Valid) {
         Error = FString::Printf(L"Invalid URL: %s", *URL.String());

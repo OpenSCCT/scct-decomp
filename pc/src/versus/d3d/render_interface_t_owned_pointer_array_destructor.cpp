@@ -16,41 +16,14 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_remove.h"
 
-
-class FArray
+template<class T> __declspec(noinline) TArray<T>::~TArray()
 {
-public:
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayMax = 0;
-        ArrayNum = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    __declspec(noinline) ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    void Remove(INT Index, INT Count = 1)
-    {
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
+    Remove(0, ArrayNum);
+}
 
 // Retail 0xf250 (non-LTCG object): declared, not defined here.
 extern template TArray<BYTE>::~TArray();

@@ -25,13 +25,13 @@ FLOAT UUNIAudioSubsystem::GetSoundVolume()
 }
 
 // UUNIAudioSubsystem::IsEAXEnabled
-UBOOL UUNIAudioSubsystem::IsEAXEnabled()
+UBOOL UUNIAudioSubsystem::isEAXEnabled()
 {
     return Device.EAX != 0;
 }
 
 // UUNIAudioSubsystem::GetVoiceVolume
-FLOAT UUNIAudioSubsystem::GetVoiceVolume()
+FLOAT UUNIAudioSubsystem::GetVoiceChatVolume()
 {
     return Device.VoiceVolume;
 }

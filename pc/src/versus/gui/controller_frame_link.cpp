@@ -1,7 +1,4 @@
 // controller_frame_link.cpp -- script calls of the GUI controller, linked in as context
-//
-// Retail keeps each of these out of line with a register convention of its own that the linker
-// chooses from the body.
 #include "gui_controller_layout.h"
 
 struct FGUIController_MoveFocused_Parms {

@@ -4,40 +4,10 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
-
-
-class FArray
-{
-public:
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayMax = 0;
-        ArrayNum = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    void Remove(INT Index, INT Count = 1)
-    {
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
+#include "containers.h"
+#include "array_free.h"
+#include "array_destroy.h"
+#include "array_remove.h"
 
 /* Versus array without a capacity field (unnamed in the retail build). */
 class FSimpleArray

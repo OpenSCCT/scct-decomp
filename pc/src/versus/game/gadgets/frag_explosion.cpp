@@ -4,6 +4,7 @@
 #include "frag_grenade.h"
 #include "../../core/memory_allocator.h"
 #include "../../math/core_math.h"
+#include "../../actor/event_parms.h"
 
 #define ANY_PACKAGE ((UObject *)-1)
 
@@ -61,17 +62,6 @@ inline void eventClientShake(AController *Controller, INT Strength, INT Speed, I
 
 struct AActor_eventNotifyNoise_Parms {
     FLOAT Loudness;
-};
-
-// The parameters of the controllers' PawnTakeDamage, which begin as TakeDamage's do.
-struct APlayerController_eventPawnTakeDamage_Parms {
-    INT     Damage;
-    APawn  *InstigatedBy;
-    FVector HitLocation;
-    FVector Momentum;
-    DWORD   DamageType;
-    INT     PillTag;
-    INT     PercentDamageRefillable;
 };
 
 // ASProjFrag::Explode: hurts the pawns and objects within range that nothing shields, and shakes

@@ -6,6 +6,7 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../level/primitive.h"
 
 struct FGuid;
 struct FFrame;
@@ -35,21 +36,6 @@ struct FFrame : public FOutputDevice {
 #define P_GET_FLOAT_OPTX(Var, Def) FLOAT Var = Def; Stack.Step(Stack.Object, &Var)
 #define P_GET_NAME(Var) FName Var; Var.Index = 0; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
-
-class UPrimitive : public UObject {
-public:
-    virtual ~UPrimitive();
-    virtual void PointCheck();
-    virtual void LineCheck();
-    virtual void VirtualSlot24();
-    virtual void GetRenderBoundingSphere();
-    virtual void GetCollisionBoundingBox();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-
-    BYTE unk_28[0x28];
-};
 
 class AActor;
 class UMeshInstance;

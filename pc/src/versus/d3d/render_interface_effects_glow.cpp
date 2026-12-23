@@ -7,58 +7,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../render/render_globals.h"
-
-struct D3DSURFACE_DESC
-{
-    DWORD Format, Type, Usage, Pool, Size, MultiSampleType, Width, Height;
-};
-
-class IDirect3DSurface8
-{
-public:
-    virtual void __stdcall QueryInterface(); virtual void __stdcall AddRef(); virtual void __stdcall Release();
-};
-
-class IDirect3DTexture8
-{
-public:
-    virtual void __stdcall QueryInterface(); virtual void __stdcall AddRef(); virtual void __stdcall Release();
-    virtual void __stdcall S03(); virtual void __stdcall S04(); virtual void __stdcall S05(); virtual void __stdcall S06(); virtual void __stdcall S07();
-    virtual void __stdcall S08(); virtual void __stdcall S09(); virtual void __stdcall S10(); virtual void __stdcall S11(); virtual void __stdcall S12();
-    virtual void __stdcall S13();
-    virtual long __stdcall GetLevelDesc(DWORD Level, D3DSURFACE_DESC* Desc);              // 0x38
-    virtual long __stdcall GetSurfaceLevel(DWORD Level, IDirect3DSurface8** Surface);     // 0x3c
-};
-
-class IDirect3DDevice8
-{
-public:
-    virtual void __stdcall S00(); virtual void __stdcall S01(); virtual void __stdcall S02(); virtual void __stdcall S03(); virtual void __stdcall S04();
-    virtual void __stdcall S05(); virtual void __stdcall S06(); virtual void __stdcall S07(); virtual void __stdcall S08(); virtual void __stdcall S09();
-    virtual void __stdcall S10(); virtual void __stdcall S11(); virtual void __stdcall S12(); virtual void __stdcall S13(); virtual void __stdcall S14();
-    virtual void __stdcall S15(); virtual void __stdcall S16(); virtual void __stdcall S17(); virtual void __stdcall S18(); virtual void __stdcall S19();
-    virtual void __stdcall S20(); virtual void __stdcall S21(); virtual void __stdcall S22(); virtual void __stdcall S23(); virtual void __stdcall S24();
-    virtual void __stdcall S25(); virtual void __stdcall S26(); virtual void __stdcall S27(); virtual void __stdcall S28(); virtual void __stdcall S29();
-    virtual void __stdcall S30();
-    virtual long __stdcall SetRenderTarget(IDirect3DSurface8* Target, IDirect3DSurface8* Depth);  // 0x7c
-    virtual void __stdcall S32(); virtual void __stdcall S33(); virtual void __stdcall S34(); virtual void __stdcall S35(); virtual void __stdcall S36();
-    virtual void __stdcall S37(); virtual void __stdcall S38(); virtual void __stdcall S39(); virtual void __stdcall S40(); virtual void __stdcall S41();
-    virtual void __stdcall S42(); virtual void __stdcall S43(); virtual void __stdcall S44(); virtual void __stdcall S45(); virtual void __stdcall S46();
-    virtual void __stdcall S47(); virtual void __stdcall S48(); virtual void __stdcall S49();
-    virtual long __stdcall SetRenderState(DWORD State, DWORD Value);                     // 0xc8
-    virtual void __stdcall S51(); virtual void __stdcall S52(); virtual void __stdcall S53(); virtual void __stdcall S54(); virtual void __stdcall S55();
-    virtual void __stdcall S56(); virtual void __stdcall S57(); virtual void __stdcall S58(); virtual void __stdcall S59(); virtual void __stdcall S60();
-    virtual void __stdcall S61(); virtual void __stdcall S62();
-    virtual long __stdcall SetTextureStageState(DWORD Stage, DWORD Type, DWORD Value);   // 0xfc
-    virtual void __stdcall S64(); virtual void __stdcall S65(); virtual void __stdcall S66(); virtual void __stdcall S67(); virtual void __stdcall S68();
-    virtual void __stdcall S69(); virtual void __stdcall S70(); virtual void __stdcall S71();
-    virtual long __stdcall DrawPrimitiveUP(DWORD Type, DWORD Count, const void* Data, DWORD Stride); // 0x120
-    virtual void __stdcall S73(); virtual void __stdcall S74(); virtual void __stdcall S75(); virtual void __stdcall S76(); virtual void __stdcall S77();
-    virtual void __stdcall S78(); virtual void __stdcall S79(); virtual void __stdcall S80(); virtual void __stdcall S81(); virtual void __stdcall S82();
-    virtual void __stdcall S83(); virtual void __stdcall S84(); virtual void __stdcall S85(); virtual void __stdcall S86(); virtual void __stdcall S87();
-    virtual void __stdcall S88(); virtual void __stdcall S89(); virtual void __stdcall S90();
-    virtual long __stdcall SetPixelShaderConstant(DWORD Register, const void* Data, DWORD Count); // 0x16c
-};
+#include "../lib/directx/d3d8_device.h"
 
 struct UnnamedDevice_67740
 {
@@ -142,8 +91,8 @@ __declspec(noinline) void UnnamedRender_67740::Filter(IDirect3DTexture8* Dst, ID
     Device->State(0x2fbb4) = 0;
     Device->State(0x2fb5c) = 3;
     Device->State(0x2fb64) = 0;
-    Device->Direct3DDevice->SetRenderState(7, 0);
-    Device->Direct3DDevice->SetRenderState(0x34, 0);
+    Device->Direct3DDevice->SetRenderState(D3DRS_ZENABLE, 0);
+    Device->Direct3DDevice->SetRenderState(D3DRS_STENCILENABLE, 0);
     Device->State(0x2fb80) = 0;
     Device->State(0x2fb7c) = 0;
     Device->State(0x2fb68) = 2;
@@ -157,9 +106,9 @@ __declspec(noinline) void UnnamedRender_67740::Filter(IDirect3DTexture8* Dst, ID
         Device->State(0x2fbd8 + i * 0x34) = i;
         Device->State(0x2fbdc + i * 0x34) = 3;
         Device->State(0x2fbe0 + i * 0x34) = 3;
-        Device->Direct3DDevice->SetTextureStageState(i, 0x12, 0);
-        Device->Direct3DDevice->SetTextureStageState(i, 0x11, 2);
-        Device->Direct3DDevice->SetTextureStageState(i, 0x10, 2);
+        Device->Direct3DDevice->SetTextureStageState(i, D3DTSS_MIPFILTER, 0);
+        Device->Direct3DDevice->SetTextureStageState(i, D3DTSS_MINFILTER, 2);
+        Device->Direct3DDevice->SetTextureStageState(i, D3DTSS_MAGFILTER, 2);
     }
     DrawQuads(Device, DstRect, SrcRect, NumTaps, Offsets);
 }
@@ -182,8 +131,8 @@ __declspec(noinline) void UnnamedRender_67740::Pass(DWORD Shader, IDirect3DTextu
     Device->State(0x2fbb4) = 0;
     Device->State(0x2fb5c) = 3;
     Device->State(0x2fb64) = 0;
-    Device->Direct3DDevice->SetRenderState(7, 0);
-    Device->Direct3DDevice->SetRenderState(0x34, 0);
+    Device->Direct3DDevice->SetRenderState(D3DRS_ZENABLE, 0);
+    Device->Direct3DDevice->SetRenderState(D3DRS_STENCILENABLE, 0);
     Device->State(0x2fb80) = 0;
     Device->State(0x2fb7c) = 0;
     Device->State(0x2fb68) = 2;
@@ -196,16 +145,16 @@ __declspec(noinline) void UnnamedRender_67740::Pass(DWORD Shader, IDirect3DTextu
     Device->State(0x2fbd8) = 0;
     Device->State(0x2fbdc) = 3;
     Device->State(0x2fbe0) = 3;
-    Device->Direct3DDevice->SetTextureStageState(0, 0x12, 0);
+    Device->Direct3DDevice->SetTextureStageState(0, D3DTSS_MIPFILTER, 0);
     if (Bilinear)
     {
-        Device->Direct3DDevice->SetTextureStageState(0, 0x11, 5);
-        Device->Direct3DDevice->SetTextureStageState(0, 0x10, 5);
+        Device->Direct3DDevice->SetTextureStageState(0, D3DTSS_MINFILTER, 5);
+        Device->Direct3DDevice->SetTextureStageState(0, D3DTSS_MAGFILTER, 5);
     }
     else
     {
-        Device->Direct3DDevice->SetTextureStageState(0, 0x11, 1);
-        Device->Direct3DDevice->SetTextureStageState(0, 0x10, 1);
+        Device->Direct3DDevice->SetTextureStageState(0, D3DTSS_MINFILTER, 1);
+        Device->Direct3DDevice->SetTextureStageState(0, D3DTSS_MAGFILTER, 1);
     }
     Device->State(0x2fbf4) = 1;
     Device->State(0x30028) = Shader;
@@ -236,12 +185,12 @@ __declspec(noinline) void UnnamedRender_67740::Pass(DWORD Shader, IDirect3DTextu
     CommitState(&Device->State(0x2fb58));
     FLOAT Constant[4] = { 0.f, 0.f, 0.f, Alpha };
     Device->Direct3DDevice->SetPixelShaderConstant(5, Constant, 1);
-    Device->Direct3DDevice->DrawPrimitiveUP(5, 2, Verts, 0x18);
+    Device->Direct3DDevice->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, Verts, 0x18);
     Device->State(0x300b4) = 0;
-    Device->Direct3DDevice->SetRenderState(7, 1);
-    Device->Direct3DDevice->SetRenderState(0x34, Device->State(0x5c) != 0);
+    Device->Direct3DDevice->SetRenderState(D3DRS_ZENABLE, 1);
+    Device->Direct3DDevice->SetRenderState(D3DRS_STENCILENABLE, Device->State(0x5c) != 0);
     UnnamedDevice_67740* D = Device;
-    D->Direct3DDevice->SetTextureStageState(0, 0x12, D->State(0x40d0) ? (D->State(0x40cc) != 0) + 1 : 0);
+    D->Direct3DDevice->SetTextureStageState(0, D3DTSS_MIPFILTER, D->State(0x40d0) ? (D->State(0x40cc) != 0) + 1 : 0);
 }
 
 __declspec(noinline) void UnnamedRender_67740::Blur(IDirect3DTexture8* Tmp, IDirect3DTexture8* Src, IDirect3DTexture8* Dst, INT* DstRect, INT* TmpRect, INT* SrcRect)
@@ -309,11 +258,11 @@ __declspec(noinline) void UnnamedRender_67740::Combine(IDirect3DTexture8* Dst, I
     {
         Device->State(0x2fbdc + s * 0x34) = 3;
         Device->State(0x2fbe0 + s * 0x34) = 3;
-        Device->Direct3DDevice->SetTextureStageState(s, 0x11, 2);
-        Device->Direct3DDevice->SetTextureStageState(s, 0x10, 2);
-        Device->Direct3DDevice->SetTextureStageState(s, 0x12, 0);
+        Device->Direct3DDevice->SetTextureStageState(s, D3DTSS_MINFILTER, 2);
+        Device->Direct3DDevice->SetTextureStageState(s, D3DTSS_MAGFILTER, 2);
+        Device->Direct3DDevice->SetTextureStageState(s, D3DTSS_MIPFILTER, 0);
     }
-    Device->Direct3DDevice->SetRenderState(7, 0);
+    Device->Direct3DDevice->SetRenderState(D3DRS_ZENABLE, 0);
     Device->State(0x2fb64) = 0;
     if (Additive)
     {
@@ -334,12 +283,12 @@ __declspec(noinline) void UnnamedRender_67740::Combine(IDirect3DTexture8* Dst, I
     for (INT k = 0; k < 4; k++)
         Constant[k][0] = Constant[k][1] = Constant[k][2] = Constant[k][3] = GlowWeights[k];
     Device->Direct3DDevice->SetPixelShaderConstant(0, Constant, 4);
-    Device->Direct3DDevice->DrawPrimitiveUP(5, 2, Verts, 0x30);
-    Device->Direct3DDevice->SetRenderState(7, 1);
+    Device->Direct3DDevice->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, Verts, 0x30);
+    Device->Direct3DDevice->SetRenderState(D3DRS_ZENABLE, 1);
     for (INT j = 0; j < 4; j++)
     {
         UnnamedDevice_67740* Dev = Device;
-        Dev->Direct3DDevice->SetTextureStageState(j, 0x12, Dev->State(0x40d0) ? (Dev->State(0x40cc) != 0) + 1 : 0);
+        Dev->Direct3DDevice->SetTextureStageState(j, D3DTSS_MIPFILTER, Dev->State(0x40d0) ? (Dev->State(0x40cc) != 0) + 1 : 0);
     }
 }
 

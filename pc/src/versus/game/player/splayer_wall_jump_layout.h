@@ -12,6 +12,7 @@
 #include "../../math/core_math.h"
 #include "../../core/debug_log.h"
 #include "../../object/object.h"
+#include "../../core/containers.h"
 
 extern "C" double __cdecl sqrt(double Value);
 #pragma intrinsic(sqrt)
@@ -28,16 +29,6 @@ typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
-
-template<class T> class TArray {
-public:
-    T   *Data;
-    INT  ArrayNum;
-    INT  ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-};
 
 class UClass : public UObject {
 public:

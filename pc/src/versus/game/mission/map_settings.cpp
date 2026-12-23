@@ -2,38 +2,15 @@
 #include "../../object/object_unmerged.h"
 #include "../../core/memory_allocator.h"
 #include "../../object/object_destroy.h"
+#include "../../core/containers.h"
+#include "../../core/array_free.h"
+#include "../../core/array_destroy.h"
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    ~FArray() {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    void Remove(INT Index, INT Count);
-};
 template<class T> void TArray<T>::Remove(INT Index, INT Count) {
     for (INT i = Index; i < Index + Count; ++i)
         ((T *)Data)[i].~T();
     FArray::Remove(Index, Count, sizeof(T));
 }
-
-class FString : public TArray<TCHAR> {
-public:
-    ~FString();
-};
 
 // Member names and declaration order follow the shipped SBase.SMapSettings structs.
 struct FGameModeInfo {

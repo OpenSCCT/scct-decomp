@@ -24,7 +24,7 @@ inline FLOAT SideOfPlane(FLOAT Distance)
 
 INT GetOverlappingChildren(const FOctreeNodeBounds *Bounds, const FBox *Box, INT *Out);
 
-// The cube of a child node (0x118170 is the copy the compiler left out of line)
+// The cube of a child node
 inline FOctreeNodeBounds::FOctreeNodeBounds(const FOctreeNodeBounds &Parent, INT Index)
 {
     HalfExtent = Parent.HalfExtent * 0.5f;

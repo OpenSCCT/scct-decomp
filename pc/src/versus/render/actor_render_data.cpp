@@ -6,36 +6,20 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }
 
-class FArray
+template<class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item)   // 0x10a0bd60
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    void Remove(INT Index, INT Count, INT ElementSize);   // 0x109119c0
-    INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    __declspec(noinline) INT RemoveItem(const T &Item)   // 0x10a0bd60
-    {
-        INT OriginalNum = ArrayNum;
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if ((*this)(Index) == Item)
-                Remove(Index--);
-        return OriginalNum - ArrayNum;
-    }
-};
+    INT OriginalNum = ArrayNum;
+    for (INT Index = 0; Index < ArrayNum; Index++)
+        if ((*this)(Index) == Item)
+            Remove(Index--);
+    return OriginalNum - ArrayNum;
+}
 
 class UnnamedOwner_90c90;
 
@@ -119,7 +103,6 @@ public:
     }
     __declspec(noinline) void Update();
 };
-
 
 extern const TCHAR NewTag_92980[];   // retail 0x10c10944
 

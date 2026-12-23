@@ -5,7 +5,8 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../object/object.h"
-
+#include "../core/containers.h"
+#include "../core/array_remove.h"
 
 struct FFrame;
 
@@ -25,22 +26,6 @@ struct FFrame {
         INT B = *Code++;
         (Context->*GNatives[B])(*this, Result);
     }
-};
-
-class FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
 };
 
 #define SLOT(n) virtual void VirtualSlot##n();

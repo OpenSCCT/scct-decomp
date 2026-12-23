@@ -15,46 +15,22 @@
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "../core/mesh_records.h"
-
-class FLazyLoader;
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_clear.h"
+#include "../core/lazy_array.h"
+#include "../core/lazy_array_load.h"
 
 FArchive &SerializeIndex(FArchive &Ar, INT &Value);   // AR_INDEX, RVA 0x1ea40
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x119c0
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
-};
+template<class T> __declspec(noinline) TArray<T>::~TArray() { Remove(0, ArrayNum); }
 
-template<class T> class TArray : public FArray
+template<class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Count)
 {
-public:
-    TArray() {}
-    __declspec(noinline) ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Add(INT n = 1) { return FArray::Add(n, sizeof(T)); }
-    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
-    __declspec(noinline) void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
+    for (INT i = Index; i < Index + Count; i++)
+        (&(*this)(i))->~T();
+    FArray::Remove(Index, Count, sizeof(T));
+}
 
 template<class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
@@ -77,38 +53,6 @@ template<class T> __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray
     }
     return Ar;
 }
-
-class FLazyLoader
-{
-public:
-    FArchive *SavedAr;
-    INT SavedPos;
-    FLazyLoader() : SavedAr(0), SavedPos(0) {}
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-};
-
-template<class T> class TLazyArray : public FLazyLoader, public TArray<T>
-{
-public:
-    TLazyArray() {}
-    __declspec(noinline) ~TLazyArray()
-    {
-        if (SavedAr)
-            SavedAr->DetachLazyLoader(this);
-    }
-    void Load()
-    {
-        if (SavedPos > 0) {
-            INT PushedPos = SavedAr->Tell();
-            SavedAr->Seek(SavedPos);
-            *SavedAr << (TArray<T> &)*this;
-            SavedPos *= -1;
-            SavedAr->Seek(PushedPos);
-        }
-    }
-    void Unload();
-};
 
 inline FArchive &operator<<(FArchive &Ar, FMeshFace &F)
 {
@@ -137,6 +81,13 @@ public:
     virtual ~FRawIndexBuffer();
     INT unk_4[6];
 };
+
+// Retail keeps the destructor out of line; noinline stands in for its other callers.
+template<class T> __declspec(noinline) TLazyArray<T>::~TLazyArray()
+{
+    if (SavedAr)
+        SavedAr->DetachLazyLoader(this);
+}
 
 class FStaticLODModel
 {

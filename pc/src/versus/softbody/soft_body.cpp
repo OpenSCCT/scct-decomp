@@ -2,30 +2,9 @@
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = FArray::Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-    INT AddUniqueItem(const T &Item);
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
+#include "../core/array_remove.h"
 
 // One mass point of the body.
 struct FESBParticle {

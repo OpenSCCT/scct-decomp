@@ -1,7 +1,7 @@
 // bsp_lit_node_link.cpp -- link context for render/bsp_lit_node.cpp
 #include "bsp_lit_node_types.h"
 
-// FBspNodeList::FBspNodeList, 0x135a10
+// FBspNodeList::FBspNodeList
 __declspec(noinline) FBspNodeList::FBspNodeList(UModel *InModel, INT InSection)
 {
     Model = InModel;
@@ -11,7 +11,7 @@ __declspec(noinline) FBspNodeList::FBspNodeList(UModel *InModel, INT InSection)
     Nodes = New<INT>(GSceneMem, Model->Sections(iSection).NumNodes);
 }
 
-// FBspLightDrawList::FBspLightDrawList, 0x14e660
+// FBspLightDrawList::FBspLightDrawList
 __declspec(noinline) FBspLightDrawList::FBspLightDrawList(const FBspNodeList &DrawList,
                                                           FDynamicLight *InLight)
     : FBspNodeList(DrawList.Model, DrawList.iSection), Light(InLight)

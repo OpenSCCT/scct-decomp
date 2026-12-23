@@ -5,32 +5,23 @@
 #include "../core/array_storage.h"
 #include "../classes/object_globals.h"
 #include "object.h"
+#include "../core/containers.h"
+#include "../core/array_destroy.h"
 
-template<class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-
-    INT Add(INT Count)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (!Data)
-                Data = GMalloc->Malloc(ArrayMax * sizeof(T), L"FArray::Add");
-            else
-                Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
-        }
-        return Index;
+// FAKEMATCH: the original has no __forceinline; the link expands FArray::Add here in retail.
+template<class T> __forceinline INT TArray<T>::AddItem(const T &Item)
+{
+    INT Index = ArrayNum;
+    if (++ArrayNum > ArrayMax) {
+        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+        if (!Data)
+            Data = GMalloc->Malloc(ArrayMax * sizeof(T), L"FArray::Add");
+        else
+            Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
     }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1);
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
+    (*this)(Index) = Item;
+    return Index;
+}
 
 class UClass;
 

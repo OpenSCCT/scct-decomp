@@ -3,6 +3,7 @@
 #include "subsystem_includes.h"
 #include "../core/exec.h"
 #include "../core/output_device.h"
+#include "subsystem_construct.h"
 
 class FOutputDevice;
 

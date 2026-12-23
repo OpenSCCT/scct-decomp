@@ -8,6 +8,7 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -70,16 +71,6 @@ __declspec(noinline) UBOOL FVector::operator!=(const FVector &V) const
 {
     return X != V.X || Y != V.Y || Z != V.Z;
 }
-
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
 
 // RVA 0x92ec0. Case-insensitive string inequality, strings passed by value.
 // Unnamed free function.

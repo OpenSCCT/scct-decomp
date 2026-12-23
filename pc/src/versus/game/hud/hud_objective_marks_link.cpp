@@ -3,6 +3,7 @@
 #include "../../math/core_math.h"
 
 #include "hud_objective_marks_layout.h"
+#include "../objects/interaction_event_parms.h"
 
 class AViewpointActor : public AActor {
 public:
@@ -60,16 +61,11 @@ FPlane FSceneNode::Project(const FVector &Point)
 }
 
 
-struct ASFlag_eventCheckDropZone_Parms {
-    ASFlagDropZone *Zone;
-    UBOOL           ReturnValue;
-};
-
 // ASFlag::eventCheckDropZone (0x1b97b0): runs the script event
 UBOOL ASFlag::eventCheckDropZone(ASFlagDropZone *Zone)
 {
     ASFlag_eventCheckDropZone_Parms Parms;
-    Parms.Zone = Zone;
+    Parms.A = Zone;
     Parms.ReturnValue = 0;
     ProcessEvent(FindFunctionChecked(NAME_CheckDropZone, 0), &Parms, 0);
     return Parms.ReturnValue;

@@ -1,15 +1,13 @@
 // octree_line_check_link.cpp -- bodies the octree line checks need in the link
-//
-// Not a reconstruction and never a unit: the link takes register conventions from these bodies.
 #include "level_collision_layout.h"
 
-// 0x9e4d0
+// operator new
 __declspec(noinline) void *operator new(unsigned int Size, FMemStack &Mem, INT Count, INT Align)
 {
     return Mem.PushBytes(Size * Count, Align);
 }
 
-// 0x91be0
+// FCheckResult::FCheckResult
 __declspec(noinline) FCheckResult::FCheckResult(const FCheckResult &Other)
     : Next(Other.Next), Actor(Other.Actor), Location(Other.Location), Normal(Other.Normal),
       Primitive(Other.Primitive), Time(Other.Time), Item(Other.Item), Material(Other.Material),
@@ -17,7 +15,7 @@ __declspec(noinline) FCheckResult::FCheckResult(const FCheckResult &Other)
 {
 }
 
-// 0x118240
+// GetOverlappingChildren
 __declspec(noinline) INT GetOverlappingChildren(const FOctreeNodeBounds *Bounds, const FBox *Box,
                                                 INT *Out)
 {
@@ -53,7 +51,7 @@ __declspec(noinline) INT GetOverlappingChildren(const FOctreeNodeBounds *Bounds,
     return Count;
 }
 
-// 0x4f820
+// FBox::operator+=
 __declspec(noinline) FBox &FBox::operator+=(const FVector &Other)
 {
     if (Min.X - Max.X != 1.f) {
@@ -69,7 +67,7 @@ __declspec(noinline) FBox &FBox::operator+=(const FVector &Other)
     return *this;
 }
 
-// 0x81ad0
+// FBox::FBox
 __declspec(noinline) FBox::FBox(const FVector &InMin, const FVector &InMax)
     : Min(InMin), Max(InMax)
 {

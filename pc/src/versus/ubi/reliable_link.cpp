@@ -2,9 +2,10 @@
 
 #include "link.h"
 
-enum {
-    KeyExchangeMessage = 0xdb
-};
+// clSRPGSClient::~clSRPGSClient
+clSRPGSClient::~clSRPGSClient()
+{
+}
 
 // clSRProtocol::Connect: a protocol that does not say how cannot connect.
 bool clSRProtocol::Connect( unsigned int Address, unsigned short Port, unsigned short LocalPort,
@@ -63,7 +64,7 @@ clMessage* clSRPGSConnect::GetMessage()
     clMessage* Message = Incoming.Take();
 
     if ( Message != 0 && Message->MessageKind == clMessage::Service
-        && Message->Type == KeyExchangeMessage ) {
+        && Message->Type == MESSAGE_KEYS ) {
         HandleKeyMessage( ( (clGSMessage*)Message )->Data );
         delete Message;
         return 0;
@@ -106,4 +107,9 @@ bool clSRPGSClient::Connect( const char* Name, unsigned short InPort, unsigned s
         }
     } while ( !IsConnected() );
     return true;
+}
+
+// clSRPClient::~clSRPClient
+clSRPClient::~clSRPClient()
+{
 }

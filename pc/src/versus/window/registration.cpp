@@ -1,4 +1,5 @@
 #include "registration.h"
+#include "../object/subsystem_construct.h"
 #include "procedures.inl"
 
 inline UINT RegisterWindowMessage(const TCHAR *Message)

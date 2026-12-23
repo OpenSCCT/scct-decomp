@@ -1,21 +1,17 @@
 // w4_item_0035.cpp -- AActor::ProcessState (Versus RVA 0x129470)
 
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "../core/unknown.h"
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/field.h"
+#include "net_role.h"
 typedef unsigned __int64 QWORD;
 
 #define NULL 0
 
 #pragma pack(push, 4)
-
-enum ENetRole {
-    ROLE_None      = 0,
-    ROLE_Authority = 4
-};
 
 enum EStateFlags {
     STATE_Simulated = 0x00000004

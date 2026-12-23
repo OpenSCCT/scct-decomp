@@ -17,7 +17,7 @@ UBOOL USkeletalMeshInstance::LockRootMotion(UBOOL bLock)
     else
         MeshToWorld = GMath.UnitCoords * (Owner->Location + Owner->PrePivot) * Owner->Rotation
                     * Mesh->RotOrigin * MeshScale;
-    if (bLock && Owner->IsA(&APawn::PrivateStaticClass)) {
+    if (bLock && Cast<APawn>(Owner)) {
         ((APawn *)Owner)->vLocationBeforeRM = Owner->Location;
         ((APawn *)Owner)->rRotBeforeRM = Owner->Rotation.Yaw;
     }

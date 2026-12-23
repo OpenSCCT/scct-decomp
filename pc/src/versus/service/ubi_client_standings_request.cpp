@@ -17,10 +17,10 @@ void FUbiClient::AddStandingsRequest(INT Query, INT Attempt, INT C, INT Ladder)
     FUbiRequest *Request = &Requests(Index);
     // The parentheses round the cast are needed: the compiler keeps them, and stores the sum later.
     Request->Timeout = ((FLOAT)appSeconds()) + Attempt * GRequestRetryDelays[UBIREQ_Standings];
-    Request->unk_8 = Attempt;
-    Request->unk_c = Query;
-    Request->unk_10 = C;
-    Request->unk_14 = Ladder;
+    Request->Standing.Attempt = Attempt;
+    Request->Standing.Query = Query;
+    Request->Standing.Standing = C;
+    Request->Standing.Ladder = Ladder;
 }
 
 // Scaffolding for the link, not part of the unit.

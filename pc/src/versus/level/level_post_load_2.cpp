@@ -7,30 +7,11 @@
 #include "../core/name.h"
 #include "../core/config_cache.h"
 #include "../core/core_globals.h"
-
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
 
 extern "C" double pow(double, double);
 #pragma intrinsic(pow)
-
-template<class T> class TArray
-{
-public:
-    T* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T& operator()(INT i) { return Data[i]; }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
 
 #include "../core/name_table.h"
 #include "../math/core_math.h"
@@ -159,12 +140,6 @@ __declspec(noinline) INT UnnamedDispatch_f8330(UnnamedOwner_f8330* Owner, void* 
    RVA 0xf8390: ULevelSummary::PostLoad (vtable slot 8 of ULevelSummary).
    UObject::PostLoad is inlined: it sets flag 0x20000000 and, when the object
    still has 0x100 set, calls the helper at 0x16f70 (this in ESI). */
-class FString : public TArray<TCHAR>
-{
-public:
-    __declspec(noinline) FString& operator=(const TCHAR* Other);
-};
-
 
 class UObjectPL : public UObject
 {
@@ -321,9 +296,9 @@ void Driver_f8330()
 // FString::operator=: this in ESI, Other in EDI; the hook: this in ESI).
 extern "C" unsigned int wcslen(const TCHAR*);
 void appMemcpy(void*, const void*, INT);
-FString& FString::operator=(const TCHAR* Other)
+__declspec(noinline) FString& FString::operator=(const TCHAR* Other)
 {
-    if (Other != Data) {
+    if (Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) { ArrayNum = 0; ArrayMax = 0; GMalloc->Free(Data); Data = 0; }
         } else {

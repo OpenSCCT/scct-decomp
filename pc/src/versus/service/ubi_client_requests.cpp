@@ -15,7 +15,7 @@ void FUbiClient::AddCreateRoomRequest(INT Query)
     INT Index = Requests.AddZeroed();
     Requests(Index).Type = UBIREQ_CreateRoom;
     Requests(Index).Timeout = appSeconds() + GRequestTimeouts[UBIREQ_CreateRoom];
-    Requests(Index).unk_8 = Query;
+    Requests(Index).Room.Query = Query;
 }
 
 // FUbiClient::RequestStandings: asks for the player's own columns of one ladder.
@@ -52,14 +52,14 @@ void FUbiClient::CreateRoomFailed()
     UnkFunc_10b3cb70();
     if (i < 0) {
         if (Scores.Num() == 4)
-            Owner->NotifyMatchEvent(0xa7);
+            Owner->NotifyMatchEvent(EVTGS_MATCH_RESULT_RECEIVED);
         else
-            Owner->NotifyMatchEvent(0xa8);
+            Owner->NotifyMatchEvent(EVTGS_MATCH_RESULT_UNAVAILABLE);
         return;
     }
-    UnkFunc_10b3cb90(Room.GroupId, GetLobbyId());
+    UnkFunc_10b3cb90(Room.RoomId, GetLobbyId());
     Requests(i).Timeout = (FLOAT)appSeconds() + 10.0f;
-    if (State == 4) {
+    if (State == UBISTATE_Hosting) {
         INT Index = Requests.AddZeroed();
         Requests(Index).Type = UBIREQ_CreateRoomAnswer;
         Requests(Index).Timeout = appSeconds() + GRequestTimeouts[UBIREQ_CreateRoomAnswer];

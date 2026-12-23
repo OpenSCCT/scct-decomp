@@ -4,31 +4,9 @@
 // stack (ret 4); TArray::Remove (RVA 0xab250) takes Index in EDI.
 #include "../build.h"
 #include "../core/memory_allocator.h"
-
-
-class FArray {
-public:
-    void Remove(INT Index, INT Count, INT ElementSize);
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1);
-    ~TArray() { Remove(0, ArrayNum); }
-};
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
 
 template <class T> void TArray<T>::Remove(INT Index, INT Count)
 {

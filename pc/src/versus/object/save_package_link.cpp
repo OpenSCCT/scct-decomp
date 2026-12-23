@@ -10,6 +10,9 @@
 #include "../core/archive.h"
 #include "../classes/object_globals.h"
 #include "object.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
 
 extern "C" {
 __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -17,34 +20,8 @@ __declspec(dllimport) TCHAR __cdecl towupper(TCHAR c);
 __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, unsigned int Count);
 }
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (ArrayMax == 0)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    __declspec(noinline) void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
 // FArray::Remove, 0x119c0
-void FArray::Remove(INT Index, INT Count, INT ElementSize)
+__declspec(noinline) void FArray::Remove(INT Index, INT Count, INT ElementSize)
 {
     if (Count) {
         memmove((BYTE *)Data + Index * ElementSize, (BYTE *)Data + (Index + Count) * ElementSize,
@@ -62,16 +39,6 @@ void FArray::Remove(INT Index, INT Count, INT ElementSize)
     }
 }
 
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    __declspec(noinline) TArray(const TArray &Other);
-    ~TArray();
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    const T &operator()(INT Index) const { return static_cast<const T *>(Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-};
-
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
@@ -80,7 +47,7 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
 }
 
 // TArray::TArray( const TArray & ), 0x1f1a0 for the export table
-template <class T> TArray<T>::TArray(const TArray &Other) : FArray(Other.ArrayNum, sizeof(T))
+template <class T> __declspec(noinline) TArray<T>::TArray(const TArray &Other) : FArray(Other.ArrayNum, sizeof(T))
 {
     ArrayNum = 0;
     for (INT i = 0; i < Other.ArrayNum; i++)
@@ -90,12 +57,6 @@ template <class T> TArray<T>::TArray(const TArray &Other) : FArray(Other.ArrayNu
 // An exported object, copied as seven words.
 struct FObjectExport {
     INT unk_0[7];
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString(const TCHAR *In);
-    const TCHAR *operator*() const { return ArrayNum ? static_cast<const TCHAR *>(Data) : L""; }
 };
 
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }

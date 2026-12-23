@@ -1,65 +1,22 @@
 // log_window_open.cpp -- the log window shows the end of the log file when it opens
-//
-// The arrays are one template with real destructors, which the exception clean-up calls.
 #include "property_items.h"
 #include "../core/file_manager.h"
 #include "terminal.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_destroy.h"
+#include "../core/array_free.h"
+#include "../core/array_add_item.h"
+#include "../core/array_remove.h"
 
 #define EM_SCROLLCARET 0x00b7
 #define FILEWRITE_Append 0x08
 #define FILEWRITE_AllowRead 0x10
 
-// FAKEMATCH: the original is FArray, whose shared header lacks the constructor with a count.
-class FCountedArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FCountedArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize) { return ((FArray *)this)->Add(Count, ElementSize); }
-    void Remove(INT Index, INT Count, INT ElementSize)
-    {
-        ((FArray *)this)->Remove(Index, Count, ElementSize);
-    }
-};
-
-// FAKEMATCH: FArray again, with its destructor.
-class FFreedArray : public FCountedArray {
-public:
-    FFreedArray(INT InNum, INT ElementSize) : FCountedArray(InNum, ElementSize) {}
-    ~FFreedArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-    }
-};
-
-// FAKEMATCH: the original is TArray, whose shared header lacks the constructor with a count.
-template<class T> class TCountedArray : public FFreedArray {
-public:
-    TCountedArray(INT InNum) : FFreedArray(InNum, sizeof(T)) {}
-    ~TCountedArray() { Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    INT AddItem(T Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
-
 // The link does not expand the destructor of the byte array (0x147e0) into its callers.
-template<> __declspec(noinline) TCountedArray<BYTE>::~TCountedArray()
+template<> __declspec(noinline) TArray<BYTE>::~TArray()
 {
-    Remove(0, ArrayNum, sizeof(BYTE));
+    Remove(0, ArrayNum);
 }
 
 // WLog::VirtualSlot27: closes the log file, puts its last lines in the window and opens it again to
@@ -72,7 +29,7 @@ void WLog::VirtualSlot27(UBOOL bShow)
             delete LogAr;
             FArchive *Reader = GFileManager->CreateFileReader(*LogFilename);
             if (Reader) {
-                TCountedArray<BYTE> Data(Reader->TotalSize());
+                TArray<BYTE> Data(Reader->TotalSize());
                 Reader->Serialize(&Data(0), Data.Num());
                 delete Reader;
                 INT Start = Data.Num() - 1;
@@ -82,7 +39,7 @@ void WLog::VirtualSlot27(UBOOL bShow)
                     Start++;
                 Data.AddItem('>');
                 Data.AddItem(0);
-                TCountedArray<TCHAR> Text(Data.Num());
+                TArray<TCHAR> Text(Data.Num());
                 for (INT i = 0; i < Data.Num(); i++)
                     Text(i) = Data(i);
                 Display.SetText(&Text(Start));
@@ -103,8 +60,8 @@ void Driver_LogWindowShow(WLog *Window)
     Escape(&GMalloc);
     Window->WLog::VirtualSlot27(1);
 }
-void Driver_ByteArrays(TCountedArray<BYTE> *Arrays, TCountedArray<TCHAR> *Texts)
+void Driver_ByteArrays(TArray<BYTE> *Arrays, TArray<TCHAR> *Texts)
 {
-    Arrays[0].~TCountedArray();
-    Arrays[1].~TCountedArray();
+    Arrays[0].~TArray();
+    Arrays[1].~TArray();
 }

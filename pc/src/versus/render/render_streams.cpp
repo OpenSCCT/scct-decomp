@@ -8,17 +8,9 @@
 #include "../../unreal_types.h"
 #include "../core/stream_vertex.h"
 #include "../materials/texture_format.h"
+#include "../core/containers.h"
 
 typedef unsigned __int64 QWORD;
-
-template<class T> class TArray {
-public:
-    INT Num() const { return ArrayNum; }
-
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 struct FVertexComponent {
     INT Type;

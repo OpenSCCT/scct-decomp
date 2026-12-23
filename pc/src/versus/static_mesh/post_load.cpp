@@ -5,26 +5,15 @@
 #include "../math/core_math.h"
 #include "triangle.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "static_mesh_records.h"
+#include "../core/lazy_array.h"
 
 class FMalloc;
 
 enum { INDEX_NONE = -1 };
 
-class FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
+// operator new
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
@@ -33,44 +22,7 @@ template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 
 class FArchive;
 
-class FLazyLoader {
-public:
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-
-    FArchive *SavedAr;
-    INT       SavedPos;
-};
-
-template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {
-public:
-    virtual void Load();
-    virtual void Unload();
-};
-
 class UMaterial;
-
-struct FStaticMeshSection {
-    UMaterial *LegacyMaterial;
-    INT        bStrip;
-    _WORD      FirstIndex;
-    _WORD      MinVertexIndex;
-    _WORD      MaxVertexIndex;
-    _WORD      NumTriangles;
-    _WORD      NumPrimitives;
-    _WORD      LegacyFirstIndex;
-};
-
-struct FStaticMeshMaterial {
-    FStaticMeshMaterial(UMaterial *InMaterial)
-        : Material(InMaterial), bEnableCollision(1), bEnableCollisionForShadow(1)
-    {
-    }
-
-    UMaterial *Material;
-    INT        bEnableCollision;
-    INT        bEnableCollisionForShadow;
-};
 
 // The vertex layout of old packages.
 struct FLegacyMeshVertex {
@@ -95,6 +47,7 @@ public:
 
 // UObject::ObjectFlags bits, by the names their tests and error messages suggest.
 
+// UObject::PostLoad
 inline void UObject::PostLoad()
 {
     ObjectFlags |= RF_DebugPostLoad;
@@ -119,7 +72,7 @@ public:
     UObject                        *unk_188;
 };
 
-// UStaticMesh::PostLoad (0xcbc70)
+// UStaticMesh::PostLoad
 void UStaticMesh::PostLoad()
 {
     UObject::PostLoad();
@@ -131,7 +84,7 @@ void UStaticMesh::PostLoad()
         // Rebuild the triangle list from the old render data.
         for (INT SectionIndex = 0; SectionIndex < Sections.Num(); SectionIndex++) {
             FStaticMeshSection &Section = Sections(SectionIndex);
-            if (Section.bStrip) {
+            if (Section.IsStrip) {
                 for (INT i = 0; i < Section.NumPrimitives; i++) {
                     INT Corner[3];
                     if (i & 1) {

@@ -6,36 +6,12 @@
 #include "../build.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
-
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
 
 void __cdecl operator delete(void *Data);
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
-
-    // FAKEMATCH: the original is the one global operator delete, inlined for the array and called
-    // for the two children in ~FGeometricBuildNode (0x17e750). Why the compiler chose so is not
-    // known.
-    void operator delete(void *Original) { GMalloc->Free(Original); }
-};
 
 class FGeometricBuilder;
 class FGeometricElement;
@@ -54,11 +30,21 @@ public:
     ~FGeometricBuildNode();
 };
 
+// FAKEMATCH: the original is the one global operator delete, inlined for the array and called
+// for the children.
+inline void DeleteList(TArray<FGeometricElement *> *List)
+{
+    if (List) {
+        List->~TArray<FGeometricElement *>();
+        GMalloc->Free(List);
+    }
+}
+
 // FGeometricBuildNode::~FGeometricBuildNode
 // Frees both halves and the element list.
 FGeometricBuildNode::~FGeometricBuildNode()
 {
     delete Children[0];
     delete Children[1];
-    delete Elements;
+    DeleteList(Elements);
 }

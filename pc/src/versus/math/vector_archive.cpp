@@ -27,7 +27,7 @@ public:
 
 template<class T> inline void *operator new(unsigned int, TArchiveArray<T> &Array)
 {
-    INT Index = Array.Add(1, sizeof(T));
+    INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
 
@@ -37,7 +37,7 @@ template<class T> FArchive &operator<<(FArchive &Ar, TArchiveArray<T> &Array)
     if (Ar.IsLoading()) {
         FCompactIndex Count;
         Ar << Count;
-        Array.Empty(sizeof(T), Count.Value);
+        Array.FArray::Empty(sizeof(T), Count.Value);
         for (INT i = 0; i < Count.Value; i++)
             Ar << *new (Array) T;
     } else {

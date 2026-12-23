@@ -3,6 +3,13 @@
 #include "../object/object_unmerged.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_realloc.h"
+#include "../core/array_add.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_add_item.h"
+#include "../core/array_clear.h"
+#include "soft_body_records.h"
 
 inline FLOAT Clamp(FLOAT Value, FLOAT Low, FLOAT High)
 {
@@ -34,57 +41,13 @@ struct FESBSegment {
     UBOOL operator==(const FESBSegment &S) const { return Box == S.Box; }
 };
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    void Realloc(INT ElementSize)
-    {
-        if (Data == 0)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            Realloc(ElementSize);
-        }
-        return Index;
-    }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-template<class T> class TArray : public FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-    __declspec(noinline) INT AddUniqueItem(const T &Item)
-    {
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if ((*this)(Index) == Item)
-                return Index;
-        return AddItem(Item);
-    }
-};
+template<class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &Item)
+{
+    for (INT Index = 0; Index < ArrayNum; Index++)
+        if ((*this)(Index) == Item)
+            return Index;
+    return AddItem(Item);
+}
 
 class AActor : public UObject {
 public:
@@ -92,14 +55,6 @@ public:
     DWORD unk_2e8_0 : 11;
     DWORD bStatic : 1;
     BYTE unk_2ec[0x2f8 - 0x2ec];
-};
-
-// An actor the designer hung on the body: the particle it hangs on and the two it lines up with.
-struct FSBAttachment {
-    AActor *AttachedActor;
-    INT Hook;
-    INT TargetX;
-    INT TargetZ;
 };
 
 class AESoftBodyActor : public AActor {

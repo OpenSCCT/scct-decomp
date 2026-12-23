@@ -1,6 +1,6 @@
 // ubi_client_invited.cpp -- a friend asks the player to join a match
 //
-// Class, method and constant names are ours. The events are numbered: nothing names them.
+// Class, method and constant names are ours.
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client_events.h"
 #include "../core/app_from_ansi.h"
@@ -21,11 +21,11 @@ struct FUbiNotices {
 void FUbiClient::Invited(const ANSICHAR *Name, const FUbiInviteMessage *Message, INT C)
 {
     FUbiInviteHeader Header;
-    Header.RoomId = Message->RoomId;
-    Header.unk_4 = Message->unk_4;
+    Header.LobbyId = Message->LobbyId;
     Header.GroupId = Message->GroupId;
+    Header.RoomId = Message->RoomId;
     Header.Length = Message->Length;
-    if (Room.unk_410 && Room.RoomId == Header.RoomId && Room.GroupId == Header.GroupId)
+    if (Room.bValid && Room.LobbyId == Header.LobbyId && Room.RoomId == Header.RoomId)
         return;
     INT Index = -1;
     for (INT i = 0; i < Invites.Num(); i++) {
@@ -41,16 +41,16 @@ void FUbiClient::Invited(const ANSICHAR *Name, const FUbiInviteMessage *Message,
         bNew = 1;
         Object->Notices->bInvited = bNew;
     }
-    Invites(Index).RoomId = Header.RoomId;
-    Invites(Index).unk_4 = Header.unk_4;
+    Invites(Index).LobbyId = Header.LobbyId;
     Invites(Index).GroupId = Header.GroupId;
+    Invites(Index).RoomId = Header.RoomId;
     appStrncpy(Invites(Index).Name, appAnsiToText(Name, 0), INVITE_NAME_LENGTH);
     if (Header.Length > 0)
         appStrncpy(Invites(Index).Text, appAnsiToText(Message->Text, 0), Header.Length + 1);
     else
         appStrncpy(Invites(Index).Text, appAnsiToText("", 0), Header.Length + 1);
     if (bNew)
-        Owner->NotifyOnLineEvent(0x1d);
+        Owner->NotifyOnLineEvent(EVTLIVE_FRIEND_NEWGAMEINVITE);
 }
 
 // Scaffolding for the link, not part of the unit.

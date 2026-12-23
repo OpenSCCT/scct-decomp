@@ -5,6 +5,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../object/object.h"
+#include "../engine/interactions.h"
 
 
 class UClass;
@@ -21,12 +22,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
             return 1;
     return 0;
 }
-
-class UBaseGUIController : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 class UGUIController : public UBaseGUIController {
 public:

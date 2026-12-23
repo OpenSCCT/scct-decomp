@@ -15,6 +15,11 @@
 #include "../core/output_device.h"
 #include "../object/object.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_remove.h"
+#include "soft_body_records.h"
+#include "../level/primitive.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -31,39 +36,6 @@ class FOutputDevice;
 class UClass {
 public:
     BYTE unk_0;
-};
-
-class FArray {
-public:
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-};
-
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray();
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
 };
 
 template<class T> struct TList;
@@ -143,26 +115,6 @@ public:
     BYTE unk_28[0x1a4 - 0x28];
     UObject *XLevel;                        // +0x1a4
     BYTE unk_1a8[0x2f8 - 0x1a8];
-};
-
-class UPrimitive : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-
-    BYTE unk_28[0x50 - 0x28];
-};
-
-struct FESBParticle {                       // 0x48 bytes
-    DWORD bFixed : 1;                       // +0x00
-    FVector Location;                       // +0x04
-    BYTE unk_10[0x48 - 0x10];
 };
 
 // The vertex of a soft body. Its serializer is recorded at 0x1fd420.

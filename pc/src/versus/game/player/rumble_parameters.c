@@ -1,3 +1,4 @@
+/* rumble_parameters.c -- script natives that test and update the rumble of the pad */
 #include "../../script/vm_argument.h"
 
 struct UnrealClass {

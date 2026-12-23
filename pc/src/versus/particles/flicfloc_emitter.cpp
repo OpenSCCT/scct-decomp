@@ -1,7 +1,6 @@
-// Work item w3 0308 (RVA 0x1073d0-0x10795b).
-// 0x1073d0 is an ordinary thiscall virtual (UFlicFlocEmitter slot 29).
-// 0x107440-0x10795b are archive serializers from a /GL object with link-time
-// register conventions (check with try_ltcg.py and the driver at the end).
+// flicfloc_emitter.cpp -- UFlicFlocEmitter::UpdateParticles, and polygons and static mesh records
+// in a package
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -9,6 +8,8 @@
 #include "../core/archive.h"
 #include "../math/core_math.h"
 #include "../level/poly.h"
+#include "../core/containers.h"
+#include "../core/array_count.h"
 
 class UObject;
 
@@ -29,26 +30,11 @@ inline UBOOL IsConsolePlatform()
     return GPlatformInfo->Platform == 1 || GPlatformInfo->Platform == 2 || GPlatformInfo->Platform == 3;
 }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Realloc(INT ElementSize);                          // 0x4600
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-};
 FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A);       // 0xa8ea0
 
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 
 // ---------------------------------------------------------------------------
-// 0x1073d0
 
 // Particle record of the sprite emitters (stride 0xc8); only the two words
 // copied from the owner's source are named.
@@ -75,7 +61,7 @@ class USpriteEmitter
 {
 public:
     virtual void Slot0();
-    // vtable slot 29 (USpriteEmitter vtable 0x30b5b8); name not recovered.
+    // guess: UpdateParticles.
     void UpdateSlot29();
 };
 
@@ -111,12 +97,9 @@ void UFlicFlocEmitter::UpdateSlot29()
     USpriteEmitter::UpdateSlot29();
 }
 
-// ---------------------------------------------------------------------------
-// LTCG part (0x107440-0x10795b). Type names are neutral; layouts come from
-// the offsets used.
+// The names of these records are placeholders.
 
-// 0x1077c0: archive in EBX, record on the stack (cdecl). Older fields that
-// are no longer kept are read into locals and dropped.
+// Members that older packages have and the game no longer keeps are read and dropped.
 FArchive &SerializeShape_1077c0(FArchive &Ar, FPoly *S)
 {
     INT Num = S->NumVertices;
@@ -149,7 +132,6 @@ FArchive &SerializeShape_1077c0(FArchive &Ar, FPoly *S)
     return Ar;
 }
 
-// 0x107760: archive in ECX, record in EAX.
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FPoly *S)
 {
     SerializeShape_1077c0(Ar, S);
@@ -174,7 +156,6 @@ struct FUnnamedRecord_107560
     FLOAT   SizeB;                  // 0x28
 };
 
-// 0x107560: archive in EAX, record in EBX.
 FArchive &operator<<(FArchive &Ar, FUnnamedRecord_107560 &R)
 {
     Ar << R.Object;
@@ -233,7 +214,7 @@ FArchive &operator<<(FArchive &Ar, FUnnamedRecord_107560 &R)
     return Ar;
 }
 
-// Actor referenced by 0x107440; class and field names not recovered.
+// The actor a record refers to. The names of the class and its members are not known.
 class AUnnamedActor_107440
 {
 public:
@@ -261,8 +242,7 @@ struct FUnnamedRecord_107440
     DWORD F30;                      // 0x30
 };
 
-// 0x107440: archive in ESI, record in EAX. When cooking for a console the
-// actor reference is cleared while saving if the actor is not worth keeping.
+// A package for a console loses the reference to an actor that is not worth keeping.
 FArchive &operator<<(FArchive &Ar, FUnnamedRecord_107440 &R)
 {
     AUnnamedActor_107440 *Saved = R.Actor;
@@ -286,10 +266,9 @@ FArchive &operator<<(FArchive &Ar, FUnnamedRecord_107440 &R)
     return Ar;
 }
 
-// ---- Stand-ins for callees of other units, defined so the link gives them
-// their retail register conventions. Not part of this unit's match. ----
+// The functions below are defined for the link only.
 
-// 0x1ea40 (archive in ESI, index in EDI in retail), from item 0116.
+// The compact index of an archive.
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.IsSaving()) {
@@ -331,7 +310,7 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-// 0xa8ea0 (archive in EAX, array in EBX in retail), from w3 item 0074.
+// An array of bytes.
 FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A)
 {
     A.CountBytes(Ar);

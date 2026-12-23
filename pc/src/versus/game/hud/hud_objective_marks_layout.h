@@ -16,6 +16,14 @@
 #include "../../object/property_globals.h"
 #include "../../math/core_math.h"
 #include "../../object/field.h"
+#include "../../core/containers.h"
+#include "../../core/array_free.h"
+#include "../../core/array_destroy.h"
+#include "../../core/array_add_item.h"
+#include "../../core/array_insert.h"
+#include "../../core/array_remove.h"
+#include "../../core/array_find.h"
+#include "../../actor/actor_types.h"
 
 extern "C" double __cdecl sqrt(double Value);
 
@@ -27,7 +35,6 @@ class UProperty;
 class UPackageMap;
 class UActorChannel;
 struct FPropertyRetirement;
-enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
 class FArchive;
 struct FFrame;
 struct FStateFrame;
@@ -52,90 +59,24 @@ template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Source,
                                                          unsigned int Count);
 
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize);
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayMax = ArrayNum = 0;
+inline void FArray::Insert(INT Index, INT Count, INT ElementSize)
+{
+    INT OldNum = ArrayNum;
+    if ((ArrayNum += Count) > ArrayMax) {
+        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+        if (!Data)
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Insert");
+        else
+            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
     }
-    INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT Count, INT ElementSize);
-    void Insert(INT Index, INT Count, INT ElementSize)
-    {
-        INT OldNum = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (!Data)
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Insert");
-            else
-                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-        memmove((BYTE *)Data + (Index + Count) * ElementSize, (BYTE *)Data + Index * ElementSize,
-                (OldNum - Index) * ElementSize);
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-// A dynamic array of T.
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    TArray(const TArray &Other);
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT AddItem(const T &Item)
-    {
-        INT NewIndex = FArray::Add(1, sizeof(T));
-        (*this)(NewIndex) = Item;
-        return NewIndex;
-    }
-    void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    UBOOL FindItem(const T &Item, INT &Index) const
-    {
-        for (Index = 0; Index < ArrayNum; Index++)
-            if (((T *)Data)[Index] == Item)
-                return 1;
-        return 0;
-    }
-    INT FindItemIndex(const T &Item) const
-    {
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if (((T *)Data)[Index] == Item)
-                return Index;
-        return -1;
-    }
-};
+    memmove((BYTE *)Data + (Index + Count) * ElementSize, (BYTE *)Data + Index * ElementSize,
+            (OldNum - Index) * ElementSize);
+}
 
 // An array that knows the object it belongs to.
 template<class T> class TTransArray : public TArray<T> {
 public:
     UObject *Owner;
-};
-
-// A dynamic string: an array of TCHAR that includes the terminating zero.
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *Text);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Text);
-    FString Right(INT Count) const;
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-    TCHAR *operator*() const { return ArrayNum ? (TCHAR *)Data : (TCHAR *)L""; }
 };
 
 class UStruct : public UField {
@@ -262,12 +203,6 @@ struct FProjectorRenderInfoPtr {
     INT Ptr;
 };
 
-struct FPointRegion {
-    AZoneInfo *Zone;
-    INT iLeaf;
-    BYTE ZoneNumber;
-};
-
 struct FLightRenderDataPtr {
     INT Ptr;
 };
@@ -281,32 +216,8 @@ struct FDamagedMesh {
     BYTE EventType;
 };
 
-struct FCompressedPosition {
-    FVector Location;
-    FRotator Rotation;
-    FVector Velocity;
-};
-
-struct FBatchReference {
-    INT BatchIndex;
-    INT ElementIndex;
-};
-
-struct FAnimRep {
-    FName AnimSequence;
-    BYTE AnimLoop;
-    BYTE AnimRate;
-    BYTE AnimFrame;
-    BYTE TweenRate;
-};
-
 struct FActorRenderDataPtr {
     INT Ptr;
-};
-
-struct FActorNetChannel {
-    UNetConnection *ActorConnection;
-    UActorChannel *NetChannel;
 };
 
 class AActor : public UObject {
@@ -1883,13 +1794,13 @@ class ASBasicGamePlayObject;
 class ASObjectiveTrigger;
 class AScoreBoard;
 class UClass;
-class UFont;
 class UMaterial;
 class USound;
 class UTexRotator;
 class UTexture;
 
 #include "../../ubi/stacked_message.h"
+#include "../../canvas/font.h"
 
 struct FObjectiveAndTriggerERState {
     AActor *objactor;
@@ -2139,46 +2050,7 @@ public:
     BITFIELD bShowConnectedPlayers : 1;
 };
 
-class UFont;
 class UViewport;
-
-struct FFontCharacter {
-    INT  StartU, StartV;
-    INT  USize, VSize;
-    BYTE TextureIndex;
-};
-
-// The characters a font draws in place of others: a map from character to character.
-struct FCharacterMap {
-    struct FPair {
-        INT   HashNext;
-        TCHAR Key, Value;
-    };
-    TArray<FPair> Pairs;
-    INT          *Hash;
-    INT           HashCount;
-
-    TCHAR *Find(const TCHAR &Key);
-};
-
-// Engine.Font; its members have no script names.
-class UFont : public UObject {
-public:
-    TArray<FFontCharacter> Characters;
-    TArray<UMaterial *>    Textures;
-    FCharacterMap          CharRemap;
-    UBOOL                  IsRemapped;
-    INT                    Kerning;
-
-    TCHAR RemapChar(TCHAR Ch)
-    {
-        if (!IsRemapped)
-            return Ch;
-        TCHAR *Remapped = CharRemap.Find(Ch);
-        return Remapped ? *Remapped : ' ';
-    }
-    void GetCharSize(TCHAR InCh, INT &Width, INT &Height);
-};
 
 #include "../../canvas/canvas.h"
 

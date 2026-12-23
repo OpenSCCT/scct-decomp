@@ -10,6 +10,10 @@
 #include "../core/core_globals.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
+#include "../core/array_empty_all.h"
+#include "../static_mesh/static_mesh_records.h"
 
 class UClass;
 class UFunction;
@@ -22,36 +26,6 @@ DOUBLE appSeconds();
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 inline void appFree(void *Memory) { GMalloc->Free(Memory); }
-
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    INT Add(INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            appFree(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
@@ -75,11 +49,6 @@ public:
     virtual void VirtualSlot0();
 
     BYTE unk_4[0x1c - 0x4];
-};
-
-struct FStaticMeshMaterial {
-    UMaterial *Material;
-    BYTE       unk_4[0xc - 0x4];
 };
 
 class UStaticMesh : public UObject {
@@ -263,12 +232,8 @@ public:
 };
 
 #include "../canvas/canvas.h"
-
-class UInteractionMaster : public UObject {
-public:
-    void MasterProcessPreRender(UCanvas *Canvas);
-    void MasterProcessPostRender(UCanvas *Canvas);
-};
+#include "interactions.h"
+#include "../sound/audio_subsystem.h"
 
 class UClient : public UObject {
 public:
@@ -309,12 +274,6 @@ public:
     BYTE                unk_148[0x14c - 0x148];
     UBOOL               Precaching;         // +0x14c
     UBOOL               PendingPresent;     // +0x150
-};
-
-class UAudioSubsystem : public UObject {
-public:
-    SLOT(22) SLOT(23) SLOT(24)
-    virtual void Update(FSceneNode *SceneNode);     // +0x64
 };
 
 class UEngine : public UObject {

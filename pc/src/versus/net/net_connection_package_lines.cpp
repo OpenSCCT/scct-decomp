@@ -4,6 +4,13 @@
 #include "../core/memory_allocator.h"
 #include "../core/guid_text.h"
 #include "../core/name.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_empty_all.h"
+#include "../core/string_free.h"
+#include "../core/string_empty.h"
 
 typedef unsigned int UINT;
 
@@ -11,47 +18,6 @@ extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *Text, const 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
 inline TCHAR *appStrstr(const TCHAR *Text, const TCHAR *Find) { return wcsstr(Text, Find); }
-
-class FArray {
-public:
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    const T &operator()(INT Index) const { return ((T *)Data)[Index]; }
-    void Remove(INT Index, INT Count)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
 
 #include "../core/name_table.h"
 #include "../core/output_device.h"
@@ -68,20 +34,6 @@ public:
 private:
     TArray<T> &Array;
     INT Index;
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString(const TCHAR *Text);
-    ~FString() { Empty(); }
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
-    INT InStr(const TCHAR *Find) const
-    {
-        const TCHAR *Found = appStrstr(**this, Find);
-        return Found ? Found - **this : -1;
-    }
-    FString Mid(INT Start, INT Count = 0x7fffffff) const;
 };
 
 // One package both ends agreed on: 0x44 bytes.

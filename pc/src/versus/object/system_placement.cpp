@@ -3,6 +3,7 @@
 // Its registration names it as the constructor of Core.System. The name of the function is
 // invented.
 #include "system_object.h"
+#include "subsystem_construct.h"
 
 inline void *operator new(unsigned int, void *Storage) { return Storage; }
 

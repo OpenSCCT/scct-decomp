@@ -4,6 +4,7 @@
 #define VERSUS_GAME_HUD_MOTION_TRACKING_SCENE_H
 
 #include "../mission/mission_types.h"
+#include "motion_rectangle.h"
 
 class FRenderInterface;
 class UModel;
@@ -12,12 +13,6 @@ class FRenderTarget {
 public:
     virtual void VirtualSlot0();
     BYTE unk_4[0x5c - 0x4];
-};
-
-// A rectangle on the screen. The names are invented.
-struct FMotionRectangle {
-    FLOAT MinX, MaxX;
-    FLOAT MinY, MaxY;
 };
 
 // The rectangles of a viewport. The names are invented.

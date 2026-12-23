@@ -1,5 +1,5 @@
-// UParticleEmitter::SpawnParticles (RVA 0xf9eb0), reached through the
-// UMeshEmitter / USpriteEmitter vtables, slot 27.
+// particle_emitter_spawn_particles.cpp -- UParticleEmitter::SpawnParticles
+
 typedef int INT;
 typedef float FLOAT;
 typedef unsigned long DWORD;

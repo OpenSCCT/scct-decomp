@@ -6,6 +6,8 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "primitive.h"
 
 #define MAXWORD 0xffff
 
@@ -20,12 +22,6 @@ inline FLOAT appFrand() { return rand() / 32768.0f; }
 
 template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-};
 
 inline FRange::FRange(FLOAT A, FLOAT B) : Min(::Min(A, B)), Max(::Max(A, B)) {}
 
@@ -60,37 +56,6 @@ template <class T> inline T *Cast(UObject *Source)
 
 struct FCheckResult;
 
-// What has a shape. Only the slots used here have names.
-class UPrimitive {
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual UBOOL PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Location,
-                             const FVector &Extent, DWORD ExtraNodeFlags);
-    virtual void Virtual23();
-    virtual FBox GetRenderBoundingBox(const AActor *Owner);
-    virtual FPlane GetRenderBoundingSphere(const AActor *Owner);
-};
 class UStaticMesh : public UPrimitive {};
 class UModel : public UPrimitive {};
 

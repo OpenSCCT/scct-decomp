@@ -17,41 +17,16 @@
 #include "../core/memory_allocator.h"
 #include "../core/core_globals.h"
 #include "../core/config_cache.h"
+#include "../core/containers.h"
 
 typedef char *va_list;
-
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) INT __cdecl _vsnwprintf(TCHAR *, unsigned int, const TCHAR *, va_list);
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
 #include "../core/name_table.h"
 #include "../object/object.h"
-
-
-class FString : public FArray
-{
-public:
-    FString() {}
-    ~FString();                          // 0x48b0
-    FString &operator=(const TCHAR *Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 struct FFrame;
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);

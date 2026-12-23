@@ -1,7 +1,6 @@
-// Work item 0131: Versus RVA 0xbe8a0 and 0xbec50 (LTCG unit).
-// The owning class is not identified; UnnamedClass_be8a0 is a neutral name.
-// It eases six angle-like values (0x2e0-0x304) back toward rest or toward a
-// target direction, according to a mode at 0x30c that 0xbec50 sets.
+// skeletal_aiming_set_mode.cpp -- the aim mode of a skeletal mesh instance, and the angles it eases
+// The class is a placeholder for USkeletalMeshInstance.
+
 #define VERSUS_VECTOR_CROSS_CALLED   // retail calls the copy out of line
 #include "../math/core_math.h"
 
@@ -23,15 +22,13 @@ FLOAT Clamp(FLOAT X, FLOAT Min, FLOAT Max); // 0x4f040, called out of line
 
 extern FVector *GZeroVectorPtr_10ccacc0;
 
-// 0x40540 (another unit; defined so the link gives it its retail convention)
+// Defined here for the link only.
 FVector operator^(const FVector &A, const FVector &B)
 {
     return FVector(A.Y * B.Z - A.Z * B.Y, A.Z * B.X - A.X * B.Z, A.X * B.Y - A.Y * B.X);
 }
 
-// 0x50d30 (another unit; defined so the link gives it its retail convention).
-// Retail passes the result pointer in ECX and the vector in EDX, the order a
-// non-member function gets, so it is written as one here.
+// Written as a function of its own rather than a member: the program passes the result first.
 FVector SafeNormal(const FVector &V)
 {
     FLOAT SquareSum = V.X * V.X + V.Y * V.Y + V.Z * V.Z;
@@ -64,9 +61,8 @@ public:
     void SetMode(INT InMode, const FVector &InDirA, const FVector &InDirB, FLOAT A, FLOAT B, FLOAT C, FLOAT D);
 };
 
-// Helpers from work item 0129, defined here for their retail register conventions.
+// The easing helpers of mesh/skeletal_aiming_more.cpp, defined here for the link only.
 
-// 0xbdd60
 void DecayToZero(FLOAT *Value, UnnamedClass_be8a0 *Owner)
 {
     if (*Value > 0.f) {
@@ -89,7 +85,6 @@ __forceinline void DecayToZeroRate(FLOAT *Value, FLOAT Rate, UnnamedClass_be8a0 
     }
 }
 
-// 0xbddd0
 void DecayPairToZero(UnnamedClass_be8a0 *Owner, FLOAT *A, FLOAT *B)
 {
     FLOAT RateA = Owner->RestRate;
@@ -105,7 +100,6 @@ void DecayPairToZero(UnnamedClass_be8a0 *Owner, FLOAT *A, FLOAT *B)
     DecayToZeroRate(B, RateB, Owner);
 }
 
-// 0xbdf40
 void __stdcall TrackPitch(UnnamedClass_be8a0 *Owner, FLOAT Scale, FLOAT *Value, FLOAT Rate)
 {
     FLOAT Delta = (FLOAT)asin(ClampInline(Owner->DirA.Z, -1.f, 1.f)) * Scale - *Value;
@@ -114,7 +108,6 @@ void __stdcall TrackPitch(UnnamedClass_be8a0 *Owner, FLOAT Scale, FLOAT *Value, 
     *Value = ClampInline(Delta + *Value, Scale * Owner->Limit318, Scale * Owner->Limit31C);
 }
 
-// 0xbe020
 void __stdcall TrackPair(UnnamedClass_be8a0 *Owner, FLOAT Scale, FLOAT *Yaw, FLOAT *Pitch, FLOAT Rate)
 {
     FLOAT PitchDelta = (FLOAT)asin(ClampInline(Owner->DirA.Z, -1.f, 1.f)) * Scale - *Pitch;
@@ -141,7 +134,6 @@ void __stdcall TrackPair(UnnamedClass_be8a0 *Owner, FLOAT Scale, FLOAT *Yaw, FLO
     *Pitch = ClampInline(PitchDelta + *Pitch, Scale * Owner->Limit318, Scale * Owner->Limit31C);
 }
 
-// RVA 0xbe8a0
 void __stdcall UnnamedClass_be8a0::Update()
 {
     switch (Mode) {
@@ -217,7 +209,6 @@ void __stdcall UnnamedClass_be8a0::Update()
     Mode = 0;
 }
 
-// RVA 0xbec50
 void UnnamedClass_be8a0::SetMode(INT InMode, const FVector &InDirA, const FVector &InDirB, FLOAT A, FLOAT B, FLOAT C, FLOAT D)
 {
     Mode = InMode;

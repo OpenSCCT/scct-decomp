@@ -10,6 +10,11 @@
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "triangle.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_count.h"
 
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 
@@ -17,44 +22,6 @@ class UObject;
 
 // UE2 FCompactIndex (UnArc.h); operator<< is RVA 0x1ea40 (Ar in ESI, index in EDI).
 #define AR_INDEX(intref) (*(FCompactIndex*)&(intref))
-
-class FArray
-{
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);                 // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);              // RVA 0x4550
-    void Remove(INT Index, INT Count, INT ElementSize);  // RVA 0x119c0
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    T& operator()(INT i) { return ((T*)Data)[i]; }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    void Empty(INT Slack = 0);   // out of line in retail (0xcc430 for the class below, this in ESI)
-    void CountBytes(FArchive& Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-};
 
 template<class T> inline void* operator new(unsigned int, TArray<T>& Array)
 {

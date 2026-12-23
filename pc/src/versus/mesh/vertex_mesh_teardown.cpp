@@ -1,7 +1,6 @@
-// vertex_mesh_teardown.cpp -- the destructor of Engine.VertMesh
-//
-// The class registration at RVA 0xa2214 names the class. The vertex stream is a member with a
-// destructor of its own, which the unwind code calls.
+// vertex_mesh_teardown.cpp -- the destructor of UVertMesh
+// The vertex stream is a member with a destructor of its own, which the unwind code calls.
+
 #include "../core/member_array_types.h"
 #include "../core/stream_vertex.h"
 #include "../object/object_destroy.h"
@@ -33,7 +32,7 @@ struct FMeshSection_2c {
     TArray<FMeshRecord_5c> unk_20;
 };
 
-// An animation sequence of a mesh; its destructor is at RVA 0x86010.
+// An animation sequence of a mesh; its destructor is at 0x86010.
 struct FMeshAnimSequence {
     ~FMeshAnimSequence();
     BYTE unk_0[0x2c];

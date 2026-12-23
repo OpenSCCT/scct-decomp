@@ -18,22 +18,12 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/name.h"
+#include "../core/containers.h"
 
 typedef unsigned int UINT;
 
-// Retail calls RegisterWindowMessage through a function pointer held in
-// writable data (0x10c74c40), not through the import table.
+// RegisterWindowMessage is called through a function pointer, not through the import table.
 extern UINT (__stdcall* RegisterWindowMessageX)(const TCHAR* lpString);
-
-class FString
-{
-public:
-    TCHAR* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString(const TCHAR* In);   // RVA 0x46c0
-    ~FString();                 // RVA 0x48b0
-};
 
 class UnnamedObject
 {
@@ -55,7 +45,7 @@ public:
         : Name(InName), Outer(InOuter)
     {
     }
-    ~UnnamedObject();           // RVA 0x10b146b0
+    ~UnnamedObject();
 };
 
 class UnnamedClass_5150 : public UnnamedObject
@@ -65,7 +55,7 @@ public:
         : UnnamedObject(InOuter, InName)
     {
     }
-    ~UnnamedClass_5150();  // RVA 0x5150
+    ~UnnamedClass_5150();
 };
 
 class UnnamedInterface_52b0
@@ -79,7 +69,7 @@ class UnnamedMember_5200
 public:
     virtual void Slot0();
     UnnamedMember_5200();
-    ~UnnamedMember_5200();         // RVA 0x5200
+    ~UnnamedMember_5200();
     BYTE unk_4[0x5c - 4];
 };
 
@@ -92,8 +82,8 @@ public:
     DWORD FieldA4;                 // +0xa4
     TCHAR Text[256];               // +0xa8
     DWORD Field2a8;                // +0x2a8
-    UnnamedBase_52b0(UnnamedObject* InOuter, FName InName);  // RVA 0x5330
-    ~UnnamedBase_52b0();   // RVA 0x52b0
+    UnnamedBase_52b0(UnnamedObject* InOuter, FName InName);
+    ~UnnamedBase_52b0();
 };
 
 class UnnamedNotifyIcon_5470 : public UnnamedBase_52b0
@@ -107,10 +97,9 @@ public:
     ~UnnamedNotifyIcon_5470();
 };
 
-// RVA 0x54f0. Near miss: the body is instruction-for-instruction retail
-// (including Outer passed through in ECX to the base constructor), but retail
-// has an EBP frame with a `lea esp, [ebp-0x10]` epilogue that this source
-// does not produce (/Oy- gives the frame but not the epilogue resync).
+// Near miss: the body is instruction-for-instruction retail (including Outer passed through in ECX
+// to the base constructor), but retail has an EBP frame with a `lea esp, [ebp-0x10]` epilogue that
+// this source does not produce (/Oy- gives the frame but not the epilogue resync).
 UnnamedNotifyIcon_5470::UnnamedNotifyIcon_5470(UnnamedObject* InOuter, const TCHAR* InTip, const TCHAR* InField2b0, FName InName)
     : UnnamedBase_52b0(InOuter, InName)
     , NidMessage(RegisterWindowMessageX(L"UnrealNidMessage"))
@@ -119,7 +108,7 @@ UnnamedNotifyIcon_5470::UnnamedNotifyIcon_5470(UnnamedObject* InOuter, const TCH
 {
 }
 
-// RVA 0x5470
+// UnnamedNotifyIcon_5470::~UnnamedNotifyIcon_5470
 UnnamedNotifyIcon_5470::~UnnamedNotifyIcon_5470()
 {
     if (!(Flags & 1))
@@ -140,9 +129,10 @@ UnnamedBase_52b0::~UnnamedBase_52b0()
         Destroy();
     }
 }
-// (approximation of the retail body, which is not part of this unit)
+// (approximation, not part of the unit)
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscpy(TCHAR* Dest, const TCHAR* Src);
 extern const TCHAR UnnamedBase_52b0_DefaultText[];
+// UnnamedBase_52b0::UnnamedBase_52b0
 UnnamedBase_52b0::UnnamedBase_52b0(UnnamedObject* InOuter, FName InName)
     : UnnamedClass_5150(InOuter, InName)
 {

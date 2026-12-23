@@ -9,6 +9,16 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_realloc.h"
+#include "../core/array_add.h"
+#include "../core/array_empty.h"
+#include "../core/array_destroy.h"
+#include "../core/array_add_item.h"
+#include "../core/array_insert.h"
+#include "../core/array_remove.h"
+#include "../core/array_clear.h"
 
 #define NULL 0
 
@@ -69,92 +79,19 @@ inline FVector FRotator::Vector() const { return (GMath.UnitCoords / *this).XAxi
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src,
                                                        unsigned int Count);
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
+inline void FArray::Insert(INT Index, INT Count, INT ElementSize)
+{
+    INT OldNum = ArrayNum;
+    if ((ArrayNum += Count) > ArrayMax) {
+        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+        if (!Data)
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Insert");
+        else
+            Realloc(ElementSize);
     }
-    INT Num() const { return ArrayNum; }
-    void Realloc(INT ElementSize)
-    {
-        Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (Data == 0)
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-            else
-                Realloc(ElementSize);
-        }
-        return Index;
-    }
-    void Insert(INT Index, INT Count, INT ElementSize)
-    {
-        INT OldNum = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (!Data)
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Insert");
-            else
-                Realloc(ElementSize);
-        }
-        memmove((BYTE *)Data + (Index + Count) * ElementSize, (BYTE *)Data + Index * ElementSize,
-                (OldNum - Index) * ElementSize);
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack)
-    {
-        ArrayNum = 0;
-        if (Slack) {
-            if (ArrayMax != Slack) {
-                ArrayMax = Slack;
-                if (!Data)
-                    Data = GMalloc->Malloc(ElementSize * Slack, L"FArray::Empty");
-                else
-                    Realloc(ElementSize);
-            }
-        } else if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-    INT AddUniqueItem(const T &Item);
-    void Insert(INT Index, INT Count = 1) { FArray::Insert(Index, Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    void Empty(INT Slack)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
-};
+    memmove((BYTE *)Data + (Index + Count) * ElementSize, (BYTE *)Data + Index * ElementSize,
+            (OldNum - Index) * ElementSize);
+}
 
 // An array that also records the object it belongs to.
 template <class T> class TTransArray : public TArray<T> {
@@ -269,14 +206,12 @@ public:
 };
 
 #include "projector_render_info.h"
+#include "projector_uv.h"
+#include "../level/model_vertex.h"
 
 struct FStaticProjectorPoint {
     FVector Position;
     FLOAT Alpha;
-};
-
-struct FProjectorUV {
-    FLOAT U, V;
 };
 
 // The piece of a surface that a projector lights.
@@ -310,10 +245,6 @@ struct FBspSurf {
     _WORD vTextureU;
     _WORD vTextureV;
     BYTE unk_20[0x2c - 0x20];
-};
-
-struct FVert {
-    short pVertex;
 };
 
 class UModel : public UObject {

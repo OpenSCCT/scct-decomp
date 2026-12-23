@@ -10,10 +10,10 @@ INT UCanvas::DrawGlyphLine(UFont *Font, FLOAT ScaleX, FLOAT ScaleY, INT X, INT Y
     for (INT i = 0; Text[i]; i++) {
         INT Ch = Font->RemapChar(Text[i]);
         if (Ch < Font->Characters.ArrayNum) {
-            FFontCharacter &Glyph = Font->Characters.Data[Ch];
+            const FFontCharacter &Glyph = Font->Characters(Ch);
             if (Glyph.TextureIndex < Font->Textures.ArrayNum
-                && Font->Textures.Data[Glyph.TextureIndex]) {
-                UMaterial *Tex = Font->Textures.Data[Glyph.TextureIndex];
+                && Font->Textures(Glyph.TextureIndex)) {
+                UMaterial *Tex = Font->Textures(Glyph.TextureIndex);
                 INT GlyphWidth = Glyph.USize;
                 INT X0 = X + LineX, Y0 = Y;
                 INT U = Glyph.StartU, V = Glyph.StartV;

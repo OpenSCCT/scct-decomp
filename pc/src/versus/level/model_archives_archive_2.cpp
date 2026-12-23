@@ -16,6 +16,10 @@
 #include "../core/name.h"
 #include "../core/archive.h"
 #include "../math/vector_pair.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -27,67 +31,32 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray
+template<class T> inline FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);        // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // RVA 0x4550
-    void Realloc(INT ElementSize);              // RVA 0x4600
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    ~TArray();
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack = 0)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
-
-    friend FArchive &operator<<(FArchive &Ar, TArray &A)
-    {
-        A.CountBytes(Ar);
-        if (sizeof(T) == 1) {
-            // Serialize simple bytes which require no construction or destruction.
-            Ar << AR_INDEX(A.ArrayNum);
-            if (Ar.IsLoading()) {
-                A.ArrayMax = A.ArrayNum;
-                A.Realloc(sizeof(T));
-            }
-            Ar.Serialize(&A(0), A.Num());
-        } else if (Ar.IsLoading()) {
-            // Load array.
-            INT NewNum;
-            Ar << AR_INDEX(NewNum);
-            A.Empty(NewNum);
-            for (INT i = 0; i < NewNum; i++)
-                Ar << *new(A) T;
-        } else {
-            // Save array.
-            Ar << AR_INDEX(A.ArrayNum);
-            for (INT i = 0; i < A.ArrayNum; i++)
-                Ar << A(i);
+    A.CountBytes(Ar);
+    if (sizeof(T) == 1) {
+        // Serialize simple bytes which require no construction or destruction.
+        Ar << AR_INDEX(A.ArrayNum);
+        if (Ar.IsLoading()) {
+            A.ArrayMax = A.ArrayNum;
+            A.FArray::Realloc(sizeof(T));
         }
-        return Ar;
+        Ar.Serialize(&A(0), A.Num());
+    } else if (Ar.IsLoading()) {
+        // Load array.
+        INT NewNum;
+        Ar << AR_INDEX(NewNum);
+        A.Empty(NewNum);
+        for (INT i = 0; i < NewNum; i++)
+            Ar << *new(A) T;
+    } else {
+        // Save array.
+        Ar << AR_INDEX(A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
     }
-};
+    return Ar;
+}
 
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
@@ -141,7 +110,7 @@ FArchive &operator<<(FArchive &Ar, UnnamedElement_5c &R)
     Tmp = R.Word54; Ar << AR_INDEX(Tmp); R.Word54 = Tmp;
     Tmp = R.Word56; Ar << AR_INDEX(Tmp); R.Word56 = Tmp;
     if (Ar.Ver() >= 70) {
-        FUnnamedVec4_86060 Dummy;
+        FSphere Dummy;
         Ar << R.Vec << Dummy;
     }
     Ar << R.Byte58 << R.Byte59 << R.Byte5a;
@@ -314,5 +283,5 @@ void Driver_107c00(FArchive &Ar, FUnnamedOwner_107c00 *O)
 void Driver_109e10(TArray<FUnnamedRecord_109e80> *A, INT N)
 {
     for (INT i = 0; i < N; i++)
-        Escape(new(&(*A)(A->Add(1, sizeof(FUnnamedRecord_109e80)))) FUnnamedRecord_109e80);
+        Escape(new(&(*A)(A->FArray::Add(1, sizeof(FUnnamedRecord_109e80)))) FUnnamedRecord_109e80);
 }

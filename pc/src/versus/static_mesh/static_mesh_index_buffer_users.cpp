@@ -2,10 +2,8 @@
 //
 // Compiled without link-time code generation, as other retail objects that hold an index buffer
 // are, so both destructors keep their ordinary convention.
-template <class T> class TArray {
-public:
-    ~TArray();
-};
+#include "../core/containers.h"
+
 class FRawIndexBuffer {
 public:
     ~FRawIndexBuffer();

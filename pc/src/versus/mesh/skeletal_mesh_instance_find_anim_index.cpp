@@ -1,22 +1,21 @@
-// Work item 0114: USkeletalMeshInstance helpers (RVA 0xb57b0, 0xb5870).
-#include "../math/core_math.h"
+// skeletal_mesh_instance_find_anim_index.cpp -- the first animation that has a sequence, and the
+// extent of the mesh
 
+#include "../math/core_math.h"
+#include "../core/containers.h"
+#include "skeletal_mesh_records.h"
 
 inline FLOAT Abs(FLOAT A) { return (A >= 0.f) ? A : -A; }
 inline FLOAT Max(FLOAT A, FLOAT B) { return (A >= B) ? A : B; }
 
-template<class T> struct TArray { T *Data; INT ArrayNum; INT ArrayMax; INT Num() const { return ArrayNum; } T &operator()(INT i) { return Data[i]; } };
-
 // Skeletal mesh fields seen through the instance's GetMesh() (vtable slot 0x80).
-struct FMeshAnimSeq { INT Name; char unk_4[0x3c]; };
 struct USkeletalMesh_Partial {
     char unk_0[0x4c]; FLOAT Scale4c;
     char unk_50[0x74 - 0x50]; FVector Extent74;
     char unk_80[0xd4 - 0x80]; FLOAT Radius;
-    char unk_d8[0x19c - 0xd8]; TArray<FMeshAnimSeq> AnimSeqs;
+    char unk_d8[0x19c - 0xd8]; TArray<FMeshBone> RefSkeleton;
     char unk_1a8[0x2cc - 0x1a8]; TArray<INT> AliasFrom; TArray<INT> AliasTo;
 };
-
 
 class USkeletalMeshInstance {
 public:
@@ -32,8 +31,8 @@ public:
     INT FindAnimIndex(INT SeqName);
     __forceinline INT MatchAnim(INT SeqName)
     {
-        for (INT j = 0; j < GetMesh()->AnimSeqs.Num(); j++)
-            if (GetMesh()->AnimSeqs(j).Name == SeqName)
+        for (INT j = 0; j < GetMesh()->RefSkeleton.Num(); j++)
+            if (GetMesh()->RefSkeleton(j).Name == SeqName)
                 return j;
         return -1;
     }

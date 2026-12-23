@@ -1,6 +1,7 @@
 // game_service.cpp -- what UGameServiceSubsystem reports to its script listener
 #include "gameservice.h"
 #include "travel_globals.h"
+#include "../core/containers.h"
 
 // The parameters of the listener's events and delegates
 struct USXBoxLiveRef_eventEvent_Parms {
@@ -17,11 +18,6 @@ struct USXBoxLiveRef_eventOnlineKickAck_Parms {
     FString _playerName;
 };
 
-// The array and string members of a script class: the class object supplies their values.
-template<class T> class TArrayNoInit : public TArray<T> {
-};
-class FStringNoInit : public FString {
-};
 #include "sxbox_live_ref.h"
 
 inline void USXBoxLiveRef::eventLogonEvent(BYTE EventType)

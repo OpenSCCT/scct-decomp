@@ -5,61 +5,11 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
-
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                    // 0x44e0
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    TArray(const TArray &Other);
-    ~TArray();
-};
-
-class FString : public FArray {
-public:
-    FString() {}
-    FString(const FString &Other);                          // 0x4640
-    ~FString();                                             // 0x48b0
-    FString &operator=(const TCHAR *Other);                 // 0x4750
-};
-
-// The address of a level: protocol://host:port/map?option#portal
-class FURL {
-public:
-    FURL(const FURL &Other);                                // 0xca9b0
-    ~FURL();                                                // 0xa7d70
-
-    FString         Protocol;       // +0x00
-    FString         Host;           // +0x0c
-    INT             Port;           // +0x18
-    FString         Map;            // +0x1c
-    TArray<FString> Op;             // +0x28
-    FString         Portal;         // +0x34
-    INT             Valid;          // +0x40
-};
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../engine/url.h"
+#include "../net/network_notify.h"
 
 class UClass;
 class UPackageMap;
@@ -85,12 +35,6 @@ class UNetDriver;
 
 class ULevel;
 class UClient;
-
-// Who hears about new connections.
-class FNetworkNotify {
-public:
-    virtual void NotifyAcceptingConnection();
-};
 
 // Engine.NetDriver.
 class UNetDriver : public UObject {

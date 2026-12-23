@@ -18,6 +18,7 @@ template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B;
 
 #include "../core/mem_stack.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
 
 enum { DEFAULT_ALIGNMENT = 8 };
 
@@ -30,23 +31,6 @@ template <class T> inline T *New(FMemStack &Mem, INT Count = 1, INT Align = DEFA
 {
     return (T *)Mem.PushBytes(Count * sizeof(T), Align);
 }
-
-// Array: data pointer, element count and capacity.
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-};
 
 #include "../math/core_convex_volume.h"
 

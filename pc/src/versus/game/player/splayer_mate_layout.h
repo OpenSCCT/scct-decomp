@@ -13,6 +13,7 @@
 #include "../../core/name.h"
 #include "../../object/object.h"
 #include "../../math/core_math.h"
+#include "../../core/containers.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -92,21 +93,6 @@ public:
     BYTE        SPawnType;
     BYTE        unk_781[0xb98 - 0x781];
     FLOAT       fMaxDistToShortLadder;
-};
-
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-// A dynamic array of T.
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
 };
 
 // The result of a trace against the level.

@@ -13,6 +13,11 @@
 #include "../core/config_cache.h"
 #include "../core/name.h"
 #include "../classes/object_globals.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_clear.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -28,61 +33,9 @@ extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *S);
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { FArray::Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
-};
-
 #include "../core/name_table.h"
 #include "../core/feedback_context.h"
 #include "field.h"
-
-// The dynamic string; its members are recorded units of their own.
-class FString {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Other);
-    FString &operator+=(const TCHAR *Str);
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-    INT Num() const { return ArrayNum; }
-    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-};
-
 
 class UClass;
 class ULinkerLoad;
@@ -208,6 +161,5 @@ protected:
     TArray<UObject *> *Objects;
     INT Index;
 };
-
 
 #endif // VERSUS_CORE_OBJECTS_H

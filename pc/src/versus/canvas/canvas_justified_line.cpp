@@ -14,7 +14,7 @@ INT UCanvas::DrawJustifiedLine(UFont *Font, FLOAT ScaleX, FLOAT ScaleY, INT X, I
     FLOAT Fraction = 0.f;
     INT TextWidth = 0;
     UMaterial *Buttons = LoadButtonTexture();
-    const FFontCharacter *Characters = Font->Characters.Data;
+    const FFontCharacter *Characters = &Font->Characters(0);
     for (const TCHAR *P = Text; *P; P++) {
         if (Coded && *P == '\\') {
             INT U, V;
@@ -67,10 +67,10 @@ INT UCanvas::DrawJustifiedLine(UFont *Font, FLOAT ScaleX, FLOAT ScaleY, INT X, I
         } else {
             INT Ch = Font->RemapChar(Text[i]);
             if (Ch < Font->Characters.ArrayNum) {
-                FFontCharacter &Glyph = Font->Characters.Data[Ch];
+                const FFontCharacter &Glyph = Font->Characters(Ch);
                 if (Glyph.TextureIndex < Font->Textures.ArrayNum
-                    && Font->Textures.Data[Glyph.TextureIndex]) {
-                    UMaterial *Tex = Font->Textures.Data[Glyph.TextureIndex];
+                    && Font->Textures(Glyph.TextureIndex)) {
+                    UMaterial *Tex = Font->Textures(Glyph.TextureIndex);
                     INT GlyphWidth = Glyph.USize;
                     INT X0 = X + LineX, Y0 = Y;
                     INT U = Glyph.StartU, V = Glyph.StartV;

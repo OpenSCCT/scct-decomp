@@ -1,5 +1,8 @@
 // player_profile_files.cpp -- script natives that list and delete a player's profile files
 #include "player_profile_files.h"
+#include "../../core/array_destroy.h"
+
+extern template class TArray<FString>;
 
 // USPlayerProfile::execDeleteProfile
 void USPlayerProfile::execDeleteProfile(FFrame &Stack, RESULT_DECL)
@@ -39,7 +42,7 @@ void USPlayerProfile::execGetProfileList(FFrame &Stack, RESULT_DECL)
 
     TCHAR Pattern[256];
     appSprintf(Pattern, L"*.ini");
-    List->Empty();
+    List->Empty(0);
 
     TCHAR Name[400] = L"";
     wcscat(Name, GProfileDirectory);

@@ -1,7 +1,7 @@
 // camera_tick.cpp -- the tick of the surveillance camera of SBase: its light, its
 // watch over an attacker and its patrol
 
-// Retail calls FVector::operator- here (0x405d0) and expands it elsewhere.
+// Retail calls FVector::operator- here and expands it elsewhere.
 #define VERSUS_VECTOR_CALL __declspec(noinline)
 #define VERSUS_ROTATION_ELSEWHERE
 #define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line

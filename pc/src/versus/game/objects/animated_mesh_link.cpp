@@ -16,12 +16,12 @@ FRotator USkeletalMeshInstance::ConsumeYawDelta()
 {
     INT Delta = OldRootRotation.Yaw - RootRotation.Yaw;
     OldRootRotation = RootRotation;
-    UMeshAnimation *Anim = AnimLinkups[Channels->LinkupIndex].Anim;
-    FMotionChunk *Move;
-    if (Anim && (Move = Anim->GetMovement(Channels->Sequence)) != 0 && Move->unk_48 == 0) {
-        if (Channels->bBackwards)
+    UMeshAnimation *Anim = AnimLinkups[Channels->MeshAnimIndex].Anim;
+    MotionChunk *Move;
+    if (Anim && (Move = Anim->GetMovement(Channels->AnimSequence)) != 0 && Move->RootTrack.KeyPos.Num() == 0) {
+        if (Channels->bMirror)
             Delta = -Delta;
-    } else if (!Channels->bBackwards) {
+    } else if (!Channels->bMirror) {
         Delta = -Delta;
     }
     return MakeRotator(0, Delta, 0);

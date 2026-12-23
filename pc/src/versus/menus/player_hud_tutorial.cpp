@@ -1,3 +1,5 @@
+// player_hud_tutorial.cpp -- the player's HUD page: the messages of the tutorial
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
@@ -8,6 +10,7 @@
 
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
+// MgmPlayerHud::UpdateTutorialMessage
 void MgmPlayerHud::UpdateTutorialMessage()
 {
     if (Hud->sTutoMap.Len() >= 4 &&

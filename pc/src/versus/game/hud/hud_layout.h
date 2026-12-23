@@ -16,6 +16,15 @@
 #include "../../object/property_globals.h"
 #include "../../object/field.h"
 #include "../../math/core_math.h"
+#include "../../core/containers.h"
+#include "../../core/array_add_item.h"
+#include "../../core/array_insert.h"
+#include "../../core/array_remove.h"
+#include "../../core/array_find.h"
+#include "../../actor/actor_types.h"
+#include "../../level/primitive.h"
+#include "../../sound/audio_subsystem.h"
+#include "../../canvas/font.h"
 
 extern "C" double __cdecl sqrt(double Value);
 
@@ -25,7 +34,6 @@ class UProperty;
 class UPackageMap;
 class UActorChannel;
 struct FPropertyRetirement;
-enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
 class FArchive;
 struct FFrame;
 struct FStateFrame;
@@ -43,72 +51,10 @@ template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize);
-    ~FArray();
-    INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT Count, INT ElementSize);
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-// A dynamic array of T.
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    TArray(const TArray &Other);
-    ~TArray();
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT AddItem(const T &Item)
-    {
-        INT NewIndex = FArray::Add(1, sizeof(T));
-        (*this)(NewIndex) = Item;
-        return NewIndex;
-    }
-    void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    UBOOL FindItem(const T &Item, INT &Index) const
-    {
-        for (Index = 0; Index < ArrayNum; Index++)
-            if (((T *)Data)[Index] == Item)
-                return 1;
-        return 0;
-    }
-    INT FindItemIndex(const T &Item) const
-    {
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if (((T *)Data)[Index] == Item)
-                return Index;
-        return -1;
-    }
-};
-
 // An array that knows the object it belongs to.
 template<class T> class TTransArray : public TArray<T> {
 public:
     UObject *Owner;
-};
-
-// A dynamic string: an array of TCHAR that includes the terminating zero.
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *Text);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Text);
-    FString Right(INT Count) const;
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
 struct FFieldHashEntry {
@@ -269,7 +215,6 @@ class UObjectPool;
 class UParticleEmitter;
 class UPlayer;
 class UPlayerInput;
-class UPrimitive;
 class USXBoxLiveRef;
 class USound;
 class UStaticMesh;
@@ -307,41 +252,8 @@ struct FProjectorRenderInfoPtr {
     INT Ptr;
 };
 
-struct FPointRegion {
-    AZoneInfo *Zone;
-    INT iLeaf;
-    BYTE ZoneNumber;
-};
-
 struct FLightRenderDataPtr {
     INT Ptr;
-};
-
-struct ECamParam {
-    FVector offset[4];
-    FLOAT Distance[4];
-    INT minYaw;
-    INT maxYaw;
-    INT minPitch;
-    INT maxPitch;
-    FLOAT Damping;
-    FLOAT interSpeed;
-    FLOAT collInterSpeed;
-    FLOAT collCBInterSpeed;
-    FLOAT targetXYSpeed;
-    FLOAT targetZSpeed;
-    FLOAT twigX;
-    FLOAT twigZ;
-    FLOAT biasCut;
-    FLOAT biasSlope;
-    FLOAT offsetSpeed;
-    INT useAngles;
-    INT alignPawn;
-    INT usePitchCurve;
-    INT useCollTarget;
-    INT useCylColl;
-    INT useColl;
-    INT useTwig;
 };
 
 struct FDamagedMesh {
@@ -360,12 +272,6 @@ struct FDamageInfos {
     INT Time;
 };
 
-struct FCompressedPosition {
-    FVector Location;
-    FRotator Rotation;
-    FVector Velocity;
-};
-
 struct FBigServerMoveStruct {
     FLOAT MSATime;
     FLOAT TimeStamp;
@@ -382,26 +288,8 @@ struct FBigServerMoveStruct {
     FVector vectUnit;
 };
 
-struct FBatchReference {
-    INT BatchIndex;
-    INT ElementIndex;
-};
-
-struct FAnimRep {
-    FName AnimSequence;
-    BYTE AnimLoop;
-    BYTE AnimRate;
-    BYTE AnimFrame;
-    BYTE TweenRate;
-};
-
 struct FActorRenderDataPtr {
     INT Ptr;
-};
-
-struct FActorNetChannel {
-    UNetConnection *ActorConnection;
-    UActorChannel *NetChannel;
 };
 
 // Engine.Actor: 0x2f8 bytes
@@ -2856,7 +2744,6 @@ class ASLaserBeam_MineLaser;
 class ASObjectiveTrigger;
 class AScoreBoard;
 class UClass;
-class UFont;
 class UMaterial;
 class USound;
 class UTexRotator;
@@ -2919,32 +2806,6 @@ public:
     UClass *LaunchEffect;
     BITFIELD QuickLaunch : 1;
     BITFIELD bAlreadyRebounded : 1;
-};
-
-// Engine.Primitive; only the slot the units call is named.
-class UPrimitive : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual UBOOL LineCheck(FCheckResult &Hit, AActor *Owner, const FVector &End,
-                            const FVector &Start, const FVector &Extent, DWORD ExtraNodeFlags,
-                            DWORD TraceFlags);
-    virtual void VirtualSlot24();
-    virtual FPlane GetRenderBoundingSphere(const AActor *Owner);
-};
-
-// The sound device; only the slot the units call is named.
-class UAudioSubsystem : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual UBOOL PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,
-                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, UBOOL unk_7, UBOOL unk_8,
-                            UBOOL unk_9, INT unk_10);   // name invented
-    virtual void StopSound(AActor *Actor, USound *Sound);   // name invented
 };
 
 // Engine.Engine
@@ -3311,46 +3172,7 @@ public:
     BITFIELD bShowConnectedPlayers : 1;
 };
 
-class UFont;
 class UViewport;
-
-struct FFontCharacter {
-    INT  StartU, StartV;
-    INT  USize, VSize;
-    BYTE TextureIndex;
-};
-
-// The characters a font draws in place of others: a map from character to character.
-struct FCharacterMap {
-    struct FPair {
-        INT   HashNext;
-        TCHAR Key, Value;
-    };
-    TArray<FPair> Pairs;
-    INT          *Hash;
-    INT           HashCount;
-
-    TCHAR *Find(const TCHAR &Key);
-};
-
-// Engine.Font; its members have no script names.
-class UFont : public UObject {
-public:
-    TArray<FFontCharacter> Characters;
-    TArray<UMaterial *>    Textures;
-    FCharacterMap          CharRemap;
-    UBOOL                  IsRemapped;
-    INT                    Kerning;
-
-    TCHAR RemapChar(TCHAR Ch)
-    {
-        if (!IsRemapped)
-            return Ch;
-        TCHAR *Remapped = CharRemap.Find(Ch);
-        return Remapped ? *Remapped : ' ';
-    }
-    void GetCharSize(TCHAR InCh, INT &Width, INT &Height);
-};
 
 #include "../../canvas/canvas.h"
 

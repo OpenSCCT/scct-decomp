@@ -35,7 +35,7 @@ public:
 
     TArray<FPingEntry> Entries;
     INT Current;
-    INT unk_10;
+    INT bStopped;
     SOCKET Socket;
     INT unk_18;
     FRoomDirectory *Cache;

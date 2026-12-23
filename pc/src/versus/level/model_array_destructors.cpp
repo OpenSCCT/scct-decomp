@@ -20,39 +20,13 @@
 #include "../core/memory_allocator.h"
 #include "../object/object.h"
 #include "../object/object_destroy.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_remove.h"
+#include "primitive.h"
 
 typedef unsigned short WORD;
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    ~TArray();
-};
 template <class T> TArray<T>::~TArray() { Remove(0, ArrayNum); }
 
 // Array class at UModel+0x114 (Data and ArrayNum only); its destructor (0x207e50)
@@ -77,13 +51,6 @@ class TArray114 : public FArray114
 {
 public:
     ~TArray114() { Remove(0, ArrayNum, 16); }
-};
-
-class UPrimitive : public UObject
-{
-public:
-    BYTE unk_28[0x54 - 0x28];
-    virtual ~UPrimitive();
 };
 
 // Element types (sizes from the Remove strides).
@@ -126,22 +93,10 @@ struct FModelElementA4                         // 0xa4
     __declspec(noinline) ~FModelElementA4() {}
 };
 
-// Instantiations retail calls as ordinary thiscall functions from other objects.
-// (only their destructors are needed here).
-template <> class TArray<UObject *> : public FArray
-{
-public:
-    ~TArray();
-};
-template <> class TArray<FModelVector> : public FArray
-{
-public:
-    ~TArray();
-};
-
 class UModel : public UPrimitive
 {
 public:
+    class UPolys *Polys;                    // 0x50
     TArray<FModelElement5C> Elements5C;    // 0x54
     INT Unknown60;
     TArray<WORD> Words;                    // 0x64

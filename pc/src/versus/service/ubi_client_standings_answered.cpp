@@ -1,6 +1,6 @@
 // ubi_client_standings_answered.cpp -- the service answers a query of a ladder
 //
-// Class, method and constant names are ours. The events are numbered: nothing names them.
+// Class, method and constant names are ours.
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client_events.h"
 #include "ubi_ladder.h"
@@ -11,9 +11,9 @@ void FUbiClient::StandingsAnswered(BYTE Result, INT Reason, INT Query)
 {
     INT i;
     for (i = Requests.Num() - 1; i >= 0; i--) {
-        if (Requests(i).Type == UBIREQ_Ladder && Requests(i).unk_c == Query)
+        if (Requests(i).Type == UBIREQ_Ladder && Requests(i).Ladder.Query == Query)
             break;
-        if (Requests(i).Type == UBIREQ_Standings && Requests(i).unk_c == Query)
+        if (Requests(i).Type == UBIREQ_Standings && Requests(i).Standing.Query == Query)
             break;
     }
     if (i < 0) {
@@ -31,7 +31,7 @@ void FUbiClient::StandingsAnswered(BYTE Result, INT Reason, INT Query)
             LadderSizes[Requests(i).Ladder.Ladder] = Size;
             Requests(i).Ladder.Rows->Empty(Count);
         } else {
-            Standings[Requests(i).Standing.Ladder].unk_18 = Size;
+            Standings[Requests(i).Standing.Ladder].NumPlayers = Size;
         }
         if (Count) {
             UnkFunc_10b3cd50(Query, 0);
@@ -45,15 +45,15 @@ void FUbiClient::StandingsAnswered(BYTE Result, INT Reason, INT Query)
                 ReadStanding(&Requests(i).Standing);
                 UpdateHostStanding();
             }
-            Event = 0xaa;
+            Event = EVTGS_STAT_REQUESTCOMPLETED;
         } else {
-            Event = 0xab;
+            Event = EVTGS_STAT_USERNOTFOUND;
         }
         UnkFunc_10b3cd90(Query);
     } else {
         if (Requests(i).Type == UBIREQ_Ladder)
-            Requests(i).Ladder.Rows->Empty();
-        Event = 0xa9;
+            Requests(i).Ladder.Rows->Empty(0);
+        Event = EVTGS_STAT_REQUESTFAILED;
     }
     if (Requests(i).Type == UBIREQ_Ladder)
         Owner->NotifyStatEvent(Event);

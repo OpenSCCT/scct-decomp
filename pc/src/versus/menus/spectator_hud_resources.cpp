@@ -1,3 +1,5 @@
+// spectator_hud_resources.cpp -- the page of a spectator: the controls it looks up
+
 #include "../build.h"
 #include "../game/pawn/pawn_action_events.h"
 #include "../actor/game_replication_info.h"
@@ -9,6 +11,7 @@
 
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
+// SpectatorHudPage::InitResources
 void SpectatorHudPage::InitResources()
 {
     Controller = GetMgmPlayerController();

@@ -1,13 +1,11 @@
 // level_find_spot_link.cpp -- bodies the level's point checks need in the link
-//
-// Not a reconstruction and never a unit: the link takes register conventions from these bodies.
 #include "../math/core_math.h"
 
 #include "level_collision_layout.h"
 
-// 0x406b0 (math/vector.cpp)
+// as in math/vector.cpp
 
-// 0x57830 (render/scene_render_memory.cpp)
+// as in render/scene_render_memory.cpp
 __declspec(noinline) inline void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 {
     while (TopChunk != NewTopChunk) {
@@ -25,7 +23,7 @@ __declspec(noinline) inline void FMemStack::FreeChunks(FTaggedMemory *NewTopChun
     }
 }
 
-// 0x11aeb0 (level/level_actors.cpp)
+// as in level/level_actors.cpp
 INT ULevel::CheckSlice(FVector &Adjusted, const FVector &Extent, INT &bKeepTrying)
 {
     FCheckResult Hit(1.f);

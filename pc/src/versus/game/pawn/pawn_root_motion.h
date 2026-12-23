@@ -3,6 +3,8 @@
 #define VERSUS_GAME_PAWN_PAWN_ROOT_MOTION_H
 
 #include "pawn_modes_layout.h"
+#include "../../mesh/mesh_animation_data.h"
+#include "../../mesh/animation_channel.h"
 
 class UMesh : public UObject {
 public:
@@ -20,24 +22,9 @@ struct FMotionChunk {
     INT unk_48;
 };
 
-class UMeshAnimation : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual FMotionChunk *GetMovement(INT Sequence);
-};
-
 struct MeshAnimLinkup {
     UMeshAnimation *Anim;
     BYTE unk_4[0x14];
-};
-
-struct MeshAnimChannel {
-    INT unk_0;
-    INT LinkupIndex;
-    INT Sequence;
-    BYTE unk_c[0x74 - 0xc];
-    BYTE bBackwards;
 };
 
 class UMeshInstance : public UObject {

@@ -4,6 +4,8 @@
 // core/config_file_read.h gives them. The link reads them for their register conventions;
 // noinline stands for the callers this link does not have. Never a unit of its own.
 #include "config_file_read.h"
+#include "app_stricmp.h"
+#include "string_compare.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 
@@ -11,7 +13,6 @@ inline void *operator new[](unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);
 }
-inline UBOOL operator==(const FString &A, const FString &B) { return !_wcsicmp(*A, *B); }
 inline void *operator new(unsigned int, void *Storage) { return Storage; }
 DWORD appStrihash(const TCHAR *Text);
 

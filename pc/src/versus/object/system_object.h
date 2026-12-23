@@ -8,25 +8,8 @@
 #include "../build.h"
 #include "subsystem_includes.h"
 #include "../core/exec.h"
-
-class FString {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FString();
-#ifdef SYSTEM_OBJECT_COPIES           // only the console commands need these
-    FString(const FString &Other);
-#endif
-};
-
-template<class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~TArray();
-};
+#include "../core/containers.h"
+#include "../core/string_no_init.h"
 
 class USystem : public USubsystem, public FExec {
 public:
@@ -35,13 +18,13 @@ public:
 
     INT unk_2c;
     INT PurgeCacheDays;
-    FString SavePath;
-    FString CachePath;
-    FString CacheExt;
+    FStringNoInit SavePath;
+    FStringNoInit CachePath;
+    FStringNoInit CacheExt;
     INT unk_58;
-    TArray<FString> Paths;
+    TArrayNoInit<FString> Paths;
     INT unk_68;
-    TArray<FString> unk_6c;
+    TArrayNoInit<FString> unk_6c;
     INT unk_78[3];
 };
 

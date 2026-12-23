@@ -8,6 +8,8 @@
 #include "../object/object_construction.h"
 #include "../object/cache_ids.h"
 #include "triangle.h"
+#include "../core/lazy_array.h"
+#include "../level/primitive.h"
 
 class FArchive;
 
@@ -23,16 +25,6 @@ struct FBoundsCorner {
 struct FBoundsSphere {
     FLOAT X, Y, Z, W;
     FBoundsSphere() : X(0.f), Y(0.f), Z(0.f), W(0.f) {}
-};
-
-class UPrimitive : public UObject {
-public:
-    UPrimitive() : BoundsMin(GMath_UnitX), BoundsMax(GMath_Zero) {}
-    virtual ~UPrimitive();
-
-    FBoundsCorner BoundsMin;                                // +0x28
-    FBoundsCorner BoundsMax;                                // +0x34
-    FBoundsSphere BoundsSphere;                             // +0x40
 };
 
 struct FElement_4 { BYTE unk_0[0x4]; };
@@ -91,25 +83,6 @@ public:
 struct FStaticMeshUVStream {
     ~FStaticMeshUVStream();                                 // 0xcd430
     BYTE unk_0[0x20];
-};
-
-// The part of a lazy array that remembers where its data is in the package file.
-class FLazyLoader {
-public:
-    FLazyLoader() : SavedAr(0), SavedPos(0) {}
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-
-    FArchive *SavedAr;
-    INT SavedPos;
-};
-
-template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {
-public:
-    TLazyArray(INT InNum = 0) : TArray<T>(InNum) {}
-    ~TLazyArray();
-    virtual void Load();
-    virtual void Unload();
 };
 
 class UStaticMesh : public UPrimitive {

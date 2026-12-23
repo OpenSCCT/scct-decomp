@@ -4,6 +4,7 @@
 // generation expands the first and passes the second its operands in registers.
 #include "url_layout.h"
 #include "../core/memory_allocator.h"
+#include "../core/array_new.h"
 
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -58,7 +59,7 @@ void FURL::AddOption(const TCHAR *Str)
             break;
     }
     if (i == Op.Num())
-        new (Op.AddItem()) FString(Str);
+        new (Op) FString(Str);
     else
         Op(i) = Str;
 }

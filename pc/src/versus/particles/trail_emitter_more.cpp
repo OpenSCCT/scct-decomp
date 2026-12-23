@@ -1,24 +1,10 @@
-// Work item 0149: RVA 0xc42e0, an override of UMeshEmitter vtable slot 23
-// (calls the base implementation at 0xf9030), then frees two TArrays.
-// Class name is neutral: UnnamedEmitter_c42e0 derives from UMeshEmitter.
+// trail_emitter_more.cpp -- UTrailEmitter::CleanUp
+// The class name is a placeholder.
+
 #include "../build.h"
 #include "../core/memory_allocator.h"
-
-
-struct FArray {
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
 
 class UMeshEmitter {
 public:

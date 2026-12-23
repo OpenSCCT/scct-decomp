@@ -1,4 +1,4 @@
-// Work item 0152: UGUISplitter::MouseMove (Versus RVA 0x15f720)
+// splitter_mouse_move.cpp -- UGUISplitter::MouseMove
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -109,7 +109,7 @@ public:
     BYTE  unk_1b0[0x8];
 };
 
-// UGUISplitter::MouseMove (RVA 0x15f720)
+// UGUISplitter::MouseMove
 UBOOL UGUISplitter::MouseMove(INT XDelta, INT YDelta)
 {
     if (MenuState == MSAT_Pressed && bCaptureMouse)
@@ -140,6 +140,7 @@ UBOOL UGUISplitter::MouseMove(INT XDelta, INT YDelta)
 void ExternalSink(FLOAT);
 void Escape(void *);
 
+// UGUISplitter::SplitterUpdatePositions
 void UGUISplitter::SplitterUpdatePositions()
 {
     if (bVisible && ControlsNum >= 2 && ControlsData[0] && ControlsData[1]) {

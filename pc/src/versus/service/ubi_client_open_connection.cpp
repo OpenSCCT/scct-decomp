@@ -3,24 +3,9 @@
 // The address queries leave through this driver's socket until the game has a driver of its own.
 // Class and member names of the client are ours.
 #include "../object/objects.h"
-
-enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
+#include "../engine/url.h"
 
 // Guessed from the class they load: the package and the name of the configured driver.
-
-class FURL {
-public:
-    FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type);
-    ~FURL();
-
-    FString Protocol;
-    FString Host;
-    INT Port;
-    FString Map;
-    FString Op;                    // an array of strings; only the constructor looks inside
-    FString Portal;
-    INT Valid;
-};
 
 extern UObject *GObjTransientPkg;
 

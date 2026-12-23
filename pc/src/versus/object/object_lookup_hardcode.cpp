@@ -10,6 +10,7 @@
 #include "field_iterator.h"
 #include "../classes/object_globals.h"
 #include "field.h"
+#include "../core/array_add.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
@@ -49,7 +50,7 @@ void FName::Hardcode(FNameEntry *AutoName)
 {
     // Expand the table if needed.
     for (INT i = FName::Names.Num(); i <= AutoName->Index; i++)
-        FName::Names(FName::Names.AddInline(1)) = 0;
+        FName::Names(FName::Names.Add(1)) = 0;
 
     // A name hardcoded twice: drop the duplicate entry.
     if (FName::Names(AutoName->Index) && appStrcmp(FName::Names(AutoName->Index)->Name, AutoName->Name) == 0) {
@@ -86,9 +87,9 @@ FName::FName(const TCHAR *Name, EFindName FindType)
     }
     if (FName::Available.Num()) {
         Index = FName::Available(FName::Available.Num() - 1);
-        FName::Available.Remove(FName::Available.Num() - 1, 1, sizeof(INT));
+        FName::Available.FArray::Remove(FName::Available.Num() - 1, 1, sizeof(INT));
     } else {
-        Index = FName::Names.Add(1, sizeof(FNameEntry *));
+        Index = FName::Names.FArray::Add(1, sizeof(FNameEntry *));
     }
     FName::Names(Index) = FName::NameHash[iHash] = AllocateNameEntry(Name, Index, 0, FName::NameHash[iHash]);
     if (FindType == FNAME_Intrinsic)

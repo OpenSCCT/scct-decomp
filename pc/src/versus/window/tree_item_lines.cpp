@@ -3,7 +3,7 @@
 
 #define HEADER_HEIGHT 20
 
-// FTreeItem::GetDepth, 0x217290
+// FTreeItem::GetDepth
 inline INT FTreeItem::GetDepth()
 {
     INT Depth = 0;

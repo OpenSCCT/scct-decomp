@@ -6,6 +6,7 @@
 #include "../window/delegate.h"
 #include "../classes/object_globals.h"
 #include "../core/windows_bitmap.h"
+#include "../core/containers.h"
 
 typedef int BOOL, INT, INT_PTR;
 typedef unsigned int UINT, WPARAM;
@@ -94,26 +95,6 @@ void InitLauncherPaths()
 	if (appStricmp(GModuleFile + appStrlen(GModuleFile) - 4, L".ICD") == 0)
 		appStrcpy(GModuleFile + appStrlen(GModuleFile) - 4, L".EXE");
 }
-
-class FString
-{
-public:
-	TCHAR* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	const TCHAR* operator*() const
-	{
-		return ArrayNum ? Data : L"";
-	}
-};
-
-template <class T> class TArray
-{
-public:
-	T* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-};
 
 #include "../window/dialog.h"
 

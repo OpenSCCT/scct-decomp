@@ -2,18 +2,8 @@
 
 #include <stdio.h>
 
+#include "diagnostic_log.h"
 #include "proxy_connection.h"
-
-// The types of message this connection sends and reads. The names of the first three come from
-// the texts printed when one fails.
-enum {
-    MESSAGE_SUCCESS = 0x26,
-    MESSAGE_FAILURE = 0x27,
-    MESSAGE_LOGIN_WAIT_MODULE = 0x4d,
-    MESSAGE_JOIN_WAIT_MODULE = 0x5d,
-    MESSAGE_LOGIN = 0x66,
-    MESSAGE_PROXY = 0xcc
-};
 
 // The two ends of a message to the proxy.
 enum {
@@ -23,7 +13,7 @@ enum {
 
 // clProxyConnection::clProxyConnection
 clProxyConnection::clProxyConnection( const char* InAddress, unsigned short InPort,
-    clProxyHandler* InHandler, MessageLog* InLog, unsigned short InId )
+    clProxyHandler* InHandler, DiagnosticLog* InLog, unsigned short InId )
     : clConnectElem( 0x22, 0x1e, 8, 0xb, 0x69, 0, 0 )
     , Port( InPort )
     , State( Disconnected )
@@ -49,7 +39,7 @@ int clProxyConnection::Request( unsigned short MessageType, clDataList* Values )
     Message.Add( (int)MessageType );
     Message.Add( RequestId );
     Message.Add( *Values );
-    Pending.push_back( new clProxyMessage( MESSAGE_PROXY, Message ) );
+    Pending.push_back( new clProxyMessage( MESSAGE_SERVICE, Message ) );
     return RequestId;
 }
 
@@ -62,7 +52,7 @@ bool clProxyConnection::SendPending()
         if ( State == Disconnected ) {
             return false;
         }
-        if ( State != LoggedIn && ( *Position )->Type == MESSAGE_PROXY ) {
+        if ( State != LoggedIn && ( *Position )->Type == MESSAGE_SERVICE ) {
             ++Position;
             continue;
         }
@@ -147,7 +137,7 @@ bool clProxyConnection::Tick( unsigned int Limit )
                 }
             }
             break;
-        case MESSAGE_PROXY:
+        case MESSAGE_SERVICE:
             if ( Data->GetNumber( &MessageType, 0 ) && Data->GetNumber( &RequestId, 1 )
                 && Data->TakeList( &Values, 2 ) ) {
                 OnMessage( Id, MessageType, RequestId, Values );
@@ -163,7 +153,6 @@ bool clProxyConnection::Tick( unsigned int Limit )
     }
     return true;
 }
-
 
 // clProxyConnection::HandleLogin: the proxy's answer to a login; asks for the wait module next.
 void clProxyConnection::HandleLogin( unsigned short Result, clDataList* Values )
@@ -302,3 +291,6 @@ void clProxyConnection::OnMessage( unsigned short ProxyId, unsigned short Messag
         delete Values;
     }
 }
+
+// clPointerList<clProxyMessage*>::~clPointerList
+template class clPointerList<clProxyMessage*>;

@@ -6,6 +6,7 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 // The name of the style's OnDrawText delegate; the retail table has no text at this index.
 static const EName NAME_unk_ce75 = (EName)0xce75;
@@ -42,33 +43,6 @@ enum eTextAlign {
     TXTA_Left   = 0,
     TXTA_Center = 1,
     TXTA_Right  = 2
-};
-
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const TCHAR *In);
-    FString(const FString &Other);
-    ~FString();
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : (const TCHAR *)L""; }
 };
 
 struct FScriptDelegate {

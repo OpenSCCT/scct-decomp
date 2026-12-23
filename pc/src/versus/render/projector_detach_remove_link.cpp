@@ -1,10 +1,7 @@
 // projector_detach_remove_link.cpp -- removing one render information from an array
-//
-// Context for the link, never a unit of its own. The body follows the recorded unit at 0x10bd60,
-// which the retail link shares between every array of pointers.
 #include "projector_detach_types.h"
 
-// TArray<T>::RemoveItem (0x10bd60)
+// TArray<T>::RemoveItem
 template <class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item)
 {
     INT OriginalNum = ArrayNum;

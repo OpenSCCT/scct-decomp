@@ -4,41 +4,10 @@
 #include "../build.h"
 #include "archive_bytes.h"
 #include "memory_allocator.h"
-
-class FArray {
-public:
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (ArrayMax == 0)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    explicit TArray(INT InNum) : FArray(InNum, sizeof(T)) {}
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
+#include "containers.h"
+#include "array_construct.h"
+#include "array_destroy.h"
+#include "array_empty_all.h"
 
 // FBitWriter: an archive that packs fields of any bit width into a buffer
 class FBitWriter : public FArchive {

@@ -18,6 +18,11 @@
 #include "../../object/property_globals.h"
 #include "../../math/core_math.h"
 #include "../../object/field.h"
+#include "../../core/containers.h"
+#include "../../core/array_empty_all.h"
+#include "../../core/array_insert.h"
+#include "../../core/array_remove.h"
+#include "../../actor/actor_types.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl fabs(double Value);
@@ -30,7 +35,6 @@ class UProperty;
 class UPackageMap;
 class UActorChannel;
 struct FPropertyRetirement;
-enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
 class FArchive;
 struct FFrame;
 struct FStateFrame;
@@ -51,53 +55,6 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
     return X < Min ? Min : X < Max ? X : Max;
 }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
-
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-// A dynamic array of T.
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
-
-// A dynamic string: an array of TCHAR that includes the terminating zero.
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *Text);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Text);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 struct FFieldHashEntry {
     UObject *Field;
@@ -336,12 +293,6 @@ struct FProjectorRenderInfoPtr {
     INT Ptr;
 };
 
-struct FPointRegion {
-    AZoneInfo *Zone;
-    INT iLeaf;
-    BYTE ZoneNumber;
-};
-
 struct FLightRenderDataPtr {
     INT Ptr;
 };
@@ -369,12 +320,6 @@ struct FDamageInfos {
     INT Time;
 };
 
-struct FCompressedPosition {
-    FVector Location;
-    FRotator Rotation;
-    FVector Velocity;
-};
-
 struct FBigServerMoveStruct {
     FLOAT MSATime;
     FLOAT TimeStamp;
@@ -391,26 +336,8 @@ struct FBigServerMoveStruct {
     FVector vectUnit;
 };
 
-struct FBatchReference {
-    INT BatchIndex;
-    INT ElementIndex;
-};
-
-struct FAnimRep {
-    FName AnimSequence;
-    BYTE AnimLoop;
-    BYTE AnimRate;
-    BYTE AnimFrame;
-    BYTE TweenRate;
-};
-
 struct FActorRenderDataPtr {
     INT Ptr;
-};
-
-struct FActorNetChannel {
-    UNetConnection *ActorConnection;
-    UActorChannel *NetChannel;
 };
 
 // Engine.Actor: 0x2f8 bytes
@@ -1464,6 +1391,7 @@ public:
 };
 
 #include "../../canvas/canvas.h"
+#include "../../engine/interactions.h"
 
 class UViewport;
 
@@ -1472,22 +1400,6 @@ class UClient : public UObject {
 public:
     BYTE                unk_28[0x2c - 0x28];
     TArray<UViewport *> Viewports;      // name invented
-};
-
-// Engine.InteractionMaster
-class UInteractionMaster : public UObject {
-public:
-    UClient *Client;
-};
-
-// Engine.Interaction
-class UInteraction : public UObject {
-public:
-    BYTE                unk_28[0x2c - 0x28];
-    UViewport          *ViewportOwner;
-    UInteractionMaster *Master;
-
-    DECLARE_NATIVE(execWorldToScreen)
 };
 
 // Engine.Player

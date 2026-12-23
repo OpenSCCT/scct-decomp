@@ -5,11 +5,11 @@
 #ifndef VERSUS_SERVICE_TRAVEL_LAUNCH_H
 #define VERSUS_SERVICE_TRAVEL_LAUNCH_H
 
-class FURL;             // before engine/travel.h, which first names it as a struct
 #include "../engine/travel.h"
 #include "../ipdrv/ipdrv_sockets.h"
 #include "../core/name.h"
 #include "../core/output_device.h"
+#include "../engine/url.h"
 
 class UPackageMap;
 
@@ -24,23 +24,6 @@ UClass *StaticLoadClass(UClass *BaseClass, UObject *InOuter, FName PackageName, 
 UObject *StaticAllocateObject(UClass *ObjectClass, UObject *InOuter, FName InName, DWORD SetFlags,
                               UObject *Template, FOutputDevice *Error, UObject *Ptr,
                               UObject *SubobjectRoot);
-
-// A game address: protocol, host, port, map and options.
-class FURL {
-public:
-    FString         Protocol;       // +0x00
-    FString         Host;           // +0x0c
-    INT             Port;           // +0x18
-    FString         Map;            // +0x1c
-    TArray<FString> Op;             // +0x28
-    FString         Portal;         // +0x34
-    INT             Valid;          // +0x40
-
-    FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type);
-    ~FURL();
-    UBOOL HasOption(const TCHAR *Test) const;
-    const TCHAR *GetOption(const TCHAR *Match, const TCHAR *Default) const;
-};
 
 enum EConnectionState { USOCK_Invalid, USOCK_Closed, USOCK_Pending, USOCK_Open };
 enum EChannelType { CHTYPE_None, CHTYPE_Control };

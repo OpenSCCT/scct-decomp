@@ -20,7 +20,7 @@ template <class T> __forceinline FArchive &SerializeBlock(FArchive &Ar, TArray<T
                 return Ar;
             Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(T), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
-            Array.Realloc(sizeof(T));
+            Array.FArray::Realloc(sizeof(T));
         } else {
             Array.ArrayNum = 0;
             Array.ArrayMax = 0;

@@ -1,9 +1,10 @@
 // controller_menu_font.cpp -- UGUIController::execGetMenuFont
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "../object/object_unmerged.h"
 #include "../script/script_frame.h"
 #include "../engine/interaction.h"
+#include "../engine/interactions.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *String1, const TCHAR *String2);
 
@@ -19,12 +20,6 @@ public:
 class UGUIFont : public UGUI {
 public:
     FString KeyName;
-};
-
-// Engine.BaseGUIController: 0xc50 bytes
-class UBaseGUIController : public UInteraction {
-public:
-    BYTE unk_34[0xc50 - 0x34];
 };
 
 // GUI.GUIController. Only what this native uses is declared; the other members are declared

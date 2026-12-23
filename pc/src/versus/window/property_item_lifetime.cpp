@@ -1,6 +1,5 @@
-// Item 0023 (LTCG retry): Versus RVA 0x5e10, a constructor. Names are neutral;
-// the evidence (two vtables, a destructible secondary base, a member object
-// built from one argument) does not identify the Unreal classes.
+// property_item_lifetime.cpp -- Names are neutral; the evidence (two vtables, a destructible
+// secondary base, a member object built from one argument) does not identify the Unreal classes.
 
 // Pure interface at offset 0 (no vptr store of its own survives).
 struct UnnamedInterface_5e10
@@ -57,7 +56,7 @@ struct UnnamedState_5e10
 	}
 };
 
-// Secondary base at offset 4 (vtable 0x10c0dc2c).
+// Secondary base at offset 4.
 struct UnnamedBase_5e10
 {
 	UnnamedPair_5e10 Pair;
@@ -74,7 +73,6 @@ struct UnnamedMember_46c0
 	~UnnamedMember_46c0();
 };
 
-// Vtables 0x10c0e730 (offset 0) and 0x10c0e720 (offset 4).
 struct UnnamedObject_5e10 : public UnnamedInterface_5e10, public UnnamedBase_5e10
 {
 	UnnamedMember_46c0 Member;
@@ -86,8 +84,8 @@ struct UnnamedObject_5e10 : public UnnamedInterface_5e10, public UnnamedBase_5e1
 	virtual ~UnnamedObject_5e10();
 };
 
-// Retail RVA 0x5e10. Link-time code generation gave it a custom convention:
-// A in ECX, MemberArg in EDX, this, B and C on the stack (ret 0xc).
+// Link-time code generation gave it a custom convention: A in ECX, MemberArg in EDX, this, B and C
+// on the stack (ret 0xc).
 UnnamedObject_5e10::UnnamedObject_5e10(int A, int MemberArg, int B, int C)
 : UnnamedBase_5e10(B, A), Member(MemberArg), Field48(C), Field4C(0)
 {}

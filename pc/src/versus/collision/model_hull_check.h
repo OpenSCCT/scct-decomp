@@ -12,6 +12,8 @@
 #include "../../unreal_types.h"
 #include "../core/integer_types.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../level/primitive.h"
 
 #define INDEX_NONE (-1)
 #define ARRAY_COUNT(Array) (sizeof(Array) / sizeof((Array)[0]))
@@ -32,17 +34,6 @@ inline FBox::FBox(const FVector &A, const FVector &B)
 class AActor {
 public:
     FMatrix &LocalToWorld(FMatrix &Result) const;
-};
-
-template <class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-    const T &operator()(INT i) const { return Data[i]; }
 };
 
 class UMaterial;
@@ -83,11 +74,6 @@ struct FBspNode {
     }
 };
 
-class UPrimitive {
-public:
-    BYTE unk_00[0x54];
-};
-
 struct FCheckResult {
     FCheckResult *Next;      // 0x00
     AActor *Actor;           // 0x04
@@ -101,6 +87,7 @@ struct FCheckResult {
 
 class UModel : public UPrimitive {
 public:
+    class UPolys *Polys;         // 0x50
     TArray<FBspNode> Nodes;      // 0x54
     BYTE unk_60[4];              // 0x60
     TArray<SWORD> Verts;         // 0x64

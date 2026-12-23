@@ -1,5 +1,7 @@
 // linker_load_constructor.cpp -- opening a package file for loading
 #include "linker_tables.h"
+#include "../core/array_clear.h"
+#include "../core/array_realloc.h"
 
 inline FString::~FString()
 {

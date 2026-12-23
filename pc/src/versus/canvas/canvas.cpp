@@ -2,6 +2,7 @@
 #include "canvas_constants.h"
 #include "canvas_util.h"
 #include "canvas_viewport.h"
+#include "../object/subsystem.h"
 
 void UCanvas::Update()
 {
@@ -27,10 +28,6 @@ public:
     TArray<UViewport *> Viewports;
 };
 
-class USubsystem : public UObject {
-public:
-    virtual void Tick(FLOAT Delta);
-};
 class UEngine : public USubsystem {
 public:
     virtual void Init();

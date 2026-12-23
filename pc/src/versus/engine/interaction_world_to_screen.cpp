@@ -11,7 +11,7 @@ inline FVector TransformPoint(const FMatrix &Matrix, const FVector &V)
 void UInteraction::execWorldToScreen(FFrame &Stack, RESULT_DECL)
 {
     P_GET_VECTOR(Location);
-    UViewport *Viewport = ViewportOwner ? ViewportOwner : Master->Client->Viewports(0);
+    UViewport *Viewport = ViewportOwner ? (UViewport *)ViewportOwner : Master->Client->Viewports(0);
     APlayerController *Viewer = Viewport->Actor;
     FVector CameraLocation = Viewer->Location;
     Stack.Step(Stack.Object, &CameraLocation);

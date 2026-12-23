@@ -1,5 +1,7 @@
 // string_natives.cpp -- string natives of Core.Object
 #include "core_natives.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
 
 // UObject::execEatString: evaluates a string expression and drops the value
 void UObject::execEatString(FFrame &Stack, RESULT_DECL)

@@ -1,19 +1,14 @@
 // skeletal_software_skinning.cpp -- the software skinner of the skeletal mesh
-//
 // Every rendered vertex is one record of the level of detail's skinning stream: a header word for
 // each bone that moves it, then its texture coordinates. The headers are written by
 // BuildSkinningStreams (mesh/lod_model_streams.cpp). Names are descriptive.
 #include "skeletal_pose_types.h"
+#include "../core/array_destroy.h"
+#include "skeletal_mesh_records.h"
 
 extern "C" void _mm_prefetch(const char *Address, int Hint);
 #pragma intrinsic(_mm_prefetch)
 #define _MM_HINT_T0 1
-
-// A point as the skinning loop reads it: the normal is packed into the last word.
-struct FSkinPoint {
-    FVector Point;
-    DWORD Normal;
-};
 
 // One vertex of the software skinner's output.
 struct FSkinVertex {
@@ -110,7 +105,7 @@ void SkinMeshVertices(USkeletalMesh *Mesh, USkeletalMeshInstance *Instance, FSki
             Vertex->Position.Y = (Source.Point.X * M.YAxis.X + Source.Point.Y * M.YAxis.Y
                     + Source.Point.Z * M.YAxis.Z) + M.Origin.Y;
             Vertex->Position.Z = (Source.Point | M.ZAxis) + M.Origin.Z;
-            PackedNormal = Source.Normal;
+            PackedNormal = *(const DWORD *)&Source.Normal;
             FVector N = UnpackNormal(PackedNormal);
             Vertex->Normal.X = (N | M.XAxis);
             Vertex->Normal.Y = (N | M.YAxis);
@@ -135,7 +130,7 @@ void SkinMeshVertices(USkeletalMesh *Mesh, USkeletalMeshInstance *Instance, FSki
             const FVector &P = Point->Point;
             const FCoords &M = BoneTransform(Transforms, Header);
             const FCoords &M2 = BoneTransform(Transforms, Stream[1]);
-            PackedNormal = Point->Normal;
+            PackedNormal = *(const DWORD *)&Point->Normal;
             FVector N((FLOAT)((INT)(PackedNormal & 0x3ff) - 0x1ff),
                       (FLOAT)((INT)((PackedNormal >> 10) & 0x3ff) - 0x1ff),
                       (FLOAT)((INT)((PackedNormal >> 20) & 0x3ff) - 0x1ff));
@@ -168,7 +163,7 @@ void SkinMeshVertices(USkeletalMesh *Mesh, USkeletalMeshInstance *Instance, FSki
             Stream += 4;
         } else if (Kind == 0x80000000) {
             const FCoords &M = BoneTransform(Transforms, Header);
-            PackedNormal = Point->Normal;
+            PackedNormal = *(const DWORD *)&Point->Normal;
             FVector N = UnpackNormal(PackedNormal);
             FLOAT PositionX = (Point->Point | M.XAxis) + M.Origin.X;
             SharedVertex->Position.X = PositionX;
@@ -195,7 +190,7 @@ void SkinMeshVertices(USkeletalMesh *Mesh, USkeletalMeshInstance *Instance, FSki
             const FCoords &M2 = BoneTransform(Transforms, Header2);
             const FLOAT Weight = BoneWeight(Header);
             const FLOAT Weight2 = BoneWeight(Header2);
-            PackedNormal = Point->Normal;
+            PackedNormal = *(const DWORD *)&Point->Normal;
             FVector N((FLOAT)((INT)(PackedNormal & 0x3ff) - 0x1ff),
                       (FLOAT)((INT)((PackedNormal >> 10) & 0x3ff) - 0x1ff),
                       (FLOAT)((INT)((PackedNormal >> 20) & 0x3ff) - 0x1ff));
@@ -230,7 +225,7 @@ void SkinMeshVertices(USkeletalMesh *Mesh, USkeletalMeshInstance *Instance, FSki
             const FVector &P = Point->Point;
             const FCoords &M = BoneTransform(Transforms, Header);
             FLOAT Weight = (FLOAT)((FLOAT)(INT)(Header & 0xfffffff) * (1.f / (65535.f * 4096.f)));
-            PackedNormal = Point->Normal;
+            PackedNormal = *(const DWORD *)&Point->Normal;
             FVector N((FLOAT)((INT)(PackedNormal & 0x3ff) - 0x1ff),
                       (FLOAT)((INT)((PackedNormal >> 10) & 0x3ff) - 0x1ff),
                       (FLOAT)((INT)((PackedNormal >> 20) & 0x3ff) - 0x1ff));

@@ -1,8 +1,7 @@
 #include "../build.h"
 #include "native_properties.h"
 #include "object_flags.h"
-
-class USubsystem : public UObject {};
+#include "subsystem.h"
 
 class UFactory : public UObject {
 public:

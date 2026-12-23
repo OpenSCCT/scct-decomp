@@ -1,10 +1,11 @@
 // Work item 0339: UPrimitive bounding virtuals (Engine, 0x10ef10-0x10f115).
 // Slot names follow Unreal Engine 2 UPrimitive (GetRenderBoundingBox,
-// GetRenderBoundingSphere, GetCollisionBoundingBox, GetCollisionExtent);
+// GetRenderBoundingSphere, GetCollisionBoundingBox); GetEncroachExtent is invented;
 // the slot-to-name mapping is inferred from the vtable order and the bodies.
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "primitive.h"
 
 
 extern "C" double __cdecl sqrt(double);
@@ -19,24 +20,11 @@ public:
     FLOAT CollisionHeight;     // 0x26c
 };
 
-class UPrimitive {
-public:
-    virtual ~UPrimitive();
-    BYTE unk_4[0x28 - 0x04];
-    FBox BoundingBox;          // 0x28
-    FSphere BoundingSphere;    // 0x40
-
-    FBox GetRenderBoundingBox(const AActor *Owner);       // slot 24
-    FSphere GetRenderBoundingSphere(const AActor *Owner); // slot 25
-    FBox GetCollisionBoundingBox(const AActor *Owner);    // slot 26
-    FVector GetCollisionExtent(const AActor *Owner);      // slot 28
-};
-
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
 // RVA 0x10ef10
-FBox UPrimitive::GetCollisionBoundingBox(const AActor *Owner)
+FBox UPrimitive::GetCollisionBoundingBox(const AActor *Owner) const
 {
     if (Owner) {
         FVector Extent(Owner->CollisionRadius + 1.f, Owner->CollisionRadius + 1.f, Owner->CollisionHeight + 1.f);
@@ -67,7 +55,7 @@ FSphere UPrimitive::GetRenderBoundingSphere(const AActor *Owner)
 }
 
 // RVA 0x10f0f0
-FVector UPrimitive::GetCollisionExtent(const AActor *Owner)
+FVector UPrimitive::GetEncroachExtent(AActor *Owner)
 {
     return FVector(Owner->CollisionRadius, Owner->CollisionRadius, Owner->CollisionHeight);
 }
@@ -98,9 +86,10 @@ __declspec(noinline) FBox::FBox(const FVector &InMin, const FVector &InMax)
 }
 
 // Scaffolding for the LTCG link, not part of the unit. Retail reaches these
-// through the vtable, so the drivers only take their addresses, which keeps
-// the standard thiscall convention.
+// through the vtable, so the drivers only make an object.
+inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Escape(void *);
-void Driver_10ef10() { Escape((void *)&GMath_Zero); Escape((void *)&GMath_UnitX); FBox (UPrimitive::*F)(const AActor *) = &UPrimitive::GetCollisionBoundingBox; Escape(&F); }
-void Driver_10efe0() { Escape((void *)&GMath_Zero); Escape((void *)&GMath_UnitX); FBox (UPrimitive::*F)(const AActor *) = &UPrimitive::GetRenderBoundingBox; Escape(&F); }
-void Driver_10f080() { Escape((void *)&GMath_Zero); FSphere (UPrimitive::*F)(const AActor *) = &UPrimitive::GetRenderBoundingSphere; Escape(&F); }
+extern BYTE PrimitiveMemory[];
+void Driver_10ef10() { Escape((void *)&GMath_Zero); Escape((void *)&GMath_UnitX); Escape(new (PrimitiveMemory) UPrimitive); }
+void Driver_10efe0() { Escape((void *)&GMath_Zero); Escape((void *)&GMath_UnitX); Escape(new (PrimitiveMemory) UPrimitive); }
+void Driver_10f080() { Escape((void *)&GMath_Zero); Escape(new (PrimitiveMemory) UPrimitive); }

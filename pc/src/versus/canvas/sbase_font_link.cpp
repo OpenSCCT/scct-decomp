@@ -3,7 +3,7 @@
 #include "../game/hud/hud_layout.h"
 
 // FCharacterMap::Find
-__declspec(noinline) TCHAR *FCharacterMap::Find(const TCHAR &Key)
+inline __declspec(noinline) TCHAR *FCharacterMap::Find(const TCHAR &Key)
 {
     for (INT i = Hash[Key & (HashCount - 1)]; i != -1; i = Pairs(i).HashNext)
         if (Pairs(i).Key == Key)

@@ -1,9 +1,12 @@
+// canvas_text_size.cpp -- UCanvas: the size of a text
+
 #include "../build.h"
 #include "canvas_constants.h"
 #include "canvas_font.h"
 #include "../core/arrays.h"
 #include "../script/script_frame.h"
 
+// UCanvas::StrLen
 void UCanvas::StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL, const TCHAR *Text)
 {
     XL = 0;
@@ -29,6 +32,7 @@ void UCanvas::StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL
     }
 }
 
+// ReadTextSizeOutput
 static FLOAT *ReadTextSizeOutput(FFrame &Stack, FLOAT &Temporary)
 {
     GPropAddr = 0;
@@ -38,6 +42,7 @@ static FLOAT *ReadTextSizeOutput(FFrame &Stack, FLOAT &Temporary)
     return GPropAddr ? (FLOAT *)GPropAddr : &Temporary;
 }
 
+// UCanvas::execTextSize
 void UCanvas::execTextSize(FFrame &Stack, RESULT_DECL)
 {
     P_GET_STR(Text);

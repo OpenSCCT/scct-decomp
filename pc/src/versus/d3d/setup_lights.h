@@ -7,6 +7,7 @@
 // of AActor and the light effects have the script's names, FDynamicLight's names are invented.
 
 #include "setup_classes.h"
+#include "../lib/directx/d3d8_device.h"
 
 enum ELightEffect {
     LE_None,
@@ -67,12 +68,6 @@ public:
 struct FDynamicLightList {
     FDynamicLight *Light;
     FDynamicLightList *Next;
-};
-
-enum D3DLIGHTTYPE {
-    D3DLIGHT_POINT = 1,
-    D3DLIGHT_SPOT = 2,
-    D3DLIGHT_DIRECTIONAL = 3
 };
 
 #endif

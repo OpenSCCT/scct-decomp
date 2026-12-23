@@ -5,31 +5,12 @@
 #include "../core/name.h"
 #include "../core/file_manager.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
 
 enum { CPF_Config = 0x4000 };
 enum EFileWrite { FILEWRITE_EvenIfReadOnly = 0x04, FILEWRITE_Append = 0x10 };
 
 #define RESULT_DECL void *const Result
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-class FString : public FArray {
-public:
-    FString()
-    {
-        Data = 0;
-        ArrayNum = 0;
-        ArrayMax = 0;
-    }
-    ~FString();
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 #include "../core/archive.h"
 #include "../object/object.h"

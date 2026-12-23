@@ -11,6 +11,14 @@ clFifo::clFifo()
     Limit = 0x7fffffff;
 }
 
+// clFifo::Clear
+bool clFifo::Clear()
+{
+    RemoveAll();
+    Used = 0;
+    return true;
+}
+
 // clFifo::~clFifo
 clFifo::~clFifo()
 {

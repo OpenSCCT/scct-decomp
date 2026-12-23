@@ -13,6 +13,8 @@
 #include "../math/core_math.h"
 #include "../script/core_expr_token.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "actor_types.h"
 
 typedef unsigned short WORD;
 
@@ -27,16 +29,6 @@ enum ETraceFlags {
 };
 
 inline FLOAT Square(FLOAT Value) { return Value * Value; }
-
-template <class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
 
 class __single_inheritance UObject;
 class UClass;
@@ -148,12 +140,6 @@ public:
     FCheckResult *MultiLineCheck(FMemStack &Mem, FVector End, const FVector &Start,
                                  const FVector &Extent, DWORD TraceFlags, AActor *SourceActor,
                                  ALevelInfo *LevelInfo);
-};
-
-struct FPointRegion {
-    AZoneInfo *Zone;
-    INT iLeaf;
-    BYTE ZoneNumber;
 };
 
 class AActor : public UObject {

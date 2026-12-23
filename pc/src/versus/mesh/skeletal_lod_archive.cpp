@@ -1,7 +1,7 @@
 // skeletal_lod_archive.cpp -- a skeletal mesh's levels of detail in a package
 #include "skeletal_lod_types.h"
 
-// 0xc2710: a level of detail
+// A level of detail
 FArchive &operator<<(FArchive &Ar, FStaticLODModel &Model)
 {
     Ar << Model.unk_0;
@@ -25,7 +25,6 @@ FArchive &operator<<(FArchive &Ar, FStaticLODModel &Model)
     return Ar;
 }
 
-// 0xc2cf0
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCollisionRecord_14 &Record)
 {
     Ar << Record.unk_0 << Record.unk_4 << Record.unk_10 << Record.unk_8;
@@ -41,7 +40,6 @@ inline FArchive &operator<<(FArchive &Ar, FWordPair &Pair)
     return Ar << Pair.unk_0 << Pair.unk_2;
 }
 
-// 0xc1420
 template FArchive &operator<<(FArchive &Ar, TArray<FWordPair> &Array);
 
 // Scaffolding for the link, not part of the unit.

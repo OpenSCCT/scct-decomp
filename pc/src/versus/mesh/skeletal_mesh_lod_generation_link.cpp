@@ -17,10 +17,10 @@ void FStaticLODModel::Clear()
     IndexBuffer.Indices.Empty();
     unk_50.Indices.Empty();
     unk_8c.Empty();
-    Influences.Items.Empty();
-    Wedges.Items.Empty();
-    Faces.Items.Empty();
-    Points.Items.Empty();
+    Influences.Empty();
+    Wedges.Empty();
+    Faces.Empty();
+    Points.Empty();
     DistanceFactor = 0.f;
     unk_fc = 0.f;
     NumSharedWedges = 0;

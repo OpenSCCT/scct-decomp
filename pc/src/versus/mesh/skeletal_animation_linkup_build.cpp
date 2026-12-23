@@ -1,31 +1,11 @@
-// RVA 0xb6240: builds a bone remap table between two skeletal meshes.
-// Class and member names are neutral guesses (no vtable/string evidence).
+// skeletal_animation_linkup_build.cpp -- which bone of one skeletal mesh is which bone of another
+// The names of the class and its members are invented.
+
 #include "../build.h"
 #include "../core/memory_allocator.h"
-
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-};
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_clear.h"
 
 // 64-byte bone entry; first field is the bone name.
 struct FMeshBone_b6240 {
@@ -33,14 +13,14 @@ struct FMeshBone_b6240 {
     INT unk_4[15];
 };
 
-// Neutral name: mesh object with its bone array at 0x19c.
+// guess: USkeletalMesh, with its bones at 0x19c.
 class UnnamedMesh_b6240 {
 public:
     char unk_0[0x19c];
     TArray<FMeshBone_b6240> Bones;
 };
 
-// Neutral name: owner of the remap table at 0xc.
+// guess: MeshAnimLinkup, with the table at 0xc.
 class UnnamedRemap_b6240 {
 public:
     char unk_0[0xc];
@@ -52,7 +32,7 @@ INT __cdecl UnnamedRemap_b6240::Build(UnnamedMesh_b6240 *Src, UnnamedMesh_b6240 
 {
     INT Matched = 0;
     Map.Empty();
-    Map.Add(Src->Bones.Num(), sizeof(INT));
+    Map.FArray::Add(Src->Bones.Num(), sizeof(INT));
     for (INT i = 0; i < Src->Bones.Num(); i++) {
         Map(i) = -1;
         for (INT j = 0; j < Dst->Bones.Num(); j++) {

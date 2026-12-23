@@ -4,49 +4,24 @@
 // retail code names it (its destructor is retail 0x109ab240).
 #include "../build.h"
 #include "../core/memory_allocator.h"
-
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
 
 // FArray from Unreal Engine 2; Remove is retail 0x109119c0.
-class FArray
+
+template<class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Count)
 {
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
+    for (INT i = Index; i < Index + Count; i++)
+        (&(*this)(i))->~T();
+    FArray::Remove(Index, Count, sizeof(T));
+}
 
 // The 0x48-byte element (neutral name); destructor at retail 0x109ab240.
 struct UnnamedElement_ab240
 {
     DWORD Fields[18];
     ~UnnamedElement_ab240();
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    T& operator()(INT i) { return ((T*)Data)[i]; }
-    // Retail 0x109ab1f0 (Index in EDI, this and Count on the stack).
-    __declspec(noinline) void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
 };
 
 template class TArray<UnnamedElement_ab240>;

@@ -1,10 +1,11 @@
 // d3d8_device.h -- the Direct3D 8 declarations the render device's set-up code uses
 //
-// Slot order, constants and structures are the public DirectX 8.1 interface (version 220). The
-// shorter lib/directx/d3d8_interfaces.h stops at the stream methods and gives no structures.
+// Slot order, constants and structures are the public DirectX 8.1 interface (version 220). Only the
+// constants that the units use are here.
 #ifndef VERSUS_LIB_DIRECTX_D3D8_DEVICE_H
 #define VERSUS_LIB_DIRECTX_D3D8_DEVICE_H
 
+#include "d3d8_viewport.h"
 #include "d3d8_format.h"
 #include "../unicows/windows_dispatch_types.h"
 #include "../../core/windows_iunknown.h"
@@ -19,7 +20,7 @@ typedef DWORD D3DCOLOR;
 typedef struct tagPALETTEENTRY PALETTEENTRY;
 typedef struct _RGNDATA RGNDATA;
 
-typedef enum _D3DBACKBUFFER_TYPE D3DBACKBUFFER_TYPE;
+typedef enum _D3DBACKBUFFER_TYPE { D3DBACKBUFFER_TYPE_MONO } D3DBACKBUFFER_TYPE;
 typedef struct _D3DCAPS8 D3DCAPS8;
 typedef struct _D3DCLIPSTATUS8 D3DCLIPSTATUS8;
 typedef struct _D3DDEVICE_CREATION_PARAMETERS D3DDEVICE_CREATION_PARAMETERS;
@@ -40,23 +41,58 @@ typedef enum _D3DSWAPEFFECT {
 } D3DSWAPEFFECT;
 typedef enum _D3DPOOL { D3DPOOL_DEFAULT, D3DPOOL_MANAGED, D3DPOOL_SYSTEMMEM } D3DPOOL;
 typedef struct _D3DPRESENT_PARAMETERS_ D3DPRESENT_PARAMETERS;
-typedef enum _D3DPRIMITIVETYPE D3DPRIMITIVETYPE;
+typedef enum _D3DPRIMITIVETYPE {
+    D3DPT_POINTLIST = 1,
+    D3DPT_LINELIST = 2,
+    D3DPT_TRIANGLELIST = 4,
+    D3DPT_TRIANGLESTRIP = 5,
+    D3DPT_TRIANGLEFAN = 6
+} D3DPRIMITIVETYPE;
 typedef struct _D3DRASTER_STATUS D3DRASTER_STATUS;
 typedef struct _D3DRECT D3DRECT;
 typedef enum _D3DRENDERSTATETYPE {
     D3DRS_ZENABLE = 7,
+    D3DRS_FILLMODE = 8,
     D3DRS_SHADEMODE = 9,
+    D3DRS_ZWRITEENABLE = 14,
+    D3DRS_ALPHATESTENABLE = 15,
+    D3DRS_SRCBLEND = 19,
+    D3DRS_DESTBLEND = 20,
+    D3DRS_CULLMODE = 22,
+    D3DRS_ZFUNC = 23,
+    D3DRS_ALPHAREF = 24,
+    D3DRS_ALPHAFUNC = 25,
     D3DRS_DITHERENABLE = 26,
+    D3DRS_ALPHABLENDENABLE = 27,
+    D3DRS_FOGENABLE = 28,
     D3DRS_SPECULARENABLE = 29,
+    D3DRS_FOGCOLOR = 34,
     D3DRS_FOGTABLEMODE = 35,
+    D3DRS_FOGSTART = 36,
+    D3DRS_FOGEND = 37,
+    D3DRS_ZBIAS = 47,
     D3DRS_RANGEFOGENABLE = 48,
+    D3DRS_STENCILENABLE = 52,
+    D3DRS_STENCILFAIL = 53,
+    D3DRS_STENCILZFAIL = 54,
+    D3DRS_STENCILPASS = 55,
+    D3DRS_STENCILFUNC = 56,
+    D3DRS_STENCILREF = 57,
+    D3DRS_STENCILMASK = 58,
+    D3DRS_STENCILWRITEMASK = 59,
+    D3DRS_TEXTUREFACTOR = 60,
     D3DRS_CLIPPING = 136,
+    D3DRS_LIGHTING = 137,
+    D3DRS_AMBIENT = 139,
     D3DRS_FOGVERTEXMODE = 140,
+    D3DRS_COLORVERTEX = 141,
     D3DRS_NORMALIZENORMALS = 143,
     D3DRS_DIFFUSEMATERIALSOURCE = 145,
     D3DRS_SPECULARMATERIALSOURCE = 146,
     D3DRS_AMBIENTMATERIALSOURCE = 147,
-    D3DRS_EMISSIVEMATERIALSOURCE = 148
+    D3DRS_EMISSIVEMATERIALSOURCE = 148,
+    D3DRS_POINTSIZE = 154,
+    D3DRS_COLORWRITEENABLE = 168
 } D3DRENDERSTATETYPE;
 typedef enum _D3DRESOURCETYPE {
     D3DRTYPE_SURFACE = 1,
@@ -64,16 +100,177 @@ typedef enum _D3DRESOURCETYPE {
 } D3DRESOURCETYPE;
 typedef enum _D3DSTATEBLOCKTYPE D3DSTATEBLOCKTYPE;
 typedef enum _D3DTEXTURESTAGESTATETYPE {
+    D3DTSS_COLOROP = 1,
+    D3DTSS_COLORARG1 = 2,
+    D3DTSS_COLORARG2 = 3,
+    D3DTSS_ALPHAOP = 4,
+    D3DTSS_ALPHAARG1 = 5,
+    D3DTSS_ALPHAARG2 = 6,
+    D3DTSS_TEXCOORDINDEX = 11,
+    D3DTSS_ADDRESSU = 13,
+    D3DTSS_ADDRESSV = 14,
     D3DTSS_BORDERCOLOR = 15,
     D3DTSS_MAGFILTER = 16,
     D3DTSS_MINFILTER = 17,
     D3DTSS_MIPFILTER = 18,
     D3DTSS_MIPMAPLODBIAS = 19,
-    D3DTSS_MAXANISOTROPY = 21
+    D3DTSS_MAXANISOTROPY = 21,
+    D3DTSS_TEXTURETRANSFORMFLAGS = 24,
+    D3DTSS_ADDRESSW = 25,
+    D3DTSS_COLORARG0 = 26
 } D3DTEXTURESTAGESTATETYPE;
-typedef enum _D3DTRANSFORMSTATETYPE D3DTRANSFORMSTATETYPE;
+typedef enum _D3DTRANSFORMSTATETYPE {
+    D3DTS_VIEW = 2,
+    D3DTS_PROJECTION = 3,
+    D3DTS_TEXTURE0 = 16,
+    D3DTS_TEXTURE1 = 17,
+    D3DTS_TEXTURE2 = 18,
+    D3DTS_TEXTURE3 = 19,
+    D3DTS_TEXTURE4 = 20,
+    D3DTS_TEXTURE5 = 21,
+    D3DTS_TEXTURE6 = 22,
+    D3DTS_TEXTURE7 = 23,
+    D3DTS_WORLD = 256
+} D3DTRANSFORMSTATETYPE;
+
+enum D3DTEXTUREADDRESS {
+    D3DTADDRESS_WRAP = 1,
+    D3DTADDRESS_CLAMP = 3,
+    D3DTADDRESS_BORDER = 4
+};
+
+enum D3DTEXTUREOP {
+    D3DTOP_DISABLE = 1,
+    D3DTOP_SELECTARG1 = 2,
+    D3DTOP_SELECTARG2 = 3,
+    D3DTOP_MODULATE = 4,
+    D3DTOP_MODULATE2X = 5,
+    D3DTOP_MODULATE4X = 6,
+    D3DTOP_ADD = 7,
+    D3DTOP_SUBTRACT = 10,
+    D3DTOP_BLENDDIFFUSEALPHA = 12,
+    D3DTOP_BLENDTEXTUREALPHA = 13,
+    D3DTOP_BLENDFACTORALPHA = 14,
+    D3DTOP_BLENDCURRENTALPHA = 16,
+    D3DTOP_MODULATEALPHA_ADDCOLOR = 18,
+    D3DTOP_MULTIPLYADD = 25
+};
+
+enum D3DBLEND {
+    D3DBLEND_ZERO = 1,
+    D3DBLEND_ONE = 2,
+    D3DBLEND_SRCCOLOR = 3,
+    D3DBLEND_INVSRCCOLOR = 4,
+    D3DBLEND_SRCALPHA = 5,
+    D3DBLEND_INVSRCALPHA = 6,
+    D3DBLEND_DESTCOLOR = 9,
+    D3DBLEND_INVDESTCOLOR = 10
+};
+
+enum D3DTEXTUREFILTERTYPE {
+    D3DTEXF_NONE,
+    D3DTEXF_POINT,
+    D3DTEXF_LINEAR,
+    D3DTEXF_ANISOTROPIC,
+    D3DTEXF_FLATCUBIC,
+    D3DTEXF_GAUSSIANCUBIC
+};
+
+enum D3DCOLORWRITEENABLE {
+    D3DCOLORWRITEENABLE_RED = 1,
+    D3DCOLORWRITEENABLE_GREEN = 2,
+    D3DCOLORWRITEENABLE_BLUE = 4,
+    D3DCOLORWRITEENABLE_ALPHA = 8
+};
+
+enum D3DCLEAR {
+    D3DCLEAR_TARGET = 1,
+    D3DCLEAR_ZBUFFER = 2,
+    D3DCLEAR_STENCIL = 4
+};
+
+enum D3DCULL {
+    D3DCULL_NONE = 1,
+    D3DCULL_CW = 2,
+    D3DCULL_CCW = 3
+};
+
+enum D3DFILLMODE {
+    D3DFILL_POINT = 1,
+    D3DFILL_WIREFRAME = 2,
+    D3DFILL_SOLID = 3
+};
+
+enum D3DCMPFUNC {
+    D3DCMP_NEVER = 1,
+    D3DCMP_LESS = 2,
+    D3DCMP_EQUAL = 3,
+    D3DCMP_LESSEQUAL = 4,
+    D3DCMP_GREATER = 5,
+    D3DCMP_NOTEQUAL = 6,
+    D3DCMP_GREATEREQUAL = 7,
+    D3DCMP_ALWAYS = 8
+};
+
+enum D3DSTENCILOP {
+    D3DSTENCILOP_KEEP = 1,
+    D3DSTENCILOP_ZERO = 2,
+    D3DSTENCILOP_REPLACE = 3,
+    D3DSTENCILOP_INCRSAT = 4,
+    D3DSTENCILOP_DECRSAT = 5,
+    D3DSTENCILOP_INVERT = 6,
+    D3DSTENCILOP_INCR = 7,
+    D3DSTENCILOP_DECR = 8
+};
+
+enum D3DLIGHTTYPE {
+    D3DLIGHT_POINT = 1,
+    D3DLIGHT_SPOT = 2,
+    D3DLIGHT_DIRECTIONAL = 3
+};
+
+enum D3DCUBEMAP_FACES {
+    D3DCUBEMAP_FACE_POSITIVE_X, D3DCUBEMAP_FACE_NEGATIVE_X,
+    D3DCUBEMAP_FACE_POSITIVE_Y, D3DCUBEMAP_FACE_NEGATIVE_Y,
+    D3DCUBEMAP_FACE_POSITIVE_Z, D3DCUBEMAP_FACE_NEGATIVE_Z
+};
+
+#define D3DTA_DIFFUSE 0
+#define D3DTA_CURRENT 1
+#define D3DTA_TEXTURE 2
+#define D3DTA_TFACTOR 3
+#define D3DTA_SPECULAR 4
+#define D3DTA_COMPLEMENT 0x10
+#define D3DTA_ALPHAREPLICATE 0x20
+
+#define D3DTTFF_COUNT2 2
+#define D3DTTFF_COUNT3 3
+#define D3DTTFF_COUNT4 4
+#define D3DTTFF_PROJECTED 256
+
+#define D3DTSS_TCI_CAMERASPACENORMAL 0x10000
+#define D3DTSS_TCI_CAMERASPACEPOSITION 0x20000
+#define D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR 0x30000
+
+#define D3DFVF_XYZ 0x2
+#define D3DFVF_XYZRHW 0x4
+#define D3DFVF_DIFFUSE 0x40
+#define D3DFVF_TEX1 0x100
+#define D3DFVF_TEX2 0x200
+#define D3DFVF_TEX3 0x300
+#define D3DFVF_TEX4 0x400
+
+#define D3DUSAGE_RENDERTARGET 1
+#define D3DUSAGE_DEPTHSTENCIL 2
+#define D3DUSAGE_WRITEONLY 0x8
+#define D3DUSAGE_SOFTWAREPROCESSING 0x10
+#define D3DUSAGE_DYNAMIC 0x200
+
+#define D3DLOCK_READONLY 0x10
+#define D3DLOCK_NOOVERWRITE 0x1000
+#define D3DLOCK_DISCARD 0x2000
 typedef struct _D3DVERTEXBUFFER_DESC D3DVERTEXBUFFER_DESC;
-typedef struct _D3DVIEWPORT8 D3DVIEWPORT8;
+typedef struct _D3DINDEXBUFFER_DESC D3DINDEXBUFFER_DESC;
 
 struct _D3DCAPS8 {
     D3DDEVTYPE DeviceType;
@@ -174,6 +371,43 @@ struct D3DCOLORVALUE {
     float a;
 };
 
+struct D3DVECTOR {
+    float x;
+    float y;
+    float z;
+};
+
+struct _D3DMATRIX {
+    float m[4][4];
+};
+
+struct _D3DLIGHT8 {
+    DWORD Type;                         // 0x00
+    D3DCOLORVALUE Diffuse;              // 0x04
+    D3DCOLORVALUE Specular;             // 0x14
+    D3DCOLORVALUE Ambient;              // 0x24
+    D3DVECTOR Position;                 // 0x34
+    D3DVECTOR Direction;                // 0x40
+    float Range;                        // 0x4c
+    float Falloff;                      // 0x50
+    float Attenuation0;                 // 0x54
+    float Attenuation1;                 // 0x58
+    float Attenuation2;                 // 0x5c
+    float Theta;                        // 0x60
+    float Phi;                          // 0x64
+};
+
+struct D3DSURFACE_DESC {
+    D3DFORMAT Format;
+    D3DRESOURCETYPE Type;
+    DWORD Usage;
+    D3DPOOL Pool;
+    UINT Size;
+    D3DMULTISAMPLE_TYPE MultiSampleType;
+    UINT Width;
+    UINT Height;
+};
+
 struct _D3DMATERIAL8 {
     D3DCOLORVALUE Diffuse;
     D3DCOLORVALUE Ambient;
@@ -224,11 +458,39 @@ struct IDirect3DBaseTexture8 : public IDirect3DResource8 {
 };
 
 struct IDirect3DTexture8 : public IDirect3DBaseTexture8 {
-    virtual HRESULT __stdcall GetLevelDesc(UINT Level, void *pDesc) = 0;
+    virtual HRESULT __stdcall GetLevelDesc(UINT Level, D3DSURFACE_DESC *pDesc) = 0;
     virtual HRESULT __stdcall GetSurfaceLevel(UINT Level, IDirect3DSurface8 **ppSurfaceLevel) = 0;
     virtual HRESULT __stdcall LockRect(UINT Level, D3DLOCKED_RECT *pLockedRect, const RECT *pRect,
         DWORD Flags) = 0;
     virtual HRESULT __stdcall UnlockRect(UINT Level) = 0;
+};
+
+struct IDirect3DCubeTexture8 : public IDirect3DBaseTexture8 {
+    virtual HRESULT __stdcall GetLevelDesc(UINT, D3DSURFACE_DESC *) = 0;
+    virtual HRESULT __stdcall GetCubeMapSurface(D3DCUBEMAP_FACES, UINT, IDirect3DSurface8 **) = 0;
+    virtual HRESULT __stdcall LockRect(D3DCUBEMAP_FACES, UINT, D3DLOCKED_RECT *, const RECT *,
+        DWORD) = 0;
+    virtual HRESULT __stdcall UnlockRect(D3DCUBEMAP_FACES, UINT) = 0;
+};
+
+struct IDirect3DSurface8 : public IUnknown {
+    virtual HRESULT __stdcall GetDevice(IDirect3DDevice8 **ppDevice) = 0;
+    virtual HRESULT __stdcall SetPrivateData(REFGUID Guid, const void *Data, DWORD Size,
+        DWORD Flags) = 0;
+    virtual HRESULT __stdcall GetPrivateData(REFGUID Guid, void *Data, DWORD *Size) = 0;
+    virtual HRESULT __stdcall FreePrivateData(REFGUID Guid) = 0;
+    virtual HRESULT __stdcall GetContainer(REFGUID Guid, void **Container) = 0;
+    virtual HRESULT __stdcall GetDesc(D3DSURFACE_DESC *Desc) = 0;
+    virtual HRESULT __stdcall LockRect(D3DLOCKED_RECT *LockedRect, const RECT *Rect,
+        DWORD Flags) = 0;
+    virtual HRESULT __stdcall UnlockRect() = 0;
+};
+
+struct IDirect3DIndexBuffer8 : public IDirect3DResource8 {
+    virtual HRESULT __stdcall Lock(UINT OffsetToLock, UINT SizeToLock, BYTE **ppbData,
+        DWORD Flags) = 0;
+    virtual HRESULT __stdcall Unlock() = 0;
+    virtual HRESULT __stdcall GetDesc(D3DINDEXBUFFER_DESC *pDesc) = 0;
 };
 
 struct IDirect3D8 : public IUnknown {
@@ -380,6 +642,11 @@ struct IDirect3DDevice8 : public IUnknown {
     virtual HRESULT __stdcall GetIndices(IDirect3DIndexBuffer8 **ppIndexData,
         UINT *pBaseVertexIndex) = 0;
     virtual HRESULT __stdcall CreatePixelShader(const DWORD *pFunction, DWORD *pHandle) = 0;
+    virtual HRESULT __stdcall SetPixelShader(DWORD Handle) = 0;
+    virtual HRESULT __stdcall GetPixelShader(DWORD *pHandle) = 0;
+    virtual HRESULT __stdcall DeletePixelShader(DWORD Handle) = 0;
+    virtual HRESULT __stdcall SetPixelShaderConstant(DWORD Register, const void *pConstantData,
+        DWORD ConstantCount) = 0;
 };
 
 extern "C" IDirect3D8 *__stdcall Direct3DCreate8(UINT SDKVersion);

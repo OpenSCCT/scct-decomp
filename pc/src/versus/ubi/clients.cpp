@@ -10,15 +10,15 @@ UbiClients::UbiClients()
     Router = 0;
     bRouterConnected = false;
     bServicesConnected = false;
-    memset( Name, 0, 0x10 );
-    memset( Password, 0, sizeof( Password ) );
-    memset( Version, 0, sizeof( Version ) );
+    memset( Name, 0, sizeof( Name ) );
+    memset( LocalAddress, 0, sizeof( LocalAddress ) );
+    memset( LocalNetmask, 0, sizeof( LocalNetmask ) );
     AccountMessages = new CMsgQueue;
     Accounts = new AccountClient;
-    Queries = new QueryClient;
+    Friends = new FriendsClient;
     Lobby = new LobbyClient;
     MatchResults = 0;
-    UnkFunc_10b6eae0( Password, Version, 0, 0 );
+    GetLocalAddress( LocalAddress, LocalNetmask, 0, 0 );
     Services = new ServiceClient;
     Handler = new CProxyHandler;
     Clients = this;
@@ -41,9 +41,9 @@ UbiClients::~UbiClients()
         delete Accounts;
         Accounts = 0;
     }
-    if ( Queries != 0 ) {
-        delete Queries;
-        Queries = 0;
+    if ( Friends != 0 ) {
+        delete Friends;
+        Friends = 0;
     }
     if ( Lobby != 0 ) {
         delete Lobby;
@@ -73,7 +73,7 @@ void CProxyHandler::OnMessage( unsigned short, unsigned short MessageType, int R
     clDataList Values;
 
     Data->GetNumber( &Result, 0 );
-    if ( Result != 0x26 && Result != 0x27 ) {
+    if ( Result != MESSAGE_SUCCESS && Result != MESSAGE_FAILURE ) {
         return;
     }
     Data->GetList( &Values, 1 );
@@ -82,7 +82,7 @@ void CProxyHandler::OnMessage( unsigned short, unsigned short MessageType, int R
     Request.Add( RequestId );
     Reply.Add( (int)Result );
     Reply.Add( Request );
-    Clients->AddServiceMessage( new CCurMessage( 0xcc, &Reply, 0 ) );
+    Clients->AddServiceMessage( new CCurMessage( MESSAGE_SERVICE, &Reply, 0 ) );
 }
 
 // UbiClients::AddServiceMessage
@@ -102,7 +102,7 @@ int UbiClients::GetMessageType( const CCurMessage* Message )
     clDataList Values;
 
     Message->Data->GetNumber( &Type, 0 );
-    if ( Type >= 0x26 && Type <= 0x27 ) {
+    if ( Type >= MESSAGE_SUCCESS && Type <= MESSAGE_FAILURE ) {
         Message->Data->GetList( &Values, 1 );
         Values.GetNumber( &Number, 0 );
     } else {
@@ -120,7 +120,7 @@ void UbiClients::CheckConnections()
         delete Router;
         Router = 0;
         Accounts->ClearConnection();
-        Queries->ClearConnection();
+        Friends->ClearConnection();
         if ( bLobbyConnected ) {
             Lobby->OnRouterLost();
         }
@@ -189,63 +189,63 @@ void UbiClients::OnRouterMessage( CCurMessage* Message )
     int Error = 0;
     int Type;
 
-    if ( Message->Type >= 0x26 && Message->Type <= 0x27 ) {
+    if ( Message->Type >= MESSAGE_SUCCESS && Message->Type <= MESSAGE_FAILURE ) {
         Message->Data->GetBytes( &Kind, 1, 0 );
         Type = Kind;
     } else {
         Type = Message->Type;
     }
     switch ( Type ) {
-    case 0x01:
-    case 0x13:
-    case 0x4d:
-    case 0x5d:
-    case 0x62:
-    case 0x66:
-    case 0xb5:
-    case 0xde:
+    case MESSAGE_NEW_USER_REQUEST:
+    case MESSAGE_PLAYER_INFO:
+    case MESSAGE_LOGIN_WAIT_MODULE:
+    case MESSAGE_JOIN_WAIT_MODULE:
+    case MESSAGE_MODIFY_USER:
+    case MESSAGE_LOGIN:
+    case MESSAGE_SYSTEM_PAGE:
+    case MESSAGE_OF_THE_DAY:
         AccountMessages->Add( Message );
         break;
-    case 0x08:
-    case 0x4a:
-    case 0x4b:
-    case 0x4c:
-    case 0x4e:
-    case 0x4f:
-    case 0x50:
-    case 0x51:
-    case 0x54:
-    case 0x55:
-    case 0x58:
-    case 0x5a:
-    case 0x5b:
-    case 0x65:
-    case 0x85:
+    case MESSAGE_SEARCH_PLAYER:
+    case MESSAGE_UPDATE_FRIEND:
+    case MESSAGE_ADD_FRIEND:
+    case MESSAGE_DEL_FRIEND:
+    case MESSAGE_LOGIN_FRIENDS:
+    case MESSAGE_ADD_IGNORE_FRIEND:
+    case MESSAGE_DEL_IGNORE_FRIEND:
+    case MESSAGE_STATUS_CHANGE:
+    case MESSAGE_IGNORE_LIST:
+    case MESSAGE_IGNORE_FRIEND:
+    case MESSAGE_PAGE_PLAYER:
+    case MESSAGE_PEER_MSG:
+    case MESSAGE_PEER_PLAYER:
+    case MESSAGE_PAGER:
+    case MESSAGE_CHANGE_FRIEND:
     case 0x98:
-        QueryMessages.Add( Message );
+        FriendsMessages.Add( Message );
         break;
-    case 0xd1:
+    case MESSAGE_LOBBY:
         switch ( (unsigned short)GetMessageType( Message ) ) {
         default:
             if ( bLobbyConnected ) {
                 LobbyMessages.Add( Message );
             }
             break;
-        case 0x13:
+        case LOBBY_SERVER_REMOVED:
             if ( bLobbyConnected ) {
                 LobbyMessages.Add( Message );
-                Lobby->ReadConfirmation();
+                Lobby->OnServerRemoved();
             }
             break;
-        case 3:
+        case LOBBY_JOIN_LOBBY_SERVER:
             if ( bLobbyConnected ) {
                 LobbyMessages.Add( Message );
-                Lobby->OnMessage03( &Kind, &Error );
+                Lobby->ReadJoinLobbyServer( &Kind, &Error );
             }
             break;
         }
         break;
-    case 0xcc:
+    case MESSAGE_SERVICE:
         switch ( (unsigned short)GetMessageType( Message ) ) {
         default:
             if ( bServicesConnected ) {
@@ -278,11 +278,11 @@ void UbiClients::OnLobbyMessage( CCurMessage* Message )
     if ( Message == 0 ) {
         return;
     }
-    if ( GetMessageType( Message ) != 0xd2 ) {
+    if ( GetMessageType( Message ) != LOBBY_SERVER_LOGIN ) {
         LobbyMessages.Add( Message );
     } else {
         LobbyMessages.Add( Message );
-        Lobby->OnMessaged2();
+        Lobby->OnLobbyServerLogin();
     }
 }
 
@@ -300,6 +300,13 @@ void UbiClients::OnServiceMessage( CCurMessage* Message )
     }
 }
 
+// UbiClients::SetLoginCallbacks
+bool UbiClients::SetLoginCallbacks( clLoginCallbacks* Callbacks )
+{
+    Accounts->SetCallbacks( static_cast<clLoginCB*>( Callbacks ) );
+    return true;
+}
+
 // UbiClients::TickAccounts: receives from the router and hands out what is for the account.
 bool UbiClients::TickAccounts( unsigned int Limit, unsigned int DispatchLimit )
 {
@@ -315,28 +322,28 @@ bool UbiClients::TickAccounts( unsigned int Limit, unsigned int DispatchLimit )
     Elapsed = 0;
     while ( ( Type = AccountMessages->GetFirstType() ) != 0 ) {
         switch ( Type ) {
-        case 0x13:
-            Accounts->OnMessage13();
+        case MESSAGE_PLAYER_INFO:
+            Accounts->OnPlayerInfo();
             break;
-        case 0x5d:
-            Accounts->OnMessage5d();
+        case MESSAGE_JOIN_WAIT_MODULE:
+            Accounts->OnJoinWaitModule();
             break;
-        case 0x66:
-            Accounts->OnMessage66();
+        case MESSAGE_LOGIN:
+            Accounts->OnLogin();
             break;
-        case 0x4d:
-            Accounts->OnMessage4d();
+        case MESSAGE_LOGIN_WAIT_MODULE:
+            Accounts->OnLoginWaitModule();
             break;
-        case 0xb5:
-            Accounts->OnMessageb5();
+        case MESSAGE_SYSTEM_PAGE:
+            Accounts->OnSystemPage();
             break;
-        case 0x01:
-            Accounts->OnMessage01();
+        case MESSAGE_NEW_USER_REQUEST:
+            Accounts->OnNewUserRequest();
             break;
-        case 0x62:
-            Accounts->OnMessage62();
-        case 0xde:
-            Accounts->OnMessagede();
+        case MESSAGE_MODIFY_USER:
+            Accounts->OnModifyUser();
+        case MESSAGE_OF_THE_DAY:
+            Accounts->OnMessageOfTheDay();
         default:
             delete AccountMessages->Take( Type );
             break;
@@ -366,11 +373,38 @@ bool UbiClients::OpenRouter( const char* Address, int Port )
     return bRouterConnected;
 }
 
-// UbiClients::SendAccountRequest4d
-bool UbiClients::SendAccountRequest4d( const char* InName )
+// UbiClients::CloseRouter: ends the connection to the router, if there is one.
+bool UbiClients::CloseRouter()
+{
+    if ( !bRouterConnected ) {
+        return false;
+    }
+    Accounts->ClearConnection();
+    return true;
+}
+
+// UbiClients::SendLogin: logs on, and keeps the name, the password and the version.
+bool UbiClients::SendLogin( const char* InName, const char* InPassword, const char* InVersion,
+    bool bFlag )
+{
+    strncpy( Name, InName, 0xf );
+    strncpy( Password, InPassword, 0x10 );
+    strncpy( Version, InVersion, 0x20 );
+    return Accounts->SendLogin( InName, InPassword, InVersion, bFlag );
+}
+
+// UbiClients::SendLoginWaitModule
+bool UbiClients::SendLoginWaitModule( const char* InName )
 {
     strncpy( Name, InName, 0x10 );
-    return Accounts->SendRequest4d( InName );
+    return Accounts->SendLoginWaitModule( InName );
+}
+
+// UbiClients::SetFriendsCallbacks
+bool UbiClients::SetFriendsCallbacks( clFriendsCallbacks* Callbacks )
+{
+    Friends->SetCallbacks( static_cast<clFriendsCB*>( Callbacks ) );
+    return true;
 }
 
 // UbiClients::TickQueries: receives from the router and hands out the answers to queries.
@@ -386,58 +420,58 @@ bool UbiClients::TickQueries( unsigned int Limit, unsigned int DispatchLimit )
     Receive( FromRouter, Limit );
     GetElapsedTime();
     Elapsed = 0;
-    while ( ( Type = QueryMessages.GetFirstType() ) != 0 ) {
+    while ( ( Type = FriendsMessages.GetFirstType() ) != 0 ) {
         switch ( Type ) {
-        case 0x4e:
-            Queries->OnMessage4e();
+        case MESSAGE_LOGIN_FRIENDS:
+            Friends->OnLoginFriends();
             break;
-        case 0x4b:
-            Queries->OnMessage4b();
+        case MESSAGE_ADD_FRIEND:
+            Friends->OnAddFriend();
             break;
-        case 0x4c:
-            Queries->OnMessage4c();
+        case MESSAGE_DEL_FRIEND:
+            Friends->OnDelFriend();
             break;
-        case 0x4f:
-            Queries->OnMessage4f();
+        case MESSAGE_ADD_IGNORE_FRIEND:
+            Friends->OnAddIgnoreFriend();
             break;
-        case 0x50:
-            Queries->OnMessage50();
+        case MESSAGE_DEL_IGNORE_FRIEND:
+            Friends->OnDelIgnoreFriend();
             break;
-        case 0x54:
-            Queries->OnMessage54();
+        case MESSAGE_IGNORE_LIST:
+            Friends->OnIgnoreList();
             break;
-        case 0x55:
-            Queries->OnMessage55();
+        case MESSAGE_IGNORE_FRIEND:
+            Friends->OnIgnoreFriend();
             break;
-        case 0x65:
-            Queries->OnMessage65();
+        case MESSAGE_PAGER:
+            Friends->OnPager();
             break;
-        case 0x58:
-            Queries->OnMessage58();
+        case MESSAGE_PAGE_PLAYER:
+            Friends->OnPagePlayer();
             break;
-        case 0x5a:
-            Queries->OnMessage5a();
+        case MESSAGE_PEER_MSG:
+            Friends->OnPeerMsg();
             break;
-        case 0x5b:
-            Queries->OnMessage5b();
+        case MESSAGE_PEER_PLAYER:
+            Friends->OnPeerPlayer();
             break;
-        case 0x85:
-            Queries->OnMessage85();
+        case MESSAGE_CHANGE_FRIEND:
+            Friends->OnChangeFriend();
             break;
-        case 0x51:
-            Queries->OnMessage51();
+        case MESSAGE_STATUS_CHANGE:
+            Friends->OnStatusChange();
             break;
-        case 0x4a:
-            Queries->OnMessage4a();
+        case MESSAGE_UPDATE_FRIEND:
+            Friends->OnUpdateFriend();
             break;
-        case 0x08:
-            Queries->OnMessage08();
+        case MESSAGE_SEARCH_PLAYER:
+            Friends->OnSearchPlayer();
             break;
         case 0x98:
-            Queries->OnMessage98();
+            Friends->OnMessage98();
             break;
         default:
-            delete QueryMessages.Take( Type );
+            delete FriendsMessages.Take( Type );
             break;
         }
         Elapsed += GetElapsedTime();
@@ -448,24 +482,49 @@ bool UbiClients::TickQueries( unsigned int Limit, unsigned int DispatchLimit )
     return true;
 }
 
-// UbiClients::OpenQueries
-bool UbiClients::OpenQueries( const char* InName, int Flag )
+// UbiClients::SendLoginFriends
+bool UbiClients::SendLoginFriends( int First, int Second )
 {
     if ( !bRouterConnected || Router == 0 ) {
         return false;
     }
-    QueryMessages.Clear();
-    Queries->SetConnection( Router, &QueryMessages );
-    return Queries->SendRequest08( InName, Flag );
+    FriendsMessages.Clear();
+    Friends->SetConnection( Router, &FriendsMessages );
+    return Friends->SendLoginFriends( First, Second );
 }
 
-// UbiClients::SendQueryRequest54
-int UbiClients::SendQueryRequest54()
+// UbiClients::SendAddIgnoreFriend: asks about another player.
+int UbiClients::SendAddIgnoreFriend( const char* InName )
 {
     if ( !bRouterConnected ) {
         return ErrorNotConnected;
     }
-    return Queries->SendRequest54();
+    return Friends->SendAddIgnoreFriend( InName );
+}
+
+// UbiClients::SendDelIgnoreFriend: asks about another player.
+int UbiClients::SendDelIgnoreFriend( const char* InName )
+{
+    if ( !bRouterConnected ) {
+        return ErrorNotConnected;
+    }
+    return Friends->SendDelIgnoreFriend( InName );
+}
+
+// UbiClients::SendIgnoreList
+int UbiClients::SendIgnoreList()
+{
+    if ( !bRouterConnected ) {
+        return ErrorNotConnected;
+    }
+    return Friends->SendIgnoreList();
+}
+
+// UbiClients::SetLobbyCallbacks
+bool UbiClients::SetLobbyCallbacks( clLobbyCallbacks* Callbacks )
+{
+    Lobby->SetCallbacks( static_cast<clLobbyCB*>( Callbacks ) );
+    return true;
 }
 
 // UbiClients::TickLobby: receives from the lobby server and hands out what is for the lobby.
@@ -483,136 +542,136 @@ bool UbiClients::TickLobby( unsigned int Limit, unsigned int DispatchLimit )
     Elapsed = 0;
     while ( ( Type = LobbyMessages.GetFirstType() ) != 0 ) {
         switch ( Type ) {
-        case 0x15:
-            Lobby->OnMessage15();
+        case LOBBY_LOGIN:
+            Lobby->OnLobbyLogin();
             break;
-        case 0x12:
-            Lobby->OnMessage12();
+        case LOBBY_SERVER_LEFT:
+            Lobby->OnLobbyServerLeft();
             break;
-        case 0x2b:
-            Lobby->OnMessage2b();
+        case LOBBY_LAST_SERVER_LEFT:
+            Lobby->CheckIdle();
             if ( !Lobby->bConnected ) {
                 bLobbyConnected = false;
                 Lobby->CloseConnection();
                 return false;
             }
             break;
-        case 0x17:
-            Lobby->OnMessage17();
+        case LOBBY_JOIN_LOBBY:
+            Lobby->OnJoinLobby();
             break;
-        case 0x18:
-            Lobby->OnMessage18();
+        case LOBBY_JOIN_ROOM:
+            Lobby->OnJoinRoom();
             break;
-        case 0x0c:
-            Lobby->OnMessage0c();
+        case LOBBY_CREATE_ROOM:
+            Lobby->OnCreateRoom();
             break;
-        case 0x36:
-            Lobby->OnMessage36();
+        case LOBBY_GROUP_ADDED:
+            Lobby->OnGroupAdded();
             break;
-        case 0x37:
-            Lobby->OnMessage37();
+        case LOBBY_GROUP_REMOVED:
+            Lobby->OnGroupRemoved();
             break;
-        case 0x35:
-            Lobby->OnMessage35();
+        case LOBBY_GROUP_INFO:
+            Lobby->OnGroupInfo();
             break;
-        case 0x09:
-            Lobby->OnMessage09();
+        case LOBBY_GET_GROUP_INFO:
+            Lobby->OnGetGroupInfo();
             break;
-        case 0x32:
-            Lobby->OnMessage32();
+        case LOBBY_PLAYER_JOINED:
+            Lobby->OnPlayerJoined();
             break;
-        case 0x33:
-            Lobby->OnMessage33();
+        case LOBBY_PLAYER_LEFT:
+            Lobby->OnPlayerLeft();
             break;
-        case 0x11:
-            Lobby->OnMessage11();
+        case LOBBY_START_MATCH:
+            Lobby->OnStartMatch();
             break;
-        case 0x1b:
-            Lobby->OnMessage1b();
+        case LOBBY_NEW_MASTER:
+            Lobby->OnNewMaster();
             break;
-        case 0x3b:
-            Lobby->OnMessage3b();
+        case LOBBY_MASTER_CHANGED:
+            Lobby->OnMasterChanged();
             break;
-        case 0x2d:
-            Lobby->OnMessage2d();
+        case LOBBY_FINISH_MATCH:
+            Lobby->OnFinishMatch();
             break;
-        case 0x0a:
-            Lobby->OnMessage0a();
+        case LOBBY_KICK_PLAYER:
+            Lobby->OnKickPlayer();
             break;
-        case 0x3d:
-            Lobby->OnMessage3d();
+        case LOBBY_KICKED:
+            Lobby->OnKicked();
             break;
-        case 0x0e:
-            Lobby->OnMessage0e();
+        case LOBBY_GET_PARENT_GROUP_ID:
+            Lobby->OnGetParentGroupId();
             break;
         case 0x2e:
             Lobby->OnMessage2e();
             break;
-        case 0x08:
-            Lobby->OnMessage08();
+        case LOBBY_LEAVE_GROUP:
+            Lobby->OnLeaveGroup();
             break;
-        case 0x39:
-            Lobby->OnMessage39();
+        case LOBBY_GROUP_CONFIG_UPDATE:
+            Lobby->OnGroupConfigUpdate();
             break;
-        case 0x3e:
-            Lobby->OnMessage3e();
+        case LOBBY_MATCH_STARTED:
+            Lobby->OnMatchStarted();
             break;
-        case 0x1e:
-            Lobby->OnMessage1e();
+        case LOBBY_SUBMIT_MATCH_RESULTS:
+            Lobby->OnSubmitMatchResults();
             break;
-        case 0x1f:
-            Lobby->OnMessage1f();
+        case LOBBY_UPDATE_GROUP_SETTINGS:
+            Lobby->OnUpdateGroupSettings();
             break;
-        case 0x20:
-            Lobby->OnMessage20();
+        case LOBBY_UPDATE_PING:
+            Lobby->OnUpdatePing();
             break;
-        case 0x21:
-            Lobby->OnMessage21();
+        case LOBBY_GAME_READY:
+            Lobby->OnGameReady();
             break;
-        case 0x38:
-            Lobby->OnMessage38();
+        case LOBBY_GAME_STARTED:
+            Lobby->OnGameStarted();
             break;
-        case 0x0f:
-            Lobby->OnMessage0f();
+        case LOBBY_START_GAME:
+            Lobby->OnStartGame();
             break;
-        case 0x97:
-            Lobby->OnMessage97();
+        case LOBBY_MEMBER_LIST:
+            Lobby->OnMemberList();
             break;
-        case 0x29:
-            Lobby->OnMessage29();
+        case LOBBY_UPDATE_GAME_INFO:
+            Lobby->OnUpdateGameInfo();
             break;
-        case 0x24:
-            Lobby->OnMessage24();
+        case LOBBY_BAN_PLAYER:
+            Lobby->OnBanPlayer();
             break;
-        case 0x28:
-            Lobby->OnMessage28();
+        case LOBBY_UNBAN_PLAYER:
+            Lobby->OnUnbanPlayer();
             break;
-        case 0x40:
-            Lobby->OnMessage40();
+        case LOBBY_BANNED_PLAYER_LIST:
+            Lobby->OnBannedPlayerList();
             break;
-        case 0x3f:
-            Lobby->OnMessage3f();
+        case LOBBY_ROOM_CLOSED:
+            Lobby->OnRoomClosed();
             break;
-        case 0x41:
-            Lobby->OnMessage41();
+        case LOBBY_MATCH_READY:
+            Lobby->OnMatchReady();
             break;
-        case 0x06:
-            Lobby->OnMessage06();
+        case LOBBY_WAKE_UP:
+            Lobby->OnWakeUp();
             break;
-        case 0x2a:
-            Lobby->OnMessage2a();
+        case LOBBY_CHANGE_PLAYER_INFO:
+            Lobby->OnChangePlayerInfo();
             break;
-        case 0x42:
-            Lobby->OnMessage42();
+        case LOBBY_PLAYER_INFO_CHANGED:
+            Lobby->OnPlayerInfoChanged();
             break;
-        case 0x6a:
-            Lobby->OnMessage6a();
+        case LOBBY_GET_PLAYER_GROUP:
+            Lobby->OnGetPlayerGroup();
             break;
-        case 0x45:
-            Lobby->OnMessage45();
+        case LOBBY_PLAYER_STATUS_CHANGED:
+            Lobby->OnPlayerStatusChanged();
             break;
-        case 0x47:
-            Lobby->OnMessage47();
+        case LOBBY_MATCH_RESULTS:
+            Lobby->OnMatchResults();
             break;
         default:
             delete LobbyMessages.Take( Type );
@@ -634,36 +693,36 @@ bool UbiClients::OpenLobby( const char* InName, signed char Flag, unsigned short
     }
     LobbyMessages.Clear();
     Lobby->CloseConnection();
-    Lobby->OpenConnection( Router, &LobbyMessages, Name, Password, Version );
+    Lobby->OpenConnection( Router, &LobbyMessages, Name, LocalAddress, LocalNetmask );
     bLobbyConnected = Lobby->SendLogon( InName, Flag, LocalPort );
     unk_1a4 = 0;
     return bLobbyConnected;
 }
 
-// UbiClients::SendLobbyRequest18
-bool UbiClients::SendLobbyRequest18( int RoomId, int ServerId, const char* InText, bool bFlag,
-    const char* Second, int Number )
+// UbiClients::SendJoinRoom
+bool UbiClients::SendJoinRoom( int RoomId, int ServerId, const char* Password, bool bFlag,
+    const char* GameVersion, int Flags )
 {
-    return Lobby->SendRequest18( RoomId, ServerId, InText, bFlag, Second, Number );
+    return Lobby->SendJoinRoom( RoomId, ServerId, Password, bFlag, GameVersion, Flags );
 }
 
-// UbiClients::SendLobbyRequest0c
-bool UbiClients::SendLobbyRequest0c( int RoomId, int ServerId, const char* InName,
-    const char* InPassword, unsigned short Kind, unsigned short First, unsigned short Second,
-    const char* Block, int BlockSize, const char* SecondBlock, int SecondBlockSize,
-    const char* Third, const char* Fourth, const char* Fifth )
+// UbiClients::SendCreateRoom
+bool UbiClients::SendCreateRoom( int GroupId, int ServerId, const char* InName, const char* Game,
+    unsigned short Kind, unsigned short MaxPlayers, unsigned short MaxVisitors, const char* Info,
+    int InfoSize, const char* SecondBlock, int SecondBlockSize, const char* Password,
+    const char* Version, const char* GameVersion )
 {
-    return Lobby->SendRequest0c( RoomId, ServerId, InName, InPassword, Kind, First, Second, Block,
-        BlockSize, SecondBlock, SecondBlockSize, Third, Fourth, Fifth );
+    return Lobby->SendCreateRoom( GroupId, ServerId, InName, Game, Kind, MaxPlayers, MaxVisitors,
+        Info, InfoSize, SecondBlock, SecondBlockSize, Password, Version, GameVersion );
 }
 
-// UbiClients::SendLobbyRequest1f
-bool UbiClients::SendLobbyRequest1f( int RoomId, int ServerId, signed char unk_a2,
-    signed char unk_a3, signed char unk_a4, int unk_a5, int unk_a6, const char* InText,
-    const void* Block, int BlockSize, const void* SecondBlock, int SecondBlockSize )
+// UbiClients::SendUpdateGroupSettings
+bool UbiClients::SendUpdateGroupSettings( int RoomId, int ServerId, signed char unk_a2,
+    signed char unk_a3, signed char unk_a4, int MaxPlayers, int MaxVisitors, const char* Password,
+    const void* Info, int InfoSize, const void* SecondBlock, int SecondBlockSize )
 {
-    return Lobby->SendRequest1f( RoomId, ServerId, unk_a2, unk_a3, unk_a4, unk_a5, unk_a6, InText,
-        Block, BlockSize, SecondBlock, SecondBlockSize );
+    return Lobby->SendUpdateGroupSettings( RoomId, ServerId, unk_a2, unk_a3, unk_a4, MaxPlayers,
+        MaxVisitors, Password, Info, InfoSize, SecondBlock, SecondBlockSize );
 }
 
 // UbiClients::OpenResults: starts to collect the results of a match.
@@ -700,7 +759,7 @@ bool UbiClients::SendResults( int RoomId, int ServerId )
     }
     MatchResults->Store( Data );
 
-    bool bSent = Lobby->SendRequest1e( RoomId, ServerId, Data );
+    bool bSent = Lobby->SendSubmitMatchResults( RoomId, ServerId, Data );
 
     delete Data;
     return bSent;
@@ -718,14 +777,14 @@ bool UbiClients::CloseResults()
     return true;
 }
 
-// UbiClients::SendLobbyRequest21: with a text of its own, or with the password of the player.
-bool UbiClients::SendLobbyRequest21( int RoomId, int ServerId, const void* Block, int BlockSize,
+// UbiClients::SendGameReady: with a text of its own, or with the password of the player.
+bool UbiClients::SendGameReady( int RoomId, int ServerId, const void* Block, int BlockSize,
     unsigned short Kind, const char* InText )
 {
     if ( InText == 0 ) {
-        return Lobby->SendRequest21( RoomId, ServerId, Block, BlockSize, Password, Kind );
+        return Lobby->SendGameReady( RoomId, ServerId, Block, BlockSize, LocalAddress, Kind );
     }
-    return Lobby->SendRequest21( RoomId, ServerId, Block, BlockSize, InText, Kind );
+    return Lobby->SendGameReady( RoomId, ServerId, Block, BlockSize, InText, Kind );
 }
 
 // UbiClients::TickServices: receives from the services and hands out what they answered.
@@ -742,25 +801,25 @@ bool UbiClients::TickServices( unsigned int Limit, unsigned int DispatchLimit )
     Elapsed = 0;
     while ( ( Type = ServiceMessages.GetFirstType() ) != 0 ) {
         switch ( Type ) {
-        case 0x66:
-            Services->OnMessage66();
+        case MESSAGE_LOGIN:
+            Services->OnLogin();
             break;
-        case 0x5d:
-            Services->OnMessage5d();
+        case MESSAGE_JOIN_WAIT_MODULE:
+            Services->OnJoinWaitModule();
             break;
-        case 0x4d:
-            Services->OnMessage4d();
+        case MESSAGE_LOGIN_WAIT_MODULE:
+            Services->OnLoginWaitModule();
             break;
-        case 0xc9:
-            Services->OnMessagec9();
+        case MESSAGE_SERVICE_LOST:
+            Services->OnServiceLost();
             if ( !Services->IsProxyReady() ) {
                 Services->Close();
                 bServicesConnected = false;
                 return false;
             }
             break;
-        case 0xc8:
-            Services->OnMessagec8();
+        case MESSAGE_SERVICE_READY:
+            Services->OnServiceReady();
             break;
         default:
             Services->OnMessage( Type );
@@ -771,6 +830,13 @@ bool UbiClients::TickServices( unsigned int Limit, unsigned int DispatchLimit )
             break;
         }
     }
+    return true;
+}
+
+// UbiClients::SetPersistentCallbacks
+bool UbiClients::SetPersistentCallbacks( clPersistentCallbacks* Callbacks )
+{
+    Services->SetPersistentCallbacks( static_cast<clPersistentCB*>( Callbacks ) );
     return true;
 }
 
@@ -798,12 +864,12 @@ bool UbiClients::AskLadder( const char* InName, int In2c, int In30 )
         return false;
     }
     bServicesConnected = Services->Open( Router, &ServiceMessages, Handler, Name,
-        ServicePassword );
+        Version );
     return Services->AskLadder( InName, In2c, In30 );
 }
 
-// UbiClients::AskLadderPlayers
-bool UbiClients::AskLadderPlayers( const char** Names, unsigned Count, bool bExact )
+// UbiClients::AskPlayers
+bool UbiClients::AskPlayers( const char** Names, unsigned Count, bool bExact )
 {
     return Services->AskLadderPlayers( Names, Count, bExact );
 }
@@ -845,6 +911,6 @@ int UbiClients::CallAlgorithm( int Function, const AlgorithmValue* Values, int C
         return ErrorNoServices;
     }
     bServicesConnected = Services->Open( Router, &ServiceMessages, Handler, Name,
-        ServicePassword );
+        Version );
     return Services->CallAlgorithm( Function, Values, Count, Callback, UserData, CallId );
 }

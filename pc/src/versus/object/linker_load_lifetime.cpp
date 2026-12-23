@@ -2,6 +2,7 @@
 #include "object.h"
 #include "object_destroy.h"
 #include "../core/archive.h"
+#include "../core/containers.h"
 
 // The constructor is a unit of object/linker_constructors.cpp.
 class ULinker : public UObject {
@@ -10,17 +11,6 @@ public:
     virtual ~ULinker();
 
     BYTE unk_28[0xa4 - 0x28];
-};
-
-// An array that starts empty.
-template<class T> class TArray {
-public:
-    TArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~TArray();
-
-    T   *Data;
-    INT  ArrayNum;
-    INT  ArrayMax;
 };
 
 class ULinkerLoad : public ULinker, public FArchive {

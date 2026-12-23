@@ -27,7 +27,7 @@ inline UMaterial *GetBatchMaterial(const FStaticMeshBatch &Batch)
 inline UBOOL IsBatchSorted(const FStaticMeshBatch &Batch) { return Batch.unk_4; }
 inline AActor *GetElementActor(const FStaticMeshBatchElement &Element)
 {
-    return (AActor *)Element.unk_0;
+    return (AActor *)Element.Actor;
 }
 
 // Elements of a batch whose nearby triangles are sorted back to front from a view point.

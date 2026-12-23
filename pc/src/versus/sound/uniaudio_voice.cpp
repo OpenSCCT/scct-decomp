@@ -114,7 +114,7 @@ void UUNIAudioSubsystem::MuteVoiceChatter(BYTE Id, UBOOL bMute)
 }
 
 // UUNIAudioSubsystem::OpenOwnVoice
-void UUNIAudioSubsystem::OpenOwnVoice(UBOOL bOpen)
+void UUNIAudioSubsystem::SetVoiceLoopBack(UBOOL bOpen)
 {
     Device.OpenOwnVoice(bOpen);
 }
@@ -127,9 +127,9 @@ void Driver_Voice(UUNIAudioSubsystem *Audio, BYTE Id, UBOOL bOn)
     Audio->UUNIAudioSubsystem::ChangeVoiceChatter(Id, bOn);
     Audio->UUNIAudioSubsystem::EnterVoiceChat();
     Audio->UUNIAudioSubsystem::MuteVoiceChatter(Id, bOn);
-    Audio->UUNIAudioSubsystem::OpenOwnVoice(bOn);
+    Audio->UUNIAudioSubsystem::SetVoiceLoopBack(bOn);
     Audio->UUNIAudioSubsystem::ChangeVoiceChatter(Id, !bOn);
     Audio->UUNIAudioSubsystem::EnterVoiceChat();
     Audio->UUNIAudioSubsystem::MuteVoiceChatter(Id, !bOn);
-    Audio->UUNIAudioSubsystem::OpenOwnVoice(!bOn);
+    Audio->UUNIAudioSubsystem::SetVoiceLoopBack(!bOn);
 }

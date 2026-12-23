@@ -4,6 +4,8 @@
 // member at 0x1ac, so both have the destructors the executable calls there. Members named by offset
 // are the ones the constructors set or the destructors destroy.
 #include "../object/object_construction.h"
+#include "../engine/url.h"
+#include "../net/network_notify.h"
 
 struct FElement_4 { BYTE unk_0[0x4]; };
 struct FElement_c {
@@ -16,12 +18,6 @@ struct FElement_48 {
 };
 
 // A parsed address of a level; its constructor is at RVA 0x133490.
-class FURL {
-public:
-    FURL(const TCHAR *LocalFilename = 0);
-    ~FURL();
-    BYTE unk_0[0x44];
-};
 
 // A key and a value of the map below, with the index of the next pair of its hash chain.
 struct FStringPair {
@@ -40,20 +36,17 @@ public:
     FStringMap();
 };
 
-// The second base of a level. Its constructor's vtable names it.
-class FNetworkNotify {
-public:
-    FNetworkNotify() {}
-    virtual void VirtualSlot0();
-};
-
 // The parent of the level classes. The name is inferred from its members: a list of actors and
 // the address the level was loaded from.
 class ULevelBase : public UObject, public FNetworkNotify {
 public:
     ULevelBase();
     virtual ~ULevelBase();
-    virtual void VirtualSlot0();
+    virtual INT NotifyAcceptingConnection();
+    virtual void NotifyAcceptedConnection(UNetConnection *Connection);
+    virtual UBOOL NotifyAcceptingChannel(UChannel *Channel);
+    virtual ULevel *NotifyGetLevel();
+    virtual void NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text);
 
     TTransArray<FElement_4> unk_2c;
     TTransArray<FElement_4> unk_3c;
@@ -100,7 +93,11 @@ class ULevel : public ULevelBase {
 public:
     ULevel() {}
     virtual ~ULevel();
-    virtual void VirtualSlot0();
+    virtual INT NotifyAcceptingConnection();
+    virtual void NotifyAcceptedConnection(UNetConnection *Connection);
+    virtual UBOOL NotifyAcceptingChannel(UChannel *Channel);
+    virtual ULevel *NotifyGetLevel();
+    virtual void NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text);
     static void InternalConstructor(void *Storage);
 
     BYTE unk_148[0x198 - 0x148];

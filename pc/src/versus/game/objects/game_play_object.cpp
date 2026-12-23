@@ -5,6 +5,8 @@
 #include "../../math/core_math.h"
 
 #include "game_play_object_events.h"
+#include "../../core/array_destroy.h"
+#include "../../actor/event_parms.h"
 
 extern "C" double __cdecl fabs(double);
 extern "C" int __cdecl abs(int);
@@ -31,17 +33,6 @@ enum { TRACE_MineBlocks = 0x286 };      // name invented
 enum { SPAWNOFFENSE, SPAWNDEFENSE };
 enum { DT_None = 0, DT_StaticMesh = 8 };
 enum { EVT_Trigger, EVT_Untrigger, EVT_TriggerUntrigger, EVT_UntriggerTrigger };
-
-// The parameters of the controllers' PawnTakeDamage, which begin as TakeDamage's do.
-struct APlayerController_eventPawnTakeDamage_Parms {
-    INT     Damage;
-    APawn  *InstigatedBy;
-    FVector HitLocation;
-    FVector Momentum;
-    DWORD   DamageType;
-    INT     PillTag;
-    INT     PercentDamageRefillable;
-};
 
 inline void AActor::SetDrawType(BYTE NewDrawType)
 {

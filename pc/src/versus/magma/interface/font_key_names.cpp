@@ -6,17 +6,9 @@
 #include "font.h"
 #include "../../menus/mgm_menu_system.h"
 #include <wchar.h>
+#include "../../core/containers.h"
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
 
 // The object at 0x64 of the player's viewport, as far as this file uses it. Names invented.
 struct FKeyNameTable {

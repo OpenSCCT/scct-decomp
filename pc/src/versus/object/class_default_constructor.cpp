@@ -2,18 +2,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "field.h"
+#include "../core/containers.h"
 
 class UClass;
-
-// An array that starts empty.
-template<class T> class TArray {
-public:
-    TArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-
-    T   *Data;
-    INT  ArrayNum;
-    INT  ArrayMax;
-};
 
 // A pointer and a count, both cleared by the constructor.
 struct FTableHeader {       // name invented

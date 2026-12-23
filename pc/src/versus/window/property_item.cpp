@@ -34,6 +34,15 @@ void FPropertyItem::OnComboSelectionEndCancel()
     SendToControl();
 }
 
+// FPropertyItem::OnComboSelectionEndOk: takes the choice, shows it and draws the line again.
+void FPropertyItem::OnComboSelectionEndOk()
+{
+    ComboChanged = 1;
+    ReceiveFromControl();
+    SendToControl();
+    Redraw();
+}
+
 // FCategoryItem::SortIndex: by the category's name index.
 QWORD FCategoryItem::SortIndex()
 {

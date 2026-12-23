@@ -1,5 +1,6 @@
 // config_section_text.cpp -- a configuration file as one text
 #include "config_text_append.h"
+#include "array_remove.h"
 
 // guess: appends every section and its values to a text
 void FConfigFile::WriteToText(FString &Text)

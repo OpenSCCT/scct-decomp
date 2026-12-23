@@ -4,6 +4,8 @@
 #include "../build.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
 
 #define INDEX_NONE -1
 
@@ -12,24 +14,6 @@ template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B;
 inline FLOAT Fabs(FLOAT F) { *(DWORD *)&F &= 0x7fffffff; return F; }
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    INT Num() const { return ArrayNum; }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item) { INT Index = Add(1, sizeof(T)); (*this)(Index) = Item; return Index; }
-};
 
 inline FLOAT FVector::GetMin() const { return Min(Min(X, Y), Z); }
 
@@ -72,7 +56,7 @@ extern TArray<INT> GatherLeaves_NodeStack;
 void GatherLeaves(UModel *Model, INT iNode, const FVector &Extent, const FVector &Point, TArray<INT> &Leaves)
 {
     if (GatherLeaves_NodeStack.Num() < Model->Nodes.Num())
-        GatherLeaves_NodeStack.Add(Model->Nodes.Num() - GatherLeaves_NodeStack.Num(), sizeof(INT));
+        GatherLeaves_NodeStack.FArray::Add(Model->Nodes.Num() - GatherLeaves_NodeStack.Num(), sizeof(INT));
     INT *Stack = (INT *)GatherLeaves_NodeStack.Data;
     Stack[0] = iNode;
     INT Top = 0;
@@ -128,7 +112,7 @@ void UModel::GetBoxLeaves(TArray<INT> &Leaves, const FBox &Box)
 {
     if (Nodes.Num())
     {
-        Leaves.Empty(sizeof(INT), Leaves.ArrayMax);
+        Leaves.FArray::Empty(sizeof(INT), Leaves.ArrayMax);
         FVector Center, Extent;
         GetCenterAndExtents(Box, Center, Extent);
         GatherLeaves(this, 0, Extent, Center, Leaves);

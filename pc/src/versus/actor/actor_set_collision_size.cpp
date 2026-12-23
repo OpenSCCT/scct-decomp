@@ -6,42 +6,14 @@
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
 #include "../core/sized_elements.h"
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count, INT ElementSize);   // RVA 0x119c0
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayMax = 0;
-        ArrayNum = 0;
-    }
-};
+#include "../core/containers.h"
+#include "../core/array_free.h"
 
 // FString destructor (RVA 0xc4e0, ordinary thiscall, not part of this unit).
-class FString : public FArray
-{
-public:
-    ~FString();
-};
 
 // TArray<T> of plain elements; the destructors retail calls out of line
 // (RVA 0x17f6a0 for 8-byte elements, RVA 0x1fb4d0 for 16-byte elements) are
 // defined below as scaffolding.
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT RemoveItem(const T &Item);
-    ~TArray();
-};
 
 struct FElement8 { DWORD A, B; };
 
@@ -205,7 +177,7 @@ void AActor::Slot8_90040()
     for (INT i = 0; i < Attached.Num(); i++)
     {
         if (!Attached(i) || Attached(i)->Base != this)
-            Attached.Remove(i--, 1, sizeof(AActor *));
+            Attached.FArray::Remove(i--, 1, sizeof(AActor *));
     }
 }
 
@@ -215,7 +187,7 @@ void AActor::Slot16_900f0()
     for (INT i = 0; i < Attached.Num(); i++)
     {
         if (!Attached(i))
-            Attached.Remove(i--, 1, sizeof(AActor *));
+            Attached.FArray::Remove(i--, 1, sizeof(AActor *));
     }
     Update_90de0();
 }
@@ -385,7 +357,7 @@ void Driver_90040(AActor *A) { AActorMethod M = &AActor::Slot8_90040; Escape(&M)
 void Driver_900f0(AActor *A) { AActorMethod M = &AActor::Slot16_900f0; Escape(&M); (A->*M)(); }
 template<class T> __declspec(noinline) TArray<T>::~TArray()
 {
-    Remove(0, ArrayNum, sizeof(T));
+    FArray::Remove(0, ArrayNum, sizeof(T));
 }
 #pragma inline_depth(0)
 void Driver_8ffe0(UnnamedRecord_8ffe0 *R) { Escape(&GMalloc); R->~UnnamedRecord_8ffe0(); }

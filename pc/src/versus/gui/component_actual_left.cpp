@@ -4,36 +4,15 @@
 #include "../../unreal_types.h"
 #include "../core/unknown.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../engine/interactions.h"
 
 struct FGuid;
 struct FStateFrame;
 class UClass;
 class UGUIController;
-class UInteractionMaster;
 class UClient;
 class UViewport;
-
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString();
-    FString(const FString &Other);
-    ~FString();
-    FString &operator=(const FString &Other);
-};
 
 class UViewport : public UObject {
 public:
@@ -46,11 +25,6 @@ class UClient : public UObject {
 public:
     BYTE                unk_28[0x4];
     TArray<UViewport *> Viewports;
-};
-
-class UInteractionMaster : public UObject {
-public:
-    UClient *Client;
 };
 
 class UGUIController : public UObject {

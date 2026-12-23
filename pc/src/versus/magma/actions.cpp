@@ -1,12 +1,32 @@
 // actions.cpp -- what a Magma action handler does for each event of a widget
 //
-// The event names are the ones the library's own name table lists for a menu file (table 17 at
-// VA 0x10c40008). The slot of each method is the one the widget's dispatcher calls. The class
-// and method names are invented.
-
+// The slot of each method is the one the widget's dispatcher calls. The class and method names are
+// invented.
 #include "../../unreal_types.h"
 #include "contents.h"
+#include "heap.h"
+#include "children.h"
+#include "magma_globals.h"
 
+// MgmActionHandler::Accept
+void MgmActionHandler::Accept(MgmVisitor &Visitor)
+{
+    Visitor.VisitActionHandler(*this);
+}
+
+// MgmActionHandler::GetNumActions
+INT MgmActionHandler::GetNumActions(INT Event) const
+{
+    return Actions[Event].size();
+}
+
+// MgmActionHandler::GetAction
+MgmAction *MgmActionHandler::GetAction(INT Index, INT Event) const
+{
+    MgmActionVector::const_iterator It = Actions[Event].begin();
+    It += Index;
+    return *It;
+}
 
 // MgmActionHandler::OnSetFocus
 bool MgmActionHandler::OnSetFocus(MgmWidget &)
@@ -90,4 +110,53 @@ bool MgmActionHandler::OnMouseLeave(MgmWidget &)
 {
     RunActions(MGMEVENT_MouseLeave);
     return false;
+}
+
+// MgmFrameAction::Execute
+void MgmFrameAction::Execute()
+{
+    if (Link.Area)
+        Link.Area->SetTime(Link.Area->MillisecondsPerFrame * Frame * 0.001f, 1);
+}
+
+// MgmStopAction::Execute
+void MgmStopAction::Execute()
+{
+    if (Link.Area)
+        Link.Area->SetPlaying(false);
+}
+
+// MgmContinueAction::Execute
+void MgmContinueAction::Execute()
+{
+    if (Link.Area)
+        Link.Area->SetPlaying(true);
+}
+
+// MgmPushPageAction::Execute
+void MgmPushPageAction::Execute()
+{
+    if (Link.Area) {
+        GMgmMenuSystem->Pages.PushPage((MgmPage *)Link.Area, bTopLevel, Priority);
+        SelectDefaultWidget((MgmPage *)Link.Area);
+    }
+}
+
+// MgmPopPageAction::MgmPopPageAction
+MgmPopPageAction::MgmPopPageAction()
+    : MaxPriority(0)
+{
+}
+
+// MgmPopPageAction::Execute
+void MgmPopPageAction::Execute()
+{
+    GMgmMenuSystem->Pages.PopPage(false, MaxPriority);
+}
+
+// MgmSoundAction::Execute
+void MgmSoundAction::Execute()
+{
+    if (GMgmSoundPlayer)
+        GMgmSoundPlayer->PlaySound(Sound);
 }

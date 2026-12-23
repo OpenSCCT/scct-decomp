@@ -32,7 +32,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<FVector> &Array)
                 return Ar;
             Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FVector), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
-            Array.Realloc(sizeof(FVector));
+            Array.FArray::Realloc(sizeof(FVector));
         } else {
             Array.ArrayNum = 0;
             Array.ArrayMax = 0;
@@ -58,7 +58,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<FCompressedQuatKey> &Array
             Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FCompressedQuatKey),
                                          L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
-            Array.Realloc(sizeof(FCompressedQuatKey));
+            Array.FArray::Realloc(sizeof(FCompressedQuatKey));
         } else {
             Array.ArrayNum = 0;
             Array.ArrayMax = 0;
@@ -84,7 +84,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<FCompressedVectorKey> &Arr
             Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FCompressedVectorKey),
                                          L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
-            Array.Realloc(sizeof(FCompressedVectorKey));
+            Array.FArray::Realloc(sizeof(FCompressedVectorKey));
         } else {
             Array.ArrayNum = 0;
             Array.ArrayMax = 0;
@@ -108,7 +108,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<short> &Array)
                 return Ar;
             Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(short), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
-            Array.Realloc(sizeof(short));
+            Array.FArray::Realloc(sizeof(short));
         } else {
             Array.ArrayNum = 0;
             Array.ArrayMax = 0;

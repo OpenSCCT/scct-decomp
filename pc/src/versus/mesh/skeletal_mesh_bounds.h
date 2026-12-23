@@ -11,121 +11,31 @@
 #include "../core/memory_allocator.h"
 #include "../core/feedback_context.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_add_item.h"
+#include "../core/lazy_array.h"
+#include "../level/primitive.h"
 
 typedef unsigned int size_t;
 
 // The engine packs its structures to four bytes.
 #pragma pack(push, 4)
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { FArray::Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-};
-extern const FVector &GMath_Zero;
-extern const FVector &GMath_UnitX;
-
-struct FPlane : public FVector {
-    FLOAT W;
-};
-
-// A box is empty while Min.X - Max.X is one.
-struct FBox {
-    FVector Min;
-    FVector Max;
-
-    FBox(const FVector *Points, INT Count);                 // 0x50ce0
-    FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax)
-    {
-        Init();
-        *this += InMin;
-        *this += InMax;
-    }
-    void Init()
-    {
-        Min = GMath_UnitX;
-        Max = GMath_Zero;
-    }
-    FVector GetCenter() const { return FVector((Min + Max) * 0.5f); }
-    const FVector &GetMin() const { return Min; }
-    const FVector &GetMax() const { return Max; }
-    FBox &operator+=(const FVector &Other);                 // 0x4f820
-};
-
-struct FSphere : public FPlane {
-    FSphere(const FVector *Points, INT Count);              // 0x50ac0
-};
-
-class UPrimitive : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-
-    FBox BoundingBox;                                       // 0x28
-    FSphere BoundingSphere;                                 // 0x40
-};
+inline FBox::FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax)
+{
+    Min = GMath_UnitX;
+    Max = GMath_Zero;
+    *this += InMin;
+    *this += InMax;
+}
 
 class AActor;
 
 class UMesh : public UPrimitive {
 public:
     BYTE unk_50[0xf4 - 0x50];
-};
-
-class FLazyLoader {
-public:
-    virtual void Load();
-
-    DWORD unk_4, unk_8;
-};
-
-template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {
 };
 
 class USkeletalMesh : public UMesh {

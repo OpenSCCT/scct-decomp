@@ -6,8 +6,8 @@
 #include "canvas.h"
 
 // UCanvas::WrapStringToArray: each EOL character ends a line unless it is a space. A character too
-// wide for the line gets one of its own. Retail passes the text pointer where the format wants the
-// character.
+// wide for the line gets one of its own. The original passes the text pointer where the format
+// wants the character.
 void UCanvas::WrapStringToArray(const TCHAR *Text, TArray<FString> *OutArray, FLOAT Width,
     UFont *InFont, TCHAR EOL)
 {
@@ -19,7 +19,7 @@ void UCanvas::WrapStringToArray(const TCHAR *Text, TArray<FString> *OutArray, FL
     do {
         if (HasEOL) {
             while (*Text == EOL) {
-                INT Index = OutArray->AddZeroedInPlace();
+                INT Index = AddZeroedInPlace(*OutArray);
                 (*OutArray)(Index) = (FString)L"";
                 Text++;
             }
@@ -54,7 +54,7 @@ void UCanvas::WrapStringToArray(const TCHAR *Text, TArray<FString> *OutArray, FL
                     (*OutArray)(Index) = (FString)L"";
             } else {
                 FString Rest(Text);
-                INT Index = OutArray->AddZeroedByCall();
+                INT Index = AddZeroedByCall(*OutArray);
                 (*OutArray)(Index) = Rest.Left(Break);
             }
             Text += Break;

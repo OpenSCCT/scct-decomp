@@ -11,6 +11,9 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../canvas/font.h"
+#include "../canvas/character_map_find.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -43,63 +46,6 @@ public:
     BYTE       unk_28[0x18];
     UMaterial *FallbackMaterial;                // 0x40
     BYTE       unk_44[0x8];
-};
-
-template <class T> class TArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-
-    T  *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-// Where one character lies and on which page: 20 bytes.
-struct FFontCharacter {
-    INT  StartU, StartV;
-    INT  USize, VSize;
-    BYTE TextureIndex;
-};
-
-// Character codes to the codes a font draws: 0x14 bytes.
-class FCharacterMap {
-public:
-    struct FPair {
-        INT   HashNext;
-        TCHAR Key;
-        TCHAR Value;
-    };
-
-    TCHAR *Find(TCHAR Key)
-    {
-        for (INT i = Hash[Key & (HashCount - 1)]; i != -1; i = Pairs(i).HashNext)
-            if (Pairs(i).Key == Key)
-                return &Pairs(i).Value;
-        return 0;
-    }
-
-    TArray<FPair> Pairs;
-    INT          *Hash;
-    INT           HashCount;
-};
-
-class UFont : public UObject {
-public:
-    static UClass PrivateStaticClass;
-
-    TCHAR RemapChar(TCHAR Ch)
-    {
-        if (!IsRemapped)
-            return Ch;
-        const TCHAR *Remapped = CharRemap.Find(Ch);
-        return Remapped ? *Remapped : ' ';
-    }
-
-    TArray<FFontCharacter> Characters;          // 0x28
-    TArray<UMaterial *>    Textures;            // 0x34
-    FCharacterMap          CharRemap;           // 0x40
-    UBOOL                  IsRemapped;          // 0x54
 };
 
 class UBitmapMaterial : public UMaterial {

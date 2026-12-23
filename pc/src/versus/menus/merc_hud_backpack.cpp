@@ -4,6 +4,7 @@
 #include "mgm_hud_context.h"
 #include "../object/stock_class_objects.h"
 #include "../magma/inline_lookups.h"
+#include "../core/empty_text.h"
 
 ANSICHAR *appToAnsi(const TCHAR *Source, ANSICHAR *Destination);
 
@@ -93,10 +94,10 @@ void MercHud::UpdateBackpack()
             SET_CHARGE_COLOR(SelfPack, 3, Mate->aNbChargesGad_Mate_B3);
             SelfPackLabels[3] = BACKPACK_COUNT(Mate->aNbChargesGad_Mate_B3);
         }
-        SelfPackText[0]->SetText(*SelfPackLabels[0]);
-        SelfPackText[1]->SetText(*SelfPackLabels[1]);
-        SelfPackText[2]->SetText(*SelfPackLabels[2]);
-        SelfPackText[3]->SetText(*SelfPackLabels[3]);
+        SelfPackText[0]->SetText(TextOf(SelfPackLabels[0]));
+        SelfPackText[1]->SetText(TextOf(SelfPackLabels[1]));
+        SelfPackText[2]->SetText(TextOf(SelfPackLabels[2]));
+        SelfPackText[3]->SetText(TextOf(SelfPackLabels[3]));
         SET_BACKPACK_LAYOUT(SelfPack, "self");
     } else if (static_cast<ASBasePawn *>(Pawn)->SelectedGadget &&
                static_cast<ASBasePawn *>(Pawn)->SelectedGadget->IsA(&ASGadBackPack_PrivateStaticClass)) {
@@ -110,13 +111,13 @@ void MercHud::UpdateBackpack()
                         (j == 1 && static_cast<ASBasePawn *>(Pawn)->aIDGad_Mate_A1 == Gadget->GetUniqueIDByClass()) ||
                         (j == 2 && static_cast<ASBasePawn *>(Pawn)->aIDGad_Mate_A2 == Gadget->GetUniqueIDByClass()) ||
                         (j == 3 && static_cast<ASBasePawn *>(Pawn)->aIDGad_Mate_A3 == Gadget->GetUniqueIDByClass())) {
-                        FriendPackIcons[j]->SetMaterial(Options->GetMaterial(appToAnsi(*Gadget->MagmaIconName, 0)));
+                        FriendPackIcons[j]->SetMaterial(Options->GetMaterial(appToAnsi(TextOf(Gadget->MagmaIconName), 0)));
                     }
                     if ((j == 0 && static_cast<ASBasePawn *>(Pawn)->aIDGad_Mate_B0 == Gadget->GetUniqueIDByClass()) ||
                         (j == 1 && static_cast<ASBasePawn *>(Pawn)->aIDGad_Mate_B1 == Gadget->GetUniqueIDByClass()) ||
                         (j == 2 && static_cast<ASBasePawn *>(Pawn)->aIDGad_Mate_B2 == Gadget->GetUniqueIDByClass()) ||
                         (j == 3 && static_cast<ASBasePawn *>(Pawn)->aIDGad_Mate_B3 == Gadget->GetUniqueIDByClass())) {
-                        SecondFriendPackIcons[j]->SetMaterial(Options->GetMaterial(appToAnsi(*Gadget->MagmaIconName, 0)));
+                        SecondFriendPackIcons[j]->SetMaterial(Options->GetMaterial(appToAnsi(TextOf(Gadget->MagmaIconName), 0)));
                     }
                 }
             }
@@ -129,7 +130,7 @@ void MercHud::UpdateBackpack()
         for (INT i = 0; i < 4; ++i) {
             SelfPackLabels[i] = BACKPACK_COUNT(Gadget->aNbChargesGad_Self[i]);
             SET_CHARGE_COLOR(SelfPack, i, Gadget->aNbChargesGad_Self[i]);
-            SelfPackText[i]->SetText(*SelfPackLabels[i]);
+            SelfPackText[i]->SetText(TextOf(SelfPackLabels[i]));
         }
         SET_BACKPACK_LAYOUT(SelfPack, "self");
         if (FriendPackPage->Visible) {
@@ -141,10 +142,10 @@ void MercHud::UpdateBackpack()
             SET_CHARGE_COLOR(FriendPack, 2, static_cast<ASBasePawn *>(Pawn)->aNbChargesGad_Mate_A2);
             FriendPackLabels[3] = BACKPACK_COUNT(static_cast<ASBasePawn *>(Pawn)->aNbChargesGad_Mate_A3);
             SET_CHARGE_COLOR(FriendPack, 3, static_cast<ASBasePawn *>(Pawn)->aNbChargesGad_Mate_A3);
-            FriendPackText[0]->SetText(*FriendPackLabels[0]);
-            FriendPackText[1]->SetText(*FriendPackLabels[1]);
-            FriendPackText[2]->SetText(*FriendPackLabels[2]);
-            FriendPackText[3]->SetText(*FriendPackLabels[3]);
+            FriendPackText[0]->SetText(TextOf(FriendPackLabels[0]));
+            FriendPackText[1]->SetText(TextOf(FriendPackLabels[1]));
+            FriendPackText[2]->SetText(TextOf(FriendPackLabels[2]));
+            FriendPackText[3]->SetText(TextOf(FriendPackLabels[3]));
             SET_BACKPACK_LAYOUT(FriendPack, "friend");
         }
         if (SecondFriendPackPage->Visible) {
@@ -156,10 +157,10 @@ void MercHud::UpdateBackpack()
             SET_CHARGE_COLOR(SecondFriendPack, 2, static_cast<ASBasePawn *>(Pawn)->aNbChargesGad_Mate_B2);
             SecondFriendPackLabels[3] = BACKPACK_COUNT(static_cast<ASBasePawn *>(Pawn)->aNbChargesGad_Mate_B3);
             SET_CHARGE_COLOR(SecondFriendPack, 3, static_cast<ASBasePawn *>(Pawn)->aNbChargesGad_Mate_B3);
-            SecondFriendPackText[0]->SetText(*SecondFriendPackLabels[0]);
-            SecondFriendPackText[1]->SetText(*SecondFriendPackLabels[1]);
-            SecondFriendPackText[2]->SetText(*SecondFriendPackLabels[2]);
-            SecondFriendPackText[3]->SetText(*SecondFriendPackLabels[3]);
+            SecondFriendPackText[0]->SetText(TextOf(SecondFriendPackLabels[0]));
+            SecondFriendPackText[1]->SetText(TextOf(SecondFriendPackLabels[1]));
+            SecondFriendPackText[2]->SetText(TextOf(SecondFriendPackLabels[2]));
+            SecondFriendPackText[3]->SetText(TextOf(SecondFriendPackLabels[3]));
             SET_BACKPACK_LAYOUT(SecondFriendPack, "friend");
         }
     } else {

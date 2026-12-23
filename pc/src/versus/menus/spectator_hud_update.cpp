@@ -1,12 +1,13 @@
 // spectator_hud_update.cpp -- the spectator page's frame update
 #include "../math/core_math.h"
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "mgm_hud_pages.h"
 #include "../magma/files.h"
 #include "../magma/children.h"
 #include "../game/hud/hud_actor_types.h"
 #include "mgm_localize.h"
+#include "../core/empty_text.h"
 
 APlayerController *GetMgmPlayerController();
 AGameInfo *GetMgmGameInfo();
@@ -92,7 +93,7 @@ bool SpectatorHudPage::OnTick(MgmPage *Shown, FLOAT DeltaSeconds)
                     appSprintf(TeamLivesLabel, LocalizeMgm(NAME_Inifite_Short));
                 if (Watched->PlayerReplicationInfo) {
                     appSprintf(WatchedPlayerLabel, L"%s",
-                               *Watched->PlayerReplicationInfo->PlayerName);
+                               TextOf(Watched->PlayerReplicationInfo->PlayerName));
                     Watching->Visible = 1;
                     if (Watched->PlayerReplicationInfo->Team->Size >= 3 && !TipElements[0]->Visible)
                         TipElements[0]->Visible = 1;

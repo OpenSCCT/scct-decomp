@@ -1,5 +1,7 @@
 #include "../build.h"
 #include "engine_stats.h"
+#include "../core/array_add_zeroed.h"
+#include "../core/array_add.h"
 
 // SmoothCounter is a descriptive name. The three mesh displays in FStats::Render
 // all apply this moving average to the current integer counters.

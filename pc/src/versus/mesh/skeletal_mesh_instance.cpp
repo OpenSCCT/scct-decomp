@@ -1,18 +1,14 @@
-// Work item w3 0125: Versus RVA 0xb7b10-0xb7f2c (LTCG object, mesh instance
-// bone queries). 0xb7b10 is USkeletalMeshInstance vtable slot 24 (reflected
-// vtable label). The other methods share the same object layout: a TArray of
-// FCoords bone space bases (0x178), a second FCoords array (0xb4), the mesh
-// coordinate frame (0xc0) and a 64-bit frame stamp (0x5c) compared with a
-// global frame counter. Method and field names other than the UE2 math types
-// are neutral guesses.
+// skeletal_mesh_instance.cpp -- where a bone and the root of a skeletal mesh instance are
+// The names of the members and of most methods are invented.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/timing.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
 
 typedef __int64 SQWORD;
 
-// UnMath.h ASMTransformVector, retail 0x10940ab0.
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
 inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
@@ -22,23 +18,9 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     return Temp;
 }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-};
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
 class AActor;
 
-// Object returned by mesh instance vtable slot 32 (UE2: the mesh).
+// The mesh of the instance.
 class UnnamedMesh
 {
 public:
@@ -46,7 +28,7 @@ public:
     FBox BoundingBox;                               // 0x28
 };
 
-// Object at +0x100 of the instance (neutral).
+// The object at 0x100 of the instance.
 struct UnnamedOwner_100
 {
     BYTE unk_0[0x44];
@@ -108,13 +90,12 @@ public:
 };
 #pragma pack(pop)
 
-// RVA 0xb7b10, vtable slot 24.
 FBox USkeletalMeshInstance::GetRenderBoundingBox(const AActor *Owner)
 {
     return GetMesh()->BoundingBox;
 }
 
-// RVA 0xb7b50. NEAR: 26 bytes differ, only the copy of the transformed
+// NEAR: 26 bytes differ, only the copy of the transformed
 // origin into Result (retail loads all three words before storing them).
 FCoords USkeletalMeshInstance::GetBoneCoords(DWORD BoneIdx, UBOOL bForce)
 {
@@ -132,8 +113,7 @@ FCoords USkeletalMeshInstance::GetBoneCoords(DWORD BoneIdx, UBOOL bForce)
     return GMath.UnitCoords;
 }
 
-// RVA 0xb7c50. LTCG: this ECX, BoneIdx EAX, result EBX; retail keeps one
-// unused stack argument (ret 4), modelled as Unused.
+// The callers pass a second argument, which the function does not read.
 FRotator USkeletalMeshInstance::GetBoneRotation(DWORD BoneIdx, INT Unused)
 {
     if (!CachedCoords.Num() || LastFrame < GFrameCounter)
@@ -155,7 +135,6 @@ FRotator USkeletalMeshInstance::GetBoneRotation(DWORD BoneIdx, INT Unused)
     return FRotator(0, 0, 0);
 }
 
-// RVA 0xb7d30.
 FVector USkeletalMeshInstance::GetLocation188()
 {
     if (Field1e8)
@@ -170,7 +149,6 @@ FVector USkeletalMeshInstance::GetLocation188()
     return Location188;
 }
 
-// RVA 0xb7d80.
 FRotator USkeletalMeshInstance::GetRotation194()
 {
     if (Field1e8)
@@ -185,7 +163,6 @@ FRotator USkeletalMeshInstance::GetRotation194()
     return Rotation194;
 }
 
-// RVA 0xb7dd0.
 FVector USkeletalMeshInstance::ConsumeDelta()
 {
     FVector Delta = Location188 - OldLocation1a0;
@@ -205,17 +182,14 @@ FVector USkeletalMeshInstance::ConsumeDelta()
     return Delta;
 }
 
-// ---------------------------------------------------------------------------
-// Scaffolding for the LTCG link, not part of the unit.
+// Scaffolding for the link, not part of the unit.
 void Escape(void *);
 INT appRound(FLOAT F);
 FLOAT appAtan2(FLOAT Y, FLOAT X);
 FLOAT appSqrt(FLOAT F);
 void MulCoords(FCoords &A, const FCoords &B);
 
-// Stand-in bodies for the LTCG callees so the linker gives them retail's
-// register conventions (Transpose: this EAX, result ESI; operator*: this
-// EAX, result ESI, operand on the stack; OrthoRotation: this ESI, result EDI).
+// The functions below are defined for the link only.
 __declspec(noinline) FCoords FCoords::Transpose() const
 {
     return FCoords

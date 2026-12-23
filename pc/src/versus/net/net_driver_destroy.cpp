@@ -9,23 +9,7 @@
 #include "../core/unknown.h"
 #include "../core/archive.h"
 #include "../object/object.h"
-
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
-};
-template<class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
+#include "../core/containers.h"
 
 FArchive &operator<<(FArchive &Ar, TArray<UObject *> &A);   // RVA 0xf85a0
 
@@ -126,7 +110,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<UObject *> &A)
     if (Ar.ArIsLoading) {
         INT NewNum;
         SerializeIndex(Ar, NewNum);
-        A.Empty(sizeof(UObject *), NewNum);
+        A.FArray::Empty(sizeof(UObject *), NewNum);
         for (INT i = 0; i < NewNum; i++)
             Ar << A(A.FArray::Add(1, sizeof(UObject *)));
     } else {

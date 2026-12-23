@@ -6,6 +6,8 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../canvas/font.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -14,36 +16,8 @@ inline INT appFloor(FLOAT F)
     return (INT)floor(F);
 }
 
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    ~FString();
-};
-
 struct FGuid;
 class UFunction;
-
-struct FFontCharacter {
-    INT  StartU;
-    INT  StartV;
-    INT  USize;
-    INT  VSize;
-    BYTE TextureIndex;
-    BYTE unk_11[3];
-};
 
 struct FCharRemapPair {
     INT   HashNext;
@@ -51,43 +25,9 @@ struct FCharRemapPair {
     TCHAR Value;
 };
 
-class UFont : public UObject {
-public:
-    TArray<FFontCharacter> Characters;  // 0x28
-    BYTE                   unk_34[0xc];
-    TArray<FCharRemapPair> Pairs;       // 0x40
-    INT                   *Hash;        // 0x4c
-    INT                    HashCount;   // 0x50
-    INT                    IsRemapped;  // 0x54
-    INT                    Kerning;     // 0x58
-
-    TCHAR RemapChar(TCHAR Char)
-    {
-        if (!IsRemapped)
-            return Char;
-        INT iHash = Hash[Char & (HashCount - 1)];
-        while (iHash != -1) {
-            if (Pairs(iHash).Key == Char)
-                return Pairs(iHash).Value;
-            iHash = Pairs(iHash).HashNext;
-        }
-        return 0x20;
-    }
-
-    void GetCharSize(TCHAR InCh, INT &Width, INT &Height)
-    {
-        Width = 0;
-        Height = 0;
-        TCHAR Ch = RemapChar(InCh);
-        if (Ch < Characters.Num()) {
-            FFontCharacter &Char = Characters(Ch);
-            Width = Char.USize;
-            Height = Char.VSize;
-        }
-    }
-};
-
 #include "../canvas/canvas.h"
+#include "../canvas/character_map_find.h"
+#include "../canvas/font_char_size.h"
 
 class UGUI : public UObject {
 public:

@@ -9,8 +9,12 @@
 
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
-#include "../lib/directx/d3d8_interfaces.h"
+#include "../lib/directx/d3d8_device.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
+#include "../core/array_remove.h"
+#include "screen_rect.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -19,125 +23,7 @@ inline void *operator new(unsigned int Size, const TCHAR *Tag)
     return GMalloc->Malloc(Size, Tag);
 }
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
 
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-struct IDirect3DSurface8 : public IUnknown {
-    virtual HRESULT __stdcall GetDevice(IDirect3DDevice8 **ppDevice) = 0;
-    virtual HRESULT __stdcall SetPrivateData(REFGUID Guid, const void *Data, DWORD Size,
-        DWORD Flags) = 0;
-    virtual HRESULT __stdcall GetPrivateData(REFGUID Guid, void *Data, DWORD *Size) = 0;
-    virtual HRESULT __stdcall FreePrivateData(REFGUID Guid) = 0;
-    virtual HRESULT __stdcall GetContainer(REFGUID Guid, void **Container) = 0;
-    virtual HRESULT __stdcall GetDesc(void *Desc) = 0;
-    virtual HRESULT __stdcall LockRect(struct D3DLOCKED_RECT *LockedRect, const RECT *Rect,
-        DWORD Flags) = 0;
-    virtual HRESULT __stdcall UnlockRect() = 0;
-};
-
-struct IDirect3DBaseTexture8 : public IDirect3DResource8 {
-    virtual DWORD __stdcall SetLOD(DWORD LODNew) = 0;
-    virtual DWORD __stdcall GetLOD() = 0;
-    virtual DWORD __stdcall GetLevelCount() = 0;
-};
-
-struct D3DSURFACE_DESC {
-    D3DFORMAT Format;
-    DWORD Type, Usage, Pool, Size, MultiSampleType;
-    DWORD Width, Height;
-};
-
-struct IDirect3DTexture8 : public IDirect3DBaseTexture8 {
-    virtual HRESULT __stdcall GetLevelDesc(UINT Level, D3DSURFACE_DESC *Desc) = 0;
-    virtual HRESULT __stdcall GetSurfaceLevel(UINT Level, IDirect3DSurface8 **Surface) = 0;
-};
-
-struct D3DCOLORVALUE {
-    FLOAT r, g, b, a;
-};
-
-struct _D3DLIGHT8 {
-    INT Type;                           // 0x00
-    D3DCOLORVALUE Diffuse;              // 0x04
-    D3DCOLORVALUE Specular;             // 0x14
-    D3DCOLORVALUE Ambient;              // 0x24
-    FLOAT Position[3];                  // 0x34
-    FLOAT Direction[3];                 // 0x40
-    FLOAT Range;                        // 0x4c
-    FLOAT Falloff;                      // 0x50
-    FLOAT Attenuation0;                 // 0x54
-    FLOAT Attenuation1;                 // 0x58
-    FLOAT Attenuation2;                 // 0x5c
-    FLOAT Theta;                        // 0x60
-    FLOAT Phi;                          // 0x64
-};
-
-enum _D3DRENDERSTATETYPE {
-    D3DRS_ZENABLE = 7,
-    D3DRS_STENCILENABLE = 52,
-    D3DRS_POINTSIZE = 154,
-    D3DRS_COLORWRITEENABLE = 168
-};
-
-enum _D3DTEXTURESTAGESTATETYPE {
-    D3DTSS_MAGFILTER = 16,
-    D3DTSS_MINFILTER = 17,
-    D3DTSS_MIPFILTER = 18
-};
-
-enum D3DTEXTUREFILTERTYPE {
-    D3DTEXF_NONE,
-    D3DTEXF_POINT,
-    D3DTEXF_LINEAR,
-    D3DTEXF_ANISOTROPIC,
-    D3DTEXF_FLATCUBIC,
-    D3DTEXF_GAUSSIANCUBIC
-};
-
-enum D3DTEXTUREADDRESS {
-    D3DTADDRESS_WRAP = 1,
-    D3DTADDRESS_CLAMP = 3
-};
-
-enum D3DBLEND {
-    D3DBLEND_ZERO = 1,
-    D3DBLEND_ONE = 2,
-    D3DBLEND_SRCCOLOR = 3,
-    D3DBLEND_INVSRCCOLOR = 4,
-    D3DBLEND_SRCALPHA = 5,
-    D3DBLEND_INVSRCALPHA = 6,
-    D3DBLEND_DESTCOLOR = 9,
-    D3DBLEND_INVDESTCOLOR = 10
-};
-
-#define D3DTA_DIFFUSE 0
-#define D3DTA_TEXTURE 2
-
-#define D3DFVF_XYZRHW 0x4
-#define D3DFVF_DIFFUSE 0x40
-#define D3DFVF_TEX3 0x300
-
-enum _D3DPRIMITIVETYPE {
-    D3DPT_POINTLIST = 1,
-    D3DPT_LINELIST = 2,
-    D3DPT_TRIANGLELIST = 4,
-    D3DPT_TRIANGLESTRIP = 5,
-    D3DPT_TRIANGLEFAN = 6
-};
-
-enum D3DTEXTUREOP {
-    D3DTOP_DISABLE = 1,
-    D3DTOP_SELECTARG1 = 2,
-    D3DTOP_SELECTARG2 = 3,
-    D3DTOP_MODULATE = 4
-};
 
 class FD3DTexture {
 public:
@@ -189,27 +75,6 @@ public:
     INT RefCount;                       // 0x42c
 
     FD3DMaterialState();
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-
-    INT AddItem(T Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-
-    // The loop leaves no code for an array of pointers.
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++) {
-            (&(*this)(i))->~T();
-        }
-        FArray::Remove(Index, Count, sizeof(T));
-    }
 };
 
 // The states that are free for reuse.
@@ -484,14 +349,6 @@ public:
     virtual void VirtualSlot7();
     virtual void VirtualSlot8();
     virtual void SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT *NumPasses);
-};
-
-// A rectangle in pixels.
-struct FScreenRect {
-    INT X1, Y1, X2, Y2;
-
-    FScreenRect() {}
-    FScreenRect(INT InX1, INT InY1, INT InX2, INT InY2) : X1(InX1), Y1(InY1), X2(InX2), Y2(InY2) {}
 };
 
 class FD3DRenderInterface {

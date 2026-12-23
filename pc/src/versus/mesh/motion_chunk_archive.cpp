@@ -1,4 +1,5 @@
-// The skeletal mesh archive stores one motion chunk per sequence.
+// motion_chunk_archive.cpp -- motion chunks and their tracks in a package
+
 #include "../build.h"
 #include "mesh_animation.h"
 #include "../core/lazy_archive.h"
@@ -38,7 +39,7 @@ FArchive &operator<<(FArchive &Ar, TArray<DWORD> &Array)
                 return Ar;
             Array.Data = GMalloc->Malloc(Array.ArrayNum * sizeof(DWORD), L"operator<<(TArray)");
         } else if (Array.ArrayNum) {
-            Array.Realloc(sizeof(DWORD));
+            Array.FArray::Realloc(sizeof(DWORD));
         } else {
             Array.ArrayNum = Array.ArrayMax = 0;
             GMalloc->Free(Array.Data);

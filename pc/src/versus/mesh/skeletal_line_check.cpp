@@ -1,5 +1,6 @@
 // skeletal_line_check.cpp -- a line against a skeletal mesh's collision primitives
 #include "skeletal_pose_types.h"
+#include "skeletal_mesh_records.h"
 
 FLOAT SegmentSegmentDist(const FVector &P0, const FVector &P1, const FVector &Q0,
                          const FVector &Q1);                // 0x524f0
@@ -21,23 +22,6 @@ struct FCheckResult {
     INT Item;
     UObject *Material;
     INT HitBone;
-};
-
-// A capsule between two collision points.
-struct FCollisionCapsule {
-    INT StartPoint;
-    INT EndPoint;
-    INT Bone;
-    INT Priority;
-    FLOAT Radius;
-};
-
-// A sphere around one collision point.
-struct FCollisionSphere {
-    INT Point;
-    INT Bone;
-    INT Priority;
-    FLOAT Radius;
 };
 
 enum { TRACE_CollisionPrimitives = 0x40000 };

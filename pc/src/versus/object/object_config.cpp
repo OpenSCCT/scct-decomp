@@ -5,6 +5,9 @@
 #include "../core/name_table.h"
 #include "../core/output_device.h"
 #include "field.h"
+#include "../mesh/anim_notify.h"
+#include "../level/primitive.h"
+#include "../mesh/mesh_animation_data.h"
 
 class UClass;
 class FOutputDevice;
@@ -26,15 +29,6 @@ public:
     BYTE unk_8c[0x104-0x8c];
     void (*ClassConstructor)(void *);
     BYTE unk_108[0x114-0x108];
-};
-class UAnimNotify : public UObject {
-public:
-    BYTE unk_28[4];
-};
-class UAnimNotify_Script : public UAnimNotify {
-public:
-    FName NotifyName;
-    static UClass PrivateStaticClass;
 };
 
 inline UObject *ConstructObject(UClass *Class, UObject *Outer, FName Name, DWORD Flags) {
@@ -86,26 +80,12 @@ inline void UObject::PostLoad()
         LoadLocalized();
 }
 
-class UMeshAnimation : public UObject {
-public:
-    virtual ~UMeshAnimation();
-    INT InternalVersion;
-    TArray<struct FNamedBone> RefBones;
-    TArray<struct MotionChunk> Moves;
-    TArray<FMeshAnimSeq> AnimSeqs;
-    virtual void PostLoad();
-};
-
 void UMeshAnimation::PostLoad()
 {
     UObject::PostLoad();
     for (INT i = 0; i < AnimSeqs.Num(); ++i)
         AnimSeqs(i).UpdateOldNotifies(Outer);
 }
-class UPrimitive : public UObject {
-public:
-    BYTE unk_28[0x50-0x28];
-};
 class UMesh : public UPrimitive {
 public:
     class UMeshInstance *DefaultInstance;  // +0x50

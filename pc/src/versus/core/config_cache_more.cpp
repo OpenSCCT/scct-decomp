@@ -6,6 +6,7 @@
 
 #include "../build.h"
 #include "memory_allocator.h"
+#include "containers.h"
 
 typedef unsigned int size_t;
 
@@ -18,18 +19,6 @@ inline void operator delete(void* Ptr, const TCHAR* Tag)
 {
     GMalloc->Free(Ptr);
 }
-
-// Unreal's dynamic array storage (destructor not part of this unit).
-class FArray
-{
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-protected:
-    void* Data;
-    int ArrayNum;
-    int ArrayMax;
-};
 
 // Member at +4: a TMap-shaped hash map (Pairs, Hash, HashCount = 8, then
 // Rehash), constructor at RVA 0x14520, Rehash at RVA 0x14c10.

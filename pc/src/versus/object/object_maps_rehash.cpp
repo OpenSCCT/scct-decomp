@@ -4,19 +4,10 @@
 #include "../build.h"
 #include "../core/memory_allocator.h"
 #include "object.h"
-
+#include "../core/containers.h"
 
 inline DWORD GetTypeHash(const UObject *A) { return A ? A->GetIndex() : 0; }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);   // retail 0x44e0
-    INT Num() const { return ArrayNum; }
-};
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 inline void *operator new[](unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 

@@ -8,6 +8,9 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_realloc.h"
+#include "../core/array_empty.h"
 
 void *appMemcpy(void *Dest, const void *Src, INT Count); // 0x40a0
 
@@ -15,32 +18,6 @@ inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);
 }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    void Realloc(INT ElementSize)
-    {
-        if (Data == 0)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Empty");
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    void Empty(INT ElementSize, INT Slack)
-    {
-        ArrayNum = 0;
-        if (Slack != ArrayMax)
-        {
-            ArrayMax = Slack;
-            Realloc(ElementSize);
-        }
-    }
-    void Remove(INT Index, INT Count, INT ElementSize); // 0x119c0
-};
 
 #include "../math/plane_array.h"
 

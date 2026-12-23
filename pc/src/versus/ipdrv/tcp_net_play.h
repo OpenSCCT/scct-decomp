@@ -10,6 +10,7 @@
 #include "../service/blowfish.h"
 #include "../ubi/ubi_globals.h"
 #include "../core/output_device.h"
+#include "../engine/url.h"
 
 enum { SPARE_SOCKET_COUNT = 3 };
 
@@ -27,20 +28,6 @@ UObject *StaticAllocateObject(UClass *ObjectClass, UObject *InOuter, FName InNam
 class FNetworkNotify;
 class UNetDriver;
 class UChannel;
-
-// A game address: protocol, host, port, map and options.
-class FURL {
-public:
-    FString         Protocol;       // +0x00
-    FString         Host;           // +0x0c
-    INT             Port;           // +0x18
-    FString         Map;            // +0x1c
-    TArray<FString> Op;             // +0x28
-    FString         Portal;         // +0x34
-    INT             Valid;          // +0x40
-
-    UBOOL HasOption(const TCHAR *Test) const;
-};
 
 enum EConnectionState { USOCK_Invalid, USOCK_Closed, USOCK_Pending, USOCK_Open };
 enum EChannelType { CHTYPE_None, CHTYPE_Control };

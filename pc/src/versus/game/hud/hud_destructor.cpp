@@ -4,7 +4,7 @@
 // array of 8 records (0x1c bytes each, destructor at 0xa79000) at 0x2fc and
 // an FString at 0x40c.
 #include "../../build.h"
-#include "../../../unreal_containers.h"
+#include "../../core/containers.h"
 #include "../../core/memory_operators.h"
 #include "../../object/object.h"
 #include "../../object/object_destroy.h"

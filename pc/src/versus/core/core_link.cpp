@@ -9,26 +9,14 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
+#include "containers.h"
 
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, unsigned int Count);
 extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 #pragma intrinsic(memset)
 
-class FArray {
-public:
-    __declspec(noinline) INT Add(INT Count, INT ElementSize);
-    __declspec(noinline) INT AddZeroed(INT ElementSize, INT Count);
-    __declspec(noinline) void Insert(INT Index, INT Count, INT ElementSize);
-    __declspec(noinline) void Remove(INT Index, INT Count, INT ElementSize);
-    __declspec(noinline) void Empty(INT ElementSize, INT Slack);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
 // FArray::Insert (versus-vd-4450)
-void FArray::Insert(INT Index, INT Count, INT ElementSize)
+__declspec(noinline) void FArray::Insert(INT Index, INT Count, INT ElementSize)
 {
     INT OldNum = ArrayNum;
     if ((ArrayNum += Count) > ArrayMax) {
@@ -43,7 +31,7 @@ void FArray::Insert(INT Index, INT Count, INT ElementSize)
 }
 
 // FArray::Add (versus-array-add)
-INT FArray::Add(INT Count, INT ElementSize)
+__declspec(noinline) INT FArray::Add(INT Count, INT ElementSize)
 {
     INT Index = ArrayNum;
     if ((ArrayNum += Count) > ArrayMax) {
@@ -57,7 +45,7 @@ INT FArray::Add(INT Count, INT ElementSize)
 }
 
 // FArray::Empty (versus-vd-4550)
-void FArray::Empty(INT ElementSize, INT Slack)
+__declspec(noinline) void FArray::Empty(INT ElementSize, INT Slack)
 {
     ArrayNum = 0;
     if (Slack) {
@@ -76,7 +64,7 @@ void FArray::Empty(INT ElementSize, INT Slack)
 }
 
 // FArray::Remove (versus-array-remove)
-void FArray::Remove(INT Index, INT Count, INT ElementSize)
+__declspec(noinline) void FArray::Remove(INT Index, INT Count, INT ElementSize)
 {
     if (Count) {
         memmove((BYTE *)Data + Index * ElementSize, (BYTE *)Data + (Index + Count) * ElementSize,
@@ -95,7 +83,7 @@ void FArray::Remove(INT Index, INT Count, INT ElementSize)
 }
 
 // FArray::AddZeroed (versus-array-add-zeroed)
-INT FArray::AddZeroed(INT ElementSize, INT Count)
+__declspec(noinline) INT FArray::AddZeroed(INT ElementSize, INT Count)
 {
     INT Index = Add(Count, ElementSize);
     memset((BYTE *)Data + Index * ElementSize, 0, Count * ElementSize);

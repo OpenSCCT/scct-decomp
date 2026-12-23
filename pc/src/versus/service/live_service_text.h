@@ -8,36 +8,11 @@
 #include "../../unreal_types.h"
 #include "../build.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
 
 #define VERSUS_ARRAYS_H
-
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-// A dynamic array of T.
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    void Remove(INT Index, INT Count);
-};
 
 template<class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Count)
 {
@@ -45,22 +20,5 @@ template<class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Cou
         (&(*this)(i))->~T();
     FArray::Remove(Index, Count, sizeof(T));
 }
-
-// A dynamic string: an array of TCHAR that includes the terminating zero.
-class FString {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const FString &Other);
-    FString(const TCHAR *Text);
-    FString(const ANSICHAR *Text);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Text);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 #endif // VERSUS_LIVE_SERVICE_TEXT_H

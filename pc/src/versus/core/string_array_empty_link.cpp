@@ -7,5 +7,5 @@ void TArray<FString>::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
         (*this)(i).~FString();
-    FStringArrayBase::Empty(sizeof(FString), Slack);
+    FArray::Empty(sizeof(FString), Slack);
 }

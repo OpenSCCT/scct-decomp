@@ -4,29 +4,9 @@
 // layouts are in engine/travel.h; only what the forwarders need is declared here.
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "travel_classes.h"
 
 class UNetConnection;
-
-class FNetworkNotify {
-public:
-    virtual void NotifyAcceptingConnection();
-    virtual void NotifyAcceptedConnection();
-    virtual void NotifyAcceptingChannel();
-    virtual void NotifyGetLevel();
-    virtual void NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text);
-};
-
-class FTravelLauncher : public FNetworkNotify {
-public:
-    virtual void NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text);
-    bool ReceivedText(UNetConnection *From, const TCHAR *Text);
-};
-
-class FTravelListener : public FNetworkNotify {
-public:
-    virtual void NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text);
-    bool ReceivedText(const TCHAR *ServerURL, UNetConnection *From, const TCHAR *Text);
-};
 
 // FTravelLauncher::NotifyReceivedText
 void FTravelLauncher::NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text)
@@ -42,10 +22,10 @@ void FTravelListener::NotifyReceivedText(UNetConnection *Connection, const TCHAR
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_travel_notify()
+void Driver_travel_notify(UPlayer *Player, FString *URL, UEngine *Engine)
 {
-    static FTravelLauncher Launcher;
-    static FTravelListener Listener;
+    static FTravelLauncher Launcher(Player, *URL, 0, TRAVEL_Absolute, Engine, 0);
+    static FTravelListener Listener(true);
     Escape(&Launcher);
     Escape(&Listener);
 }

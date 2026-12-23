@@ -20,7 +20,8 @@ ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);
 #define RegisterWindowMessageX(Name) \
     TCHAR_CALL_OS(RegisterWindowMessageW(Name), RegisterWindowMessageA(TCHAR_TO_ANSI(Name)))
 
-// WControl::WControl: registers the control with its owner, under the next free id when none is given.
+// WControl::WControl: registers the control with its owner, under the next free id when none is
+// given.
 __declspec(noinline) WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)
     : WWindow(FName(NAME_None), InOwnerWindow), WindowDefWndProc(InSuperProc)
 {

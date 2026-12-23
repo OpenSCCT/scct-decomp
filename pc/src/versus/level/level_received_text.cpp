@@ -1,5 +1,6 @@
 // level_received_text.cpp -- how a level answers the control lines of its connections
 #include "level_received_text.h"
+#include "../core/array_destroy.h"
 
 const TCHAR *GetLocalizedPackageName(FName Name);
 

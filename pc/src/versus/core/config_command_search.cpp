@@ -4,6 +4,7 @@
 #include "../../unreal_types.h"
 #include "config_cache.h"
 #include "../lib/crt/kept_text.h"
+#include "containers.h"
 
 extern "C" {
 void *__cdecl _alloca(unsigned int Size);
@@ -33,27 +34,6 @@ ANSICHAR *appToAnsi(const TCHAR *Text, ANSICHAR *Buffer);
 // " ", which retail keeps in writable data.
 
 ANSICHAR *appStrfindAnsi(ANSICHAR *Text, const ANSICHAR *Find);
-
-class FArray {
-public:
-    INT Num() const { return ArrayNum; }
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString(const TCHAR *In);
-    ~FString();
-    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
-};
 
 template <class TK, class TI> class TMapBase {
 public:

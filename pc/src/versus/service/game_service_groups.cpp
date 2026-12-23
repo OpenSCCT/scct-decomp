@@ -117,7 +117,7 @@ void UGameServiceSubsystem::SendObjectives()
             if (Service->Requests(i).Type == REQUEST_Match)
                 break;
         if (i >= 0) {
-            INT Match = Service->Requests(i).unk_8;
+            INT Match = Service->Requests(i).Group.Query;
             TArray<INT> Data;
             Data.Empty(32);
             Data.AddItem(Match);

@@ -5,6 +5,7 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../math/core_math.h"
+#include "../object/field.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -28,48 +29,38 @@ struct FFrame
 inline FLOAT Square(FLOAT A) { return A * A; }
 
 class UFunction;
-class UClass;
 
-class UField
+class UClass : public UField {};
+
+// UObject::IsA
+inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-public:
-    BYTE unk_0[0x28];
-    UField *SuperField;
-};
-
+    for (UField *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+        if (TempClass == (UField *)SomeBase)
+            return 1;
+    return SomeBase == 0;
+}
 
 class AActor;
 
-class UObject
+class ULevel
 {
 public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result = 0);    // +0x10
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
+    BYTE unk_0[0x190];
+    DOUBLE TimeSeconds;
+};
+
+class ALevelInfo;
+class AController;
+
+class AActor : public UObject
+{
+public:
     virtual void VirtualSlot22();
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
-    virtual UBOOL VSlot26_Test(AActor *Other);                                     // +0x68
+    virtual UBOOL VSlot26_Test(AActor *Other);
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();
@@ -122,39 +113,7 @@ public:
     virtual void VirtualSlot76();
     virtual void VirtualSlot77();
     virtual void VirtualSlot78();
-    virtual AActor *GetViewTarget();                                               // +0x13c
-
-    INT Index;
-    UObject *HashNext;
-    FStateFrame *StateFrame;
-    BYTE unk_10[0x24 - 0x10];
-    UField *Class;
-
-    UBOOL IsA(UClass *SomeBase) const
-    {
-        for (UField *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
-            if (TempClass == (UField *)SomeBase)
-                return 1;
-        return SomeBase == 0;
-    }
-    UBOOL IsA_92b40(UClass *SomeBase);                  // RVA 0x92b40 (out-of-line copy)
-    UBOOL IsProbing(FName ProbeName);                   // RVA 0x40450
-    UFunction *FindFunctionChecked(FName InName, INT Global = 0);   // RVA 0x16830
-};
-
-class ULevel
-{
-public:
-    BYTE unk_0[0x190];
-    DOUBLE TimeSeconds;
-};
-
-class ALevelInfo;
-class AController;
-
-class AActor : public UObject
-{
-public:
+    virtual AActor *GetViewTarget();
     BYTE unk_28[0x80 - 0x28];
     FVector Location;
     BYTE unk_8c[0x100 - 0x8c];
@@ -239,7 +198,7 @@ UBOOL APawn::ShouldTrace(AActor *SourceActor, DWORD TraceFlags)
 {
     if (TraceFlags & 0x100)
         return 0;
-    if (bFlag2e8_27 && SourceActor && !SourceActor->IsA_92b40(&Unnamed_10cc1568))
+    if (bFlag2e8_27 && SourceActor && !SourceActor->IsKindOfClass(&Unnamed_10cc1568))
         return 0;
     if ((TraceFlags & 0x40) && SourceActor && !SourceActor->VSlot26_Test(this))
         return 0;
@@ -361,7 +320,7 @@ __declspec(noinline) UBOOL AController::LineOfSightTo(AActor *Other, INT bUseLOS
 
 // UObject::IsProbing (RVA 0x40450, published in core/string_right.cpp),
 // linked into the same image so the optimiser can see it does not write memory.
-__declspec(noinline) UBOOL UObject::IsProbing(FName ProbeName)
+__declspec(noinline) UBOOL UObject::IsProbing(FName ProbeName) const
 {
     return ProbeName.Index < 0x12c
         || ProbeName.Index >= 0x16c

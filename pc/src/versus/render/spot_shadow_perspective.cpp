@@ -1,5 +1,5 @@
-// spot_shadow_perspective.cpp -- the matrix of a spot light's perspective shadow map, in the
-// space of the viewer's own projection (Versus)
+// spot_shadow_perspective.cpp -- the matrix of a spot light's perspective shadow map, in the space
+// of the viewer's own projection
 #include "../math/core_perspective_matrix.h"
 
 #include "spot_shadow_setup.h"
@@ -17,12 +17,12 @@ inline FLOAT appAtan(FLOAT X) { return (FLOAT)atan(X); }
 #define min(a, b) (((a) < (b)) ? (a) : (b))
 #define max(a, b) (((a) > (b)) ? (a) : (b))
 
-// 0x13c2c0, name invented: the world-to-screen matrix of a viewer moved back by a distance that
+// name invented: the world-to-screen matrix of a viewer moved back by a distance that
 // depends on the angle between Direction and the view. Returns the cosine of that angle.
 FLOAT BuildBiasedProjection(FMatrix &Result, FSceneNode *SceneNode, const FVector &Direction,
                             const FPlane &Origin, INT SlideBack, INT /* not read, 0 */);
 
-// 0x13c040, name invented: the world-to-view matrix of a viewer at Eye that looks at Target.
+// name invented: the world-to-view matrix of a viewer at Eye that looks at Target.
 void MakeLookAtMatrix(FMatrix &Result, const FPlane &Eye, const FPlane &Target, const FVector &Up);
 
 // Project (name invented)

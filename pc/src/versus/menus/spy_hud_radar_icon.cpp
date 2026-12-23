@@ -1,8 +1,11 @@
+// spy_hud_radar_icon.cpp -- the spy's HUD page: one icon on the radar
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
 #include "../collision/level_trace_vector.h"
 
+// SpyHud::UpdateRadarIcon
 bool SpyHud::UpdateRadarIcon(FVector Location, FLOAT Sine, FLOAT Cosine, INT Team, INT Index)
 {
     switch (Team) {

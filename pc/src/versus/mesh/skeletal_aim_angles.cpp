@@ -1,6 +1,8 @@
-// Skeletal mesh instance: the aim angles of the bones, eased every tick toward a direction or back to rest.
-// Four angle pairs and two single angles sit at 0x2e0-0x304; the mode at 0x30c picks the one that tracks.
-// Function and field names are invented: the script classes do not name them.
+// skeletal_aim_angles.cpp -- the aim angles of the bones, eased every tick toward a direction or
+// back to rest
+// Four pairs of angles and two single ones. The aim mode picks the pair that tracks. The names of
+// the functions and members are invented.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
@@ -39,12 +41,12 @@ public:
     FLOAT TrackRate;                    // 0x350
     FLOAT RestRate;                     // 0x354
 
-    void __stdcall UpdateAimAngles();
+    void UpdateAimAngles();
     void TrackPitch(FLOAT Scale, FLOAT *Pitch, FLOAT MaxRate);
     void TrackDirection(FLOAT Scale, FLOAT *Yaw, FLOAT *Pitch, FLOAT MaxRate);
 };
 
-// 0xbdd60: moves an angle toward zero at the rest rate.
+// Moves an angle toward zero at the rest rate.
 void DecayToZero(FLOAT *Value, USkeletalMeshInstance *Owner)
 {
     if (*Value > 0.f) {
@@ -67,7 +69,7 @@ __forceinline void DecayToZeroRate(FLOAT *Value, FLOAT Rate, USkeletalMeshInstan
     }
 }
 
-// 0xbddd0: moves two angles toward zero so that both arrive together.
+// Moves two angles toward zero so that both arrive together.
 void DecayPairToZero(USkeletalMeshInstance *Owner, FLOAT *A, FLOAT *B)
 {
     FLOAT RateA = Owner->RestRate;
@@ -83,7 +85,7 @@ void DecayPairToZero(USkeletalMeshInstance *Owner, FLOAT *A, FLOAT *B)
     DecayToZeroRate(B, RateB, Owner);
 }
 
-// 0xbdf40: moves a pitch toward the pitch of the aim direction.
+// Moves a pitch toward the pitch of the aim direction.
 void USkeletalMeshInstance::TrackPitch(FLOAT Scale, FLOAT *Pitch, FLOAT MaxRate)
 {
     FLOAT Delta = appAsin(ClampInline(AimDirection.Z, -1.f, 1.f)) * Scale - *Pitch;
@@ -94,7 +96,7 @@ void USkeletalMeshInstance::TrackPitch(FLOAT Scale, FLOAT *Pitch, FLOAT MaxRate)
     *Pitch = ClampInline(Delta + *Pitch, Low, High);
 }
 
-// 0xbe020: turns a yaw and pitch pair toward the aim direction, relative to the base direction.
+// Turns a yaw and pitch pair toward the aim direction, relative to the base direction.
 void USkeletalMeshInstance::TrackDirection(FLOAT Scale, FLOAT *Yaw, FLOAT *Pitch, FLOAT MaxRate)
 {
     FLOAT RateYaw = MaxRate;
@@ -138,8 +140,8 @@ void USkeletalMeshInstance::TrackDirection(FLOAT Scale, FLOAT *Yaw, FLOAT *Pitch
     *Pitch = ClampInline(DeltaPitch + *Pitch, PitchLow, PitchHigh);
 }
 
-// 0xbe8a0: tracks the angles of the current mode and lets the others return to rest.
-void __stdcall USkeletalMeshInstance::UpdateAimAngles()
+// Tracks the angles of the current mode and lets the others return to rest.
+void USkeletalMeshInstance::UpdateAimAngles()
 {
     switch (AimMode) {
     case 0:
@@ -217,9 +219,8 @@ void __stdcall USkeletalMeshInstance::UpdateAimAngles()
 }
 
 // Scaffolding for the link, not part of the unit.
-extern void (__stdcall USkeletalMeshInstance::*GUpdateTaken)();
-void Driver_UpdateAimAngles(USkeletalMeshInstance *Instance)
+void Driver_UpdateAimAngles(USkeletalMeshInstance **Instances)
 {
-    GUpdateTaken = &USkeletalMeshInstance::UpdateAimAngles;
-    Instance->UpdateAimAngles();
+    Instances[0]->UpdateAimAngles();
+    Instances[1]->UpdateAimAngles();
 }

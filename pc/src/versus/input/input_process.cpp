@@ -1,10 +1,8 @@
-// UInput key preprocessing and binding dispatch (UInput vtable slots 24, 25).
+// input_process.cpp -- UInput key preprocessing and binding dispatch (UInput vtable slots 24, 25).
 #include "../build.h"
 #include "../../unreal_types.h"
-
-
-enum EInputKey { IK_None = 0 };
-enum EInputAction { IST_None = 0, IST_Press = 1, IST_Hold = 2, IST_Release = 3 };
+#include "../core/containers.h"
+#include "input_keys.h"
 
 class FOutputDevice;
 class UInput;
@@ -15,15 +13,6 @@ class FInputBindingHandler
 public:
     virtual void Unknown0();
     virtual void Execute(UInput *Input);
-};
-
-template <class T> struct TArray
-{
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
 };
 
 class UInput
@@ -39,6 +28,7 @@ public:
     virtual UBOOL Process(FOutputDevice &Ar, EInputKey iKey, EInputAction State, FLOAT Delta);
 };
 
+// UInput::PreProcess
 UBOOL UInput::PreProcess(EInputKey iKey, EInputAction State, FLOAT Delta)
 {
     switch (State)
@@ -59,6 +49,7 @@ UBOOL UInput::PreProcess(EInputKey iKey, EInputAction State, FLOAT Delta)
     return 1;
 }
 
+// UInput::Process
 UBOOL UInput::Process(FOutputDevice &Ar, EInputKey iKey, EInputAction State, FLOAT Delta)
 {
     TArray<FInputBindingHandler *> &List = Bindings[iKey];

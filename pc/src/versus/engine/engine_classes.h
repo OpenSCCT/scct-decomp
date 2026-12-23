@@ -5,7 +5,7 @@
 #include "../build.h"
 #include "../actor/actor.h"
 #include "../object/commandlet.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "interaction.h"
 #include "../object/object_unmerged.h"
 #include "../actor/pawn.h"
@@ -179,7 +179,6 @@ public:
     virtual ~AInternetInfo();
 };
 
-
 // Engine.LevelSummary: 0x50 bytes, 22 virtual functions
 class ULevelSummary : public UObject {
 public:
@@ -333,6 +332,7 @@ public:
 };
 
 #include "../core/global_temp_objects.h"
+#include "interactions.h"
 
 // Engine.Polys: 0x38 bytes, 22 virtual functions
 class UPolys : public UObject {
@@ -341,15 +341,6 @@ public:
 
     TArray<class FPoly> Element;
     BYTE                   unk_34[0x4];
-};
-
-class UInteractionMaster : public UInteractions {
-public:
-    virtual ~UInteractionMaster();
-
-    BYTE                  unk_28[0xc];
-    TArrayNoInit<class UInteraction *> GlobalInteractions;
-    BYTE                  unk_40[0x4];
 };
 
 // Engine.MeshInstance: 0x50 bytes, 71 virtual functions
@@ -410,7 +401,6 @@ public:
 
 #include "../canvas/canvas_materials.h"
 
-
 // Engine.TexCoordMaterial: 0x54 bytes, 35 virtual functions
 class UTexCoordMaterial : public URenderedMaterial {
 public:
@@ -434,8 +424,6 @@ public:
 
     BYTE unk_4c[0xc];
 };
-
-
 
 // Engine.ConstantMaterial: 0x4c bytes, 36 virtual functions
 class UConstantMaterial : public URenderedMaterial {
@@ -711,20 +699,12 @@ public:
 };
 
 #include "../materials/shadow_bitmap_material.h"
+#include "../mesh/anim_notify.h"
 
 // Engine.Animation: 0x28 bytes, 22 virtual functions
 class UAnimation : public UObject {
 public:
     virtual ~UAnimation();
-};
-
-// Engine.AnimNotify: 0x2c bytes, 23 virtual functions
-class UAnimNotify : public UObject {
-public:
-    virtual ~UAnimNotify();
-    virtual void VirtualSlot22();
-
-    BYTE unk_28[0x4];
 };
 
 // Engine.AnimNotify_Effect: 0x68 bytes, 23 virtual functions
@@ -757,20 +737,6 @@ public:
     virtual ~UAnimNotify_StopSound();
 
     BYTE unk_2c[0x4];
-};
-
-// Engine.AnimNotify_Script: 0x30 bytes, 23 virtual functions
-class UAnimNotify_Script : public UAnimNotify {
-public:
-    virtual ~UAnimNotify_Script();
-
-    BYTE unk_2c[0x4];
-};
-
-// Engine.AnimNotify_Scripted: 0x2c bytes, 23 virtual functions
-class UAnimNotify_Scripted : public UAnimNotify {
-public:
-    virtual ~UAnimNotify_Scripted();
 };
 
 // Engine.SparkEmitter: 0x424 bytes, 32 virtual functions

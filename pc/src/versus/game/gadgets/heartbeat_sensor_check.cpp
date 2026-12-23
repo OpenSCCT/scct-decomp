@@ -9,21 +9,12 @@
 #include "../../core/name.h"
 #include "../../core/output_device.h"
 #include "../../math/core_math.h"
+#include "../../core/containers.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
 template <class T> inline T Square(const T A) { return A * A; }
-
-template <class T> class TArray {
-public:
-    T  *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
 
 class UObject;
 class UStruct;

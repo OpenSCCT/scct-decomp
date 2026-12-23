@@ -3,6 +3,7 @@
 #include "../../unreal_types.h"
 #include "../core/app_memzero.h"
 #include "../core/memory_allocator.h"
+#include "mesh_animation_data.h"
 
 #define TEXT(Text) L##Text
 
@@ -24,16 +25,8 @@ struct FAnimationRecord {
     FLOAT unk_28;
 };
 
-class UMeshAnimation {
-public:
-    void VirtualSlot23();
-
-    BYTE unk_0[0x50];
-    FAnimationRecord *unk_50;
-};
-
 // UMeshAnimation, virtual slot 23: makes the record at +0x50 with a rate of one.
-void UMeshAnimation::VirtualSlot23()
+void UMeshAnimation::CreateRecord()
 {
     if (!unk_50) {
         unk_50 = new(TEXT("new")) FAnimationRecord;
@@ -43,4 +36,4 @@ void UMeshAnimation::VirtualSlot23()
 }
 
 // Scaffolding for the link, not part of the unit.
-void (UMeshAnimation::*GDriverSlot23)() = &UMeshAnimation::VirtualSlot23;
+void (UMeshAnimation::*GDriverSlot23)() = &UMeshAnimation::CreateRecord;

@@ -13,6 +13,12 @@
 #include "engine_globals.h"
 #include "../core/mem_cache.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../object/subsystem.h"
+#include "../object/system_object.h"
+#include "../sound/audio_subsystem.h"
+#include "../service/matchmaking_subsystem.h"
+#include "../object/subsystem_construct.h"
 
 typedef unsigned __int64 QWORD;
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR* S);
@@ -32,30 +38,7 @@ template<class T> inline FArchive& operator<<(FArchive& Ar, T*& Res)
 inline void appFree(void* Original) { GMalloc->Free(Original); }
 inline void operator delete(void* Ptr) { appFree(Ptr); }
 
-class FString
-{
-public:
-    TCHAR* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FString();                                    // RVA 0x48b0
-    const TCHAR* operator*() const;
-    static FString Printf(const TCHAR* Fmt, ...);  // RVA 0x11b20
-};
-extern const TCHAR GNullString[];                  // L"" (stand-in use only)
-inline const TCHAR* FString::operator*() const { return ArrayNum ? Data : GNullString; }
-
 UBOOL ParseCommand(const TCHAR** Stream, const TCHAR* Match);
-
-class USubsystem : public UObject, public FExec
-{
-public:
-    virtual void VirtualSlot22();
-virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-};
 
 class UViewport : public UObject, public FOutputDevice
 {
@@ -106,7 +89,7 @@ __declspec(noinline) UBOOL FMemCache::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
     return 0;
 }
 
-extern USubsystem* GPlatformInfo;        // retail 0x10c946cc
+extern USystem* GSys;        // retail 0x10c946cc
 
 // Object at retail 0x10c8bbf8.
 class FStatGraph
@@ -126,17 +109,21 @@ public:
     }
 };
 
-class UGameEngine : public USubsystem
+class UGameEngine : public USubsystem, public FExec
 {
 public:
     UObject*    Cylinder;                          // 0x2c
     UClient*    Client;                            // 0x30
-    USubsystem* Field34;                           // 0x34
+    UAudioSubsystem* Audio;                        // 0x34
     UObject*    Field38;                           // 0x38
     DWORD       Field3C;                           // 0x3c
-    USubsystem* Field40;                           // 0x40
+    UMatchmakingSubsystem* Matchmaking;                       // 0x40
     UObject*    Field44;                           // 0x44
 
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
     virtual void Flush(UBOOL AllowPrecache);       // slot 27 (0x6c)
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();
@@ -150,7 +137,7 @@ public:
 // UEngine::Exec
 UBOOL UGameEngine::Exec(const TCHAR* Cmd, FOutputDevice& Ar)
 {
-    if (GPlatformInfo && GPlatformInfo->Exec(Cmd, Ar))
+    if (GSys && GSys->Exec(Cmd, Ar))
         return 1;
     if (UObject::StaticExec(Cmd, Ar))
         return 1;
@@ -160,9 +147,9 @@ UBOOL UGameEngine::Exec(const TCHAR* Cmd, FOutputDevice& Ar)
         return 1;
     if (Client && Client->Exec(Cmd, Ar))
         return 1;
-    if (Field34 && Field34->Exec(Cmd, Ar))
+    if (Audio && Audio->Exec(Cmd, Ar))
         return 1;
-    if (Field40 && Field40->Exec(Cmd, Ar))
+    if (Matchmaking && Matchmaking->Exec(Cmd, Ar))
         return 1;
     if (GStatGraph && GStatGraph->Exec(Cmd, Ar))
         return 1;
@@ -198,6 +185,6 @@ INT Driver_Exec(void* Mem, UGameEngine* E, const TCHAR* Cmd, FOutputDevice* Ar)
     Escape(&GCache);
     Escape(&GStatGraph);
     Escape(&GExec);
-    Escape(&GPlatformInfo);
+    Escape(&GSys);
     return ((FExec*)E)->Exec(Cmd, *Ar);
 }

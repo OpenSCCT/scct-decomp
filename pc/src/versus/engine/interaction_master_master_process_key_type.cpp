@@ -16,74 +16,36 @@
 #include "../core/memory_allocator.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_construct.h"
+#include "interactions.h"
 
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 
-class FArray
+template<class T> __declspec(noinline) TArray<T>::TArray(const TArray& Other)
+    : FArray(Other.ArrayNum, sizeof(T))
 {
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);           // RVA 0x44e0
-    INT Num() const { return ArrayNum; }
-    void Empty(INT ElementSize, INT Slack = 0);    // RVA 0x4550
-    void Remove(INT Index, INT Count, INT ElementSize); // RVA 0x119c0
-    FArray() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-protected:
-    FArray(INT InNum, INT ElementSize)
-        : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        Data = ArrayMax ? GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor") : 0;
-    }
-};
+    ArrayNum = 0;
+    for (INT i = 0; i < Other.ArrayNum; i++)
+        new(&((T*)Data)[FArray::Add(1, sizeof(T))]) T(((T*)Other.Data)[i]);
+}
 
-template<class T> class TArray : public FArray
+template<class T> __declspec(noinline) TArray<T>::~TArray()
 {
-public:
-    TArray() {}
-    // RVA 0x10ff00 (this on the stack, Other in EBX): stand-in body.
-    __declspec(noinline) TArray(const TArray& Other)
-        : FArray(Other.ArrayNum, sizeof(T))
+    FArray::Remove(0, ArrayNum, sizeof(T));
+}
+
+template<class T> __declspec(noinline) TArray<T>& TArray<T>::operator=(const TArray& Other)
+{
+    if (this != &Other)
     {
-        ArrayNum = 0;
+        FArray::Empty(sizeof(T), Other.ArrayNum);
         for (INT i = 0; i < Other.ArrayNum; i++)
-            new(&((T*)Data)[Add(1, sizeof(T))]) T(((T*)Other.Data)[i]);
+            new(&((T*)Data)[FArray::Add(1, sizeof(T))]) T(((T*)Other.Data)[i]);
     }
-    // RVA 0x17bf30 (this on the stack): stand-in body.
-    __declspec(noinline) ~TArray()
-    {
-        Remove(0, ArrayNum, sizeof(T));
-    }
-    // RVA 0x1100b0 (this in ESI, Other in EDI): stand-in body.
-    __declspec(noinline) TArray& operator=(const TArray& Other)
-    {
-        if (this != &Other)
-        {
-            Empty(sizeof(T), Other.ArrayNum);
-            for (INT i = 0; i < Other.ArrayNum; i++)
-                new(&((T*)Data)[Add(1, sizeof(T))]) T(((T*)Other.Data)[i]);
-        }
-        return *this;
-    }
-    T& operator()(INT i) { return ((T*)Data)[i]; }
-};
-
-class FString : public FArray
-{
-public:
-    FString() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
-    ~FString();                                    // RVA 0x48b0
-    FString& operator=(const FString& Other);      // RVA 0x4800
-    static FString Printf(const TCHAR* Fmt, ...);  // RVA 0x11b20
-};
+    return *this;
+}
 
 struct FFrame;
 class UFunction;
@@ -110,21 +72,6 @@ struct FFrame
 
 class UCanvas;
 
-class UInteraction : public UObject
-{
-public:
-    virtual void VirtualSlot22();
-DWORD bActive:1;                               // 0x28
-    DWORD bVisible:1;
-    DWORD bRequiresTick:1;
-    DWORD bNativeEvents:1;
-    virtual UBOOL NativeKeyType(BYTE& iKey, TCHAR Unicode);              // 0x5c
-    virtual UBOOL NativeKeyEvent(BYTE& iKey, BYTE& State, FLOAT Delta);  // 0x60
-    virtual void NativeTick(FLOAT DeltaTime);                            // 0x64
-    virtual void NativePreRender(UCanvas* Canvas);                       // 0x68
-    virtual void NativePostRender(UCanvas* Canvas);                      // 0x6c
-};
-
 class UViewport : public UObject
 {
 public:
@@ -147,83 +94,60 @@ DWORD Field28;
 
 // Strings live in writable .data in retail.
 
-enum EInputKey { IK_Left = 0x25, IK_Up = 0x26, IK_Right = 0x27, IK_Down = 0x28,
-                 IK_AxisHorizontal = 0xf0, IK_AxisVertical = 0xf1 }; // 0xf0/0xf1: names assumed
-enum EInputAction { IST_None = 0 };
-
-class UInteractions : public UObject
+// RVA 0x1103e0 (this on the stack): stand-in body
+__declspec(noinline) UBOOL UInteractionMaster::eventProcess_KeyType(TArray<UInteraction*> InteractionArray, BYTE& Key, const FString& Unicode)
 {
-public:
-    virtual void VirtualSlot22();
-};
+    struct FKeyTypeParms { TArray<UInteraction*> InteractionArray; BYTE Key; FString Unicode; UBOOL ReturnValue; } Parms;
+    Parms.ReturnValue = 0;
+    Parms.InteractionArray = InteractionArray;
+    Parms.Key = Key;
+    Parms.Unicode = Unicode;
+    ProcessEvent(FindFunctionChecked(FName(NAME_Process_KeyType)), &Parms);
+    Key = Parms.Key;
+    return Parms.ReturnValue;
+}
 
-class UInteractionMaster : public UInteractions
+// RVA 0x110310 (this on the stack): stand-in body
+__declspec(noinline) UBOOL UInteractionMaster::eventProcess_KeyEvent(TArray<UInteraction*> InteractionArray, BYTE& Key, BYTE& Action, FLOAT Delta)
 {
-public:
-    virtual void VirtualSlot22();
-UClient* Client;                               // 0x28
-    UInteraction* BaseMenu;                        // 0x2c
-    UInteraction* Console;                         // 0x30
-    TArray<UInteraction*> GlobalInteractions;      // 0x34
+    struct FKeyEventParms { TArray<UInteraction*> InteractionArray; BYTE Key; BYTE Action; FLOAT Delta; UBOOL ReturnValue; } Parms;
+    Parms.ReturnValue = 0;
+    Parms.InteractionArray = InteractionArray;
+    Parms.Key = Key;
+    Parms.Action = Action;
+    Parms.Delta = Delta;
+    ProcessEvent(FindFunctionChecked(FName(NAME_Process_KeyEvent)), &Parms);
+    Key = Parms.Key;
+    Action = Parms.Action;
+    return Parms.ReturnValue;
+}
 
-    void execTravel(FFrame& Stack, RESULT_DECL);
-    UBOOL MasterProcessKeyType(EInputKey iKey, TCHAR Unicode);
-    UBOOL MasterProcessKeyEvent(EInputKey iKey, EInputAction State, FLOAT Delta);
-    void MasterProcessTick(FLOAT DeltaTime);
-    void MasterProcessPreRender(UCanvas* Canvas);
-    void MasterProcessPostRender(UCanvas* Canvas);
+// RVA 0x110260 (this on the stack): stand-in body
+__declspec(noinline) void UInteractionMaster::eventProcess_Tick(TArray<UInteraction*> InteractionArray, FLOAT DeltaTime)
+{
+    struct FTickParms { TArray<UInteraction*> InteractionArray; FLOAT DeltaTime; } Parms;
+    Parms.InteractionArray = InteractionArray;
+    Parms.DeltaTime = DeltaTime;
+    ProcessEvent(FindFunctionChecked(FName(NAME_Process_Tick)), &Parms);
+}
 
-    // RVA 0x1103e0 (this on the stack): stand-in body.
-    __declspec(noinline) UBOOL eventProcess_KeyType(TArray<UInteraction*> InteractionArray, BYTE& Key, const FString& Unicode)
-    {
-        struct { TArray<UInteraction*> InteractionArray; BYTE Key; FString Unicode; UBOOL ReturnValue; } Parms;
-        Parms.ReturnValue = 0;
-        Parms.InteractionArray = InteractionArray;
-        Parms.Key = Key;
-        Parms.Unicode = Unicode;
-        ProcessEvent(FindFunctionChecked(FName(NAME_Process_KeyType)), &Parms);
-        Key = Parms.Key;
-        return Parms.ReturnValue;
-    }
-    // RVA 0x110310 (this on the stack): stand-in body.
-    __declspec(noinline) UBOOL eventProcess_KeyEvent(TArray<UInteraction*> InteractionArray, BYTE& Key, BYTE& Action, FLOAT Delta)
-    {
-        struct { TArray<UInteraction*> InteractionArray; BYTE Key; BYTE Action; FLOAT Delta; UBOOL ReturnValue; } Parms;
-        Parms.ReturnValue = 0;
-        Parms.InteractionArray = InteractionArray;
-        Parms.Key = Key;
-        Parms.Action = Action;
-        Parms.Delta = Delta;
-        ProcessEvent(FindFunctionChecked(FName(NAME_Process_KeyEvent)), &Parms);
-        Key = Parms.Key;
-        Action = Parms.Action;
-        return Parms.ReturnValue;
-    }
-    // RVA 0x110260 (this on the stack): stand-in body.
-    __declspec(noinline) void eventProcess_Tick(TArray<UInteraction*> InteractionArray, FLOAT DeltaTime)
-    {
-        struct { TArray<UInteraction*> InteractionArray; FLOAT DeltaTime; } Parms;
-        Parms.InteractionArray = InteractionArray;
-        Parms.DeltaTime = DeltaTime;
-        ProcessEvent(FindFunctionChecked(FName(NAME_Process_Tick)), &Parms);
-    }
-    // RVA 0x1101b0 (this on the stack): stand-in body.
-    __declspec(noinline) void eventProcess_PreRender(TArray<UInteraction*> InteractionArray, UCanvas* Canvas)
-    {
-        struct { TArray<UInteraction*> InteractionArray; UCanvas* Canvas; } Parms;
-        Parms.InteractionArray = InteractionArray;
-        Parms.Canvas = Canvas;
-        ProcessEvent(FindFunctionChecked(FName(NAME_Process_PreRender)), &Parms);
-    }
-    // RVA 0x110100 (this on the stack): stand-in body.
-    __declspec(noinline) void eventProcess_PostRender(TArray<UInteraction*> InteractionArray, UCanvas* Canvas)
-    {
-        struct { TArray<UInteraction*> InteractionArray; UCanvas* Canvas; } Parms;
-        Parms.InteractionArray = InteractionArray;
-        Parms.Canvas = Canvas;
-        ProcessEvent(FindFunctionChecked(FName(NAME_Process_PostRender)), &Parms);
-    }
-};
+// RVA 0x1101b0 (this on the stack): stand-in body
+__declspec(noinline) void UInteractionMaster::eventProcess_PreRender(TArray<UInteraction*> InteractionArray, UCanvas* Canvas)
+{
+    struct FPreRenderParms { TArray<UInteraction*> InteractionArray; UCanvas* Canvas; } Parms;
+    Parms.InteractionArray = InteractionArray;
+    Parms.Canvas = Canvas;
+    ProcessEvent(FindFunctionChecked(FName(NAME_Process_PreRender)), &Parms);
+}
+
+// RVA 0x110100 (this on the stack): stand-in body
+__declspec(noinline) void UInteractionMaster::eventProcess_PostRender(TArray<UInteraction*> InteractionArray, UCanvas* Canvas)
+{
+    struct FPostRenderParms { TArray<UInteraction*> InteractionArray; UCanvas* Canvas; } Parms;
+    Parms.InteractionArray = InteractionArray;
+    Parms.Canvas = Canvas;
+    ProcessEvent(FindFunctionChecked(FName(NAME_Process_PostRender)), &Parms);
+}
 
 // RVA 0x10f940
 void UInteractionMaster::execTravel(FFrame& Stack, RESULT_DECL)
@@ -266,9 +190,9 @@ UBOOL UInteractionMaster::MasterProcessKeyEvent(EInputKey iKey, EInputAction Sta
 {
     BYTE Key = iKey;
     BYTE Action = State;
-    if (Key == IK_AxisHorizontal)
+    if (Key == IK_JoyX)
         Key = (Delta < 0.0f) ? IK_Left : IK_Right;
-    else if (Key == IK_AxisVertical)
+    else if (Key == IK_JoyY)
         Key = (Delta < 0.0f) ? IK_Down : IK_Up;
     if (eventProcess_KeyEvent(GlobalInteractions, Key, Action, Delta))
         return 1;

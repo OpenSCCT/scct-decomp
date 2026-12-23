@@ -1,6 +1,6 @@
 // ubi_client_room_found.cpp -- the service describes a room to the ubi.com client
 //
-// Class, method and constant names are ours. The events are numbered: nothing names them.
+// Class, method and constant names are ours.
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client_events.h"
 #include "gameservice_subsystem.h"
@@ -21,7 +21,7 @@ void FUbiClient::RoomFound(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId,
                            INT InfoSize, INT MaxPlayers, INT NumPlayers, INT Q, INT R,
                            const ANSICHAR *Address, const ANSICHAR *LocalAddress, INT Port)
 {
-    if (Stats.unk_8[0] == RoomId && Stats.unk_8[2] == LobbyId) {
+    if (Stats.FriendRoom.Room == RoomId && Stats.FriendRoom.Lobby == LobbyId) {
         Rooms.Init();
         Rooms.RemoveAll();
         FRoomNode *Node = Rooms.Begin();
@@ -40,14 +40,14 @@ void FUbiClient::RoomFound(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId,
         appStrncpy(Node->LocalAddressText, appFromAnsi(LocalAddress, 0), ROOM_ADDRESS_LENGTH);
         if (Info && InfoSize)
             appMemcpy(&Node->Ping, Info, Min(InfoSize, ROOM_INFO_SIZE));
-        Node->unk_4 = Stats.unk_8[1];
-        Node->RoomId = Stats.unk_8[2];
-        Node->GroupId = Stats.unk_8[0];
+        Node->GroupId = Stats.FriendRoom.Group;
+        Node->LobbyId = Stats.FriendRoom.Lobby;
+        Node->RoomId = Stats.FriendRoom.Room;
         appStrncpy(Node->Name, appFromAnsi(Name, 0), ROOM_NAME_LENGTH);
-        Owner->Matches.Reset();
+        ResetArray(Owner->Matches);
         Owner->Matches.AddItem(*Node);
-        Owner->NotifyOnLineEvent(0x20);
-    } else if (Stats.unk_38[0] == RoomId && Stats.unk_38[2] == LobbyId) {
+        Owner->NotifyOnLineEvent(EVTLIVE_FRIEND_MATCHFOUND);
+    } else if (Stats.InviteRoom.Room == RoomId && Stats.InviteRoom.Lobby == LobbyId) {
         FriendRooms.Init();
         FriendRooms.RemoveAll();
         FRoomNode *Node = FriendRooms.Begin();
@@ -66,20 +66,20 @@ void FUbiClient::RoomFound(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId,
         appStrncpy(Node->LocalAddressText, appFromAnsi(LocalAddress, 0), ROOM_ADDRESS_LENGTH);
         if (Info && InfoSize)
             appMemcpy(&Node->Ping, Info, Min(InfoSize, ROOM_INFO_SIZE));
-        Node->unk_4 = Stats.unk_38[1];
-        Node->RoomId = Stats.unk_38[2];
-        Node->GroupId = Stats.unk_38[0];
+        Node->GroupId = Stats.InviteRoom.Group;
+        Node->LobbyId = Stats.InviteRoom.Lobby;
+        Node->RoomId = Stats.InviteRoom.Room;
         appStrncpy(Node->Name, appFromAnsi(Name, 0), ROOM_NAME_LENGTH);
-        Owner->Matches.Reset();
+        ResetArray(Owner->Matches);
         Owner->Matches.AddItem(*Node);
-        Owner->NotifyOnLineEvent(0x6a);
+        Owner->NotifyOnLineEvent(EVTGS_INVITE_MATCHFOUND);
     }
     INT Lobby = FindLobby(LobbyId, GroupId);
     if (Lobby == -1)
         return;
     for (FRoomNode *Node = (*Lobbies)(Lobby).Rooms.Begin();
          Node != (*Lobbies)(Lobby).Rooms.End(); Node = Node->Next) {
-        if (Node->GroupId == RoomId) {
+        if (Node->RoomId == RoomId) {
             Node->Flags = Flags;
             if (Node->bDedicated) {
                 Node->MaxPlayers = MaxPlayers - 1;
@@ -93,17 +93,17 @@ void FUbiClient::RoomFound(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId,
             appStrncpy(Node->Version, appFromAnsi(Version, 0), ROOM_NAME_LENGTH);
             appStrncpy(Node->AddressText, appFromAnsi(Address, 0), ROOM_ADDRESS_LENGTH);
             appStrncpy(Node->LocalAddressText, appFromAnsi(LocalAddress, 0), ROOM_ADDRESS_LENGTH);
-            bEvents[1] = 1;
+            bListChanged[UBILIST_Rooms] = 1;
             if (Info && InfoSize) {
                 INT Ping = Node->Ping;
                 appMemcpy(&Node->Ping, Info, Min(InfoSize, ROOM_INFO_SIZE));
                 Node->Ping = Ping;
             }
             ((FRoomDirectory *)Owner)->UpdateRoom(Node, 0);
-            if (Room.GroupId == RoomId) {
-                BYTE bJoined = Room.unk_410;
+            if (Room.RoomId == RoomId) {
+                BYTE bWasValid = Room.bValid;
                 Room = *Node;
-                Room.unk_410 = bJoined;
+                Room.bValid = bWasValid;
             }
             return;
         }

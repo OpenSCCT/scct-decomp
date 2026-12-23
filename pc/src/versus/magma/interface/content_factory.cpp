@@ -1,5 +1,4 @@
-// w4_item_0113.cpp -- Versus Magma interface factories, localization, and color helpers
-// (RVA 0x154140-0x154472)
+// content_factory.cpp -- Versus Magma interface factories, localization, and color helpers
 
 #include "../../build.h"
 #include "../../../unreal_types.h"
@@ -57,7 +56,7 @@ FMagmaColor FMagmaColor::operator*(const FMagmaColor &Other) const
     return FMagmaColor(B * Other.B, G * Other.G, R * Other.R, A * Other.A);
 }
 
-// Scaffolding for the LTCG link, not part of the unit.
+// Scaffolding for the link, not part of the unit.
 void Escape(void *);
 void Driver_154450(FMagmaColor *Out, const FMagmaColor *A, const FMagmaColor *B, INT Mode)
 {

@@ -1,6 +1,6 @@
 // ubi_client_room_removed.cpp -- the ubi.com client learns that a room is gone
 //
-// Class, method and constant names are ours. The events are numbered: nothing names them.
+// Class, method and constant names are ours.
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client_events.h"
 #include "../core/array_iterator.h"
@@ -13,17 +13,17 @@ void FUbiClient::RoomRemoved(INT RoomId, INT LobbyId)
         if (LobbyId == GetLobbyId()) {
             FRoomNode *Node = (*Lobbies)(CurrentLobby).Rooms.Begin();
             while (Node != (*Lobbies)(CurrentLobby).Rooms.End()) {
-                if (Node->GroupId == RoomId) {
+                if (Node->RoomId == RoomId) {
                     ((FRoomDirectory *)Owner)->UpdateRoom(Node, 1);
-                    if (Room.unk_410 && Room.GroupId == RoomId && Room.RoomId == LobbyId) {
-                        if (State == 4)
+                    if (Room.bValid && Room.RoomId == RoomId && Room.LobbyId == LobbyId) {
+                        if (State == UBISTATE_Hosting)
                             CheckWaitingCDKeys();
                         ResetAddressQueries();
-                        Room.unk_410 = 0;
-                        State = 0;
+                        Room.bValid = 0;
+                        State = UBISTATE_None;
                         LeaveRoom();
-                        Players.Reset();
-                        Owner->NotifyMatchEvent(0x16);
+                        ResetArray(Players);
+                        Owner->NotifyMatchEvent(EVTLIVE_MATCH_TERMINATED);
                     }
                     Pinger.RemoveRoom(Node);
                     (*Lobbies)(CurrentLobby).Rooms.Remove(Node);
@@ -32,7 +32,7 @@ void FUbiClient::RoomRemoved(INT RoomId, INT LobbyId)
                 Node = Node->Next;
             }
         }
-        if (!unk_82c) {
+        if (!bInRoom) {
             for (TArrayIterator<FUbiLobby> Lobby(*Lobbies); Lobby.IsValid(); Lobby.Next()) {
                 if (Lobby->GroupId == RoomId && Lobby->LobbyId == LobbyId) {
                     INT i = Lobby.GetIndex();
@@ -44,12 +44,12 @@ void FUbiClient::RoomRemoved(INT RoomId, INT LobbyId)
                         WantedLobby--;
                     if (i == CurrentLobby) {
                         CurrentLobby = -1;
-                        Owner->NotifyMatchEvent(0x63);
+                        Owner->NotifyMatchEvent(EVTGS_LOBBY_LOGOUT);
                         if (Lobbies->Num() > 1)
                             JoinLobby(0);
                     } else if (i == WantedLobby) {
                         WantedLobby = -1;
-                        Owner->NotifyMatchEvent(0x63);
+                        Owner->NotifyMatchEvent(EVTGS_LOBBY_LOGOUT);
                     }
                     return;
                 }

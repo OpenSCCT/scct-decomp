@@ -1,9 +1,7 @@
-// Work item 0356: FSceneNode copy constructor / Project / Deproject (Engine, UnRender),
-// and a neighbouring 64-slot table class (neutral name UnnamedTable_112e30).
+// scene_node_project.cpp --
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
-
 
 void *operator new(unsigned int Size);
 class UViewport;
@@ -37,20 +35,20 @@ FLOAT FMatrix::Determinant() const
 class FSceneNode
 {
 public:
-    UViewport *Viewport;          // +0x04
-    FRenderTarget *RenderTarget;  // +0x08
-    FSceneNode *Parent;           // +0x0c
-    INT Recursion;                // +0x10
-    FMatrix WorldToCamera;        // +0x14
-    FMatrix CameraToWorld;        // +0x54
-    FMatrix CameraToScreen;       // +0x94
-    FMatrix ScreenToCamera;       // +0xd4
-    FMatrix WorldToScreen;        // +0x114
-    FMatrix ScreenToWorld;        // +0x154
-    FVector ViewOrigin;           // +0x194
-    FVector CameraX;              // +0x1a0
-    FVector CameraY;              // +0x1ac
-    FLOAT Determinant;            // +0x1b8
+    UViewport *Viewport;            // +0x04
+    FRenderTarget *RenderTarget;    // +0x08
+    FSceneNode *Parent;             // +0x0c
+    INT Recursion;                  // +0x10
+    FMatrix WorldToCamera;          // +0x14
+    FMatrix CameraToWorld;          // +0x54
+    FMatrix CameraToScreen;         // +0x94
+    FMatrix ScreenToCamera;         // +0xd4
+    FMatrix WorldToScreen;          // +0x114
+    FMatrix ScreenToWorld;          // +0x154
+    FVector ViewOrigin;             // +0x194
+    FVector CameraX;                // +0x1a0
+    FVector CameraY;                // +0x1ac
+    FLOAT Determinant;              // +0x1b8
 
     FSceneNode(FSceneNode *InParent);
     virtual ~FSceneNode() {}
@@ -58,10 +56,9 @@ public:
     FVector Deproject(const FPlane &Screen);
 };
 
-// Child FSceneNode constructor, also used by the level-scene caller at 0x115530.
 #include "scene_child.inl"
 
-// 0x112d60
+// FSceneNode::Project
 FPlane FSceneNode::Project(const FVector &Point)
 {
     FPlane Result = WorldToScreen.TransformFPlane(FPlane(Point, 1.0f));
@@ -69,61 +66,60 @@ FPlane FSceneNode::Project(const FVector &Point)
     return FPlane(Result.X * RHW, Result.Y * RHW, Result.Z * RHW, Result.W);
 }
 
-// 0x112dd0 (near: the final FVector copy goes through ecx instead of esi)
+// FSceneNode::Deproject
 __declspec(noinline) FVector FSceneNode::Deproject(const FPlane &Screen)
 {
     return ScreenToWorld.TransformFPlane(FPlane(Screen.X * Screen.W, Screen.Y * Screen.W, Screen.Z * Screen.W, Screen.W));
 }
 
-// Neutral names: vtable 0x10c03724; 64 entries of 24 bytes, then 64 INTs.
-struct UnnamedEntry_112e30
+struct FCoronaEntry
 {
     INT A, B, C, D, E, F;
-    UnnamedEntry_112e30() { A = 0; B = 0; C = 0; D = 0; E = 0; F = 0; }
+    FCoronaEntry() { A = 0; B = 0; C = 0; D = 0; E = 0; F = 0; }
 };
 
 extern "C" void *memset(void *Dest, int C, unsigned int Count);
 #pragma intrinsic(memset)
 inline void appMemzero(void *Dest, INT Count) { memset(Dest, 0, Count); }
 
-class UnnamedTable_112e30
+class FCoronaActorTable
 {
 public:
-    UnnamedEntry_112e30 Entries[64];  // +0x004
-    INT Items[64];                    // +0x604
-    INT Value704;                     // +0x704
-    INT Value708;                     // +0x708
-    INT Value70C;                     // +0x70c
-    INT Value710;                     // +0x710
-    INT Count;                        // +0x714
+    FCoronaEntry Entries[64];   // +0x004
+    INT Items[64];              // +0x604
+    INT unk_704;                // +0x704
+    INT unk_708;                // +0x708
+    INT unk_70c;                // +0x70c
+    INT unk_710;                // +0x710
+    INT Count;                  // +0x714
 
-    UnnamedTable_112e30();
-    virtual ~UnnamedTable_112e30() {}
+    FCoronaActorTable();
+    virtual ~FCoronaActorTable() {}
     void Reset();
     void AddItem(INT Item);
 };
 
-// 0x112e30
-__declspec(noinline) UnnamedTable_112e30::UnnamedTable_112e30()
+// FCoronaActorTable::FCoronaActorTable
+__declspec(noinline) FCoronaActorTable::FCoronaActorTable()
 {
     Reset();
 }
 
 // 0x112e60. Retail inlines UE2's inline-asm appMemzero (UnVcWin32.h); this C memset
 // version is a near miss kept within the brief's no-asm rule.
-__declspec(noinline) void UnnamedTable_112e30::Reset()
+__declspec(noinline) void FCoronaActorTable::Reset()
 {
-    Value70C = 0;
-    Value704 = 0;
-    Value708 = 0;
-    Value710 = 0;
+    unk_70c = 0;
+    unk_704 = 0;
+    unk_708 = 0;
+    unk_710 = 0;
     Count = 0;
     appMemzero(Entries, sizeof(Entries));
     appMemzero(Items, sizeof(Items));
 }
 
-// 0x112ef0
-void UnnamedTable_112e30::AddItem(INT Item)
+// FCoronaActorTable::AddItem
+void FCoronaActorTable::AddItem(INT Item)
 {
     INT Num = Count;
     INT i;
@@ -140,17 +136,18 @@ void UnnamedTable_112e30::AddItem(INT Item)
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-class FDerivedSceneNode_115530 : public FSceneNode
+class FTestSceneNode : public FSceneNode
 {
 public:
     INT Extra1BC, Extra1C0, Extra1C4, Extra1C8;
-    FDerivedSceneNode_115530(FSceneNode *InParent, INT InExtra);
+    FTestSceneNode(FSceneNode *InParent, INT InExtra);
 };
-FDerivedSceneNode_115530::FDerivedSceneNode_115530(FSceneNode *InParent, INT InExtra)
+// FTestSceneNode::FTestSceneNode
+FTestSceneNode::FTestSceneNode(FSceneNode *InParent, INT InExtra)
     : FSceneNode(InParent)
 {
-    Extra1BC = ((FDerivedSceneNode_115530 *)InParent)->Extra1BC;
-    Extra1C0 = ((FDerivedSceneNode_115530 *)InParent)->Extra1C0;
+    Extra1BC = ((FTestSceneNode *)InParent)->Extra1BC;
+    Extra1C0 = ((FTestSceneNode *)InParent)->Extra1C0;
     Extra1C8 = InExtra;
     Extra1C4 = 0;
     Escape(this);
@@ -159,5 +156,5 @@ inline void *operator new(unsigned int Size, void *Mem) { return Mem; }
 void Driver_112c70(void *Mem, FSceneNode *Parent) { FSceneNode *N = new(Mem) FSceneNode(Parent); N->Recursion = 5; Escape(N); }
 void Driver_112d60(FSceneNode *N, FVector *V, FPlane *Out) { *Out = N->Project(*V); }
 void Driver_112dd0(FSceneNode *N, FPlane *P, FVector *Out) { for (INT i = 0; i < 7; i++) { Out[i] = N->Deproject(P[i]); Escape(Out); } Out[9] = N->Deproject(P[9]); Escape(N); Out[8] = N->Deproject(P[8]); Escape(N); Out[10] = N->Deproject(P[10]); Escape(N); Out[11] = N->Deproject(P[11]); }
-void Driver_112e30(UnnamedTable_112e30 *T, UnnamedTable_112e30 *U) { new(T) UnnamedTable_112e30; Escape(T); U->Reset(); Escape(U); }
-void Driver_112ef0(UnnamedTable_112e30 *T, INT I) { T->AddItem(I); }
+void Driver_112e30(FCoronaActorTable *T, FCoronaActorTable *U) { new(T) FCoronaActorTable; Escape(T); U->Reset(); Escape(U); }
+void Driver_112ef0(FCoronaActorTable *T, INT I) { T->AddItem(I); }

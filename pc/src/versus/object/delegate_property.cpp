@@ -4,21 +4,12 @@
 #include "../core/name.h"
 #include "../core/integer_types.h"
 #include "../core/archive.h"
+#include "../core/containers.h"
 
 class UPackageMap;
 
-template<class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
-};
-
 #include "../core/name_table.h"
 #include "object.h"
-
 
 struct FScriptDelegate
 {

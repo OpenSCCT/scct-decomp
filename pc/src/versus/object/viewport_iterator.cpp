@@ -2,17 +2,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "object.h"
-
-
-template <class T> class TArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-
-    T  *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
+#include "../core/containers.h"
 
 class UClass;
 

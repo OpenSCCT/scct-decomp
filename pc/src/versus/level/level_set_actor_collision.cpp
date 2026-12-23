@@ -2,19 +2,10 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
-
-template <class T> class TArray {
-public:
-    T &operator()(INT i) { return Data[i]; }
-    INT Num() const { return ArrayNum; }
-
-    T  *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 class AActor {
 public:

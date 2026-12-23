@@ -1,6 +1,7 @@
-// w4_item_0081.cpp -- Versus RVA 0x146620-0x1466bc
+// static_lod_model_add_item.cpp -- appends a section to an array, and the destructor of a list node
 
 #include "../object/cache_ids.h"
+#include "../core/containers.h"
 
 typedef unsigned short _WORD;
 typedef int INT;
@@ -8,22 +9,6 @@ typedef unsigned long DWORD;
 typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)
-
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    INT Add(INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddItem(const T &Item);
-};
 
 // TArray<T>::AddItem -- appends a single element to the array and returns its index.
 template<class T> INT TArray<T>::AddItem(const T &Item)
@@ -33,7 +18,7 @@ template<class T> INT TArray<T>::AddItem(const T &Item)
     return Index;
 }
 
-// Neutral name; 8-byte element of four 16-bit words copied field-by-field in 0x146620.
+// Eight bytes copied word by word.
 struct UnnamedItem_146620 {
     _WORD unk_0;
     _WORD unk_2;
@@ -56,8 +41,7 @@ inline QWORD MakeCacheID(DWORD Base)
     return (GCacheIdCounter++ * 0x100) + Base;
 }
 
-// Neutral name; chain node whose deleting destructor is at 0x146700
-// (render/vertex_pool_cleanup.cpp).
+// One link of a chain; render/vertex_pool_cleanup.cpp has its deleting destructor.
 class UnnamedNode_146650 {
 public:
     QWORD               CacheId;

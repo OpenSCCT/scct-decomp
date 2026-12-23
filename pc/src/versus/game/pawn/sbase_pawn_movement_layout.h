@@ -12,6 +12,10 @@
 #include "../../object/class_flags.h"
 #include "../../object/property_globals.h"
 #include "../../object/field.h"
+#include "../../core/containers.h"
+#include "../../core/array_add_item.h"
+#include "../../core/array_insert.h"
+#include "../../core/array_remove.h"
 
 extern "C" double __cdecl sqrt(double Value);
 
@@ -128,52 +132,6 @@ struct FGlobalMath {
 extern FGlobalMath GMath;
 extern const FVector &GMath_Zero;   // the zero vector
 extern const FVector &GMath_UnitZ;  // straight up
-
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT ElementSize, INT Count = 1);
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Shrink(INT ElementSize);
-};
-
-// A dynamic array of T.
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT AddItem(const T &Item)
-    {
-        INT NewIndex = FArray::Add(1, sizeof(T));
-        (*this)(NewIndex) = Item;
-        return NewIndex;
-    }
-    void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
-    void Shrink();
-};
-
-// A dynamic string: an array of TCHAR that includes the terminating zero.
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *Text);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Text);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 struct FFieldHashEntry {
     UObject *Field;
@@ -1635,9 +1593,7 @@ public:
     }
     void UpdateBlendAlpha(INT Channel, FLOAT Target, FLOAT Rate);
     UBOOL ValidateAnimChannel(INT Channel);
-    // FAKEMATCH: the original is an ordinary member function; the link passes its
-    // object on the stack, which __stdcall imitates here.
-    UBOOL __stdcall LockRootMotion(UBOOL bLock);        // the link passes both on the stack
+    UBOOL LockRootMotion(UBOOL bLock);                  // 0xb82b0
     void SetBlendAlpha(INT Channel, FLOAT Alpha);
     void SetAnimSequence(INT Channel, FName Sequence);
     void CopyAnimation(INT SrcChannel, INT DestChannel);

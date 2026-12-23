@@ -3,19 +3,8 @@
 #include "../core/name.h"
 #include "../object/object_unmerged.h"
 #include "animation_sequence.h"
+#include "../level/primitive.h"
 
-class UPrimitive : public UObject {
-public:
-    virtual void PointCheck();
-    virtual void LineCheck();
-    virtual void VirtualSlot24();
-    virtual void GetRenderBoundingSphere();
-    virtual void GetCollisionBoundingBox();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    BYTE unk_28[0x50-0x28];
-};
 class UMesh : public UPrimitive {
 public:
     virtual void VirtualSlot30();

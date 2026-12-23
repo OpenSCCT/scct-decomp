@@ -11,7 +11,7 @@
 //           scheduling of the FPlane argument build
 #include "../math/core_math.h"
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 extern "C" __declspec(dllimport) double __cdecl floor(double);

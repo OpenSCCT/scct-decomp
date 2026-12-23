@@ -4,6 +4,7 @@
 // target class (a private class object at 0x10cc4d30, neutral name below).
 #include "../build.h"
 #include "object_unmerged.h"
+#include "../core/containers.h"
 
 typedef int INT;
 
@@ -12,15 +13,6 @@ class UClass : public UObject
 {
 public:
     UClass *SuperClass;  // 0x28 (SuperField)
-};
-
-template <class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
 };
 
 // The class object at 0x10cc4d30 (unnamed).

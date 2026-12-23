@@ -1,3 +1,4 @@
+/* effects.c -- the SBase script native that forces an effect slot of the HUD */
 #include "../../script/vm_argument.h"
 /* FAKEMATCH: the original members in this range are not recovered; these padding members are not
    named by offset and only push later members into place. */

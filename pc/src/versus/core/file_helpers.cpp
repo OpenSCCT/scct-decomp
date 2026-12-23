@@ -8,59 +8,19 @@
 #include "archive.h"
 #include "../classes/object_globals.h"
 #include "file_manager.h"
+#include "containers.h"
+#include "array_construct.h"
+#include "array_free.h"
 
 typedef unsigned short UNICHAR;
 #define UNICODE_BOM 0xfeff
 
 class FOutputDevice;
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray(INT InNum, INT ElementSize)
-        : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count, INT ElementSize);
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayMax = ArrayNum = 0;
-    }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray(INT InNum) : FArray(InNum, sizeof(T)) {}
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-};
-
-
 template <class T> __declspec(noinline) TArray<T>::~TArray()
 {
-    Remove(0, ArrayNum, sizeof(T));
+    FArray::Remove(0, ArrayNum, sizeof(T));
 }
-
-
-class FString : protected TArray<TCHAR>
-{
-public:
-    INT Len() const { return Num() ? Num() - 1 : 0; }
-    const TCHAR *operator*() const { return Num() ? &(*this)(0) : L""; }
-};
 
 inline ANSICHAR ToAnsi(TCHAR In) { return (_WORD)In < 0x100 ? In : 0x7f; }
 inline TCHAR FromAnsi(ANSICHAR In) { return (BYTE)In; }

@@ -6,6 +6,7 @@
 
 #include "ladder_info.h"
 #include "../script/script_delegate.h"
+#include "../core/string_no_init.h"
 
 #ifndef DECLARE_NATIVE
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, void *const Result);

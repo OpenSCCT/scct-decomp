@@ -3,6 +3,7 @@
 #include "../../unreal_types.h"
 #include "../core/archive.h"
 #include "object.h"
+#include "../actor/actor_types.h"
 
 
 enum { INDEX_NONE = -1 };
@@ -59,12 +60,6 @@ class UNetConnection : public UObject {
 public:
     BYTE      unk_28[0xef0 - 0x28];
     UChannel *Channels[MAX_CHANNELS];
-};
-
-// The channel an actor has on one connection.
-struct FActorNetChannel {
-    UNetConnection *ActorConnection;
-    UActorChannel  *NetChannel;
 };
 
 class AActor : public UObject {

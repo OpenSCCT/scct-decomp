@@ -1,10 +1,4 @@
-// Work item 0071: Versus RVA 0x140910-0x140e74.
-// Engine/Core inline helpers (VC7.0 /GL + /LTCG):
-// - 0x140910: New<DWORD>(FMemStack&, INT, INT)
-// - 0x140950: NewZeroed<DWORD>(FMemStack&, INT, INT)
-// - 0x1409c0: FConvexVolume::Set(const FMatrix&) (neutral method name)
-// - 0x140d40: FPerspectiveMatrix::FPerspectiveMatrix(FLOAT, FLOAT, FLOAT, FLOAT, FLOAT)
-// - 0x140e00: FVector::SafeNormalInPlace() (neutral method name)
+// view_frustum.cpp -- FConvexVolume: the planes of a view
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -27,7 +21,7 @@ template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B;
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 
-// Retail 0x577c0, reproduced so LTCG uses its custom calling convention (edi=this, eax=MinSize).
+// FMemStack::AllocateNewChunk
 BYTE *FMemStack::AllocateNewChunk(INT MinSize)
 {
     FTaggedMemory *Chunk = 0;
@@ -53,15 +47,15 @@ BYTE *FMemStack::AllocateNewChunk(INT MinSize)
     return Top;
 }
 
-// 0x140910: New<T>(FMemStack&, INT, INT) for 4-byte element type (LTCG: eax=&Mem, ebx=Align, stack=Count).
+// New
 template <class T>
 __declspec(noinline) T *New(FMemStack &Mem, INT Count, INT Align)
 {
     return (T *)Mem.PushBytes(Count * sizeof(T), Align);
 }
 
-// 0x140950: NewZeroed<T>(FMemStack&, INT, INT) for 4-byte element type (LTCG: eax=&Mem, ecx=Count, stack=Align).
-// Near miss: retail inlines UE2's inline-asm appMemzero (UnVcWin32.h); kept as C memset under no-asm rule.
+// 0x140950: NewZeroed<T>(FMemStack&, INT, INT) for 4-byte element type (LTCG: eax=&Mem, ecx=Count,
+// stack=Align). Near miss: retail inlines UE2's inline-asm appMemzero (UnVcWin32.h); kept as C memset under no-asm rule.
 template <class T>
 __declspec(noinline) T *NewZeroed(FMemStack &Mem, INT Count, INT Align)
 {
@@ -74,11 +68,13 @@ __declspec(noinline) T *NewZeroed(FMemStack &Mem, INT Count, INT Align)
 
 __declspec(dllimport) extern const FVector GBoxStartMin;
 
+// FDistSquared
 inline FLOAT FDistSquared(const FVector &V1, const FVector &V2)
 {
     return (V1 - V2).SizeSquared();
 }
 
+// FBox::operator+=
 FBox &FBox::operator+=(const FVector &Other)
 {
     if (Min.X - Max.X != 1.f)
@@ -93,6 +89,7 @@ FBox &FBox::operator+=(const FVector &Other)
     return *this;
 }
 
+// FBox::FBox
 FBox::FBox(const FVector *Points, INT Count)
     : Min(GBoxStartMin), Max(GMath_Zero)
 {
@@ -100,7 +97,7 @@ FBox::FBox(const FVector *Points, INT Count)
         *this += Points[i];
 }
 
-// Retail 0x50ac0, reproduced so LTCG uses its custom calling convention (edi=this, eax=Count, stack=Pts).
+// FSphere::FSphere
 FSphere::FSphere(const FVector *Pts, INT Count)
     : FPlane(0, 0, 0, 0)
 {
@@ -118,8 +115,7 @@ FSphere::FSphere(const FVector *Pts, INT Count)
     }
 }
 
-
-// Retail 0x53af0 stub body so LTCG uses its custom calling convention (eax=this, ebx=hidden return).
+// FMatrix::Inverse
 FMatrix FMatrix::Inverse() const
 {
     FMatrix Result;
@@ -131,8 +127,9 @@ FMatrix FMatrix::Inverse() const
     return Result;
 }
 
-// ---- 0x140e00: FVector::SafeNormalInPlace (neutral method name) ----
+// FVector::SafeNormalInPlace
 
+// FVector::SafeNormalInPlace
 FVector FVector::SafeNormalInPlace()
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
@@ -147,7 +144,7 @@ FVector FVector::SafeNormalInPlace()
     return GMath_Zero;
 }
 
-// ---- Scaffolding for the LTCG link, not part of the unit ----
+// Scaffolding for the link, not part of the unit.
 
 void Escape(void *);
 void UseMatrix(const FMatrix &M);

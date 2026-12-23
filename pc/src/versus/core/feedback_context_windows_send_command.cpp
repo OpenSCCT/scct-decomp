@@ -2,6 +2,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
+#include "containers.h"
 
 // Work item 0035 (LTCG retry): Versus RVA 0x8930.
 // A window helper that packs two values and a string into a parameter block
@@ -13,20 +14,9 @@
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FString();
-    FString &operator=(const TCHAR *Other);
-};
-
 FString &FString::operator=(const TCHAR *Other)
 {
-    if (Other != Data) {
+    if (Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) { ArrayNum = 0; ArrayMax = 0; GMalloc->Free(Data); Data = 0; }
         } else {

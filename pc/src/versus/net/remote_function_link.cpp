@@ -20,7 +20,7 @@ __declspec(noinline) TArray<UNetConnection *> &TArray<UNetConnection *>::operato
     const TArray<UNetConnection *> &Other)
 {
     if (this != &Other) {
-        Empty(sizeof(UNetConnection *), Other.ArrayNum);
+        FArray::Empty(sizeof(UNetConnection *), Other.ArrayNum);
         appMemcpy(Data, Other.Data, sizeof(UNetConnection *) * Other.ArrayNum);
         ArrayNum = Other.ArrayNum;
     }

@@ -13,6 +13,13 @@
 #include "../core/mesh_records.h"
 #include "../object/object.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_clear.h"
+#include "../core/array_add_item.h"
+#include "../level/primitive.h"
+#include "lod_mesh_records.h"
 
 typedef unsigned int size_t;
 
@@ -25,44 +32,6 @@ template <class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 // The engine packs its structures to four bytes.
 #pragma pack(push, 4)
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT ElementSize, INT Count);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { FArray::Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
-    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
 template <class T> inline void *operator new(size_t Size, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
@@ -75,33 +44,12 @@ struct FScaleMatrix : public FMatrix {
     FScaleMatrix(const FVector &Scale);                     // 0x81910
 };
 
-// A vertex packed into four bytes.
-struct FMeshVert {
-    INT X : 11;
-    INT Y : 11;
-    INT Z : 10;
-
-    FVector Vector() const { return FVector(X, Y, Z); }
-};
-
-// One corner of a triangle.
-struct FMeshWedge {
-    _WORD VertexIndex;
-    FLOAT U;
-    FLOAT V;
-};
-
 // One vertex of a vertex stream.
 struct FStreamVertex {
     FVector Position;
     FVector Normal;
     FLOAT U;
     FLOAT V;
-};
-
-struct FMeshMaterial {
-    DWORD PolyFlags;
-    INT TextureIndex;
 };
 
 class FVertexStream {
@@ -153,21 +101,6 @@ struct FSmoothSection {
     _WORD NumFaces;
     FMeshVertexStream VertexStream;
     FRawIndexBuffer IndexBuffer;
-};
-
-class UPrimitive : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-
-    FBox BoundingBox;
-    FSphere BoundingSphere;
 };
 
 class UMaterial : public UObject {

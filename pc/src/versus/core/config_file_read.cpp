@@ -1,5 +1,6 @@
 // config_file_read.cpp -- reading the text of a configuration file into its sections
 #include "config_file_read.h"
+#include "array_destroy_plain.h"
 
 // FConfigFile::ProcessInputFileContents: reads the sections and values of a text that is in memory.
 void FConfigFile::ProcessInputFileContents(FString &Contents)

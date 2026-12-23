@@ -13,6 +13,8 @@
 #include "../classes/object_globals.h"
 #include "../core/app_cycles.h"
 #include "../core/core_globals.h"
+#include "../service/travel_classes.h"
+#include "../engine/url.h"
 
 extern "C" __declspec(dllimport) void __cdecl srand(unsigned int Seed);
 
@@ -45,7 +47,7 @@ public:
     INT Add(INT Count, INT ElementSize);    // the engine's FArray::Add
     INT AddItem(UObject *const &Item)
     {
-        INT Index = Add(1, sizeof(UObject *));
+        INT Index = FArray::Add(1, sizeof(UObject *));
         ((UObject **)Data)[Index] = Item;
         return Index;
     }
@@ -136,43 +138,11 @@ public:
     BYTE GlobalObjectPtrs[0xc];    // +0x28
 };
 
-// Recorded on its own as a unit whose types clash with the ones here. The constructor's body is
-// repeated so that the link gives the call the register convention of the executable.
-class FTravelListener {
-public:
-    FTravelListener(bool bInLetIn);
-    virtual ~FTravelListener();
-
-    INT unk_04;
-    bool bLetIn;
-    struct FRequests {
-        void *Data;
-        INT ArrayNum;
-        INT ArrayMax;
-
-        FRequests() : Data(0), ArrayNum(0), ArrayMax(0) {}
-        ~FRequests();
-        void Empty()
-        {
-            ArrayNum = 0;
-            if (Data) {
-                GMalloc->Free(Data);
-                Data = 0;
-                ArrayMax = 0;
-            }
-        }
-    } Requests;
-};
 __declspec(noinline) FTravelListener::FTravelListener(bool bInLetIn)
 {
     bLetIn = bInLetIn;
     Requests.Empty();
 }
-
-class FURL {
-public:
-    static void StaticInit();
-};
 
 class FEngineStats {
 public:

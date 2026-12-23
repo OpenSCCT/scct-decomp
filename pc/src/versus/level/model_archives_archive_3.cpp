@@ -8,6 +8,8 @@
 #include "../../unreal_types.h"
 #include "../core/archive.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_count.h"
 
 class UObject;
 
@@ -18,52 +20,32 @@ inline FArchive& operator<<(FArchive& Ar, FVector& V) { return Ar << V.X << V.Y 
 
 inline FArchive& operator<<(FArchive& Ar, FPlane& P) { return Ar << P.X << P.Y << P.Z << P.W; }
 
-class FArray
+template<class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
 {
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();                                           // RVA 0xf250
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);                 // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);              // RVA 0x4550
-    void CountBytes(FArchive& Ar, INT ElementSize) { Ar.CountBytes(ArrayNum * ElementSize, ArrayMax * ElementSize); }
-};
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~T();
+    FArray::Empty(sizeof(T), Slack);
+}
 
-template<class T> class TArray : public FArray
+template<class T> inline FArchive& operator<<(FArchive& Ar, TArray<T>& A)
 {
-public:
-    T& operator()(INT i) { return ((T*)Data)[i]; }
-    INT Add(INT n = 1) { return FArray::Add(n, sizeof(T)); }
-    // Out of line in retail (RVA 0x109630 for the 0x34-byte entries).
-    __declspec(noinline) void Empty(INT Slack = 0)
+    A.CountBytes(Ar);
+    if (Ar.IsLoading())
     {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
+        INT NewNum;
+        Ar << AR_INDEX(NewNum);
+        A.Empty(NewNum);
+        for (INT i = 0; i < NewNum; i++)
+            Ar << *new(A) T;
     }
-    friend FArchive& operator<<(FArchive& Ar, TArray& A)
+    else
     {
-        A.CountBytes(Ar, sizeof(T));
-        if (Ar.IsLoading())
-        {
-            INT NewNum;
-            Ar << AR_INDEX(NewNum);
-            A.Empty(NewNum);
-            for (INT i = 0; i < NewNum; i++)
-                Ar << *new(A) T;
-        }
-        else
-        {
-            Ar << AR_INDEX(A.ArrayNum);
-            for (INT i = 0; i < A.ArrayNum; i++)
-                Ar << A(i);
-        }
-        return Ar;
+        Ar << AR_INDEX(A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
     }
-};
+    return Ar;
+}
 
 template<class T> inline void* operator new(unsigned int Size, TArray<T>& Array)
 {

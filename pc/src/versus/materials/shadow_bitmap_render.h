@@ -18,6 +18,40 @@ typedef unsigned __int64 QWORD;
 #include "../engine/engine_globals.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+
+inline FArray::~FArray()
+{
+    if (Data)
+        GMalloc->Free(Data);
+    Data = 0;
+    ArrayNum = ArrayMax = 0;
+}
+
+template<class T> inline TArray<T>::~TArray()
+{
+    FArray::Remove(0, ArrayNum, sizeof(T));
+}
+
+template<class T> inline INT TArray<T>::AddItem(const T &Item)
+{
+    INT Index = FArray::Add(1, sizeof(T));
+    (*this)(Index) = Item;
+    return Index;
+}
+
+// Room for Slack items. The array never gives its memory back here.
+template<class T> inline void TArray<T>::Empty(INT Slack)
+{
+    ArrayNum = 0;
+    if (ArrayMax != Slack) {
+        ArrayMax = Slack;
+        if (!Data)
+            Data = GMalloc->Malloc(ArrayMax * sizeof(T), L"FArray::Empty");
+        else
+            Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
+    }
+}
 
 extern "C" double __cdecl tan(double);
 extern "C" double __cdecl pow(double, double);
@@ -35,51 +69,6 @@ inline INT Clamp(INT X, INT Min, INT Max) { return X < Min ? Min : X < Max ? X :
 
 enum ECacheIDBase { CID_RenderTexture = 0xe0, CID_RenderVertices = 0xe1 };
 inline QWORD MakeCacheID(ECacheIDBase Base) { return GCacheIdCounter++ * 256 + Base; }
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-    TArray()
-    {
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
-    void Empty(INT Slack)
-    {
-        ArrayNum = 0;
-        if (ArrayMax != Slack) {
-            ArrayMax = Slack;
-            if (!Data)
-                Data = GMalloc->Malloc(ArrayMax * sizeof(T), TEXT("FArray::Empty"));
-            else
-                Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), TEXT("FArray"));
-        }
-    }
-};
 
 class FOutputDevice;
 

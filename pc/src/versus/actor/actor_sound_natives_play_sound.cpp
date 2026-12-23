@@ -9,6 +9,7 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 #define RESULT_DECL void *const Result
 
@@ -24,18 +25,8 @@ enum ESoundSlot {
     SLOT_Misc = 1
 };
 
-
 enum EFunctionFlags {
     FUNC_Simulated = 0x00000100
-};
-
-template<class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
 };
 
 struct FGuid;

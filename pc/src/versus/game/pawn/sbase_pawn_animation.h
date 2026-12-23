@@ -3,6 +3,7 @@
 #define VERSUS_GAME_PAWN_SBASE_PAWN_ANIMATION_H
 
 #include "../mission/mission_types.h"
+#include "../../mesh/animation_channel.h"
 
 #define ZERO_ANIMATION_BLEND_TIME 10000.0f      // name invented
 
@@ -13,34 +14,6 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
     return X < Min ? Min : X < Max ? X : Max;
 }
-
-// One animation channel. The members named by offset are only copied by the code here.
-struct MeshAnimChannel {
-    BYTE  unk_0[0x4];
-    INT   MeshAnimIndex;
-    FName AnimSequence;
-    FLOAT AnimRate;
-    FLOAT AnimFrame;
-    INT   unk_14;
-    INT   unk_18;
-    INT   unk_1c;
-    FLOAT OrigRate;
-    BYTE  unk_24[0x2c - 0x24];
-    INT   unk_2c;
-    INT   unk_30;
-    UBOOL bNotifies;
-    INT   unk_38;
-    BYTE  unk_3c[0x48 - 0x3c];
-    UBOOL unk_48;
-    BYTE  unk_4c[0x50 - 0x4c];
-    FLOAT CurrentAlpha;
-    BYTE  unk_54[0x5c - 0x54];
-    INT   unk_5c;
-    INT   unk_60;
-    BYTE  unk_64[0x74 - 0x64];
-    BYTE  unk_74;
-    BYTE  unk_75[0x90 - 0x75];
-};
 
 class UMesh : public UObject {
 public:

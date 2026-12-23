@@ -2,40 +2,16 @@
 #include "../script/script_frame.h"
 #include "../core/memory_allocator.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+#include "../core/array_shrink.h"
+#include "../core/array_shrink_items.h"
+#include "../core/array_add_zeroed.h"
+#include "../core/array_add.h"
+#include "../level/primitive.h"
+#include "animation_channel.h"
 
 // The initial allocator dispatches to the C runtime. Engine initialization can replace it.
 FMalloc *GMalloc = &GDefaultAllocator;
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    // The retail helper pops the array, element size and count.
-    INT __stdcall AddZeroed(INT ElementSize, INT Count);
-    void Shrink(INT ElementSize)
-    {
-        if (ArrayMax != ArrayNum) {
-            ArrayMax = ArrayNum;
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-    }
-};
-template<class T> class TArray : public FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
-    void Shrink() { FArray::Shrink(sizeof(T)); }
-};
-
-// The first three members of this 60-byte scaler are written by SetBoneScale.
-struct FBoneScaler {
-    INT Bone;
-    FName Name;
-    FLOAT ScaleUniform;
-    BYTE unk_c[0x30];
-};
 
 class UStruct : public UField {};
 class UState : public UStruct {};
@@ -51,12 +27,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
     return SomeBase == 0;
 }
 
-// The Versus class registrations give UPrimitive and UMeshInstance size 0x50,
-// and ULodMeshInstance size 0x78.
-class UPrimitive : public UObject {
-public:
-    BYTE unk_28[0x28];
-};
 class UMeshInstance : public UPrimitive {};
 class ULodMeshInstance : public UMeshInstance {
 public:
@@ -111,12 +81,12 @@ UBOOL USkeletalMeshInstance::SetBoneScale(INT Slot, FLOAT BoneScale, FName BoneN
         INT BoneIndex = MatchRefBone(BoneName);
         if (BoneIndex >= 0) {
             Scalers(Slot).Bone = BoneIndex;
-            Scalers(Slot).Name = BoneName;
+            Scalers(Slot).BoneName = BoneName;
             Scalers(Slot).ScaleUniform = BoneScale;
         }
     } else {
         Scalers(Slot).Bone = -1;
-        Scalers(Slot).Name = NAME_None;
+        Scalers(Slot).BoneName = NAME_None;
     }
     return 1;
 }

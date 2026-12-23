@@ -13,7 +13,7 @@ public:
     INT Add(INT Count, INT ElementSize);    // the engine's FArray::Add
     INT AddItem(AActor *const &Item)
     {
-        INT Index = Add(1, sizeof(AActor *));
+        INT Index = FArray::Add(1, sizeof(AActor *));
         ((AActor **)Data)[Index] = Item;
         return Index;
     }
@@ -30,7 +30,7 @@ public:
         INT OriginalNum = ArrayNum;
         for (INT Index = 0; Index < ArrayNum; Index++) {
             if (((AActor **)Data)[Index] == Item)
-                Remove(Index--, 1, sizeof(AActor *));
+                FArray::Remove(Index--, 1, sizeof(AActor *));
         }
         return OriginalNum - ArrayNum;
     }

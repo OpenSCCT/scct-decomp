@@ -1,4 +1,4 @@
-// translucent_render_link.cpp -- link context for render/translucent_render.cpp (Versus)
+// translucent_render_link.cpp -- link context for render/translucent_render.cpp
 #include "translucent_render.h"
 
 // DrawActor

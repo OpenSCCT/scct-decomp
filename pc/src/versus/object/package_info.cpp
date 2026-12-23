@@ -6,39 +6,14 @@
 // name: FUnnamedRecord_44 is neutral.
 #include "../build.h"
 #include "../core/memory_allocator.h"
-
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    void Remove(INT Index, INT Count, INT ElementSize);   // 0x119c0
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-};
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
 
 struct FUnnamedRecord_44
 {
     INT Fields[17];
     ~FUnnamedRecord_44();                // 0xa79000
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count);
 };
 
 template <class T> void TArray<T>::Remove(INT Index, INT Count)

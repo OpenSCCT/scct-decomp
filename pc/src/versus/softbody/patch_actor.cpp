@@ -5,15 +5,12 @@
 #include "../../unreal_types.h"
 #include "../core/output_device.h"
 #include "../math/core_math.h"
+#include "../object/object.h"
 
 
 
 struct FFrame;
 
-class UObject {
-public:
-    virtual void VirtualSlot0();
-};
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
 extern Native GNatives[];
 
@@ -92,27 +89,7 @@ struct FLevelInfoPart_e1f10 {
 
 class AActor : public UObject {
 public:
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
     virtual void PostLoad();                       // slot 16
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
     virtual void VirtualSlot22();
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();
@@ -171,7 +148,7 @@ public:
     virtual void VirtualSlot77();
     virtual void Build(const TCHAR *Reason);       // slot 78, +0x138
 
-    BYTE unk_4[0x1a4 - 4];
+    BYTE unk_28[0x1a4 - 0x28];
     FLevelInfoPart_e1f10 *Level;                   // +0x1a4
     BYTE unk_1a8[0x2f8 - 0x1a8];
 };

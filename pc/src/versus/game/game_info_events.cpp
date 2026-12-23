@@ -1,10 +1,5 @@
-// Work item 0220 (w3): Versus RVA 0xedec0-0xee1b4.
-// 0xedec0 (operator new) is in w3_item_0220_opnew.cpp: it needs FName with
-//          a trivial copy, while these event thunks need the copy
-//          constructor, so the two came from different units.
-// 0xedef0/0xedf80/0xee010/0xee0a0: UnrealScript eventXxx thunks, /GL
-//          (this in ESI). Event names not recovered; EName indices kept.
-// 0xee0c0: FString::FString(const ANSICHAR*), with ANSI_TO_TCHAR expanded.
+// game_info_events.cpp -- calls of script events and FString's constructor from ANSI text
+
 #include "../core/ansi_fstring.h"
 #include "../core/name.h"
 #include "../object/object.h"
@@ -31,7 +26,6 @@ inline TCHAR *winToUNICODE(TCHAR *Dest, const ANSICHAR *Src, INT Len)
 #define appAlloca(size) ((size) == 0 ? 0 : _alloca(((size) + 7) & ~7))
 #define ANSI_TO_TCHAR(str) winToUNICODE((TCHAR *)appAlloca(winGetSizeUNICODE(str) * sizeof(TCHAR)), str, winGetSizeUNICODE(str))
 
-// RVA 0xee0c0.
 FString::FString(const ANSICHAR *In)
     : TArray<TCHAR>(*In ? (INT)strlen(In) + 1 : 0)
 {
@@ -42,7 +36,7 @@ FString::FString(const ANSICHAR *In)
 class UClass;
 class UFunction;
 
-// Owning class not recovered.
+// The class that sends the event is not identified.
 class UnnamedClass_edef0 : public UObject {
 public:
     __declspec(noinline) void eventUnnamed_edef0(INT A, const FString &S, INT B);

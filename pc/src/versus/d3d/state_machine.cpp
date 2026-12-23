@@ -5,50 +5,10 @@
 
 #include "../build.h"
 #include "../../unreal_types.h"
-
-typedef long HRESULT;
+#include "../core/containers.h"
+#include "../lib/directx/d3d8_device.h"
 
 struct IDirect3DSurface8;
-
-// Direct3D 8 device interface, up to the two methods used here
-// (vtable slots 32 and 33).
-struct IDirect3DDevice8
-{
-    virtual HRESULT __stdcall QueryInterface(const void *Iid, void **Out) = 0;
-    virtual DWORD __stdcall AddRef() = 0;
-    virtual DWORD __stdcall Release() = 0;
-    virtual HRESULT __stdcall TestCooperativeLevel() = 0;
-    virtual DWORD __stdcall GetAvailableTextureMem() = 0;
-    virtual HRESULT __stdcall ResourceManagerDiscardBytes(DWORD Bytes) = 0;
-    virtual HRESULT __stdcall GetDirect3D(void **Out) = 0;
-    virtual HRESULT __stdcall GetDeviceCaps(void *Caps) = 0;
-    virtual HRESULT __stdcall GetDisplayMode(void *Mode) = 0;
-    virtual HRESULT __stdcall GetCreationParameters(void *Params) = 0;
-    virtual HRESULT __stdcall SetCursorProperties(DWORD X, DWORD Y, IDirect3DSurface8 *Bitmap) = 0;
-    virtual void __stdcall SetCursorPosition(INT X, INT Y, DWORD Flags) = 0;
-    virtual INT __stdcall ShowCursor(INT Show) = 0;
-    virtual HRESULT __stdcall CreateAdditionalSwapChain(void *Params, void **Out) = 0;
-    virtual HRESULT __stdcall Reset(void *Params) = 0;
-    virtual HRESULT __stdcall Present(const void *Src, const void *Dst, void *Wnd, const void *Dirty) = 0;
-    virtual HRESULT __stdcall GetBackBuffer(DWORD Index, DWORD Type, IDirect3DSurface8 **Out) = 0;
-    virtual HRESULT __stdcall GetRasterStatus(void *Status) = 0;
-    virtual void __stdcall SetGammaRamp(DWORD Flags, const void *Ramp) = 0;
-    virtual void __stdcall GetGammaRamp(void *Ramp) = 0;
-    virtual HRESULT __stdcall CreateTexture(DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, void **) = 0;
-    virtual HRESULT __stdcall CreateVolumeTexture(DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, void **) = 0;
-    virtual HRESULT __stdcall CreateCubeTexture(DWORD, DWORD, DWORD, DWORD, DWORD, void **) = 0;
-    virtual HRESULT __stdcall CreateVertexBuffer(DWORD, DWORD, DWORD, DWORD, void **) = 0;
-    virtual HRESULT __stdcall CreateIndexBuffer(DWORD, DWORD, DWORD, DWORD, void **) = 0;
-    virtual HRESULT __stdcall CreateRenderTarget(DWORD, DWORD, DWORD, DWORD, INT, IDirect3DSurface8 **) = 0;
-    virtual HRESULT __stdcall CreateDepthStencilSurface(DWORD, DWORD, DWORD, DWORD, IDirect3DSurface8 **) = 0;
-    virtual HRESULT __stdcall CreateImageSurface(DWORD, DWORD, DWORD, IDirect3DSurface8 **) = 0;
-    virtual HRESULT __stdcall CopyRects(IDirect3DSurface8 *, const void *, DWORD, IDirect3DSurface8 *, const void *) = 0;
-    virtual HRESULT __stdcall UpdateTexture(void *Src, void *Dst) = 0;
-    virtual HRESULT __stdcall GetFrontBuffer(IDirect3DSurface8 *Dest) = 0;
-    virtual HRESULT __stdcall SetRenderTarget(IDirect3DSurface8 *Target, IDirect3DSurface8 *Depth) = 0;
-    virtual HRESULT __stdcall GetRenderTarget(IDirect3DSurface8 **Out) = 0;
-    virtual HRESULT __stdcall GetDepthStencilSurface(IDirect3DSurface8 **Out) = 0;
-};
 
 // The owning render device; only the Direct3D device pointer is used here.
 class UD3DRenderDevice
@@ -65,16 +25,6 @@ public:
     BYTE unk_0[0xa0];
     INT SizeX;
     INT SizeY;
-};
-
-// Unreal dynamic array (layout as in Core's FArray/TArray).
-template<class T> class TArray
-{
-public:
-    TArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
 };
 
 class UnnamedMachine_608c0;

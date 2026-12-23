@@ -1,21 +1,20 @@
 // clients.h -- the clients behind clGLClient, the ubi.com library's front object
 //
 // None of these classes has type information: their names and the names of their members are
-// invented. A function named after a number handles or sends the message with that number.
+// invented.
 
 #ifndef VERSUS_UBI_CLIENTS_H
 #define VERSUS_UBI_CLIENTS_H
 
 #include "account_client.h"
 #include "lobby_client.h"
-#include "query_client.h"
+#include "friends_client.h"
 #include "match_players.h"
+#include "host_address.h"
 #include "services.h"
 
 // GetElapsedTime: the milliseconds since the last call.
 unsigned int GetElapsedTime();
-
-bool __stdcall UnkFunc_10b6eae0( char* unk_a0, char* unk_a1, int unk_a2, int unk_a3 );
 
 // CProxyHandler: hears of the services behind the router, and passes what it hears on as a
 // message for ServiceClient.
@@ -53,42 +52,40 @@ public:
     void OnServiceMessage( CCurMessage* Message );
     bool TickAccounts( unsigned int Limit, unsigned int DispatchLimit );
     bool OpenRouter( const char* Address, int Port );
-    bool SendAccountRequest4d( const char* InName );
-    bool SendAccountRequest66( const char* InName, const char* InPassword, const char* InVersion,
-        bool bFlag );
+    bool SendLoginWaitModule( const char* InName );
+    bool SendLogin( const char* InName, const char* InPassword, const char* InVersion, bool bFlag );
     bool TickQueries( unsigned int Limit, unsigned int DispatchLimit );
-    bool OpenQueries( const char* InName, int Flag );
-    int SendQueryRequest54();
+    bool SendLoginFriends( int First, int Second );
+    int SendIgnoreList();
     bool TickLobby( unsigned int Limit, unsigned int DispatchLimit );
     bool OpenLobby( const char* InName, signed char Flag, unsigned short LocalPort );
-    bool SendLobbyRequest18( int RoomId, int ServerId, const char* InText, bool bFlag,
-        const char* Second, int Number );
-    bool SendLobbyRequest0c( int RoomId, int ServerId, const char* InName,
-        const char* InPassword, unsigned short Kind, unsigned short First,
-        unsigned short Second, const char* Block, int BlockSize, const char* SecondBlock,
-        int SecondBlockSize, const char* Third, const char* Fourth, const char* Fifth );
-    bool SendLobbyRequest1f( int RoomId, int ServerId, signed char unk_a2, signed char unk_a3,
-        signed char unk_a4, int unk_a5, int unk_a6, const char* InText, const void* Block,
-        int BlockSize, const void* SecondBlock, int SecondBlockSize );
+    bool SendJoinRoom( int RoomId, int ServerId, const char* Password, bool bFlag,
+        const char* GameVersion, int Flags );
+    bool SendCreateRoom( int GroupId, int ServerId, const char* InName, const char* Game,
+        unsigned short Kind, unsigned short MaxPlayers, unsigned short MaxVisitors,
+        const char* Info, int InfoSize, const char* SecondBlock, int SecondBlockSize,
+        const char* Password, const char* Version, const char* GameVersion );
+    bool SendUpdateGroupSettings( int RoomId, int ServerId, signed char unk_a2, signed char unk_a3,
+        signed char unk_a4, int MaxPlayers, int MaxVisitors, const char* Password, const void* Info,
+        int InfoSize, const void* SecondBlock, int SecondBlockSize );
     bool SetLoginCallbacks( clLoginCallbacks* Callbacks );
     bool SetFriendsCallbacks( clFriendsCallbacks* Callbacks );
     bool SetLobbyCallbacks( clLobbyCallbacks* Callbacks );
     bool SetPersistentCallbacks( clPersistentCallbacks* Callbacks );
     bool SetLadderCallbacks( clLadderQueryCallbacks* Callbacks );
-    int SendQueryRequest4f( const char* InName );
-    int SendQueryRequest50( const char* InName );
-    bool AskPlayers( const char** Names, unsigned Count, bool bInfo );
+    int SendAddIgnoreFriend( const char* InName );
+    int SendDelIgnoreFriend( const char* InName );
     bool OpenResults( int Id );
     bool SetResult( const char* InName, int Key, int Value );
     bool SendResults( int RoomId, int ServerId );
     bool CloseResults();
-    bool SendLobbyRequest21( int RoomId, int ServerId, const void* Block, int BlockSize,
+    bool SendGameReady( int RoomId, int ServerId, const void* Block, int BlockSize,
         unsigned short Kind, const char* InText );
     bool TickServices( unsigned int Limit, unsigned int DispatchLimit );
     bool CloseLadders();
     void TickLadders( unsigned int Limit, unsigned int DispatchLimit );
     bool AskLadder( const char* InName, int In2c, int In30 );
-    bool AskLadderPlayers( const char** Names, unsigned Count, bool bExact );
+    bool AskPlayers( const char** Names, unsigned Count, bool bExact );
     bool SetLadderGroup( const char* InName, bool bFlag );
     int CloseAlgorithms();
     int TickAlgorithms( unsigned int Limit, unsigned int DispatchLimit );
@@ -97,35 +94,35 @@ public:
 
     // Requests that go to one of the clients as they are.
     bool CloseRouter();
-    bool SendAccountRequest5d();
-    bool SendAccountRequest13( const char* Text );
-    bool SendAccountRequest62( const char* First, const char* Second, const char* Third, const
-        char* Fourth, const char* Fifth );
-    bool SendAccountRequest01( const char* First, const char* Second, const char* Third, const
-        char* Fourth, const char* Fifth, const char* Sixth, const char* Seventh );
-    bool SendAccountRequestde( const char* Text );
-    bool SendQueryRequest5c();
-    bool SendQueryRequest4b( const char* First, const char* Second, int Number );
-    bool SendQueryRequest4c( const char* Text );
-    bool SendQueryRequest5b( const char* Text, const void* Block, int BlockSize );
+    bool SendJoinWaitModule();
+    bool SendPlayerInfo( const char* Name );
+    bool SendModifyUser( const char* Password, const char* First, const char* Second,
+        const char* Third, const char* Fourth );
+    bool SendNewUserRequest( const char* Version, const char* Name, const char* Password,
+        const char* First, const char* Second, const char* Third, const char* Fourth );
+    bool SendMessageOfTheDay( const char* Language );
+    bool SendDisconnectFriends();
+    bool SendAddFriend( const char* Name, const char* Text, int Number );
+    bool SendDelFriend( const char* Name );
+    bool SendPeerPlayer( const char* Name, const void* Info, int InfoSize );
     bool ConfirmLobbyServer( int ServerId );
     bool CloseLobby();
-    bool SendLobbyRequest17( int RoomId, int ServerId, const char* Text, int Number );
-    bool SendLobbyRequest08( int RoomId, int ServerId );
-    bool SendLobbyRequest11( int RoomId, int ServerId, int Number );
-    bool SendLobbyRequest2d( int RoomId, int ServerId );
-    bool SendLobbyRequest2c( int RoomId, int ServerId );
-    bool SendLobbyRequest46( int RoomId, int ServerId );
-    bool SendLobbyRequest0a( int RoomId, int ServerId, const char* First, const char* Second );
-    bool SendLobbyRequest23( int RoomId, int ServerId );
-    bool SendLobbyRequest22( int RoomId, int ServerId );
-    bool SendLobbyRequest0f( int RoomId, int ServerId );
-    bool SendLobbyRequest09( int RoomId, int ServerId, int Number );
-    bool SendLobbyRequest24( int RoomId, int ServerId, const char* First, const char* Second );
-    bool SendLobbyRequest28( int RoomId, int ServerId, const char* Text );
-    bool SendLobbyRequest2a( const void* Block, int BlockSize );
-    bool SendLobbyRequest6a( const char* Text );
-    bool SendLobbyRequest6d( const char* Text );
+    bool SendJoinLobby( int GroupId, int ServerId, const char* Password, int Flags );
+    bool SendLeaveGroup( int GroupId, int ServerId );
+    bool SendStartMatch( int RoomId, int ServerId, int Number );
+    bool SendFinishMatch( int RoomId, int ServerId );
+    bool SendPlayerMatchStarted( int RoomId, int ServerId );
+    bool SendPlayerMatchFinished( int RoomId, int ServerId );
+    bool SendKickPlayer( int RoomId, int ServerId, const char* Name, const char* Reason );
+    bool SendGameFinished( int RoomId, int ServerId );
+    bool SendGameConnected( int RoomId, int ServerId );
+    bool SendStartGame( int RoomId, int ServerId );
+    bool SendGetGroupInfo( int GroupId, int ServerId, int Number );
+    bool SendBanPlayer( int RoomId, int ServerId, const char* Name, const char* Reason );
+    bool SendUnbanPlayer( int RoomId, int ServerId, const char* Name );
+    bool SendChangePlayerInfo( const void* Info, int InfoSize );
+    bool SendGetPlayerGroup( const char* Name );
+    bool SendLobbyRequest6d( const char* Game );
     bool OpenLadders( const char* Language );
     int SendLadderRequest();
     bool AskLadderPlayer( const char* PlayerName, int Count );
@@ -140,22 +137,23 @@ public:
     void DropLadderResults( unsigned int RequestId );
     int OpenAlgorithms( const char* InName );
 
-    char Name[0x21];
-    char ServicePassword[0x21];
-    char Password[0x81];
-    char Version[0x81];
+    char Name[0x10];
+    char Password[0x11];
+    char Version[0x21];
+    char LocalAddress[0x81];
+    char LocalNetmask[0x81];
     bool bRouterConnected;
     bool bServicesConnected;
     bool bLobbyConnected;
     unsigned char unk_14b;
     CConnection* Router;
     AccountClient* Accounts;
-    QueryClient* Queries;
+    FriendsClient* Friends;
     LobbyClient* Lobby;
     ServiceClient* Services;
     clMatchResults* MatchResults;
     CMsgQueue* AccountMessages;
-    CMsgQueue QueryMessages;
+    CMsgQueue FriendsMessages;
     CMsgQueue LobbyMessages;
     CMsgQueue ServiceMessages;
     int unk_1a4;

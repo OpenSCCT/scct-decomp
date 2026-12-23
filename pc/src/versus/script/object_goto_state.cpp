@@ -2,17 +2,10 @@
 #include "core_natives.h"
 #include "../object/field_iterator.h"
 #include "../object/object_flags.h"
+#include "../object/goto_state.h"
 
 enum {
     STATE_Auto = 0x00000002         // StateFlags bit; name inferred
-};
-
-
-// What GotoState returns; names inferred.
-enum EGotoState {
-    GOTOSTATE_NotFound = 0,
-    GOTOSTATE_Success = 1,
-    GOTOSTATE_Preempted = 2
 };
 
 

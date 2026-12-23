@@ -73,14 +73,12 @@ typedef ExtAlloc::map<unsigned int, AlgorithmCall, _STL::less<unsigned int> > Al
 // ServiceClient: the ladders, the persistent data and the remote algorithms.
 class ServiceClient : public virtual ExtAlloc::OverrideAllocOperators {
 public:
-    enum { MessageService = 0xcc };
     enum {
         MessagePersistentRead = 0x401,
         MessagePersistentStored = 0x402,
         MessageLadderAnswer = 0x501,
         MessageAlgorithmCall = 0x601
     };
-    enum { ResultOk = 0x26, ResultFailed = 0x27 };
     enum { ErrorDisconnected = 0x37, ErrorFailed = 0x3f, ErrorBadAnswer = 0x40 };
     enum { StateClosed = 0, StateStart = 1, StateAsked = 2, StateReady = 3 };
     enum { AlgorithmNameSize = 0x20 };
@@ -102,16 +100,16 @@ public:
     bool ReadResult( unsigned short MessageType, unsigned char* Result, int* Error );
     CCurMessage* GetMessage();
     bool Open( CConnection* InRouter, CMsgQueue* InMessages, clProxyHandler* InHandler,
-        const char* Name, const char* Password );
+        const char* Name, const char* Version );
     void Close();
     void OnRouterLost();
     bool OnMessage01( unsigned char* Result, int* Error );
     bool OnMessage02( unsigned char* Result, int* Error );
-    bool OnMessagec8();
-    void OnMessage66();
-    void OnMessage5d();
-    bool OnMessage4d();
-    bool OnMessagec9();
+    bool OnServiceReady();
+    void OnLogin();
+    void OnJoinWaitModule();
+    bool OnLoginWaitModule();
+    bool OnServiceLost();
     bool OnMessage( unsigned short MessageType );
 
     bool ReadPersistentSize( int* Size );

@@ -15,7 +15,11 @@
 #include "../object/class_flags.h"
 #include "../object/property_globals.h"
 #include "../object/field.h"
+#include "../core/containers.h"
 
+#ifndef VERSUS_CORE_ARRAY_FREE_H
+inline FArray::~FArray() {}
+#endif
 class UClass;
 class UFunction;
 class UProperty;
@@ -52,51 +56,9 @@ template <class T> inline T Clamp(const T X, const T Min, const T Max)
 }
 template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT ElementSize, INT Count);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    const T &operator()(INT Index) const { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-};
-
 #include "../core/name_table.h"
 #include "../core/output_device.h"
 #include "../math/core_math.h"
-
-
-// A dynamic string: an array of TCHAR that includes the terminating zero.
-class FString : public FArray {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *Text);
-    FString(INT Count, const TCHAR *Text);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Other);
-    FString &operator+=(const TCHAR *Text);
-    FString operator+(const TCHAR *Text) const;
-    FString operator+(const FString &Other) const;
-    UBOOL operator!=(const FString &Other) const;
-    FString Mid(INT Start, INT Count) const;
-    INT InStr(const TCHAR *Text, UBOOL bRight = 0) const;
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-};
 
 FVector VRand();
 
@@ -223,7 +185,6 @@ struct FStateFrame : public FFrame {
     QWORD    ProbeMask;         // +0x1c
 };
 #pragma pack(pop)
-
 
 // Finds a field in the object's state, then in its class.
 inline UObject *UObject::FindObjectField(FName InName, UBOOL bGlobal)

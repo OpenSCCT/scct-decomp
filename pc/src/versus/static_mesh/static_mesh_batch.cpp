@@ -7,6 +7,10 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/mem_stack.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "static_mesh_records.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -25,43 +29,6 @@ template <class T> inline T *New(FMemStack &Mem, INT Count = 1)
 {
     return (T *)Mem.PushBytes(Count * sizeof(T), 8);
 }
-
-// Array: data pointer, element count and capacity.
-class FArray
-{
-public:
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayMax = 0;
-        ArrayNum = 0;
-    }
-    void Empty(INT ElementSize, INT Slack);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    INT Num() const { return ArrayNum; }
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    // RVA 0x14e560 (instantiated for FElement2C).
-    ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    void Empty(INT Slack = 0);
-    void Remove(INT Index, INT Count = 1);
-};
 
 // TArray<T>::Empty (RVA 0x14e620 for FElement2C; kept out of line in retail).
 template <class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
@@ -85,11 +52,6 @@ struct FStaticMeshBatchIndex
 {
     INT BatchIndex;
     INT ElementIndex;
-};
-
-struct FStaticMeshSection
-{
-    BYTE unk_00[0x20];
 };
 
 class UStaticMesh

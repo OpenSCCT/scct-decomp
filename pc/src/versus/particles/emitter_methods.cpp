@@ -3,21 +3,12 @@
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"
 #include "../core/output_device.h"
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 inline FLOAT appFrand() { return rand() / (FLOAT)32768; }
 
 class FOutputDevice;
-
-template<class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-};
 
 inline FLOAT FRange::GetRand() const { return Max + (Min - Max) * appFrand(); }
 

@@ -1,6 +1,8 @@
 // soft_body_bounds.cpp -- the box and the sphere around a soft body
 #include "../build.h"
 #include "../object/object_unmerged.h"
+#include "../core/containers.h"
+#include "../level/primitive.h"
 
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
@@ -9,142 +11,66 @@ inline FLOAT Clamp(FLOAT Value, FLOAT Low, FLOAT High)
     return Value < Low ? Low : Value < High ? Value : High;
 }
 
-extern "C" double __cdecl sqrt(double);
-#pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
+inline FVector FVector::BoundToCube(FLOAT Radius) const
+{
+    return FVector(Clamp(X, -Radius, Radius), Clamp(Y, -Radius, Radius),
+                   Clamp(Z, -Radius, Radius));
+}
 
-struct FVector {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    FVector BoundToCube(FLOAT Radius) const
-    {
-        return FVector(Clamp(X, -Radius, Radius), Clamp(Y, -Radius, Radius),
-                       Clamp(Z, -Radius, Radius));
+inline FBox &FBox::operator+=(const FVector &Other)
+{
+    if (IsValid()) {
+        Min.X = ::Min(Min.X, Other.X);
+        Min.Y = ::Min(Min.Y, Other.Y);
+        Min.Z = ::Min(Min.Z, Other.Z);
+        Max.X = ::Max(Max.X, Other.X);
+        Max.Y = ::Max(Max.Y, Other.Y);
+        Max.Z = ::Max(Max.Z, Other.Z);
+    } else {
+        Max = Other;
+        Min = Max;
     }
-};
+    return *this;
+}
 
-struct FRotator {
-    INT Pitch;
-    INT Yaw;
-    INT Roll;
-};
-
-struct FSphere : public FVector {
-    FLOAT W;
-
-    FSphere(const FVector &Center, FLOAT Radius) : FVector(Center), W(Radius) {}
-    FSphere(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FPlane TransformFPlane(const FPlane &P) const;
-    FVector TransformFVector(const FVector &V) const
-    {
-        return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.0f));
+inline FBox &FBox::operator+=(const FBox &Other)
+{
+    if (IsValid()) {
+        Min.X = ::Min(Min.X, Other.Min.X);
+        Min.Y = ::Min(Min.Y, Other.Min.Y);
+        Min.Z = ::Min(Min.Z, Other.Min.Z);
+        Max.X = ::Max(Max.X, Other.Max.X);
+        Max.Y = ::Max(Max.Y, Other.Max.Y);
+        Max.Z = ::Max(Max.Z, Other.Max.Z);
+    } else {
+        *this = Other;
     }
-};
+    return *this;
+}
 
-// Constants the engine reaches through pointers.
-extern const FVector *GMath_UnitX;
-extern const FVector *GMath_Zero;
+inline FBox::FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax)
+{
+    Min = GMath_UnitX;
+    Max = GMath_Zero;
+    *this += InMin;
+    *this += InMax;
+}
 
-// A box between two corners. An empty box has the unit vector X for its lower corner and zero for
-// its upper one, which no real box can have.
-struct FBox {
-    FVector Min;
-    FVector Max;
+__forceinline FBox FBox::ExpandBy(FLOAT W) const
+{
+    return FBox(Min - FVector(W, W, W), Max + FVector(W, W, W));
+}
 
-    FBox() {}
-    FBox(INT) : Min(*GMath_UnitX), Max(*GMath_Zero) {}
-    FBox(const FVector &InMin, const FVector &InMax) : Min(*GMath_UnitX), Max(*GMath_Zero)
-    {
-        *this += InMin;
-        *this += InMax;
-    }
-    void Init()
-    {
-        Min = *GMath_UnitX;
-        Max = *GMath_Zero;
-    }
-    UBOOL IsValid() const { return Min.X - Max.X != 1.0f; }
-    const FVector &GetExtrema(INT i) const { return (&Min)[i]; }
-    FBox &operator+=(const FVector &Other)
-    {
-        if (IsValid()) {
-            Min.X = ::Min(Min.X, Other.X);
-            Min.Y = ::Min(Min.Y, Other.Y);
-            Min.Z = ::Min(Min.Z, Other.Z);
-            Max.X = ::Max(Max.X, Other.X);
-            Max.Y = ::Max(Max.Y, Other.Y);
-            Max.Z = ::Max(Max.Z, Other.Z);
-        } else {
-            Max = Other;
-            Min = Max;
-        }
-        return *this;
-    }
-    FBox &operator+=(const FBox &Other)
-    {
-        if (IsValid()) {
-            Min.X = ::Min(Min.X, Other.Min.X);
-            Min.Y = ::Min(Min.Y, Other.Min.Y);
-            Min.Z = ::Min(Min.Z, Other.Min.Z);
-            Max.X = ::Max(Max.X, Other.Max.X);
-            Max.Y = ::Max(Max.Y, Other.Max.Y);
-            Max.Z = ::Max(Max.Z, Other.Max.Z);
-        } else {
-            *this = Other;
-        }
-        return *this;
-    }
-    __forceinline FBox ExpandBy(FLOAT W) const
-    {
-        return FBox(Min - FVector(W, W, W), Max + FVector(W, W, W));
-    }
-    FBox TransformBy(const FMatrix &M) const
-    {
-        FBox NewBox(0);
-        for (INT i = 0; i < 2; i++)
-            for (INT j = 0; j < 2; j++)
-                for (INT k = 0; k < 2; k++)
-                    NewBox += M.TransformFVector(
-                        FVector(GetExtrema(i).X, GetExtrema(j).Y, GetExtrema(k).Z));
-        return NewBox;
-    }
-    FVector GetCenter() const { return (Min + Max) * 0.5f; }
-    FVector GetExtent() const { return (Max - Min) * 0.5f; }
-};
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-};
+inline FBox FBox::TransformBy(const FMatrix &M) const
+{
+    FBox NewBox(0);
+    for (INT i = 0; i < 2; i++)
+        for (INT j = 0; j < 2; j++)
+            for (INT k = 0; k < 2; k++)
+                NewBox += M.TransformFVector(
+                    FVector(GetExtrema(i).X, GetExtrema(j).Y, GetExtrema(k).Z));
+    return NewBox;
+}
 
 class FCollisionOctreeA {
 public:
@@ -158,17 +84,6 @@ class ULevel : public UObject {
 public:
     BYTE unk_28[0x3a48 - 0x28];
     FCollisionOctreeA *Hash;
-};
-
-class UPrimitive : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    // The name is a guess.
-    virtual FBox GetRenderBoundingBox(const AActor *Owner);
-
-    FBox BoundingBox;
-    FSphere BoundingSphere;
 };
 
 class AActor : public UObject {
@@ -236,11 +151,6 @@ struct FSBAttachment {
 
 class UESoftBody : public UPrimitive {
 public:
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
     virtual void VirtualSlot30();
     virtual void VirtualSlot31();
     virtual void VirtualSlot32();
@@ -299,12 +209,6 @@ void UESoftBody::UpdateBounds()
         Level->Hash->AddActor(Owner);
 }
 
-// Scaffolding for the link, not part of the unit: LocalToWorld is recorded on its own, and
-// AddActor's body only gives the call the register convention retail has.
-struct FGlobalMath {
-    void SinCos(INT Angle, FLOAT *Sine, FLOAT *Cosine);
-};
-extern FGlobalMath GMath;
 FMatrix &AActor::LocalToWorld(FMatrix &Result) const
 {
     FLOAT SR, SP, SY;

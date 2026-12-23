@@ -110,7 +110,7 @@ __declspec(noinline) UChannel *UTcpipConnection::CreateChannel(EChannelType Type
         ((FChannelClassView *)Class)->ClassConstructor(Result);
     Result->Init(this, ChannelIndex, bOpenedLocally);
     Channels[ChannelIndex] = Result;
-    INT Index = OpenChannels.Add(1, sizeof(UChannel *));
+    INT Index = OpenChannels.FArray::Add(1, sizeof(UChannel *));
     OpenChannels(Index) = Result;
     return Result;
 }

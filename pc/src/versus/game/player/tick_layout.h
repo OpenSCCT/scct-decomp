@@ -7,6 +7,7 @@
 #define VERSUS_GAME_PLAYER_TICK_LAYOUT_H
 
 #include "../../actor/actor_tick_layout.h"
+#include "../../engine/url.h"
 
 // SBase.SBasePawn: 0xb60 bytes
 class ASBasePawn : public APawn {
@@ -797,16 +798,6 @@ class UEngine : public UObject {
 public:
     BYTE                   unk_28[0x40 - 0x28];
     UGameServiceSubsystem *GameService;
-};
-
-struct FURL {
-    FString         Protocol;
-    FString         Host;
-    INT             Port;
-    FString         Map;
-    TArray<FString> Op;
-    FString         Portal;
-    INT             Valid;
 };
 
 // A UPlayer on another machine.

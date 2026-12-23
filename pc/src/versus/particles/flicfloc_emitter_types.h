@@ -9,31 +9,10 @@
 #include "../object/object_unmerged.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x119c0
-};
-
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray();
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-};
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "particle_records.h"
+#include "../sound/audio_subsystem.h"
 
 // An array without its capacity.
 template<class T> class TCompactArray {
@@ -57,60 +36,6 @@ extern const FVector &GHSVWhite;                            // one, one, one
 
 FLOAT appFrand();                                           // RVA 0xf430
 FLOAT appSRand();                                           // RVA 0xf450
-
-struct FParticle {
-    FVector Location;
-    FVector OldLocation;
-    FVector Velocity;
-    FVector StartSize;
-    FVector SpinsPerSecond;
-    FVector StartSpin;
-    FVector RevolutionCenter;
-    FVector RevolutionsPerSecond;
-    FVector RevolutionsMultiplier;
-    FVector Size;
-    FVector StartLocation;
-    FVector ColorMultiplier;
-    FVector VelocityMultiplier;
-    FVector OldMeshLocation;
-    FColor Color;
-    FLOAT Time;
-    FLOAT MaxLifetime;
-    FLOAT Mass;
-    INT HitCount;
-    INT Flags;
-    INT Subdivision;
-    INT unk_c4;
-};
-
-struct FParticleColorScale {
-    FLOAT RelativeTime;
-    FColor Color;
-};
-
-struct FParticleRevolutionScale {
-    FLOAT RelativeTime;
-    FVector RelativeRevolution;
-};
-
-struct FParticleTimeScale {
-    FLOAT RelativeTime;
-    FLOAT RelativeSize;
-};
-
-struct FParticleVelocityScale {
-    FLOAT RelativeTime;
-    FVector RelativeVelocity;
-};
-
-struct FParticleSound {
-    class USound *Sound;
-    FRange Radius;
-    FRange Pitch;
-    INT Weight;
-    FRange Volume;
-    FRange Probability;
-};
 
 class AActor;
 class FDynamicActor;
@@ -136,20 +61,6 @@ class USkeletalMeshInstance : public UMeshInstance {
 public:
     INT GetBoneLines(AActor *Owner, INT Unused, TArray<FVector> &Out);      // RVA 0xb8100
     FCoords GetBoneCoords(DWORD BoneIndex, UBOOL bForce);                   // RVA 0xb7b50
-};
-
-// The slots in front of PlaySound are declared only to give it its place.
-class UAudioSubsystem : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual UBOOL PlaySound(AActor *Actor, INT Id, class USound *Sound, const FVector &Location,
-                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, DWORD Flags,
-                            FLOAT FadeInTime, FLOAT Priority, INT Bone);    // slot 28
 };
 
 class UEngine : public UObject {

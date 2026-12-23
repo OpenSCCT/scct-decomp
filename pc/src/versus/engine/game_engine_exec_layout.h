@@ -13,6 +13,10 @@
 #include "../core/core_globals.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "url_copy.h"
+#include "../core/string_compare.h"
+#include "../sound/audio_subsystem.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
@@ -28,40 +32,6 @@ inline void appRequestExit()
     PostQuitMessage(0);
     GIsRequestingExit = 1;
 }
-
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Num() const { return ArrayNum; }
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    TArray(const TArray &Other);
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FString {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    INT Num() const { return ArrayNum; }
-    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
-    UBOOL operator!=(const TCHAR *Other) const { return appStricmp(**this, Other) != 0; }
-};
 
 // Script and command text.
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
@@ -158,46 +128,12 @@ public:
     UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 };
 
-enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
-
-// The address of a level: protocol://host:port/map?option#portal
-class FURL {
-public:
-    FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type);
-    ~FURL();
-
-    FString         Protocol;       // +0x00
-    FString         Host;           // +0x0c
-    INT             Port;           // +0x18
-    FString         Map;            // +0x1c
-    TArray<FString> Op;             // +0x28
-    FString         Portal;         // +0x34
-    INT             Valid;          // +0x40
-
-    FString String(UBOOL bFullyQualified = 0) const;
-};
-
 class UViewport;
 
 class UClient : public UObject {
 public:
     BYTE                unk_28[0x2c - 0x28];
     TArray<UViewport *> Viewports;  // +0x2c
-};
-
-class UAudioSubsystem : public UObject {
-public:
-    virtual void VirtualSlot22(); virtual void Init();
-    virtual void SetViewport(UViewport *Viewport);      // +0x60
-    virtual void Update(); virtual void RegisterSound(); virtual void UnregisterSound();
-    virtual void PlaySound(); virtual void StopSound(); virtual void SetSwitch();
-    virtual void PlayMusic(); virtual void StopMusic(); virtual void StopAllMusic();
-    virtual void GetCurrentMusic(); virtual void SetVoiceChatterId(); virtual void ChangeVoiceChatter();
-    virtual void EnterVoiceChat(); virtual void LeaveVoiceChat(); virtual void MuteVoiceChatter();
-    virtual void IsVoiceChatter(); virtual void SetVoiceLoopBack(); virtual void SetVoiceMask();
-    virtual void GetVoiceMask(); virtual void OutputVoiceToSpeakers(); virtual void GetVoiceToSpeakersState();
-    virtual void VirtualSlot46(); virtual void VirtualSlot47(); virtual void NoteDestroy();
-    virtual UViewport *GetViewport();                   // +0xc4
 };
 
 class FTravelInfo;                  // TMap<FString, FString>, only passed on

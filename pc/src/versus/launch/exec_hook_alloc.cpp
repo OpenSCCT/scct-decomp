@@ -1,7 +1,4 @@
 // exec_hook_alloc.cpp -- operator new as an ordinary object, for the link only
-//
-// Not a recorded source: the unit is in versus_stock_allocation.c. Retail's copy keeps the
-// ordinary C convention, so its object took no part in link-time code generation.
 #include "../build.h"
 #include "../core/memory_allocator.h"
 

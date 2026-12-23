@@ -10,6 +10,7 @@
 #include "../../unreal_types.h"
 #include "../core/output_device.h"
 #include "../math/core_math.h"
+#include "../object/object.h"
 
 class __single_inheritance UObject;
 class UStruct;
@@ -39,17 +40,10 @@ struct FFrame : public FOutputDevice
 #define P_GET_OBJECT(Cls, Var) Cls *Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
 
-class UObject
-{
-public:
-    virtual void Virtual00();
-    INT Index;
-};
-
 class AActor : public UObject
 {
 public:
-    BYTE unk_8[0x80 - 8];
+    BYTE unk_28[0x80 - 0x28];
     FVector Location;
     BYTE unk_8c[0x1a0 - 0x8c];
     struct ALevelInfo *Level;
@@ -60,27 +54,6 @@ public:
     UBOOL IsA(class UClass *SomeBase) const;
 
     // Virtual slots 1-78 are not used here; GetViewTarget is vtable +0x13c.
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
     virtual void VirtualSlot22();
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();

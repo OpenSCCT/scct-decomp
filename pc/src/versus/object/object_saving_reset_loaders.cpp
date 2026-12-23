@@ -8,6 +8,8 @@
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "object.h"
+#include "../core/containers.h"
+#include "../core/lazy_array.h"
 
 // UObject::IsIn
 inline UBOOL UObject::IsIn(UObject *SomeOuter) const
@@ -24,16 +26,6 @@ enum { CLASS_RuntimeStatic = 0x80 };
 
 class UClass;
 class ULinkerLoad;
-
-template<class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
 
 class UClass : public UObject
 {
@@ -55,13 +47,6 @@ struct FObjectExport
     BYTE     unk_0[0x14];
     UObject *_Object;            // 0x14
     BYTE     unk_18[0x1c - 0x18];
-};
-
-struct FLazyLoader
-{
-    virtual void Load();
-    FArchive *SavedAr;   // 0x04
-    INT       SavedPos;  // 0x08
 };
 
 class ULinkerLoad : public UObject
@@ -98,7 +83,6 @@ void ULinkerLoad::DetachAllLazyLoaders(UBOOL Load)
         LazyLoaders.ArrayMax = 0;
     }
 }
-
 
 inline void UObject::SetLinker(ULinkerLoad *L, INT I)
 {

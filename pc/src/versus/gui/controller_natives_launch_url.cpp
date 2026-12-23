@@ -4,6 +4,7 @@
 #include "../core/memory_allocator.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 // Work item 0120 (vwork4): Versus RVA 0x155e30-0x155f17, 1 function, 231 bytes.
 //   0x155e30 UGUIController::execLaunchURL
@@ -36,27 +37,6 @@ inline void operator delete[](void *Ptr)
 {
     GMalloc->Free(Ptr);
 }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-class FString : public FArray
-{
-public:
-    FString()
-    {
-        Data = 0;
-        ArrayNum = 0;
-        ArrayMax = 0;
-    }
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 struct FFrame;
 

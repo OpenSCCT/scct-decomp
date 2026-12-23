@@ -2,17 +2,7 @@
 // The available evidence establishes this view, not the object's semantic class.
 #include "../build.h"
 #include "../../unreal_types.h"
-
-
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString &operator=(const FString &Other);
-    ~FString();
-};
+#include "../core/containers.h"
 
 class FObjectView_10c924e8_0204
 {

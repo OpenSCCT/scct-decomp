@@ -158,5 +158,5 @@ void FStaticTexture::GetTextureData(INT MipIndex, void *Dest, INT DestStride,
         }
     }
     if (!Owner->bParametric)
-        Mip->DataArray.TLazyArray<BYTE>::Unload();
+        Mip->DataArray.Unload();
 }

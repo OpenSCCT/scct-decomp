@@ -53,7 +53,7 @@ void UGameServiceSubsystem::ChangePassword(INT Account, const FString &InName,
 {
     NewName = InName;
     NewPassword = InPassword;
-    Client->unk_159c = 2;
+    Client->LogonPurpose = LOGONFOR_NewPassword;
 }
 
 // UGameServiceSubsystem::SetAccountFlag
@@ -63,6 +63,30 @@ void UGameServiceSubsystem::SetAccountFlag(INT Index, INT bSet)
         Accounts(Index).Flags |= 1;
     else
         Accounts(Index).Flags &= ~1;
+}
+
+// UGameServiceSubsystem::IsLoggedOn
+INT UGameServiceSubsystem::IsLoggedOn()
+{
+    return Client && Client->IsLoggedOn();
+}
+
+// UGameServiceSubsystem::IsUserPasscodeNeeded
+UBOOL UGameServiceSubsystem::IsUserPasscodeNeeded(INT Index)
+{
+    return !(Accounts(Index).Flags & 1);
+}
+
+// UGameServiceSubsystem::GetLobbyCount
+INT UGameServiceSubsystem::GetLobbyCount()
+{
+    return Client->Lobbies->Num();
+}
+
+// UGameServiceSubsystem::GetLobbyUserCount
+INT UGameServiceSubsystem::GetLobbyUserCount(INT Index)
+{
+    return (*Client->Lobbies)(Index).NumPlayers;
 }
 
 // UGameServiceSubsystem::LeaveLobby
@@ -96,7 +120,7 @@ FString UGameServiceSubsystem::MatchQueryGetCompatibilityVersion(INT Index)
 // UGameServiceSubsystem::MatchConnected
 void UGameServiceSubsystem::MatchConnected()
 {
-    Client->UnkFunc_10b3cbf0(Client->Room.GroupId, Client->GetLobbyId());
+    Client->UnkFunc_10b3cbf0(Client->Room.RoomId, Client->GetLobbyId());
 }
 
 // UGameServiceSubsystem::BlackListGetName
@@ -111,14 +135,14 @@ FString UGameServiceSubsystem::BlackListGetName(INT Index)
 void UGameServiceSubsystem::PlayerKickOut(const TCHAR *Name)
 {
     const ANSICHAR *AnsiName = appToAnsi(Name, 0);
-    Client->UnkFunc_10b3cbc0(Client->Room.GroupId, Client->GetLobbyId(), AnsiName, "");
+    Client->UnkFunc_10b3cbc0(Client->Room.RoomId, Client->GetLobbyId(), AnsiName, "");
 }
 
 // UGameServiceSubsystem::PlayerKickBan
 void UGameServiceSubsystem::PlayerKickBan(const TCHAR *Name)
 {
     const ANSICHAR *AnsiName = appToAnsi(Name, 0);
-    Client->UnkFunc_10b3cc10(Client->Room.GroupId, Client->GetLobbyId(), AnsiName, "");
+    Client->UnkFunc_10b3cc10(Client->Room.RoomId, Client->GetLobbyId(), AnsiName, "");
 }
 
 // UGameServiceSubsystem::AskUBICOMWhichRoomHeIs
@@ -130,22 +154,22 @@ void UGameServiceSubsystem::AskUBICOMWhichRoomHeIs(const FString &FriendName)
 // UGameServiceSubsystem::VirtualSlot148
 void UGameServiceSubsystem::VirtualSlot148()
 {
-    Client->UnkFunc_10b3cbe0(Client->Room.GroupId, Client->GetLobbyId());
+    Client->UnkFunc_10b3cbe0(Client->Room.RoomId, Client->GetLobbyId());
 }
 
 // UGameServiceSubsystem::GetFriendLobbyIndex
 INT UGameServiceSubsystem::GetFriendLobbyIndex()
 {
-    return Client->GetLobbyIndex(Client->Stats.unk_8[1], Client->Stats.unk_8[2]);
+    return Client->GetLobbyIndex(Client->Stats.FriendRoom.Group, Client->Stats.FriendRoom.Lobby);
 }
 
 // UGameServiceSubsystem::GetInvitationLobbyIndex
 INT UGameServiceSubsystem::GetInvitationLobbyIndex(INT InvitationIndex)
 {
-    Client->Stats.unk_38[2] = Client->Invites(InvitationIndex).RoomId;
-    Client->Stats.unk_38[1] = Client->Invites(InvitationIndex).unk_4;
-    Client->Stats.unk_38[0] = Client->Invites(InvitationIndex).GroupId;
-    return Client->GetLobbyIndex(Client->Stats.unk_38[1], Client->Stats.unk_38[2]);
+    Client->Stats.InviteRoom.Lobby = Client->Invites(InvitationIndex).LobbyId;
+    Client->Stats.InviteRoom.Group = Client->Invites(InvitationIndex).GroupId;
+    Client->Stats.InviteRoom.Room = Client->Invites(InvitationIndex).RoomId;
+    return Client->GetLobbyIndex(Client->Stats.InviteRoom.Group, Client->Stats.InviteRoom.Lobby);
 }
 
 // UGameServiceSubsystem::GetFriendSearchedName
@@ -163,12 +187,12 @@ FString UGameServiceSubsystem::GetInvitePassword(INT Index)
 // UGameServiceSubsystem::RemoveRedundantInvitation: drops every invitation to the same match
 void UGameServiceSubsystem::RemoveRedundantInvitation(INT Index)
 {
-    INT C = Client->Invites(Index).GroupId;
-    INT B = Client->Invites(Index).unk_4;
-    INT A = Client->Invites(Index).RoomId;
+    INT RoomId = Client->Invites(Index).RoomId;
+    INT GroupId = Client->Invites(Index).GroupId;
+    INT LobbyId = Client->Invites(Index).LobbyId;
     for (INT i = 0; i < Client->Invites.Num(); i++) {
-        if (Client->Invites(i).GroupId == C && Client->Invites(i).unk_4 == B
-            && Client->Invites(i).RoomId == A) {
+        if (Client->Invites(i).RoomId == RoomId && Client->Invites(i).GroupId == GroupId
+            && Client->Invites(i).LobbyId == LobbyId) {
             Client->Invites.Remove(i);
             i--;
         }
@@ -209,8 +233,8 @@ INT UGameServiceSubsystem::GetServerPublicPort()
 INT UGameServiceSubsystem::GetResultTeamInfo(INT Index, INT &PrevScore, INT &Score,
                                              INT &PrevLevel, INT &Level)
 {
-    PrevScore = Results(Index).unk_24;
-    PrevLevel = Results(Index).unk_28;
+    PrevScore = Results(Index).GlobalScore;
+    PrevLevel = Results(Index).GlobalLevel;
     INT i;
     for (i = 0; i < Client->Scores.Num(); i++)
         if (appStricmp(Results(Index).Name, Client->Scores(i).Name) == 0)
@@ -222,7 +246,7 @@ INT UGameServiceSubsystem::GetResultTeamInfo(INT Index, INT &PrevScore, INT &Sco
         Score = -1;
         Level = -1;
     }
-    return Results(Index).unk_20;
+    return Results(Index).Team;
 }
 
 // UGameServiceSubsystem::IsFriendAlreadyInRoom

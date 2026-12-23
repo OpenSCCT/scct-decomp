@@ -1,4 +1,4 @@
-// vector_pair.h -- the pair of vectors that the archive saves with a flag (Versus)
+// vector_pair.h -- how an archive stores a box and a sphere (Versus)
 #ifndef VERSUS_MATH_VECTOR_PAIR_H
 #define VERSUS_MATH_VECTOR_PAIR_H
 
@@ -21,11 +21,9 @@ struct FUnnamedPair_860d0 {
 
 FArchive &operator<<(FArchive &Ar, FUnnamedPair_860d0 &P);      // 0x860d0
 
-// Four numbers; the archives up to version 61 lack the last one. The name is a placeholder.
-struct FUnnamedVec4_86060 {
-    FLOAT X, Y, Z, W;
-};
-
-FArchive &operator<<(FArchive &Ar, FUnnamedVec4_86060 &V);      // 0x86060
+// With a flag that says whether the box is valid.
+FArchive &operator<<(FArchive &Ar, FBox &Box);                  // 0x860d0
+// The archives up to version 61 lack the radius.
+FArchive &operator<<(FArchive &Ar, FSphere &Sphere);            // 0x86060
 
 #endif

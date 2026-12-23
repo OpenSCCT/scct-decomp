@@ -6,6 +6,7 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "event_parms.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -89,10 +90,6 @@ BITFIELD AController::eventNotifyBump(AActor *Other)
 }
 
 // RVA 0x11dc50: AActor::eventEncroachingOn
-struct AActor_eventEncroachingOn_Parms {
-    AActor  *Other;
-    BITFIELD ReturnValue;
-};
 
 BITFIELD AActor::eventEncroachingOn(AActor *Other)
 {

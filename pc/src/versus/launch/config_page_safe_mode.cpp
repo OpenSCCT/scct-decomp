@@ -9,40 +9,11 @@
 #include "../build.h"
 #include "../core/memory_allocator.h"
 #include "../core/name.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Add(INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        ((T *)Data)[Index] = Item;
-        return Index;
-    }
-};
-
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FString();                                                  // RVA 0x48b0
-};
 
 #include "../window/dialog.h"
 

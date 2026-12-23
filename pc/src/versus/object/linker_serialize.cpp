@@ -1,5 +1,6 @@
 // linker_serialize.cpp -- memory and reference walk of a package linker's tables
 #include "linker_tables.h"
+#include "../core/array_destroy.h"
 
 // ULinker::Serialize
 void ULinker::Serialize(FArchive &Ar)

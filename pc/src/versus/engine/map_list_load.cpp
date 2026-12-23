@@ -2,6 +2,9 @@
 #include "../core/array_storage.h"
 #include "../core/file_manager.h"
 #include "../classes/object_globals.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
+#include "url.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Source);
@@ -14,34 +17,7 @@ inline TCHAR *appStrcat(TCHAR *Dest, const TCHAR *Source) { return wcscat(Dest, 
 inline TCHAR *appStrstr(const TCHAR *Text, const TCHAR *Find) { return wcsstr(Text, Find); }
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    __forceinline ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
-    void Empty(INT Slack = 0);
-    void Remove(INT Index, INT Count)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const TCHAR *Other);
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
-    INT Len() const { return Num() ? Num() - 1 : 0; }
-    FString Left(INT Count) const;
-};
+template<class T> __forceinline TArray<T>::~TArray() { Remove(0, ArrayNum); }
 
 // The part of the platform's settings that says where packages live.
 struct FPlatformInfo_46cc {
@@ -49,11 +25,6 @@ struct FPlatformInfo_46cc {
     TArray<FString> Paths;
 };
 extern FPlatformInfo_46cc *GPlatformInfo;
-
-// Only the member used here is declared.
-struct FURL {
-    static FString DefaultMapExt;
-};
 
 // The maps found on disk. The member and method names are invented.
 class FMapListManager {
@@ -86,7 +57,7 @@ void FMapListManager::LoadMaps()
 
     TCHAR Wildcard[256];
     appSprintf(Wildcard, L"*.%s", *FURL::DefaultMapExt);
-    Names.Empty();
+    Names.Empty(0);
     for (INT bUser = 0; bUser < (UserPath[0] != 0) + 1; bUser++) {
         for (INT i = 0; i < GPlatformInfo->Paths.Num(); i++) {
             // Only the search paths that hold maps.

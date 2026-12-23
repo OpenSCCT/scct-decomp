@@ -16,6 +16,7 @@
 #include "../object/field_iterator.h"
 #include "../core/output_device.h"
 #include "../object/field.h"
+#include "../core/containers.h"
 
 typedef unsigned int size_t;
 typedef char *va_list;
@@ -49,15 +50,6 @@ const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find)
 extern const TCHAR Text_LogFlushParam[];  // the switch Log tests before flushing
 extern const TCHAR Text_Logf[];           // Logf allocation tag
 
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString &operator=(const TCHAR *Other);
-};
-
 // UE2 ParseParam (retail 0x121c0: Stream in EDI, Param in ESI).
 #pragma auto_inline(off)
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
@@ -77,7 +69,7 @@ UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
 // Retail 0x4750.
 FString &FString::operator=(const TCHAR *Other)
 {
-    if (Other != Data) {
+    if (Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) { ArrayNum = 0; ArrayMax = 0; GMalloc->Free(Data); Data = 0; }
         } else {
@@ -183,7 +175,6 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
-
 
 // Retail 0x1f850 (out of line, `this` in ESI).
 template <class T, DWORD ClassFlag>

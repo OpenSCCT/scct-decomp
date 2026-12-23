@@ -1,37 +1,14 @@
-// w4_item_0155.cpp -- UGUIMultiColumnListHeader::MouseHover (Versus RVA 0x1601f0)
+// multi_column_list_header_mouse_hover.cpp -- UGUIMultiColumnListHeader::MouseHover
 
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/unknown.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 struct FGuid;
 struct FStateFrame;
 class UClass;
-
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    ~FString();
-    FString &operator=(const FString &Other);
-};
 
 class UGUIController : public UObject {
 public:

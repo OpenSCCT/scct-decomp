@@ -1,7 +1,7 @@
 // font_draw.cpp -- draws a run of characters of a Magma font
 #include "font_draw.h"
 
-// FMagmaFont::DrawText (0x1537e0). Every glyph is a quad of the canvas; a bold one is drawn twice.
+// FMagmaFont::DrawText. Every glyph is a quad of the canvas; a bold one is drawn twice.
 // A backslash and the character after it stand for an icon of the button texture.
 void FMagmaFont::DrawText(const TCHAR *Text, INT X, INT Y, const MgmTextStyle &Style,
                           FLOAT SpaceWidth, INT Length, bool bShadow)

@@ -5,8 +5,8 @@
 class UInput;
 class UObject;
 
-// A step of a compiled binding that holds a line of text: "OnRelease" and "Console". Retail
-// names neither class and uses one copy of this function for both; the names are invented.
+// A step of a compiled binding that holds a line of text: "OnRelease" and "Console". Both classes
+// share this function; their names are invented.
 class FTextCommand {
 public:
     virtual ~FTextCommand();

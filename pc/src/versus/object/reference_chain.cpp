@@ -7,6 +7,11 @@
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "object.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../core/array_add_item.h"
+#include "../core/array_insert.h"
 
 typedef unsigned int size_t;
 
@@ -55,30 +60,6 @@ FArchiveUnnamed_18480::FArchiveUnnamed_18480(void *InMap)
 // Engine containers used by RVA 0x18330.
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        Data = ArrayMax ? GMalloc->Malloc(ArrayMax * ElementSize, L"FArray") : 0;
-    }
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void Realloc(INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
 extern "C" void *memmove(void *, const void *, size_t);
 #pragma intrinsic(memmove)
 __declspec(noinline) void FArray::Insert(INT Index, INT Count, INT ElementSize)
@@ -93,26 +74,6 @@ __declspec(noinline) void FArray::Insert(INT Index, INT Count, INT ElementSize)
             (OldNum - Index) * ElementSize);
 }
 
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    TArray(const TArray &Other);
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-    void InsertItem(INT Index, const T &Item)
-    {
-        Insert(Index, 1, sizeof(T));
-        (*this)(Index) = Item;
-    }
-};
-
 template <class T> __declspec(noinline) TArray<T>::TArray(const TArray<T> &Other)
     : FArray(Other.ArrayNum, sizeof(T))
 {
@@ -120,7 +81,7 @@ template <class T> __declspec(noinline) TArray<T>::TArray(const TArray<T> &Other
 }
 template <class T> __declspec(noinline) TArray<T>::~TArray()
 {
-    Remove(0, ArrayNum, sizeof(T));
+    FArray::Remove(0, ArrayNum, sizeof(T));
 }
 
 inline DWORD GetTypeHash(const UObject *O) { return O ? O->Index : 0; }

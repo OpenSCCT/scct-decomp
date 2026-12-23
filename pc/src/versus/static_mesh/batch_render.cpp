@@ -1,5 +1,4 @@
 // batch_render.cpp -- drawing the collected static mesh batches
-// (Versus 0x14b900).
 #include "batch_render.h"
 #include "../core/app_memzero.h"
 

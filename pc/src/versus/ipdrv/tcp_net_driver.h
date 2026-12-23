@@ -16,6 +16,28 @@
 #include "../core/output_device.h"
 #include "../engine/engine_globals.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_add_item_grow.h"
+#include "../core/string_free.h"
+#include "../core/string_empty.h"
+#include "../engine/url.h"
+#include "../net/network_notify.h"
+
+// Room for Slack items. The array never gives its memory back here.
+template<class T> inline void TArray<T>::Empty(INT Slack)
+{
+    ArrayNum = 0;
+    if (ArrayMax != Slack) {
+        ArrayMax = Slack;
+        if (!Data)
+            Data = GMalloc->Malloc(ArrayMax * sizeof(T), L"FArray::Empty");
+        else
+            Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
+    }
+}
 
 typedef unsigned int SOCKET;
 
@@ -29,79 +51,6 @@ class UClass;
 class FOutputDevice;
 
 double appSeconds();
-
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    void Realloc(const TCHAR *Tag)
-    {
-        if (!Data)
-            Data = GMalloc->Malloc(ArrayMax * sizeof(T), Tag);
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
-    }
-    INT Add(INT Count = 1)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            Realloc(L"FArray::Add");
-        }
-        return Index;
-    }
-    void Empty(INT Slack)
-    {
-        ArrayNum = 0;
-        if (ArrayMax != Slack) {
-            ArrayMax = Slack;
-            Realloc(L"FArray::Empty");
-        }
-    }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    void AddItem(const T &Item)
-    {
-        INT Index = Add();
-        ((T *)Data)[Index] = Item;
-    }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *Text);
-    ~FString() { Empty(); }
-    FString &operator=(const FString &Other);
-};
 
 struct sockaddr;
 
@@ -151,26 +100,6 @@ inline UFunction *UObject::FindFunction(FName InName, UBOOL bGlobal)
         Found = FindFieldInHash(Class, &Class->FieldHash, InName);
     return Found && (Found->Class->ClassFlags & CLASS_IsAUFunction) ? (UFunction *)Found : 0;
 }
-
-class FURL {
-public:
-    FString Protocol;
-    FString Host;
-    INT     Port;                   // +0x18
-    FString Map;                    // +0x1c
-    TArray<FString> Op;             // +0x28
-    FString Portal;                 // +0x34
-    UBOOL   Valid;                  // +0x40
-
-    static FString DefaultProtocol;
-    static FString DefaultHost;
-    static INT     DefaultPort;
-    static FString DefaultMap;
-    static FString DefaultPortal;
-
-    FURL(const TCHAR *Filename = 0);
-    ~FURL();
-};
 
 // The schedule of one key: 18 words, then four tables of 256.
 struct UnnamedSlot_1048 {
@@ -254,12 +183,6 @@ public:
 };
 #pragma pack(pop)
 
-// What the driver asks and tells its owner.
-class FNetworkNotify {
-public:
-    virtual INT NotifyAcceptingConnection() = 0;
-    virtual void NotifyAcceptedConnection(UNetConnection *Connection) = 0;
-};
 enum { ACCEPTC_Accept = 1 };
 
 // The class the ring buffer of received voice data is a member of.

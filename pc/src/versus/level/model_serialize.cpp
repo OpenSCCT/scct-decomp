@@ -12,6 +12,10 @@
 #include "../core/archive.h"
 #include "../math/core_math.h"
 #include "../math/vector_pair.h"
+#include "../core/containers.h"
+#include "../core/array_clear.h"
+#include "../core/array_count.h"
+#include "../core/array_remove.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -21,62 +25,31 @@ typedef unsigned __int64 QWORD;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-class FArray
+template<class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);                 // 0x44e0
-    void Realloc(INT ElementSize);                       // 0x4600
-    void Empty(INT ElementSize, INT Slack);              // 0x4550
-    void Remove(INT Index, INT Count, INT ElementSize);  // 0x119c0
-};
+    INT OriginalNum = ArrayNum;
+    for (INT Index = 0; Index < ArrayNum; Index++)
+        if ((*this)(Index) == Item)
+            Remove(Index--);
+    return OriginalNum - ArrayNum;
+}
 
-template <class T> class TArray : public FArray
+template<class T> inline FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
-public:
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Empty(INT Slack = 0)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
+    A.CountBytes(Ar);
+    if (Ar.IsLoading()) {
+        INT NewNum;
+        Ar << AR_INDEX(NewNum);
+        A.Empty(NewNum);
+        for (INT i = 0; i < NewNum; i++)
+            Ar << *new(A) T;
+    } else {
+        Ar << AR_INDEX(A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
     }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    __declspec(noinline) INT RemoveItem(const T &Item)
-    {
-        INT OriginalNum = ArrayNum;
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if ((*this)(Index) == Item)
-                Remove(Index--);
-        return OriginalNum - ArrayNum;
-    }
-    friend FArchive &operator<<(FArchive &Ar, TArray &A)
-    {
-        A.CountBytes(Ar);
-        if (Ar.IsLoading()) {
-            INT NewNum;
-            Ar << AR_INDEX(NewNum);
-            A.Empty(NewNum);
-            for (INT i = 0; i < NewNum; i++)
-                Ar << *new(A) T;
-        } else {
-            Ar << AR_INDEX(A.ArrayNum);
-            for (INT i = 0; i < A.ArrayNum; i++)
-                Ar << A(i);
-        }
-        return Ar;
-    }
-};
+    return Ar;
+}
 
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
@@ -86,6 +59,7 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
 
 #include "model_elements.h"
 #include "../object/object.h"
+#include "primitive.h"
 
 // RVA 0x107960
 FArchive &operator<<(FArchive &Ar, UnnamedElement_5c &R)
@@ -100,7 +74,7 @@ FArchive &operator<<(FArchive &Ar, UnnamedElement_5c &R)
     Tmp = R.Word54; Ar << AR_INDEX(Tmp); R.Word54 = Tmp;
     Tmp = R.Word56; Ar << AR_INDEX(Tmp); R.Word56 = Tmp;
     if (Ar.Ver() >= 70) {
-        FUnnamedVec4_86060 Dummy;
+        FSphere Dummy;
         Ar << R.Vec << Dummy;
     }
     Ar << R.Byte58 << R.Byte59 << R.Byte5a;
@@ -280,18 +254,6 @@ extern FUnnamedGlobal_c946cc *GUnnamed_c946cc;
 extern INT GUnnamed_c47f60;
 extern INT GUnnamed_c47f64;
 
-class UPrimitive : public UObject
-{
-public:
-    FUnnamedPair_860d0 BoundingBox;         // 0x28
-    FUnnamedVec4_86060 BoundingSphere;      // 0x40
-    void Serialize(FArchive &Ar)
-    {
-        UObject::Serialize(Ar);
-        Ar << BoundingBox << BoundingSphere;
-    }
-};
-
 class UModel : public UPrimitive
 {
 public:
@@ -301,7 +263,7 @@ public:
     TTransArray<FVector> Vectors;                       // 0x74
     TTransArray<FVector> Points;                        // 0x84
     TTransArray<UnnamedElement_2c> Surfs;               // 0x94
-    TArray<FUnnamedPair_860d0> ArrayA4;                 // 0xa4
+    TArray<FBox> ArrayA4;                 // 0xa4
     TArray<FUnnamedBulk_c3280> ArrayB0;                 // 0xb0
     TArray<FUnnamedPair_10a1b0> ArrayBC;                   // 0xbc
     TArray<UObject *> ArrayC8;                          // 0xc8
@@ -392,7 +354,7 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
         I.Value = -I.Value;
     return Ar;
 }
-FArchive &operator<<(FArchive &Ar, FUnnamedVec4_86060 &V)
+FArchive &operator<<(FArchive &Ar, FSphere &V)
 {
     if (Ar.Ver() <= 61)
         return Ar << V.X << V.Y << V.Z;
@@ -400,13 +362,13 @@ FArchive &operator<<(FArchive &Ar, FUnnamedVec4_86060 &V)
         return Ar << V.X << V.Y << V.Z << V.W;
 }
 
-FArchive &operator<<(FArchive &Ar, FUnnamedPair_860d0 &P)
+FArchive &operator<<(FArchive &Ar, FBox &Box)
 {
-    BYTE Flag = (P.A.X - P.B.X != 1.f);
-    Ar << P.A << P.B << Flag;
-    if (Ar.IsLoading() && !Flag) {
-        P.B.X = 0.f;
-        P.A.X = 1.f;
+    BYTE bValid = (Box.Min.X - Box.Max.X != 1.f);
+    Ar << Box.Min << Box.Max << bValid;
+    if (Ar.IsLoading() && !bValid) {
+        Box.Max.X = 0.f;
+        Box.Min.X = 1.f;
     }
     return Ar;
 }

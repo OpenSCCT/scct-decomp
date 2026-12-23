@@ -11,28 +11,16 @@
 #include "../object/property_globals.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
-
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const TCHAR *Other);
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
 
 // RVA 0x4750 (published separately); defined here so the LTCG link gives
 // it retail's ESI/EDI convention.
 FString &FString::operator=(const TCHAR *Other)
 {
-    if (Other != Data) {
+    if (Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) {
                 ArrayNum = 0;
@@ -54,11 +42,7 @@ FString &FString::operator=(const TCHAR *Other)
     return *this;
 }
 
-class FStringOutputDevice : public FString, public FOutputDevice {
-public:
-    FStringOutputDevice(const TCHAR *InStr = L"") : FString(InStr) {}
-    void Serialize(const TCHAR *V, EName Event);
-};
+#include "../core/string_output_device_construct.h"
 
 class UClass;
 class UProperty;

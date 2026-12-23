@@ -8,7 +8,9 @@
 #include "../core/name.h"
 #include "../math/fast_math_tables.h"
 #include "../sound/wave_mod_info.h"
-
+#include "../core/containers.h"
+#include "../core/lazy_array.h"
+#include "../sound/audio_subsystem.h"
 
 /* 0xe4750: three-way double clamp (name unknown, UnnamedClamp_e4750). */
 double UnnamedClamp_e4750(double X, double Min, double Max)
@@ -84,36 +86,7 @@ void Driver_e4780(UnnamedClass_e4780 *O, UnnamedClass_e4780 *P, UnnamedInterface
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 
-class FArray
-{
-public:
-	void *Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	__forceinline INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray
-{
-};
-
 class FArchive;
-
-class FLazyLoader
-{
-public:
-	FArchive *SavedAr;
-	INT SavedPos;
-	virtual void Load() = 0;
-	virtual void Unload() = 0;
-};
-
-template<class T> class TLazyArray : public FLazyLoader, public TArray<T>
-{
-public:
-	void Load();
-	void Unload();
-};
 
 class USound
 {
@@ -124,27 +97,6 @@ public:
 	INT OriginalSize;    // 0x54
 	FLOAT Duration;      // 0x58
 };
-
-class UAudioSubsystem
-{
-public:
-	virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0c();
-	virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1c();
-	virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2c();
-	virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3c();
-	virtual void V40(); virtual void V44(); virtual void V48(); virtual void V4c();
-	virtual void V50(); virtual void V54(); virtual void V58(); virtual void V5c();
-	virtual void V60(); virtual void V64();
-	virtual void RegisterSound(USound *Sound);   // 0x68
-	virtual void V6c();
-	virtual void V70(); virtual void V74(); virtual void V78(); virtual void V7c();
-	virtual void V80(); virtual void V84(); virtual void V88(); virtual void V8c();
-	virtual void V90(); virtual void V94(); virtual void V98(); virtual void V9c();
-	virtual void Va0(); virtual void Va4(); virtual void Va8(); virtual void Vac();
-	virtual void Vb0(); virtual void Vb4(); virtual void Vb8();
-	virtual UBOOL LowQualitySound();             // 0xbc
-};
-extern UAudioSubsystem *GAudio;
 
 class FSoundData : public TLazyArray<BYTE>
 {
@@ -164,7 +116,7 @@ void FSoundData::Load()
 		Owner->Duration = GetPeriod();
 		INT Force8Bit = 0;
 		INT ForceHalve = 0;
-		if (GAudio && GAudio->LowQualitySound())
+		if (GAudio && GAudio->IsLowQualitySound())
 		{
 			Force8Bit = 1;
 			ForceHalve = 1;

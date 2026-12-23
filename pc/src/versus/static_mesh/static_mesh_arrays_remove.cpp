@@ -12,6 +12,12 @@
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
+#include "../core/array_remove.h"
 
 class UObject;
 
@@ -19,51 +25,9 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                    // 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // 0x4550
-    void Remove(INT Index, INT Count, INT ElementSize);     // 0x119c0
-    void Realloc(INT ElementSize);                          // 0x4600
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
-
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &A)
 {
-    INT Index = A.Add(1, sizeof(T));
+    INT Index = A.FArray::Add(1, sizeof(T));
     return &A(Index);
 }
 

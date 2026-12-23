@@ -3,7 +3,7 @@
 #define VERSUS_ACTOR_PAWN_H
 
 #include "actor.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 
 #include "../core/array_no_init.h"
 class APawn;

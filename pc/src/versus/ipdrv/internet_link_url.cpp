@@ -1,21 +1,6 @@
 // internet_link_url.cpp -- AInternetLink::execParseURL
 #include "ipdrv_links.h"
-
-enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
-
-class FURL {
-public:
-    FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type);
-    ~FURL();
-
-    FString Protocol;
-    FString Host;
-    INT     Port;
-    FString Map;
-    BYTE    unk_28[0xc];
-    FString Portal;
-    INT     Valid;
-};
+#include "../engine/url.h"
 
 #define P_GET_STR_REF(Var) FString Var##T; P_GET_REF(FString, Var)
 

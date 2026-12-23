@@ -1,4 +1,4 @@
-// level_render_list.cpp -- draws a level's surfaces and actors with their projectors (Versus)
+// level_render_list.cpp -- draws a level's surfaces and actors with their projectors
 #include "../build.h"
 #include "../game/pawn/pawn_action_events.h"
 #include "scene_node_types.h"
@@ -20,7 +20,7 @@ inline UBOOL IsSpecialRendMap(INT RendMap)
     return RendMap == 0x23 || RendMap == 0x24 || RendMap == 0x26;
 }
 
-// DrawActor, 0x1371d0
+// DrawActor
 void DrawActor(FLevelRenderState *State, FDynamicActor *Actor, UBOOL UpdateLights, INT Pass)
 {
     State->RI->PushState();
@@ -32,7 +32,7 @@ void DrawActor(FLevelRenderState *State, FDynamicActor *Actor, UBOOL UpdateLight
     State->RI->PopState();
 }
 
-// DrawLevelProjectors, 0x13b900
+// DrawLevelProjectors
 void DrawLevelProjectors(FLevelRenderState &State, UBOOL AllSections, UBOOL Pass)
 {
     FRenderInterface *RI = State.RI;
@@ -78,9 +78,7 @@ void DrawLevelProjectors(FLevelRenderState &State, UBOOL AllSections, UBOOL Pass
 
 void Escape(void *);
 
-// Scaffolding for the link, not part of the unit. The double makes the linker align the stack
-// here and pad the functions below, as both retail functions are padded. Which retail caller
-// aligns the stack is not established.
+// Scaffolding for the link, not part of the unit.
 void Driver_LevelProjectors(FLevelRenderState *State, FDynamicActor *Actor, UBOOL A, INT Pass)
 {
     double Time;

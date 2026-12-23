@@ -1,6 +1,4 @@
 // small_controls.cpp -- overrides of the splitter, tab button, title bar and spin edit
-//
-// Member names and offsets are those the script packages record for the GUI package.
 #include "control_layout.h"
 
 enum { SPLIT_Vertical, SPLIT_Horizontal };

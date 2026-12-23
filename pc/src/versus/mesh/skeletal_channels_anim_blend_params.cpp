@@ -3,46 +3,12 @@
 #include "../script/script_frame.h"
 #include "../core/memory_allocator.h"
 #include "../object/field.h"
-
-class FArray {
-public:
-    INT __stdcall AddZeroed(INT ElementSize, INT Count);   /* 0x10915400 */
-    void Shrink(INT ElementSize)
-    {
-        if (ArrayMax != ArrayNum) {
-            ArrayMax = ArrayNum;
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-    }
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    INT AddZeroed(INT n = 1) { return FArray::AddZeroed(sizeof(T), n); }
-    void Shrink();                               /* 0x109c0d50 for MeshAnimChannel */
-};
-
-struct MeshAnimChannel {             /* 0x90 bytes */
-    BYTE unk_0[0x38];
-    FLOAT unk_38;
-    BYTE unk_3c[0x4c - 0x3c];
-    UBOOL bGlobalPoseCurrent;
-    FLOAT CurrentAlpha, CurrentInTime, CurrentOutTime;
-    BYTE unk_5c[0x68 - 0x5c];
-    INT StartBoneIndex;
-    BYTE unk_6c[0x78 - 0x6c];
-    FLOAT BlendAlpha;                /* 0x78 */
-    FLOAT BlendInTime;               /* 0x7c */
-    FLOAT BlendOutTime;              /* 0x80 */
-    FName StartBone;                 /* 0x84 */
-    UBOOL bGlobalPose;               /* 0x88 */
-    UBOOL bBlendSet;                 /* 0x8c */
-};
+#include "../core/containers.h"
+#include "../core/array_shrink.h"
+#include "../core/array_add_zeroed.h"
+#include "../core/array_add.h"
+#include "../level/primitive.h"
+#include "animation_channel.h"
 
 #define MAX_CHANNELS 256
 
@@ -62,7 +28,7 @@ public:
     UBOOL ValidateAnimChannel(INT Stage);
     INT MatchRefBone(FName Bone);
     UBOOL ApplyBlendParams(INT Stage, FLOAT Alpha, FLOAT InTime, FLOAT OutTime, FName Bone, UBOOL bGlobal);
-    void SetBlendParams(INT Stage, FLOAT BlendAlpha, FLOAT InTime, FLOAT OutTime, FName BoneName, UBOOL bGlobalPose);
+    void PlayAnimAfter(INT Channel, FName Sequence, FLOAT Rate, FLOAT TweenTime, UBOOL bLoop, UBOOL bBackwards);
 
     unsigned char unk_4[0xfc];
     TArray<MeshAnimChannel> Blends;  /* 0x100 */
@@ -83,16 +49,18 @@ UBOOL USkeletalMeshInstance::ValidateAnimChannel(INT Stage)
     return 1;
 }
 
-void USkeletalMeshInstance::SetBlendParams(INT Stage, FLOAT BlendAlpha, FLOAT InTime, FLOAT OutTime, FName BoneName, UBOOL bGlobalPose)
+// PlayAnimAfter: the sequence that a channel plays when its present one has ended.
+void USkeletalMeshInstance::PlayAnimAfter(INT Channel, FName Sequence, FLOAT Rate, FLOAT TweenTime,
+                                          UBOOL bLoop, UBOOL bBackwards)
 {
-    if (Stage >= 0 && ValidateAnimChannel(Stage) && GetActor()) {
-        MeshAnimChannel &Channel = Blends(Stage);
-        Channel.BlendAlpha = BlendAlpha;
-        Channel.BlendInTime = InTime;
-        Channel.BlendOutTime = OutTime;
-        Channel.StartBone = BoneName;
-        Channel.bGlobalPose = bGlobalPose;
-        Channel.bBlendSet = 1;
+    if (Channel >= 0 && ValidateAnimChannel(Channel) && GetActor()) {
+        MeshAnimChannel &Chan = Blends(Channel);
+        Chan.QueuedSequence = Sequence;
+        Chan.QueuedRate = Rate;
+        Chan.QueuedTween = TweenTime;
+        Chan.bQueuedLoop = bLoop;
+        Chan.bQueuedBackwards = bBackwards;
+        Chan.bQueued = 1;
     }
 }
 
@@ -112,8 +80,8 @@ UBOOL USkeletalMeshInstance::ApplyBlendParams(INT Stage, FLOAT Alpha, FLOAT InTi
     Channel.CurrentInTime = InTime <= 1.f ? InTime : 1.f;
     Channel.CurrentOutTime = OutTime <= 1.f ? OutTime : 1.f;
     Channel.StartBoneIndex = BoneIndex;
-    Channel.unk_38 = 0.f;
-    Channel.bGlobalPoseCurrent = bGlobal != 0;
+    Channel.bBlending = 0.f;
+    Channel.bGlobalPose = bGlobal != 0;
     return 1;
 }
 
@@ -129,7 +97,6 @@ class UClass : public UState {
 public:
     UClass *GetSuperClass() const { return (UClass *)SuperField; }
 };
-class UPrimitive : public UObject {};
 class UMesh : public UPrimitive {
 public:
     virtual class UMeshInstance *MeshGetInstance(const AActor *Owner);

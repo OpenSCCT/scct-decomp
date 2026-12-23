@@ -8,19 +8,7 @@
 
 #include "../math/core_math.h"
 #include "../object/object.h"
-
-class UPrimitive : public UObject
-{
-public:
-    UPrimitive()
-        : VectorA(GMath_UnitX), VectorB(GMath_Zero), Field40()
-    {}
-    virtual ~UPrimitive();
-    FVector VectorA;      // 0x28
-    FVector VectorB;      // 0x34
-    struct FZero4 { void *A, *B, *C, *D; FZero4() : A(0), B(0), C(0), D(0) {} } Field40;
-    int Field50;
-};
+#include "../level/primitive.h"
 
 struct Member_a2f40 { Member_a2f40(); unsigned char Bytes[0x1c]; };  // ctor RVA 0xa2f40
 struct Member_1126e0 { Member_1126e0(); unsigned char Bytes[0x10]; }; // ctor RVA 0x1126e0
@@ -30,6 +18,7 @@ class UERainPrimitive : public UPrimitive
 public:
     UERainPrimitive();
     virtual ~UERainPrimitive();
+    class AERainVolume *Volume;     // 0x50
     Member_a2f40 Field54;
     Member_1126e0 Field70;
 };

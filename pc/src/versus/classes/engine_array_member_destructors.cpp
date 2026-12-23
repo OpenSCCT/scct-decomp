@@ -7,18 +7,13 @@
 #include "../core/member_array_types.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
-
-// The array and string members of a script class. The class object gives them their values, so the
-// C++ types have no constructor work of their own; the destructor is the parent's.
-template<class T> class TArrayNoInit : public TArray<T> {
-public:
-    TArrayNoInit() {}
-};
-
-class FStringNoInit : public FString {
-public:
-    FStringNoInit() {}
-};
+#include "../core/containers.h"
+#include "../core/string_no_init.h"
+#include "../softbody/soft_body_records.h"
+#include "../particles/particle_records.h"
+#include "../core/lazy_array.h"
+#include "../actor/actor_types.h"
+#include "../engine/interactions.h"
 
 // An array without a capacity field; its allocation tag is "FSArray".
 class FSArray {
@@ -46,22 +41,6 @@ public:
     TSArrayNoInit() {}
 };
 
-// The part of a lazy array that remembers where its data is in the package file.
-class FLazyLoader {
-public:
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-    FArchive *SavedAr;
-    INT SavedPos;
-};
-
-template<class T> class TLazyArray : public FLazyLoader, public TArray<T> {
-public:
-    virtual void Load();
-    virtual void Unload();
-    ~TLazyArray();                                          // RVA 0xa8df0
-};
-
 // The sound data. The class is named by the sibling symbol lists.
 class FSoundData : public TLazyArray<BYTE> {
 public:
@@ -79,21 +58,6 @@ public:
     BYTE             unk_54[0x6c - 0x54];
     TArray<USound *> SubSounds;
     TArray<INT>      unk_78;            // four-byte elements; an integer array is a guess
-};
-
-// Engine.InteractionMaster
-class UInteractions : public UObject {
-public:
-    virtual ~UInteractions();                               // RVA 0xa2c60
-    BYTE unk_28[0x34 - 0x28];
-};
-
-class UInteractionMaster : public UInteractions {
-public:
-    virtual ~UInteractionMaster();
-
-    TArrayNoInit<class UInteraction *> GlobalInteractions;
-    BYTE unk_40[0x44 - 0x40];
 };
 
 // Engine.EMFChannelTextures
@@ -128,7 +92,6 @@ public:
 
 // The simulated body of a soft body actor. Two of its arrays are named; the names are invented
 // after their use.
-struct FESBParticle { BYTE unk_0[0x48]; };
 struct FESBConstraint { BYTE unk_0[0xc]; };
 struct FElement_1c { BYTE unk_0[0x1c]; };
 
@@ -136,7 +99,7 @@ class UESoftBody : public UPrimitive {
 public:
     virtual ~UESoftBody();
 
-    BYTE                   unk_54[0x70 - 0x54];
+    BYTE                   unk_50[0x70 - 0x50];
     TArray<FESBParticle>   Particles;
     TArray<FESBConstraint> Constraints;
     TArray<FElement_10>    unk_88;
@@ -170,40 +133,10 @@ class UERainPrimitive : public UPrimitive {
 public:
     virtual ~UERainPrimitive();
 
+    class AERainVolume *Volume;
     FRainVertexStream VertexStream;
     FRawIndexBuffer   IndexBuffer;
 };
-
-struct FParticleColorScale {
-    FLOAT RelativeTime;
-    DWORD Color;
-};
-
-struct FParticleRevolutionScale {
-    FLOAT   RelativeTime;
-    FVector RelativeRevolution;
-};
-
-struct FParticleTimeScale {
-    FLOAT RelativeTime;
-    FLOAT RelativeSize;
-};
-
-struct FParticleSound {
-    USound *Sound;
-    FRange  Radius;
-    FRange  Pitch;
-    INT     Weight;
-    FRange  Volume;
-    FRange  Probability;
-};
-
-struct FParticleVelocityScale {
-    FLOAT   RelativeTime;
-    FVector RelativeVelocity;
-};
-
-struct FParticle { BYTE unk_0[0xc4]; };
 
 class UParticleEmitter : public UObject {
 public:
@@ -228,7 +161,6 @@ public:
 };
 
 // Engine.Actor
-struct FBatchReference { BYTE unk_0[0x8]; };
 struct FProjectorRenderInfoPtr { void *Ptr; };
 struct FStaticMeshProjectorRenderInfoPtr { void *Ptr; };
 

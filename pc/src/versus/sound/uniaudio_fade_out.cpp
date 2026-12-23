@@ -9,7 +9,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(DWORD Milliseconds);
 #include "sound_device_source_levels.inl"
 
 // UUNIAudioSubsystem::FadeOutAndStop
-void UUNIAudioSubsystem::FadeOutAndStop()
+void UUNIAudioSubsystem::CleanUp()
 {
     FLOAT StartSoundVolume = SoundVolume;
     FLOAT StartMusicVolume = MusicVolume;
@@ -51,6 +51,6 @@ void Driver_FadeOut(UUNIAudioSubsystem *Audio)
 {
     Escape(&GMalloc);
     Escape(&GSoundPackageFiles);
-    Audio->UUNIAudioSubsystem::FadeOutAndStop();
-    Audio->UUNIAudioSubsystem::FadeOutAndStop();
+    Audio->UUNIAudioSubsystem::CleanUp();
+    Audio->UUNIAudioSubsystem::CleanUp();
 }

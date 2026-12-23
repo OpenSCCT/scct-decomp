@@ -6,43 +6,17 @@
 
 #include "gameservice.h"
 #include "travel_globals.h"
-
-enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
+#include "travel_classes.h"
 
 class APlayerController;
 class UEngine;
+
+inline void *__cdecl operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 
 class UPlayer {
 public:
     BYTE               unk_0[0x30];
     APlayerController *Actor;
-};
-
-// Contacts a host before the player travels there.
-class FTravelLauncher {
-public:
-    BYTE               unk_0[0x4];
-    class ULevel      *Level;
-    APlayerController *Actor;
-    UPlayer           *Player;
-    FString            URL;
-    UBOOL              bItems;
-    ETravelType        TravelType;
-    UEngine           *Engine;
-    UBOOL              unk_28;         // the game service subsystem, or 0
-    bool               bOwnNetDriver;
-    bool               unk_2d;
-    DOUBLE             StartTime;
-    bool               bAnswered;
-    class UObject     *Connection;
-    bool               bMasterDriver;
-    class UObject     *NetDriver;
-
-    // FAKEMATCH: the last argument is a pointer. Callers pass the game service subsystem, or 0. The
-    // type is wrong here because engine/travel.h, which holds the constructor, declares it so.
-    FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItems, ETravelType InTravelType,
-                    UEngine *InEngine, UBOOL InUnk28);
-    void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 };
 
 #endif // VERSUS_GAMESERVICE_TRAVEL_H

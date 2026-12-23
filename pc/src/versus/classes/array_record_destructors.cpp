@@ -7,10 +7,6 @@
 #include "../core/member_array_types.h"
 #include "../object/object_destroy.h"
 
-// The array member of a script class. The compiler writes the destructor.
-template<class T> class TArrayNoInit : public TArray<T> {
-};
-
 // The doors and switches one key opens, an element of ASLift.DoorsAndSwitches.
 struct FDoorsAndSwitchesForOneKey {
     TArrayNoInit<class AMover *> Doors;

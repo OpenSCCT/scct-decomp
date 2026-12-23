@@ -9,32 +9,9 @@
 #include "../core/core_globals.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
-
-
-class FArray
-{
-public:
-	void* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-	~FArray();
-	INT Add(INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-	TArray() {}
-	~TArray();
-	T& operator()(INT i) { return ((T*)Data)[i]; }
-	INT AddItem(const T& Item)
-	{
-		INT Index = Add(1, sizeof(T));
-		(*this)(Index) = Item;
-		return Index;
-	}
-};
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
+#include "interactions.h"
 
 extern TArray<UObject*> GObjRoot;
 
@@ -58,12 +35,9 @@ UGlobalTempObjects::UGlobalTempObjects()
 	AddToRoot();
 }
 
-
 // RVA 0x96ec0: UGameEngine::InputEvent (UGameEngine vtable slot 31).
 // UInteractionMaster::MasterProcessKeyEvent at 0x10fb70 takes "this" in ESI
 // (LTCG). The flag at InteractionMaster+0x40 bit 0 is unnamed.
-enum EInputKey {};
-enum EInputAction { IST_None = 0, IST_Press = 1, IST_Hold = 2, IST_Release = 3 };
 
 class FOutputDevice;
 
@@ -81,14 +55,6 @@ class UViewport : public UObject
 public:
 	DWORD UViewportData[17];
 	UInput* Input;     // 0x6c
-};
-
-class UInteractionMaster : public UObject
-{
-public:
-	DWORD UInteractionMasterData[6];
-	UBOOL bFlag40 : 1; // 0x40
-	UBOOL MasterProcessKeyEvent(EInputKey iKey, EInputAction State, FLOAT Delta);
 };
 
 class UClient : public UObject
@@ -112,7 +78,7 @@ UBOOL UGameEngine::InputEvent(UViewport* Viewport, EInputKey iKey, EInputAction 
 		return 0;
 	if (Client->InteractionMaster && Client->InteractionMaster->MasterProcessKeyEvent(iKey, State, Delta))
 	{
-		if (State == IST_Release || Client->InteractionMaster->bFlag40)
+		if (State == IST_Release || Client->InteractionMaster->bRequireRawJoystick)
 			Viewport->Input->PreProcess(iKey, State, Delta);
 		return 1;
 	}
@@ -128,10 +94,10 @@ UBOOL ProcessHelper(void* List, EInputKey* Key, EInputAction* Action, FLOAT* Del
 UBOOL NotifyHelper(UInteractionMaster* M, void* List);
 UBOOL UInteractionMaster::MasterProcessKeyEvent(EInputKey iKey, EInputAction State, FLOAT Delta)
 {
-	if (ProcessHelper(&UInteractionMasterData[1], &iKey, &State, &Delta))
-		return NotifyHelper(this, &UInteractionMasterData[2]);
-	if (ProcessHelper(&UInteractionMasterData[3], &iKey, &State, &Delta))
-		return NotifyHelper(this, &UInteractionMasterData[4]);
+	if (ProcessHelper(&BaseMenu, &iKey, &State, &Delta))
+		return NotifyHelper(this, &Console);
+	if (ProcessHelper(&GlobalInteractions, &iKey, &State, &Delta))
+		return NotifyHelper(this, &GlobalInteractions.ArrayNum);
 	return 0;
 }
 void Escape(void*);

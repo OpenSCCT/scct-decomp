@@ -51,6 +51,16 @@ unsigned int __stdcall UbiBitCount( unsigned __int64 Value )
     return High;
 }
 
+// UbiLowBits: the low Bits bits of a value.
+unsigned __int64 __stdcall UbiLowBits( unsigned __int64 Value, unsigned int Bits )
+{
+    if ( Bits < 64 ) {
+        // guess: the original forgot to make the 1 a 64-bit number; from 32 bits on the mask is wrong.
+        return Value & ( ( 1 << Bits ) - 1 );
+    }
+    return Value;
+}
+
 // UbiWriteBigEndian: writes the low bytes of a number, the highest first.
 void __stdcall UbiWriteBigEndian( unsigned __int64 Value, unsigned char* Output,
     unsigned int Size )

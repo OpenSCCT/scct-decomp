@@ -6,8 +6,7 @@ extern "C" __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Cou
 
 TCHAR *IntToString(INT Value);
 
-// Stores the text a column list sorts an item by. The name is invented: retail expands it here,
-// taking the address of the element before it passes the text.
+// Stores the text a column list sorts an item by. The name is invented.
 inline void SetSortString(FMultiColumnSortData &Data, const FString &Text)
 {
     Data.SortString = Text;

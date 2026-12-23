@@ -8,7 +8,7 @@
 #include "../object/cache_ids.h"
 
 inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
-inline FArchive &operator<<(FArchive &Ar, FMeshVert &V) { return Ar << V.Packed; }
+inline FArchive &operator<<(FArchive &Ar, FMeshVert &V) { return Ar << *(DWORD *)&V; }
 
 // 0x869e0
 FArchive &operator<<(FArchive &Ar, FSmoothSection &S)
@@ -51,9 +51,9 @@ FArchive &operator<<(FArchive &Ar, TArray<FMeshAnimNotify> &Array);
 FArchive &operator<<(FArchive &Ar, FMeshAnimSeq &S)
 {
     if (Ar.Ver() >= 115)
-        Ar << S.unk_28;
+        Ar << S.Bookmark;
     else
-        S.unk_28 = 0;
+        S.Bookmark = 0;
     Ar << S.Name;
     Ar << S.Groups;
     Ar << S.StartFrame;
@@ -84,7 +84,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<_WORD> &Array)
                 return Ar;
             Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(_WORD), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
-            Array.Realloc(sizeof(_WORD));
+            Array.FArray::Realloc(sizeof(_WORD));
         } else {
             Array.ArrayNum = 0;
             Array.ArrayMax = 0;

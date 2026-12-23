@@ -1,9 +1,21 @@
 // class_link.cpp -- lists a class's replicated properties and functions
 
 #include "struct_linking.h"
+#include "../core/array_shrink.h"
 
 extern "C" __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Count,
     unsigned int Size, int(__cdecl *Compare)(const void *A, const void *B));
+
+// The records are copied as one block.
+template <> inline TArray<FRepRecord> &TArray<FRepRecord>::operator=(const TArray<FRepRecord> &Other)
+{
+    if (this != &Other) {
+        FArray::Empty(sizeof(FRepRecord), Other.Num());
+        appMemcpy(Data, Other.Data, Other.Num() * sizeof(FRepRecord));
+        ArrayNum = Other.ArrayNum;
+    }
+    return *this;
+}
 
 int __cdecl CompareNetFields(const void *A, const void *B);     // name invented; at 0x3cfe0
 

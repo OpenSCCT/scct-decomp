@@ -1,7 +1,6 @@
 // tree_item_link.cpp -- the tree item's destructor, linked in as context
 //
-// The bodies follow the unit versus-ftreeitem-destructor. Never a unit of its own; noinline stands
-// for the callers this link does not have.
+// The bodies follow the unit versus-ftreeitem-destructor.
 #include "property_items.h"
 
 // FTreeItem::EmptyChildren

@@ -17,7 +17,7 @@ void USound::Destroy()
         for (TObjectIterator<USound> It; It; ++It) {
             if ((It->Flags & 0x100) || (It->Flags & 0x80) || (It->Flags & 0x800)) {
                 for (INT j = 0; j < It->SubSounds.Num(); j++) {
-                    if (It->SubSounds(j) == SubSounds(i) && *It != this) {
+                    if (ElementOf(It->SubSounds, j) == ElementOf(SubSounds, i) && *It != this) {
                         bReferenced = 1;
                         break;
                     }
@@ -27,10 +27,10 @@ void USound::Destroy()
                 break;
         }
         if (!bReferenced)
-            RemoveListedSound(SubSounds(i));
+            RemoveListedSound(ElementOf(SubSounds, i));
     }
-    SubSounds.Empty();
-    SubSoundWeights.Empty();
+    EmptySounds(SubSounds);
+    EmptyWeights(SubSoundWeights, 0);
     UObject::Destroy();
 }
 

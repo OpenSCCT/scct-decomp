@@ -3,6 +3,7 @@
 // The clean-up code destroys unk_74 and unk_84 as arrays of FVector, and unk_b0 and unk_f8 as arrays
 // of integers. The other record and element types are not identified; each is named after its size.
 #include "../object/object_construction.h"
+#include "primitive.h"
 
 // One corner of a primitive's bounds.
 // FAKEMATCH: the original is FVector with a copy constructor that copies each component; the shared
@@ -16,16 +17,6 @@ struct FBoundsCorner {
 struct FBoundsSphere {
     FLOAT X, Y, Z, W;
     FBoundsSphere() : X(0.f), Y(0.f), Z(0.f), W(0.f) {}
-};
-
-class UPrimitive : public UObject {
-public:
-    UPrimitive() : BoundsMin(GMath_UnitX), BoundsMax(GMath_Zero) {}
-    virtual ~UPrimitive();
-
-    FBoundsCorner BoundsMin;
-    FBoundsCorner BoundsMax;
-    FBoundsSphere BoundsSphere;
 };
 
 struct FElement_2 { BYTE unk_0[0x2]; };

@@ -11,6 +11,9 @@
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
 #include "../classes/object_globals.h"
+#include "containers.h"
+#include "array_free.h"
+#include "array_destroy.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
@@ -30,38 +33,6 @@ DWORD appStrihash(const TCHAR *Data)
     }
     return Hash;
 }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Add(INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-};
-
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString(const FString &Other);
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
 
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }
 
@@ -84,15 +55,6 @@ struct TPair
     FConfigSection Value;
     TPair(const FString &InKey, const FConfigSection &InValue);
     ~TPair();
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count);
-    void Empty(INT Slack);
 };
 
 template <class T> void TArray<T>::Remove(INT Index, INT Count)

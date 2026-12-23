@@ -13,6 +13,7 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcschr(const TCHAR *Text, TCHAR Find);
@@ -21,16 +22,6 @@ __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
 
 class UClass;
 class UViewport;
-
-class FString {
-public:
-    FString(const ANSICHAR *In);
-    ~FString();
-
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 class UClass : public UObject {
 };

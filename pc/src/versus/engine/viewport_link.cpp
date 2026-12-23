@@ -29,8 +29,12 @@ __declspec(noinline) UInteraction *UInteractionMaster::eventAddInteraction(FName
 
 // 0x10ff00
 template <> __declspec(noinline) TArray<UInteraction *>::TArray(const TArray &Other)
-    : FArray(Other.ArrayNum, sizeof(UInteraction *), L"operator<<(TArray)")
 {
+    ArrayNum = ArrayMax = Other.ArrayNum;
+    if (!ArrayMax)
+        Data = 0;
+    else
+        Data = GMalloc->Malloc(ArrayMax * sizeof(UInteraction *), L"operator<<(TArray)");
     ArrayNum = 0;
     for (INT i = 0; i < Other.ArrayNum; i++)
         new (*this) UInteraction *(((UInteraction **)Other.Data)[i]);
@@ -73,7 +77,7 @@ void UInteractionMaster::MasterProcessMessage(const FString &Msg, FLOAT MsgLife)
         eventProcess_Message(Msg, MsgLife, Client->Viewports(i)->LocalInteractions);
     for (INT j = 0; j < GlobalInteractions.ArrayNum; j++)
         if (GlobalInteractions(j)->bNativeEvents)
-            GlobalInteractions(j)->Message(Msg, MsgLife);
+            GlobalInteractions(j)->NativeMessage(Msg, MsgLife);
 }
 
 // 0x17bf30 and 0x1fb4d0: retail folds these with the arrays of other elements of their size.

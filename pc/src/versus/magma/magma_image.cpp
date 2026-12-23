@@ -1,7 +1,9 @@
 // magma_image.cpp -- a rectangle, and a named one of a texture with its texture coordinates
-
 #include "interface/library.h"
 #include "files.h"
+#include "heap.h"
+#include "../../unreal_types.h"
+#include "contents.h"
 
 // MgmImageRegion::Translate
 void MgmImageRegion::Translate(INT DeltaX, INT DeltaY)
@@ -10,11 +12,6 @@ void MgmImageRegion::Translate(INT DeltaX, INT DeltaY)
     Right += DeltaX;
     Top += DeltaY;
     Bottom += DeltaY;
-}
-
-// MgmMaterial::MgmMaterial
-MgmMaterial::MgmMaterial()
-{
 }
 
 // MgmMaterial::GetWidthScale
@@ -39,4 +36,16 @@ FLOAT MgmMaterial::GetLeftScale()
 FLOAT MgmMaterial::GetTopScale()
 {
     return (FLOAT)Region.Top / GetSize().Y;
+}
+
+// MgmMaterial::MgmMaterial
+MgmMaterial::MgmMaterial()
+{
+}
+
+// MgmImage::MgmImage
+MgmImage::MgmImage()
+    : Material(0), Blending(0)
+{
+    Keyframe = new MgmImageKeyframe;
 }

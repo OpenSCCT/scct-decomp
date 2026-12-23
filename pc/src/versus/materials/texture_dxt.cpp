@@ -137,7 +137,7 @@ ETextureFormat UTexture::ConvertDXT(INT MipIndex, UBOOL NoDXT1, UBOOL NoData, BY
         ToDXT1 = ConvertDXT5(USize, (FDXT5Block *)Mips(MipIndex).DataArray.Data, VSize, NoData, Dest, NoDXT1);
         break;
     }
-    Mips(MipIndex).DataArray.TLazyArray<BYTE>::Unload();
+    Mips(MipIndex).DataArray.Unload();
     return ToDXT1 ? TEXF_DXT1 : TEXF_RGBA8;
 }
 

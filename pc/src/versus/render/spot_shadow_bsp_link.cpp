@@ -1,5 +1,5 @@
 // spot_shadow_bsp_link.cpp -- link context for render/spot_shadow_scene.cpp: the drawing of
-// one BSP section (0x14f5d0), which takes the render interface in EAX
+// one BSP section, which takes the render interface in EAX
 
 // FAKEMATCH: the original is one TArray and one FArray for both files (0x14f5d0, 0x137f70). The
 // recorded source calls FArray::Add out of line and the shadow scene expands it. With one name the

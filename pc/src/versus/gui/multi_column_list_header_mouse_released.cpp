@@ -1,7 +1,7 @@
-// w4_item_0154.cpp -- Versus work item 0154 (RVA 0x160080)
+// multi_column_list_header_mouse_released.cpp -- UGUIMultiColumnListHeader::MouseReleased
 
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "../core/unknown.h"
 #include "../object/object.h"
 
@@ -62,7 +62,7 @@ public:
     INT  ClickingCol;
 };
 
-// UGUIMultiColumnListHeader::MouseReleased (RVA 0x160080)
+// UGUIMultiColumnListHeader::MouseReleased
 UBOOL UGUIMultiColumnListHeader::MouseReleased()
 {
     UGUIComponent::MouseReleased();

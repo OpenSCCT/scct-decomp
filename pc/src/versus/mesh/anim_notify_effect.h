@@ -9,6 +9,8 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "anim_notify.h"
 
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
@@ -18,16 +20,6 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     ASMTransformVector(Coords, *this, Temp);
     return Temp;
 }
-
-template <class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    T &operator()(INT i) { return Data[i]; }
-    INT Num() const { return ArrayNum; }
-};
 
 class UClass;
 
@@ -132,11 +124,6 @@ public:
     FName Tag;                                              // 0x2bc
 
     UBOOL AttachToBone(AActor *Attachment, FName BoneName); // 0x91840
-};
-
-class UAnimNotify : public UObject {
-public:
-    BYTE unk_28[0x2c - 0x28];
 };
 
 class UAnimNotify_Effect : public UAnimNotify {

@@ -28,7 +28,6 @@ struct UnkStruct_213620 {
     UnkClass_213620_View *View;
 };
 
-// The class of the vtable at 0x10c0dfb8, which no registration or string names.
 class UnkClass_10c0dfb8 {
 public:
     virtual void UnkFunc_10b13620(UnkStruct_213620 *Item);

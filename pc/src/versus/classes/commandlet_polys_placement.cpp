@@ -5,70 +5,17 @@
 #include "../core/memory_allocator.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
+#include "../core/containers.h"
+#include "../core/string_no_init.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
 
 enum EInternal { EC_Internal };
-enum ENoInit { E_NoInit };
 
 inline void *operator new(unsigned int, EInternal *Storage) { return Storage; }
 inline void operator delete(void *, EInternal *) {}
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray(ENoInit) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        Data = 0;
-        if (ArrayMax)
-            Realloc(ElementSize);
-    }
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Realloc(INT ElementSize);
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    void Remove(INT Index, INT Count)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    TArray(INT Num = 0) : FArray(Num, sizeof(T)) {}
-    TArray(ENoInit) : FArray(E_NoInit) {}
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString(ENoInit) : TArray<TCHAR>(E_NoInit) {}
-    ~FString();
-};
-
-class FStringNoInit : public FString
-{
-public:
-    FStringNoInit() : FString(E_NoInit) {}
-};
 
 class UCommandlet : public UObject
 {

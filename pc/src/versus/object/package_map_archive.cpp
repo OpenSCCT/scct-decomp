@@ -9,7 +9,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/archive.h"
-
+#include "../core/containers.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
 
 class UObject;
 
@@ -59,30 +61,9 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 
 inline void *operator new(unsigned int Size, void *Mem) { return Mem; }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);           // 0x44e0
-    void Empty(INT ElementSize, INT Slack);        // 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar)
-    {
-        Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T));
-    }
-    void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
-};
-
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &A)
 {
-    INT Index = A.Add(1, sizeof(T));
+    INT Index = A.FArray::Add(1, sizeof(T));
     return &A(Index);
 }
 

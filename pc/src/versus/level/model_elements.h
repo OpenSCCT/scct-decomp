@@ -33,7 +33,7 @@ struct FRecordB {
 // A node: constructor 0x109e00, destructor 0xa8a40, serializer 0x107960.
 struct UnnamedElement_5c {
     INT A, B, C, D;                     // 0x00
-    FUnnamedVec4_86060 Vec;             // 0x10
+    FSphere Vec;                        // 0x10
     unsigned __int64 Bits;              // 0x20
     INT Index28, Index2c;               // 0x28, compact indices
     INT Index30, Index34, Index38;      // 0x30

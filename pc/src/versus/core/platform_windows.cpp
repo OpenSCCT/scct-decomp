@@ -2,6 +2,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
+#include "containers.h"
+#include "array_free.h"
+#include "array_construct.h"
 
 // Work item 0055 (LTCG retry): Core Windows platform helpers (UnVcWin32.cpp in UE2).
 // appClipboardCopy (0xdc40), appClipboardPaste (0xdc90), appLaunchURL (0xdf20),
@@ -26,37 +29,9 @@ inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 inline TCHAR *appStrcpy(TCHAR *D, const TCHAR *S) { return wcscpy(D, S); }
 inline TCHAR FromAnsi(ANSICHAR In) { return (BYTE)In; }
 
-template<class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    TArray(INT InNum) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (ArrayMax == 0)
-            Data = 0;
-        else
-            Data = (T *)GMalloc->Malloc(ArrayMax * sizeof(T), L"Farray::protectedcstor");
-    }
-    ~TArray();
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const FString &Other);
-    ~FString();
-    FString &operator=(const TCHAR *Other);
-};
-
 FString &FString::operator=(const TCHAR *Other)
 {
-    if (Other != Data) {
+    if (Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) {
                 ArrayNum = 0;
@@ -173,9 +148,9 @@ void Driver_dc40(const TCHAR *A, const TCHAR *B, const TCHAR *C) { appClipboardC
 void Driver_dc90(FString *A, FString *B, FString *C)
 {
     Escape(&GMalloc);
-    { FString S = appClipboardPaste(); *A = S.Data; }
-    { FString S = appClipboardPaste(); *B = S.Data; }
-    { FString S = appClipboardPaste(); *C = S.Data; }
+    { FString S = appClipboardPaste(); *A = (TCHAR *)S.Data; }
+    { FString S = appClipboardPaste(); *B = (TCHAR *)S.Data; }
+    { FString S = appClipboardPaste(); *C = (TCHAR *)S.Data; }
 }
 void Driver_df20(const TCHAR *U, const TCHAR *P, FString *E, FString *F)
 {

@@ -2,7 +2,6 @@
 // FMatrix::TransformFPlane, so that the constructor of the mirror scene is known not to throw
 #include "../math/core_math.h"
 
-
 // FMatrix::TransformFPlane
 FPlane FMatrix::TransformFPlane(const FPlane &P) const
 {

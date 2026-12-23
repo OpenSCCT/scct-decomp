@@ -12,7 +12,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../object/object.h"
-
+#include "../core/containers.h"
 
 class UClass;
 
@@ -154,20 +154,8 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
     return 0;
 }
 
-template <class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
-
 // Retail 0x10cc6ce8: the class the key is cast to.
 extern UClass UnnamedKeyClass_ef2c0_StaticClass;
-
-
 
 inline UnnamedKey_ef2c0 *CastKey(UObject *Src)
 {

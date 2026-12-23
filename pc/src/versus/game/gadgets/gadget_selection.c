@@ -1,3 +1,4 @@
+/* gadget_selection.c -- the script native that tells whether a sticky camera can be used */
 #include "../../script/c_script_frame.h"
 
 /* FAKEMATCH: the original members in this range are not recovered; these padding members are not

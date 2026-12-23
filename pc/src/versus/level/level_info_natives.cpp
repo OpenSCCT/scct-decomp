@@ -3,6 +3,10 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+#include "../core/string_compare.h"
+#include "../core/array_free.h"
+#include "../engine/url.h"
 
 #define NULL 0
 #define RESULT_DECL void *const Result
@@ -16,44 +20,6 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B)
 }
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    ~TArray();
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString() {}
-    FString(const FString &Other);
-    ~FString();
-    FString &operator=(const FString &Other);
-
-    const TCHAR *operator*() const
-    {
-        return ArrayNum ? (const TCHAR *)Data : TEXT("");
-    }
-
-    bool operator==(const TCHAR *Other) const
-    {
-        return appStricmp(**this, Other) == 0;
-    }
-
-    FString Right(INT Count) const;
-    static FString __cdecl Printf(const TCHAR *Fmt, ...);
-};
 
 class UClass;
 class UPackageMap;
@@ -126,13 +92,6 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-struct FURL
-{
-    FString Protocol;
-    FString Host;
-    INT Port;
-};
-
 class ULevel : public UObject
 {
 public:
@@ -194,7 +153,7 @@ void ALevelInfo::execGetLevelBrief(FFrame &Stack, RESULT_DECL)
 // RVA 0x1227b0
 UTexture *ALevelInfo::GetLevelBrief(FString MapName)
 {
-    if (MapName.Right(4) == TEXT("?ERR"))
+    if ((bool)(MapName.Right(4) == TEXT("?ERR")))
         return NULL;
     if (XLevel)
     {
@@ -209,7 +168,7 @@ UTexture *ALevelInfo::GetLevelBrief(FString MapName)
 // RVA 0x1228e0
 UTexture *ALevelInfo::GetLevelPicture(FString MapName)
 {
-    if (MapName.Right(4) == TEXT("?ERR"))
+    if ((bool)(MapName.Right(4) == TEXT("?ERR")))
         return NULL;
     if (XLevel)
     {

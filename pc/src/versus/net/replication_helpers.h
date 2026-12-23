@@ -3,10 +3,7 @@
 #define VERSUS_NET_REPLICATION_HELPERS_H
 
 #include "../actor/actor_script_classes.h"
-
-enum ENetRole {
-    ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy, ROLE_Authority
-};
+#include "../actor/net_role.h"
 
 // Core.PackageMap; only the slot the comparisons use is named.
 class UPackageMap : public UObject {

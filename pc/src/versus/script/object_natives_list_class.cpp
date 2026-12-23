@@ -13,24 +13,10 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../object/field.h"
-
+#include "../core/containers.h"
 
 class UClass;
 struct FFrame;
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-};
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
 
 #define RESULT_DECL void *const Result
 

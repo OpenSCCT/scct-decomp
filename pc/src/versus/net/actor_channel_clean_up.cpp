@@ -6,9 +6,8 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../object/object.h"
-
-
-enum ENetRole { ROLE_None = 0, ROLE_Authority = 4 };
+#include "../core/containers.h"
+#include "../actor/net_role.h"
 
 class UClass;
 class UProperty
@@ -45,22 +44,6 @@ __declspec(noinline) void UObject::ExitProperties(BYTE *Data, UClass *Class)
         P->DestroyValue(Data + P->Offset);
 }
 
-class FArray
-{
-public:
-    void Remove(INT Index, INT Count, INT ElementSize);
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    INT RemoveItem(const T &Item);
-};
 // RVA 0x10a0bd60 (array in EDI, item by reference on the stack).
 template<class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item)
 {

@@ -1,7 +1,4 @@
 // level_drop_to_floor_link.cpp -- what ULevel::DropToFloor calls, linked in as context
-//
-// The bodies follow the retail functions at the given offsets. Never a unit. noinline stands for
-// the callers this link does not have.
 #include "../math/core_math.h"
 
 #include "level_drop_to_floor.h"
@@ -10,8 +7,7 @@ extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
 #pragma intrinsic(sqrt, atan2)
 
-
-// 0x500c0
+// FVector::Rotation
 __declspec(noinline) FRotator FVector::Rotation()
 {
     FRotator R;

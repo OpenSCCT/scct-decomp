@@ -1,7 +1,8 @@
 // client_post_edit_change.cpp -- UClient::PostEditChange (0xe2130)
 #include "../build.h"
 #include "../../unreal_types.h"
-
+#include "../core/containers.h"
+#include "../object/object.h"
 
 template <class T> inline T Clamp(const T X, const T Min, const T Max)
 {
@@ -10,38 +11,7 @@ template <class T> inline T Clamp(const T X, const T Min, const T Max)
 
 enum { CPF_Config = 0x4000 };
 
-template <class T> class TArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-
-    T  *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
 class UClass;
-
-
-class UObject {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void PostEditChange();
-
-    UBOOL IsA(UClass *SomeBase) const;
-    void SaveConfig(DWORD Flags, const TCHAR *Filename, UBOOL bFlush);
-
-    static TArray<UObject *> GObjObjects;
-
-    BYTE    unk_04[0x20];
-    UClass *Class;
-};
 
 class UClass : public UObject {
 public:
@@ -93,20 +63,6 @@ protected:
 
 class UEngine : public UObject {
 public:
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
     virtual void VirtualSlot22();
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();

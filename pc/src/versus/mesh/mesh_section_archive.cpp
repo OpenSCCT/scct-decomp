@@ -1,5 +1,4 @@
 // mesh_section_archive.cpp -- mesh sections: construction and serialization
-//
 // FSmoothSection, FStreamVertex and FMeshVert are invented names for a 0x5c-byte section record,
 // a 32-byte vertex and a packed 4-byte vertex; the two stream classes are those of
 // mesh/vertex_mesh.h.
@@ -9,45 +8,18 @@
 #include "../core/archive.h"
 #include "../object/cache_ids.h"
 #include "../core/stream_vertex.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_count.h"
+#include "lod_mesh_records.h"
 
 #pragma pack(push, 4)
 typedef unsigned int size_t;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray() {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    void CountBytes(FArchive &Ar, INT ElementSize) {
-        Ar.CountBytes(ArrayNum * ElementSize, ArrayMax * ElementSize);
-    }
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    void Remove(INT Index, INT Count = 1) {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    void Empty(INT Slack = 0);
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
 template <class T> void TArray<T>::Empty(INT Slack) {
     for (INT i = 0; i < ArrayNum; i++)
         (&(*this)(i))->~T();
@@ -58,7 +30,7 @@ template <class T> inline void *operator new(size_t Size, TArray<T> &Array) {
     return &Array(Index);
 }
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A) {
-    A.CountBytes(Ar, sizeof(T));
+    A.CountBytes(Ar);
     if (Ar.IsLoading()) {
         INT NewNum;
         Ar << AR_INDEX(NewNum);
@@ -79,14 +51,9 @@ inline FArchive &operator<<(FArchive &Ar, FVector &V)
     return Ar << V.X << V.Y << V.Z;
 }
 
-// A vertex packed into four bytes.
-struct FMeshVert {
-    FMeshVert() {}
-    DWORD Packed;
-};
 inline FArchive &operator<<(FArchive &Ar, FMeshVert &V)
 {
-    return Ar << V.Packed;
+    return Ar << *(DWORD *)&V;
 }
 
 FArchive &operator<<(FArchive &Ar, FStreamVertex &V);
@@ -210,7 +177,7 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 }
 FArchive &operator<<(FArchive &Ar, TArray<_WORD> &S)
 {
-    S.CountBytes(Ar, sizeof(TCHAR));
+    S.CountBytes(Ar);
     Ar << AR_INDEX(S.ArrayNum);
     if (Ar.IsLoading())
     {

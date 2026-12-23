@@ -1,4 +1,4 @@
-// controls.cpp -- constructors and destructors of the plain controls
+// controls.cpp -- the wrappers of the plain Windows controls
 //
 // Each class is named by its GetWindowClassName function, which slot 6 of its vtable holds. Every
 // destructor closes the window once and leaves the rest to WControl.

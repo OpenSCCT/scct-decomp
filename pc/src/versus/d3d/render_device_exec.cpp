@@ -15,8 +15,9 @@
 #include "../math/clipping_planes.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../lib/directx/d3d8_device.h"
 
-typedef long HRESULT;
 typedef unsigned int size_t;
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *A, const TCHAR *B);
@@ -53,34 +54,6 @@ public:
     INT unk_4[5];                                  // 0x04..0x18
     FD3DResource *NextResource;                    // 0x18
     FD3DResource *HashNext;                        // 0x1c
-};
-
-// IDirect3DDevice8 (COM, stdcall).
-struct IDirect3DDevice8
-{
-    virtual HRESULT __stdcall QueryInterface(const void *Id, void **Obj);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-    virtual HRESULT __stdcall TestCooperativeLevel();
-    virtual unsigned int __stdcall GetAvailableTextureMem();
-};
-
-struct D3DDISPLAYMODE
-{
-    unsigned int Width;
-    unsigned int Height;
-    unsigned int RefreshRate;
-    INT Format;
-};
-
-template<class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
 };
 
 class UD3DRenderDevice : public UObject, public FExec
@@ -170,7 +143,6 @@ struct FLogOwner { char unk_0[0x930]; FLogFilter *Filter; };
 extern FLogOwner *GLogOwner;
 extern const TCHAR Text_LogFlushParam[];
 extern const TCHAR Text_Logf[];
-typedef char *va_list;
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Dest, size_t Count, const TCHAR *Fmt, va_list Args);
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
 {

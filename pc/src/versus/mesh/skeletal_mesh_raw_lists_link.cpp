@@ -3,17 +3,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, unsigned Count);
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
 
 // FArray::Remove, 0x119c0 (recorded as versus-array-remove)
 __declspec(noinline) void FArray::Remove(INT Index, INT Count, INT ElementSize)

@@ -1,6 +1,6 @@
 // ubi_client.cpp -- what the ubi.com client does when the service calls it
 //
-// Class, method and constant names are ours. The events are numbered: nothing names them.
+// Class, method and constant names are ours.
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client_events.h"
 #include "../core/app_from_ansi.h"
@@ -37,7 +37,7 @@ void FUbiClient::Disconnected()
     if (LoginState)
         Owner->Logout(0);
     if (bLoggedOn && !GMatchCancelled)
-        Owner->NotifyLogonEvent(9);
+        Owner->NotifyLogonEvent(EVTLIVE_LOGON_CONNECTIONLOST);
 }
 
 // FUbiClient::LobbyClosed
@@ -85,9 +85,9 @@ void FUbiClient::StartMatchAnswered(BYTE Result, INT Reason, INT C, INT D)
         Owner->ResultsTimeout = GTimeNever;
         INT Event;
         if (Reason == 0x23)
-            Event = 0xa5;
+            Event = EVTGS_MATCH_SUBMISSION_UNAVAILABLE;
         else
-            Event = 0xa6;
+            Event = EVTGS_MATCH_GAMELOST;
         Owner->NotifyMatchEvent((BYTE)Event);
     }
 }
@@ -95,7 +95,7 @@ void FUbiClient::StartMatchAnswered(BYTE Result, INT Reason, INT C, INT D)
 // FUbiClient::ConfirmPlayers: tells the service when no player keeps the match waiting.
 void FUbiClient::ConfirmPlayers()
 {
-    if (State == 4 && Room.Flags & ROOM_ConfirmPlayers) {
+    if (State == UBISTATE_Hosting && Room.Flags & ROOM_ConfirmPlayers) {
         INT i;
         INT Waiting = 0;
         for (i = 0; i < Players.Num(); i++)
@@ -105,7 +105,7 @@ void FUbiClient::ConfirmPlayers()
                 if (Requests(i).Type == UBIREQ_CreateRoomAnswer)
                     break;
             if (i >= 0) {
-                UnkFunc_10b3cb30(Room.GroupId, GetLobbyId());
+                UnkFunc_10b3cb30(Room.RoomId, GetLobbyId());
                 Requests.Remove(i);
             }
         }
@@ -118,22 +118,22 @@ void FUbiClient::LockRoomAnswered(BYTE Result, INT Reason, INT RoomId, INT Lobby
     if (Result == UBI_RESULT_Ok)
         UnkFunc_10b3cbd0(RoomId, LobbyId, 0, 0, 0, 0);
     else
-        Owner->NotifyMatchEvent(0x18);
+        Owner->NotifyMatchEvent(EVTLIVE_MATCH_INVALID_MATCH);
 }
 
 // FUbiClient::UnlockRoomAnswered
 void FUbiClient::UnlockRoomAnswered(BYTE Result, INT Reason, INT RoomId, INT LobbyId)
 {
     if (Result == UBI_RESULT_Ok)
-        Owner->NotifyOnLineEvent(0x15);
+        Owner->NotifyOnLineEvent(EVTLIVE_MATCH_CREATED);
     else
-        Owner->NotifyOnLineEvent(0x18);
+        Owner->NotifyOnLineEvent(EVTLIVE_MATCH_INVALID_MATCH);
 }
 
 // FUbiClient::RoomChanged
 void FUbiClient::RoomChanged(INT RoomId, INT LobbyId, INT C, INT D, INT E, INT F, INT G)
 {
-    if (State == 4 && LobbyId == GetLobbyId() && RoomId == Room.GroupId)
+    if (State == UBISTATE_Hosting && LobbyId == GetLobbyId() && RoomId == Room.RoomId)
         UnkFunc_10b3cbf0(RoomId, LobbyId);
 }
 
@@ -144,9 +144,9 @@ void FUbiClient::RoomFlagsChanged(INT RoomId, INT LobbyId, INT Flags)
         && (*Lobbies)(CurrentLobby).LobbyId == LobbyId && RoomId < 0) {
         for (FRoomNode *Node = (*Lobbies)(CurrentLobby).Rooms.Begin();
              Node != (*Lobbies)(CurrentLobby).Rooms.End(); Node = Node->Next) {
-            if (Node->GroupId == RoomId) {
+            if (Node->RoomId == RoomId) {
                 Node->Flags = Flags;
-                if (Room.GroupId == RoomId)
+                if (Room.RoomId == RoomId)
                     Room.Flags = Flags;
                 break;
             }
@@ -157,19 +157,19 @@ void FUbiClient::RoomFlagsChanged(INT RoomId, INT LobbyId, INT Flags)
 // FUbiClient::RoomNotFound
 void FUbiClient::RoomNotFound(INT A, INT B, INT RoomId)
 {
-    if (Stats.unk_38[0] == RoomId)
-        Owner->NotifyOnLineEvent(0x6b);
+    if (Stats.InviteRoom.Room == RoomId)
+        Owner->NotifyOnLineEvent(EVTGS_INVITE_MATCHNOTFOUND);
 }
 
 // FUbiClient::MatchStarted
 void FUbiClient::MatchStarted(INT RoomId, INT LobbyId, INT Query)
 {
-    if (Room.unk_410 && RoomId == Room.GroupId && LobbyId == GetLobbyId()) {
+    if (Room.bValid && RoomId == Room.RoomId && LobbyId == GetLobbyId()) {
         AddCreateRoomRequest(Query);
         UnkFunc_10b3cb80(RoomId, LobbyId);
         UnkFunc_10b3cb70();
         UnkFunc_10b3cb40(Query);
-        if (Owner->PlayerCount > 1 && State == 4)
+        if (Owner->PlayerCount > 1 && State == UBISTATE_Hosting)
             Owner->ResultsTimeout = appSeconds() + 1.0;
         Scores.ArrayNum = 0;
     }
@@ -185,13 +185,13 @@ void FUbiClient::CreateMatchAnswered(INT A, INT B, INT C)
 // FUbiClient::Kicked
 void FUbiClient::Kicked(INT RoomId, INT LobbyId, const ANSICHAR *Why)
 {
-    if (Room.unk_410 && RoomId == Room.GroupId && LobbyId == GetLobbyId()) {
+    if (Room.bValid && RoomId == Room.RoomId && LobbyId == GetLobbyId()) {
         if (strcmp(Why, "CDKEY_INV") == 0)
-            NotifyOnLineEvent(0x9e);
+            NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_INVALIDCDKEY);
         else if (strcmp(Why, "CDKEY_TIMEOUT") == 0)
-            NotifyOnLineEvent(0x9d);
+            NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_TIMEOUT);
         else if (strcmp(Why, "CDKEY_USED") == 0)
-            NotifyOnLineEvent(0xa0);
+            NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_ALREADYONLINE);
         else
             GTravelNotifyObject->eventErrorEventLAN(0x10);
     }
@@ -201,7 +201,7 @@ void FUbiClient::Kicked(INT RoomId, INT LobbyId, const ANSICHAR *Why)
 void FUbiClient::KickAnswered(BYTE Result, INT Reason, const ANSICHAR *Name, INT RoomId,
                               INT LobbyId)
 {
-    if (Room.unk_410 && RoomId == Room.GroupId && LobbyId == GetLobbyId()
+    if (Room.bValid && RoomId == Room.RoomId && LobbyId == GetLobbyId()
         && Result == UBI_RESULT_Ok)
         Owner->NotifyKickAck(0, Name);
 }
@@ -209,10 +209,10 @@ void FUbiClient::KickAnswered(BYTE Result, INT Reason, const ANSICHAR *Name, INT
 // FUbiClient::RoomClosed
 void FUbiClient::RoomClosed(INT RoomId, INT LobbyId, INT C)
 {
-    if (Room.unk_410) {
-        // FAKEMATCH: the original most likely tests Room.GroupId directly, as Kicked does; the
+    if (Room.bValid) {
+        // FAKEMATCH: the original most likely tests Room.RoomId directly, as Kicked does; the
         // local sets the operand order of the comparison.
-        INT CurrentRoom = Room.GroupId;
+        INT CurrentRoom = Room.RoomId;
         if (RoomId == CurrentRoom && LobbyId == GetLobbyId()) {
             // FAKEMATCH: the original most likely calls through GTravelNotifyObject directly, as
             // Kicked does; the local sets the register it is loaded in.
@@ -226,7 +226,7 @@ void FUbiClient::RoomClosed(INT RoomId, INT LobbyId, INT C)
 void FUbiClient::BanAnswered(BYTE Result, INT Reason, INT RoomId, INT LobbyId,
                              const ANSICHAR *Name)
 {
-    if (Room.unk_410 && RoomId == Room.GroupId && LobbyId == GetLobbyId()
+    if (Room.bValid && RoomId == Room.RoomId && LobbyId == GetLobbyId()
         && Result == UBI_RESULT_Ok)
         Owner->NotifyKickAck(1, Name);
 }
@@ -234,7 +234,7 @@ void FUbiClient::BanAnswered(BYTE Result, INT Reason, INT RoomId, INT LobbyId,
 // FUbiClient::PlayerFlagsChanged
 void FUbiClient::PlayerFlagsChanged(const ANSICHAR *Name, _WORD Flags)
 {
-    if (Room.unk_410) {
+    if (Room.bValid) {
         for (INT i = 0; i < Players.Num(); i++) {
             if (appStricmp(Players(i).Name, appAnsiToText(Name, 0)) == 0) {
                 Players(i).Flags = Flags;

@@ -5,6 +5,8 @@
 #include "../build.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
 
 inline void operator delete[](void *Ptr) { GMalloc->Free(Ptr); }
 
@@ -26,15 +28,6 @@ class FCollisionHash;
 // object on the stack, which __stdcall imitates here.
 void __stdcall FCollisionHash_RemoveActor(FCollisionHash *Hash, AActor *Actor); // RVA 0x119a20
 
-class FArray {
-public:
-    void Remove(INT Index, INT Count, INT ElementSize); // RVA 0x119c0
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
 // TArray<AActor*>.
 class FActorList : public FArray {
 public:
@@ -44,7 +37,7 @@ public:
     {
         for (INT i = 0; i < ArrayNum; i++)
             if ((*this)(i) == Item)
-                Remove(i--, 1, sizeof(AActor *));
+                FArray::Remove(i--, 1, sizeof(AActor *));
     }
 };
 

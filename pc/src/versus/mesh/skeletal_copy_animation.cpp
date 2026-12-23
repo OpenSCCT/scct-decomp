@@ -1,42 +1,12 @@
-// Skeletal mesh instance: copies the playing animation of one channel to another.
-// The function name is invented from what it does. Channels of the pawns are copied in pairs with it.
+// skeletal_copy_animation.cpp -- copies the playing animation of one channel to another
+// The name of the function is invented from what it does. The channels of the pawns are copied in
+// pairs with it.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/name.h"
-
-
-struct MeshAnimChannel {                // 0x90 bytes
-    BYTE unk_0[4];
-    INT MeshAnimIndex;                  // 0x04
-    FName AnimSequence;                 // 0x08
-    FLOAT AnimRate;                     // 0x0c
-    FLOAT AnimFrame;                    // 0x10
-    FLOAT AnimLast;                     // 0x14
-    UBOOL bAnimFinished;                // 0x18
-    UBOOL bAnimLoop;                    // 0x1c
-    FLOAT OrigRate;                     // 0x20
-    BYTE unk_24[8];
-    FLOAT TweenRate;                    // 0x2c
-    FLOAT LastRate;                     // 0x30
-    UBOOL bNotifies;                    // 0x34
-    FLOAT unk_38;                       // 0x38
-    BYTE unk_3c[0x50 - 0x3c];
-    FLOAT CurrentAlpha;                 // 0x50
-    BYTE unk_54[8];
-    FLOAT unk_5c;                       // 0x5c
-    FLOAT unk_60;                       // 0x60
-    BYTE unk_64[0x90 - 0x64];
-};
-
-template <class T> class TArray {
-public:
-    T &operator()(INT i) { return Data[i]; }
-    INT Num() const { return ArrayNum; }
-
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
+#include "../core/containers.h"
+#include "animation_channel.h"
 
 class USkeletalMeshInstance {
 public:
@@ -48,7 +18,6 @@ public:
     TArray<MeshAnimChannel> Channels;   // 0x100
 };
 
-// 0xc0120
 void USkeletalMeshInstance::CopyAnimation(INT SrcChannel, INT DestChannel)
 {
     if (SrcChannel < 0 || SrcChannel >= Channels.Num() || DestChannel < 0)
@@ -65,13 +34,13 @@ void USkeletalMeshInstance::CopyAnimation(INT SrcChannel, INT DestChannel)
     Dest.CurrentAlpha = Src.CurrentAlpha;
     Dest.AnimLast = Src.AnimLast;
     Dest.bNotifies = Src.bNotifies;
-    Dest.TweenRate = Src.TweenRate;
-    Dest.LastRate = Src.LastRate;
     Dest.bAnimFinished = Src.bAnimFinished;
     Dest.bAnimLoop = Src.bAnimLoop;
-    Dest.unk_38 = Src.unk_38;
-    Dest.unk_60 = Src.unk_60;
-    Dest.unk_5c = Src.unk_5c;
+    Dest.TweenRate = Src.TweenRate;
+    Dest.RateAfterTween = Src.RateAfterTween;
+    Dest.bBlending = Src.bBlending;
+    Dest.BlendTarget = Src.BlendTarget;
+    Dest.BlendTimeLeft = Src.BlendTimeLeft;
 }
 
 // Scaffolding for the link, not part of the unit.

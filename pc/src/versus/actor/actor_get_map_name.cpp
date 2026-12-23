@@ -3,6 +3,12 @@
 #include "../core/file_manager.h"
 #include "../classes/object_globals.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
+#include "../core/string_free.h"
+#include "../core/string_empty.h"
+#include "../core/string_in_str.h"
+#include "../engine/url.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Source);
@@ -17,64 +23,27 @@ inline TCHAR *appStrstr(const TCHAR *Text, const TCHAR *Find) { return wcsstr(Te
 inline INT appStrcmp(const TCHAR *A, const TCHAR *B) { return wcscmp(A, B); }
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    __forceinline ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count = 1)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (!Data)
-                Data = GMalloc->Malloc(ArrayMax * sizeof(T), L"FArray::Add");
-            else
-                Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
-        }
-        return Index;
+template<class T> __forceinline TArray<T>::~TArray() { Remove(0, ArrayNum); }
+
+// Adds one item in line, where the other callers of FArray::Add keep the call. The name is invented.
+template<class T> inline INT AddOne(TArray<T> &Array)
+{
+    INT Index = Array.ArrayNum;
+    if ((Array.ArrayNum += 1) > Array.ArrayMax) {
+        Array.ArrayMax = Array.ArrayNum + 3 * Array.ArrayNum / 8 + 32;
+        if (!Array.Data)
+            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(T), L"FArray::Add");
+        else
+            Array.Data = GMalloc->Realloc(Array.Data, Array.ArrayMax * sizeof(T), L"FArray");
     }
-    void Remove(INT Index, INT Count)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
+    return Index;
+}
 
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
-    INT Index = Array.Add();
+    INT Index = AddOne(Array);
     return &Array(Index);
 }
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    FString &operator=(const TCHAR *Other);
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
-    INT Len() const { return Num() ? Num() - 1 : 0; }
-    FString Right(INT Count) const;
-    INT InStr(const TCHAR *Find) const
-    {
-        const TCHAR *Found = appStrstr(**this, Find);
-        return Found ? Found - **this : -1;
-    }
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-};
 
 // The part of the platform's settings that says where packages live.
 struct FPlatformInfo_46cc {
@@ -82,11 +51,6 @@ struct FPlatformInfo_46cc {
     TArray<FString> Paths;
 };
 extern FPlatformInfo_46cc *GPlatformInfo;
-
-// Only the member used here is declared.
-struct FURL {
-    static FString DefaultMapExt;
-};
 
 struct FFrame;
 

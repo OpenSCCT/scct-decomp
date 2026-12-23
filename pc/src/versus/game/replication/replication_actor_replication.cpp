@@ -1,18 +1,10 @@
 // replication_actor_replication.cpp -- AActor::GetOptimizedRepList
 #include "../../net/replication_helpers.h"
+#include "../../actor/actor_types.h"
 
 // Actor.uc's EPhysics and EDrawType: only the values the list tests.
 enum { PHYS_Falling = 2, PHYS_Rotating = 3 };
 enum { DT_Mesh = 2, DT_StaticMesh = 8, DT_StaticMeshInstance = 10 };
-
-// Engine.Actor.AnimRep
-struct FAnimRep {
-    FName AnimSequence;
-    BYTE AnimLoop;
-    BYTE AnimRate;
-    BYTE AnimFrame;
-    BYTE TweenRate;
-};
 
 inline UBOOL NEQ(BITFIELD A, BITFIELD B, UPackageMap *, UActorChannel *)
 {

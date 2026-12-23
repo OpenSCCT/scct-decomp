@@ -3,6 +3,7 @@
 
 #define CPF_Edit 1
 
+// operator new
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);

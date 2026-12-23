@@ -14,6 +14,11 @@
 #include "../core/config_cache.h"
 #include "../core/name.h"
 #include "../classes/object_globals.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_clear.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -31,42 +36,6 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    // The link passes this one's `this` on the stack.
-    INT __stdcall AddZeroed(INT ElementSize, INT Count);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { FArray::Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
-    INT AddItem(const T &Item);
-    INT RemoveItem(const T &Item);
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
-};
 
 #include "../core/name_table.h"
 #include "../core/feedback_context.h"
@@ -94,26 +63,7 @@ template<class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item)
     return OriginalNum - ArrayNum;
 }
 
-// The dynamic string; its members are recorded units of their own.
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Other);
-    FString &operator+=(const TCHAR *Str);
-    FString operator+(const TCHAR *Str) const;
-    FString operator+(const FString &Other) const;
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-    TCHAR operator()(INT i) const { return ((TCHAR *)Data)[i]; }
-};
-
 enum { NAME_SIZE = 64 };
-
 
 class UClass;
 class ULinkerLoad;
@@ -246,6 +196,5 @@ protected:
     TArray<UObject *> *Objects;
     INT Index;
 };
-
 
 #endif // VERSUS_LINKER_OBJECTS_H

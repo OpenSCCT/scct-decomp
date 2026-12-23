@@ -6,6 +6,7 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../sound/audio_subsystem.h"
 
 struct FGuid;
 struct FFrame;
@@ -14,7 +15,6 @@ class UClass;
 class UStruct;
 class ULevel;
 class UEngine;
-class UAudioSubsystem;
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
@@ -38,48 +38,6 @@ struct FFrame : public FOutputDevice {
 #define P_GET_BYTE(Var) BYTE Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_FLOAT(Var) FLOAT Var = 0.0f; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
-
-class USubsystem : public UObject {
-public:
-    virtual ~USubsystem();
-    virtual void Tick();
-};
-
-class UAudioSubsystem : public USubsystem {
-public:
-    virtual ~UAudioSubsystem();
-    virtual void Init();
-    virtual void SetViewport();
-    virtual void VirtualSlot25();
-    virtual void RegisterSound();
-    virtual void UnregisterSound();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void SetSwitch(BYTE Switch);
-    virtual void PlayMusic();
-    virtual void StopMusic();
-    virtual void StopAllMusic();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void NoteDestroy();
-    virtual void VirtualSlot49();
-    virtual void CleanUp();
-    virtual void VirtualSlot51();
-    virtual FLOAT GetSoundVolume();
-    virtual void SetSoundVolume(FLOAT Volume);
-};
 
 class UEngine : public USubsystem {
 public:

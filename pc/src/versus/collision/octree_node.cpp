@@ -11,6 +11,8 @@ inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
 #include "../core/mem_stack.h"
+#include "../core/containers.h"
+#include "../level/primitive.h"
 
 // RVA 0x577c0, defined here only so LTCG gives it its retail convention.
 __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
@@ -50,7 +52,6 @@ inline void *operator new(unsigned int Size, FMemStack &Mem)
 }
 
 class AActor;
-class UPrimitive;
 
 // 0x38 bytes.
 struct FCheckResult
@@ -79,19 +80,6 @@ __declspec(noinline) FCheckResult::FCheckResult(const FCheckResult &O)
       Field2C(O.Field2C), Field30(O.Field30), Field34(O.Field34)
 {
 }
-
-class UPrimitive
-{
-public:
-    virtual void Vf00(); virtual void Vf01(); virtual void Vf02(); virtual void Vf03();
-    virtual void Vf04(); virtual void Vf05(); virtual void Vf06(); virtual void Vf07();
-    virtual void Vf08(); virtual void Vf09(); virtual void Vf10(); virtual void Vf11();
-    virtual void Vf12(); virtual void Vf13(); virtual void Vf14(); virtual void Vf15();
-    virtual void Vf16(); virtual void Vf17(); virtual void Vf18(); virtual void Vf19();
-    virtual void Vf20(); virtual void Vf21();
-    virtual UBOOL PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Location,
-                             const FVector &Extent, DWORD ExtraNodeFlags);  // 0x58
-};
 
 class AActor
 {
@@ -167,16 +155,6 @@ __declspec(noinline) UBOOL Box1OverlapBox2(const FBox *A, const FBox *B)
         return 1;
     return 0;
 }
-
-template <class T> class TArray
-{
-public:
-    T &operator()(INT i) { return Data[i]; }
-    INT Num() const { return ArrayNum; }
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 class FOctreeNode
 {

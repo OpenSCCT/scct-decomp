@@ -12,25 +12,11 @@
 #include "../object/object_flags.h"
 #include "../classes/object_globals.h"
 #include "input_globals.h"
-
-class FArray
-{
-public:
-    INT Add(INT Count, INT ElementSize);                         // 0x109044e0
-    void Remove(INT Index, INT Count, INT ElementSize);          // 0x109119c0
-    INT Num() { return ArrayNum; }
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
+#include "../core/containers.h"
+#include "../core/string_empty.h"
 
 #include "../core/name_table.h"
+#include "../object/subsystem.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -95,7 +81,7 @@ __declspec(noinline) FName::FName(const TCHAR *Name, EFindName FindType)
         Index = FName::Available(FName::Available.Num() - 1);
         FName::Available.FArray::Remove(FName::Available.Num() - 1, 1, sizeof(INT));
     } else {
-        Index = FName::Names.Add(1, sizeof(FNameEntry *));
+        Index = FName::Names.FArray::Add(1, sizeof(FNameEntry *));
     }
     FName::Names(Index) = FName::NameHash[iHash] = AllocateNameEntry(Name, Index, 0, FName::NameHash[iHash]);
     if (FindType == FNAME_Intrinsic)
@@ -150,22 +136,6 @@ __declspec(noinline) INT ExtractNumberMarker_11960(TCHAR *Str)
     return Result;
 }
 
-// FString from Unreal Engine 2 (only what the compile helpers below use).
-class FString : public FArray
-{
-public:
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
 template<class T> class TShrinkArray : public TArray<T>
 {
 public:
@@ -198,30 +168,19 @@ public:
     AActor *Actor;                      // +0x30
 };
 
-// The base classes up to the vtable slots UInput overrides or calls.
-class USubsystem
-{
-public:
-    virtual void VSlot0(); virtual void VSlot1(); virtual void VSlot2(); virtual void VSlot3();
-    virtual void VSlot4(); virtual void VSlot5(); virtual void VSlot6(); virtual void VSlot7();
-    virtual void VSlot8(); virtual void VSlot9();
-    virtual void Serialize(FArchive &Ar);       // slot 10, retail 0x10915f50
-    virtual void VSlot11(); virtual void VSlot12(); virtual void VSlot13(); virtual void VSlot14();
-    virtual void VSlot15(); virtual void VSlot16(); virtual void VSlot17(); virtual void VSlot18();
-    virtual void VSlot19(); virtual void VSlot20(); virtual void VSlot21(); virtual void VSlot22();
-    virtual void Init(UViewport *InViewport);   // slot 23
-    virtual void VSlot24(); virtual void VSlot25(); virtual void VSlot26(); virtual void VSlot27();
-    virtual void ResetInput();                  // slot 28
-};
-
 #include "input_alias.h"
+#include "../core/exec.h"
+#include "../object/subsystem_construct.h"
 
 struct FInputCommand;                   // compiled command (opaque here)
 
-class UInput : public USubsystem
+class UInput : public USubsystem, public FExec
 {
 public:
-    char unk_4[0x28];                                       // UObject/USubsystem fields
+    virtual void Init(UViewport *InViewport);   // slot 23
+    virtual void VSlot24(); virtual void VSlot25(); virtual void VSlot26(); virtual void VSlot27();
+    virtual void ResetInput();                  // slot 28
+    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
     FInputAlias Aliases[20];                                // +0x2c
     FString Bindings[255];                                  // +0x16c, one per key
     UViewport *Viewport;                                    // +0xd60
@@ -234,7 +193,6 @@ public:
     UInput() {}
     UBOOL FindAliasIndex(FName Name, INT *Index);
     void Serialize(FArchive &Ar);
-    void Init(UViewport *InViewport);
     UBOOL FindAlias(const TCHAR *Str, INT *Index);
     void BuildKeyMaps();                                    // retail 0x109fd0c0
     void CompileAliases();                                  // retail 0x109fd2f0

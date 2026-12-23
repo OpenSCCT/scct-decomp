@@ -3,19 +3,14 @@
 // 0xa2f40: constructor of a render resource (LTCG, this in ESI); class name not
 // recovered, so it is called FRenderResource_A2F40.
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "../object/cache_ids.h"
 #include "../object/object.h"
 #include "../object/object_destroy.h"
+#include "../level/primitive.h"
 typedef unsigned __int64 QWORD;
 
 enum { INDEX_NONE = -1 };
-
-class UPrimitive : public UObject {
-public:
-    virtual ~UPrimitive();
-    BYTE unk_28[0x58 - 0x28];
-};
 
 // Member at 0x58: its out-of-line cleanup (0xaedf20) takes the member by pointer.
 struct FRainMember58;
@@ -34,6 +29,7 @@ struct FRainMember74 {
 class UERainPrimitive : public UPrimitive {
 public:
     virtual ~UERainPrimitive();
+    BYTE unk_50[0x58 - 0x50];
     FRainMember58 Member58;
     FRainMember74 Member74;
 };

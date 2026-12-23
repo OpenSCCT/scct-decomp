@@ -2,9 +2,11 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "mesh_animation_data.h"
 
-void AlignFQuatWith(FQuat &Quat, const FQuat &Other);       // RVA 0x4f9c0
-void SlerpQuat(const FQuat &Quat1, const FQuat &Quat2, FQuat &Result, FLOAT Slerp);  // RVA 0xb2ab0
+void AlignFQuatWith(FQuat &Quat, const FQuat &Other);       // 0x4f9c0
+void SlerpQuat(const FQuat &Quat1, const FQuat &Quat2, FQuat &Result, FLOAT Slerp);  // 0xb2ab0
 
 inline INT Min(INT A, INT B) { return A <= B ? A : B; }
 inline INT Abs(INT Value) { return Value >= 0 ? Value : -Value; }
@@ -13,59 +15,11 @@ inline INT Abs(INT Value) { return Value >= 0 ? Value : -Value; }
 inline UBOOL IsLess(FLOAT A, FLOAT B) { return *(DWORD *)&A < *(DWORD *)&B; }
 inline UBOOL IsGreater(FLOAT A, FLOAT B) { return *(DWORD *)&A > *(DWORD *)&B; }
 
-template<class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-};
-
-// A rotation in four 16-bit fractions.
-struct FPackedQuat {
-    short X;
-    short Y;
-    short Z;
-    short W;
-
-    FQuat Unpack() const                                    // RVA 0xc41e0
-    {
-        return FQuat(X * (1.0f / 32767.0f), Y * (1.0f / 32767.0f), Z * (1.0f / 32767.0f),
-                     W * (1.0f / 32767.0f));
-    }
-};
-
-// Turns a stored position component, in steps of 1/32, into units.
-inline FLOAT UnpackPosition(short Packed)
+inline FQuat FCompressedQuatKey::Unpack() const
 {
-    FLOAT Value = Packed;
-    Value *= 1.0f / 32.0f;
-    return Value;
+    return FQuat(X * (1.0f / 32767.0f), Y * (1.0f / 32767.0f), Z * (1.0f / 32767.0f),
+                 W * (1.0f / 32767.0f));
 }
-
-// A position in 16-bit steps of 1/32.
-struct FPackedVector {
-    short X;
-    short Y;
-    short Z;
-
-    __forceinline FVector Unpack() const
-    {
-        return FVector(UnpackPosition(X), UnpackPosition(Y), UnpackPosition(Z));
-    }
-};
-
-// The keys of one bone.
-struct AnalogTrack {
-    DWORD Flags;
-    TArray<FPackedQuat> KeyQuat;
-    TArray<FPackedVector> KeyPos;
-    TArray<short> KeyTime;
-
-    INT FindKey(FLOAT Time, INT Last);
-};
 
 // The last key at or before a time.
 __forceinline INT AnalogTrack::FindKey(FLOAT Time, INT Last)
@@ -115,28 +69,6 @@ __forceinline INT AnalogTrack::FindKey(FLOAT Time, INT Last)
     }
     return Key;
 }
-
-class USkeletalMeshInstance;
-
-// The keys of every bone for one sequence.
-struct MotionChunk {
-    virtual ~MotionChunk();
-    virtual void SampleTrack(INT TrackIndex, FLOAT Time, FQuat &Orientation, FVector &Position,
-                             USkeletalMeshInstance *Instance, INT SampleFlags,
-                             UBOOL bBackwards, UBOOL bLoop);
-    virtual void SampleRootTrack(FLOAT Time, FQuat &Orientation, FVector &Position,
-                                 USkeletalMeshInstance *Instance, INT SampleFlags,
-                                 UBOOL bBackwards, UBOOL bLoop);
-
-    FVector RootSpeed3D;
-    FLOAT TrackTime;
-    INT StartBone;
-    DWORD Flags;
-    TArray<INT> BoneIndices;
-    TArray<AnalogTrack> AnimTracks;
-    AnalogTrack RootTrack;
-    TArray<AnalogTrack> unk_5c;
-};
 
 inline FLOAT Square(FLOAT A) { return A * A; }
 

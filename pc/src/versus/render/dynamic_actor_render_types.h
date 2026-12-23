@@ -11,24 +11,12 @@
 #include "../core/mem_stack.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../actor/draw_type.h"
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
+template<class T> inline INT TArray<T>::AddItem(const T &Item) { ((T *)Data)[FArray::Add(1, sizeof(T))] = Item;  return ArrayNum - 1; }
 
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void AddItem(const T &Item) { ((T *)Data)[FArray::Add(1, sizeof(T))] = Item; }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
+template<class T> inline void TArray<T>::Remove(INT Index, INT Count) { FArray::Remove(Index, Count, sizeof(T)); }
 
 class AActor;
 class UClass;
@@ -179,16 +167,6 @@ public:
 };
 
 class ALevelInfo;
-
-enum EDrawType {
-    DT_Sprite = 1,
-    DT_Mesh = 2,
-    DT_Brush = 3,
-    DT_StaticMesh = 8,
-    DT_Rain = 9,
-    DT_Particle = 10,
-    DT_SoftBody = 13
-};
 
 class AActor : public UObject {
 public:

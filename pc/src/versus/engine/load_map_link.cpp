@@ -105,15 +105,15 @@ __declspec(noinline) void AGameInfo::eventInitGame(const FString &Options, FStri
 
 __declspec(noinline) void ULevel::EmptyLists()
 {
-    ActorLists[0].Empty();
-    ActorLists[1].Empty();
-    ActorLists[2].Empty();
-    ActorLists[3].Empty();
-    ActorLists[4].Empty();
-    ActorLists[5].Empty();
-    ActorLists[6].Empty();
-    ActorLists[7].Empty();
-    ActorLists[8].Empty();
+    ActorLists[0].Empty(0);
+    ActorLists[1].Empty(0);
+    ActorLists[2].Empty(0);
+    ActorLists[3].Empty(0);
+    ActorLists[4].Empty(0);
+    ActorLists[5].Empty(0);
+    ActorLists[6].Empty(0);
+    ActorLists[7].Empty(0);
+    ActorLists[8].Empty(0);
     unk_138 = 0;
 }
 

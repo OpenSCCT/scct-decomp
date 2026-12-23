@@ -3,6 +3,8 @@
 // The link derives the registers a function takes its arguments in from its body.
 #include "../core/array_storage.h"
 #include "../core/app_memzero.h"
+#include "../core/containers.h"
+#include "../core/string_compare.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -43,32 +45,12 @@ void FArray::Remove(INT Index, INT Count, INT ElementSize)
 // ordinary member convention. Taking its address has the same effect here.
 void (FArray::*GMapListLinkRemove)(INT, INT, INT) = &FArray::Remove;
 
-template <class T> class TArray : public FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    __declspec(noinline) void Empty(INT Slack = 0)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString(const FString &Other);
-    FString(INT Count, const TCHAR *Source);
-    ~FString();
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
-    INT Len() const { return Num() ? Num() - 1 : 0; }
-    FString Left(INT Count) const;
-    FString Right(INT Count) const;
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-    bool operator==(const TCHAR *Other) const { return wcscmp(**this, Other) == 0; }
-    bool operator==(const FString &Other) const { return wcscmp(**this, *Other) == 0; }
-};
+template<class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
+{
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~T();
+    FArray::Empty(sizeof(T), Slack);
+}
 
 class FMapListManager {
 public:

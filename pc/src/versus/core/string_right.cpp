@@ -4,38 +4,15 @@
 #include "../../unreal_types.h"
 #include "name.h"
 #include "../object/object.h"
+#include "containers.h"
 
 #pragma pack(push, 4)
 typedef unsigned __int64 QWORD;
-
-class FArray
-{
-public:
-	void* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-};
 
 template<class T> inline T Clamp(T X, T Min, T Max)
 {
 	return X < Min ? Min : X < Max ? X : Max;
 }
-
-class FString : protected FArray
-{
-public:
-	FString(const TCHAR* In);
-	~FString();
-	const TCHAR* operator*() const
-	{
-		return ArrayNum ? (const TCHAR*)Data : L"";
-	}
-	INT Len() const
-	{
-		return ArrayNum ? ArrayNum - 1 : 0;
-	}
-	FString Right(INT Count) const;
-};
 
 // RVA 0x40310
 FString FString::Right(INT Count) const

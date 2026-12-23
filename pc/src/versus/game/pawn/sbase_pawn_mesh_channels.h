@@ -3,16 +3,7 @@
 #define VERSUS_GAME_PAWN_SBASE_PAWN_MESH_CHANNELS_H
 
 #include "sbase_pawn_moves.h"
-
-// One animation channel: 0x90 bytes. Only the members used here are named.
-struct MeshAnimChannel {
-    BYTE unk_00[0x38];
-    UBOOL bBlending;            // +0x38, name invented
-    BYTE unk_3c[0x5c - 0x3c];
-    FLOAT BlendSeconds;         // +0x5c, name invented
-    FLOAT BlendTarget;          // +0x60, name invented
-    BYTE unk_64[0x90 - 0x64];
-};
+#include "../../mesh/animation_channel.h"
 
 class UMesh : public UObject {
 public:
@@ -70,7 +61,7 @@ public:
         if (Channel >= 0 && Channel < Channels.Num()) {
             MeshAnimChannel &C = Channels(Channel);
             C.BlendTarget = TargetAlpha;
-            C.BlendSeconds = Seconds;
+            C.BlendTimeLeft = Seconds;
             C.bBlending = 1;
         }
     }

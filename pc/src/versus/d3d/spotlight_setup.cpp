@@ -84,12 +84,12 @@ void FD3DSetup7c::SetMaterial(FD3DRenderInterface *Interface, UMaterial *Materia
     D3DLIGHT8 *DeviceLight = &RI->CurrentState->Lights[0];
     appMemzero(DeviceLight, sizeof(D3DLIGHT8));
     DeviceLight->Type = D3DLIGHT_DIRECTIONAL;
-    DeviceLight->Position.X = Light->Position.X;
-    DeviceLight->Position.Y = Light->Position.Y;
-    DeviceLight->Position.Z = Light->Position.Z;
-    DeviceLight->Direction.X = Light->Direction.X;
-    DeviceLight->Direction.Y = Light->Direction.Y;
-    DeviceLight->Direction.Z = Light->Direction.Z;
+    DeviceLight->Position.x = Light->Position.X;
+    DeviceLight->Position.y = Light->Position.Y;
+    DeviceLight->Position.z = Light->Position.Z;
+    DeviceLight->Direction.x = Light->Direction.X;
+    DeviceLight->Direction.y = Light->Direction.Y;
+    DeviceLight->Direction.z = Light->Direction.Z;
     DeviceLight->Attenuation0 = 1;
     FPlane Diffuse = Light->Color * Light->Actor->EchelonNormalInfluence;
     FPlane Ambient = Light->Color * (1.f - Light->Actor->EchelonNormalInfluence);

@@ -11,61 +11,23 @@
 #include "../core/memory_allocator.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
 
-
-class FArray
+template<class T> __declspec(noinline) TArray<T> &TArray<T>::operator=(const TArray &Other)
 {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
+    if (this != &Other)
     {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayMax = 0;
         ArrayNum = 0;
+        ArrayMax = Other.ArrayNum;
+        FArray::Realloc(sizeof(T));
+        for (INT i = 0; i < Other.ArrayNum; i++)
+            ((T *)Data)[ArrayNum++] = ((T *)Other.Data)[i];
     }
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Realloc(INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    void Remove(INT Index, INT Count = 1)
-    {
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    __declspec(noinline) TArray &operator=(const TArray &Other)
-    {
-        if (this != &Other)
-        {
-            ArrayNum = 0;
-            ArrayMax = Other.ArrayNum;
-            Realloc(sizeof(T));
-            for (INT i = 0; i < Other.ArrayNum; i++)
-                ((T *)Data)[ArrayNum++] = ((T *)Other.Data)[i];
-        }
-        return *this;
-    }
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString() {}
-    ~FString();
-    FString &operator=(const FString &Other);
-};
+    return *this;
+}
 
 class UFunction;
 

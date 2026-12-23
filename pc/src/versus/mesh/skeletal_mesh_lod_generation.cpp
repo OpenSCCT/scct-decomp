@@ -1,4 +1,5 @@
-// skeletal_mesh_lod_generation.cpp -- building one reduced level of detail (Versus 0x1443e0)
+// skeletal_mesh_lod_generation.cpp -- building one reduced level of detail
+#include "../core/array_empty_all_plain.h"
 #include "skeletal_mesh_lod_generation.h"
 
 void OrderFaces(FStaticLODModel *Model);                    // 0x145a10
@@ -21,7 +22,7 @@ void USkeletalMesh::GenerateLodModel(INT Lod, FLOAT Reduction, FLOAT DistanceFac
     Influences.Load();
     CollapseMap.Load();
     FaceLevels.Load();
-    unk_10c.Items.Empty();
+    unk_10c.Empty();
 
     if (Reduction == 0.f) {
         if (Lod == LODModels.Num() - 1)
@@ -36,20 +37,20 @@ void USkeletalMesh::GenerateLodModel(INT Lod, FLOAT Reduction, FLOAT DistanceFac
     Model->DistanceFactor = DistanceFactor;
 
     if (Reduction != 1.f) {
-        if (CollapseMap.Items.Num()) {
-            INT NumPoints = Points.Items.Num();
+        if (CollapseMap.Num()) {
+            INT NumPoints = Points.Num();
             FLOAT Target = Max<FLOAT>(unk_dc, NumPoints * Reduction);
             INT Limit = Min(appRound(Target), NumPoints);
-            for (INT i = 0; i < Triangles.Items.Num(); i++) {
-                if (FaceLevels.Items(i) <= Limit) {
-                    FMeshTriangle Triangle = Triangles.Items(i);
+            for (INT i = 0; i < Triangles.Num(); i++) {
+                if (FaceLevels(i) <= Limit) {
+                    FMeshTriangle Triangle = Triangles(i);
                     FMeshTriangle NewTriangle;
                     NewTriangle.iWedge[0] = NewTriangle.iWedge[1] = NewTriangle.iWedge[2] = 0;
                     for (INT k = 0; k < 3; k++) {
                         INT Wedge = Triangle.iWedge[k];
-                        while (Wedges.Items(Wedge).iVertex >= Limit && Wedge) {
-                            Wedge = CollapseMap.Items(Wedge);
-                            if (Wedge < 0 || Wedge >= Wedges.Items.Num())
+                        while (Wedges(Wedge).iVertex >= Limit && Wedge) {
+                            Wedge = CollapseMap(Wedge);
+                            if (Wedge < 0 || Wedge >= Wedges.Num())
                                 Wedge = 0;
                         }
                         NewTriangle.iWedge[k] = Wedge;
@@ -61,29 +62,29 @@ void USkeletalMesh::GenerateLodModel(INT Lod, FLOAT Reduction, FLOAT DistanceFac
                         Face.iWedge[1] = NewTriangle.iWedge[1];
                         Face.iWedge[2] = NewTriangle.iWedge[2];
                         Face.MaterialIndex = Triangle.MaterialIndex;
-                        Model->Faces.Items.AddItem(Face);
+                        Model->Faces.AddItem(Face);
                     }
                 }
             }
         }
     } else {
-        Model->Faces.Items.Add(Triangles.Items.Num());
-        for (INT i = 0; i < Triangles.Items.Num(); i++) {
-            Model->Faces.Items(i).MaterialIndex = Triangles.Items(i).MaterialIndex;
+        Model->Faces.Add(Triangles.Num());
+        for (INT i = 0; i < Triangles.Num(); i++) {
+            Model->Faces(i).MaterialIndex = Triangles(i).MaterialIndex;
             for (INT k = 0; k < 3; k++)
-                Model->Faces.Items(i).iWedge[k] = Triangles.Items(i).iWedge[k];
+                Model->Faces(i).iWedge[k] = Triangles(i).iWedge[k];
         }
     }
 
-    Model->Wedges.Items.Add(Wedges.Items.Num());
-    for (INT i = 0; i < Wedges.Items.Num(); i++)
-        Model->Wedges.Items(i) = Wedges.Items(i);
-    Model->Points.Items.Add(Points.Items.Num());
-    for (INT i = 0; i < Points.Items.Num(); i++)
-        Model->Points.Items(i) = Points.Items(i);
-    Model->Influences.Items.Add(Influences.Items.Num());
-    for (INT i = 0; i < Influences.Items.Num(); i++)
-        Model->Influences.Items(i) = Influences.Items(i);
+    Model->Wedges.Add(Wedges.Num());
+    for (INT i = 0; i < Wedges.Num(); i++)
+        Model->Wedges(i) = Wedges(i);
+    Model->Points.Add(Points.Num());
+    for (INT i = 0; i < Points.Num(); i++)
+        Model->Points(i) = Points(i);
+    Model->Influences.Add(Influences.Num());
+    for (INT i = 0; i < Influences.Num(); i++)
+        Model->Influences(i) = Influences(i);
 
     Model->unk_fc = 0.02f;
     Model->MaxInfluences = Clamp<INT>(MaxInfluences, 1, 7);

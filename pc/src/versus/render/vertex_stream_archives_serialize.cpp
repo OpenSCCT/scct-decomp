@@ -1,26 +1,16 @@
-// UVertexStreamVECTOR destructor and Serialize from the Steam Versus payload.
-// UVertexStreamVECTOR (class size 0x44) derives from UVertexStreamBase, whose
-// destructor is published as UnnamedClass3098A0 at 0xa6df0; its vertex array
-// (TArray<FVector>) lives at offset 0x38.
+// vertex_stream_archives_serialize.cpp -- UVertexStreamVECTOR destructor and Serialize from the
+// Steam Versus payload.
 #include "../build.h"
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../object/object_destroy.h"
+#include "../core/containers.h"
 
 enum { INDEX_NONE = -1 };
 
 extern const unsigned short TArray_SerializeTag[];
-
-template<class T> class TArray {
-public:
-    T *Data;
-    int ArrayNum;
-    int ArrayMax;
-    ~TArray();
-    void Realloc(int ElementSize);
-};
 
 class UVertexStreamBase : public UObject {
 public:
@@ -36,8 +26,7 @@ public:
     TArray<FVector> Data;
 };
 
-// Compact index serializer; matched elsewhere, defined so the link gives it
-// retail's register convention (Ar in ESI, the index in EDI).
+// operator<< for FCompactIndex
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.ArIsLoading && !Ar.ArIsSaving) {
@@ -67,8 +56,7 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-// Bulk TArray serializer (FUN_10986bb0); retail keeps it out of line with its
-// arguments in EAX (archive) and EBX (array).
+// Serializes the elements of an array in one block.
 FArchive &operator<<(FArchive &Ar, TArray<FVector> &A)
 {
     Ar.CountBytes(A.ArrayNum * sizeof(FVector), A.ArrayMax * sizeof(FVector));
@@ -77,7 +65,7 @@ FArchive &operator<<(FArchive &Ar, TArray<FVector> &A)
         A.ArrayMax = A.ArrayNum;
         if (A.Data) {
             if (A.ArrayNum) {
-                A.Realloc(sizeof(FVector));
+                A.FArray::Realloc(sizeof(FVector));
             } else {
                 A.ArrayNum = 0;
                 A.ArrayMax = 0;
@@ -97,6 +85,7 @@ FArchive &operator<<(FArchive &Ar, TArray<FVector> &A)
 
 UVertexStreamVECTOR::~UVertexStreamVECTOR() { ConditionalDestroy(); }
 
+// UVertexStreamVECTOR::Serialize
 void UVertexStreamVECTOR::Serialize(FArchive &Ar)
 {
     UVertexStreamBase::Serialize(Ar);

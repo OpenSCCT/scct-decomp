@@ -1,9 +1,11 @@
 // data.cpp -- clDataList, the list of data every ubi.com message is made of
+
 #include "data_list.h"
 #include "data_serialize.h"
 #include "../lib/stlport/vector_members.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 // clDataList::Assign: copies every piece of data of another list, in place of what the list held.
 // It stands before the constructor because the compiler lays out more exception states in the
@@ -458,4 +460,228 @@ bool clDataList::Deserialize( const char* Source, unsigned Size )
     clDataSerialize Serializer;
 
     return Serializer.Load( &Bytes, this );
+}
+
+// clDataLong::FormatAll
+void clDataLong::FormatAll( clDataText& Output, unsigned Indent ) const
+{
+    Format( Output, Indent );
+}
+
+// clDataStrRef::Print
+void clDataStrRef::Print() const
+{
+    printf( "\"%s\" ", Text );
+}
+
+// clDataStrRef::ByteSize
+unsigned clDataStrRef::ByteSize() const
+{
+    return strlen( Text );
+}
+
+// clDataLong::Print
+void clDataLong::Print() const
+{
+    printf( " L%d ", HostValue );
+}
+
+// clDataRef::Format
+void clDataRef::Format( clDataText& Output, unsigned Indent ) const
+{
+    Target->Format( Output, Indent );
+}
+
+// clDataRef::FormatAll
+void clDataRef::FormatAll( clDataText& Output, unsigned Indent ) const
+{
+    Target->FormatAll( Output, Indent );
+}
+
+// clDataRef::Print
+void clDataRef::Print() const
+{
+    Target->Print();
+}
+
+// clDataRef::AppendText
+void clDataRef::AppendText( clDataText& Output ) const
+{
+    Target->AppendText( Output );
+}
+
+// clDataRef::ByteSize
+unsigned clDataRef::ByteSize() const
+{
+    return Target->ByteSize();
+}
+
+// clDataSerialize::clDataSerialize
+clDataSerialize::clDataSerialize()
+{
+}
+
+// clDataBin::ByteSize
+unsigned clDataBin::ByteSize() const
+{
+    return size();
+}
+
+// Included here, not above: the compiler counts what stands before the constructor of clDataList.
+#include "text_numbers.h"
+
+// operator<<: adds the text a piece of data refers to.
+inline clDataText& __stdcall operator<<( clDataText& Output, const clDataStrRef& Value )
+{
+    Output.append( Value.Text );
+    return Output;
+}
+
+inline clDataText& __stdcall operator<<( clDataText& Output, const clDataLong& Value )
+{
+    char Digits[32];
+
+    sprintf( Digits, "%d", Value.HostValue );
+    Output.append( Digits );
+    return Output;
+}
+
+// clDataStr::AppendText
+void clDataStr::AppendText( clDataText& Output ) const
+{
+    Output.push_back( '"' );
+    Output << *this << "\" ";
+}
+
+// clDataStrRef::AppendText
+void clDataStrRef::AppendText( clDataText& Output ) const
+{
+    Output.push_back( '"' );
+    Output << *this << "\" ";
+}
+
+// clDataLong::AppendText
+void clDataLong::AppendText( clDataText& Output ) const
+{
+    Output << " L" << *this << " ";
+}
+
+// clDataBin::Assign
+void clDataBin::Assign( const _STL::vector<char, ExtAlloc::Allocator<char> >& Bytes )
+{
+    if ( &Bytes != this ) {
+        typedef _STL::vector<char, ExtAlloc::Allocator<char> > Storage;
+
+        Storage::operator=( Bytes );
+    }
+}
+
+// clDataBin::AppendText: a block of one, two or four bytes as a number, a larger one by its size.
+void clDataBin::AppendText( clDataText& Output ) const
+{
+    char OneByte;
+    short TwoBytes;
+    int FourBytes;
+
+    switch ( size() ) {
+    case 1:
+        _STL::copy( begin(), begin() + 1, (char*)&OneByte );
+        Output << " b" << (int)OneByte << " ";
+        break;
+    case 2:
+        _STL::copy( begin(), begin() + 2, (char*)&TwoBytes );
+        Output << " b" << (int)TwoBytes << " ";
+        break;
+    case 4:
+        _STL::copy( begin(), begin() + 4, (char*)&FourBytes );
+        Output << " b" << FourBytes << " ";
+        break;
+    default:
+        Output << "... " << ByteSize() << " ...";
+        break;
+    }
+}
+
+// clDataBin::Print
+void clDataBin::Print() const
+{
+    char OneByte;
+    short TwoBytes;
+    int FourBytes;
+
+    switch ( size() ) {
+    case 1:
+        _STL::copy( begin(), begin() + 1, (char*)&OneByte );
+        printf( " b%d ", OneByte );
+        break;
+    case 2:
+        _STL::copy( begin(), begin() + 2, (char*)&TwoBytes );
+        printf( " b%d ", TwoBytes );
+        break;
+    case 4:
+        _STL::copy( begin(), begin() + 4, (char*)&FourBytes );
+        printf( " b%d ", FourBytes );
+        break;
+    default:
+        printf( "... %d ...", size() );
+        break;
+    }
+}
+
+// clDataBin::Set
+void clDataBin::Set( const void* Source, unsigned Size )
+{
+    clear();
+
+    const char* First = (const char*)Source;
+    const char* Last = First + Size;
+
+    for ( const char* Byte = First; Byte != Last; Byte++ ) {
+        push_back( *Byte );
+    }
+}
+
+// clDataBin::Get: false, with the size needed, when the target is too small.
+bool clDataBin::Get( unsigned char* Target, unsigned* Size ) const
+{
+    if ( ByteSize() > *Size ) {
+        *Size = ByteSize();
+        return false;
+    }
+    _STL::copy( begin(), end(), Target );
+    *Size = ByteSize();
+    return true;
+}
+
+// The class names come from the type information; the other names are invented.
+
+// clDataStr::Format: writes the text with its mark, after Indent spaces.
+void clDataStr::Format( clDataText& Output, unsigned Indent ) const
+{
+    const clDataText Blank( Indent, ' ' );
+
+    Output << Blank << "String->{" << *this << "}\n";
+}
+
+// operator<<: adds the text itself.
+clDataText& __stdcall operator<<( clDataText& Output, const clDataStr& Value )
+{
+    Output.append( Value.c_str() );
+    return Output;
+}
+
+// clDataStrRef::Format
+void clDataStrRef::Format( clDataText& Output, unsigned Indent ) const
+{
+    const clDataText Blank( Indent, ' ' );
+
+    Output << Blank << "StringRef->{" << *this << "}\n";
+}
+
+// clDataLong::Format
+void clDataLong::Format( clDataText& Output, unsigned Indent ) const
+{
+    const clDataText Blank( Indent, ' ' );
+
+    Output << Blank << "Long->{" << *this << "}\n";
 }

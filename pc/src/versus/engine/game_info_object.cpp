@@ -5,18 +5,8 @@
 #include "../object/object_construction.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
-
-// An array member of a script class. The compiler writes its destructor.
-template<class T> class TArrayNoInit : public TArray<T> {
-public:
-    TArrayNoInit() : TArray<T>(E_NoInit) {}
-};
-
-struct FActorLink {
-    FActorLink() : unk_0(0), unk_4(0) {}
-    INT unk_0;
-    INT unk_4;
-};
+#include "../core/string_no_init.h"
+#include "../actor/actor_types.h"
 
 // Engine.Actor. The names of the members the constructor sets are open.
 class AActor : public UObject {
@@ -29,7 +19,7 @@ public:
     BYTE unk_cc[0xd4 - 0xcc];
     INT unk_d4;
     BYTE unk_d8[0x10c - 0xd8];
-    FActorLink unk_10c[4];
+    FActorNetChannel unk_10c[4];
     BYTE unk_12c[0x2e8 - 0x12c];
     BITFIELD unk_2e8 : 1;
     BYTE unk_2ec[0x2f8 - 0x2ec];

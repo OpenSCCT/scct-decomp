@@ -5,41 +5,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
-
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray(INT InMax) : Data(0), ArrayNum(0), ArrayMax(InMax) {}
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count, INT ElementSize);   // RVA 0x119c0
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayMax = 0;
-        ArrayNum = 0;
-    }
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    TArray() : FArray(0) {}
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT RemoveItem(const T &Item)
-    {
-        INT OriginalNum = ArrayNum;
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if ((*this)(Index) == Item)
-                Remove(Index--, 1, sizeof(T));
-        return OriginalNum - ArrayNum;
-    }
-};
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_remove_item.h"
 
 // RVA 0x10bd60
 template INT TArray<INT>::RemoveItem(const INT &Item);
@@ -50,8 +18,9 @@ struct FElement16_10bda0 { DWORD A, B, C, D; };
 class UnnamedArray_10bda0 : public FArray
 {
 public:
-    UnnamedArray_10bda0() : FArray(4)
+    UnnamedArray_10bda0()
     {
+        ArrayMax = 4;
         Data = GMalloc->Malloc(ArrayMax * sizeof(FElement16_10bda0), L"FArray::Empty");
     }
 };

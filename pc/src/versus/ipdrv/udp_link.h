@@ -7,6 +7,7 @@
 
 #include "ipdrv_sockets.h"
 #include "../core/name.h"
+#include "../actor/actor_types.h"
 
 enum { SO_BROADCAST = 0x20 };
 
@@ -21,10 +22,6 @@ ULONG __stdcall ntohl(ULONG Value);
 class UScriptObject : public UObject {
 public:
     UFunction *FindFunctionChecked(FName InName, UBOOL bGlobal = 0);
-};
-
-enum ELevelTick {
-    LEVELTICK_All = 2
 };
 
 // Engine.LevelInfo, as far as the links use it.

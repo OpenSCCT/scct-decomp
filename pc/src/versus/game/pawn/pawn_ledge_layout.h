@@ -14,6 +14,9 @@
 #include "../../object/class_flags.h"
 #include "../../object/property_globals.h"
 #include "../../object/field.h"
+#include "../../core/containers.h"
+#include "../../core/array_insert.h"
+#include "../../core/array_remove.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl atan2(double Y, double X);
@@ -173,41 +176,6 @@ extern const FVector &GMath_UnitY;
 extern const FVector &GMath_UnitZ;
 
 inline FVector FRotator::Vector() { return (GMath.UnitCoords / *this).XAxis; }
-
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-// A dynamic array of T.
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
-
-// A dynamic string: an array of TCHAR that includes the terminating zero.
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *Text);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Text);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 struct FFieldHashEntry {
     UObject *Field;

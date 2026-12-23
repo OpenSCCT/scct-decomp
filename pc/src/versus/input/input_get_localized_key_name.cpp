@@ -6,51 +6,17 @@
 #include "../core/config_cache.h"
 #include "../core/core_globals.h"
 #include "../object/field_iterator.h"
+#include "../core/containers.h"
+#include "../core/string_empty.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-};
-
 #include "../core/name_table.h"
 #include "../object/field.h"
+#include "input_keys.h"
 
 inline INT appStrlen(const TCHAR *String) { return (INT)wcslen(String); }
 
-enum EInputKey { IK_None = 0, IK_MAX = 255 };
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
-    FString(const TCHAR *In);
-    ~FString();                                  // 0x109048b0
-    FString &operator=(const TCHAR *Other);      // 0x10904750 (this in ESI, Other in EDI)
-    FString &operator=(const FString &Other);    // 0x10904800
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    TCHAR &operator[](INT i) { return ((TCHAR *)Data)[i]; }
-    __declspec(noinline) FString Caps() const;   // 0x10940370 (this in ESI)
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
 // 0x109128b0 (LangExt in EAX, Package in EBX, Key in EDI).
 const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt, UBOOL Optional);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -144,7 +110,6 @@ AActor *Actor;          // +0x30
     // +0xc8: fills Result with the display text for Key (neutral name).
     virtual void GetKeyText_c8(EInputKey Key, FString &Result);
 };
-enum EInputAction { IST_None = 0 };
 
 class UInput
 {
@@ -391,11 +356,11 @@ __declspec(noinline) FString &FString::operator=(const TCHAR *Other)
     return *this;
 }
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : c - ('a' - 'A'); }
-FString FString::Caps() const
+__declspec(noinline) FString FString::Caps() const
 {
     FString New(**this);
     for (INT i = 0; i < ArrayNum; i++)
-        New[i] = appToUpper(New[i]);
+        New(i) = appToUpper(New(i));
     return New;
 }
 extern TCHAR GLanguage[];

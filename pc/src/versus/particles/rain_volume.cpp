@@ -9,6 +9,8 @@
 #include "../object/cache_ids.h"
 #include "../math/core_math.h"
 #include "../render/render_globals.h"
+#include "../core/containers.h"
+#include "../level/primitive.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -23,33 +25,15 @@ class FName;
 
 #define AR_INDEX(intref) (*(FCompactIndex*)&(intref))
 
-class FArray
-{
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Add(INT Count, INT ElementSize);          // 0x44e0
-    void Empty(INT ElementSize, INT Slack);       // 0x4550
-    void* Data; INT ArrayNum; INT ArrayMax;
-};
-
 inline FLOAT FMin(FLOAT A, FLOAT B) { return (A <= B) ? A : B; }
 inline FLOAT FMax(FLOAT A, FLOAT B) { return (A >= B) ? A : B; }
 
-// Two corner vectors; empty is Min.X - Max.X == 1 (serializer at 0x860d0).
-// Neutral name: SCCT's box without a stored IsValid byte.
-struct FRainBounds
+FArchive& operator<<(FArchive& Ar, FBox& B);     // 0x860d0
+
+// guess: FBox itself has this default constructor; the one in core_math.h sets nothing.
+struct FEmptyBox : public FBox
 {
-    FVector Min, Max;
-    FRainBounds() { Min.X = 1.f; Max.X = 0.f; }
-    FRainBounds(const FRainBounds& Other)
-    {
-        Min.X = Other.Min.X; Min.Y = Other.Min.Y; Min.Z = Other.Min.Z;
-        Max.X = Other.Max.X; Max.Y = Other.Max.Y; Max.Z = Other.Max.Z;
-    }
-    FRainBounds& operator+=(const FVector& P);                 // 0x4f820
-    FRainBounds(const FVector& InMin, const FVector& InMax);   // 0x81ad0
-    UBOOL IsEmpty() { return Min.X - Max.X == 1.f; }
-    friend FArchive& operator<<(FArchive& Ar, FRainBounds& B); // 0x860d0
+    FEmptyBox() { Min.X = 1.f; Max.X = 0.f; }
 };
 
 // Global cache-id counter (0x10c96930).
@@ -82,7 +66,7 @@ public:
     friend FArchive& operator<<(FArchive& Ar, FRainIndexBuffer& I) { return Ar << I.Indices << I.Revision; }
 };
 
-UBOOL FPointBoxIntersection(const FVector& Point, const FRainBounds& Box);   // 0x92920
+UBOOL FPointBoxIntersection(const FVector& Point, const FBox& Box);   // 0x92920
 
 class AActor
 {
@@ -105,7 +89,7 @@ public:
     virtual void VirtualSlot0();
     void Serialize(FArchive& Ar);
     UObject*    Primitive;  // 0x324
-    FRainBounds Bounds;     // 0x328
+    FEmptyBox Bounds;       // 0x328
 };
 
 AERainVolume::AERainVolume()
@@ -123,29 +107,12 @@ void AERainVolume::Serialize(FArchive& Ar)
         Ar << Primitive << Bounds;
 }
 
-class UPrimitive
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09();
-    virtual void Serialize(FArchive& Ar);      // slot 10, 0x915f50
-    virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
-    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18();
-    virtual void V19(); virtual void V20(); virtual void V21(); virtual void V22();
-    virtual void V23();
-    virtual FRainBounds GetRainBounds(AActor* Owner);   // slot 24, neutral name
-    BYTE PrimitiveFields[0x28 - 4];
-};
-
 class UERainPrimitive : public UPrimitive
 {
 public:
     void Serialize(FArchive& Ar);
-    FRainBounds GetRainBounds(AActor* Owner);
+    FBox GetRenderBoundingBox(const AActor* Owner);
     bool PointInside(const FVector& Point);
-    FRainBounds       Bounds;       // 0x28
-    FSphere           Sphere;       // 0x40
     AERainVolume*     Volume;       // 0x50
     FRainVertexStream Stream;       // 0x54
     FRainIndexBuffer  IndexBuffer;  // 0x70
@@ -156,21 +123,20 @@ FArchive& operator<<(FArchive& Ar, FSphere& S);   // 0x86060
 void UERainPrimitive::Serialize(FArchive& Ar)
 {
     UPrimitive::Serialize(Ar);
-    Ar << Bounds << Sphere;
     Ar << *(UObject**)&Volume << IndexBuffer << Stream;
 }
 
-FRainBounds UERainPrimitive::GetRainBounds(AActor* Owner)
+FBox UERainPrimitive::GetRenderBoundingBox(const AActor* Owner)
 {
-    if (Volume->Bounds.IsEmpty())
-        Volume->Bounds = FRainBounds(FVector(-Volume->RainExtent.X, -Volume->RainExtent.Y, 0.f), Volume->RainExtent);
+    if (!Volume->Bounds.IsValid())
+        (FBox&)Volume->Bounds = FBox(FVector(-Volume->RainExtent.X, -Volume->RainExtent.Y, 0.f), Volume->RainExtent);
     return Volume->Bounds;
 }
 
 bool UERainPrimitive::PointInside(const FVector& Point)
 {
     FVector Local = Volume->WorldToLocal().TransformFVector(Point);
-    return FPointBoxIntersection(Local, GetRainBounds(0)) ? true : false;
+    return FPointBoxIntersection(Local, GetRenderBoundingBox(0)) ? true : false;
 }
 
 // ---------------------------------------------------------------------------
@@ -191,7 +157,7 @@ __declspec(noinline) AActor::AActor()          // 0x992100, this in EAX
     *(DWORD*)(ActorFields + 0x2e8 - 4) &= ~1u;
 }
 
-__declspec(noinline) FArchive& operator<<(FArchive& Ar, FRainBounds& B)   // 0x860d0, Ar ESI, B EDI
+__declspec(noinline) FArchive& operator<<(FArchive& Ar, FBox& B)   // 0x860d0, Ar ESI, B EDI
 {
     BYTE IsValid = 1;
     if (B.Min.X - B.Max.X == 1.f)
@@ -213,9 +179,9 @@ __declspec(noinline) FArchive& operator<<(FArchive& Ar, FSphere& S)       // 0x8
 extern FVector* GRainBoundsMin;
 extern FVector* GRainBoundsMax;
 // 0x4f820, this ECX, P EDX.
-__declspec(noinline) FRainBounds& FRainBounds::operator+=(const FVector& P)
+__declspec(noinline) FBox& FBox::operator+=(const FVector& P)
 {
-    if (!IsEmpty())
+    if (IsValid())
     {
         Min.X = FMin(Min.X, P.X); Min.Y = FMin(Min.Y, P.Y); Min.Z = FMin(Min.Z, P.Z);
         Max.X = FMax(Max.X, P.X); Max.Y = FMax(Max.Y, P.Y); Max.Z = FMax(Max.Z, P.Z);
@@ -227,7 +193,7 @@ __declspec(noinline) FRainBounds& FRainBounds::operator+=(const FVector& P)
     }
     return *this;
 }
-__declspec(noinline) FRainBounds::FRainBounds(const FVector& InMin, const FVector& InMax)
+__declspec(noinline) FBox::FBox(const FVector& InMin, const FVector& InMax)
 {
     Min = InMin;
     Max = InMax;
@@ -241,7 +207,7 @@ __declspec(noinline) FRainBounds::FRainBounds(const FVector& InMin, const FVecto
 }
 
 // 0x92920, Box ECX, Point EDX.
-__declspec(noinline) UBOOL FPointBoxIntersection(const FVector& Point, const FRainBounds& Box)
+__declspec(noinline) UBOOL FPointBoxIntersection(const FVector& Point, const FBox& Box)
 {
     if (Point.X >= Box.Min.X && Point.X <= Box.Max.X
      && Point.Y >= Box.Min.Y && Point.Y <= Box.Max.Y

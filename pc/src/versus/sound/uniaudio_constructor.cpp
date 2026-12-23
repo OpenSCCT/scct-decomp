@@ -1,6 +1,7 @@
 // uniaudio_constructor.cpp -- constructing the UNIAudio subsystem
 #include "uniaudio_playback.h"
 #include "../core/stream_thread_globals.h"
+#include "../object/subsystem_construct.h"
 
 enum EInternal { EC_Internal };
 inline void *operator new(unsigned int, EInternal *Storage) { return Storage; }

@@ -19,48 +19,34 @@
 #include "../core/output_device.h"
 #include "../object/stock_class_objects.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
+#include "anim_notify.h"
+#include "mesh_animation_data.h"
 
 class UClass;
 class FOutputDevice;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray
+template<class T> inline FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);        // 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
-    INT Add(INT Count) { return FArray::Add(Count, sizeof(T)); }
-
-    friend FArchive &operator<<(FArchive &Ar, TArray &A)
-    {
-        A.CountBytes(Ar);
-        if (Ar.IsLoading()) {
-            INT NewNum;
-            Ar << AR_INDEX(NewNum);
-            A.Empty(NewNum);
-            for (INT i = 0; i < NewNum; i++)
-                Ar << *new(&((T *)A.Data)[A.Add(1)]) T;
-        } else {
-            Ar << AR_INDEX(A.ArrayNum);
-            for (INT i = 0; i < A.ArrayNum; i++)
-                Ar << A(i);
-        }
-        return Ar;
+    A.CountBytes(Ar);
+    if (Ar.IsLoading()) {
+        INT NewNum;
+        Ar << AR_INDEX(NewNum);
+        A.Empty(NewNum);
+        for (INT i = 0; i < NewNum; i++)
+            Ar << *new(&((T *)A.Data)[A.Add(1)]) T;
+    } else {
+        Ar << AR_INDEX(A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
     }
-};
+    return Ar;
+}
+
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 class UClass
@@ -156,37 +142,8 @@ UMeshInstance *UMesh::MeshGetInstance(const AActor *InOwner)
     return *InstPtr;
 }
 
-// Old-style notify: a function name, converted into a UAnimNotify_Script.
-class UAnimNotify_Script : public UObject
-{
-public:
-    INT unk_28;
-    FName NotifyName;                   // 0x2c
-};
 extern UClass UAnimNotify_Script_PrivateStaticClass;    // 0x10cc1220
 extern UObject *GObjTransientPkg;                      // 0x10c925b4
-
-struct FMeshAnimNotify
-{
-    FLOAT Time;
-    FName Function;
-    UObject *NotifyObject;
-    friend FArchive &operator<<(FArchive &Ar, FMeshAnimNotify &N);
-};
-
-struct FMeshAnimSeq
-{
-    FName Name;                         // 0x00
-    TArray<FName> Groups;               // 0x04
-    INT StartFrame;                     // 0x10
-    INT NumFrames;                      // 0x14
-    FLOAT Rate;                         // 0x18
-    TArray<FMeshAnimNotify> Notifys;    // 0x1c
-    INT Bookmark;                       // 0x28 (neutral name)
-
-    void UpdateOldNotifies(UObject *InOuter);
-    friend FArchive &operator<<(FArchive &Ar, FMeshAnimSeq &A);
-};
 
 template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer = (UObject *)-1, FName Name = NAME_None,
                                              DWORD SetFlags = 0, UObject *Template = 0)
@@ -228,7 +185,7 @@ FArchive &operator<<(FArchive &Ar, FMeshAnimSeq &A)
 // ---- Stand-ins for callees of other units, not part of this unit's match ----
 FArchive &operator<<(FArchive &Ar, FMeshAnimNotify &N)
 {
-    return Ar << N.Time << N.Function << N.NotifyObject;
+    return Ar << N.Time << N.Function << *(UObject **)&N.NotifyObject;
 }
 
 // 0x1ea40 (archive in ESI, index in EDI in retail), from item 0116.

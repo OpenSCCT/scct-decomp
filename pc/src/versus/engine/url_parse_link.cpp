@@ -3,6 +3,8 @@
 // Each body follows the recorded unit named above it. They give the reader the places where these
 // functions take their arguments. Never a unit of its own.
 #include "url_parse.h"
+#include "url_copy.h"
+#include "url_destroy.h"
 
 // FURL::FURL (versus-vd-133490)
 FURL::FURL(const TCHAR *LocalFilename)

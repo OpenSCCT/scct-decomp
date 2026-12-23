@@ -6,6 +6,8 @@
 #include "../../unreal_types.h"
 #include "../sound/sound_radius.h"
 #include "../math/core_math.h"
+#include "../object/object.h"
+#include "../sound/audio_subsystem.h"
 
 #define NULL 0
 
@@ -16,7 +18,6 @@ class USound;
 class UViewport;
 class ULevel;
 class UEngine;
-class UAudioSubsystem;
 
 struct FFrame
 {
@@ -44,69 +45,6 @@ inline void FFrame::Step(UObject *Context, void *const Result)
 #define P_GET_VECTOR(var)      FVector var; Stack.Step(Stack.Object, &var);
 #define P_FINISH               Stack.Code++;
 
-enum ESoundFlags
-{
-    SF_No3D = 0x10
-};
-
-
-class UAudioSubsystem
-{
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual UBOOL PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,
-                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, INT Flags,
-                            INT Unk1, INT Unk2, INT Bone);                   // +0x70
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual UViewport *GetViewport();                                        // +0xc4
-};
-
 class UViewport
 {
 public:
@@ -128,31 +66,9 @@ public:
     UEngine *Engine;                                                         // +0xf0
 };
 
-class UObject
+class AActor : public UObject
 {
 public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
     virtual void VirtualSlot22();
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();
@@ -210,13 +126,6 @@ public:
     virtual void VirtualSlot76();
     virtual void VirtualSlot77();
     virtual void VirtualSlot78();
-
-    BYTE unk_4[0x28 - 0x04];
-};
-
-class AActor : public UObject
-{
-public:
     BYTE unk_28[0x104 - 0x28];
     AActor *Owner;                                                           // +0x104
     BYTE unk_108[0x1a4 - 0x108];

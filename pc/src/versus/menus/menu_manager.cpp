@@ -1,9 +1,9 @@
 // menu_manager.cpp -- UMenuManager: menu packages and the screens on display
 #include "menu_manager.h"
 #include "../core/memory_operators.h"
+#include "../object/class_registration.h"
 
 ANSICHAR *appToAnsi(const TCHAR *Source, ANSICHAR *Destination);
-
 enum EInternal { EC_Internal };
 inline void *operator new(unsigned int Size, EInternal *Storage) { return Storage; }
 inline void operator delete(void *, EInternal *) {}
@@ -12,6 +12,13 @@ inline void operator delete(void *, EInternal *) {}
 void UMenuManager::InternalConstructor(void *Storage)
 {
     new ((EInternal *)Storage) UMenuManager;
+}
+
+// RegisterMenusClasses
+void RegisterMenusClasses()
+{
+    REGISTER_CLASS(UMenuManager, 0x54, 0x4, UMenuManagerSubsystem, UObject,
+                   NAME_MenuManager, NAME_Menus);
 }
 
 // UMenuManager::CloseAllScreens

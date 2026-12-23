@@ -13,52 +13,10 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/field.h"
-
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (*this)(i).~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
-
-// A dynamic string: an array of TCHAR that includes the terminating zero.
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const ANSICHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    UBOOL operator==(const FString &Other) const;
-    UBOOL operator!=(const FString &Other) const;
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-};
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
 
 class UClass;
 class UFunction;
@@ -271,6 +229,7 @@ public:
 };
 
 #include "../ubi/stacked_message.h"
+#include "../engine/interactions.h"
 
 class ASHud : public AHUD {
 public:
@@ -298,12 +257,6 @@ public:
 enum EMouseWheelKey {
     KEY_MouseWheelUp = 236,
     KEY_MouseWheelDown = 237
-};
-
-class UBaseGUIController : public UObject {
-public:
-    BYTE unk_28[0x34 - 0x28];
-    FString LocalizedKeyName[256];
 };
 
 class APlayerController;

@@ -1,15 +1,7 @@
-// Work item 0382: TLazyArray<T> (UE2 UnTemplate.h) instances used by the
-// skeletal mesh code, RVA 0xa56e0-0xa5a74. Built with VC7.0 /O2 /Gy /GX /Ob1
-// /GL, linked /LTCG (with /Ob2 the link inlines the member destructors into
-// ~USkeletalMesh, which retail does not).
-//
-// Layout (FLazyLoader is the only polymorphic base, so it comes first):
-//   0x00 vtable (Load, Unload), 0x04 SavedAr, 0x08 SavedPos, 0x0c TArray<T>.
-// SCCT's FArchive has two more virtual slots than stock UE2 before Seek:
-// Tell 0x28, Seek 0x3c, DetachLazyLoader 0x44.
-//
-// Element types are not identified; they are named after their size and how
-// their TArray serializer works (bulk vs per-element).
+// skeletal_mesh.cpp -- the destructor of USkeletalMesh and the lazy arrays it holds
+// The names of the elements are placeholders for their size: the ones called FBulkElem are saved as
+// one block.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -17,85 +9,31 @@
 #include "../core/archive.h"
 #include "../object/object.h"
 #include "../object/object_destroy.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/lazy_array.h"
+#include "../core/lazy_array_load.h"
 
-
-class FLazyLoader;
-
-// AR_INDEX serialization (retail 0x1ea40).
+// AR_INDEX serialization.
 FArchive& SerializeCompactIndex(FArchive& Ar, INT& Value);
 
-class FArray
+// FArray::Realloc with the cases of an array that has no storage yet or needs none.
+inline void ResizeArray(FArray &Array, INT ElementSize)
 {
-public:
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Realloc(INT ElementSize);
-    void Resize(INT ElementSize)
+    if (Array.Data == 0)
     {
-        if (Data == 0)
-        {
-            if (ArrayMax)
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray");
-        }
-        else if (ArrayMax)
-            Realloc(ElementSize);
-        else
-        {
-            ArrayNum = ArrayMax = 0;
-            GMalloc->Free(Data);
-            Data = 0;
-        }
+        if (Array.ArrayMax)
+            Array.Data = GMalloc->Malloc(Array.ArrayMax * ElementSize, L"FArray");
     }
-    void Empty(INT ElementSize, INT Slack);
-    INT Add(INT Count, INT ElementSize);
-    ~FArray()
+    else if (Array.ArrayMax)
+        Array.Realloc(ElementSize);
+    else
     {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
+        Array.ArrayNum = Array.ArrayMax = 0;
+        GMalloc->Free(Array.Data);
+        Array.Data = 0;
     }
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    TArray() { Data = 0; ArrayNum = ArrayMax = 0; }
-    ~TArray();
-    T& operator()(INT i) { return ((T*)Data)[i]; }
-};
-
-class FLazyLoader
-{
-public:
-    FLazyLoader() : SavedAr(0), SavedPos(0) {}
-    FArchive* SavedAr;
-    INT SavedPos;
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-};
-
-template<class T> class TLazyArray : public TArray<T>, public FLazyLoader
-{
-public:
-    ~TLazyArray();
-    void Load()
-    {
-        if (SavedPos > 0)
-        {
-            INT PushedPos = SavedAr->Tell();
-            SavedAr->Seek(SavedPos);
-            *SavedAr << (TArray<T>&)*this;
-            SavedPos *= -1;
-            SavedAr->Seek(PushedPos);
-        }
-    }
-    void Unload();
-};
+}
 
 // Serializers of the other lazy arrays live elsewhere.
 template<class T> FArchive& operator<<(FArchive& Ar, TArray<T>& A);
@@ -113,8 +51,7 @@ struct FElem12 { _WORD A; INT B; INT C; }; // 12 bytes, serialized per element
 inline FArchive& operator<<(FArchive& Ar, FElem4& E) { return Ar << E.A; }
 inline FArchive& operator<<(FArchive& Ar, FElem12& E) { return Ar << E.A << E.B << E.C; }
 
-// The TArray serializers and destructors below are not part of this unit;
-// they are defined so the link gives them retail's link-time conventions.
+// The functions below are defined for the link only.
 FArchive& operator<<(FArchive& Ar, TArray<FBulkElem12>& A)
 {
     Ar.CountBytes(A.ArrayNum * sizeof(FBulkElem12), A.ArrayMax * sizeof(FBulkElem12));
@@ -122,7 +59,7 @@ FArchive& operator<<(FArchive& Ar, TArray<FBulkElem12>& A)
     if (Ar.IsLoading())
     {
         A.ArrayMax = A.ArrayNum;
-        A.Resize(sizeof(FBulkElem12));
+        ResizeArray(A, sizeof(FBulkElem12));
     }
     Ar.Serialize(A.Data, A.ArrayNum * sizeof(FBulkElem12));
     return Ar;
@@ -135,9 +72,9 @@ FArchive& operator<<(FArchive& Ar, TArray<FElem4>& A)
     {
         INT NewNum;
         SerializeCompactIndex(Ar, NewNum);
-        A.Empty(sizeof(FElem4), NewNum);
+        A.FArray::Empty(sizeof(FElem4), NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << A(A.Add(1, sizeof(FElem4)));
+            Ar << A(A.FArray::Add(1, sizeof(FElem4)));
     }
     else
     {
@@ -155,9 +92,9 @@ FArchive& operator<<(FArchive& Ar, TArray<FElem12>& A)
     {
         INT NewNum;
         SerializeCompactIndex(Ar, NewNum);
-        A.Empty(sizeof(FElem12), NewNum);
+        A.FArray::Empty(sizeof(FElem12), NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << A(A.Add(1, sizeof(FElem12)));
+            Ar << A(A.FArray::Add(1, sizeof(FElem12)));
     }
     else
     {
@@ -193,14 +130,12 @@ FArchive& SerializeCompactIndex(FArchive& Ar, INT& Value)
     return Ar;
 }
 
-// TArray<T>::~TArray for the element types whose destructor the link
-// converts (this on the stack); see the note above the serializers.
-#define TARRAY_DESTRUCTOR(T)     template<> TArray<T>::~TArray() { Remove(0, ArrayNum, sizeof(T)); }
+#define TARRAY_DESTRUCTOR(T)     template<> TArray<T>::~TArray() { FArray::Remove(0, ArrayNum, sizeof(T)); }
 TARRAY_DESTRUCTOR(FElem4)
 TARRAY_DESTRUCTOR(FElem12)
 
 // ---------------------------------------------------------------------------
-// USkeletalMesh::~USkeletalMesh (RVA 0xa56e0). The member types are not
+// USkeletalMesh::~USkeletalMesh. The member types are not
 // identified; they are named after their element sizes. Members whose
 // destructors retail reaches through a plain thiscall (0x86750, 0xc4e0,
 // 0x1ef20) live in other objects and are declared only.
@@ -232,13 +167,13 @@ template<> TArray<FElemA12>::~TArray()
 {
     for (INT i = 0; i < ArrayNum; i++)
         (*this)(i).~FElemA12();
-    Remove(0, ArrayNum, sizeof(FElemA12));
+    FArray::Remove(0, ArrayNum, sizeof(FElemA12));
 }
 template<> TArray<FElemB12>::~TArray()
 {
     for (INT i = 0; i < ArrayNum; i++)
         (*this)(i).~FElemB12();
-    Remove(0, ArrayNum, sizeof(FElemB12));
+    FArray::Remove(0, ArrayNum, sizeof(FElemB12));
 }
 TARRAY_DESTRUCTOR(FElem16)
 TARRAY_DESTRUCTOR(FElem20)

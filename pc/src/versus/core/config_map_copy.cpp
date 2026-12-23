@@ -6,49 +6,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
-
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT ElementSize, INT Count);
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    INT Num() const { return ArrayNum; }
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-class FString : public FArray {
-public:
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Other);
-    FString &operator+=(const TCHAR *Str);
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-
-    const TCHAR *operator*() const { return ArrayNum ? static_cast<const TCHAR *>(Data) : L""; }
-};
+#include "containers.h"
+#include "array_construct.h"
+#include "array_free.h"
 
 inline void *operator new(unsigned int Size, FArray &Array)
 {
@@ -156,7 +116,6 @@ typedef TMapBase<FString, FString> FStringMap;
 
 class FConfigSection : public FStringMap {
 };
-
 
 // TPairArray<TMapBase<FString, FString>::TPair>::TPairArray
 template class TPairArray<FStringMap::TPair>;

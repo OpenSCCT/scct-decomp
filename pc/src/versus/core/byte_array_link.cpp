@@ -6,31 +6,11 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
+#include "containers.h"
+#include "array_free.h"
 
-class FArray {
-public:
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-class TByteArray : public FArray {
-public:
-    __declspec(noinline) ~TByteArray();
-};
-
-// TByteArray::~TByteArray
-TByteArray::~TByteArray()
+// 0x147e0
+template<> __declspec(noinline) TArray<BYTE>::~TArray()
 {
-    Remove(0, ArrayNum, sizeof(BYTE));
+    FArray::Remove(0, ArrayNum, sizeof(BYTE));
 }

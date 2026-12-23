@@ -49,12 +49,12 @@ void FD3DSetup4c::Set(FD3DRenderInterface *Interface)
     D3DLIGHT8 *Front = &RI->CurrentState->Lights[0];
     appMemzero(Front, sizeof(D3DLIGHT8));
     Front->Type = D3DLIGHT_DIRECTIONAL;
-    Front->Position.X = Source->unk_44.X;
-    Front->Position.Y = Source->unk_44.Y;
-    Front->Position.Z = Source->unk_44.Z;
-    Front->Direction.X = Source->unk_24.X;
-    Front->Direction.Y = Source->unk_24.Y;
-    Front->Direction.Z = Source->unk_24.Z;
+    Front->Position.x = Source->unk_44.X;
+    Front->Position.y = Source->unk_44.Y;
+    Front->Position.z = Source->unk_44.Z;
+    Front->Direction.x = Source->unk_24.X;
+    Front->Direction.y = Source->unk_24.Y;
+    Front->Direction.z = Source->unk_24.Z;
     Front->Attenuation0 = 1.f;
     Front->Attenuation1 = 0.f;
     Front->Attenuation2 = 0.f;
@@ -70,9 +70,9 @@ void FD3DSetup4c::Set(FD3DRenderInterface *Interface)
 
     D3DLIGHT8 *Back = &RI->CurrentState->Lights[1];
     *Back = RI->CurrentState->Lights[0];
-    Back->Direction.X = -Back->Direction.X;
-    Back->Direction.Y = -Back->Direction.Y;
-    Back->Direction.Z = -Back->Direction.Z;
+    Back->Direction.x = -Back->Direction.x;
+    Back->Direction.y = -Back->Direction.y;
+    Back->Direction.z = -Back->Direction.z;
     Back->Ambient.r = Back->Ambient.g = Back->Ambient.b = 0.f;
     appMemcpy(&RenDev->DeferredState.Lights[1], Back, sizeof(D3DLIGHT8));
     for (INT i = 1; i < 8; i++) {

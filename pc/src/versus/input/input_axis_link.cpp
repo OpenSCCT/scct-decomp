@@ -4,15 +4,15 @@
 // The function is a unit of core/mem_cache_get.cpp; noinline stands for its other callers.
 // The executable names neither the class nor its members. FMemCache, Get and COST_INFINITE follow
 // common usage for this engine and are not confirmed by evidence. The code shows only that Get adds
-// 0x1000000 to an item's cost, which the item keeps until Unlock takes it off again.
 #include "input_axis_properties.h"
 
+// Align
 template <class T> inline T Align(const T Ptr, INT Alignment)
 {
     return (T)(((DWORD)Ptr + Alignment - 1) & ~(Alignment - 1));
 }
 
-// FMemCache::Get (0xff220)
+// FMemCache::Get
 __declspec(noinline) BYTE *FMemCache::Get(QWORD Id, FCacheItem *&Item, INT Alignment)
 {
     if (Id == MruId) {

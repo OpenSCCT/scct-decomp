@@ -17,8 +17,8 @@ const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Packa
     const TCHAR *LangExt = 0, UBOOL bOptional = 0);
 const TCHAR *LineFormat(const TCHAR *Source);
 
-// LocalizeTextEnumProc: a control whose text is an IDC_ key gets the text the key names. The
-// retail names of the OK and Cancel buttons are written out.
+// LocalizeTextEnumProc: a control whose text is an IDC_ key gets the text the key names. The names
+// of the OK and Cancel buttons are written out.
 INT __stdcall LocalizeTextEnumProc(HWND Window, LONG Param)
 {
     FString Key;

@@ -24,7 +24,7 @@ public:
     class FGameServiceClient    *Client;
     TArray<FGameServiceAccount>  Accounts;
     INT                          CurrentAccount;
-    INT                          unk_44;
+    INT                          ConnectResult;
     TArray<FGameServiceMatch>    Matches;
     INT                          unk_54;
     FString                      unk_58;

@@ -12,53 +12,15 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
-
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../core/string_compare.h"
+#include "../core/app_stricmp.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 void appMemcpy(void *Dest, const void *Src, INT Count);   // 0x40a0
-
-class FArray
-{
-public:
-    INT Add(INT Count, INT ElementSize);                       // 0x44e0
-    void Remove(INT Index, INT Count, INT ElementSize);        // 0x119c0
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize)
-        : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    TArray(const TArray &Other);
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    INT Add(INT n = 1) { return FArray::Add(n, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1);
-    INT AddItem(const T &Item);
-    UBOOL FindItem(const T &Item, INT &Index) const;
-};
 
 template<class T> TArray<T>::TArray(const TArray<T> &Other)
     : FArray(Other.ArrayNum, sizeof(T))
@@ -92,13 +54,6 @@ template<class T> UBOOL TArray<T>::FindItem(const T &Item, INT &Index) const
             return 1;
     return 0;
 }
-
-class FString : public TArray<TCHAR>
-{
-public:
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    UBOOL operator==(const FString &Other) const { return _wcsicmp(**this, *Other) == 0; }
-};
 
 // Element type of the array destroyed at 0x1f040 (0x2c bytes, destructor at
 // 0x6200). Neutral name: no evidence for the original one.

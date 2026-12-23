@@ -10,26 +10,7 @@
 #include "../core/feedback_context.h"
 #include "../object/stock_class_objects.h"
 #include "../object/object.h"
-
-
-class FArray
-{
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);                 // RVA 0x44e0
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-class FString
-{
-public:
-    TCHAR* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    const TCHAR* operator*() const { return ArrayNum ? Data : L""; }
-};
+#include "../core/containers.h"
 
 // UTextBuffer: UObject (0x2c) + FOutputDevice (0x2c) + Pos/Top + Text (0x34).
 class UTextBuffer : public UObject
@@ -45,7 +26,7 @@ class UObjectArray : public FArray
 {
 public:
     UObject*& operator()(INT i) { return ((UObject**)Data)[i]; }
-    INT AddItem(UObject* const& Item) { INT Index = Add(1, sizeof(UObject*)); (*this)(Index) = Item; return Index; }
+    INT AddItem(UObject* const& Item) { INT Index = FArray::Add(1, sizeof(UObject*)); (*this)(Index) = Item; return Index; }
     INT RemoveItem(UObject* const& Item);              // RVA 0x10bd60
 };
 

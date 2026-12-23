@@ -1,8 +1,8 @@
 // skeletal_lod_constructor.cpp -- the constructor of a skeletal mesh's level of detail
-//
 // FElement_<size> and the members named after offsets are not identified. The four lazy arrays
 // have vtables at 0x10c09f88, 0x10c09f90, 0x10c09f80 and 0x10c09f98.
 #include "../level/primitive_construction.h"
+#include "../core/lazy_array.h"
 
 class FArchive;
 
@@ -32,24 +32,6 @@ public:
     TArray<FElement_20> Vertices;
 };
 
-// The part of a lazy array that remembers where its data is in the package file.
-class FLazyLoader {
-public:
-    FLazyLoader() : SavedAr(0), SavedPos(0) {}
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-    FArchive *SavedAr;
-    INT SavedPos;
-};
-
-template<class T> class TLazyArray : public FLazyLoader, public TArray<T> {
-public:
-    TLazyArray(INT InNum = 0) : TArray<T>(InNum) {}
-    ~TLazyArray();
-    virtual void Load();
-    virtual void Unload();
-};
-
 struct FStaticLODModel {
     FStaticLODModel();
     ~FStaticLODModel();                                     // 0xa60a0
@@ -71,7 +53,6 @@ struct FStaticLODModel {
 
 #pragma pack(pop)
 
-// 0xc21f0
 FStaticLODModel::FStaticLODModel() {}
 
 // Scaffolding for the link, not part of the unit.

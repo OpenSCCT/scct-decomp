@@ -10,7 +10,7 @@ UBOOL ParseCall(const TCHAR *Stream, const TCHAR *Match, FString &Value);
 
 inline void *operator new(unsigned int, TArray<FRegistryObjectInfo> *Array)
 {
-    INT Index = Array->AddCall(1, sizeof(FRegistryObjectInfo));
+    INT Index = ((FArrayCall *)Array)->AddCall(1, sizeof(FRegistryObjectInfo));
     return &(*Array)(Index);
 }
 
@@ -19,7 +19,7 @@ class FInlineString : public TArray<TCHAR> {
 public:
     FInlineString() {}
     FInlineString(const TCHAR *In);
-    ~FInlineString() { EmptyInline(); }
+    ~FInlineString() { EmptyInline(*this); }
     FString *operator&() { return (FString *)this; }
     const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
 };
@@ -33,8 +33,8 @@ void CacheDrivers(UBOOL bForceRefresh)
     if (!bForceRefresh && appStricmp(GCachedLanguage, GLanguage) == 0)
         return;
     appStrcpy(GCachedLanguage, GLanguage);
-    GObjPreferences.Empty();
-    GObjDrivers.Empty();
+    GObjPreferences.Empty(0);
+    GObjDrivers.Empty(0);
 
     for (INT i = 0; i < GPlatformInfo->Paths.Num(); i++) {
         appSprintf(Filename, L"%s%s", appBaseDir(), *GPlatformInfo->Paths(i));

@@ -4,36 +4,8 @@
 // type; the category list records where it went and how it is shown.
 #include "../build.h"
 #include "../../unreal_types.h"
-
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Add(INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString(const FString &Other);
-    ~FString();
-    FString operator+(const TCHAR *Text) const;
-    FString operator+(const FString &Other) const;
-};
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
 
 inline void *operator new(unsigned int Size, FArray &Array)
 {

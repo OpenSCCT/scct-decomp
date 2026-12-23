@@ -4,6 +4,7 @@
 #ifndef VERSUS_UBI_SR_PROTOCOL_H
 #define VERSUS_UBI_SR_PROTOCOL_H
 
+#include "fifo.h"
 #include "srp_endpoint.h"
 #include "srp_window.h"
 
@@ -31,27 +32,6 @@ struct SrpSetup {
     unsigned short ConnectionId;
     unsigned short ChecksumSeed;
     unsigned short MaxPayload;
-};
-
-// guess: a queue of bytes. Its members are the library's own, at 0x26fff0 to 0x2702d0.
-class SrpDataQueue : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    SrpDataQueue();
-    virtual ~SrpDataQueue();
-    bool Write( const void* Data, int Count );
-    bool Read( int Count, void* Data );
-    bool Peek( int Count, void* Data );
-    void Clear();
-
-    // HasRoom: whether the queue holds no more than it should.
-    bool HasRoom() const
-    {
-        return Used <= Limit;
-    }
-
-    void* Blocks;
-    int Used;
-    int Limit;
 };
 
 // guess: a packet the protocol makes itself.
@@ -128,7 +108,7 @@ public:
     // Prepare: fills in what every packet to the peer carries.
     void Prepare( SrpPacket* Packet, unsigned short Flags, unsigned short Length )
     {
-        Packet->SetPeer( PeerAddress, PeerPort, unk_90, Flags );
+        Packet->SetPeer( PeerAddress, PeerPort, PeerId, Flags );
         Packet->Header->Length = Length;
     }
 
@@ -190,7 +170,8 @@ public:
             unsigned short Sequence = Packet->Header->Sequence;
 
             Acknowledgements.push( Sequence );
-            ReceivedData.Write( Packet->Data + SrpHeaderSize, Packet->Header->Length );
+            ReceivedData.Write( (const char*)( Packet->Data + SrpHeaderSize ),
+                Packet->Header->Length );
             delete Packet;
         }
     }
@@ -208,8 +189,8 @@ public:
     unsigned int KeepAliveEnd;
     unsigned int ConnectTime;
     unsigned int ConnectEnd;
-    SrpDataQueue ReceivedData;
-    SrpDataQueue WaitingData;
+    clFifo ReceivedData;
+    clFifo WaitingData;
     unsigned short LocalWindow;
     unsigned short LocalSeed;
     unsigned short PeerSeed;

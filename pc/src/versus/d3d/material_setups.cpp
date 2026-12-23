@@ -92,9 +92,9 @@ Turns the light around.
 void FD3DSetup4c::VirtualSlot10(FD3DRenderInterface *RI)
 {
     D3DLIGHT8 *Light = &RI->CurrentState->Lights[0];
-    Light->Direction.X = -Light->Direction.X;
-    Light->Direction.Y = -Light->Direction.Y;
-    Light->Direction.Z = -Light->Direction.Z;
+    Light->Direction.x = -Light->Direction.x;
+    Light->Direction.y = -Light->Direction.y;
+    Light->Direction.z = -Light->Direction.z;
 }
 
 /*

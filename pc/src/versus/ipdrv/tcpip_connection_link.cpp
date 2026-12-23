@@ -9,13 +9,6 @@ extern "C" __declspec(dllimport) TCHAR *__cdecl wcschr(const TCHAR *Text, TCHAR 
 
 inline INT Num(const FString &Text) { return Text.ArrayNum; }
 
-// FAKEMATCH: FString::operator*, which in the original reads the count through Num(). The one in
-// script/core_natives.h reads the member and compiles differently here.
-inline const TCHAR *TextOf(const FString &Text)
-{
-    return Num(Text) ? (const TCHAR *)Text.Data : L"";
-}
-
 // UTcpipConnection::UTcpipConnection: a host given as four numbers is used as it is, any other
 // name is looked up.
 UTcpipConnection::UTcpipConnection(SOCKET InSocket, UNetDriver *InDriver, sockaddr_in InRemoteAddr,
@@ -30,7 +23,7 @@ UTcpipConnection::UTcpipConnection(SOCKET InSocket, UNetDriver *InDriver, sockad
     InitOut();
 
     if (InOpenedLocally) {
-        const TCHAR *Text = TextOf(InURL.Host);
+        const TCHAR *Text = *InURL.Host;
         INT i;
         for (i = 0; i < 4; i++) {
             if (!Text || *Text < '0' || *Text > '9')

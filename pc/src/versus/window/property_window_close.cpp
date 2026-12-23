@@ -4,7 +4,7 @@
 
 extern "C" __declspec(dllimport) INT __stdcall IsWindow(HWND Window);
 
-// WWindow::DoDestroy, a unit of window/release.cpp. The compiler expands it here.
+// WWindow::DoDestroy, as in window/release.cpp
 inline void WWindow::DoDestroy()
 {
     if (NotifyHook)

@@ -1,15 +1,13 @@
-// model_hull_check_link.cpp -- link context for collision/model_line_check.cpp: the out-of-line
-// math functions it calls, with bodies that give them the retail register conventions
-//
-// The executable names none of the math functions here. FMatrix, FPlane, FVector and FBox and the
-// names of their members follow common usage for this engine and are not confirmed by evidence.
+// model_hull_check_link.cpp -- The executable names none of the math functions here. FMatrix,
+// FPlane, FVector and FBox and the names of their members follow common usage for this engine and
+// are not confirmed by evidence.
 #include "model_hull_check.h"
 
 template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
 #pragma auto_inline(off)
-// 0x140f70: carries a plane through a transform whose transposed adjoint is known. The normal is
+// carries a plane through a transform whose transposed adjoint is known. The normal is
 // turned by the adjoint and made unit length. It changes side where the determinant is negative.
 FPlane FPlane::TransformByUsingAdjointT(const FMatrix &Transform, const FMatrix &Adjoint) const
 {
@@ -30,7 +28,7 @@ FVector FVector::SafeNormal() const
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
-// 0x4ff90: the determinant, expanded along the first two columns. The function computes the six
+// the determinant, expanded along the first two columns. The function computes the six
 // two-by-two determinants of the last two columns once, in this order; each is named by its rows.
 FLOAT FMatrix::Determinant() const
 {
@@ -47,7 +45,7 @@ FLOAT FMatrix::Determinant() const
          - M[3][0] * (M[0][1] * Rows12 - M[1][1] * Rows02 + M[2][1] * Rows01);
 }
 
-// 0x140e80: the transposed adjoint of the rotation part, with the rest as in the identity
+// the transposed adjoint of the rotation part, with the rest as in the identity
 FMatrix FMatrix::TransposeAdjoint() const
 {
     FMatrix Result;

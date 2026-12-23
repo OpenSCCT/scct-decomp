@@ -9,6 +9,7 @@
 #include "../core/exec.h"
 #include "../core/config_cache.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 typedef unsigned int UINT;
 
@@ -39,27 +40,7 @@ inline TCHAR* winToUNICODE( TCHAR* ACh, const ANSICHAR* InACh, INT Count )
 #define ANSI_TO_TCHAR(str) \
     winToUNICODE((TCHAR*)appAlloca(winGetSizeUNICODE(str)*sizeof(TCHAR)),str,winGetSizeUNICODE(str))
 
-class FString {
-public:
-    TCHAR* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FString() : Data( 0 ), ArrayNum( 0 ), ArrayMax( 0 ) {}
-    FString( const TCHAR* In );
-    FString( const ANSICHAR* In );
-    ~FString();
-    FString& operator=( const FString& Other );
-    const TCHAR* operator*() const { return ArrayNum ? Data : TEXT(""); }
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-    static FString Printf( const TCHAR* Fmt, ... );
-};
-
-class FStringOutputDevice : public FString, public FOutputDevice {
-public:
-    FStringOutputDevice( const TCHAR* InStr = TEXT("") ) : FString( InStr ) {}
-    void Serialize( const TCHAR* V, EName Event );
-};
+#include "../core/string_output_device_construct.h"
 
 struct FFrame;
 

@@ -11,7 +11,7 @@
 #include "../../../unreal_math.h"
 #endif
 #if !defined(VERSUS_ARRAYS_H) && !defined(VERSUS_ENGINE_STATS_ARRAYS_H)
-#include "../../../unreal_containers.h"
+#include "../../core/containers.h"
 #endif
 
 class UFunction;

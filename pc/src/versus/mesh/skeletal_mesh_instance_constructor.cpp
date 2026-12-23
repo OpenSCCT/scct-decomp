@@ -5,22 +5,13 @@
 // Field names are neutral; only the layout is recovered.
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)
 
 inline void *operator new(unsigned, void *Where) { return Where; }
-
-template <class T> class TArray
-{
-public:
-    TArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~TArray();
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 // Engine globals holding pointers to the default vectors copied by
 // ULodMeshInstance (names unknown).

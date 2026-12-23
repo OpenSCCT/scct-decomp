@@ -3,20 +3,12 @@
 // Context for the link, never a unit of its own. Each comment gives the address of the recorded
 // body in retail.
 #include "../object/cache_ids.h"
+#include "../core/containers.h"
 
 typedef int INT;
 typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)
-
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 class FRainVertexStream {
 public:

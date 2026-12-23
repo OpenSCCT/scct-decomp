@@ -5,7 +5,7 @@
 #include "../../build.h"
 #include "../../../unreal_types.h"
 #include "../../math/core_math.h"
-#include "../../../unreal_containers.h"
+#include "../../core/containers.h"
 #include "../../core/unknown.h"
 #include "../../object/field_hash.h"
 #include "../../core/name.h"
@@ -203,6 +203,7 @@ public:
 };
 
 #include "../../object/property_core.h"
+#include "../../actor/net_role.h"
 
 // Engine.SImpactEffectBase: 0x304 bytes, 78 virtual functions
 class ASImpactEffectBase : public AActor {
@@ -235,10 +236,6 @@ public:
                                       UPackageMap *Map, UActorChannel *Channel);
 
     BYTE unk_47c[0x4];
-};
-
-enum ENetRole {
-    ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy, ROLE_Authority
 };
 
 template<class T> inline T *FindObjectFast(UObject *Outer, FName Package, FName Group, FName Name,

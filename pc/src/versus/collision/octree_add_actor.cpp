@@ -4,7 +4,8 @@
 #include "../build.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
-
+#include "../core/containers.h"
+#include "../level/primitive.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
@@ -36,7 +37,6 @@ FCollisionOctree::FCollisionOctree()
     OctreeTag = 0x1fffffff;
     RootNode = new(L"FCollisionOctree::RootNode") FOctreeNode();
 }
-
 
 // ---------------------------------------------------------------------------
 // RVA 0x1198a0: FCollisionOctree::AddActor (actor in EBX, octree on the stack).
@@ -85,18 +85,6 @@ __declspec(noinline) void FBox::GetCenterAndExtents(FVector &Center, FVector &Ex
 }
 
 class AActor;
-
-class UPrimitive {
-public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
-    virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
-    virtual void Slot08(); virtual void Slot09(); virtual void Slot10(); virtual void Slot11();
-    virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15();
-    virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19();
-    virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23();
-    virtual void Slot24(); virtual void Slot25();
-    virtual FBox GetCollisionBoundingBox(const AActor *Owner) const;  // +0x68
-};
 
 // Neutral: an object reached from the actor at +0x1a4; its +0x2c points at a
 // pointer to something with a flag word at +0x434.
@@ -184,12 +172,6 @@ void FCollisionOctreeA::AddActor(AActor *Actor)
 
 // Callees retail calls with LTCG conventions; bodies are stand-ins so the
 // linker sees definitions (they are not part of the match).
-class FArray {
-public:
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    void *Data; INT ArrayNum; INT ArrayMax;
-};
 struct FOctreeNodeActors { char unk_0[0x10]; FArray Actors; };
 void FCollisionOctreeA::RemoveActor(AActor *Actor)
 {

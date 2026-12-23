@@ -23,14 +23,15 @@ const TCHAR *FURL::GetOption(const TCHAR *Match, const TCHAR *Default) const
 }
 
 // The functions the assignment at 0xe97d0 calls.
-__declspec(noinline) void FStringArray::Empty(INT Slack)
+template <> __declspec(noinline) void TArray<FString>::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
         (&(*this)(i))->~FString();
     FArray::Empty(sizeof(FString), Slack);
 }
 
-__declspec(noinline) FStringArray &FStringArray::operator=(const FStringArray &Other)
+template <> __declspec(noinline)
+TArray<FString> &TArray<FString>::operator=(const TArray &Other)
 {
     if (this != &Other) {
         Empty(Other.ArrayNum);
@@ -43,7 +44,7 @@ __declspec(noinline) FStringArray &FStringArray::operator=(const FStringArray &O
 }
 
 // The function of the unit at 0xc550.
-__declspec(noinline) FStringArray::FStringArray(const FStringArray &Other)
+template <> __declspec(noinline) TArray<FString>::TArray(const TArray &Other)
 {
     ArrayNum = ArrayMax = Other.ArrayNum;
     if (ArrayMax)
@@ -101,6 +102,8 @@ void Driver_URL(const TCHAR *Text, INT *Values)
 {
     FURL A(0, Text, TRAVEL_Absolute);
     FURL B(&A, Text + 1, TRAVEL_Partial);
+    FURL C(B);
+    A = C;
     Values[0] = A.Valid;
     Values[1] = B.Valid;
 }

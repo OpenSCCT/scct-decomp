@@ -5,7 +5,8 @@
 // two-point FBox constructor. Retail calls use LTCG register conventions.
 
 #include "core_math.h"
-
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
 
 // FGlobalMath at 0x10ccac00; its sine/cosine helper is RVA 0x40950.
 
@@ -64,27 +65,6 @@ __declspec(noinline) FTranslationMatrix::FTranslationMatrix(const FVector &Delta
         FPlane(Delta.X, Delta.Y, Delta.Z, 1.f))
 {
 }
-
-class FArray
-{
-public:
-    INT Add(INT Count, INT ElementSize);   // RVA 0x44e0
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        ((T *)Data)[Index] = Item;
-        return Index;
-    }
-};
 
 // Neutral name: an unnamed class holding a 4-byte-element TArray at +0x28.
 class UnnamedClass_81a50

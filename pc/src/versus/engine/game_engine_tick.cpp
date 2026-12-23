@@ -4,6 +4,7 @@
 #include "../core/timing.h"
 #include "../service/travel_globals.h"
 #include "../input/input_globals.h"
+#include "../service/travel_classes.h"
 
 #define TRAVEL_DELAY 0.75           // seconds between asking for a level and leaving for it
 #define JOIN_DELAY 0.25
@@ -53,29 +54,6 @@ public:
     void eventTravelInfo(BYTE Reason);
 };
 
-struct FTravelRequest {
-    BYTE unk_0[0xc0];
-};
-
-// Answers the players who ask the host to be let in.
-class FTravelListener {
-public:
-    virtual void VirtualSlot00();
-
-    INT                    unk_4;       // +0x04
-    bool                   bLetIn;      // +0x08
-    TArray<FTravelRequest> Requests;    // +0x0c
-
-    void Tick();
-};
-
-// Contacts a host for a player who wants to travel there.
-class FTravelLauncher {
-public:
-    ~FTravelLauncher();
-    bool Tick(FLOAT DeltaTime);
-};
-
 // The menu controller of a viewport.
 class UGUIController : public UObject {
 public:
@@ -93,7 +71,6 @@ public:
     BITFIELD bCanHandleRJ45Events : 1;
 };
 
-extern UGUIController *GGUIController;
 
 // FAKEMATCH: the original is the assignment itself, which the link inlines in this one place.
 inline void AssignTravelInfo(FTravelInfo &Info, const FTravelInfo &Other)
@@ -103,14 +80,7 @@ inline void AssignTravelInfo(FTravelInfo &Info, const FTravelInfo &Other)
     Info.Rehash();
 }
 
-// A log that keeps its text.
-class FStringOutputDevice : public FOutputDevice {
-public:
-    FStringOutputDevice(const TCHAR *InText);
-    void Serialize(const TCHAR *Text, EName Event);
-
-    FString Text;                                   // +0x04
-};
+#include "../core/string_output_device.h"
 
 void DumpActor(FOutputDevice &Ar, AActor *Actor);
 
@@ -160,7 +130,7 @@ void UGameEngine::Tick(FLOAT DeltaSeconds)
     if (GLevel && appStricmp(*GLevel->GetLevelInfo()->NextURL, L"") != 0) {
         if (GTravelStartTime == 0.0) {
             if (Audio)
-                Audio->unk_114();
+                Audio->FadeOut();
             GTravelStartTime = appSeconds();
             if (Client && Client->Viewports.Num())
                 Cast<UGUIController>(Client->Viewports(0)->Controller)->bCanHandleRJ45Events = 0;
@@ -189,7 +159,7 @@ void UGameEngine::Tick(FLOAT DeltaSeconds)
                         FStringOutputDevice PlayerTravelInfo(L"");
                         DumpActor(PlayerTravelInfo, Player->Pawn);
                         TravelInfo.Set(*Player->PlayerReplicationInfo->PlayerName,
-                                       *PlayerTravelInfo.Text);
+                                       *PlayerTravelInfo);
                         if (Cast<UViewport>(Player->Player)) {
                             FString &TravelURL = Cast<UViewport>(Player->Player)->TravelURL;
                             TravelURL = L"";
@@ -205,9 +175,9 @@ void UGameEngine::Tick(FLOAT DeltaSeconds)
                 GLevel->GetLevelInfo()->NextURL = L"";
             return;
         } else {
-            GGUIController->NativeTick(DeltaSeconds);
+            GMagmaInteraction->NativeTick(DeltaSeconds);
             if (Client && Client->Viewports.Num() && Client->Viewports(0)->Canvas)
-                GGUIController->NativePostRender(Client->Viewports(0)->Canvas);
+                GMagmaInteraction->NativePostRender(Client->Viewports(0)->Canvas);
             if (!(GLevel->GetLevelInfo()->waitedClients == GTravelListener->Requests.Num() ||
                   (GLevel->GetLevelInfo()->NextSwitchCountdown -= DeltaSeconds) <= 0.f))
                 GTravelStartTime = appSeconds();
@@ -215,9 +185,9 @@ void UGameEngine::Tick(FLOAT DeltaSeconds)
     }
 
     if (GTravelLauncher) {
-        GGUIController->NativeTick(DeltaSeconds);
+        GMagmaInteraction->NativeTick(DeltaSeconds);
         if (Client && Client->Viewports.Num() && Client->Viewports(0)->Canvas)
-            GGUIController->NativePostRender(Client->Viewports(0)->Canvas);
+            GMagmaInteraction->NativePostRender(Client->Viewports(0)->Canvas);
         if (GTravelLauncher->Tick(DeltaSeconds)) {
             delete GTravelLauncher;
             GTravelLauncher = 0;
@@ -228,7 +198,7 @@ void UGameEngine::Tick(FLOAT DeltaSeconds)
     if (Client && Client->Viewports.Num() && Client->Viewports(0)->TravelURL.Len()) {
         if (GTravelStartTime == 0.0) {
             if (Audio)
-                Audio->unk_114();
+                Audio->FadeOut();
             GTravelStartTime = appSeconds();
             Cast<UGUIController>(Client->Viewports(0)->Controller)->bCanHandleRJ45Events = 0;
         }
@@ -244,7 +214,7 @@ void UGameEngine::Tick(FLOAT DeltaSeconds)
                 FStringOutputDevice PlayerTravelInfo(L"");
                 DumpActor(PlayerTravelInfo, Viewport->Actor->Pawn);
                 TravelInfo.Set(*Viewport->Actor->PlayerReplicationInfo->PlayerName,
-                               *PlayerTravelInfo.Text);
+                               *PlayerTravelInfo);
             }
             FString Error;
             Browse(FURL(&LastURL, *Viewport->TravelURL, Viewport->TravelType),
@@ -321,5 +291,6 @@ void Driver_Tick(UGameEngine *Engine, FLOAT DeltaSeconds)
 {
     Escape(&GTravelListener);
     Escape(&GTravelNotifyObject);
+    Escape(new FStringOutputDevice[2]);  // an array of them keeps the usual convention of the destructor
     Engine->UGameEngine::Tick(DeltaSeconds);
 }

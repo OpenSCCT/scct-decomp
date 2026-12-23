@@ -14,36 +14,25 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../actor/actor_types.h"
 
 #define NULL 0
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
 // A TArray of 16-byte elements; Empty4 (0x68dc0) empties it to a slack of four.
-template <class T> class TArray : public FArray
-{
-public:
-    void Empty4();
-};
 struct FViewportEntry { DWORD A, B, C, D; };   // 16-byte element, unidentified
 
 // Viewport render interface with Versus screen-effect state (neutral names).
 // noinline: retail calls this helper (0x68dc0) rather than inlining it.
-template <class T> __declspec(noinline) void TArray<T>::Empty4()
+template <class T> __declspec(noinline) void Empty4(TArray<T> &Array)
 {
-    ArrayNum = 0;
-    if (ArrayMax != 4) {
-        ArrayMax = 4;
-        if (Data == NULL)
-            Data = GMalloc->Malloc(4 * sizeof(T), L"FArray::Empty");
+    Array.ArrayNum = 0;
+    if (Array.ArrayMax != 4) {
+        Array.ArrayMax = 4;
+        if (Array.Data == NULL)
+            Array.Data = GMalloc->Malloc(4 * sizeof(T), L"FArray::Empty");
         else
-            Data = GMalloc->Realloc(Data, 4 * sizeof(T), L"FArray");
+            Array.Data = GMalloc->Realloc(Array.Data, 4 * sizeof(T), L"FArray");
     }
 }
 
@@ -249,7 +238,6 @@ FSceneNode::FSceneNode(UViewport *InViewport, FRenderTarget *InRenderTarget)
         Level_Initialise(Level);
 }
 
-struct FPointRegion { void *Zone; INT iLeaf; BYTE ZoneNumber; };
 FPointRegion *PointRegion(const FVector *Location, void *Model, FPointRegion *Result, void *Hint); // 0x143370
 void SceneNode_Setup(FSceneNode *Node);                            // 0x116670
 
@@ -339,7 +327,7 @@ void __stdcall UViewport::DrawPendingView()
         }
     }
     RI->SetViewport(0, 0, SizeX, SizeY);
-    Entries.Empty4();
+    Empty4(Entries);
 
     S = Actor->ViewState;
     if ((S == 0x24 || S == 0x26 || S == 0x25) && Actor->EffectAmount > 0.0039f)

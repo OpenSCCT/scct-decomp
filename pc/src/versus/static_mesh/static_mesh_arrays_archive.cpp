@@ -17,31 +17,15 @@
 #include "../core/core_globals.h"
 #include "../classes/object_globals.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
+#include "../core/array_free.h"
+#include "../core/lazy_array.h"
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FLazyLoader;
-
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
-    void Realloc(INT ElementSize);                          // RVA 0x4600
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
-};
 
 // A simple array with only Data and Num (neutral name, as in 0x11a70).
 class FSArray
@@ -52,16 +36,6 @@ public:
     void Realloc(INT ElementSize);                          // RVA 0x11a70
 };
 template <class T> class TSArray : public FSArray {};
-
-class FLazyLoader
-{
-public:
-    virtual void Load();
-    FArchive *SavedAr;
-    INT SavedPos;
-};
-
-template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {};
 
 inline FArchive &operator<<(FArchive &Ar, FColor &Color)
 {
@@ -131,7 +105,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<FColor> &A)  // R
         Ar << AR_INDEX(NewNum);
         A.Empty(NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << *new(&((FColor *)A.Data)[A.Add(1, sizeof(FColor))]) FColor;
+            Ar << *new(&((FColor *)A.Data)[A.FArray::Add(1, sizeof(FColor))]) FColor;
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)
@@ -181,7 +155,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<FUnnamedElem_cd44
         Ar << AR_INDEX(NewNum);
         A.Empty(NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << A(A.Add(1, sizeof(FUnnamedElem_cd440))).Value;
+            Ar << A(A.FArray::Add(1, sizeof(FUnnamedElem_cd440))).Value;
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)
@@ -201,7 +175,7 @@ FArchive &operator<<(FArchive &Ar, TArray<FUnnamedElem_ccf80> &A)
         Ar << AR_INDEX(NewNum);
         A.Empty(NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << A(A.Add(1, sizeof(FUnnamedElem_ccf80)));
+            Ar << A(A.FArray::Add(1, sizeof(FUnnamedElem_ccf80)));
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)
@@ -247,7 +221,7 @@ FArchive &operator<<(FArchive &Ar, TArray<FUnnamedElem_ccea0> &A)
         Ar << AR_INDEX(NewNum);
         A.Empty(NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << A(A.Add(1, sizeof(FUnnamedElem_ccea0)));
+            Ar << A(A.FArray::Add(1, sizeof(FUnnamedElem_ccea0)));
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)
@@ -310,7 +284,7 @@ FArchive &operator<<(FArchive &Ar, FUnnamedArray_cce40 &A)
         Ar << AR_INDEX(NewNum);
         A.Empty(NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << *new(&A(A.Add(1, sizeof(FUnnamedElem_a128d0)))) FUnnamedElem_a128d0;
+            Ar << *new(&A(A.FArray::Add(1, sizeof(FUnnamedElem_a128d0)))) FUnnamedElem_a128d0;
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)

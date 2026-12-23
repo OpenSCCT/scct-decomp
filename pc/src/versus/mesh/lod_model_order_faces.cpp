@@ -1,6 +1,7 @@
 // lod_model_order_faces.cpp -- face order of a skeletal detail level for the vertex cache
-// (Versus 0x145a10).
+// .
 #include "lod_model_streams.h"
+#include "../core/array_clear.h"
 
 // Copies a face member by member, as retail does here.
 inline void CopyFace(FMeshFace &Dest, const FMeshFace &Src)
@@ -25,33 +26,33 @@ void OrderFaces(FStaticLODModel *Model)
     TArray<INT> FaceUsed;
     TArray<INT> WedgeUsed;
 
-    WedgeUsed.AddZeroed(Model->Wedges.Items.Num());
-    FaceUsed.AddZeroed(Model->Faces.Items.Num());
+    WedgeUsed.AddZeroed(Model->Wedges.Num());
+    FaceUsed.AddZeroed(Model->Faces.Num());
 
     INT Current = 0;
     Order.AddItem(0);
-    for (INT i = 0; i < Model->Faces.Items.Num() - 1; i++) {
+    for (INT i = 0; i < Model->Faces.Num() - 1; i++) {
         FaceUsed(Current) = 1;
-        INT Material = Model->Faces.Items(Current).MaterialIndex;
+        INT Material = Model->Faces(Current).MaterialIndex;
         INT Corner[3];
         for (INT k = 0; k < 3; k++) {
-            Corner[k] = Model->Faces.Items(Current).iWedge[k];
+            Corner[k] = Model->Faces(Current).iWedge[k];
             WedgeUsed(Corner[k]) = 1;
         }
 
         INT Best = -1;
         INT BestScore = -1;
-        for (INT j = 0; j < Model->Faces.Items.Num(); j++) {
+        for (INT j = 0; j < Model->Faces.Num(); j++) {
             if (FaceUsed(j) == 0) {
                 INT Score = 0;
                 for (INT k = 0; k < 3; k++) {
                     for (INT l = 0; l < 3; l++) {
-                        if (Corner[l] == Model->Faces.Items(j).iWedge[k])
+                        if (Corner[l] == Model->Faces(j).iWedge[k])
                             Score += 16;
-                        Score += WedgeUsed(Model->Faces.Items(j).iWedge[k]);
+                        Score += WedgeUsed(Model->Faces(j).iWedge[k]);
                     }
                 }
-                if (Model->Faces.Items(j).MaterialIndex != Material)
+                if (Model->Faces(j).MaterialIndex != Material)
                     Score = 0;
                 if (Score > BestScore || Best == -1) {
                     BestScore = Score;
@@ -64,10 +65,10 @@ void OrderFaces(FStaticLODModel *Model)
     }
 
     TArray<FMeshFace> Faces;
-    for (INT i = 0; i < Model->Faces.Items.Num(); i++)
-        AddFace(Faces, Model->Faces.Items(Order(i)));
-    for (INT i = 0; i < Model->Faces.Items.Num(); i++)
-        CopyFace(Model->Faces.Items(i), Faces(i));
+    for (INT i = 0; i < Model->Faces.Num(); i++)
+        AddFace(Faces, Model->Faces(Order(i)));
+    for (INT i = 0; i < Model->Faces.Num(); i++)
+        CopyFace(Model->Faces(i), Faces(i));
     Faces.Empty();
     Order.Empty();
     FaceUsed.Empty();

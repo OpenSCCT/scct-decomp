@@ -13,6 +13,8 @@
 #include "../object/field_iterator.h"
 #include "../core/output_device.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
 
 class UClass;
 class UStruct;
@@ -33,43 +35,6 @@ extern Native GNatives[];       // indexed by bytecode token
 enum { INDEX_NONE = -1 };
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT  Add(INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray();
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-};
-
-// The connections a server has; the array owns its memory.
-template <> class TArray<UNetConnection *> : public FArray {
-public:
-    TArray() {}
-    ~TArray();
-    TArray &operator=(const TArray &Other);
-    UNetConnection *&operator()(INT Index) { return ((UNetConnection **)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT AddItem(UNetConnection *const &Item);
-};
 
 extern BYTE GShift[8];
 
@@ -143,7 +108,6 @@ public:
     _WORD RepOffset;                // of the replication condition in the script of its class
     _WORD ParmsSize;
 };
-
 
 class UClass : public UStruct {
 public:

@@ -8,47 +8,14 @@
 #include "../core/integer_types.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
+#include "../core/array_remove.h"
+#include "../core/array_empty_all.h"
+#include "../level/model_vertex.h"
 
 #define INDEX_NONE -1
 #define PF_Invisible 0x00000001
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-    void Remove(INT Index, INT Count = 1)
-    {
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
 
 template <class T> class TTransArray : public TArray<T>
 {
@@ -57,11 +24,6 @@ public:
 };
 
 FLOAT BoxPushOut(const FVector &Normal, const FVector &Size);
-
-struct FVert
-{
-    SWORD pVertex;
-};
 
 struct FBspNode
 {

@@ -5,35 +5,10 @@
 #include "../core/archive.h"
 #include "../math/core_math.h"
 #include "poly.h"
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT AddZeroed(INT Count);
-    void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
-    void CountBytes(FArchive &Ar)
-    {
-        Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T));
-    }
-};
-
-// TArray::AddZeroed
-template<class T> INT TArray<T>::AddZeroed(INT Count)
-{
-    INT Index = Add(Count, sizeof(T));
-    appMemzero(&(*this)(Index), Count * sizeof(T));
-    return Index;
-}
+#include "../core/containers.h"
+#include "../core/array_clear.h"
+#include "../core/array_count.h"
+#include "../core/array_add_zeroed.h"
 
 FArchive &SerializeShape_1077c0(FArchive &Ar, FPoly *Shape);
 

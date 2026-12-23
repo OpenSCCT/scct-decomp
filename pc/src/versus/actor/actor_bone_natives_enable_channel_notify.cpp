@@ -13,6 +13,8 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../mesh/animation_channel.h"
 
 #define INDEX_NONE -1
 #define RESULT_DECL void *const Result
@@ -28,15 +30,6 @@ class AActor;
 struct FFrame;
 
 extern const FVector &GDefaultVector; // VA 0x10ccacc0
-
-class FArray
-{
-public:
-    INT Add(INT Count, INT ElementSize);
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
@@ -103,14 +96,6 @@ struct FAnimChannel
 {
     BYTE unk_0[0x3c];
     INT bNotify;
-};
-
-struct FBoneScaler
-{
-    INT Bone;
-    FName Name;
-    FLOAT ScaleUniform;
-    BYTE unk_c[0x30];
 };
 
 struct FBoneDirectionEntry
@@ -238,7 +223,7 @@ __declspec(noinline) UBOOL USkeletalMeshInstance::SetBoneScale(INT Slot, FLOAT B
     if (Slot >= OldNum)
         Scalers.Add(Slot - OldNum + 1, sizeof(FBoneScaler));
     ((FBoneScaler *)Scalers.Data)[Slot].Bone = BoneIdx + OldNum;
-    ((FBoneScaler *)Scalers.Data)[Slot].Name = BoneName;
+    ((FBoneScaler *)Scalers.Data)[Slot].BoneName = BoneName;
     ((FBoneScaler *)Scalers.Data)[Slot].ScaleUniform = BoneScale;
     return 1;
 }

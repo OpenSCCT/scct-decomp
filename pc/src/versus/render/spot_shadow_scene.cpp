@@ -1,7 +1,7 @@
-// spot_shadow_scene.cpp -- draws the shadow map scene of one spot light (Versus)
+// spot_shadow_scene.cpp -- draws the shadow map scene of one spot light
 #include "spot_shadow_scene.h"
 
-// DrawShadowBuffer (0x137f70). The name is invented. A static light keeps the leaves, zones and BSP
+// DrawShadowBuffer. The name is invented. A static light keeps the leaves, zones and BSP
 // nodes that its first pass reached. Later frames draw only what those hold.
 FLevelSceneNode *DrawShadowBuffer(FLevelRenderState *State, AActor *LightActor, INT ShadowSlot)
 {
@@ -35,7 +35,7 @@ FLevelSceneNode *DrawShadowBuffer(FLevelRenderState *State, AActor *LightActor, 
         for (i = 0; i < State->Model->Leaves.Num(); i++)
             if (ShadowScene->RenderState->LeafFlags[i])
                 Count++;
-        Light->StaticLeaves.Empty(Count);
+        Light->StaticLeaves.FArray::Empty(sizeof(INT), Count);
         i = 0;
         while (i < State->Model->Leaves.Num()) {
             if (ShadowScene->RenderState->LeafFlags[i])
@@ -44,7 +44,7 @@ FLevelSceneNode *DrawShadowBuffer(FLevelRenderState *State, AActor *LightActor, 
         }
 
         if (Light->Actor->bAffectOwnZoneOnly) {
-            Light->StaticZones.Empty(1);
+            Light->StaticZones.FArray::Empty(sizeof(INT), 1);
             Light->StaticZones.AddItem(Light->Actor->Region.ZoneNumber);
         } else {
             Count = 0;
@@ -54,7 +54,7 @@ FLevelSceneNode *DrawShadowBuffer(FLevelRenderState *State, AActor *LightActor, 
                 Count++;
                 Zone = Zone->Next;
             }
-            Light->StaticZones.Empty(Count);
+            Light->StaticZones.FArray::Empty(sizeof(INT), Count);
             Zone = ShadowScene->RenderState->VisibleZones;
             while (Zone) {
                 Light->StaticZones.AddItem(Zone->Element);
@@ -74,7 +74,7 @@ FLevelSceneNode *DrawShadowBuffer(FLevelRenderState *State, AActor *LightActor, 
             }
             Section = Section->Next;
         }
-        Light->StaticNodes.Empty(Count);
+        Light->StaticNodes.FArray::Empty(sizeof(INT), Count);
         for (Section = ShadowScene->RenderState->SectionList; Section; Section = Section->Next) {
             FBspDrawList *DrawList = ShadowScene->RenderState->SectionDrawLists[Section->Element];
             for (i = 0; i < DrawList->NumNodes; i++)

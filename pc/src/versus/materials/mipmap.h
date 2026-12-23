@@ -2,17 +2,8 @@
 #define VERSUS_MATERIALS_MIPMAP_H
 
 #include "../core/lazy_archive.h"
-
-template<> class TLazyArray<BYTE> : public FLazyLoader, public TArray<BYTE> {
-public:
-    void Load();
-    void Unload() {
-        if (SavedPos < 0) {
-            Empty();
-            SavedPos = -SavedPos;
-        }
-    }
-};
+#include "../core/lazy_array.h"
+#include "../core/lazy_array_unload.h"
 
 struct FMipmapBase {
     BYTE *DataPtr;

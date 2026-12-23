@@ -41,7 +41,7 @@ void FGeometricIndex::Collect(const FVector &BoxMin, const FVector &BoxMax,
     for (FGeometricElement **Each = Found.First; Each != Found.Last; Each++) {
         FGeometricElement *Element = *Each;
         if (!Element->unk_10 || (*KindMask & Element->unk_10))
-            Out.AddCopy(Element);
+            Out.AddItem(Element);
     }
 }
 

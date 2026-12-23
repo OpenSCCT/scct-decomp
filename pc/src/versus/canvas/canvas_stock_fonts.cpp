@@ -2,6 +2,7 @@
 #include "../object/objects.h"
 #include "../math/core_math.h"
 #include "../core/name.h"
+#include "font.h"
 
 // The names the engine package registers. The values are retail's; the names follow their use.
 #define ANY_PACKAGE ((UObject *)-1)
@@ -18,12 +19,6 @@ public:
 };
 
 class FRenderInterface;
-
-class UFont : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 class UViewport : public UObject {
 public:

@@ -11,7 +11,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
-
+#include "../core/containers.h"
 
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 
@@ -21,16 +21,6 @@ struct FMirrorMatrix : public FMatrix { FMirrorMatrix(const FPlane& Plane); };  
 
 // FGlobalMath at 0x10ccac00; its sine/cosine helper is RVA 0x40950.
 // Constant vectors reached through references (0x10ccacb8..0x10ccacc4).
-
-template<class T> class TArray
-{
-public:
-    T* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T& operator()(INT i) { return Data[i]; }
-};
 
 class AActor
 {
@@ -100,7 +90,6 @@ public:
     FSceneNode(FSceneNode* InParent);   // 0x112c70
     virtual ~FSceneNode() {}
 };
-
 
 class FLevelSceneNode : public FSceneNode
 {

@@ -13,6 +13,9 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_add_item_grow.h"
+#include "soft_body_records.h"
 
 #define SMALL_NUMBER 1.e-8f
 
@@ -22,67 +25,28 @@ inline FLOAT appSqrt(FLOAT F);
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
-class FArray
+template<class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &Item)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
+    for (INT Index = 0; Index < ArrayNum; Index++)
+        if ((*this)(Index) == Item)
+            return Index;
+    return AddItem(Item);
+}
 
-    void Realloc(INT ElementSize)
-    {
-        if (Data == 0)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax)
-        {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            Realloc(ElementSize);
-        }
-        return Index;
-    }
-    INT AddOutOfLine(INT Count, INT ElementSize);       // retail 0x44e0 (Core)
-    void Empty(INT ElementSize, INT Slack = 0);          // retail 0x4550 (Core)
-};
-
-template<class T> class TArray : public FArray
+template<class T> __declspec(noinline) TArray<T> &TArray<T>::operator=(const TArray &Other)
 {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
+    if (this != &Other)
     {
-        INT Index = Add(1, sizeof(T));
-        ((T *)Data)[Index] = Item;
-        return Index;
+        FArray::Empty(sizeof(T), Other.ArrayNum);
+        for (INT i = 0; i < Other.ArrayNum; i++)
+            new(*this) T(Other(i));
     }
-    __declspec(noinline) INT AddUniqueItem(const T &Item)
-    {
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if ((*this)(Index) == Item)
-                return Index;
-        return AddItem(Item);
-    }
-    __declspec(noinline) TArray &operator=(const TArray &Other)
-    {
-        if (this != &Other)
-        {
-            Empty(sizeof(T), Other.ArrayNum);
-            for (INT i = 0; i < Other.ArrayNum; i++)
-                new(*this) T(Other(i));
-        }
-        return *this;
-    }
-};
+    return *this;
+}
+
 template<class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
-    INT Index = Array.AddOutOfLine(1, sizeof(T));
+    INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
 
@@ -115,14 +79,6 @@ public:
     char unk_0[0x70];
     FLOAT Coeffs[16];
     FVector DrawScale3D;                                // 0xb0
-};
-
-
-struct FESBParticle    // 72 bytes
-{
-    INT Flags;
-    FVector Location;
-    char unk_10[0x38];
 };
 
 class UESBPatch

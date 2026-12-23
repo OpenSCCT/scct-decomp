@@ -4,6 +4,7 @@
 // strings to the class object. Its unwind code releases the four single strings through
 // FString::~FString and the elements of the two arrays through FStringNoInit::~FStringNoInit.
 #include "object_construction.h"
+#include "../core/string_no_init.h"
 
 // Core.Commandlet
 class UCommandlet : public UObject {

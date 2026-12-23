@@ -8,22 +8,7 @@
 #include "../../unreal_types.h"
 #include "field_iterator.h"
 #include "field.h"
-
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    UBOOL FindItem(const T &Item, INT &Index) const;
-};
+#include "../core/containers.h"
 
 template<class T> UBOOL TArray<T>::FindItem(const T &Item, INT &Index) const
 {

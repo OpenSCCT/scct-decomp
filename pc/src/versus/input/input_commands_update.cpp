@@ -14,26 +14,8 @@
 #include "../core/memory_allocator.h"
 #include "../core/output_device.h"
 #include "../core/memory_operators.h"
-
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FString();
-    FString &operator=(const TCHAR *Other);
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
+#include "../core/containers.h"
+#include "../core/string_empty.h"
 
 class FOutputDevice;
 
@@ -147,7 +129,7 @@ extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 FString &FString::operator=(const TCHAR *Other)
 {
-    if (Other != Data) {
+    if (Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) { ArrayNum = 0; ArrayMax = 0; GMalloc->Free(Data); Data = 0; }
         } else {

@@ -1,5 +1,6 @@
 // corona_render.cpp -- draws the coronas of the lights and actors in view (Versus)
 #include "corona_render.h"
+#include "../core/array_remove.h"
 
 // The colour of a light at full brightness, from its hue.
 __forceinline FVector GetHueColor(BYTE Hue)

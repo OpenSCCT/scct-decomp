@@ -1,9 +1,9 @@
 // mesh.cpp -- constructors of the mesh classes
-//
 // A class or record named after an address or a size is not identified. The members listed are
 // the ones the constructors set or the destructors destroy.
 #include "../level/primitive_construction.h"
 #include "../object/cache_ids.h"
+#include "../core/lazy_array.h"
 
 // The next cache identifier; each cached resource takes one.
 
@@ -107,24 +107,6 @@ public:
 #pragma pack(pop)
 
 class FArchive;
-
-// The part of a lazy array that remembers where its data is in the package file.
-class FLazyLoader {
-public:
-    FLazyLoader() : SavedAr(0), SavedPos(0) {}
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-    FArchive *SavedAr;
-    INT SavedPos;
-};
-
-template<class T> class TLazyArray : public FLazyLoader, public TArray<T> {
-public:
-    TLazyArray(INT InNum = 0) : TArray<T>(InNum) {}
-    ~TLazyArray();
-    virtual void Load();
-    virtual void Unload();
-};
 
 // A level of detail and a record of 12 bytes, each with a destructor of its own.
 struct FStaticLODModel {

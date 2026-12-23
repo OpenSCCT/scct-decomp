@@ -123,7 +123,7 @@ UBOOL FD3DTexture::Cache(FBaseTexture *source)
         }
         if (ChildRevisions.Num() != count) {
             ChildRevisions.Empty(count);
-            ChildRevisions.AddZeroed(sizeof(INT), count);
+            ChildRevisions.FArray::AddZeroed(sizeof(INT), count);
             D3DLOCKED_RECT rect;
             Texture->LockRect(0, &rect, 0, 0);
             BYTE *data = static_cast<BYTE *>(rect.pBits);
@@ -360,8 +360,6 @@ FD3DTexture *FD3DRenderInterface::CacheTexture(FBaseTexture *Texture)
     Cached->LastFrameUsed = RenderDevice->FrameCounter;
     return Cached;
 }
-
-enum D3DTEXTUREADDRESS { D3DTADDRESS_WRAP = 1, D3DTADDRESS_CLAMP = 3 };
 
 // Texture and address fields at the start of each D3D material stage.
 struct FD3DStageState {

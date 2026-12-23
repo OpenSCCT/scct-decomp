@@ -8,11 +8,11 @@
 #define PLAYER_TIME_RANGE 3600      // guess: seconds
 
 // Destroys the elements and keeps the storage. A match has nothing to destroy.
-template<> inline void TArray<FRoomInfo>::Reset()
+template<> inline void ResetArray(TArray<FRoomInfo> &Array)
 {
-    for (INT i = 0; i < ArrayNum; i++)
-        (*this)(i).~FRoomInfo();
-    ArrayNum = 0;
+    for (INT i = 0; i < Array.ArrayNum; i++)
+        Array(i).~FRoomInfo();
+    Array.ArrayNum = 0;
 }
 
 // Compares the version a match was made with to another; name invented.
@@ -34,13 +34,13 @@ __declspec(noinline) inline INT UGameServiceSubsystem::GetLevelBracket(INT Level
 // UGameServiceSubsystem::MatchQuery
 INT UGameServiceSubsystem::MatchQuery(FString MapName, INT GameModes, INT LadderGame,
                                       INT LowerLevel, INT UpperLevel, INT PlayerLevel,
-                                      INT LobbyIndex, FString ServerName, INT Private, INT unk_1,
-                                      INT unk_2, INT bAnyVersion, INT bFull, INT bCheckBlackList,
-                                      INT Alternate, INT Tutor, INT PlayerTime)
+                                      INT LobbyIndex, FString ServerName, INT PunkBuster,
+                                      INT bLocked, INT Ping, INT bAnyVersion, INT bFull,
+                                      INT bCheckBlackList, INT Tutor, INT Alternate, INT PlayerTime)
 {
     if (LobbyIndex == -1)
         return 0;
-    Matches.Reset();
+    ResetArray(Matches);
     if (LobbyIndex < Client->Lobbies->Num() && Client->Lobbies->Num() > 0) {
         FRoomList &List = (*Client->Lobbies)(LobbyIndex).Rooms;
         for (FRoomNode *Node = List.Begin(); Node != List.End(); Node = Node->Next) {
@@ -48,20 +48,20 @@ INT UGameServiceSubsystem::MatchQuery(FString MapName, INT GameModes, INT Ladder
                 continue;
             if (!bFull && Node->NumPlayers == Node->MaxPlayers)
                 continue;
-            if (!unk_1 && Node->bLocked)
+            if (!bLocked && Node->bLocked)
                 continue;
-            if (Private == 1) {
-                if (!Node->unk_dc)
+            if (PunkBuster == 1) {
+                if (!Node->bPunkBuster)
                     continue;
-            } else if (Private == -1) {
-                if (Node->unk_dc)
+            } else if (PunkBuster == -1) {
+                if (Node->bPunkBuster)
                     continue;
             }
             if (!bAnyVersion) {
                 if (CompareVersion(*GetCurrentVersion(), Node))
                     continue;
             }
-            if (Node->unk_f8)
+            if (Node->bGamesInARow)
                 continue;
             if (MapName.Len()) {
                 UBOOL bOther;
@@ -87,21 +87,21 @@ INT UGameServiceSubsystem::MatchQuery(FString MapName, INT GameModes, INT Ladder
                 continue;
             if (Node->HostLevel - Node->LevelRange > PlayerLevel)
                 continue;
-            if (Alternate != ANY) {
-                if (Alternate == 0) {
-                    if (Node->unk_ec)
+            if (Tutor != ANY) {
+                if (Tutor == 0) {
+                    if (Node->bTutorMode)
                         continue;
-                } else if (Alternate == 1) {
-                    if (!Node->unk_ec)
+                } else if (Tutor == 1) {
+                    if (!Node->bTutorMode)
                         continue;
                 }
             }
-            if (Tutor != ANY) {
-                if (Tutor == 0) {
-                    if (Node->unk_f0)
+            if (Alternate != ANY) {
+                if (Alternate == 0) {
+                    if (Node->bAlternateMode)
                         continue;
-                } else if (Tutor == 1) {
-                    if (!Node->unk_f0)
+                } else if (Alternate == 1) {
+                    if (!Node->bAlternateMode)
                         continue;
                 }
             }

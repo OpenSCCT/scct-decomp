@@ -1,6 +1,11 @@
 // lobby_connection.cpp -- the ubi.com library's connections to its lobby servers
+
 #include "connection.h"
 #include "lobby_servers.h"
+#include "message_data.h"
+
+// ExtAlloc::vector<char>::vector: a vector with no storage yet.
+template class ExtAlloc::vector<char>;
 
 // CLobbySrvConnectionList::AddRoom: notes that a server has a room; an unknown server is added.
 bool CLobbySrvConnectionList::AddRoom( int RoomId, int ServerId )
@@ -53,7 +58,7 @@ bool CLobbySrvConnectionList::CloseWhenEmpty( int ServerId )
     }
     SendWaiting( ServerId );
     bClosing = true;
-    ( *Server ).second.unk_84 = ServerClosing;
+    ( *Server ).second.State = ServerClosing;
     return true;
 }
 
@@ -65,8 +70,8 @@ bool CLobbySrvConnectionList::Disconnect( int ServerId )
     if ( Server == Addresses.end() ) {
         return false;
     }
-    ( *Server ).second.unk_84 = ServerUnknown;
-    ( *Server ).second.unk_90 = 0;
+    ( *Server ).second.State = ServerUnknown;
+    ( *Server ).second.EmptySince = 0;
     return RemoveConnection( ServerId );
 }
 
@@ -107,7 +112,7 @@ bool CLobbySrvConnectionList::IsClosing( int ServerId )
 {
     UbiAddressMap::iterator Server = Addresses.find( ServerId );
 
-    if ( Server != Addresses.end() && ( *Server ).second.unk_84 == ServerClosing ) {
+    if ( Server != Addresses.end() && ( *Server ).second.State == ServerClosing ) {
         return true;
     }
     return false;
@@ -143,4 +148,26 @@ void CLobbySrvConnectionList::RemoveReceived( int ServerId, int RoomId )
             Message = Received.erase( Current );
         }
     }
+}
+
+// FAKEMATCH: the original is CLobbySrvConnectionList::AddMessage, which stands before
+// SendToAllServers in the program. The first function of a file that destroys a clDataList numbers
+// its exception states differently.
+bool HasData( clDataList Data )
+{
+    clDataList Message;
+
+    Message.Add( Data );
+    return Message.Count() != 0;
+}
+
+// CLobbySrvConnectionList::SendToAllServers: wraps a message in one of the lobby servers' type and sends it
+// to every one of them.
+bool CLobbySrvConnectionList::SendToAllServers( int Type, int Priority, clDataList Data )
+{
+    clDataList Message;
+
+    Message.Add( Type );
+    Message.Add( Data );
+    return SendToAll( MESSAGE_LOBBY, Priority, &Message );
 }

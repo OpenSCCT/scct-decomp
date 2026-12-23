@@ -136,6 +136,8 @@ public:
 };
 
 #include "canvas.h"
+#include "../core/containers.h"
+#include "../actor/actor_types.h"
 
 struct FFrame
 {
@@ -152,23 +154,6 @@ struct FFrame
 };
 
 struct FCanvasVertex { FLOAT X, Y, Z; DWORD Color; FLOAT U, V; };
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);                           // 0x44e0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
 
 class FVertexStream
 {
@@ -262,17 +247,17 @@ void FCanvasUtil::DrawTile(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FLOAT U1, FLO
     FLOAT VScale = GOne / VSize;
     DWORD C = *(DWORD *)&Color;
     FCanvasVertex *V;
-    V = &Vertices((Vertices.Add(1, sizeof(FCanvasVertex))));
+    V = &Vertices((Vertices.FArray::Add(1, sizeof(FCanvasVertex))));
     if (V) { V->X = X1; V->Y = Y1; V->Z = Z; V->Color = C; V->U = U1 * UScale; V->V = V1 * VScale; }
-    V = &Vertices((Vertices.Add(1, sizeof(FCanvasVertex))));
+    V = &Vertices((Vertices.FArray::Add(1, sizeof(FCanvasVertex))));
     if (V) { V->X = X2; V->Y = Y1; V->Z = Z; V->Color = C; V->U = U2 * UScale; V->V = V1 * VScale; }
-    V = &Vertices((Vertices.Add(1, sizeof(FCanvasVertex))));
+    V = &Vertices((Vertices.FArray::Add(1, sizeof(FCanvasVertex))));
     if (V) { V->X = X2; V->Y = Y2; V->Z = Z; V->Color = C; V->U = U2 * UScale; V->V = V2 * VScale; }
-    V = &Vertices((Vertices.Add(1, sizeof(FCanvasVertex))));
+    V = &Vertices((Vertices.FArray::Add(1, sizeof(FCanvasVertex))));
     if (V) { V->X = X1; V->Y = Y1; V->Z = Z; V->Color = C; V->U = U1 * UScale; V->V = V1 * VScale; }
-    V = &Vertices((Vertices.Add(1, sizeof(FCanvasVertex))));
+    V = &Vertices((Vertices.FArray::Add(1, sizeof(FCanvasVertex))));
     if (V) { V->X = X2; V->Y = Y2; V->Z = Z; V->Color = C; V->U = U2 * UScale; V->V = V2 * VScale; }
-    V = &Vertices((Vertices.Add(1, sizeof(FCanvasVertex))));
+    V = &Vertices((Vertices.FArray::Add(1, sizeof(FCanvasVertex))));
     if (V) { V->X = X1; V->Y = Y2; V->Z = Z; V->Color = C; V->U = U1 * UScale; V->V = V2 * VScale; }
     NumPrimitives += 2;
 }
@@ -346,7 +331,6 @@ FSceneNode::FSceneNode(UViewport *InViewport, FRenderTarget *InRenderTarget)
         Level_Initialise(Level);
 }
 
-struct FPointRegion { void *Zone; INT iLeaf; BYTE ZoneNumber; };
 FPointRegion *PointRegion(const FVector *Location, void *Model, FPointRegion *Result, void *Hint); // 0x143370
 void SceneNode_Setup(FSceneNode *Node);                            // 0x116670
 

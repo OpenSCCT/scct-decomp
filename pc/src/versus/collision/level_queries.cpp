@@ -20,6 +20,7 @@ static int __cdecl CompareHits(const void *A, const void *B)
     return 0;
 }
 
+// operator new
 inline void *operator new(unsigned int Size, FMemStack &Mem, INT Count)
 {
     return Mem.PushBytes(Size * Count, 8);

@@ -1,5 +1,6 @@
 // fstring_split.cpp -- cut a string in two at a separator
 #include "text.h"
+#include "array_destroy.h"
 
 // FString::Split
 UBOOL FString::Split(const FString &Separator, FString *LeftPart, FString *RightPart,

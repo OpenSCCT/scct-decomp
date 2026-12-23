@@ -2,6 +2,12 @@
 
 #include "../math/engine_math.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
+
+// FAKEMATCH: the original indexes the arrays themselves. The bytes need one more inline call between
+// the source and the element here.
+template<class T> inline T &ItemAt(TArray<T> &Array, INT Index) { return Array(Index); }
 
 extern const FVector &GMath_Zero;                           // a member of GMath, 0x10ccacc0
 
@@ -15,32 +21,6 @@ inline FVector FVector::SafeNormal() const
     FLOAT Scale = 1.f / appSqrt(SquareSum);
     return FVector((X * Scale), (Y * Scale), (Z * Scale));
 }
-
-class FArray {
-public:
-    INT Add(INT Count, INT ElementSize);
-    INT Num() const { return ArrayNum; }
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator[](INT Index) { return ((T *)Data)[Index]; }
-    T &operator()(INT Index) { return (*this)[Index]; }
-    INT Add(INT Count) { return FArray::Add(Count, sizeof(T)); }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
 
 struct FESBParticle {            // 0x48 bytes
     BYTE bFixed : 1;             // +0x00
@@ -130,12 +110,12 @@ void UESBPatch::UpdateGeometry()
             INT First = y * (NbU + 1);
             for (INT x = 0; x < NbU; x++) {
                 INT Corner = First + x;
-                Indices(n++) = Corner;
-                Indices(n++) = Corner + NbU + 1;
-                Indices(n++) = Corner + 1;
-                Indices(n++) = Corner + 1;
-                Indices(n++) = Corner + NbU + 1;
-                Indices(n++) = Corner + NbU + 1 + 1;
+                ItemAt(Indices, n++) = Corner;
+                ItemAt(Indices, n++) = Corner + NbU + 1;
+                ItemAt(Indices, n++) = Corner + 1;
+                ItemAt(Indices, n++) = Corner + 1;
+                ItemAt(Indices, n++) = Corner + NbU + 1;
+                ItemAt(Indices, n++) = Corner + NbU + 1 + 1;
             }
         }
         IndexBuffer.Revision++;
@@ -148,12 +128,12 @@ void UESBPatch::UpdateGeometry()
         for (INT y = 1; y < NbV; y++) {
             for (INT x = 1; x < NbU; x++) {
                 INT Index = y * (NbU + 1) + x;
-                FESBVertex &Vertex = VertexStream.Vertices(Index);
-                FESBParticle &Particle = Particles(Index);
-                Up = Particles(Index - (NbU + 1)).Location - Particle.GetLocation();
-                Right = Particles(Index + 1).Location - Particle.GetLocation();
-                Down = Particles(Index + (NbU + 1)).Location - Particle.GetLocation();
-                Left = Particles(Index - 1).Location - Particle.GetLocation();
+                FESBVertex &Vertex = ItemAt(VertexStream.Vertices, Index);
+                FESBParticle &Particle = ItemAt(Particles, Index);
+                Up = ItemAt(Particles, Index - (NbU + 1)).Location - Particle.GetLocation();
+                Right = ItemAt(Particles, Index + 1).Location - Particle.GetLocation();
+                Down = ItemAt(Particles, Index + (NbU + 1)).Location - Particle.GetLocation();
+                Left = ItemAt(Particles, Index - 1).Location - Particle.GetLocation();
                 Normal = (Up ^ Right).SafeNormal() + (Right ^ Down).SafeNormal()
                          + (Down ^ Left).SafeNormal() + (Left ^ Up).SafeNormal();
                 Vertex.Position = Particle.GetLocation();
@@ -165,11 +145,11 @@ void UESBPatch::UpdateGeometry()
     }
     {
         for (INT x = 1; x < NbU; x++) {
-            FESBVertex &Vertex = VertexStream.Vertices(x);
-            FESBParticle &Particle = Particles(x);
-            Right = Particles(x + 1).Location - Particle.GetLocation();
-            Down = Particles(x + (NbU + 1)).Location - Particle.GetLocation();
-            Left = Particles(x - 1).Location - Particle.GetLocation();
+            FESBVertex &Vertex = ItemAt(VertexStream.Vertices, x);
+            FESBParticle &Particle = ItemAt(Particles, x);
+            Right = ItemAt(Particles, x + 1).Location - Particle.GetLocation();
+            Down = ItemAt(Particles, x + (NbU + 1)).Location - Particle.GetLocation();
+            Left = ItemAt(Particles, x - 1).Location - Particle.GetLocation();
             Normal = (Right ^ Down).SafeNormal() + (Down ^ Left).SafeNormal();
             Vertex.Position = Particle.GetLocation();
             Vertex.Normal = Normal.SafeNormal();
@@ -180,11 +160,11 @@ void UESBPatch::UpdateGeometry()
     {
         for (INT x = 1; x < NbU; x++) {
             INT Index = NbV * (NbU + 1) + x;
-            FESBVertex &Vertex = VertexStream.Vertices(Index);
-            FESBParticle &Particle = Particles(Index);
-            Left = Particles(Index - 1).Location - Particle.GetLocation();
-            Up = Particles(Index - (NbU + 1)).Location - Particle.GetLocation();
-            Right = Particles(Index + 1).Location - Particle.GetLocation();
+            FESBVertex &Vertex = ItemAt(VertexStream.Vertices, Index);
+            FESBParticle &Particle = ItemAt(Particles, Index);
+            Left = ItemAt(Particles, Index - 1).Location - Particle.GetLocation();
+            Up = ItemAt(Particles, Index - (NbU + 1)).Location - Particle.GetLocation();
+            Right = ItemAt(Particles, Index + 1).Location - Particle.GetLocation();
             Normal = (Left ^ Up).SafeNormal() + (Up ^ Right).SafeNormal();
             Vertex.Position = Particle.GetLocation();
             Vertex.Normal = Normal.SafeNormal();
@@ -195,11 +175,11 @@ void UESBPatch::UpdateGeometry()
     {
         for (INT y = 1; y < NbV; y++) {
             INT Index = y * (NbU + 1);
-            FESBVertex &Vertex = VertexStream.Vertices(Index);
-            FESBParticle &Particle = Particles(Index);
-            Up = Particles(Index - (NbU + 1)).Location - Particle.GetLocation();
-            Right = Particles(Index + 1).Location - Particle.GetLocation();
-            Down = Particles(Index + (NbU + 1)).Location - Particle.GetLocation();
+            FESBVertex &Vertex = ItemAt(VertexStream.Vertices, Index);
+            FESBParticle &Particle = ItemAt(Particles, Index);
+            Up = ItemAt(Particles, Index - (NbU + 1)).Location - Particle.GetLocation();
+            Right = ItemAt(Particles, Index + 1).Location - Particle.GetLocation();
+            Down = ItemAt(Particles, Index + (NbU + 1)).Location - Particle.GetLocation();
             Normal = (Up ^ Right).SafeNormal() + (Right ^ Down).SafeNormal();
             Vertex.Position = Particle.GetLocation();
             Vertex.Normal = Normal.SafeNormal();
@@ -210,11 +190,11 @@ void UESBPatch::UpdateGeometry()
     {
         for (INT y = 1; y < NbV; y++) {
             INT Index = y * (NbU + 1) + NbU;
-            FESBVertex &Vertex = VertexStream.Vertices(Index);
-            FESBParticle &Particle = Particles(Index);
-            Down = Particles(Index + (NbU + 1)).Location - Particle.GetLocation();
-            Left = Particles(Index - 1).Location - Particle.GetLocation();
-            Up = Particles(Index - (NbU + 1)).Location - Particle.GetLocation();
+            FESBVertex &Vertex = ItemAt(VertexStream.Vertices, Index);
+            FESBParticle &Particle = ItemAt(Particles, Index);
+            Down = ItemAt(Particles, Index + (NbU + 1)).Location - Particle.GetLocation();
+            Left = ItemAt(Particles, Index - 1).Location - Particle.GetLocation();
+            Up = ItemAt(Particles, Index - (NbU + 1)).Location - Particle.GetLocation();
             Normal = (Down ^ Left).SafeNormal() + (Left ^ Up).SafeNormal();
             Vertex.Position = Particle.GetLocation();
             Vertex.Normal = Normal.SafeNormal();
@@ -224,10 +204,10 @@ void UESBPatch::UpdateGeometry()
     }
     {
         Index = 0;
-        FESBVertex &Vertex = VertexStream.Vertices(Index);
-        FESBParticle &Particle = Particles(Index);
-        Right = Particles(Index + 1).Location - Particle.GetLocation();
-        Down = Particles(Index + (NbU + 1)).Location - Particle.GetLocation();
+        FESBVertex &Vertex = ItemAt(VertexStream.Vertices, Index);
+        FESBParticle &Particle = ItemAt(Particles, Index);
+        Right = ItemAt(Particles, Index + 1).Location - Particle.GetLocation();
+        Down = ItemAt(Particles, Index + (NbU + 1)).Location - Particle.GetLocation();
         Vertex.Position = Particle.GetLocation();
         Vertex.Normal = (Right ^ Down).SafeNormal();
         Vertex.U = (Particle.U) * ScaleU;
@@ -235,10 +215,10 @@ void UESBPatch::UpdateGeometry()
     }
     {
         Index = NbU;
-        FESBVertex &Vertex = VertexStream.Vertices(Index);
-        FESBParticle &Particle = Particles(Index);
-        Down = Particles(Index + (NbU + 1)).Location - Particle.GetLocation();
-        Left = Particles(Index - 1).Location - Particle.GetLocation();
+        FESBVertex &Vertex = ItemAt(VertexStream.Vertices, Index);
+        FESBParticle &Particle = ItemAt(Particles, Index);
+        Down = ItemAt(Particles, Index + (NbU + 1)).Location - Particle.GetLocation();
+        Left = ItemAt(Particles, Index - 1).Location - Particle.GetLocation();
         Vertex.Position = Particle.GetLocation();
         Vertex.Normal = (Down ^ Left).SafeNormal();
         Vertex.U = (Particle.U) * ScaleU;
@@ -246,10 +226,10 @@ void UESBPatch::UpdateGeometry()
     }
     {
         Index = NbV * (NbU + 1);
-        FESBVertex &Vertex = VertexStream.Vertices(Index);
-        FESBParticle &Particle = Particles(Index);
-        Up = Particles(Index - (NbU + 1)).Location - Particle.GetLocation();
-        Right = Particles(Index + 1).Location - Particle.GetLocation();
+        FESBVertex &Vertex = ItemAt(VertexStream.Vertices, Index);
+        FESBParticle &Particle = ItemAt(Particles, Index);
+        Up = ItemAt(Particles, Index - (NbU + 1)).Location - Particle.GetLocation();
+        Right = ItemAt(Particles, Index + 1).Location - Particle.GetLocation();
         Vertex.Position = Particle.GetLocation();
         Vertex.Normal = (Up ^ Right).SafeNormal();
         Vertex.U = (Particle.U) * ScaleU;
@@ -257,10 +237,10 @@ void UESBPatch::UpdateGeometry()
     }
     {
         Index += NbU;
-        FESBVertex &Vertex = VertexStream.Vertices(Index);
-        FESBParticle &Particle = Particles(Index);
-        Left = Particles(Index - 1).Location - Particle.GetLocation();
-        Up = Particles(Index - (NbU + 1)).Location - Particle.GetLocation();
+        FESBVertex &Vertex = ItemAt(VertexStream.Vertices, Index);
+        FESBParticle &Particle = ItemAt(Particles, Index);
+        Left = ItemAt(Particles, Index - 1).Location - Particle.GetLocation();
+        Up = ItemAt(Particles, Index - (NbU + 1)).Location - Particle.GetLocation();
         Vertex.Position = Particle.GetLocation();
         Vertex.Normal = (Left ^ Up).SafeNormal();
         Vertex.U = (Particle.U) * ScaleU;

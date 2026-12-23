@@ -17,10 +17,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../actor/actor_types.h"
 
 #define NULL 0
-
-struct FPointRegion { void *Zone; INT iLeaf; BYTE ZoneNumber; };
 
 class AZoneInfo;
 struct FBspNode

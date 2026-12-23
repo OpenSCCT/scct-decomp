@@ -9,6 +9,10 @@
 #include "core_globals.h"
 #include "../classes/object_globals.h"
 #include "output_device.h"
+#include "containers.h"
+#include "array_construct.h"
+#include "array_free.h"
+#include "string_compare.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
@@ -28,48 +32,9 @@ DWORD appStrihash(const TCHAR *Data)
     }
     return Hash;
 }
-extern const TCHAR EmptyString[];   // L"" shared in retail
 
 typedef char *va_list;
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *, unsigned int, const TCHAR *, va_list);
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize)
-        : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        Data = ArrayMax ? GMalloc->Malloc(ArrayMax * ElementSize, L"FArray") : 0;
-    }
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-class FString : public FArray
-{
-public:
-    FString(const TCHAR *In);
-    FString(const FString &Other);
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : EmptyString; }
-    UBOOL operator==(const TCHAR *Other) const { return _wcsicmp(**this, Other) == 0; }
-    UBOOL operator==(const FString &Other) const { return _wcsicmp(**this, *Other) == 0; }
-};
 
 inline DWORD GetTypeHash(const TCHAR *S) { return appStrihash(S); }
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }

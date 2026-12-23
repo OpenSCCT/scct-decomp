@@ -15,46 +15,13 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
-
+#include "../core/containers.h"
+#include "../core/array_construct.h"
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
+#include "../core/array_assign_plain.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Empty(INT ElementSize, INT Slack);
-    FArray(INT InNum, INT ElementSize)
-    :   ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray");
-    }
-    ~FArray();
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    TArray(const TArray &Other);
-    ~TArray();
-    TArray &operator=(const TArray &Other)
-    {
-        if (this != &Other)
-        {
-            Empty(sizeof(T), Other.ArrayNum);
-            appMemcpy(Data, Other.Data, sizeof(T) * Other.ArrayNum);
-            ArrayNum = Other.ArrayNum;
-        }
-        return *this;
-    }
-};
 
 // TArray copy constructor (RVA 0xe1a90), out of line in retail.
 template<class T> TArray<T>::TArray(const TArray &Other)

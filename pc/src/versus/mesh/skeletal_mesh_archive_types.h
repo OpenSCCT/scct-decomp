@@ -1,5 +1,4 @@
 // skeletal_mesh_archive_types.h -- what a skeletal mesh keeps in its package
-//
 // Members named unk_<offset> hold data whose use is not identified. Class names come from the
 // shipped editor's class list, FMeshRecord_5c and FMeshSection_2c are sized placeholders.
 #ifndef VERSUS_MESH_SKELETAL_MESH_ARCHIVE_TYPES_H

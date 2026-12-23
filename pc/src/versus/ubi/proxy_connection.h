@@ -14,14 +14,7 @@
 // GetElapsedMilliseconds: the time since the last call.
 unsigned int __stdcall GetElapsedMilliseconds();
 
-// MessageLog: the log of the library. Its functions are recorded by address.
-class MessageLog {
-public:
-    bool Write( int Level, const char* Module, const char* DefaultModule, const char* Source,
-        const char* Text );
-    bool WriteMessage( int Level, const char* Module, const char* DefaultModule,
-        const char* Source, clGSMessage* Message );
-};
+class DiagnosticLog;
 
 // clProxyMessage: a message that waits until the proxy can take it.
 class clProxyMessage : public virtual ExtAlloc::OverrideAllocOperators {
@@ -65,7 +58,7 @@ public:
 class clProxyConnection : public clConnectElem {
 public:
     clProxyConnection( const char* InAddress, unsigned short InPort, clProxyHandler* InHandler,
-        MessageLog* InLog, unsigned short InId );
+        DiagnosticLog* InLog, unsigned short InId );
     virtual ~clProxyConnection();
     virtual bool Disconnect();
     virtual void OnLogin( unsigned short ProxyId, unsigned short Result, clDataList* Values );
@@ -112,7 +105,7 @@ private:
     clProxyHandler* Handler;
     int NextId;
     clPointerList<clProxyMessage*> Pending;
-    MessageLog* Log;
+    DiagnosticLog* Log;
     unsigned short Id;
 };
 

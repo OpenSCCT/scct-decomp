@@ -1,5 +1,4 @@
 // trail_emitter_render_types.h -- what a trail emitter needs to draw itself
-//
 // The names of the two classes are invented: their vtables are at 0x10c0492c and 0x10c04950.
 #ifndef VERSUS_PARTICLES_TRAIL_EMITTER_RENDER_TYPES_H
 #define VERSUS_PARTICLES_TRAIL_EMITTER_RENDER_TYPES_H
@@ -12,7 +11,7 @@
 // A vertex stream that owns its vertices (vtable 0x10c04908).
 class FTrailVertexStreamBase : public FVertexStream {
 public:
-    FTrailVertexStreamBase();                               // RVA 0xc5270
+    FTrailVertexStreamBase();                               // 0xc5270
     virtual void VirtualSlot0();
 
     TArray<FBeamVertex> Vertices;
@@ -34,7 +33,7 @@ public:
 // The indices of one emitter, filled in when the device asks for them.
 class FTrailIndexBuffer : public FIndexBuffer {
 public:
-    FTrailIndexBuffer(UTrailEmitter *InEmitter, INT InNumIndices);      // RVA 0xc4de0
+    FTrailIndexBuffer(UTrailEmitter *InEmitter, INT InNumIndices);      // 0xc4de0
     virtual void VirtualSlot0();
 
     UTrailEmitter *Emitter;

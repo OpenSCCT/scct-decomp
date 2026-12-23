@@ -3,7 +3,7 @@
 
 enum { TRACE_Wall = 0x1084 };      // the flags of the traces, name invented
 
-// TraceWall (0x1a57e0) and FindWall (0x1a5910) are recorded from
+// TraceWall and FindWall are recorded from
 // game/player/wall_jump.cpp. They stand here because they are this function's
 // own helpers and the link settles its registers from their bodies.
 

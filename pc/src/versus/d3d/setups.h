@@ -13,6 +13,10 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_add.h"
+#include "../core/array_empty_all.h"
+#include "../lib/directx/d3d8_device.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -27,39 +31,6 @@ inline void operator delete(void *Ptr, const TCHAR *Tag)
 }
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    // 0x44e0: the link expands some calls and leaves others.
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        ArrayNum += Count;
-        if (ArrayNum > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (!Data) {
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-            } else {
-                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-            }
-        }
-        return Index;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
 
 class UClass;
 
@@ -410,54 +381,7 @@ public:
     DOUBLE CurrentTime;                 // 0x130
 };
 
-enum D3DTEXTUREOP {
-    D3DTOP_DISABLE = 1,
-    D3DTOP_SELECTARG1 = 2,
-    D3DTOP_SELECTARG2 = 3,
-    D3DTOP_MODULATE = 4,
-    D3DTOP_MODULATE2X = 5,
-    D3DTOP_MODULATE4X = 6,
-    D3DTOP_ADD = 7,
-    D3DTOP_SUBTRACT = 10,
-    D3DTOP_BLENDDIFFUSEALPHA = 12,
-    D3DTOP_BLENDTEXTUREALPHA = 13,
-    D3DTOP_BLENDFACTORALPHA = 14,
-    D3DTOP_BLENDCURRENTALPHA = 16,
-    D3DTOP_MODULATEALPHA_ADDCOLOR = 18,
-    D3DTOP_MULTIPLYADD = 25
-};
 
-#define D3DTA_DIFFUSE 0
-#define D3DTA_CURRENT 1
-#define D3DTA_TEXTURE 2
-#define D3DTA_TFACTOR 3
-#define D3DTA_SPECULAR 4
-#define D3DTA_COMPLEMENT 0x10
-#define D3DTA_ALPHAREPLICATE 0x20
-
-enum D3DTEXTUREADDRESS {
-    D3DTADDRESS_WRAP = 1,
-    D3DTADDRESS_CLAMP = 3,
-    D3DTADDRESS_BORDER = 4
-};
-
-enum D3DBLEND {
-    D3DBLEND_ZERO = 1,
-    D3DBLEND_ONE = 2,
-    D3DBLEND_SRCCOLOR = 3,
-    D3DBLEND_INVSRCCOLOR = 4,
-    D3DBLEND_SRCALPHA = 5,
-    D3DBLEND_INVSRCALPHA = 6,
-    D3DBLEND_DESTCOLOR = 9
-};
-
-#define D3DTTFF_COUNT2 2
-#define D3DTTFF_COUNT3 3
-#define D3DTTFF_COUNT4 4
-#define D3DTTFF_PROJECTED 256
-#define D3DTSS_TCI_CAMERASPACENORMAL 0x10000
-#define D3DTSS_TCI_CAMERASPACEPOSITION 0x20000
-#define D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR 0x30000
 
 enum ETexClampMode {
     TC_Wrap,
@@ -534,7 +458,7 @@ class FD3DMaterialStateArray : public FArray {
 public:
     INT AddItem(FD3DMaterialState *Item)
     {
-        INT Index = Add(1, sizeof(FD3DMaterialState *));
+        INT Index = FArray::Add(1, sizeof(FD3DMaterialState *));
         ((FD3DMaterialState **)Data)[Index] = Item;
         return Index;
     }
@@ -544,7 +468,7 @@ public:
         if (ArrayNum) {
             INT Index = ArrayNum - 1;
             State = ((FD3DMaterialState **)Data)[Index];
-            Remove(Index, 1, sizeof(FD3DMaterialState *));
+            FArray::Remove(Index, 1, sizeof(FD3DMaterialState *));
         } else {
             State = new(L"D3DMaterialState") FD3DMaterialState;
         }
@@ -556,92 +480,8 @@ public:
     }
 };
 
-struct D3DCOLORVALUE {
-    FLOAT r, g, b, a;
-};
-
-// One light, laid out as Direct3D 8 takes it. 0x68 bytes.
-struct D3DLIGHT8 {
-    INT Type;                           // 0x00
-    D3DCOLORVALUE Diffuse;              // 0x04
-    D3DCOLORVALUE Specular;             // 0x14
-    D3DCOLORVALUE Ambient;              // 0x24
-    FVector Position;                   // 0x34
-    FVector Direction;                  // 0x40
-    FLOAT Range;                        // 0x4c
-    FLOAT Falloff;                      // 0x50
-    FLOAT Attenuation0;                 // 0x54
-    FLOAT Attenuation1;                 // 0x58
-    FLOAT Attenuation2;                 // 0x5c
-    FLOAT Theta;                        // 0x60
-    FLOAT Phi;                          // 0x64
-
-    D3DLIGHT8() {}
-};
-
-#define D3DTSS_BORDERCOLOR 15
-#define D3DTSS_MAGFILTER 16
-#define D3DTSS_MINFILTER 17
-#define D3DRS_STENCILENABLE 52
-#define D3DRS_DIFFUSEMATERIALSOURCE 145
-#define D3DRS_EMISSIVEMATERIALSOURCE 148
-
-class IDirect3DDevice8 {
-public:
-    virtual void VirtualSlot0(); virtual void VirtualSlot1(); virtual void VirtualSlot2();
-    virtual void VirtualSlot3(); virtual void VirtualSlot4();
-    virtual long __stdcall ResourceManagerDiscardBytes(DWORD Bytes);  // 0x14
-    virtual void VirtualSlot6(); virtual void VirtualSlot7(); virtual void VirtualSlot8();
-    virtual void VirtualSlot9(); virtual void VirtualSlot10(); virtual void VirtualSlot11();
-    virtual void VirtualSlot12(); virtual void VirtualSlot13(); virtual void VirtualSlot14();
-    virtual void VirtualSlot15(); virtual void VirtualSlot16(); virtual void VirtualSlot17();
-    virtual void VirtualSlot18(); virtual void VirtualSlot19(); virtual void VirtualSlot20();
-    virtual void VirtualSlot21(); virtual void VirtualSlot22();
-    virtual long __stdcall CreateVertexBuffer(DWORD Length, DWORD Usage, DWORD VertexFormat, DWORD Pool,
-        struct IDirect3DVertexBuffer8 **VertexBuffer);
-    virtual void VirtualSlot24(); virtual void VirtualSlot25(); virtual void VirtualSlot26();
-    virtual void VirtualSlot27(); virtual void VirtualSlot28(); virtual void VirtualSlot29();
-    virtual void VirtualSlot30(); virtual void VirtualSlot31(); virtual void VirtualSlot32();
-    virtual void VirtualSlot33(); virtual void VirtualSlot34(); virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual long __stdcall SetTransform(DWORD Type, const FMatrix *Matrix);  // 0x94
-    virtual void VirtualSlot38(); virtual void VirtualSlot39(); virtual void VirtualSlot40();
-    virtual void VirtualSlot41(); virtual void VirtualSlot42(); virtual void VirtualSlot43();
-    virtual void VirtualSlot44(); virtual void VirtualSlot45(); virtual void VirtualSlot46();
-    virtual void VirtualSlot47(); virtual void VirtualSlot48(); virtual void VirtualSlot49();
-    virtual long __stdcall SetRenderState(DWORD State, DWORD Value);  // 0xc8
-    virtual void VirtualSlot51(); virtual void VirtualSlot52(); virtual void VirtualSlot53();
-    virtual void VirtualSlot54(); virtual void VirtualSlot55(); virtual void VirtualSlot56();
-    virtual void VirtualSlot57(); virtual void VirtualSlot58(); virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
-    virtual long __stdcall SetTexture(DWORD Stage, void *Texture);  // 0xf4
-    virtual void VirtualSlot62();
-    virtual long __stdcall SetTextureStageState(DWORD Stage, DWORD Type, DWORD Value);  // 0xfc
-    virtual void VirtualSlot64(); virtual void VirtualSlot65(); virtual void VirtualSlot66();
-    virtual void VirtualSlot67(); virtual void VirtualSlot68(); virtual void VirtualSlot69();
-    virtual void VirtualSlot70(); virtual void VirtualSlot71(); virtual void VirtualSlot72();
-    virtual void VirtualSlot73(); virtual void VirtualSlot74();
-    virtual long __stdcall CreateVertexShader(const DWORD *Declaration, const DWORD *Function,
-        DWORD *Handle, DWORD Usage);
-    virtual void VirtualSlot76(); virtual void VirtualSlot77(); virtual void VirtualSlot78();
-    virtual long __stdcall SetVertexShaderConstant(DWORD Register, const void *Data, DWORD Count);  // 0x13c
-    virtual void VirtualSlot80(); virtual void VirtualSlot81(); virtual void VirtualSlot82();
-    virtual long __stdcall SetStreamSource(DWORD Stream, struct IDirect3DVertexBuffer8 *Buffer, DWORD Stride);  // 0x14c
-};
 
 class UD3DRenderDevice;
-
-struct IDirect3DVertexBuffer8 {
-    virtual long __stdcall QueryInterface(const void *Id, void **Object);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-    virtual void __stdcall VirtualSlot3(); virtual void __stdcall VirtualSlot4();
-    virtual void __stdcall VirtualSlot5(); virtual void __stdcall VirtualSlot6();
-    virtual void __stdcall VirtualSlot7(); virtual void __stdcall VirtualSlot8();
-    virtual void __stdcall VirtualSlot9(); virtual void __stdcall VirtualSlot10();
-    virtual long __stdcall Lock(DWORD Offset, DWORD Size, BYTE **Data, DWORD Flags);
-    virtual long __stdcall Unlock();
-};
 
 #pragma pack(push, 4)
 
@@ -891,7 +731,7 @@ public:
 
 inline void FD3DDeferredState::SetTexture(INT Stage, void *Texture)
 {
-    RenDev->Direct3DDevice8->SetTexture(Stage, Texture);
+    RenDev->Direct3DDevice8->SetTexture(Stage, (IDirect3DBaseTexture8 *)Texture);
     HardwareTextures[Stage] = 0;
 }
 

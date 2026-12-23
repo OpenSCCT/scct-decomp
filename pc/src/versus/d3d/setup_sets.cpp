@@ -27,9 +27,9 @@ void FD3DSetup2c::Set(FD3DRenderInterface *Interface)
     D3DLIGHT8 *Light = &RI->CurrentState->Lights[0];
     appMemzero(Light, sizeof(D3DLIGHT8));
     Light->Type = 3;
-    Light->Position = FVector(RI->CurrentState->WorldToCamera.M[3][0],
+    *(FVector *)&Light->Position = FVector(RI->CurrentState->WorldToCamera.M[3][0],
         RI->CurrentState->WorldToCamera.M[3][1], RI->CurrentState->WorldToCamera.M[3][2]);
-    Light->Direction = FVector(RI->CurrentState->WorldToCamera.M[0][2],
+    *(FVector *)&Light->Direction = FVector(RI->CurrentState->WorldToCamera.M[0][2],
         RI->CurrentState->WorldToCamera.M[1][2], RI->CurrentState->WorldToCamera.M[2][2]);
     Light->Attenuation0 = 1.f;
     Light->Attenuation1 = 0;

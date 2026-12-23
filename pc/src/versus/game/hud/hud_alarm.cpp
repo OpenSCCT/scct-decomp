@@ -1,3 +1,4 @@
+// hud_alarm.cpp -- finds the alarm the HUD shows
 #include "../../core/arrays.h"
 #include "../pawn/pawn_action_events.h"
 #include "../../actor/game_replication_info.h"

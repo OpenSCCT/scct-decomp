@@ -26,7 +26,7 @@ clSimpleMessage::clSimpleMessage( unsigned char InType, CryptoAlgorithm* InCiphe
             InCipher->Encrypt( (unsigned char*)Plain, PlainSize, 0, &Size );
             Data = (char*)UbiAllocate( Size );
             if ( !InCipher->Encrypt( (unsigned char*)Plain, PlainSize, (unsigned char*)Data,
-                     &Size ) ) {
+                    &Size ) ) {
                 UbiRelease( Data );
                 Data = 0;
                 Size = 0;
@@ -55,6 +55,14 @@ clSimpleMessage::clSimpleMessage( unsigned char InType, CryptoAlgorithm* InCiphe
             Data = (char*)UbiAllocate( Size );
             memcpy( Data, Bytes + HeaderSize, Size );
         }
+    }
+}
+
+// clSimpleMessage::~clSimpleMessage
+clSimpleMessage::~clSimpleMessage()
+{
+    if ( Data != 0 ) {
+        UbiRelease( Data );
     }
 }
 

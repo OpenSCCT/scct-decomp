@@ -1,18 +1,13 @@
 // Work item 0128: USkeletalMeshInstance vtable slots 76 and 77 (RVA 0xb8830, 0xb8800).
 // Field and helper names are neutral; layout recovered from the retail code only.
+#include "../core/containers.h"
+
 typedef int INT;
 
 struct FMeshAnimEntry_110 {          // 0x110-byte element of the mesh array at +0x1ac
     char unk_0[0x18];
     INT Value18;
     char unk_1c[0x110 - 0x1c];
-};
-
-template<class T> struct TArray {
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
 };
 
 struct USkeletalMesh_Partial {

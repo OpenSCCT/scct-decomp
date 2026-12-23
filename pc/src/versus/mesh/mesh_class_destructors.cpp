@@ -1,5 +1,4 @@
 // mesh_class_destructors.cpp -- destructors of the mesh classes and mesh instances
-//
 // Each destructor runs UObject::ConditionalDestroy before the members and the parent class
 // are destroyed.
 #include "../core/member_array_types.h"
@@ -33,7 +32,7 @@ struct FMeshSection_2c {
     TArray<FMeshRecord_5c> unk_20;
 };
 
-// An animation sequence of a mesh; its destructor is at RVA 0x86010.
+// An animation sequence of a mesh; its destructor is at 0x86010.
 struct FMeshAnimSequence {
     ~FMeshAnimSequence();
     BYTE unk_0[0x2c];
@@ -88,7 +87,7 @@ public:
     TArray<FVector> unk_360;
 };
 
-// An element with a destructor of its own at RVA 0xa52a0.
+// An element with a destructor of its own.
 struct FElement_a52a0 {
     ~FElement_a52a0();
     BYTE unk_0[0x18];

@@ -23,7 +23,7 @@ void FUbiClient::TickAddressQueries()
         if (NumQueries > 0) {
             if (time(0) - QueryTime > 15) {
                 ResetAddressQueries();
-                if (State == 2) {
+                if (State == UBISTATE_Creating) {
                     ANSICHAR Address[0x81];
                     ANSICHAR Netmask[0x81];
                     if (!UnkFunc_10b6eae0(Address, Netmask, 1, 0))
@@ -32,32 +32,32 @@ void FUbiClient::TickAddressQueries()
                     MatchInfo.HostAddress.Address = inet_addr(Address);
                     strcpy(MatchInfo.HostAddress.Text, Address);
                     JoinLobbyToHost(WantedLobby);
-                } else if (State == 1) {
+                } else if (State == UBISTATE_Joining) {
                     if (!AuthorizeCDKey(0)) {
                         ResetAddressQueries();
-                        Room.unk_410 = 0;
-                        State = 0;
-                        GUbiClient->NotifyOnLineEvent(0x9f);
+                        Room.bValid = 0;
+                        State = UBISTATE_None;
+                        GUbiClient->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_GENERROR);
                     }
                 }
             }
-        } else if (Room.unk_410) {
-            if (State == 4) {
+        } else if (Room.bValid) {
+            if (State == UBISTATE_Hosting) {
                 for (INT i = 0; i < Players.Num(); i++) {
                     for (INT j = 0; j < 3; j++) {
                         FUbiPlayerAddress *Address = &Players(i).Addresses[j];
                         if (Address->Address && Address->Port && Address->Countdown-- == 0) {
                             INT Packet[8];         // an FUbiHolePacket; the rest is not sent
                             Packet[0] = 'TAN';     // the bytes of "NAT"
-                            Packet[1] = Room.RoomId;
-                            Packet[2] = Room.GroupId;
+                            Packet[1] = Room.LobbyId;
+                            Packet[2] = Room.RoomId;
                             SendGamePacket(Packet, 3 * sizeof(INT), AsInAddr(Address->Address),
                                 Address->Port, -1);
                             Address->Countdown = 200;
                         }
                     }
                 }
-            } else if (State == 3) {
+            } else if (State == UBISTATE_Joined) {
                 if (--GHostPacketCountdown == 0) {
                     GHostPacketCountdown = 200;
                     for (; i < 3; i++)

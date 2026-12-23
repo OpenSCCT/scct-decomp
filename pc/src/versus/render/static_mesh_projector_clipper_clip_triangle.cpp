@@ -1,4 +1,4 @@
-// Work item 0158: RVA 0xc82f0, a triangle clipper. A triangle given as three
+// static_mesh_projector_clipper_clip_triangle.cpp -- a triangle clipper. A triangle given as three
 // vertex indices is clipped (Sutherland-Hodgman) against the six outcode
 // planes, then the resulting polygon is fan-triangulated into a 16-bit index
 // list. Names are neutral: the owning class is not identified.
@@ -6,45 +6,14 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_clip_vertex.h"
+#include "../core/containers.h"
+#include "../core/array_add_item_grow.h"
 
-template<class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    void Realloc()
-    {
-        if (Data == 0)
-            Data = (T *)GMalloc->Malloc(ArrayMax * sizeof(T), L"FArray::Add");
-        else
-            Data = (T *)GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
-    }
-    INT Add(INT Count)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax)
-        {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            Realloc();
-        }
-        return Index;
-    }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1);
-        Data[Index] = Item;
-        return Index;
-    }
-    INT AddUniqueItem(const T &Item);
-};
-
-// Out of line in retail (0xc9bb0, custom LTCG convention: this in ESI, item in EBX).
+// TArray<T>::AddUniqueItem
 template<class T> INT TArray<T>::AddUniqueItem(const T &Item)
 {
     for (INT Index = 0; Index < ArrayNum; Index++)
-        if (Data[Index] == Item)
+        if ((*this)(Index) == Item)
             return Index;
     return AddItem(Item);
 }
@@ -54,7 +23,7 @@ struct FClipVertexData  // 0x34 bytes
     BYTE unk_0[0x34];
 };
 
-struct UnnamedClipper_c82f0
+struct FStaticMeshProjectorClipper
 {
     BYTE unk_0[8];
     BYTE *SharedVerts;              // 0x08, negative indices count back from here (0x20-byte entries)
@@ -66,15 +35,16 @@ struct UnnamedClipper_c82f0
     {
         if (Index < 0)
             return (FClipVertex *)(SharedVerts - (Index + 1) * 32);
-        return (FClipVertex *)&Verts.Data[Index];
+        return (FClipVertex *)&Verts(Index);
     }
     void ClipTriangle(TArray<_WORD> *Out, INT A, INT B, INT C);
 };
 
-// 0xc7e80: makes the intersection vertex on edge Prev-Cur for one plane.
-INT __stdcall ClipEdge_c7e80(UnnamedClipper_c82f0 *This, INT Prev, INT Cur, BYTE Plane);
+// makes the intersection vertex on edge Prev-Cur for one plane.
+INT __stdcall ClipEdge(FStaticMeshProjectorClipper *This, INT Prev, INT Cur, BYTE Plane);
 
-void UnnamedClipper_c82f0::ClipTriangle(TArray<_WORD> *Out, INT A, INT B, INT C)
+// FStaticMeshProjectorClipper::ClipTriangle
+void FStaticMeshProjectorClipper::ClipTriangle(TArray<_WORD> *Out, INT A, INT B, INT C)
 {
     INT Cur = 0;
     FClipVertex *VA = GetVertex(A);
@@ -110,11 +80,11 @@ void UnnamedClipper_c82f0::ClipTriangle(TArray<_WORD> *Out, INT A, INT B, INT C)
             if (VP->Outcode & Planes[P])
             {
                 if (!(PP->Outcode & Planes[P]))
-                    Poly[Cur][Num[Cur]++] = ClipEdge_c7e80(this, Prev, V, (BYTE)Planes[P]);
+                    Poly[Cur][Num[Cur]++] = ClipEdge(this, Prev, V, (BYTE)Planes[P]);
             }
             else if (PP->Outcode & Planes[P])
             {
-                Poly[Cur][Num[Cur]++] = ClipEdge_c7e80(this, Prev, V, (BYTE)Planes[P]);
+                Poly[Cur][Num[Cur]++] = ClipEdge(this, Prev, V, (BYTE)Planes[P]);
                 Poly[Cur][Num[Cur]++] = Poly[1 - Cur][i];
             }
             else
@@ -141,7 +111,7 @@ void UnnamedClipper_c82f0::ClipTriangle(TArray<_WORD> *Out, INT A, INT B, INT C)
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_c82f0(UnnamedClipper_c82f0 *Clipper, TArray<_WORD> *Out, INT A, INT B, INT C)
+void Driver_c82f0(FStaticMeshProjectorClipper *Clipper, TArray<_WORD> *Out, INT A, INT B, INT C)
 {
     Escape(&GMalloc);
     Clipper->ClipTriangle(Out, A, B, C);

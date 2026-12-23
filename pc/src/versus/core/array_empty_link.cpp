@@ -6,18 +6,10 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
-
-class FArray {
-public:
-    __declspec(noinline) void Empty(INT ElementSize, INT Slack);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
+#include "containers.h"
 
 // FArray::Empty (versus-vd-4550)
-void FArray::Empty(INT ElementSize, INT Slack)
+__declspec(noinline) void FArray::Empty(INT ElementSize, INT Slack)
 {
     ArrayNum = 0;
     if (Slack) {

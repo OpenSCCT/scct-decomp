@@ -1,6 +1,8 @@
-// feet_checks.cpp -- what the player's feet can stand on or climb down
+// feet_checks.cpp -- what the feet and the back of the player find: ledges, zones, walls to lean
+// on
 #define VERSUS_COORDS_SUBTRACT_POINT_CALLED   // retail calls the copy out of line
 #include "splayer_geometry.h"
+#include "../../math/core_math.h"
 
 // SBase.SPlayerController.CheckFeetZone
 void ASPlayerController::execCheckFeetZone(FFrame &Stack, RESULT_DECL)
@@ -184,7 +186,290 @@ void ASPlayerController::CheckTopLadder(FGeometricElement *Element, const FVecto
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Notes the direction away from a ledge the back feet found. Name invented.
+bool ASPlayerController::CheckBackFeetLedge(FGeometricElement *Element, const FVector &Center,
+                                            FLOAT Radius)
+{
+    FVector Closest, Direction;
+    Element->FindClosest(Closest, Direction, Center);
+    FVector First, Second;
+    Element->GetEnds(First, Second);
+
+    FVector View = Pawn->Rotation.Vector();
+    View = View.SafeNormal();
+    FLOAT Along = Direction.X;
+    Direction.X = Direction.Y;
+    Direction.Y = -Along;
+    if ((View | Direction) > 0.0f) {
+        Direction = -Direction;
+    }
+    SBPawn->vBackFeetNormal = Direction;
+    return true;
+}
+
+// SBase.SPlayerController.CheckBackFeetZone
+void ASPlayerController::execCheckBackFeetZone(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+    bool bFound = false;
+    if (Pawn && SBPawn) {
+        if (SBPawn->m_CurrentFeetRadius != 0.0f) {
+            FRotator Facing = Pawn->Rotation;
+            Facing.Roll = 0;
+            Facing.Pitch = 0;
+            FCoords Coords = GMath.UnitCoords * Pawn->Location * Facing;
+            FVector Center = SBPawn->m_CurrentFeetZone;
+            Center.X = -Center.X;
+            Center = Center.TransformPointBy(Coords);
+            if (SBPawn->ZoneConfig) {
+                Center.Z -= SBPawn->ZCDecal[SBPawn->ZoneConfig * 4];
+            }
+
+            FLOAT Radius = SBPawn->m_CurrentFeetRadius;
+            FLOAT NearestDistance = Radius;
+            FLOAT SecondDistance = Radius;
+            FGeometricElement *Nearest = 0;
+            TArray<FGeometricElement *> &Elements = GetLevel()->GetElements(
+                FVector(Center.X - Radius, Center.Y - Radius, Center.Z - Radius),
+                FVector(Center.X + Radius, Center.Y + Radius, Center.Z + Radius), 500.0f);
+            for (INT i = 0; i < Elements.Num(); i++) {
+                FLOAT Distance = Elements(i)->Distance(Center);
+                if (Distance < NearestDistance) {
+                    SecondDistance = NearestDistance;
+                    NearestDistance = Distance;
+                    Nearest = Elements(i);
+                } else if (Distance < SecondDistance) {
+                    SecondDistance = Distance;
+                }
+            }
+            if (Nearest) {
+                if (Nearest->GetKind() == GE_Ledge) {
+                    SBPawn->ZipP1 = ((FLedgeElement *)Nearest)->Start;
+                    SBPawn->ZipP2 = ((FLedgeElement *)Nearest)->End;
+                }
+                if (Nearest->GetKind() == GE_Ledge) {
+                    bFound = CheckBackFeetLedge(Nearest, Center, Radius);
+                }
+            }
+        }
+        *(UBOOL *)Result = bFound;
+    }
+}
+
+// SBase.SPlayerController.CheckBTWCorner
+void ASPlayerController::execCheckBTWCorner(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_VECTOR(vNormal);
+    P_FINISH;
+
+    FVector WallNormal = -vNormal;
+    FVector Start;
+    FCheckResult Hit(1.0f);
+    FVector Center = Pawn->Location;
+    FVector Reach;
+    Reach = WallNormal;
+    Reach *= Pawn->CollisionRadius * 1.5f;
+    GetLevel()->SingleLineCheck(Hit, Pawn, Reach + Center, Center,
+                                bCollideActors ? 0xdf : 0x2df, GMath_Zero);
+    WallNormal = Hit.Normal;
+    if (Hit.Actor && Hit.Actor->Physics == PHYS_None) {
+        if ((Hit.Normal | Reach) > 0.0f) {
+            WallNormal = -Hit.Normal;
+        }
+        if ((WallNormal ^ vNormal).Size() > 0.1f) {
+            *(UBOOL *)Result = 0;
+            return;
+        }
+        FRotator Facing;
+        Facing = (-WallNormal).Rotation();
+        Facing.Pitch = 0;
+        Facing.Roll = 0;
+        FCoords Wall = GMath.UnitCoords * Facing;
+        Reach = GMath_UnitX.Vector->TransformVectorBy(Wall);
+        Reach *= Pawn->CollisionRadius * 1.5f;
+        Start = GMath_UnitY.Vector->TransformVectorBy(Wall);
+        Start *= Pawn->CollisionRadius * 0.5f;
+        Start += Center;
+        Start.Z -= Pawn->CollisionHeight * 0.5f;
+        GetLevel()->SingleLineCheck(Hit, Pawn, Start + Reach, Start,
+                                    bCollideActors ? 0xdf : 0x2df, GMath_Zero);
+        if (Hit.Actor && Hit.Actor->Physics == PHYS_None) {
+            Start = FVector(0.0f, -1.0f, 0.0f).TransformVectorBy(Wall);
+            Start *= Pawn->CollisionRadius * 0.5f;
+            Start += Center;
+            Start.Z -= Pawn->CollisionHeight * 0.5f;
+            GetLevel()->SingleLineCheck(Hit, Pawn, Start + Reach, Start,
+                                        bCollideActors ? 0xdf : 0x2df, GMath_Zero);
+            if (Hit.Actor && Hit.Actor->Physics == PHYS_None) {
+                Start = Center;
+                Start.Z += Pawn->CollisionHeight * 0.8f;
+                GetLevel()->SingleLineCheck(Hit, Pawn, Start + Reach, Start,
+                                            bCollideActors ? 0xdf : 0x2df, GMath_Zero);
+                if (Hit.Actor && Hit.Actor->Physics == PHYS_None) {
+                    *(UBOOL *)Result = 1;
+                } else {
+                    *(UBOOL *)Result = 0;
+                }
+            } else {
+                *(UBOOL *)Result = 0;
+            }
+        } else {
+            *(UBOOL *)Result = 0;
+        }
+    } else {
+        *(UBOOL *)Result = 0;
+    }
+}
+
+// SBase.SPlayerController.CheckBTW
+void ASPlayerController::execCheckBTW(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_UBOOL_OPTX(bReverse, 0);
+    P_FINISH;
+
+    FCheckResult Hit(1.0f);
+    FVector Center = Pawn->Location;
+    FCoords View = GMath.UnitCoords * Pawn->Rotation;
+    FVector Reach;
+    if (!bReverse) {
+        Reach = FVector(-1.0f, 0.0f, 0.0f).TransformVectorBy(View);
+    } else {
+        Reach = GMath_UnitX.Vector->TransformVectorBy(View);
+    }
+    Reach *= Pawn->CollisionRadius * 1.5f;
+    GetLevel()->SingleLineCheck(Hit, Pawn, Reach + Center, Center,
+                                bCollideActors ? 0xdf : 0x2df, GMath_Zero);
+    FVector WallNormal = Hit.Normal;
+    if (Hit.Actor && Hit.Actor->Physics == PHYS_None) {
+        if ((Hit.Normal | Reach) > 0.0f) {
+            WallNormal = -Hit.Normal;
+        }
+        FRotator Facing;
+        Facing = (-WallNormal).Rotation();
+        Facing.Pitch = 0;
+        Facing.Roll = 0;
+        FCoords Wall = GMath.UnitCoords * Facing;
+        Reach = GMath_UnitX.Vector->TransformVectorBy(Wall);
+        Reach *= Pawn->CollisionRadius * 1.5f;
+        FVector Start;
+        Start = GMath_UnitY.Vector->TransformVectorBy(Wall);
+        Start *= Pawn->CollisionRadius * 0.5f;
+        Start += Center;
+        Start.Z -= Pawn->CollisionHeight * 0.5f;
+        GetLevel()->SingleLineCheck(Hit, Pawn, Start + Reach, Start,
+                                    bCollideActors ? 0xdf : 0x2df, GMath_Zero);
+        WallNormal = Hit.Normal;
+        if (Hit.Actor && Hit.Actor->Physics == PHYS_None) {
+            if ((Hit.Normal | Reach) > 0.0f) {
+                WallNormal = -Hit.Normal;
+            }
+            Start = FVector(0.0f, -1.0f, 0.0f).TransformVectorBy(Wall);
+            Start *= Pawn->CollisionRadius * 0.5f;
+            Start += Center;
+            Start.Z -= Pawn->CollisionHeight * 0.5f;
+            GetLevel()->SingleLineCheck(Hit, Pawn, Start + Reach, Start,
+                                        bCollideActors ? 0xdf : 0x2df, GMath_Zero);
+            FVector RightNormal = Hit.Normal;
+            if (Hit.Actor && Hit.Actor->Physics == PHYS_None) {
+                if ((Hit.Normal | Reach) > 0.0f) {
+                    RightNormal = -Hit.Normal;
+                }
+                Start = Center;
+                Start.Z += Pawn->CollisionHeight * 0.8f;
+                GetLevel()->SingleLineCheck(Hit, Pawn, Start + Reach, Start,
+                                            bCollideActors ? 0xdf : 0x2df, GMath_Zero);
+                FVector HeadNormal = Hit.Normal;
+                if (Hit.Actor && Hit.Actor->Physics == PHYS_None) {
+                    if ((Hit.Normal | Reach) > 0.0f) {
+                        HeadNormal = -Hit.Normal;
+                    }
+                    vWallNormal = (WallNormal + RightNormal + HeadNormal).SafeNormal();
+                    if (vWallNormal.SizeSquared() == 0.0f) {
+                        vWallNormal.X = 1.0f;
+                    }
+                    *(UBOOL *)Result = 1;
+                } else {
+                    *(UBOOL *)Result = 0;
+                }
+            } else {
+                *(UBOOL *)Result = 0;
+            }
+        } else {
+            *(UBOOL *)Result = 0;
+        }
+    } else {
+        *(UBOOL *)Result = 0;
+    }
+}
+
+// How far under a player's middle the floor may be. Name invented.
+inline FLOAT FloorDepth(const APawn *Pawn)
+{
+    return Pawn->CollisionHeight + 36.0f;
+}
+
+// SBase.SPlayerController.CheckBTWEyes
+// The result is 1 when there is a wall and a floor beside the player, -1 when the way is blocked or
+// the floor is missing, and 0 when nothing is there.
+void ASPlayerController::execCheckBTWEyes(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_UBOOL(ToRight);
+    P_FINISH;
+    INT Eyes = 0;
+
+    FCoords View = GMath.UnitCoords * Pawn->Rotation;
+    FVector Side = FVector(-1.0f, 0.0f, 0.0f).TransformVectorBy(View);
+    FVector Reach = Side * (Pawn->CollisionRadius * 2.0f);
+    FVector Extent(5.0f, 5.0f, 5.0f);
+    if (!ToRight) {
+        Side = GMath_UnitY.Vector->TransformVectorBy(View);
+    } else {
+        Side = FVector(0.0f, -1.0f, 0.0f).TransformVectorBy(View);
+    }
+
+    // The wall, seen from beside the player at the height of the eyes.
+    FVector Start;
+    Start = Pawn->Location + Side * (Pawn->CollisionRadius - 1.0f + 5.0f);
+    Start.Z += Pawn->CollisionHeight * 0.8f;
+    FCheckResult Hit(1.0f);
+    GetLevel()->SingleLineCheck(Hit, Pawn, Start + Reach, Start, TRACE_AllBlocking, Extent);
+    if (Hit.Time < 1.0f) {
+        Eyes = 1;
+
+        // The floor, first under the player and then to the side.
+        Start = Pawn->Location + Side * 5.0f;
+        FVector End = Start;
+        End.Z = Start.Z - FloorDepth(Pawn) + 5.0f;
+        GetLevel()->SingleLineCheck(Hit, Pawn, End, Start, TRACE_AllBlocking, Extent);
+        if (Hit.Time == 1.0f) {
+            Start = Pawn->Location + Side * (Pawn->CollisionRadius - 1.0f + 5.0f);
+            End = Start;
+            End.Z -= FloorDepth(Pawn) - 5.0f;
+            GetLevel()->SingleLineCheck(Hit, Pawn, End, Start, TRACE_AllBlocking, Extent);
+            if (Hit.Time == 1.0f) {
+                Eyes = -1;
+            }
+        } else {
+            Start = Pawn->Location + Side * (Pawn->CollisionRadius - 1.0f + 5.0f);
+            End = Start;
+            End.Z = Hit.Location.Z - 31.0f;
+            GetLevel()->SingleLineCheck(Hit, Pawn, End, Start, TRACE_AllBlocking, Extent);
+            if (Hit.Time == 1.0f) {
+                Eyes = -1;
+            }
+        }
+    } else {
+        FCheckResult SideHit(1.0f);
+        GetLevel()->SingleLineCheck(SideHit, Pawn, Pawn->Location + Side * 100.0f, Pawn->Location,
+                                    TRACE_AllBlocking, FVector(0.0f, 0.0f, 0.0f));
+        if (SideHit.Time != 1.0f) {
+            Eyes = -1;
+        }
+    }
+    *(INT *)Result = Eyes;
+}
+
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 typedef void (ASPlayerController::*PlayerNative)(FFrame &Stack, RESULT_DECL);
 void EscapeNative(PlayerNative);
@@ -192,4 +477,28 @@ void Driver_feet()
 {
     Escape(&GMath);
     EscapeNative(&ASPlayerController::execCheckFeetZone);
+}
+
+void Driver_back_feet(ASPlayerController *Controller, FFrame *Stack, void *Result)
+{
+    Escape(&GMath);
+    EscapeNative(&ASPlayerController::execCheckBackFeetZone);
+}
+
+void Driver_btw_corner()
+{
+    Escape(&GMath);
+    EscapeNative(&ASPlayerController::execCheckBTWCorner);
+}
+
+void Driver_btw()
+{
+    Escape(&GMath);
+    EscapeNative(&ASPlayerController::execCheckBTW);
+}
+
+void Driver_btw_eyes()
+{
+    Escape(&GMath);
+    EscapeNative(&ASPlayerController::execCheckBTWEyes);
 }

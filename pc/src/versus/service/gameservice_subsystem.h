@@ -39,6 +39,20 @@ template<class T> T *Cast(UObject *Object)
 
 #include "matchmaking_subsystem.h"
 
+// UGameServiceSubsystem::ConnectResult
+enum EConnectResult {
+    CONNECT_NoNews = -1,
+    CONNECT_Connected = 0,
+    CONNECT_Failed = 1
+};
+
+// UGameServiceSubsystem::TickPhase: the client is not deleted while it runs its own Tick.
+enum ETickPhase {
+    TICKPHASE_InTick,
+    TICKPHASE_InClient,
+    TICKPHASE_Outside
+};
+
 // GameService.GameServiceSubsystem: 0xa0 bytes
 class UGameServiceSubsystem : public UMatchmakingSubsystem {
 public:
@@ -54,9 +68,12 @@ public:
     virtual void OnlineStop();
     virtual void Logon(INT Account, INT B);
     virtual void Logout(INT bSilent);
+    virtual INT IsLoggedOn();
     virtual FString GetUserName(INT Index);
+    virtual UBOOL IsUserPasscodeNeeded(INT UserIndex);
     virtual FString GetLoggedInUserName();
-    virtual void ChangePassword(INT Account, const FString &OldPassword, const FString &NewPassword);
+    virtual void ChangePassword(INT Account, const FString &OldPassword,
+        const FString &NewPassword);
     virtual FString GetUbiMOTD();
     virtual FString GetGameMOTD();
     virtual void SetAccountPassword(INT Index, const FString &Password);
@@ -64,19 +81,38 @@ public:
     virtual INT AddAccount(const FString &Name, const FString &Password, INT bLogin);
     virtual void SetAccountFlag(INT Index, INT bSet);
     virtual void JoinLobby(INT Index);
+    virtual INT GetLobbyCount();
+    virtual INT GetLobbyUserCount(INT Index);
     virtual void LeaveLobby();
     virtual INT MatchQuery(FString MapName, INT GameModes, INT LadderGame, INT LowerLevel,
                            INT UpperLevel, INT PlayerLevel, INT LobbyIndex, FString ServerName,
-                           INT Private, INT unk_1, INT unk_2, INT bAnyVersion, INT bFull,
-                           INT bCheckBlackList, INT Alternate, INT Tutor, INT PlayerTime);
+                           INT PunkBuster, INT bLocked, INT Ping, INT bAnyVersion, INT bFull,
+                           INT bCheckBlackList, INT Tutor, INT Alternate, INT PlayerTime);
+    virtual INT MatchQueryGetNumMatch(INT iLobbyIndex);
     virtual FString MatchQueryGetServerName(INT Index, INT Unused);
     virtual FString MatchQueryGetMapName(INT Index, INT Unused);
     virtual FString MatchQueryGetMapPublicName(INT Index, INT Unused);
+    virtual INT MatchQueryGetGameMode(INT A, INT B);
+    virtual INT MatchQueryGetMapAmateur(INT A, INT B);
+    virtual INT MatchQueryIsLadderGame(INT A, INT B);
+    virtual INT MatchQueryGetGameLevel(INT A, INT B);
+    virtual INT MatchQueryGetFinishedGamesRatio(INT Index);
+    virtual INT MatchQueryGetGameState(INT A, INT B);
+    virtual INT MatchQueryGetTimeRemaining(INT A, INT B);
+    virtual INT MatchQueryIsSpyAvailable(INT A, INT B);
+    virtual INT MatchQueryIsSentryAvailable(INT A, INT B);
+    virtual INT MatchQueryGetMaxPlayers(INT A, INT B);
+    virtual INT MatchQueryGetNbrPlayers(INT A, INT B);
+    virtual INT MatchQueryGetbGamesInARowPlaying(INT A, INT B);
+    virtual INT MatchQueryIsPunkBusterEnabled(INT A, INT B);
+    virtual INT MatchQueryIsLocked(INT A, INT B);
     virtual FString MatchQueryGetCompatibilityVersion(INT Index);
     virtual FString GetCurrentVersion();
     virtual void MatchQueryJoinMatch(INT A, INT B, FString C, FString D);
     virtual void RequestServerWithIp(const FString &Ip, INT Port, INT Viewport);
     virtual void JoinMatchWithIp(INT A, FString B, FString C);
+    virtual INT MatchQueryGetPing(INT Index);
+    virtual UBOOL MatchQueryIsReachable(INT iMatchIndex);
     virtual void MatchQueryLeaveMatch();
     virtual void CreateMatch(INT A, FString B, FString C, INT D);
     virtual void MatchConnected();
@@ -85,24 +121,54 @@ public:
     virtual void NotifyPlayerDisconnection(class APlayerReplicationInfo *PRI);
     virtual INT GetResultsCount();
     virtual FString GetResultPlayerName(INT Index);
-    virtual INT GetResultTeamInfo(INT Index, INT &PrevScore, INT &Score, INT &PrevLevel, INT &Level);
+    virtual INT GetResultTeamInfo(INT Index, INT &PrevScore, INT &Score, INT &PrevLevel,
+        INT &Level);
     virtual void TerminateMatch();
     virtual void UpdateMatch();
     virtual void MatchSetServerName(FString Value);
     virtual void MatchSetServerPassword(FString Value);
+    virtual void MatchSetServerMaxPlayers(INT iMaxPlayers);
     virtual void MatchSetMapName(FString Value);
     virtual void MatchSetMapPublicName(FString Value);
+    virtual void MatchSetMapAmateur(INT iAmateur);
+    virtual void MatchSetGameMode(INT GameMode);
+    virtual void MatchSetLadderGame(UBOOL bLadder);
+    virtual void MatchSetbGamesInARowPlaying(UBOOL bGamesInARow);
+    virtual void MatchSetGameLevel(INT GameLevel);
+    virtual void MatchSetGameLevelGap(INT LevelGap);
+    virtual void MatchSetGameState(INT GameState);
+    virtual void MatchSetTimeRemaining(INT TimeRemaining);
+    virtual void MatchSetSpyAvailable(UBOOL bAvailable);
+    virtual void MatchSetSentryAvailable(UBOOL bAvailable);
+    virtual UBOOL ServerIsReachable();
+    virtual void MatchSetTutoratMode(UBOOL bTuto);
+    virtual INT MatchQueryIsTutoratMode(INT A, INT B);
+    virtual void MatchSetAlternateMode(UBOOL bAlternate);
+    virtual INT MatchQueryIsAlternateMode(INT A, INT B);
+    virtual void MatchSetDedicatedServerMode(UBOOL bDedicated);
+    virtual INT MatchQueryIsDedicatedServerMode(INT A, INT B);
+    virtual void MatchSetPlayerTime(INT iPlayerTime);
+    virtual INT GetNbFriendsInList();
+    virtual INT BlackListGetNum();
     virtual FString BlackListGetName(INT Index);
     virtual void BLIgnorePlayer(FString Value);
     virtual void BLUnIgnorePlayer(FString Value);
+    virtual INT GetFriendStatus(INT Index);
+    virtual INT GetFriendIDRoom(INT Index);
+    virtual INT GetFriendIDLobby(INT Index);
+    virtual INT GetLastIndexFriendUpdated();
     virtual void AskUBICOMWhichRoomHeIs(const FString &FriendName);
     virtual void GetGroupInfo(INT Index);
     virtual INT GetFriendLobbyIndex();
+    virtual void SetJoinFromFriend(INT JoinFromFriend);
+    virtual INT GetPlayerStatus(INT Index);
     virtual UBOOL IsFriendAlreadyInRoom(INT Index);
     virtual void SendInvitationToAFriend(INT Index);
     virtual INT GetInvitationLobbyIndex(INT InvitationIndex);
+    virtual INT GetLastIndexInvitationUpdated();
     virtual void CurrentInvitationDelete();
     virtual FString GetFriendSearchedName();
+    virtual INT GetInvitationSearchedIndex();
     virtual void AddRecentPlayer(const FString &PlayerName);
     virtual void VirtualSlot148();
     virtual void AnswerGameInvite(INT A, INT B, INT C, FString D);
@@ -111,22 +177,35 @@ public:
     virtual void AddFriend(FString Name);
     virtual void RemoveFriend(INT Index);
     virtual FString GetFriendName(INT Index);
+    virtual UBOOL FriendIsOnline(INT FriendIndex);
+    virtual UBOOL FriendIsPlaying(INT FriendIndex);
     virtual FString GetFriendGameTitle(INT Index);
     virtual void VirtualSlot169(INT A, INT B, FString C);
     virtual void PlayerKickOut(const TCHAR *Name);
     virtual void PlayerKickBan(const TCHAR *Name);
+    virtual INT GetInviteCount();
     virtual FString GetInviteSenderName(INT Index);
+    virtual INT RecentPlayerGetNum();
     virtual FString RecentPlayerGetName(INT Index);
     virtual void DownloadContent(FString Value);
+    virtual INT LadderDyn_GetPlayerScore(INT Team, INT GameMode);
+    virtual INT LadderDyn_GetPlayerLevel(INT Team, INT GameMode);
+    virtual INT LadderDyn_GetPlayersCount(INT Mode);
+    virtual INT LadderDyn_GetPlayerFinishedGamesRatio();
+    virtual void Ladder_SetOptions(INT Team, INT GameMode);
     virtual void LadderSta_GetPlayersInfo(TArray<FGsLadderInfo> &LadderInfos);
-    virtual void LadderSta_GetNumBlockInfo(TArray<FGsLadderInfo> &LadderInfos, INT Rank, INT NbPlayers);
-    virtual void LadderSta_GetPlayerBlockInfo(TArray<FGsLadderInfo> &LadderInfos, const TCHAR *Name, INT NbPlayers);
+    virtual void LadderSta_GetNumBlockInfo(TArray<FGsLadderInfo> &LadderInfos, INT Rank,
+        INT NbPlayers);
+    virtual void LadderSta_GetPlayerBlockInfo(TArray<FGsLadderInfo> &LadderInfos,
+        const TCHAR *Name, INT NbPlayers);
     virtual BYTE LoadCdKeyInfo();
+    virtual INT LadderSta_GetPlayersCount(INT GameMode);
     virtual void ActivateCdKey(FString Value);
     virtual FString GetCdKeyGlobalId();
     virtual void AuthorizeServerCdKey();
     virtual INT GetAuthState(FString AuthIdText);
     virtual BYTE GetPlayerGlobalId(FString PlayerName, void *GlobalId);
+    virtual UBOOL IsLocked();
     virtual void LockMatch();
     virtual void UnlockMatch();
     virtual void VirtualSlot202(FString A, INT B, INT C, INT D);
@@ -164,9 +243,9 @@ public:
     FUbiClient                  *Client;
     TArray<FUbiAccount>          Accounts;
     INT                          CurrentAccount;
-    // -1 nothing new, 0 connected, 1 no server answered. The image reads it anew for each test in Tick.
+    // An EConnectResult. The image reads it anew for each test in Tick.
     // volatile: FUbiClient::Run sets it on the client's own thread while Tick polls it
-    volatile INT                 unk_44;
+    volatile INT                 ConnectResult;
     TArray<FRoomInfo>            Matches;
     class UPlayer               *Player;
     FString                      TravelOptions;
@@ -176,10 +255,11 @@ public:
     AGameReplicationInfo        *GameInfo;
     INT                          PlayerCount;
     FLOAT                        ResultsTimeout;
-    INT                          unk_94;
-    INT                          unk_98;
-    BYTE                         unk_9c;
-    BYTE                         unk_9d;
+    // the number of the group whose answer names the session
+    INT                          SessionQuery;
+    INT                          TickPhase;        // ETickPhase
+    BYTE                         bStopAfterTick;   // OnlineStop came while the client was busy
+    BYTE                         bConnectionLost;
 };
 
 #endif

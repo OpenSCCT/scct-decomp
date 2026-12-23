@@ -1,3 +1,4 @@
+/* camera_follow.c -- the player camera follows its target */
 #include "../../script/vm_argument.h"
 
 struct Target {

@@ -1,22 +1,15 @@
-// USkeletalMeshInstance vtable slot 51: IsAnimating(INT Channel).
-// Channel layout follows pc/src/versus/mesh/skeletal_channels_more.c (144-byte channels).
+// skeletal_mesh_instance_is_animating.cpp -- USkeletalMeshInstance::IsAnimating
+// The channels are those of mesh/skeletal_channels_more.c.
+
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "../core/name.h"
+#include "animation_channel.h"
 
-
-struct MeshAnimChannel {
-    unsigned char unk_0[8];
-    INT AnimSeq;
-    FLOAT AnimRate;
-    FLOAT AnimFrame;
-    FLOAT AnimLast;
-    FLOAT TweenRate;
-    unsigned char Rest[0x90 - 0x1c];
-};
 
 class USkeletalMeshInstance {
 public:
-    unsigned char unk_0[0x100]; // vtable included; slot 51 per retail vtable
+    unsigned char unk_0[0x100]; // vtable included; slot 51 per vtable
     MeshAnimChannel *Blends;
     INT BlendsNum;
     UBOOL IsAnimating(INT Channel);
@@ -24,7 +17,7 @@ public:
 
 UBOOL USkeletalMeshInstance::IsAnimating(INT Channel)
 {
-    if (BlendsNum > Channel && Channel >= 0 && Blends[Channel].AnimSeq) {
+    if (BlendsNum > Channel && Channel >= 0 && Blends[Channel].AnimSequence != NAME_None) {
         if (Blends[Channel].AnimFrame >= 0.f ? Blends[Channel].AnimRate != 0.f : Blends[Channel].TweenRate != 0.f)
             return 1;
     }

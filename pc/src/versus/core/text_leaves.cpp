@@ -3,24 +3,13 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
+#include "containers.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    const TCHAR *operator*() const { return Num() ? Data : L""; }
-    __declspec(noinline) void Empty();
-    __declspec(noinline) UBOOL operator==(const TCHAR *Other) const;
-};
-
 // FString::Empty: frees the text.
-void FString::Empty()
+__declspec(noinline) void FString::Empty()
 {
     ArrayNum = 0;
     if (Data) {
@@ -31,7 +20,7 @@ void FString::Empty()
 }
 
 // FString::operator==: compares without regard to case.
-UBOOL FString::operator==(const TCHAR *Other) const
+__declspec(noinline) UBOOL FString::operator==(const TCHAR *Other) const
 {
     return appStricmp(**this, Other) == 0;
 }

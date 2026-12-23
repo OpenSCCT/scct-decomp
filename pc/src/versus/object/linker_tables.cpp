@@ -9,70 +9,26 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../core/array_realloc.h"
+#include "../core/array_remove.h"
+#include "../core/array_clear.h"
 
 void *appMemcpy(void *Dest, const void *Src, INT Count); // 0x40a0
+#include "../core/array_assign_plain.h"
 
-class FArray
+// Drops the items and keeps memory for Slack new ones, where retail has no test of Slack.
+template <class T> inline void ResetTo(TArray<T> &Array, INT Slack)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
+    Array.ArrayNum = 0;
+    if (Array.ArrayMax != Slack)
     {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
+        Array.ArrayMax = Slack;
+        Array.Realloc(sizeof(T));
     }
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);    // 0x44e0
-    void Remove(INT Index, INT Count, INT ElementSize); // 0x119c0
-    void Empty(INT ElementSize, INT Slack); // 0x4550
-    void Realloc(INT ElementSize)
-    {
-        if (Data == 0)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Empty");
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray(INT InNum) : FArray(InNum, sizeof(T)) {}
-    ~TArray();
-    void Remove(INT Index, INT Count) { FArray::Remove(Index, Count, sizeof(T)); }
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    TArray &operator=(const TArray &Other)
-    {
-        if (this != &Other)
-        {
-            FArray::Empty(sizeof(T), Other.ArrayNum);
-            appMemcpy(Data, Other.Data, Other.ArrayNum * sizeof(T));
-            ArrayNum = Other.ArrayNum;
-        }
-        return *this;
-    }
-    void ResetTo(INT Slack)
-    {
-        ArrayNum = 0;
-        if (ArrayMax != Slack)
-        {
-            ArrayMax = Slack;
-            Realloc(sizeof(T));
-        }
-    }
-};
+}
 
 // 0xa7f6a0 for the pair array (retail keeps it out of line).
 template <class T> __declspec(noinline) TArray<T>::~TArray()
@@ -82,7 +38,7 @@ template <class T> __declspec(noinline) TArray<T>::~TArray()
 
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
-    INT Index = Array.Add(1, sizeof(T));
+    INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
 
@@ -150,7 +106,7 @@ FArchive &operator<<(FArchive &Ar, UnnamedRecord_57a80 &R)
         Ar.Seek(SavedPos);
         if (Ar.ArIsLoading)
         {
-            R.Pairs.ResetTo(1);
+            ResetTo(R.Pairs, 1);
             new (R.Pairs) FUnnamedPair_57a80(R.Field14, R.Field0C);
         }
     }

@@ -1,9 +1,8 @@
 // render_data_destructors.cpp -- destructors of render data that holds one array
 //
-// The class names are invented. The two streams declare no destructor: the compiler writes one that
-// leaves the vtable alone, and only the unwinding of their owners calls it. The link gives each
-// destructor its object in eax.
+// The class names are invented.
 #include "../engine/stats_arrays.h"
+#include "../static_mesh/static_mesh_records.h"
 
 #pragma pack(push, 4)
 
@@ -13,7 +12,7 @@ struct FMeshStreamVertex {
     FLOAT U, V;
 };
 
-// The vertices of a vertex mesh (vtable 0x10c0bd48).
+// The vertices of a vertex mesh.
 class FMeshVertexStream {
 public:
     virtual unsigned __int64 GetCacheId();
@@ -24,12 +23,7 @@ public:
     INT Revision;
 };
 
-struct FStaticMeshVertex {
-    FLOAT Position[3];
-    FLOAT Normal[3];
-};
-
-// The vertices of a static mesh (vtable 0x10c04898).
+// The vertices of a static mesh.
 class FStaticMeshVertexStream {
 public:
     virtual unsigned __int64 GetCacheId();

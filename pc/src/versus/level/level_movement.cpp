@@ -23,6 +23,7 @@ template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B;
 
 #include "../core/mem_mark.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 inline void *operator new(unsigned int Size, FMemStack &Mem)
 {
@@ -55,14 +56,6 @@ struct FBspSurf
     BYTE unk_00[0x14];
     DWORD PolyFlags;            // 0x14
     BYTE unk_18[0x2c - 0x18];
-};
-
-template <class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
 };
 
 class UModel : public UPrimitive

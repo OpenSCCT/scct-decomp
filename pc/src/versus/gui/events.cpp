@@ -7,17 +7,7 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../object/object.h"
-
-class FString {
-public:
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FString();
-    FString &operator=(const FString &Other);
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
+#include "../core/containers.h"
 
 class UFunction;
 class UGUIFont;

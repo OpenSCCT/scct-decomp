@@ -1,9 +1,10 @@
 // controller_map_exists.cpp -- UGUIController::execIsMapExists
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "../object/object_unmerged.h"
 #include "../script/script_frame.h"
 #include "../engine/interaction.h"
+#include "../engine/interactions.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *String1, const TCHAR *String2);
 
@@ -17,19 +18,12 @@ struct UnkType_E31B0 {
 // code generation gave it a stack `this`.
 void __stdcall UnkType_E31B0_Fill(UnkType_E31B0 *This);
 
-// The object whose pointer is stored at RVA 0x9923c4; only the member at 0x184 is used here.
 struct UnkType_9923C4 {
     BYTE           unk_0[0x184];
     UnkType_E31B0 *unk_184;
 };
 
 extern UnkType_9923C4 *unk_9923c4;
-
-// Engine.BaseGUIController: 0xc50 bytes
-class UBaseGUIController : public UInteraction {
-public:
-    BYTE unk_34[0xc50 - 0x34];
-};
 
 // GUI.GUIController. Only the native defined here is declared; the members are declared in
 // gui/controller_types.h.

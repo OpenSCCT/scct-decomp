@@ -5,6 +5,7 @@
 #include "../core/memory_allocator.h"
 #include "../render/render_globals.h"
 #include "../math/core_math.h"
+#include "particle_records.h"
 
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
@@ -36,9 +37,6 @@ template<class T> struct TSArray
     }
     INT Add(INT Count);
 };
-
-// 200-byte particle record; contents not needed here.
-struct FParticle { BYTE unk_0[200]; };
 
 inline FLOAT appFrand() { return rand() / 32768.f; }
 

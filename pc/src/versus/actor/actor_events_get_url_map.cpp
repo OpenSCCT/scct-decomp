@@ -9,11 +9,12 @@
 // Their classes are the ones whose scripts declare the events.
 
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "../core/unknown.h"
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../engine/url.h"
 #pragma pack(push, 4)
 
 typedef unsigned __int64 QWORD;
@@ -45,13 +46,6 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
         || !StateFrame
         || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
 }
-
-struct FURL {
-    FString Protocol;        // +0x00
-    FString Host;            // +0x0c
-    INT Port;                // +0x18
-    FString Map;             // +0x1c
-};
 
 class UEngine {
 public:

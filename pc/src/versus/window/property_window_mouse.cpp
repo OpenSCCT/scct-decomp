@@ -6,7 +6,7 @@
 #define HIWORD(Value) ((_WORD)((DWORD)(Value) >> 16))
 #define LOWORD(Value) ((_WORD)(Value))
 
-// WListBox::ItemFromPoint (0x2135e0). The link expands it in both functions below.
+// WListBox::ItemFromPoint. The link expands it in both functions below.
 inline INT WListBox::ItemFromPoint(FPoint Point)
 {
     LONG Result = SendMessageX(*this, LB_ITEMFROMPOINT, 0, MAKELONG(Point.X, Point.Y));

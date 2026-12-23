@@ -1,3 +1,5 @@
+// player_hud_objective.cpp -- the player's HUD page: one objective
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
@@ -7,6 +9,7 @@
 
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
+// MgmPlayerHud::UpdateObjective
 void MgmPlayerHud::UpdateObjective()
 {
     if (!Controller->GameReplicationInfo || !Controller->PlayerReplicationInfo)

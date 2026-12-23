@@ -50,8 +50,8 @@ public:
     virtual void RefreshServerListOnLobby(INT iLobbyIndex);
     virtual INT MatchQuery(FString MapName, INT GameModes, INT LadderGame, INT LowerLevel,
                            INT UpperLevel, INT PlayerLevel, INT LobbyIndex, FString ServerName,
-                           INT Private, INT unk_1, INT unk_2, INT bAnyVersion, INT bFull,
-                           INT bCheckBlackList, INT Alternate, INT Tutor, INT PlayerTime);
+                           INT PunkBuster, INT bLocked, INT Ping, INT bAnyVersion, INT bFull,
+                           INT bCheckBlackList, INT Tutor, INT Alternate, INT PlayerTime);
     virtual INT MatchQueryGetNumMatch(INT iLobbyIndex);
     virtual FString MatchQueryGetServerName(INT A, INT B);
     virtual FString MatchQueryGetMapName(INT A, INT B);
@@ -106,7 +106,7 @@ public:
     virtual void MatchSetGameLevel(INT GameLevel);
     virtual void MatchSetGameLevelGap(INT LevelGap);
     virtual void MatchSetGameState(INT GameState);
-    virtual void VirtualSlot107();
+    virtual void MatchSetTimeRemaining(INT TimeRemaining);  // slot 107, invented name
     virtual void MatchSetSpyAvailable(UBOOL bAvailable);
     virtual void MatchSetSentryAvailable(UBOOL bAvailable);
     virtual UBOOL ServerIsReachable();
@@ -120,7 +120,7 @@ public:
     virtual INT MatchQueryIsTutoratMode(INT A, INT B);
     virtual void MatchSetAlternateMode(UBOOL bAlternate);
     virtual INT MatchQueryIsAlternateMode(INT A, INT B);
-    virtual void VirtualSlot121();
+    virtual void MatchSetDedicatedServerMode(UBOOL bDedicated);  // slot 121, invented name
     virtual INT MatchQueryIsDedicatedServerMode(INT A, INT B);
     virtual void MatchSetPlayerTime(INT iPlayerTime);
     virtual INT GetNbFriendsInList();

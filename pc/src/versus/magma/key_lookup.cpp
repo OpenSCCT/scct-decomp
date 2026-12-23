@@ -5,30 +5,10 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/empty_text.h"
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-extern const TCHAR GEmptyString[];
-
-// A dynamic string, with the constructor from wide text that unreal_containers.h leaves out.
-class FString : public FArray {
-public:
-    FString(const TCHAR *In);
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : GEmptyString; }
-};
-
-// Collects what a console command prints.
-class FStringOutputDevice : public FString, public FOutputDevice {
-public:
-    FStringOutputDevice(const TCHAR *InStr = L"") : FString(InStr) {}
-    virtual void Serialize(const TCHAR *Text, EName Event);
-};
+#include "../core/string_output_device_construct.h"
 
 class UPlayer : public UObject, public FOutputDevice, public FExec {
 };
@@ -62,11 +42,11 @@ INT MgmKeyLookup::FindBoundKey(const TCHAR *Command)
         FStringOutputDevice KeyName;
         appSprintf(Query, L"KEYNAME %i", Key);
         Controller->Player->Exec(Query, KeyName);
-        if (appStrcmp(*KeyName, L"")) {
+        if (appStrcmp(TextOf(KeyName), L"")) {
             FStringOutputDevice Binding;
-            appSprintf(Query, L"KEYBINDING %s", *KeyName);
+            appSprintf(Query, L"KEYBINDING %s", TextOf(KeyName));
             Controller->Player->Exec(Query, Binding);
-            if (!appStricmp(*Binding, Command))
+            if (!appStricmp(TextOf(Binding), Command))
                 Found = Key;
         }
     }

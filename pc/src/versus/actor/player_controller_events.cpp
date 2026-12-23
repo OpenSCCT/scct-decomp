@@ -8,26 +8,9 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../object/field.h"
-
+#include "../core/containers.h"
 
 enum ECppProperty { EC_CppProperty };
-
-class FArray
-{
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-class FString : public FArray
-{
-public:
-    FString() {}
-    ~FString();                                  // 0x48b0
-    FString &operator=(const FString &Other);    // 0x4800
-};
 
 class UClass;
 class UProperty;

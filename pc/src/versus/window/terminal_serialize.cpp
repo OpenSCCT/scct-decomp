@@ -10,6 +10,7 @@
 
 #include "terminal.h"
 
+// Max
 inline INT Max(INT A, INT B)
 {
     return A >= B ? A : B;
@@ -27,7 +28,7 @@ inline void appStrncat(TCHAR *Dest, const TCHAR *Source, INT MaxLen)
     }
 }
 
-// Retail keeps each use of these texts in its own writable copy.
+// Each use of these texts has its own writable copy.
 
 // WTerminal::Serialize: adds a line above the one being typed and drops the oldest lines.
 void WTerminal::Serialize(const TCHAR *Text, EName Event)

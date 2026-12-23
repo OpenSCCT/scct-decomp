@@ -6,6 +6,12 @@
 #include "../core/memory_allocator.h"
 #include "game_service_room.h"
 #include "../core/windows_sockets.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_clear.h"
+#include "../core/array_add_item.h"
 
 typedef unsigned int SOCKET;
 
@@ -32,46 +38,6 @@ void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 int __cdecl abs(int Value);
 }
 #pragma intrinsic(memset, abs)
-
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT ElementSize, INT Count);
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    const T &operator()(INT Index) const { return ((T *)Data)[Index]; }
-    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
-    INT AddItem(const T &Item)
-    {
-        INT Index = FArray::Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
 
 struct FIcmpHeader {
     BYTE Type;
@@ -111,7 +77,7 @@ public:
 
     TArray<FPingEntry> Entries;
     INT Current;
-    INT unk_10;
+    INT bStopped;
     SOCKET Socket;
     INT unk_18;
     FRoomDirectory *Cache;
@@ -260,7 +226,7 @@ INT FRoomPinger::Tick()
                 if (Entry.NumReplies != 0)
                     continue;
                 Delay = 60000;
-            } else if (Entry.Room->unk_2c == 0) {
+            } else if (Entry.Room->GameState == 0) {
                 if (Entry.NumReplies != 0)
                     continue;
                 Delay = 10000;
@@ -300,7 +266,7 @@ void FRoomPinger::RemoveRoom(INT GroupId, INT ServerId)
     INT i = 0;
     while (i < Entries.Num()) {
         FPingEntry &Entry = Entries(i);
-        if (Entry.Room->unk_4 == GroupId && Entry.Room->RoomId == ServerId)
+        if (Entry.Room->GroupId == GroupId && Entry.Room->LobbyId == ServerId)
             Entries.Remove(i);
         else
             i++;
@@ -310,7 +276,7 @@ void FRoomPinger::RemoveRoom(INT GroupId, INT ServerId)
 // FRoomPinger::Restart: forgets the requests under way, so every room is due at once.
 void FRoomPinger::Restart()
 {
-    unk_10 = 0;
+    bStopped = 0;
     for (INT i = 0; i < Entries.Num(); i++) {
         Entries(i).SendTime = 0;
         Entries(i).Sequence = -1;
@@ -321,7 +287,7 @@ void FRoomPinger::Restart()
 FRoomPinger::FRoomPinger(FRoomDirectory *InCache)
 {
     Current = 0;
-    unk_10 = 0;
+    bStopped = 0;
     Socket = INVALID_SOCKET;
     unk_18 = -1;
     Cache = InCache;

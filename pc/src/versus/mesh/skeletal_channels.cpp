@@ -1,47 +1,12 @@
-/* Versus RVA 0xc0120-0xc03ba: USkeletalMeshInstance animation channel helpers.
-   Channels (0x100) is the array of MeshAnimChannel (0x90-byte elements) also
-   seen in items 0115-0124. Names of channel fields and of the non-virtual
-   helpers are assumed from UE2 (CopyAnimation, SetAnimRate, SetBlendAlpha,
-   UpdateBlendAlpha, SetAnimSequence); 0xc0250 is vtable slot 62. */
+// skeletal_channels.cpp -- copies, speeds up and blends the animation channels of a skeletal mesh
+// instance
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/name.h"
-
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);          /* retail 0x109044e0 */
-    INT AddZeroed(INT ElementSize, INT Count = 1); /* retail 0x10915400 */
-    INT Num() const { return ArrayNum; }
-};
+#include "../core/containers.h"
+#include "animation_channel.h"
 
 typedef void *HMeshAnim;
-
-struct MeshAnimChannel {                          /* 0x90 bytes */
-    DWORD unk_0;
-    INT MeshAnimIndex;                            /* 0x04 */
-    FName AnimSequence;                           /* 0x08 */
-    FLOAT AnimRate;                               /* 0x0c */
-    FLOAT AnimFrame;                              /* 0x10 */
-    DWORD AnimLast;                               /* 0x14 */
-    DWORD Flags18;                                /* 0x18 */
-    DWORD Flags1c;                                /* 0x1c */
-    FLOAT OrigRate;                               /* 0x20 */
-    DWORD unk_24[2];
-    DWORD Field2c;                                /* 0x2c */
-    DWORD Field30;                                /* 0x30 */
-    UBOOL bNotifies;                              /* 0x34 */
-    DWORD Field38;                                /* 0x38 */
-    DWORD unk_3c[5];
-    FLOAT CurrentAlpha;                             /* 0x50 */
-    DWORD unk_54[2];
-    DWORD Field5c;                                /* 0x5c */
-    DWORD Field60;                                /* 0x60 */
-    DWORD unk_64[11];
-};
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
@@ -49,7 +14,7 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
 }
 inline FLOAT Abs(FLOAT A) { return A >= 0.f ? A : -A; }
 
-extern void InitChannels_c0d50();                 /* retail 0x109c0d50 */
+extern void InitChannels_c0d50();
 
 class USkeletalMeshInstance {
 public:
@@ -75,7 +40,7 @@ public:
     virtual void V58(); virtual void V59(); virtual void V60(); virtual void V61();
     virtual void SetAnimFrame(INT Channel, FLOAT Frame, INT UnitFlag); /* 62, +0xf8 */
 
-    __declspec(noinline) UBOOL ValidateAnimChannel(INT Channel); /* retail 0x109b5910 */
+    __declspec(noinline) UBOOL ValidateAnimChannel(INT Channel);
     __declspec(noinline) void CopyAnimation(INT SrcChannel, INT DestChannel);
     __declspec(noinline) void SetAnimRate(INT Channel, FLOAT Rate);
     __declspec(noinline) void SetBlendAlpha(INT Channel, FLOAT Alpha);
@@ -85,24 +50,22 @@ public:
     MeshAnimChannel &Chan(INT i) { return ((MeshAnimChannel *)Channels.Data)[i]; }
 
     unsigned char unk_4[0xfc];
-    FArray Channels;                                /* 0x100 */
+    FArray Channels;
 };
 
-/* retail 0x109b5910, defined so the linker sees its body (as in item 0124) */
 UBOOL USkeletalMeshInstance::ValidateAnimChannel(INT Channel)
 {
     if (Channel > 256 || Channel < 0)
         return 0;
     if (Channels.Num() <= Channel) {
         do {
-            Channels.AddZeroed(sizeof(MeshAnimChannel));
+            Channels.AddZeroed(sizeof(MeshAnimChannel), 1);
         } while (Channels.Num() <= Channel);
         InitChannels_c0d50();
     }
     return 1;
 }
 
-/* 0xc0120 */
 void USkeletalMeshInstance::CopyAnimation(INT SrcChannel, INT DestChannel)
 {
     if (SrcChannel < 0 || SrcChannel >= Channels.Num() || DestChannel < 0)
@@ -119,16 +82,15 @@ void USkeletalMeshInstance::CopyAnimation(INT SrcChannel, INT DestChannel)
     Dst.CurrentAlpha = Src.CurrentAlpha;
     Dst.AnimLast = Src.AnimLast;
     Dst.bNotifies = Src.bNotifies;
-    Dst.Field2c = Src.Field2c;
-    Dst.Field30 = Src.Field30;
-    Dst.Flags18 = Src.Flags18;
-    Dst.Flags1c = Src.Flags1c;
-    Dst.Field38 = Src.Field38;
-    Dst.Field60 = Src.Field60;
-    Dst.Field5c = Src.Field5c;
+    Dst.bAnimFinished = Src.bAnimFinished;
+    Dst.bAnimLoop = Src.bAnimLoop;
+    Dst.TweenRate = Src.TweenRate;
+    Dst.RateAfterTween = Src.RateAfterTween;
+    Dst.bBlending = Src.bBlending;
+    Dst.BlendTarget = Src.BlendTarget;
+    Dst.BlendTimeLeft = Src.BlendTimeLeft;
 }
 
-/* 0xc01c0 */
 void USkeletalMeshInstance::SetAnimRate(INT Channel, FLOAT Rate)
 {
     if (Channel >= 0 && Channel < Channels.Num())
@@ -138,7 +100,6 @@ void USkeletalMeshInstance::SetAnimRate(INT Channel, FLOAT Rate)
     }
 }
 
-/* 0xc01f0 */
 void USkeletalMeshInstance::SetBlendAlpha(INT Channel, FLOAT Alpha)
 {
     if (Channel >= 0 && Channel < Channels.Num()) {
@@ -147,7 +108,6 @@ void USkeletalMeshInstance::SetBlendAlpha(INT Channel, FLOAT Alpha)
     }
 }
 
-/* 0xc0250, vtable slot 62 */
 void USkeletalMeshInstance::SetAnimFrame(INT Channel, FLOAT Frame, INT UnitFlag)
 {
     if (Channel >= 0 && Channel < Channels.Num()) {
@@ -161,7 +121,6 @@ void USkeletalMeshInstance::SetAnimFrame(INT Channel, FLOAT Frame, INT UnitFlag)
     }
 }
 
-/* 0xc02d0 */
 #include "skeletal_channel_alpha.inl"
 
 // Scaffolding for the link, not part of the unit.

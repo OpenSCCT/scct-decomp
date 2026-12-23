@@ -40,7 +40,9 @@ USound *UUNIAudioSubsystem::ChooseAtRandom(USound *Sound)
     return Sound->Sounds(i);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the unit. Retail has the accessor also from an object that
+// is outside the link, so it keeps the ordinary calling convention. Its address has the same effect.
+USound *&(TArray<USound *>::*GSoundAt)(INT) = &TArray<USound *>::operator();
 FLOAT Driver_Choice(UUNIAudioSubsystem *Audio, USound *Sound, AActor *Actor, FVector Location,
                     FLOAT Volume, FLOAT Radius, DWORD Flags)
 {

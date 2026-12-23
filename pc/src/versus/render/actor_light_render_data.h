@@ -8,6 +8,8 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
 
 inline void *__cdecl operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 void __cdecl operator delete(void *Object);
@@ -46,30 +48,6 @@ public:
         Update();
     }
     void Update();                                  // RVA 0x11de70
-};
-
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray();
-};
-
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    TArray(INT InNum) : FArray(InNum, sizeof(T)) {}
-    ~TArray();
 };
 
 // The light of effect 0x16, which also owns three arrays.

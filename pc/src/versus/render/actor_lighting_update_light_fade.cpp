@@ -12,6 +12,7 @@
 #include "../core/mem_stack.h"
 #include "../core/mem_cache.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -36,22 +37,6 @@ template <class T> inline T Max(const T A, const T B)
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void appFree(void *Ptr) { GMalloc->Free(Ptr); }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-};
 
 // ---------------------------------------------------------------------------
 // FMemStack (Core/UnMem.cpp)

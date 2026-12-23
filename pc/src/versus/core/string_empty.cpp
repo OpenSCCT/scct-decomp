@@ -2,22 +2,7 @@
 // FString / FArray helpers from Unreal Engine 2 (Core/UnTemplate.h).
 #include "../build.h"
 #include "memory_allocator.h"
-
-
-class FString {
-public:
-    FString(const FString& Other);                  // RVA 0x4640
-    ~FString();                                     // RVA 0x48b0
-    FString operator+(const TCHAR* Str) const;      // RVA 0x4990
-    FString operator+(const FString& Str) const;
-    const TCHAR* operator*() const { return ArrayNum ? Data : L""; }
-    void Empty();
-
-protected:
-    TCHAR* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
+#include "containers.h"
 
 // RVA 0xca00
 FString FString::operator+(const FString& Str) const

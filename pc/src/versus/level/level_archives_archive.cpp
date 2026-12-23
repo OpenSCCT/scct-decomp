@@ -15,56 +15,20 @@
 #include "../core/memory_allocator.h"
 #include "../core/name.h"
 #include "../core/archive.h"
-
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x119c0
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
-    void Shrink(INT ElementSize)
-    {
-        if (ArrayMax != ArrayNum) {
-            ArrayMax = ArrayNum;
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-    }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-template<class T> class TArray : public FArray
-{
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    void Shrink() { FArray::Shrink(sizeof(T)); }
-};
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_shrink.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_shrink_items.h"
+#include "../core/array_clear.h"
 
 #include "../core/name_table.h"
 #include "../object/object.h"
 
 class FOutputDevice;
 class UClass;
-
 
 FArchive &operator<<(FArchive &Ar, TArray<UObject *> &A);   // RVA 0xf85a0
 
@@ -196,7 +160,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<UObject *> &A)
     if (Ar.ArIsLoading) {
         INT NewNum;
         SerializeIndex(Ar, NewNum);
-        A.Empty(sizeof(UObject *), NewNum);
+        A.FArray::Empty(sizeof(UObject *), NewNum);
         for (INT i = 0; i < NewNum; i++)
             Ar << A(A.FArray::Add(1, sizeof(UObject *)));
     } else {

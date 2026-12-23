@@ -10,20 +10,12 @@
 #include "../../../unreal_types.h"
 #include "../../math/core_math.h"
 #include "../../object/object.h"
+#include "../../level/primitive.h"
 
 class AActor;
 class APawn;
 class APlayerController;
 class USound;
-
-// Engine.Primitive; only the slot used here is named.
-class UPrimitive : public UObject {
-public:
-    virtual void PointCheck();
-    virtual void LineCheck();
-    virtual void GetRenderBoundingBox();
-    virtual FSphere GetRenderBoundingSphere(const AActor *Owner);
-};
 
 class UModel : public UPrimitive {
 public:

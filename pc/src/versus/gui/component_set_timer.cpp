@@ -6,6 +6,8 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
 
 #define RESULT_DECL void *const Result
 
@@ -21,36 +23,6 @@ class UGUIComponent;
 struct FScriptDelegate {
     UObject *Object;
     FName    FunctionName;
-};
-
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Add(INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    ~FString();
-    FString &operator=(const FString &Other);
 };
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);

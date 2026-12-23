@@ -29,7 +29,7 @@ INT FUbiClient::GetAuthState(FString AuthIdText)
 // FUbiClient::AnswerAuthState: answers the CD key service's question about one identity.
 void FUbiClient::AnswerAuthState(INT Unused, const FAuthId *InAuthId)
 {
-    if (State == 3 || State == 1)
+    if (State == UBISTATE_Joined || State == UBISTATE_Joining)
         return;
     INT Answer = 0;
     if (memcmp(InAuthId, &AuthId, sizeof(FAuthId)) == 0) {
@@ -48,7 +48,7 @@ void FUbiClient::AnswerAuthState(INT Unused, const FAuthId *InAuthId)
 // FUbiClient::RefuseCDKey: removes the player whose CD key the service refused.
 void FUbiClient::RefuseCDKey(const FAuthId *InAuthId, INT Reason)
 {
-    if (State != 4)
+    if (State != UBISTATE_Hosting)
         return;
     if (memcmp(InAuthId, &ActivationId, sizeof(FAuthId)) == 0)
         return;
@@ -67,7 +67,7 @@ void FUbiClient::RefuseCDKey(const FAuthId *InAuthId, INT Reason)
                 break;
             }
             const ANSICHAR *Name = appToAnsi(Players(i).Name, 0);
-            UnkFunc_10b3cbc0(Room.GroupId, GetLobbyId(), Name, Text);
+            UnkFunc_10b3cbc0(Room.RoomId, GetLobbyId(), Name, Text);
             Players(i).AuthState = 0;
             return;
         }
@@ -160,34 +160,34 @@ void __stdcall Driver_Status(FCDKeyHeader *Header, INT B, FAuthId *InAuthId, INT
     if (Header->Kind) {
         if (Result == 2) {
             Client->CheckCDKey(InAuthId);
-            if (bOwn) ReportCDKeyError(GUbiClient, 0xa1);
+            if (bOwn) ReportCDKeyError(GUbiClient, EVTGS_CDKEY_ERROR_AUTH_VALIDCDKEY);
             return;
         }
     } else {
         switch (Header->Code) {
         case 1:
-            if (bOwn) ReportCDKeyError(Client, 0x9d);
+            if (bOwn) ReportCDKeyError(Client, EVTGS_CDKEY_ERROR_AUTH_TIMEOUT);
             else Client->RefuseCDKey(InAuthId, 1);
             return;
         case 2:
             if (!Client->DisconnectCDKey(InAuthId)) {
-                if (bOwn) ReportCDKeyError(GUbiClient, 0x9e);
+                if (bOwn) ReportCDKeyError(GUbiClient, EVTGS_CDKEY_ERROR_AUTH_INVALIDCDKEY);
                 else GUbiClient->RefuseCDKey(InAuthId, 3);
             }
             return;
         case 4:
-            if (bOwn) ReportCDKeyError(Client, 0x9e);
+            if (bOwn) ReportCDKeyError(Client, EVTGS_CDKEY_ERROR_AUTH_INVALIDCDKEY);
             else Client->RefuseCDKey(InAuthId, 4);
             return;
         case 5:
             if (!Client->DisconnectCDKey(InAuthId)) {
-                if (bOwn) ReportCDKeyError(GUbiClient, 0x9e);
+                if (bOwn) ReportCDKeyError(GUbiClient, EVTGS_CDKEY_ERROR_AUTH_INVALIDCDKEY);
                 else GUbiClient->RefuseCDKey(InAuthId, 5);
             }
             return;
         }
     }
-    if (bOwn) ReportCDKeyError(Client, 0x9e);
+    if (bOwn) ReportCDKeyError(Client, EVTGS_CDKEY_ERROR_AUTH_INVALIDCDKEY);
     else Client->RefuseCDKey(InAuthId, 2);
 }
 void __stdcall Driver_Question(INT A, FAuthId *InAuthId)

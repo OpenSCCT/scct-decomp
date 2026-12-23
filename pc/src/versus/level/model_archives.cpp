@@ -15,6 +15,8 @@
 #include "../core/archive.h"
 #include "../object/cache_ids.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_count.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -23,28 +25,6 @@ typedef unsigned __int64 QWORD;
 class UObject;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    INT Add(INT Count, INT ElementSize);        // 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    ~TArray();
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-};
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
@@ -82,9 +62,9 @@ FArchive &operator<<(FArchive &Ar, TArray<UnnamedStruct_10a480> &A)
     if (Ar.IsLoading()) {
         INT NewNum;
         Ar << AR_INDEX(NewNum);
-        A.Empty(sizeof(UnnamedStruct_10a480), NewNum);
+        A.FArray::Empty(sizeof(UnnamedStruct_10a480), NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << *new(&((UnnamedStruct_10a480 *)A.Data)[A.Add(1, sizeof(UnnamedStruct_10a480))]) UnnamedStruct_10a480;
+            Ar << *new(&((UnnamedStruct_10a480 *)A.Data)[A.FArray::Add(1, sizeof(UnnamedStruct_10a480))]) UnnamedStruct_10a480;
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)

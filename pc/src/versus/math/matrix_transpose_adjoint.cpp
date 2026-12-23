@@ -8,6 +8,7 @@
 #include "../../unreal_types.h"
 #include "core_math.h"
 #include "../object/object.h"
+#include "../level/primitive.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
@@ -33,22 +34,10 @@ public:
     FMatrix LocalToWorld() const; // 0x9e5b0
 };
 
-class UPrimitive : public UObject
-{
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-FBox BoundingBox;       // 0x28..0x3f
-    FPlane BoundingSphere;  // 0x40..0x4f
-    virtual FBox GetRenderBoundingBox(const AActor *Owner);
-};
-
 class UModel : public UPrimitive
 {
 public:
-    virtual FBox GetRenderBoundingBox(const AActor *Owner);
+    virtual FBox GetCollisionBoundingBox(const AActor *Owner);
 };
 
 // ---------------------------------------------------------------------------
@@ -96,7 +85,7 @@ FPlane FPlane::TransformByUsingAdjointT(const FMatrix &M, const FMatrix &TA) con
 
 // ---------------------------------------------------------------------------
 // RVA 0x141070: UModel::GetRenderBoundingBox
-FBox UModel::GetRenderBoundingBox(const AActor *Owner)
+FBox UModel::GetCollisionBoundingBox(const AActor *Owner)
 {
     return Owner ? BoundingBox.TransformBy(Owner->LocalToWorld()) : BoundingBox;
 }
@@ -235,7 +224,7 @@ void Driver_140f70(const FPlane *P, const FMatrix *M, const FMatrix *TA, FPlane 
 void Driver_141070(void *Mem, const AActor *A, FBox *Out)
 {
     UModel *M = new(Mem) UModel;
-    *Out = M->GetRenderBoundingBox(A);
+    *Out = M->GetCollisionBoundingBox(A);
     FBox B = Out->TransformBy(A->LocalToWorld());
     Escape(&B);
 }

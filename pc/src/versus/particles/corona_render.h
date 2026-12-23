@@ -13,6 +13,9 @@
 #include "../core/output_device.h"
 #include "../engine/engine_globals.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
+#include "../core/array_pop.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -146,34 +149,6 @@ struct FColor {
     FColor(DWORD InColor) { DWColor() = InColor; }
     FColor(const FPlane &P); // 0xf8870
     DWORD &DWColor() { return *(DWORD *)this; }
-};
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-    T Pop()
-    {
-        T Result = (*this)(ArrayNum - 1);
-        Remove(ArrayNum - 1, 1, sizeof(T));
-        return Result;
-    }
 };
 
 class UClass;

@@ -1,12 +1,8 @@
 // live_service_disconnect.cpp -- USXBoxLiveRef::execHandleDisconnectionAtTheEndOfTheMatch
 #include "../game/objects/actor_layout.h"
 #include "../ubi/ubi_globals.h"
+#include "../core/containers.h"
 
-// The array and string members of a script class: the class object supplies their values.
-template<class T> class TArrayNoInit : public TArray<T> {
-};
-class FStringNoInit : public FString {
-};
 #include "sxbox_live_ref.h"
 
 // Set when the server cancelled the match. The name is invented.

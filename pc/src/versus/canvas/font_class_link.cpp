@@ -2,6 +2,7 @@
 //
 // Never a unit of its own. The bodies are the recorded ones.
 #include "font_class.h"
+#include "../core/array_add.h"
 #include <string.h>
 
 // FArray::Empty (versus-vd-4550)

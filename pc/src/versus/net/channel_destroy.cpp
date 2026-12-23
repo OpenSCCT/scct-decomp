@@ -2,17 +2,9 @@
 // Class names are neutral (no vtable label or string names these classes).
 #include "../build.h"
 #include "../../unreal_types.h"
-
+#include "../core/containers.h"
 
 // FArray from Unreal Engine 2; Remove is retail 0x109119c0.
-class FArray
-{
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
 
 // ---------------------------------------------------------------------------
 // RVA 0xdfc20: tear-down of an object registered in an owner's tables.

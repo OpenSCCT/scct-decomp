@@ -6,6 +6,7 @@
 #include "ipdrv_sockets.h"
 #include "../core/core_globals.h"
 #include "../core/output_device.h"
+#include "../engine/url.h"
 
 enum { SPARE_SOCKET_COUNT = 3 };
 
@@ -18,13 +19,6 @@ const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 void Escape(void *);
 
 class FNetworkNotify;
-
-class FURL {
-public:
-    FString Protocol;
-    FString Host;
-    INT     Port;                   // +0x18
-};
 
 class UNetDriver : public UObject {
 public:

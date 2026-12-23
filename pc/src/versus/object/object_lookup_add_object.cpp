@@ -7,31 +7,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "object.h"
-
-
-class FArray
-{
-public:
-	void* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	INT Num() const { return ArrayNum; }
-	INT Add( INT Count, INT ElementSize );                    // 0x44e0
-	void Remove( INT Index, INT Count, INT ElementSize );     // 0x119c0
-};
-template<class T> class TArray : public FArray
-{
-public:
-	T& operator()( INT i ) { return ((T*)Data)[i]; }
-	INT Add( INT Count = 1 ) { return FArray::Add( Count, sizeof(T) ); }
-	void Remove( INT Index, INT Count = 1 ) { FArray::Remove( Index, Count, sizeof(T) ); }
-	T Pop()
-	{
-		T Result = ((T*)Data)[ArrayNum - 1];
-		Remove( ArrayNum - 1 );
-		return Result;
-	}
-};
+#include "../core/containers.h"
+#include "../core/array_remove.h"
+#include "../core/array_pop.h"
 
 class UClass;
 class FStateFrame;

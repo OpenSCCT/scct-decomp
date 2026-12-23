@@ -29,38 +29,39 @@ void FUbiClient::TickRequests()
             FUbiRequest &Request = Requests(i);
             switch (Request.Type) {
             case 0:
-                Owner->NotifyMatchEvent(0x18);
+                Owner->NotifyMatchEvent(EVTLIVE_MATCH_INVALID_MATCH);
                 break;
             case UBIREQ_Ladder:
-                ((TArray<FLadderRow> *)Request.unk_8)->Empty();
-                Owner->NotifyStatEvent(0xa9);
+                ((TArray<FLadderRow> *)Request.Ladder.Rows)->Empty(0);
+                Owner->NotifyStatEvent(EVTGS_STAT_REQUESTFAILED);
                 break;
             case UBIREQ_Standings:
-                RequestStandings(Request.unk_14, Request.unk_8);
+                RequestStandings(Request.Standing.Ladder, Request.Standing.Attempt);
                 break;
             case UBIREQ_CreateRoom:
                 RequestStandings(0, 0);
-                Owner->NotifyMatchEvent(0xa8);
+                Owner->NotifyMatchEvent(EVTGS_MATCH_RESULT_UNAVAILABLE);
                 break;
             case UBIREQ_CreateRoomAnswer:
-                UnkFunc_10b3cb30(Room.GroupId, GetLobbyId());
+                UnkFunc_10b3cb30(Room.RoomId, GetLobbyId());
                 break;
             case UBIREQ_JoinRoom:
-                if ((BYTE)Request.unk_10)
-                    Owner->NotifyMatchEvent(0x14);
+                if (Request.Room.bCreating)
+                    Owner->NotifyMatchEvent(EVTLIVE_MATCH_CREATEFAILED);
                 else
-                    Owner->NotifyMatchEvent(0x18);
+                    Owner->NotifyMatchEvent(EVTLIVE_MATCH_INVALID_MATCH);
                 break;
             case UBIREQ_Group:
-                if (Request.unk_c == 4) {
-                    Owner->NotifyLogonEvent(1);
-                } else if (Request.unk_10 < 3) {
-                    INT Query = Owner->SendGroup((const INT *)Request.unk_14, Request.unk_18, Request.unk_c);
-                    if (Request.unk_8 == Owner->unk_94)
-                        Owner->unk_94 = Query;
+                if (Request.Group.Kind == 4) {
+                    Owner->NotifyLogonEvent(EVTLIVE_LOGON_LOGGEDIN);
+                } else if (Request.Group.Attempt < 3) {
+                    INT Query = Owner->SendGroup(Request.Group.Data, Request.Group.DataCount,
+                        Request.Group.Kind);
+                    if (Request.Group.Query == Owner->SessionQuery)
+                        Owner->SessionQuery = Query;
                     if (Query) {
-                        Request.unk_8 = Query;
-                        Request.unk_10++;
+                        Request.Group.Query = Query;
+                        Request.Group.Attempt++;
                         Requests(i).Timeout = appSeconds() + GRequestRetryDelays[Requests(i).Type];
                         continue;
                     }
@@ -81,5 +82,5 @@ void Driver_TickRequests(FUbiClient *Client)
 void Driver_EmptyRows(TArray<FLadderRow> *Rows, INT *Values)
 {
     Rows[0].Empty(Values[0]);
-    Rows[1].Empty();
+    Rows[1].Empty(0);
 }

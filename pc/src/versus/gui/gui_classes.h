@@ -3,7 +3,7 @@
 #define VERSUS_GUI_GUI_CLASSES_H
 
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "../object/object_unmerged.h"
 #include "../core/array_no_init.h"
 

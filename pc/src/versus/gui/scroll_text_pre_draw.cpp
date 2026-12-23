@@ -2,18 +2,17 @@
 #include "scroll_text_layout.h"
 #include "../core/app_memzero.h"
 
-// Out of line in retail.
+// Kept out of line.
 template<> __declspec(noinline) TArray<FString>::~TArray() { Remove(0, ArrayNum); }
 
-// Puts another text in place of Dest. The name is invented: retail expands it here, taking the
-// address of the string before it passes the text.
+// Puts another text in place of Dest. The name is invented.
 inline FString &ReplaceText(FString &Dest, const FString &Text)
 {
     Dest = Text;
     return Dest;
 }
 
-// The name is invented, as retail expands the function here.
+// The name is invented.
 inline INT AddZeroedItem(TArray<FGUIListElem> &Array, INT Count = 1)
 {
     INT Index = Array.Add(Count);
@@ -35,7 +34,7 @@ void UGUIScrollText::PreDraw(UCanvas *Canvas)
         if (bNewContent || Width != oldWidth) {
             TArray<FString> Lines;
             Canvas->WrapStringToArray(*Content, &Lines, Width, Font, **Separator);
-            Elements.Empty();
+            Elements.Empty(0);
             for (INT i = 0; i < Lines.Num(); i += 2) {
                 Elements.AddZeroed();
                 Elements(i).Item = Lines(i);

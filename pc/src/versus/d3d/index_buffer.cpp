@@ -23,10 +23,11 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
+#include "../lib/directx/d3d8_device.h"
 
 typedef unsigned __int64 QWORD;
-typedef long HRESULT;
-typedef unsigned long ULONG;
 typedef unsigned int UINT;
 
 #pragma pack(push, 4)
@@ -39,87 +40,6 @@ inline void operator delete(void *, void *) {}
 
 void appMemcpy(void *Dest, const void *Src, INT Count); // RVA 0x40a0
 
-enum D3DPOOL { D3DPOOL_DEFAULT = 0, D3DPOOL_MANAGED = 1, D3DPOOL_SYSTEMMEM = 2 };
-#define D3DUSAGE_WRITEONLY          0x00000008L
-#define D3DUSAGE_SOFTWAREPROCESSING 0x00000010L
-#define D3DUSAGE_DYNAMIC            0x00000200L
-#define D3DLOCK_NOOVERWRITE         0x00001000L
-#define D3DLOCK_DISCARD             0x00002000L
-
-struct IDirect3DIndexBuffer8
-{
-    virtual HRESULT __stdcall QueryInterface(void *Riid, void **Obj) = 0;
-    virtual ULONG __stdcall AddRef() = 0;
-    virtual ULONG __stdcall Release() = 0;
-    virtual HRESULT __stdcall GetDevice(void **Device) = 0;
-    virtual HRESULT __stdcall SetPrivateData(void *Guid, const void *Data, DWORD Size, DWORD Flags) = 0;
-    virtual HRESULT __stdcall GetPrivateData(void *Guid, void *Data, DWORD *Size) = 0;
-    virtual HRESULT __stdcall FreePrivateData(void *Guid) = 0;
-    virtual DWORD __stdcall SetPriority(DWORD Priority) = 0;
-    virtual DWORD __stdcall GetPriority() = 0;
-    virtual void __stdcall PreLoad() = 0;
-    virtual INT __stdcall GetType() = 0;
-    virtual HRESULT __stdcall Lock(UINT OffsetToLock, UINT SizeToLock, BYTE **Data, DWORD Flags) = 0;
-    virtual HRESULT __stdcall Unlock() = 0;
-};
-
-struct IDirect3DDevice8
-{
-    virtual HRESULT __stdcall QueryInterface(void *Riid, void **Obj) = 0;
-    virtual ULONG __stdcall AddRef() = 0;
-    virtual ULONG __stdcall Release() = 0;
-    virtual HRESULT __stdcall TestCooperativeLevel() = 0;
-    virtual UINT __stdcall GetAvailableTextureMem() = 0;
-    virtual HRESULT __stdcall ResourceManagerDiscardBytes(DWORD Bytes) = 0;
-    virtual void __stdcall Slot6() = 0;
-    virtual void __stdcall Slot7() = 0;
-    virtual void __stdcall Slot8() = 0;
-    virtual void __stdcall Slot9() = 0;
-    virtual void __stdcall Slot10() = 0;
-    virtual void __stdcall Slot11() = 0;
-    virtual void __stdcall Slot12() = 0;
-    virtual void __stdcall Slot13() = 0;
-    virtual void __stdcall Slot14() = 0;
-    virtual void __stdcall Slot15() = 0;
-    virtual void __stdcall Slot16() = 0;
-    virtual void __stdcall Slot17() = 0;
-    virtual void __stdcall Slot18() = 0;
-    virtual void __stdcall Slot19() = 0;
-    virtual void __stdcall Slot20() = 0;
-    virtual void __stdcall Slot21() = 0;
-    virtual void __stdcall Slot22() = 0;
-    virtual void __stdcall Slot23() = 0;
-    virtual HRESULT __stdcall CreateIndexBuffer(UINT Length, DWORD Usage, D3DFORMAT Format, D3DPOOL Pool, IDirect3DIndexBuffer8 **IndexBuffer) = 0;
-};
-
-// TArray<BYTE>; Empty here frees the storage outright.
-class FArray
-{
-public:
-    INT Add(INT Count, INT ElementSize); // RVA 0x44e0
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-template<class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T *GetData() { return (T *)Data; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Add(INT n = 1) { return FArray::Add(n, sizeof(T)); }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
 
 class FD3DResource;
 
@@ -317,7 +237,7 @@ INT FD3DDynamicIndexBuffer::AddIndices(FIndexBuffer *Indices)
             RenDev->IndexShadow.Add(Max(Size, 0xffff) * 2);
         }
         *(DWORD *)&RenDev->IndexShadow(Size + 1) = 0x3221977;
-        Dest = RenDev->IndexShadow.GetData();
+        Dest = (BYTE *)RenDev->IndexShadow.Data;
     }
 
     Indices->GetContents(Dest);
@@ -329,7 +249,6 @@ INT FD3DDynamicIndexBuffer::AddIndices(FIndexBuffer *Indices)
     Tail = Offset + Size;
     return Offset / 2;
 }
-
 
 // RVA 0x6a970: the scalar deleting destructor (vtable slot 0).
 void *FD3DDynamicIndexBuffer::DeletingDestructor(unsigned int Flags)

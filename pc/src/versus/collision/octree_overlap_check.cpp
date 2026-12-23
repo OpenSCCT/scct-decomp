@@ -1,10 +1,10 @@
 // octree_overlap_check.cpp -- the actors of the collision octree whose boxes meet a box
 #include "level_collision_layout.h"
 
-UBOOL BoxesOverlap(const FBox &A, const FBox &B);  // 0x118110
+UBOOL BoxesOverlap(const FBox &A, const FBox &B);
 INT GetOverlappingChildren(const FOctreeNodeBounds *Bounds, const FBox *Box, INT *Out);
 
-// The cube of a child node (0x118170 is the copy the compiler left out of line)
+// The cube of a child node
 inline FOctreeNodeBounds::FOctreeNodeBounds(const FOctreeNodeBounds &Parent, INT Index)
 {
     HalfExtent = Parent.HalfExtent * 0.5f;

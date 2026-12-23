@@ -4,17 +4,7 @@
 
 #include "element.h"
 #include "points.h"
-
-class FString {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FString(const TCHAR *In);
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
+#include "../core/containers.h"
 
 // FGeometricElement::Log
 void FGeometricElement::Log(FOutputDevice *Out)

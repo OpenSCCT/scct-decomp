@@ -9,8 +9,6 @@
 
 enum {
     MESSAGE_CONNECT_ID = 6,
-    MESSAGE_KEEP_ALIVE = 0x3a,              // guess: sent when nothing was sent for a while
-    MESSAGE_KEYS = 0xdb,                    // guess: read off the uses of this number
     EVENT_UDPCONNECT = 0xed
 };
 
@@ -256,7 +254,7 @@ bool clConnectElem::Update()
             && (unsigned)( Now - LastKeepAlive ) > KeepAliveTime && KeepAliveTime != 0 ) {
             clDataList Data;
             clGSMessage* Message =
-                new clGSMessage( Keys, MESSAGE_KEEP_ALIVE, 0, Sender, Receiver, &Data );
+                new clGSMessage( Keys, MESSAGE_STILL_ALIVE, 0, Sender, Receiver, &Data );
 
             Queue( Message );
             LastKeepAlive = Now;
@@ -462,6 +460,20 @@ clMessage* clConnectElem::ReceiveDatagram()
     return 0;
 }
 
+// clConnectElem::TakeMessage: the next message of the stream, or else a datagram.
+clMessage* clConnectElem::TakeMessage( unsigned char* Source )
+{
+    clMessage* Message;
+
+    *Source = Stream;
+    Message = TakeServiceMessage();
+    if ( Message == 0 ) {
+        *Source = Datagrams;
+        Message = ReceiveDatagram();
+    }
+    return Message;
+}
+
 // clConnectElem::InitializeSecureTransmission: exchanges keys with the other end and waits
 // until both have them.
 bool clConnectElem::InitializeSecureTransmission()
@@ -575,7 +587,10 @@ void clConnectElem::HandleSessionKey( const clDataList* Data )
     UbiSessionKey SessionKey;
 
     Keys->DecryptWithPrivateKey( Input, InputSize, 0, &SessionKey.Size );
-    SessionKey.Bytes = (unsigned char*)UbiAllocate( SessionKey.Size );
+
+    unsigned char* Output = (unsigned char*)UbiAllocate( SessionKey.Size );
+
+    SessionKey.Bytes = Output;
     Keys->DecryptWithPrivateKey( Input, InputSize, SessionKey.Bytes, &SessionKey.Size );
     Keys->SetSessionKey( &SessionKey );
     UbiRelease( SessionKey.Bytes );
@@ -602,4 +617,140 @@ void clConnectElem::SendSessionKey( int Step, const char* Bytes, int Size )
     Body.Add( Bytes, Size );
     Message.Add( Body );
     Send( MESSAGE_KEYS, 8, 2, &Message );
+}
+
+// clConnectElem::ReceiveMessages: decodes every whole message the stream brought.
+// Returns false for bytes that are not a message, an unknown kind or a failed decode.
+bool clConnectElem::ReceiveMessages()
+{
+    unsigned Available = 0;
+
+    for ( ;; ) {
+        if ( Tcp != 0 ) {
+            Available = Tcp->Received.Used;
+        }
+        if ( Available < UBI_SERVICE_HEADER_SIZE ) {
+            break;
+        }
+        if ( Available > UBI_GAME_HEADER_SIZE ) {
+            Available = UBI_GAME_HEADER_SIZE;
+        }
+
+        unsigned char Header[8];
+
+        if ( Tcp != 0 && !Tcp->Received.Peek( Available, (char*)Header ) ) {
+            break;
+        }
+
+        int Size = UbiMessageHeader::GetSize( (UbiMessageHeader*)Header );
+
+        if ( !IsMessageSizeValid( Header, Available ) ) {
+            UbiDebugPrint( "The Message format is not correct\n" );
+            return false;
+        }
+        if ( Tcp != 0 && Tcp->Received.Used < Size ) {
+            break;
+        }
+
+        unsigned char* Bytes = (unsigned char*)UbiAllocate( Size );
+
+        if ( Tcp != 0 && !Tcp->Received.Read( Size, (char*)Bytes ) ) {
+            UbiDebugPrint( "Error: could not read the fifo.\n" );
+            UbiRelease( Bytes );
+            return false;
+        }
+
+        unsigned char Kind = GetMessageKind( Bytes );
+        clMessage* Message = 0;
+
+        switch ( Kind ) {
+        case clMessage::Service:
+            Message = new clGSMessage( Keys );
+            if ( !Message->Decode( Bytes, Size ) ) {
+                UbiDebugPrint( "Error decoding message\n" );
+                UbiRelease( Bytes );
+                delete Message;
+                return false;
+            }
+            break;
+        case clMessage::Game:
+            Message = new clGameMessage( Keys );
+            if ( !Message->Decode( Bytes, Size ) ) {
+                UbiDebugPrint( "Error decoding message\n" );
+                UbiRelease( Bytes );
+                delete Message;
+                return false;
+            }
+            break;
+        case clMessage::EncryptedService:
+            Message = new clGSEncryptMessage( Keys );
+            if ( !Message->Decode( Bytes, Size ) ) {
+                UbiDebugPrint( "Error decoding message\n" );
+                UbiRelease( Bytes );
+                delete Message;
+                return false;
+            }
+            UbiDebugPrint( "Read Encrypted Message\n" );
+            break;
+        }
+        if ( Message == 0 ) {
+            UbiRelease( Bytes );
+            return false;
+        }
+        Incoming.Insert( 0, Message );
+        UbiRelease( Bytes );
+    }
+    return true;
+}
+
+// clConnectElem::QueueGameMessage: a message that may be lost goes as a datagram and takes the
+// place of an older one of its kind; the others go over the stream. The message is enciphered
+// with the keys of this connection and gets its own back.
+bool clConnectElem::QueueGameMessage( clGameMessage* Message )
+{
+    UbiMessageKeys* MessageKeys = Message->Keys;
+    bool bResult = false;
+    UbiMessageKeys* ConnectionKeys = Keys;
+
+    Message->Keys = ConnectionKeys;
+    if ( Message->Priority & UBI_PRIORITY_REPLACE ) {
+        if ( IsDatagramLinkReady() ) {
+            clPointerList<clGameMessage*>::iterator Position = Unsent.begin();
+
+            for ( ; Position != Unsent.end(); ++Position ) {
+                clGameMessage* Older = *Position;
+                bool bSame = Older->Type == Message->Type;
+
+                bSame &= Older->Player == Message->Player;
+                bSame &= Older->Bytes[0] == Message->Bytes[0];
+                // guess: messages of types 2 and 3 carry two more bytes that tell them apart
+                if ( bSame && ( Message->Type == 3 || Message->Type == 2 ) ) {
+                    bSame &= Older->Bytes[1] == Message->Bytes[1]
+                        && Older->Bytes[2] == Message->Bytes[2];
+                }
+                if ( bSame ) {
+                    Unsent.Erase( Position );
+                    break;
+                }
+            }
+
+            clGameMessage* Copy = new clGameMessage( *Message );
+
+            Unsent.push_back( Copy );
+            bResult = true;
+        }
+    } else {
+        Outgoing.Insert( Message->Player, Message );
+        bResult = true;
+    }
+    Message->Keys = MessageKeys;
+    return bResult;
+}
+
+// clConnectElem::GetMessage
+clMessage* clConnectElem::GetMessage()
+{
+    unsigned char Source;
+
+    return TakeMessage( &Source );
 }

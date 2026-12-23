@@ -2,19 +2,11 @@
 // TArray<BYTE> at 0x40 and two WORD fields at 0x4c/0x4e. LTCG: this in EBX.
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "containers.h"
 
 typedef unsigned short WORD;
 
 void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Empty(INT ElementSize, INT Slack);
-};
 
 class FByteArray : public FArray
 {
@@ -22,7 +14,7 @@ public:
     FByteArray &operator=(const FByteArray &Other)
     {
         if (this != &Other) {
-            Empty(sizeof(BYTE), Other.ArrayNum);
+            FArray::Empty(sizeof(BYTE), Other.ArrayNum);
             appMemcpy(Data, Other.Data, Other.ArrayNum * sizeof(BYTE));
             ArrayNum = Other.ArrayNum;
         }

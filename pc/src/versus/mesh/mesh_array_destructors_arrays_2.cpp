@@ -1,45 +1,14 @@
-// Work item 0372: Versus RVA 0xa4060-0xa4306.
-//   0xa4060  destructor of UnnamedClass_A4060 (a UObject subclass; neutral name,
-//            no vtable label identifies it)
-//   0xa4170  TArray<UnnamedElement_2C>::~TArray  (LTCG: this on stack, ret 4)
-//   0xa41e0  TArray<UnnamedElement_2C>::Remove   (LTCG: Index in EDI, this on stack)
-//   0xa4230  constructor of UnnamedStruct_A4230  (LTCG callee takes this in ESI)
-//   0xa4250  TArray<UnnamedElement_5C>::~TArray  (LTCG: this on stack, ret 4)
-//   0xa42c0  TArray<UnnamedElement_5C>::Remove   (LTCG: Index in EDI, this on stack)
+// mesh_array_destructors_arrays_2.cpp -- arrays of animation sequences and of mesh sections
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../object/object_flags.h"
 #include "../object/object_destroy.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
 
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Remove(INT Index, INT Count, INT ElementSize);  // 0x119c0
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1);
-};
-
-// Not inlined in retail (Index in EDI, this on the stack under LTCG).
 template <class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Count)
 {
     for (INT i = Index; i < Index + Count; i++)
@@ -47,8 +16,7 @@ template <class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Co
     FArray::Remove(Index, Count, sizeof(T));
 }
 
-// Element types (neutral names). Their destructors were LTCG-rewritten to take
-// `this` on the stack; they are declared here as __stdcall functions.
+// The elements' destructors.
 struct UnnamedElement_2C;
 struct UnnamedElement_5C;
 // FAKEMATCH: the original is an ordinary member function; the link passes its
@@ -71,9 +39,9 @@ struct UnnamedElement_5C
 // ---------------------------------------------------------------------------
 // 0xa4060: destructor of a UObject subclass (vtable at 0x10c0a6b0).
 
-// Member destructors, LTCG-rewritten to take `this` on the stack.
-// FAKEMATCH: the original is an ordinary member function; the link passes its
-// object on the stack, which __stdcall imitates here.
+// The destructors of the members.
+// FAKEMATCH: the original is an ordinary member function; the link passes its object on the stack,
+// which __stdcall imitates here.
 void __stdcall UnnamedArray_Release(void *Array);            // 0x17bf30
 // FAKEMATCH: the original is an ordinary member function; the link passes its
 // object on the stack, which __stdcall imitates here.
@@ -158,12 +126,7 @@ UnnamedClass_A4060::~UnnamedClass_A4060()
     ConditionalDestroy();
 }
 
-// ---------------------------------------------------------------------------
-// 0xa4230: constructor of UnnamedStruct_A4230 (neutral name). Its member at +4
-// is built by 0x1126e0, which LTCG rewrote to take `this` in ESI; that
-// constructor sets a vtable (0x10c037f4), clears three fields and bumps a
-// 64-bit global counter. Only its shape matters here: it is defined (not
-// inlined) so the link gives it the retail register convention.
+// The section list: its index buffer draws an id from the counter that all render resources share.
 extern void *const UnnamedMember_1126E0_vftable[];
 extern unsigned __int64 UnnamedMember_1126E0_Counter; // 0x10c96930
 #pragma pack(push, 4)
@@ -202,8 +165,7 @@ __declspec(noinline) UnnamedStruct_A4230::UnnamedStruct_A4230()
     Array.ArrayMax = 0;
 }
 
-// ---------------------------------------------------------------------------
-// Scaffolding for the LTCG link, not part of the unit.
+// Scaffolding for the link, not part of the unit.
 void Escape(void *);
 void Driver_a4170(TArray<UnnamedElement_2C> *Array)
 {
@@ -215,8 +177,7 @@ void Driver_a4250(TArray<UnnamedElement_5C> *Array)
     Escape(&GMalloc);
     Array->~TArray();
 }
-// 0xa4230 keeps thiscall in retail (it has callers outside the LTCG set), so
-// the constructor itself is also passed as a link root.
+// The constructor has callers outside the module too, so its address is taken as well.
 UnnamedStruct_A4230 *Driver_a4230(UnnamedStruct_A4230 *Mem)
 {
     return new (Mem) UnnamedStruct_A4230;

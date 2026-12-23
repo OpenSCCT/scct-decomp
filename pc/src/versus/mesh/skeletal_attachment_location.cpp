@@ -4,16 +4,8 @@
 // of the reference skeleton. The function name is inferred from what it does.
 #include "../math/coords_transform.h"
 #include "../core/name.h"
-
-template <class T> class TArray {
-public:
-    T &operator()(INT i) { return Data[i]; }
-    INT Num() const { return ArrayNum; }
-
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
+#include "../core/containers.h"
+#include "skeletal_mesh_records.h"
 
 class AActor;
 class UMeshInstance;
@@ -63,11 +55,6 @@ public:
     BYTE unk_2bc[0x2f0 - 0x2bc];
     DWORD unk_2f0_0 : 12;                                   // 0x2f0
     DWORD bCollideActors : 1;
-};
-
-struct FMeshBone {                                          // 0x40 bytes
-    FName Name;
-    BYTE unk_4[0x3c];
 };
 
 class UMesh {

@@ -10,6 +10,10 @@
 #include "../core/memory_allocator.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_destroy.h"
+#include "../core/array_free.h"
+#include "../core/array_construct.h"
 
 typedef unsigned int size_t;
 
@@ -24,33 +28,6 @@ inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : c + 'A' - '
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
 extern const TCHAR Text_FStringAssign[]; // L"FString::="
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Num() const { return ArrayNum; }
-};
-
-class FString : public FArray
-{
-public:
-    FString() {}
-    FString(INT InCount, const TCHAR *InSrc);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const TCHAR *Other);
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    TCHAR &operator[](INT i) { return ((TCHAR *)Data)[i]; }
-    INT Len() const { return Num() ? Num() - 1 : 0; }
-    FString Left(INT Count) const;
-    FString Right(INT Count) const;
-    FString Caps() const;
-};
 
 #pragma auto_inline(off)
 // 0x4750 (another work item)
@@ -74,13 +51,16 @@ FString &FString::operator=(const TCHAR *Other)
 }
 
 // 0x4af0 (another work item): this in ESI, InCount in EAX.
-TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT Max);
-void FArray_Realloc(FArray *A, INT ElementSize);
-FString::FString(INT InCount, const TCHAR *InSrc)
+extern "C" __declspec(dllimport) TCHAR *__cdecl wcsncpy(TCHAR *Dest, const TCHAR *Src, size_t Count);
+inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
 {
-    ArrayNum = ArrayMax = InCount ? InCount + 1 : 0;
-    Data = 0;
-    FArray_Realloc(this, sizeof(TCHAR));
+    wcsncpy(Dest, Src, MaxLen);
+    Dest[MaxLen - 1] = 0;
+    return Dest;
+}
+__declspec(noinline) FString::FString(INT InCount, const TCHAR *InSrc)
+    : TArray<TCHAR>(InCount ? InCount + 1 : 0)
+{
     if (ArrayNum)
         appStrncpy((TCHAR *)Data, InSrc, InCount + 1);
 }
@@ -96,7 +76,7 @@ FString FString::Caps() const
 {
     FString New(**this);
     for (INT i = 0; i < ArrayNum; i++)
-        New[i] = appToUpper(New[i]);
+        New(i) = appToUpper(New(i));
     return New;
 }
 #pragma auto_inline(on)

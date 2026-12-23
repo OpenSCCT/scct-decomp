@@ -14,49 +14,25 @@
 #include "poly.h"
 #include "../core/file_manager.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+
+// Retail has it in line at every call here.
+template<class T> __forceinline void TArray<T>::Empty()
+{
+    ArrayNum = 0;
+    if (Data) {
+        GMalloc->Free(Data);
+        Data = 0;
+        ArrayMax = 0;
+    }
+}
 
 enum { INDEX_NONE = -1 };
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR *Src);
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
 
-template<class T> class TArray {
-public:
-    T  *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-    __forceinline void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-// The dynamic string; its members are recorded units of their own.
-class FString {
-public:
-    TCHAR *Data;
-    INT    ArrayNum;
-    INT    ArrayMax;
-
-    FString(const TCHAR *Text);
-    FString(const FString &Other);
-    ~FString();
-};
-
-// An output device that keeps what it is given as a string.
-class FStringOutputDevice : public FString, public FOutputDevice {
-public:
-    FStringOutputDevice(const TCHAR *Text);
-    void Serialize(const TCHAR *Text, EName Event);
-};
+#include "../core/string_output_device.h"
 
 class FArchive {
 public:
@@ -216,6 +192,7 @@ public:
 #include "../geometric/geometric_canvas.h"
 
 #include "../geometric/level_index.h"
+#include "../engine/url.h"
 
 // The canvas whose virtual table is at VA 0x10c03f04. Name invented.
 class FLevelGeometricCanvas : public FGeometricCanvas {
@@ -228,13 +205,6 @@ public:
 };
 
 class UNetDriver : public UObject, public FExec {
-};
-
-struct FURL {
-    FString Protocol;
-    FString Host;
-    INT     Port;
-    FString Map;
 };
 
 class ULevel : public UObject {
@@ -261,7 +231,7 @@ public:
     UNetDriver      *NetDriver;
     BYTE             unk_f0[0xf4 - 0xf0];
     FURL             URL;
-    BYTE             unk_11c[0x39e8 - 0x11c];
+    BYTE             unk_138[0x39e8 - 0x138];
     FGeometricIndex  GeometricIndex;
     BYTE             unk_3a3c[0x4ae4 - 0x3a3c];
     UBOOL            bShowLineChecks;           // the last three names are invented

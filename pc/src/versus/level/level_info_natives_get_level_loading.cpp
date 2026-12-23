@@ -9,6 +9,10 @@
 #include "../core/output_device.h"
 #include "../object/stock_class_objects.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_destroy.h"
+#include "../core/array_free.h"
+#include "../core/array_remove.h"
 
 #pragma pack(push, 4)
 
@@ -21,34 +25,6 @@ inline INT appStricmp(const TCHAR* String1, const TCHAR* String2)
 {
     return _wcsicmp(String1, String2);
 }
-
-class FArray
-{
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    INT Num() const { return ArrayNum; }
-    T& operator()(INT i) { return ((T*)Data)[i]; }
-    const T& operator()(INT i) const { return ((T*)Data)[i]; }
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString() {}
-    FString(const FString& Other);          // 0x4640
-    ~FString();                             // 0x48b0
-    FString Right(INT Count) const;         // 0x40310
-    const TCHAR* operator*() const { return Num() ? &(*this)(0) : L""; }
-};
 
 class UClass;
 class ULevel;

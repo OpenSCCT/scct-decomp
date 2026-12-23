@@ -7,15 +7,6 @@
 #define VERSUS_CORE_ARRAY_NO_INIT_H
 
 #include "../../unreal_types.h"
-#include "../../unreal_containers.h"
-
-template<class T> class TArrayNoInit : public TArray<T> {
-public:
-    TArrayNoInit() : TArray<T>(E_NoInit) {}
-
-    // These two belong to TArray, whose version in unreal_containers.h does not have them.
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-};
+#include "containers.h"
 
 #endif

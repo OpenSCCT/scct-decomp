@@ -3,26 +3,13 @@
 #include "../../unreal_types.h"
 #include "../script/script_frame.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../level/primitive.h"
+#include "animation_channel.h"
 
 class AActor;
 class UMeshInstance;
 enum { INDEX_NONE = -1 };
-
-class FArray
-{
-public:
-    INT Add(INT Count, INT ElementSize);
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-};
 
 class UClass : public UObject
 {
@@ -55,27 +42,10 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-// Only the mesh-instance fields accessed by these natives are shown.
-class UPrimitive : public UObject {
-public:
-    BYTE Unknown028[0x50 - 0x28];
-};
 class UMeshInstance : public UPrimitive {};
 class ULodMeshInstance : public UMeshInstance {
 public:
     BYTE Unknown050[0x28];
-};
-
-struct FBoneControl
-{
-    INT BoneIndex;
-    FName BoneName;
-    FRotator Turn;
-    FVector Trans;
-    INT Space;
-    FLOAT RotationAlpha, TranslationAlpha;
-    FLOAT RotationFadeIn, TranslationFadeIn, RotationFadeOut, TranslationFadeOut;
-    UBOOL bTranslationFading, bRotationFading;
 };
 
 typedef char FBoneControl_size[sizeof(FBoneControl) == 0x44 ? 1 : -1];
@@ -143,7 +113,6 @@ void AActor::execSetBoneDirection(FFrame &Stack, RESULT_DECL)
     if (Mesh && Mesh->IsA(USkeletalMesh::StaticClass()))
         ((USkeletalMeshInstance *)Mesh->MeshGetInstance(this))->SetBoneDirection(BoneName, BoneTurn, BoneTrans, Alpha, Space);
 }
-
 
 UBOOL USkeletalMeshInstance::SetBoneLocation(FName BoneName, const FVector &BoneTrans, FLOAT Alpha, FLOAT FadeIn, FLOAT FadeOut)
 {

@@ -1,3 +1,5 @@
+// merc_hud_resources.cpp -- the mercenary's HUD page: the controls it looks up
+
 #include "../build.h"
 #include "../engine/stats_arrays.h"
 #include "player_hud_classes.h"
@@ -11,26 +13,31 @@ TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Source);
 INT appStricmp(const TCHAR *Left, const TCHAR *Right);
 ANSICHAR *appToAnsi(const TCHAR *Source, ANSICHAR *Destination);
 
+// GetContent
 static inline MgmContent *GetContent(MgmChild *Child)
 {
     return Child->Content;
 }
 
+// GetImageContent
 static inline MgmImage *GetImageContent(MgmChild *Child)
 {
     return static_cast<MgmImage *>(GetContent(Child));
 }
 
+// GetTextContent
 static inline MgmText *GetTextContent(MgmChild *Child)
 {
     return static_cast<MgmText *>(GetContent(Child));
 }
 
+// HideChild
 static inline void HideChild(MgmChild *Child)
 {
     Child->Visible = 0;
 }
 
+// MercHud::InitResources
 void MercHud::InitResources()
 {
     if (Controller)

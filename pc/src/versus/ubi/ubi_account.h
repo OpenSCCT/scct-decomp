@@ -10,7 +10,7 @@
 struct FUbiAccount {
     FString Name;
     FString Password;
-    _WORD Flags;                   // bit 0: the password is not kept
+    _WORD Flags;                   // bit 0: the password need not be asked for
 };
 
 #endif

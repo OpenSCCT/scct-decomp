@@ -63,26 +63,12 @@ enum {
 #include "../level/poly.h"
 #include "../core/memory_allocator.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
+#include "projector_uv.h"
+#include "../level/model_vertex.h"
 
 void operator delete(void *Memory);
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
 
 class UClass;
 
@@ -224,10 +210,6 @@ struct FStaticProjectorPoint {
     FLOAT Alpha;
 };
 
-struct FProjectorUV {
-    FLOAT U, V;
-};
-
 struct FStaticProjectorInfo {
     FProjectorRenderInfo *RenderInfo;
     UMaterial *BaseMaterial;
@@ -321,10 +303,6 @@ struct FBspSection {
     DWORD PolyFlags;
     INT iLightMap;
     BYTE unk_2c[0x38 - 0x2c];
-};
-
-struct FVert {
-    SWORD pVertex;
 };
 
 class UModel {

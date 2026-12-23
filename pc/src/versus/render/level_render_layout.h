@@ -59,14 +59,14 @@ struct FLeafLights {
 
 class UModel : public UPrimitive {
 public:
-    BYTE unk_28[0xbc - 0x28];
+    BYTE unk_50[0xbc - 0x50];
     TArray<FLeafLights> LeafLights;
     TArray<AActor *> StaticLights;
 };
 
 class UStaticMesh : public UPrimitive {
 public:
-    BYTE unk_28[0x148 - 0x28];
+    BYTE unk_50[0x148 - 0x50];
     INT unk_148;
 };
 

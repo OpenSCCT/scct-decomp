@@ -3,6 +3,8 @@
 #include "../object/object_unmerged.h"
 #include "../core/array_storage.h"
 #include "../core/app_memzero.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
 
 INT FArray::AddZeroed(INT ElementSize, INT Count)
 {
@@ -10,21 +12,6 @@ INT FArray::AddZeroed(INT ElementSize, INT Count)
     appMemzero(static_cast<BYTE *>(Data) + Index * ElementSize, Count * ElementSize);
     return Index;
 }
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
-
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; ++i)
-            (*this)(i).~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
 
 template<class T> TArray<T>::~TArray() { Remove(0, ArrayNum); }
 

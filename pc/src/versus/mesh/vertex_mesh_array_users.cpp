@@ -2,16 +2,10 @@
 //
 // Never a unit. The program's other objects call these destructors too, which holds them to the
 // ordinary member convention.
+#include "../core/containers.h"
+
 typedef int INT;
 
-class FArray {
-public:
-    ~FArray();
-};
-template <class T> class TArray : public FArray {
-public:
-    ~TArray();
-};
 class FRawIndexBuffer {
 public:
     ~FRawIndexBuffer();

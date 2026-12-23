@@ -3,12 +3,6 @@
 
 extern "C" int __cdecl sprintf( char* Text, const char* Format, ... );
 
-enum {
-    UBI_MESSAGE_ACCEPTED = 0x26,            // guess: both answer another message, whose type is
-    UBI_MESSAGE_REFUSED = 0x27,             // the first of their data
-    UBI_MESSAGE_LOBBY = 0xd1                // guess: wraps the messages of the lobby
-};
-
 // clGSMessage::GetServiceTypeName: a lobby message's type, which has no name, as a number.
 void clGSMessage::GetServiceTypeName( unsigned short OfType, char* Name )
 {
@@ -23,7 +17,7 @@ void clGSMessage::Format( clDataText& Output )
 
     GetTypeName( Type, Name );
     Output << "[" << Name << "] ";
-    if ( Type == UBI_MESSAGE_ACCEPTED || Type == UBI_MESSAGE_REFUSED ) {
+    if ( Type == MESSAGE_SUCCESS || Type == MESSAGE_FAILURE ) {
         unsigned char AnsweredType;
         unsigned short Number;
 
@@ -37,7 +31,7 @@ void clGSMessage::Format( clDataText& Output )
             Values->AppendText( Output );
         }
         Output << "]\n";
-    } else if ( Type == UBI_MESSAGE_LOBBY ) {
+    } else if ( Type == MESSAGE_LOBBY ) {
         bool bFromPlayer = false;
         unsigned short LobbyType;
 
@@ -57,7 +51,7 @@ void clGSMessage::Format( clDataText& Output )
         }
         GetServiceTypeName( LobbyType, Name );
         Output << "[ " << Name << " ";
-        if ( LobbyType == UBI_MESSAGE_ACCEPTED || LobbyType == UBI_MESSAGE_REFUSED ) {
+        if ( LobbyType == MESSAGE_SUCCESS || LobbyType == MESSAGE_FAILURE ) {
             unsigned short AnsweredType;
             clDataList* Answer;
 

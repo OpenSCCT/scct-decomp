@@ -10,7 +10,7 @@ struct FMapListManager {
     void LoadMaps();
 };
 
-// TArray<FGUIListElem>::Empty: out of line in retail
+// TArray<FGUIListElem>::Empty: kept out of line
 template<> __declspec(noinline) void TArray<FGUIListElem>::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
@@ -29,7 +29,7 @@ void UGUIController::execGetMapList(FFrame &Stack, RESULT_DECL)
     FMapListManager *Manager = (FMapListManager *)GGlobalContext->unk_184;
     if (!Manager->Maps.Num())
         Manager->LoadMaps();
-    List->Elements.Empty();
+    List->Elements.Empty(0);
     INT First = List->Elements.AddZeroed(Manager->Maps.Num());
     for (INT i = 0; i < Manager->Maps.Num(); i++)
         List->Elements(First++).Item = Manager->Maps(i);

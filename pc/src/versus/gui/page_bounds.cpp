@@ -15,7 +15,7 @@ public:
     virtual UBOOL PerformInBounds(INT MouseX, INT MouseY);
 };
 
-// 0x159e00: UGUIPage::PerformInBounds: a page answers like any component.
+// UGUIPage::PerformInBounds: a page answers like any component.
 UBOOL UGUIPage::PerformInBounds(INT MouseX, INT MouseY)
 {
     return UGUIComponent::PerformInBounds(MouseX, MouseY);

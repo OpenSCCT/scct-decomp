@@ -2,6 +2,7 @@
 
 #include "text.h"
 #include "file_manager_global.h"
+#include "array_realloc.h"
 
 enum { NAME_SIZE = 64 };
 

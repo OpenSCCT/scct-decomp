@@ -10,14 +10,15 @@ INT *GServerPortLinkAddress = &GServerPort;
 
 // The URL of the travel, read against the last one of the engine.
 void ParseTravelURL(FString *Host, UEngine *Engine, const TCHAR *URL, ETravelType Type);
-UObject *FindTravelDriver(APlayerController *Actor, ULevel *&Level);
-UObject *ConnectTo(FTravelLauncher *Launcher, UObject *Driver, const FString &Host);
+UNetDriver *FindTravelDriver(APlayerController *Actor, ULevel *&Level);
+UNetConnection *ConnectTo(FTravelLauncher *Launcher, UNetDriver *Driver, const FString &Host);
 
 // FTravelLauncher::FTravelLauncher
 // FAKEMATCH: the original (0x184060) has the driver search and the connection in place. The calls
 // to ParseTravelURL, FindTravelDriver and ConnectTo are invented and stand for that code.
 FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItems,
-                                 ETravelType InTravelType, UEngine *InEngine, UBOOL bExtra)
+                                 ETravelType InTravelType, UEngine *InEngine,
+                                 UGameServiceSubsystem *InGameService)
 {
     bOwnNetDriver = 0;
     unk_2d = 0;
@@ -26,7 +27,7 @@ FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItem
     bItems = bInItems;
     TravelType = InTravelType;
     Engine = InEngine;
-    unk_28 = bExtra;
+    GameService = InGameService;
     Actor = InPlayer->Actor;
     Connection = 0;
     bMasterDriver = 0;

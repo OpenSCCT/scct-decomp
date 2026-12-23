@@ -6,12 +6,17 @@
 #ifndef VERSUS_ENGINE_TRAVEL_H
 #define VERSUS_ENGINE_TRAVEL_H
 
+#include "../core/array_free.h"
+#include "../core/array_destroy_plain.h"
+#include "../core/array_remove_plain.h"
+#include "../core/array_empty_all_plain.h"
 #include "../script/core_natives.h"
 #include "../core/memory_allocator.h"
 #include "../object/known_match.h"
 #include "../service/travel_globals.h"
 #include "../core/name.h"
 #include "../ubi/ubi_globals.h"
+#include "../service/travel_classes.h"
 
 double __cdecl appSeconds();
 
@@ -23,8 +28,6 @@ inline void appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
     wcsncpy(Dest, Src, MaxLen);
     Dest[MaxLen - 1] = 0;
 }
-
-enum { TRAVEL_VERSION = 167 };      // both sides send it as "pandoraversion"
 
 // Why travelling failed or what the host answered.
 enum ETravelNotice {
@@ -56,8 +59,6 @@ public:
         ProcessEvent(FindFunctionChecked((EName)NAME_InfoEventLAN), &Parms, 0);
     }
 };
-
-enum ETravelType { TRAVEL_Absolute };
 
 class UTravelChannel {
 public:
@@ -101,8 +102,6 @@ public:
     FOutputDevice &Out() { return *(FOutputDevice *)&OutVtable; }
 };
 
-class FNetworkNotify;
-
 // Engine.NetDriver, as far as travelling uses it.
 class UNetDriver {
 public:
@@ -115,7 +114,7 @@ public:
     virtual void PostEditChange(); virtual void CallFunction(); virtual void ScriptConsoleExec();
     virtual void Register(); virtual void LanguageChange(); virtual void NetDirty();
     virtual void VirtualSlot22(); virtual void LowLevelDestroy(); virtual void LowLevelGetNetworkNumber();
-    virtual UBOOL InitConnect(FNetworkNotify *InNotify, struct FURL &URL, FString &Error); // +0x64
+    virtual UBOOL InitConnect(FNetworkNotify *InNotify, class FURL &URL, FString &Error);  // +0x64
     virtual void InitListen(); virtual void TickFlush();
     virtual void TickDispatch(FLOAT DeltaTime);     // +0x70
 
@@ -123,16 +122,6 @@ public:
     TArray<UNetConnection *> ClientConnections;     // +0x2c
     UNetConnection          *ServerConnection;      // +0x38
     FNetworkNotify          *Notify;                // +0x3c
-};
-
-// Who hears about new connections. Slot names follow what the retail tables hold.
-class FNetworkNotify {
-public:
-    virtual INT NotifyAcceptingConnection();
-    virtual void NotifyAcceptedConnection(UNetConnection *Connection);
-    virtual UBOOL NotifyAcceptingChannel(void *Channel);
-    virtual class ULevel *NotifyGetLevel();
-    virtual void NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text);
 };
 
 class ULevel : public UObject, public FNetworkNotify {
@@ -168,100 +157,6 @@ public:
     virtual void VirtualSlot37();
     virtual void SetClientTravel(UPlayer *Player, const TCHAR *NextURL, UBOOL bItems,
                                  ETravelType TravelType);   // +0x98
-};
-
-// Contacts a host for a player who wants to travel there.
-class FTravelLauncher : public FNetworkNotify {
-public:
-    ULevel            *Level;           // +0x04
-    APlayerController *Actor;           // +0x08
-    UPlayer           *Player;          // +0x0c
-    FString            URL;             // +0x10
-    UBOOL              bItems;          // +0x1c
-    ETravelType        TravelType;      // +0x20
-    UEngine           *Engine;          // +0x24
-    UBOOL              unk_28;          // +0x28
-    bool               bOwnNetDriver;   // +0x2c
-    bool               unk_2d;          // +0x2d
-    DOUBLE             StartTime;       // +0x30
-    bool               bAnswered;       // +0x38
-    UNetConnection    *Connection;      // +0x3c
-    bool               bMasterDriver;   // +0x40
-    UNetDriver        *NetDriver;       // +0x44
-
-    FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItems, ETravelType InTravelType,
-                    UEngine *InEngine, UBOOL bExtra);
-    ~FTravelLauncher();
-    bool Tick(FLOAT DeltaTime);
-    bool ReceivedText(UNetConnection *From, const TCHAR *Text);
-    void Launch(INT Key1, INT Key2);
-};
-
-// An array that gives its storage back. The array of script/core_natives.h has no destructor.
-class FOwnedArray : public FArray {
-public:
-    ~FOwnedArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-};
-
-template <class T> class TOwnedArray : public FOwnedArray {
-public:
-    ~TOwnedArray() { FArray::Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-// What the host announces about itself.
-
-// One player who asked to be let in; 0xc0 bytes.
-struct FTravelRequest {
-    INT    Key1;                    // +0x00
-    INT    Key2;                    // +0x04
-    DOUBLE ExpireTime;              // +0x08
-    TCHAR  Host[16];                // +0x10
-    INT    unk_30;                  // +0x30
-    INT    Port;                    // +0x34
-    INT    Delay;                   // +0x38
-    TCHAR  AuthID[64];              // +0x3c
-    INT    Status;                  // +0xbc
-};
-
-enum {
-    AUTH_Pending = 0,
-    AUTH_Retry = 1,
-    AUTH_Accepted = 2
-};
-
-// Answers the players who ask the host to be let in.
-class FTravelListener : public FNetworkNotify {
-public:
-    INT                         unk_4;      // +0x04
-    bool                        bLetIn;     // +0x08
-    TOwnedArray<FTravelRequest> Requests;   // +0x0c
-
-    FTravelListener(bool bInLetIn);
-    ~FTravelListener();
-    void Tick();
-    bool ReceivedText(const TCHAR *ServerURL, UNetConnection *From, const TCHAR *Text);
-    void Accept(INT Index, UNetConnection *From);
-    void TakeRequest(INT Key1, INT Key2, TCHAR *OutHost, INT *OutPort);
 };
 
 #endif // VERSUS_TRAVEL_H

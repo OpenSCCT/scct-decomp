@@ -1,22 +1,11 @@
 // input_commands.cpp -- what the commands of a key binding do when their key is used
 #include "input_commands.h"
+#include "../engine/interactions.h"
 
 extern "C" double __cdecl fabs(double Value);
 #pragma intrinsic(fabs)
 
 #define appFabs(Value) ((FLOAT)fabs((FLOAT)(Value)))
-
-// The input action of an axis. Its name is invented.
-const INT IST_Axis = 4;
-
-class UInteractionMaster : public UObject {
-public:
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-INT unk_28[2];
-    UObject *Console;                   // 0x30
-};
 
 // The player side of the viewport.
 class UPlayer : public UObject, public FOutputDevice, public FExec {

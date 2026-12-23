@@ -7,6 +7,7 @@
 #include "../../unreal_types.h"
 #include "../core/integer_types.h"
 #include "../render/render_globals.h"
+#include "../core/containers.h"
 
 #define NULL 0
 #define INDEX_NONE (-1)
@@ -144,16 +145,6 @@ struct FStaticMeshMaterial
 {
     UMaterial *Material;                        // +0x00
     BYTE unk_04[0x08];
-};
-
-template<class T> class TArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
 };
 
 class UStaticMesh

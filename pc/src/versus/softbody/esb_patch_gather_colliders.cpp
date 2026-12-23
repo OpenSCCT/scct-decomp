@@ -5,6 +5,7 @@
 #include "../../unreal_types.h"
 #include "../core/mem_mark.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
 
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
@@ -72,26 +73,9 @@ public:
     UBOOL bBlockActors : 1;
 };
 
-class FArray {
-public:
-    INT Add(INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) const { return ((T *)Data)[Index]; }
-    INT AddItem(const T &Item);
-    TArray &operator=(const TArray &Other);
-};
-
 template<class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
-    INT Index = Array.Add(1, sizeof(T));
+    INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
 
@@ -157,14 +141,14 @@ __declspec(noinline) FESBCollider::FESBCollider(AActor *InActor, const FVector &
 }
 template<class T> __declspec(noinline) INT TArray<T>::AddItem(const T &Item)
 {
-    INT Index = Add(1, sizeof(T));
+    INT Index = FArray::Add(1, sizeof(T));
     (*this)(Index) = Item;
     return Index;
 }
 template<class T> __declspec(noinline) TArray<T> &TArray<T>::operator=(const TArray &Other)
 {
     if (this != &Other) {
-        Empty(sizeof(T), Other.ArrayNum);
+        FArray::Empty(sizeof(T), Other.ArrayNum);
         for (INT i = 0; i < Other.ArrayNum; i++)
             new(*this) T(Other(i));
     }

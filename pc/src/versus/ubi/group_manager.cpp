@@ -6,23 +6,23 @@
 // RemoveService and RemoveAllServices, last here, sit between SetServiceReady and Send in the
 // program. In front of OpenService they tell this compiler that clData's constructor throws nothing,
 // which then leaves out a state store that OpenService has. The answer to a failed connection
-// (0x252200), also missing here, does not match yet.
+// is in service_proxy_fail_server.cpp.
 #include "service_proxy.h"
 
 extern "C" char* __cdecl strncpy( char* To, const char* From, unsigned int Count );
-extern "C" int __cdecl strcmp( const char* A, const char* B );
+extern "C" int __cdecl strcmp( const char* Kind, const char* Group );
 
-// ServiceProxy::ServiceProxy: keeps the connection, the handler and the player's credentials
+// ServiceProxy::ServiceProxy: keeps the connection, the handler and the name and version the player logs in with
 ServiceProxy::ServiceProxy( CConnection* InRouter, clProxyHandler* InHandler,
-    const char* InName, const char* InPassword )
+    const char* InName, const char* InVersion )
 {
     Router = InRouter;
     Handler = InHandler;
     LastMember = 0;
     strncpy( Name, InName, 15 );
     Name[15] = 0;
-    strncpy( Password, InPassword, 32 );
-    Password[32] = 0;
+    strncpy( Version, InVersion, 32 );
+    Version[32] = 0;
 }
 
 // ServiceProxy::~ServiceProxy: closes every server and drops the waiting messages
@@ -53,7 +53,8 @@ bool ServiceProxy::IsReady()
 }
 
 // ServiceProxy::FindServerOf: the server a service is in, or zero
-unsigned short ServiceProxy::FindServerOf( const char* Name, unsigned short A, unsigned short B )
+unsigned short ServiceProxy::FindServerOf( const char* Name, unsigned short Kind,
+    unsigned short Group )
 {
     ServiceServerMap::iterator Server = Servers.begin();
 
@@ -61,8 +62,8 @@ unsigned short ServiceProxy::FindServerOf( const char* Name, unsigned short A, u
         ServiceMemberMap::iterator Member = ( *Server ).second.Members.begin();
 
         while ( Member != ( *Server ).second.Members.end() ) {
-            if ( strcmp( ( *Member ).second.Name, Name ) == 0 && ( *Member ).second.unk_24 == A
-                && ( *Member ).second.unk_26 == B ) {
+            if ( strcmp( ( *Member ).second.Name, Name ) == 0 && ( *Member ).second.Kind == Kind
+                && ( *Member ).second.Group == Group ) {
                 return ( *Server ).first;
             }
             ++Member;
@@ -73,8 +74,8 @@ unsigned short ServiceProxy::FindServerOf( const char* Name, unsigned short A, u
 }
 
 // ServiceProxy::FindActiveServerOf: the same, among connecting and connected servers
-unsigned short ServiceProxy::FindActiveServerOf( const char* Name, unsigned short A,
-    unsigned short B )
+unsigned short ServiceProxy::FindActiveServerOf( const char* Name, unsigned short Kind,
+    unsigned short Group )
 {
     ServiceServerMap::iterator Server = Servers.begin();
 
@@ -83,8 +84,8 @@ unsigned short ServiceProxy::FindActiveServerOf( const char* Name, unsigned shor
             ServiceMemberMap::iterator Member = ( *Server ).second.Members.begin();
 
             while ( Member != ( *Server ).second.Members.end() ) {
-                if ( strcmp( ( *Member ).second.Name, Name ) == 0 && ( *Member ).second.unk_24 == A
-                    && ( *Member ).second.unk_26 == B ) {
+                if ( strcmp( ( *Member ).second.Name, Name ) == 0 && ( *Member ).second.Kind == Kind
+                    && ( *Member ).second.Group == Group ) {
                     return ( *Server ).first;
                 }
                 ++Member;
@@ -97,7 +98,7 @@ unsigned short ServiceProxy::FindActiveServerOf( const char* Name, unsigned shor
 
 // ServiceProxy::FindService: a service's number in its server, or zero
 unsigned short ServiceProxy::FindService( unsigned short Server, const char* Name,
-    unsigned short A, unsigned short B )
+    unsigned short Kind, unsigned short Group )
 {
     ServiceServerMap::iterator Found = Servers.find( Server );
 
@@ -105,8 +106,8 @@ unsigned short ServiceProxy::FindService( unsigned short Server, const char* Nam
         ServiceMemberMap::iterator Member = ( *Found ).second.Members.begin();
 
         while ( Member != ( *Found ).second.Members.end() ) {
-            if ( strcmp( ( *Member ).second.Name, Name ) == 0 && ( *Member ).second.unk_24 == A
-                && ( *Member ).second.unk_26 == B ) {
+            if ( strcmp( ( *Member ).second.Name, Name ) == 0 && ( *Member ).second.Kind == Kind
+                && ( *Member ).second.Group == Group ) {
                 return ( *Member ).first;
             }
             ++Member;
@@ -190,20 +191,20 @@ bool ServiceProxy::RemoveAllServers()
 }
 
 // ServiceProxy::AddService: gives a new service the next number; false when it is known
-bool ServiceProxy::AddService( unsigned short Server, const char* Name, int, unsigned short A,
-    unsigned short B )
+bool ServiceProxy::AddService( unsigned short Server, const char* Name, int, unsigned short Kind,
+    unsigned short Group )
 {
     ServiceServerMap::iterator Found = Servers.find( Server );
 
     if ( Found == Servers.end() ) {
         return false;
     }
-    if ( FindService( Server, Name, A, B ) != 0 ) {
+    if ( FindService( Server, Name, Kind, Group ) != 0 ) {
         return false;
     }
 
     unsigned short Member = ++LastMember;
-    ServiceMember Added( Name, A, B );
+    ServiceMember Added( Name, Kind, Group );
 
     ( *Found ).second.Members.insert( _STL::pair<const unsigned short, ServiceMember>( Member,
         Added ) );
@@ -211,9 +212,9 @@ bool ServiceProxy::AddService( unsigned short Server, const char* Name, int, uns
 }
 
 // ServiceProxy::IsConnected
-bool ServiceProxy::IsConnected( const char* Name, unsigned short A, unsigned short B )
+bool ServiceProxy::IsConnected( const char* Name, unsigned short Kind, unsigned short Group )
 {
-    unsigned short Server = FindActiveServerOf( Name, A, B );
+    unsigned short Server = FindActiveServerOf( Name, Kind, Group );
 
     if ( Server == 0 ) {
         return false;
@@ -225,7 +226,7 @@ bool ServiceProxy::IsConnected( const char* Name, unsigned short A, unsigned sho
         return false;
     }
 
-    unsigned short Member = FindService( Server, Name, A, B );
+    unsigned short Member = FindService( Server, Name, Kind, Group );
 
     if ( Member == 0 ) {
         return false;
@@ -258,10 +259,10 @@ bool ServiceProxy::SetServiceReady( unsigned short Server, unsigned short Member
 }
 
 // ServiceProxy::Send: sends a message to the server a service is in
-int ServiceProxy::Send( const char* Name, unsigned short A, unsigned short B,
+int ServiceProxy::Send( const char* Name, unsigned short Kind, unsigned short Group,
     unsigned short Type, clDataList* Data )
 {
-    unsigned short Server = FindActiveServerOf( Name, A, B );
+    unsigned short Server = FindActiveServerOf( Name, Kind, Group );
 
     if ( Server == 0 ) {
         return 0;
@@ -276,10 +277,10 @@ int ServiceProxy::Send( const char* Name, unsigned short A, unsigned short B,
 }
 
 // ServiceProxy::Receive: runs the connection of a service's server and sends what waits
-bool ServiceProxy::Receive( const char* Name, unsigned short A, unsigned short B,
+bool ServiceProxy::Receive( const char* Name, unsigned short Kind, unsigned short Group,
     int Milliseconds )
 {
-    unsigned short Server = FindActiveServerOf( Name, A, B );
+    unsigned short Server = FindActiveServerOf( Name, Kind, Group );
 
     if ( Server == 0 ) {
         return false;
@@ -303,12 +304,12 @@ bool ServiceProxy::Receive( const char* Name, unsigned short A, unsigned short B
 }
 
 // ServiceProxy::OpenService: asks for the server a service is in, or reports it when connected
-bool ServiceProxy::OpenService( const char* Name, unsigned short A, unsigned short B )
+bool ServiceProxy::OpenService( const char* Name, unsigned short Kind, unsigned short Group )
 {
-    unsigned short Server = FindServerOf( Name, A, B );
+    unsigned short Server = FindServerOf( Name, Kind, Group );
 
     if ( Server == 0 ) {
-        FailService( Name, A, B );
+        FailService( Name, Kind, Group );
         return false;
     }
 
@@ -324,12 +325,12 @@ bool ServiceProxy::OpenService( const char* Name, unsigned short A, unsigned sho
         Details.Add( Server );
         Data.Add( 2 );
         Data.Add( Details );
-        if ( !Router->Send( 0xcc, 1, &Data ) ) {
+        if ( !Router->Send( MESSAGE_SERVICE, 1, &Data ) ) {
             return false;
         }
         ( *Found ).second.State = 1;
     }
-    ( *Found ).second.OwnMember = FindService( Server, Name, A, B );
+    ( *Found ).second.OwnMember = FindService( Server, Name, Kind, Group );
     SetServiceReady( Server, ( *Found ).second.OwnMember );
     if ( ( *Found ).second.State == 2 ) {
         clDataList Details;
@@ -337,16 +338,16 @@ bool ServiceProxy::OpenService( const char* Name, unsigned short A, unsigned sho
         clDataList Data;
 
         Details.Add( Server );
-        Reply.Add( 0x4d );
+        Reply.Add( MESSAGE_LOGIN_WAIT_MODULE );
         Reply.Add( Details );
-        Data.Add( 0x26 );
+        Data.Add( MESSAGE_SUCCESS );
         Data.Add( Reply );
-        Queue( 2, Server, 0xcc, Data );
+        Queue( 2, Server, MESSAGE_SERVICE, Data );
     }
     return true;
 }
 
-// ServiceProxy::OpenServer: sends the player's credentials to a server
+// ServiceProxy::OpenServer: sends the name and version the player logs in with to a server
 bool ServiceProxy::OpenServer( unsigned short Server )
 {
     ServiceServerMap::iterator Found = Servers.find( Server );
@@ -354,21 +355,21 @@ bool ServiceProxy::OpenServer( unsigned short Server )
     if ( Found == Servers.end() ) {
         return false;
     }
-    return ( *Found ).second.Connection->Login( Name, Password );
+    return ( *Found ).second.Connection->Login( Name, Version );
 }
 
 // ServiceProxy::FailService: queues the answer to a join no server fits
-bool ServiceProxy::FailService( const char* Name, unsigned short A, unsigned short B )
+bool ServiceProxy::FailService( const char* Name, unsigned short Kind, unsigned short Group )
 {
     clDataList Details;
     clDataList Data;
 
     Details.Add( Name );
-    Details.Add( A );
-    Details.Add( B );
-    Data.Add( 0xc8 );
+    Details.Add( Kind );
+    Details.Add( Group );
+    Data.Add( MESSAGE_SERVICE_READY );
     Data.Add( Details );
-    Queue( 2, 0, 0xcc, Data );
+    Queue( 2, 0, MESSAGE_SERVICE, Data );
     return true;
 }
 
@@ -475,15 +476,15 @@ CCurMessage* ServiceProxy::TakeMessage()
 }
 
 // ServiceProxy::CloseService: removes a service and closes the server it leaves empty
-void ServiceProxy::CloseService( const char* Name, unsigned short A, unsigned short B )
+void ServiceProxy::CloseService( const char* Name, unsigned short Kind, unsigned short Group )
 {
-    unsigned short Server = FindActiveServerOf( Name, A, B );
+    unsigned short Server = FindActiveServerOf( Name, Kind, Group );
 
     if ( Server != 0 ) {
         ServiceServerMap::iterator Found = Servers.find( Server );
 
         if ( Found != Servers.end() ) {
-            unsigned short Member = FindService( Server, Name, A, B );
+            unsigned short Member = FindService( Server, Name, Kind, Group );
 
             if ( Member != 0 ) {
                 RemoveService( Server, Member, false );
@@ -516,15 +517,6 @@ void ServiceProxy::CloseAll()
     }
 }
 
-// ServiceProxy::Clear: closes and forgets everything
-void ServiceProxy::Clear()
-{
-    CloseAll();
-    RemoveAllServers();
-    ClearOutgoing();
-    ClearIncoming();
-}
-
 // ServiceProxy::RemoveService: forgets a service and, when asked, queues a notice of it
 bool ServiceProxy::RemoveService( unsigned short Server, unsigned short Member, bool bNotify )
 {
@@ -539,11 +531,11 @@ bool ServiceProxy::RemoveService( unsigned short Server, unsigned short Member, 
                 clDataList Data;
 
                 Details.Add( ( *Entry ).second.Name );
-                Details.Add( ( *Entry ).second.unk_24 );
-                Details.Add( ( *Entry ).second.unk_26 );
-                Data.Add( 0xc9 );
+                Details.Add( ( *Entry ).second.Kind );
+                Details.Add( ( *Entry ).second.Group );
+                Data.Add( MESSAGE_SERVICE_LOST );
                 Data.Add( Details );
-                Queue( 2, Server, 0xcc, Data );
+                Queue( 2, Server, MESSAGE_SERVICE, Data );
             }
             ( *Found ).second.Members.erase( Entry );
             return true;
@@ -569,11 +561,11 @@ bool ServiceProxy::RemoveAllServices( unsigned short Server, bool bNotify )
             clDataList Data;
 
             Details.Add( ( *Entry ).second.Name );
-            Details.Add( ( *Entry ).second.unk_24 );
-            Details.Add( ( *Entry ).second.unk_26 );
-            Data.Add( 0xc9 );
+            Details.Add( ( *Entry ).second.Kind );
+            Details.Add( ( *Entry ).second.Group );
+            Data.Add( MESSAGE_SERVICE_LOST );
             Data.Add( Details );
-            Queue( 2, Server, 0xcc, Data );
+            Queue( 2, Server, MESSAGE_SERVICE, Data );
         }
         ( *Found ).second.Members.erase( Entry++ );
     }

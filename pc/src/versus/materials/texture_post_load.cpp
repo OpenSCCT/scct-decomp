@@ -6,6 +6,7 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 // UObject::PostLoad
 inline void UObject::PostLoad()
@@ -21,14 +22,6 @@ class UClass;
 class FOutputDevice;
 
 DOUBLE appSeconds();
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);
-};
 
 inline void *operator new(unsigned int Size, FArray &Array)
 {

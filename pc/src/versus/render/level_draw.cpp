@@ -11,6 +11,7 @@
 #include "../engine/viewport_types.h"
 #include "../core/mem_stack_includes.h"
 #include "projector_batch.h"
+#include "../object/subsystem.h"
 
 struct FBspSection {
     BYTE unk_00[0x20];
@@ -50,12 +51,6 @@ struct FTranslucentListNode {
     FTranslucentListNode *Next;
 };
 
-class USubsystem : public UObject
-{
-  public:
-    virtual ~USubsystem();
-    virtual void Tick(FLOAT DeltaTime);
-};
 class UEngine : public USubsystem
 {
   public:

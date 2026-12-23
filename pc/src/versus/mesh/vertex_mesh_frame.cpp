@@ -1,4 +1,5 @@
 // vertex_mesh_frame.cpp -- the current animation frame of a vertex mesh instance
+#include "../core/array_empty_all_plain.h"
 #include "vertex_mesh_frame.h"
 
 // FAKEMATCH: the original is FVector::operator+=. Without the copy of the sum that the operator returns,
@@ -131,7 +132,7 @@ void UVertMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, FVec
         }
     } else {
         for (INT i = 0; i < Mesh->Wedges.Num(); i++) {
-            INT Index = Mesh->Wedges(i).VertexIndex;
+            INT Index = Mesh->Wedges(i).iVertex;
             if (Index < NumVerts) {
                 FStreamVertex *Vertex = (FStreamVertex *)ResultVerts;
                 Vertex->Position = Verts[Index];

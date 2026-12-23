@@ -1,5 +1,7 @@
 #include "../build.h"
 #include "memory_allocator.h"
+#include "containers.h"
+#include "array_construct.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
@@ -7,44 +9,6 @@ void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
 inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 inline TCHAR *appStrcpy(TCHAR *D, const TCHAR *S) { return wcscpy(D, S); }
-
-class FArray
-{
-public:
-    FArray(INT InNum, INT ElementSize)
-        : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray();
-    INT Add(INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray(INT InNum) : FArray(InNum, sizeof(T)) {}
-    ~TArray();
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator+=(const TCHAR *Str);
-
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 FString::FString(const FString &Other)
     : TArray<TCHAR>(Other.ArrayNum)
@@ -94,12 +58,12 @@ FString &FString::operator+=(const TCHAR *Str)
         INT Len = appStrlen(Str);
         if (Num)
         {
-            Add(Len, sizeof(TCHAR));
+            FArray::Add(Len, sizeof(TCHAR));
             appStrcpy((TCHAR *)Data + Num - 1, Str);
         }
         else
         {
-            Add(Len + 1, sizeof(TCHAR));
+            FArray::Add(Len + 1, sizeof(TCHAR));
             appStrcpy((TCHAR *)Data, Str);
         }
     }

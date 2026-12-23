@@ -1,6 +1,7 @@
 // splayer_controller.cpp -- the per-frame work of the game's player controller
 #include "tick_layout.h"
 #include "../../service/travel_globals.h"
+#include "../../service/travel_classes.h"
 
 #define GLOBAL_ID_SIZE 16
 
@@ -13,14 +14,6 @@ enum { LANINFO_ServerReady = 0, LANINFO_ClientReady = 1, LANINFO_OtherReady = 2 
 class UTravelNotify : public UObject {
 public:
     void eventInfoEventLAN(BYTE Info);
-};
-
-// The host's side of travelling, as in engine/travel.h
-class FTravelListener {
-public:
-    INT  unk_0;
-    INT  unk_4;
-    bool bLetIn;
 };
 
 struct FGlobalFlags {

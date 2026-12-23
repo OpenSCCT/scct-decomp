@@ -4,6 +4,7 @@
 // super-class chain. The names in this file are invented.
 #include "class_primes.h"
 #include "../core/core_globals.h"
+#include "../core/array_remove.h"
 
 extern "C" __declspec(dllimport) void __cdecl qsort(
     void *Base, unsigned int Count, unsigned int Size,

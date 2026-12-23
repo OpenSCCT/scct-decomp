@@ -12,6 +12,11 @@
 #include "../core/name.h"
 #include "../object/object.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
+#include "../level/primitive.h"
+#include "mesh_animation_data.h"
+#include "lod_mesh_records.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -22,55 +27,6 @@ inline INT appFloor(FLOAT Value) { return (INT)floor(Value); }
 // The engine packs its structures to four bytes.
 #pragma pack(push, 4)
 
-class FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);                    // 0x44e0
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-// A vertex packed into four bytes.
-struct FMeshVert {
-    INT X : 11;
-    INT Y : 11;
-    INT Z : 10;
-
-    FVector Vector() const { return FVector(X, Y, Z); }
-};
-
-// A vertex normal packed into four bytes, each component offset by 512.
-struct FMeshNorm {
-    DWORD X : 10;
-    DWORD Y : 10;
-    DWORD Z : 10;
-};
-
-// One corner of a triangle.
-struct FMeshWedge {
-    _WORD VertexIndex;
-    FLOAT U;
-    FLOAT V;
-};
-
 // One vertex of a vertex stream.
 struct FStreamVertex {
     FVector Position;
@@ -79,29 +35,8 @@ struct FStreamVertex {
     FLOAT V;
 };
 
-struct FMeshAnimSeq {
-    FName Name;
-    BYTE unk_4[0x10 - 0x4];
-    INT StartFrame;
-    INT NumFrames;
-};
-
 class AActor;
 class FLevelSceneNode;
-
-class UPrimitive : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-
-    BYTE unk_28[0x50 - 0x28];
-};
 
 class UMesh : public UPrimitive {
 public:

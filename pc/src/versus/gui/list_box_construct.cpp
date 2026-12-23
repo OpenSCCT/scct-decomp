@@ -1,8 +1,6 @@
 // list_box_construct.cpp -- UmoListEditBox_GameMode::InternalConstructor
 //
-// No constructor in this chain does more than install its table. The compiler expands them until its
-// limit for nested inline calls is reached: FUnknown's, the ninth, stays a call, and its body is
-// emitted here.
+// The base constructors down to FUnknown's are expanded here.
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/unknown.h"

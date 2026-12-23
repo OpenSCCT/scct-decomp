@@ -6518,7 +6518,7 @@
     },
     "match": {
       "bytes_sha256": "9f1d7e6a832359ab36da75848f2de78339d09be53d4dd29e223c0aaca2186131",
-      "inputs_sha256": "464f13941f928bef24b85101061f1a3f34cba17a9b06c69483034b4a1af48042"
+      "inputs_sha256": "a25f7e84f53071bc4c86922b4d39712ebea2b51dd742a3ab88f5ef486d955a62"
     }
   },
   {
@@ -6543,7 +6543,7 @@
     },
     "match": {
       "bytes_sha256": "f6f2cec27305bb60c598c577e93cdd1c075209b6ee11b7c6337e99b699177818",
-      "inputs_sha256": "4c2eb0456399411de0ebdafc6b0e2688ffb0fc9f1149fc54bf8109ea6f5a32b6"
+      "inputs_sha256": "0d83fac019a614d4074082773b4b2056d407e671308d6c9f1cfa5a78b4e8bbd8"
     }
   },
   {
@@ -6568,7 +6568,7 @@
     },
     "match": {
       "bytes_sha256": "58367ffa2a0179375018fa0f5c26da24391e42ebe0ed8fdda35a21fc7bdc396f",
-      "inputs_sha256": "45ba569e8a2197059d07e10034db87faf13807c93c91e71df26a6ec72186298e"
+      "inputs_sha256": "317867fa22eeb2ab6581c03542dc5b74bd2586748ee797fc8c9e54721c00e8b8"
     }
   },
   {
@@ -12305,18 +12305,21 @@
     "offset": 2650536,
     "size": 344,
     "inputs": [
-      "src/versus/lib/d3dx/trace.cpp",
+      "src/versus/lib/d3dx/shader_assembler.cpp",
+      "src/versus/lib/d3dx/shader_assembler.h",
+      "src/versus/lib/d3dx/stacks.h",
+      "src/versus/lib/d3dx/buffer.h",
+      "src/versus/core/windows_iunknown.h",
+      "src/campaign_import_GUID.h",
+      "src/campaign_import_HRESULT.h",
       "src/versus/lib/unicows/windows_dispatch_types.h",
+      "src/versus/core/windows_result_codes.h",
       "src/versus/window/message_box.h"
     ],
     "rebuilt_symbol": "_DXTraceW@20",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O1 /Gy /Oi /c /Folocal/trace_70soi.obj src/versus/lib/d3dx/trace.cpp",
+    "build_command": "cl /nologo /O1 /Gy /Oi /c /Folocal/shader_assembler_70soi.obj src/versus/lib/d3dx/shader_assembler.cpp",
     "identification": "DXTraceW of dxerr8.lib: name and argument order from the known symbol _DXTraceW@20, its format strings and its message box text; the error-name helper it calls is the recorded 0x28481a",
-    "system_headers": {
-      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
-      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
-    },
     "link_bindings": {
       "__chkstk": {
         "va": 280509024,
@@ -12381,7 +12384,15 @@
     },
     "match": {
       "bytes_sha256": "18f706727ef36db70ffc3476c1adcf686274f60a978c2f0d88963ce070222611",
-      "inputs_sha256": "be1071a125b532973df35c4aa209015e3b4deb050a6a2039ba082f4335102713"
+      "inputs_sha256": "0664b44db75caa957e1c0e0c96f388d47a8cee07f8c1afcba499743b0d7666b7"
+    },
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
     }
   },
   {
@@ -16898,7 +16909,8 @@
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
       "src/versus/lib/unicows/windows_dispatch_types.h",
-      "src/versus/core/windows_result_codes.h"
+      "src/versus/core/windows_result_codes.h",
+      "src/versus/window/message_box.h"
     ],
     "rebuilt_symbol": "??0CShaderAssembler@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -16913,7 +16925,7 @@
       "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
     },
     "link_bindings": {
-      "$L2338": {
+      "$L2386": {
         "va": 280796884,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -16949,7 +16961,7 @@
     },
     "match": {
       "bytes_sha256": "c50906ff9718aaca7a9993dc65f07bc59670e4933aaaee71b5c422c30ce144b1",
-      "inputs_sha256": "37ccdb8c6d3f217390005e7d765afe8c101a3a8c2aee515e793f94cddacc10cf"
+      "inputs_sha256": "988b812add8b2208141ee8d5146a523f39207fa9a0cc7efb15c3b249ed50843c"
     }
   },
   {
@@ -16965,7 +16977,8 @@
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
       "src/versus/lib/unicows/windows_dispatch_types.h",
-      "src/versus/core/windows_result_codes.h"
+      "src/versus/core/windows_result_codes.h",
+      "src/versus/window/message_box.h"
     ],
     "rebuilt_symbol": "??1CShaderAssembler@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -16980,7 +16993,7 @@
       "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
     },
     "link_bindings": {
-      "$L2356": {
+      "$L2404": {
         "va": 280796884,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -17012,7 +17025,7 @@
     },
     "match": {
       "bytes_sha256": "fcb7f2834b4b27ca24e096e9a276717bc3fed3f32a1fbe3ed76f2ffd0e26e2b3",
-      "inputs_sha256": "0371be6ce2fc32a08f7eaadeeb6eae34f8cb2ec99bbc8a328094464fe5183cdf"
+      "inputs_sha256": "9ad04cfdfe7b163c38007cde9da18104716e7e986e6eeae202c2ab3c947634b6"
     }
   },
   {
@@ -17028,7 +17041,8 @@
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
       "src/versus/lib/unicows/windows_dispatch_types.h",
-      "src/versus/core/windows_result_codes.h"
+      "src/versus/core/windows_result_codes.h",
+      "src/versus/window/message_box.h"
     ],
     "rebuilt_symbol": "?Error@CShaderAssembler@@SAXPAV1@PBDZZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17071,7 +17085,7 @@
     },
     "match": {
       "bytes_sha256": "7c975db3344472bc421a710b105d70ab364ff794f3b4ad1db344cb71f01855ab",
-      "inputs_sha256": "f30d9311bb3be47b2e05675cb5be88bd5d7794566ffbbac3f3e5974d5bba8c0f"
+      "inputs_sha256": "0dc24dc3193d995aa6f0f297bb61bc36e3ad6b9a69dcc62da9848780e00da8a1"
     }
   },
   {
@@ -17360,7 +17374,8 @@
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
       "src/versus/lib/unicows/windows_dispatch_types.h",
-      "src/versus/core/windows_result_codes.h"
+      "src/versus/core/windows_result_codes.h",
+      "src/versus/window/message_box.h"
     ],
     "rebuilt_symbol": "?GetWriteMask@CShaderAssembler@@QAEKPBD@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17395,7 +17410,7 @@
     },
     "match": {
       "bytes_sha256": "56d75627f0029a439bd056ff13f4fc21bc63103d655f2e3f34f799ed40aff204",
-      "inputs_sha256": "968b7fbe79b127abababf44b944d47354cd58d3133f71ed1646ad67b382ac916"
+      "inputs_sha256": "cd72b740c147c06a2653bc158542fd7512dc2ce91500fb385e00ce8969c1b470"
     }
   },
   {
@@ -17411,7 +17426,8 @@
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
       "src/versus/lib/unicows/windows_dispatch_types.h",
-      "src/versus/core/windows_result_codes.h"
+      "src/versus/core/windows_result_codes.h",
+      "src/versus/window/message_box.h"
     ],
     "rebuilt_symbol": "?GetSwizzle@CShaderAssembler@@QAEKPBD@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17446,7 +17462,7 @@
     },
     "match": {
       "bytes_sha256": "2fd6857a753f12f757c5496d2507eec4c8dd8e9283f6f4c48c341df453eb428f",
-      "inputs_sha256": "8574f580ef457ba0df971195cd95a87b04daca16e672dc783ad3c49a86dde3fc"
+      "inputs_sha256": "41822e01ab71dbe1ebd921492fb1c076d299ce7061abbf39a35586f7f346ec88"
     }
   },
   {
@@ -17462,7 +17478,8 @@
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
       "src/versus/lib/unicows/windows_dispatch_types.h",
-      "src/versus/core/windows_result_codes.h"
+      "src/versus/core/windows_result_codes.h",
+      "src/versus/window/message_box.h"
     ],
     "rebuilt_symbol": "?GetRegister@CShaderAssembler@@QAEKPADKH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17585,7 +17602,7 @@
     },
     "match": {
       "bytes_sha256": "6abb64f069fcf39b7719fc983eb8e9255f7d7ff72a4745d7dd85e8c4eec609fc",
-      "inputs_sha256": "af931183d1cedb59ee2437ca2714d985064e9ea885669e490d416db7078e7305"
+      "inputs_sha256": "9490f25be2768d8d0524093e455cab1e63633844766b5dc710becd6f8897e30e"
     }
   },
   {
@@ -17601,7 +17618,8 @@
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
       "src/versus/lib/unicows/windows_dispatch_types.h",
-      "src/versus/core/windows_result_codes.h"
+      "src/versus/core/windows_result_codes.h",
+      "src/versus/window/message_box.h"
     ],
     "rebuilt_symbol": "?DefineConstant@CShaderAssembler@@QAEXKPBK@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17640,7 +17658,7 @@
     },
     "match": {
       "bytes_sha256": "6b2c97ec5f1bc979e01dbf7824dbb24063dc1caf531ae13ad1f274e9134fab49",
-      "inputs_sha256": "4f08422314bcd06ecd6983fb952717c86a1ae2192f6df8a6da7c6ec49f45f421"
+      "inputs_sha256": "13625c88d9afa03e9e892db98ba2ded96b5d6b984330e96a772cc9772b70f8ba"
     }
   },
   {
@@ -17656,7 +17674,8 @@
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
       "src/versus/lib/unicows/windows_dispatch_types.h",
-      "src/versus/core/windows_result_codes.h"
+      "src/versus/core/windows_result_codes.h",
+      "src/versus/window/message_box.h"
     ],
     "rebuilt_symbol": "?EmitSource@CShaderAssembler@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17687,7 +17706,7 @@
     },
     "match": {
       "bytes_sha256": "d9f0b097c8037756ccc965a518bb6e541a820020a3b2534e01667bbc559f9c15",
-      "inputs_sha256": "edf69c11dff39774eaa510986811a1eefd647f1aace1fba4f398a3a243f6e900"
+      "inputs_sha256": "0320bcf234ca54e084f9a79fdd51da49f606d59348b71e57101cfff5a635b1d7"
     }
   },
   {
@@ -17703,7 +17722,8 @@
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
       "src/versus/lib/unicows/windows_dispatch_types.h",
-      "src/versus/core/windows_result_codes.h"
+      "src/versus/core/windows_result_codes.h",
+      "src/versus/window/message_box.h"
     ],
     "rebuilt_symbol": "?EmitLine@CShaderAssembler@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17734,7 +17754,7 @@
     },
     "match": {
       "bytes_sha256": "ed09adbdcaeb2773757375df611e2290c995c41954f181260377964d8a2fdbf7",
-      "inputs_sha256": "8769a06397cd0e836c2cc788df6ef334fb50241a22af9da0a17063bec1ed0d29"
+      "inputs_sha256": "fa7cf304e8b1c707783e5662af80462b0b5e19a4236b49a1035034e47b6b53b4"
     }
   },
   {
@@ -17841,7 +17861,8 @@
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
       "src/versus/lib/unicows/windows_dispatch_types.h",
-      "src/versus/core/windows_result_codes.h"
+      "src/versus/core/windows_result_codes.h",
+      "src/versus/window/message_box.h"
     ],
     "rebuilt_symbol": "?Production@CShaderAssembler@@QAEXK@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17968,7 +17989,7 @@
     },
     "match": {
       "bytes_sha256": "d6e45049b9f36c8b48eb9f33f40a2fcdaf5c1ad382b86451009673ad6ba89c75",
-      "inputs_sha256": "a4d344d6aae545a2cc72b17f8488530274753a5a2db8368ba181ca1413f17215"
+      "inputs_sha256": "3b3010d4a03355f9f9fa7f7ecdc75b33e1b9cb82bc6cfb3ccf0e79974a66f41b"
     }
   },
   {
@@ -17984,7 +18005,8 @@
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
       "src/versus/lib/unicows/windows_dispatch_types.h",
-      "src/versus/core/windows_result_codes.h"
+      "src/versus/core/windows_result_codes.h",
+      "src/versus/window/message_box.h"
     ],
     "rebuilt_symbol": "?yyparse@@YAHXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -18107,7 +18129,7 @@
     },
     "match": {
       "bytes_sha256": "4a807e1c2f606b0cf0c7dd39cf3401b74fba7b83cdd3d778f69ffc85ec09f4c6",
-      "inputs_sha256": "783f449b9b70c6cb43b77d1539b61b7ee21bacf2a9078dc84f9f996b95f3f5f6"
+      "inputs_sha256": "1c709756a3ce6096c68a911094b5773b166a09102dbc3dd847a2eac64456ad6c"
     }
   },
   {
@@ -18123,7 +18145,8 @@
       "src/campaign_import_GUID.h",
       "src/campaign_import_HRESULT.h",
       "src/versus/lib/unicows/windows_dispatch_types.h",
-      "src/versus/core/windows_result_codes.h"
+      "src/versus/core/windows_result_codes.h",
+      "src/versus/window/message_box.h"
     ],
     "rebuilt_symbol": "?Assemble@CShaderAssembler@@QAEJPBDI0KKPAPAUID3DXBuffer@@11@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -18138,7 +18161,7 @@
       "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
     },
     "link_bindings": {
-      "$L2551": {
+      "$L2599": {
         "va": 280796914,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -18242,7 +18265,7 @@
     },
     "match": {
       "bytes_sha256": "5900f8f9acdf19d5d8fa4ac4896779ad161702da814498f73807ee1acf5310de",
-      "inputs_sha256": "aea0969938f54028d112ce1b2d2e6fb44590a19d4959e26093e9510002ba0f30"
+      "inputs_sha256": "8d96d6446eaa9bb335257dd26658ce90a70028250d4d84906ad053ced31f7e6e"
     }
   },
   {

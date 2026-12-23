@@ -5,12 +5,7 @@
 // GServerAddress, GKnownMapName, GKnownServerName). One constructor for all three strings shows
 // that they belong to one object. The class name and the object name are invented.
 #include "../static_mesh/static_mesh_arrays.h"
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    ~FString();                         // RVA 0x48b0
-};
+#include "../core/containers.h"
 
 struct FKnownMatch {
     INT     Room;

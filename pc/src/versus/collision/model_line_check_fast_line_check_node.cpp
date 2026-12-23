@@ -1,9 +1,10 @@
-// w4_item_0074.cpp -- UModel::FastLineCheck and FastLineCheckNode (Versus RVA 0x141d90, 0x141ef0)
+// model_line_check_fast_line_check_node.cpp -- UModel::FastLineCheck and FastLineCheckNode
 
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../render/render_globals.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
 
 #define MAXWORD 0xffff
 #define NF_NotCsg 0x01
@@ -14,19 +15,6 @@ struct FBspNode {
     INT iChild[2];
     BYTE unk_38[0x23];
     BYTE NodeFlags;
-};
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T *GetData() { return (T *)Data; }
-    INT Num() const { return ArrayNum; }
 };
 
 class UModel {
@@ -41,7 +29,7 @@ public:
 
 // File-static in UnModel.cpp; declared extern so the verifier can bind 0x10c8bc0c.
 
-// FastLineCheckNode -- recursive BSP traversal for UModel::FastLineCheck (RVA 0x141d90)
+// FastLineCheckNode -- recursive BSP traversal for UModel::FastLineCheck
 BYTE FastLineCheckNode(_WORD iNode, FVector End, const FVector &Start, BYTE Outside)
 {
     while (iNode < MAXWORD) {
@@ -73,14 +61,14 @@ BYTE FastLineCheckNode(_WORD iNode, FVector End, const FVector &Start, BYTE Outs
     return Outside;
 }
 
-// UModel::FastLineCheck (RVA 0x141ef0; noinline: retail kept it out of line)
+// UModel::FastLineCheck
 __declspec(noinline) BYTE UModel::FastLineCheck(const FVector &End, const FVector &Start)
 {
-    GFastLineCheckNodes = Nodes.GetData();
+    GFastLineCheckNodes = &Nodes(0);
     return Nodes.Num() ? FastLineCheckNode(0, End, Start, RootOutside) : RootOutside;
 }
 
-// Scaffolding for the LTCG link, not part of the unit.
+// Scaffolding for the link, not part of the unit.
 void Escape(void *);
 BYTE Driver_141ef0(UModel *M, const FVector &End, const FVector &Start)
 {

@@ -3,18 +3,7 @@
 #include "object_unmerged.h"
 #include "../core/app_memzero.h"
 #include "../core/archive.h"
-
-// An array that starts empty.
-template<class T> class TArray {
-public:
-    TArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-
-    T   *Data;
-    INT  ArrayNum;
-    INT  ArrayMax;
-};
-
-class FString : public TArray<TCHAR> {};
+#include "../core/containers.h"
 
 // The header of a package file. Its last array is constructed before the whole is cleared.
 struct FPackageFileSummary {

@@ -22,6 +22,8 @@ inline INT appFloor(FLOAT F)
 }
 
 #include "projector_render_info.h"
+#include "projector_uv.h"
+#include "../static_mesh/static_mesh_records.h"
 
 class AProjector
 {
@@ -106,15 +108,6 @@ void FProjectorPolygonStream::GetIndices(_WORD *Dest, _WORD BaseVertex)
     }
 }
 
-struct FStaticProjectorPoint {
-    FVector Position;
-    FLOAT Attenuation;
-};
-
-struct FProjectorUV {
-    FLOAT U, V;
-};
-
 void FStaticProjectorPrimitive::GetVertices(void *Dest)
 {
     for (INT i = 0; i < ProjectorInfo->Vertices.Num(); ++i) {
@@ -128,7 +121,7 @@ void FStaticProjectorPrimitive::GetVertices(void *Dest)
 
         FProjectorRenderInfo *Info = ProjectorInfo->RenderInfo;
         FLOAT Fade = Clamp<FLOAT>(Info->Expires == 0.0 ? 1.0 : Info->Expires - Info->LastRenderTime, 0.f, 1.f);
-        BYTE Intensity = (BYTE)Clamp<INT>((INT)floor(Fade * Vertex.Attenuation * 255.f), 0, 255);
+        BYTE Intensity = (BYTE)Clamp<INT>((INT)floor(Fade * Vertex.Alpha * 255.f), 0, 255);
         Out->Color = FColor(Intensity, Intensity, Intensity, Intensity);
         Dest = Out + 1;
 

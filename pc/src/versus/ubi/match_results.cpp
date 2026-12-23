@@ -4,6 +4,7 @@
 #include "../service/ubi_empty_text.h"
 #include "message_data.h"
 #include "match_players.h"
+#include "player_results.h"
 
 template class ExtAlloc::Allocator<_STL::pair<const unsigned int, int> >;
 
@@ -88,3 +89,4 @@ clDataList* clPlayerResults::Store( clDataList* Output )
     Output->Add( Row );
     return Output;
 }
+

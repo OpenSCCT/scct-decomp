@@ -21,7 +21,7 @@ void CProxyHandler::OnJoinWaitModule( unsigned short ProxyId, unsigned short Res
     clDataList Reply;
     clDataList Values;   // NOTE: original constructs this and never uses it
 
-    if ( Result != 0x26 && Result != 0x27 ) {
+    if ( Result != MESSAGE_SUCCESS && Result != MESSAGE_FAILURE ) {
         return;
     }
     Data->Add( (int)ProxyId );
@@ -29,5 +29,5 @@ void CProxyHandler::OnJoinWaitModule( unsigned short ProxyId, unsigned short Res
     Request.Add( *Data );
     Reply.Add( (int)Result );
     Reply.Add( Request );
-    Clients->AddServiceMessage( new CCurMessage( 0xcc, &Reply, 0 ) );
+    Clients->AddServiceMessage( new CCurMessage( MESSAGE_SERVICE, &Reply, 0 ) );
 }

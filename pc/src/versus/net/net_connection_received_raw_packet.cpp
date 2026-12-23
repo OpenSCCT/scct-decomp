@@ -8,35 +8,11 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/archive.h"
-
+#include "../core/containers.h"
+#include "../core/array_assign.h"
+#include "../core/array_new.h"
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Empty(INT ElementSize, INT Slack);
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    TArray();
-    ~TArray();
-    TArray &operator=(const TArray &Other)
-    {
-        if (this != &Other)
-        {
-            Empty(sizeof(T), Other.ArrayNum);
-            appMemcpy(Data, Other.Data, sizeof(T) * Other.ArrayNum);
-            ArrayNum = Other.ArrayNum;
-        }
-        return *this;
-    }
-};
 
 class FBitWriter : public FArchive
 {

@@ -1,16 +1,7 @@
 /* Work item 0290: RVA 0x768c0 and 0x76950. Class names are neutral
    (UnnamedClass_768c0 etc.): no vtable labels or strings identify them. */
 #include "../math/core_math.h"
-
-
-class FArray
-{
-public:
-    INT Add(INT Count, INT ElementSize);
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
+#include "../core/containers.h"
 
 struct UnnamedSlot_768c0
 {

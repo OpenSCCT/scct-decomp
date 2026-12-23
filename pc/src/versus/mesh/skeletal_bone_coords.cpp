@@ -1,11 +1,6 @@
 // skeletal_bone_coords.cpp -- bone frames and the collision points that follow them
 #include "skeletal_pose_types.h"
-
-// A collision vertex fixed to one bone.
-struct FCollisionPoint {
-    INT Bone;
-    FVector Offset;
-};
+#include "skeletal_mesh_records.h"
 
 // GetBoneCoords: the frame of one bone in the mesh's coordinate system. Missing bases, or old
 // ones when bForce is set, are computed first.

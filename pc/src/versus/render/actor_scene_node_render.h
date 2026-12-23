@@ -11,6 +11,9 @@
 #include "../core/mem_mark.h"
 #include "../math/core_math.h"
 #include "../math/core_view_frustum.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
+#include "../actor/actor_types.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -21,28 +24,6 @@ inline FLOAT appAbs(DOUBLE Value)
     *(DWORD *)&Result &= 0x7fffffff;
     return Result;
 }
-
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
 
 class AActor;
 
@@ -127,12 +108,6 @@ struct FDynamicActor {
 
 enum { DT_StaticMesh = 8 };
 enum { LE_Sunlight = 19, LE_ESpotShadow = 22 };
-
-struct FPointRegion {
-    class AZoneInfo *Zone;
-    INT iLeaf;
-    BYTE ZoneNumber;
-};
 
 class AActor {
 public:

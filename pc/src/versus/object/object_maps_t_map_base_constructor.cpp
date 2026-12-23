@@ -3,23 +3,7 @@
 // two TMaps (0x34, 0x48; their constructor at 0x4f670 sets HashCount = 8 and
 // calls Rehash) and a TArray (0x5c), matching UE2 UPackageMap.
 #include "object.h"
-
-
-class FArray
-{
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-};
+#include "../core/containers.h"
 
 class TMapBase
 {

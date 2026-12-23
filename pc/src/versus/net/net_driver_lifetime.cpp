@@ -10,41 +10,14 @@
 #include "../core/core_globals.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../object/subsystem.h"
+#include "../object/subsystem_construct.h"
 
 class FOutputDevice;
 class UClass;
-
-class FArray
-{
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);     // 0x119c0
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }           // 0x17bf30
-};
-
-class USubsystem : public UObject, public FExec
-{
-public:
-    USubsystem() {}
-    virtual ~USubsystem();
-};
 
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
 
@@ -103,7 +76,7 @@ UHelper_ee520::UHelper_ee520()
 {
 }
 
-class UnnamedSubsystem_ee520 : public USubsystem
+class UnnamedSubsystem_ee520 : public USubsystem, public FExec
 {
 public:
     UnnamedSubsystem_ee520();

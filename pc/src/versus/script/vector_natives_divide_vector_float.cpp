@@ -4,19 +4,9 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
-
+#include "../core/containers.h"
 
 struct FFrame;
-
-class FString {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FString();
-    FString &operator=(const FString &Other);
-    static FString Printf(const TCHAR *Fmt, ...);
-};
 
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
 extern Native GNatives[];

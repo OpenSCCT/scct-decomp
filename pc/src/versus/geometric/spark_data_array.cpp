@@ -7,6 +7,7 @@
 
 #include "../particles/particle_data.h"
 #include "../object/object_destroy.h"
+#include "../core/array_remove.h"
 
 class UParticleEmitter : public UObject {
 public:

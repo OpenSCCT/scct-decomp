@@ -14,6 +14,8 @@
 #include "../core/archive.h"
 #include "../object/object.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "static_mesh_records.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -74,31 +76,6 @@ __declspec(noinline) FBox::FBox(const FVector &InMin, const FVector &InMax)
     *this += InMin;
     *this += InMax;
 }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-};
-
-struct FStaticMeshCollisionNode
-{
-    SWORD unk_0;
-    SWORD Child1;
-    SWORD Child2;
-    SWORD Child3;
-    DWORD QuantizedBox;
-};
 
 class UStaticMesh
 {
@@ -195,17 +172,17 @@ __declspec(noinline) void QuantizeCollisionTree(UStaticMesh *Mesh, INT NodeIndex
     DWORD *QuantizedBox;
     if (bUseSecond)
     {
-        Child1 = Mesh->SecondCollisionNodes(NodeIndex).Child1;
-        Child2 = Mesh->SecondCollisionNodes(NodeIndex).Child2;
-        Child3 = Mesh->SecondCollisionNodes(NodeIndex).Child3;
-        QuantizedBox = &Mesh->SecondCollisionNodes(NodeIndex).QuantizedBox;
+        Child1 = Mesh->SecondCollisionNodes(NodeIndex).CoplanarNode;
+        Child2 = Mesh->SecondCollisionNodes(NodeIndex).Children[0];
+        Child3 = Mesh->SecondCollisionNodes(NodeIndex).Children[1];
+        QuantizedBox = &Mesh->SecondCollisionNodes(NodeIndex).PackedBox;
     }
     else
     {
-        Child1 = Mesh->CollisionNodes(NodeIndex).Child1;
-        Child2 = Mesh->CollisionNodes(NodeIndex).Child2;
-        Child3 = Mesh->CollisionNodes(NodeIndex).Child3;
-        QuantizedBox = &Mesh->CollisionNodes(NodeIndex).QuantizedBox;
+        Child1 = Mesh->CollisionNodes(NodeIndex).CoplanarNode;
+        Child2 = Mesh->CollisionNodes(NodeIndex).Children[0];
+        Child3 = Mesh->CollisionNodes(NodeIndex).Children[1];
+        QuantizedBox = &Mesh->CollisionNodes(NodeIndex).PackedBox;
     }
 
     *QuantizedBox = CompressBoundingBox(ParentBox, NodeBox);

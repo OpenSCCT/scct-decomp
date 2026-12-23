@@ -8,7 +8,12 @@
 #include "../object/field_iterator.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
-
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_realloc.h"
+#include "../core/array_shrink.h"
+#include "anim_notify.h"
+#include "../sound/audio_subsystem.h"
 
 // FName::Names, a TArray<FNameEntry*> (0x10cc9e5c).
 struct FNameEntryArray
@@ -69,21 +74,6 @@ struct FStateFrame
     UStruct *StateNode;        // +0x18
 };
 
-class UAudioSubsystem
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
-    virtual UBOOL PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,
-                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, INT Flags, INT Unk1, INT Unk2, INT Bone);
-    virtual void StopSound(AActor *Actor, USound *Sound);
-};
-
 class UEngine
 {
 public:
@@ -114,13 +104,6 @@ public:
 };
 
 // Global default sound radius (0x10c71b00).
-
-class UAnimNotify : public UObject
-{
-public:
-    INT Revision;              // +0x28
-    virtual void Notify(UMeshInstance *Instance, AActor *Owner);
-};
 
 class UAnimNotify_Sound : public UAnimNotify
 {
@@ -155,18 +138,6 @@ void UAnimNotify_StopSound::Notify(UMeshInstance *Instance, AActor *Owner)
         Owner->XLevel->Engine->Audio->StopSound(Owner, Sound);
 }
 
-class UAnimNotify_Scripted : public UAnimNotify
-{
-public:
-    void eventNotify(AActor *Owner)
-    {
-        struct { AActor *Owner; } Parms;
-        Parms.Owner = Owner;
-        ProcessEvent(FindFunctionChecked(NAME_Notify), &Parms);
-    }
-    void Notify(UMeshInstance *Instance, AActor *Owner);
-};
-
 void UAnimNotify_Scripted::Notify(UMeshInstance *Instance, AActor *Owner)
 {
     eventNotify(Owner);
@@ -177,16 +148,16 @@ void UAnimNotify_Scripted::Notify(UMeshInstance *Instance, AActor *Owner)
 // callees FindFieldInHash and FindField<UDelegateProperty> take arguments in
 // registers).
 
-class FString
+template<class T> __declspec(noinline) TArray<T>::~TArray() { Remove(0, ArrayNum); }
+
+template<class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Count)
 {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FString();                                    // RVA 0x48b0
-    static FString Printf(const TCHAR *Fmt, ...);  // RVA 0x11b20
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
+    for (INT i = Index; i < Index + Count; i++)
+        (&(*this)(i))->~T();
+    FArray::Remove(Index, Count, sizeof(T));
+}
+
+template<class T> __declspec(noinline) void TArray<T>::Shrink() { FArray::Shrink(sizeof(T)); }
 
 // Imported (slot 0x10bdf3a0).
 __declspec(dllimport) INT appStricmp(const TCHAR *A, const TCHAR *B);
@@ -223,13 +194,6 @@ template <class T> __declspec(noinline) T *FindField(UStruct *Owner, const TCHAR
             return *It;
     return 0;
 }
-
-class UAnimNotify_Script : public UAnimNotify
-{
-public:
-    FName NotifyName;   // 0x2c
-    void Notify(UMeshInstance *Instance, AActor *Owner);
-};
 
 template <class T> inline T *Cast(UObject *Src)
 {
@@ -270,50 +234,6 @@ __declspec(noinline) void UAnimNotify_Script::Notify(UMeshInstance *Instance, AA
 
 // ---------------------------------------------------------------------------
 // Link-time-optimised array helpers (0xc0ce0, 0xc0d50).
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);   // RVA 0x119c0
-    void Realloc(INT ElementSize)
-    {
-        Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    void Shrink(INT ElementSize)
-    {
-        if (ArrayMax != ArrayNum)
-        {
-            ArrayMax = ArrayNum;
-            Realloc(ElementSize);
-        }
-    }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    __declspec(noinline) ~TArray() { Remove(0, ArrayNum); }
-    __declspec(noinline) void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    __declspec(noinline) void Shrink() { FArray::Shrink(sizeof(T)); }
-};
 
 #include "../core/name_table.h"
 

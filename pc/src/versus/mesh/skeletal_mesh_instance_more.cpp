@@ -1,6 +1,7 @@
-// USkeletalMeshInstance vtable slot 44 (vtable 0x30a048): does the animation
-// sequence belong to the given group? Same layout as the neighbouring
-// accessors in pc/src/versus/mesh/animation_sequences.c; this is unused.
+// skeletal_mesh_instance_more.cpp -- USkeletalMeshInstance::AnimIsInGroup
+// Does a sequence belong to a group? The instance is not used. The layout is that of
+// mesh/animation_sequences.c.
+
 struct mesh_instance;
 struct sequence_notify;
 struct animation_sequence {

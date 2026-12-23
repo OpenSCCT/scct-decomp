@@ -1,4 +1,6 @@
-// Skeletal animation state read by GetFrame and Engine.Actor animation natives.
+// skeletal_animation_instance.h -- the state of a skeletal mesh instance that GetFrame and the
+// animation natives of AActor read
+
 #ifndef VERSUS_MESH_SKELETAL_ANIMATION_INSTANCE_H
 #define VERSUS_MESH_SKELETAL_ANIMATION_INSTANCE_H
 

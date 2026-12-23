@@ -1,4 +1,4 @@
-// edit_list.cpp -- edit control members the linker gave register arguments
+// edit_list.cpp -- what the program sends to an edit control
 //
 // Class and method names are ours, taken from the message each method sends.
 #include "message_dispatch.h"

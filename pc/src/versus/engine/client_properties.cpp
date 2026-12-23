@@ -10,7 +10,7 @@ static const DWORD CPF_Config = 0x4000;
 
 template<class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
-    INT Index = Array.Add(1, sizeof(T));
+    INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
 

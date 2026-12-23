@@ -1,3 +1,5 @@
+// hud_spy_binocular_resources.cpp -- the page of the spy's binoculars: the controls it looks up
+
 #include "../build.h"
 #include "../game/pawn/pawn_action_events.h"
 #include "../game/mission/persistent_data.h"
@@ -7,6 +9,7 @@
 
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
+// SpyBinocularHudPage::InitResources
 void SpyBinocularHudPage::InitResources()
 {
     Controller = static_cast<ASPlayerController *>(GetMgmPlayerController());

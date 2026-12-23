@@ -1,6 +1,6 @@
 // ubi_client_rooms.cpp -- the ubi.com client in rooms and lobbies
 //
-// Class, method and constant names are ours. The events are numbered: nothing names them.
+// Class, method and constant names are ours.
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client_events.h"
 #include "gameservice_subsystem.h"
@@ -22,23 +22,23 @@ void FUbiClient::JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, 
         FUbiLobby *Lobby = &(*Lobbies)(CurrentLobby);
         Pinger.RemoveAllRooms();
         Lobby->Rooms.RemoveAll();
-        if (State == 2) {
+        if (State == UBISTATE_Creating) {
             CreateRoom();
             UnkFunc_10a70880(this);
         } else {
-            Owner->NotifyOnLineEvent(0x62);
-            if (unk_4b7)
+            Owner->NotifyOnLineEvent(EVTGS_LOBBY_JOINED);
+            if (bJoinMatchAfterLobby)
                 JoinMatch(-1, -1, -1, 1);
         }
     } else if (Reason == 12) {
         CurrentLobby = WantedLobby;
-        Owner->NotifyOnLineEvent(0x62);
+        Owner->NotifyOnLineEvent(EVTGS_LOBBY_JOINED);
     } else {
         ResetAddressQueries();
-        Room.unk_410 = 0;
+        Room.bValid = 0;
         JoinFailed(Reason);
-        State = 0;
-        Owner->NotifyOnLineEvent(0x64);
+        State = UBISTATE_None;
+        Owner->NotifyOnLineEvent(EVTGS_LOBBY_UNACCESSIBLE);
         CurrentLobby = -1;
     }
     WantedLobby = -1;
@@ -48,15 +48,15 @@ void FUbiClient::JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, 
 void FUbiClient::PlayerLeft(const ANSICHAR *Name, INT RoomId, INT LobbyId)
 {
     INT Lobby;
-    if (Room.unk_410 && Room.GroupId == RoomId && Room.RoomId == LobbyId) {
-        Lobby = FindLobby(LobbyId, Room.unk_4);
+    if (Room.bValid && Room.RoomId == RoomId && Room.LobbyId == LobbyId) {
+        Lobby = FindLobby(LobbyId, Room.GroupId);
         if (Lobby != -1) {
             (*Lobbies)(Lobby).NumPlayers--;
-            bEvents[0] = 1;
+            bListChanged[UBILIST_Lobbies] = 1;
         }
         for (INT i = 0; i < Players.Num(); i++) {
             if (appStricmp(Players(i).Name, appFromAnsi(Name, 0)) == 0) {
-                if (State == 4) {
+                if (State == UBISTATE_Hosting) {
                     if (Players(i).AuthState == 2)
                         UnkFunc_10b357c0(CDKeyClient, &CDKeyServer, &Players(i).AuthId);
                     Owner->UpdateMatch();
@@ -70,7 +70,7 @@ void FUbiClient::PlayerLeft(const ANSICHAR *Name, INT RoomId, INT LobbyId)
         Lobby = FindLobby(LobbyId, RoomId);
         if (Lobby != -1) {
             (*Lobbies)(Lobby).NumPlayers--;
-            bEvents[0] = 1;
+            bListChanged[UBILIST_Lobbies] = 1;
         }
     }
 }
@@ -80,16 +80,16 @@ void FUbiClient::CreateRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, 
 {
     ANSICHAR Version[0x21];
     if (Result == UBI_RESULT_Ok) {
-        State = 4;
-        unk_90 = RoomId;
-        unk_98 = LobbyId;
+        State = UBISTATE_Hosting;
+        CreatedRoomId = RoomId;
+        CreatedLobbyId = LobbyId;
         _itoa(GAME_VERSION, Version, 10);
         UnkFunc_10b3caf0(RoomId, LobbyId, GamePassword, 0, Version, 0x80);
     } else {
         ResetAddressQueries();
-        Room.unk_410 = 0;
+        Room.bValid = 0;
         JoinFailed(Reason);
-        State = 0;
+        State = UBISTATE_None;
     }
 }
 
@@ -99,7 +99,7 @@ void FUbiClient::MatchResults(INT Query, BYTE Result, INT C, const FUbiPlayerRes
 {
     INT i;
     for (i = Requests.Num() - 1; i >= 0; i--) {
-        if (Requests(i).Type == UBIREQ_CreateRoom && Requests(i).unk_8 == Query)
+        if (Requests(i).Type == UBIREQ_CreateRoom && Requests(i).Room.Query == Query)
             break;
     }
     if (i < 0)
@@ -129,10 +129,10 @@ void FUbiClient::MatchResults(INT Query, BYTE Result, INT C, const FUbiPlayerRes
         }
         if (!bFound)
             RequestStandings(0, 0);
-        Owner->NotifyMatchEvent(0xa7);
+        Owner->NotifyMatchEvent(EVTGS_MATCH_RESULT_RECEIVED);
     } else {
         RequestStandings(0, 0);
-        Owner->NotifyMatchEvent(0xa8);
+        Owner->NotifyMatchEvent(EVTGS_MATCH_RESULT_UNAVAILABLE);
     }
     Requests.Remove(i);
 }

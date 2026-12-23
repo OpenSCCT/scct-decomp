@@ -6,44 +6,14 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
-
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../core/array_remove.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
-class FArray
-{
-public:
-    FArray(INT InNum, INT ElementSize)
-        : Data(0), ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (ArrayMax)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray");
-        else
-            Data = 0;
-    }
-    ~FArray()
-    {
-        if (Data) { GMalloc->Free(Data); Data = 0; }
-        ArrayMax = 0;
-        ArrayNum = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray(const TArray &Other) : FArray(Other.ArrayNum, sizeof(T))
-    {
-        appMemcpy(Data, Other.Data, ArrayNum * sizeof(T));
-    }
-    ~TArray();   // 0xf250, published separately
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
+#include "../core/array_copy_plain.h"
 
 class UnnamedBase_e0020
 {

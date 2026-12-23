@@ -1,166 +1,48 @@
 // mesh_animation_merge.cpp -- fitting an animation set to the skeleton of another one
+#include "../core/array_empty_all_plain.h"
+#include "../core/array_copy_plain.h"
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../core/app_memzero.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
 #include "../core/output_device.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_realloc.h"
+#include "../core/array_construct.h"
+#include "../core/array_add.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_copy.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "mesh_animation_data.h"
+
+template<class T> inline INT TArray<T>::AddItem(const T &Item)
+{
+    INT Index = FArray::Add(1, sizeof(T));
+    (*this)(Index) = Item;
+    return Index;
+}
 
 class FOutputDevice;
 
 inline void *operator new(unsigned int, void *Memory) { return Memory; }
 inline void operator delete(void *, void *) {}
 
-class FArray {
+// FAKEMATCH: the original is FArray::Add. This second name stands where the link calls it (0x44e0).
+class FArrayCalled : public FArray {
 public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Realloc(INT ElementSize)
-    {
-        if (Data == 0)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            Realloc(ElementSize);
-        }
-        return Index;
-    }
-    // FAKEMATCH: the original is FArray::Add. This second name stands where the link calls it.
-    INT AddCalled(INT Count, INT ElementSize);              // RVA 0x44e0
-    INT AddZeroed(INT ElementSize, INT Count);              // RVA 0x15400
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x119c0
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
+    INT AddCalled(INT Count, INT ElementSize);
 };
 
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    TArray(const TArray &Other)
-    {
-        ArrayNum = ArrayMax = Other.ArrayNum;
-        if (ArrayMax)
-            Data = GMalloc->Malloc(ArrayMax * sizeof(T), L"Farray::protectedcstor");
-        appMemcpy(Data, Other.Data, ArrayNum * sizeof(T));
-    }
-    ~TArray() { Remove(0, ArrayNum); }
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    const T &operator()(INT Index) const { return ((T *)Data)[Index]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
-    // FAKEMATCH: the original is AddZeroed, which the link expands at two sites and calls at two.
-    __forceinline INT AddCleared(INT Count)
-    {
-        INT Index = Add(Count);
-        appMemzero(&(*this)(Index), Count * sizeof(T));
-        return Index;
-    }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1);
-        (*this)(Index) = Item;
-        return Index;
-    }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    void Empty() { FArray::Empty(); }
-    void Empty(INT Slack);
-    TArray &operator=(const TArray &Other);
-};
-
-struct FNamedBone {
-    FName Name;
-    DWORD Flags;
-    INT ParentIndex;
-};
-
-// A rotation in four 16-bit fractions.
-struct FPackedQuat {
-    short X;
-    short Y;
-    short Z;
-    short W;
-
-    FPackedQuat() {}
-    FPackedQuat(const FQuat &Q)
-    {
-        X = (short)(Q.X * 32767.0f);
-        Y = (short)(Q.Y * 32767.0f);
-        Z = (short)(Q.Z * 32767.0f);
-        W = (short)(Q.W * 32767.0f);
-    }
-};
-
-// A position in 16-bit steps of 1/32.
-struct FPackedVector_c3910 {
-    short X;
-    short Y;
-    short Z;
-
-    FPackedVector_c3910() {}
-    FPackedVector_c3910(const FVector &V) { Set(V); }
-    void Set(const FVector &V);                             // RVA 0xc3910
-};
-
-// The keys of one bone.
-struct AnalogTrack {
-    DWORD Flags;
-    TArray<FPackedQuat> KeyQuat;
-    TArray<FPackedVector_c3910> KeyPos;
-    TArray<_WORD> KeyTime;
-
-    AnalogTrack() {}
-    AnalogTrack(const AnalogTrack &Other);                  // RVA 0xc3c90
-    ~AnalogTrack();                                         // RVA 0xc39d0
-    AnalogTrack &operator=(const AnalogTrack &Other);       // RVA 0xc3b80
-};
-
-// The keys of every bone for one sequence.
-struct MotionChunk {
-    virtual ~MotionChunk();
-
-    FVector RootSpeed3D;
-    FLOAT TrackTime;
-    INT StartBone;
-    DWORD Flags;
-    TArray<INT> BoneIndices;
-    TArray<AnalogTrack> AnimTracks;
-    AnalogTrack RootTrack;
-    TArray<AnalogTrack> unk_5c;
-
-    void EmptyAll();                                        // RVA 0xc3e70
-    MotionChunk &operator=(const MotionChunk &Other);       // RVA 0xc3b00
-};
+// FAKEMATCH: the original is AddZeroed, which the link expands at two sites and calls at two.
+template<class T> __forceinline INT AddCleared(TArray<T> &Array, INT Count)
+{
+    INT Index = Array.Add(Count);
+    appMemzero(&Array(Index), Count * sizeof(T));
+    return Index;
+}
 
 class AActor;
 class UMesh;
@@ -204,14 +86,6 @@ inline UObject *UObject::StaticConstructObject(UClass *Class, UObject *Outer, FN
     return Object;
 }
 
-struct FMeshBone {
-    FName Name;
-    DWORD Flags;
-    FQuat Orientation;
-    FVector Position;
-    BYTE unk_24[0x40 - 0x24];
-};
-
 class USkeletalMeshInstance : public UMeshInstance {
 public:
     INT FindAnimIndex(FName Name);                          // RVA 0xb57b0
@@ -251,18 +125,7 @@ public:
     }
 };
 
-class UMeshAnimation : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void MergeBones(UMeshAnimation *Other, UMesh *Mesh);        // slot 26
-
-    INT InternalVersion;
-    TArray<FNamedBone> RefBones;
-    TArray<MotionChunk> Moves;
-};
+inline AnalogTrack::AnalogTrack() {}
 
 // The two elements here with a destructor of their own.
 template<> inline void TArray<MotionChunk>::Empty()
@@ -309,7 +172,7 @@ void UMeshAnimation::MergeBones(UMeshAnimation *Other, UMesh *Mesh)
     for (INT MoveIndex = 0; MoveIndex < Moves.Num(); MoveIndex++) {
         MotionChunk &Move = NewMoves(MoveIndex);
         new(&Move) MotionChunk;
-        Move.AnimTracks.AddCleared(BoneMap.Num());
+        AddCleared(Move.AnimTracks, BoneMap.Num());
         Move.RootSpeed3D = Moves(MoveIndex).RootSpeed3D;
         Move.StartBone = Moves(MoveIndex).StartBone;
         Move.TrackTime = Moves(MoveIndex).TrackTime;
@@ -327,12 +190,12 @@ void UMeshAnimation::MergeBones(UMeshAnimation *Other, UMesh *Mesh)
                         (USkeletalMeshInstance *)Mesh->MeshGetDefaultInstance();
                     INT Bone = Instance->FindAnimIndex(Other->RefBones(Track).Name);
                     if (Bone > 0) {
-                        Orientation = Mesh->RefSkeleton(Bone).Orientation;
-                        Position = Mesh->RefSkeleton(Bone).Position;
+                        Orientation = Mesh->RefSkeleton(Bone).BonePos.Orientation;
+                        Position = Mesh->RefSkeleton(Bone).BonePos.Position;
                     }
                 }
-                Move.AnimTracks(Track).KeyQuat.AddItem(FPackedQuat(Orientation));
-                Move.AnimTracks(Track).KeyPos.AddItem(FPackedVector_c3910(Position));
+                Move.AnimTracks(Track).KeyQuat.AddItem(FCompressedQuatKey(Orientation));
+                Move.AnimTracks(Track).KeyPos.AddItem(FCompressedVectorKey(Position));
                 Move.AnimTracks(Track).KeyTime.AddItem(0);
             } else {
                 for (INT Key = 0; Key < Moves(MoveIndex).AnimTracks(Old).KeyQuat.Num(); Key++)
@@ -367,7 +230,7 @@ void UMeshAnimation::MergeBones(UMeshAnimation *Other, UMesh *Mesh)
         for (INT OldMove = 0; OldMove < Moves.Num(); OldMove++)
             Moves(OldMove).EmptyAll();
         Moves.Empty();
-        Moves.AddCleared(NewMoves.Num());
+        AddCleared(Moves, NewMoves.Num());
         for (INT Made = 0; Made < NewMoves.Num(); Made++)
             new(&Moves(Made)) MotionChunk;
         for (INT Copied = 0; Copied < NewMoves.Num(); Copied++) {
@@ -415,7 +278,7 @@ void FArray::Remove(INT Index, INT Count, INT ElementSize)
 template<class T> inline void CopyArray(TArray<T> &To, const TArray<T> &From)
 {
     if (&To != &From) {
-        ((FArray &)To).Empty(sizeof(T), From.ArrayNum);
+        ((FArray &)To).FArray::Empty(sizeof(T), From.ArrayNum);
         appMemcpy(To.Data, From.Data, From.ArrayNum * sizeof(T));
         To.ArrayNum = From.ArrayNum;
     }
@@ -439,7 +302,7 @@ __declspec(noinline) AnalogTrack &AnalogTrack::operator=(const AnalogTrack &Othe
 
 inline void *operator new(unsigned int Size, TArray<AnalogTrack> &Array)
 {
-    INT Index = Array.AddCalled(1, sizeof(AnalogTrack));
+    INT Index = ((FArrayCalled &)Array).AddCalled(1, sizeof(AnalogTrack));
     return &Array(Index);
 }
 
@@ -492,7 +355,7 @@ template<class T> inline T Clamp(const T Value, const T Low, const T High)
 {
     return Value < Low ? Low : Value < High ? Value : High;
 }
-__declspec(noinline) void FPackedVector_c3910::Set(const FVector &V)
+__declspec(noinline) void FCompressedVectorKey::Set(const FVector &V)
 {
     X = Clamp(appFloor(V.X * 32.f), -32767, 32767);
     Y = Clamp(appFloor(V.Y * 32.f), -32767, 32767);

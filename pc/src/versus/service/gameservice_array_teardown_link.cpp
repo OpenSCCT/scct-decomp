@@ -5,12 +5,7 @@
 // recorded at 0x170550, 0x170640 and 0x1706e0.
 #include "../build.h"
 #include "../core/owning_arrays.h"
-
-// A dynamic string; its destructor is a function of its own.
-class FString : public FArray {
-public:
-    ~FString();
-};
+#include "../core/containers.h"
 
 #include "../ubi/ubi_account.h"
 #include "gameservice_result.h"

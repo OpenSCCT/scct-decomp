@@ -1,4 +1,6 @@
-// Add an animation and optional reference mesh unless the animation was already linked.
+// skeletal_animation_linkups.inl -- links an animation to a skeletal mesh instance
+// Nothing happens when the animation is linked already.
+
 UBOOL USkeletalMeshInstance::SetAnimLinkup(UMeshAnimation *Anim, UMesh *RefMesh)
 {
     if (Anim) {
@@ -12,7 +14,7 @@ UBOOL USkeletalMeshInstance::SetAnimLinkup(UMeshAnimation *Anim, UMesh *RefMesh)
         }
         if (Found == -1) {
             INT Index = AnimLinkups.Num();
-            AnimLinkups.AddZeroed(sizeof(MeshAnimLinkup), 1);
+            AnimLinkups.FArray::AddZeroed(sizeof(MeshAnimLinkup), 1);
             AnimLinkups(Index).Anim = Anim;
             AnimLinkups(Index).RefMesh = RefMesh;
         }

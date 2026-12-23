@@ -24,7 +24,8 @@ template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer,
 // FTravelLauncher::FTravelLauncher: connects to the host of the URL and asks it to let the player
 // in. A URL without a host needs no asking.
 FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItems,
-                                 ETravelType InTravelType, UEngine *InEngine, UBOOL bExtra)
+                                 ETravelType InTravelType, UEngine *InEngine,
+                                 UGameServiceSubsystem *InGameService)
     : bOwnNetDriver(false), unk_2d(false)
 {
     Player = InPlayer;
@@ -33,7 +34,7 @@ FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItem
     TravelType = InTravelType;
     Engine = InEngine;
     Actor = InPlayer->Actor;
-    unk_28 = bExtra;
+    GameService = InGameService;
     Connection = 0;
     bMasterDriver = false;
     NetDriver = 0;
@@ -130,7 +131,8 @@ FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItem
 void Escape(void *);
 void Driver_travel_launcher_constructor(UPlayer **Players, const TCHAR *Text, UEngine *Engine)
 {
-    Escape(new FTravelLauncher(Players[0], FString(Text), 0, TRAVEL_Absolute, Engine, 1));
+    Escape(new FTravelLauncher(Players[0], FString(Text), 0, TRAVEL_Absolute, Engine,
+                               ((UGameEngine *)Engine)->GameService));
     Escape(new FTravelLauncher(Players[1], FString(Text + 1), 1, TRAVEL_Absolute, Engine, 0));
     Escape(&GMalloc);
 }

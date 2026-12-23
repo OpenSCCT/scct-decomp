@@ -11,6 +11,9 @@
 #include "../render/scene_list.h"
 #include "../core/timing.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
 
 typedef __int64 SQWORD;
 typedef unsigned __int64 QWORD;
@@ -74,33 +77,7 @@ struct FColor {
 
 extern const FVector &GMath_Zero;
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                    // 0x44e0
-    void Remove(INT Index, INT Count, INT ElementSize);     // 0x119c0
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
+template<class T> inline void TArray<T>::Remove(INT Index, INT Count) { FArray::Remove(Index, Count, sizeof(T)); }
 
 class UClass;
 

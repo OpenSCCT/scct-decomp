@@ -6,6 +6,8 @@
 #include "../../unreal_types.h"
 #include "../render/render_globals.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../level/primitive.h"
 
 #define INDEX_NONE (-1)
 
@@ -27,7 +29,6 @@ public:
     FMatrix LocalToWorld() const;
 };
 
-class UPrimitive;
 class UMaterial;
 
 struct FCheckResult
@@ -71,25 +72,10 @@ struct FBspNode
     }
 };
 
-template<class T> struct TArray
-{
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    T &operator()(INT i) { return Data[i]; }
-    const T &operator()(INT i) const { return Data[i]; }
-};
-
-class UPrimitive
-{
-public:
-    BYTE unk_00[0x54];
-};
-
 class UModel : public UPrimitive
 {
 public:
+    class UPolys *Polys;     // +0x50
     TArray<FBspNode> Nodes;  // +0x54
     BYTE unk_60[0xa4];       // +0x60
     UBOOL RootOutside;       // +0x104

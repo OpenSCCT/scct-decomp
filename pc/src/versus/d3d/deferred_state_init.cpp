@@ -9,68 +9,13 @@
 // member names follow d3d/deferred_state_commit.cpp; "Init" is this lane's name for the function.
 #include "../build.h"
 #include "../math/core_math.h"
+#include "../lib/directx/d3d8_device.h"
 
-typedef long HRESULT;
 typedef unsigned int UINT;
 
 #include "../core/app_memzero.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
-
-struct D3DMATRIX { FLOAT m[4][4]; };
-struct D3DLIGHT8 { DWORD Data[26]; };
-
-struct IDirect3DDevice8
-{
-    virtual HRESULT __stdcall Slot00() = 0; virtual HRESULT __stdcall Slot01() = 0;
-    virtual HRESULT __stdcall Slot02() = 0; virtual HRESULT __stdcall Slot03() = 0;
-    virtual HRESULT __stdcall Slot04() = 0; virtual HRESULT __stdcall Slot05() = 0;
-    virtual HRESULT __stdcall Slot06() = 0; virtual HRESULT __stdcall Slot07() = 0;
-    virtual HRESULT __stdcall Slot08() = 0; virtual HRESULT __stdcall Slot09() = 0;
-    virtual HRESULT __stdcall Slot10() = 0; virtual HRESULT __stdcall Slot11() = 0;
-    virtual HRESULT __stdcall Slot12() = 0; virtual HRESULT __stdcall Slot13() = 0;
-    virtual HRESULT __stdcall Slot14() = 0; virtual HRESULT __stdcall Slot15() = 0;
-    virtual HRESULT __stdcall Slot16() = 0; virtual HRESULT __stdcall Slot17() = 0;
-    virtual HRESULT __stdcall Slot18() = 0; virtual HRESULT __stdcall Slot19() = 0;
-    virtual HRESULT __stdcall Slot20() = 0; virtual HRESULT __stdcall Slot21() = 0;
-    virtual HRESULT __stdcall Slot22() = 0; virtual HRESULT __stdcall Slot23() = 0;
-    virtual HRESULT __stdcall Slot24() = 0; virtual HRESULT __stdcall Slot25() = 0;
-    virtual HRESULT __stdcall Slot26() = 0; virtual HRESULT __stdcall Slot27() = 0;
-    virtual HRESULT __stdcall Slot28() = 0; virtual HRESULT __stdcall Slot29() = 0;
-    virtual HRESULT __stdcall Slot30() = 0; virtual HRESULT __stdcall Slot31() = 0;
-    virtual HRESULT __stdcall Slot32() = 0; virtual HRESULT __stdcall Slot33() = 0;
-    virtual HRESULT __stdcall Slot34() = 0; virtual HRESULT __stdcall Slot35() = 0;
-    virtual HRESULT __stdcall Slot36() = 0;
-    virtual HRESULT __stdcall SetTransform(DWORD State, const D3DMATRIX *Matrix) = 0;  // 0x94
-    virtual HRESULT __stdcall Slot38() = 0; virtual HRESULT __stdcall Slot39() = 0;
-    virtual HRESULT __stdcall Slot40() = 0; virtual HRESULT __stdcall Slot41() = 0;
-    virtual HRESULT __stdcall Slot42() = 0; virtual HRESULT __stdcall Slot43() = 0;
-    virtual HRESULT __stdcall Slot44() = 0; virtual HRESULT __stdcall Slot45() = 0;
-    virtual HRESULT __stdcall Slot46() = 0; virtual HRESULT __stdcall Slot47() = 0;
-    virtual HRESULT __stdcall Slot48() = 0; virtual HRESULT __stdcall Slot49() = 0;
-    virtual HRESULT __stdcall SetRenderState(DWORD State, DWORD Value) = 0;            // 0xc8
-    virtual HRESULT __stdcall Slot51() = 0; virtual HRESULT __stdcall Slot52() = 0;
-    virtual HRESULT __stdcall Slot53() = 0; virtual HRESULT __stdcall Slot54() = 0;
-    virtual HRESULT __stdcall Slot55() = 0; virtual HRESULT __stdcall Slot56() = 0;
-    virtual HRESULT __stdcall Slot57() = 0; virtual HRESULT __stdcall Slot58() = 0;
-    virtual HRESULT __stdcall Slot59() = 0; virtual HRESULT __stdcall Slot60() = 0;
-    virtual HRESULT __stdcall SetTexture(DWORD Stage, void *Texture) = 0;              // 0xf4
-    virtual HRESULT __stdcall Slot62() = 0;
-    virtual HRESULT __stdcall SetTextureStageState(DWORD Stage, DWORD Type, DWORD Value) = 0; // 0xfc
-    virtual HRESULT __stdcall Slot64() = 0; virtual HRESULT __stdcall Slot65() = 0;
-    virtual HRESULT __stdcall Slot66() = 0; virtual HRESULT __stdcall Slot67() = 0;
-    virtual HRESULT __stdcall Slot68() = 0; virtual HRESULT __stdcall Slot69() = 0;
-    virtual HRESULT __stdcall Slot70() = 0; virtual HRESULT __stdcall Slot71() = 0;
-    virtual HRESULT __stdcall Slot72() = 0; virtual HRESULT __stdcall Slot73() = 0;
-    virtual HRESULT __stdcall Slot74() = 0; virtual HRESULT __stdcall Slot75() = 0;
-    virtual HRESULT __stdcall SetVertexShader(DWORD Handle) = 0;                       // 0x130
-    virtual HRESULT __stdcall Slot77() = 0; virtual HRESULT __stdcall Slot78() = 0;
-    virtual HRESULT __stdcall Slot79() = 0; virtual HRESULT __stdcall Slot80() = 0;
-    virtual HRESULT __stdcall Slot81() = 0; virtual HRESULT __stdcall Slot82() = 0;
-    virtual HRESULT __stdcall SetStreamSource(UINT Stream, void *Data, UINT Stride) = 0; // 0x14c
-    virtual HRESULT __stdcall Slot84() = 0;
-    virtual HRESULT __stdcall SetIndices(void *Indices, UINT BaseVertexIndex) = 0;     // 0x154
-};
 
 // Only the members this function reads; offsets from the retail code.
 class UD3DRenderDevice
@@ -118,7 +63,7 @@ struct FD3DInternalState
     FD3DStreamState Streams[16];
     void *IndexBuffer;
     UINT IndexBufferBase;
-    void *Textures[8];
+    IDirect3DBaseTexture8 *Textures[8];
     D3DLIGHT8 Lights[8];
     INT LightsEnabled[8];
 };
@@ -156,61 +101,61 @@ void FD3DDeferredState::Init(UD3DRenderDevice *InRenDev)
 
     FLOAT Zero = 0.0f;
 
-    INIT_RENDER_STATE(FillMode, 8, 3);
-    INIT_RENDER_STATE(ZWriteEnable, 14, 1);
-    INIT_RENDER_STATE(AlphaTestEnable, 15, 0);
-    INIT_RENDER_STATE(SrcBlend, 19, 2);
-    INIT_RENDER_STATE(DestBlend, 20, 1);
-    INIT_RENDER_STATE(CullMode, 22, 1);
-    INIT_RENDER_STATE(ZFunc, 23, 4);
-    INIT_RENDER_STATE(AlphaRef, 24, 0);
-    RenDev->Direct3DDevice8->SetRenderState(25, 5);     // D3DRS_ALPHAFUNC, D3DCMP_GREATER
-    INIT_RENDER_STATE(AlphaBlendEnable, 27, 0);
-    INIT_RENDER_STATE(FogEnable, 28, 0);
-    INIT_RENDER_STATE(FogColor, 34, 0);
-    INIT_RENDER_STATE(FogStart, 36, *(DWORD *)&Zero);
-    INIT_RENDER_STATE(FogEnd, 37, *(DWORD *)&Zero);
-    INIT_RENDER_STATE(ZBias, 47, 0);
-    RenDev->Direct3DDevice8->SetRenderState(52, RenDev->UseStencil);    // D3DRS_STENCILENABLE
-    INIT_RENDER_STATE(StencilFail, 53, 1);
-    INIT_RENDER_STATE(StencilZFail, 54, 1);
-    INIT_RENDER_STATE(StencilPass, 55, 1);
-    INIT_RENDER_STATE(StencilFunc, 56, 8);
-    INIT_RENDER_STATE(StencilRef, 57, 0);
-    INIT_RENDER_STATE(StencilMask, 58, 0xff);
-    INIT_RENDER_STATE(StencilWriteMask, 59, 0xff);
-    INIT_RENDER_STATE(TextureFactor, 60, 0);
-    INIT_RENDER_STATE(Lighting, 137, 0);
-    INIT_RENDER_STATE(Ambient, 139, 0);
-    INIT_RENDER_STATE(ColorVertex, 141, 1);
+    INIT_RENDER_STATE(FillMode, D3DRS_FILLMODE, 3);
+    INIT_RENDER_STATE(ZWriteEnable, D3DRS_ZWRITEENABLE, 1);
+    INIT_RENDER_STATE(AlphaTestEnable, D3DRS_ALPHATESTENABLE, 0);
+    INIT_RENDER_STATE(SrcBlend, D3DRS_SRCBLEND, 2);
+    INIT_RENDER_STATE(DestBlend, D3DRS_DESTBLEND, 1);
+    INIT_RENDER_STATE(CullMode, D3DRS_CULLMODE, 1);
+    INIT_RENDER_STATE(ZFunc, D3DRS_ZFUNC, 4);
+    INIT_RENDER_STATE(AlphaRef, D3DRS_ALPHAREF, 0);
+    RenDev->Direct3DDevice8->SetRenderState(D3DRS_ALPHAFUNC, 5);     // D3DRS_ALPHAFUNC, D3DCMP_GREATER
+    INIT_RENDER_STATE(AlphaBlendEnable, D3DRS_ALPHABLENDENABLE, 0);
+    INIT_RENDER_STATE(FogEnable, D3DRS_FOGENABLE, 0);
+    INIT_RENDER_STATE(FogColor, D3DRS_FOGCOLOR, 0);
+    INIT_RENDER_STATE(FogStart, D3DRS_FOGSTART, *(DWORD *)&Zero);
+    INIT_RENDER_STATE(FogEnd, D3DRS_FOGEND, *(DWORD *)&Zero);
+    INIT_RENDER_STATE(ZBias, D3DRS_ZBIAS, 0);
+    RenDev->Direct3DDevice8->SetRenderState(D3DRS_STENCILENABLE, RenDev->UseStencil);    // D3DRS_STENCILENABLE
+    INIT_RENDER_STATE(StencilFail, D3DRS_STENCILFAIL, 1);
+    INIT_RENDER_STATE(StencilZFail, D3DRS_STENCILZFAIL, 1);
+    INIT_RENDER_STATE(StencilPass, D3DRS_STENCILPASS, 1);
+    INIT_RENDER_STATE(StencilFunc, D3DRS_STENCILFUNC, 8);
+    INIT_RENDER_STATE(StencilRef, D3DRS_STENCILREF, 0);
+    INIT_RENDER_STATE(StencilMask, D3DRS_STENCILMASK, 0xff);
+    INIT_RENDER_STATE(StencilWriteMask, D3DRS_STENCILWRITEMASK, 0xff);
+    INIT_RENDER_STATE(TextureFactor, D3DRS_TEXTUREFACTOR, 0);
+    INIT_RENDER_STATE(Lighting, D3DRS_LIGHTING, 0);
+    INIT_RENDER_STATE(Ambient, D3DRS_AMBIENT, 0);
+    INIT_RENDER_STATE(ColorVertex, D3DRS_COLORVERTEX, 1);
 
-    INIT_TRANSFORM(8, 2);       // D3DTS_VIEW
-    INIT_TRANSFORM(9, 3);       // D3DTS_PROJECTION
-    INIT_TRANSFORM(0, 0x10);    // D3DTS_TEXTURE0
-    INIT_TRANSFORM(1, 0x11);
-    INIT_TRANSFORM(2, 0x12);
-    INIT_TRANSFORM(3, 0x13);
-    INIT_TRANSFORM(4, 0x14);
-    INIT_TRANSFORM(5, 0x15);
-    INIT_TRANSFORM(6, 0x16);
-    INIT_TRANSFORM(7, 0x17);
-    INIT_TRANSFORM(10, 0x100);  // D3DTS_WORLD
+    INIT_TRANSFORM(8, D3DTS_VIEW);
+    INIT_TRANSFORM(9, D3DTS_PROJECTION);
+    INIT_TRANSFORM(0, D3DTS_TEXTURE0);
+    INIT_TRANSFORM(1, D3DTS_TEXTURE1);
+    INIT_TRANSFORM(2, D3DTS_TEXTURE2);
+    INIT_TRANSFORM(3, D3DTS_TEXTURE3);
+    INIT_TRANSFORM(4, D3DTS_TEXTURE4);
+    INIT_TRANSFORM(5, D3DTS_TEXTURE5);
+    INIT_TRANSFORM(6, D3DTS_TEXTURE6);
+    INIT_TRANSFORM(7, D3DTS_TEXTURE7);
+    INIT_TRANSFORM(10, D3DTS_WORLD);
 
     for (DWORD StageIndex = 0; StageIndex < RenDev->NumTextureStages; StageIndex++)
     {
-        INIT_STAGE_STATE(ColorOp, 1, 1);
-        INIT_STAGE_STATE(ColorArg1, 2, 2);
-        INIT_STAGE_STATE(ColorArg2, 3, 1);
-        INIT_STAGE_STATE(AlphaOp, 4, 1);
-        INIT_STAGE_STATE(AlphaArg1, 5, 0);
-        INIT_STAGE_STATE(AlphaArg2, 6, 1);
-        INIT_STAGE_STATE(TexCoordIndex, 11, 0);
-        INIT_STAGE_STATE(AddressU, 13, RenDev->unk_4658);
-        INIT_STAGE_STATE(AddressV, 14, RenDev->unk_4658);
-        INIT_STAGE_STATE(TextureTransformFlags, 24, 0);
-        INIT_STAGE_STATE(AddressW, 25, RenDev->unk_4658);
-        INIT_STAGE_STATE(MipMapLODBias, 19, (DWORD)RenDev->unk_4130);
-        INIT_STAGE_STATE(ColorArg0, 26, 1);
+        INIT_STAGE_STATE(ColorOp, D3DTSS_COLOROP, 1);
+        INIT_STAGE_STATE(ColorArg1, D3DTSS_COLORARG1, 2);
+        INIT_STAGE_STATE(ColorArg2, D3DTSS_COLORARG2, 1);
+        INIT_STAGE_STATE(AlphaOp, D3DTSS_ALPHAOP, 1);
+        INIT_STAGE_STATE(AlphaArg1, D3DTSS_ALPHAARG1, 0);
+        INIT_STAGE_STATE(AlphaArg2, D3DTSS_ALPHAARG2, 1);
+        INIT_STAGE_STATE(TexCoordIndex, D3DTSS_TEXCOORDINDEX, 0);
+        INIT_STAGE_STATE(AddressU, D3DTSS_ADDRESSU, RenDev->unk_4658);
+        INIT_STAGE_STATE(AddressV, D3DTSS_ADDRESSV, RenDev->unk_4658);
+        INIT_STAGE_STATE(TextureTransformFlags, D3DTSS_TEXTURETRANSFORMFLAGS, 0);
+        INIT_STAGE_STATE(AddressW, D3DTSS_ADDRESSW, RenDev->unk_4658);
+        INIT_STAGE_STATE(MipMapLODBias, D3DTSS_MIPMAPLODBIAS, (DWORD)RenDev->unk_4130);
+        INIT_STAGE_STATE(ColorArg0, D3DTSS_COLORARG0, 1);
         RenDev->Direct3DDevice8->SetTexture(StageIndex, 0);
         HardwareState.Textures[StageIndex] = 0;
     }

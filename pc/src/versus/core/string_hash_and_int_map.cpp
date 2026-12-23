@@ -11,41 +11,9 @@
 #include "name.h"
 #include "memory_allocator.h"
 #include "../classes/object_globals.h"
-
-class FArray
-{
-public:
-    INT Add(INT Count, INT ElementSize);                         // 0x109044e0
-    void Remove(INT Index, INT Count, INT ElementSize);          // 0x109119c0
-    INT Num() { return ArrayNum; }
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-    INT RemoveItem(const T &Item);
-    void Remove(INT Index, INT Count = 1);
-    ~TArray();
-};
+#include "containers.h"
+#include "array_free.h"
+#include "array_add_item.h"
 
 #include "name_table.h"
 
@@ -91,11 +59,6 @@ void UnnamedListRemove_1d1c0(INT Item)
 
 // ---- 0x1d130: destructor of an unnamed class ----
 // Neutral names throughout: no evidence for the originals.
-class FString : public FArray
-{
-public:
-    ~FString();                       // 0x109048b0
-};
 
 #include "string_entry.h"
 #include "../object/object.h"
@@ -186,7 +149,7 @@ FName::FName(const TCHAR *Name, EFindName FindType)
         Index = FName::Available(FName::Available.Num() - 1);
         FName::Available.FArray::Remove(FName::Available.Num() - 1, 1, sizeof(INT));
     } else {
-        Index = FName::Names.Add(1, sizeof(FNameEntry *));
+        Index = FName::Names.FArray::Add(1, sizeof(FNameEntry *));
     }
     FName::Names(Index) = FName::NameHash[iHash] = AllocateNameEntry(Name, Index, 0, FName::NameHash[iHash]);
     if (FindType == FNAME_Intrinsic)

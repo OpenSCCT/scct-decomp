@@ -12,6 +12,8 @@
 #include "../core/memory_allocator.h"
 #include "../core/output_device.h"
 #include "engine_globals.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -33,88 +35,58 @@ inline UBOOL appIsAlnum(TCHAR c)
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
 }
 
-class FArray
+template<class T> __declspec(noinline) INT TArray<T>::AddItem(const T &Item)
 {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    INT Num() const { return ArrayNum; }
+    INT Index = Add(1);
+    (*this)(Index) = Item;
+    return Index;
+}
 
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
+template<class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item)
 {
-public:
-    TArray() {}
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    INT FindItemIndex(const T &Item) const;
-    __declspec(noinline) INT AddItem(const T &Item)
-    {
-        INT Index = Add(1);
-        (*this)(Index) = Item;
-        return Index;
-    }
-    __declspec(noinline) INT RemoveItem(const T &Item)
-    {
-        INT OriginalNum = ArrayNum;
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if (((T *)Data)[Index] == Item)
-                Remove(Index--, 1);
-        return OriginalNum - ArrayNum;
-    }
-};
+    INT OriginalNum = ArrayNum;
+    for (INT Index = 0; Index < ArrayNum; Index++)
+        if (((T *)Data)[Index] == Item)
+            Remove(Index--, 1);
+    return OriginalNum - ArrayNum;
+}
 
-class FString : public TArray<TCHAR>
+__declspec(noinline) UBOOL FString::operator==(const FString &Other) const
 {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    __declspec(noinline) UBOOL operator==(const FString &Other) const
+    return appStricmp(**this, *Other) == 0;
+}
+
+__declspec(noinline) FString &FString::operator=(const TCHAR *Other)
+{
+    if (Other != (const TCHAR *)Data)
     {
-        return appStricmp(**this, *Other) == 0;
-    }
-    __declspec(noinline) FString &operator=(const TCHAR *Other)
-    {
-        if (Other != (const TCHAR *)Data)
+        if (*Other == 0)
         {
-            if (*Other == 0)
+            if (Data)
             {
-                if (Data)
-                {
-                    ArrayNum = 0;
-                    ArrayMax = 0;
-                    GMalloc->Free(Data);
-                    Data = 0;
-                }
+                ArrayNum = 0;
+                ArrayMax = 0;
+                GMalloc->Free(Data);
+                Data = 0;
+            }
+        }
+        else
+        {
+            if (Data == 0)
+            {
+                ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
+                Data = (TCHAR *)GMalloc->Malloc(ArrayMax * sizeof(TCHAR), L"FString::=");
             }
             else
             {
-                if (Data == 0)
-                {
-                    ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
-                    Data = (TCHAR *)GMalloc->Malloc(ArrayMax * sizeof(TCHAR), L"FString::=");
-                }
-                else
-                {
-                    ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
-                    Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), L"FArray");
-                }
-                appMemcpy(Data, Other, ArrayNum * sizeof(TCHAR));
+                ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
+                Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), L"FArray");
             }
+            appMemcpy(Data, Other, ArrayNum * sizeof(TCHAR));
         }
-        return *this;
     }
-};
+    return *this;
+}
 
 // Core Parse helpers (from core/parse.cpp, 0074.cpp, engine/game_engine_destroy.cpp).
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find)

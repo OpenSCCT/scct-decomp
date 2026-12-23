@@ -8,8 +8,11 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
-
-typedef long HRESULT;
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
+#include "../core/array_remove.h"
+#include "../lib/directx/d3d8_device.h"
+#include "screen_rect.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -23,118 +26,7 @@ inline void operator delete(void *Ptr, const TCHAR *Tag)
     GMalloc->Free(Ptr);
 }
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
 
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-struct D3DSURFACE_DESC {
-    DWORD Format, Type, Usage, Pool, Size, MultiSampleType;
-    DWORD Width, Height;
-};
-
-struct IDirect3DSurface8 {
-    virtual HRESULT __stdcall QueryInterface(const void *Id, void **Object);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
-
-struct IDirect3DTexture8 {
-    virtual HRESULT __stdcall QueryInterface(const void *Id, void **Object);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-    virtual void VirtualSlot3(); virtual void VirtualSlot4(); virtual void VirtualSlot5();
-    virtual void VirtualSlot6(); virtual void VirtualSlot7(); virtual void VirtualSlot8();
-    virtual void VirtualSlot9(); virtual void VirtualSlot10(); virtual void VirtualSlot11();
-    virtual void VirtualSlot12(); virtual void VirtualSlot13();
-    virtual HRESULT __stdcall GetLevelDesc(DWORD Level, D3DSURFACE_DESC *Desc);         // 0x38
-    virtual HRESULT __stdcall GetSurfaceLevel(DWORD Level, IDirect3DSurface8 **Surface);    // 0x3c
-};
-
-enum D3DRENDERSTATETYPE {
-    D3DRS_ZENABLE = 7,
-    D3DRS_STENCILENABLE = 52
-};
-
-enum D3DTEXTURESTAGESTATETYPE {
-    D3DTSS_MAGFILTER = 16,
-    D3DTSS_MINFILTER = 17,
-    D3DTSS_MIPFILTER = 18
-};
-
-enum D3DTEXTUREFILTERTYPE {
-    D3DTEXF_NONE,
-    D3DTEXF_POINT,
-    D3DTEXF_LINEAR,
-    D3DTEXF_ANISOTROPIC,
-    D3DTEXF_FLATCUBIC,
-    D3DTEXF_GAUSSIANCUBIC
-};
-
-#define D3DPT_TRIANGLESTRIP 5
-#define D3DCLEAR_TARGET 1
-#define D3DFVF_XYZRHW 0x4
-#define D3DFVF_TEX1 0x100
-#define D3DFVF_TEX4 0x400
-
-#define D3DTADDRESS_WRAP 1
-#define D3DTADDRESS_CLAMP 3
-#define D3DTOP_SELECTARG1 2
-#define D3DTOP_MODULATE 4
-#define D3DTA_DIFFUSE 0
-#define D3DTA_TEXTURE 2
-#define D3DTA_TFACTOR 3
-
-struct IDirect3DDevice8 {
-    virtual void VirtualSlot0(); virtual void VirtualSlot1(); virtual void VirtualSlot2();
-    virtual void VirtualSlot3(); virtual void VirtualSlot4(); virtual void VirtualSlot5();
-    virtual void VirtualSlot6(); virtual void VirtualSlot7(); virtual void VirtualSlot8();
-    virtual void VirtualSlot9(); virtual void VirtualSlot10(); virtual void VirtualSlot11();
-    virtual void VirtualSlot12(); virtual void VirtualSlot13(); virtual void VirtualSlot14();
-    virtual void VirtualSlot15(); virtual void VirtualSlot16(); virtual void VirtualSlot17();
-    virtual void VirtualSlot18(); virtual void VirtualSlot19(); virtual void VirtualSlot20();
-    virtual void VirtualSlot21(); virtual void VirtualSlot22(); virtual void VirtualSlot23();
-    virtual void VirtualSlot24(); virtual void VirtualSlot25(); virtual void VirtualSlot26();
-    virtual void VirtualSlot27(); virtual void VirtualSlot28(); virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual HRESULT __stdcall SetRenderTarget(IDirect3DSurface8 *RenderTarget,
-        IDirect3DSurface8 *DepthStencil);                                               // 0x7c
-    virtual void VirtualSlot32(); virtual void VirtualSlot33(); virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual HRESULT __stdcall Clear(DWORD Count, const void *Rects, DWORD Flags, DWORD Color,
-        FLOAT Z, DWORD Stencil);                                                        // 0x90
-    virtual void VirtualSlot37(); virtual void VirtualSlot38(); virtual void VirtualSlot39();
-    virtual void VirtualSlot40(); virtual void VirtualSlot41(); virtual void VirtualSlot42();
-    virtual void VirtualSlot43(); virtual void VirtualSlot44(); virtual void VirtualSlot45();
-    virtual void VirtualSlot46(); virtual void VirtualSlot47(); virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual HRESULT __stdcall SetRenderState(DWORD State, DWORD Value);                 // 0xc8
-    virtual void VirtualSlot51(); virtual void VirtualSlot52(); virtual void VirtualSlot53();
-    virtual void VirtualSlot54(); virtual void VirtualSlot55(); virtual void VirtualSlot56();
-    virtual void VirtualSlot57(); virtual void VirtualSlot58(); virtual void VirtualSlot59();
-    virtual void VirtualSlot60(); virtual void VirtualSlot61(); virtual void VirtualSlot62();
-    virtual HRESULT __stdcall SetTextureStageState(DWORD Stage, DWORD Type, DWORD Value);   // 0xfc
-    virtual void VirtualSlot64(); virtual void VirtualSlot65(); virtual void VirtualSlot66();
-    virtual void VirtualSlot67(); virtual void VirtualSlot68(); virtual void VirtualSlot69();
-    virtual void VirtualSlot70(); virtual void VirtualSlot71();
-    virtual HRESULT __stdcall DrawPrimitiveUP(DWORD Type, DWORD Count, const void *Data,
-        DWORD Stride);                                                                  // 0x120
-    virtual void VirtualSlot73(); virtual void VirtualSlot74(); virtual void VirtualSlot75();
-    virtual void VirtualSlot76(); virtual void VirtualSlot77(); virtual void VirtualSlot78();
-    virtual HRESULT __stdcall SetVertexShaderConstant(DWORD Register, const void *Data,
-        DWORD Count);                                                                   // 0x13c
-    virtual void VirtualSlot80(); virtual void VirtualSlot81(); virtual void VirtualSlot82();
-    virtual void VirtualSlot83(); virtual void VirtualSlot84(); virtual void VirtualSlot85();
-    virtual void VirtualSlot86(); virtual void VirtualSlot87(); virtual void VirtualSlot88();
-    virtual void VirtualSlot89(); virtual void VirtualSlot90();
-    virtual HRESULT __stdcall SetPixelShaderConstant(DWORD Register, const void *Data,
-        DWORD Count);                                                                   // 0x16c
-};
 
 class FBaseTexture;
 class UViewport;
@@ -237,27 +129,6 @@ public:
     FD3DMaterialState();
 };
 
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-
-    INT AddItem(T Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-
-    // The loop leaves no code for an array of pointers.
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++) {
-            (&(*this)(i))->~T();
-        }
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
-
 // The states that are free for reuse.
 class FD3DMaterialStateArray : public TArray<FD3DMaterialState *> {
 public:
@@ -320,7 +191,7 @@ struct FD3DDeferredState {
     DWORD PixelShader;                              // 0x4d0
     FD3DStreamBinding Streams[16];                  // 0x4d4
     BYTE unk_554[8];
-    void *Textures[8];                              // 0x55c
+    IDirect3DBaseTexture8 *Textures[8];                              // 0x55c
     BYTE unk_57c[0x11b4 - 0x57c];
     UBOOL PixelShaderConstantsDirty;                // 0x11b4
     FPlane PixelShaderConstants[1];                 // 0x11b8
@@ -400,13 +271,6 @@ public:
     virtual void VirtualSlot4();
     virtual void EnableLighting(FD3DRenderInterface *RI, UBOOL UseDynamic, UBOOL UseStatic,
         FBaseTexture *Lightmap, UBOOL LightingOnly, FSphere LitSphere);                 // 0x14
-};
-
-// A rectangle in pixels.
-struct FScreenRect {
-    INT X1, Y1, X2, Y2;
-
-    FScreenRect(INT InX1, INT InY1, INT InX2, INT InY2) : X1(InX1), Y1(InY1), X2(InX2), Y2(InY2) {}
 };
 
 // The part of a texture that is drawn.

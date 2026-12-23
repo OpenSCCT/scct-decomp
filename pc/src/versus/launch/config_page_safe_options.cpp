@@ -19,6 +19,8 @@
 #include "../core/memory_operators.h"
 #include "../core/app_instance.h"
 #include "../core/file_manager.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
 
 typedef struct HWND__ *HWND;
 typedef unsigned int UINT, WPARAM;
@@ -37,39 +39,6 @@ extern "C" __declspec(dllimport) int __stdcall EndDialog(HWND, INT);
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Add(INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        ((T *)Data)[Index] = Item;
-        return Index;
-    }
-    INT RemoveItem(const T &Item);
-};
-
-class FString : public FArray
-{
-public:
-    FString() {}
-    FString(const TCHAR *In);                       // RVA 0x46c0
-    ~FString();                                     // RVA 0x48b0
-    FString &operator+=(const TCHAR *Str);          // RVA 0x4930
-    FString operator+(const TCHAR *Str) const;      // RVA 0x4990
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 #include "../window/dialog.h"
 

@@ -1,4 +1,4 @@
-// leaf_actors.cpp -- collects the visible actors of one BSP leaf (Versus)
+// leaf_actors.cpp -- collects the visible actors of one BSP leaf
 #include "leaf_actors.h"
 
 // AddLeafActors: sorts the visible actors of one BSP leaf into the draw lists of the scene. The

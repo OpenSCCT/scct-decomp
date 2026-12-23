@@ -1,9 +1,12 @@
+// player_hud_update.cpp -- the player's HUD page: its update
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
 #include "../game/pawn/pawn_action_events.h"
 #include "../actor/game_replication_info.h"
 
+// MgmPlayerHud::OnTick
 bool MgmPlayerHud::OnTick(MgmPage *Shown, FLOAT DeltaSeconds)
 {
     UpdateGauge();

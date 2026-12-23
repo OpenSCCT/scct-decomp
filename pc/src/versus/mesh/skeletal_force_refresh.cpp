@@ -1,4 +1,6 @@
-// Refresh the skeletal pose through GetFrame for bone queries.
+// skeletal_force_refresh.cpp -- brings the bones up to date through GetFrame before somebody asks
+// for one
+
 #include "skeletal_animation_instance.h"
 
 void USkeletalMeshInstance::ForceBoneRefresh()

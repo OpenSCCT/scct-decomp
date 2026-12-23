@@ -8,6 +8,12 @@
 #include "../core/memory_allocator.h"
 #include "../classes/object_globals.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/string_compare.h"
+#include "../core/app_memzero.h"
+
+extern template class TArray<FString>;
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) INT __cdecl _wcsnicmp(const TCHAR *, const TCHAR *, unsigned int);
@@ -34,45 +40,12 @@ __declspec(noinline) DWORD appStrihash(const TCHAR *Data)
     return Hash;
 }
 
-class FArray
+template<class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Count)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                    // 0x109044e0
-    // 0x10915400 (LTCG: all args + this on stack)
-    INT __stdcall AddZeroed(INT ElementSize, INT Count = 1);
-    void Remove(INT Index, INT Count, INT ElementSize);     // 0x109119c0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
-    __declspec(noinline) void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
+    for (INT i = Index; i < Index + Count; i++)
+        (&(*this)(i))->~T();
+    FArray::Remove(Index, Count, sizeof(T));
+}
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
@@ -81,29 +54,15 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     return &Array(Index);
 }
 
-class FString : public FArray
+// 0x10915400: outside this item, defined so the link gives it its retail convention.
+__declspec(noinline) INT FArray::AddZeroed(INT ElementSize, INT Count)
 {
-public:
-    FString() {}
-    FString(const FString &Other);                  // 0x10904640
-    FString(const TCHAR *In);                       // elsewhere
-    ~FString();                                     // 0x109048b0
-    FString &operator=(const FString &Other);       // 0x10904800
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    UBOOL operator==(const TCHAR *Other) const { return appStricmp(**this, Other) == 0; }
-    UBOOL operator==(const FString &Other) const { return appStricmp(**this, *Other) == 0; }
-};
+    INT Index = Add(Count, ElementSize);
+    appMemzero((BYTE *)Data + Index * ElementSize, Count * ElementSize);
+    return Index;
+}
 
 // Explicit specialization so ~TArray<FString>() stays out of line (0x1091ef20, thiscall).
-template <> class TArray<FString> : public FArray
-{
-public:
-    TArray() {}
-    ~TArray();
-    FString &operator()(INT i) { return ((FString *)Data)[i]; }
-    const FString &operator()(INT i) const { return ((FString *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-};
 
 template <class T> __declspec(noinline) TArray<T>::~TArray()
 {

@@ -15,6 +15,7 @@
 #include "../../object/class_flags.h"
 #include "../../math/core_math.h"
 #include "../../object/object.h"
+#include "../../core/containers.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl cos(double Value);
@@ -32,17 +33,6 @@ class AActor;
 class APawn;
 class AController;
 
-// A dynamic array of T.
-template<class T> class TArray {
-public:
-    T  *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    T &operator()(INT Index) { return Data[Index]; }
-    INT Num() const { return ArrayNum; }
-};
-
 struct FStateFrame;
 
 struct FFieldHashEntry {
@@ -56,7 +46,6 @@ public:
     BYTE       unk_2c[0x80 - 0x2c];
     FFieldHash FieldHash;
 };
-
 
 class UClass : public UState {
 public:

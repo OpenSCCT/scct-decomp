@@ -10,27 +10,14 @@
 #include "../math/core_math.h"
 #include "../object/cache_ids.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
-class FArray
+template<class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Empty(INT ElementSize, INT Slack);        // 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    __declspec(noinline) void Empty(INT Slack = 0)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
-};
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~T();
+    FArray::Empty(sizeof(T), Slack);
+}
 
 class FArrayBase
 {
@@ -135,7 +122,7 @@ public:
 
 template <class T> inline void *operator new(unsigned int Size, TAddArray<T> &Array)
 {
-    INT Index = Array.Add(1, sizeof(T));
+    INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
 
@@ -317,7 +304,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FRecordArray_cd440 &A)
     if (Ar.IsLoading()) {
         INT NewNum;
         Ar << AR_INDEX(NewNum);
-        A.Empty(sizeof(UnnamedRecord_cb070), NewNum);
+        A.FArray::Empty(sizeof(UnnamedRecord_cb070), NewNum);
         for (INT i = 0; i < NewNum; i++)
             Ar << *new(A) UnnamedRecord_cb070;
     } else {

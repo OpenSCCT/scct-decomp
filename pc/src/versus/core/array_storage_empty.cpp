@@ -1,17 +1,7 @@
 // FArray::Empty (Unreal Engine 2), RVA 0x4550.
 #include "../build.h"
 #include "memory_allocator.h"
-
-
-class FArray
-{
-public:
-    void Empty(INT ElementSize, INT Slack);
-protected:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
+#include "containers.h"
 
 void FArray::Empty(INT ElementSize, INT Slack)
 {

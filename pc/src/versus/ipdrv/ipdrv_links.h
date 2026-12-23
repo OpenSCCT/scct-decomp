@@ -8,16 +8,13 @@
 #include "ipdrv_sockets.h"
 #include "../core/memory_allocator.h"
 #include "../core/name.h"
+#include "../actor/actor_types.h"
 
 
 // The script function lookup every object has.
 class UScriptObject : public UObject {
 public:
     UFunction *FindFunctionChecked(FName InName, UBOOL bGlobal = 0);
-};
-
-enum ELevelTick {
-    LEVELTICK_All = 2
 };
 
 const ULONG INADDR_NONE = 0xffffffff;

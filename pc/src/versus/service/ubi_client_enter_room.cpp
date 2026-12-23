@@ -6,21 +6,10 @@
 #include "ubi_client_events.h"
 #include "travel_globals.h"
 #include "gameservice_subsystem.h"
-
-enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
+#include "travel_classes.h"
 
 class UPlayer;
 class UEngine;
-
-// Contacts a host before the player travels there.
-class FTravelLauncher {
-public:
-    FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItems, ETravelType InTravelType,
-                    UEngine *InEngine, UBOOL bExtra);
-    void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
-
-    DWORD unk_0[0x48 / sizeof(DWORD)];
-};
 
 #include "../engine/running_engine.h"
 
@@ -31,8 +20,8 @@ void FUbiClient::EnterRoom()
     FString URL = FString::Printf(L"%s:%d%s?AUTHID=%s", appFromAnsi(JoinAddress.Text, 0),
                                   JoinAddress.Port, *Owner->TravelOptions, AuthText);
     GTravelLauncher = new FTravelLauncher(Owner->Player, FString(*URL), 0, TRAVEL_Absolute,
-                                          (UEngine *)unk_3923c0, (UBOOL)Owner);
-    Owner->NotifyMatchEvent(0x17);
+                                          (UEngine *)unk_3923c0, Owner);
+    Owner->NotifyMatchEvent(EVTLIVE_MATCH_JOINING);
 }
 
 // Scaffolding for the link, not part of the unit.

@@ -11,7 +11,7 @@ extern "C" void* __cdecl memset( void* Target, int Value, unsigned int Size );
 // FAKEMATCH: the originals are earlier functions of the lobby client that own clDataLists and
 // clDataBins. The compiler keeps more exception states until it has compiled the constructors and
 // destructors they call. These empty ones take that place, with enough objects that the calls are
-// not expanded. No unit is recorded from them.
+// not expanded.
 void UseDataLists()
 {
     clDataList First;
@@ -28,20 +28,54 @@ void UseDataBins()
     clDataBin Second;
 }
 
-// LobbyClient::OnMessage32: somebody joined a room, with a block of bytes about him.
-bool LobbyClient::OnMessage32()
+// LobbyClient::OnJoinRoom
+bool LobbyClient::OnJoinRoom()
+{
+    unsigned char Result;
+    int Error;
+    char Name[0x81];
+    int RoomId;
+    int ServerId;
+
+    memset( Name, 0, sizeof( Name ) );
+    if ( ReadJoinRoom( &Result, &Error, Name, &RoomId, &ServerId ) ) {
+        Callbacks->OnJoinRoom( Result, Error, Name, RoomId, ServerId );
+        return true;
+    }
+    return false;
+}
+
+// LobbyClient::OnJoinLobby
+bool LobbyClient::OnJoinLobby()
+{
+    unsigned char Result;
+    int Error;
+    char Name[0x81];
+    int GroupId;
+    int ServerId;
+
+    memset( Name, 0, sizeof( Name ) );
+    if ( ReadJoinLobby( &Result, &Error, Name, &GroupId, &ServerId ) ) {
+        Callbacks->OnJoinLobby( Result, Error, Name, GroupId, ServerId );
+        return true;
+    }
+    return false;
+}
+
+// LobbyClient::OnPlayerJoined: somebody joined a room, with a block of bytes about him.
+bool LobbyClient::OnPlayerJoined()
 {
     clDataList Values;
-    unsigned short Last = 0;
+    unsigned short Flags = 0;
     clDataBin Bytes;
     unsigned short Type;
     char Name[0x21];
     unsigned char Flag;
     int RoomId;
-    char First[0x81];
-    char Second[0x81];
+    char Address[0x81];
+    char LocalAddress[0x81];
 
-    WaitFor( 0x32 );
+    WaitFor( LOBBY_PLAYER_JOINED );
     if ( Message == 0 ) {
         return false;
     }
@@ -50,7 +84,7 @@ bool LobbyClient::OnMessage32()
 
     Message->Data->GetNumber( &Type, 0 );
     Message->Data->GetList( &Values, 1 );
-    if ( Type != 0x32 ) {
+    if ( Type != LOBBY_PLAYER_JOINED ) {
         return false;
     }
     if ( !Values.GetText( Name, 0 ) ) {
@@ -62,42 +96,42 @@ bool LobbyClient::OnMessage32()
     if ( !Values.GetNumber( &RoomId, 2 ) ) {
         return false;
     }
-    if ( !Values.GetText( First, 3 ) ) {
+    if ( !Values.GetText( Address, 3 ) ) {
         return false;
     }
-    if ( !Values.GetText( Second, 4 ) ) {
+    if ( !Values.GetText( LocalAddress, 4 ) ) {
         return false;
     }
     if ( !Values.GetBinary( &Bytes, 5 ) ) {
         return false;
     }
 
-    char* Block;
-    int BlockSize = Bytes.size();
+    char* Info;
+    int InfoSize = Bytes.size();
 
-    if ( BlockSize != 0 ) {
-        Block = (char*)UbiAllocate( BlockSize + 1 );
-        _STL::uninitialized_copy( Bytes.begin(), Bytes.end(), Block );
-        Block[BlockSize] = 0;
+    if ( InfoSize != 0 ) {
+        Info = (char*)UbiAllocate( InfoSize + 1 );
+        _STL::uninitialized_copy( Bytes.begin(), Bytes.end(), Info );
+        Info[InfoSize] = 0;
     } else {
-        Block = 0;
+        Info = 0;
     }
-    Values.GetNumber( &Last, 6 );
-    Callbacks->OnGroup( Name, Flag != 0, &RoomId, 1, ServerId, First, Second, 0xffff, Block,
-        BlockSize, true, Last );
-    UbiRelease( Block );
+    Values.GetNumber( &Flags, 6 );
+    Callbacks->OnPlayerJoined( Name, Flag != 0, &RoomId, 1, ServerId, Address, LocalAddress,
+        0xffff, Info, InfoSize, true, Flags );
+    UbiRelease( Info );
     return true;
 }
 
-// LobbyClient::OnMessage33: somebody left rooms.
-bool LobbyClient::OnMessage33()
+// LobbyClient::OnPlayerLeft: somebody left rooms.
+bool LobbyClient::OnPlayerLeft()
 {
-    int RoomId;
+    int GroupId;
     clDataList Values;
     clDataList Unused;   // NOTE: original constructs this and never uses it
     char Name[0x21];
 
-    WaitFor( 0x33 );
+    WaitFor( LOBBY_PLAYER_LEFT );
     if ( Message == 0 ) {
         return false;
     }
@@ -113,20 +147,38 @@ bool LobbyClient::OnMessage33()
 
     int Index = 1;
 
-    while ( Values.GetNumber( &RoomId, Index++ ) ) {
-        Callbacks->OnMember( Name, RoomId, ServerId );
+    while ( Values.GetNumber( &GroupId, Index++ ) ) {
+        Callbacks->OnPlayerLeft( Name, GroupId, ServerId );
     }
     return true;
 }
 
-// LobbyClient::OnMessage45
-bool LobbyClient::OnMessage45()
+// LobbyClient::OnMasterChanged
+bool LobbyClient::OnMasterChanged()
+{
+    int RoomId;
+    int ServerId;
+    char Name[0x10];
+    char Address[0x81];
+    char LocalAddress[0x81];
+
+    memset( Address, 0, sizeof( Address ) );
+    memset( LocalAddress, 0, sizeof( LocalAddress ) );
+    if ( ReadMasterChanged( &RoomId, &ServerId, Name, Address, LocalAddress ) ) {
+        Callbacks->OnMasterChanged( RoomId, ServerId, Name, Address, LocalAddress );
+        return true;
+    }
+    return false;
+}
+
+// LobbyClient::OnPlayerStatusChanged
+bool LobbyClient::OnPlayerStatusChanged()
 {
     clDataList* Values;
     char Name[0x10];
-    unsigned short Number;
+    unsigned short Flags;
 
-    WaitFor( 0x45 );
+    WaitFor( LOBBY_PLAYER_STATUS_CHANGED );
     if ( Message == 0 ) {
         return false;
     }
@@ -136,10 +188,10 @@ bool LobbyClient::OnMessage45()
     if ( !Values->GetText( Name, 0, 0x10 ) ) {
         return false;
     }
-    if ( !Values->GetNumber( &Number, 1 ) ) {
+    if ( !Values->GetNumber( &Flags, 1 ) ) {
         return false;
     }
-    Callbacks->OnNameNumber( Name, Number );
+    Callbacks->OnPlayerStatusChanged( Name, Flags );
     return true;
 }
 
@@ -193,13 +245,13 @@ bool LobbyClient::OnMessage2e()
     default:
         return false;
     }
-    Callbacks->OnAnswer2e( Result, First, Block, BlockSize, Second, Message->ServerId );
+    Callbacks->OnMessage2e( Result, First, Block, BlockSize, Second, Message->ServerId );
     UbiRelease( Block );
     return true;
 }
 
-// LobbyClient::OnMessage97: the flags of the members of a room.
-bool LobbyClient::OnMessage97()
+// LobbyClient::OnMemberList: the flags of the members of a room.
+bool LobbyClient::OnMemberList()
 {
     int RoomId;
     clDataList Values;
@@ -208,13 +260,13 @@ bool LobbyClient::OnMessage97()
     char Name[0x21];
     unsigned char Flag;
 
-    WaitFor( 0x97 );
+    WaitFor( LOBBY_MEMBER_LIST );
     if ( Message == 0 ) {
         return false;
     }
     Message->Data->GetNumber( &Type, 0 );
     Message->Data->GetList( &Values, 1 );
-    if ( Type != 0x97 ) {
+    if ( Type != LOBBY_MEMBER_LIST ) {
         return false;
     }
 
@@ -237,28 +289,31 @@ bool LobbyClient::OnMessage97()
 
         bool bFlag = Flag != 0;
 
-        Callbacks->OnMemberFlag( RoomId, ServerId, Name, bFlag );
+        Callbacks->OnMemberList( RoomId, ServerId, Name, bFlag );
         bFound = Values.GetList( &Item, Index++ );
     }
     return true;
 }
 
-// LobbyClient::OnMessage40: the names of the members of a room.
-bool LobbyClient::OnMessage40()
+// LobbyClient::OnBannedPlayerList: the names of the members of a room.
+bool LobbyClient::OnBannedPlayerList()
 {
     int RoomId;
     clDataList Values;
     unsigned short Type;
     char Name[0x10];
+    // The stack slots of the unwind code leave room for one more local here. Nothing reads it.
+    // Its type is a guess.
+    int Unused;
 
     memset( Name, 0, sizeof( Name ) );
-    WaitFor( 0x40 );
+    WaitFor( LOBBY_BANNED_PLAYER_LIST );
     if ( Message == 0 ) {
         return false;
     }
     Message->Data->GetNumber( &Type, 0 );
     Message->Data->GetList( &Values, 1 );
-    if ( Type != 0x40 ) {
+    if ( Type != LOBBY_BANNED_PLAYER_LIST ) {
         return false;
     }
 
@@ -272,20 +327,35 @@ bool LobbyClient::OnMessage40()
     bool bFound = Values.GetText( Name, Index++ );
 
     while ( bFound ) {
-        Callbacks->OnMemberName( RoomId, ServerId, Name );
+        Callbacks->OnBannedPlayerList( RoomId, ServerId, Name );
         bFound = Values.GetText( Name, Index++ );
     }
     return true;
 }
 
-// LobbyClient::OnMessage42
-bool LobbyClient::OnMessage42()
+// LobbyClient::OnRoomClosed
+bool LobbyClient::OnRoomClosed()
+{
+    int RoomId;
+    int ServerId;
+    char Text[0x81];
+
+    memset( Text, 0, sizeof( Text ) );
+    if ( ReadRoomClosed( &RoomId, &ServerId, Text ) ) {
+        Callbacks->OnRoomClosed( RoomId, ServerId, Text );
+        return true;
+    }
+    return false;
+}
+
+// LobbyClient::OnPlayerInfoChanged
+bool LobbyClient::OnPlayerInfoChanged()
 {
     clDataBin Bytes;
     clDataList Values;
     char Name[0x10];
 
-    WaitFor( 0x42 );
+    WaitFor( LOBBY_PLAYER_INFO_CHANGED );
     if ( Message == 0 ) {
         return false;
     }
@@ -299,33 +369,33 @@ bool LobbyClient::OnMessage42()
         return false;
     }
 
-    char* Block = 0;
-    int BlockSize = Bytes.size();
+    char* Info = 0;
+    int InfoSize = Bytes.size();
 
-    if ( BlockSize != 0 ) {
-        Block = (char*)UbiAllocate( BlockSize + 1 );
-        memset( Block, 0, BlockSize + 1 );
-        if ( !Values.GetBytes( Block, BlockSize, 1 ) ) {
+    if ( InfoSize != 0 ) {
+        Info = (char*)UbiAllocate( InfoSize + 1 );
+        memset( Info, 0, InfoSize + 1 );
+        if ( !Values.GetBytes( Info, InfoSize, 1 ) ) {
             return false;
         }
     }
-    Callbacks->OnNamedBlock( Name, Block, BlockSize );
-    if ( Block != 0 ) {
-        UbiRelease( Block );
+    Callbacks->OnPlayerInfoChanged( Name, Info, InfoSize );
+    if ( Info != 0 ) {
+        UbiRelease( Info );
     }
     return true;
 }
 
-// LobbyClient::OnMessage6a: pairs of numbers under a name; a pair of zeros ends them.
-bool LobbyClient::OnMessage6a()
+// LobbyClient::OnGetPlayerGroup: pairs of numbers under a name; a pair of zeros ends them.
+bool LobbyClient::OnGetPlayerGroup()
 {
-    int Second;
+    int GroupId;
     clDataList Values;
     clDataList Item;
     char Name[0x10];
-    int First;
+    int ServerId;
 
-    WaitFor( 0x6a );
+    WaitFor( LOBBY_GET_PLAYER_GROUP );
     if ( Message == 0 ) {
         return false;
     }
@@ -339,27 +409,27 @@ bool LobbyClient::OnMessage6a()
     int Index = 1;
 
     while ( Values.GetList( &Item, Index++ ) ) {
-        Item.GetNumber( &First, 0 );
-        Item.GetNumber( &Second, 1 );
-        Callbacks->OnNameEntry( Name, Second, First );
+        Item.GetNumber( &ServerId, 0 );
+        Item.GetNumber( &GroupId, 1 );
+        Callbacks->OnGetPlayerGroup( Name, GroupId, ServerId );
     }
-    Callbacks->OnNameEntry( Name, 0, 0 );
+    Callbacks->OnGetPlayerGroup( Name, 0, 0 );
     return true;
 }
 
-// LobbyClient::OnMessage47: lists of numbers, each under a name, or the error of the request.
-bool LobbyClient::OnMessage47()
+// LobbyClient::OnMatchResults: lists of numbers, each under a name, or the error of the request.
+bool LobbyClient::OnMatchResults()
 {
     clDataList Values;
     clDataList Answer;
     unsigned char Result = MESSAGE_FAILURE;
-    int Number = 0;
+    int MatchId = 0;
     int Error;
     unsigned Count;
-    LobbyNumberList* Lists = 0;
+    LobbyNumberList* Results = 0;
 
-    WaitFor( 0x47 );
-    if ( Message == 0 || !Message->Data->GetList( &Values, 1 ) || !Values.GetNumber( &Number, 0 )
+    WaitFor( LOBBY_MATCH_RESULTS );
+    if ( Message == 0 || !Message->Data->GetList( &Values, 1 ) || !Values.GetNumber( &MatchId, 0 )
         || !Values.GetNumber( &Result, 1 ) || !Values.GetList( &Answer, 2 ) ) {
         return false;
     }
@@ -370,16 +440,16 @@ bool LobbyClient::OnMessage47()
             Result = MESSAGE_FAILURE;
             Error = 0x41;
         } else {
-            Lists = (LobbyNumberList*)UbiAllocate( Count * sizeof( LobbyNumberList ) );
+            Results = (LobbyNumberList*)UbiAllocate( Count * sizeof( LobbyNumberList ) );
             for ( unsigned i = 0; i != Count; i++ ) {
                 clDataList Item;
                 clDataList Numbers;
-                LobbyNumberList* List = &Lists[i];
+                LobbyNumberList* List = &Results[i];
 
                 if ( !Answer.GetList( &Item, i ) || !Item.GetText( List->Name, 0, 0x21 )
                     || !Item.GetList( &Numbers, 1 ) ) {
-                    UbiRelease( Lists );
-                    Lists = 0;
+                    UbiRelease( Results );
+                    Results = 0;
                     Count = 0;
                     Result = MESSAGE_FAILURE;
                     Error = 0x41;
@@ -393,16 +463,16 @@ bool LobbyClient::OnMessage47()
                 }
             }
         }
-        Callbacks->OnNumberLists( Number, Result, Error, Lists, Count );
-        if ( Lists != 0 ) {
+        Callbacks->OnMatchResults( MatchId, Result, Error, Results, Count );
+        if ( Results != 0 ) {
             for ( unsigned i = 0; i != Count; i++ ) {
-                UbiRelease( Lists[i].Numbers );
+                UbiRelease( Results[i].Numbers );
             }
-            UbiRelease( Lists );
+            UbiRelease( Results );
         }
     } else {
         Answer.GetNumber( &Error, 0 );
-        Callbacks->OnNumberLists( Number, Result, Error, 0, 0 );
+        Callbacks->OnMatchResults( MatchId, Result, Error, 0, 0 );
     }
     return true;
 }

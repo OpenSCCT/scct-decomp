@@ -6,53 +6,16 @@
 #include "object_unmerged.h"
 #include "../math/core_math.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
 
 enum EInternal { EC_Internal };
-enum ENoInit { E_NoInit };
 
 inline void *operator new(unsigned int, EInternal *Storage) { return Storage; }
 inline void operator delete(void *, EInternal *) {}
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray(ENoInit) {}
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        Data = 0;
-        if (ArrayMax)
-            Realloc(ElementSize);
-    }
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x119c0
-    void Realloc(INT ElementSize);                          // RVA 0x4600
-};
-
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    explicit TArray(INT InNum) : FArray(InNum, sizeof(T)) {}
-    TArray(ENoInit) : FArray(E_NoInit) {}
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    void Remove(INT Index, INT Count)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
 
 // An array that also records the object it belongs to.
 template<class T> class TTransArray : public TArray<T> {
@@ -81,18 +44,6 @@ public:
 template<class T> class TSimpleArray : public FSimpleArray {
 public:
     ~TSimpleArray() { Remove(0, ArrayNum, sizeof(T)); }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString(ENoInit) : TArray<TCHAR>(E_NoInit) {}
-    ~FString();                                             // RVA 0x48b0
-};
-
-// A string member of a script class: the class object supplies its value.
-class FStringNoInit : public FString {
-public:
-    FStringNoInit() : FString(E_NoInit) {}
 };
 
 #endif

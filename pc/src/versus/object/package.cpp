@@ -8,6 +8,10 @@
 #include "../core/localize_globals.h"
 #include "../core/file_manager.h"
 #include "../classes/object_globals.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
+#include "../core/string_free.h"
+#include "../core/string_empty.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -37,38 +41,7 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Source, INT MaxLen)
     return Dest;
 }
 
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    TArray &operator=(const TArray &Other);
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    UBOOL IsValidIndex(INT Index) const { return Index >= 0 && Index < ArrayNum; }
-    void Remove(INT Index, INT Count)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    ~FString()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    const TCHAR *operator*() const
-    {
-        return Num() ? static_cast<const TCHAR *>(Data) : L"";
-    }
-};
+template<class T> inline TArray<T>::~TArray() { Remove(0, ArrayNum); }
 
 class FOutputDevice;
 

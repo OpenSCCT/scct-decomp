@@ -19,6 +19,9 @@
 #include "../math/core_math.h"
 #include "../object/cache_ids.h"
 #include "../core/integer_types.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_count.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -27,33 +30,6 @@ typedef unsigned __int64 QWORD;
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);        // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // RVA 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack = 0);
-
-};
 
 // UE2 placement new into an array (UnTemplate.h).
 inline void *operator new(unsigned int Size, FArray &Array)

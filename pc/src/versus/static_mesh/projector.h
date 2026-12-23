@@ -9,6 +9,14 @@
 #include "../core/memory_allocator.h"
 #include "../object/object.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_add_item.h"
+#include "../core/array_remove.h"
+#include "../core/array_empty_all.h"
+#include "../render/projector_uv.h"
+#include "static_mesh_records.h"
 
 #define NULL 0
 #define PI 3.1415926535897932f
@@ -30,50 +38,6 @@ inline void *operator new(unsigned int Size, const TCHAR *Tag)
 }
 inline void operator delete(void *Ptr, const TCHAR *) { GMalloc->Free(Ptr); }
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-    INT AddUniqueItem(const T &Item);
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
 
 template <class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &Item)
 {
@@ -161,32 +125,10 @@ public:
 };
 extern UEngine *GEngine;
 
-struct FStaticMeshSection {
-    BYTE unk_00[4];
-    UBOOL IsStrip;
-    _WORD FirstIndex;
-    BYTE unk_0a[0x10 - 0xa];
-    _WORD NumPrimitives;
-};
-
-struct FStaticMeshVertex {
-    FVector Position;
-    FVector Normal;
-};
-
-struct FProjectorUV {
-    FLOAT U, V;
-};
-
 struct FStaticMeshUVStream {
     BYTE unk_00[4];
     TArray<FProjectorUV> UVs;
     BYTE unk_10[0x20 - 0x10];
-};
-
-struct FStaticMeshMaterial {
-    UMaterial *Material;
-    BYTE unk_04[8];
 };
 
 class AActor;
@@ -286,11 +228,6 @@ public:
 };
 
 #include "../render/projector_render_info.h"
-
-struct FStaticProjectorPoint {
-    FVector Position;
-    FLOAT Alpha;
-};
 
 // One section of a static mesh, cut to the projector's frustum.
 struct FStaticProjectorInfo {

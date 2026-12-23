@@ -4,7 +4,7 @@
 
 #include "services.h"
 
-// CCurMessage::CCurMessage: recorded from ubi/connection.cpp. The bytes of the functions
+// CCurMessage::CCurMessage: the same as in connection.cpp. The bytes of the functions
 // below show that the compiler had seen a constructor like it before them.
 CCurMessage::CCurMessage( unsigned char InType, const clDataList* InData, int InServerId )
 {
@@ -16,8 +16,9 @@ CCurMessage::CCurMessage( unsigned char InType, const clDataList* InData, int In
     ServerId = InServerId;
 }
 
-// ServiceClient::ReadResult: recorded from ubi/service_replies.cpp. It and the next function
-// stand here as well because the stack and the exception states of the last one depend on what is compiled before them.
+// ServiceClient::ReadResult: the same as in service_client.cpp. It and the next function
+// stand here as well because the stack and the exception states of the last one depend on what is
+// compiled before them.
 bool ServiceClient::ReadResult( unsigned short MessageType, unsigned char* Result, int* Error )
 {
     int Number = 0;
@@ -29,13 +30,13 @@ bool ServiceClient::ReadResult( unsigned short MessageType, unsigned char* Resul
         return false;
     }
     Type = Message->Type;
-    if ( Type != MessageService ) {
+    if ( Type != MESSAGE_SERVICE ) {
         return false;
     }
     if ( !Message->Data->GetNumber( &Type, 0 ) ) {
         return false;
     }
-    if ( Type != ResultOk && Type != ResultFailed ) {
+    if ( Type != MESSAGE_SUCCESS && Type != MESSAGE_FAILURE ) {
         return false;
     }
     if ( !Message->Data->GetList( &Answer, 1 ) ) {
@@ -47,7 +48,7 @@ bool ServiceClient::ReadResult( unsigned short MessageType, unsigned char* Resul
     if ( Request != MessageType ) {
         return false;
     }
-    if ( Type == ResultFailed ) {
+    if ( Type == MESSAGE_FAILURE ) {
         clDataList Details;
 
         if ( !Answer.GetList( &Details, 1 ) ) {
@@ -62,12 +63,12 @@ bool ServiceClient::ReadResult( unsigned short MessageType, unsigned char* Resul
     return true;
 }
 
-// ServiceClient::OnMessagec8: recorded from ubi/service_replies.cpp.
-bool ServiceClient::OnMessagec8()
+// ServiceClient::OnServiceReady: the same as in service_client.cpp.
+bool ServiceClient::OnServiceReady()
 {
     clDataList Values;
 
-    TakeMessage( 0xc8 );
+    TakeMessage( MESSAGE_SERVICE_READY );
 
     char Name[0x21];
     unsigned short Kind = 0;
@@ -89,23 +90,23 @@ bool ServiceClient::OnMessagec8()
         return false;
     }
     if ( strcmp( Name, "ladderquery" ) == 0 ) {
-        OnLadderService( ResultFailed, ErrorDisconnected );
+        OnLadderService( MESSAGE_FAILURE, ErrorDisconnected );
         return true;
     }
     if ( strcmp( Name, "persistantdata" ) == 0 ) {
-        PersistentCallbacks->OnReady( ResultFailed, ErrorDisconnected );
+        PersistentCallbacks->OnReady( MESSAGE_FAILURE, ErrorDisconnected );
         return true;
     }
     if ( strcmp( Name, "remotealgorithm" ) == 0 ) {
-        OnAlgorithmService( ResultFailed, ErrorDisconnected );
+        OnAlgorithmService( MESSAGE_FAILURE, ErrorDisconnected );
         return true;
     }
     return false;
 }
 
-// ServiceClient::OnMessage4d: reads the answer of a server to the log-on, confirms it and tells
+// ServiceClient::OnLoginWaitModule: reads the answer of a server to the log-on, confirms it and tells
 // the client of the service.
-bool ServiceClient::OnMessage4d()
+bool ServiceClient::OnLoginWaitModule()
 {
     clDataList Answer;
     clDataList Request;
@@ -118,7 +119,7 @@ bool ServiceClient::OnMessage4d()
     int Error = 0;
 
     memset( Name, 0, sizeof( Name ) );
-    TakeMessage( 0x4d );
+    TakeMessage( MESSAGE_LOGIN_WAIT_MODULE );
     if ( Message == 0 ) {
         return false;
     }
@@ -128,19 +129,19 @@ bool ServiceClient::OnMessage4d()
     if ( !Message->Data->GetList( &Answer, 1 ) ) {
         return false;
     }
-    if ( Type != ResultOk && Type != ResultFailed ) {
+    if ( Type != MESSAGE_SUCCESS && Type != MESSAGE_FAILURE ) {
         return false;
     }
-    if ( ReadResult( 0x4d, &Result, &Error ) ) {
+    if ( ReadResult( MESSAGE_LOGIN_WAIT_MODULE, &Result, &Error ) ) {
         Answer.GetList( &Values, 1 );
 
-        unsigned Index = Result == ResultOk ? 0 : 1;
+        unsigned Index = Result == MESSAGE_SUCCESS ? 0 : 1;
 
         if ( !Values.GetNumber( &Id, Index ) ) {
             return false;
         }
         Proxy->GetServiceName( Id, Name );
-        if ( Result == ResultOk ) {
+        if ( Result == MESSAGE_SUCCESS ) {
             Proxy->SetReady( Id );
             Request.Add( 3 );
         } else {
@@ -148,7 +149,7 @@ bool ServiceClient::OnMessage4d()
         }
         Request.Add( (int)Id );
         Packet.Add( Request );
-        Router->Send( MessageService, 1, &Packet );
+        Router->Send( MESSAGE_SERVICE, 1, &Packet );
         if ( strcmp( Name, "ladderquery" ) == 0 ) {
             OnLadderService( Result, Error );
             return true;

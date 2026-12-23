@@ -23,14 +23,14 @@ public:
     unsigned int PeerAddress;
     char PeerText[0x82];
     unsigned short PeerPort;
-    unsigned short unk_90;
+    unsigned short PeerId;
     unsigned int LocalAddress;
     char LocalText[0x82];
     unsigned short LocalPort;
     unsigned short Id;
     SrpEndpoint* Endpoint;
     ExtAlloc::list<SrpPacket*> Received;
-    ExtAlloc::list<SrpPacket*> unk_12c;
+    ExtAlloc::list<SrpPacket*> Waiting;   // guess: nothing in the program adds to it
 };
 
 template <class T>

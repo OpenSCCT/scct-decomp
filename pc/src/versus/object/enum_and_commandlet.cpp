@@ -14,7 +14,10 @@
 #include "../core/archive.h"
 #include "../core/output_device.h"
 #include "field.h"
-
+#include "../core/containers.h"
+#include "../core/string_no_init.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
 
 #pragma pack(push, 4)
 
@@ -22,63 +25,22 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-enum ENoInit { E_NoInit = 0 };
-
-class FArray
+template<class T> inline FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(ENoInit) {}
-    INT Add(INT Count, INT ElementSize);        // 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    TArray(ENoInit) : FArray(E_NoInit) {}
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
-
-    friend FArchive &operator<<(FArchive &Ar, TArray &A)
-    {
-        A.CountBytes(Ar);
-        if (Ar.IsLoading()) {
-            INT NewNum;
-            Ar << AR_INDEX(NewNum);
-            A.Empty(NewNum);
-            for (INT i = 0; i < NewNum; i++)
-                Ar << *new(&((T *)A.Data)[A.Add(1, sizeof(T))]) T;
-        } else {
-            Ar << AR_INDEX(A.ArrayNum);
-            for (INT i = 0; i < A.ArrayNum; i++)
-                Ar << A(i);
-        }
-        return Ar;
+    A.CountBytes(Ar);
+    if (Ar.IsLoading()) {
+        INT NewNum;
+        Ar << AR_INDEX(NewNum);
+        A.Empty(NewNum);
+        for (INT i = 0; i < NewNum; i++)
+            Ar << *new(&((T *)A.Data)[A.FArray::Add(1, sizeof(T))]) T;
+    } else {
+        Ar << AR_INDEX(A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
     }
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString() {}
-    FString(ENoInit) : TArray<TCHAR>(E_NoInit) {}
-    FString(const TCHAR *In);                   // 0x46c0
-    ~FString();                                 // 0x48b0
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
-
-class FStringNoInit : public FString
-{
-public:
-    FStringNoInit() : FString(E_NoInit) {}
-};
+    return Ar;
+}
 
 struct FFrame;
 typedef void (UObject::*Native)(FFrame &TheStack, void *const Result);

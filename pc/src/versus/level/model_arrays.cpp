@@ -7,30 +7,8 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    void Empty(INT ElementSize, INT Slack);      // RVA 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Empty(INT Slack = 0);
-};
+#include "../core/containers.h"
+#include "../core/array_free.h"
 
 template <class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
 {

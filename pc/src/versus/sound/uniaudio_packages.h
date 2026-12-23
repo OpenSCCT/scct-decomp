@@ -7,14 +7,7 @@
 
 #include "uniaudio_playback.h"
 #include "../engine/engine_globals.h"
-
-class FString : public FArray {
-public:
-    FString(const TCHAR *In);                           // RVA 0x46c0
-    FString(const FString &Other);
-    ~FString();                                         // RVA 0x48b0
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
+#include "../core/containers.h"
 
 #include "sound_packages.h"
 

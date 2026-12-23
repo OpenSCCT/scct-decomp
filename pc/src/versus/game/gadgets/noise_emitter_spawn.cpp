@@ -1,5 +1,4 @@
 // noise_emitter_spawn.cpp -- spawns a noise emitter where the launcher's shot hit
-//
 #include "launchers_layout.h"
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
@@ -22,7 +21,7 @@ inline UFunction *CastFunction(UObject *Found)
     return 0;
 }
 
-// UObject::FindFunctionChecked (0x16830), which the link expands into its only call here
+// UObject::FindFunctionChecked, which the link expands into its only call here
 inline UFunction *UObject::FindFunctionChecked(FName InName, INT Global)
 {
     if (!GIsScriptable)

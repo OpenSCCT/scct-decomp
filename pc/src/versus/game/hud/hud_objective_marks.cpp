@@ -22,7 +22,7 @@ struct FObjectiveDistance {
 #define ENTRY(i) ObjectivesAndTriggersList(i)
 #define OBJECTIVE(i) ((ASObjective *)ObjectivesAndTriggersList(i).objactor)
 #define TRIGGER(i) ((ASObjectiveTrigger *)ObjectivesAndTriggersList(i).objactor)
-#define LAST_DISTANCE Distances(Distances.Num() - 1)
+#define LAST_DISTANCE Distances.Last()
 
 // Fades an objective in or out within a second.
 #define UPDATE_VISIBILITY(State) \
@@ -149,12 +149,12 @@ void ASHud::UnkFunc_10af8c00(UCanvas *Canvas, UBOOL unk_2)
         DrawObjectiveMark(Canvas, V.X, V.Y, IconX, IconY, 1, ShownDistance, Height, GHudZoom);
         if (LockedObjective->IsKindOfClass(ASFlag::StaticClass()))
             DrawObjectiveText(Canvas, V.X, V.Y, -1, ShownDistance, GHudZoom,
-                              LockedObjective->bTriggering ? *ObjectiveHackingSpy
-                              : LockedObjective->bLocked ? *ObjectiveSecuredSpy : 0);
+                              LockedObjective->bTriggering ? (TCHAR *)*ObjectiveHackingSpy
+                              : LockedObjective->bLocked ? (TCHAR *)*ObjectiveSecuredSpy : 0);
         else
             DrawObjectiveText(Canvas, V.X, V.Y, Progress, ShownDistance, GHudZoom,
-                              LockedObjective->bTriggering ? *ObjectiveHackingSpy
-                              : LockedObjective->bLocked ? *ObjectiveSecuredSpy : 0);
+                              LockedObjective->bTriggering ? (TCHAR *)*ObjectiveHackingSpy
+                              : LockedObjective->bLocked ? (TCHAR *)*ObjectiveSecuredSpy : 0);
     } else {
         for (INT i = 0; i < ObjectivesAndTriggersList.Num(); i++) {
             if (ENTRY(i).objactor->IsKindOfClass(ASObjective::StaticClass())) {
@@ -254,7 +254,7 @@ void ASHud::UnkFunc_10af8c00(UCanvas *Canvas, UBOOL unk_2)
                                         Distances(k).Progress =
                                             (INT)Clamp((FLOAT)Progress, 0.f, 99.f);
                                     Distances(k).Text =
-                                        TRIGGER(i)->bLocked ? *ObjectiveSecuredSpy : 0;
+                                        TRIGGER(i)->bLocked ? (TCHAR *)*ObjectiveSecuredSpy : 0;
                                     break;
                                 }
                             }
@@ -268,7 +268,7 @@ void ASHud::UnkFunc_10af8c00(UCanvas *Canvas, UBOOL unk_2)
                                     LAST_DISTANCE.Progress =
                                         (INT)Clamp((FLOAT)Progress, 0.f, 99.f);
                                 LAST_DISTANCE.Text =
-                                    TRIGGER(i)->bLocked ? *ObjectiveSecuredSpy : 0;
+                                    TRIGGER(i)->bLocked ? (TCHAR *)*ObjectiveSecuredSpy : 0;
                             }
                         }
                         FLOAT Alpha = GET_DISTANCE_ALPHA(Distance) / 255.f;
@@ -287,7 +287,7 @@ void ASHud::UnkFunc_10af8c00(UCanvas *Canvas, UBOOL unk_2)
                             if (!bBombTarget && !bFlag)
                                 DrawObjectiveText(Canvas, V.X, V.Y, -1, -1,
                                                   P->SPawnType == 1 ? 1.f : GHudZoom,
-                                                  *ObjectiveHackingSpy);
+                                                  (TCHAR *)*ObjectiveHackingSpy);
                         } else {
                             DrawObjectiveMark(Canvas, V.X, V.Y, ENTRY(i).iconx,
                                               ENTRY(i).icony, 1, (INT)Distance, Height, GHudZoom);
@@ -312,7 +312,7 @@ void ASHud::UnkFunc_10af8c00(UCanvas *Canvas, UBOOL unk_2)
                                 else
                                     Distances(k).Progress =
                                         (INT)Clamp((FLOAT)BestProgress, 0.f, 99.f);
-                                Distances(k).Text = bLocked ? *ObjectiveSecuredSpy : 0;
+                                Distances(k).Text = bLocked ? (TCHAR *)*ObjectiveSecuredSpy : 0;
                                 break;
                             }
                         }
@@ -325,7 +325,7 @@ void ASHud::UnkFunc_10af8c00(UCanvas *Canvas, UBOOL unk_2)
                             else
                                 LAST_DISTANCE.Progress =
                                     (INT)Clamp((FLOAT)BestProgress, 0.f, 99.f);
-                            LAST_DISTANCE.Text = bLocked ? *ObjectiveSecuredSpy : 0;
+                            LAST_DISTANCE.Text = bLocked ? (TCHAR *)*ObjectiveSecuredSpy : 0;
                         }
                     }
                     Canvas->Style = 5;
@@ -349,7 +349,7 @@ void ASHud::UnkFunc_10af8c00(UCanvas *Canvas, UBOOL unk_2)
                         if (!bFlag)
                             DrawObjectiveText(Canvas, V.X, V.Y, -1, -1,
                                               P->SPawnType == 1 ? 1.f : GHudZoom,
-                                              *ObjectiveHackingSpy);
+                                              (TCHAR *)*ObjectiveHackingSpy);
                     } else {
                         DrawObjectiveMark(Canvas, V.X, V.Y, ENTRY(Parent).iconx,
                                           ENTRY(Parent).icony, 0, (INT)Distance, Height,
@@ -425,8 +425,8 @@ void ASHud::UnkFunc_10af8c00(UCanvas *Canvas, UBOOL unk_2)
                                     Distances(k).Distance = Distance;
                                     Distances(k).Progress = -1;
                                     Distances(k).Text = TRIGGER(i)->bTriggering
-                                        ? *ObjectiveHackingSpy
-                                        : TRIGGER(i)->bLocked ? *ObjectiveSecuredSpy : 0;
+                                        ? (TCHAR *)*ObjectiveHackingSpy
+                                        : TRIGGER(i)->bLocked ? (TCHAR *)*ObjectiveSecuredSpy : 0;
                                     break;
                                 }
                             }
@@ -436,8 +436,8 @@ void ASHud::UnkFunc_10af8c00(UCanvas *Canvas, UBOOL unk_2)
                                 LAST_DISTANCE.Distance = Distance;
                                 LAST_DISTANCE.Progress = -1;
                                 LAST_DISTANCE.Text = TRIGGER(i)->bTriggering
-                                    ? *ObjectiveHackingSpy
-                                    : TRIGGER(i)->bLocked ? *ObjectiveSecuredSpy : 0;
+                                    ? (TCHAR *)*ObjectiveHackingSpy
+                                    : TRIGGER(i)->bLocked ? (TCHAR *)*ObjectiveSecuredSpy : 0;
                             }
                         }
                         FLOAT Alpha = GET_DISTANCE_ALPHA(Distance) / 255.f;

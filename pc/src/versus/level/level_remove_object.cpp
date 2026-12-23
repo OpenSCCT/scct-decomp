@@ -4,6 +4,12 @@
 #include "../core/memory_allocator.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_find.h"
+#include "../core/array_free.h"
+#include "../core/array_clear.h"
+#include "../core/array_destroy.h"
 
 class UClass;
 class UnnamedClass_f5250;
@@ -34,49 +40,10 @@ extern UClass *GClass_f5250_F;
 extern UClass *GClass_f5250_G;
 extern UClass *GClass_f5250_H;
 
-// Untyped array storage (UE2 FArray); this module's Empty frees the block
-// only when one is allocated.
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT FindItemIndex(const T &Item) const
-    {
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if (((T *)Data)[Index] == Item)
-                return Index;
-        return -1;
-    }
-};
-
 // Retail 0x10a357f0 is the shared out-of-line FindItemIndex that the lists
 // for classes C..H call (identical instantiations are folded at link time);
 // this specialisation only declares it.
 class AActor : public UObject {};
-template <> class TArray<AActor *> : public FArray
-{
-public:
-    AActor *&operator()(INT i) { return ((AActor **)Data)[i]; }
-    INT FindItemIndex(AActor * const &Item) const;
-};
 // Defined here only so the linker can see it does not write the item; retail
 // keeps it out of line.
 #pragma auto_inline(off)

@@ -9,7 +9,8 @@
 template<>
 __declspec(noinline) void TArray<FStats::FMovingAverage>::Remove(INT Index, INT Count)
 {
-    DestructItems(Index, Count);
+    for (INT i = Index; i < Index + Count; i++)
+        (&(*this)(i))->~FMovingAverage();
     FArray::Remove(Index, Count, sizeof(FStats::FMovingAverage));
 }
 

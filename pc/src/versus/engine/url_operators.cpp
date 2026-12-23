@@ -8,57 +8,12 @@
 // retail convention (this in EAX, Other in EDI); it matches 0xc6a0 too.
 #include "../build.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../core/array_copy.h"
+#include "../core/array_destroy.h"
 
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);             // RVA 0x4550
-    void Remove(INT Index, INT Count, INT ElementSize); // RVA 0x119c0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    TArray(const TArray &Other) : FArray(Other.ArrayNum, sizeof(T))
-    {
-        ArrayNum = 0;
-        for (INT i = 0; i < Other.ArrayNum; i++)
-            new (*this) T(((T *)Other.Data)[i]);
-    }
-    ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1);
-    void Empty(INT Slack = 0);
-    TArray &operator=(const TArray &Other);
-};
 template <class T> __declspec(noinline) TArray<T> &TArray<T>::operator=(const TArray<T> &Other)
 {
     if (this != &Other)
@@ -89,14 +44,6 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString(const FString &Other); // RVA 0x4640
-    ~FString();                    // RVA 0x48b0
-    FString &operator=(const FString &Other); // RVA 0x4800
-};
 
 // Unidentified record (neutral name).
 class UnnamedRecord_e97d0

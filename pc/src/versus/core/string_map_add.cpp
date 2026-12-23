@@ -8,6 +8,9 @@
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
 #include "../classes/object_globals.h"
+#include "containers.h"
+#include "array_free.h"
+#include "array_destroy.h"
 
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c - ('a' - 'A')); }
 
@@ -26,34 +29,6 @@ DWORD appStrihash(const TCHAR *Data)
     return Hash;
 }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);                 // 0x44e0
-    void Remove(INT Index, INT Count, INT ElementSize);  // 0x119c0
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count = 1);
-};
-
 // 0x14db0 (Index in EDI, this on stack under LTCG); not inlined in retail.
 template <class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Count)
 {
@@ -69,13 +44,6 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
 }
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-class FString : public TArray<TCHAR>
-{
-public:
-    FString(const FString &Other);                      // 0x46c0
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }
 
 // TMap<FString,FConfigSection> base of FConfigFile; layout only.

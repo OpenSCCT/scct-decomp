@@ -1,4 +1,6 @@
 // Work item 0224: RVA 0xeef50. Class names are neutral; no vtable label evidence.
+#include "../core/containers.h"
+
 typedef int INT;
 
 class UnnamedChild_eef50 {
@@ -12,14 +14,6 @@ public:
     virtual void V60(); virtual void V64(); virtual void V68(); virtual void V6C();
     virtual void V70();
     virtual void Update(); // slot 0x74
-};
-
-template<class T> struct TArray {
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
 };
 
 class UnnamedClass_eef50 {

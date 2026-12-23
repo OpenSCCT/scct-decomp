@@ -5,6 +5,8 @@
 #include "../core/integer_types.h"
 #include "../render/render_globals.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../actor/actor_types.h"
 
 typedef unsigned int UINT;
 
@@ -32,22 +34,6 @@ enum ETraceFlags
 };
 
 extern FMatrix GMatrixIdentity; // 0x10cc9560
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-};
 
 class AActor
 {
@@ -79,21 +65,6 @@ struct FCheckResult
     FLOAT Time;                 // 0x24
     INT Item;                   // 0x28
     UMaterial *Material;        // 0x2c
-};
-
-struct FPointRegion
-{
-    AZoneInfo *Zone;
-    INT iLeaf;
-    BYTE ZoneNumber;
-
-    FPointRegion() {}
-    FPointRegion(AZoneInfo *InLevel)
-        : Zone(InLevel), iLeaf(INDEX_NONE), ZoneNumber(0)
-    {}
-    FPointRegion(AZoneInfo *InLevel, INT InLeaf, BYTE InZoneNumber)
-        : Zone(InLevel), iLeaf(InLeaf), ZoneNumber(InZoneNumber)
-    {}
 };
 
 struct FZoneProperties
@@ -323,8 +294,6 @@ __declspec(noinline) FPointRegion UModel::PointRegion(AZoneInfo *Zone, const FVe
 }
 
 // ---- Out-of-line LTCG callees of UModel::LineCheck (so the linker assigns their retail conventions) ----
-
-
 
 // RVA 0x9e5b0 (from softbody/patch_arrays_arrays.cpp): LTCG this in EDI, Out in ESI.
 __declspec(noinline) FMatrix &AActor::LocalToWorld(FMatrix &Out) const

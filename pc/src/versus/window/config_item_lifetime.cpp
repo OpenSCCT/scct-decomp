@@ -1,16 +1,14 @@
-// Work item 0026 (LTCG retry): Versus RVA 0x6140.
-// Constructor of a record derived from the base whose destructor is retail
-// 0x5b50 (see item 0024), holding at +0x3c the three-FString record whose copy
-// constructor is retail 0x6260 (see item 0027). Names are neutral: no vtable
-// label or string identifies these classes.
+// config_item_lifetime.cpp -- Constructor of a record derived from the base whose destructor is
+// retail 0x5b50 (see item 0024), holding at +0x3c the three-FString record whose copy constructor
+// is retail 0x6260 (see item 0027). Names are neutral: no vtable label or string identifies these
+// classes.
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "../object/property_record.h"
 typedef unsigned short TCHAR;
 typedef int INT;
 typedef unsigned long DWORD;
 
-// First base (vtable at +0); its destructor is retail 0x216f50.
 class UnnamedObject_216f50 {
 public:
     virtual ~UnnamedObject_216f50();
@@ -39,7 +37,7 @@ public:
     UnnamedBase_5b50(INT InA, INT InB) : A(InA), B(InB), C(1), D(0), E(1), F(0), G(0) {}
 };
 
-// Constructor is retail 0x6140 (vtables 0x10c0e2f0 / 0x10c0e2e0).
+// Constructor is retail 0x6140.
 class UnnamedEntry_6140 : public UnnamedBase_5b50 {
 public:
     UnnamedRecord_6200 Record;  // +0x3c
@@ -47,12 +45,13 @@ public:
     virtual void Unnamed1();
 };
 
+// UnnamedEntry_6140::UnnamedEntry_6140
 UnnamedEntry_6140::UnnamedEntry_6140(INT InA, INT InB, const UnnamedRecord_6200 &InRecord)
     : UnnamedBase_5b50(InA, InB), Record(InRecord)
 {
 }
 
-// Scaffolding for the LTCG link, not part of the unit.
+// Scaffolding for the link, not part of the unit.
 void Escape(void *);
 void *operator new(unsigned int Size);
 struct UnnamedOwner { INT unk_0, unk_4; INT A; };

@@ -1,9 +1,9 @@
 // level_scene_node_link.cpp -- callees of FLevelSceneNode::Render, linked in as context
 //
-// Never a unit of its own. The bodies are those of the recorded functions at the offsets given.
+// The bodies are those of the recorded functions at the offsets given.
 #include "level_scene_node.h"
 
-// 0x92850
+// ULevel::GetZoneActor
 __declspec(noinline) AZoneInfo *ULevel::GetZoneActor(INT iZone)
 {
     AZoneInfo *Zone;
@@ -12,7 +12,7 @@ __declspec(noinline) AZoneInfo *ULevel::GetZoneActor(INT iZone)
     return (AZoneInfo *)Actors(0);
 }
 
-// 0xfbf20
+// LerpByte
 __declspec(noinline) INT LerpByte(const BYTE &A, const BYTE &B, FLOAT Alpha)
 {
     return (INT)((B - A) * Alpha + A);

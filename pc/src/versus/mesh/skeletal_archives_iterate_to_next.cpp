@@ -18,28 +18,16 @@
 #include "../object/field_iterator.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
+#include "../core/containers.h"
 
 typedef unsigned __int64 QWORD;
 
-class FArray
+template<class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Empty(INT ElementSize, INT Slack); // RVA 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    __declspec(noinline) void Empty(INT Slack = 0)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&((T *)Data)[i])->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
-};
+    for (INT i = 0; i < ArrayNum; i++)
+        (&((T *)Data)[i])->~T();
+    FArray::Empty(sizeof(T), Slack);
+}
 
 // ---------------------------------------------------------------------------
 // 0xc21f0: UnnamedRecord_110 constructor. Layout from the constructor and the

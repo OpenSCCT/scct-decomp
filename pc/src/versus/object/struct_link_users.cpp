@@ -3,8 +3,7 @@
 // Compiled without /GL. FOwnedArray stands for FArray there. Retail calls FArray::~FArray
 // (0x45d0) from ordinary objects too, which keeps the object in ecx where UStruct::Link's
 // exception clean-up passes it.
-class FArray {
-};
+#include "../core/containers.h"
 
 class FOwnedArray : public FArray {
 public:

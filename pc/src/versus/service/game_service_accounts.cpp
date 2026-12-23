@@ -17,7 +17,7 @@ void UGameServiceSubsystem::OnlineStart()
 {
     if (!Client) {
         Client = new FUbiClient(this);
-        unk_44 = -1;
+        ConnectResult = CONNECT_NoNews;
     }
     lan_mode = LANMODE_Online;
 }
@@ -27,14 +27,14 @@ void UGameServiceSubsystem::OnlineStop()
 {
     if (Client) {
         if (Client->IsConnecting()) {
-            unk_9c = 1;
-        } else if (unk_98 == 1) {
-            unk_9c = 1;
+            bStopAfterTick = 1;
+        } else if (TickPhase == TICKPHASE_InClient) {
+            bStopAfterTick = 1;
         } else {
             delete Client;
             Client = 0;
             lan_mode = LANMODE_None;
-            unk_9c = 0;
+            bStopAfterTick = 0;
         }
     }
 }
@@ -44,26 +44,26 @@ void UGameServiceSubsystem::Logout(INT bSilent)
 {
     CurrentAccount = -1;
     PlayerCount = 0;
-    unk_44 = -1;
+    ConnectResult = CONNECT_NoNews;
     Matches.ArrayNum = 0;
     TravelOptions.Empty();
     NewName.Empty();
     NewPassword.Empty();
     Client->Pinger.RemoveAllRooms();
-    unk_94 = 0;
+    SessionQuery = 0;
     Client->Reset();
 }
 
 // UGameServiceSubsystem::AddAccount
 INT UGameServiceSubsystem::AddAccount(const FString &Name, const FString &Password, INT bLogin)
 {
-    Accounts.Reset();
+    ResetArray(Accounts);
     INT Index = Accounts.Num();
     Accounts.AddZeroed();
     Accounts(Index).Name = Name;
     Accounts(Index).Password = Password;
     if (bLogin)
-        Client->unk_159c = 1;
+        Client->LogonPurpose = LOGONFOR_NewAccount;
     return 0;
 }
 

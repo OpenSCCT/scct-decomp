@@ -10,13 +10,7 @@
 #include "core_convex_volume_face.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
-
-// Lists its size, not its members.
-class UPrimitive : public UObject {
-public:
-    virtual ~UPrimitive();
-    BYTE unk_28[0x50 - 0x28];
-};
+#include "../level/primitive.h"
 
 class UConvexVolume : public UPrimitive {
 public:

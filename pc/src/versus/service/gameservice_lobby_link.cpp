@@ -53,9 +53,9 @@ void FUbiClient::GetGamePassword(ANSICHAR *Password)
 // FUbiClient::LeaveRoom
 void FUbiClient::LeaveRoom()
 {
-    unk_4b8 = 1;
-    UnkFunc_10b3cb00(Room.GroupId, Room.RoomId);
-    unk_828 = 1;
+    bRoomLeft = 1;
+    UnkFunc_10b3cb00(Room.RoomId, Room.LobbyId);
+    bRefillLobbies = 1;
     PreviousLobby = CurrentLobby;
     UnkFunc_10b3cc50(UBI_GAME_NAME);
 }

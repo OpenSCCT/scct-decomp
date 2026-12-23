@@ -9,6 +9,7 @@
 #include "../core/output_device.h"
 #include "../object/stock_class_objects.h"
 #include "../object/object.h"
+#include "../sound/audio_subsystem.h"
 
 class FOutputDevice;
 class UClass;
@@ -18,13 +19,6 @@ class UClass : public UObject
 public:
     BYTE unk_28[0x104 - 0x28];
     void (*ClassConstructor)(void *); // 0x104
-};
-
-class UAudioSubsystem : public UObject
-{
-public:
-    virtual void GetVoiceChatVolume();
-    virtual UBOOL Init(); // 0x5c
 };
 
 extern UObject *GTransientPackage;  // inlined UObject::GetTransientPackage()

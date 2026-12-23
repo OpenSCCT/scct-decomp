@@ -4,15 +4,8 @@
 // is only link context for d3d/d3d_motion_tracking.cpp.
 
 #include "motion_tracking.h"
+#include "../lib/directx/d3d8_device.h"
 
-enum D3DCMPFUNC {
-    D3DCMP_EQUAL = 3,
-    D3DCMP_LESSEQUAL = 4,
-    D3DCMP_GREATEREQUAL = 7,
-    D3DCMP_ALWAYS = 8
-};
-#define D3DTOP_DISABLE 1
-#define D3DTOP_SELECTARG2 3
 
 extern "C" FMatrix *__stdcall D3DXMatrixTranspose(FMatrix *Out, const FMatrix *Matrix);
 

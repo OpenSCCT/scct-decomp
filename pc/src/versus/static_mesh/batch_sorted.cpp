@@ -1,5 +1,4 @@
 // batch_sorted.cpp -- indices of the translucent elements of a static mesh batch
-// (Versus 0x14b360, 0x14b3e0).
 #include "batch_streams.h"
 #include "../math/app_round_to_int.h"
 
@@ -18,8 +17,8 @@ int __cdecl CompareBatchTriangles(const FBatchSortedTriangle *A, const FBatchSor
     return B->Distance - A->Distance;
 }
 
-// FAKEMATCH: the original is FPlane::operator-. Retail builds the difference part by part here, from
-// a copy of the second plane, and through the constructor in the static mesh renderer.
+// FAKEMATCH: the original is FPlane::operator-. Retail builds the difference part by part here,
+// from a copy of the second plane, and through the constructor in the static mesh renderer.
 inline FPlane SubtractParts(const FPlane &A, FPlane B)
 {
     FPlane Result;

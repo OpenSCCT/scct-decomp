@@ -5,7 +5,8 @@
 #include "../../unreal_types.h"
 #include "../core/output_device.h"
 #include "../math/core_math.h"
-
+#include "../core/containers.h"
+#include "../object/object.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -18,20 +19,7 @@ inline FLOAT FRange::GetMax() const { return ::Max(Min, Max); }
 
 __forceinline FLOAT FRangeVector::GetMax() const { return ::Max(::Max(X.GetMax(), Y.GetMax()), Z.GetMax()); }
 
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FString();
-};
-
 struct FFrame;
-class UObject {
-public:
-    virtual ~UObject();
-};
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
 extern Native GNatives[];
 
@@ -78,28 +66,7 @@ public:
 
 class UParticleEmitter : public UObject {
 public:
-    // vtable slots 1..15 (neutral)
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void Reinitialize_80ba0();               // slot 16, neutral name
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
+    virtual void PostEditChange();
     virtual void Initialize(INT InMaxParticles);     // slot 22 (+0x58)
     virtual void CleanUp();                          // slot 23 (+0x5c)
     virtual void VirtualSlot24();
@@ -109,7 +76,7 @@ public:
     virtual void VirtualSlot28();
     virtual INT UpdateParticles(FLOAT DeltaTime);    // slot 29
 
-    BYTE unk_4[0x34 - 0x04];
+    BYTE unk_28[0x34 - 0x28];
     FVector ExtentMultiplier;    // 0x34
     BYTE unk_40[0x90 - 0x40];
     FVector RealExtentMultiplier; // 0x90
@@ -143,7 +110,7 @@ public:
     INT UpdateParticles(FLOAT DeltaTime);
 };
 
-void UParticleEmitter::Reinitialize_80ba0()
+void UParticleEmitter::PostEditChange()
 {
     if (MaxActiveParticles != MaxParticles || ResetFlag) {
         CleanUp();

@@ -26,6 +26,7 @@ extern "C" __declspec(dllimport) ANSICHAR *__cdecl strncpy(ANSICHAR *Dest, const
 extern "C" int __cdecl atexit(void (__cdecl *Function)());
 extern "C" INT __stdcall Shell_NotifyIconA(DWORD Message, NOTIFYICONDATAA *Data);
 
+// appStrncpy
 inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
 {
     wcsncpy(Dest, Src, MaxLen);

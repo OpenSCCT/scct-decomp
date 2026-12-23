@@ -8,6 +8,7 @@
 #include "../math/core_math.h"
 #include "shader_declaration.h"
 #include "../core/arrays.h"
+#include "../lib/directx/d3d8_device.h"
 
 // light_beam_setup.h -- the material setup that draws the beam of a spotlight
 //
@@ -30,32 +31,7 @@ inline void operator delete(void *Ptr, const TCHAR *Tag)
     GMalloc->Free(Ptr);
 }
 
-enum D3DTEXTUREOP {
-    D3DTOP_SELECTARG1 = 2,
-    D3DTOP_SELECTARG2 = 3,
-    D3DTOP_MODULATE = 4,
-    D3DTOP_MODULATE2X = 5
-};
 
-#define D3DTA_CURRENT 1
-#define D3DTA_TEXTURE 2
-
-enum D3DTEXTUREADDRESS {
-    D3DTADDRESS_CLAMP = 3,
-    D3DTADDRESS_BORDER = 4
-};
-
-enum D3DBLEND {
-    D3DBLEND_ZERO = 1,
-    D3DBLEND_ONE = 2,
-    D3DBLEND_INVSRCCOLOR = 4
-};
-
-#define D3DTTFF_PROJECTED 256
-#define D3DTSS_TCI_CAMERASPACEPOSITION 0x20000
-#define D3DTSS_BORDERCOLOR 15
-#define D3DTSS_MAGFILTER 16
-#define D3DTSS_MINFILTER 17
 
 class FBaseTexture;
 class FD3DTexture;
@@ -190,7 +166,7 @@ class FD3DMaterialStateArray : public FArray {
 public:
     INT AddItem(FD3DMaterialState *Item)
     {
-        INT Index = Add(1, sizeof(FD3DMaterialState *));
+        INT Index = FArray::Add(1, sizeof(FD3DMaterialState *));
         ((FD3DMaterialState **)Data)[Index] = Item;
         return Index;
     }
@@ -198,7 +174,7 @@ public:
     {
         INT Index = ArrayNum - 1;
         FD3DMaterialState *Result = ((FD3DMaterialState **)Data)[Index];
-        Remove(Index, 1, sizeof(FD3DMaterialState *));
+        FArray::Remove(Index, 1, sizeof(FD3DMaterialState *));
         return Result;
     }
     FD3DMaterialState *Get(FD3DMaterialState *Template)
@@ -215,41 +191,6 @@ public:
         State->RefCount = 1;
         return State;
     }
-};
-
-class IDirect3DDevice8 {
-public:
-    virtual void VirtualSlot0(); virtual void VirtualSlot1(); virtual void VirtualSlot2();
-    virtual void VirtualSlot3(); virtual void VirtualSlot4(); virtual void VirtualSlot5();
-    virtual void VirtualSlot6(); virtual void VirtualSlot7(); virtual void VirtualSlot8();
-    virtual void VirtualSlot9(); virtual void VirtualSlot10(); virtual void VirtualSlot11();
-    virtual void VirtualSlot12(); virtual void VirtualSlot13(); virtual void VirtualSlot14();
-    virtual void VirtualSlot15(); virtual void VirtualSlot16(); virtual void VirtualSlot17();
-    virtual void VirtualSlot18(); virtual void VirtualSlot19(); virtual void VirtualSlot20();
-    virtual void VirtualSlot21(); virtual void VirtualSlot22(); virtual void VirtualSlot23();
-    virtual void VirtualSlot24(); virtual void VirtualSlot25(); virtual void VirtualSlot26();
-    virtual void VirtualSlot27(); virtual void VirtualSlot28(); virtual void VirtualSlot29();
-    virtual void VirtualSlot30(); virtual void VirtualSlot31(); virtual void VirtualSlot32();
-    virtual void VirtualSlot33(); virtual void VirtualSlot34(); virtual void VirtualSlot35();
-    virtual void VirtualSlot36(); virtual void VirtualSlot37(); virtual void VirtualSlot38();
-    virtual void VirtualSlot39(); virtual void VirtualSlot40(); virtual void VirtualSlot41();
-    virtual void VirtualSlot42(); virtual void VirtualSlot43(); virtual void VirtualSlot44();
-    virtual void VirtualSlot45(); virtual void VirtualSlot46(); virtual void VirtualSlot47();
-    virtual void VirtualSlot48(); virtual void VirtualSlot49(); virtual void VirtualSlot50();
-    virtual void VirtualSlot51(); virtual void VirtualSlot52(); virtual void VirtualSlot53();
-    virtual void VirtualSlot54(); virtual void VirtualSlot55(); virtual void VirtualSlot56();
-    virtual void VirtualSlot57(); virtual void VirtualSlot58(); virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
-    virtual long __stdcall SetTexture(DWORD Stage, void *Texture);      // 0xf4
-    virtual void VirtualSlot62();
-    virtual long __stdcall SetTextureStageState(DWORD Stage, DWORD Type, DWORD Value);  // 0xfc
-    virtual void VirtualSlot64(); virtual void VirtualSlot65(); virtual void VirtualSlot66();
-    virtual void VirtualSlot67(); virtual void VirtualSlot68(); virtual void VirtualSlot69();
-    virtual void VirtualSlot70(); virtual void VirtualSlot71(); virtual void VirtualSlot72();
-    virtual void VirtualSlot73(); virtual void VirtualSlot74(); virtual void VirtualSlot75();
-    virtual void VirtualSlot76(); virtual void VirtualSlot77(); virtual void VirtualSlot78();
-    virtual long __stdcall SetVertexShaderConstant(DWORD Register, const void *Data,
-        DWORD Count);                   // 0x13c
 };
 
 class UD3DRenderDevice;
@@ -318,7 +259,7 @@ public:
 
 inline void FD3DDeferredState::SetTexture(INT Stage, void *Texture)
 {
-    RenDev->Direct3DDevice8->SetTexture(Stage, Texture);
+    RenDev->Direct3DDevice8->SetTexture(Stage, (IDirect3DBaseTexture8 *)Texture);
     HardwareTextures[Stage] = 0;
 }
 

@@ -5,22 +5,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "name.h"
-
-template<class T>
-class TArray {
-public:
-    ~TArray();
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    ~FString();
-    const TCHAR *operator*() const;
-};
+#include "containers.h"
 
 INT appRound(FLOAT Value);
 FLOAT appSqrt(FLOAT Value);

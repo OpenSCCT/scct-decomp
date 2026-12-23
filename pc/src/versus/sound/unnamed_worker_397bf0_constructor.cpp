@@ -1,13 +1,7 @@
 // unnamed_worker_397bf0_constructor.cpp -- construction of the sound package files
 #include "../static_mesh/static_mesh_arrays.h"
 #include "../core/windows_critical_section.h"
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    ~FString();                                 // RVA 0x48b0
-    FString &operator=(const TCHAR *Other);     // RVA 0x4750
-};
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION *);
 

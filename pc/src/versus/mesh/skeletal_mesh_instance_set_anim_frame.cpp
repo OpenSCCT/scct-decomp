@@ -1,25 +1,15 @@
-// USkeletalMeshInstance channel helpers (RVA 0xb5ac0, 0xb5b90).
-// Reflected vtable USkeletalMeshInstance@30a048 slots 53 and 54.
-// Method names follow UE2 SetAnimFrame; slot names other than the reflected ones are assumed.
+// skeletal_mesh_instance_set_anim_frame.cpp -- sets the frame of an animation channel and tells
+// whether it is before the start
+// The name IsAnimBeforeStart is invented.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/name.h"
-
+#include "animation_channel.h"
 
 
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
-
-// 144-byte animation channel (see mesh/skeletal_channels_more.c).
-struct MeshAnimChannel {
-    unsigned char Prefix[8];
-    FName AnimSeqName;      // +0x08
-    FLOAT AnimRate;         // +0x0c
-    FLOAT AnimFrame;        // +0x10
-    FLOAT AnimLast;         // +0x14
-    FLOAT TweenRate;        // +0x18
-    unsigned char Rest[0x90 - 0x1c];
-};
 
 class USkeletalMeshInstance {
 public:
@@ -86,7 +76,7 @@ public:
 UBOOL USkeletalMeshInstance::SetAnimFrame(FLOAT NewFrame, INT Channel)
 {
     if (Channel >= 0 && Channel < BlendsNum) {
-        void *Seq = FindAnimSequence(Blends[Channel].AnimSeqName);
+        void *Seq = FindAnimSequence(Blends[Channel].AnimSequence);
         FLOAT FrameCount = AnimGetFrameCount(Seq);
         if (FrameCount > 0.0001f)
             NewFrame /= FrameCount;

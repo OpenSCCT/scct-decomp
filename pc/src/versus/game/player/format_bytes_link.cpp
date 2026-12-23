@@ -22,11 +22,11 @@ static inline void AppendText(FString &Text, const TCHAR *Str)
         if (Text.ArrayNum) {
             INT Index = Text.ArrayNum - 1;
             INT Count = wcslen(Str);
-            Text.Add(Count, sizeof(TCHAR));
+            Text.FArray::Add(Count, sizeof(TCHAR));
             appStrcpy(&static_cast<TCHAR *>(Text.Data)[Index], Str);
         } else {
             INT Count = wcslen(Str) + 1;
-            Text.Add(Count, sizeof(TCHAR));
+            Text.FArray::Add(Count, sizeof(TCHAR));
             appStrcpy(&static_cast<TCHAR *>(Text.Data)[0], Str);
         }
     }

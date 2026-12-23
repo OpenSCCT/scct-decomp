@@ -5,7 +5,8 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
-
+#include "../core/containers.h"
+#include "primitive.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -18,18 +19,6 @@ template<class T> T Clamp(const T X, const T Low, const T High); // 0x4f040
 __declspec(dllimport) extern const FVector GDownVector;     // (0, 0, -1)
 
 class UMaterial;
-class UPrimitive;
-
-template<class T> class TArray {
-public:
-    T &operator()(INT i) { return Data[i]; }
-    INT Num() const { return ArrayNum; }
-
-private:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 class AActor {
 public:
@@ -51,13 +40,6 @@ struct FCheckResult {
     FLOAT Time;
     INT Item;
     UMaterial *Material;
-};
-
-class UPrimitive {
-public:
-    virtual UBOOL LineCheck(FCheckResult &Result, AActor *Owner, const FVector &End,
-                            const FVector &Start, const FVector &Extent, DWORD ExtraNodeFlags,
-                            DWORD TraceFlags);
 };
 
 // UPrimitive::LineCheck

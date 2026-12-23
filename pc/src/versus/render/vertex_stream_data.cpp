@@ -6,16 +6,11 @@
 #include "../static_mesh/static_mesh_arrays.h"
 #include "render_streams.h"
 #include "../core/stream_vertex.h"
+#include "../particles/particle_records.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);    // 0x40a0
 
 template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
-
-struct FSpriteParticleVertex {
-    FVector Position;
-    DWORD Color;
-    FLOAT Coordinates[4];
-};
 
 enum { CT_Float3 = 1, CT_Float2 = 2, CT_Color = 4 };
 enum { FVF_Position = 0, FVF_Diffuse = 2, FVF_TexCoord0 = 4, FVF_TexCoord1 = 5 };

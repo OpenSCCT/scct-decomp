@@ -13,47 +13,13 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
-
+#include "../core/containers.h"
+#include "../core/array_free.h"
 
 #pragma pack(push, 4)   /* Unreal builds use 4-byte packing (/Zp4) */
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-class FString
-{
-public:
-	TCHAR *Data;
-	INT    ArrayNum;
-	INT    ArrayMax;
-	FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-	~FString();                                       /* 0x48b0 */
-};
-
-class FArray
-{
-public:
-	void *Data;
-	INT   ArrayNum;
-	INT   ArrayMax;
-	FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-	~FArray()
-	{
-		if (Data)
-		{
-			GMalloc->Free(Data);
-			Data = 0;
-		}
-		ArrayNum = ArrayMax = 0;
-	}
-	void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-	TArray() {}
-	~TArray();
-};
 template <class T> TArray<T>::~TArray()
 {
 	FArray::Remove(0, ArrayNum, sizeof(T));

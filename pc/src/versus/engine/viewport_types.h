@@ -2,11 +2,7 @@
 #define VERSUS_ENGINE_VIEWPORT_TYPES_H
 
 #include "../materials/base_texture.h"
-
-class FExec {
-public:
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar) = 0;
-};
+#include "../core/exec.h"
 
 class APlayerController;
 class UCanvas;

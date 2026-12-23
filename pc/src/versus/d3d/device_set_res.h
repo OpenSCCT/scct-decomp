@@ -8,7 +8,7 @@
 #define VERSUS_D3D_DEVICE_SET_RES_H
 
 #include "../build.h"
-#include "../lib/directx/d3d8_interfaces.h"
+#include "../lib/directx/d3d8_device.h"
 #include "../core/memory_allocator.h"
 #include "../core/arrays.h"
 
@@ -16,50 +16,11 @@
 extern "C" void __cdecl __debugbreak(void);
 #pragma intrinsic(__debugbreak)
 
-enum _D3DMULTISAMPLE_TYPE { D3DMULTISAMPLE_NONE = 0 };
-enum _D3DRESOURCETYPE { D3DRTYPE_SURFACE = 1 };
-enum D3DDEVTYPE { D3DDEVTYPE_HAL = 1, D3DDEVTYPE_REF = 2 };
-enum D3DSWAPEFFECT { D3DSWAPEFFECT_DISCARD = 1 };
-
-enum _D3DRENDERSTATETYPE {
-    D3DRS_ZENABLE = 7,
-    D3DRS_SHADEMODE = 9,
-    D3DRS_DITHERENABLE = 26,
-    D3DRS_SPECULARENABLE = 29,
-    D3DRS_FOGTABLEMODE = 35,
-    D3DRS_RANGEFOGENABLE = 48,
-    D3DRS_CLIPPING = 136,
-    D3DRS_FOGVERTEXMODE = 140,
-    D3DRS_NORMALIZENORMALS = 143,
-    D3DRS_DIFFUSEMATERIALSOURCE = 145,
-    D3DRS_SPECULARMATERIALSOURCE = 146,
-    D3DRS_AMBIENTMATERIALSOURCE = 147,
-    D3DRS_EMISSIVEMATERIALSOURCE = 148
-};
-
-enum _D3DTEXTURESTAGESTATETYPE {
-    D3DTSS_BORDERCOLOR = 15,
-    D3DTSS_MAGFILTER = 16,
-    D3DTSS_MINFILTER = 17,
-    D3DTSS_MIPFILTER = 18,
-    D3DTSS_MIPMAPLODBIAS = 19,
-    D3DTSS_MAXANISOTROPY = 21
-};
-
-enum D3DTEXTUREFILTERTYPE {
-    D3DTEXF_NONE = 0,
-    D3DTEXF_POINT = 1,
-    D3DTEXF_LINEAR = 2,
-    D3DTEXF_ANISOTROPIC = 3
-};
-
 const DWORD D3DSHADE_GOURAUD = 2;
 const DWORD D3DFOG_LINEAR = 3;
 const DWORD D3DMCS_MATERIAL = 0;
 const DWORD D3DMCS_COLOR1 = 1;
 const DWORD D3DMCS_COLOR2 = 2;
-const DWORD D3DUSAGE_RENDERTARGET = 1;
-const DWORD D3DUSAGE_DEPTHSTENCIL = 2;
 const DWORD D3DCREATE_FPU_PRESERVE = 0x02;
 const DWORD D3DCREATE_SOFTWARE_VERTEXPROCESSING = 0x20;
 const DWORD D3DCREATE_HARDWARE_VERTEXPROCESSING = 0x40;
@@ -69,122 +30,8 @@ const DWORD D3DPRESENT_INTERVAL_ONE = 1;
 const DWORD D3DPRESENT_INTERVAL_IMMEDIATE = 0x80000000;
 const DWORD D3DDEVCAPS_HWTRANSFORMANDLIGHT = 0x10000;
 const DWORD D3DVTXPCAPS_MATERIALSOURCE7 = 2;
-const DWORD D3DCLEAR_TARGET = 1;
-
-struct _D3DDISPLAYMODE {
-    UINT Width;
-    UINT Height;
-    UINT RefreshRate;
-    D3DFORMAT Format;
-};
-
-struct _D3DPRESENT_PARAMETERS_ {
-    UINT BackBufferWidth;                   // 0x00
-    UINT BackBufferHeight;                  // 0x04
-    D3DFORMAT BackBufferFormat;             // 0x08
-    UINT BackBufferCount;                   // 0x0c
-    D3DMULTISAMPLE_TYPE MultiSampleType;    // 0x10
-    D3DSWAPEFFECT SwapEffect;               // 0x14
-    HWND hDeviceWindow;                     // 0x18
-    BOOL Windowed;                          // 0x1c
-    BOOL EnableAutoDepthStencil;            // 0x20
-    D3DFORMAT AutoDepthStencilFormat;       // 0x24
-    DWORD Flags;                            // 0x28
-    UINT FullScreen_RefreshRateInHz;        // 0x2c
-    UINT FullScreen_PresentationInterval;   // 0x30
-};
-
-struct _D3DCAPS8 {
-    BYTE unk_00[0x1c];
-    DWORD DevCaps;                          // 0x1c
-    BYTE unk_20[0x6c - 0x20];
-    DWORD MaxAnisotropy;                    // 0x6c
-    BYTE unk_70[0x94 - 0x70];
-    DWORD MaxTextureBlendStages;            // 0x94
-    DWORD MaxSimultaneousTextures;          // 0x98
-    DWORD VertexProcessingCaps;             // 0x9c
-    BYTE unk_a0[0xc4 - 0xa0];
-    DWORD VertexShaderVersion;              // 0xc4
-    BYTE unk_c8[0xd4 - 0xc8];
-};
-
-struct D3DADAPTER_IDENTIFIER8 {
-    char Driver[512];                       // 0x000
-    char Description[512];                  // 0x200
-    DWORD DriverVersionLowPart;             // 0x400
-    DWORD DriverVersionHighPart;            // 0x404
-    DWORD VendorId;                         // 0x408
-    DWORD DeviceId;                         // 0x40c
-    BYTE unk_410[0x430 - 0x410];
-};
-
-struct D3DCOLORVALUE {
-    FLOAT r, g, b, a;
-};
-
-struct _D3DMATERIAL8 {
-    D3DCOLORVALUE Diffuse;
-    D3DCOLORVALUE Ambient;
-    D3DCOLORVALUE Specular;
-    D3DCOLORVALUE Emissive;
-    FLOAT Power;
-};
-
-struct D3DLOCKED_RECT {
-    INT Pitch;
-    void *pBits;
-};
-
-struct IDirect3DSurface8 : public IUnknown {
-};
-
-struct IDirect3DTexture8 : public IDirect3DResource8 {
-    virtual DWORD __stdcall SetLOD(DWORD LODNew) = 0;
-    virtual DWORD __stdcall GetLOD() = 0;
-    virtual DWORD __stdcall GetLevelCount() = 0;
-    virtual HRESULT __stdcall GetLevelDesc(UINT Level, void *pDesc) = 0;
-    virtual HRESULT __stdcall GetSurfaceLevel(UINT Level, IDirect3DSurface8 **ppSurface) = 0;
-    virtual HRESULT __stdcall LockRect(UINT Level, D3DLOCKED_RECT *pLockedRect, const RECT *pRect,
-        DWORD Flags) = 0;
-    virtual HRESULT __stdcall UnlockRect(UINT Level) = 0;
-};
 
 // The device interface that lib/directx/d3d8_interfaces.h begins, continued as far as it is used
-// here.
-struct IDirect3DDevice8PixelShaders : public IDirect3DDevice8 {
-    virtual HRESULT __stdcall GetStreamSource(UINT StreamNumber,
-        IDirect3DVertexBuffer8 **ppStreamData, UINT *pStride) = 0;
-    virtual HRESULT __stdcall SetIndices(IDirect3DIndexBuffer8 *pIndexData,
-        UINT BaseVertexIndex) = 0;
-    virtual HRESULT __stdcall GetIndices(IDirect3DIndexBuffer8 **ppIndexData,
-        UINT *pBaseVertexIndex) = 0;
-    virtual HRESULT __stdcall CreatePixelShader(const DWORD *pFunction, DWORD *pHandle) = 0;
-};
-
-struct IDirect3D8 : public IUnknown {
-    virtual HRESULT __stdcall RegisterSoftwareDevice(void *pInitializeFunction) = 0;
-    virtual UINT __stdcall GetAdapterCount() = 0;
-    virtual HRESULT __stdcall GetAdapterIdentifier(UINT Adapter, DWORD Flags,
-        D3DADAPTER_IDENTIFIER8 *pIdentifier) = 0;
-    virtual UINT __stdcall GetAdapterModeCount(UINT Adapter) = 0;
-    virtual HRESULT __stdcall EnumAdapterModes(UINT Adapter, UINT Mode, D3DDISPLAYMODE *pMode) = 0;
-    virtual HRESULT __stdcall GetAdapterDisplayMode(UINT Adapter, D3DDISPLAYMODE *pMode) = 0;
-    virtual HRESULT __stdcall CheckDeviceType(UINT Adapter, D3DDEVTYPE CheckType,
-        D3DFORMAT DisplayFormat, D3DFORMAT BackBufferFormat, BOOL Windowed) = 0;
-    virtual HRESULT __stdcall CheckDeviceFormat(UINT Adapter, D3DDEVTYPE DeviceType,
-        D3DFORMAT AdapterFormat, DWORD Usage, D3DRESOURCETYPE RType, D3DFORMAT CheckFormat) = 0;
-    virtual HRESULT __stdcall CheckDeviceMultiSampleType(UINT Adapter, D3DDEVTYPE DeviceType,
-        D3DFORMAT SurfaceFormat, BOOL Windowed, D3DMULTISAMPLE_TYPE MultiSampleType) = 0;
-    virtual HRESULT __stdcall CheckDepthStencilMatch(UINT Adapter, D3DDEVTYPE DeviceType,
-        D3DFORMAT AdapterFormat, D3DFORMAT RenderTargetFormat, D3DFORMAT DepthStencilFormat) = 0;
-    virtual HRESULT __stdcall GetDeviceCaps(UINT Adapter, D3DDEVTYPE DeviceType,
-        D3DCAPS8 *pCaps) = 0;
-    virtual void *__stdcall GetAdapterMonitor(UINT Adapter) = 0;
-    virtual HRESULT __stdcall CreateDevice(UINT Adapter, D3DDEVTYPE DeviceType, HWND hFocusWindow,
-        DWORD BehaviorFlags, D3DPRESENT_PARAMETERS *pPresentationParameters,
-        IDirect3DDevice8PixelShaders **ppReturnedDeviceInterface) = 0;
-};
-
 const DWORD BLIT_Fullscreen = 0x01;
 const DWORD BLIT_Direct3D = 0x10;
 
@@ -294,7 +141,7 @@ public:
     virtual void UpdateGamma(UViewport *Viewport);
 
     void ReleaseResources();
-    IDirect3DDevice8PixelShaders *GetDevice() const { return Direct3DDevice8; }
+    IDirect3DDevice8 *GetDevice() const { return Direct3DDevice8; }
     void ReleaseShaders();
     void SetDefaultShaderConstants();
     void CreatePixelShaderFromAsm(const char *Source, DWORD *Handle);
@@ -333,7 +180,7 @@ public:
     INT DesiredRefreshRate;                     // 0x4138
     D3DCAPS8 DeviceCaps8;                       // 0x413c
     D3DADAPTER_IDENTIFIER8 DeviceIdentifier;    // 0x4210
-    BYTE unk_04640[0x4644 - 0x4640];
+    BYTE unk_0463c[0x4644 - 0x463c];
     TArray<D3DDISPLAYMODE> DisplayFormats;      // 0x4644
     D3DFORMAT RenderTargetFormat;               // 0x4650
     D3DFORMAT DepthFormat;                      // 0x4654
@@ -350,7 +197,7 @@ public:
     BYTE unk_04698[0x469c - 0x4698];
     INT DesktopColorBits;                       // 0x469c
     IDirect3D8 *Direct3D8;                      // 0x46a0
-    IDirect3DDevice8PixelShaders *Direct3DDevice8;  // 0x46a4
+    IDirect3DDevice8 *Direct3DDevice8;  // 0x46a4
     D3DPRESENT_PARAMETERS PresentParms;         // 0x46a8
     BYTE unk_046dc[0x2fb58 - 0x46dc];
     FD3DDeferredState DeferredState;            // 0x2fb58

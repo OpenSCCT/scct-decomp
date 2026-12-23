@@ -49,7 +49,7 @@ __declspec(noinline) FMatrix FMatrix::operator*(const FMatrix &Other) const
 __declspec(noinline) void FD3DVertexShaderSetup::SetShaderTransforms(FD3DRenderInterface *RI)
 {
     appMemcpy(RI, &RI->CurrentState->CameraToScreen, sizeof(FMatrix));
-    RI->RenDev->Direct3DDevice8->SetTransform(3, &RI->CurrentState->CameraToScreen);
+    RI->RenDev->Direct3DDevice8->SetTransform(D3DTS_PROJECTION, (D3DMATRIX *)&RI->CurrentState->CameraToScreen);
     RI->RenDev->DeferredState.InvalidateMatrix(10);
     SetTransformConstants(RI);
 }

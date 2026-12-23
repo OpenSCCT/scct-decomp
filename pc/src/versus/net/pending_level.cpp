@@ -17,6 +17,11 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../core/array_copy.h"
+#include "../core/array_destroy.h"
 
 typedef char *va_list;
 typedef unsigned int size_t;
@@ -30,53 +35,6 @@ void appMemcpy(void *Dest, const void *Src, INT Count);
 
 extern const TCHAR Text_FStringAssign[];  // L"FString::="
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                // RVA 0x44e0
-    void Remove(INT Index, INT Count, INT ElementSize); // RVA 0x119c0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    // Retail 0xc550 for FString (Other in EDI, this on stack).
-    TArray(const TArray &Other) : FArray(Other.ArrayNum, sizeof(T))
-    {
-        ArrayNum = 0;
-        for (INT i = 0; i < Other.ArrayNum; i++)
-            new (*this) T(((T *)Other.Data)[i]);
-    }
-    ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1);
-};
-
 template <class T> void TArray<T>::Remove(INT Index, INT Count)
 {
     for (INT i = Index; i < Index + Count; i++)
@@ -89,16 +47,6 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString() {}
-    FString(const FString &Other); // RVA 0x4640
-    ~FString();                    // RVA 0x48b0
-    FString &operator=(const TCHAR *Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 #pragma auto_inline(off)
 // Retail 0x4750 (this in ESI, Other in EDI); defined for its convention.

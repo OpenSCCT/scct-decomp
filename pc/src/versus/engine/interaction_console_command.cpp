@@ -16,35 +16,13 @@
 #include "../core/exec.h"
 #include "../core/feedback_context.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "interactions.h"
 
 typedef char *va_list;
 
 extern "C" __declspec(dllimport) INT __cdecl _vsnwprintf(TCHAR *, unsigned int, const TCHAR *, va_list);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *, const TCHAR *);
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FString : public FArray
-{
-public:
-    FString() {}
-    ~FString();                          // 0x48b0
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 class UPlayer : public UObject, public FOutputDevice, public FExec
 {
@@ -61,27 +39,15 @@ public:
     TArray<UViewport *> Viewports;      // 0x2c
 };
 
-class UInteractionMaster : public UObject
+// The console command goes to the client's first viewport.
+static UBOOL ExecViewport(UInteractionMaster *Master, const TCHAR *Cmd, FOutputDevice &Ar)
 {
-public:
-    UClient *Client;                     // 0x28
-    UBOOL ExecViewport(const TCHAR *Cmd, FOutputDevice &Ar)
-    {
-        if (Client && Client->Viewports.Num())
-            return Client->Viewports(0)->Exec(Cmd, Ar);
-        return 0;
-    }
-};
+    if (Master->Client && Master->Client->Viewports.Num())
+        return Master->Client->Viewports(0)->Exec(Cmd, Ar);
+    return 0;
+}
 
 struct FFrame;
-class UInteraction : public UObject
-{
-public:
-    DWORD Flags;                         // 0x28: bActive, bVisible, bRequiresTick
-    UPlayer *ViewportOwner;              // 0x2c
-    UInteractionMaster *Master;          // 0x30
-    void execConsoleCommand(FFrame &Stack, void *const Result);
-};
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
 extern Native GNatives[];                // 0x10c819d8
 
@@ -111,11 +77,11 @@ void UInteraction::execConsoleCommand(FFrame &Stack, void *const Result)
         return;
     }
     if (wcsstr(*S, L"in_log"))
-        *(UBOOL *)Result = Master->ExecViewport(*S, *GLog);
+        *(UBOOL *)Result = ExecViewport(Master, *S, *GLog);
     else if (ViewportOwner)
-        *(UBOOL *)Result = Master->ExecViewport(*S, *ViewportOwner);
+        *(UBOOL *)Result = ExecViewport(Master, *S, *ViewportOwner);
     else
-        *(UBOOL *)Result = Master->ExecViewport(*S, *Master->Client->Viewports(0));
+        *(UBOOL *)Result = ExecViewport(Master, *S, *Master->Client->Viewports(0));
 }
 
 // ---- Callees defined only for their link-time conventions (not part of the unit).

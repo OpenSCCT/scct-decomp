@@ -1,17 +1,10 @@
 // mesh_instance_materials.cpp -- which material a mesh instance draws a section with
 #include "../build.h"
 #include "../object/object_unmerged.h"
+#include "../core/containers.h"
+#include "../level/primitive.h"
 
 class UMaterial;
-
-template<class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-};
 
 class AActor : public UObject {
 public:
@@ -37,25 +30,18 @@ public:
     TArray<UMaterial *> Skins;
 };
 
-class UPrimitive : public UObject {
+// The mesh that a mesh instance shows, as far as this file reads it.
+class ULodMesh : public UPrimitive {
 public:
-    BYTE unk_28[0x68 - 0x28];
+    BYTE unk_50[0x68 - 0x50];
     TArray<UMaterial *> Materials;
 };
 
-class UMeshInstance : public UObject {
+class UMeshInstance : public UPrimitive {
 public:
-    virtual void PointCheck();
-    virtual void LineCheck();
-    virtual void VirtualSlot24();
-    virtual void GetRenderBoundingSphere();
-    virtual void GetCollisionBoundingBox();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
     virtual void VirtualSlot30();
     virtual void VirtualSlot31();
-    virtual UPrimitive *GetMesh();                          // slot 32, vtable offset +0x80
+    virtual ULodMesh *GetMesh();                            // slot 32, vtable offset +0x80
 
     TArray<UMaterial *> &GetMaterials() { return GetMesh()->Materials; }
 };

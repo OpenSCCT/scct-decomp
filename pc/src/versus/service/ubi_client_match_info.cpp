@@ -30,7 +30,7 @@ void FUbiClient::StopThread()
 // FUbiClient::RequestMatchInfo: has the thread ask the host at this address.
 BYTE FUbiClient::RequestMatchInfo(const ANSICHAR *Address, _WORD Port)
 {
-    LoginState = LoginState ? 3 : 1;
+    LoginState = LoginState ? LOGIN_ToServer : LOGIN_ToRouter;
     strncpy(ThreadAddress, Address, sizeof(ThreadAddress));
     ThreadPort = Port;
     if (bThreadRunning)

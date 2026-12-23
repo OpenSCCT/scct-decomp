@@ -3,16 +3,13 @@
 // Compiled without link-time code generation, as other retail objects that destroy linkers and
 // their tables are, so the destructors keep their ordinary convention.
 #include "object.h"
+#include "../core/containers.h"
 
 class FName;
 
 class ULinker : public UObject {
 public:
     virtual ~ULinker();
-};
-template<class T> class TArray {
-public:
-    ~TArray();
 };
 
 // Scaffolding for the link, not part of any unit.

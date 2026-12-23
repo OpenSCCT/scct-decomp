@@ -49,7 +49,7 @@ FName::FName(const TCHAR *Name, EFindName FindType)
         Index = Available(Available.Num() - 1);
         Available.FArray::Remove(Available.Num() - 1, 1, sizeof(INT));
     } else {
-        Index = Names.Add(1, sizeof(FNameEntry *));
+        Index = Names.FArray::Add(1, sizeof(FNameEntry *));
     }
     NameHash[iHash] = AllocateNameEntry(Name, Index, 0, NameHash[iHash]);
     Names(Index) = NameHash[iHash];

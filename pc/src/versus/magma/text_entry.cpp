@@ -1,10 +1,14 @@
 // text_entry.cpp -- the content the player types a text into
-//
-// The destructor of MgmTextEntry is the one the compiler writes.
-
 #include "heap.h"
 #include "contents.h"
 #include "fonts.h"
+#include "draw_colors.h"
+
+// GetFont: the font a label is written with.
+inline MgmFontBase *GetFont(const MgmText &Label)
+{
+    return Label.Font;
+}
 
 // MgmTextEntry::Tick
 void MgmTextEntry::Tick(FLOAT, FLOAT DeltaSeconds)
@@ -61,6 +65,45 @@ MgmTextEntry::MgmTextEntry()
     Keyframe = new MgmPositionKeyframe;
 }
 
+// MgmTextEntry::Draw
+void MgmTextEntry::Draw()
+{
+    if (Background.Area) {
+        Background.Area->SetTime(Time, false);
+        const MgmPositionKeyframe &Origin = *(const MgmPositionKeyframe *)Keyframe;
+        GMgmRenderState->PushPosition(Origin);
+        GMgmRenderState->PushDepth();
+        GMgmRenderState->PushColor();
+        GMgmRenderState->MultiplyColor(FMagmaColor(GetStateColor(Origin)));
+        GMgmRenderState->TextOverride = Text.c_str();
+        Background.Area->Render();
+        GMgmRenderState->TextOverride = 0;
+        GMgmRenderState->PopColor();
+        GMgmRenderState->PopDepth();
+        GMgmRenderState->PopPosition();
+        if (Caret.Area) {
+            MgmPositionKeyframe Position(Origin);
+            MgmChild *Child = FindLabel();
+            if (Child) {
+                MgmText *Label = (MgmText *)Child->Content;
+                FLOAT Scale = Label->GetScale();
+                Position.Position.X
+                    += GetFont(*Label)->GetLineWidth(Text.substr(0, CaretIndex).c_str()) * Scale
+                    + Label->GetIndent(Text.c_str());
+                Position.Position.Y += GetFont(*Label)->LineHeight * Scale;
+            }
+            GMgmRenderState->PushPosition(Position);
+            GMgmRenderState->PushDepth();
+            GMgmRenderState->PushColor();
+            GMgmRenderState->MultiplyColor(FMagmaColor(GetStateColor(Position)));
+            Caret.Area->Render();
+            GMgmRenderState->PopColor();
+            GMgmRenderState->PopDepth();
+            GMgmRenderState->PopPosition();
+        }
+    }
+}
+
 // MgmTextEntry::OnStateChanged
 void MgmTextEntry::OnStateChanged(MgmWidget &Widget, INT)
 {
@@ -83,4 +126,66 @@ void MgmTextEntry::OnStateChanged(MgmWidget &Widget, INT)
         Widget.Press();
         EndEdit(false);
     }
+}
+
+// MgmTextEntry::OnKeyDown
+bool MgmTextEntry::OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event)
+{
+    bool bHandled = Widget.KeyDown(Event);
+    if (Event.Key == MGMKEY_None) {
+        if (Text.length() < Limit || Limit == 0)
+            Text.insert(Text.begin() + CaretIndex++, Event.Character);
+        return true;
+    }
+    switch (Event.Key) {
+    case MGMKEY_Enter:
+        Widget.Press();
+        EndEdit(false);
+        CaretIndex = Text.length();
+        Widget.MoveFocus(MGMDIR_Down);
+        return true;
+    case MGMKEY_Escape:
+    case MGMKEY_CancelButton:
+        Widget.Cancel();
+        EndEdit(true);
+        CaretIndex = Text.length();
+        return true;
+    case MGMKEY_Left:
+        if (CaretIndex > 0)
+            --CaretIndex;
+        return true;
+    case MGMKEY_Right:
+        if (CaretIndex < Text.length())
+            ++CaretIndex;
+        return true;
+    case MGMKEY_Up:
+        if (Widget.MoveFocus(MGMDIR_Up) != &Widget) {
+            EndEdit(false);
+            CaretIndex = Text.length();
+        }
+        return true;
+    case MGMKEY_Down:
+        if (Widget.MoveFocus(MGMDIR_Down) != &Widget) {
+            EndEdit(false);
+            CaretIndex = Text.length();
+        }
+        return true;
+    case MGMKEY_Home:
+        if (CaretIndex > 0)
+            CaretIndex = 0;
+        return true;
+    case MGMKEY_End:
+        if (CaretIndex < Text.length())
+            CaretIndex = Text.length();
+        return true;
+    case MGMKEY_Backspace:
+        if (CaretIndex > 0)
+            Text.erase(Text.begin() + --CaretIndex);
+        return true;
+    case MGMKEY_Delete:
+        if (CaretIndex < Text.length())
+            Text.erase(Text.begin() + CaretIndex);
+        return true;
+    }
+    return bHandled;
 }

@@ -7,6 +7,7 @@
 #include "font.h"
 #include "../../lib/crt/kept_text.h"
 #include "../../object/object.h"
+#include "../../core/containers.h"
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
@@ -16,32 +17,7 @@ INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
 inline INT appStrcmp(const TCHAR *String1, const TCHAR *String2) { return wcscmp(String1, String2); }
 inline INT appStricmp(const TCHAR *String1, const TCHAR *String2) { return _wcsicmp(String1, String2); }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-class FString : public FArray
-{
-public:
-    FString(const TCHAR *In);
-    ~FString();
-
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
-
-class FStringOutputDevice : public FString, public FOutputDevice
-{
-public:
-    FStringOutputDevice(const TCHAR *InStr = L"")
-        : FString(InStr)
-    {
-    }
-    void Serialize(const TCHAR *Data, EName Event);
-};
+#include "../../core/string_output_device_construct.h"
 
 class UPlayer : public UObject, public FOutputDevice, public FExec
 {

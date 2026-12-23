@@ -11,6 +11,8 @@
 #include "../core/name.h"
 #include "../object/field.h"
 #include "../math/core_math.h"
+#include "actor_types.h"
+#include "net_role.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -31,28 +33,12 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
 }
 #pragma pack(pop)
 
-enum ELevelTick
-{
-    LEVELTICK_TimeOnly      = 0,
-    LEVELTICK_ViewportsOnly = 1,
-    LEVELTICK_All           = 2
-};
-
 enum EPhysics
 {
     PHYS_None     = 0,
     PHYS_Walking  = 1,
     PHYS_Falling  = 2,
     PHYS_Rotating = 3
-};
-
-enum ENetRole
-{
-    ROLE_None            = 0,
-    ROLE_DumbProxy       = 1,
-    ROLE_SimulatedProxy  = 2,
-    ROLE_AutonomousProxy = 3,
-    ROLE_Authority       = 4
 };
 
 enum ENetMode

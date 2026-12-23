@@ -9,6 +9,8 @@ extern "C" __declspec(dllimport) int __cdecl wcsncmp(const TCHAR *A, const TCHAR
 
 #include "../service/ubi_client.h"
 #include "../service/gameservice_subsystem.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
 
 inline INT Min(INT A, INT B)
 {
@@ -27,11 +29,11 @@ static inline void AppendText(FString &Text, const TCHAR *Str)
         if (Text.ArrayNum) {
             INT Index = Text.ArrayNum - 1;
             INT Count = wcslen(Str);
-            Text.Add(Count, sizeof(TCHAR));
+            Text.FArray::Add(Count, sizeof(TCHAR));
             appStrcpy(&static_cast<TCHAR *>(Text.Data)[Index], Str);
         } else {
             INT Count = wcslen(Str) + 1;
-            Text.Add(Count, sizeof(TCHAR));
+            Text.FArray::Add(Count, sizeof(TCHAR));
             appStrcpy(&static_cast<TCHAR *>(Text.Data)[0], Str);
         }
     }

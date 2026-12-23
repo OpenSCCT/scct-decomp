@@ -7,6 +7,8 @@
 #include "../lib/mesh_striper/primitive_group.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -16,31 +18,6 @@ inline void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"ne
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 inline void *operator new[](unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 inline void operator delete[](void *Ptr) { GMalloc->Free(Ptr); }
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Add(INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count) { return FArray::Add(Count, sizeof(T)); }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
 
 // One component of a vertex: its type and its use.
 struct FVertexComponent {

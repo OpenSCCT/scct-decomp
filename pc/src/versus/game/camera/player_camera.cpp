@@ -1,3 +1,4 @@
+// player_camera.cpp -- loads the player camera's parameters and names its modes
 #include "../../build.h"
 #include "../../engine/stats_arrays.h"
 #include "../pawn/pawn_action_events.h"

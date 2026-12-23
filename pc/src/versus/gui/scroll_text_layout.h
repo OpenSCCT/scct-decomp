@@ -13,6 +13,8 @@
 #include "../object/property_globals.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+#include "../core/array_insert.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -62,34 +64,6 @@ struct FScriptDelegate {
     FName    FunctionName;
 };
 
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT ElementSize, INT Count);
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    INT Num() const { return ArrayNum; }
-};
-
-// A dynamic array of T.
-template<class T> class TArray : public FArray {
-public:
-    TArray() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
-    ~TArray();
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
-    void Insert(INT Index, INT Count = 1) { FArray::Insert(Index, Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1);
-    void Empty(INT Slack = 0);
-};
-
 template<class T> TArray<T>::~TArray() { Remove(0, ArrayNum); }
 
 template<class T> void TArray<T>::Remove(INT Index, INT Count)
@@ -98,30 +72,6 @@ template<class T> void TArray<T>::Remove(INT Index, INT Count)
         (&(*this)(i))->~T();
     FArray::Remove(Index, Count, sizeof(T));
 }
-
-// A dynamic string: an array of TCHAR that includes the terminating zero.
-class FString : public FArray {
-public:
-    FString() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
-    FString(const FString &Other);
-    FString(const TCHAR *Text);
-    FString(const ANSICHAR *Text);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Text);
-    FString &operator+=(const TCHAR *Text);
-    FString operator*(const TCHAR *Text) const;
-    FString operator*(const FString &Other) const;
-    FString operator+(const TCHAR *Text) const;
-    FString operator+(const FString &Other) const;
-    UBOOL operator!=(const FString &Other) const;
-    FString Left(INT Count) const;
-    FString Mid(INT Start, INT Count = 0x7fffffff) const;
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-
-    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
-    INT Len() const { return Num() ? Num() - 1 : 0; }
-};
 
 class UStruct : public UField {
 public:

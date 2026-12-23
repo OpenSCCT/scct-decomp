@@ -6,20 +6,7 @@
 #include "../object/object_unmerged.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
-
-class FArray {
-public:
-    ~FArray();
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-};
+#include "../core/containers.h"
 
 struct FMipmap;
 

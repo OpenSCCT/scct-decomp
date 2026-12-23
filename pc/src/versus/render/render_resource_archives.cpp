@@ -1,39 +1,17 @@
-// Work item 0350: Versus RVA 0x99520-0x997b2 (LTCG object).
-// Two UObject-derived classes whose Serialize writes an INT/FLOAT at 0x28
-// and a TArray at 0x2c, plus the TArray serializers they use.
-// Class names not recovered: UnnamedClass_99520 / UnnamedClass_99550.
-// 0x99520 UnnamedClass_99520::Serialize  (TArray<_WORD> at 0x2c)
-// 0x99550 UnnamedClass_99550::Serialize  (TArray<FUnnamedStruct_99630> at 0x2c)
-// 0x99580 operator<<(FArchive&, TArray<FUnnamedStruct_99630>&)  (Ar in EAX, array in EBX)
-// 0x99630 operator<<(FArchive&, FUnnamedStruct_99630&)          (Ar in ESI, item in EAX)
-// 0x99710 operator<<(FArchive&, TArray<_WORD>&), bulk serializer (Ar in EAX, array in EBX)
+// render_resource_archives.cpp -- Two UObject-derived classes whose Serialize writes an INT/FLOAT
+// at 0x28 and a TArray at 0x2c, plus the TArray serializers they use. Class names not recovered:
+// UIndexBuffer / USkinVertexBuffer.
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
+FArchive &SerializeIndex(FArchive &Ar, INT &Value);
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
-    void Realloc(INT ElementSize);                          // RVA 0x4600
-};
-template<class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-FArchive &SerializeIndex(FArchive &Ar, INT &Value);   // RVA 0x1ea40
-
+// operator<< for FVector
 inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
     return Ar << V.X << V.Y << V.Z;
@@ -47,19 +25,21 @@ struct FUnnamedStruct_99630
     FLOAT D0, D1, D2, D3, D4, D5, D6, D7, D8, D9;
 };
 
+// operator<< for FUnnamedStruct_99630
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FUnnamedStruct_99630 &S)
 {
     return Ar << S.A << S.B << S.C << S.V << S.D0 << S.D1 << S.D2 << S.D3 << S.D4
               << S.D5 << S.D6 << S.D7 << S.D8 << S.D9;
 }
 
+// operator<< for TArray<FUnnamedStruct_99630>
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<FUnnamedStruct_99630> &A)
 {
     Ar.CountBytes(A.ArrayNum * sizeof(FUnnamedStruct_99630), A.ArrayMax * sizeof(FUnnamedStruct_99630));
     if (Ar.ArIsLoading) {
         INT NewNum;
         SerializeIndex(Ar, NewNum);
-        A.Empty(sizeof(FUnnamedStruct_99630), NewNum);
+        A.FArray::Empty(sizeof(FUnnamedStruct_99630), NewNum);
         for (INT i = 0; i < NewNum; i++)
             Ar << A(A.FArray::Add(1, sizeof(FUnnamedStruct_99630)));
     } else {
@@ -70,6 +50,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<FUnnamedStruct_99
     return Ar;
 }
 
+// operator<< for TArray<_WORD>
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
 {
     Ar.CountBytes(A.ArrayNum * sizeof(_WORD), A.ArrayMax * sizeof(_WORD));
@@ -81,7 +62,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
                 return Ar;
             A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(_WORD), L"operator<<(TArray)");
         } else if (A.ArrayNum) {
-            A.Realloc(sizeof(_WORD));
+            A.FArray::Realloc(sizeof(_WORD));
         } else {
             A.ArrayNum = 0;
             A.ArrayMax = 0;
@@ -94,7 +75,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
     return Ar;
 }
 
-class UnnamedClass_99520 : public UObject
+class UIndexBuffer : public UObject
 {
 public:
     INT Field28;
@@ -102,7 +83,7 @@ public:
     void Serialize(FArchive &Ar);
 };
 
-class UnnamedClass_99550 : public UObject
+class USkinVertexBuffer : public UObject
 {
 public:
     INT Field28;
@@ -110,13 +91,15 @@ public:
     void Serialize(FArchive &Ar);
 };
 
-__declspec(noinline) void UnnamedClass_99520::Serialize(FArchive &Ar)
+// UIndexBuffer::Serialize
+__declspec(noinline) void UIndexBuffer::Serialize(FArchive &Ar)
 {
     UObject::Serialize(Ar);
     Ar << Field28 << Words;
 }
 
-__declspec(noinline) void UnnamedClass_99550::Serialize(FArchive &Ar)
+// USkinVertexBuffer::Serialize
+__declspec(noinline) void USkinVertexBuffer::Serialize(FArchive &Ar)
 {
     UObject::Serialize(Ar);
     Ar << Field28 << Items;
@@ -124,8 +107,8 @@ __declspec(noinline) void UnnamedClass_99550::Serialize(FArchive &Ar)
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-// Stand-in for the compact index serializer (RVA 0x1ea40), defined so the
-// link gives calls to it retail's convention (Ar in ESI, value in EDI).
+
+// Stand-in for the compact index serializer.
 __declspec(noinline) FArchive &SerializeIndex(FArchive &Ar, INT &Value)
 {
     if (!Ar.ArIsLoading && !Ar.ArIsSaving) {
@@ -137,11 +120,12 @@ __declspec(noinline) FArchive &SerializeIndex(FArchive &Ar, INT &Value)
     Value = B0;
     return Ar;
 }
-void Driver_99520(UnnamedClass_99520 *A, UnnamedClass_99550 *B, FArchive *Ar)
+
+void Driver_99520(UIndexBuffer *A, USkinVertexBuffer *B, FArchive *Ar)
 {
     Escape(&GMalloc);
-    UnnamedClass_99520 First;       // the virtual table refers to Serialize
-    UnnamedClass_99550 Second;
+    UIndexBuffer First;       // the virtual table refers to Serialize
+    USkinVertexBuffer Second;
     Escape(&First);
     Escape(&Second);
 }

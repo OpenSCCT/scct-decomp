@@ -3,6 +3,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "primitive.h"
 
 
 template <class T> inline T Square(const T A) { return A * A; }
@@ -23,12 +24,6 @@ struct FCheckResult
     AActor *Actor;                  // 0x04
     FVector Location;               // 0x08
     FVector Normal;                 // 0x14
-};
-
-class UPrimitive
-{
-public:
-    virtual UBOOL PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Point, const FVector &Extent, DWORD ExtraNodeFlags);
 };
 
 UBOOL UPrimitive::PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Point, const FVector &Extent, DWORD ExtraNodeFlags)

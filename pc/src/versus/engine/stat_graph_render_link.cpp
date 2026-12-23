@@ -182,9 +182,9 @@ void FCanvasUtil::DrawLine(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FColor Color)
     BeginPrimitive(4, DrawLine_LineMaterial, 2);
     DWORD C = *(DWORD *)&Color;
     FCanvasVertex *V;
-    V = &Vertices(Vertices.Add(1, sizeof(FCanvasVertex)));
+    V = &Vertices(Vertices.FArray::Add(1, sizeof(FCanvasVertex)));
     if (V) { V->X = X1; V->Y = Y1; V->Z = 0; V->Color = C; V->U = 0; V->V = 0; }
-    V = &Vertices(Vertices.Add(1, sizeof(FCanvasVertex)));
+    V = &Vertices(Vertices.FArray::Add(1, sizeof(FCanvasVertex)));
     if (V) { V->X = X2; V->Y = Y2; V->Z = 0; V->Color = C; V->U = 0; V->V = 0; }
     NumPrimitives++;
 }

@@ -31,7 +31,7 @@ void __stdcall ActivationAnswer(const FCDKeyReply *Reply, INT Unused,
         GUbiClient->ActivationId = *ActivationId;
         GUbiClient->GlobalId = *GlobalId;
         GUbiClient->SaveCDKey();
-        NotifyCDKeyEvent(GUbiClient, 0x96);
+        NotifyCDKeyEvent(GUbiClient, EVTGS_CDKEY_RCV_ACTIVATION_ID);
         return;
     }
     switch (Reply->Reason) {
@@ -39,28 +39,28 @@ void __stdcall ActivationAnswer(const FCDKeyReply *Reply, INT Unused,
         if (!GUbiClient->bRenewing)
             GUbiClient->ActivateCDKey("", 1);
         else
-            NotifyCDKeyEvent(GUbiClient, 0x98);
+            NotifyCDKeyEvent(GUbiClient, EVTGS_CDKEY_ERROR_TIMEOUT);
         break;
     case 2:
-        NotifyCDKeyEvent(GUbiClient, 0x99);
+        NotifyCDKeyEvent(GUbiClient, EVTGS_CDKEY_ERROR_INVALID_CDKEY);
         break;
     case 3:
         if (!GUbiClient->bRenewing)
             GUbiClient->ActivateCDKey("", 1);
         else
-            NotifyCDKeyEvent(GUbiClient, 0x9a);
+            NotifyCDKeyEvent(GUbiClient, EVTGS_CDKEY_ERROR_NOT_CHALLENGED);
         break;
     case 4:
-        NotifyCDKeyEvent(GUbiClient, 0x9b);
+        NotifyCDKeyEvent(GUbiClient, EVTGS_CDKEY_ERROR_ALREADY_ONLINE);
         break;
     case 5:
         if (!GUbiClient->bRenewing)
             GUbiClient->ActivateCDKey("", 1);
         else
-            NotifyCDKeyEvent(GUbiClient, 0x9c);
+            NotifyCDKeyEvent(GUbiClient, EVTGS_CDKEY_ERROR_INTERNAL_ERROR);
         break;
     default:
-        NotifyCDKeyEvent(GUbiClient, 0x9c);
+        NotifyCDKeyEvent(GUbiClient, EVTGS_CDKEY_ERROR_INTERNAL_ERROR);
         break;
     }
 }
@@ -71,10 +71,10 @@ void __stdcall AuthorizationAnswer(const FCDKeyReply *Reply, INT Unused, const F
     if (Reply->bSucceeded) {
         if (AuthId) {
             GUbiClient->SetAuthId(AuthId);
-            if (GUbiClient->State == 1)
+            if (GUbiClient->State == UBISTATE_Joining)
                 GUbiClient->JoinRoom();
         } else {
-            GUbiClient->NotifyOnLineEvent(0x9f);
+            GUbiClient->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_GENERROR);
         }
         return;
     }
@@ -83,23 +83,23 @@ void __stdcall AuthorizationAnswer(const FCDKeyReply *Reply, INT Unused, const F
         if (!GUbiClient->bAuthorizingServer)
             GUbiClient->AuthorizeCDKey(1);
         else
-            GUbiClient->NotifyOnLineEvent(0x9d);
+            GUbiClient->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_TIMEOUT);
         break;
     case 2:
-        GUbiClient->NotifyOnLineEvent(0x9e);
+        GUbiClient->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_INVALIDCDKEY);
         break;
     case 4:
-        GUbiClient->NotifyOnLineEvent(0xa0);
+        GUbiClient->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_ALREADYONLINE);
         break;
     case 3:
     case 5:
         if (GUbiClient->bAuthorizingServer)
             GUbiClient->AuthorizeCDKey(1);
         else
-            GUbiClient->NotifyOnLineEvent(0x9f);
+            GUbiClient->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_GENERROR);
         break;
     default:
-        GUbiClient->NotifyOnLineEvent(0x9f);
+        GUbiClient->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_GENERROR);
         break;
     }
 }
@@ -118,11 +118,11 @@ void __stdcall ValidationAnswer(const FCDKeyReply *Reply, INT Unused, const FAut
         case 2:
             Client->CheckCDKey(AuthId);
             if (bOwn)
-                GUbiClient->NotifyOnLineEvent(0xa1);
+                GUbiClient->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_VALIDCDKEY);
             break;
         default:
             if (bOwn)
-                Client->NotifyOnLineEvent(0x9e);
+                Client->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_INVALIDCDKEY);
             else
                 Client->RefuseCDKey(AuthId, 2);
             break;
@@ -132,35 +132,35 @@ void __stdcall ValidationAnswer(const FCDKeyReply *Reply, INT Unused, const FAut
     switch (Reply->Reason) {
     case 1:
         if (bOwn)
-            Client->NotifyOnLineEvent(0x9d);
+            Client->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_TIMEOUT);
         else
             Client->RefuseCDKey(AuthId, 1);
         break;
     case 3:
         if (!Client->DisconnectCDKey(AuthId)) {
             if (bOwn)
-                GUbiClient->NotifyOnLineEvent(0x9e);
+                GUbiClient->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_INVALIDCDKEY);
             else
                 GUbiClient->RefuseCDKey(AuthId, 3);
         }
         break;
     case 4:
         if (bOwn)
-            Client->NotifyOnLineEvent(0x9e);
+            Client->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_INVALIDCDKEY);
         else
             Client->RefuseCDKey(AuthId, 4);
         break;
     case 5:
         if (!Client->DisconnectCDKey(AuthId)) {
             if (bOwn)
-                GUbiClient->NotifyOnLineEvent(0x9e);
+                GUbiClient->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_INVALIDCDKEY);
             else
                 GUbiClient->RefuseCDKey(AuthId, 5);
         }
         break;
     default:
         if (bOwn)
-            Client->NotifyOnLineEvent(0x9e);
+            Client->NotifyOnLineEvent(EVTGS_CDKEY_ERROR_AUTH_INVALIDCDKEY);
         else
             Client->RefuseCDKey(AuthId, 2);
         break;

@@ -6,45 +6,18 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
-
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
 
 class UObject;
 
-class FArray
+template<class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Count)
 {
-public:
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayMax = 0;
-        ArrayNum = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    __declspec(noinline) void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
+    for (INT i = Index; i < Index + Count; i++)
+        (&(*this)(i))->~T();
+    FArray::Remove(Index, Count, sizeof(T));
+}
 
 /* Versus array without a capacity field (published at 0xf2c0 for BYTE). */
 class FSimpleArray
@@ -60,11 +33,6 @@ public:
 };
 
 /* 0x1ef20 is the published TArray<UObject*>::~TArray (ordinary thiscall copy). */
-template<> class TArray<UObject *> : public FArray
-{
-public:
-    ~TArray();
-};
 
 /* 0xc0e20: an LTCG array destructor (this on the stack); element type unknown. */
 struct Inner_c0e20 { INT Fields[4]; ~Inner_c0e20(); };

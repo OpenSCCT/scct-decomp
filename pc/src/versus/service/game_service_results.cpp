@@ -7,25 +7,25 @@ void UGameServiceSubsystem::AddResult(APlayerReplicationInfo *PRI, BYTE bLeft)
     if (GameInfo && PRI && PRI->Team && !PRI->bOnlySpectator) {
         INT Index = Results.AddZeroed();
         appStrncpy(Results(Index).Name, *PRI->PlayerName, 0x10);
-        Results(Index).unk_20 = PRI->Team->TeamIndex;
+        Results(Index).Team = PRI->Team->TeamIndex;
         if (bLeft)
-            Results(Index).unk_2c = appSeconds();
+            Results(Index).LeaveTime = appSeconds();
         else
-            Results(Index).unk_2c = GNever;
-        Results(Index).unk_30 = GameInfo->TimeLimit * 60 - GameInfo->RemainingTime;
-        Results(Index).unk_28 = PRI->GlobalLevel;
-        Results(Index).unk_24 = PRI->GlobalScore;
-        Results(Index).unk_34 = PRI->Kills;
-        Results(Index).unk_38 = PRI->Deaths;
-        Results(Index).unk_3c = PRI->iNbObjectivesTaken;
-        Results(Index).unk_40 = PRI->selGadgets;
+            Results(Index).LeaveTime = GNever;
+        Results(Index).TimePlayed = GameInfo->TimeLimit * 60 - GameInfo->RemainingTime;
+        Results(Index).GlobalLevel = PRI->GlobalLevel;
+        Results(Index).GlobalScore = PRI->GlobalScore;
+        Results(Index).Kills = PRI->Kills;
+        Results(Index).Deaths = PRI->Deaths;
+        Results(Index).NumObjectives = PRI->iNbObjectivesTaken;
+        Results(Index).Gadgets = PRI->selGadgets;
     }
 }
 
 // UGameServiceSubsystem::NotifyPlayerDisconnection
 void UGameServiceSubsystem::NotifyPlayerDisconnection(APlayerReplicationInfo *PRI)
 {
-    if (Client->Room.unk_410) {
+    if (Client->Room.bValid) {
         if (!PRI->bOnlySpectator) {
             AddResult(PRI, 1);
             if (GameInfo && Results.Num() == 1)

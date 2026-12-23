@@ -9,23 +9,8 @@
 #include "../core/name.h"
 #include "../core/core_globals.h"
 #include "../core/output_device.h"
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
+#include "../core/containers.h"
+#include "../core/array_remove.h"
 
 class UnnamedObject_10cd80
 {

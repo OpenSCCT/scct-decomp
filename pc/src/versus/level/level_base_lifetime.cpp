@@ -16,16 +16,9 @@
 #include "../core/memory_operators.h"
 #include "../object/object.h"
 #include "../object/object_destroy.h"
-
-
-class FString
-{
-public:
-    void* Data;
-    int ArrayNum;
-    int ArrayMax;
-    ~FString();                                 // RVA 0x48b0
-};
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
 
 class TArray_FString
 {
@@ -52,29 +45,6 @@ struct UnnamedRecord_a7d70
 UnnamedRecord_a7d70::~UnnamedRecord_a7d70()
 {
 }
-
-class FArray
-{
-public:
-    void* Data;
-    int ArrayNum;
-    int ArrayMax;
-    void Remove(int Index, int Count, int ElementSize);    // RVA 0x119c0
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayMax = 0;
-        ArrayNum = 0;
-    }
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
-};
 
 // TArray<DWORD>::~TArray is retail 0x10a7bf30 (this on the stack).
 struct UnnamedEntry_10

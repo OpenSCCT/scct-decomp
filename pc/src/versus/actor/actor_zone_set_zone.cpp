@@ -7,6 +7,8 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "actor_types.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -21,18 +23,6 @@ class AZoneInfo;
 class ALevelInfo;
 class ULevel;
 class UModel;
-
-struct FPointRegion {
-    AZoneInfo *Zone;
-    INT        iLeaf;
-    BYTE       ZoneNumber;
-
-    FPointRegion() {}
-    FPointRegion(AZoneInfo *InLevel)
-        : Zone(InLevel), iLeaf(INDEX_NONE), ZoneNumber(0) {}
-    FPointRegion(AZoneInfo *InLevel, INT InLeaf, BYTE InZoneNumber)
-        : Zone(InLevel), iLeaf(InLeaf), ZoneNumber(InZoneNumber) {}
-};
 
 struct FStateFrame {
     BYTE  unk_00[0x1c];
@@ -63,17 +53,6 @@ struct FBspNode {
 struct FZoneProperties {
     AZoneInfo *ZoneActor;
     BYTE       unk_04[0xc];
-};
-
-template<class T> class TArray {
-public:
-    T  *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-    const T &operator()(INT i) const { return Data[i]; }
 };
 
 class UModel : public UObject {

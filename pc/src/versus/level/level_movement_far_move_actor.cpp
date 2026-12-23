@@ -4,19 +4,9 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../math/core_math.h"
-
+#include "../core/containers.h"
 
 enum ENetMode { NM_Standalone = 0, NM_DedicatedServer = 1, NM_ListenServer = 2, NM_Client = 3 };
-
-template<class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
 
 class AActor;
 class ULevel;

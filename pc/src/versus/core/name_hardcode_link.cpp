@@ -5,6 +5,7 @@
 
 #include "../object/name_registry.h"
 #include "name_table.h"
+#include "array_add.h"
 
 DWORD appStrihash(const TCHAR *Data);
 
@@ -17,7 +18,7 @@ inline INT appStrcmp(const TCHAR *A, const TCHAR *B)
 __declspec(noinline) void FName::Hardcode(FNameEntry *AutoName)
 {
     for (INT i = FName::Names.Num(); i <= AutoName->Index; i++)
-        FName::Names(FName::Names.AddInline(1)) = 0;
+        FName::Names(FName::Names.Add(1)) = 0;
 
     if (FName::Names(AutoName->Index)
         && appStrcmp(FName::Names(AutoName->Index)->Name, AutoName->Name) == 0) {

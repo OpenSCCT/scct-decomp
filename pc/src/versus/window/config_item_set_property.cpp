@@ -1,5 +1,6 @@
 // config_item_set_property.cpp -- a value typed below the configuration window's class item
 #include "../object/registry_objects.h"
+#include "../core/array_destroy.h"
 
 TCHAR *appFromAnsi(const ANSICHAR *Str, TCHAR *UCh = 0);
 const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package,

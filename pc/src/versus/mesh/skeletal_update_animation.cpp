@@ -60,8 +60,8 @@ UBOOL USkeletalMeshInstance::UpdateAnimation(FLOAT DeltaSeconds)
                             for (INT j = 0; j < AnimGetNotifyCount(Anim); j++) {
                                 FLOAT NotifyTime = AnimGetNotifyTime(Anim, j);
                                 if (Chan.bAnimBackwards
-                                    ? OldFrame + 1.e-6f <= Chan.LastFrame - NotifyTime
-                                          && Chan.LastFrame - NotifyTime <= Chan.AnimFrame
+                                    ? OldFrame + 1.e-6f <= Chan.AnimLast - NotifyTime
+                                          && Chan.AnimLast - NotifyTime <= Chan.AnimFrame
                                     : OldFrame <= NotifyTime && Chan.AnimFrame >= NotifyTime) {
                                     FLOAT Distance = NotifyTime - OldFrame;
                                     if (!bNotified[j]
@@ -73,10 +73,10 @@ UBOOL USkeletalMeshInstance::UpdateAnimation(FLOAT DeltaSeconds)
                             }
                             if (Nearest > -1) {
                                 if (Chan.bAnimBackwards) {
-                                    TimeLeft = (Chan.AnimFrame - Chan.LastFrame
+                                    TimeLeft = (Chan.AnimFrame - Chan.AnimLast
                                                 + AnimGetNotifyTime(Anim, Nearest))
                                                * TimeLeft / (Chan.AnimFrame - OldFrame);
-                                    Chan.AnimFrame = Chan.LastFrame
+                                    Chan.AnimFrame = Chan.AnimLast
                                                      - AnimGetNotifyTime(Anim, Nearest);
                                 } else {
                                     TimeLeft = (Chan.AnimFrame - AnimGetNotifyTime(Anim, Nearest))
@@ -93,10 +93,10 @@ UBOOL USkeletalMeshInstance::UpdateAnimation(FLOAT DeltaSeconds)
                             }
                         }
                     }
-                    if (Chan.AnimFrame < Chan.LastFrame)
+                    if (Chan.AnimFrame < Chan.AnimLast)
                         break;
-                    if (GetActor()->Physics == PHYS_RootMotion && OldFrame < Chan.LastFrame) {
-                        Chan.AnimFrame = Chan.LastFrame;
+                    if (GetActor()->Physics == PHYS_RootMotion && OldFrame < Chan.AnimLast) {
+                        Chan.AnimFrame = Chan.AnimLast;
                         TimeLeft = 0.f;
                     } else if (Chan.bAnimLoop) {
                         if (Chan.AnimFrame < 1.f) {
@@ -106,15 +106,15 @@ UBOOL USkeletalMeshInstance::UpdateAnimation(FLOAT DeltaSeconds)
                                        / (Chan.AnimFrame - OldFrame);
                             Chan.AnimFrame = 0.f;
                         }
-                        if (OldFrame < Chan.LastFrame) {
+                        if (OldFrame < Chan.AnimLast) {
                             NotifyChannel = i;
                             if (!Chan.bNotifyDisabled)
                                 GetActor()->AnimEnd(NotifyChannel);
                         }
                     } else {
-                        TimeLeft = (Chan.AnimFrame - Chan.LastFrame) * TimeLeft
+                        TimeLeft = (Chan.AnimFrame - Chan.AnimLast) * TimeLeft
                                    / (Chan.AnimFrame - OldFrame);
-                        Chan.AnimFrame = Chan.LastFrame;
+                        Chan.AnimFrame = Chan.AnimLast;
                         NotifyChannel = i;
                         if (Chan.bQueued) {
                             void *QueuedAnim = GetAnimNamed(Chan.QueuedSequence);
@@ -125,7 +125,7 @@ UBOOL USkeletalMeshInstance::UpdateAnimation(FLOAT DeltaSeconds)
                                     BlendToAlpha(i, 0.f, Chan.QueuedTween);
                             } else {
                                 PlayAnim(i, Chan.QueuedSequence, Chan.QueuedRate, Chan.QueuedTween,
-                                         Chan.bQueuedLoop, Chan.bQueuedNotify, 0, 0);
+                                         Chan.bQueuedLoop, Chan.bQueuedBackwards, 0, 0);
                                 Chan.bQueued = 0;
                             }
                         }
@@ -151,7 +151,7 @@ UBOOL USkeletalMeshInstance::UpdateAnimation(FLOAT DeltaSeconds)
             }
             if (i == 0)
                 GetActor()->ReplicateAnim(0, Chan.AnimSequence, Chan.AnimRate / Chan.OrigRate,
-                                          Chan.AnimFrame, Chan.TweenRate, Chan.LastFrame,
+                                          Chan.AnimFrame, Chan.TweenRate, Chan.AnimLast,
                                           Chan.bAnimLoop);
         }
     }

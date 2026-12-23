@@ -4,26 +4,10 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "field.h"
-
+#include "../core/containers.h"
 
 enum { CPF_Config = 0x00004000 };
 enum { PPF_Localized = 1 };
-
-class FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
 
 class UClass;
 

@@ -1,6 +1,8 @@
 // Work item 0381: RVA 0x11aa20 and 0x11aa80.
 // Neutral names: no symbol evidence beyond the published remove_array helper.
 
+#include "../core/containers.h"
+
 typedef int INT;
 typedef unsigned long DWORD;
 
@@ -8,13 +10,6 @@ struct UnnamedActor_11aa20
 {
     char unk_0[0x2e8];
     DWORD Flags2E8; // bit 0x8000 marks the entry for removal (likely bDeleteMe)
-};
-
-struct FArray
-{
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
 };
 
 // Published as remove_array (src/versus/core/arrays.c): FArray::Remove(Index, Count, ElementSize).

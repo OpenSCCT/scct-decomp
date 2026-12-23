@@ -12,6 +12,7 @@
 #include "../core/name.h"
 #include "field_iterator.h"
 #include "field.h"
+#include "../core/containers.h"
 
 #pragma pack(push, 4)
 typedef unsigned __int64 QWORD;
@@ -34,19 +35,9 @@ template<class T> inline T Clamp(T X, T Min, T Max)
     return X < Min ? Min : X < Max ? X : Max;
 }
 
-class FArray
-{
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    __declspec(noinline) void Insert(INT Index, INT Count, INT ElementSize);
-    __declspec(noinline) void InsertZeroed(INT Index, INT Count, INT ElementSize);
-};
-
 // RVA 0x4450, reproduced here only so the link gives it its EAX/EBX convention
 // (matched separately in item_0003_ltcg).
-void FArray::Insert(INT Index, INT Count, INT ElementSize)
+__declspec(noinline) void FArray::Insert(INT Index, INT Count, INT ElementSize)
 {
     INT OldNum = ArrayNum;
     if ((ArrayNum += Count) > ArrayMax)
@@ -63,30 +54,11 @@ void FArray::Insert(INT Index, INT Count, INT ElementSize)
 }
 
 // RVA 0x402b0
-void FArray::InsertZeroed(INT Index, INT Count, INT ElementSize)
+__declspec(noinline) void FArray::InsertZeroed(INT Index, INT Count, INT ElementSize)
 {
     Insert(Index, Count, ElementSize);
     appMemzero((BYTE*)Data + Index * ElementSize, Count * ElementSize);
 }
-
-class FString : protected FArray
-{
-public:
-    FString(const TCHAR* In);
-    FString(const FString& Other);
-    ~FString();
-    const TCHAR* operator*() const
-    {
-        return ArrayNum ? (const TCHAR*)Data : L"";
-    }
-    TCHAR& operator[](INT i) { return ((TCHAR*)Data)[i]; }
-    INT Len() const
-    {
-        return ArrayNum ? ArrayNum - 1 : 0;
-    }
-    FString Right(INT Count) const;
-    __declspec(noinline) FString Caps() const;
-};
 
 // RVA 0x40310
 FString FString::Right(INT Count) const
@@ -95,11 +67,11 @@ FString FString::Right(INT Count) const
 }
 
 // RVA 0x40370
-FString FString::Caps() const
+__declspec(noinline) FString FString::Caps() const
 {
     FString New(**this);
     for (INT i = 0; i < ArrayNum; i++)
-        New[i] = appToUpper(New[i]);
+        New(i) = appToUpper(New(i));
     return New;
 }
 

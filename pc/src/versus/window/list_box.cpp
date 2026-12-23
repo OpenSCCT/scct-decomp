@@ -1,4 +1,4 @@
-// list_box.cpp -- list box members the linker gave register arguments
+// list_box.cpp -- what the program sends to a list box
 //
 // Class and method names are ours, taken from the message each method sends.
 #include "window_objects.h"
@@ -13,6 +13,7 @@
 #define HIWORD(Value) ((_WORD)((DWORD)(Value) >> 16))
 #define LOWORD(Value) ((_WORD)(Value))
 
+// WListBox::SetCaret
 inline void WListBox::SetCaret(INT Index, UBOOL bScrollIntoView)
 {
     SendMessageX(*this, LB_SETCARETINDEX, Index, bScrollIntoView);

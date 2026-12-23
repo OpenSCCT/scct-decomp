@@ -4,17 +4,9 @@
 // is the shape of UE2's TObjectIterator<T>::operator++, filtered by the class
 // whose static UClass is at 0x10cbe3b8 (class name not recovered).
 #include "field.h"
-
+#include "../core/containers.h"
 
 class UClass;
-template<class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
 
 class UClass : public UField
 {

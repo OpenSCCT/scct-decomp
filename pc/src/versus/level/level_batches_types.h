@@ -10,52 +10,20 @@
 #include "../core/memory_allocator.h"
 #include "../object/cache_ids.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_add.h"
+#include "../core/array_add_item.h"
+#include "../static_mesh/static_mesh_records.h"
+#include "../actor/actor_types.h"
 
 typedef unsigned int size_t;
 
 enum { INDEX_NONE = -1 };
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (Data == 0)
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-            else
-                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-        return Index;
-    }
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
-
 // Builds an element at the end of an array.
 template <class T> inline void *operator new(size_t Size, TArray<T> &Array)
 {
-    INT Index = Array.Add(1, sizeof(T));
+    INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
 
@@ -65,21 +33,6 @@ class AActor;
 class UMaterial;
 class FDynamicActor;
 class FStaticMeshBatch;
-
-struct FStaticMeshSection {
-    BYTE unk_00[0x0a];
-    _WORD MinVertexIndex;                     // 0x0a
-    _WORD MaxVertexIndex;
-    _WORD NumTriangles;
-    _WORD NumPrimitives;                      // 0x10
-    _WORD unk_12;
-};
-
-struct FStaticMeshMaterial {
-    UMaterial *Material;
-    DWORD unk_04;
-    DWORD unk_08;
-};
 
 class UStaticMesh {
 public:
@@ -91,15 +44,6 @@ public:
     UBOOL UseVertexColor;                     // 0x148
 
     UMaterial *GetSkin(AActor *Owner, INT Index);
-};
-
-// Where a section of a static mesh actor sits in the batches of its level.
-struct FBatchReference {
-    INT BatchIndex;
-    INT ElementIndex;
-
-    FBatchReference(INT InBatchIndex, INT InElementIndex)
-        : BatchIndex(InBatchIndex), ElementIndex(InElementIndex) {}
 };
 
 enum { DT_StaticMesh = 8 };
@@ -215,15 +159,6 @@ public:
     TArray<FLeaf> Leaves;                     // 0xbc
     BYTE unk_c8[0x114 - 0xc8];
     TArray<FZoneProperties> Zones;            // 0x114
-};
-
-struct FStaticMeshBatchElement {
-    AActor *Actor;
-    INT SectionIndex;
-    INT FirstIndex;
-    INT NumPrimitives;
-    _WORD MinVertexIndex;
-    _WORD MaxVertexIndex;
 };
 
 // The engine packs its structures to four bytes.

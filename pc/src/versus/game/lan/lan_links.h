@@ -17,6 +17,21 @@
 #include "../../object/property_globals.h"
 #include "../../ubi/ubi_globals.h"
 #include "../../object/object.h"
+#include "../../core/containers.h"
+#include "../../core/array_insert.h"
+#include "../../core/array_remove.h"
+
+// Retail clears the count twice when the client empties its list of servers.
+template<class T> inline void TArray<T>::Empty()
+{
+    ArrayNum = 0;
+    if (Data) {
+        GMalloc->Free(Data);
+        Data = 0;
+        ArrayMax = 0;
+    }
+    ArrayNum = 0;
+}
 
 class UClass;
 class UFunction;
@@ -34,30 +49,6 @@ extern Native GNatives[];       // indexed by bytecode token
 typedef unsigned int   SOCKET;
 typedef unsigned short USHORT;
 typedef unsigned long  ULONG;
-
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Num() const { return ArrayNum; }
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-// A dynamic string: an array of TCHAR that includes the terminating zero.
-class FString : public FArray {
-public:
-    FString() {}
-    FString(const FString &Other);
-    ~FString();
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-};
 
 // A script delegate: a function name and the object it is called on.
 struct FScriptDelegate {
@@ -79,7 +70,6 @@ public:
     // Finds a field of this structure or of one it extends; name invented.
     UObject *FindField(FName InName) { return FindFieldInHash(this, &FieldHash, InName); }
 };
-
 
 class UClass : public UStruct {
 public:
@@ -282,24 +272,6 @@ struct FLanServer {
     INT   AveragePing;
     FLOAT LastSeenTime;
     INT   PBEnabled;
-};
-
-// A dynamic array of T.
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    void Insert(INT Index, INT Count = 1) { FArray::Insert(Index, Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-        ArrayNum = 0;
-    }
 };
 
 struct SLANClientLink_eventEventSLANClientLink_Parms {

@@ -2,6 +2,7 @@
 #include "../math/engine_math.h"
 
 #include "../math/asm_transform_vector.h"
+#include "../core/containers.h"
 
 struct FESBParticle {            // 0x48 bytes
     BYTE bFixed : 1;             // +0x00
@@ -11,16 +12,6 @@ struct FESBParticle {            // 0x48 bytes
     FVector ConstantForce;       // +0x28
     FVector Force;               // +0x34
     BYTE unk_40[8];
-};
-
-template<class T> class TArray {
-public:
-    T &operator()(INT Index) { return Data[Index]; }
-    INT Num() const { return ArrayNum; }
-
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
 };
 
 class AActor {

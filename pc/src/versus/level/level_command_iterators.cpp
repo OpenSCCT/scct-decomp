@@ -1,6 +1,7 @@
 // level_command_iterators.cpp -- object iterators the level's console commands use
 #include "../build.h"
 #include "../object/object_unmerged.h"
+#include "../mesh/mesh_animation_data.h"
 
 template<class T> class TObjectArray {
 public:
@@ -17,10 +18,10 @@ public:
     UFilterClass *SuperField;
 };
 
-inline UBOOL IsA(UObject *Object, UFilterClass *Base)
+inline UBOOL IsA(UObject *Object, UClass *Base)
 {
     for (UFilterClass *Class = (UFilterClass *)Object->Class; Class; Class = Class->SuperField)
-        if (Class == Base)
+        if ((UClass *)Class == Base)
             return 1;
     return 0;
 }
@@ -43,15 +44,10 @@ public:
     INT Index;
 };
 
-class UMeshAnimation : public UObject {
-public:
-    static UFilterClass PrivateStaticClass;
-    static UFilterClass *StaticClass() { return &PrivateStaticClass; }
-};
 class UPolys : public UObject {
 public:
-    static UFilterClass PrivateStaticClass;
-    static UFilterClass *StaticClass() { return &PrivateStaticClass; }
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
 // Scaffolding for the link, not part of the unit.

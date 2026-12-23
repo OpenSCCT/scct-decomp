@@ -11,16 +11,11 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "draw_type.h"
+#include "../level/primitive.h"
 
 #define RESULT_DECL void *const Result
 #define EPOLL_FinishAnim 386
-
-enum EDrawType
-{
-    DT_None = 0,
-    DT_Sprite = 1,
-    DT_Mesh = 2,
-};
 
 struct FGuid;
 struct FFrame;
@@ -55,23 +50,6 @@ struct FStateFrame : public FFrame
 
 #define P_GET_INT_OPTX(Var, Def) INT Var = Def; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
-
-// Engine.Primitive: 0x50 bytes, 30 virtual functions (Versus)
-class UPrimitive : public UObject
-{
-public:
-    virtual ~UPrimitive();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-
-    BYTE unk_28[0x28];
-};
 
 // Engine.Mesh: 0x54 bytes, 31 virtual functions (Versus)
 class UMesh : public UPrimitive

@@ -3,6 +3,8 @@
 #include "../build.h"
 #include "../object/object_flags.h"
 #include "../object/name_registry.h"
+#include "name_table.h"
+#include "array_shrink.h"
 
 extern "C" void *__cdecl memset(void *Destination, int Value, unsigned int Count);
 #pragma intrinsic(memset)
@@ -23,11 +25,10 @@ void FName::StaticInit()
 
 #define REGISTER_NAME(symbol, index, flags, text) Hardcode(AllocateNameEntry(NameText_##symbol, index, flags, 0));
 #include "../object/hardcoded_names.inl"
-#include "name_table.h"
 #undef REGISTER_NAME
 
     LoadNamesFromFile();
-    FName::Names.Shrink();
+    FName::Names.FArray::Shrink(sizeof(FNameEntry *));
 
     // The release executable still compares every pair in a bucket.
     for (DWORD i = 0; i < sizeof(FName::NameHash) / sizeof(FName::NameHash[0]); ++i) {

@@ -118,7 +118,7 @@ INT UMeshEmitter::RenderParticles(FDynamicActor *DynamicActor, FSceneNode *Scene
             RI->VirtualSlot12(Particle->Color);
             RI->SetTransform(0, LocalToWorld);
             RI->DrawPrimitive(Section.IsStrip != 0, Section.FirstIndex, Section.NumPrimitives,
-                              Section.MinIndex, Section.MaxIndex);
+                              Section.MinVertexIndex, Section.MaxVertexIndex);
             Particle++;
         }
     }

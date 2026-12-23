@@ -47,7 +47,7 @@ void UTexture::Serialize(FArchive &Ar)
     if ((Ar.IsSaving() || Ar.IsLoading()) && bParametric) {
         for (INT i = 0; i < Mips.Num(); i++) {
             INT Size = Mips(i).USize * Mips(i).VSize;
-            Mips(i).DataArray.Empty(Size);
+            Mips(i).DataArray.FArray::Empty(sizeof(BYTE), Size);
             Mips(i).DataArray.AddZeroed(Size);
         }
     }

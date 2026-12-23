@@ -1,25 +1,25 @@
 // input_parse_command_link.cpp -- ParseCommand, linked in as context
 //
-// The body of core/parse_line.cpp, which has more functions than UInput::Exec can link. Never a
-// unit of its own. ParseCommand is declared as unable to throw: only then does the link treat its
-// argument as not escaping, which retail's stack slots show.
+// The body is that of core/parse_line.cpp. ParseCommand is declared as unable to throw.
 #include "../build.h"
 #include "../../unreal_types.h"
 
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR *Text);
 extern "C" __declspec(dllimport) int _wcsnicmp(const TCHAR *A, const TCHAR *B, unsigned int Count);
 
+// appIsAlnum
 inline UBOOL appIsAlnum(TCHAR Ch)
 {
     return (Ch >= 'a' && Ch <= 'z') || (Ch >= 'A' && Ch <= 'Z') || (Ch >= '0' && Ch <= '9');
 }
 inline INT appStrlen(const TCHAR *Text) { return (INT)wcslen(Text); }
+// appStrnicmp
 inline INT appStrnicmp(const TCHAR *A, const TCHAR *B, INT Count)
 {
     return _wcsnicmp(A, B, Count);
 }
 
-// ParseCommand (0x125e0)
+// ParseCommand
 __declspec(nothrow) UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match)
 {
     while (**Stream == ' ' || **Stream == '\t')

@@ -3,6 +3,7 @@
 #include "../actor/actor.h"
 #include "../script/script_frame.h"
 #include "../object/field.h"
+#include "../sound/audio_subsystem.h"
 
 class UStruct : public UField {};
 class UState : public UStruct {};
@@ -61,24 +62,6 @@ public:
     void UpdateMuteSlot(APlayerController *Player, UBOOL bMute);
     void MuteMeForVoiceChatter(APlayerController *Player, UObject *Actor, UBOOL bMute);
     UBOOL IsVoiceRecipientMuted(UObject *Actor, APlayerController *Player);
-};
-
-class UAudioSubsystem
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
-    virtual void V28(); virtual void V29(); virtual void V30(); virtual void V31();
-    virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
-    virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40();
-    virtual void SetVoiceLoopBack(UBOOL bLoopBack); // vtable +0xa4 (slot 41)
-    virtual void SetVoiceMask(INT Mask);            // vtable +0xa8 (slot 42)
 };
 
 class UEngine

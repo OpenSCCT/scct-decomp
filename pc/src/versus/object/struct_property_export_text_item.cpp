@@ -10,6 +10,7 @@
 #include "../core/archive.h"
 #include "../core/name.h"
 #include "field_iterator.h"
+#include "../core/containers.h"
 
 enum { PPF_Delimited = 2 };
 enum { NAME_TagExport = 0x20000000 }; // FNameEntry flag set by Versus export.
@@ -17,19 +18,6 @@ enum { NAME_TagExport = 0x20000000 }; // FNameEntry flag set by Versus export.
 class UClass;
 class UStruct;
 class UProperty;
-
-class FArray
-{
-public:
-	void* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-};
-template<class T> class TArray : public FArray
-{
-public:
-	T& operator()( INT i ) { return ((T*)Data)[i]; }
-};
 
 #include "../core/name_table.h"
 #include "field.h"

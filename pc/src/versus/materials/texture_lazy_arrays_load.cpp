@@ -11,72 +11,21 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
-
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_count.h"
+#include "../core/array_remove.h"
+#include "../core/lazy_array.h"
 
 #pragma pack(push, 4)
 
 class UObject;
-class FLazyLoader;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Realloc(INT ElementSize);                          // 0x4600
-    void Remove(INT Index, INT Count, INT ElementSize);     // 0x119c0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    ~TArray();
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
-
 // TArray<BYTE>::~TArray is out of line at 0xf250 (another object).
-
-class FLazyLoader
-{
-public:
-    FArchive *SavedAr;
-    INT SavedPos;
-    FLazyLoader() : SavedAr(0), SavedPos(0) {}
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-};
-
-template <class T> class TLazyArray : public FLazyLoader, public TArray<T>
-{
-public:
-    TLazyArray() {}
-    ~TLazyArray();
-    void Load();
-    void Unload();
-};
 
 // RVA 0xa8ea0.
 FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A)

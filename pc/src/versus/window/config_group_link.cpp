@@ -1,10 +1,7 @@
 // config_group_link.cpp -- what building a heading's lines calls, linked in as context
-//
-// The bodies follow the units object-get-preferences, versus-vd-6260, versus-vd-6140 and
-// versus-config-item-constructor. Never a unit of its own; noinline stands for the callers this
-// link does not have.
 #include "config_group_item.h"
 
+// operator new
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
@@ -30,6 +27,7 @@ public:
     void Empty(INT Slack);
 };
 
+// FPreferencesArray::Empty
 __declspec(noinline) void FPreferencesArray::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)

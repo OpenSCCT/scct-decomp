@@ -16,10 +16,9 @@
 #include "tcp_protocol.h"
 
 void __cdecl UbiDebugPrint( const char* Format, ... );
-void __stdcall ResolveAddress( const char* Name, unsigned int* Address );
+bool __stdcall ResolveAddress( const char* Name, unsigned int* Address );
 
 // The kind of message a header announces, and whether a number of bytes can be such a message.
-// Recorded by address, at 0x25f070 and 0x25f1a0.
 unsigned char __stdcall GetMessageKind( const unsigned char* Bytes );
 bool __stdcall IsMessageSizeValid( const unsigned char* Bytes, int Size );
 
@@ -29,8 +28,6 @@ public:
     clTCPClient()
     {
     }
-
-    virtual ~clTCPClient();
 };
 
 extern bool GRandomSeeded;                  // true once the random numbers were seeded

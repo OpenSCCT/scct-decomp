@@ -1,37 +1,15 @@
 // triangle_copy.cpp -- copying an array of static mesh triangles
 //
-// TArray<FStaticMeshTriangle>'s copy constructor (0xcc4c0) and the triangle's own (0xcc620).
+// TArray<FStaticMeshTriangle>'s copy constructor and the triangle's own.
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
 #include "triangle.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
 
-class FArray {
-public:
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray();
-    INT Add(INT Count, INT ElementSize);
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray(const TArray &Other);
-    ~TArray();
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    const T &operator()(INT Index) const { return static_cast<const T *>(Data)[Index]; }
-};
-
+// operator new
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));

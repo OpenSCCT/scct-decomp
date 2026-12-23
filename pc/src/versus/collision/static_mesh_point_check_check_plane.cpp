@@ -4,11 +4,11 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../level/primitive.h"
 
 typedef unsigned int UINT;
 
 class AActor;
-class UPrimitive {};
 class UStaticMesh : public UPrimitive {};
 
 inline FLOAT FBoxPushOut(const FVector &Normal, const FVector &Size)

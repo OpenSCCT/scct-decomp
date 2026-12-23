@@ -9,12 +9,13 @@ char *appToAnsi(const TCHAR *Text, char *Buffer);
 
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
 
+// appAtof
 inline FLOAT appAtof(const TCHAR *Text)
 {
     return static_cast<FLOAT>(atof(appToAnsi(Text, 0)));
 }
 
-// Parse (0x12400)
+// Parse
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FLOAT &Value)
 {
     const TCHAR *Temp = appStrfind(Stream, Match);

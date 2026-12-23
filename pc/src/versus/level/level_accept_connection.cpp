@@ -1,8 +1,9 @@
 // level_accept_connection.cpp -- what a level answers to a new connection or channel
 #include "level_received_text.h"
 #include "../lib/crt/kept_text.h"
+#include "../core/app_stricmp.h"
+#include "../core/string_compare.h"
 
-extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 
 // A channel of a connection.
 class UChannel : public UObject {
@@ -24,8 +25,6 @@ public:
     FString NextURL;                    // +0x518
 };
 
-inline UBOOL operator==(const FString &A, const TCHAR *B) { return _wcsicmp(*A, B) == 0; }
-
 // ULevel::NotifyAcceptingConnection: a client only takes one while a travel launcher
 // exists; a server decides by comparing its next address with a fixed text.
 INT ULevel::NotifyAcceptingConnection()
@@ -37,9 +36,8 @@ INT ULevel::NotifyAcceptingConnection()
 
 // ULevel::NotifyAcceptingChannel: a client takes what the server opens for actors; a server
 // takes the control channel and files.
-UBOOL ULevel::NotifyAcceptingChannel(void *InChannel)
+UBOOL ULevel::NotifyAcceptingChannel(UChannel *Channel)
 {
-    UChannel *Channel = (UChannel *)InChannel;
     if (Channel->Connection->Driver->ServerConnection) {
         if (Channel->ChType == CHTYPE_Actor)
             return 1;

@@ -9,6 +9,10 @@
 #include "../core/memory_allocator.h"
 #include "../core/config_cache.h"
 #include "../core/name.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_add.h"
+#include "../core/array_remove.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -26,72 +30,26 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
 #define ARRAY_COUNT(Array) (sizeof(Array) / sizeof((Array)[0]))
 
-class FArray {
+// FAKEMATCH: the original is FArray::Add (0x44e0). This second name stands where the link calls it.
+class FArrayCall : public FArray {
 public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (!Data)
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-            else
-                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-        return Index;
-    }
     INT AddCall(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
 };
 
-template <class T> class TArray : public FArray {
-public:
-    __forceinline ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    const T &operator()(INT Index) const { return static_cast<const T *>(Data)[Index]; }
-    void Remove(INT Index, INT Count)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
+// FAKEMATCH: the original is the destructor of FString, which the link expands here.
+template<class T> inline void EmptyInline(TArray<T> &Array)
+{
+    for (INT i = 0; i < Array.ArrayNum; i++)
+        (&Array(i))->~T();
+    Array.ArrayNum = 0;
+    if (Array.Data) {
+        GMalloc->Free(Array.Data);
+        Array.Data = 0;
+        Array.ArrayMax = 0;
     }
-    // Retail calls the copies for the two registry lists, at 0x1f0b0 and 0x1f160.
-    void Empty(INT Slack = 0);
-    void EmptyInline(INT Slack = 0)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        ArrayNum = 0;
-        if (Slack) {
-            if (ArrayMax != Slack) {
-                ArrayMax = Slack;
-                if (!Data)
-                    Data = GMalloc->Malloc(sizeof(T) * Slack, L"FArray::Empty");
-                else
-                    Data = GMalloc->Realloc(Data, sizeof(T) * Slack, L"FArray");
-            }
-        } else if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
+}
+
+template<class T> __forceinline TArray<T>::~TArray() { Remove(0, ArrayNum); }
 
 #include "../core/name_table.h"
 #include "../core/file_manager.h"
@@ -102,26 +60,6 @@ template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Other);
-    FString(const FString &Other);
-    FString operator+(const TCHAR *Other) const;
-    FString operator+(const FString &Other) const;
-    FString Left(INT Count) const;
-    FString Mid(INT Start, INT Count = 0x7fffffff) const;
-    INT InStr(const TCHAR *Find, UBOOL bRight = 0) const;
-    INT Len() const { return Num() ? Num() - 1 : 0; }
-    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
-    UBOOL Split(const FString &Separator, FString *LeftPart, FString *RightPart,
-        UBOOL bRight = 0) const;
-};
-
 
 class UClass : public UObject {
 };

@@ -4,12 +4,7 @@
 // The only work left to each constructor is its vtable, its parent and the element constructors
 // of the string arrays, which leave the strings alone.
 #include "../object/object_construction.h"
-
-// An array member of a script class: the class object supplies its value.
-template<class T> class TArrayNoInit : public TArray<T> {
-public:
-    TArrayNoInit() : TArray<T>(E_NoInit) {}
-};
+#include "../core/string_no_init.h"
 
 // GUI.GUI
 class UGUI : public UObject {

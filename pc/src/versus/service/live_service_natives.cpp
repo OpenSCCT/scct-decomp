@@ -3,7 +3,7 @@
 // Each native reads its parameter, if it has one, and calls one method of the matchmaking
 // subsystem. The native's name, parameter and result are those of the retail script package.
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "../script/script_frame.h"
 #include "live_service.h"
 

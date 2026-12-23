@@ -3,6 +3,7 @@
 #include "../../math/core_math.h"
 
 #include "../mission/mission_types.h"
+#include "../../actor/event_parms.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
@@ -54,17 +55,6 @@ inline void eventClientShake(ASPlayerController *Controller, INT Strength, INT S
 
 struct AActor_eventNotifyNoise_Parms {
     FLOAT Loudness;
-};
-
-// The parameters of the controllers' PawnTakeDamage, which begin as TakeDamage's do.
-struct APlayerController_eventPawnTakeDamage_Parms {
-    INT     Damage;
-    APawn  *InstigatedBy;
-    FVector HitLocation;
-    FVector Momentum;
-    DWORD   DamageType;
-    INT     PillTag;
-    INT     PercentDamageRefillable;
 };
 
 // ASMineProx::Explosion: hurts the pawns and objects within range that nothing shields, and shakes

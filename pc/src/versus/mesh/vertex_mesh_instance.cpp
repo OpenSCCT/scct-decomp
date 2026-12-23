@@ -1,5 +1,22 @@
-// vertex_mesh_instance.cpp -- the animation accessors of a vertex mesh instance
+// vertex_mesh_instance.cpp -- an instance of a vertex mesh: its sequences, its bounds and its
+// state in an archive
 #include "vertex_mesh_instance.h"
+
+// UVertMeshInstance::Serialize
+void UVertMeshInstance::Serialize(FArchive &Ar)
+{
+    UPrimitive::Serialize(Ar);
+    if (!Ar.IsPersistent()) {
+        UPrimitive::Serialize(Ar);
+        Ar << TweenVerts;
+        Ar << CachedVerts;
+        Ar << unk_90;
+        Ar << unk_94;
+        Ar << unk_9c;
+        Ar << unk_a0;
+        Ar << unk_a4;
+    }
+}
 
 // UVertMeshInstance::SetAnimFrame
 void UVertMeshInstance::SetAnimFrame(INT Channel, FLOAT Frame, INT UnitFlag)
@@ -126,4 +143,22 @@ FLOAT UVertMeshInstance::GetActiveAnimFrame(INT Channel)
     if (Channel == 0)
         return AnimFrame;
     return 0.f;
+}
+
+// UVertMeshInstance::GetRenderBoundingBox. A playing sequence is bounded by the boxes of the two
+// frames it blends.
+FBox UVertMeshInstance::GetRenderBoundingBox(const AActor *Owner)
+{
+    UVertMesh *VertMesh = GetVertMesh();
+    FMeshAnimSeq *Seq = FindAnimSeq(AnimSequence);
+    FBox Box;
+    if (Seq && AnimFrame >= 0.f) {
+        INT Frame = (INT)floor((AnimFrame + 1.f) * Seq->NumFrames);
+        INT First = Seq->StartFrame + Frame % Seq->NumFrames;
+        INT Second = Seq->StartFrame + (Frame + 1) % Seq->NumFrames;
+        Box = VertMesh->BoundingBoxes(First) + VertMesh->BoundingBoxes(Second);
+    } else {
+        Box = VertMesh->BoundingBox;
+    }
+    return Box;
 }

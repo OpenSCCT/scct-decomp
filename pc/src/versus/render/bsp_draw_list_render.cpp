@@ -5,6 +5,10 @@
 #include "scene_list.h"
 #include "../object/cache_ids.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
+#include "../core/array_pop.h"
+#include "../core/array_remove.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -36,35 +40,6 @@ enum EVertexShader {
 
 // Global pointer to zero vector (0x10ccacc0, initialized to a zero FVector in BSS).
 
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        ((T *)Data)[Index] = Item;
-        return Index;
-    }
-    T Pop()
-    {
-        T Result = ((T *)Data)[ArrayNum - 1];
-        Remove(ArrayNum - 1, 1, sizeof(T));
-        return Result;
-    }
-};
-
-class FString;
 class UMaterial;
 class AActor;
 struct FHitCause;

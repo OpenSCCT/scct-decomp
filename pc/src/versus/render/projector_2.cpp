@@ -1,8 +1,8 @@
-// projector_2.cpp -- cuts a static mesh to a projector's frustum (Versus 0xc8700).
+// projector_2.cpp -- cuts a static mesh to a projector's frustum.
 
 #include "../static_mesh/projector.h"
 
-// FStaticMeshProjectorClipper::FStaticMeshProjectorClipper (0xc8700)
+// FStaticMeshProjectorClipper::FStaticMeshProjectorClipper
 FStaticMeshProjectorClipper::FStaticMeshProjectorClipper(
     AActor *InPrimitive,
     FProjectorRenderInfo *InRenderInfo)
@@ -115,7 +115,7 @@ FStaticMeshProjectorClipper::FStaticMeshProjectorClipper(
             }
         }
 
-        if (!Info->Indices.Num()) {
+        if (!Info->Indices.ArrayNum) {
             delete Info;
         } else {
             Info->Vertices.Add(Indices.Num());

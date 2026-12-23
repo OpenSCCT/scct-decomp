@@ -4,6 +4,10 @@
 
 #include "cl_message.h"
 #include "diagnostic_log.h"
+#include "../build.h"
+#include "event_name.h"
+#include <stdio.h>
+#include "diagnostic_text.h"
 
 enum {
     KeptFiles = 5,

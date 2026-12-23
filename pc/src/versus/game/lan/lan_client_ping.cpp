@@ -1,6 +1,7 @@
 // lan_client_ping.cpp -- how the script class SBase.SLANClientLink asks for the servers on
 // the local network
 #include "lan_links.h"
+#include "../../core/array_destroy.h"
 
 // AUdpLink::sendData
 inline void AUdpLink::sendData(void *data, int dataSize, DWORD addr, DWORD port)

@@ -1,7 +1,7 @@
 // check_result_default.cpp -- the default constructor of a check result
 //
 // It leaves the result itself unset and clears only the material, an unknown word and the flag for
-// a trace that goes on. ASBasePawn::CheckFence (0x1ceb90) builds an array with it.
+// a trace that goes on. ASBasePawn::CheckFence builds an array with it.
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"

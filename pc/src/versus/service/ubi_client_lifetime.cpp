@@ -67,13 +67,16 @@ FUbiStats::~FUbiStats()
 
 // FUbiClient::FUbiClient
 FUbiClient::FUbiClient(UGameServiceSubsystem *InOwner)
-    : bThreadRunning(0), MaxPlayers(4), MaxVisitors(0), unk_4b4(0), bAuthIdPending(0), unk_4b7(0),
-      unk_4b8(0), Owner(InOwner), bQueryingAddresses(0), bAddressService(0), bUnkService1(0),
-      bUnkService2(0), bUnkService3(0), bUnkService4(0), QueryTime(0), QueryRoom(0), NumQueries(0),
-      AddressDriver(0), bRenewing(0), bAuthorizingServer(0), DisconnectedPlayers(0), unk_828(0),
-      unk_82c(0), CurrentLobby(-1), PreviousLobby(-1), WantedLobby(-1),
+    : bThreadRunning(0), MaxPlayers(4), MaxVisitors(0), bMessageOfTheDayReceived(0),
+        bAuthIdPending(0), bJoinMatchAfterLobby(0),
+      bRoomLeft(0), Owner(InOwner), bQueryingAddresses(0), bAddressService(0), bLobbyService(0),
+      bFriendService(0), bLadderService(0), bAlgorithmService(0), QueryTime(0), QueryRoom(0),
+          NumQueries(0),
+      AddressDriver(0), bRenewing(0), bAuthorizingServer(0), DisconnectedPlayers(0),
+          bRefillLobbies(0),
+      bInRoom(0), CurrentLobby(-1), PreviousLobby(-1), WantedLobby(-1),
       Pinger((FRoomDirectory *)InOwner),
-      PingerState(0), unk_cd0(0), unk_1578(0), LoginState(0), unk_159c(0)
+      PingerState(0), unk_cd0(0), ConnectStartTime(0), LoginState(0), LogonPurpose(0)
 {
     INT i;
     INT Port;
@@ -83,16 +86,16 @@ FUbiClient::FUbiClient(UGameServiceSubsystem *InOwner)
         QuerySlots[i] = i - 1;
         QueryRetries[i] = 0;
     }
-    Stats.unk_8[0] = -1;
-    Stats.unk_8[1] = -1;
-    Stats.unk_8[2] = -1;
-    Stats.unk_38[0] = -1;
-    Stats.unk_38[1] = -1;
-    Stats.unk_38[2] = -1;
-    State = 0;
+    Stats.FriendRoom.Room = -1;
+    Stats.FriendRoom.Group = -1;
+    Stats.FriendRoom.Lobby = -1;
+    Stats.InviteRoom.Room = -1;
+    Stats.InviteRoom.Group = -1;
+    Stats.InviteRoom.Lobby = -1;
+    State = UBISTATE_None;
     memset(&MatchInfo, 0, sizeof(MatchInfo));
-    MatchInfo.unk_c4 = 0;
-    MatchInfo.unk_dc = 0;
+    MatchInfo.bPunkBuster = 0;
+    MatchInfo.bDedicated = 0;
     MatchInfo.HostAddress.Address = 0;
     MatchInfo.HostAddress.Port = 0xffff;
     MatchInfo.HostAddress.Text[0] = 0;
@@ -105,8 +108,8 @@ FUbiClient::FUbiClient(UGameServiceSubsystem *InOwner)
     }
     Lobbies = &LobbiesA;
     NextLobbies = &LobbiesB;
-    bEvents[0] = 0;
-    bEvents[1] = 0;
+    bListChanged[UBILIST_Lobbies] = 0;
+    bListChanged[UBILIST_Rooms] = 0;
     ClearLobbies();
     Lobbies->Empty(10);
     RecentPlayers.Empty(256);
@@ -126,8 +129,8 @@ FUbiClient::FUbiClient(UGameServiceSubsystem *InOwner)
     memset(CDKey, 0, sizeof(CDKey));
     memset(&ActivationId, 0, sizeof(ActivationId));
     memset(&GlobalId, 0, sizeof(GlobalId));
-    unk_90 = 0;
-    unk_98 = -1;
+    CreatedRoomId = 0;
+    CreatedLobbyId = -1;
     if (!GConfig->GetInt(L"URL", 0, L"CDKeyPort", Port, 0))
         Port = CD_KEY_PORT;
     for (i = 0; i < NUM_CD_KEY_PORTS; i++) {

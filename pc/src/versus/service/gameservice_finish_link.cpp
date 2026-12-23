@@ -17,9 +17,9 @@ void FUbiClient::CreateRoomFailed()
         UnkFunc_10b3cb00(0, 0);
         return;
     }
-    UnkFunc_10b3cb00(Room.GroupId, GetLobbyId());
+    UnkFunc_10b3cb00(Room.RoomId, GetLobbyId());
     Requests(i).Timeout = appSeconds() + GMatchRequestTimeout;
-    if (State == 4) {
+    if (State == UBISTATE_Hosting) {
         INT Index = Requests.AddZeroed();
         Requests(Index).Type = 4;
         Requests(Index).Timeout = appSeconds() + GMatchRequestTimeout;

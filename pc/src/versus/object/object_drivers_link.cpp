@@ -10,7 +10,7 @@ void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 // FString::operator=
 __declspec(noinline) FString &FString::operator=(const TCHAR *Other)
 {
-    if ((const void *)Other != Data) {
+    if ((const void *)Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) {
                 ArrayNum = 0;

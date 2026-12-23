@@ -25,6 +25,7 @@ template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 #include "../render/projector_render_info.h"
 #include "../render/projector_primitives.h"
 #include "../object/object.h"
+#include "static_mesh_records.h"
 
 class UMaterial : public UObject {
 public:
@@ -63,11 +64,6 @@ public:
     virtual INT GetRevision() = 0;
     virtual INT GetSize() = 0;
     virtual void GetContents(void *Data) = 0;
-};
-
-struct FStaticMeshVertex {
-    FVector Position;
-    FVector Normal;
 };
 
 struct FStaticMeshUV {
@@ -112,22 +108,6 @@ public:
     virtual INT GetRevision();
     virtual INT GetSize();
     virtual void GetContents(void *Data);
-};
-
-struct FStaticMeshSection {
-    INT unk_0;
-    UBOOL IsStrip;                                              // 0x04
-    _WORD FirstIndex;                                           // 0x08
-    _WORD MinVertexIndex;                                       // 0x0a
-    _WORD MaxVertexIndex;                                       // 0x0c
-    _WORD NumTriangles;                                         // 0x0e
-    _WORD NumPrimitives;                                        // 0x10
-};
-
-struct FStaticMeshMaterial {
-    UMaterial *Material;
-    INT unk_4;
-    INT unk_8;
 };
 
 class AActor;
@@ -311,16 +291,6 @@ BYTE unk_28[0x30 - 0x28];
     APlayerController *Actor;                                   // 0x30
 
     UBOOL IsLit() const { return Actor && Actor->RendMap == 5; }
-};
-
-// Sections of the same material are drawn from shared vertex and index buffers.
-struct FStaticMeshBatchElement {
-    INT unk_0;
-    INT unk_4;
-    INT FirstIndex;                                             // 0x08
-    INT NumPrimitives;                                          // 0x0c
-    _WORD MinVertexIndex;                                       // 0x10
-    _WORD MaxVertexIndex;                                       // 0x12
 };
 
 struct FStaticMeshBatch {

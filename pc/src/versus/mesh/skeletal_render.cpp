@@ -1,25 +1,13 @@
 // skeletal_render.cpp -- how a skinned mesh's vertex stream hands out its vertices
-//
 // The class carries no name in the executable; its vtable is at 0x10c0a020. FSkinVertexStream, the
 // member names and the two instance virtuals are invented from what the code does. The stream's
 // virtuals have the names the other vertex streams of these sources use for the same slots.
 #include "../math/core_math.h"
+#include "../core/containers.h"
 
 typedef unsigned __int64 QWORD;
 
 void appMemcpy(void *Dest, const void *Src, INT Count);     // 0x40a0
-
-template <class T> class TArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T *GetData() { return Data; }
-    T &operator()(INT Index) { return Data[Index]; }
-
-private:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 struct FSkinVertex {
     FVector Position;
@@ -149,7 +137,7 @@ void FSkinVertexStream::GetStreamData(void *Dest)
     if (bSkinOnDemand && Instance) {
         Instance->SkinVertices((FSkinVertex *)Dest);
     } else {
-        appMemcpy(Dest, Vertices.GetData(), Vertices.Num() * sizeof(FSkinVertex));
+        appMemcpy(Dest, Vertices.Data, Vertices.Num() * sizeof(FSkinVertex));
     }
 }
 

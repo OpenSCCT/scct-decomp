@@ -12,6 +12,7 @@
 #include "../core/name.h"
 #include "field_iterator.h"
 #include "../classes/object_globals.h"
+#include "../core/containers.h"
 
 enum { INDEX_NONE = -1 };
 enum { CPF_Config = 0x4000, CPF_GlobalConfig = 0x40000 };
@@ -20,23 +21,6 @@ enum { CLASS_Config = 0x4, CLASS_PerObjectConfig = 0x400 };
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscpy( TCHAR* D, const TCHAR* S );
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr( const TCHAR* S, const TCHAR* Find );
 INT appSprintf( TCHAR* Dest, const TCHAR* Fmt, ... );
-
-class FArray
-{
-public:
-	void* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	INT Add( INT Count, INT ElementSize );
-	void Remove( INT Index, INT Count, INT ElementSize );
-	INT Num() const { return ArrayNum; }
-	void* GetData() { return Data; }
-};
-template<class T> class TArray : public FArray
-{
-public:
-	T& operator()( INT i ) { return ((T*)Data)[i]; }
-};
 
 #include "../core/name_table.h"
 #include "field.h"
@@ -104,14 +88,6 @@ inline UBOOL IsAInline( const UObject* Obj, UClass* SomeBase )
 
 // TMap<FString,FString> (published at 0x14900, item 0082).
 DWORD appStrihash( const TCHAR* Data );
-extern const TCHAR EmptyString[];   // L"" shared in retail
-class FString : public FArray
-{
-public:
-	FString( const TCHAR* In );
-	~FString();
-	const TCHAR* operator*() const { return ArrayNum ? (const TCHAR*)Data : EmptyString; }
-};
 inline DWORD GetTypeHash( const FString& S ) { return appStrihash( *S ); }
 struct TPair
 {
@@ -239,7 +215,7 @@ void UObject::SaveConfig( DWORD Flags, const TCHAR* InFilename, UBOOL Flush )
 				for( INT i = 0; i < Array->Num(); i++ )
 				{
 					TCHAR Buffer[1024] = { L""[0] };   // TEXT("")
-					BYTE* Elem = (BYTE*)Array->GetData() + i * ElementSize;
+					BYTE* Elem = (BYTE*)Array->Data + i * ElementSize;
 					((UArrayProperty*)*It)->Inner->ExportTextItem( Buffer, Elem, Elem, 0 );
 					Sec->Add( Key, Buffer );
 				}
@@ -292,7 +268,7 @@ inline void* operator new( unsigned int Size, void* Mem ) { return Mem; }
 // RVA 0x14900
 FString& TMapFString::Add( const TCHAR* InKey, const TCHAR* InValue )
 {
-	TPair& Pair = *new( &((TPair*)Pairs.Data)[Pairs.Add( 1, sizeof(TPair) )] ) TPair( InKey, InValue );
+	TPair& Pair = *new( &((TPair*)Pairs.Data)[Pairs.FArray::Add( 1, sizeof(TPair) )] ) TPair( InKey, InValue );
 	INT iHash = GetTypeHash( Pair.Key ) & (HashCount - 1);
 	Pair.HashNext = Hash[iHash];
 	Hash[iHash] = Pairs.ArrayNum - 1;

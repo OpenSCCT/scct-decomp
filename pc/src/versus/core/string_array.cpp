@@ -9,66 +9,12 @@
 // link gives it the same register convention.
 #include "../build.h"
 #include "memory_allocator.h"
-
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);             // RVA 0x4550
-    void Remove(INT Index, INT Count, INT ElementSize); // RVA 0x119c0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    TArray(const TArray &Other) : FArray(Other.ArrayNum, sizeof(T))
-    {
-        ArrayNum = 0;
-        for (INT i = 0; i < Other.ArrayNum; i++)
-            new (*this) T(((T *)Other.Data)[i]);
-    }
-    ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1);
-    void Empty(INT Slack = 0);
-    TArray &operator=(const TArray &Other)
-    {
-        if (this != &Other)
-        {
-            Empty(Other.ArrayNum);
-            for (INT i = 0; i < Other.ArrayNum; i++)
-                new (*this) T(Other(i));
-        }
-        return *this;
-    }
-};
+#include "containers.h"
+#include "array_construct.h"
+#include "array_free.h"
+#include "array_copy.h"
+#include "array_destroy.h"
+#include "array_assign.h"
 
 template <class T> void TArray<T>::Remove(INT Index, INT Count)
 {
@@ -89,13 +35,6 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString(const FString &Other); // RVA 0x4640
-    ~FString();                    // RVA 0x48b0
-};
 
 // Explicit instantiations so the template members are emitted.
 template class TArray<TCHAR>;
@@ -131,6 +70,6 @@ void Driver_c7d0(TArray<FString> &L, INT i, INT n)
 void Driver_c660(TArray<FString> &L, INT n)
 {
     L.Empty(n);
-    L.Empty();
+    L.Empty(0);
     L.Empty(4);
 }

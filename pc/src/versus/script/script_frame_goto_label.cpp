@@ -14,6 +14,8 @@
 #include "../core/core_globals.h"
 #include "../object/field_iterator.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+#include "../object/goto_state.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -22,22 +24,6 @@ typedef unsigned __int64 QWORD;
 #define MAXWORD 0xffff
 
 enum EStateFlags { STATE_Auto = 0x00000002 };
-
-enum EGotoState
-{
-    GOTOSTATE_NotFound  = 0,
-    GOTOSTATE_Success   = 1,
-    GOTOSTATE_Preempted = 2,
-};
-
-template <class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
-};
 
 #include "../core/name_table.h"
 #include "../core/output_device.h"

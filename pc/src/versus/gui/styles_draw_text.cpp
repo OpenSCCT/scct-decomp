@@ -14,6 +14,12 @@
 #include "../math/core_math.h"
 #include "../core/feedback_context.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+#include "../core/array_destroy.h"
+#include "../core/array_add_zeroed.h"
+#include "../core/array_free.h"
+#include "../core/array_remove.h"
+#include "../core/array_add.h"
 
 typedef unsigned int UINT;
 typedef char *va_list;
@@ -28,39 +34,8 @@ extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    INT __stdcall AddZeroed(INT ElementSize, INT n = 1);
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    INT AddZeroed(INT n = 1) { return FArray::AddZeroed(sizeof(T), n); }
-};
-
 #include "../core/name_table.h"
-
-class FString : public FArray
-{
-public:
-    FString() {}
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const TCHAR *Other);
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
+#include "../canvas/font.h"
 
 class UClass;
 class UPackageMap;
@@ -122,13 +97,6 @@ template<class T> T *Cast(UObject *Src)
 {
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
 }
-
-class UFont : public UObject
-{
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 class UMaterial : public UObject
 {

@@ -8,6 +8,7 @@
 #include "level_render_state.h"
 #include "render_transform_target.h"
 #include "render_globals.h"
+#include "../object/subsystem.h"
 
 struct FBspSection {
     BYTE unk_00[0x24];
@@ -18,12 +19,6 @@ struct FBspSection {
 class FBspDrawList {
 public:
     void Render(FLevelSceneNode *SceneNode, FRenderInterface *RI, DWORD Flags);
-};
-
-class USubsystem : public UObject {
-public:
-    virtual ~USubsystem();
-    virtual void Tick(FLOAT DeltaTime);
 };
 
 class UEngine : public USubsystem {

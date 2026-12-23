@@ -14,7 +14,7 @@ FCanvasUtil::FCanvasUtil(FRenderTarget *Target, FRenderInterface *InRI)
     PrimitiveType = 4;
     Material = 0;
     NumPrimitives = 0;
-    Vertices.Empty(sizeof(FCanvasVertex), 1362);
+    Vertices.FArray::Empty(sizeof(FCanvasVertex), 1362);
     Init(InRI, (FLOAT)Target->GetWidth(), (FLOAT)Target->GetHeight());
 }
 

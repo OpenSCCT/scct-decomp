@@ -4,6 +4,7 @@
 #define VERSUS_GAME_GADGETS_DEFENSE_ENGINE_H
 
 #include "defense_layout.h"
+#include "../objects/interaction_event_parms.h"
 
 // The enumerated values the functions use, with the packages' names.
 enum { ECM_SecondPerson = 4, ECM_SecondPersonCr };
@@ -17,11 +18,6 @@ public:
 
 struct ASMateInteraction_eventReplicateMate_Parms {
     ASBasePawn *Mate;
-};
-
-struct ASFlag_eventCheckDropZone_Parms {
-    AActor *A;
-    UBOOL   ReturnValue;
 };
 
 #endif // VERSUS_SBASE_DEFENSE_ENGINE_H

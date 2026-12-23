@@ -9,6 +9,8 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../lib/crt/kept_text.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -17,27 +19,6 @@ extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR
 inline void *operator new(size_t, void *Mem) { return Mem; }
 
 class FOutputDevice;
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
 
 inline QWORD MakeCacheID(INT Type) { return GCacheIdCounter++ * 256 + Type; }
 

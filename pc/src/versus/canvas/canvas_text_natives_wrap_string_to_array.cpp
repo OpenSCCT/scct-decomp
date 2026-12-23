@@ -8,6 +8,7 @@
 #include "../math/core_math.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 #define RESULT_DECL void *const Result
 
@@ -20,27 +21,6 @@ typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
 
 // The default end-of-line text of the optional parameter (shared literal).
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const TCHAR *In);
-    ~FString();
-    TCHAR &operator()(INT i) { return Data[i]; }
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
-
-template <class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    TArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~TArray();
-};
 
 struct FFrame {
     void *VfTable;

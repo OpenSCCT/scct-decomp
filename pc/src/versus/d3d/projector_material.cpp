@@ -2,11 +2,7 @@
 // projected texture over the base material, with the mask, the gradient and the backface test.
 
 #include "material_stages.h"
-#include "../lib/directx/d3d8_interfaces.h"
-
-enum _D3DTEXTURESTAGESTATETYPE {
-    D3DTSS_BORDERCOLOR = 15
-};
+#include "../lib/directx/d3d8_device.h"
 
 extern "C" FMatrix *__stdcall D3DXMatrixInverse(FMatrix *Out, FLOAT *Determinant,
     const FMatrix *M);

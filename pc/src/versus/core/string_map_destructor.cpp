@@ -5,23 +5,9 @@
 // this on the stack) is called out of line.
 #include "../build.h"
 #include "memory_allocator.h"
-
+#include "containers.h"
 
 inline void appFree(void *Original) { GMalloc->Free(Original); }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FArray();
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-class FString : public FArray
-{
-};
 
 struct TPair
 {
@@ -65,7 +51,7 @@ TPairArray::~TPairArray()
         ((TPair *)Data)[i].Key.~FString();
         ((TPair *)Data)[i].Value.~FString();
     }
-    Remove(0, ArrayNum, sizeof(TPair));
+    FArray::Remove(0, ArrayNum, sizeof(TPair));
 }
 void Escape(void *);
 void Driver_18620(FStringMap *M) { Escape(&GMalloc); M->~FStringMap(); }

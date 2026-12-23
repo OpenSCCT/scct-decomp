@@ -5,16 +5,7 @@
 // and its address is taken once, so that the linker decides at each call as it did for retail.
 #include "../build.h"
 #include "memory_allocator.h"
-
-
-class FArray {
-public:
-    INT Add(INT Count, INT ElementSize);
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
+#include "containers.h"
 
 // FArray::Add (0x44e0)
 INT FArray::Add(INT Count, INT ElementSize)

@@ -3,6 +3,7 @@
 #include "../../../unreal_types.h"
 #include "../../math/core_math.h"
 
+// Min
 template<class T>
 inline T Min(const T A, const T B)
 {
@@ -19,7 +20,7 @@ FColor ScalePackedColor(DWORD Color, FLOAT Scale)
     return FColor((BYTE)R, (BYTE)G, (BYTE)B, A);
 }
 
-// Scaffolding for LTCG linking, not part of the units.
+// Driver_1525b0
 FColor Driver_1525b0(DWORD Color, FLOAT Scale)
 {
     return ScalePackedColor(Color, Scale);

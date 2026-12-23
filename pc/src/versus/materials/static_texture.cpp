@@ -14,5 +14,5 @@ void *FStaticTexture::GetRawTextureData(INT MipIndex)
 void FStaticTexture::UnloadRawTextureData(INT MipIndex)
 {
     if (!Owner->bParametric)
-        Owner->Mips(MipIndex).DataArray.TLazyArray<BYTE>::Unload();
+        Owner->Mips(MipIndex).DataArray.Unload();
 }

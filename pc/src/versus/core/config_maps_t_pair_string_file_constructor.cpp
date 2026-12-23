@@ -13,40 +13,12 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
+#include "containers.h"
+#include "array_construct.h"
+#include "array_free.h"
 
 DWORD appStrihash(const TCHAR *Data);
-extern const TCHAR EmptyString[];   // L"" shared in retail
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray(INT InNum, INT ElementSize)
-        : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        Data = ArrayMax ? GMalloc->Malloc(ArrayMax * ElementSize, L"FArray") : 0;
-    }
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayMax = ArrayNum = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                 // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);              // RVA 0x4550
-};
-
-class FString : public FArray
-{
-public:
-    FString(const TCHAR *In);                            // RVA 0x46c0
-    FString(const FString &Other);                       // RVA 0x4640
-    ~FString();                                          // RVA 0x48b0
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : EmptyString; }
-};
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }
 
 // TMap<FString,FString>::TPair

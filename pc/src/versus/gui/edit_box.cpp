@@ -1,6 +1,4 @@
-// edit_box.cpp -- UGUIEditBox::Draw
-//
-// Member names and offsets are those the script packages record for GUI.GUIEditBox.
+// edit_box.cpp -- UGUIEditBox: drawing and measuring its text
 #include "script_layout.h"
 
 extern "C" double __cdecl fabs(double Value);
@@ -109,7 +107,7 @@ void UGUIEditBox::Draw(UCanvas *Canvas)
     Canvas->ClipX = (FLOAT)OldClipX;
     Canvas->ClipY = (FLOAT)OldClipY;
 
-    // Retail reads this flag word last and nothing depends on it; which flag it tests is a guess.
+    // Nothing depends on this last test; which flag it reads is a guess.
     if (!bHasFocus)
         return;
 }

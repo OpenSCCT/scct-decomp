@@ -17,6 +17,12 @@
 #include "../core/archive.h"
 #include "vector_pair.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
+#include "../core/array_remove.h"
+#include "../level/primitive.h"
 
 #pragma pack(push, 4)
 
@@ -28,38 +34,6 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);        // 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // 0x4550
-    void Realloc(INT ElementSize);              // 0x4600
-    void Remove(INT Index, INT Count, INT ElementSize);   // 0x119c0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    ~TArray();
-    void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
-
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
     A.CountBytes(Ar);
@@ -68,7 +42,7 @@ template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
         Ar << AR_INDEX(NewNum);
         A.Empty(NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << *new(&((T *)A.Data)[A.Add(1, sizeof(T))]) T;
+            Ar << *new(&((T *)A.Data)[A.FArray::Add(1, sizeof(T))]) T;
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)
@@ -96,19 +70,19 @@ FVector FRangeVector::GetRand() const
 }
 
 // Restated from published RVA 0x860d0.
-FArchive &operator<<(FArchive &Ar, FUnnamedPair_860d0 &P)
+FArchive &operator<<(FArchive &Ar, FBox &Box)
 {
-    BYTE Flag = (P.A.X - P.B.X != 1.f);
-    Ar << P.A << P.B << Flag;
-    if (Ar.IsLoading() && !Flag) {
-        P.B.X = 0.f;
-        P.A.X = 1.f;
+    BYTE bValid = (Box.Min.X - Box.Max.X != 1.f);
+    Ar << Box.Min << Box.Max << bValid;
+    if (Ar.IsLoading() && !bValid) {
+        Box.Max.X = 0.f;
+        Box.Min.X = 1.f;
     }
     return Ar;
 }
 
 // Restated from published RVA 0x86060.
-FArchive &operator<<(FArchive &Ar, FUnnamedVec4_86060 &V)
+FArchive &operator<<(FArchive &Ar, FSphere &V)
 {
     if (Ar.Ver() <= 61)
         return Ar << V.X << V.Y << V.Z;
@@ -158,20 +132,7 @@ inline __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-class UPrimitive : public UObject
-{
-public:
-    FUnnamedPair_860d0 BoundingBox;     // 0x28
-    FUnnamedVec4_86060 BoundingSphere;  // 0x40
-    void Serialize(FArchive &Ar);
-};
-
-// RVA 0xaf360.
-void UPrimitive::Serialize(FArchive &Ar)
-{
-    UObject::Serialize(Ar);
-    Ar << BoundingBox << BoundingSphere;
-}
+// RVA 0xaf360: UPrimitive::Serialize, the copy of the inline function.
 
 // 0x28-byte record: three words then eight dwords. Neutral name.
 inline FArchive &operator<<(FArchive &Ar, FRange &R) { return Ar << R.Min << R.Max; }
@@ -193,7 +154,7 @@ FArchive &operator<<(FArchive &Ar, FUnnamedRecord_af440 &R)
 
 // RVA 0x99710 (not part of this item): bulk serializer for word arrays,
 // restated so the LTCG link gives it its EAX/EBX form.
-template <> FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
+template <> inline FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
 {
     A.CountBytes(Ar);
     Ar << AR_INDEX(A.ArrayNum);
@@ -206,7 +167,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
                 return Ar;
         } else {
             if (A.ArrayNum) {
-                A.Realloc(sizeof(_WORD));
+                A.FArray::Realloc(sizeof(_WORD));
             } else {
                 A.ArrayNum = 0;
                 A.ArrayMax = 0;

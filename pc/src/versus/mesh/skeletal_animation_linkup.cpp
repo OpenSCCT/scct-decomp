@@ -48,30 +48,28 @@ void USkeletalMeshInstance::VirtualSlot63()
 
 // USkeletalMeshInstance vtable slot 33 (+0x84): binds the instance to a mesh, which slot 32
 // (GetMesh) returns, and drops every cached pose and bone controller.
-// FAKEMATCH: the original takes a UMesh and stores it as the mesh. The name SetActor, the parameter
-// type and the member name Owner (+0x50) are wrong; the setter of the actor (+0x54) is slot 31.
-void USkeletalMeshInstance::SetActor(AActor *NewOwner)
+void USkeletalMeshInstance::SetMesh(UMesh *NewMesh)
 {
-    Owner = NewOwner;
+    Mesh = NewMesh;
     CachedOrientations.Empty();
     CachedPositions.Empty();
     CachedCoords.Empty();
     Scalers.Empty();
     BoneAdjustments.Empty();
     BoneDirections.Empty();
-    if (Owner)
+    if (Mesh)
         LinkupsChanged();
 }
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_LinkupRemap(USkeletalMeshInstance *Instance, AActor *First, AActor *Second)
+void Driver_LinkupRemap(USkeletalMeshInstance *Instance, UMesh *First, UMesh *Second)
 {
     Escape(&GMalloc);
     Instance->USkeletalMeshInstance::VirtualSlot63();
     Instance->USkeletalMeshInstance::VirtualSlot63();
-    Instance->USkeletalMeshInstance::SetActor(First);
-    Instance->USkeletalMeshInstance::SetActor(Second);
+    Instance->USkeletalMeshInstance::SetMesh(First);
+    Instance->USkeletalMeshInstance::SetMesh(Second);
     Escape((void *)FindAnimLinkup(Instance->AnimLinkups, Instance->CurrentSkelAnim(0)));
     Escape((void *)FindAnimLinkup(Instance->AnimLinkups, Instance->CurrentSkelAnim(1)));
 }

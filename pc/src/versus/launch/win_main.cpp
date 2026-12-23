@@ -18,6 +18,8 @@
 #include "../service/travel_globals.h"
 #include "../core/name.h"
 #include "launch_globals.h"
+#include "../core/containers.h"
+#include "../core/array_destroy.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -70,21 +72,6 @@ inline void *operator new[](unsigned int Size, const TCHAR *Tag)
     return GMalloc->Malloc(Size, Tag);
 }
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Add(INT Count, INT ElementSize);
-    void Insert(INT Index, INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-};
-
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
@@ -95,17 +82,6 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     Array.FArray::Insert(Index, 1, sizeof(T));
     return &Array(Index);
 }
-
-class FString : public FArray {
-public:
-    FString();
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const TCHAR *Other);
-    FString operator*(const TCHAR *Str) const;
-    FString operator+(const TCHAR *Str) const;
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 #include "../window/terminal.h"
 
@@ -394,4 +370,5 @@ void Escape(void *);
 void Driver_WinMain(HINSTANCE Instance)
 {
     Escape((void *)&WinMain);
+    Escape(new FString[3]);
 }

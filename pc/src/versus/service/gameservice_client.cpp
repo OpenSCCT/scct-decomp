@@ -12,38 +12,38 @@ void FRoomList::RemoveAll()
 // FUbiClient::Reset
 void FUbiClient::Reset()
 {
-    LoginState = 0;
-    unk_159c = 0;
+    LoginState = LOGIN_None;
+    LogonPurpose = LOGONFOR_Playing;
     memset(&AuthId, 0, sizeof(AuthId) + sizeof(OwnAddresses));
     ClearLobbies();
     Lobbies->Empty(10);
     Players.Empty(4);
     RecentPlayers.Empty(256);
     CurrentLobby = -1;
-    Room.unk_410 = 0;
+    Room.bValid = 0;
     Friends.Empty(10);
     Invites.Empty(10);
     BannedNames.Empty(20);
     unk_cd0 = 0;
-    unk_4b8 = 0;
-    State = 0;
-    unk_1578 = 0;
-    if (Services & CONNECTED_10) {
+    bRoomLeft = 0;
+    State = UBISTATE_None;
+    ConnectStartTime = 0;
+    if (Services & SERVICE_Algorithms) {
         UnkFunc_10b3cdb0();
-        Services &= ~CONNECTED_10;
+        Services &= ~SERVICE_Algorithms;
     }
-    if (Services & CONNECTED_8) {
+    if (Services & SERVICE_Ladders) {
         UnkFunc_10b3cc70();
-        Services &= ~CONNECTED_8;
+        Services &= ~SERVICE_Ladders;
     }
     StopAddressService();
-    if (Services & CONNECTED_4) {
+    if (Services & SERVICE_Friends) {
         UnkFunc_10b3c9c0();
-        Services &= ~CONNECTED_4;
+        Services &= ~SERVICE_Friends;
     }
-    if (Services & CONNECTED_2) {
+    if (Services & SERVICE_Lobbies) {
         UnkFunc_10b3caa0();
-        Services &= ~CONNECTED_2;
+        Services &= ~SERVICE_Lobbies;
     }
     UnkFunc_10b3c930();
 }

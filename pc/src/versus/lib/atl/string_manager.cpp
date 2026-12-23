@@ -21,3 +21,11 @@ IAtlStringMgr *CAtlStringMgr::Clone()
 {
     return this;
 }
+
+// The heap object at RVA 0x374f00 wraps the process heap, which it does not own. The string
+// manager at RVA 0x37509c allocates through it. The names of the two objects are invented.
+
+extern "C" __declspec(dllimport) void *__stdcall GetProcessHeap();
+
+CWin32Heap StringHeap(GetProcessHeap());
+CAtlStringMgr StringManager(&StringHeap);

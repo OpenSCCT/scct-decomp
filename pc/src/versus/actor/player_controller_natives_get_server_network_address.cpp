@@ -8,6 +8,9 @@
 #include "../core/memory_allocator.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "detail_mode.h"
+#include "../engine/url.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -30,23 +33,6 @@ inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 inline TCHAR *appStrcpy(TCHAR *D, const TCHAR *S) { return wcscpy(D, S); }
 inline INT appStricmp(const TCHAR *S1, const TCHAR *S2) { return _wcsicmp(S1, S2); }
 
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const FString &Other);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Other);
-    FString &operator+=(const TCHAR *Str);
-    UBOOL operator!=(const FString &Other) const;
-    INT Add(INT Count, INT ElementSize);
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
-
 struct FFrame;
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
@@ -68,12 +54,6 @@ struct FFrame : public FOutputDevice {
 #define P_GET_BYTE(Var) BYTE Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_STR(Var)  FString Var; Stack.Step(Stack.Object, &Var)
 #define P_FINISH        Stack.Code++
-
-enum EDetailMode {
-    DM_Low       = 0,
-    DM_High      = 1,
-    DM_SuperHigh = 2,
-};
 
 class UNetConnection {
 public:
@@ -108,20 +88,6 @@ class UNetDriver {
 public:
     BYTE            unk_00[0x38];
     UNetConnection *ServerConnection;
-};
-
-struct FURL {
-    FString Protocol;
-    FString Host;
-    INT     Port;
-    FString Map;
-    FString *OpData;
-    INT     OpNum;
-    INT     OpMax;
-    FString Portal;
-    INT     Valid;
-
-    FString String(UBOOL FullyQualified = 0) const;
 };
 
 class AActor : public UObject {
@@ -241,7 +207,7 @@ void ALevelInfo::execGetLocalURL(FFrame &Stack, RESULT_DECL)
 // Exact retail body of FString::operator=(const TCHAR *) (core/string_operators.cpp).
 __declspec(noinline) FString &FString::operator=(const TCHAR *Other)
 {
-    if (Other != Data) {
+    if (Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) {
                 ArrayNum = 0;
@@ -306,11 +272,11 @@ static inline void AppendStr(FString &Dst, const TCHAR *Str)
     if (*Str) {
         if (Dst.ArrayNum) {
             INT Index = Dst.ArrayNum - 1;
-            Dst.Add(appStrlen(Str), sizeof(TCHAR));
-            appStrcpy(Dst.Data + Index, Str);
+            Dst.FArray::Add(appStrlen(Str), sizeof(TCHAR));
+            appStrcpy(&Dst(Index), Str);
         } else {
-            Dst.Add(appStrlen(Str) + 1, sizeof(TCHAR));
-            appStrcpy(Dst.Data, Str);
+            Dst.FArray::Add(appStrlen(Str) + 1, sizeof(TCHAR));
+            appStrcpy(&Dst(0), Str);
         }
     }
 }
@@ -333,9 +299,9 @@ __declspec(noinline) FString FURL::String(UBOOL FullyQualified) const
         Result += L"/";
     }
     Result += *Map;
-    for (INT i = 0; i < OpNum; i++) {
+    for (INT i = 0; i < Op.Num(); i++) {
         AppendStr(Result, FURL_Question);
-        AppendStr(Result, *OpData[i]);
+        AppendStr(Result, *Op(i));
     }
     if (Portal.ArrayNum) {
         AppendStr(Result, FURL_Hash);

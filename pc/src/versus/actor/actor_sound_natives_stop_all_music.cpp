@@ -5,6 +5,7 @@
 #include "../core/unknown.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../sound/audio_subsystem.h"
 
 struct FGuid;
 struct FFrame;
@@ -13,7 +14,6 @@ class UClass;
 class USound;
 class ULevel;
 class UEngine;
-class UAudioSubsystem;
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
@@ -36,28 +36,6 @@ struct FFrame : public FOutputDevice {
 
 #define P_GET_FLOAT_OPTX(Var, Def) FLOAT Var = Def; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
-
-class USubsystem : public UObject {
-public:
-    virtual ~USubsystem();
-    virtual void Tick();
-};
-
-class UAudioSubsystem : public USubsystem {
-public:
-    virtual ~UAudioSubsystem();
-    virtual void Init();
-    virtual void SetViewport();
-    virtual void VirtualSlot25();
-    virtual void RegisterSound();
-    virtual void UnregisterSound();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void PlayMusic();
-    virtual void StopMusic(USound *Song, INT SongHandle, FLOAT FadeOutTime);
-    virtual void StopAllMusic(FLOAT FadeOutTime);
-};
 
 class UEngine : public USubsystem {
 public:

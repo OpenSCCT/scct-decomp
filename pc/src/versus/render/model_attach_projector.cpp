@@ -1,4 +1,5 @@
 // model_attach_projector.cpp -- attaches a projector to one node of the BSP
+#include "../core/array_remove_plain.h"
 #include "model_attach_projector.h"
 
 // UModel::AttachProjector: makes the node's polygon a surface for the projector to draw on, cut to

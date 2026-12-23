@@ -6,6 +6,7 @@
 #include "../static_mesh/static_mesh_arrays.h"
 #include "render_streams.h"
 #include "../math/core_math.h"
+#include "../particles/particle_records.h"
 
 #pragma pack(push, 4)
 
@@ -27,12 +28,6 @@ public:
     TArray<FMeshStreamVertex> Vertices;
     unsigned __int64 CacheId;           // +0x14
     INT Revision;                       // +0x1c
-};
-
-struct FSpriteParticleVertex {
-    FVector Position;
-    DWORD Color;
-    FLOAT Coordinates[4];
 };
 
 // A stream that owns its sprite vertices (vtable 0x10c0bcf0).
@@ -61,12 +56,6 @@ public:
 
     INT NumParticles;
     unsigned __int64 CacheId;
-};
-
-struct FTrailVertex {
-    FVector Position;
-    DWORD Color;
-    FLOAT U, V;
 };
 
 // A stream that owns its trail vertices (vtable 0x10c04908).

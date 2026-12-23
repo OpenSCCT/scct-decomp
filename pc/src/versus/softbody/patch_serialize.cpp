@@ -9,6 +9,9 @@
 #include "../math/core_math.h"
 #include "../render/render_globals.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
 
  // RVA 0x1ea40
 #define AR_INDEX(intref) (*(FCompactIndex*)&(intref))
@@ -19,44 +22,25 @@ inline FArchive& operator<<(FArchive& Ar, FVector& V) { return Ar << V.X << V.Y 
 
 inline FArchive& operator<<(FArchive& Ar, FPlane& P) { return Ar << P.X << P.Y << P.Z << P.W; }
 
-class FArray
+template<class T> inline FArchive& operator<<(FArchive& Ar, TArray<T>& A)
 {
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);      // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);   // RVA 0x4550
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    T& operator()(INT i) { return ((T*)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    void CountBytes(FArchive& Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
-
-    friend FArchive& operator<<(FArchive& Ar, TArray& A)
+    A.CountBytes(Ar);
+    if (Ar.IsLoading())
     {
-        A.CountBytes(Ar);
-        if (Ar.IsLoading())
-        {
-            INT NewNum;
-            Ar << AR_INDEX(NewNum);
-            A.Empty(NewNum);
-            for (INT i = 0; i < NewNum; i++)
-                Ar << *new(&A(A.Add(1, sizeof(T)))) T;
-        }
-        else
-        {
-            Ar << AR_INDEX(A.ArrayNum);
-            for (INT i = 0; i < A.ArrayNum; i++)
-                Ar << A(i);
-        }
-        return Ar;
+        INT NewNum;
+        Ar << AR_INDEX(NewNum);
+        A.Empty(NewNum);
+        for (INT i = 0; i < NewNum; i++)
+            Ar << *new(&A(A.FArray::Add(1, sizeof(T)))) T;
     }
-};
+    else
+    {
+        Ar << AR_INDEX(A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
+    }
+    return Ar;
+}
 
 // Rotation value serialised with a version check (RVA 0x86060).
 struct FESBQuat : public FVector

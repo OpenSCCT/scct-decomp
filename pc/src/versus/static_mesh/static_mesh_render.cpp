@@ -7,6 +7,7 @@
 #define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "static_mesh_arrays.h"
 #include "../math/core_math.h"
+#include "static_mesh_records.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -24,24 +25,6 @@ __declspec(noinline) inline FVector FMatrix::TransformFVector(const FVector &V) 
 {
     return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.0f));
 }
-
-struct FStaticMeshSection
-{
-    INT f0;                 // +0x00
-    INT IsStrip;            // +0x04
-    _WORD FirstIndex;       // +0x08
-    _WORD MinVertexIndex;   // +0x0a
-    _WORD MaxVertexIndex;   // +0x0c
-    _WORD NumTriangles;     // +0x0e
-    _WORD NumPrimitives;    // +0x10
-    _WORD unk_12;           // +0x12
-};
-
-struct FStaticMeshVertex
-{
-    FVector Position;       // +0x00
-    FVector Normal;         // +0x0c
-};
 
 struct FStaticMeshColorStream
 {

@@ -4,6 +4,7 @@
 // called through the property that the script compiler names "__<name>__Delegate".
 #include "../script/core_natives.h"
 #include "../object/field_iterator.h"
+#include "anim_notify.h"
 
 class UMeshInstance;
 class AActor;
@@ -68,20 +69,6 @@ template <class T> __declspec(noinline) T *FindField(UStruct *Owner, const TCHAR
             return *It;
     return 0;
 }
-
-class UAnimNotify : public UObject {
-public:
-    virtual void Notify(UMeshInstance *Instance, AActor *Owner);
-
-    INT unk_28;
-};
-
-class UAnimNotify_Script : public UAnimNotify {
-public:
-    virtual void Notify(UMeshInstance *Instance, AActor *Owner);
-
-    FName NotifyName;                   // +0x2c
-};
 
 // 0xc0b90
 void UAnimNotify_Script::Notify(UMeshInstance *Instance, AActor *OwnerActor)

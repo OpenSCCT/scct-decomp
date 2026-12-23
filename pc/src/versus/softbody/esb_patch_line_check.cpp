@@ -1,5 +1,6 @@
 // esb_patch_line_check.cpp -- a line against the triangles of a soft body patch
 #include "../math/engine_math.h"
+#include "../core/containers.h"
 
 struct FMatrix {
     FLOAT M[4][4];
@@ -19,15 +20,6 @@ struct FMatrix {
 struct FBox {
     FVector Min;
     FVector Max;
-};
-
-template<class T> class TArray {
-public:
-    T &operator()(INT Index) { return Data[Index]; }
-
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
 };
 
 class AActor {

@@ -4,126 +4,15 @@
 // The owning class (render device pointer at +0x108) is not yet identified, so it
 // keeps a neutral name. Device field offsets come from the retail code.
 
-typedef unsigned long DWORD;
+#include "../build.h"
+#include "../lib/directx/d3d8_device.h"
+#include "../../unreal_types.h"
+
 typedef unsigned int UINT;
-typedef int INT;
-typedef float FLOAT;
 
 extern "C" int memcmp(const void *, const void *, unsigned int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcmp, memcpy)
-
-struct IDirect3DSurface8 {
-    virtual void __stdcall QueryInterface();
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-};
-
-struct D3DSURFACE_DESC {
-    DWORD Format;
-    DWORD Type;
-    DWORD Usage;
-    DWORD Pool;
-    UINT Size;
-    DWORD MultiSampleType;
-    UINT Width;
-    UINT Height;
-};
-
-struct IDirect3DTexture8 {
-    virtual void __stdcall Slot00();
-    virtual void __stdcall Slot01();
-    virtual void __stdcall Slot02();
-    virtual void __stdcall Slot03();
-    virtual void __stdcall Slot04();
-    virtual void __stdcall Slot05();
-    virtual void __stdcall Slot06();
-    virtual void __stdcall Slot07();
-    virtual void __stdcall Slot08();
-    virtual void __stdcall Slot09();
-    virtual void __stdcall Slot10();
-    virtual void __stdcall Slot11();
-    virtual void __stdcall Slot12();
-    virtual void __stdcall Slot13();
-    virtual INT __stdcall GetLevelDesc(UINT Level, D3DSURFACE_DESC *Desc);
-    virtual INT __stdcall GetSurfaceLevel(UINT Level, IDirect3DSurface8 **Surface);
-};
-
-struct IDirect3DDevice8 {
-    virtual void __stdcall Slot00();
-    virtual void __stdcall Slot01();
-    virtual void __stdcall Slot02();
-    virtual void __stdcall Slot03();
-    virtual void __stdcall Slot04();
-    virtual void __stdcall Slot05();
-    virtual void __stdcall Slot06();
-    virtual void __stdcall Slot07();
-    virtual void __stdcall Slot08();
-    virtual void __stdcall Slot09();
-    virtual void __stdcall Slot10();
-    virtual void __stdcall Slot11();
-    virtual void __stdcall Slot12();
-    virtual void __stdcall Slot13();
-    virtual void __stdcall Slot14();
-    virtual void __stdcall Slot15();
-    virtual void __stdcall Slot16();
-    virtual void __stdcall Slot17();
-    virtual void __stdcall Slot18();
-    virtual void __stdcall Slot19();
-    virtual void __stdcall Slot20();
-    virtual void __stdcall Slot21();
-    virtual void __stdcall Slot22();
-    virtual void __stdcall Slot23();
-    virtual void __stdcall Slot24();
-    virtual void __stdcall Slot25();
-    virtual void __stdcall Slot26();
-    virtual void __stdcall Slot27();
-    virtual void __stdcall Slot28();
-    virtual void __stdcall Slot29();
-    virtual void __stdcall Slot30();
-    virtual INT __stdcall SetRenderTarget(IDirect3DSurface8 *RenderTarget, IDirect3DSurface8 *ZStencil);
-    virtual void __stdcall Slot32();
-    virtual void __stdcall Slot33();
-    virtual void __stdcall Slot34();
-    virtual void __stdcall Slot35();
-    virtual void __stdcall Slot36();
-    virtual INT __stdcall SetTransform(DWORD State, const void *Matrix);
-    virtual void __stdcall Slot38();
-    virtual void __stdcall Slot39();
-    virtual void __stdcall Slot40();
-    virtual void __stdcall Slot41();
-    virtual void __stdcall Slot42();
-    virtual void __stdcall Slot43();
-    virtual void __stdcall Slot44();
-    virtual void __stdcall Slot45();
-    virtual void __stdcall Slot46();
-    virtual void __stdcall Slot47();
-    virtual void __stdcall Slot48();
-    virtual void __stdcall Slot49();
-    virtual INT __stdcall SetRenderState(DWORD State, DWORD Value);
-    virtual void __stdcall Slot51();
-    virtual void __stdcall Slot52();
-    virtual void __stdcall Slot53();
-    virtual void __stdcall Slot54();
-    virtual void __stdcall Slot55();
-    virtual void __stdcall Slot56();
-    virtual void __stdcall Slot57();
-    virtual void __stdcall Slot58();
-    virtual void __stdcall Slot59();
-    virtual void __stdcall Slot60();
-    virtual void __stdcall Slot61();
-    virtual void __stdcall Slot62();
-    virtual INT __stdcall SetTextureStageState(DWORD Stage, DWORD Type, DWORD Value);
-    virtual void __stdcall Slot64();
-    virtual void __stdcall Slot65();
-    virtual void __stdcall Slot66();
-    virtual void __stdcall Slot67();
-    virtual void __stdcall Slot68();
-    virtual void __stdcall Slot69();
-    virtual void __stdcall Slot70();
-    virtual void __stdcall Slot71();
-    virtual INT __stdcall DrawPrimitiveUP(DWORD PrimitiveType, UINT PrimitiveCount, const void *Data, UINT Stride);
-};
 
 class UD3DRenderDevice;
 
@@ -205,8 +94,8 @@ void FUnnamedRenderTarget_62e50::DrawToTexture(IDirect3DTexture8 *Texture, DWORD
     State->Field4D8 = 0;
     RenDev->DeferredState.Commit();
 
-    RenDev->Direct3DDevice8->DrawPrimitiveUP(5, 2, Verts, sizeof(FQuadVertex));
-    RenDev->Direct3DDevice8->SetRenderState(7, 1);
+    RenDev->Direct3DDevice8->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, Verts, sizeof(FQuadVertex));
+    RenDev->Direct3DDevice8->SetRenderState(D3DRS_ZENABLE, 1);
 }
 
 // Scaffolding for the link, not part of the unit. Commit (RVA 0x6c1d0) is a long
@@ -215,19 +104,19 @@ void FUnnamedRenderTarget_62e50::DrawToTexture(IDirect3DTexture8 *Texture, DWORD
 // in EBX).
 __declspec(noinline) void FD3DDeferredState::Commit()
 {
-    if (RenderState[0] != CachedState[0]) { RenDev->Direct3DDevice8->SetRenderState(8, RenderState[0]); CachedState[0] = RenderState[0]; }
-    if (RenderState[1] != CachedState[1]) { RenDev->Direct3DDevice8->SetRenderState(14, RenderState[1]); CachedState[1] = RenderState[1]; }
-    if (RenderState[2] != CachedState[2]) { RenDev->Direct3DDevice8->SetRenderState(15, RenderState[2]); CachedState[2] = RenderState[2]; }
-    if (RenderState[3] != CachedState[3]) { RenDev->Direct3DDevice8->SetRenderState(19, RenderState[3]); CachedState[3] = RenderState[3]; }
+    if (RenderState[0] != CachedState[0]) { RenDev->Direct3DDevice8->SetRenderState(D3DRS_FILLMODE, RenderState[0]); CachedState[0] = RenderState[0]; }
+    if (RenderState[1] != CachedState[1]) { RenDev->Direct3DDevice8->SetRenderState(D3DRS_ZWRITEENABLE, RenderState[1]); CachedState[1] = RenderState[1]; }
+    if (RenderState[2] != CachedState[2]) { RenDev->Direct3DDevice8->SetRenderState(D3DRS_ALPHATESTENABLE, RenderState[2]); CachedState[2] = RenderState[2]; }
+    if (RenderState[3] != CachedState[3]) { RenDev->Direct3DDevice8->SetRenderState(D3DRS_SRCBLEND, RenderState[3]); CachedState[3] = RenderState[3]; }
     for (INT Stage = 0; Stage < RenDev->NumStages; Stage++) {
         DWORD *S = &RenderState[0x64 / 4 + Stage * 13];
-        if (S[0] != S[0x8d8 / 4]) { RenDev->Direct3DDevice8->SetTextureStageState(Stage, 1, S[0]); S[0x8d8 / 4] = S[0]; }
-        if (S[1] != S[0x8dc / 4]) { RenDev->Direct3DDevice8->SetTextureStageState(Stage, 2, S[1]); S[0x8dc / 4] = S[1]; }
+        if (S[0] != S[0x8d8 / 4]) { RenDev->Direct3DDevice8->SetTextureStageState(Stage, D3DTSS_COLOROP, S[0]); S[0x8d8 / 4] = S[0]; }
+        if (S[1] != S[0x8dc / 4]) { RenDev->Direct3DDevice8->SetTextureStageState(Stage, D3DTSS_COLORARG1, S[1]); S[0x8dc / 4] = S[1]; }
     }
     DWORD *Matrix = &RenderState[0x208 / 4 - 1];
     DWORD *Cached = &RenderState[0xae0 / 4 - 1];
     if (memcmp(Matrix, Cached, 64)) {
-        RenDev->Direct3DDevice8->SetTransform(0x10, Matrix);
+        RenDev->Direct3DDevice8->SetTransform(D3DTS_TEXTURE0, (D3DMATRIX *)Matrix);
         memcpy(Cached, Matrix, 64);
     }
 }

@@ -55,13 +55,13 @@ UBOOL USkeletalMeshInstance::PlayAnim(INT Channel, FName Sequence, FLOAT Rate, F
         FLOAT FrameTime = 1.f / FrameCount;
         Chan.OrigRate = AnimGetRate(Anim) * FrameTime;
         Chan.AnimRate = Chan.OrigRate * Rate;
-        Chan.LastFrame = 1.f - FrameTime;
+        Chan.AnimLast = 1.f - FrameTime;
         Chan.bNotifies = AnimGetNotifyCount(Anim) != 0;
         UBOOL bTurned = Chan.bAnimBackwards != bBackwards;
         Chan.bAnimBackwards = bBackwards;
         Chan.bAnimFinished = 0;
         Chan.bAnimLoop = 0;
-        if (Chan.LastFrame == 0.f) {
+        if (Chan.AnimLast == 0.f) {
             Chan.bNotifies = 0;
             Chan.RateAfterTween = 0.f;
             if (TweenTime > 0.f)
@@ -75,12 +75,12 @@ UBOOL USkeletalMeshInstance::PlayAnim(INT Channel, FName Sequence, FLOAT Rate, F
             if (!bKeepFrame)
                 Chan.AnimFrame = -1.f * FrameTime;
             else if (bTurned)
-                Chan.AnimFrame = Chan.LastFrame - Chan.AnimFrame;
+                Chan.AnimFrame = Chan.AnimLast - Chan.AnimFrame;
         } else if (TweenTime == -1.f) {
             if (!bKeepFrame)
                 Chan.AnimFrame = -1.f * FrameTime;
             else if (bTurned)
-                Chan.AnimFrame = Chan.LastFrame - Chan.AnimFrame;
+                Chan.AnimFrame = Chan.AnimLast - Chan.AnimFrame;
             if (Chan.RateAfterTween > 0.f)
                 Chan.TweenRate = Chan.RateAfterTween;
             else if (Chan.RateAfterTween < 0.f)
@@ -93,7 +93,7 @@ UBOOL USkeletalMeshInstance::PlayAnim(INT Channel, FName Sequence, FLOAT Rate, F
             if (!bKeepFrame)
                 Chan.AnimFrame = 0.f;
             else if (bTurned)
-                Chan.AnimFrame = Chan.LastFrame - Chan.AnimFrame;
+                Chan.AnimFrame = Chan.AnimLast - Chan.AnimFrame;
         }
         Chan.RateAfterTween = Chan.AnimRate;
         return 1;
@@ -114,12 +114,12 @@ UBOOL USkeletalMeshInstance::PlayAnim(INT Channel, FName Sequence, FLOAT Rate, F
         FLOAT FrameTime = 1.f / FrameCount;
         Chan.OrigRate = FrameRate * FrameTime;
         Chan.AnimRate = Chan.OrigRate * Rate;
-        Chan.LastFrame = 1.f - FrameTime;
+        Chan.AnimLast = 1.f - FrameTime;
         Chan.bNotifies = AnimGetNotifyCount(Anim) != 0;
         Chan.bAnimFinished = 0;
         Chan.bAnimLoop = 1;
         Chan.bAnimBackwards = bBackwards;
-        if (Chan.LastFrame == 0.f) {
+        if (Chan.AnimLast == 0.f) {
             Chan.bNotifies = 0;
             Chan.RateAfterTween = 0.f;
             if (TweenTime > 0.f)
@@ -156,7 +156,7 @@ UBOOL USkeletalMeshInstance::PlayAnim(INT Channel, FName Sequence, FLOAT Rate, F
             return 0;
         Chan.AnimSequence = Sequence;
         FLOAT FrameTime = 1.f / FrameCount;
-        Chan.LastFrame = 0.f;
+        Chan.AnimLast = 0.f;
         Chan.bNotifies = 0;
         Chan.bAnimFinished = 0;
         Chan.bAnimLoop = 0;

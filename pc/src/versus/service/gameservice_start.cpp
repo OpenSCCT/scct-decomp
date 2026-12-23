@@ -16,7 +16,7 @@ void UGameServiceSubsystem::StartMatch(AGameReplicationInfo *GRI)
         }
     }
     if (Client->State == UBI_LADDER_MATCH) {
-        Client->UnkFunc_10b3cb20(Client->Room.GroupId, Client->GetLobbyId(), 0);
+        Client->UnkFunc_10b3cb20(Client->Room.RoomId, Client->GetLobbyId(), 0);
         if (PlayerCount > 1)
             SendLadderStats();
     }

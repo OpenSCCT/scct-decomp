@@ -1,8 +1,5 @@
 // property_item_base_link.cpp -- the property item base's constructor, linked in
 // as context
-//
-// The body follows the unit versus-vd-5e10. Never a unit of its own; noinline stands for the
-// callers this link does not have.
 #include "property_items.h"
 
 // FPropertyItemBase::FPropertyItemBase

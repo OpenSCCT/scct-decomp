@@ -1,5 +1,7 @@
-// spark_emitter.cpp -- the sparks of an emitter: set-up, spawning, update and vertices
+// spark_emitter.cpp -- the sparks of an emitter: set-up, spawning, update, vertices and removal
 #include "spark_emitter.h"
+#include "../build.h"
+#include "../core/memory_allocator.h"
 
 #pragma pack(push, 4)
 
@@ -78,3 +80,32 @@ void FSparkVertexStream::GetStreamData(void *Dest)
 }
 
 #pragma pack(pop)
+
+class UMeshEmitter
+{
+public:
+    void Destroy(); // vtable slot 23, called directly (0x109f9030)
+};
+
+class UnnamedClass_104360 : public UMeshEmitter
+{
+public:
+    void Destroy();
+
+    char unk_0[0x400];
+    void *Data;     // +0x400
+    INT ArrayNum;   // +0x404
+    INT ArrayMax;   // +0x408
+};
+
+void UnnamedClass_104360::Destroy()
+{
+    UMeshEmitter::Destroy();
+    ArrayNum = 0;
+    if (Data)
+    {
+        GMalloc->Free(Data);
+        Data = 0;
+        ArrayMax = 0;
+    }
+}

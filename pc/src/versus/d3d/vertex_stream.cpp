@@ -1,8 +1,6 @@
 #include "vertex_stream.h"
 #include "../core/memory_operators.h"
 
-enum { D3DUSAGE_WRITEONLY = 8, D3DUSAGE_SOFTWAREPROCESSING = 0x10, D3DUSAGE_DYNAMIC = 0x200 };
-
 FD3DVertexStream::FD3DVertexStream(UD3DRenderDevice *InRenDev, QWORD InCacheId)
     : FD3DResource(InRenDev, InCacheId), Direct3DVertexBuffer8(0)
 {}

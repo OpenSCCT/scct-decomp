@@ -1,6 +1,8 @@
 // Work item 0381: RVA 0x11aa20 and 0x11aa80 (both LTCG: VC7.0 /GL, linked /LTCG).
 // Neutral names: no symbol evidence beyond the published remove_array helper.
 
+#include "../core/containers.h"
+
 typedef int INT;
 typedef unsigned long DWORD;
 
@@ -12,13 +14,6 @@ struct UnnamedActor_11aa20
 
 // FArray from Unreal Engine 2. Remove is retail 0x109119c0, published as
 // remove_array (src/versus/core/arrays.c).
-struct FArray
-{
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
 
 // Compacts a pointer array from Start onward, dropping null and deleted entries.
 // Returns 1 when something was removed.

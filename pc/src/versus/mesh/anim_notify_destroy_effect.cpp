@@ -61,8 +61,8 @@ void UAnimNotify_DestroyEffect::Notify(UMeshInstance *Instance, AActor *Owner)
 }
 
 // Scaffolding for the link, not part of the unit.
-typedef void (UAnimNotify_DestroyEffect::*NotifyMethod)(UMeshInstance *, AActor *);
-void Driver_DestroyEffect(NotifyMethod *Methods)
+inline void *operator new(size_t, void *Mem) { return Mem; }
+void Driver_DestroyEffect(void *Mem)
 {
-    Methods[0] = &UAnimNotify_DestroyEffect::Notify;
+    new(Mem) UAnimNotify_DestroyEffect;
 }

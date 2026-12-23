@@ -5,6 +5,10 @@
 #include "../build.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
 
 #define FORCEINLINE __forceinline
 
@@ -72,34 +76,6 @@ FMatrix AActor::LocalToWorld()
 {
     return FMatrix(Location, Rotation, DrawScale3D, DrawScale, PrePivot);
 }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize); // RVA 0x119c0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
 
 // Neutral name: a 0x48-byte element with a trivial destructor.
 struct FUnnamed_9e800 { unsigned char Bytes[0x48]; };

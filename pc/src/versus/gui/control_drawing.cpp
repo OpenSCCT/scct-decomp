@@ -1,6 +1,4 @@
 // control_drawing.cpp -- how panels, sliders and the lists across draw themselves
-//
-// Member names and offsets are those the script packages record for the GUI package.
 #include "control_layout.h"
 
 enum { MSAT_Blurry, MSAT_Watched, MSAT_Focused, MSAT_Pressed };     // states of a control

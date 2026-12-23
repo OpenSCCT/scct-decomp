@@ -18,30 +18,8 @@
 #include "../core/output_device.h"
 #include "../object/object.h"
 #include "../object/object_destroy.h"
-
-
-
-template <class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    TArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~TArray();                // ??1?$TArray@E@@QAE@XZ, RVA 0xf250
-};
-
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const TCHAR *In); // RVA 0x46c0
-    ~FString();               // RVA 0x48b0
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
+#include "../core/containers.h"
+#include "network_notify.h"
 
 // ---------------------------------------------------------------------------
 // FString serialiser, RVA 0x11b80 (not part of this item; body from work item
@@ -91,12 +69,6 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FString &A)
 }
 
 class UNetConnection;
-class FNetworkNotify
-{
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text); // slot 4
-};
 
 class UNetDriver : public UObject
 {

@@ -6,8 +6,7 @@
 // for twenty. Only the element sizes matter here.
 #include "../build.h"
 #include "owning_arrays.h"
-
-struct FStaticMeshBatchElement { BYTE unk_0[0x14]; };
+#include "../static_mesh/static_mesh_records.h"
 
 template class TArray<DWORD>;
 template class TArray<FStaticMeshBatchElement>;

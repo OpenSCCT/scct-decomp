@@ -1,4 +1,4 @@
-// translucent_draw_lists_link.cpp -- link context for render/translucent_draw_lists.cpp (Versus)
+// translucent_draw_lists_link.cpp -- link context for render/translucent_draw_lists.cpp
 #include "translucent_draw_lists.h"
 
 // DrawActor

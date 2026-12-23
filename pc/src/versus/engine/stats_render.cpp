@@ -4,7 +4,12 @@
 #include "../core/timing.h"
 #include "../core/name_table.h"
 #include "../render/render_globals.h"
+#include "../core/array_add_zeroed.h"
 
+// FAKEMATCH: the original is *Text everywhere. The link that built the game stopped expanding
+// FString::operator* from the third page on; one more step ahead of that makes this link stop there.
+inline const TCHAR *TextOf(const FString &Text) { return *Text; }
+#define STAT_TEXT(Text) TextOf(Text)
 #define POSITION_STAT_LINE() \
     do \
     { \
@@ -20,20 +25,22 @@
     POSITION_STAT_LINE(); \
     canvas->WrappedPrintf( \
         canvas->TinyFont, 0, \
-        *FString::Printf(L"%02.1f %s ms", \
+        STAT_TEXT(FString::Printf(L"%02.1f %s ms", \
                          (DOUBLE)Integers.Previous(GEngineStats.member) * GSecondsPerCycle * 1000.0, \
-                         *Integers.Descriptions(GEngineStats.member)))
+                         STAT_TEXT(Integers.Descriptions(GEngineStats.member)))))
 #define STAT_COUNT(member) \
     POSITION_STAT_LINE(); \
     canvas->WrappedPrintf(canvas->TinyFont, 0, \
-                          *FString::Printf(L"%u %s", Integers.Previous(GEngineStats.member), \
-                                           *Integers.Descriptions(GEngineStats.member)))
+                          STAT_TEXT(FString::Printf(L"%u %s", Integers.Previous(GEngineStats.member), \
+                                           STAT_TEXT(Integers.Descriptions(GEngineStats.member)))))
+
 #define STAT_HEADING(text, color) \
     canvas->DrawColor = color; \
     canvas->CurY += 4.f; \
     line = text; \
     POSITION_STAT_LINE(); \
-    canvas->WrappedPrintf(canvas->TinyFont, 0, *line)
+    canvas->WrappedPrintf(canvas->TinyFont, 0, STAT_TEXT(line))
+
 
 void FStats::Render(UViewport *viewport, UEngine *options)
 {
@@ -59,16 +66,16 @@ void FStats::Render(UViewport *viewport, UEngine *options)
         canvas->CurY = 0.f;
         line = FString::Printf(L"avg : %03.1f FPS / %04.0f mVBLs / %04.1f ms", fps,
                                AverageFrameTime * 60000.f, AverageFrameTime * 1000.f);
-        canvas->WrappedStrLenf(canvas->SmallFont, width, height, *line);
+        canvas->WrappedStrLenf(canvas->SmallFont, width, height, STAT_TEXT(line));
         FLOAT inset = (FLOAT)(width + 40);
         canvas->CurX = viewport->SizeX - inset;
         canvas->CurY = 50.f;
         canvas->WrappedPrintf(canvas->SmallFont, 1.f, 1.f, 0,
-                              *FString::Printf(L"cur : %03.1f FPS / %04.0f mVBLs / %04.1f ms",
-                                               currentFPS, frameTime * 60000.f, frameTime * 1000.f));
+                              STAT_TEXT(FString::Printf(L"cur : %03.1f FPS / %04.0f mVBLs / %04.1f ms",
+                                               currentFPS, frameTime * 60000.f, frameTime * 1000.f)));
         canvas->CurX = viewport->SizeX - inset;
         canvas->CurY = (FLOAT)height + 50.f;
-        canvas->WrappedPrintf(canvas->SmallFont, 1.f, 1.f, 0, *line);
+        canvas->WrappedPrintf(canvas->SmallFont, 1.f, 1.f, 0, STAT_TEXT(line));
     }
     INT column = 32;
     canvas->CurY = 8.f;
@@ -191,6 +198,9 @@ void FStats::Render(UViewport *viewport, UEngine *options)
         }
         else if (options->RenderPage == 3)
         {
+// From here on the text is taken without the step.
+#undef STAT_TEXT
+#define STAT_TEXT(Text) *Text
             STAT_HEADING(L"- Frame ---------", FColor(0, 128, 128));
             canvas->DrawColor = FColor(255, 255, 255);
             STAT_TIMING(FrameTime);
@@ -215,7 +225,7 @@ void FStats::Render(UViewport *viewport, UEngine *options)
             for (TMap<UObject *, INT>::TIterator it(*GEngineStats.BspDynamicLightCounts); it; ++it)
             {
                 FString text = FString::Printf(L"%s (x %ld)", it.GetKey()->GetName(), it.GetValue());
-                STAT_HEADING(*text, FColor(50, 100, 50));
+                STAT_HEADING(STAT_TEXT(text), FColor(50, 100, 50));
                 canvas->DrawColor = FColor(255, 255, 255);
             }
             for (INT blank = 0; blank < 5 - GEngineStats.BspDynamicLightCounts->Num(); ++blank)
@@ -364,7 +374,7 @@ void FStats::Render(UViewport *viewport, UEngine *options)
         canvas->CurY += 4.f;
         line = FString::Printf(L"- Detail : MinValue : %f ----", GActorStatMinimum);
         POSITION_STAT_LINE();
-        canvas->WrappedPrintf(canvas->TinyFont, 0, *line);
+        canvas->WrappedPrintf(canvas->TinyFont, 0, STAT_TEXT(line));
         canvas->DrawColor = FColor(255, 255, 255);
         for (INT i = 0; i < viewport->Actor->XLevel->Actors.Num(); ++i)
         {
@@ -375,7 +385,7 @@ void FStats::Render(UViewport *viewport, UEngine *options)
             {
                 FString name(actor->GetName());
                 POSITION_STAT_LINE();
-                canvas->WrappedPrintf(canvas->TinyFont, 0, *FString::Printf(L"%f %s", ms, *name));
+                canvas->WrappedPrintf(canvas->TinyFont, 0, STAT_TEXT(FString::Printf(L"%f %s", ms, STAT_TEXT(name))));
             }
         }
     }
@@ -466,48 +476,48 @@ void FStats::Render(UViewport *viewport, UEngine *options)
             case STATSUNIT_Byte:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"%u %s", Integers.Previous(data->Index),
-                                                       *Integers.Descriptions(data->Index)));
+                                      STAT_TEXT(FString::Printf(L"%u %s", Integers.Previous(data->Index),
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)))));
                 break;
             case STATSUNIT_KByte:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"%u KByte %s",
+                                      STAT_TEXT(FString::Printf(L"%u KByte %s",
                                                        Integers.Previous(data->Index) / 1024,
-                                                       *Integers.Descriptions(data->Index)));
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)))));
                 break;
             case STATSUNIT_MByte:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"%u MByte %s",
+                                      STAT_TEXT(FString::Printf(L"%u MByte %s",
                                                        Integers.Previous(data->Index) / (1024 * 1024),
-                                                       *Integers.Descriptions(data->Index)));
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)))));
                 break;
             case STATSUNIT_MSec:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(
                     canvas->TinyFont, 0,
-                    *FString::Printf(L"%2.1f %s ms",
+                    STAT_TEXT(FString::Printf(L"%2.1f %s ms",
                                      (DOUBLE)Integers.Previous(data->Index) * GSecondsPerCycle * 1000.0,
-                                     *Integers.Descriptions(data->Index)));
+                                     STAT_TEXT(Integers.Descriptions(data->Index)))));
                 break;
             case STATSUNIT_Combined_Default_MSec:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"%2.1f %s ms [%u]",
+                                      STAT_TEXT(FString::Printf(L"%2.1f %s ms [%u]",
                                                        (DOUBLE)Integers.Previous(data[1].Index) *
                                                            GSecondsPerCycle * 1000.0,
-                                                       *Integers.Descriptions(data->Index),
-                                                       Integers.Previous(data->Index)));
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)),
+                                                       Integers.Previous(data->Index))));
                 ++entry;
                 break;
             case STATSUNIT_Combined_Default_Default:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"In: %i, Out: %i %s",
+                                      STAT_TEXT(FString::Printf(L"In: %i, Out: %i %s",
                                                        Integers.Previous(data->Index),
                                                        Integers.Previous(data[1].Index),
-                                                       *Integers.Descriptions(data->Index)));
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)))));
                 ++entry;
                 break;
             }
@@ -527,48 +537,48 @@ void FStats::Render(UViewport *viewport, UEngine *options)
             case STATSUNIT_Byte:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"%u %s", Integers.Previous(data->Index),
-                                                       *Integers.Descriptions(data->Index)));
+                                      STAT_TEXT(FString::Printf(L"%u %s", Integers.Previous(data->Index),
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)))));
                 break;
             case STATSUNIT_KByte:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"%u KByte %s",
+                                      STAT_TEXT(FString::Printf(L"%u KByte %s",
                                                        Integers.Previous(data->Index) / 1024,
-                                                       *Integers.Descriptions(data->Index)));
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)))));
                 break;
             case STATSUNIT_MByte:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"%u MByte %s",
+                                      STAT_TEXT(FString::Printf(L"%u MByte %s",
                                                        Integers.Previous(data->Index) / (1024 * 1024),
-                                                       *Integers.Descriptions(data->Index)));
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)))));
                 break;
             case STATSUNIT_MSec:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(
                     canvas->TinyFont, 0,
-                    *FString::Printf(L"%2.1f %s ms",
+                    STAT_TEXT(FString::Printf(L"%2.1f %s ms",
                                      (DOUBLE)Integers.Previous(data->Index) * GSecondsPerCycle * 1000.0,
-                                     *Integers.Descriptions(data->Index)));
+                                     STAT_TEXT(Integers.Descriptions(data->Index)))));
                 break;
             case STATSUNIT_Combined_Default_MSec:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"%2.1f %s ms [%u]",
+                                      STAT_TEXT(FString::Printf(L"%2.1f %s ms [%u]",
                                                        (DOUBLE)Integers.Previous(data[1].Index) *
                                                            GSecondsPerCycle * 1000.0,
-                                                       *Integers.Descriptions(data->Index),
-                                                       Integers.Previous(data->Index)));
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)),
+                                                       Integers.Previous(data->Index))));
                 ++entry;
                 break;
             case STATSUNIT_Combined_Default_Default:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"In: %i, Out: %i %s",
+                                      STAT_TEXT(FString::Printf(L"In: %i, Out: %i %s",
                                                        Integers.Previous(data->Index),
                                                        Integers.Previous(data[1].Index),
-                                                       *Integers.Descriptions(data->Index)));
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)))));
                 ++entry;
                 break;
             }
@@ -695,48 +705,48 @@ void FStats::Render(UViewport *viewport, UEngine *options)
             case STATSUNIT_Byte:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"%u %s", Integers.Previous(data->Index),
-                                                       *Integers.Descriptions(data->Index)));
+                                      STAT_TEXT(FString::Printf(L"%u %s", Integers.Previous(data->Index),
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)))));
                 break;
             case STATSUNIT_KByte:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"%u KByte %s",
+                                      STAT_TEXT(FString::Printf(L"%u KByte %s",
                                                        Integers.Previous(data->Index) / 1024,
-                                                       *Integers.Descriptions(data->Index)));
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)))));
                 break;
             case STATSUNIT_MByte:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"%u MByte %s",
+                                      STAT_TEXT(FString::Printf(L"%u MByte %s",
                                                        Integers.Previous(data->Index) / (1024 * 1024),
-                                                       *Integers.Descriptions(data->Index)));
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)))));
                 break;
             case STATSUNIT_MSec:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(
                     canvas->TinyFont, 0,
-                    *FString::Printf(L"%2.1f %s ms",
+                    STAT_TEXT(FString::Printf(L"%2.1f %s ms",
                                      (DOUBLE)Integers.Previous(data->Index) * GSecondsPerCycle * 1000.0,
-                                     *Integers.Descriptions(data->Index)));
+                                     STAT_TEXT(Integers.Descriptions(data->Index)))));
                 break;
             case STATSUNIT_Combined_Default_MSec:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"%2.1f %s ms [%u]",
+                                      STAT_TEXT(FString::Printf(L"%2.1f %s ms [%u]",
                                                        (DOUBLE)Integers.Previous(data[1].Index) *
                                                            GSecondsPerCycle * 1000.0,
-                                                       *Integers.Descriptions(data->Index),
-                                                       Integers.Previous(data->Index)));
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)),
+                                                       Integers.Previous(data->Index))));
                 ++entry;
                 break;
             case STATSUNIT_Combined_Default_Default:
                 POSITION_STAT_LINE();
                 canvas->WrappedPrintf(canvas->TinyFont, 0,
-                                      *FString::Printf(L"In: %i, Out: %i %s",
+                                      STAT_TEXT(FString::Printf(L"In: %i, Out: %i %s",
                                                        Integers.Previous(data->Index),
                                                        Integers.Previous(data[1].Index),
-                                                       *Integers.Descriptions(data->Index)));
+                                                       STAT_TEXT(Integers.Descriptions(data->Index)))));
                 ++entry;
                 break;
             }

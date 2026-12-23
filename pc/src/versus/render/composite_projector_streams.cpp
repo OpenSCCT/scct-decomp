@@ -13,6 +13,7 @@ enum EVertexComponentFunction {
     CF_TexCoord1 = 5
 };
 
+// FCompositeVertexStream::GetComponents
 INT FCompositeVertexStream::GetComponents(FVertexComponent *Components)
 {
     Components[0].Type = CT_Float3;
@@ -30,11 +31,13 @@ INT FCompositeVertexStream::GetComponents(FVertexComponent *Components)
     return NumComponents;
 }
 
+// FCompositeVertexStream::GetRawStreamData
 void FCompositeVertexStream::GetRawStreamData(void **Dest, INT FirstVertex)
 {
     *Dest = 0;
 }
 
+// FCompositeVertexStream::GetStreamData
 void FCompositeVertexStream::GetStreamData(void *Dest)
 {
     FProjectorPrimitiveChunk *Chunk = Info->FirstChunk;
@@ -51,6 +54,7 @@ void FCompositeVertexStream::GetStreamData(void *Dest)
     }
 }
 
+// FCompositeIndexBuffer::GetContents
 void FCompositeIndexBuffer::GetContents(void *Dest)
 {
     _WORD *Out = static_cast<_WORD *>(Dest);

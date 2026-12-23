@@ -6,6 +6,8 @@
 #include "../core/output_device.h"
 #include "../object/field.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
 
 inline void *operator new(unsigned int, void *P) { return P; }
 
@@ -72,29 +74,11 @@ UObject *ResolveOwner_c52d0(UObject *Obj)
 }
 #pragma auto_inline(on)
 
-
 // ---------------------------------------------------------------------------
 // 0xc5360 (LTCG: this on the stack and unused, Info in EBX, Obj on the stack,
 // ret 8): build or refresh a chain of three cached projector materials.
 class FOutputDevice;
 extern UObject *GTransientPackage_Unnamed;  // UObject::GetTransientPackage() inlined
-
-struct FArray {
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);   // @add_array@12
-};
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
 
 UObject *StaticConstructObject_Unnamed(UClass *Class, UObject *InOuter, FName Name, DWORD SetFlags,
     UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot, INT Extra);

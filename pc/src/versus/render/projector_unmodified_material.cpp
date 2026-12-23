@@ -1,6 +1,6 @@
 // projector_unmodified_material.cpp -- the material under the special vision modifiers
 //
-// The projector materials (0xc5360) and the projector render batch (0x14a9c0) read a base
+// The projector materials and the projector render batch read a base
 // material through this function. The class and member names are the script classes'.
 
 #include "../d3d/vision_modifiers.h"

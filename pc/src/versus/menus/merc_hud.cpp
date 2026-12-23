@@ -1,3 +1,4 @@
+// merc_hud.cpp -- the mercenary's HUD page
 #include "../build.h"
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
@@ -6,76 +7,33 @@
 #include "../render/scene_level_types.h"
 #include "mgm_audio.h"
 
+// ASHud::eventStopHudPerturbation
 inline void ASHud::eventStopHudPerturbation()
 {
     ProcessEvent(FindFunctionChecked(NAME_StopHudPerturbation, 0), 0, 0);
 }
 
+// MgmArea::SetFrame
 void MgmArea::SetFrame(INT Frame, bool bUpdate)
 {
     SetTime(MillisecondsPerFrame * Frame * 0.001f, bUpdate);
 }
 
-bool MercHud::UpdateShutdown()
+// MercHud::SetAlertVisible
+void MercHud::SetAlertVisible(BYTE Visible)
 {
-    if (Hud->bShutDown) {
-        if (!ShutdownActive) {
-            ShutdownStart = INT(Controller->XLevel->TimeSeconds);
-            ShutdownActive = 1;
-            for (INT i = 0; i < Page->NumChildren(); ++i) {
-                MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Link.Area;
-                Area->SetFrame(10, 1);
-                Area->SetPlaying(1);
-            }
+    if (Visible) {
+        if (!MessageAlert->Visible) {
+            MessageAlert->SetVisible(1, 1);
+            MessageAlert->SetTime(0.0f, 1);
+            MessageAlert->SetPlaying(1);
         }
-        if (ShutdownStart + 12 < Controller->XLevel->TimeSeconds)
-            Hud->bShutDown = 0;
-        return true;
+    } else if (MessageAlert->Visible) {
+        MessageAlert->SetVisible(0, 1);
     }
-    if (ShutdownActive) {
-        for (INT i = 0; i < Page->NumChildren(); ++i) {
-            MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Link.Area;
-            if (!Area->Playing && Area->GetFrame() < 40 && Area->GetFrame() > 10) {
-                Area->SetFrame(40, 1);
-                Area->SetPlaying(1);
-                ShutdownEnd = INT(Controller->XLevel->TimeSeconds);
-            }
-        }
-        if (ShutdownEnd + 2 < Controller->XLevel->TimeSeconds)
-            ShutdownActive = 0;
-    }
-    return false;
 }
 
-bool MercHud::UpdatePerturbation()
-{
-    if (Hud->bPerturbation) {
-        if (!PerturbationActive) {
-            PerturbationActive = 1;
-            for (INT i = 0; i < Page->NumChildren(); ++i) {
-                MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Link.Area;
-                Area->SetFrame(60, 1);
-                Area->SetPlaying(1);
-            }
-            PlaySound(Hud->Snd_HudPerturbation);
-        }
-        if (Hud->HudPerturbationLength + Hud->TimetobeginPerturb < Controller->Level->TimeSeconds)
-            Hud->eventStopHudPerturbation();
-        return true;
-    }
-    if (PerturbationActive) {
-        PerturbationActive = 0;
-        for (INT i = 0; i < Page->NumChildren(); ++i) {
-            MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Link.Area;
-            Area->SetFrame(0, 1);
-            Area->SetPlaying(0);
-        }
-        if (Controller->XLevel->Engine->Audio)
-            Controller->XLevel->Engine->Audio->StopSound(0, Hud->Snd_HudPerturbation);
-    }
-    return false;
-}
-
+// MercHud::UpdateStickShock
 void MercHud::UpdateStickShock()
 {
     if (static_cast<ASBasePawn *>(Pawn)->bStickyShocking) {
@@ -98,6 +56,7 @@ void MercHud::UpdateStickShock()
     }
 }
 
+// MercHud::UpdateExtinguisher
 bool MercHud::UpdateExtinguisher()
 {
     if (Hud->bProjection) {
@@ -129,6 +88,7 @@ bool MercHud::UpdateExtinguisher()
     return false;
 }
 
+// MercHud::UpdateMovement
 void MercHud::UpdateMovement()
 {
     if (Pawn->bIsCrouched) {
@@ -140,4 +100,66 @@ void MercHud::UpdateMovement()
         MoveMerc->SetFrame(0, 1);
         MoveMerc->SetPlaying(1);
     }
+}
+
+// MercHud::UpdateShutdown
+bool MercHud::UpdateShutdown()
+{
+    if (Hud->bShutDown) {
+        if (!ShutdownActive) {
+            ShutdownStart = INT(Controller->XLevel->TimeSeconds);
+            ShutdownActive = 1;
+            for (INT i = 0; i < Page->NumChildren(); ++i) {
+                MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Link.Area;
+                Area->SetFrame(10, 1);
+                Area->SetPlaying(1);
+            }
+        }
+        if (ShutdownStart + 12 < Controller->XLevel->TimeSeconds)
+            Hud->bShutDown = 0;
+        return true;
+    }
+    if (ShutdownActive) {
+        for (INT i = 0; i < Page->NumChildren(); ++i) {
+            MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Link.Area;
+            if (!Area->Playing && Area->GetFrame() < 40 && Area->GetFrame() > 10) {
+                Area->SetFrame(40, 1);
+                Area->SetPlaying(1);
+                ShutdownEnd = INT(Controller->XLevel->TimeSeconds);
+            }
+        }
+        if (ShutdownEnd + 2 < Controller->XLevel->TimeSeconds)
+            ShutdownActive = 0;
+    }
+    return false;
+}
+
+// MercHud::UpdatePerturbation
+bool MercHud::UpdatePerturbation()
+{
+    if (Hud->bPerturbation) {
+        if (!PerturbationActive) {
+            PerturbationActive = 1;
+            for (INT i = 0; i < Page->NumChildren(); ++i) {
+                MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Link.Area;
+                Area->SetFrame(60, 1);
+                Area->SetPlaying(1);
+            }
+            PlaySound(Hud->Snd_HudPerturbation);
+        }
+        if (Hud->HudPerturbationLength + Hud->TimetobeginPerturb < Controller->Level->TimeSeconds)
+            Hud->eventStopHudPerturbation();
+        return true;
+    }
+    if (PerturbationActive) {
+        PerturbationActive = 0;
+        for (INT i = 0; i < Page->NumChildren(); ++i) {
+            MgmArea *Area = static_cast<MgmAreaContent *>(Page->Children[i]->Content)->Link.Area;
+            Area->SetFrame(0, 1);
+            Area->SetPlaying(0);
+        }
+        if (Controller->XLevel->Engine->Audio)
+            Controller->XLevel->Engine->Audio->StopSound(0, Hud->Snd_HudPerturbation);
+    }
+    return false;
 }

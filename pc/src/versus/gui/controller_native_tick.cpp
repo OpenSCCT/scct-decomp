@@ -6,27 +6,12 @@
 #include "../core/name.h"
 #include "../engine/engine_globals.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
 
 typedef unsigned __int64 QWORD;
 
 struct FGuid;
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template<class T>
-class TArray : public FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
 
 class UCanvas;
 class UClass;

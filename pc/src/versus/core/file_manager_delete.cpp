@@ -3,6 +3,9 @@
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
 #include "windows_file_manager.h"
+#include "containers.h"
+#include "array_free.h"
+#include "array_assign.h"
 
 #define TEXT(s) L##s
 
@@ -15,52 +18,20 @@ inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }
 __declspec(noreturn) void FailAssert(const char *Expression);
 #define check(Expression) { if (0) FailAssert(#Expression); }
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
+inline FString &FString::operator*=(const TCHAR *Str)
+{
+    if (ArrayNum > 1 && (*this)(ArrayNum - 2) != '\\')
+        *this += TEXT("\\");
+    return *this += Str;
+}
 
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
+template<class T> inline TArray<T>::~TArray()
+{
+    check(ArrayNum >= 0);
+    Remove(0, ArrayNum);
+}
 
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    TArray(const TArray &Other);
-    ~TArray()
-    {
-        check(ArrayNum >= 0);
-        Remove(0, ArrayNum);
-    }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    const T &operator()(INT Index) const { return ((T *)Data)[Index]; }
-    inline void Remove(INT Index, INT Count = 1);
-    void Empty(INT Slack = 0);
-    TArray &operator=(const TArray &Other)
-    {
-        if (this != &Other) {
-            Empty(Other.ArrayNum);
-            for (INT i = 0; i < Other.ArrayNum; i++)
-                new (*this) T(Other(i));
-        }
-        return *this;
-    }
-};
-
-template<class T> void TArray<T>::Remove(INT Index, INT Count)
+template<class T> inline void TArray<T>::Remove(INT Index, INT Count)
 {
     for (INT i = Index; i < Index + Count; i++)
         (&(*this)(i))->~T();
@@ -79,27 +50,6 @@ template<class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? Data : TEXT(""); }
-    FString &operator+=(const TCHAR *Text);
-    FString &operator*=(const TCHAR *Text)
-    {
-        if (ArrayNum > 1 && Data[ArrayNum - 2] != '\\')
-            *this += TEXT("\\");
-        return *this += Text;
-    }
-    FString operator*(const TCHAR *Text) const;
-    FString operator*(const FString &Text) const;
-};
 
 // The path join operators, recorded from core/string_path_join.cpp.
 FString FString::operator*(const TCHAR *Text) const

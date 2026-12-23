@@ -1,5 +1,6 @@
 #include "../build.h"
 #include "native_properties.h"
+#include "../core/array_add_zeroed.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 static const DWORD CPF_CompactArray = 0x80000000;

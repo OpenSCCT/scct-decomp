@@ -2,25 +2,8 @@
 #include "misc.h"
 #include "archive.h"
 #include "file_manager.h"
+#include "array_empty.h"
 
-// FArray::Empty, whose out-of-line copy is recorded elsewhere; the linker inlines it here.
-inline void FArray::Empty(INT ElementSize, INT Slack)
-{
-    ArrayNum = 0;
-    if (Slack) {
-        if (ArrayMax != Slack) {
-            ArrayMax = Slack;
-            if (!Data)
-                Data = GMalloc->Malloc(ElementSize * Slack, L"FArray::Empty");
-            else
-                Data = GMalloc->Realloc(Data, ElementSize * Slack, L"FArray");
-        }
-    } else if (Data) {
-        GMalloc->Free(Data);
-        Data = 0;
-        ArrayMax = 0;
-    }
-}
 
 // appLoadFileToArray
 __declspec(noinline) UBOOL appLoadFileToArray(TArray<BYTE> &Result, const TCHAR *Filename,

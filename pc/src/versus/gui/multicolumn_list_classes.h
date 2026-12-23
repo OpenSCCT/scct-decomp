@@ -5,12 +5,7 @@
 #define VERSUS_GUI_MULTICOLUMN_LIST_CLASSES_H
 
 #include "../object/object_construction.h"
-
-// An array member of a script class. The compiler writes its destructor.
-template<class T> class TArrayNoInit : public TArray<T> {
-public:
-    TArrayNoInit() : TArray<T>(E_NoInit) {}
-};
+#include "../core/string_no_init.h"
 
 // GUI.GUI
 class UGUI : public UObject {

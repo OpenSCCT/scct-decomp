@@ -1,6 +1,6 @@
 // ubi_client_lobby_events.cpp -- the ubi.com client keeps the list of the lobbies
 //
-// Class, method and constant names are ours. The events are numbered: nothing names them.
+// Class, method and constant names are ours.
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client_events.h"
 #include "../ubi/array_inlines.h"
@@ -27,7 +27,7 @@ void FUbiClient::LobbyUpdated(INT A, const ANSICHAR *Name, INT GroupId, INT Lobb
         else
             appStrncpy((*Lobbies)(Index).Name, appFromAnsi(Name, 0), LOBBY_NAME_LENGTH);
         (*Lobbies)(Index).NumPlayers = NumPlayers;
-        bEvents[0] = 1;
+        bListChanged[UBILIST_Lobbies] = 1;
     }
 }
 
@@ -36,9 +36,9 @@ void FUbiClient::LobbyAdded(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyI
                             INT G, INT H, INT I, INT J, INT K, INT L, INT M, INT NumPlayers,
                             INT O)
 {
-    if (unk_828) {
-        unk_828 = 0;
-        unk_82c = 0;
+    if (bRefillLobbies) {
+        bRefillLobbies = 0;
+        bInRoom = 0;
         SwapLobbies();
         Lobbies->Empty(10);
     }
@@ -69,8 +69,8 @@ void FUbiClient::LobbyAdded(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyI
     }
     if (Index == Lobbies->Num()) {
         FArray *List = Lobbies;
-        INT New = List->Add(1, sizeof(FUbiLobby));
-        List->ZeroItems(New, 1, sizeof(FUbiLobby));
+        INT New = List->FArray::Add(1, sizeof(FUbiLobby));
+        ZeroItems(*List, New, 1, sizeof(FUbiLobby));
         Index = New;
         (*Lobbies)(Index).Rooms.Init();
     }
@@ -80,7 +80,7 @@ void FUbiClient::LobbyAdded(INT A, const ANSICHAR *Name, INT GroupId, INT LobbyI
     (*Lobbies)(Index).LobbyId = LobbyId;
     (*Lobbies)(Index).NumPlayers = NumPlayers;
     (*Lobbies)(Index).Rooms.RemoveAll();
-    bEvents[0] = 1;
+    bListChanged[UBILIST_Lobbies] = 1;
 }
 
 // Scaffolding for the link, not part of the unit.

@@ -15,48 +15,48 @@ INT __stdcall UnkFunc_10b357a0(void *CDKeyClient, INT Milliseconds);
 // FRoomPinger::Stop
 void FRoomPinger::Stop()
 {
-    unk_10 = 1;
+    bStopped = 1;
 }
 
 // FUbiClient::Tick
 void FUbiClient::Tick()
 {
-    if (unk_4b4) {
-        unk_4b4 = 0;
-        Owner->NotifyOnLineEvent(0xad);
+    if (bMessageOfTheDayReceived) {
+        bMessageOfTheDayReceived = 0;
+        Owner->NotifyOnLineEvent(EVTGS_MOTD_RECVD);
     }
     UnkFunc_10b3c900(UBI_TICK_TIME, UBI_TICK_LIMIT);
     UnkFunc_10b3ca70(UBI_TICK_TIME, UBI_TICK_LIMIT);
-    if (bEvents[0]) {
-        bEvents[0] = 0;
-        Owner->NotifyOnLineEvent(0x66);
+    if (bListChanged[UBILIST_Lobbies]) {
+        bListChanged[UBILIST_Lobbies] = 0;
+        Owner->NotifyOnLineEvent(EVTGS_LOBBY_LOBBYLISTUPDATED);
     }
-    if (bEvents[1]) {
-        bEvents[1] = 0;
-        Owner->NotifyOnLineEvent(0x67);
+    if (bListChanged[UBILIST_Rooms]) {
+        bListChanged[UBILIST_Rooms] = 0;
+        Owner->NotifyOnLineEvent(EVTGS_LOBBY_ROOMLISTUPDATED);
     }
-    if (bEvents[2]) {
-        bEvents[2] = 0;
-        Owner->NotifyOnLineEvent(0x68);
+    if (bListChanged[UBILIST_Players]) {
+        bListChanged[UBILIST_Players] = 0;
+        Owner->NotifyOnLineEvent(EVTGS_PLAYERS_LISTUPDATED);
     }
-    if (bEvents[3]) {
-        bEvents[3] = 0;
-        Owner->NotifyOnLineEvent(0x69);
+    if (bListChanged[UBILIST_Friends]) {
+        bListChanged[UBILIST_Friends] = 0;
+        Owner->NotifyOnLineEvent(EVTGS_FRIENDS_LISTUPDATED);
     }
-    if (bEvents[4]) {
-        bEvents[4] = 0;
-        Owner->NotifyOnLineEvent(0x6c);
+    if (bListChanged[UBILIST_BlackList]) {
+        bListChanged[UBILIST_BlackList] = 0;
+        Owner->NotifyOnLineEvent(EVTGS_BLACKLIST_LISTUPDATED);
     }
     if (CDKeyClient)
         UnkFunc_10b357a0(CDKeyClient, UBI_TICK_TIME);
-    if (LoginState == 5) {
+    if (LoginState == LOGIN_LoggedOn) {
         if (Services & 4)
             UnkFunc_10b3c9b0(UBI_TICK_TIME, UBI_TICK_LIMIT);
         if (Services & 8)
             UnkFunc_10b3cc80(UBI_TICK_TIME, UBI_TICK_LIMIT);
         if (Services & 0x10)
             UnkFunc_10b3cdc0(UBI_TICK_TIME, UBI_TICK_LIMIT);
-        if (State == 0) {
+        if (State == UBISTATE_None) {
             if (PingerState != 0)
                 Pinger.Restart();
             Pinger.Tick();

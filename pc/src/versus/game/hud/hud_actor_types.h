@@ -6,12 +6,13 @@
 
 #include "../../build.h"
 #include "../../math/core_math.h"
-#include "../../../unreal_containers.h"
+#include "../../core/containers.h"
 #include "../../core/exec.h"
 #include "../../core/unknown.h"
 #include "../../core/name.h"
 #include "../../core/output_device.h"
 #include "../../object/object.h"
+#include "../../sound/audio_subsystem.h"
 
 class UClass;
 class UFunction;
@@ -51,18 +52,6 @@ inline UBOOL UObject::IsA(UClass *Base) const
 {
     return (!Base || Class == Base) ? 1 : Class->PrimeProduct % Base->Prime == 0;
 }
-
-class UAudioSubsystem : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void StopSound(class AActor *Actor, USound *Sound);
-};
 
 class UEngine : public UObject {
 public:

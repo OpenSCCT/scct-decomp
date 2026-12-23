@@ -6,21 +6,15 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../actor/net_role.h"
+#include "../engine/url.h"
 
 typedef unsigned int UINT;
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscat(TCHAR* Dest, const TCHAR* Src);
 extern "C" __declspec(dllimport) UINT __cdecl wcslen(const TCHAR* Str);
 extern "C" void* __cdecl appMemcpy(void* Dest, const void* Src, INT Count);
-
-enum ENetRole
-{
-    ROLE_None = 0,
-    ROLE_DumbProxy = 1,
-    ROLE_SimulatedProxy = 2,
-    ROLE_AutonomousProxy = 3,
-    ROLE_Authority = 4,
-};
 
 enum ETraceFlags
 {
@@ -50,50 +44,6 @@ struct FCheckResult
         Actor = 0;
         Time = InTime;
     }
-};
-
-class FString
-{
-public:
-    TCHAR* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const TCHAR* In);
-    FString(const FString& Other);
-    ~FString();
-    FString& operator=(const TCHAR* Other);
-    FString& operator=(const FString& Other);
-
-    const TCHAR* operator*() const
-    {
-        return ArrayNum ? Data : L"";
-    }
-};
-
-template<class T>
-class TArray
-{
-public:
-    T* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T& operator()(INT i) { return Data[i]; }
-    const T& operator()(INT i) const { return Data[i]; }
-};
-
-struct FURL
-{
-    FString Protocol;      // 0x00
-    FString Host;          // 0x0c
-    INT Port;              // 0x18
-    FString Map;           // 0x1c
-    TArray<FString> Op;    // 0x28
-    FString Portal;        // 0x34
-    INT Valid;             // 0x40
 };
 
 class UClass;
@@ -219,7 +169,7 @@ public:
 
     ALevelInfo* GetLevelInfo() const
     {
-        return (ALevelInfo*)Actors.Data[0];
+        return (ALevelInfo*)Actors(0);
     }
 
     APlayerController* SpawnPlayActor(UPlayer* Player, ENetRole RemoteRole, const FURL& URL, FString& Error);
@@ -332,7 +282,7 @@ INT ULevel::CheckSlice(FVector& Adjusted, const FVector& Extent, INT& bKeepTryin
 // Scaffolding for the LTCG link (callees with custom calling conventions + drivers).
 FString& FString::operator=(const TCHAR* Other)
 {
-    if (Other != Data)
+    if (Other != (const TCHAR *)Data)
     {
         if (*Other == 0)
         {

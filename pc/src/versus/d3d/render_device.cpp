@@ -11,86 +11,21 @@
 #include "../core/app_cycles.h"
 #include "../math/core_math.h"
 #include "../render/render_globals.h"
+#include "../lib/directx/d3d8_device.h"
 
 typedef unsigned int UINT;
 typedef unsigned short WORD;
-typedef long HRESULT;
-typedef struct HWND__ *HWND;
 
 #define D3DERR_DEVICELOST       ((HRESULT)0x88760868L)
 #define D3DERR_DEVICENOTRESET   ((HRESULT)0x88760869L)
 #define D3DFMT_A8R8G8B8 21
 #define D3DFMT_X8R8G8B8 22
 #define D3DFMT_R5G6B5   23
-#define D3DLOCK_READONLY 0x10
 
 extern "C" __declspec(dllimport) INT __stdcall GetClientRect(HWND, RECT *);
 extern "C" __declspec(dllimport) void __stdcall Sleep(DWORD);
 
 DOUBLE appSeconds();
-
-struct D3DLOCKED_RECT { INT Pitch; void *pBits; };
-struct D3DSURFACE_DESC { INT Format; INT Type; DWORD Usage; INT Pool; UINT Size; INT MultiSampleType; UINT Width; UINT Height; };
-
-struct IDirect3DSurface8
-{
-    virtual HRESULT __stdcall QueryInterface(void *, void **) = 0;
-    virtual DWORD __stdcall AddRef() = 0;
-    virtual DWORD __stdcall Release() = 0;
-    virtual HRESULT __stdcall GetDevice(void **) = 0;
-    virtual HRESULT __stdcall SetPrivateData(void *, const void *, DWORD, DWORD) = 0;
-    virtual HRESULT __stdcall GetPrivateData(void *, void *, DWORD *) = 0;
-    virtual HRESULT __stdcall FreePrivateData(void *) = 0;
-    virtual HRESULT __stdcall GetContainer(void *, void **) = 0;
-    virtual HRESULT __stdcall GetDesc(D3DSURFACE_DESC *) = 0;
-    virtual HRESULT __stdcall LockRect(D3DLOCKED_RECT *, const RECT *, DWORD) = 0;
-    virtual HRESULT __stdcall UnlockRect() = 0;
-};
-
-struct IDirect3DDevice8
-{
-    virtual HRESULT __stdcall QueryInterface(void *, void **) = 0;
-    virtual DWORD __stdcall AddRef() = 0;
-    virtual DWORD __stdcall Release() = 0;
-    virtual HRESULT __stdcall TestCooperativeLevel() = 0;
-    virtual UINT __stdcall GetAvailableTextureMem() = 0;
-    virtual HRESULT __stdcall ResourceManagerDiscardBytes(DWORD) = 0;
-    virtual HRESULT __stdcall GetDirect3D(void **) = 0;
-    virtual HRESULT __stdcall GetDeviceCaps(void *) = 0;
-    virtual HRESULT __stdcall GetDisplayMode(void *) = 0;
-    virtual HRESULT __stdcall GetCreationParameters(void *) = 0;
-    virtual HRESULT __stdcall SetCursorProperties(UINT, UINT, void *) = 0;
-    virtual void __stdcall SetCursorPosition(UINT, UINT, DWORD) = 0;
-    virtual INT __stdcall ShowCursor(INT) = 0;
-    virtual HRESULT __stdcall CreateAdditionalSwapChain(void *, void **) = 0;
-    virtual HRESULT __stdcall Reset(void *) = 0;
-    virtual HRESULT __stdcall Present(const RECT *, const RECT *, HWND, const void *) = 0;
-    virtual HRESULT __stdcall GetBackBuffer(UINT, INT, IDirect3DSurface8 **) = 0;
-    virtual HRESULT __stdcall GetRasterStatus(void *) = 0;
-    virtual void __stdcall SetGammaRamp(DWORD, const void *) = 0;
-    virtual void __stdcall GetGammaRamp(void *) = 0;
-    virtual HRESULT __stdcall CreateTexture() = 0;
-    virtual HRESULT __stdcall CreateVolumeTexture() = 0;
-    virtual HRESULT __stdcall CreateCubeTexture() = 0;
-    virtual HRESULT __stdcall CreateVertexBuffer() = 0;
-    virtual HRESULT __stdcall CreateIndexBuffer() = 0;
-    virtual HRESULT __stdcall CreateRenderTarget() = 0;
-    virtual HRESULT __stdcall CreateDepthStencilSurface() = 0;
-    virtual HRESULT __stdcall CreateImageSurface() = 0;
-    virtual HRESULT __stdcall CopyRects() = 0;
-    virtual HRESULT __stdcall UpdateTexture() = 0;
-    virtual HRESULT __stdcall GetFrontBuffer(IDirect3DSurface8 *) = 0;
-    virtual HRESULT __stdcall SetRenderTarget(IDirect3DSurface8 *, IDirect3DSurface8 *) = 0;
-    virtual HRESULT __stdcall GetRenderTarget(IDirect3DSurface8 **) = 0;
-    virtual HRESULT __stdcall GetDepthStencilSurface(IDirect3DSurface8 **) = 0;
-    virtual HRESULT __stdcall BeginScene() = 0;
-    virtual HRESULT __stdcall EndScene() = 0;
-    virtual HRESULT __stdcall Clear() = 0;
-    virtual HRESULT __stdcall SetTransform() = 0;
-    virtual HRESULT __stdcall GetTransform() = 0;
-    virtual HRESULT __stdcall MultiplyTransform() = 0;
-    virtual HRESULT __stdcall SetViewport(const D3DVIEWPORT8 *) = 0;
-};
 
 class UViewport
 {
@@ -309,7 +244,7 @@ void UD3DRenderDevice::ReadPixels(UViewport *Viewport, FColor *Pixels)
     D3DSURFACE_DESC Desc;
     D3DLOCKED_RECT LockedRect;
 
-    Direct3DDevice->GetBackBuffer(0, 0, &BackBuffer);
+    Direct3DDevice->GetBackBuffer(0, D3DBACKBUFFER_TYPE_MONO, &BackBuffer);
     BackBuffer->GetDesc(&Desc);
 
     if (Viewport && Pixels)

@@ -2,19 +2,10 @@
 #include "../core/archive_bytes.h"
 #include "../object/native_properties.h"
 #include "../object/object_flags.h"
+#include "static_mesh_records.h"
+#include "../level/primitive.h"
 
 class UMaterial : public UObject { public: static UClass PrivateStaticClass; };
-
-struct FStaticMeshMaterial {
-    UMaterial *Material;
-    UBOOL EnableCollision;
-    INT unk_8;
-};
-
-class UPrimitive : public UObject {
-public:
-    BYTE unk_28[0x28];
-};
 
 class UStaticMesh : public UPrimitive {
 public:
@@ -28,7 +19,7 @@ public:
 };
 
 template<class T> inline void *operator new (unsigned int, TArray<T> &Array) {
-    INT Index = Array.Add(1, sizeof(T));
+    INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
 

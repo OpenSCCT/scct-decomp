@@ -1,6 +1,7 @@
 // emitter_tick.cpp -- advancing an emitter actor and the particle emitters it holds
 #include "../build.h"
 #include "../object/object_unmerged.h"
+#include "../core/containers.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -17,16 +18,6 @@ struct FVector {
     FVector() {}
     FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
     FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-};
-
-template<class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
 };
 
 // A random range. This build stores the upper bound first.

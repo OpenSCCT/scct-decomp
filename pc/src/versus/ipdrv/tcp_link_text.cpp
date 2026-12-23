@@ -137,7 +137,7 @@ void ATcpLink::execSendText(FFrame &Stack, RESULT_DECL)
             Str += L"\r\n";
         const ANSICHAR *Text = TCHAR_TO_ANSI(*Str);
         INT Count = strlen(Text);
-        INT Index = SendFIFO.Add(Count, sizeof(BYTE));
+        INT Index = SendFIFO.FArray::Add(Count, sizeof(BYTE));
         appMemcpy(&SendFIFO(Index), Text, Count);
         *(INT *)Result = Count;
         FlushSendBuffer();

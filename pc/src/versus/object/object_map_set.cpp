@@ -3,6 +3,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "object.h"
+#include "../core/containers.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -10,13 +11,6 @@ inline DWORD GetTypeHash(const UObject *Object)
 {
     return Object ? Object->GetIndex() : 0;
 }
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 // The map's value: two words whose meaning is not known.
 struct FUnnamedValue_1f940 {

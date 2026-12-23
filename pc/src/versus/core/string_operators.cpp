@@ -1,21 +1,14 @@
 #include "../build.h"
 #include "memory_allocator.h"
+#include "containers.h"
 
 typedef struct HWND__ *HWND;
 extern "C" __declspec(dllimport) size_t __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString &operator=(const TCHAR *Other);
-};
-
 FString &FString::operator=(const TCHAR *Other)
 {
-    if (Other != Data) {
+    if (Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) {
                 ArrayNum = 0;

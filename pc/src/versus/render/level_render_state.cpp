@@ -1,12 +1,10 @@
-// w4_item_0066.cpp -- Versus RVA 0x138f90 and 0x138fb0
-//
-// Neutral class/function names are used because retail symbols are not present.
+// level_render_state.cpp -- render resources, light tests and bounds of what a level draws. The
+// class and function names are invented.
 
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 
-// Neutral name for the 8-byte element with non-trivial ctor/dtor at +0x24 of UnnamedStruct_138f90.
 struct UnnamedElem_138f90 {
     DWORD unk_00;
     DWORD unk_04;
@@ -15,7 +13,6 @@ struct UnnamedElem_138f90 {
     ~UnnamedElem_138f90();
 };
 
-// Neutral name for the 0x298-byte structure constructed at RVA 0x138f90.
 struct UnnamedStruct_138f90 {
     BYTE unk_00[0x24];
     UnnamedElem_138f90 Elements[64];
@@ -24,8 +21,6 @@ struct UnnamedStruct_138f90 {
     UnnamedStruct_138f90();
 };
 
-// Neutral name for the structure whose bounding box (+0x90..+0xa4) and sphere (+0xa8..+0xb4)
-// are compared against a view origin at RVA 0x138fb0.
 struct UnnamedBounds_138fb0 {
     BYTE unk_00[0x90];
     FVector BoxMin;
@@ -33,12 +28,12 @@ struct UnnamedBounds_138fb0 {
     FSphere BoundingSphere;
 };
 
-// RVA 0x138f90: default constructor initializing Elements[64] via eh_vector_constructor_iterator.
+// default constructor initializing Elements[64] via eh_vector_constructor_iterator.
 UnnamedStruct_138f90::UnnamedStruct_138f90()
 {
 }
 
-// RVA 0x138fb0: compare two bounded objects against ViewOrigin along the thinnest box axis.
+// compare two bounded objects against ViewOrigin along the thinnest box axis.
 UBOOL CompareBounds_138fb0(
     const UnnamedBounds_138fb0 *A,
     const UnnamedBounds_138fb0 *B,
@@ -123,7 +118,7 @@ UBOOL CompareBounds_138fb0(
     }
 }
 
-// Scaffolding for the LTCG link, not part of the unit.
+// Scaffolding for the link, not part of the unit.
 inline void *__cdecl operator new(unsigned int, void *Ptr) { return Ptr; }
 void *AllocMem_138f90(int Size);
 void UseObj_138f90(UnnamedStruct_138f90 *P, void *Owner);

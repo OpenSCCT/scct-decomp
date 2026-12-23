@@ -2,7 +2,7 @@
 #define VERSUS_D3D_VERTEX_STREAM_H
 
 #include "d3d_render_device.h"
-#include "../lib/directx/d3d8_interfaces.h"
+#include "../lib/directx/d3d8_device.h"
 
 typedef unsigned __int64 QWORD;
 class FVertexStream;

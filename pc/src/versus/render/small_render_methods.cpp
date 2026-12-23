@@ -4,6 +4,7 @@
 #include "../object/object_unmerged.h"
 #include "../core/archive.h"
 #include "../math/core_math.h"
+#include "../level/primitive.h"
 
 // The root's Serialize, which every class calls first (RVA 0x15f50).
 class USerializedObject : public UObject {
@@ -36,15 +37,6 @@ public:
 
 class AActor;
 
-class UPrimitive : public UObject {
-public:
-    virtual void PointCheck();
-    virtual void LineCheck();
-    virtual void VirtualSlot24();
-    virtual void GetRenderBoundingSphere();
-    virtual FBox GetRenderBoundingBox(const AActor *Owner); // slot 26, vtable offset +0x68
-};
-
 class UMeshInstance : public UObject {
 public:
     virtual void PointCheck();
@@ -75,7 +67,7 @@ public:
 // UMeshInstance::GetRenderBoundingBox
 FBox UMeshInstance::GetRenderBoundingBox(const AActor *Owner)
 {
-    return GetMesh()->GetRenderBoundingBox(Owner);
+    return GetMesh()->GetCollisionBoundingBox(Owner);
 }
 
 // UVertexStreamBase::Serialize

@@ -36,7 +36,7 @@ void CMsgQueue::Clear()
 
 // FAKEMATCH: the original is CMsgQueue::Take, which stands here in the image and owns a
 // clDataList. The compiler lays out the first function of a file that destroys them differently
-// from all later ones. This empty one takes that place. No unit is recorded from it.
+// from all later ones. This empty one takes that place.
 void UseDataLists()
 {
     clDataList First;
@@ -51,10 +51,12 @@ unsigned short CMsgQueue::GetFirstType()
     unsigned short AnsweredType = 0;
 
     if ( WaitForSingleObject( Mutex, WAIT_FOREVER ) == 0 ) {
-        if ( Messages.begin() != Messages.end() ) {
-            CCurMessage* Message = *Messages.begin();
+        ExtAlloc::list<CCurMessage*>::iterator It = Messages.begin();
 
-            if ( Message->Type == MESSAGE_LOBBY_SERVER || Message->Type == MESSAGE_LOBBY ) {
+        if ( It != Messages.end() ) {
+            CCurMessage* Message = *It;
+
+            if ( Message->Type == MESSAGE_LOBBY || Message->Type == MESSAGE_SERVICE ) {
                 Message->Data->GetNumber( &LobbyType, 0 );
                 if ( LobbyType == MESSAGE_SUCCESS || LobbyType == MESSAGE_FAILURE ) {
                     clDataList Answer;

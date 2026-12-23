@@ -14,6 +14,7 @@
 #include "../math/fast_math_tables.h"
 #include "../math/core_math.h"
 #include "field.h"
+#include "../actor/actor_types.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -36,13 +37,6 @@ __declspec(noinline) BYTE appCeilLogTwo(DWORD Arg)
 template<class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 template<class T> inline T Clamp(const T X, const T Min, const T Max) { return X < Min ? Min : X < Max ? X : Max; }
-
-struct FCompressedPosition
-{
-    FVector Location;
-    FRotator Rotation;
-    FVector Velocity;
-};
 
 class UClass;
 class UStruct;

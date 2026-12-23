@@ -61,8 +61,8 @@ void AseReportPlayers()
         ANSICHAR Score[64];
         Ping[0] = 0;
         const TCHAR *Name = GSocketClient->Players(i).Name;
-        if (GSocketClient->Players(i).unk_70 != UNKNOWN_PING)
-            sprintf(Ping, "%d", GSocketClient->Players(i).unk_70);
+        if (GSocketClient->Players(i).Ping != UNKNOWN_PING)
+            sprintf(Ping, "%d", GSocketClient->Players(i).Ping);
         DOUBLE Seconds = Now - GSocketClient->Players(i).JoinTime;
         DOUBLE Hours = floor(Seconds * (1.0 / 3600.0));
         Seconds -= Hours * 3600.0;

@@ -12,7 +12,14 @@
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "object.h"
-
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_realloc.h"
+#include "../core/array_shrink.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_shrink_items.h"
+#include "../core/array_count.h"
 
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 inline void* operator new(unsigned int Size, const TCHAR* Tag) { return GMalloc->Malloc(Size, Tag); }
@@ -25,79 +32,32 @@ inline void operator delete[](void* Ptr) { GMalloc->Free(Ptr); }
 
 inline DWORD GetTypeHash(const UObject* A) { return A ? A->GetIndex() : 0; }
 
-class FArray
+template<class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
 {
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);                 // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);              // RVA 0x4550
-    void Remove(INT Index, INT Count, INT ElementSize);  // RVA 0x119c0
-    void Realloc(INT ElementSize) { Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray"); }
-    void Shrink(INT ElementSize)
-    {
-        if (ArrayMax != ArrayNum)
-        {
-            ArrayMax = ArrayNum;
-            Realloc(ElementSize);
-        }
-    }
-};
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~T();
+    FArray::Empty(sizeof(T), Slack);
+}
 
-template<class T> class TArray : public FArray
+template<class T> inline FArchive& operator<<(FArchive& Ar, TArray<T>& A)
 {
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    T& operator()(INT i) { return ((T*)Data)[i]; }
-    const T& operator()(INT i) const { return ((T*)Data)[i]; }
-    void Remove(INT Index, INT Count = 1)
+    A.CountBytes(Ar);
+    if (Ar.IsLoading())
     {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
+        INT NewNum;
+        Ar << AR_INDEX(NewNum);
+        A.Empty(NewNum);
+        for (INT i = 0; i < NewNum; i++)
+            Ar << *new(A) T;
     }
-    // RVA 0x5ad30 for the entries (this in ESI). Retail calls it out of line
-    // there; noinline reproduces that.
-    __declspec(noinline) void Empty(INT Slack = 0)
+    else
     {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
+        Ar << AR_INDEX(A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
     }
-    void Shrink() { FArray::Shrink(sizeof(T)); }
-    TArray& operator=(const TArray& Other);
-    void CountBytes(FArchive& Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    friend FArchive& operator<<(FArchive& Ar, TArray& A)
-    {
-        A.CountBytes(Ar);
-        if (Ar.IsLoading())
-        {
-            INT NewNum;
-            Ar << AR_INDEX(NewNum);
-            A.Empty(NewNum);
-            for (INT i = 0; i < NewNum; i++)
-                Ar << *new(A) T;
-        }
-        else
-        {
-            Ar << AR_INDEX(A.ArrayNum);
-            for (INT i = 0; i < A.ArrayNum; i++)
-                Ar << A(i);
-        }
-        return Ar;
-    }
-};
+    return Ar;
+}
 
 template<class T> inline void* operator new(unsigned int, TArray<T>& Array)
 {
@@ -231,14 +191,6 @@ struct FUnnamedValue_2c
 };
 // The +0x34 map stores only its keys; the values are rebuilt at run time.
 inline FArchive& operator<<(FArchive& Ar, FUnnamedValue_2c*&) { return Ar; }
-
-class FString : public FArray
-{
-public:
-    FString() {}
-    FString(const FString& Other);   // RVA 0x4640
-    ~FString();                      // RVA 0x48b0
-};
 
 // 0x44-byte entry of the +0x28 array (name not recovered).
 struct FGuidLike { INT A, B, C, D; };

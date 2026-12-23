@@ -1,14 +1,11 @@
 // interaction_manager_link.cpp -- the list operations of ASInteractionManager, linked
 // in as context for the native that calls them. noinline stands for the callers this link lacks.
 #include "../mission/mission_types.h"
+#include "interaction_event_parms.h"
 
 class UViewport : public UObject {
 public:
     static UClass PrivateStaticClass;
-};
-
-struct ASInteractObject_eventSetFocus_Parms {
-    UBOOL Focus;
 };
 
 struct ASInteractionManager_eventEv_AddObjetOnClient_Parms {
@@ -19,7 +16,7 @@ struct ASInteractionManager_eventEv_AddObjetOnClient_Parms {
 inline void eventSetFocus(ASInteractObject *Object, UBOOL Focus)
 {
     ASInteractObject_eventSetFocus_Parms Parms;
-    Parms.Focus = Focus;
+    Parms.Activate = Focus;
     Object->ProcessEvent(Object->FindFunctionChecked(NAME_SetFocus, 0), &Parms, 0);
 }
 

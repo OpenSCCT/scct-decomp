@@ -1,13 +1,7 @@
 // mipmap_destructor.cpp -- FMipmap::~FMipmap
 #include "../static_mesh/static_mesh_arrays.h"
 #include "../core/lazy_archive.h"
-
-template <> class TLazyArray<BYTE> : public FLazyLoader, public TArray<BYTE> {
-public:
-    void Load();
-    void Unload();
-    ~TLazyArray();                      // 0xa8df0
-};
+#include "../core/lazy_array.h"
 
 struct FMipmapBase {
     BYTE *DataPtr;

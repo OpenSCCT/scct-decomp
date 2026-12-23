@@ -6,31 +6,12 @@
 #include "../core/archive.h"
 #include "core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
 #define INDEX_NONE -1
-
-class FArray
-{
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    INT Num() const { return ArrayNum; }
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    TArray() : FArray() {}
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
 
 inline DWORD GetTypeHash(const UObject *A) { return A ? A->GetIndex() : 0; }
 

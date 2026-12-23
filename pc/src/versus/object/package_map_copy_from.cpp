@@ -1,31 +1,9 @@
 // Work item 0243: Versus RVA 0x5a0a0-0x5a2fa. LTCG object (VC7.0 /GL).
 #include "../build.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Empty(INT ElementSize, INT Slack);
-    INT Add(INT Count, INT ElementSize);
-};
-
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const FString &Other);
-    ~FString();
-    FString &operator=(const TCHAR *Other);  // RVA 0x4750, defined below
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
 
 extern "C" unsigned int wcslen(const TCHAR *);
 
@@ -33,7 +11,7 @@ extern "C" unsigned int wcslen(const TCHAR *);
 // its retail register convention).
 FString &FString::operator=(const TCHAR *Other)
 {
-    if (Other != Data) {
+    if (Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) { ArrayNum = 0; ArrayMax = 0; GMalloc->Free(Data); Data = 0; }
         } else {
@@ -194,7 +172,7 @@ struct FIntArray_5a260 : public FArray
     {
         if (this != &Other)
         {
-            Empty(sizeof(INT), Other.ArrayNum);
+            FArray::Empty(sizeof(INT), Other.ArrayNum);
             appMemcpy(Data, Other.Data, Other.ArrayNum * sizeof(INT));
             ArrayNum = Other.ArrayNum;
         }

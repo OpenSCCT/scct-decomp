@@ -118,6 +118,8 @@ struct FGlobalMath {
 extern FGlobalMath GMath;
 
 #include "../math/asm_transform_point.h"
+#include "../core/containers.h"
+#include "../sound/audio_subsystem.h"
 
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
@@ -139,16 +141,6 @@ extern const FVector &GMath_UnitY;
 extern const FVector &GMath_UnitZ;
 extern FVector *GMath_ZeroPtr;
 extern FVector *GHSVWhite;
-
-template<class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-};
 
 // An array without its capacity.
 template<class T> class TCompactArray {
@@ -267,20 +259,6 @@ struct FCheckResult {
     FVector Location;
     FVector Normal;
     BYTE unk_20[0x38 - 0x20];
-};
-
-class UAudioSubsystem : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    // slot 28
-    virtual UBOOL PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,
-                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, INT Flags,
-                            FLOAT FadeDuration, FLOAT Priority, INT Bone);
 };
 
 class UEngine : public UObject {

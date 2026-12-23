@@ -7,6 +7,7 @@
 #define VERSUS_ENGINE_INTERACTION_SCENE_H
 
 #include "../game/hud/hud_drawing_layout.h"
+#include "interactions.h"
 
 class FRenderInterface;
 
@@ -88,21 +89,6 @@ class UClient : public UObject {
 public:
     BYTE                unk_28[0x4];
     TArray<UViewport *> Viewports;      // +0x2c
-};
-
-class UInteractionMaster : public UObject {
-public:
-    UClient *Client;                    // +0x28
-};
-
-// Engine.Interaction.
-class UInteraction : public UObject {
-public:
-    BYTE                unk_28[0x4];
-    UViewport          *ViewportOwner;  // +0x2c
-    UInteractionMaster *Master;         // +0x30
-
-    DECLARE_NATIVE(execWorldToScreen)
 };
 
 #endif // VERSUS_INTERACTION_SCENE_H

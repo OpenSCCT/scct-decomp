@@ -2,19 +2,10 @@
 #include "../build.h"
 #include "object_unmerged.h"
 #include "../core/archive.h"
+#include "../core/containers.h"
 
 enum EInternal { EC_Internal };
 inline void *operator new(unsigned int, EInternal *Memory) { return Memory; }
-
-// An array that starts empty.
-template<class T> class TArray {
-public:
-    TArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-
-    T   *Data;
-    INT  ArrayNum;
-    INT  ArrayMax;
-};
 
 // The constructor is a unit of object/linker_constructors.cpp.
 class ULinker : public UObject {

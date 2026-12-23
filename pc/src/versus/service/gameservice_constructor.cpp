@@ -1,6 +1,7 @@
 // gameservice_constructor.cpp -- UGameServiceSubsystem::UGameServiceSubsystem
 #include "gameservice_match.h"
 #include "../ubi/ubi_globals.h"
+#include "../object/subsystem_construct.h"
 
 #define GAME_VERSION 1.2f
 #define MAX_RESULTS 4
@@ -13,15 +14,15 @@ BYTE __stdcall UnkFunc_10b6ea00(const ANSICHAR *Host);
 UGameServiceSubsystem::UGameServiceSubsystem()
 :   Client(0)
 ,   CurrentAccount(-1)
-,   unk_44(-1)
+,   ConnectResult(CONNECT_NoNews)
 ,   Matches(0)
 ,   GameInfo(0)
 ,   PlayerCount(0)
 ,   ResultsTimeout(GNever)
-,   unk_94(0)
-,   unk_98(2)
-,   unk_9c(0)
-,   unk_9d(0)
+,   SessionQuery(0)
+,   TickPhase(TICKPHASE_Outside)
+,   bStopAfterTick(0)
+,   bConnectionLost(0)
 {
     UnkFunc_10b6ea00(0);
     Results.Empty(MAX_RESULTS);

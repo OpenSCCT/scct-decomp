@@ -9,9 +9,9 @@
 #include "../core/exec.h"
 #include "../core/core_globals.h"
 #include "../core/output_device.h"
+#include "input_keys.h"
+#include "../object/subsystem.h"
 
-enum EInputKey { IK_None = 0, IK_MAX = 255 };
-enum EInputAction { IST_None = 0, IST_Press = 1, IST_Hold = 2, IST_Release = 3 };
 enum { CPF_Input = 0x4 };
 
 class UInput;
@@ -102,39 +102,8 @@ public:
 
 #include "input_alias.h"
 
-// UInput's object base. The UObject of object/class_core.h declares virtual functions that belong
-// to its fields too, which would move UInput's own slots.
-class USubsystem {
-public:
-    virtual ~USubsystem();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Destroy();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-
-    INT unk_4[9];
-};
-
 class UInput : public USubsystem, public FExec {
 public:
-    virtual void Virtual22();
     virtual void Init(UViewport *InViewport);
     virtual UBOOL PreProcess(EInputKey Key, EInputAction State, FLOAT Delta);
     virtual UBOOL Process(FOutputDevice &Ar, EInputKey Key, EInputAction State, FLOAT Delta);

@@ -1,4 +1,5 @@
 // skeletal_pose.cpp -- posing a whole skeleton from one motion chunk
+#include "../core/array_clear_plain.h"
 #include "../math/quat_coords.h"
 
 // ComposeBonePose (descriptive name): samples every bone of Chunk at Time, composes the bones

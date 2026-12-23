@@ -97,6 +97,7 @@ class UModel : public UPrimitive {
 public:
     virtual ~UModel();
 
+    class UPolys *Polys;
     TTransArray<FModelRecord_5c> unk_54;
     TTransArray<FElement_2> unk_64;
     TTransArray<FVector> unk_74;

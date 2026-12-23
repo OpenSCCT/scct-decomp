@@ -1,9 +1,12 @@
+// hud_sticky_camera_resources.cpp -- the page of a sticky camera: the controls it looks up
+
 #include "../build.h"
 #include "../game/pawn/pawn_action_events.h"
 #include "../game/mission/persistent_data.h"
 #include "mgm_device_pages.h"
 #include "mgm_bindings.h"
 
+// StickyCameraHudPage::InitResources
 void StickyCameraHudPage::InitResources()
 {
     APlayerController *Player = GetMgmPlayerController();

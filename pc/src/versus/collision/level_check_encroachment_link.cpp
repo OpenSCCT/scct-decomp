@@ -3,6 +3,7 @@
 // The link takes register conventions, and what a call leaves alone, from these bodies.
 #include "level_encroachment_layout.h"
 #include "../math/core_math.h"
+#include "../actor/event_parms.h"
 
 // AActor::LocalToWorld (0x9e5b0)
 FMatrix &AActor::LocalToWorld(FMatrix &Result) const
@@ -88,11 +89,6 @@ void AActor::eventEncroachedBy(AActor *Other)
         ProcessEvent(FindFunctionChecked(NAME_EncroachedBy), &Parms);
     }
 }
-
-struct AActor_eventEncroachingOn_Parms {
-    AActor  *Other;
-    BITFIELD ReturnValue;
-};
 
 // The script event EncroachingOn (0x11dc50).
 UBOOL AActor::eventEncroachingOn(AActor *Other)

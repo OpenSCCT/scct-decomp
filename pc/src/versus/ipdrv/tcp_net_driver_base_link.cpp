@@ -3,6 +3,7 @@
 // Never a unit of its own. The body is given so that the link chooses the convention, `this` on
 // the stack as in retail (0xee520).
 #include "ipdrv_net_classes.h"
+#include "../object/subsystem_construct.h"
 
 void NetPart(void *Part);
 

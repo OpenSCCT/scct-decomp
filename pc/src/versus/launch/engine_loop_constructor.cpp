@@ -9,6 +9,19 @@
 #include "../core/core_globals.h"
 #include "../window/window_globals.h"
 #include "../core/app_cycles.h"
+#include "../core/containers.h"
+#include "../core/array_realloc.h"
+
+// Adds one item in line, where the other callers of FArray::Add keep the call.
+template<class T> inline INT AddOne(TArray<T> &Array)
+{
+    INT Index = Array.ArrayNum;
+    if ((Array.ArrayNum += 1) > Array.ArrayMax) {
+        Array.ArrayMax = Array.ArrayNum + 3 * Array.ArrayNum / 8 + 32;
+        Array.Realloc(sizeof(T));
+    }
+    return Index;
+}
 
 typedef void *HANDLE;
 
@@ -19,59 +32,14 @@ extern "C" __declspec(dllimport) INT __cdecl _wtoi(const TCHAR *Text);
 extern "C" __declspec(dllimport) INT __cdecl _wcsnicmp(const TCHAR *First, const TCHAR *Second,
                                                        unsigned int Count);
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();                                              // 0x45d0
-    INT Add(INT Count, INT ElementSize);                    // 0x44e0
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void Realloc(INT ElementSize)
-    {
-        if (Data == 0)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-};
-
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray();
-
-    INT Add(INT Count) { return FArray::Add(Count, sizeof(T)); }
-
-    INT AddOne()
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += 1) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            Realloc(sizeof(T));
-        }
-        return Index;
-    }
-
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
 template<class T> TArray<T>::~TArray()
 {
-    Remove(0, ArrayNum, sizeof(T));
+    FArray::Remove(0, ArrayNum, sizeof(T));
 }
-
-class FString : public TArray<TCHAR> {
-public:
-    FString(const TCHAR *In);                               // 0x46c0
-};
 
 template<class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
-    INT Index = Array.AddOne();
+    INT Index = AddOne(Array);
     return &Array(Index);
 }
 

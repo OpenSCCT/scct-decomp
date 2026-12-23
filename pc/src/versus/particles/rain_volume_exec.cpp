@@ -16,6 +16,11 @@
 #include "../math/core_math.h"
 #include "../object/cache_ids.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
+#include "../object/subsystem.h"
+#include "../object/system_object.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -30,41 +35,22 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray
+template<class T> inline FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Add(INT Count, INT ElementSize);        // 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
-
-    friend FArchive &operator<<(FArchive &Ar, TArray &A)
-    {
-        A.CountBytes(Ar);
-        if (Ar.IsLoading()) {
-            INT NewNum;
-            Ar << AR_INDEX(NewNum);
-            A.Empty(NewNum);
-            for (INT i = 0; i < NewNum; i++)
-                Ar << *new(&((T *)A.Data)[A.Add(1, sizeof(T))]) T;
-        } else {
-            Ar << AR_INDEX(A.ArrayNum);
-            for (INT i = 0; i < A.ArrayNum; i++)
-                Ar << A(i);
-        }
-        return Ar;
+    A.CountBytes(Ar);
+    if (Ar.IsLoading()) {
+        INT NewNum;
+        Ar << AR_INDEX(NewNum);
+        A.Empty(NewNum);
+        for (INT i = 0; i < NewNum; i++)
+            Ar << *new(&((T *)A.Data)[A.FArray::Add(1, sizeof(T))]) T;
+    } else {
+        Ar << AR_INDEX(A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
     }
-};
+    return Ar;
+}
 
 inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
@@ -85,13 +71,10 @@ struct FRainDrop
     FLOAT Param1;
 };
 
-class USubsystem : public UObject, public FExec
+class UEngine : public USubsystem, public FExec
 {
 };
-class UEngine : public USubsystem
-{
-};
-extern USubsystem *GSys;
+extern USystem *GSys;
 
 class ULevel : public UObject
 {

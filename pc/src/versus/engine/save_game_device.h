@@ -11,6 +11,11 @@
 #include "../core/exec.h"
 #include "../core/file_manager.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_add.h"
+#include "../core/array_realloc.h"
+#include "../core/array_remove.h"
+#include "../object/subsystem.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -22,48 +27,6 @@ __declspec(dllimport) int __cdecl wcscmp(const TCHAR *A, const TCHAR *B);
 __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 }
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            Realloc(ElementSize);
-        }
-        return Index;
-    }
-    void Realloc(INT ElementSize)
-    {
-        Data = !Data ? GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add")
-                     : GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    void Empty(INT ElementSize, INT Slack);
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray();
-
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    void Empty(INT Slack = 0);
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
 
 template <class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
 {
@@ -78,17 +41,6 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     return &Array(Index);
 }
 
-class FString : public FArray {
-public:
-    FString() {}
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator+=(const TCHAR *Str);
-
-    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
-};
-
 struct FPlatformInfo {
     INT unk_0[13];
     FString unk_34;
@@ -96,14 +48,6 @@ struct FPlatformInfo {
 extern FPlatformInfo *GPlatformInfo;
 
 class UClass;
-
-
-class USubsystem : public UObject {
-public:
-    USubsystem() {}
-    virtual ~USubsystem();
-    virtual void Tick(FLOAT DeltaTime);
-};
 
 enum EProfileOperation {
     PROFILE_GetList = 1,

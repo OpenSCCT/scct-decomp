@@ -2,8 +2,7 @@
 #include "property_items.h"
 #include "terminal.h"
 
-// WTerminal::SelectTyping: selects what has been typed since the last line. The name is ours;
-// noinline stands for the callers this link does not have.
+// WTerminal::SelectTyping: selects what has been typed since the last line. The name is ours.
 __declspec(noinline) void WTerminal::SelectTyping()
 {
     INT Length = Display.GetLength();

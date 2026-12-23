@@ -11,6 +11,22 @@
 #include "timing.h"
 #include "../classes/object_globals.h"
 #include "windows_system_types.h"
+#include "containers.h"
+#include "array_free.h"
+#include "array_destroy.h"
+#include "string_free.h"
+#include "string_empty.h"
+
+// The destructors are inline, so the unoptimised function in this file still keeps a frame slot for
+// each of their locals at every call, the pointer of this element loop among them.
+template<class T> inline void TArray<T>::Remove(INT Index, INT Count)
+{
+    for (INT i = Index; i < Index + Count; i++) {
+        T *Item = &(*this)(i);
+        Item->~T();
+    }
+    FArray::Remove(Index, Count, sizeof(T));
+}
 
 #define NULL 0
 typedef void *HANDLE;
@@ -34,62 +50,6 @@ __declspec(dllimport) void __cdecl srand(DWORD Seed);
 __declspec(dllimport) INT __cdecl time(INT *Time);
 __declspec(dllimport) DOUBLE __cdecl floor(DOUBLE Value);
 }
-
-// FArray, TArray and FString: the destructors below are the ones retail keeps out of line at 0x48b0
-// and 0xc4e0, byte for byte. They are inline, so the unoptimised function in this file still keeps
-// a frame slot for each of their locals at every call. Retail has room for three words a call,
-// which the element loop of TArray::Remove fills. The names of those locals are ours.
-class FArray {
-public:
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T>
-class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-
-    void Remove(INT Index, INT Count)
-    {
-        INT End = Index + Count;
-        for (INT i = Index; i < End; i++) {
-            T *Item = &(*this)(i);
-            Item->~T();
-        }
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    ~FString() { Empty(); }
-    const TCHAR *operator*() const;
-    static FString Printf(const TCHAR *Format, ...);
-};
 
 class UObject;
 

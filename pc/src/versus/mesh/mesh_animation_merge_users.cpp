@@ -3,11 +3,7 @@
 // too, which holds it to the ordinary convention of a member. Not part of a unit.
 #include "../build.h"
 #include "../object/object_unmerged.h"
-
-template<class T> class TArray {
-public:
-    ~TArray();
-};
+#include "../core/containers.h"
 
 void ReleaseArray(TArray<INT> *Array)
 {

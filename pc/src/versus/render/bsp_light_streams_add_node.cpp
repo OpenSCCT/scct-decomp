@@ -1,27 +1,14 @@
-// w4_item_0094.cpp -- Versus RVA 0x14e680-0x14e6b5 (1 function, 53 bytes).
-// 0x14e680: UnnamedBspNodeList_14e680::AddNode (class and method names not
+// bsp_light_streams_add_node.cpp -- FBspDrawList::AddNode (class and method names not
 // independently evidenced; appends a BSP node index and its triangle count).
 
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/integer_types.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
 
 #define INDEX_NONE -1
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-// FBspNode (0x5c bytes; layout from published level/model_get_box_leaves.cpp).
 struct FBspNode {
     FPlane Plane;           // 0x00
     BYTE unk_10[0x20];
@@ -43,7 +30,7 @@ public:
 };
 
 // Unnamed BSP node list structure (not independently evidenced).
-class UnnamedBspNodeList_14e680 {
+class FBspDrawList {
 public:
     UModel *Model;          // 0x00
     INT unk_04;             // 0x04
@@ -54,9 +41,9 @@ public:
     void AddNode(INT NodeIndex);
 };
 
-// UnnamedBspNodeList_14e680::AddNode (0x14e680)
+// FBspDrawList::AddNode
 // Appends a BSP node index and adds (NumVertices - 2) triangles when unk_52 != -1.
-void UnnamedBspNodeList_14e680::AddNode(INT NodeIndex) {
+void FBspDrawList::AddNode(INT NodeIndex) {
     FBspNode &Node = Model->Nodes(NodeIndex);
     if (Node.unk_52 != INDEX_NONE) {
         Nodes[NumNodes++] = NodeIndex;
@@ -65,7 +52,7 @@ void UnnamedBspNodeList_14e680::AddNode(INT NodeIndex) {
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_14e680(UnnamedBspNodeList_14e680 *A, UnnamedBspNodeList_14e680 *B, INT I, INT J) {
+void Driver_14e680(FBspDrawList *A, FBspDrawList *B, INT I, INT J) {
     switch (I) {
     case 0:
         A->AddNode(J);

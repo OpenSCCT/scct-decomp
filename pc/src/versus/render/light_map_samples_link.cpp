@@ -5,7 +5,7 @@
 extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 #pragma intrinsic(memset)
 
-// 0x121770 (actor/actor_new_oned.cpp)
+// as in actor/actor_new_oned.cpp
 __declspec(noinline) BYTE *NewOned(FMemStack &Mem, INT Count, INT Alignment)
 {
     BYTE *Result = Mem.PushBytes(Count, Alignment);
@@ -13,7 +13,7 @@ __declspec(noinline) BYTE *NewOned(FMemStack &Mem, INT Count, INT Alignment)
     return Result;
 }
 
-// 0x12050 (core/platform_windows_more.cpp)
+// as in core/platform_windows_more.cpp
 __declspec(noinline) BYTE CeilLog2(DWORD N)
 {
     if (--N == (DWORD)-1)

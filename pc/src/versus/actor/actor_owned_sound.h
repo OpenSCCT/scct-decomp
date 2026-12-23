@@ -12,6 +12,7 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 #define RESULT_DECL void *const Result
 
@@ -25,15 +26,6 @@ enum ENetMode {
 enum ESoundSlot {
     SLOT_None = 0,
     SLOT_Misc = 1
-};
-
-template<class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
 };
 
 struct FGuid;

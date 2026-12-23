@@ -1,8 +1,11 @@
+// spy_hud_resources.cpp -- the spy's HUD page: the controls it looks up
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
 #include "mgm_bindings.h"
 
+// SpyHud::InitResources
 void SpyHud::InitResources()
 {
     Energy = FindMgmArea(Package, "A_JaugeEnergie");

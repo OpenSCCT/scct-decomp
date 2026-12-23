@@ -2,6 +2,7 @@
 #include "../../math/core_math.h"
 
 #include "../mission/mission_types.h"
+#include "../../sound/audio_subsystem.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -9,22 +10,8 @@ extern "C" double __cdecl sqrt(double);
 inline FLOAT Square(FLOAT A) { return A * A; }
 
 enum { TRACE_MotionBlocks = 0x86 };     // name invented
-enum { SF_No3D = 0x10 };
 
 class UViewport;
-
-class UAudioSubsystem : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void SetViewport(UViewport *Viewport);
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual UBOOL PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,
-                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, INT Flags,
-                            FLOAT FadeDuration, FLOAT Priority, INT Bone);
-};
 
 class UEngine : public UObject {
 public:

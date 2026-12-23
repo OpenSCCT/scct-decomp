@@ -8,5 +8,5 @@ void UInteraction::execInitialize(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
     InitExecution();
-    eventUnnamed_114c();
+    eventInitialized();
 }

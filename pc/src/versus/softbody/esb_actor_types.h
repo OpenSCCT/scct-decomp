@@ -14,6 +14,7 @@
 #include "../core/output_device.h"
 #include "../object/object.h"
 #include "../math/core_math.h"
+#include "../level/primitive.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 
@@ -100,27 +101,13 @@ public:
     BYTE unk_1a8[0x2f8 - 0x1a8];
 };
 
-class UPrimitive : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-
-    BYTE unk_28[0x50 - 0x28];
-};
-
 class UESoftBody : public UPrimitive {
 public:
     UESoftBody(AActor *InOwner);            // RVA 0x9d860
     virtual ~UESoftBody();                  // RVA 0x9e8a0
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
     virtual void InitFromOwner();           // slot 33
     virtual void VirtualSlot34();
     virtual void VirtualSlot35();

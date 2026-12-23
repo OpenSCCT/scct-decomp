@@ -5,48 +5,16 @@
 
 #include "../service/ubi_empty_text.h"
 #include "message_keys.h"
-#include "rsa.h"
+#include "crypto_calls.h"
 
 #include <string.h>
 #include <time.h>
+#include "connect_elem.h"
 
 extern "C" int __cdecl _snprintf( char* Text, size_t Size, const char* Format, ... );
 
 void __cdecl UbiDebugPrint( const char* Format, ... );
 __int64 __cdecl UbiGetMilliseconds();
-
-// The functions at file offsets 0x262970 to 0x262aa0, each of which goes on to the function of
-// the library that does the work.
-namespace UbiCrypto {
-    PRNGAlgorithm* __stdcall CreateRandom( PRNGAlgorithm::Kind Kind,
-        HashAlgorithm::Kind HashKind, const unsigned char* Seed, unsigned int SeedSize );
-    void __stdcall DestroyRandom( PRNGAlgorithm* Random );
-    void __stdcall GetRandomBytes( PRNGAlgorithm* Random, unsigned char* Output,
-        unsigned int Size );
-    CryptoAlgorithm* __stdcall CreateCipher( CryptoAlgorithm::Kind Kind,
-        const unsigned char* Key, unsigned int KeySize );
-    void __stdcall DestroyCipher( CryptoAlgorithm* Cipher );
-    bool __stdcall Encrypt( CryptoAlgorithm* Cipher, const unsigned char* Data,
-        unsigned int Size, unsigned char* Output, unsigned int* OutputSize );
-    bool __stdcall Decrypt( CryptoAlgorithm* Cipher, const unsigned char* Data,
-        unsigned int Size, unsigned char* Output, unsigned int* OutputSize );
-    PKCAlgorithm* __stdcall CreatePublicKeyCipher( PKCAlgorithm::Kind Kind );
-    void __stdcall DestroyPublicKeyCipher( PKCAlgorithm* Cipher );
-    bool __stdcall GenerateKeys( PKCAlgorithm* Cipher, UbiRsaPublicKey* PublicKey,
-        UbiRsaPrivateKey* PrivateKey, UbiRsaKeyRequest* Request, UbiRandomState* Random );
-    bool __stdcall PublicEncrypt( PKCAlgorithm* Cipher, const unsigned char* Data,
-        unsigned int Size, unsigned char* Output, unsigned int* OutputSize,
-        UbiRsaPublicKey* Key, UbiRandomState* Random );
-    bool __stdcall PrivateDecrypt( PKCAlgorithm* Cipher, const unsigned char* Data,
-        unsigned int Size, unsigned char* Output, unsigned int* OutputSize,
-        UbiRsaPrivateKey* Key );
-    bool __stdcall InitRandom( PKCAlgorithm* Cipher, UbiRandomState* Random );
-    bool __stdcall AddRandom( PKCAlgorithm* Cipher, UbiRandomState* Random,
-        unsigned char* Data, unsigned int Size );
-    bool __stdcall ClearRandom( PKCAlgorithm* Cipher, UbiRandomState* Random );
-    int __stdcall GetRandomBytesNeeded( PKCAlgorithm* Cipher, unsigned int* BytesNeeded,
-        UbiRandomState* Random );
-}
 
 // UbiMessageKeys::UbiMessageKeys: the first object also makes what all of them share.
 UbiMessageKeys::UbiMessageKeys( int InMode )
@@ -67,7 +35,8 @@ UbiMessageKeys::UbiMessageKeys( int InMode )
         GRandom = UbiCrypto::CreateRandom( PRNGAlgorithm::Mgf1, HashAlgorithm::Sha1,
             (unsigned char*)Seed, strlen( Seed ) );
         GPublicKeyCipher = UbiCrypto::CreatePublicKeyCipher( PKCAlgorithm::Rsa );
-        GSharedCipher = UbiCrypto::CreateCipher( CryptoAlgorithm::GSXor, (const unsigned char*)GUbiEmptyText, 0 );
+        GSharedCipher = UbiCrypto::CreateCipher( CryptoAlgorithm::GSXor,
+            (const unsigned char*)GUbiEmptyText, 0 );
         AllocateBuffers();
     }
     Cipher = 0;
@@ -217,16 +186,16 @@ bool UbiMessageKeys::MakeKey( unsigned int Size )
 }
 
 // UbiMessageKeys::GenerateKeys
-bool UbiMessageKeys::GenerateKeys()
+unsigned char UbiMessageKeys::GenerateKeys()
 {
-    bool bGenerated;
+    unsigned char Result;
 
     UbiGetMilliseconds();
-    bGenerated = UbiCrypto::GenerateKeys( GPublicKeyCipher, GPublicKey, GPrivateKey,
+    Result = UbiCrypto::GenerateKeys( GPublicKeyCipher, GPublicKey, GPrivateKey,
         GKeyRequest, GRandomState );
     UbiCrypto::ClearRandom( GPublicKeyCipher, GRandomState );
     UbiGetMilliseconds();
-    return bGenerated;
+    return Result;
 }
 
 // UbiMessageKeys::FeedRandom: gives the public key cipher the random bytes it asks for.
@@ -248,3 +217,11 @@ void UbiMessageKeys::FeedRandom()
     }
     UbiGetMilliseconds();
 }
+
+// The steps of the exchange of keys.
+enum {
+    KEYS_PUBLIC_KEY = 1,
+    KEYS_SESSION_KEY = 2,
+    KEYS_CLEAR = 3
+};
+

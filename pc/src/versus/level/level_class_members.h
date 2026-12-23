@@ -7,19 +7,8 @@
 
 #include "../core/member_array_types.h"
 #include "../object/object_destroy.h"
-
-
-// The array and string members of a script class. The class object constructs them, so the C++
-// types have no constructor work of their own; the destructor is the parent's.
-template<class T> class TArrayNoInit : public TArray<T> {
-public:
-    TArrayNoInit() {}
-};
-
-class FStringNoInit : public FString {
-public:
-    FStringNoInit() {}
-};
+#include "../core/containers.h"
+#include "../core/string_no_init.h"
 
 // The second base of a level: one vtable pointer and no destructor. The name is invented.
 class FLevelNotify {

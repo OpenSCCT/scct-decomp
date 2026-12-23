@@ -34,7 +34,8 @@ _WORD __stdcall ntohs(_WORD Value);
 DWORD __stdcall inet_addr(const char *Text);
 __declspec(dllimport) DWORD __stdcall htonl(DWORD Value);
 __declspec(dllimport) char *__stdcall inet_ntoa(in_addr Address);
-__declspec(dllimport) int __stdcall WSAIoctl(SOCKET Socket, DWORD Code, void *In, DWORD InSize, void *Out,
+__declspec(dllimport) int __stdcall WSAIoctl(SOCKET Socket, DWORD Code, void *In, DWORD InSize,
+    void *Out,
     DWORD OutSize, DWORD *Bytes, void *Overlapped, void *Completion);
 }
 
@@ -48,8 +49,8 @@ public:
 // What the host sends a player to open the way through both routers. A player sends the tag alone.
 struct FUbiHolePacket {
     ANSICHAR Tag[4];
+    INT LobbyId;
     INT RoomId;
-    INT GroupId;
 };
 
 // The address service's library.
@@ -57,7 +58,8 @@ typedef void (__stdcall *FAddressAnswer)(BYTE Handle, INT Result, const INT *Slo
     const FUbiMappedAddress *Address);
 typedef void (__stdcall *FAddressSend)(INT A, const INT *Slot, const void *Data, INT Size,
     const FUbiMappedAddress *Address);
-INT __stdcall UnkFunc_10b6a6a0(FUbiServer *Server, INT Port, const ANSICHAR *User, const ANSICHAR *Game,
+INT __stdcall UnkFunc_10b6a6a0(FUbiServer *Server, INT Port, const ANSICHAR *User,
+    const ANSICHAR *Game,
     const ANSICHAR *Version, INT Timeout);
 void UnkFunc_10b6a7c0();
 INT UnkFunc_10b6a7f0();
@@ -67,7 +69,8 @@ BYTE __stdcall UnkFunc_10b6eae0(ANSICHAR *Address, ANSICHAR *Netmask, INT C, INT
 
 void __stdcall SendAddressPacket(INT A, const INT *Slot, const void *Data, INT Size,
     const FUbiMappedAddress *Address);
-void __stdcall AddressAnswer(BYTE Handle, INT Result, const INT *Slot, const FUbiMappedAddress *Address);
+void __stdcall AddressAnswer(BYTE Handle, INT Result, const INT *Slot,
+    const FUbiMappedAddress *Address);
 
 INT SendGamePacket(const void *Data, INT Size, in_addr Address, _WORD Port, INT Socket);
 

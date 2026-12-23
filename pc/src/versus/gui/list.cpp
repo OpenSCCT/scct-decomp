@@ -7,6 +7,7 @@
 #include "../core/output_device.h"
 #include "../engine/engine_globals.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *String1, const TCHAR *String2);
 extern "C" __declspec(dllimport) void __cdecl qsort(
@@ -27,30 +28,6 @@ struct FFrame : public FOutputDevice {
     UObject *Object;
     BYTE *Code;
     BYTE *Locals;
-};
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
 struct FGUIListElem {

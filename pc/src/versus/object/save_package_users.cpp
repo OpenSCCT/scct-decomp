@@ -6,25 +6,9 @@
 
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "../core/containers.h"
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-
-class FArray {
-public:
-    ~FArray();
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray();
-    void Remove(INT Index, INT Count);
-};
 
 // UseCallees: name and body are ours
 void UseCallees(FArray &Array, TArray<TCHAR> &Text, TArray<BYTE> &Bytes, TCHAR *Buffer)

@@ -1,6 +1,9 @@
+// lookups.cpp -- finding an object of a menu by its ID
+
 #include "files.h"
 #include "children.h"
 
+// MgmPackage::FindArea
 MgmArea *MgmPackage::FindArea(MgmId Id)
 {
     MgmAreaVector::iterator End = Areas.end();
@@ -11,6 +14,7 @@ MgmArea *MgmPackage::FindArea(MgmId Id)
     return 0;
 }
 
+// MgmArea::FindChild
 MgmChild *MgmArea::FindChild(MgmId Id)
 {
     MgmChildVector::iterator End = Children.end();
@@ -21,11 +25,13 @@ MgmChild *MgmArea::FindChild(MgmId Id)
     return 0;
 }
 
+// FindMgmMaterial
 MgmMaterial *FindMgmMaterial(MgmPackage *Package, const char *Name)
 {
     return Package->FindMaterial(MgmNameId(Name));
 }
 
+// MgmPackage::FindMaterial
 MgmMaterial *MgmPackage::FindMaterial(MgmId Id)
 {
     MgmMaterialVector::iterator End = Materials.end();

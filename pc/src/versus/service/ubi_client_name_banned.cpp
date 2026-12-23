@@ -23,12 +23,12 @@ void FUbiClient::NameBanned(const ANSICHAR *Name)
         // FAKEMATCH: the original is most likely BannedNames.AddZeroed(). That form stays a call
         // here, where retail has the two steps inline.
         FArray *Names = &BannedNames;
-        INT New = Names->Add(1, sizeof(FUbiBannedName));
-        Names->ZeroItems(New, 1, sizeof(FUbiBannedName));
+        INT New = Names->FArray::Add(1, sizeof(FUbiBannedName));
+        ZeroItems(*Names, New, 1, sizeof(FUbiBannedName));
         Index = New;
     }
     appStrncpy(BannedNames(Index).Name, appAnsiToText(Name, 0), BANNED_NAME_LENGTH);
-    bEvents[4] = 1;
+    bListChanged[UBILIST_BlackList] = 1;
 }
 
 // Scaffolding for the link, not part of the unit.

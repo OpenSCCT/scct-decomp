@@ -4,19 +4,10 @@
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-
-template<class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-};
 
 // One mass point of the body.
 struct FESBParticle {

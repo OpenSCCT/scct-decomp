@@ -17,6 +17,7 @@
 #include "../lib/directx/directsound_buffer.h"
 #include "ds_audio_voice.h"
 #include "sound_request.h"
+#include "../core/lazy_array.h"
 
 extern "C" double sqrt(double X);
 
@@ -409,21 +410,6 @@ public:
 };
 
 struct FSoundSequence;
-
-// The sound object, as far as the subsystem reads it.
-class FLazyLoader {
-public:
-    virtual void Load() = 0;
-    FArchive *SavedAr;
-    INT       SavedPos;
-};
-
-// An array that is read from its package when it is needed.
-template<class T> class TLazyArray : public FLazyLoader, public TArray<T> {
-public:
-    void Load();
-    void Unload();                      // RVA 0xf4860
-};
 
 class USound : public UObject {
 public:

@@ -15,11 +15,17 @@
 #include "../math/core_math.h"
 #include "../object/rep_record.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_clear.h"
+#include "../core/array_remove.h"
+#include "../core/array_add_item.h"
+#include "../actor/net_role.h"
+#include "../actor/actor_types.h"
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
-enum ENetRole { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy,
-                ROLE_Authority };
 enum ENetMode { NM_Standalone, NM_DedicatedServer, NM_ListenServer, NM_Client };
 enum EConnectionState { USOCK_Invalid, USOCK_Closed, USOCK_Pending, USOCK_Open };
 
@@ -33,48 +39,6 @@ struct FFrame;
 
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
 extern Native GNatives[];       // indexed by bytecode token
-
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT  Add(INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Empty(INT Slack = 0)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-    INT AddUniqueItem(const T &Item);
-};
 
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
@@ -408,12 +372,6 @@ public:
     virtual INT ObjectToIndex(UObject *Object);
     SLOT(26) SLOT(27) SLOT(28) SLOT(29)
     virtual FClassNetCache *GetClassNetCache(UClass *Class);
-};
-
-// The channel an actor has on one connection.
-struct FActorNetChannel {
-    UNetConnection *ActorConnection;
-    UActorChannel  *NetChannel;
 };
 
 class ALevelInfo : public UObject {

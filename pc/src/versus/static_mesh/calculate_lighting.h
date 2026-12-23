@@ -8,15 +8,11 @@
 
 #include "static_mesh_arrays.h"
 #include "../math/core_math.h"
+#include "static_mesh_records.h"
 
 class FVertexStream {
 public:
     virtual void VirtualSlot0();
-};
-
-struct FStaticMeshVertex {
-    FVector Position;
-    FVector Normal;
 };
 
 class FStaticMeshVertexStream : public FVertexStream {

@@ -12,27 +12,12 @@
 #include "../core/lazy_archive.h"
 #include "../math/core_math.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
+#include "lod_mesh_records.h"
 
 extern "C" __declspec(dllimport) double floor(double);   // MSVCR70
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
-    void Realloc(INT ElementSize);                          // RVA 0x4600
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
-};
 
 // A simple array with only Data and Num (neutral name, as in 0x11a70).
 class FSArray
@@ -45,23 +30,6 @@ public:
 template <class T> class TSArray : public FSArray {};
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-
-// UE2 element types (UnSkeletalMesh.h / UnMath.h).
-struct FMeshUV
-{
-    FLOAT U, V;
-    friend FArchive &operator<<(FArchive &Ar, FMeshUV &M) { return Ar << M.U << M.V; }
-};
-struct FMeshWedge
-{
-    _WORD iVertex;
-    FMeshUV TexUV;
-    friend FArchive &operator<<(FArchive &Ar, FMeshWedge &W)
-    {
-        Ar.Serialize(&W.iVertex, 2);
-        return Ar << W.TexUV;
-    }
-};
 
 // Retail callees that LTCG gives register conventions; defined here so the
 // linker can choose them (scaffolding, matched elsewhere, not part of this item).
@@ -86,7 +54,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<FMeshWedge> &A)
         Ar << AR_INDEX(NewNum);
         A.Empty(NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << *new(&((FMeshWedge *)A.Data)[A.Add(1, sizeof(FMeshWedge))]) FMeshWedge;
+            Ar << *new(&((FMeshWedge *)A.Data)[A.FArray::Add(1, sizeof(FMeshWedge))]) FMeshWedge;
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)

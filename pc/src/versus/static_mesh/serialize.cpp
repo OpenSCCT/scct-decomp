@@ -1,7 +1,7 @@
 // serialize.cpp -- a static mesh's package data, in every format it has had
 #include "archive_types.h"
 
-// UStaticMesh::Serialize (0xcb390)
+// UStaticMesh::Serialize
 void UStaticMesh::Serialize(FArchive &Ar)
 {
     if (Ar.Ver() < 0x55)

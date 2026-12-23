@@ -5,19 +5,8 @@
 #define VERSUS_GAME_HUD_SHUD_MEMBERS_H
 
 #include "../../core/member_array_types.h"
-
-// The array and string members of a script class. The class object gives them their values, so the
-// original constructors leave the members alone. The ones declared here still clear them through
-// the parent's constructor, which no unit of this header compiles. The destructor is the parent's.
-template<class T> class TArrayNoInit : public TArray<T> {
-public:
-    TArrayNoInit() {}
-};
-
-class FStringNoInit : public FString {
-public:
-    FStringNoInit() {}
-};
+#include "../../core/containers.h"
+#include "../../core/string_no_init.h"
 
 class AActor : public UObject {
 public:

@@ -11,13 +11,13 @@
 #include "../core/app_memzero.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 #pragma intrinsic(sqrt)
 
 #define SMALL_NUMBER 1.e-8f
-
 
 inline FLOAT appFrand() { return rand() / 32768.0f; }
 
@@ -35,20 +35,6 @@ inline UBOOL FVector::Normalize()
     }
     return 0;
 }
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
 
 class UClass;
 

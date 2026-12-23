@@ -1,4 +1,4 @@
-// dialog.cpp -- showing a dialog and finding its texts
+// dialog.cpp -- WDialog: showing a dialog and finding its texts
 #include "wizard_dialog.h"
 #include "../core/localize_source.h"
 

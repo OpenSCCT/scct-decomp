@@ -7,43 +7,11 @@
 #include "../object/object_unmerged.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x119c0
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
 
 // An array without its capacity.
 template<class T> class TCompactArray {

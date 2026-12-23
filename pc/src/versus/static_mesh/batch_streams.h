@@ -10,17 +10,13 @@
 #include "static_mesh_arrays.h"
 #include "../core/mem_mark.h"
 #include "../math/core_math.h"
+#include "static_mesh_records.h"
 
 // The engine packs its structures to four bytes.
 #pragma pack(push, 4)
 
 template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
-
-struct FStaticMeshVertex {
-    FVector Position;
-    FVector Normal;
-};
 
 struct FStaticMeshUV {
     FLOAT U, V;
@@ -48,16 +44,6 @@ struct FStaticMeshIndexBuffer {
     void *VTable;
     TArray<_WORD> Indices;                                      // 0x04
     BYTE unk_10[0x1c - 0x10];
-};
-
-struct FStaticMeshSection {
-    INT unk_0;
-    UBOOL IsStrip;                                              // 0x04
-    _WORD FirstIndex;                                           // 0x08
-    _WORD MinVertexIndex;                                       // 0x0a
-    _WORD MaxVertexIndex;                                       // 0x0c
-    _WORD NumTriangles;                                         // 0x0e
-    _WORD NumPrimitives;                                        // 0x10
 };
 
 class UStaticMesh {
@@ -111,16 +97,6 @@ public:
 };
 
 class FStaticMeshBatch;
-
-// One section of one actor.
-struct FStaticMeshBatchElement {
-    AActor *Actor;                                              // 0x00
-    INT SectionIndex;                                           // 0x04
-    INT FirstIndex;                                             // 0x08
-    INT NumPrimitives;                                          // 0x0c
-    _WORD MinVertexIndex;                                       // 0x10
-    _WORD MaxVertexIndex;                                       // 0x12
-};
 
 class FStaticMeshBatchVertexStream : public FVertexStream {
 public:

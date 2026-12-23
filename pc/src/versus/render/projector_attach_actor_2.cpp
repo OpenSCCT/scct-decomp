@@ -6,57 +6,16 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
+#include "../core/array_remove.h"
+#include "../core/array_find.h"
 
 #define NULL 0
 #define INDEX_NONE -1
 #define RESULT_DECL void *const Result
 
 enum ETraceFlags { TRACE_Projectors = 0x4000 };
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);                 // 0x44e0
-    void Remove(INT Index, INT Count, INT ElementSize);  // 0x119c0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    INT FindItemIndex(const T &Item)
-    {
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if ((*this)(Index) == Item)
-                return Index;
-        return INDEX_NONE;
-    }
-    UBOOL FindItem(const T &Item, INT &Index)
-    {
-        for (Index = 0; Index < ArrayNum; Index++)
-            if ((*this)(Index) == Item)
-                return 1;
-        return 0;
-    }
-    INT AddUniqueItem(const T &Item);  // 0xc9bb0 (LTCG: this in ESI, Item in EBX)
-    INT RemoveItem(const T &Item);     // 0x10bd60 (LTCG: this in EDI, Item on the stack)
-};
 
 struct FFrame;
 

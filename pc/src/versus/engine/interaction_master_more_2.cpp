@@ -9,82 +9,42 @@
 #include "../core/memory_allocator.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
 
 typedef unsigned int size_t;
 
-class FArray
+template<class T> __declspec(noinline) TArray<T>::TArray(const TArray &Other) : FArray(Other.ArrayNum, sizeof(T))
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
+    ArrayNum = 0;
+    for (INT i = 0; i < Other.ArrayNum; i++)
+        new (*this) T(((T *)Other.Data)[i]);
+}
 
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);             // RVA 0x4550
-    void Remove(INT Index, INT Count, INT ElementSize); // RVA 0x119c0
-};
-
-template <class T> class TArray;
-template <class T> inline void *operator new(size_t Size, TArray<T> &Array);
-
-template <class T> class TArray : public FArray
+template<class T> __declspec(noinline) TArray<T>::~TArray() // RVA 0x17bf30 (not in this item)
 {
-public:
-    TArray() {}
-    __declspec(noinline) TArray(const TArray &Other) : FArray(Other.ArrayNum, sizeof(T))
+    FArray::Remove(0, ArrayNum, sizeof(T));
+}
+
+template<class T> __declspec(noinline) TArray<T> &TArray<T>::operator=(const TArray &Other) // RVA 0x1100b0 (next item)
+{
+    if (this != &Other)
     {
-        ArrayNum = 0;
+        FArray::Empty(sizeof(T), Other.ArrayNum);
         for (INT i = 0; i < Other.ArrayNum; i++)
             new (*this) T(((T *)Other.Data)[i]);
     }
-    __declspec(noinline) ~TArray() // RVA 0x17bf30 (not in this item)
-    {
-        FArray::Remove(0, ArrayNum, sizeof(T));
-    }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    __declspec(noinline) TArray &operator=(const TArray &Other) // RVA 0x1100b0 (next item)
-    {
-        if (this != &Other)
-        {
-            FArray::Empty(sizeof(T), Other.ArrayNum);
-            for (INT i = 0; i < Other.ArrayNum; i++)
-                new (*this) T(((T *)Other.Data)[i]);
-        }
-        return *this;
-    }
-};
+    return *this;
+}
+
+template <class T> inline void *operator new(size_t Size, TArray<T> &Array);
 
 template <class T> inline void *operator new(size_t Size, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString() {}
-    FString(const FString &Other);            // RVA 0x4640
-    ~FString();                               // RVA 0x48b0
-    FString &operator=(const FString &Other); // RVA 0x4800
-};
 
 // Elements of the second list: flag 8 at +0x28 gates a virtual at +0x58.
 class UnnamedListener_10fe50 : public UObject

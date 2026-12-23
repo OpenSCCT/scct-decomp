@@ -9,6 +9,14 @@
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
 #include "../classes/object_globals.h"
+#include "containers.h"
+#include "array_shrink.h"
+#include "array_shrink_items.h"
+#include "array_clear.h"
+#include "array_assign.h"
+#include "string_compare.h"
+#include "app_stricmp.h"
+#include "array_new.h"
 
 #define INDEX_NONE -1
 
@@ -32,63 +40,6 @@ DWORD appStrihash(const TCHAR *Data)
     }
     return Hash;
 }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    void Shrink(INT ElementSize)
-    {
-        if (ArrayMax != ArrayNum)
-        {
-            ArrayMax = ArrayNum;
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-    }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    TArray(const TArray &Other);
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    void Shrink() { FArray::Shrink(sizeof(T)); }
-    void Empty(INT Slack)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
-    TArray &operator=(const TArray &Other)
-    {
-        if (this != &Other)
-        {
-            Empty(Other.ArrayNum);
-            for (INT i = 0; i < Other.ArrayNum; i++)
-                new ((T *)Data + FArray::Add(1, sizeof(T))) T(Other(i));
-        }
-        return *this;
-    }
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString(const TCHAR *In);
-    FString(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    UBOOL operator==(const TCHAR *Other) const { return _wcsicmp(**this, Other) == 0; }
-    UBOOL operator==(const FString &Other) const { return _wcsicmp(**this, *Other) == 0; }
-};
 
 inline DWORD GetTypeHash(const TCHAR *S) { return appStrihash(S); }
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }

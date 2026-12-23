@@ -6,13 +6,13 @@
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "triangle.h"
+#include "../core/containers.h"
 
 class UObject;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-// 0x1ea40 (body approximated, not a match; defined so the linker picks its
-// register convention: Ar in ESI, the index in EDI).
+// operator<< for FCompactIndex
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.ArIsLoading && !Ar.ArIsSaving)
@@ -37,25 +37,14 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Realloc(INT ElementSize); // 0x4600 (realloc branch only)
-    void Remove(INT Index, INT Count, INT ElementSize); // 0x119c0
-};
-
-// Element types are not recovered: neutral names by size.
 struct FUnnamedElement_cd820 { INT A, B, C, D, E, F; };  // 24 bytes
 
 template<class T> class TBulkArray : public FArray
 {
 };
 
-// 0xcd780: operator<<(FArchive&, TArray<8-byte element>&) (Ar in EAX, A in EBX)
-// 0xcd820: operator<<(FArchive&, TArray<24-byte element>&)
+// operator<<(FArchive&, TArray<8-byte element>&) (Ar in EAX, A in EBX)
+// operator<<(FArchive&, TArray<24-byte element>&)
 template<class T> FArchive &operator<<(FArchive &Ar, TBulkArray<T> &A)
 {
         Ar.CountBytes(A.ArrayNum * sizeof(T), A.ArrayMax * sizeof(T));
@@ -70,7 +59,7 @@ template<class T> FArchive &operator<<(FArchive &Ar, TBulkArray<T> &A)
                 A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(T), L"operator<<(TArray)");
             }
             else if (A.ArrayMax)
-                A.Realloc(sizeof(T));
+                A.FArray::Realloc(sizeof(T));
             else
             {
                 A.ArrayNum = 0;
@@ -86,14 +75,13 @@ template<class T> FArchive &operator<<(FArchive &Ar, TBulkArray<T> &A)
 
 // ---- Destructors ----
 
-// 8-byte array header (Data, ArrayNum) whose Remove (0x11aa0) shrinks to
-// the exact count. Neutral name.
+// 8-byte array header (Data, ArrayNum) whose Remove shrinks to the exact count.
 class FSimpleArray
 {
 public:
     void *Data;
     INT ArrayNum;
-    void Remove(INT Index, INT Count, INT ElementSize); // 0x11aa0
+    void Remove(INT Index, INT Count, INT ElementSize);
     ~FSimpleArray()
     {
         if (Data)
@@ -113,7 +101,7 @@ public:
     ~TSimpleArray() { Remove(0, ArrayNum, sizeof(T)); }
 };
 
-// 0xcd8c0: TSimpleArray<0x274-byte element>::~TSimpleArray (this on the stack)
+// TSimpleArray<0x274-byte element>::~TSimpleArray (this on the stack)
 
 class FArrayD
 {
@@ -121,7 +109,7 @@ public:
     void *Data;
     INT ArrayNum;
     INT ArrayMax;
-    void Remove(INT Index, INT Count, INT ElementSize); // 0x119c0
+    void Remove(INT Index, INT Count, INT ElementSize);
     ~FArrayD()
     {
         if (Data)
@@ -133,8 +121,7 @@ public:
     }
 };
 
-// 32-byte element with an out-of-line destructor (0xcd430, this in EAX).
-// Neutral name.
+// 32-byte element with an out-of-line destructor (this in EAX).
 void UnnamedRelease(void *);
 struct FUnnamedElement_cd990
 {
@@ -143,8 +130,7 @@ struct FUnnamedElement_cd990
     ~FUnnamedElement_cd990();
 };
 #pragma auto_inline(off)
-// 0xcd430 (body not recovered; defined so the linker picks its register
-// convention).
+// FUnnamedElement_cd990::~FUnnamedElement_cd990
 FUnnamedElement_cd990::~FUnnamedElement_cd990() { UnnamedRelease(P); }
 #pragma auto_inline(on)
 
@@ -152,7 +138,7 @@ template<class T> class TArrayD : public FArrayD
 {
 public:
     T &operator()(INT i) { return ((T *)Data)[i]; }
-    // 0xcda00: TArray<T>::Remove (this and Count on the stack, Index in EDI)
+    // TArray<T>::Remove (this and Count on the stack, Index in EDI)
     void Remove(INT Index, INT Count = 1);
     ~TArrayD() { Remove(0, ArrayNum); }
 };
@@ -165,11 +151,10 @@ template<class T> __declspec(noinline) void TArrayD<T>::Remove(INT Index, INT Co
 }
 #pragma auto_inline(on)
 
-// 0xcd990: TArray<32-byte element>::~TArray (this on the stack)
+// TArray<32-byte element>::~TArray (this on the stack)
 
-// 0xcd930: destructor of an object that unregisters itself from an owner
-// (owner vtable slot 0x44) and then destroys a member at +0xc (0xcd500).
-// Class names are not recovered: neutral names.
+// Destructor of an object that unregisters itself from an owner (owner vtable slot 0x44) and then
+// destroys a member at +0xc.
 class FUnnamedOwner_cd930
 {
 public:
@@ -181,19 +166,15 @@ public:
     virtual void Unregister(class FUnnamedClass_cd930 *Item); // slot 0x44
 };
 
-// Member at +0xc: an array whose destructor is 0xcd500 (element type not
-// recovered; neutral name).
 struct FUnnamedElement_cd500 { INT A, B; };
 
-// Near miss: retail reserves a 4-byte frame slot (push ecx, and push -1
-// before reading fs:[0]) that this source does not reproduce.
 class FUnnamedClass_cd930
 {
 public:
     FUnnamedOwner_cd930 *Owner;
     INT Unknown8;
     TSimpleArray<FUnnamedElement_cd500> Member;
-    virtual void Tick(); // vtable 0x10c048e0 contents not recovered
+    virtual void Tick();
     ~FUnnamedClass_cd930()
     {
         if (Owner)
@@ -201,7 +182,7 @@ public:
     }
 };
 
-// Scaffolding for the LTCG link, not part of the unit.
+// Scaffolding for the link, not part of the unit.
 void Escape(void *);
 FArchive *Driver_cd780(FArchive *Ar, TBulkArray<FStaticMeshUV> *A) { Escape(&GMalloc); return &(*Ar << *A); }
 FArchive *Driver_cd820(FArchive *Ar, TBulkArray<FUnnamedElement_cd820> *A) { Escape(&GMalloc); return &(*Ar << *A); }

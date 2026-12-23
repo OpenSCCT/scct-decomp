@@ -1,6 +1,9 @@
 // struct_link.cpp -- lays out a structure's properties and strings them on their lists
 
 #include "struct_linking.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
 
 extern "C" int __cdecl memcmp(const void *A, const void *B, unsigned int Count);
 
@@ -54,19 +57,6 @@ inline DWORD GetTypeHash(const UObject *Object)
     return Object ? Object->GetIndex() : 0;
 }
 
-// The part of an array that gives its memory back.
-class FOwnedArray : public FArray {
-public:
-    FOwnedArray() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
-    ~FOwnedArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-};
-
 // The engine's hash map from objects to integers.
 class FObjectMap {
 public:
@@ -75,13 +65,6 @@ public:
         UObject *Key;
         INT Value;
         FPair(UObject *const &InKey, const INT &InValue) : Key(InKey), Value(InValue) {}
-    };
-
-    // The pairs; the list owns its memory.
-    class FPairArray : public FOwnedArray {
-    public:
-        ~FPairArray() { FArray::Remove(0, ArrayNum, sizeof(FPair)); }
-        FPair &operator()(INT Index) { return static_cast<FPair *>(Data)[Index]; }
     };
 
     FObjectMap() : Hash(0), HashCount(8) { Rehash(); }
@@ -116,12 +99,12 @@ public:
     INT &Add(UObject *const &InKey, const INT &InValue);
 
 protected:
-    FPairArray Pairs;
+    TArray<FPair> Pairs;
     INT *Hash;
     INT HashCount;
 };
 
-inline void *operator new(unsigned int, FObjectMap::FPairArray &Array)
+inline void *operator new(unsigned int, TArray<FObjectMap::FPair> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(FObjectMap::FPair));
     return &Array(Index);
@@ -259,4 +242,5 @@ void Driver_StructLink()
 {
     Escape(&GMalloc);
     Escape(new UStruct);
+    Escape(new FArray[2]);        // keeps the calling convention of the destructor
 }

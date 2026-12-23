@@ -4,22 +4,8 @@
 #include "../../unreal_types.h"
 #include "../core/unknown.h"
 #include "../object/object.h"
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-};
+#include "../core/containers.h"
+#include "../engine/interactions.h"
 
 struct FGuid;
 
@@ -38,19 +24,6 @@ class UClient : public UObject
 public:
     UEngine *Engine;
     TArray<UViewport *> Viewports;
-};
-
-class UInteractionMaster : public UObject
-{
-public:
-    UClient *Client;
-};
-
-class UInteraction : public UObject
-{
-public:
-    BYTE unk_28[0x8];
-    UInteractionMaster *Master;
 };
 
 class UGUIController : public UInteraction

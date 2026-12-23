@@ -1,5 +1,4 @@
-// edge_link.cpp -- the callees and the caller of ClipEdge (0xc7e80), for the link
-// only. They give ClipEdge retail's calling convention.
+// edge_link.cpp -- the callees and the caller of ClipEdge, for the link only.
 
 #include "../math/core_math.h"
 
@@ -8,7 +7,7 @@
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
-// FVector::SafeNormal (0x50d30)
+// FVector::SafeNormal
 __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
@@ -18,7 +17,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
-// FStaticMeshProjectorClipper::CalcOutcode (0xc7e00)
+// FStaticMeshProjectorClipper::CalcOutcode
 __declspec(noinline) void FStaticMeshProjectorClipper::CalcOutcode(FClipVertex &Vertex)
 {
     Vertex.Outcode = 0;

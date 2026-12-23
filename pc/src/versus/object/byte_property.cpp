@@ -4,6 +4,7 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../core/archive.h"
+#include "../core/containers.h"
 
 #define CPF_Net 0x00000080
 
@@ -12,17 +13,6 @@ extern "C" void* __cdecl appMemcpy_40a0( void* Dest, const void* Src, INT Count 
 extern "C" __declspec(dllimport) int __cdecl _wtoi( const TCHAR* S );
 
 class UPackageMap;
-
-template<class T> class TArray
-{
-public:
-	T* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	INT Num() const { return ArrayNum; }
-	T& operator()( INT i ) const { return Data[i]; }
-	UBOOL FindItem( const T& Item, INT& Index ) const;  // RVA 0x57660 for FName
-};
 
 #include "../core/name_table.h"
 #include "field.h"

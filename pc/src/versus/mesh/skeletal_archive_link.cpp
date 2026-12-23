@@ -125,7 +125,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<FVector> &Array)
                 return Ar;
             Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FVector), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
-            Array.Realloc(sizeof(FVector));
+            Array.FArray::Realloc(sizeof(FVector));
         } else {
             Array.ArrayNum = 0;
             Array.ArrayMax = 0;
@@ -149,7 +149,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<DWORD> &Array)
                 return Ar;
             Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(DWORD), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
-            Array.Realloc(sizeof(DWORD));
+            Array.FArray::Realloc(sizeof(DWORD));
         } else {
             Array.ArrayNum = 0;
             Array.ArrayMax = 0;
@@ -173,7 +173,7 @@ template <> FArchive &operator<<(FArchive &Ar, TArray<FCoords> &Array)
                 return Ar;
             Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(FCoords), L"operator<<(TArray)");
         } else if (Array.ArrayMax) {
-            Array.Realloc(sizeof(FCoords));
+            Array.FArray::Realloc(sizeof(FCoords));
         } else {
             Array.ArrayNum = 0;
             Array.ArrayMax = 0;

@@ -10,62 +10,17 @@
 #include "../core/archive.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_remove.h"
+#include "../core/app_stricmp.h"
+#include "../core/string_compare.h"
 
-extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
+template<class T> __forceinline TArray<T>::~TArray()
+{
+    Remove(0, ArrayNum);
+}
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    __forceinline ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    const T &operator()(INT Index) const { return ((T *)Data)[Index]; }
-    TArray &operator=(const TArray &Other);
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    void Empty(INT Slack);
-};
-
-class FString {
-public:
-    FString(const FString &Other);
-    FString(const TCHAR *Text);
-    ~FString();
-    FString &operator=(const TCHAR *Other);
-
-    INT Num() const { return ArrayNum; }
-    const TCHAR *operator*() const { return Num() ? Data : L""; }
-
-    UBOOL operator==(const TCHAR *Other) const { return _wcsicmp(**this, Other) == 0; }
-
-    TCHAR *Data;
-    INT    ArrayNum;
-    INT    ArrayMax;
-};
 
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &Array);
 
@@ -112,13 +67,13 @@ public:
 typedef TMapBase<FString, FString> FStringMap;
 
 // Retail keeps these two out of line, at 0x14ef0 and 0x14980, for callers the link does not have.
-template <> __declspec(noinline) void TArray<FStringMap::TPair>::Remove(INT Index, INT Count)
+template <> __declspec(noinline) inline void TArray<FStringMap::TPair>::Remove(INT Index, INT Count)
 {
     for (INT i = Index; i < Index + Count; i++)
         (&(*this)(i))->~TPair();
     FArray::Remove(Index, Count, sizeof(FStringMap::TPair));
 }
-template <> __declspec(noinline) TArray<FStringMap::TPair>::~TArray()
+template <> __declspec(noinline) inline TArray<FStringMap::TPair>::~TArray()
 {
     Remove(0, ArrayNum);
 }

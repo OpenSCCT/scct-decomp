@@ -56,10 +56,10 @@ INT FUbiClient::DownloadServers(const TCHAR *UserName, ANSICHAR *Answer, INT Siz
     strncpy(Url, UBI_START_PAGE, 0x400);
     if (!Stats.ParseAddress(Url, &Address))
         return -1;
-    unk_1578 = time(0);
+    ConnectStartTime = time(0);
     hostent *Host = gethostbyname(Address.Host);
     if (!Host) {
-        unk_1578 = 0;
+        ConnectStartTime = 0;
         return -1;
     }
     sockaddr_in Addr;
@@ -68,26 +68,26 @@ INT FUbiClient::DownloadServers(const TCHAR *UserName, ANSICHAR *Answer, INT Siz
     Addr.sin_port = htons(HTTP_PORT);
     SOCKET Socket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
     if (Socket == INVALID_SOCKET) {
-        unk_1578 = 0;
+        ConnectStartTime = 0;
         return -1;
     }
     WSAEVENT Event = WSACreateEvent();
     if (Event == 0) {
         closesocket(Socket);
-        unk_1578 = 0;
+        ConnectStartTime = 0;
         return -1;
     }
     if (WSAEventSelect(Socket, Event, FD_CONNECT | FD_CLOSE | FD_READ) == SOCKET_ERROR) {
         closesocket(Socket);
         WSACloseEvent(Event);
-        unk_1578 = 0;
+        ConnectStartTime = 0;
         return -1;
     }
     if (connect(Socket, (const sockaddr *)&Addr, sizeof(Addr)) == SOCKET_ERROR &&
         WSAGetLastError() != WSAEWOULDBLOCK) {
         closesocket(Socket);
         WSACloseEvent(Event);
-        unk_1578 = 0;
+        ConnectStartTime = 0;
         return -1;
     }
     ANSICHAR Path[0x100];
@@ -112,14 +112,14 @@ INT FUbiClient::DownloadServers(const TCHAR *UserName, ANSICHAR *Answer, INT Siz
     } while (!(Events.lNetworkEvents & FD_CLOSE));
     closesocket(Socket);
     WSACloseEvent(Event);
-    unk_1578 = 0;
+    ConnectStartTime = 0;
     return 0;
 }
 
 // FUbiClient::LoadServers: asks the start page unless the servers are known.
 BYTE FUbiClient::LoadServers(const TCHAR *UserName)
 {
-    Players.Reset();
+    ResetArray(Players);
     if (!Routers.Num() || !NATServers.Num()) {
         ANSICHAR Answer[0x800];
         memset(Answer, 0, sizeof(Answer));

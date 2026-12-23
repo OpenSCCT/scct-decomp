@@ -1,6 +1,6 @@
 // ubi_client_friend_events.cpp -- what the ubi.com client does when the friend service calls
 //
-// Class, method and constant names are ours. The events are numbered: nothing names them.
+// Class, method and constant names are ours.
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client_events.h"
 #include "../core/app_from_ansi.h"
@@ -15,9 +15,9 @@ enum { FRIEND_InGame = 8 };                // FUbiFriend::Status: in some game, 
 void FUbiClient::FriendServiceAnswered(BYTE Result, INT Reason)
 {
     if (Result == UBI_RESULT_Ok)
-        bUnkService2 = 1;
+        bFriendService = 1;
     else
-        bUnkService2 = 0;
+        bFriendService = 0;
 }
 
 // FUbiClient::FriendStatus: a friend came, left or changed what he does.
@@ -47,33 +47,33 @@ void FUbiClient::FriendStatus(const ANSICHAR *Name, INT Status, INT C, INT D, IN
         Friends.InsertZeroed(Index);
         appStrncpy(Friends(Index).Name, appAnsiToText(Name, 0), FRIEND_NAME_LENGTH);
         Friends(Index).RoomId = -1;
-        Friends(Index).GroupId = -1;
-        bEvents[3] = 1;
+        Friends(Index).LobbyId = -1;
+        bListChanged[UBILIST_Friends] = 1;
         Friends(Index).Status = Status;
     } else if (Friends(Friend).Status != Status) {
         Friends(Friend).Status = Status;
         Stats.Friend = Friend;
-        Owner->NotifyOnLineEvent(0x1c);
+        Owner->NotifyOnLineEvent(EVTLIVE_FRIEND_UPDATED);
     }
 }
 
 // FUbiClient::AddFriendAnswered
 void FUbiClient::AddFriendAnswered(BYTE Result, INT Reason, const ANSICHAR *Name)
 {
-    bEvents[3] = 1;
+    bListChanged[UBILIST_Friends] = 1;
     if (Result == UBI_RESULT_Ok) {
-        Owner->NotifyFriendEvent(0xa2);
+        Owner->NotifyFriendEvent(EVTGS_FRIEND_ADDED);
     } else {
         INT Event;
         switch (Reason) {
         case 13:
-            Event = 0xac;
+            Event = EVTGS_ERR_DATABASEFAILED;
             break;
         case 14:
-            Event = 0xa4;
+            Event = EVTGS_FRIEND_NOTEXIST;
             break;
         default:
-            Event = 0x39;
+            Event = EVTLIVE_ERR_UNEXPECTED;
             break;
         }
         Owner->NotifyFriendEvent((BYTE)Event);
@@ -83,7 +83,7 @@ void FUbiClient::AddFriendAnswered(BYTE Result, INT Reason, const ANSICHAR *Name
 // FUbiClient::RemoveFriendAnswered
 void FUbiClient::RemoveFriendAnswered(BYTE Result, INT Reason, const ANSICHAR *Name)
 {
-    bEvents[3] = 1;
+    bListChanged[UBILIST_Friends] = 1;
     if (Result == UBI_RESULT_Ok) {
         for (INT i = 0; i < Friends.Num(); i++) {
             if (_stricmp(Name, appToAnsi(Friends(i).Name, 0)) == 0) {
@@ -91,13 +91,13 @@ void FUbiClient::RemoveFriendAnswered(BYTE Result, INT Reason, const ANSICHAR *N
                 break;
             }
         }
-        Owner->NotifyFriendEvent(0xa3);
+        Owner->NotifyFriendEvent(EVTGS_FRIEND_REMOVED);
     } else {
         INT Event;
         if (Reason != 13)
-            Event = 0x39;
+            Event = EVTLIVE_ERR_UNEXPECTED;
         else
-            Event = 0xac;
+            Event = EVTGS_ERR_DATABASEFAILED;
         Owner->NotifyFriendEvent((BYTE)Event);
     }
 }

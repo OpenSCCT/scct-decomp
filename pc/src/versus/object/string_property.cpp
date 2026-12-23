@@ -8,6 +8,7 @@
 #include "../core/archive.h"
 #include "../lib/crt/kept_text.h"
 #include "field.h"
+#include "../core/containers.h"
 
 #define PPF_Delimited 2
 #define CPF_Native    0x00001000
@@ -25,17 +26,6 @@ const TCHAR* ReadToken( const TCHAR* Buffer, TCHAR* String, INT MaxLen, UBOOL Do
 // Retail VC7.0 keeps these literals in writable .data.
 extern const TCHAR Text_FStringAssign[];  // L"FString::="
 extern const TCHAR Text_FArray[];         // L"FArray"
-
-class FString
-{
-public:
-	TCHAR* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	~FString();
-	FString& operator=( const TCHAR* Other );
-	const TCHAR* operator*() const { return ArrayNum ? Data : Text_FStringEmpty; }
-};
 
 class UStruct
 {
@@ -146,7 +136,7 @@ INT UFixedArrayProperty::Link( FArchive& Ar, UProperty* Prev )
 void Escape( void* );
 FString& FString::operator=( const TCHAR* Other )
 {
-	if( Other != Data ) {
+	if( Other != (const TCHAR *)Data ) {
 		if( *Other == 0 ) {
 			if( Data ) { ArrayNum = 0; ArrayMax = 0; GMalloc->Free(Data); Data = 0; }
 		} else {

@@ -9,6 +9,9 @@
 #include "../../unreal_types.h"
 #include "../core/archive.h"
 #include "../core/untransformed_vertex.h"
+#include "../core/containers.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
 
 #pragma pack(push, 4)
 
@@ -18,36 +21,19 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);        // 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
-
-};
-
+// operator<< for FVector
 inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
     return Ar << V.X << V.Y << V.Z;
 }
 
+// operator<< for FUntransformedVertex
 inline FArchive &operator<<(FArchive &Ar, FUntransformedVertex &V)
 {
     return Ar << V.Position << V.Normal << V.Color << V.U << V.V << V.U2 << V.V2;
 }
 
+// operator<< for TArray<T>
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
     A.CountBytes(Ar);
@@ -56,7 +42,7 @@ template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
         Ar << AR_INDEX(NewNum);
         A.Empty(NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << *new(&((T *)A.Data)[A.Add(1, sizeof(T))]) T;
+            Ar << *new(&((T *)A.Data)[A.FArray::Add(1, sizeof(T))]) T;
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)
@@ -67,8 +53,7 @@ template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 
 #pragma pack(pop)
 
-// RVA 0x1ea40 (matched in item 0116; defined here so the link gives
-// it retail's ESI/EDI convention). Not part of this item.
+// Not part of this item.
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.IsSaving()) {
@@ -110,8 +95,8 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-// RVA 0xa6f50: operator<<(FArchive &, TArray<FUntransformedVertex> &).
-// RVA 0xa7000: operator<<(FArchive &, FUntransformedVertex &).
+// operator<<(FArchive &, TArray<FUntransformedVertex> &).
+// operator<<(FArchive &, FUntransformedVertex &).
 // Both are generated from the inline friends above.
 
 // Scaffolding for the link, not part of the unit.

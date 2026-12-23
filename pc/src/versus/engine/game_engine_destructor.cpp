@@ -3,6 +3,7 @@
 #include "../core/exec.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
+#include "url.h"
 
 // Engine.Engine; its destructor is at RVA 0x1835a0.
 class UEngine : public UObject, public FExec {
@@ -14,12 +15,6 @@ public:
 };
 
 // The address the engine last travelled to; its destructor is at RVA 0xa7d70.
-class FURL {
-public:
-    ~FURL();
-
-    BYTE unk_0[0x44];
-};
 
 class UGameEngine : public UEngine {
 public:

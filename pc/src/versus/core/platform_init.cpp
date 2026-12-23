@@ -5,7 +5,8 @@
 #include "file_manager.h"
 #include "../classes/object_globals.h"
 #include "core_globals.h"
-
+#include "containers.h"
+#include "array_shrink.h"
 
 void UnnamedExit_13dc0();
 void UnnamedExit_3b3b0();
@@ -64,30 +65,6 @@ TCHAR *appFromAnsi(const ANSICHAR *Str, TCHAR *UCh)
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 DWORD appStrihash(const TCHAR *Data);
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    INT Num() const { return ArrayNum; }
-    void Shrink(INT ElementSize)
-    {
-        if (ArrayMax != ArrayNum) {
-            ArrayMax = ArrayNum;
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-    }
-};
-
-class FString : public FArray
-{
-public:
-    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
-};
 
 struct TPair
 {

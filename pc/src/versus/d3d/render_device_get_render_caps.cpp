@@ -2,35 +2,8 @@
 // Member names follow UE2 D3DDrv conventions; offsets from retail.
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "../lib/directx/d3d8_device.h"
 
-
-struct D3DCAPS8
-{
-    DWORD unk_0[37];
-    DWORD MaxTextureBlendStages;    // 0x94
-    DWORD MaxSimultaneousTextures;  // 0x98
-    DWORD unk_9c[12];
-    DWORD PixelShaderVersion;       // 0xcc
-    DWORD unk_d0;
-};
-
-struct IDirect3D8
-{
-    virtual long __stdcall QueryInterface(void *, void **) = 0;
-    virtual unsigned long __stdcall AddRef() = 0;
-    virtual unsigned long __stdcall Release() = 0;
-    virtual long __stdcall RegisterSoftwareDevice(void *) = 0;
-    virtual unsigned int __stdcall GetAdapterCount() = 0;
-    virtual long __stdcall GetAdapterIdentifier(unsigned int, DWORD, void *) = 0;
-    virtual unsigned int __stdcall GetAdapterModeCount(unsigned int) = 0;
-    virtual long __stdcall EnumAdapterModes(unsigned int, unsigned int, void *) = 0;
-    virtual long __stdcall GetAdapterDisplayMode(unsigned int, void *) = 0;
-    virtual long __stdcall CheckDeviceType(unsigned int, INT, INT, INT, INT) = 0;
-    virtual long __stdcall CheckDeviceFormat(unsigned int, INT, INT, DWORD, INT, INT) = 0;
-    virtual long __stdcall CheckDeviceMultiSampleType(unsigned int, INT, INT, INT, INT) = 0;
-    virtual long __stdcall CheckDepthStencilMatch(unsigned int, INT, INT, INT, INT) = 0;
-    virtual long __stdcall GetDeviceCaps(unsigned int Adapter, INT DeviceType, D3DCAPS8 *Caps) = 0;
-};
 
 struct FRenderCaps
 {
@@ -67,7 +40,7 @@ public:
 void UD3DRenderDevice::SetDetailLevel(INT Level)
 {
     D3DCAPS8 Caps;
-    Direct3D8->GetDeviceCaps(Adapter, 1, &Caps);
+    Direct3D8->GetDeviceCaps(Adapter, D3DDEVTYPE_HAL, &Caps);
     if (Caps.MaxTextureBlendStages > 8)
         Caps.MaxTextureBlendStages = 8;
     if (Caps.MaxSimultaneousTextures > 8)

@@ -117,7 +117,7 @@ template <class T> __declspec(noinline) INT TArray<T>::AddItem(const T &Item)
 
 template <class T> __declspec(noinline) TArray<T>::~TArray()
 {
-    Remove(0, ArrayNum, sizeof(T));
+    FArray::Remove(0, ArrayNum, sizeof(T));
 }
 
 template class TArray<UObject *>;

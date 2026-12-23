@@ -1,13 +1,11 @@
 // property_item_focus_link.cpp -- what FPropertyItem::OnItemSetFocus calls, linked in as
 // context
-//
-// The bodies follow the units object-get-registry-objects, versus-vd-1f0f0 and versus-vd-1ef20.
-// Never a unit of its own; noinline stands for the callers this link does not have.
 #include "property_item_focus.h"
 
-extern TArray<FRegistryObjectInfo> GObjDrivers;            // 0x10cc9ebc
+extern TArray<FRegistryObjectInfo> GObjDrivers;
 void CacheDrivers(UBOOL bForceRefresh);
 
+// operator new
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
@@ -28,13 +26,13 @@ __declspec(noinline) void GetRegistryObjects(TArray<FRegistryObjectInfo> &Result
 }
 
 // TArray<FRegistryObjectInfo>::~TArray
-template <> __declspec(noinline) TArray<FRegistryObjectInfo>::~TArray()
+template <> __declspec(noinline) inline TArray<FRegistryObjectInfo>::~TArray()
 {
     Remove(0, ArrayNum);
 }
 
 // TArray<FName>::~TArray
-template <> __declspec(noinline) TArray<FName>::~TArray()
+template <> __declspec(noinline) inline TArray<FName>::~TArray()
 {
     Remove(0, ArrayNum);
 }

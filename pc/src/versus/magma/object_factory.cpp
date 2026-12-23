@@ -1,7 +1,7 @@
 // object_factory.cpp -- makes the Magma library's objects from their stored kind
-
 #include "interface/library.h"
 #include "magma_globals.h"
+#include "factory.h"
 
 // MagmaShutdownC
 void MagmaShutdownC()
@@ -45,6 +45,11 @@ MgmKeyframe *MgmObjectFactory::CreateKeyframe(INT Kind)
         return new MgmRectKeyframe;
     }
     return 0;
+}
+
+// MgmCursor::MgmCursor
+MgmCursor::MgmCursor()
+{
 }
 
 // MgmObjectFactory::CreateTimedKey
@@ -93,11 +98,6 @@ void CreateMgmObjectFactory(MgmContentFactory *Contents, MgmReaderFactory *Reade
     MgmActionFactory *Actions)
 {
     GMgmObjectFactory = new MgmObjectFactory(Contents, Readers, Actions);
-}
-
-// MgmCursor::MgmCursor
-MgmCursor::MgmCursor()
-{
 }
 
 // MgmObjectFactory::CreateArea
@@ -166,4 +166,14 @@ MgmChild *MgmObjectFactory::CreateChild(INT Kind)
         return new MgmRadioButton(CreateContent(MGMCONTENT_RadioButton));
     }
     return 0;
+}
+
+// MgmSoundAction::MgmSoundAction: leaves the sound for the reader to set.
+MgmSoundAction::MgmSoundAction()
+{
+}
+
+// MgmReaderFactory::MgmReaderFactory
+MgmReaderFactory::MgmReaderFactory()
+{
 }

@@ -12,6 +12,8 @@
 #include "../core/archive.h"
 #include "../classes/object_globals.h"
 #include "../core/name.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
 
 extern "C" {
 unsigned int __cdecl strlen(const char *Text);
@@ -23,42 +25,6 @@ __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Count, unsigne
 }
 #pragma intrinsic(strlen, strcpy)
 
-
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void *GetData() { return Data; }
-    INT Num() const { return ArrayNum; }
-
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray();
-    // FAKEMATCH: the original has as many inlined layers as this forwarder and GetObject add, but
-    // the bytes do not show where. They only show in the operand order of LIST's class rows.
-    // Tried without either layer or with one of them, and with a const accessor, FString as a
-    // TArray, the iterator's operators by value, and the sizes read without accessors: the same
-    // eight operands stay the other way round.
-    INT Num() const { return FArray::Num(); }
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    INT AddItem(const T &Item);
-};
-
 #include "../core/name_table.h"
 #include "../core/file_manager.h"
 #include "field.h"
@@ -66,13 +32,8 @@ public:
 inline void *operator new(unsigned int Size, FArray &Array)
 {
     INT Index = Array.Add(1, Size);
-    return static_cast<BYTE *>(Array.GetData()) + Index * Size;
+    return (BYTE *)Array.Data + Index * Size;
 }
-
-class FString : public FArray {
-public:
-    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
-};
 
 class UClass;
 class UStruct;

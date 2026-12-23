@@ -33,7 +33,7 @@ bool CLadderRequest::AskPlayer( const char* PlayerName, int InCount )
     if ( InCount == 0 ) {
         return false;
     }
-    Kind = 1;
+    Kind = AroundPlayer;
     FreePlayers();
     Players = (char**)UbiAllocate( 2 * sizeof( char* ) );
     Players[0] = (char*)UbiAllocate( TextSize + 1 );
@@ -50,7 +50,7 @@ bool CLadderRequest::AskPlayers( const char** PlayerNames, unsigned int InCount,
     if ( InCount == 0 ) {
         return false;
     }
-    Kind = bExact ? 4 : 2;
+    Kind = bExact ? OfExactPlayers : OfPlayers;
     FreePlayers();
     Players = (char**)UbiAllocate( ( InCount + 1 ) * sizeof( char* ) );
     for ( unsigned int i = 0; i < InCount; i++ ) {
@@ -69,7 +69,7 @@ bool CLadderRequest::AskRange( int InFirst, int InCount )
     if ( InCount == 0 ) {
         return false;
     }
-    Kind = 3;
+    Kind = OfRange;
     First = InFirst;
     Count = InCount;
     return true;
@@ -78,7 +78,7 @@ bool CLadderRequest::AskRange( int InFirst, int InCount )
 // CLadderRequest::SetGroup: limits the request to one group.
 bool CLadderRequest::SetGroup( const char* InGroup, bool InC9 )
 {
-    Flags |= 1;
+    Flags |= HasGroup;
     strncpy( Group, InGroup, TextSize );
     Group[TextSize] = 0;
     unk_c9 = InC9;
@@ -91,7 +91,7 @@ bool CLadderRequest::SetFields( const char** FieldNames, unsigned int InCount )
     if ( InCount == 0 ) {
         return false;
     }
-    Flags |= 4;
+    Flags |= HasFields;
     Fields = (char**)UbiAllocate( InCount * sizeof( char* ) );
     for ( unsigned int i = 0; i < InCount; i++ ) {
         Fields[i] = (char*)UbiAllocate( TextSize + 1 );

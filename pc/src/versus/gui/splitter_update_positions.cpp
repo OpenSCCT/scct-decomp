@@ -1,38 +1,15 @@
-// w4_item_0151.cpp -- Versus GUI splitter position update (RVA 0x15f390)
+// splitter_update_positions.cpp -- Versus GUI splitter position update
 
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/unknown.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 struct FGuid;
 struct FFrame;
 struct FStateFrame;
 class UClass;
-
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    ~FString();
-    FString &operator=(const FString &Other);
-};
 
 class UGUI : public UObject {
 public:
@@ -114,7 +91,7 @@ public:
     void SplitterUpdatePositions();
 };
 
-// UGUISplitter::SplitterUpdatePositions (RVA 0x15f390)
+// UGUISplitter::SplitterUpdatePositions
 void UGUISplitter::SplitterUpdatePositions()
 {
     if (!unk_5c_bit3)

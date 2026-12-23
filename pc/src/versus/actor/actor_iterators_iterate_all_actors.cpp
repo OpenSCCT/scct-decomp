@@ -15,23 +15,13 @@
 #include "../object/property_globals.h"
 #include "../script/core_expr_token.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 typedef unsigned short WORD;
 
 #define NULL 0
 #define RESULT_DECL void *const Result
 #define MAX_SIMPLE_RETURN_VALUE_SIZE 32
-
-template <class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
 
 class __single_inheritance UObject;
 class UClass;

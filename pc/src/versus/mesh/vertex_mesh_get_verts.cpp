@@ -2,6 +2,7 @@
 #include "vertex_mesh_render.h"
 
 #include "../math/asm_transform_point.h"
+#include "../core/array_remove.h"
 
 __forceinline FVector FVector::TransformPointBy(const FCoords &Coords) const
 {

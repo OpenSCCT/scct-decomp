@@ -1,3 +1,4 @@
+/* interaction_events.c -- the order in which a player's interactions are offered */
 #include "../../script/vm_argument.h"
 
 /* FAKEMATCH: the original members in this range are not recovered; these padding members are not

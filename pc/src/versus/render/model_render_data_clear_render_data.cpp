@@ -5,33 +5,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
-
-class FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray() { FArray::Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Empty()
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (*this)(i).~T();
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
+#include "../core/containers.h"
+#include "../core/array_destroy.h"
+#include "../core/array_empty_all.h"
 
 // The renderer's device interface, as far as this function goes.
 class FRenderInterface {

@@ -1,7 +1,6 @@
 // gameservice_ignore.cpp -- the game service's lists of friends and ignored players
 #include "gameservice_inline_add.h"
 
-#define TEXT_FRIEND_REQUEST_SENT 0x68
 
 // UGameServiceSubsystem::BLIgnorePlayer: takes a player off the friends and ignores him.
 void UGameServiceSubsystem::BLIgnorePlayer(FString Value)
@@ -43,7 +42,7 @@ void UGameServiceSubsystem::AddRecentPlayer(const FString &PlayerName)
     if (bAllowed) {
         INT Index = Client->RecentPlayers.AddZeroed();
         appStrcpy(Client->RecentPlayers(Index).Name, *PlayerName);
-        NotifyOnLineEvent(TEXT_FRIEND_REQUEST_SENT);
+        NotifyOnLineEvent(EVTGS_PLAYERS_LISTUPDATED);
     }
 }
 

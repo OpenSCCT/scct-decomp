@@ -19,7 +19,7 @@ inline char* NewBlock( int Size )
 // FAKEMATCH: the originals are earlier functions of the lobby client that own clDataLists and
 // clDataBins. The compiler keeps more exception states until it has compiled the constructors and
 // destructors they call. These empty ones take that place, with enough objects that the calls are
-// not expanded. No unit is recorded from them.
+// not expanded.
 void UseDataLists()
 {
     clDataList First;
@@ -36,182 +36,181 @@ void UseDataBins()
     clDataBin Second;
 }
 
-// LobbyClient::OnMessage35: the client entered a room. Tells about the room, the rooms in it and
+// LobbyClient::OnGroupInfo: the client entered a room. Tells about the room, the rooms in it and
 // the groups in it, as far as the message has them.
-bool LobbyClient::OnMessage35()
+bool LobbyClient::OnGroupInfo()
 {
     clDataList Values;
     clDataList Details;
-    clDataList Groups;
+    clDataList Players;
     clDataList Item;
-    char* Block = 0;
-    int unk_18 = 0;
+    char* Info = 0;
+    int Port = 0;
     clDataBin Bytes;
-    unsigned short unk_ec = 0;
+    unsigned short PlayerFlags = 0;
     int ServerId = Message->ServerId;
     unsigned short Type;
     unsigned short AnsweredKind;
     int Parts;
-    int RoomId;
+    int GroupId;
 
-    WaitFor( 0x35 );
+    WaitFor( LOBBY_GROUP_INFO );
     if ( Message == 0 ) {
         return false;
     }
     Message->Data->GetNumber( &Type, 0 );
     Message->Data->GetList( &Values, 1 );
-    if ( Type != 0x35 ) {
+    if ( Type != LOBBY_GROUP_INFO ) {
         return false;
     }
-    ReadJoined( &Parts, &AnsweredKind, &RoomId );
+    ReadJoined( &Parts, &AnsweredKind, &GroupId );
 
     unsigned short Kind;
     char Name[0x21];
-    int unk_28;
-    int unk_1c;
-    unsigned short unk_30;
-    char Address[0x10];
-    char unk_204[0x84];
-    char unk_17c[0x64];
-    char unk_158[0x21];
-    char unk_134[0x21];
-    char unk_288[0x81];
-    char unk_30c[0x81];
-    int unk_7c;
-    int unk_78;
-    int unk_74;
-    int unk_6c;
-    int unk_68;
-    int unk_60;
-    int BlockSize;
-    int ChildId;
+    int ParentId;
+    int Flags;
+    unsigned short unk_a6;
+    char Host[0x10];
+    char unk_a8[0x84];
+    char unk_a9[0x64];
+    char Version[0x21];
+    char Game[0x21];
+    char Address[0x81];
+    char LocalAddress[0x81];
+    int LobbyMaxPlayers;
+    int LobbyNumPlayers;
+    int MaxPlayers;
+    int NumPlayers;
+    int MaxVisitors;
+    int NumVisitors;
+    int InfoSize;
+    int AddedId;
     clDataList* Members;
     int Index;
 
     if ( ( Parts & 0x40 ) && Values.GetList( &Details, 2 ) ) {
-        BlockSize = GetBlockSize( &Details );
-        if ( BlockSize != 0 ) {
-            Block = NewBlock( BlockSize );
+        InfoSize = GetBlockSize( &Details );
+        if ( InfoSize != 0 ) {
+            Info = NewBlock( InfoSize );
         }
-        if ( AnsweredKind == 0
-            && EnterRoom( &Details, &Kind, Name, &RoomId, &ServerId, &unk_28, &unk_1c, &unk_30,
-                Address, unk_204, unk_17c, Block, BlockSize, &unk_7c, &unk_78, &unk_18 ) ) {
-            Callbacks->OnRoom( Kind, Name, RoomId, ServerId, unk_28, unk_1c, unk_30, Address,
-                unk_204, unk_17c, Block, BlockSize, unk_7c, unk_78, unk_18 );
-        } else if ( EnterRoom( &Details, &Kind, Name, &RoomId, &ServerId, &unk_28, &unk_1c,
-                        &unk_30, Address, unk_204, unk_17c, unk_158, unk_134, Block, BlockSize,
-                        &unk_74, &unk_6c, &unk_68, &unk_60, unk_288, unk_30c, &unk_18 ) ) {
-            Callbacks->OnRoomEx( Kind, Name, RoomId, ServerId, unk_28, unk_1c, unk_30, Address,
-                unk_204, unk_17c, unk_158, unk_134, Block, BlockSize, unk_74, unk_6c, unk_68,
-                unk_60, unk_288, unk_30c, unk_18 );
+        if ( AnsweredKind == 0 && EnterRoom( &Details, &Kind, Name, &GroupId, &ServerId, &ParentId,
+                &Flags, &unk_a6, Host, unk_a8, unk_a9, Info, InfoSize, &LobbyMaxPlayers,
+                &LobbyNumPlayers, &Port ) ) {
+            Callbacks->OnLobbyInfo( Kind, Name, GroupId, ServerId, ParentId, Flags, unk_a6, Host,
+                unk_a8, unk_a9, Info, InfoSize, LobbyMaxPlayers, LobbyNumPlayers, Port );
+        } else if ( EnterRoom( &Details, &Kind, Name, &GroupId, &ServerId, &ParentId, &Flags,
+                &unk_a6, Host, unk_a8, unk_a9, Version, Game, Info, InfoSize, &MaxPlayers,
+                &NumPlayers, &MaxVisitors, &NumVisitors, Address, LocalAddress, &Port ) ) {
+            Callbacks->OnRoomInfo( Kind, Name, GroupId, ServerId, ParentId, Flags, unk_a6, Host,
+                unk_a8, unk_a9, Version, Game, Info, InfoSize, MaxPlayers, NumPlayers, MaxVisitors,
+                NumVisitors, Address, LocalAddress, Port );
         }
-        if ( Block != 0 ) {
-            UbiRelease( Block );
-            Block = 0;
+        if ( Info != 0 ) {
+            UbiRelease( Info );
+            Info = 0;
         }
     }
     if ( ( Parts & 0x100 ) && Values.GetList( &Members, 3 ) ) {
         Index = 0;
 
-        bool bFound = Members->GetList( &Item, Index++ );
+        bool bMore = Members->GetList( &Item, Index++ );
 
-        while ( bFound ) {
-            BlockSize = GetBlockSize( &Item );
-            if ( BlockSize != 0 ) {
-                Block = NewBlock( BlockSize );
+        while ( bMore ) {
+            InfoSize = GetBlockSize( &Item );
+            if ( InfoSize != 0 ) {
+                Info = NewBlock( InfoSize );
             }
             Item.GetNumber( &AnsweredKind, 0 );
-            if ( AnsweredKind == 0
-                && EnterRoom( &Item, &Kind, Name, &ChildId, &ServerId, &unk_28, &unk_1c, &unk_30,
-                    Address, unk_204, unk_17c, Block, BlockSize, &unk_7c, &unk_78, &unk_18 ) ) {
-                Callbacks->OnChildRoom( Kind, Name, ChildId, ServerId, unk_28, unk_1c, unk_30,
-                    Address, unk_204, unk_17c, Block, BlockSize, unk_7c, unk_78, unk_18 );
-            } else if ( EnterRoom( &Item, &Kind, Name, &ChildId, &ServerId, &unk_28, &unk_1c,
-                            &unk_30, Address, unk_204, unk_17c, unk_158, unk_134, Block,
-                            BlockSize, &unk_74, &unk_6c, &unk_68, &unk_60, unk_288, unk_30c,
-                            &unk_18 ) ) {
-                Callbacks->OnChildRoomEx( Kind, Name, ChildId, ServerId, unk_28, unk_1c, unk_30,
-                    Address, unk_204, unk_17c, unk_158, unk_134, Block, BlockSize, unk_74, unk_6c,
-                    unk_68, unk_60, unk_288, unk_30c, unk_18 );
+            if ( AnsweredKind == 0 && EnterRoom( &Item, &Kind, Name, &AddedId, &ServerId, &ParentId,
+                    &Flags, &unk_a6, Host, unk_a8, unk_a9, Info, InfoSize, &LobbyMaxPlayers,
+                    &LobbyNumPlayers, &Port ) ) {
+                Callbacks->OnLobbyAdded( Kind, Name, AddedId, ServerId, ParentId, Flags, unk_a6,
+                    Host, unk_a8, unk_a9, Info, InfoSize, LobbyMaxPlayers, LobbyNumPlayers, Port );
+            } else if ( EnterRoom( &Item, &Kind, Name, &AddedId, &ServerId, &ParentId, &Flags,
+                    &unk_a6, Host, unk_a8, unk_a9, Version, Game, Info, InfoSize, &MaxPlayers,
+                    &NumPlayers, &MaxVisitors, &NumVisitors, Address, LocalAddress, &Port ) ) {
+                Callbacks->OnRoomAdded( Kind, Name, AddedId, ServerId, ParentId, Flags, unk_a6,
+                    Host, unk_a8, unk_a9, Version, Game, Info, InfoSize, MaxPlayers, NumPlayers,
+                    MaxVisitors, NumVisitors, Address, LocalAddress, Port );
             }
-            if ( Block != 0 ) {
-                UbiRelease( Block );
-                Block = 0;
+            if ( Info != 0 ) {
+                UbiRelease( Info );
+                Info = 0;
             }
-            bFound = Members->GetList( &Item, Index++ );
+            bMore = Members->GetList( &Item, Index++ );
         }
     }
-    if ( ( Parts & 0x80 ) && Values.GetList( &Groups, 4 ) ) {
-        char GroupName[0x21];
+    if ( ( Parts & 0x80 ) && Values.GetList( &Players, 4 ) ) {
+        char PlayerName[0x21];
         unsigned char Flag;
         bool bFlag;
-        unsigned short unk_e4;
+        unsigned short unk_a7;
 
         Index = 0;
 
-        bool bGroup = Groups.GetList( &Item, Index++ );
+        bool bMore = Players.GetList( &Item, Index++ );
 
-        while ( bGroup ) {
-            if ( !Item.GetText( GroupName, 0 ) ) {
+        while ( bMore ) {
+            if ( !Item.GetText( PlayerName, 0 ) ) {
                 return false;
             }
             if ( !Item.GetNumber( &Flag, 1 ) ) {
                 return false;
             }
             bFlag = Flag != 0;
-            if ( !Item.GetText( unk_288, 2 ) ) {
+            if ( !Item.GetText( Address, 2 ) ) {
                 return false;
             }
-            if ( !Item.GetText( unk_30c, 3 ) ) {
+            if ( !Item.GetText( LocalAddress, 3 ) ) {
                 return false;
             }
             if ( !Item.GetBinary( &Bytes, 4 ) ) {
                 return false;
             }
 
-            char* Data;
-            int DataSize = Bytes.size();
+            char* PlayerInfo;
+            int PlayerInfoSize = Bytes.size();
 
-            if ( DataSize != 0 ) {
-                Data = (char*)UbiAllocate( DataSize + 1 );
-                _STL::copy( Bytes.begin(), Bytes.end(), Data );
-                Data[DataSize] = 0;
+            if ( PlayerInfoSize != 0 ) {
+                PlayerInfo = (char*)UbiAllocate( PlayerInfoSize + 1 );
+                _STL::copy( Bytes.begin(), Bytes.end(), PlayerInfo );
+                PlayerInfo[PlayerInfoSize] = 0;
             } else {
-                Data = 0;
+                PlayerInfo = 0;
             }
             if ( !Item.GetList( &Members, 5 ) ) {
                 return false;
             }
-            if ( !Item.GetNumber( &unk_e4, 6 ) ) {
-                unk_e4 = 0xffff;
+            if ( !Item.GetNumber( &unk_a7, 6 ) ) {
+                unk_a7 = 0xffff;
             }
-            if ( !Item.GetNumber( &unk_ec, 7 ) ) {
+            if ( !Item.GetNumber( &PlayerFlags, 7 ) ) {
                 return false;
             }
 
-            int RoomsSize = ( Members->size() + 1 ) * sizeof( int );
-            int* Rooms = 0;
+            int GroupIdsSize = ( Members->size() + 1 ) * sizeof( int );
+            int* GroupIds = 0;
             int Count = 1;
 
-            if ( RoomsSize != 0 ) {
-                Rooms = (int*)UbiAllocate( RoomsSize );
-                Rooms[0] = RoomId;
-                while ( Members->GetNumber( &Rooms[Count], Count - 1 ) ) {
+            if ( GroupIdsSize != 0 ) {
+                GroupIds = (int*)UbiAllocate( GroupIdsSize );
+                GroupIds[0] = GroupId;
+                while ( Members->GetNumber( &GroupIds[Count], Count - 1 ) ) {
                     Count++;
                 }
             }
-            Callbacks->OnGroup( GroupName, bFlag, Rooms, Count, ServerId, unk_288, unk_30c,
-                unk_e4, Data, DataSize, false, unk_ec );
-            UbiRelease( Data );
-            UbiRelease( Rooms );
-            bGroup = Groups.GetList( &Item, Index++ );
+            Callbacks->OnPlayerJoined( PlayerName, bFlag, GroupIds, Count, ServerId, Address,
+                LocalAddress, unk_a7, PlayerInfo, PlayerInfoSize, false, PlayerFlags );
+            UbiRelease( PlayerInfo );
+            UbiRelease( GroupIds );
+            bMore = Players.GetList( &Item, Index++ );
         }
     }
     return true;
 }
 
-// LobbyClient::OnMessage2d
-bool LobbyClient::OnMessage2d()
+// LobbyClient::OnFinishMatch
+bool LobbyClient::OnFinishMatch()
 {
     unsigned short Result;
     clDataList* Values;
@@ -219,7 +218,7 @@ bool LobbyClient::OnMessage2d()
     int First;
     int Second;
 
-    WaitFor( 0x2d );
+    WaitFor( LOBBY_FINISH_MATCH );
     if ( Message == 0 ) {
         return false;
     }
@@ -250,6 +249,6 @@ bool LobbyClient::OnMessage2d()
     default:
         return false;
     }
-Callbacks->OnAnswer2d( Result, First, Second, Message->ServerId );
+Callbacks->OnFinishMatch( Result, First, Second, Message->ServerId );
     return true;
 }

@@ -13,6 +13,8 @@
 #include "render_globals.h"
 #include "../math/core_math.h"
 #include "../math/core_convex_volume.h"
+#include "../core/containers.h"
+#include "../actor/actor_types.h"
 
 typedef unsigned int size_t;
 
@@ -22,21 +24,6 @@ inline void *operator new(size_t Size, FMemStack &Mem, INT Count = 1, INT Align 
 {
     return Mem.PushBytes(Size * Count, Align);
 }
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-};
 
 inline FLOAT FDistSquared(const FVector &V1, const FVector &V2)
 {
@@ -80,11 +67,6 @@ public:
     INT NumSections;
     BYTE unk_58[0x148 - 0x58];
     UBOOL UseVertexColor;
-};
-
-struct FBatchReference {
-    INT BatchIndex;
-    INT ElementIndex;
 };
 
 enum { DT_StaticMesh = 8, DT_AntiPortal = 11 };

@@ -15,7 +15,7 @@ void UGameServiceSubsystem::CurrentInvitationDelete()
     if (Client->Stats.Invite < Client->Invites.Num())
         Client->Invites.Remove(Client->Stats.Invite);
     Client->Stats.Invite = -1;
-    Client->Stats.unk_38[2] = -1;
-    Client->Stats.unk_38[1] = -1;
-    Client->Stats.unk_38[0] = -1;
+    Client->Stats.InviteRoom.Lobby = -1;
+    Client->Stats.InviteRoom.Group = -1;
+    Client->Stats.InviteRoom.Room = -1;
 }

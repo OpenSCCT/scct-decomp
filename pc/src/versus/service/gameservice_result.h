@@ -10,15 +10,15 @@
 // One player's line of the last match's results.
 struct FGameServiceResult {
     TCHAR Name[0x10];
-    INT   unk_20;
-    INT   unk_24;
-    INT   unk_28;
-    FLOAT unk_2c;
-    INT   unk_30;
-    INT   unk_34;
-    INT   unk_38;
-    INT   unk_3c;
-    INT   unk_40;
+    INT   Team;
+    INT   GlobalScore;
+    INT   GlobalLevel;
+    FLOAT LeaveTime;                 // later than any time for a player who stayed
+    INT   TimePlayed;                // seconds
+    INT   Kills;
+    INT   Deaths;
+    INT   NumObjectives;
+    INT   Gadgets;
 };
 
 #endif

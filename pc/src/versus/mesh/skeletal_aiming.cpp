@@ -1,9 +1,8 @@
-// Work item w3 0130: Versus RVA 0xbe310-0xbe861 (LTCG unit).
-// Bone rotation helpers: each takes a bone FCoords, rotates it about an
-// axis in its transposed (inverse-rotation) frame and writes the three axes
-// back, plus the dispatcher at 0xbe620 that picks which rotations to apply.
-// USkeletalMeshInstance::GetFrame calls the dispatcher once for each bone.
-// The helper names and the names of the two rotation axes describe their operations.
+// skeletal_aiming.cpp -- turns single bones by the aim angles of a skeletal mesh instance
+// Each helper turns the coordinate system of one bone about an axis of its transposed frame and
+// writes the three axes back. GetFrame calls ApplyBoneRotations once for each bone. The names are
+// invented.
+
 #include "../math/core_math.h"
 
 
@@ -19,7 +18,6 @@ inline FLOAT Abs(FLOAT F) { return (FLOAT)fabs(F); }
 inline FLOAT Square(FLOAT F) { return F * F; }
 inline FLOAT Sgn(FLOAT A) { return A < 0.f ? -1.f : (A > 0.f ? 1.f : 0.f); }
 
-// RVA 0x40ab0 (item 0154).
 void TransformVector_40ab0(const FCoords &Coords, const FVector &V, FVector &Result);
 
 inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
@@ -29,7 +27,6 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     return Result;
 }
 
-// RVA 0x92c40 (restated so the LTCG link gives it its retail register form).
 FCoords FCoords::Transpose() const
 {
     return FCoords
@@ -41,8 +38,7 @@ FCoords FCoords::Transpose() const
     );
 }
 
-// RVA 0x50920 (restated, item 0205). The callers here only match with Axis
-// before Angle in the parameter list (the argument evaluation order shows it).
+// The callers match only with the axis before the angle.
 FCoords &FCoords::RotateAboutAxis(const FVector &Axis, FLOAT Angle)
 {
     FLOAT A = Angle - (INT)(Angle * (1.f / (2.f * PI))) * (2.f * PI);
@@ -114,7 +110,6 @@ public:
     void ApplyBoneRotations(INT Index);
 };
 
-// RVA 0xbe310 (LTCG: Index in EAX, this and Angle on the stack).
 void USkeletalMeshInstance::RotateAboutFirstAxis(INT Index, FLOAT Angle)
 {
     FCoords C = BonePose[Index].Transpose();
@@ -123,7 +118,6 @@ void USkeletalMeshInstance::RotateAboutFirstAxis(INT Index, FLOAT Angle)
     SetAxes(Index, C);
 }
 
-// RVA 0xbe3d0
 void USkeletalMeshInstance::RotateAboutUnitZ(INT Index, FLOAT Angle)
 {
     FCoords C = BonePose[Index].Transpose();
@@ -132,7 +126,6 @@ void USkeletalMeshInstance::RotateAboutUnitZ(INT Index, FLOAT Angle)
     SetAxes(Index, C);
 }
 
-// RVA 0xbe490
 void USkeletalMeshInstance::RotateAboutAxisAndZ(INT Index, FLOAT AngleA, FLOAT AngleZ)
 {
     FCoords C = BonePose[Index].Transpose();
@@ -142,7 +135,6 @@ void USkeletalMeshInstance::RotateAboutAxisAndZ(INT Index, FLOAT AngleA, FLOAT A
     SetAxes(Index, C);
 }
 
-// RVA 0xbe560
 void USkeletalMeshInstance::RotateAboutSecondAxis(INT Index, FLOAT Angle)
 {
     FCoords C = BonePose[Index].Transpose();
@@ -151,7 +143,6 @@ void USkeletalMeshInstance::RotateAboutSecondAxis(INT Index, FLOAT Angle)
     SetAxes(Index, C);
 }
 
-// RVA 0xbe620 (LTCG: this in ESI, Index in EDI).
 void USkeletalMeshInstance::ApplyBoneRotations(INT Index)
 {
     GetMesh();

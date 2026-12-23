@@ -4,32 +4,8 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "object.h"
-
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-class FString : public FArray
-{
-public:
-    FString &operator=(const TCHAR *Other);
-};
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
 
 extern "C" unsigned int wcslen(const TCHAR *);
 void appMemcpy(void *Dest, const void *Src, INT Count);

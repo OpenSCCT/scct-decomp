@@ -15,6 +15,11 @@
 #include "../engine/engine_globals.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_add_item.h"
+#include "../static_mesh/static_mesh_records.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -25,39 +30,6 @@ extern FMatrix GIdentityMatrix;
 
 struct FScaleMatrix : public FMatrix {
     FScaleMatrix(const FVector &Scale);
-};
-
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    INT Num() const { return ArrayNum; }
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
 };
 
 // The objects and materials, as far as the render functions look into them.
@@ -378,22 +350,6 @@ class USpriteEmitter : public UParticleEmitter {
 public:
     INT RenderParticles(FDynamicActor *DynamicActor, FSceneNode *SceneNode,
                         TList<FDynamicLight *> *Lights, FRenderInterface *RI);
-};
-
-struct FStaticMeshSection {
-    INT unk_0;
-    UBOOL IsStrip;
-    _WORD FirstIndex;
-    _WORD MinIndex;
-    _WORD MaxIndex;
-    _WORD unk_e;
-    _WORD NumPrimitives;
-    _WORD unk_12;
-};
-
-struct FStaticMeshMaterial {
-    UMaterial *Material;
-    BYTE unk_4[0xc - 0x4];
 };
 
 class FVertexStream {

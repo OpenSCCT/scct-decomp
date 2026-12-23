@@ -5,14 +5,11 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../object/object.h"
+#include "font.h"
+#include "character_map_find.h"
+#include "font_char_size.h"
 
 class UMaterial;
-
-struct FFontCharacter {
-    INT StartU, StartV;
-    INT USize, VSize;
-    BYTE TextureIndex;
-};
 
 template <class T> class TFontArray {
 public:
@@ -46,35 +43,6 @@ public:
             if (Pairs(i).Key == Key)
                 return &Pairs(i).Value;
         return 0;
-    }
-};
-
-class UFont : public UObject {
-public:
-    TFontArray<FFontCharacter> Characters;
-    TFontArray<UMaterial *> Textures;
-    TFontMap<TCHAR, TCHAR> CharRemap;
-    UBOOL IsRemapped;
-    INT Kerning;
-
-    TCHAR RemapChar(TCHAR Ch) const
-    {
-        if (!IsRemapped)
-            return Ch;
-        const TCHAR *Remapped = CharRemap.Find(Ch);
-        return Remapped ? *Remapped : ' ';
-    }
-
-    void GetCharSize(TCHAR InCh, INT &Width, INT &Height) const
-    {
-        Width = 0;
-        Height = 0;
-        INT Ch = RemapChar(InCh);
-        if (Ch < Characters.Num()) {
-            const FFontCharacter &Glyph = Characters(Ch);
-            Width = Glyph.USize;
-            Height = Glyph.VSize;
-        }
     }
 };
 

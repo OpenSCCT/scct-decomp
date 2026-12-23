@@ -4,12 +4,6 @@
 // registers retail has.
 #include "model_render_sections.h"
 
-inline FVector operator-(const FVector &V) { return FVector(-V.X, -V.Y, -V.Z); }
-inline FLOAT operator|(const FVector &A, const FVector &B)
-{
-    return A.X * B.X + A.Y * B.Y + A.Z * B.Z;
-}
-
 // FCoords::Matrix (0x50830)
 __declspec(noinline) FMatrix FCoords::Matrix() const
 {

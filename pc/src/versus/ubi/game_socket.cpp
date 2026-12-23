@@ -1,6 +1,64 @@
 // game_socket.cpp -- a socket whose outside address the ubi.com library asks for
 
 #include "address_service.h"
+#include "pointer_map_range.h"
+
+// UbiGameSockets::UbiGameSockets. The map's own functions are emitted with it.
+UbiGameSockets::UbiGameSockets( UbiAddressConnection* InConnection )
+{
+    LastHandle = 0;
+    Connection = InConnection;
+    Sockets = new UbiGameSocketMap;
+}
+
+// UbiGameSockets::~UbiGameSockets
+UbiGameSockets::~UbiGameSockets()
+{
+    delete Sockets;
+}
+
+template class clPointerMap<unsigned char, clGameSocket*>;
+
+// UbiGameSockets::TickAll
+void UbiGameSockets::TickAll()
+{
+    UbiGameSocketMap::iterator Position;
+
+    for ( Position = Sockets->begin(); Position != Sockets->end(); ++Position ) {
+        ( *Position ).second->Tick();
+    }
+}
+
+// UbiGameSockets::SetToken: the token of the server for a socket.
+void UbiGameSockets::SetToken( unsigned char Handle, int TokenId, unsigned short ServerPort )
+{
+    UbiGameSocketMap::iterator Found = Sockets->find( Handle );
+
+    if ( Found != Sockets->end() ) {
+        ( *Found ).second->SetToken( TokenId, ServerPort );
+    }
+}
+
+// UbiGameSockets::SetAddress: the address the server saw a socket at.
+void UbiGameSockets::SetAddress( unsigned char Handle, unsigned int Address,
+    unsigned short Port )
+{
+    UbiGameSocketMap::iterator Found = Sockets->find( Handle );
+
+    if ( Found != Sockets->end() ) {
+        ( *Found ).second->SetAddress( Address, Port );
+    }
+}
+
+// UbiGameSockets::FailAll
+void UbiGameSockets::FailAll()
+{
+    UbiGameSocketMap::iterator Position;
+
+    for ( Position = Sockets->begin(); Position != Sockets->end(); ++Position ) {
+        ( *Position ).second->Fail();
+    }
+}
 
 // clGameSocket::clGameSocket
 clGameSocket::clGameSocket( unsigned char InHandle, UbiSendFunction InSend,
@@ -18,12 +76,6 @@ clGameSocket::clGameSocket( unsigned char InHandle, UbiSendFunction InSend,
     , Connection( InConnection )
 {
     ServerAddress.Address = Connection->ServerAddress;
-}
-
-// clGameSocket::~clGameSocket
-clGameSocket::~clGameSocket()
-{
-    UbiRelease( Token );
 }
 
 // clGameSocket::Tick

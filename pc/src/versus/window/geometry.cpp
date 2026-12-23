@@ -18,6 +18,7 @@ FRect WWindow::GetWindowRect(UBOOL bConvert)
         return FRect(R);
 }
 
+// WWindow::ScreenToClient
 inline FPoint WWindow::ScreenToClient(const FPoint &InP)
 {
     POINT P;
@@ -27,6 +28,7 @@ inline FPoint WWindow::ScreenToClient(const FPoint &InP)
     return FPoint(P.x, P.y);
 }
 
+// WWindow::ClientToScreen
 inline FPoint WWindow::ClientToScreen(const FPoint &InP)
 {
     POINT P;

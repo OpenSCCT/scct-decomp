@@ -12,6 +12,8 @@
 #include "../core/memory_allocator.h"
 #include "../engine/engine_globals.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
 
 typedef unsigned int UINT;
 
@@ -20,25 +22,6 @@ typedef unsigned int UINT;
 
 inline void *operator new(UINT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Memory) { GMalloc->Free(Memory); }
-
-class FArray {
-public:
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x119c0
-
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    INT AddItem(const T &Item);                             // RVA 0x1efa0
-    INT RemoveItem(const T &Item);                          // RVA 0x10bd60
-};
 
 class AProjector;
 class ULevel;

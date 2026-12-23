@@ -1,7 +1,4 @@
 // canvas_string_array_link.cpp -- FArray and FString linked in as context for their callers
-//
-// This file is never a unit of its own. Link-time code generation expands some calls of
-// FArray::Add in place, so units that show it name this file as ltcg_context.
 #include "canvas_string_array.h"
 #include "../core/app_memzero.h"
 
@@ -113,7 +110,6 @@ FString::~FString()
     }
 }
 
-// Retail also calls both from objects built without link-time code generation, so they keep the
-// ordinary calling convention. Their addresses have the same effect.
+// Their addresses have the same effect.
 INT (FArray::*GStringArrayLinkAdd)(INT, INT) = &FArray::Add;
 void (FArray::*GStringArrayLinkRemove)(INT, INT, INT) = &FArray::Remove;

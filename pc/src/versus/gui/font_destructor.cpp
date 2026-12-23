@@ -4,8 +4,9 @@
 #include "../classes/gui_array_owners.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
+#include "../core/string_no_init.h"
 
-// The base of UGUIFont. Its destructor is at 0x166020.
+// The base of UGUIFont.
 class UGUI : public UObject {
 public:
     virtual ~UGUI();

@@ -9,28 +9,9 @@
 
 // RVA 0x7b110
 #include "matrix_product.inl"
+#include "../lib/directx/d3d8_device.h"
 
 struct IDirect3DBaseTexture8;
-struct IDirect3DDevice8
-{
-    virtual void __stdcall S00(); virtual void __stdcall S01(); virtual void __stdcall S02(); virtual void __stdcall S03();
-    virtual void __stdcall S04(); virtual void __stdcall S05(); virtual void __stdcall S06(); virtual void __stdcall S07();
-    virtual void __stdcall S08(); virtual void __stdcall S09(); virtual void __stdcall S10(); virtual void __stdcall S11();
-    virtual void __stdcall S12(); virtual void __stdcall S13(); virtual void __stdcall S14(); virtual void __stdcall S15();
-    virtual void __stdcall S16(); virtual void __stdcall S17(); virtual void __stdcall S18(); virtual void __stdcall S19();
-    virtual void __stdcall S20(); virtual void __stdcall S21(); virtual void __stdcall S22(); virtual void __stdcall S23();
-    virtual void __stdcall S24(); virtual void __stdcall S25(); virtual void __stdcall S26(); virtual void __stdcall S27();
-    virtual void __stdcall S28(); virtual void __stdcall S29(); virtual void __stdcall S30(); virtual void __stdcall S31();
-    virtual void __stdcall S32(); virtual void __stdcall S33(); virtual void __stdcall S34(); virtual void __stdcall S35();
-    virtual void __stdcall S36(); virtual void __stdcall S37(); virtual void __stdcall S38(); virtual void __stdcall S39();
-    virtual void __stdcall S40(); virtual void __stdcall S41(); virtual void __stdcall S42(); virtual void __stdcall S43();
-    virtual void __stdcall S44(); virtual void __stdcall S45(); virtual void __stdcall S46(); virtual void __stdcall S47();
-    virtual void __stdcall S48(); virtual void __stdcall S49(); virtual void __stdcall S50(); virtual void __stdcall S51();
-    virtual void __stdcall S52(); virtual void __stdcall S53(); virtual void __stdcall S54(); virtual void __stdcall S55();
-    virtual void __stdcall S56(); virtual void __stdcall S57(); virtual void __stdcall S58(); virtual void __stdcall S59();
-    virtual void __stdcall S60();
-    virtual long __stdcall SetTexture(DWORD Stage, IDirect3DBaseTexture8 *Texture);  // 0xf4
-};
 
 class UD3DRenderDevice;
 

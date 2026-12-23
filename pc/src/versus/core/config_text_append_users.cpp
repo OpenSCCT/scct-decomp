@@ -3,29 +3,14 @@
 //
 // Compiled without /GL. Retail calls these members from ordinary code too, which holds them to
 // the member convention. Never a unit of its own.
+#include "containers.h"
+
 typedef int INT;
 typedef unsigned short TCHAR;
 
-class FArray {
-public:
-    ~FArray();
-    INT Add(INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray();
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    ~FString();
-    FString &operator+=(const TCHAR *Str);
-};
-
 void UseText(FString *Text, const TCHAR *Str)
 {
-    Text->Add(1, sizeof(TCHAR));
+    Text->FArray::Add(1, sizeof(TCHAR));
     *Text += Str;
     Text->~FString();
 }

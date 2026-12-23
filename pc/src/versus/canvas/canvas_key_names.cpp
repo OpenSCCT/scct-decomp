@@ -10,11 +10,7 @@ extern "C" __declspec(dllimport) int __cdecl _wcsnicmp(const TCHAR *A, const TCH
     unsigned int Count);
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
-class FStringOutputDevice : public FString, public FOutputDevice {
-public:
-    FStringOutputDevice(const TCHAR *InText) : FString(InText) {}
-    void Serialize(const TCHAR *Text, EName Event);
-};
+#include "../core/string_output_device_construct.h"
 
 // The object at 0x64 of the player's viewport, as far as this file uses it. Names invented.
 struct FKeyNameTable {

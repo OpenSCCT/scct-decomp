@@ -1,17 +1,12 @@
 // uniaudio_occlusion.cpp -- how much of a sound reaches the listener through the level
 #include "uniaudio_subsystem.h"
 #include "../collision/level_trace_types.h"
+#include "../actor/actor_types.h"
 
 extern "C" double pow(double X, double Y);
 extern "C" double sqrt(double X);
 
 class AZoneInfo;
-
-struct FPointRegion {
-    AZoneInfo *Zone;
-    INT        iLeaf;
-    BYTE       ZoneNumber;                  // +0x8
-};
 
 class UModel {
 public:

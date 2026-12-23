@@ -1,7 +1,4 @@
 // stream_users.cpp -- an ordinary caller of the Magma string stream, linked as context
-//
-// Compiled without /GL. Retail has such callers too (the Magma library), and one is enough to hold
-// a function to the ordinary member convention when everything else is generated at link time.
 
 #include "../../build.h"
 #include "interface_text.h"

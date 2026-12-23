@@ -1,6 +1,6 @@
 // poly_plane_split.cpp -- splitting a polygon by a plane into a front and a back polygon
 //
-// The function and class names are the ones the recorded caller FPoly::Split (0xe74f0) uses. The
+// The function and class names are the ones the recorded caller FPoly::Split uses. The
 // enums, their members and every local name are invented.
 #include "../build.h"
 #include "../collision/level_trace_vector.h"
@@ -25,7 +25,7 @@ enum EVertexSide
 // A polygon lies on one side unless some vertex is further than this on the other.
 #define PLANE_SPLIT_TOLERANCE 0.25f
 
-// FLinePlaneIntersection, 0xe7670: inline in the source, called out of line by the compiler.
+// FLinePlaneIntersection: inline in the source, called out of line by the compiler.
 inline FVector FLinePlaneIntersection(const FVector &Point1, const FVector &Point2,
     const FPlane &Plane)
 {
@@ -33,7 +33,7 @@ inline FVector FLinePlaneIntersection(const FVector &Point1, const FVector &Poin
         * ((Plane.W - (Point1 | Plane)) / ((Point2 - Point1) | Plane));
 }
 
-// FPoly::SplitWithPlaneFast, 0xe7200. Without a FrontPoly it only classifies the polygon.
+// FPoly::SplitWithPlaneFast. Without a FrontPoly it only classifies the polygon.
 INT FPoly::SplitWithPlaneFast(const FPlane &Plane, FPoly *FrontPoly, FPoly *BackPoly) const
 {
     UBOOL bFront = 0;

@@ -6,18 +6,7 @@
 #define VERSUS_CLASSES_SBASE_ARRAY_OWNERS_H
 
 #include "../core/member_array_types.h"
-
-// The array and string members of a script class. The class object gives them their values. The
-// compiler writes the destructor.
-template<class T> class TArrayNoInit : public TArray<T> {
-public:
-    TArrayNoInit();
-};
-
-class FStringNoInit : public FString {
-public:
-    FStringNoInit();
-};
+#include "../core/containers.h"
 
 class AActor : public UObject {
 public:

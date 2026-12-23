@@ -45,6 +45,13 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT Count)
 #include "../core/guid.h"
 #include "../core/archive.h"
 #include "../core/name.h"
+#include "../core/containers.h"
+
+inline FString::~FString()
+{
+    TArray<TCHAR>::Empty(0);
+}
+
 
 template <class T> inline void Exchange(T &A, T &B)
 {
@@ -56,59 +63,95 @@ template <class T> inline void Exchange(T &A, T &B)
 #define PATH_SEPARATOR L"\\"
 #define ARRAY_COUNT(Array) (sizeof(Array) / sizeof((Array)[0]))
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
+inline FArray::~FArray()
+{
+    if (Data) {
+        GMalloc->Free(Data);
+        Data = 0;
     }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (!Data)
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-            else
-                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-        return Index;
-    }
-    __forceinline INT AddZeroed(INT ElementSize, INT Count)
-    {
-        INT Index = Add(Count, ElementSize);
-        appMemzero((BYTE *)Data + Index * ElementSize, Count * ElementSize);
-        return Index;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack)
-    {
-        ArrayNum = 0;
-        if (Slack) {
-            if (ArrayMax != Slack) {
-                ArrayMax = Slack;
-                if (!Data)
-                    Data = GMalloc->Malloc(ElementSize * Slack, L"FArray::Empty");
-                else
-                    Data = GMalloc->Realloc(Data, ElementSize * Slack, L"FArray");
-            }
-        } else if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
+    ArrayNum = ArrayMax = 0;
+}
 
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
+inline INT FArray::Add(INT Count, INT ElementSize)
+{
+    INT Index = ArrayNum;
+    if ((ArrayNum += Count) > ArrayMax) {
+        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+        if (!Data)
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
+        else
+            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
+    }
+    return Index;
+}
+
+__forceinline INT FArray::AddZeroed(INT ElementSize, INT Count)
+{
+    INT Index = Add(Count, ElementSize);
+    appMemzero((BYTE *)Data + Index * ElementSize, Count * ElementSize);
+    return Index;
+}
+
+inline void FArray::Empty(INT ElementSize, INT Slack)
+{
+    ArrayNum = 0;
+    if (Slack) {
+        if (ArrayMax != Slack) {
+            ArrayMax = Slack;
+            if (!Data)
+                Data = GMalloc->Malloc(ElementSize * Slack, L"FArray::Empty");
+            else
+                Data = GMalloc->Realloc(Data, ElementSize * Slack, L"FArray");
+        }
+    } else if (Data) {
+        GMalloc->Free(Data);
+        Data = 0;
+        ArrayMax = 0;
+    }
+}
+
+template<class T> inline TArray<T>::~TArray() { Remove(0, ArrayNum); }
+
+template<class T> inline TArray<T> &TArray<T>::operator=(const TArray &Other)
+{
+    if (this != &Other) {
+        Empty(Other.Num());
+        appMemcpy(Data, Other.Data, Other.ArrayNum * sizeof(T));
+        ArrayNum = Other.ArrayNum;
+    }
+    return *this;
+}
+
+template<class T> inline INT TArray<T>::AddItem(const T &Item)
+{
+    INT Index = Add();
+    (*this)(Index) = Item;
+    return Index;
+}
+
+template<class T> inline INT TArray<T>::FindItemIndex(const T &Item) const
+{
+    for (INT Index = 0; Index < ArrayNum; Index++)
+        if ((*this)(Index) == Item)
+            return Index;
+    return INDEX_NONE;
+}
+
+template<class T> inline void TArray<T>::Remove(INT Index, INT Count)
+{
+    if (TElementTraits<T>::NeedsDestructor)
+        for (INT i = Index; i < Index + Count; i++)
+            (&(*this)(i))->~T();
+    FArray::Remove(Index, Count, sizeof(T));
+}
+
+template<class T> inline void TArray<T>::Empty(INT Slack)
+{
+    if (TElementTraits<T>::NeedsDestructor)
+        for (INT i = 0; i < ArrayNum; i++)
+            (&(*this)(i))->~T();
+    FArray::Empty(sizeof(T), Slack);
+}
 
 // Which elements an array has to destroy one by one. The name is ours.
 template <class T> struct TElementTraits {
@@ -125,60 +168,6 @@ template <> struct TElementTraits<INT> {
 };
 template <> struct TElementTraits<struct FGenerationInfo> {
     enum { NeedsDestructor = 0 };
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    explicit TArray(INT Count) { FArray::Add(Count, sizeof(T)); }
-    TArray(const TArray &Other);
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    const T &operator()(INT Index) const { return static_cast<const T *>(Data)[Index]; }
-    T &Last(INT c = 0) { return static_cast<T *>(Data)[ArrayNum - c - 1]; }
-    // Elements that are plain data are copied as one block.
-    TArray &operator=(const TArray &Other)
-    {
-        if (this != &Other) {
-            Empty(Other.Num());
-            appMemcpy(Data, Other.Data, Other.ArrayNum * sizeof(T));
-            ArrayNum = Other.ArrayNum;
-        }
-        return *this;
-    }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    __forceinline INT AddZeroed(INT Count = 1)
-    {
-        return FArray::AddZeroed(sizeof(T), Count);
-    }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-    INT FindItemIndex(const T &Item) const
-    {
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if ((*this)(Index) == Item)
-                return Index;
-        return INDEX_NONE;
-    }
-    UBOOL FindItem(const T &Item, INT &Index) const;
-    void Remove(INT Index, INT Count = 1)
-    {
-        if (TElementTraits<T>::NeedsDestructor)
-            for (INT i = Index; i < Index + Count; i++)
-                (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    void Empty(INT Slack = 0)
-    {
-        if (TElementTraits<T>::NeedsDestructor)
-            for (INT i = 0; i < ArrayNum; i++)
-                (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
 };
 
 #include "../core/name_table.h"
@@ -207,13 +196,6 @@ template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const TCHAR *In);
-    ~FString() { Empty(); }
-};
 
 // The engine's hash map; its functions are units of their own.
 template <class TK, class TI> class TMapBase {
@@ -245,7 +227,6 @@ protected:
 
 template <class TK, class TI> class TMap : public TMapBase<TK, TI> {
 };
-
 
 struct FPlatformInfo {
     BYTE unk_0[0x68];

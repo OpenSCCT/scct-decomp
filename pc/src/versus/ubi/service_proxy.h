@@ -10,22 +10,22 @@
 #include "connection.h"
 #include "proxy_connection.h"
 
-// ServiceMember: a service that runs on a server. guess: unk_24 and unk_26 are its kind and its
+// ServiceMember: a service that runs on a server. guess: Kind and Group are its kind and its
 // group; every search for a service compares them with the name.
 struct ServiceMember {
-    ServiceMember( const char* InName, unsigned short A, unsigned short B )
+    ServiceMember( const char* InName, unsigned short InKind, unsigned short InGroup )
     {
         strncpy( Name, InName, 0x20 );
         Name[0x20] = 0;
-        unk_24 = A;
-        unk_26 = B;
+        Kind = InKind;
+        Group = InGroup;
         bReady = false;
     }
 
     char Name[0x21];
     unsigned short unk_22;
-    unsigned short unk_24;
-    unsigned short unk_26;
+    unsigned short Kind;
+    unsigned short Group;
     bool bReady;
 };
 
@@ -63,47 +63,46 @@ struct ServiceMessage {
 
 typedef ExtAlloc::list<ServiceMessage*> ServiceMessageList;
 
-// ServiceProxy: every server the router gave, with the messages that go in and out. A service is
+// ServiceProxy: every server the router gave, with the messages that go in and out. Kind service is
 // found by its name and the two numbers of ServiceMember.
 class ServiceProxy : public virtual ExtAlloc::OverrideAllocOperators {
 public:
-    enum { MessageService = 0xcc };
-    enum { ResultFailed = 0x27 };
     enum { QueueOutgoing = 1, QueueIncoming = 2 };
 
     ServiceProxy( CConnection* InRouter, clProxyHandler* InHandler, const char* InName,
-        const char* InPassword );
+        const char* InVersion );
     ~ServiceProxy();
     void SetReady( unsigned short Server );
     bool IsReady();
-    unsigned short FindServerOf( const char* Name, unsigned short A, unsigned short B );
-    unsigned short FindActiveServerOf( const char* Name, unsigned short A, unsigned short B );
-    unsigned short FindService( unsigned short Server, const char* Name, unsigned short A,
-        unsigned short B );
+    unsigned short FindServerOf( const char* Name, unsigned short Kind, unsigned short Group );
+    unsigned short FindActiveServerOf( const char* Name, unsigned short Kind,
+        unsigned short Group );
+    unsigned short FindService( unsigned short Server, const char* Name, unsigned short Kind,
+        unsigned short Group );
     bool GetServiceName( unsigned short Server, char* Name );
     bool AddServer( unsigned short Server, const char* Address, unsigned short Port );
     bool RemoveServer( unsigned short Server );
     bool RemoveAllServers();
-    bool AddService( unsigned short Server, const char* Name, int, unsigned short A,
-        unsigned short B );
-    bool IsConnected( const char* Name, unsigned short A, unsigned short B );
+    bool AddService( unsigned short Server, const char* Name, int, unsigned short Kind,
+        unsigned short Group );
+    bool IsConnected( const char* Name, unsigned short Kind, unsigned short Group );
     bool SetServiceReady( unsigned short Server, unsigned short Member );
     bool RemoveService( unsigned short Server, unsigned short Member, bool bNotify );
     bool RemoveAllServices( unsigned short Server, bool bNotify );
-    int Send( const char* Name, unsigned short A, unsigned short B, unsigned short Type,
+    int Send( const char* Name, unsigned short Kind, unsigned short Group, unsigned short Type,
         clDataList* Data );
-    bool Receive( const char* Name, unsigned short A, unsigned short B, int Milliseconds );
-    bool OpenService( const char* Name, unsigned short A, unsigned short B );
+    bool Receive( const char* Name, unsigned short Kind, unsigned short Group, int Milliseconds );
+    bool OpenService( const char* Name, unsigned short Kind, unsigned short Group );
     bool OpenServer( unsigned short Server );
     bool FailServer( unsigned short Id, int Error );
-    bool FailService( const char* Name, unsigned short A, unsigned short B );
+    bool FailService( const char* Name, unsigned short Kind, unsigned short Group );
     void ClearOutgoing();
     void ClearIncoming();
     void Queue( int Flags, unsigned short Server, unsigned short Type, const clDataList& Data );
     bool SendQueued( unsigned short Server );
     void DropIncoming( unsigned short Server );
     CCurMessage* TakeMessage();
-    void CloseService( const char* Name, unsigned short A, unsigned short B );
+    void CloseService( const char* Name, unsigned short Kind, unsigned short Group );
     void Close( unsigned short Server );
     void CloseAll();
     void Clear();
@@ -126,7 +125,7 @@ public:
     ServiceMessageList Outgoing;
     ServiceServerMap Servers;
     char Name[0x10];
-    char Password[0x21];
+    char Version[0x21];
 };
 
 #endif

@@ -1,5 +1,7 @@
 // actor_render_leaves.cpp -- finds the BSP leaves an actor is drawn in and its ambient colour
 #include "actor_render_leaves.h"
+#include "../core/array_insert_zeroed.h"
+#include "../core/array_add_zeroed.h"
 
 // The glow of the actor on top of the light of its zones.
 __forceinline void AActor::UpdateAmbientColor()
@@ -27,7 +29,7 @@ void AActor::UpdateRenderLeaves()
 
     ActorRenderData->Update();
     if (!ActorRenderData->BoundingBox.IsValid()) {
-        Leaves.Empty(Leaves.Num());
+        Leaves.FArray::Empty(sizeof(INT), Leaves.Num());
         return;
     }
 
@@ -58,7 +60,7 @@ void AActor::UpdateRenderLeaves()
         for (INT i = 0; i < Leaves.Num(); i++) {
             if (XLevel->GetZoneActor(XLevel->Model->Leaves(Leaves(i)).iZone)->Tag
                 != ForcedVisibilityZoneTag)
-                Leaves.Remove(i--);
+                Leaves.FArray::Remove(i--, 1, sizeof(INT));
         }
     }
 

@@ -3,6 +3,7 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *String);
@@ -15,16 +16,6 @@ UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);           // RVA 0
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);            // RVA 0x11f90
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FName &Name);       // RVA 0x12310
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, INT &Value);        // RVA 0x12440
-
-template<class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-};
 
 class ULevel : public UObject {
 public:

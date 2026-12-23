@@ -2,6 +2,7 @@
 // the blurred picture over the screen
 #include "../build.h"
 #include "interface.h"
+#include "../core/array_free.h"
 
 // A vertex in screen coordinates with one colour and one set of texture coordinates.
 struct FScreenColorVertex {

@@ -5,18 +5,14 @@
 #include "../core/exec.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
+#include "../object/subsystem.h"
 
 // Engine.Subsystem; its destructor is at RVA 0xcac0.
-class USubsystem : public UObject, public FExec {
-public:
-    virtual ~USubsystem();
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-};
 
 class UNetConnection;
 
 // Engine.NetDriver, as far as its destructor shows it.
-class UNetDriver : public USubsystem {
+class UNetDriver : public USubsystem, public FExec {
 public:
     virtual ~UNetDriver();
     virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);

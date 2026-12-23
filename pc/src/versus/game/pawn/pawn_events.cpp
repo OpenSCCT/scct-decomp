@@ -111,10 +111,8 @@ void UnkType_10ae7530::eventStickyBlast(INT param_1)
 
 namespace ReconstructedCallers {
 
-// Link scaffolding, not retail code. Retail calls these events from ASBasePawn::ExecuteAction
-// (0x1d6840) and the pawn movement functions at 0x1c6b40, 0x1c9400, 0x1cf860, 0x1cff50,
-// 0x1d10c0, 0x1d2a40, 0x1d38d0 and 0x1d3dc0. This driver stands in for those callers so
-// the link gives each event its register calling convention.
+// Scaffolding for the link: stands in for ASBasePawn::ExecuteAction and the movement functions that
+// send these events.
 void DispatchPawnScriptEvents(UnkType_10ae7530 *Pawn, INT Action, INT param_1)
 {
     switch (Action) {

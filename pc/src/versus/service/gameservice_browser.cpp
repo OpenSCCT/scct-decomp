@@ -5,6 +5,7 @@
 #include "gameservice.h"
 #include "../ubi/ubi_globals.h"
 #include "../input/input_globals.h"
+#include "../engine/interactions.h"
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(ANSICHAR *Dest, const ANSICHAR *Fmt, ...);
 
@@ -64,15 +65,6 @@ class APlayerController : public UObject {
 public:
     BYTE        unk_28[0x178];
     ALevelInfo *Level;                   // 0x1a0
-};
-
-// Engine.BaseGUIController
-class UBaseGUIController : public UObject {
-public:
-    BYTE     unk_28[0xc1c];
-    BITFIELD bFirstTime : 1;             // 0xc44
-    BITFIELD bInGame : 1;
-    BITFIELD unk_4b8 : 1;
 };
 
 // Engine.Viewport
@@ -181,11 +173,11 @@ void AseReportRules()
     AseWriteRule("Balanced", BoolText(Info->BalanceTeams));
     AseWriteRule("Game Type", Info->GameWithRanking ? "Ranking" : "Free");
     AseWriteRule("Dedicated Server", BoolText(0));
-    AseWriteRule("Status", GViewport->GUIController->bInGame && GViewport->GUIController->unk_4b8
+    AseWriteRule("Status", GViewport->GUIController->bInGame && GViewport->GUIController->bInMatch
                                ? "Playing"
                                : "Waiting");
-    AseWriteRule("Tutor", BoolText(GSocketClient->MatchInfo.unk_d4 != 0));
-    AseWriteRule("Alternate", BoolText(GSocketClient->MatchInfo.unk_d8 != 0));
+    AseWriteRule("Tutor", BoolText(GSocketClient->MatchInfo.bTutorMode != 0));
+    AseWriteRule("Alternate", BoolText(GSocketClient->MatchInfo.bAlternateMode != 0));
     if (GEngine && GEngine->GPersistentData)
         AseWriteRule("VoiceChatInLobby",
                      BoolText(GEngine->GPersistentData->allowVoiceChatInLobby));

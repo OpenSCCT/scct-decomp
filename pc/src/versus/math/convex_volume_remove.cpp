@@ -10,53 +10,33 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
 
-class FArray
+template<class T> __declspec(noinline) TArray<T>::~TArray()
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Empty(INT ElementSize, INT Slack);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
+    Remove(0, ArrayNum);
+}
+
+template<class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Count)
+{
+    for (INT i = Index; i < Index + Count; i++)
+        (&(*this)(i))->~T();
+    FArray::Remove(Index, Count, sizeof(T));
+}
+
+template<class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
+{
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~T();
+    FArray::Empty(sizeof(T), Slack);
+}
 
 // 28-byte element; its destructor at 0x10c140 is called, not inlined.
 struct UnnamedElement_10c140
 {
     INT Fields[7];
     ~UnnamedElement_10c140();
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    __declspec(noinline) ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    __declspec(noinline) void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    __declspec(noinline) void Empty(INT Slack = 0)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
 };
 
 template class TArray<UnnamedElement_10c140>;

@@ -6,6 +6,7 @@
 #include "../../script/core_natives.h"
 #include "profile_directory.h"
 #include "../../core/file_manager.h"
+#include "../../core/containers.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR *Src);
@@ -19,16 +20,6 @@ INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 class FStringArrayBase : public FArray {
 public:
     void Empty(INT ElementSize, INT Slack);
-};
-
-// An array of strings, which destroys its elements.
-template <> class TArray<FString> : public FStringArrayBase {
-public:
-    TArray() {}
-    ~TArray();
-    FString &operator()(INT Index) { return ((FString *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    void Empty(INT Slack = 0);
 };
 
 inline void *operator new(unsigned int, TArray<FString> &Array)

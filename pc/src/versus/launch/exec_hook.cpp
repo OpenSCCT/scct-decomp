@@ -14,6 +14,7 @@
 #include "../window/window_globals.h"
 
 #include "../core/windows_gdi_types.h"
+#include "../core/containers.h"
 
 extern "C" {
 __declspec(dllimport) HWND __stdcall SetFocus(HWND Window);
@@ -29,38 +30,16 @@ inline void *operator new(unsigned int Size)
     return GMalloc->Malloc(Size, L"new");
 }
 
-template <class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-};
-
 #include "../core/name_table.h"
 #include "../math/core_math.h"
 
 FLOAT FDist(const FVector &V1, const FVector &V2);
 
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
-
 #include "../window/property_window.h"
 #include "../window/terminal.h"
 #include "../object/object.h"
 
-class FStringOutputDevice : public FString, public FOutputDevice {
-public:
-    FStringOutputDevice(const TCHAR *InStr = L"");
-    virtual void Serialize(const TCHAR *Text, EName Event);
-};
+#include "../core/string_output_device.h"
 
 class UClass;
 

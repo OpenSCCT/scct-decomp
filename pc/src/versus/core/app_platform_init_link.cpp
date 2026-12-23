@@ -5,6 +5,7 @@
 #include "../../unreal_types.h"
 #include "core_globals.h"
 #include "timing.h"
+#include "containers.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
 
@@ -67,22 +68,6 @@ __declspec(noinline) UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FLOAT 
     Found += wcslen(Match);
     Value = (FLOAT)atof(appToAnsi(Found, 0));
     return 1;
-}
-
-class FString {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    const TCHAR *operator*() const;
-};
-
-// FString::operator*
-const TCHAR *FString::operator*() const
-{
-    return Num() ? (const TCHAR *)Data : L"";
 }
 
 extern "C" DOUBLE __cdecl sqrt(DOUBLE Value);

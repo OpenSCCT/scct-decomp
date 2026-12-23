@@ -1,16 +1,14 @@
-// actor_light_collection.cpp -- gathers what an actor is lit by for one view (0x137610): the
-// static and dynamic lights of its leaves, the spot shadow lights and heat sources that reach it and
-// the projectors that cover it. The result says whether the actor needs a lit draw of its own.
-// The function name is invented. Member names come from the script packages.
+// actor_light_collection.cpp -- gathers what an actor is lit by for one view: the static and
+// dynamic lights of its leaves, the spot shadow lights and heat sources that reach it and the
+// projectors that cover it. The result says whether the actor needs a lit draw of its own. The
+// function name is invented.
 #include "level_render_layout.h"
 
 enum { DEFAULT_ALIGNMENT = 8 };
 enum { MAX_CANDIDATE_LIGHTS = 256 };
 enum { RM_HeatView = 0x24, RM_EMFView = 0x26 };
 
-// 0x137310
 UBOOL CanActorReceiveLight(AActor *Actor, AActor *LightActor);
-// 0x1363d0
 FDynamicLightList *SelectActorLights(FLevelSceneNode *SceneNode, FDynamicActor *DynamicActor,
     FSphere BoundingSphere, FDynamicLight **Lights, INT NumLights);
 
@@ -25,7 +23,7 @@ inline FPlane &AssignParts(FPlane &To, const FPlane &From)
     return To;
 }
 
-// CollectActorLights (0x137610)
+// CollectActorLights
 UBOOL CollectActorLights(
     FLevelRenderState *Context, FDynamicActor *DynamicActor, const FViewFrustum &ViewVolume)
 {

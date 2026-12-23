@@ -1,15 +1,14 @@
-// Work item 0306: Versus RVA 0x1064b0-0x106672.
-// 0x1064b0: destructor of an unnamed UObject-derived class with two extra
-//   interface bases (vtables at +0x28 / +0x2c) and a TArray<void*> member at
-//   +0x58. Its parent destructor is retail 0x915ee0; the TArray<void*>
-//   destructor is retail 0x7bf30 (LTCG, `this` on the stack).
-// 0x106540: UFlicFlocEmitter vtable slot 27, the particle-emitter
-//   SpawnParticles(OldLeftover, Rate, DeltaTime) override.
+// flicfloc_emitter_spawn_particles.cpp -- UFlicFlocEmitter::SpawnParticles, and the destructor of
+// an object with two interfaces
+
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../core/memory_allocator.h"
 #include "../object/object_flags.h"
 #include "../object/object_destroy.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_remove.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -19,43 +18,15 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max_) { return 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
 
-class FArray
+template<class T> __declspec(noinline) TArray<T>::~TArray()
 {
-public:
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayMax = 0;
-        ArrayNum = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    __declspec(noinline) ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    void Remove(INT Index, INT Count = 1)
-    {
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
+    Remove(0, ArrayNum);
+}
 
 // Parent class (retail destructor 0x915ee0, matched or open elsewhere).
 class UnnamedClass_915ee0 : public UObject { public: virtual ~UnnamedClass_915ee0(); };
 
-// Interface bases with their own vtables (names not recovered).
+// The two interfaces. Their names are not known.
 class UnnamedInterface_1064b0_A { public: virtual void InterfaceSlot0(); };
 class UnnamedInterface_1064b0_B { public: virtual void InterfaceSlot0(); };
 
@@ -68,7 +39,6 @@ public:
     TArray<void *> Pointers; // +0x58
 };
 
-// Retail RVA 0x1064b0.
 UnnamedClass_1064b0::~UnnamedClass_1064b0()
 {
     ConditionalDestroy();
@@ -99,9 +69,8 @@ public:
     INT MaxParticles;       // 0x41c
 };
 
-extern DWORD GSpawnParticleExtra; // retail 0x10ccacc0, meaning unknown
+extern DWORD GSpawnParticleExtra; // 0x10ccacc0, meaning unknown
 
-// Retail RVA 0x106540.
 FLOAT UFlicFlocEmitter::SpawnParticles(FLOAT OldLeftover, FLOAT Rate, FLOAT DeltaTime)
 {
     if (Rate <= 0.f || !Enabled)

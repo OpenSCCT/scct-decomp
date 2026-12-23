@@ -18,9 +18,13 @@
 #include "../core/name.h"
 #include "../core/archive.h"
 #include "../service/travel_globals.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_add_item.h"
+#include "../core/array_remove.h"
+#include "../core/array_clear.h"
 
 enum { INDEX_NONE = -1 };
-enum ENoInit { E_NoInit };
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *S, const TCHAR *Find);
 extern "C" __declspec(dllimport) int __cdecl rand(void);
@@ -31,64 +35,11 @@ double appSeconds();
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 BYTE appCeilLogTwo(DWORD Arg);
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(ENoInit) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    TArray(ENoInit) : FArray(E_NoInit) {}
-    TArray(const TArray &Other);
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
-};
-
 #include "../core/name_table.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
-
-// Most members of the string are recorded units of their own.
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(ENoInit) : TArray<TCHAR>(E_NoInit) {}
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    INT InStr(const TCHAR *SubStr, UBOOL Right = 0) const;
-    FString Mid(INT Start, INT Count = 0x7fffffff) const;
-};
-
+#include "../engine/url.h"
+#include "network_notify.h"
 
 class UClass;
 class UFunction;
@@ -283,21 +234,6 @@ public:
     BYTE       ReceivedAck;             // +0x73
 };
 
-// A game address: protocol, host, port, map and options.
-class FURL {
-public:
-    FURL(const FURL &Other);
-    ~FURL();
-
-    FString         Protocol;
-    FString         Host;
-    INT             Port;
-    FString         Map;
-    TArray<FString> Op;
-    FString         Portal;
-    INT             Valid;
-};
-
 // Told when the player is taken elsewhere.
 class UTravelNotify : public UObject {
 public:
@@ -462,13 +398,6 @@ public:
     INT                unk_47bc;
     BYTE               unk_47c0[0x49c0 - 0x47c0];
     AActor            *MutedPlayers[MAX_PLAYERS];   // +0x49c0, name invented
-};
-
-class FNetworkNotify {
-public:
-    virtual void VirtualSlot0() = 0;
-    virtual void VirtualSlot1() = 0;
-    virtual UBOOL NotifyAcceptingChannel(UChannel *Channel) = 0;
 };
 
 class UNetDriver : public UObject {

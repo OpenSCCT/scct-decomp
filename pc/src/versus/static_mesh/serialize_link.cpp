@@ -52,7 +52,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FStaticMeshSection &Sect
             Ar << Section.IsStrip;
         else if (Ar.IsLoading())
             Section.IsStrip = 0;
-        Ar << Section.LegacyMaterial;
+        Ar << *(UObject **)&Section.LegacyMaterial;
         INT Unused;
         Ar << Unused;
         Ar << Section.LegacyFirstIndex << Section.NumTriangles;
@@ -65,7 +65,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FStaticMeshSection &Sect
         TArray<FStaticMeshUVStream> OldUVStreams;
         INT Unused;
         Ar << Section.IsStrip << Section.NumTriangles << Section.NumPrimitives;
-        Ar << Section.LegacyMaterial << Unused << OldVertices << OldIndicesA << OldIndicesB;
+        Ar << *(UObject **)&Section.LegacyMaterial << Unused << OldVertices << OldIndicesA << OldIndicesB;
         if (Ar.Ver() >= 0x6f)
             Ar << OldUVStreams;
     } else {

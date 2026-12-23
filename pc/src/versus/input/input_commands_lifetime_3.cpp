@@ -4,14 +4,7 @@
 // stack (LTCG calling convention) and frees through GMalloc.
 #include "../build.h"
 #include "../core/memory_allocator.h"
-
-
-class FString {
-public:
-    TCHAR *Data; INT ArrayNum; INT ArrayMax;
-    FString();
-    ~FString();
-};
+#include "../core/containers.h"
 
 class UnnamedBase_fc660 {
 public:

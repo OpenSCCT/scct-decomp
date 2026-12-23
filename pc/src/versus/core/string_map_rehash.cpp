@@ -7,6 +7,7 @@
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
 #include "../classes/object_globals.h"
+#include "containers.h"
 
 inline void *operator new[](unsigned int Size, const TCHAR *Tag)
 {
@@ -28,25 +29,6 @@ DWORD appStrihash(const TCHAR *Data)
     }
     return Hash;
 }
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }
 

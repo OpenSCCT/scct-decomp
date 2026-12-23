@@ -14,6 +14,11 @@
 #include "../core/file_manager.h"
 #include "../math/core_math.h"
 #include "../core/mem_cache.h"
+#include "url_copy.h"
+#include "../actor/net_role.h"
+#include "../actor/actor_types.h"
+#include "interactions.h"
+#include "../sound/audio_subsystem.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -24,10 +29,6 @@ class UViewport;
 class ULevel;
 class UEngine;
 class UGameEngine;
-
-enum ENetRole { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy,
-                ROLE_Authority };
-enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
 
 struct FTravelPair {
     INT     HashNext;
@@ -54,37 +55,6 @@ public:
     void Rehash();
     FTravelInfo &operator=(const FTravelInfo &Other);
     FString &Set(const TCHAR *Key, const TCHAR *Value);
-};
-
-// The address of a level: protocol://host:port/map?option#portal
-// TArray<FString>, whose copies copy the strings.
-class FStringArray : public TArray<FString> {
-public:
-    FStringArray() {}
-    FStringArray(const FStringArray &Other);
-    ~FStringArray() {}
-    FStringArray &operator=(const FStringArray &Other);
-    void Empty(INT Slack = 0);
-};
-
-struct FURL {
-    FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type);
-    ~FURL();
-
-    FString         Protocol;       // +0x00
-    FString         Host;           // +0x0c
-    INT             Port;           // +0x18
-    FString         Map;            // +0x1c
-    FStringArray    Op;             // +0x28
-    FString         Portal;         // +0x34
-    INT             Valid;          // +0x40
-
-    UBOOL HasOption(const TCHAR *Test) const;
-    const TCHAR *GetOption(const TCHAR *Match, const TCHAR *Default) const;
-    UBOOL IsInternal() const;
-    UBOOL IsLocalInternal() const;
-    // The link passes `this` on the stack.
-    FString String(UBOOL bFullyQualified = 0) const;
 };
 
 extern UObject *GObjTransientPkg;
@@ -276,8 +246,6 @@ public:
     void ResetConnectionPing();
 };
 
-enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
-
 class ULevelBase : public UObject, public FExec {
 public:
     TArray<AActor *> Actors;        // +0x2c
@@ -341,11 +309,6 @@ public:
     UBOOL       bTravelItems;       // +0x12c
 };
 
-class UInteractionMaster : public UObject {
-public:
-    void MasterProcessTick(FLOAT DeltaTime);
-};
-
 class UClient : public UObject, public FExec {
 public:
     virtual void VirtualSlot22(); virtual void Flush(); virtual void UpdateGamma();
@@ -357,38 +320,6 @@ public:
     FLOAT               MinDesiredFrameRate;    // +0x64, role inferred
     BYTE                unk_68[0xa4 - 0x68];
     UInteractionMaster *InteractionMaster;      // +0xa4
-};
-
-// Engine.AudioSubsystem: 49 virtual functions, then its viewport's accessor.
-class UAudioSubsystem : public UObject, public FExec {
-public:
-    virtual void VirtualSlot22(); virtual void Init();
-    virtual void SetViewport(UViewport *Viewport);  // +0x60
-    virtual void Update(); virtual void RegisterSound(); virtual void UnregisterSound();
-    virtual void PlaySound(); virtual void StopSound(); virtual void SetSwitch();
-    virtual void PlayMusic(); virtual void StopMusic(); virtual void StopAllMusic();
-    virtual void GetCurrentMusic(); virtual void SetVoiceChatterId(); virtual void ChangeVoiceChatter();
-    virtual void EnterVoiceChat();
-    virtual void unk_98();                          // +0x98: called when the engine browses
-    virtual void MuteVoiceChatter(); virtual void IsVoiceChatter(); virtual void SetVoiceLoopBack();
-    virtual void SetVoiceMask(); virtual void GetVoiceMask(); virtual void OutputVoiceToSpeakers();
-    virtual void GetVoiceToSpeakersState(); virtual void VirtualSlot46(); virtual void VirtualSlot47();
-    virtual void NoteDestroy();
-    virtual UViewport *GetViewport();               // +0xc4
-    virtual void CleanUp(); virtual void GetAllPlayingSounds(); virtual void GetSoundVolume();
-    virtual void SetSoundVolume(); virtual void GetMusicVolume(); virtual void SetMusicVolume();
-    virtual void GetAmbientVolume(); virtual void SetAmbientVolume(); virtual void GetVoiceChatVolume();
-    virtual void SetVoiceChatVolume(); virtual void isEAXEnabled(); virtual void UpdateRadius();
-    virtual void SetZoom(); virtual void SetWeirdEffect(); virtual void SetMap();
-    virtual void VirtualSlot65(); virtual void VirtualSlot66(); virtual void VirtualSlot67();
-    virtual void Mute();
-    virtual void unk_114();                         // +0x114: called when travel begins
-};
-
-// A part of the engine that takes a turn each frame.
-class USubsystem : public UObject, public FExec {
-public:
-    virtual void Tick(FLOAT DeltaSeconds);          // +0x58
 };
 
 // Engine.Engine. The slot names follow what the game engine's own functions do.

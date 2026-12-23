@@ -15,92 +15,23 @@
 #include "../classes/object_globals.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_add_zeroed.h"
+#include "../core/array_count.h"
+#include "../core/array_empty_all.h"
+#include "../core/lazy_array.h"
+#include "../core/lazy_array_unload.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Data, const TCHAR *) { GMalloc->Free(Data); }
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    INT Add(INT Count, INT ElementSize);        // 0x44e0
-    void Empty(INT ElementSize, INT Slack = 0); // 0x4550
-    void Realloc(INT ElementSize);              // 0x4600
-    INT AddZeroed(INT ElementSize, INT Count)
-    {
-        INT Index = Add(Count, ElementSize);
-        appMemzero((BYTE *)Data + Index * ElementSize, Count * ElementSize);
-        return Index;
-    }
-};
-
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray();
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack);
-};
 template<class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
 
-template<> class TArray<BYTE> : public FArray {
-public:
-    TArray() {}
-    TArray(INT InNum) : FArray(InNum, sizeof(BYTE)) {}
-    BYTE &operator()(INT Index) { return ((BYTE *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    void Empty(INT Slack) { FArray::Empty(sizeof(BYTE), Slack); }
-    INT Add(INT Count) { return FArray::Add(Count, sizeof(BYTE)); }
-    INT AddZeroed(INT Count) { return FArray::AddZeroed(sizeof(BYTE), Count); }
-};
-
-class FLazyLoader {
-public:
-    FLazyLoader() : SavedAr(0), SavedPos(0) {}
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-
-    FArchive *SavedAr;
-    INT SavedPos;
-};
-
-template<class T> class TLazyArray : public FLazyLoader, public TArray<T> {
-public:
-    TLazyArray(INT InNum = 0) : TArray<T>(InNum) {}
-    void Load();
-    void Unload()
-    {
-        if (SavedPos < 0) {
-            Empty();
-            SavedPos = -SavedPos;
-        }
-    }
-};
 FArchive &operator<<(FArchive &Ar, TLazyArray<BYTE> &Array);    // 0xe5b80
 
 struct FMipmapBase {

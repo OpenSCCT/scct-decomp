@@ -1,7 +1,7 @@
-// octree_node_in_box.cpp -- whether a node of the collision octree lies in a box (Versus)
+// octree_node_in_box.cpp -- whether a node of the collision octree lies in a box
 #include "octree_bounds.h"
 
-// 0x1181d0: BoxContainsNode (name invented)
+// BoxContainsNode (name invented)
 UBOOL BoxContainsNode(const FOctreeNodeBounds *Bounds, const FBox *Box)
 {
     if ((Bounds->Center.X - Bounds->HalfExtent) < Box->Min.X ||

@@ -2,6 +2,7 @@
 #include "viewport_classes.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
+#include "../core/array_construct.h"
 
 // Entries of the name table. The values are retail's; the names are the packages and classes the
 // calls load.

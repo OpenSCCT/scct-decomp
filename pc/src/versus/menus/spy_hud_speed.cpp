@@ -1,7 +1,7 @@
 // spy_hud_speed.cpp -- the spy HUD's movement speed indicator
 #include "../math/core_math.h"
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "player_hud_classes.h"
 #include "../game/hud/hud_actor_types.h"
 

@@ -5,6 +5,7 @@
 #include "../core/unknown.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 struct FGuid;
 struct FStateFrame;
@@ -14,30 +15,6 @@ class UFunction;
 struct FScriptDelegate {
     UObject *Object;
     FName    FunctionName;
-};
-
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    ~FString();
-    FString &operator=(const FString &Other);
 };
 
 class UGUI : public UObject {

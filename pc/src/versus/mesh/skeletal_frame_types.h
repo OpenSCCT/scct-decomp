@@ -113,6 +113,12 @@ struct FCoords {
     FRotator OrthoRotation() const;                         // 0x50770
 };
 
+// FAKEMATCH: the original calls Num on the array; this step only makes the expansion one deeper.
+template<class T> inline INT CountOf(const TArray<T> &Array)
+{
+    return Array.Num();
+}
+
 // FAKEMATCH: the original is the constructor FCoords(const FQuat &) at 0xc31a0. A type of its own
 // keeps its result apart from the FCoords it is copied into.
 struct FQuatCoords : public FCoords {
@@ -204,64 +210,68 @@ inline void *appRealloc(void *Original, DWORD Count, const TCHAR *Tag)
 inline void appFree(void *Original) { GMalloc->Free(Original); }
 
 #include "../core/app_memzero.h"
+#include "../core/containers.h"
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
+inline FArray::~FArray()
+{
+    if (Data) {
+        appFree(Data);
+        Data = 0;
+    }
+    ArrayNum = ArrayMax = 0;
+}
+#include "../core/array_add_zeroed.h"
 
-    INT Num() const { return ArrayNum; }
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            appFree(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
+template<class T> inline void TArray<T>::Empty(INT Slack)
+{
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~T();
+    FArray::Empty(sizeof(T), Slack);
+}
+
+// FAKEMATCH: the original is the call operator at every site; this spelling only adds
+// a step to the expansion.
+template<class T> inline T &Item(TArray<T> &Array, INT i)
+{
+    T *Items = (T *)Array.Data;
+    return Items[i];
+}
+
+inline void FArray::Realloc(INT ElementSize)
+{
+    Data = appRealloc(Data, ArrayMax * ElementSize, L"FArray");
+}
+
+inline INT FArray::Add(INT Count, INT ElementSize)
+{
+    INT Index = ArrayNum;
+    if ((ArrayNum += Count) > ArrayMax) {
+        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+        if (!Data)
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
+        else
+            Realloc(ElementSize);
     }
-    void Realloc(INT ElementSize)
-    {
-        Data = appRealloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    INT Add(INT Count, INT ElementSize)                    // 0x44e0
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+    return Index;
+}
+
+inline void FArray::Empty(INT ElementSize, INT Slack)                 // 0x4550
+{
+    ArrayNum = 0;
+    if (Slack) {
+        if (ArrayMax != Slack) {
+            ArrayMax = Slack;
             if (!Data)
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
+                Data = GMalloc->Malloc(ElementSize * Slack, L"FArray::Empty");
             else
                 Realloc(ElementSize);
         }
-        return Index;
+    } else if (Data) {
+        appFree(Data);
+        Data = 0;
+        ArrayMax = 0;
     }
-    INT AddZeroed(INT ElementSize, INT Count)              // 0x15400
-    {
-        INT Index = Add(Count, ElementSize);
-        appMemzero((BYTE *)Data + Index * ElementSize, Count * ElementSize);
-        return Index;
-    }
-    void Empty(INT ElementSize, INT Slack)                 // 0x4550
-    {
-        ArrayNum = 0;
-        if (Slack) {
-            if (ArrayMax != Slack) {
-                ArrayMax = Slack;
-                if (!Data)
-                    Data = GMalloc->Malloc(ElementSize * Slack, L"FArray::Empty");
-                else
-                    Realloc(ElementSize);
-            }
-        } else if (Data) {
-            appFree(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);     // 0x119c0
-};
+}
 
 // FAKEMATCH: the original is a check that the shipped editor's copy performs. How this build
 // compiled it out is not established; the dead call stands for it, and the bytes need it.
@@ -269,37 +279,18 @@ void FailCheck(const char *Expression, const char *File, INT Line);
 #define check(Expression) \
     { if (0) { if (!(Expression)) FailCheck(#Expression, __FILE__, __LINE__); } }
 
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { Remove(0, Num()); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    // FAKEMATCH: the original is the call operator above at every site; this spelling only adds
-    // one use of the index, which GetFrame needs for its register order.
-    T &Item(INT i)
-    {
-        T *Items = (T *)Data;
-        return Items[i];
-    }
-    INT Num() const { return FArray::Num(); }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
-    void Shrink();
-    void Empty(INT Slack = 0)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
-    void Remove(INT Index, INT Count = 1)
-    {
-        check(Index >= 0);
-        check(Index <= ArrayNum);
-        check(Index + Count <= ArrayNum);
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
+template<class T> inline TArray<T>::~TArray()
+{
+    Remove(0, CountOf(*this));
+}
+
+template<class T> inline void TArray<T>::Remove(INT Index, INT Count)
+{
+    check(Index >= 0);
+    check(Index <= ArrayNum);
+    check(Index + Count <= ArrayNum);
+    FArray::Remove(Index, Count, sizeof(T));
+}
 
 template <class T> void TArray<T>::Shrink()
 {
@@ -662,11 +653,11 @@ public:
     virtual UBOOL UpdateAnimation(FLOAT DeltaSeconds);      // 0xb7420
     virtual UBOOL PlayAnim(INT Channel, FName Sequence, FLOAT Rate, FLOAT TweenTime,
                            UBOOL bLoop, UBOOL bBackwards, UBOOL bKeepFrame, INT Mirror); // 0xb6320
-    void __stdcall UpdateAimAngles();                       // 0xbe8a0
+    void UpdateAimAngles();                                 // 0xbe8a0
     UBOOL ApplyBlendParams(INT Stage, FLOAT Alpha, FLOAT InTime, FLOAT OutTime, FName Bone,
                            UBOOL bGlobal);                  // 0xb6de0
     void BlendToAlpha(INT Channel, FLOAT Target, FLOAT Seconds); // 0xc03c0
-    UBOOL __stdcall LockRootMotion(UBOOL bLock);            // 0xb82b0
+    UBOOL LockRootMotion(UBOOL bLock);                      // 0xb82b0
     void __stdcall UpdateRootMotion(AActor *Owner, BYTE bLocked); // 0xb9c40
     void ApplyBoneRotations(INT Bone);                      // 0xbe620
     INT GetBoneLines(AActor *Owner, INT Unused, TArray<FVector> &Out); // 0xb8100

@@ -19,112 +19,111 @@ public:
     ~LobbyClient();
     void WaitFor( int MessageType );
     bool CheckReply( unsigned short MessageType, unsigned char* Result, int* Error );
-    bool ReadJoined( int* Parts, unsigned short* Kind, int* RoomId );
+    bool ReadJoined( int* Parts, unsigned short* AnsweredKind, int* GroupId );
     unsigned short ReadLeft();
     int GetBlockSize( const clDataList* Data );
-    bool ReadBlockSize( int* Size );
+    bool ReadBlockSize( int* InfoSize );
     bool ReadRoom( const clDataList* Data, unsigned short* Kind, char* Name, int* RoomId,
-        int* ServerId, int* Field_4, int* Field_5, unsigned short* Field_6, char* Address,
-        char* Field_8, char* Field_9, char* Field_10, char* Field_11, void* Block,
-        int BlockSize, int* Field_c, int* Field_d, int* Field_e, int* Field_f, char* Field_12,
-        char* Field_13, int* Field_b );
-    bool ReadRoom( const clDataList* Data, unsigned short* Kind, char* Name, int* RoomId,
-        int* ServerId, int* Field_4, int* Field_5, unsigned short* Field_6, char* Address,
-        char* Field_8, char* Field_9, void* Block, int BlockSize, int* Field_b, int* Field_c,
-        int* Field_d );
+        int* ServerId, int* GroupId, int* Flags, unsigned short* unk_a6, char* Host, char* unk_a8,
+        char* unk_a9, char* Version, char* Game, void* Info, int InfoSize, int* MaxPlayers,
+        int* NumPlayers, int* MaxVisitors, int* NumVisitors, char* Address, char* LocalAddress,
+        int* Port );
+    bool ReadRoom( const clDataList* Data, unsigned short* Kind, char* Name, int* GroupId,
+        int* ServerId, int* ParentId, int* Flags, unsigned short* unk_a6, char* Host, char* unk_a8,
+        char* unk_a9, void* Info, int InfoSize, int* MaxPlayers, int* NumPlayers, int* Port );
     bool OpenConnection( CConnection* InRouter, CMsgQueue* InMessages,
-        const char* Name, const char* Password, const char* Version );
-    bool ReadConfirmation();
+        const char* Name, const char* LocalAddress, const char* LocalNetmask );
+    bool OnServerRemoved();
     bool SendLogon( const char* Name, signed char InFlag, unsigned short InLocalPort );
     bool ConfirmServer( int ServerId );
-    void ForgetName( const char* Name );
 
-    bool SendRequest17( int RoomId, int ServerId, const char* Text, int Number );
-    bool SendRequest18( int RoomId, int ServerId, const char* Text, bool bFlag,
-        const char* Second, int Number );
-    bool SendRequest08( int RoomId, int ServerId );
-    bool SendRequest0c( int RoomId, int ServerId, const char* Name, const char* Password,
-        unsigned short Kind, unsigned short First, unsigned short Second, const char* Block,
-        int BlockSize, const char* SecondBlock, int SecondBlockSize, const char* Third,
-        const char* Fourth, const char* Fifth );
-    bool SendRequest11( int RoomId, int ServerId, int Number );
-    bool SendRequest2d( int RoomId, int ServerId );
-    bool SendRequest2c( int RoomId, int ServerId );
+    bool SendJoinLobby( int GroupId, int ServerId, const char* Password, int Flags );
+    bool SendJoinRoom( int RoomId, int ServerId, const char* Password, bool bFlag,
+        const char* GameVersion, int Flags );
+    bool SendLeaveGroup( int GroupId, int ServerId );
+    bool SendCreateRoom( int GroupId, int ServerId, const char* Name, const char* Game,
+        unsigned short Kind, unsigned short MaxPlayers, unsigned short MaxVisitors,
+        const char* Info, int InfoSize, const char* SecondBlock, int SecondBlockSize,
+        const char* Password, const char* Version, const char* GameVersion );
+    bool SendStartMatch( int RoomId, int ServerId, int Number );
+    bool SendFinishMatch( int RoomId, int ServerId );
+    bool SendPlayerMatchStarted( int RoomId, int ServerId );
 
     bool CloseConnection();
     bool IsConnected();
     CCurMessage* GetMessage();
     bool OnRouterLost();
     bool OnConnectionLost();
-    bool OnMessaged2();
-    bool OnMessage03( unsigned char* Result, int* Error );
-    bool SendRequest1e( int RoomId, int ServerId, const clDataList* Data );
-    bool SendRequest1f( int RoomId, int ServerId, signed char, signed char, signed char, int, int,
-        const char*, const void*, int, const void*, int );
-    bool SendRequest21( int RoomId, int ServerId, const void* Block, int BlockSize,
+    bool OnLobbyServerLogin();
+    bool SendSubmitMatchResults( int RoomId, int ServerId, const clDataList* Data );
+    bool SendUpdateGroupSettings( int RoomId, int ServerId, signed char unk_a2, signed char unk_a3,
+        signed char unk_a4, int MaxPlayers, int MaxVisitors, const char* Password, const void* Info,
+        int InfoSize, const void* SecondBlock, int SecondBlockSize );
+    bool SendGameReady( int RoomId, int ServerId, const void* Block, int BlockSize,
         const char* Name, unsigned short Kind );
 
-    bool SendRequest46( int RoomId, int ServerId );
-    bool SendRequest0a( int RoomId, int ServerId, const char* First, const char* Second );
-    bool SendRequest23( int RoomId, int ServerId );
-    bool SendRequest22( int RoomId, int ServerId );
-    bool SendRequest0f( int RoomId, int ServerId );
-    bool SendRequest09( int RoomId, int ServerId, int Number );
-    bool SendRequest24( int RoomId, int ServerId, const char* First, const char* Second );
-    bool SendRequest28( int RoomId, int ServerId, const char* Text );
-    bool SendRequest2a( const void* Block, int BlockSize );
-    bool SendRequest6a( const char* Text );
-    bool SendRequest6d( const char* Text );
+    bool SendPlayerMatchFinished( int RoomId, int ServerId );
+    bool SendKickPlayer( int RoomId, int ServerId, const char* Name, const char* Reason );
+    bool SendGameFinished( int RoomId, int ServerId );
+    bool SendGameConnected( int RoomId, int ServerId );
+    bool SendStartGame( int RoomId, int ServerId );
+    bool SendGetGroupInfo( int GroupId, int ServerId, int Number );
+    bool SendBanPlayer( int RoomId, int ServerId, const char* Name, const char* Reason );
+    bool SendUnbanPlayer( int RoomId, int ServerId, const char* Name );
+    bool SendChangePlayerInfo( const void* Info, int InfoSize );
+    bool SendGetPlayerGroup( const char* Name );
+    bool SendRequest6d( const char* Game );
     // EnterRoom: reads the description of a room and makes its server the room server.
+    bool EnterRoom( const clDataList* Data, unsigned short* Kind, char* Name, int* GroupId,
+        int* ServerId, int* ParentId, int* Flags, unsigned short* unk_a6, char* Host, char* unk_a8,
+        char* unk_a9, void* Info, int InfoSize, int* MaxPlayers, int* NumPlayers, int* Port );
     bool EnterRoom( const clDataList* Data, unsigned short* Kind, char* Name, int* RoomId,
-        int* ServerId, int* Field_4, int* Field_5, unsigned short* Field_6, char* Address,
-        char* Field_8, char* Field_9, void* Block, int BlockSize, int* Field_b, int* Field_c,
-        int* Field_d );
-    bool EnterRoom( const clDataList* Data, unsigned short* Kind, char* Name, int* RoomId,
-        int* ServerId, int* Field_4, int* Field_5, unsigned short* Field_6, char* Address,
-        char* Field_8, char* Field_9, char* Field_10, char* Field_11, void* Block,
-        int BlockSize, int* Field_c, int* Field_d, int* Field_e, int* Field_f, char* Field_12,
-        char* Field_13, int* Field_b );
-    bool ReadAnswer09( unsigned char* Result, int* Number, int* Second );
-    bool ReadBinary( int* Number, int* ServerId, char* Buffer, const int* Size, char* Text,
+        int* ServerId, int* GroupId, int* Flags, unsigned short* unk_a6, char* Host, char* unk_a8,
+        char* unk_a9, char* Version, char* Game, void* Info, int InfoSize, int* MaxPlayers,
+        int* NumPlayers, int* MaxVisitors, int* NumVisitors, char* Address, char* LocalAddress,
+        int* Port );
+    bool ReadGetGroupInfo( unsigned char* Result, int* Error, int* GroupId );
+    bool ReadBinary( int* RoomId, int* ServerId, char* Info, const int* InfoSize, char* First,
         char* Second, unsigned short* Kind );
     bool SetCallbacks( clLobbyCB* InCallbacks );
     bool CheckIdle();
-    bool HandleAnswer12();
-    bool HandleDisconnect();
     void SetConnected( bool bInConnected )
     {
         bConnected = bInConnected;
     }
-    bool ReadAnswer15( unsigned char* Result, int* Error );
-    bool ReadAnswer17( unsigned char* Result, int* Error, char* Text, int* Number, int* ServerId );
-    bool ReadAnswer18( unsigned char* Result, int* Error, char* Text, int* Number, int* ServerId );
-    bool ReadLeave();
-    bool ReadAnswer03( unsigned char* Result, int* Error );
-    bool ReadAnswer37( int* LobbyId, int* ServerId );
-    bool ReadAnswer0c( unsigned char* Result, int* Error, char* Text, int* Number, int* Second );
-    bool ReadAnswer11( unsigned char* Result, int* Error, int* Number, int* ServerId );
-    bool ReadAnswer3b( int* Number, int* ServerId, char* Text, char* Second, char* Third );
-    bool ReadAnswer1b( unsigned char* Result, int* Error, char* Text, int* Number, int* ServerId );
-    bool ReadAnswer0a( unsigned char* Result, int* Error, char* Text, int* Number, int* ServerId );
-    bool ReadAnswer3d( int* Number, int* ServerId, char* Text );
-    bool ReadAnswer39( int* Number, int* ServerId, int* Second );
-    bool ReadAnswer0e( unsigned char* Result, int* Error, int* Number, int* ServerId, int* Second );
-    bool ReadAnswer08( unsigned char* Result, int* Error, int* Number, int* ServerId );
-    bool ReadAnswer3e( int* Number, int* ServerId, int* Second );
-    bool ReadAnswer1f( unsigned char* Result, int* Error, int* Number, int* ServerId );
-    bool ReadAnswer1e( unsigned char* Result, int* Error, int* Number );
-    bool ReadAnswer20();
-    bool ReadAnswer0f( unsigned char* Result, int* Error, int* Number, int* ServerId );
-    bool ReadAnswer21( unsigned char* Result, int* Error, int* Number, int* ServerId );
-    bool ReadAnswer29( unsigned char* Result, int* Error, int* Number, int* ServerId );
-    bool ReadAnswer24( unsigned char* Result, int* Error, int* Number, int* ServerId, char* Text );
-    bool ReadAnswer28( unsigned char* Result, int* Error, int* Number, int* ServerId, char* Text );
-    bool ReadAnswer3f( int* Number, int* ServerId, char* Text );
-    bool ReadAnswer41( int* Number, int* ServerId );
-    bool ReadAnswer12( int* ServerId );
-    bool ReadAnswer06( int* ServerId );
-    bool ReadAnswer2a( unsigned char* Result, int* Error );
+    bool ReadLobbyLogin( unsigned char* Result, int* Error );
+    bool ReadJoinLobby( unsigned char* Result, int* Error, char* Name, int* GroupId,
+        int* ServerId );
+    bool ReadJoinRoom( unsigned char* Result, int* Error, char* Name, int* RoomId, int* ServerId );
+    bool ReadJoinLobbyServer( unsigned char* Result, int* Error );
+    bool ReadGroupRemoved( int* GroupId, int* ServerId );
+    bool ReadCreateRoom( unsigned char* Result, int* Error, char* Name, int* RoomId,
+        int* ServerId );
+    bool ReadStartMatch( unsigned char* Result, int* Error, int* RoomId, int* ServerId );
+    bool ReadMasterChanged( int* RoomId, int* ServerId, char* First, char* Second, char* Third );
+    bool ReadNewMaster( unsigned char* Result, int* Error, char* Name, int* RoomId, int* ServerId );
+    bool ReadKickPlayer( unsigned char* Result, int* Error, char* Name, int* RoomId,
+        int* ServerId );
+    bool ReadKicked( int* RoomId, int* ServerId, char* Reason );
+    bool ReadGroupConfigUpdate( int* RoomId, int* ServerId, int* Flags );
+    bool ReadGetParentGroupId( unsigned char* Result, int* Error, int* GroupId, int* ServerId,
+        int* ParentId );
+    bool ReadLeaveGroup( unsigned char* Result, int* Error, int* GroupId, int* ServerId );
+    bool ReadMatchStarted( int* RoomId, int* ServerId, int* MatchId );
+    bool ReadUpdateGroupSettings( unsigned char* Result, int* Error, int* RoomId, int* ServerId );
+    bool ReadSubmitMatchResults( unsigned char* Result, int* Error, int* MatchId );
+    bool ReadUpdatePing();
+    bool ReadStartGame( unsigned char* Result, int* Error, int* RoomId, int* ServerId );
+    bool ReadGameReady( unsigned char* Result, int* Error, int* RoomId, int* ServerId );
+    bool ReadUpdateGameInfo( unsigned char* Result, int* Error, int* RoomId, int* ServerId );
+    bool ReadBanPlayer( unsigned char* Result, int* Error, int* RoomId, int* ServerId, char* Name );
+    bool ReadUnbanPlayer( unsigned char* Result, int* Error, int* RoomId, int* ServerId,
+        char* Name );
+    bool ReadRoomClosed( int* RoomId, int* ServerId, char* Text );
+    bool ReadMatchReady( int* RoomId, int* ServerId );
+    bool ReadLobbyServerLeft( int* ServerId );
+    bool ReadWakeUp( int* ServerId );
+    bool ReadChangePlayerInfo( unsigned char* Result, int* Error );
 
     // HasName: whether the names asked for hold a name, or there are none.
     bool HasName( const char* Name );
@@ -133,48 +132,47 @@ public:
     void SetNames( const char* Text );
 
     // OnMessage<number>: hands a message of one type to the callbacks.
-    bool OnMessage06();
-    bool OnMessage08();
-    bool OnMessage09();
-    bool OnMessage0a();
-    bool OnMessage0c();
-    bool OnMessage0e();
-    bool OnMessage0f();
-    bool OnMessage11();
-    bool OnMessage12();
-    bool OnMessage15();
-    bool OnMessage17();
-    bool OnMessage18();
-    bool OnMessage1b();
-    bool OnMessage1e();
-    bool OnMessage1f();
-    bool OnMessage20();
-    bool OnMessage21();
-    bool OnMessage24();
-    bool OnMessage28();
-    bool OnMessage29();
-    bool OnMessage2a();
-    bool OnMessage2b();
-    bool OnMessage2d();
+    bool OnWakeUp();
+    bool OnLeaveGroup();
+    bool OnGetGroupInfo();
+    bool OnKickPlayer();
+    bool OnCreateRoom();
+    bool OnGetParentGroupId();
+    bool OnStartGame();
+    bool OnStartMatch();
+    bool OnLobbyServerLeft();
+    bool OnLobbyLogin();
+    bool OnJoinLobby();
+    bool OnJoinRoom();
+    bool OnNewMaster();
+    bool OnSubmitMatchResults();
+    bool OnUpdateGroupSettings();
+    bool OnUpdatePing();
+    bool OnGameReady();
+    bool OnBanPlayer();
+    bool OnUnbanPlayer();
+    bool OnUpdateGameInfo();
+    bool OnChangePlayerInfo();
+    bool OnFinishMatch();
     bool OnMessage2e();
-    bool OnMessage32();
-    bool OnMessage33();
-    bool OnMessage35();
-    bool OnMessage36();
-    bool OnMessage37();
-    bool OnMessage38();
-    bool OnMessage39();
-    bool OnMessage3b();
-    bool OnMessage3d();
-    bool OnMessage3e();
-    bool OnMessage3f();
-    bool OnMessage40();
-    bool OnMessage41();
-    bool OnMessage42();
-    bool OnMessage45();
-    bool OnMessage47();
-    bool OnMessage6a();
-    bool OnMessage97();
+    bool OnPlayerJoined();
+    bool OnPlayerLeft();
+    bool OnGroupInfo();
+    bool OnGroupAdded();
+    bool OnGroupRemoved();
+    bool OnGameStarted();
+    bool OnGroupConfigUpdate();
+    bool OnMasterChanged();
+    bool OnKicked();
+    bool OnMatchStarted();
+    bool OnRoomClosed();
+    bool OnBannedPlayerList();
+    bool OnMatchReady();
+    bool OnPlayerInfoChanged();
+    bool OnPlayerStatusChanged();
+    bool OnMatchResults();
+    bool OnGetPlayerGroup();
+    bool OnMemberList();
 
     unsigned char unk_04[4];
     CCurMessage* Message;

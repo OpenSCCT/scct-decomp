@@ -1,6 +1,12 @@
 // strip_door.cpp -- the strip door builds its vertices from its particles
 #include "../math/engine_math.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_empty_all_plain.h"
+
+// FAKEMATCH: the original indexes the arrays themselves. The bytes need one more inline call between
+// the source and the element here.
+template<class T> inline T &ItemAt(TArray<T> &Array, INT Index) { return Array(Index); }
 
 // The engine's constant GMath_Zero, reached through a reference as retail does.
 extern const FVector &GMath_Zero;
@@ -14,32 +20,6 @@ inline FVector FVector::SafeNormal() const
     FLOAT Scale = 1.f / appSqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Add(INT Count, INT ElementSize);                    // 0x44e0
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator[](INT Index) { return ((T *)Data)[Index]; }
-    T &operator()(INT Index) { return (*this)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-};
 
 // A particle of the soft body. The two accessors are inferred from the generated code; their names
 // are invented.
@@ -84,7 +64,7 @@ public:
 class UESBStripDoor {
 public:
     virtual void BuildMesh();
-    FESBParticle &GetParticle(INT Index) { return Particles(Index); }    // invented name
+    FESBParticle &GetParticle(INT Index) { return ItemAt(Particles, Index); }    // invented name
 
     BYTE unk_004[0x54 - 4];
     AESBPatchActor *Owner;            // +0x54
@@ -120,12 +100,12 @@ void UESBStripDoor::BuildMesh()
             for (j = 0; j < nbV; j++) {
                 INT Left = First + j;
                 INT Across = nbV * 2 + 1 - j * 2;
-                Indices(n++) = Left;
-                Indices(n++) = Left + 1;
-                Indices(n++) = Left + Across;
-                Indices(n++) = Left + Across;
-                Indices(n++) = Left + 1;
-                Indices(n++) = Left + Across - 1;
+                ItemAt(Indices, n++) = Left;
+                ItemAt(Indices, n++) = Left + 1;
+                ItemAt(Indices, n++) = Left + Across;
+                ItemAt(Indices, n++) = Left + Across;
+                ItemAt(Indices, n++) = Left + 1;
+                ItemAt(Indices, n++) = Left + Across - 1;
             }
         }
         IndexRevision++;
@@ -141,7 +121,7 @@ void UESBStripDoor::BuildMesh()
         // The two corners at the start of the strip.
         {
             INT Index = i * RingSize;
-            FESBVertex &Vertex = Vertices(Index);
+            FESBVertex &Vertex = ItemAt(Vertices, Index);
             FESBParticle &Particle = GetParticle(Index);
             FVector ToPrev =
                 GetParticle(Index + RingSize - 1).GetLocation() - Particle.GetLocation();
@@ -154,7 +134,7 @@ void UESBStripDoor::BuildMesh()
         }
         {
             INT Index = i * RingSize + RingSize - 1;
-            FESBVertex &Vertex = Vertices(Index);
+            FESBVertex &Vertex = ItemAt(Vertices, Index);
             FESBParticle &Particle = GetParticle(Index);
             FVector ToPrev = GetParticle(Index - 1).GetLocation() - Particle.GetLocation();
             FVector ToNext =
@@ -170,7 +150,7 @@ void UESBStripDoor::BuildMesh()
             INT Across = nbV * 2 + 1 - j * 2;
             {
                 INT Index = i * RingSize + j;
-                FESBVertex &Vertex = Vertices(Index);
+                FESBVertex &Vertex = ItemAt(Vertices, Index);
                 FESBParticle &Particle = GetParticle(Index);
                 FVector ToPrev = GetParticle(Index - 1).GetLocation() - Particle.GetLocation();
                 FVector ToSide = GetParticle(Index + Across).GetLocation() - Particle.GetLocation();
@@ -183,7 +163,7 @@ void UESBStripDoor::BuildMesh()
             }
             {
                 INT Index = i * RingSize + Across + j;
-                FESBVertex &Vertex = Vertices(Index);
+                FESBVertex &Vertex = ItemAt(Vertices, Index);
                 FESBParticle &Particle = GetParticle(Index);
                 FVector ToPrev = GetParticle(Index - 1).GetLocation() - Particle.GetLocation();
                 FVector ToSide = GetParticle(Index - Across).GetLocation() - Particle.GetLocation();
@@ -198,7 +178,7 @@ void UESBStripDoor::BuildMesh()
         // The two corners at its end.
         {
             INT Index = i * RingSize + nbV;
-            FESBVertex &Vertex = Vertices(Index);
+            FESBVertex &Vertex = ItemAt(Vertices, Index);
             FESBParticle &Particle = GetParticle(Index);
             FVector ToPrev = GetParticle(Index - 1).GetLocation() - Particle.GetLocation();
             FVector ToNext = GetParticle(Index + 1).GetLocation() - Particle.GetLocation();
@@ -210,7 +190,7 @@ void UESBStripDoor::BuildMesh()
         }
         {
             INT Index = i * RingSize + nbV + 1;
-            FESBVertex &Vertex = Vertices(Index);
+            FESBVertex &Vertex = ItemAt(Vertices, Index);
             FESBParticle &Particle = GetParticle(Index);
             FVector ToPrev = GetParticle(Index - 1).GetLocation() - Particle.GetLocation();
             FVector ToNext = GetParticle(Index + 1).GetLocation() - Particle.GetLocation();

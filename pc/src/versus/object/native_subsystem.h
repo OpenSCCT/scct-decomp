@@ -3,11 +3,6 @@
 
 #include "../build.h"
 #include "native_class_init.h"
-
-class USubsystem : public UObject {
-public:
-    virtual ~USubsystem();
-    virtual void Tick(FLOAT DeltaTime);
-};
+#include "subsystem.h"
 
 #endif

@@ -3,21 +3,8 @@
 #define VERSUS_STATIC_MESH_STATIC_MESH_ARRAYS_H
 
 #include "../core/array_storage.h"
-
-template <class T> class TArray : public FArray
-{
-public:
-    ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    using FArray::Empty;
-    void Empty(INT Slack);
-    void Remove(INT Index, INT Count = 1);
-};
+#include "../core/containers.h"
+#include "../core/array_destroy.h"
 
 template <class T> void TArray<T>::Remove(INT Index, INT Count)
 {

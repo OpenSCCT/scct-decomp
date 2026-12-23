@@ -1,31 +1,18 @@
 // string_path_join.cpp -- FString::operator*, which joins two path parts
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "containers.h"
 
 #ifndef TEXT
 #define TEXT(s) L##s
 #endif
 
-class FString {
-public:
-    FString(const FString &Other);
-    ~FString();
-    FString &operator+=(const TCHAR *Str);
-    FString &operator*=(const TCHAR *Str)
-    {
-        if (ArrayNum > 1 && Data[ArrayNum - 2] != '\\')
-            *this += TEXT("\\");
-        return *this += Str;
-    }
-    FString operator*(const TCHAR *Str) const;
-    FString operator*(const FString &Str) const;
-
-    const TCHAR *operator*() const { return ArrayNum ? Data : TEXT(""); }
-
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
+inline FString &FString::operator*=(const TCHAR *Str)
+{
+    if (ArrayNum > 1 && (*this)(ArrayNum - 2) != '\\')
+        *this += TEXT("\\");
+    return *this += Str;
+}
 
 // FString::operator*: a copy of this string, a backslash if it lacks one, then Str.
 FString FString::operator*(const TCHAR *Str) const

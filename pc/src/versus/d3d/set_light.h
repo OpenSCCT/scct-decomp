@@ -11,6 +11,7 @@
 
 #include "../core/app_memzero.h"
 #include "../math/core_math.h"
+#include "../lib/directx/d3d8_device.h"
 
 #define SMALL_NUMBER (1.e-8f)
 
@@ -69,38 +70,8 @@ public:
     FLOAT Alpha;                        // 0x3c
 };
 
-// The type and the member names of Direct3D 8's public light structure.
-enum D3DLIGHTTYPE {
-    D3DLIGHT_POINT = 1,
-    D3DLIGHT_SPOT = 2,
-    D3DLIGHT_DIRECTIONAL = 3
-};
-
 // The longest range that Direct3D 8 takes: the square root of the largest FLOAT.
 #define D3DLIGHT_RANGE_MAX ((FLOAT)sqrt(3.402823466e+38F))
-
-struct D3DCOLORVALUE {
-    FLOAT r, g, b, a;
-};
-
-// One light, laid out as Direct3D 8 takes it. 0x68 bytes.
-struct D3DLIGHT8 {
-    D3DLIGHTTYPE Type;                  // 0x00
-    D3DCOLORVALUE Diffuse;              // 0x04
-    D3DCOLORVALUE Specular;             // 0x14
-    D3DCOLORVALUE Ambient;              // 0x24
-    FVector Position;                   // 0x34
-    FVector Direction;                  // 0x40
-    FLOAT Range;                        // 0x4c
-    FLOAT Falloff;                      // 0x50
-    FLOAT Attenuation0;                 // 0x54
-    FLOAT Attenuation1;                 // 0x58
-    FLOAT Attenuation2;                 // 0x5c
-    FLOAT Theta;                        // 0x60
-    FLOAT Phi;                          // 0x64
-
-    D3DLIGHT8() {}
-};
 
 struct FD3DDeferredState {
     BYTE unk_0[0x57c];

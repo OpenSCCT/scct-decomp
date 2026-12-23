@@ -8,81 +8,38 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_add_item.h"
+#include "../core/array_clear.h"
 
 typedef unsigned int size_t;
 
 inline void *operator new(size_t Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void *operator new[](size_t Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 
-class FArray
+template<class T> __declspec(noinline) TArray<T>::TArray(const TArray &Other) : FArray(Other.ArrayNum, sizeof(T)) // RVA 0x10ff00
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
+    ArrayNum = 0;
+    for (INT i = 0; i < Other.ArrayNum; i++)
+        new (*this) T(((T *)Other.Data)[i]);
+}
 
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);                // RVA 0x44e0
-    void Remove(INT Index, INT Count, INT ElementSize); // RVA 0x119c0
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-template <class T> class TArray : public FArray
+template<class T> __declspec(noinline) TArray<T>::~TArray() // RVA 0x17bf30
 {
-public:
-    TArray() {}
-    __declspec(noinline) TArray(const TArray &Other) : FArray(Other.ArrayNum, sizeof(T)) // RVA 0x10ff00
-    {
-        ArrayNum = 0;
-        for (INT i = 0; i < Other.ArrayNum; i++)
-            new (*this) T(((T *)Other.Data)[i]);
-    }
-    __declspec(noinline) ~TArray() // RVA 0x17bf30
-    {
-        FArray::Remove(0, ArrayNum, sizeof(T));
-    }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = FArray::Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-    __declspec(noinline) INT RemoveItem(const T &Item) // RVA 0x10bd60
-    {
-        INT OriginalNum = ArrayNum;
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if ((*this)(Index) == Item)
-                Remove(Index--, 1, sizeof(T));
-        return OriginalNum - ArrayNum;
-    }
-};
+    FArray::Remove(0, ArrayNum, sizeof(T));
+}
+
+template<class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item) // RVA 0x10bd60
+{
+    INT OriginalNum = ArrayNum;
+    for (INT Index = 0; Index < ArrayNum; Index++)
+        if ((*this)(Index) == Item)
+            FArray::Remove(Index--, 1, sizeof(T));
+    return OriginalNum - ArrayNum;
+}
 
 template <class T> inline void *operator new(size_t Size, TArray<T> &Array)
 {

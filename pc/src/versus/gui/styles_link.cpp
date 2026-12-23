@@ -1,9 +1,6 @@
 // styles_link.cpp -- text drawing of the GUI styles, linked in as context
 #include "script_layout.h"
 
-// Retail keeps eventGetFont, TextSize and DrawText out of line, each with a register convention of
-// its own that the linker chooses from the body.
-
 // UGUIFont::eventGetFont
 __declspec(noinline) UFont *UGUIFont::eventGetFont(INT XRes)
 {
@@ -38,6 +35,7 @@ struct FGUIStyles_OnDrawText_Parms {
     BITFIELD ReturnValue;
 };
 
+// UGUIStyles::delegateOnDrawText
 UBOOL UGUIStyles::delegateOnDrawText(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top,
     FLOAT Width, FLOAT Height, BYTE Align, const FString &Text)
 {

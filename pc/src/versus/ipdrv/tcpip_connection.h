@@ -8,6 +8,7 @@
 #include "ipdrv_links.h"
 #include "../core/exec.h"
 #include "../core/output_device.h"
+#include "../engine/url.h"
 
 double appSeconds();
 
@@ -15,20 +16,6 @@ double appSeconds();
 UObject *StaticAllocateObject(UClass *ObjectClass, UObject *InOuter, FName InName, DWORD SetFlags,
                               UObject *Template, FOutputDevice *Error, UObject *Ptr,
                               UObject *SubobjectRoot);
-
-// A game address: protocol, host, port, map and options.
-class FURL {
-public:
-    FString Protocol;               // +0x00
-    FString Host;                   // +0x0c
-    INT     Port;                   // +0x18
-    FString Map;                    // +0x1c
-    BYTE    unk_28[0x44 - 0x28];
-
-    FURL(const TCHAR *Filename = 0);
-    FURL(const FURL &Other);
-    ~FURL();
-};
 
 // The other two tables an engine player object carries.
 class FLogTarget {

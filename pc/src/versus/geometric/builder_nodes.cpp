@@ -37,7 +37,7 @@ FGeometricNode *FGeometricBuildNode::CreateNode(TArray<FGeometricListEntry> &Lis
         FGeometricLeaf *Leaf = new FGeometricLeaf;
         Leaf->First = &List(List.Num()).Element;
         for (i = 0; i < Elements->Num(); i++)
-            List.AddCopy(*(FGeometricListEntry *)&(*Elements)(i));
+            List.AddItem(*(FGeometricListEntry *)&(*Elements)(i));
         Leaf->Last = &List(List.Num()).Element;
         return Leaf;
     }

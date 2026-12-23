@@ -1,6 +1,7 @@
 // config_group_expand.cpp -- the lines below a heading of the configuration window
 #include "config_group_item.h"
 
+// operator new
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);
@@ -17,7 +18,7 @@ inline FString::~FString()
     }
 }
 
-// Retail keeps this text in writable data, apart from the pooled literals.
+// This text lies in writable data, apart from the pooled literals.
 TCHAR NoClass[] = L"";
 
 // FConfigItem::Expand: one line for every registered preference whose parent is this heading,

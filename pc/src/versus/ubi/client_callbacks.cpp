@@ -1,11 +1,271 @@
-// client_callbacks.cpp -- the ubi.com library's ladder, storage and lobby callbacks
+// client_callbacks.cpp -- the ubi.com library's calls back into the game
 //
-// clLadderQueryCB, clPersistentCB and clLobbyCB implement the callback interfaces with one optional
-// function each: a slot passes its arguments on when the function was given. The class names and
-// their bases come from the type information; every other name is invented, and a function is known
-// by its slot.
+// clFriendsCB, clLadderQueryCB, clPersistentCB and clLobbyCB implement the callback interfaces with
+// one optional function for each method: a method passes its arguments on when the function was
+// given. The class names and their bases come from the type information, the others follow the
+// messages they tell of.
 
 #include "ubi_callbacks.h"
+#include "text_stl.h"
+#include "../service/ubi_empty_text.h"
+
+#include <string.h>
+
+namespace _STL {
+    // FAKEMATCH: the original is the header's template, which gets the tag for __copy_aux from
+    // _BothPtrType. The program makes the tag in place here.
+    template <>
+    inline char* uninitialized_copy( char* First, char* Last, char* Result )
+    {
+        return __copy_aux( First, Last, Result, __true_type() );
+    }
+}
+
+typedef _STL::_Rb_tree<clDataText, clDataText, _STL::_Identity<clDataText>,
+    _STL::less<clDataText>, ExtAlloc::Allocator<clDataText> > NameTree;
+
+// Scaffolding for the containers' members: the compiler reaches the node's function through the
+// insertion in the second, after it has copied a text for the first.
+void AddText(
+    ExtAlloc::map<int, clDataText>& Texts, const _STL::pair<const int, clDataText>& Text )
+{
+    Texts.insert( Text );
+}
+
+void AddName( NameTree& Names, const char* Text )
+{
+    clDataText Name( Text );
+
+    Names.insert_unique( Name );
+}
+
+// clFriendsCB::clFriendsCB: no function is given yet.
+clFriendsCB::clFriendsCB()
+{
+    LoginFriendsCallback = 0;
+    AddFriendCallback = 0;
+    DelFriendCallback = 0;
+    AddIgnoreFriendCallback = 0;
+    DelIgnoreFriendCallback = 0;
+    IgnoreListCallback = 0;
+    IgnoreFriendCallback = 0;
+    PagerCallback = 0;
+    PagePlayerCallback = 0;
+    PeerMsgCallback = 0;
+    PeerPlayerCallback = 0;
+    ChangeFriendCallback = 0;
+    StatusChangeCallback = 0;
+    UpdateFriendCallback = 0;
+    SearchPlayerCallback = 0;
+    Message98Callback = 0;
+}
+
+// clFriendsCB::~clFriendsCB: nothing of its own to release.
+clFriendsCB::~clFriendsCB()
+{
+}
+
+// clFriendsCB::OnAddFriend
+void clFriendsCB::OnAddFriend( unsigned char Result, int Error, const char* Name )
+{
+    if ( AddFriendCallback != 0 ) {
+        AddFriendCallback( Result, Error, Name );
+    }
+}
+
+// clFriendsCB::OnAddIgnoreFriend
+void clFriendsCB::OnAddIgnoreFriend( int Status, const char* Name )
+{
+    if ( AddIgnoreFriendCallback != 0 ) {
+        AddIgnoreFriendCallback( Status, Name );
+    }
+}
+
+// clFriendsCB::OnDelIgnoreFriend
+void clFriendsCB::OnDelIgnoreFriend( int Status, const char* Name )
+{
+    if ( DelIgnoreFriendCallback != 0 ) {
+        DelIgnoreFriendCallback( Status, Name );
+    }
+}
+
+// clFriendsCB::OnIgnoreList
+void clFriendsCB::OnIgnoreList( int Status )
+{
+    if ( IgnoreListCallback != 0 ) {
+        IgnoreListCallback( Status );
+    }
+}
+
+// clFriendsCB::OnIgnoreFriend
+void clFriendsCB::OnIgnoreFriend( const char* Name )
+{
+    if ( IgnoreFriendCallback != 0 ) {
+        IgnoreFriendCallback( Name );
+    }
+}
+
+// clFriendsCB::OnPager
+void clFriendsCB::OnPager( const char* First, const char* Second, const char* Third )
+{
+    if ( PagerCallback != 0 ) {
+        PagerCallback( First, Second, Third );
+    }
+}
+
+// clFriendsCB::OnPagePlayer
+void clFriendsCB::OnPagePlayer( unsigned char Result, int Error, const char* Name )
+{
+    if ( PagePlayerCallback != 0 ) {
+        PagePlayerCallback( Result, Error, Name );
+    }
+}
+
+// clFriendsCB::OnPeerMsg
+void clFriendsCB::OnPeerMsg( const char* Name, void* Info, unsigned int InfoSize )
+{
+    if ( PeerMsgCallback != 0 ) {
+        PeerMsgCallback( Name, Info, InfoSize );
+    }
+}
+
+// clFriendsCB::OnPeerPlayer
+void clFriendsCB::OnPeerPlayer( unsigned char Result, int Error, const char* Name )
+{
+    if ( PeerPlayerCallback != 0 ) {
+        PeerPlayerCallback( Result, Error, Name );
+    }
+}
+
+// clFriendsCB::OnChangeFriend
+void clFriendsCB::OnChangeFriend( unsigned char Result, int Error )
+{
+    if ( ChangeFriendCallback != 0 ) {
+        ChangeFriendCallback( Result, Error );
+    }
+}
+
+// clFriendsCB::OnStatusChange
+void clFriendsCB::OnStatusChange( unsigned char Result, int Error )
+{
+    if ( StatusChangeCallback != 0 ) {
+        StatusChangeCallback( Result, Error );
+    }
+}
+
+// clFriendsCB::OnUpdateFriend
+void clFriendsCB::OnUpdateFriend( const char* Name, int Status, const char* SecondText, int Second,
+    int Third, const char* Game )
+{
+    if ( UpdateFriendCallback != 0 ) {
+        UpdateFriendCallback( Name, Status, SecondText, Second, Third, Game );
+    }
+}
+
+// clFriendsCB::OnSearchPlayer
+void clFriendsCB::OnSearchPlayer( unsigned char Result, int Error, const char* Name, int Number,
+    const char* SecondText )
+{
+    if ( SearchPlayerCallback != 0 ) {
+        SearchPlayerCallback( Result, Error, Name, Number, SecondText );
+    }
+}
+
+// clFriendsCB::OnMessage98
+void clFriendsCB::OnMessage98( unsigned char Result, int Error, const char* First,
+    const char* Second, const char* Third )
+{
+    if ( Message98Callback != 0 ) {
+        Message98Callback( Result, Error, First, Second, Third );
+    }
+}
+
+// clLoginCB::clLoginCB: no function is given yet.
+clLoginCB::clLoginCB()
+{
+    PlayerInfoCallback = 0;
+    JoinWaitModuleCallback = 0;
+    LoginCallback = 0;
+    LoginWaitModuleCallback = 0;
+    SystemPageCallback = 0;
+    RouterLostCallback = 0;
+    NewUserRequestCallback = 0;
+    ModifyUserCallback = 0;
+    MessageOfTheDayCallback = 0;
+}
+
+// clLoginCB::~clLoginCB: nothing of its own to release.
+clLoginCB::~clLoginCB()
+{
+}
+
+// clLoginCB::OnPlayerInfo
+void clLoginCB::OnPlayerInfo( unsigned char Result, const char* First, const char* Second,
+    const char* Third, const char* Fourth, const char* Fifth, const char* Sixth,
+    const char* Seventh, int Error )
+{
+    if ( PlayerInfoCallback != 0 ) {
+        PlayerInfoCallback( Result, First, Second, Third, Fourth, Fifth, Sixth, Seventh, Error );
+    }
+}
+
+// clLoginCB::OnJoinWaitModule
+void clLoginCB::OnJoinWaitModule( unsigned char Result, const char* Address, unsigned char Flag,
+    int Error )
+{
+    if ( JoinWaitModuleCallback != 0 ) {
+        JoinWaitModuleCallback( Result, Address, Flag, Error );
+    }
+}
+
+// clLoginCB::OnLogin
+void clLoginCB::OnLogin( unsigned char Result, int Error )
+{
+    if ( LoginCallback != 0 ) {
+        LoginCallback( Result, Error );
+    }
+}
+
+// clLoginCB::OnLoginWaitModule
+void clLoginCB::OnLoginWaitModule( unsigned char Result, int Error )
+{
+    if ( LoginWaitModuleCallback != 0 ) {
+        LoginWaitModuleCallback( Result, Error );
+    }
+}
+
+// clLoginCB::OnRouterLost
+void clLoginCB::OnRouterLost()
+{
+    if ( RouterLostCallback != 0 ) {
+        RouterLostCallback();
+    }
+}
+
+// clLoginCB::OnNewUserRequest
+void clLoginCB::OnNewUserRequest( unsigned char Result, int Error )
+{
+    if ( NewUserRequestCallback != 0 ) {
+        NewUserRequestCallback( Result, Error );
+    }
+}
+
+// clLoginCB::OnModifyUser
+void clLoginCB::OnModifyUser( unsigned char Result, int Error )
+{
+    if ( ModifyUserCallback != 0 ) {
+        ModifyUserCallback( Result, Error );
+    }
+}
+
+// clLoginCB::OnMessageOfTheDay
+void clLoginCB::OnMessageOfTheDay( unsigned char Result, const char* UbiText, const char* GameText,
+    int Error )
+{
+    if ( MessageOfTheDayCallback != 0 ) {
+        MessageOfTheDayCallback( Result, UbiText, GameText, Error );
+    }
+}
 
 // clLadderQueryCB::clLadderQueryCB: no function is given yet.
 clLadderQueryCB::clLadderQueryCB()
@@ -18,7 +278,7 @@ clLadderQueryCB::~clLadderQueryCB()
 {
 }
 
-// clLadderQueryCB::OnAnswer: slot 0.
+// clLadderQueryCB::OnAnswer
 void clLadderQueryCB::OnAnswer( unsigned char Result, int Error, int RequestId )
 {
     if ( AnswerCallback != 0 ) {
@@ -40,7 +300,7 @@ clPersistentCB::~clPersistentCB()
 {
 }
 
-// clPersistentCB::OnLost: slot 1.
+// clPersistentCB::OnLost
 void clPersistentCB::OnLost()
 {
     if ( LostCallback != 0 ) {
@@ -48,7 +308,7 @@ void clPersistentCB::OnLost()
     }
 }
 
-// clPersistentCB::OnRead: slot 2.
+// clPersistentCB::OnRead
 void clPersistentCB::OnRead( unsigned char Result, int Error, int RequestId, char* Data,
     int Size )
 {
@@ -57,7 +317,7 @@ void clPersistentCB::OnRead( unsigned char Result, int Error, int RequestId, cha
     }
 }
 
-// clPersistentCB::OnStored: slot 3.
+// clPersistentCB::OnStored
 void clPersistentCB::OnStored( unsigned char Result, int Error, int RequestId )
 {
     if ( StoredCallback != 0 ) {
@@ -65,52 +325,52 @@ void clPersistentCB::OnStored( unsigned char Result, int Error, int RequestId )
     }
 }
 
-// clLobbyCB::clLobbyCB: no function is given yet. Answer2eCallback is left out.
+// clLobbyCB::clLobbyCB: no function is given yet. Message2eCallback is left out.
 clLobbyCB::clLobbyCB()
 {
-    Lobby00 = 0;
+    LobbyLoginCallback = 0;
     ServerLeftCallback = 0;
     DisconnectedCallback = 0;
-    ChildRoomCallback = 0;
-    ChildRoomExCallback = 0;
-    RoomCallback = 0;
-    RoomExCallback = 0;
-    Lobby10 = 0;
-    Lobby03 = 0;
-    Lobby05 = 0;
-    Lobby04 = 0;
-    GroupCallback = 0;
-    MemberCallback = 0;
-    Lobby14 = 0;
-    Lobby11 = 0;
-    Lobby16 = 0;
-    Lobby15 = 0;
-    Answer2dCallback = 0;
-    Lobby19 = 0;
-    Lobby18 = 0;
-    Lobby20 = 0;
-    Lobby22 = 0;
-    Lobby23 = 0;
-    Lobby24 = 0;
-    Lobby25 = 0;
-    Lobby26 = 0;
-    PeerAddressCallback = 0;
-    Lobby28 = 0;
-    Lobby29 = 0;
-    BlockCallback = 0;
-    MemberFlagCallback = 0;
-    Lobby32 = 0;
-    Lobby33 = 0;
-    Lobby34 = 0;
-    MemberNameCallback = 0;
-    Lobby36 = 0;
-    Lobby37 = 0;
-    Lobby38 = 0;
-    Lobby39 = 0;
-    NamedBlockCallback = 0;
-    NameEntryCallback = 0;
-    NameNumberCallback = 0;
-    NumberListsCallback = 0;
+    LobbyAddedCallback = 0;
+    RoomAddedCallback = 0;
+    LobbyInfoCallback = 0;
+    RoomInfoCallback = 0;
+    GetGroupInfoCallback = 0;
+    CreateRoomCallback = 0;
+    JoinRoomCallback = 0;
+    JoinLobbyCallback = 0;
+    PlayerJoinedCallback = 0;
+    PlayerLeftCallback = 0;
+    StartMatchCallback = 0;
+    GroupRemovedCallback = 0;
+    MasterChangedCallback = 0;
+    NewMasterCallback = 0;
+    FinishMatchCallback = 0;
+    KickPlayerCallback = 0;
+    KickedCallback = 0;
+    GetParentGroupIdCallback = 0;
+    LeaveGroupCallback = 0;
+    GroupConfigUpdateCallback = 0;
+    MatchStartedCallback = 0;
+    UpdateGroupSettingsCallback = 0;
+    SubmitMatchResultsCallback = 0;
+    UpdatePingCallback = 0;
+    StartGameCallback = 0;
+    GameReadyCallback = 0;
+    GameStartedCallback = 0;
+    MemberListCallback = 0;
+    UpdateGameInfoCallback = 0;
+    BanPlayerCallback = 0;
+    UnbanPlayerCallback = 0;
+    BannedPlayerListCallback = 0;
+    RoomClosedCallback = 0;
+    MatchReadyCallback = 0;
+    WakeUpCallback = 0;
+    ChangePlayerInfoCallback = 0;
+    PlayerInfoChangedCallback = 0;
+    GetPlayerGroupCallback = 0;
+    PlayerStatusChangedCallback = 0;
+    MatchResultsCallback = 0;
 }
 
 // clLobbyCB::~clLobbyCB: nothing of its own to release.
@@ -118,40 +378,42 @@ clLobbyCB::~clLobbyCB()
 {
 }
 
-// clLobbyCB::OnLobby00: slot 0.
-void clLobbyCB::OnLobby00( unsigned char Result, int Error )
+// clLobbyCB::OnLobbyLogin
+void clLobbyCB::OnLobbyLogin( unsigned char Result, int Error )
 {
-    if ( Lobby00 != 0 ) {
-        Lobby00( Result, Error );
+    if ( LobbyLoginCallback != 0 ) {
+        LobbyLoginCallback( Result, Error );
     }
 }
 
-// clLobbyCB::OnLobby03: slot 3.
-void clLobbyCB::OnLobby03( unsigned char Result, int Error, const char* Text, int First,
-    int Second )
+// clLobbyCB::OnCreateRoom
+void clLobbyCB::OnCreateRoom( unsigned char Result, int Error, const char* Name, int RoomId,
+    int ServerId )
 {
-    if ( Lobby03 != 0 ) {
-        Lobby03( Result, Error, Text, First, Second );
+    if ( CreateRoomCallback != 0 ) {
+        CreateRoomCallback( Result, Error, Name, RoomId, ServerId );
     }
 }
 
-// clLobbyCB::OnLobby04: slot 4.
-void clLobbyCB::OnLobby04( unsigned char Result, int Error, int First, int Second, int Third )
+// clLobbyCB::OnJoinLobby
+void clLobbyCB::OnJoinLobby( unsigned char Result, int Error, const char* Name, int GroupId,
+    int ServerId )
 {
-    if ( Lobby04 != 0 ) {
-        Lobby04( Result, Error, First, Second, Third );
+    if ( JoinLobbyCallback != 0 ) {
+        JoinLobbyCallback( Result, Error, Name, GroupId, ServerId );
     }
 }
 
-// clLobbyCB::OnLobby05: slot 5.
-void clLobbyCB::OnLobby05( unsigned char Result, int Error, int First, int Second, int Third )
+// clLobbyCB::OnJoinRoom
+void clLobbyCB::OnJoinRoom( unsigned char Result, int Error, const char* Name, int RoomId,
+    int ServerId )
 {
-    if ( Lobby05 != 0 ) {
-        Lobby05( Result, Error, First, Second, Third );
+    if ( JoinRoomCallback != 0 ) {
+        JoinRoomCallback( Result, Error, Name, RoomId, ServerId );
     }
 }
 
-// clLobbyCB::OnLobbyServerLeft: slot 1.
+// clLobbyCB::OnLobbyServerLeft
 void clLobbyCB::OnLobbyServerLeft( int ServerId )
 {
     if ( ServerLeftCallback != 0 ) {
@@ -159,7 +421,7 @@ void clLobbyCB::OnLobbyServerLeft( int ServerId )
     }
 }
 
-// clLobbyCB::OnDisconnected: slot 2.
+// clLobbyCB::OnDisconnected
 void clLobbyCB::OnDisconnected()
 {
     if ( DisconnectedCallback != 0 ) {
@@ -167,335 +429,331 @@ void clLobbyCB::OnDisconnected()
     }
 }
 
-// clLobbyCB::OnChildRoomEx: slot 6.
-void clLobbyCB::OnChildRoomEx( unsigned short Kind, const char* Name, int RoomId, int ServerId,
-    int unk_a4, int unk_a5, unsigned short unk_a6, const char* Address, const char* unk_a8,
-    const char* unk_a9, const char* unk_a10, const char* unk_a11, char* Block, int BlockSize,
-    int unk_a14, int unk_a15, int unk_a16, int unk_a17, const char* unk_a18, const char* unk_a19,
-    int unk_a20 )
+// clLobbyCB::OnRoomAdded
+void clLobbyCB::OnRoomAdded( unsigned short Kind, const char* Name, int RoomId, int ServerId,
+    int GroupId, int Flags, unsigned short unk_a6, const char* Host, const char* unk_a8,
+    const char* unk_a9, const char* Version, const char* Game, char* Info, int InfoSize,
+    int MaxPlayers, int NumPlayers, int MaxVisitors, int NumVisitors, const char* Address,
+    const char* LocalAddress, int Port )
 {
-    if ( ChildRoomExCallback != 0 ) {
-        ChildRoomExCallback( Kind, Name, RoomId, ServerId, unk_a4, unk_a5, unk_a6, Address, unk_a8,
-            unk_a9, unk_a10, unk_a11, Block, BlockSize, unk_a14, unk_a15, unk_a16, unk_a17, unk_a18,
-            unk_a19, unk_a20 );
+    if ( RoomAddedCallback != 0 ) {
+        RoomAddedCallback( Kind, Name, RoomId, ServerId, GroupId, Flags, unk_a6, Host, unk_a8,
+            unk_a9, Version, Game, Info, InfoSize, MaxPlayers, NumPlayers, MaxVisitors, NumVisitors,
+            Address, LocalAddress, Port );
     }
 }
 
-// clLobbyCB::OnChildRoom: slot 7.
-void clLobbyCB::OnChildRoom( unsigned short Kind, const char* Name, int RoomId, int ServerId,
-    int unk_a4, int unk_a5, unsigned short unk_a6, const char* Address, const char* unk_a8,
-    const char* unk_a9, char* Block, int BlockSize, int unk_a12, int unk_a13, int unk_a14 )
+// clLobbyCB::OnLobbyAdded
+void clLobbyCB::OnLobbyAdded( unsigned short Kind, const char* Name, int GroupId, int ServerId,
+    int ParentId, int Flags, unsigned short unk_a6, const char* Host, const char* unk_a8,
+    const char* unk_a9, char* Info, int InfoSize, int MaxPlayers, int NumPlayers, int Port )
+{ if ( LobbyAddedCallback != 0 ) { LobbyAddedCallback( Kind, Name, GroupId, ServerId, ParentId,
+    Flags, unk_a6, Host, unk_a8, unk_a9, Info, InfoSize, MaxPlayers, NumPlayers, Port ); }
+}
+
+// clLobbyCB::OnRoomInfo
+void clLobbyCB::OnRoomInfo( unsigned short Kind, const char* Name, int RoomId, int ServerId,
+    int GroupId, int Flags, unsigned short unk_a6, const char* Host, const char* unk_a8,
+    const char* unk_a9, const char* Version, const char* Game, char* Info, int InfoSize,
+    int MaxPlayers, int NumPlayers, int MaxVisitors, int NumVisitors, const char* Address,
+    const char* LocalAddress, int Port )
 {
-    if ( ChildRoomCallback != 0 ) {
-        ChildRoomCallback( Kind, Name, RoomId, ServerId, unk_a4, unk_a5, unk_a6, Address, unk_a8,
-            unk_a9, Block, BlockSize, unk_a12, unk_a13, unk_a14 );
+    if ( RoomInfoCallback != 0 ) {
+        RoomInfoCallback( Kind, Name, RoomId, ServerId, GroupId, Flags, unk_a6, Host, unk_a8,
+            unk_a9, Version, Game, Info, InfoSize, MaxPlayers, NumPlayers, MaxVisitors, NumVisitors,
+            Address, LocalAddress, Port );
     }
 }
 
-// clLobbyCB::OnRoomEx: slot 8.
-void clLobbyCB::OnRoomEx( unsigned short Kind, const char* Name, int RoomId, int ServerId,
-    int unk_a4, int unk_a5, unsigned short unk_a6, const char* Address, const char* unk_a8,
-    const char* unk_a9, const char* unk_a10, const char* unk_a11, char* Block, int BlockSize,
-    int unk_a14, int unk_a15, int unk_a16, int unk_a17, const char* unk_a18, const char* unk_a19,
-    int unk_a20 )
+// clLobbyCB::OnLobbyInfo
+void clLobbyCB::OnLobbyInfo( unsigned short Kind, const char* Name, int GroupId, int ServerId,
+    int ParentId, int Flags, unsigned short unk_a6, const char* Host, const char* unk_a8,
+    const char* unk_a9, char* Info, int InfoSize, int MaxPlayers, int NumPlayers, int Port )
+{ if ( LobbyInfoCallback != 0 ) { LobbyInfoCallback( Kind, Name, GroupId, ServerId, ParentId,
+    Flags, unk_a6, Host, unk_a8, unk_a9, Info, InfoSize, MaxPlayers, NumPlayers, Port ); }
+}
+
+// clLobbyCB::OnGetGroupInfo
+void clLobbyCB::OnGetGroupInfo( unsigned char Result, int Error, int GroupId )
 {
-    if ( RoomExCallback != 0 ) {
-        RoomExCallback( Kind, Name, RoomId, ServerId, unk_a4, unk_a5, unk_a6, Address, unk_a8,
-            unk_a9, unk_a10, unk_a11, Block, BlockSize, unk_a14, unk_a15, unk_a16, unk_a17, unk_a18,
-            unk_a19, unk_a20 );
+    if ( GetGroupInfoCallback != 0 ) {
+        GetGroupInfoCallback( Result, Error, GroupId );
     }
 }
 
-// clLobbyCB::OnRoom: slot 9.
-void clLobbyCB::OnRoom( unsigned short Kind, const char* Name, int RoomId, int ServerId, int unk_a4,
-    int unk_a5, unsigned short unk_a6, const char* Address, const char* unk_a8, const char* unk_a9,
-    char* Block, int BlockSize, int unk_a12, int unk_a13, int unk_a14 )
+// clLobbyCB::OnPlayerJoined
+void clLobbyCB::OnPlayerJoined( const char* Name, bool bFlag, int* Groups, unsigned short Count,
+    int ServerId, const char* Address, const char* LocalAddress, unsigned short unk_a7, char* Info,
+    int InfoSize, bool bSingle, unsigned short Flags )
 {
-    if ( RoomCallback != 0 ) {
-        RoomCallback( Kind, Name, RoomId, ServerId, unk_a4, unk_a5, unk_a6, Address, unk_a8, unk_a9,
-            Block, BlockSize, unk_a12, unk_a13, unk_a14 );
+    if ( PlayerJoinedCallback != 0 ) {
+        PlayerJoinedCallback( Name, bFlag, Groups, Count, ServerId, Address, LocalAddress, unk_a7,
+            Info, InfoSize, bSingle, Flags );
     }
 }
 
-// clLobbyCB::OnLobby10: slot 10.
-void clLobbyCB::OnLobby10( unsigned char Result, int Error, int First )
+// clLobbyCB::OnPlayerLeft
+void clLobbyCB::OnPlayerLeft( const char* Name, int GroupId, int ServerId )
 {
-    if ( Lobby10 != 0 ) {
-        Lobby10( Result, Error, First );
+    if ( PlayerLeftCallback != 0 ) {
+        PlayerLeftCallback( Name, GroupId, ServerId );
     }
 }
 
-// clLobbyCB::OnGroup: slot 12.
-void clLobbyCB::OnGroup( const char* Name, bool bFlag, int* Rooms, unsigned short Count,
-    int ServerId, const char* First, const char* Second, unsigned short unk_a7, char* Block,
-    int BlockSize, bool bSingle, unsigned short unk_ab )
+// clLobbyCB::OnGroupRemoved
+void clLobbyCB::OnGroupRemoved( int GroupId, int ServerId )
 {
-    if ( GroupCallback != 0 ) {
-        GroupCallback( Name, bFlag, Rooms, Count, ServerId, First, Second, unk_a7, Block, BlockSize,
-            bSingle, unk_ab );
+    if ( GroupRemovedCallback != 0 ) {
+        GroupRemovedCallback( GroupId, ServerId );
     }
 }
 
-// clLobbyCB::OnMember: slot 13.
-void clLobbyCB::OnMember( const char* Name, int RoomId, int ServerId )
+// clLobbyCB::OnStartMatch
+void clLobbyCB::OnStartMatch( unsigned char Result, int Error, int RoomId, int ServerId )
 {
-    if ( MemberCallback != 0 ) {
-        MemberCallback( Name, RoomId, ServerId );
+    if ( StartMatchCallback != 0 ) {
+        StartMatchCallback( Result, Error, RoomId, ServerId );
     }
 }
 
-// clLobbyCB::OnLobby11: slot 11.
-void clLobbyCB::OnLobby11( int First, int Second )
+// clLobbyCB::OnMasterChanged
+void clLobbyCB::OnMasterChanged( int RoomId, int ServerId, const char* Name, const char* Address,
+    const char* LocalAddress )
 {
-    if ( Lobby11 != 0 ) {
-        Lobby11( First, Second );
+    if ( MasterChangedCallback != 0 ) {
+        MasterChangedCallback( RoomId, ServerId, Name, Address, LocalAddress );
     }
 }
 
-// clLobbyCB::OnLobby14: slot 14.
-void clLobbyCB::OnLobby14( unsigned char Result, int Error, int First, int Second )
+// clLobbyCB::OnNewMaster
+void clLobbyCB::OnNewMaster( unsigned char Result, int Error, const char* Name, int RoomId,
+    int ServerId )
 {
-    if ( Lobby14 != 0 ) {
-        Lobby14( Result, Error, First, Second );
+    if ( NewMasterCallback != 0 ) {
+        NewMasterCallback( Result, Error, Name, RoomId, ServerId );
     }
 }
 
-// clLobbyCB::OnLobby16: slot 16.
-void clLobbyCB::OnLobby16( int First, int Second, int Third, int Fourth, int Fifth )
+// clLobbyCB::OnFinishMatch
+void clLobbyCB::OnFinishMatch( unsigned short Result, int First, int Second, int ServerId )
 {
-    if ( Lobby16 != 0 ) {
-        Lobby16( First, Second, Third, Fourth, Fifth );
+    if ( FinishMatchCallback != 0 ) {
+        FinishMatchCallback( Result, First, Second, ServerId );
     }
 }
 
-// clLobbyCB::OnLobby15: slot 15.
-void clLobbyCB::OnLobby15( unsigned char Result, int Error, const char* Text, int First,
-    int Second )
+// clLobbyCB::OnKickPlayer
+void clLobbyCB::OnKickPlayer( unsigned char Result, int Error, const char* Name, int RoomId,
+    int ServerId )
 {
-    if ( Lobby15 != 0 ) {
-        Lobby15( Result, Error, Text, First, Second );
+    if ( KickPlayerCallback != 0 ) {
+        KickPlayerCallback( Result, Error, Name, RoomId, ServerId );
     }
 }
 
-// clLobbyCB::OnAnswer2d: slot 17.
-void clLobbyCB::OnAnswer2d( unsigned short Result, int First, int Second, int ServerId )
+// clLobbyCB::OnKicked
+void clLobbyCB::OnKicked( int RoomId, int ServerId, const char* Reason )
 {
-    if ( Answer2dCallback != 0 ) {
-        Answer2dCallback( Result, First, Second, ServerId );
+    if ( KickedCallback != 0 ) {
+        KickedCallback( RoomId, ServerId, Reason );
     }
 }
 
-// clLobbyCB::OnLobby19: slot 19.
-void clLobbyCB::OnLobby19( unsigned char Result, int Error, const char* Text, int First,
-    int Second )
+// clLobbyCB::OnGetParentGroupId
+void clLobbyCB::OnGetParentGroupId( unsigned char Result, int Error, int GroupId, int ServerId,
+    int ParentId )
 {
-    if ( Lobby19 != 0 ) {
-        Lobby19( Result, Error, Text, First, Second );
+    if ( GetParentGroupIdCallback != 0 ) {
+        GetParentGroupIdCallback( Result, Error, GroupId, ServerId, ParentId );
     }
 }
 
-// clLobbyCB::OnLobby18: slot 18.
-void clLobbyCB::OnLobby18( int First, int Second, const char* Text )
-{
-    if ( Lobby18 != 0 ) {
-        Lobby18( First, Second, Text );
-    }
-}
-
-// clLobbyCB::OnLobby20: slot 20.
-void clLobbyCB::OnLobby20( unsigned char Result, int Error, int First, int Second, int Third )
-{
-    if ( Lobby20 != 0 ) {
-        Lobby20( Result, Error, First, Second, Third );
-    }
-}
-
-// clLobbyCB::OnAnswer2e: slot 21.
-void clLobbyCB::OnAnswer2e( unsigned short Result, int First, char* Block, int BlockSize,
+// clLobbyCB::OnMessage2e
+void clLobbyCB::OnMessage2e( unsigned short Result, int First, char* Block, int BlockSize,
     int Second, int ServerId )
 {
-    if ( Answer2eCallback != 0 ) {
-        Answer2eCallback( Result, First, Block, BlockSize, Second, ServerId );
+    if ( Message2eCallback != 0 ) {
+        Message2eCallback( Result, First, Block, BlockSize, Second, ServerId );
     }
 }
 
-// clLobbyCB::OnLobby22: slot 22.
-void clLobbyCB::OnLobby22( unsigned char Result, int Error, int First, int Second )
+// clLobbyCB::OnLeaveGroup
+void clLobbyCB::OnLeaveGroup( unsigned char Result, int Error, int GroupId, int ServerId )
 {
-    if ( Lobby22 != 0 ) {
-        Lobby22( Result, Error, First, Second );
+    if ( LeaveGroupCallback != 0 ) {
+        LeaveGroupCallback( Result, Error, GroupId, ServerId );
     }
 }
 
-// clLobbyCB::OnLobby23: slot 23.
-void clLobbyCB::OnLobby23( int First, int Second, int Third )
+// clLobbyCB::OnGroupConfigUpdate
+void clLobbyCB::OnGroupConfigUpdate( int RoomId, int ServerId, int Flags )
 {
-    if ( Lobby23 != 0 ) {
-        Lobby23( First, Second, Third );
+    if ( GroupConfigUpdateCallback != 0 ) {
+        GroupConfigUpdateCallback( RoomId, ServerId, Flags );
     }
 }
 
-// clLobbyCB::OnLobby24: slot 24.
-void clLobbyCB::OnLobby24( int First, int Second, int Third )
+// clLobbyCB::OnMatchStarted
+void clLobbyCB::OnMatchStarted( int RoomId, int ServerId, int MatchId )
 {
-    if ( Lobby24 != 0 ) {
-        Lobby24( First, Second, Third );
+    if ( MatchStartedCallback != 0 ) {
+        MatchStartedCallback( RoomId, ServerId, MatchId );
     }
 }
 
-// clLobbyCB::OnLobby25: slot 25.
-void clLobbyCB::OnLobby25( unsigned char Result, int Error, int First, int Second )
+// clLobbyCB::OnUpdateGroupSettings
+void clLobbyCB::OnUpdateGroupSettings( unsigned char Result, int Error, int RoomId, int ServerId )
 {
-    if ( Lobby25 != 0 ) {
-        Lobby25( Result, Error, First, Second );
+    if ( UpdateGroupSettingsCallback != 0 ) {
+        UpdateGroupSettingsCallback( Result, Error, RoomId, ServerId );
     }
 }
 
-// clLobbyCB::OnLobby26: slot 26.
-void clLobbyCB::OnLobby26( unsigned char Result, int Error, int First )
+// clLobbyCB::OnSubmitMatchResults
+void clLobbyCB::OnSubmitMatchResults( unsigned char Result, int Error, int MatchId )
 {
-    if ( Lobby26 != 0 ) {
-        Lobby26( Result, Error, First );
+    if ( SubmitMatchResultsCallback != 0 ) {
+        SubmitMatchResultsCallback( Result, Error, MatchId );
     }
 }
 
-// clLobbyCB::OnPeerAddress: slot 27.
-void clLobbyCB::OnPeerAddress( int RoomId, int ServerId, const char* Address,
+// clLobbyCB::OnUpdatePing
+void clLobbyCB::OnUpdatePing( int RoomId, int ServerId, const char* Address,
         unsigned short Port )
 {
-    if ( PeerAddressCallback != 0 ) {
-        PeerAddressCallback( RoomId, ServerId, Address, Port );
+    if ( UpdatePingCallback != 0 ) {
+        UpdatePingCallback( RoomId, ServerId, Address, Port );
     }
 }
 
-// clLobbyCB::OnLobby28: slot 28.
-void clLobbyCB::OnLobby28( unsigned char Result, int Error, int First, int Second )
+// clLobbyCB::OnStartGame
+void clLobbyCB::OnStartGame( unsigned char Result, int Error, int RoomId, int ServerId )
 {
-    if ( Lobby28 != 0 ) {
-        Lobby28( Result, Error, First, Second );
+    if ( StartGameCallback != 0 ) {
+        StartGameCallback( Result, Error, RoomId, ServerId );
     }
 }
 
-// clLobbyCB::OnLobby29: slot 29.
-void clLobbyCB::OnLobby29( unsigned char Result, int Error, int First, int Second )
+// clLobbyCB::OnGameReady
+void clLobbyCB::OnGameReady( unsigned char Result, int Error, int RoomId, int ServerId )
 {
-    if ( Lobby29 != 0 ) {
-        Lobby29( Result, Error, First, Second );
+    if ( GameReadyCallback != 0 ) {
+        GameReadyCallback( Result, Error, RoomId, ServerId );
     }
 }
 
-// clLobbyCB::OnBlock: slot 30.
-void clLobbyCB::OnBlock( int Number, int ServerId, char* Block, int BlockSize, const char* First,
-    const char* Second, unsigned short Kind )
+// clLobbyCB::OnGameStarted
+void clLobbyCB::OnGameStarted( int RoomId, int ServerId, char* Info, int InfoSize,
+    const char* Address, const char* LocalAddress, unsigned short Port )
 {
-    if ( BlockCallback != 0 ) {
-        BlockCallback( Number, ServerId, Block, BlockSize, First, Second, Kind );
+    if ( GameStartedCallback != 0 ) {
+        GameStartedCallback( RoomId, ServerId, Info, InfoSize, Address, LocalAddress, Port );
     }
 }
 
-// clLobbyCB::OnMemberFlag: slot 31.
-void clLobbyCB::OnMemberFlag( int RoomId, int ServerId, const char* Name, bool bFlag )
+// clLobbyCB::OnMemberList
+void clLobbyCB::OnMemberList( int RoomId, int ServerId, const char* Name, bool bFlag )
 {
-    if ( MemberFlagCallback != 0 ) {
-        MemberFlagCallback( RoomId, ServerId, Name, bFlag );
+    if ( MemberListCallback != 0 ) {
+        MemberListCallback( RoomId, ServerId, Name, bFlag );
     }
 }
 
-// clLobbyCB::OnLobby32: slot 32.
-void clLobbyCB::OnLobby32( unsigned char Result, int Error, int First, int Second )
+// clLobbyCB::OnUpdateGameInfo
+void clLobbyCB::OnUpdateGameInfo( unsigned char Result, int Error, int RoomId, int ServerId )
 {
-    if ( Lobby32 != 0 ) {
-        Lobby32( Result, Error, First, Second );
+    if ( UpdateGameInfoCallback != 0 ) {
+        UpdateGameInfoCallback( Result, Error, RoomId, ServerId );
     }
 }
 
-// clLobbyCB::OnLobby33: slot 33.
-void clLobbyCB::OnLobby33( unsigned char Result, int Error, int First, int Second,
-    const char* Text )
+// clLobbyCB::OnBanPlayer
+void clLobbyCB::OnBanPlayer( unsigned char Result, int Error, int RoomId, int ServerId,
+    const char* Name )
 {
-    if ( Lobby33 != 0 ) {
-        Lobby33( Result, Error, First, Second, Text );
+    if ( BanPlayerCallback != 0 ) {
+        BanPlayerCallback( Result, Error, RoomId, ServerId, Name );
     }
 }
 
-// clLobbyCB::OnLobby34: slot 34.
-void clLobbyCB::OnLobby34( unsigned char Result, int Error, int First, int Second,
-    const char* Text )
+// clLobbyCB::OnUnbanPlayer
+void clLobbyCB::OnUnbanPlayer( unsigned char Result, int Error, int RoomId, int ServerId,
+    const char* Name )
 {
-    if ( Lobby34 != 0 ) {
-        Lobby34( Result, Error, First, Second, Text );
+    if ( UnbanPlayerCallback != 0 ) {
+        UnbanPlayerCallback( Result, Error, RoomId, ServerId, Name );
     }
 }
 
-// clLobbyCB::OnMemberName: slot 35.
-void clLobbyCB::OnMemberName( int RoomId, int ServerId, const char* Name )
+// clLobbyCB::OnBannedPlayerList
+void clLobbyCB::OnBannedPlayerList( int RoomId, int ServerId, const char* Name )
 {
-    if ( MemberNameCallback != 0 ) {
-        MemberNameCallback( RoomId, ServerId, Name );
+    if ( BannedPlayerListCallback != 0 ) {
+        BannedPlayerListCallback( RoomId, ServerId, Name );
     }
 }
 
-// clLobbyCB::OnLobby36: slot 36.
-void clLobbyCB::OnLobby36( int First, int Second, int Third )
+// clLobbyCB::OnRoomClosed
+void clLobbyCB::OnRoomClosed( int RoomId, int ServerId, const char* Text )
 {
-    if ( Lobby36 != 0 ) {
-        Lobby36( First, Second, Third );
+    if ( RoomClosedCallback != 0 ) {
+        RoomClosedCallback( RoomId, ServerId, Text );
     }
 }
 
-// clLobbyCB::OnLobby37: slot 37.
-void clLobbyCB::OnLobby37( int First, int Second )
+// clLobbyCB::OnMatchReady
+void clLobbyCB::OnMatchReady( int RoomId, int ServerId )
 {
-    if ( Lobby37 != 0 ) {
-        Lobby37( First, Second );
+    if ( MatchReadyCallback != 0 ) {
+        MatchReadyCallback( RoomId, ServerId );
     }
 }
 
-// clLobbyCB::OnLobby38: slot 38.
-void clLobbyCB::OnLobby38( int First )
+// clLobbyCB::OnWakeUp
+void clLobbyCB::OnWakeUp( int ServerId )
 {
-    if ( Lobby38 != 0 ) {
-        Lobby38( First );
+    if ( WakeUpCallback != 0 ) {
+        WakeUpCallback( ServerId );
     }
 }
 
-// clLobbyCB::OnLobby39: slot 39.
-void clLobbyCB::OnLobby39( unsigned char Result, int Error )
+// clLobbyCB::OnChangePlayerInfo
+void clLobbyCB::OnChangePlayerInfo( unsigned char Result, int Error )
 {
-    if ( Lobby39 != 0 ) {
-        Lobby39( Result, Error );
+    if ( ChangePlayerInfoCallback != 0 ) {
+        ChangePlayerInfoCallback( Result, Error );
     }
 }
 
-// clLobbyCB::OnNamedBlock: slot 40.
-void clLobbyCB::OnNamedBlock( const char* Name, char* Block, int BlockSize )
+// clLobbyCB::OnPlayerInfoChanged
+void clLobbyCB::OnPlayerInfoChanged( const char* Name, char* Info, int InfoSize )
 {
-    if ( NamedBlockCallback != 0 ) {
-        NamedBlockCallback( Name, Block, BlockSize );
+    if ( PlayerInfoChangedCallback != 0 ) {
+        PlayerInfoChangedCallback( Name, Info, InfoSize );
     }
 }
 
-// clLobbyCB::OnNameEntry: slot 41.
-void clLobbyCB::OnNameEntry( const char* Name, int First, int Second )
+// clLobbyCB::OnGetPlayerGroup
+void clLobbyCB::OnGetPlayerGroup( const char* Name, int GroupId, int ServerId )
 {
-    if ( NameEntryCallback != 0 ) {
-        NameEntryCallback( Name, First, Second );
+    if ( GetPlayerGroupCallback != 0 ) {
+        GetPlayerGroupCallback( Name, GroupId, ServerId );
     }
 }
 
-// clLobbyCB::OnNameNumber: slot 42.
-void clLobbyCB::OnNameNumber( const char* Name, unsigned short Number )
+// clLobbyCB::OnPlayerStatusChanged
+void clLobbyCB::OnPlayerStatusChanged( const char* Name, unsigned short Flags )
 {
-    if ( NameNumberCallback != 0 ) {
-        NameNumberCallback( Name, Number );
+    if ( PlayerStatusChangedCallback != 0 ) {
+        PlayerStatusChangedCallback( Name, Flags );
     }
 }
 
-// clLobbyCB::OnNumberLists: slot 43.
-void clLobbyCB::OnNumberLists( int Number, unsigned char Result, int Error, LobbyNumberList* Lists,
-    int Count )
+// clLobbyCB::OnMatchResults
+void clLobbyCB::OnMatchResults( int MatchId, unsigned char Result, int Error,
+    LobbyNumberList* Results, int Count )
 {
-    if ( NumberListsCallback != 0 ) {
-        NumberListsCallback( Number, Result, Error, Lists, Count );
+    if ( MatchResultsCallback != 0 ) {
+        MatchResultsCallback( MatchId, Result, Error, Results, Count );
     }
 }

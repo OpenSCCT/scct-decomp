@@ -1,16 +1,14 @@
-// sky_scene_node_link.cpp -- link context for render/sky_scene_node.cpp: the two
-// matrices it builds, with the bodies recorded at 0x819b0 and 0x50ed0
+// sky_scene_node_link.cpp -- what render/sky_scene_node.cpp calls, linked in as context
 #include "../math/core_math.h"
 
-
-// 0x819b0
+// FTranslationMatrix::FTranslationMatrix
 __declspec(noinline) FTranslationMatrix::FTranslationMatrix(const FVector &Delta)
     : FMatrix(FPlane(1, 0, 0, 0), FPlane(0, 1, 0, 0), FPlane(0, 0, 1, 0),
               FPlane(Delta.X, Delta.Y, Delta.Z, 1))
 {
 }
 
-// 0x50ed0
+// FInverseRotationMatrix::FInverseRotationMatrix
 __declspec(noinline) FInverseRotationMatrix::FInverseRotationMatrix(const FRotator &Rot)
 {
     FLOAT S, C;

@@ -3,6 +3,9 @@
    with VC7.0 /GL and linked with /LTCG. The classes are unidentified, so
    neutral names are used. */
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_destroy.h"
 
 enum EInternal { EC_Internal };
 inline void *operator new(unsigned int, EInternal *Mem) { return Mem; }
@@ -14,46 +17,11 @@ public:
     virtual void VirtualSlot0();
 };
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize)
-    {
-        ArrayNum = InNum;
-        ArrayMax = InNum;
-        Data = 0;
-        if (ArrayMax)
-            Realloc(ElementSize);
-    }
-    void Realloc(INT ElementSize);
-    ~FArray();
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    TArray(INT InNum) : FArray(InNum, sizeof(T)) {}
-    ~TArray() {}
-};
-
 template <class T> class TTransArray : public TArray<T> {
 public:
     UObject *Owner;
     TTransArray(UObject *InOwner, INT InNum = 0) : TArray<T>(InNum), Owner(InOwner) {}
     ~TTransArray() {}
-};
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString(const TCHAR *In);
-    FString(const FString &Other);
-    ~FString();
 };
 
 /* Member at +0xf4, constructed out of line (RVA 0xa33490). Its constructor

@@ -9,7 +9,8 @@ void UGameServiceSubsystem::UnlockMatch()
     Password[0] = 0;
     Client->MatchInfo.bLocked = 0;
     Client->ClearGamePassword();
-    Client->UnkFunc_10b3cba0(Client->Room.GroupId, Client->GetLobbyId(), -1, -1, -1, -1, -1, Password,
+    Client->UnkFunc_10b3cba0(Client->Room.RoomId, Client->GetLobbyId(), -1, -1, -1, -1, -1,
+        Password,
                              &Client->MatchInfo, sizeof(Client->MatchInfo), 0, 0);
     server_locked = 0;
 }
@@ -23,7 +24,7 @@ void UGameServiceSubsystem::LockMatch()
     if (Length) {
         Client->MatchInfo.bLocked = 1;
         Client->RestoreGamePassword();
-        Client->UnkFunc_10b3cba0(Client->Room.GroupId, Client->GetLobbyId(), -1, -1, -1, -1, -1,
+        Client->UnkFunc_10b3cba0(Client->Room.RoomId, Client->GetLobbyId(), -1, -1, -1, -1, -1,
                                  Password, &Client->MatchInfo, sizeof(Client->MatchInfo), 0, 0);
         server_locked = 1;
     }
@@ -35,7 +36,7 @@ void UGameServiceSubsystem::UpdateMatch()
     ANSICHAR Password[0x80];
     if (Client->State == UBI_LADDER_MATCH) {
         Client->GetGamePassword(Password);
-        Client->UnkFunc_10b3cba0(Client->Room.GroupId, Client->GetLobbyId(), -1, -1, -1, -1, -1,
+        Client->UnkFunc_10b3cba0(Client->Room.RoomId, Client->GetLobbyId(), -1, -1, -1, -1, -1,
                                  Password, &Client->MatchInfo, sizeof(Client->MatchInfo), 0, 0);
     }
 }
@@ -43,9 +44,9 @@ void UGameServiceSubsystem::UpdateMatch()
 // UGameServiceSubsystem::MatchQueryLeaveMatch
 void UGameServiceSubsystem::MatchQueryLeaveMatch()
 {
-    if (Client->Room.unk_410) {
+    if (Client->Room.bValid) {
         Client->LeaveRoom();
-        Client->Room.unk_410 = 0;
+        Client->Room.bValid = 0;
     }
     GameInfo = 0;
     ResultsTimeout = GNever;
@@ -53,7 +54,7 @@ void UGameServiceSubsystem::MatchQueryLeaveMatch()
         Client->CheckWaitingCDKeys();
     memset(&Client->AuthId, 0, sizeof(Client->AuthId) + sizeof(Client->OwnAddresses));
     Client->Players.Empty(4);
-    Client->State = 0;
+    Client->State = UBISTATE_None;
     Client->QueryHandles[0] = 0xff;
     Client->QueryHandles[1] = 0xff;
     Client->QueryHandles[2] = 0xff;

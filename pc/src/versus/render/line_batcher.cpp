@@ -13,6 +13,12 @@
 #include "../object/cache_ids.h"
 #include "../core/output_device.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_add_item.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -21,43 +27,6 @@ inline void *operator new(size_t, void *Mem) { return Mem; }
 
 class FOutputDevice;
 
-class FArray
-{
-public:
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    INT Num() const { return ArrayNum; }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) { GMalloc->Free(Data); Data = 0; ArrayMax = 0; }
-    }
-    ~FArray()
-    {
-        if (Data) { GMalloc->Free(Data); Data = 0; }
-        ArrayMax = ArrayNum = 0;
-    }
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    INT Add(INT n = 1) { return FArray::Add(n, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++) (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item) { INT Index = Add(1); (*this)(Index) = Item; return Index; }
-};
 template <class T> inline void *operator new(size_t, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));

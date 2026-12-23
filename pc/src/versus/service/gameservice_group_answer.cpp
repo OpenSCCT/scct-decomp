@@ -9,7 +9,6 @@ int __cdecl strcmp(const char *A, const char *B);
 }
 
 enum { GROUP_Ladder = 1, GROUP_Empty = 4 };
-enum { LOGON_Failed = 1, LOGON_OldVersion = 0x5e };     // NotifyLogonEvent's argument
 
 // What a request of the type UBIREQ_Group holds: the last five members of FUbiRequest.
 struct FGroupRequest {
@@ -43,15 +42,15 @@ void __stdcall OnGroupAnswer(UGameServiceSubsystem *Service, INT Id, INT Result,
     INT i;
     for (i = Service->Client->Requests.Num() - 1; i >= 0; i--)
         if (Service->Client->Requests(i).Type == UBIREQ_Group
-            && Service->Client->Requests(i).unk_8 == Id)
+            && Service->Client->Requests(i).Group.Query == Id)
             break;
     if (i >= 0) {
-        const FGroupRequest &Request = (FGroupRequest &)Service->Client->Requests(i).unk_8;
+        const FGroupRequest &Request = (FGroupRequest &)Service->Client->Requests(i).Group;
         if (Result >= 0) {
             if (Request.Kind == GROUP_Ladder) {
-                if (Service->GameInfo && Service->unk_94 == Id) {
+                if (Service->GameInfo && Service->SessionQuery == Id) {
                     Service->GameInfo->sessionId = Items[0].Value;
-                    Service->unk_94 = 0;
+                    Service->SessionQuery = 0;
                 }
             } else if (Request.Kind == GROUP_Empty) {
                 ANSICHAR Version[0x20];
@@ -59,12 +58,12 @@ void __stdcall OnGroupAnswer(UGameServiceSubsystem *Service, INT Id, INT Result,
                 if (strcmp(Version,
                            GServiceVersion + strlen(GServiceVersion) - strlen(Version)) > 0) {
                     Service->Logout(0);
-                    Service->NotifyLogonEvent(LOGON_OldVersion);
+                    Service->NotifyLogonEvent(EVTGS_LOGON_CLIENTINCOMPATIBLE);
                 } else
-                    Service->NotifyLogonEvent(LOGON_Failed);
+                    Service->NotifyLogonEvent(EVTLIVE_LOGON_LOGGEDIN);
             }
         } else if (Request.Kind == GROUP_Empty)
-            Service->NotifyLogonEvent(LOGON_Failed);
+            Service->NotifyLogonEvent(EVTLIVE_LOGON_LOGGEDIN);
         Service->Client->Requests.Remove(i);
     }
 }

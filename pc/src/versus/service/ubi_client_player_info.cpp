@@ -1,6 +1,6 @@
 // ubi_client_player_info.cpp -- the service tells what it knows of a player
 //
-// Class, method and constant names are ours. The events are numbered: nothing names them.
+// Class, method and constant names are ours.
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client_events.h"
 #include "../core/app_from_ansi.h"
@@ -40,24 +40,24 @@ void FUbiClient::PlayerFound(const ANSICHAR *Name, INT GroupId, INT LobbyId)
     }
     if (Index == -1) {
         FArray *List = &Friends;
-        INT New = List->Add(1, sizeof(FUbiFriend));
-        List->ZeroItems(New, 1, sizeof(FUbiFriend));
+        INT New = List->FArray::Add(1, sizeof(FUbiFriend));
+        ZeroItems(*List, New, 1, sizeof(FUbiFriend));
         Index = New;
         appStrncpy(Friends(Index).Name, appAnsiToText(Name, 0), PLAYER_NAME_LENGTH);
-        bEvents[3] = 1;
+        bListChanged[UBILIST_Friends] = 1;
     }
     if (GroupId > 0) {
-        Friends(Index).GroupId = LobbyId;
-        Stats.unk_8[1] = GroupId;
+        Friends(Index).LobbyId = LobbyId;
+        Stats.FriendRoom.Group = GroupId;
     } else {
         Friends(Index).RoomId = GroupId;
-        Stats.unk_8[0] = GroupId;
+        Stats.FriendRoom.Room = GroupId;
     }
-    Stats.unk_8[2] = LobbyId;
+    Stats.FriendRoom.Lobby = LobbyId;
     appStrncpy(Stats.PlayerName, appAnsiToText(Name, 0), PLAYER_NAME_LENGTH);
     if (GroupId < 0) {
-        if (Room.unk_410 && LobbyId != Room.RoomId)
-            Owner->NotifyOnLineEvent(0x20);
+        if (Room.bValid && LobbyId != Room.LobbyId)
+            Owner->NotifyOnLineEvent(EVTLIVE_FRIEND_MATCHFOUND);
         else
             UnkFunc_10b3cb10(GroupId, LobbyId, 0x40);
     }

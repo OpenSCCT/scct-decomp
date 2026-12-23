@@ -11,6 +11,7 @@
 #include "../core/memory_allocator.h"
 #include "../core/arrays.h"
 #include "shader_lists.h"
+#include "d3d_stats.h"
 
 struct _D3DGAMMARAMP {
     WORD red[256];
@@ -125,14 +126,6 @@ public:
 
 class FD3DDynamicStream;
 class UD3DRenderDevice;
-
-// The statistics the device registers.
-class FD3DStats {
-public:
-    void Init();
-
-    INT unk_00[54];
-};
 
 // The device's record of the render states it has set and those it wants.
 class FD3DDeferredState {

@@ -2,18 +2,11 @@
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"
+#include "../level/primitive.h"
 
 class AActor;
 
 extern FMatrix GIdentityMatrix;
-
-class UPrimitive : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual FBox GetCollisionBoundingBox(const AActor *Owner);          // slot 24, +0x60
-    virtual FSphere GetCollisionBoundingSphere(const AActor *Owner);    // slot 25, +0x64
-};
 
 class UMeshInstance : public UObject {
 public:
@@ -37,13 +30,13 @@ public:
 // UMeshInstance::GetCollisionBoundingBox
 FBox UMeshInstance::GetCollisionBoundingBox(const AActor *Owner)
 {
-    return GetMesh()->GetCollisionBoundingBox(Owner);
+    return GetMesh()->GetRenderBoundingBox(Owner);
 }
 
 // UMeshInstance::GetCollisionBoundingSphere
 FSphere UMeshInstance::GetCollisionBoundingSphere(const AActor *Owner)
 {
-    return GetMesh()->GetCollisionBoundingSphere(Owner);
+    return GetMesh()->GetRenderBoundingSphere(Owner);
 }
 
 // UMeshInstance::MeshToWorld

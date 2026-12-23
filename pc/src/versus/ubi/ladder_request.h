@@ -12,6 +12,12 @@ class CLadderRequest : public virtual ExtAlloc::OverrideAllocOperators {
 public:
     enum { NameSize = 0x20, TextSize = 0x80 };
 
+    // Kind: which places are asked for. guess: read off what each request carries.
+    enum { AroundPlayer = 1, OfPlayers = 2, OfRange = 3, OfExactPlayers = 4 };
+
+    // Flags: which limits were set. guess: 2 is for Texts, which nothing sets.
+    enum { HasGroup = 1, HasTexts = 2, HasFields = 4 };
+
     CLadderRequest( const char* InName, int In2c, int In30 );
     virtual ~CLadderRequest();
 

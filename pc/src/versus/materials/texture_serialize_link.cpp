@@ -84,7 +84,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A)
                 return Ar;
             A.Data = GMalloc->Malloc(A.ArrayNum, L"TArray<BYTE>");
         } else if (A.ArrayNum) {
-            A.Realloc(sizeof(BYTE));
+            A.FArray::Realloc(sizeof(BYTE));
         } else {
             A.Empty();
             return Ar;

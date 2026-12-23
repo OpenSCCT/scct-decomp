@@ -12,31 +12,16 @@
 #include "../input/input_globals.h"
 #include "../object/stock_class_objects.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../actor/net_role.h"
+#include "../actor/detail_mode.h"
+#include "url.h"
+#include "interactions.h"
+#include "../sound/audio_subsystem.h"
+#include "../magma/interface/interface_interaction.h"
 
 enum { INDEX_NONE = -1 };
-
-enum ETravelType
-{
-    TRAVEL_Absolute = 0,
-    TRAVEL_Partial = 1,
-    TRAVEL_Relative = 2,
-};
-
-enum ENetRole
-{
-    ROLE_None = 0,
-    ROLE_DumbProxy = 1,
-    ROLE_SimulatedProxy = 2,
-    ROLE_AutonomousProxy = 3,
-    ROLE_Authority = 4,
-};
-
-enum EDetailMode
-{
-    DM_Low = 0,
-    DM_High = 1,
-    DM_SuperHigh = 2,
-};
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 extern "C" __declspec(dllimport) int __cdecl wcsncmp(const TCHAR *A, const TCHAR *B, unsigned int Count);
@@ -58,87 +43,23 @@ template<class T> inline void Exchange(T &A, T &B)
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 extern const TCHAR Text_FStringEq[];
 
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const FString &Other);           // RVA 0x4640
-    FString(const TCHAR *In);                // RVA 0x46c0
-    FString(const ANSICHAR *In);             // RVA 0xee0c0
-    ~FString();                              // RVA 0x48b0
-    FString &operator=(const TCHAR *Other);  // RVA 0x4750
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
-
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 inline void operator delete(void *, void *) {}
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize)
-        : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        Data = ArrayNum ? GMalloc->Malloc(ArrayNum * ElementSize, L"FArray") : 0;
-    }
-    ~FArray();
-    INT Add(INT Count, INT ElementSize);
-};
-
-class TArray_FString : public FArray
-{
-public:
-    TArray_FString() : FArray() {}
-    TArray_FString(const TArray_FString &Other);
-    ~TArray_FString();
-};
-
 // Stand-in for TArray<FString>::TArray(const TArray<FString>&) (RVA 0xc550: Other in EDI, this on stack).
 #pragma auto_inline(off)
-__declspec(noinline) TArray_FString::TArray_FString(const TArray_FString &Other)
-    : FArray(Other.ArrayNum, sizeof(FString))
+template<class T> __declspec(noinline) TArray<T>::TArray(const TArray &Other)
+    : FArray(Other.ArrayNum, sizeof(T))
 {
     ArrayNum = 0;
     for (INT i = 0; i < Other.ArrayNum; i++)
     {
-        INT Idx = Add(1, sizeof(FString));
-        FString *Slot = &((FString *)Data)[Idx];
+        T *Slot = &(*this)(Add());
         if (Slot)
-            new (Slot) FString(((FString *)Other.Data)[i]);
+            new (Slot) T(Other(i));
     }
 }
 #pragma auto_inline(on)
-
-class FURL
-{
-public:
-    FString Protocol;         // 0x00
-    FString Host;             // 0x0c
-    INT Port;                 // 0x18
-    FString Map;              // 0x1c
-    TArray_FString Op;        // 0x28
-    FString Portal;           // 0x34
-    INT Valid;                // 0x40
-
-    static FString DefaultProtocol;
-    static FString DefaultHost;
-    static FString DefaultMap;
-    static FString DefaultLocalMap;
-    static FString DefaultPortal;
-    static INT DefaultPort;
-
-    FURL(const TCHAR *Filename = 0);
-    FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type);
-    FURL(const FURL &Other);
-    ~FURL();
-};
 
 // Stand-in for FURL::FURL(const TCHAR*) (RVA 0x133490: this on stack, Filename in EDI).
 #pragma auto_inline(off)
@@ -204,18 +125,7 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
     return 0;
 }
 
-class UConsole : public UObject
-{
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-    void eventInitialized()
-    {
-        ProcessEvent(FindFunction(NAME_InitializeController, 0), 0, 0);
-    }
-};
-
-// Stand-in for Cast<UConsole> (RVA 0xedc80: Src in EAX).
+// Stand-in for Cast<UBaseGUIController> (RVA 0xedc80: Src in EAX).
 #pragma auto_inline(off)
 template<class T> __declspec(noinline) T *Cast(UObject *Src)
 {
@@ -229,30 +139,6 @@ class UClient;
 class UEngine;
 class UGameEngine;
 class ULevel;
-
-class UInteraction : public UObject
-{
-public:
-    DWORD bActive : 1;                       // 0x28 bit 0
-    DWORD bVisible : 1;                      // 0x28 bit 1
-    DWORD bRequiresTick : 1;                 // 0x28 bit 2
-    DWORD bNativeEvents : 1;                 // 0x28 bit 3
-    UViewport *ViewportOwner;                // 0x2c
-    DWORD Field30;                           // 0x30
-    DWORD Bit34_0 : 1;                       // 0x34 bit 0
-    DWORD Bit34_1 : 1;                       // 0x34 bit 1
-};
-
-class UInteractionMaster : public UObject
-{
-public:
-    UClient *Client;                         // 0x28
-    DWORD Field2C;                           // 0x2c
-    UInteraction *BaseConsole;               // 0x30
-    UInteraction **GlobalInteractionsData;   // 0x34 (TArray<UInteraction*>.Data)
-
-    UInteraction *eventAddInteraction(FName PackageName, FName InteractionName, UPlayer *AttachTo);
-};
 
 // Stand-in for UInteractionMaster::eventAddInteraction (RVA 0xee1c0: this in ESI, AttachTo in EDX).
 #pragma auto_inline(off)
@@ -320,7 +206,7 @@ public:
     BYTE unk_28[0x0c];
     UInteraction *Field34;                   // 0x34
     BYTE unk_38[0x2c];
-    UConsole *Console;                       // 0x64
+    UBaseGUIController *Console;                       // 0x64
     DWORD Field68;                           // 0x68
     UInput *Input;                           // 0x6c
     URenderDevice *RenDev;                   // 0x70
@@ -341,54 +227,6 @@ public:
 
     BYTE unk_28[0x7c];
     UInteractionMaster *InteractionMaster;   // 0xa4
-};
-
-class UAudioSubsystem : public UObject
-{
-public:
-    virtual void Slot58();
-    virtual UBOOL Init();                    // 0x5c
-    virtual void SetViewport(UViewport *Viewport); // 0x60
-    virtual void Slot64();
-    virtual void Slot68();
-    virtual void Slot6C();
-    virtual void Slot70();
-    virtual void Slot74();
-    virtual void Slot78();
-    virtual void Virtual7C(DWORD Param, INT Zero); // 0x7c
-    virtual void Slot80();
-    virtual void Slot84();
-    virtual void Slot88();
-    virtual void Slot8C();
-    virtual void Slot90();
-    virtual void Slot94();
-    virtual void Slot98();
-    virtual void Slot9C();
-    virtual void SlotA0();
-    virtual void SlotA4();
-    virtual void SlotA8();
-    virtual void SlotAC();
-    virtual void SlotB0();
-    virtual void SlotB4();
-    virtual void SlotB8();
-    virtual void SlotBC();
-    virtual void SlotC0();
-    virtual void SlotC4();
-    virtual void SlotC8();
-    virtual void SlotCC();
-    virtual void SlotD0();
-    virtual void SlotD4();
-    virtual void SlotD8();
-    virtual void SlotDC();
-    virtual void SlotE0();
-    virtual void SlotE4();
-    virtual void SlotE8();
-    virtual void SlotEC();
-    virtual void SlotF0();
-    virtual void SlotF4();
-    virtual void SlotF8();
-    virtual void SlotFC();
-    virtual void Virtual100(FString Name);   // 0x100
 };
 
 class UObject3C : public UObject
@@ -422,7 +260,7 @@ public:
     BYTE unk_28[0x410];
     BYTE DetailMode;                         // 0x438
     BYTE unk_439[0x3f];
-    DWORD Field478;                          // 0x478
+    class USound *Field478;                          // 0x478
     BYTE unk_47c[0x60];
     UObject *Field4DC;                       // 0x4dc
 };
@@ -452,7 +290,7 @@ extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR 
 #pragma auto_inline(off)
 __declspec(noinline) FString &FString::operator=(const TCHAR *Other)
 {
-    if (Other != Data)
+    if (Other != (const TCHAR *)Data)
     {
         if (*Other == 0)
         {
@@ -531,7 +369,6 @@ struct FManager
 extern FManager *GManager;                   // 0x10c75e94
 extern UObject *GTransientPackage;           // 0x10c925b4
 extern UGameEngine *GEngine;                 // 0x10c923c4
-extern UInteraction *GGUIController;         // 0x10c923c8
 
 extern UClass UClass_PrivateStaticClass;
 
@@ -780,34 +617,34 @@ void UGameEngine::Init()
         SetGViewport(Viewport);
         GManager->Viewport = Viewport;
 
-        GGUIController = Client->InteractionMaster->eventAddInteraction(NAME_Engine, NAME_MagmaInteraction, 0);
-        if (GGUIController)
+        GMagmaInteraction = Client->InteractionMaster->eventAddInteraction(NAME_Engine, NAME_MagmaInteraction, 0);
+        if (GMagmaInteraction)
         {
             { FString MenuName("Options.mgm"); Field44->LoadMenu(MenuName); }
             { FString MenuName("hud.mgm"); Field44->LoadMenu(MenuName); }
-            GGUIController->bNativeEvents = 1;
-            GGUIController->bRequiresTick = 1;
-            GGUIController->bVisible = 1;
-            GGUIController->bActive = 1;
-            GGUIController->Bit34_0 = 0;
-            GGUIController->Bit34_1 = 0;
+            GMagmaInteraction->bNativeEvents = 1;
+            GMagmaInteraction->bRequiresTick = 1;
+            GMagmaInteraction->bVisible = 1;
+            GMagmaInteraction->bActive = 1;
+            static_cast<UMagmaInteraction *>(GMagmaInteraction)->bInHud = 0;
+            static_cast<UMagmaInteraction *>(GMagmaInteraction)->bInInventory = 0;
         }
 
         UInteraction *Console = Client->InteractionMaster->eventAddInteraction(NAME_GUI, NAME_GUIController, 0);
-        if (Console && Console->IsA(UConsole::StaticClass()))
+        if (Console && Console->IsA(UBaseGUIController::StaticClass()))
         {
-            Cast<UConsole>(Console)->eventInitialized();
-            Viewport->Console = Cast<UConsole>(Console);
+            Cast<UBaseGUIController>(Console)->eventInitializeController();
+            Viewport->Console = Cast<UBaseGUIController>(Console);
         }
 
         UInteraction *BaseConsole = Client->InteractionMaster->eventAddInteraction(NAME_Engine, NAME_Console, 0);
         if (BaseConsole)
         {
-            Client->InteractionMaster->BaseConsole = BaseConsole;
-            BaseConsole->ViewportOwner = Viewport;
+            Client->InteractionMaster->Console = BaseConsole;
+            BaseConsole->ViewportOwner = (UPlayer *)Viewport;
         }
-        Console->ViewportOwner = Viewport;
-        Viewport->Field34 = Client->InteractionMaster->GlobalInteractionsData[1];
+        Console->ViewportOwner = (UPlayer *)Viewport;
+        Viewport->Field34 = Client->InteractionMaster->GlobalInteractions(1);
 
         FString SpawnError;
         GLevel->SpawnPlayActor(Viewport, ROLE_SimulatedProxy, URL, SpawnError);
@@ -818,8 +655,8 @@ void UGameEngine::Init()
         if (Audio)
         {
             Audio->SetViewport(Viewport);
-            Audio->Virtual100(*Field158);
-            Audio->Virtual7C(GLevel->GetLevelInfo()->Field478, 0);
+            Audio->SetMap(*Field158);
+            Audio->PlayMusic(GLevel->GetLevelInfo()->Field478, 0);
         }
 
         GLevel->SetDetailMode(Viewport->RenDev->SuperHighDetailActors ? DM_SuperHigh : Viewport->RenDev->HighDetailActors ? DM_High : DM_Low);
@@ -839,7 +676,7 @@ void Driver_e7b00(void *Buf, ULevel *L, UViewport **V, INT Count, const FURL *U,
     Escape(&GTransientPackage);
     Escape(&GError);
     Escape(&GEngine);
-    Escape(&GGUIController);
+    Escape(&GMagmaInteraction);
     Escape(&GIsLoadingGameMap);
     Escape(&GViewport);
     Escape(&FURL::DefaultLocalMap);

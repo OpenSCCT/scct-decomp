@@ -2,7 +2,7 @@
 // Class names are neutral (UnnamedClass<vtable RVA>) because no registered
 // name identifies these vtables.
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "../core/memory_operators.h"
 #include "../object/cache_ids.h"
 #include "../object/object.h"

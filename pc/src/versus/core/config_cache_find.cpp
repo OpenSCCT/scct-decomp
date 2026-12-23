@@ -3,6 +3,8 @@
 #include "../../unreal_types.h"
 #include "config_cache.h"
 #include "file_manager.h"
+#include "containers.h"
+#include "array_destroy.h"
 
 extern "C" {
 __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -23,18 +25,6 @@ public:
 };
 extern USystem *GSys;
 enum { PLATFORM_PS2 = 1, PLATFORM_Xbox = 2, PLATFORM_PC = 3 };
-
-class FString {
-public:
-    FString(const TCHAR *In);
-    ~FString();
-    INT Num() const { return ArrayNum; }
-    const TCHAR *operator*() const { return Num() ? Data : L""; }
-
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 // The map of a file's sections, and the map of all files; their members are units of their own.
 class FConfigSectionMap {

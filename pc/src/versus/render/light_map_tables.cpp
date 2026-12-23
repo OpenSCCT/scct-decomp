@@ -1,8 +1,6 @@
 // light_map_tables.cpp -- the tables the shaping of light maps reads, filled once at start
 //
-// Offsets come from the retail code at 0x11e8c0-0x11edd2, which the initialization at 0x2da400 calls
-// for the object at 0x10cb7868. The users read the same tables under the names used here, which are
-// all invented.
+// The users read the same tables under the names used here, which are all invented.
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/fast_math_tables.h"
@@ -31,8 +29,8 @@ struct FLightTables {
     INT   Spread[128][4];           // what seven bits add to three rows; GLightSpread to its users
 };
 
-// FLightTables::FillPowerTables: a power of every number in two factors, one for its exponent and one
-// for the upper bits of its mantissa
+// FLightTables::FillPowerTables: a power of every number in two factors, one for its exponent and
+// one for the upper bits of its mantissa
 void FLightTables::FillPowerTables(FLOAT *ExpTable, FLOAT *MantTable, FLOAT Power)
 {
     FLOAT Value = 1.f;
@@ -104,7 +102,7 @@ FLightTables::FLightTables()
 }
 
 // Scaffolding for the link, not part of the unit.
-FLightTables GLightTables;          // 0x10cb7868
+FLightTables GLightTables;
 void Escape(void *);
 void Driver_11e9f0()
 {

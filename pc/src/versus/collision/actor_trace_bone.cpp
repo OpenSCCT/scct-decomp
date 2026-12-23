@@ -1,5 +1,6 @@
 // actor_trace_bone.cpp -- AActor::TraceBone
 #include "../game/camera/level.h"
+#include "../level/primitive.h"
 
 FLOAT PointSegmentDist_52270(const FVector &Start, const FVector &Point, const FVector &End);
 
@@ -8,15 +9,6 @@ enum {
     TRACE_BoneWorld    = 0x40097,
     TRACE_BoneActors   = 0x20000,
     TRACE_BoneMaterial = 0x1000
-};
-
-// Engine.Primitive; only the slot used below is named.
-class UPrimitive : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual UBOOL LineCheck(FCheckResult &Result, AActor *Owner, const FVector &End,
-                            const FVector &Start, const FVector &Extent, DWORD ExtraNodeFlags,
-                            DWORD TraceFlags);
 };
 
 // AActor::TraceBone: the closest thing a line hits: the level, or the bones of an actor near the

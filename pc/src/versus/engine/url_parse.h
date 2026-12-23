@@ -5,6 +5,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "url.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -41,38 +44,6 @@ inline INT appIsAlnum(TCHAR c)
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
 }
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    INT Num() const { return ArrayNum; }
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray();
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    const T &operator()(INT Index) const { return ((const T *)Data)[Index]; }
-    void Remove(INT Index, INT Count = 1);
-    void Empty(INT Slack = 0);
-    TArray &operator=(const TArray &Other);
-};
-
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
@@ -107,47 +78,5 @@ template <class T> TArray<T> &TArray<T>::operator=(const TArray<T> &Other)
     }
     return *this;
 }
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Other);
-
-    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
-    INT Len() const { return Num() ? Num() - 1 : 0; }
-};
-
-enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
-
-// Members as the reader and writer of a URL use them; names from the exported FURL symbols.
-class FURL {
-public:
-    FString Protocol;
-    FString Host;
-    INT Port;
-    FString Map;
-    TArray<FString> Op;
-    FString Portal;
-    UBOOL Valid;
-
-    static FString DefaultProtocol;
-    static FString DefaultHost;
-    static FString DefaultMap;
-    static FString DefaultPortal;
-    static FString DefaultMapExt;
-    static FString DefaultSaveExt;
-    static INT DefaultPort;
-
-    FURL(const TCHAR *LocalFilename = 0);
-    FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type);
-
-    UBOOL IsInternal() const;
-    const TCHAR *GetOption(const TCHAR *Match, const TCHAR *Default) const;
-    void AddOption(const TCHAR *Str);
-};
 
 #endif // VERSUS_URL_PARSE_H

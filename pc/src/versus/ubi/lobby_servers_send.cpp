@@ -6,15 +6,15 @@
 
 #include "lobby_servers.h"
 
-// The constructor and HasServer have units recorded elsewhere. They are repeated here because the
+// The constructor and HasServer are repeated from lobby_servers.cpp and lobby_connection.cpp: the
 // compiler's choice of what to expand in Send depends on the functions that come before it.
 CLobbySrvConnectionList::CLobbySrvConnectionList( CConnection* InRouter )
 {
     Router = InRouter;
     bClosing = false;
     memset( UserName, 0, sizeof( UserName ) );
-    memset( Password, 0, sizeof( Password ) );
-    memset( Version, 0, sizeof( Version ) );
+    memset( LocalAddress, 0, sizeof( LocalAddress ) );
+    memset( LocalNetmask, 0, sizeof( LocalNetmask ) );
     EmptyTime = 0;
 }
 
@@ -43,27 +43,26 @@ bool CLobbySrvConnectionList::Send( int RoomId, int ServerId, int Type, int Prio
         Answer.Add( Values );
         Message.Add( MESSAGE_FAILURE );
         Message.Add( Answer );
-        AddMessage( WaitsForGame, RoomId, ServerId, MESSAGE_LOBBY_SERVER, Priority, Message );
+        AddMessage( WaitsForGame, RoomId, ServerId, MESSAGE_LOBBY, Priority, Message );
         return false;
     }
 
     UbiAddressMap::value_type& Server = *Addresses.find( ServerId );
 
     if ( FindConnection( ServerId ) == 0 ) {
-        if ( Server.second.unk_84 == ServerUnknown ) {
+        if ( Server.second.State == ServerUnknown ) {
             AskAddress( ServerId );
         }
         Message.Add( Type );
         Message.Add( Data );
-        AddMessage( WaitsForServer, RoomId, ServerId, MESSAGE_LOBBY_SERVER, Priority, Message );
+        AddMessage( WaitsForServer, RoomId, ServerId, MESSAGE_LOBBY, Priority, Message );
     } else {
         if ( Server.second.Users.size() == 0 ) {
-            // unk_90: when the server was first found without users.
-            Server.second.unk_90 = 0;
+            Server.second.EmptySince = 0;
         }
         Message.Add( Type );
         Message.Add( Data );
-        return CConnectionList::Send( ServerId, MESSAGE_LOBBY_SERVER, Priority, &Message );
+        return CConnectionList::Send( ServerId, MESSAGE_LOBBY, Priority, &Message );
     }
     return true;
 }

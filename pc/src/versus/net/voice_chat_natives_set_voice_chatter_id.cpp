@@ -6,19 +6,13 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../sound/audio_subsystem.h"
 
 struct FGuid;
 struct FFrame;
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-// Core.Subsystem (Versus): 0x28 bytes, 23 virtual functions
-class USubsystem : public UObject {
-public:
-    virtual ~USubsystem();
-    virtual void Tick();
-};
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
@@ -38,24 +32,6 @@ struct FFrame : public FOutputDevice {
 
 #define P_GET_BYTE(Var) BYTE Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
-
-class UAudioSubsystem : public USubsystem {
-public:
-    virtual ~UAudioSubsystem();
-    virtual void Init();
-    virtual void SetViewport();
-    virtual void VirtualSlot25();
-    virtual void RegisterSound();
-    virtual void UnregisterSound();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void PlayMusic();
-    virtual void StopMusic();
-    virtual void StopAllMusic();
-    virtual void VirtualSlot34();
-    virtual void SetVoiceChatterId(BYTE Id);
-};
 
 class UEngine : public USubsystem {
 public:

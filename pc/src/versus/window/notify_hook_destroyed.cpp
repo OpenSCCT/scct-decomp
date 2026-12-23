@@ -1,6 +1,4 @@
 // notify_hook_destroyed.cpp -- a hook forgets the window it follows
-//
-// Neutral name: the second base class of the program's command hook (launch/exec_hook.cpp).
 
 class FNotifyHook_7360 {
 public:

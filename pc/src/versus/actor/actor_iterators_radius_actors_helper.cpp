@@ -7,6 +7,7 @@
 #include "../object/property_globals.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
+#include "../core/containers.h"
 
 #define NULL 0
 #define MAX_CONST_SIZE 32
@@ -25,21 +26,6 @@ template<class T> inline T Square(const T A)
 {
     return A * A;
 }
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-};
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];

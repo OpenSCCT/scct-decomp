@@ -1,6 +1,10 @@
 // ladder_client.cpp -- the requests to the ubi.com ladder service
 
 #include "services.h"
+#include "pointer_map_range.h"
+
+template class clPointerMap<unsigned int, CLadderResults*>;
+template class clPointerMap<unsigned int, clDataList*>;
 
 // The values of a request.
 inline int GetKind( const CLadderRequest* Request )
@@ -69,7 +73,10 @@ bool ServiceClient::AskLadderService()
     if ( Proxy == 0 ) {
         return false;
     }
-    if ( !Proxy->IsConnected( "ladderquery", 0, 0 ) ) {
+
+    bool bConnected = Proxy->IsConnected( "ladderquery", 0, 0 );
+
+    if ( !bConnected ) {
         clDataList Data;
         clDataList Message;
 
@@ -78,7 +85,7 @@ bool ServiceClient::AskLadderService()
         Data.Add( 0 );
         Message.Add( 1 );
         Message.Add( Data );
-        Router->Send( 0xcc, 1, &Message );
+        Router->Send( MESSAGE_SERVICE, 1, &Message );
     }
     return true;
 }
@@ -97,7 +104,7 @@ bool ServiceClient::DisconnectLadders()
 // ServiceClient::OnLadderService: the router has found the ladder service, or the waiting requests fail.
 void ServiceClient::OnLadderService( unsigned char Result, int Error )
 {
-    if ( Result == ResultOk ) {
+    if ( Result == MESSAGE_SUCCESS ) {
         LadderState = StateReady;
         return;
     }
@@ -106,7 +113,7 @@ void ServiceClient::OnLadderService( unsigned char Result, int Error )
         clPointerMap<unsigned int, clDataList*>::iterator Current;
 
         for ( Current = Waiting.begin(); Current != Waiting.end(); ++Current ) {
-            LadderCallbacks->OnAnswer( ResultFailed, ErrorDisconnected, ( *Current ).first );
+            LadderCallbacks->OnAnswer( MESSAGE_FAILURE, ErrorDisconnected, ( *Current ).first );
         }
         Waiting.RemoveAll();
     }
@@ -120,7 +127,7 @@ void ServiceClient::OnLadderServiceLost()
         clPointerMap<unsigned int, clDataList*>::iterator Current;
 
         for ( Current = Waiting.begin(); Current != Waiting.end(); ++Current ) {
-            LadderCallbacks->OnAnswer( ResultFailed, ErrorDisconnected, ( *Current ).first );
+            LadderCallbacks->OnAnswer( MESSAGE_FAILURE, ErrorDisconnected, ( *Current ).first );
         }
         Waiting.RemoveAll();
     }
@@ -128,7 +135,7 @@ void ServiceClient::OnLadderServiceLost()
         ExtAlloc::map<unsigned int, unsigned int, _STL::less<unsigned int> >::iterator Current;
 
         for ( Current = Sent.begin(); Current != Sent.end(); ++Current ) {
-            LadderCallbacks->OnAnswer( ResultFailed, ErrorDisconnected, ( *Current ).second );
+            LadderCallbacks->OnAnswer( MESSAGE_FAILURE, ErrorDisconnected, ( *Current ).second );
         }
         Sent.clear();
     }
@@ -167,19 +174,19 @@ int ServiceClient::SendLadderRequest()
     unsigned int i;
 
     Request->GetName( Name );
-    if ( GetFlags( Request ) & 4 ) {
+    if ( GetFlags( Request ) & CLadderRequest::HasFields ) {
         char** FieldNames = GetFields( Request );
 
         for ( i = 0; i < GetFieldCount( Request ); i++ ) {
             Fields.Add( FieldNames[i] );
         }
     }
-    if ( GetFlags( Request ) & 1 ) {
+    if ( GetFlags( Request ) & CLadderRequest::HasGroup ) {
         Request->GetGroup( GroupName );
         Group.Add( GroupName );
         Group.Add( GetUnkC9( Request ) );
     }
-    if ( GetFlags( Request ) & 2 ) {
+    if ( GetFlags( Request ) & CLadderRequest::HasTexts ) {
         char** Blocks = GetTexts( Request );
 
         for ( i = 0; i < GetTextCount( Request ); i++ ) {
@@ -195,12 +202,12 @@ int ServiceClient::SendLadderRequest()
         Range.Add( GetFirst( Request ) );
         Range.Add( GetCount( Request ) );
         break;
-    case 1:
+    case CLadderRequest::AroundPlayer:
         Range.Add( GetPlayers( Request )[0] );
         Range.Add( GetCount( Request ) );
         break;
-    case 2:
-    case 4: {
+    case CLadderRequest::OfPlayers:
+    case CLadderRequest::OfExactPlayers: {
         char** Players = GetPlayers( Request );
 
         for ( i = 0; i < GetCount( Request ); i++ ) {
@@ -230,8 +237,8 @@ int ServiceClient::SendLadderRequest()
             LadderState = StateAsked;
             AskLadderService();
         }
-        if ( !Waiting.insert( _STL::pair<const unsigned int, clDataList*>( LastRequestId, Data ) )
-                  .second ) {
+        if ( !Waiting.insert( _STL::pair<const unsigned int, clDataList*>( LastRequestId,
+                Data ) ) .second ) {
             return 0;
         }
     } else {
@@ -248,7 +255,7 @@ bool ServiceClient::HandleLadderAnswer()
 {
     int RequestId = 0;
     int Error = 0;
-    unsigned char Result = ResultFailed;
+    unsigned char Result = MESSAGE_FAILURE;
 
     if ( ReadLadderAnswer( &Result, &Error, &RequestId ) ) {
         LadderCallbacks->OnAnswer( Result, Error, RequestId );
@@ -290,7 +297,7 @@ bool ServiceClient::ReadLadderAnswer( unsigned char* Result, int* Error, int* Re
     }
     *RequestId = ( *Found ).second;
     Sent.erase( Found );
-    if ( *Result == ResultOk ) {
+    if ( *Result == MESSAGE_SUCCESS ) {
         CLadderResults* Created = 0;
         int Status = CLadderResults::Create( Answer, &Created );
 
@@ -306,15 +313,15 @@ bool ServiceClient::ReadLadderAnswer( unsigned char* Result, int* Error, int* Re
         case CLadderResults::Done:
             break;
         case CLadderResults::BadMessage:
-            *Result = ResultFailed;
+            *Result = MESSAGE_FAILURE;
             *Error = ErrorBadAnswer;
             break;
         case CLadderResults::Failed:
-            *Result = ResultFailed;
+            *Result = MESSAGE_FAILURE;
             *Error = ErrorFailed;
             break;
         default:
-            *Result = ResultFailed;
+            *Result = MESSAGE_FAILURE;
             *Error = 0;
             break;
         }
@@ -377,6 +384,30 @@ bool ServiceClient::SetLadderFields( const char** FieldNames, unsigned int Count
         return false;
     }
     return Request->SetFields( FieldNames, Count );
+}
+
+// ServiceClient::GetLadderSize: how many entries the answer to a request holds.
+bool ServiceClient::GetLadderSize( unsigned int RequestId, int* Size )
+{
+    clPointerMap<unsigned int, CLadderResults*>::iterator Found = Results.find( RequestId );
+
+    if ( Results.end() == Found ) {
+        return false;
+    }
+    *Size = ( *Found ).second->GetId();
+    return true;
+}
+
+// ServiceClient::GetResultCount: how many entries of the ladder came with the answer.
+bool ServiceClient::GetResultCount( unsigned int RequestId, int* Count )
+{
+    clPointerMap<unsigned int, CLadderResults*>::iterator Found = Results.find( RequestId );
+
+    if ( Results.end() == Found ) {
+        return false;
+    }
+    *Count = ( *Found ).second->Count();
+    return true;
 }
 
 // ServiceClient::SeekResult: goes to an entry of the answer to a request.
@@ -465,4 +496,43 @@ bool ServiceClient::SetLadderCallbacks( clLadderQueryCB* InCallbacks )
     bUserLadderCallbacks = true;
     LadderCallbacks = InCallbacks;
     return true;
+}
+
+// ServiceClient::TickLadders: sends up to 24 of the requests that wait, or leaves the service two minutes
+// after the last one; then handles the service's messages.
+bool ServiceClient::TickLadders( int Milliseconds )
+{
+    if ( LadderState == StateReady ) {
+        if ( Waiting.size() != 0 ) {
+            clPointerMap<unsigned int, clDataList*>::iterator Current = Waiting.begin();
+            int Count = 25;
+
+            while ( Current != Waiting.end() && --Count != 0 ) {
+                unsigned int Id = Proxy->Send( "ladderquery", 0, 0, MessageLadderAnswer,
+                    ( *Current ).second );
+                _STL::pair<unsigned int, unsigned int> Entry =
+                    _STL::make_pair( Id, ( *Current ).first );
+
+                Sent.insert(
+                    _STL::pair<const unsigned int, unsigned int>( Entry.first, Entry.second ) );
+                Waiting.Erase( Current++ );
+            }
+        } else {
+            long Now = time( 0 );
+
+            if ( difftime( Now, LastSendTime ) > 120.0 ) {
+                DisconnectLadders();
+            }
+        }
+    }
+    if ( Proxy != 0 ) {
+        Proxy->Receive( "ladderquery", Milliseconds );
+    }
+    return true;
+}
+
+// ServiceClient::DropResults
+void ServiceClient::DropResults( unsigned int RequestId )
+{
+    Results.Erase( RequestId );
 }

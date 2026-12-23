@@ -1,7 +1,16 @@
 // magma_buttons.cpp -- the check button of the Magma library
-
 #include "heap.h"
 #include "contents.h"
+
+// MgmCheckBoxContent::MgmCheckBoxContent
+inline MgmCheckBoxContent::MgmCheckBoxContent()
+{
+}
+
+// MgmRadioButtonContent::MgmRadioButtonContent
+MgmRadioButtonContent::MgmRadioButtonContent()
+{
+}
 
 // MgmCheckButton::MgmCheckButton
 MgmCheckButton::MgmCheckButton(MgmContent *InContent)

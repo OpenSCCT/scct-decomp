@@ -5,13 +5,7 @@
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../core/archive.h"
-
-template <class T> class TArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
+#include "../core/containers.h"
 
 struct FUntransformedVertex;
 FArchive &operator<<(FArchive &Ar, TArray<FUntransformedVertex> &A);

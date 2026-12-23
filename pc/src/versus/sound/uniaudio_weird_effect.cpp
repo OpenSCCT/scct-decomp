@@ -168,7 +168,7 @@ void FSoundDevice::SetWeirdEffect(UI3DL2Listener *Effect, FLOAT Amount)
 }
 
 // UUNIAudioSubsystem::SetWeirdSounds: lowers the pitch of every sound and distorts the effect.
-void UUNIAudioSubsystem::SetWeirdSounds(FLOAT Amount)
+void UUNIAudioSubsystem::SetWeirdEffect(FLOAT Amount)
 {
     WeirdSounds = 1.0 - Amount * 0.6;
     if (ListenerRegion.Zone)

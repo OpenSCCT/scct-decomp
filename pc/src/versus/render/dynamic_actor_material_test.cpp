@@ -6,17 +6,10 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../object/object.h"
-
-
-template <class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    T &operator()(INT i) { return Data[i]; }
-    INT Num() const { return ArrayNum; }
-};
+#include "../core/containers.h"
+#include "../static_mesh/static_mesh_records.h"
+#include "../softbody/soft_body_records.h"
+#include "../actor/draw_type.h"
 
 class UClass;
 
@@ -70,11 +63,6 @@ BYTE unk_28[0x68 - 0x28];
     static UClass PrivateStaticClass;
 };
 
-struct FStaticMeshMaterial {
-    UMaterial *Material;
-    BYTE unk_4[8];
-};
-
 class AActor;
 
 class UStaticMesh : public UObject {
@@ -98,17 +86,6 @@ BYTE unk_28[0x40 - 0x28];
 };
 
 extern UEngine *GEngine;
-
-enum EDrawType {
-    DT_Sprite = 1,
-    DT_Mesh = 2,
-    DT_Brush = 3,
-    DT_StaticMesh = 8,
-    DT_Rain = 9,
-    DT_Particle = 10,
-    DT_AntiPortal = 11,
-    DT_SoftBody = 13
-};
 
 class AActor : public UObject {
 public:
@@ -156,13 +133,6 @@ inline UMaterial *UStaticMesh::GetSkin(AActor *Owner, INT Index)
         return Materials(Index).Material;
     return GEngine->DefaultMaterial;
 }
-
-struct FSBAttachment {
-    AActor *AttachedActor;
-    INT Hook;
-    INT TargetX;
-    INT TargetZ;
-};
 
 class AESoftBodyActor : public AActor {
 public:

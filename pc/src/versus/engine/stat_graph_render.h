@@ -146,17 +146,6 @@ public:
     unsigned __int64 CacheId;
 };
 
-// The integer counters of the statistics object, at 0x10cbf674.
-class FStats {
-public:
-    template <class T> struct Values {
-        TArray<T> Current, Previous;
-        TArray<FString> Descriptions, FullDescriptions;
-    };
-
-    BYTE unk_00[0x24];
-    Values<DWORD> Integers;
-};
-extern FStats GStats;
+#include "stats_data.h"
 
 #endif // VERSUS_STAT_GRAPH_RENDER_H

@@ -4,25 +4,13 @@
 #include "../core/name.h"
 #include "../object/stock_class_objects.h"
 #include "../object/object.h"
-
-
-class FString {
-public:
-    TCHAR *Data; INT ArrayNum; INT ArrayMax;
-    FString &operator=(const FString &Other);
-    INT operator!=(const FString &Other) const;
-};
+#include "../core/containers.h"
 
 class UFunction;
 
 // Engine classes reached by offset. Names follow UE2 (Level at 0x1a0, XLevel at
 // 0x1a4, ULevel NetDriver/Engine, UClient Viewports, UViewport Actor); the
 // Versus offsets are inferred, not confirmed by symbols.
-template<class T> class TArray {
-public:
-    T *Data; INT ArrayNum; INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
-};
 class APlayerReplicationInfo;
 struct APlayerController_ { BYTE unk_0[0x388]; APlayerReplicationInfo *PlayerReplicationInfo; };
 class UViewport { public: BYTE unk_0[0x30]; APlayerController_ *Actor; };

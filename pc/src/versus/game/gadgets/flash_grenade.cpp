@@ -3,22 +3,12 @@
 
 #include "flash_grenade.h"
 #include "../../math/core_math.h"
+#include "../../actor/event_parms.h"
 
 enum { PHYS_None = 0 };
 enum { SPAWNOFFENSE, SPAWNDEFENSE };
 enum { TRACE_FlashBlocks = 0x80086 };       // name invented
 enum { DAMAGE_Flash = 8 };                  // name invented
-
-// The parameters of the controllers' PawnTakeDamage.
-struct APlayerController_eventPawnTakeDamage_Parms {
-    INT     Damage;
-    APawn  *InstigatedBy;
-    FVector HitLocation;
-    FVector Momentum;
-    DWORD   DamageType;
-    INT     PillTag;
-    INT     PercentDamageRefillable;
-};
 
 // ASProjFlashBang::Explode: tells every defender who can see the grenade and faces it.
 void ASProjFlashBang::Explode(const FVector &HitLocation, const FVector &HitNormal)

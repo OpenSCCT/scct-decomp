@@ -6,6 +6,8 @@
 #include "../core/core_globals.h"
 #include "../object/object.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "soft_body_records.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
@@ -22,16 +24,6 @@ __declspec(noinline) inline FVector FVector::BoundToCube(FLOAT Radius) const
     return FVector(Clamp(X, -Radius, Radius), Clamp(Y, -Radius, Radius),
                    Clamp(Z, -Radius, Radius));
 }
-
-template<class T> class TArray {
-public:
-    T &operator()(INT Index) { return Data[Index]; }
-    INT Num() const { return ArrayNum; }
-
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 class UStruct;
 
@@ -96,19 +88,6 @@ public:
     BYTE unk_98[0x268 - 0x98];
     FLOAT CollisionRadius;          // +0x268
     FLOAT CollisionHeight;          // +0x26c
-};
-
-struct FESBParticle {               // 0x48 bytes
-    BYTE bFixed : 1;                // +0x00
-    FVector Location;               // +0x04
-    FVector OldLocation;            // +0x10
-    BYTE unk_1c[0x48 - 0x1c];
-
-    void Bound()
-    {
-        Location = Location.BoundToCube(1000.f);
-        OldLocation = OldLocation.BoundToCube(1000.f);
-    }
 };
 
 #include "esb_collider.h"

@@ -27,6 +27,15 @@ inline FVector FVector::SafeNormal() const
 }
 
 #include "../math/asm_transform_point.h"
+#include "../core/containers.h"
+#include "../core/array_empty_all_plain.h"
+#include "soft_body_records.h"
+// FAKEMATCH: the original is Array.Num(). Retail's code shows the count read without a call in between.
+template<class T> inline INT CountOf(const TArray<T> &Array)
+{
+    return Array.ArrayNum;
+}
+
 
 __forceinline FVector FVector::TransformPointBy(const FCoords &Coords) const
 {
@@ -34,42 +43,6 @@ __forceinline FVector FVector::TransformPointBy(const FCoords &Coords) const
     ASMTransformPoint(Coords, *this, Temp);
     return Temp;
 }
-
-class FArray {
-public:
-    INT Add(INT Count, INT ElementSize);                        // 0x44e0
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-struct FESBParticle {             // 0x48 bytes
-    DWORD bFixed : 1;             // +0x00
-    FVector Location;             // +0x04
-    FVector OldLocation;          // +0x10
-    FVector Acceleration;         // +0x1c
-    FVector WindForce;            // +0x28
-    FVector Force;                // +0x34
-    FLOAT U;                      // +0x40
-    FLOAT V;                      // +0x44
-};
 
 struct FStreamVertex {            // 0x20 bytes
     FVector Position;             // +0x00

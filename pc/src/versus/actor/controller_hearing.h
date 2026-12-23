@@ -10,21 +10,12 @@
 #include "../core/integer_types.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "actor_types.h"
 
 enum { INDEX_NONE = -1 };
 
 inline FLOAT Square(FLOAT Value) { return Value * Value; }
-
-template <class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-    const T &operator()(INT i) const { return Data[i]; }
-};
 
 class UClass;
 class AActor;
@@ -51,15 +42,6 @@ template <class T> inline T *Cast(UObject *Object)
                 return (T *)Object;
     return 0;
 }
-
-struct FPointRegion {
-    AZoneInfo *Zone;
-    INT iLeaf;
-    BYTE ZoneNumber;
-
-    FPointRegion() {}
-    FPointRegion(AZoneInfo *InLevel) : Zone(InLevel), iLeaf(INDEX_NONE), ZoneNumber(0) {}
-};
 
 struct FZoneProperties {
     AZoneInfo *ZoneActor;

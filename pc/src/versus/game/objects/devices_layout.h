@@ -15,6 +15,11 @@
 #include "../../object/property_globals.h"
 #include "../../object/field.h"
 #include "../../math/core_math.h"
+#include "../../level/primitive.h"
+#include "../../core/containers.h"
+#include "../../core/array_insert.h"
+#include "../../core/array_remove.h"
+#include "../../actor/actor_types.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl fabs(double Value);
@@ -27,7 +32,6 @@ class UProperty;
 class UPackageMap;
 class UActorChannel;
 struct FPropertyRetirement;
-enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
 class FArchive;
 struct FFrame;
 struct FStateFrame;
@@ -85,49 +89,10 @@ void ClosestPointOnSegment(FVector &OutClosest, const FVector &Point, const FVec
 
 extern UObject *GObjTransientPkg;       // the package that is never saved
 
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void InsertZeroed(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-// A dynamic array of T.
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    TArray(const TArray &Other);
-    ~TArray();
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
-    void InsertZeroed(INT Index, INT Count) { FArray::InsertZeroed(Index, Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
-
 // An array that knows the object it belongs to.
 template<class T> class TTransArray : public TArray<T> {
 public:
     UObject *Owner;
-};
-
-// A dynamic string: an array of TCHAR that includes the terminating zero.
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *Text);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Text);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
 struct FFieldHashEntry {
@@ -289,7 +254,6 @@ class UObjectPool;
 class UParticleEmitter;
 class UPlayer;
 class UPlayerInput;
-class UPrimitive;
 class USXBoxLiveRef;
 class USound;
 class UStaticMesh;
@@ -327,41 +291,8 @@ struct FProjectorRenderInfoPtr {
     INT Ptr;
 };
 
-struct FPointRegion {
-    AZoneInfo *Zone;
-    INT iLeaf;
-    BYTE ZoneNumber;
-};
-
 struct FLightRenderDataPtr {
     INT Ptr;
-};
-
-struct ECamParam {
-    FVector offset[4];
-    FLOAT Distance[4];
-    INT minYaw;
-    INT maxYaw;
-    INT minPitch;
-    INT maxPitch;
-    FLOAT Damping;
-    FLOAT interSpeed;
-    FLOAT collInterSpeed;
-    FLOAT collCBInterSpeed;
-    FLOAT targetXYSpeed;
-    FLOAT targetZSpeed;
-    FLOAT twigX;
-    FLOAT twigZ;
-    FLOAT biasCut;
-    FLOAT biasSlope;
-    FLOAT offsetSpeed;
-    INT useAngles;
-    INT alignPawn;
-    INT usePitchCurve;
-    INT useCollTarget;
-    INT useCylColl;
-    INT useColl;
-    INT useTwig;
 };
 
 struct FDamagedMesh {
@@ -380,12 +311,6 @@ struct FDamageInfos {
     INT Time;
 };
 
-struct FCompressedPosition {
-    FVector Location;
-    FRotator Rotation;
-    FVector Velocity;
-};
-
 struct FBigServerMoveStruct {
     FLOAT MSATime;
     FLOAT TimeStamp;
@@ -402,26 +327,8 @@ struct FBigServerMoveStruct {
     FVector vectUnit;
 };
 
-struct FBatchReference {
-    INT BatchIndex;
-    INT ElementIndex;
-};
-
-struct FAnimRep {
-    FName AnimSequence;
-    BYTE AnimLoop;
-    BYTE AnimRate;
-    BYTE AnimFrame;
-    BYTE TweenRate;
-};
-
 struct FActorRenderDataPtr {
     INT Ptr;
-};
-
-struct FActorNetChannel {
-    UNetConnection *ActorConnection;
-    UActorChannel *NetChannel;
 };
 
 // Engine.Actor: 0x2f8 bytes
@@ -2232,29 +2139,7 @@ enum { GE_Ledge = 0x08 };
 
 #include "../../geometric/geometric_base.h"
 #include "../../geometric/ledge.h"
-
-// Engine.Primitive; only the slot the units call is named.
-class UPrimitive : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual UBOOL LineCheck(FCheckResult &Hit, AActor *Owner, const FVector &End,
-                            const FVector &Start, const FVector &Extent, DWORD ExtraNodeFlags,
-                            DWORD TraceFlags);
-};
-
-// The sound device; only the slot the units call is named.
-class UAudioSubsystem : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual UBOOL PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,
-                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, UBOOL unk_7, UBOOL unk_8,
-                            UBOOL unk_9, INT unk_10);   // name invented
-};
+#include "../../sound/audio_subsystem.h"
 
 // Engine.Engine
 class UEngine : public UObject {

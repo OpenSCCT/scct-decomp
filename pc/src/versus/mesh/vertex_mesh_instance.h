@@ -15,6 +15,11 @@
 #include "../core/name_table.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "anim_notify.h"
+#include "../actor/draw_type.h"
+#include "../actor/actor_types.h"
+#include "../level/primitive.h"
+#include "mesh_animation_data.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -23,22 +28,6 @@ extern "C" __declspec(dllimport) double __cdecl floor(double);
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 template <class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 
-
-// The records of mesh/animation_sequence.h, on this header's FName.
-struct FMeshAnimNotify {
-    FLOAT Time;
-    FName Function;
-    class UAnimNotify *NotifyObject;
-};
-struct FMeshAnimSeq {
-    FName Name;
-    TArray<FName> Groups;
-    INT StartFrame;
-    INT NumFrames;
-    FLOAT Rate;
-    TArray<FMeshAnimNotify> Notifys;
-    INT unk_28;
-};
 
 class AActor;
 class FLevelSceneNode;
@@ -49,26 +38,6 @@ class FRenderInterface;
 FArchive &operator<<(FArchive &Ar, FBox &Bound);            // 0x860d0
 FArchive &operator<<(FArchive &Ar, FSphere &Sphere);        // 0x86060
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &Array);
-
-class UPrimitive : public UObject {
-public:
-    virtual void Serialize(FArchive &Ar)
-    {
-        UObject::Serialize(Ar);
-        Ar << BoundingBox << BoundingSphere;
-    }
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual FBox GetRenderBoundingBox(const AActor *Owner); // slot 24
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-
-    FBox BoundingBox;                   // +0x28
-    FSphere BoundingSphere;             // +0x40
-};
 
 class UMeshInstance;
 class UMesh : public UPrimitive {
@@ -92,11 +61,6 @@ public:
     BYTE unk_f4[0x118 - 0xf4];
     TArray<FMeshAnimSeq> AnimSeqs;      // +0x118
     TArray<FBox> BoundingBoxes;         // +0x124
-};
-
-class UAnimNotify : public UObject {
-public:
-    virtual void Notify(UMeshInstance *Instance, AActor *Owner); // slot 22
 };
 
 class UMeshInstance : public UPrimitive {
@@ -202,13 +166,6 @@ public:
 };
 #pragma pack(pop)
 
-enum EDrawType { DT_None, DT_Sprite, DT_Mesh };
-
-struct FAnimRep {
-    FName AnimSequence;
-    BYTE bAnimLoop, AnimRate, AnimFrame, TweenRate;
-};
-
 class AActor : public UObject {
 public:
     virtual void VirtualSlot22();
@@ -268,7 +225,6 @@ public:
                        FLOAT Last, UBOOL bLooping);         // 0x8ecc0
 };
 
-typedef char UObject_size[sizeof(UObject) == 0x28 ? 1 : -1];
 typedef char UVertMesh_boxes[sizeof(UVertMesh) == 0x130 ? 1 : -1];
 typedef char UVertMeshInstance_size[sizeof(UVertMeshInstance) == 0xe0 ? 1 : -1];
 

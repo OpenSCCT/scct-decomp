@@ -8,6 +8,10 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_clear.h"
+#include "../core/array_remove.h"
+#include "../actor/draw_type.h"
 
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl sqrt(double);
@@ -28,27 +32,6 @@ __declspec(noinline) inline UBOOL FPointBoxIntersection(const FVector &Point, co
     else
         return 0;
 }
-
-class FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    const T &operator()(INT Index) const { return ((const T *)Data)[Index]; }
-    void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    INT AddUniqueItem(const T &Item);
-};
 
 class AActor;
 
@@ -110,10 +93,6 @@ class ALevelInfo;
 enum EPhysics {
     PHYS_None,
     PHYS_Rotating = 3
-};
-
-enum EDrawType {
-    DT_AntiPortal = 11
 };
 
 class AActor {

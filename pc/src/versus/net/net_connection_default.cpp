@@ -3,6 +3,7 @@
 // Offsets are those of net/net_connection_types.h, which has the other constructor.
 #include "../engine/viewport_classes.h"
 #include "../core/archive.h"
+#include "../engine/url.h"
 
 #pragma pack(push, 4)
 // An archive that packs fields of any bit width into a buffer.
@@ -30,15 +31,6 @@ public:
     FOutBunch() : FBitWriter(0) {}
 
     BYTE unk_50[0x74 - 0x50];
-};
-
-// A game address: protocol, host, port, map and options.
-class FURL {
-public:
-    FURL(const TCHAR *Filename = 0);                        // RVA 0x133490
-    ~FURL();
-
-    BYTE unk_0[0x44];
 };
 
 class UNetConnection : public UPlayer {

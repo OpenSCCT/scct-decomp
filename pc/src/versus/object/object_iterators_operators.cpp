@@ -7,6 +7,7 @@
 // this in EAX); its constructor is at RVA 0xc750.
 #include "../build.h"
 #include "object_unmerged.h"
+#include "../core/containers.h"
 
 typedef int INT;
 
@@ -16,16 +17,6 @@ class UClass : public UObject
 {
 public:
     UClass *SuperClass;     // +0x28 (SuperField)
-};
-
-template <class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
 };
 
 // Retail 0x10cc52a8: the class object the iterator filters on.

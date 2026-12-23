@@ -1,3 +1,4 @@
+// skeletal_channel_alpha.inl -- raises an animation channel's blend alpha towards a target
 inline void USkeletalMeshInstance::UpdateBlendAlpha(INT Channel, FLOAT Target, FLOAT Rate)
 {
     if (Channel >= 0 && Channel < Channels.ArrayNum) {

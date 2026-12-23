@@ -13,7 +13,7 @@ void UESBRope::BuildRenderData()
     FLOAT CurLength = 0.0f;
     INT NumVertices = (NumSeg + 3) * 7;
 
-    if (IndexBuffer.Indices.Num() == 0) {
+    if (CountOf(IndexBuffer.Indices) == 0) {
         IndexBuffer.Indices.Add((NumSeg * 9 + 9) * 4);
         INT Index = 0;
         for (INT i = 0; i < NumSeg; i++) {

@@ -15,7 +15,7 @@ FMagmaManager::FMagmaManager()
     SetMgmSoundPlayer(new FMagmaSoundPlayer);
 }
 
-// Scaffolding for the LTCG link, not part of the unit.
+// Scaffolding for the link, not part of the unit.
 void Escape(void *);
 
 // MgmFontCache::GetFont is a unit of its own here.

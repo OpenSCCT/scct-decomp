@@ -3,18 +3,14 @@
 // The destructor runs UObject::ConditionalDestroy before the members and the parent class
 // are destroyed.
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
+#include "../core/string_no_init.h"
 #include "../object/object_unmerged.h"
 #include "list_types.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
 
 class UGUIFont;
-
-// A string member of a script-declared class. Its destructor is the compiler's own and only
-// forwards to FString::~FString; an array of them is destroyed through that forwarder.
-class FStringNoInit : public FString {
-};
 
 // GUI.GUIStyles. GUI.u declares five entries for each menu state array.
 class UGUIStyles : public UGUI {

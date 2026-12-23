@@ -7,23 +7,9 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 class UClass;
-
-class FArray {
-public:
-    INT Num() const { return ArrayNum; }
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-};
-
 
 class UClass : public UObject {
 public:

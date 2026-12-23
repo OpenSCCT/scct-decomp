@@ -1,9 +1,7 @@
 // serialize_users.cpp -- ordinary users of the index arrays, as link context
-//
-// Never a unit of its own. Retail destroys word arrays from objects outside the link-time code
-// generation too, so their destructor keeps the ordinary convention.
 #include "archive_types.h"
 
+// UseIndexArrays
 void UseIndexArrays(TArray<_WORD> *Words)
 {
     Words->~TArray<_WORD>();

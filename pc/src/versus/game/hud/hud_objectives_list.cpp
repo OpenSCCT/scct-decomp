@@ -1,7 +1,7 @@
 // hud_objectives_list.cpp -- ASHud::execBuildObjectivesAndTriggersList
 #include "hud_drawing_layout.h"
 
-// UObject::IsA (0x92b40), a header function: expanded here except at the innermost test
+// UObject::IsA, a header function: expanded here except at the innermost test
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
     if (!SomeBase || Class == SomeBase)

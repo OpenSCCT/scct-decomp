@@ -1,5 +1,4 @@
 // skin_vertex_stream.cpp -- the constructor of a skinned mesh's vertex buffer
-//
 // The class is not identified. Its vtable is at 0x10c0a020; the skeletal mesh instance and the
 // skeletal mesh's model at each level of detail hold one.
 #include "../level/primitive_construction.h"

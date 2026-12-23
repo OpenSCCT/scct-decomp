@@ -1,44 +1,23 @@
-// Work item 0386: Versus RVA 0xa6330, 0xa63a0 and 0xa6400, LTCG template
-// array functions (VC7.0 /GL, linked /LTCG: `this` on the stack, the index
-// in EDI). The skeletal mesh groups vertex indices by bone-influence count.
+// mesh_array_destructors.cpp -- array members of a skeletal mesh whose elements hold lists of
+// points
+
 #include "../build.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
 
 
-// FArray from Unreal Engine 2; Remove is retail 0x109119c0 (remove_array).
-class FArray
+template<class T> __declspec(noinline) TArray<T>::~TArray()
 {
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
+    Remove(0, ArrayNum);
+}
 
-template<class T> class TArray : public FArray
+template<class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Count)
 {
-public:
-    T& operator()(INT i) { return ((T*)Data)[i]; }
-    __declspec(noinline) ~TArray()
-    {
-        Remove(0, ArrayNum);
-    }
-    // Retail callers live in other objects; noinline stands in for them.
-    __declspec(noinline) void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
+    for (INT i = Index; i < Index + Count; i++)
+        (&(*this)(i))->~T();
+    FArray::Remove(Index, Count, sizeof(T));
+}
 
 // The group serializer at 0xc1330 writes the vertex indices before the weight index.
 class UnnamedElement_a63a0

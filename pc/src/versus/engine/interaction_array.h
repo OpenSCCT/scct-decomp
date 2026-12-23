@@ -2,31 +2,10 @@
 #define VERSUS_ENGINE_INTERACTION_ARRAY_H
 
 #include "../core/array_storage.h"
-
-template<class T> class TArray;
+#include "../core/containers.h"
+#include "../core/array_clear.h"
 
 template<class T> inline void *operator new(unsigned int Size, TArray<T> &Array);
-
-template<class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    TArray(const TArray &Other);
-    ~TArray();
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    const T &operator()(INT Index) const { return static_cast<const T *>(Data)[Index]; }
-
-    void Empty(INT Slack)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (*this)(i).~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
-
-    TArray &operator=(const TArray &Other);
-};
 
 template<class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {

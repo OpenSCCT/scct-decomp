@@ -7,7 +7,7 @@ FVector ASPlayerController::WorldToScreen(FVector Point, FVector CameraLocation,
                                           FRotator CameraRotation)
 {
     UInteraction *Console = Player->Console;
-    UViewport *Viewport = Console->ViewportOwner;
+    UViewport *Viewport = (UViewport *)Console->ViewportOwner;
     if (!Viewport)
         Viewport = Console->Master->Client->Viewports(0);
     APlayerController *Actor = Viewport->Actor;

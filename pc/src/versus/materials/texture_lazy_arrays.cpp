@@ -10,30 +10,14 @@
 #include "../math/core_math.h"
 #include "../object/cache_ids.h"
 #include "../object/object.h"
-
+#include "../core/containers.h"
+#include "../core/array_count.h"
+#include "../core/lazy_array.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);        // 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-};
 
 inline FArchive &operator<<(FArchive &Ar, FColor &Color)
 {
@@ -90,9 +74,9 @@ FArchive &operator<<(FArchive &Ar, TArray<FColor> &A)
     if (Ar.IsLoading()) {
         INT NewNum;
         Ar << AR_INDEX(NewNum);
-        A.Empty(sizeof(FColor), NewNum);
+        A.FArray::Empty(sizeof(FColor), NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << *new(&((FColor *)A.Data)[A.Add(1, sizeof(FColor))]) FColor;
+            Ar << *new(&((FColor *)A.Data)[A.FArray::Add(1, sizeof(FColor))]) FColor;
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)
@@ -124,22 +108,8 @@ void UnnamedElementArray_48a0::Empty(INT Slack)
 
 // RVA 0xf4860: TLazyArray::Unload (array in ESI). SavedPos < 0 marks a
 // loaded lazy array; unloading empties it and flips the sign back.
-class FLazyLoader
-{
-public:
-    virtual void Load() = 0;
-    FArchive *SavedAr;
-    INT SavedPos;
-};
-template <class T> class TLazyArray : public FLazyLoader, public TArray<T>
-{
-public:
-    void Load();
-    // Non-virtual here: retail calls it directly with the array in ESI.
-    // Retail callers live in other objects; noinline stands in for them.
-    __declspec(noinline) void Unload();
-};
-template <class T> void TLazyArray<T>::Unload()
+// Retail callers live in other objects; noinline stands in for them.
+template <class T> __declspec(noinline) void TLazyArray<T>::Unload()
     {
         if (SavedPos < 0) {
             this->ArrayNum = 0;
@@ -152,7 +122,6 @@ template <class T> void TLazyArray<T>::Unload()
         }
 }
 template void TLazyArray<BYTE>::Unload();
-
 
 // ---- RVA 0xf47a0 (constructor) and 0xf4820 (Destroy) of the class with
 // vtable 0x10c04020. Super::Destroy() is UObject::Destroy (RVA 0x15ce0).

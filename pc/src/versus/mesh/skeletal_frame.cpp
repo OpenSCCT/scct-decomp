@@ -3,6 +3,7 @@
 #include "../core/app_memzero.h"
 #include "../core/app_cycles.h"
 #include "../render/render_globals.h"
+#include "../core/array_add_zeroed.h"
 
 FQuat RotatorToQuat(const FRotator &Rotation);              // 0x52df0
 FQuat FMatrixToQuat(const FMatrix &Matrix);                 // 0x530c0
@@ -62,8 +63,8 @@ inline UBOOL USkeletalMeshInstance::ValidateAnimChannel(INT Channel)
 {
     if (Channel > 256 || Channel < 0)
         return 0;
-    if (Channel >= Channels.Num()) {
-        while (Channel >= Channels.Num())
+    if (Channel >= CountOf(Channels)) {
+        while (Channel >= CountOf(Channels))
             Channels.AddZeroed();
         Channels.Shrink();
     }
@@ -87,7 +88,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
     USkeletalMeshInstance *OwnerInstance
         = (USkeletalMeshInstance *)OwnerMesh->MeshGetInstance(AnimOwner);
     UBOOL bByOwner = AnimOwner != Owner;
-    FLOAT Frame = OwnerInstance->Channels.Num() ? OwnerInstance->Channels(0).AnimFrame : -1.f;
+    FLOAT Frame = CountOf(OwnerInstance->Channels) ? OwnerInstance->Channels(0).AnimFrame : -1.f;
     UBOOL bCurrent = OwnerInstance->LastFrame == GFrameCounter
         && OwnerInstance->LastFrameTime == Frame;
     if (bByOwner && !bCurrent)
@@ -98,23 +99,23 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
         LastFrame = GFrameCounter;
     }
 
-    if (!CachedOrientations.Num()) {
+    if (!CountOf(CachedOrientations)) {
         bCurrent = 0;
-        CachedOrientations.Empty();
-        CachedPositions.Empty();
-        CachedOrientations.Add(Mesh->RefSkeleton.Num());
-        CachedPositions.Add(Mesh->RefSkeleton.Num());
-        for (INT i = 0; i < Channels.Num(); i++)
+        CachedOrientations.Empty(0);
+        CachedPositions.Empty(0);
+        CachedOrientations.Add(CountOf(Mesh->RefSkeleton));
+        CachedPositions.Add(CountOf(Mesh->RefSkeleton));
+        for (INT i = 0; i < CountOf(Channels); i++)
             Channels(i).CachedAnimFrame = 0.f;
     }
-    if (CachedCoords.Num() != Mesh->RefSkeleton.Num()) {
+    if (CountOf(CachedCoords) != CountOf(Mesh->RefSkeleton)) {
         bCurrent = 0;
-        CachedCoords.Empty(Mesh->RefSkeleton.Num());
-        CachedCoords.Add(Mesh->RefSkeleton.Num());
+        CachedCoords.Empty(CountOf(Mesh->RefSkeleton));
+        CachedCoords.Add(CountOf(Mesh->RefSkeleton));
     }
-    if (SpaceBases.Num() != Mesh->RefSkeleton.Num()) {
-        SpaceBases.Empty(Mesh->RefSkeleton.Num());
-        SpaceBases.Add(Mesh->RefSkeleton.Num());
+    if (CountOf(SpaceBases) != CountOf(Mesh->RefSkeleton)) {
+        SpaceBases.Empty(CountOf(Mesh->RefSkeleton));
+        SpaceBases.Add(CountOf(Mesh->RefSkeleton));
     }
 
     FScale MeshScale(Mesh->Scale * Owner->DrawScale * Owner->DrawScale3D, 0.f, SHEER_None);
@@ -130,9 +131,9 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
     if (Mesh->InverseReferencePose.Num() == 0) {
         bCurrent = 0;
         TArray<FCoords> Bones;
-        Bones.Add(Mesh->RefSkeleton.Num());
-        Mesh->InverseReferencePose.Add(Mesh->RefSkeleton.Num());
-        for (INT i = 0; i < Mesh->RefSkeleton.Num(); i++) {
+        Bones.Add(CountOf(Mesh->RefSkeleton));
+        Mesh->InverseReferencePose.Add(CountOf(Mesh->RefSkeleton));
+        for (INT i = 0; i < CountOf(Mesh->RefSkeleton); i++) {
             FQuaternionCoords(Mesh->RefSkeleton(i).BonePos.Orientation,
                               Mesh->RefSkeleton(i).BonePos.Position, Bones(i));
             if (i > 0) {
@@ -143,21 +144,21 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
         }
     }
 
-    if (bByOwner && OwnerInstance->CachedCoords.Num()) {
+    if (bByOwner && CountOf(OwnerInstance->CachedCoords)) {
         WarnUnless(OwnerMesh, L"No OWNERMESH for mesh%s! ", Mesh);
-        if (AnimLinkups.Num() != 1 || AnimLinkups(0).RefMesh != OwnerMesh) {
-            for (INT i = 0; i < AnimLinkups.Num(); i++)
-                AnimLinkups(i).BoneLinks.Empty();
-            AnimLinkups.Empty();
+        if (CountOf(AnimLinkups) != 1 || AnimLinkups(0).RefMesh != OwnerMesh) {
+            for (INT i = 0; i < CountOf(AnimLinkups); i++)
+                AnimLinkups(i).BoneLinks.Empty(0);
+            AnimLinkups.Empty(0);
             AnimLinkups.AddZeroed();
             AnimLinkups(0).RefMesh = OwnerMesh;
             AnimLinkups(0).Anim = 0;
             AnimLinkups(0).Build(Mesh, OwnerMesh);
         }
-        if (AnimLinkups.Num()) {
-            for (INT i = 0; i < Mesh->RefSkeleton.Num(); i++) {
-                if (AnimLinkups(0).BoneLinks.Num() > i && AnimLinkups(0).BoneLinks(i) >= 0
-                    && OwnerInstance->CachedCoords.Num() > AnimLinkups(0).BoneLinks(i))
+        if (CountOf(AnimLinkups)) {
+            for (INT i = 0; i < CountOf(Mesh->RefSkeleton); i++) {
+                if (CountOf(AnimLinkups(0).BoneLinks) > i && AnimLinkups(0).BoneLinks(i) >= 0
+                    && CountOf(OwnerInstance->CachedCoords) > AnimLinkups(0).BoneLinks(i))
                     CachedCoords(i) = OwnerInstance->CachedCoords(AnimLinkups(0).BoneLinks(i));
                 else
                     CachedCoords(i) = GMath.UnitCoords;
@@ -175,22 +176,22 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
     TArray<FBonePose> Poses;
     TArray<FGlobalBonePose> GlobalPoses;
     TArray<BYTE> BoneState;
-    BoneState.Empty();
-    BoneState.AddZeroed(Mesh->RefSkeleton.Num());
+    BoneState.Empty(0);
+    BoneState.AddZeroed(CountOf(Mesh->RefSkeleton));
     INT GlobalChannel = -1;
     TArray<FQuat> Orientations;
     TArray<FVector> Positions;
 
-    if (Channels.Num() && !bRootOnly) {
+    if (CountOf(Channels) && !bRootOnly) {
         TArray<INT> BoneActive;
-        BoneActive.Empty();
-        BoneActive.Add(Mesh->RefSkeleton.Num());
-        for (INT Channel = 0; Channel < Channels.Num(); Channel++) {
+        BoneActive.Empty(0);
+        BoneActive.Add(CountOf(Mesh->RefSkeleton));
+        for (INT Channel = 0; Channel < CountOf(Channels); Channel++) {
             MeshAnimChannel &Chan = Channels(Channel);
             FCoords GlobalCoords = GMath.UnitCoords;
             FLOAT Alpha = Channel == 0 ? 1.f : Chan.CurrentAlpha;
-            if (Chan.MeshAnimIndex > -1 && AnimLinkups.Num()
-                && AnimLinkups(Chan.MeshAnimIndex).BoneLinks.Num() && Alpha > 0.f) {
+            if (Chan.MeshAnimIndex > -1 && CountOf(AnimLinkups)
+                && CountOf(AnimLinkups(Chan.MeshAnimIndex).BoneLinks) && Alpha > 0.f) {
                 MeshAnimLinkup &Linkup = AnimLinkups(Chan.MeshAnimIndex);
                 UMeshAnimation *Anim = Linkup.Anim;
                 UBOOL bTweening = Chan.AnimFrame < 0.f && unk_16c && !Chan.bMirror;
@@ -212,7 +213,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
                 if (Chan.MeshAnimIndex != -1 && (Motion || bTweening)) {
                     if (!bTweening) {
                         if (Motion->IsReady()) {
-                            for (INT i = 0; i < Mesh->RefSkeleton.Num(); i++) {
+                            for (INT i = 0; i < CountOf(Mesh->RefSkeleton); i++) {
                                 if (Chan.StartBoneIndex == i)
                                     BoneActive(i) = 1;
                                 else
@@ -257,7 +258,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
                         }
                     } else if (!Sequence) {
                         if (unk_16c) {
-                            for (INT i = 0; i < Mesh->RefSkeleton.Num(); i++)
+                            for (INT i = 0; i < CountOf(Mesh->RefSkeleton); i++)
                                 BoneState(i) = 2;
                         }
                     } else {
@@ -273,7 +274,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
                             Chan.CachedSequence = Chan.AnimSequence;
                             Chan.TweenProgress = 0.f;
                         }
-                        for (INT i = 0; i < Mesh->RefSkeleton.Num(); i++) {
+                        for (INT i = 0; i < CountOf(Mesh->RefSkeleton); i++) {
                             if (Chan.StartBoneIndex == i)
                                 BoneActive(i) = 1;
                             else
@@ -326,35 +327,35 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
                 }
             }
         }
-        BoneActive.Empty();
+        BoneActive.Empty(0);
     }
 
     FBonePose *Next = &Poses(0);
-    for (INT i = 0; i < Poses.Num(); i++) {
+    for (INT i = 0; i < CountOf(Poses); i++) {
         FBonePose *Pose = Next++;
         INT Channel = Pose->Channel;
         MeshAnimChannel &Chan = Channels(Channel);
         if (Chan.bMirror) {
             TArray<INT> &MirrorBones = ((APawn *)GetActor())->MirrorBones;
-            if (MirrorBones.Num()) {
+            if (CountOf(MirrorBones)) {
                 USkeletalMesh *ActorMesh = (USkeletalMesh *)GetMesh();
                 TArray<FCoords> Bones;
-                Bones.Add(ActorMesh->RefSkeleton.Num());
+                Bones.Add(CountOf(ActorMesh->RefSkeleton));
                 FBonePose *P = Pose;
-                for (INT j = i; P->Channel == Channel && j < Poses.Num(); P++, j++) {
+                for (INT j = i; P->Channel == Channel && j < CountOf(Poses); P++, j++) {
                     Bones(P->Bone) = FQuatCoords(P->Orientation);
                     Bones(P->Bone).Origin = P->Position;
                 }
-                for (INT j = 1; j < Bones.Num(); j++) {
+                for (INT j = 1; j < CountOf(Bones); j++) {
                     INT Parent = ActorMesh->RefSkeleton(j).ParentIndex;
                     if (Parent >= 0)
                         Bones(j) = Bones(j).ApplyPivot(Bones(Parent));
                 }
                 TArray<FCoords> Mirrored;
-                Mirrored.Empty(Bones.Num());
-                appMemcpy(&Mirrored(0), &Bones(0), Bones.Num() * sizeof(FCoords));
-                for (INT j = 0; j < Bones.Num(); j++) {
-                    check((j >= 0) && (j < MirrorBones.Num()));
+                Mirrored.Empty(CountOf(Bones));
+                appMemcpy(&Mirrored(0), &Bones(0), CountOf(Bones) * sizeof(FCoords));
+                for (INT j = 0; j < CountOf(Bones); j++) {
+                    check((j >= 0) && (j < CountOf(MirrorBones)));
                     if (MirrorBones(j) != -1) {
                         INT Source = MirrorBones(j);
                         FVector Origin = Bones(Source).Origin;
@@ -368,17 +369,17 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
                         Mirrored(j).Origin = Origin;
                     }
                 }
-                for (INT j = Bones.Num() - 1; j > 0; j--) {
-                    check((j >= 0) && (j < MirrorBones.Num()));
+                for (INT j = CountOf(Bones) - 1; j > 0; j--) {
+                    check((j >= 0) && (j < CountOf(MirrorBones)));
                     if (MirrorBones(j) != -1) {
                         INT Parent = ActorMesh->RefSkeleton(j).ParentIndex;
                         if (Parent >= 0)
                             Mirrored(j) = Mirrored(j).PivotInverse(Mirrored(Parent));
                     }
                 }
-                while (i < Poses.Num() && Pose->Channel == Channel) {
+                while (i < CountOf(Poses) && Pose->Channel == Channel) {
                     INT s = Pose->Bone;
-                    check((s >= 0) && (s < MirrorBones.Num()));
+                    check((s >= 0) && (s < CountOf(MirrorBones)));
                     if (MirrorBones(s) != -1) {
                         FQuat Orientation = FMatrixToQuat(Mirrored(s).Matrix());
                         AlignFQuatWith(Orientation, Pose->Orientation);
@@ -389,11 +390,11 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
                     i++;
                 }
                 Next = Pose;
-                Mirrored.Empty();
-                Bones.Empty();
+                Mirrored.Empty(0);
+                Bones.Empty(0);
             }
         } else {
-            while (i < Poses.Num() && Pose->Channel == Channel) {
+            while (i < CountOf(Poses) && Pose->Channel == Channel) {
                 Pose++;
                 i++;
             }
@@ -402,13 +403,13 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
     }
 
     Next = &Poses(0);
-    for (INT i = 0; i < Poses.Num(); i++) {
+    for (INT i = 0; i < CountOf(Poses); i++) {
         FBonePose *Pose = Next++;
         INT Channel = Pose->Channel;
         MeshAnimChannel &Chan = Channels(Channel);
         if (Chan.bMirror) {
-            INT NumLinks = Chan.MeshAnimIndex > -1 && AnimLinkups.Num()
-                ? AnimLinkups(Chan.MeshAnimIndex).BoneLinks.Num() : 0;
+            INT NumLinks = Chan.MeshAnimIndex > -1 && CountOf(AnimLinkups)
+                ? CountOf(AnimLinkups(Chan.MeshAnimIndex).BoneLinks) : 0;
             FLOAT Alpha = Channel == 0 ? 1.f : Chan.CurrentAlpha;
             if (NumLinks && Alpha > 0.f) {
                 MeshAnimLinkup &Linkup = AnimLinkups(Chan.MeshAnimIndex);
@@ -430,7 +431,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
                             Chan.CachedSequence = Chan.AnimSequence;
                             Chan.TweenProgress = 0.f;
                         }
-                        while (i < Poses.Num() && Pose->Channel == Channel) {
+                        while (i < CountOf(Poses) && Pose->Channel == Channel) {
                             INT Bone = Pose->Bone;
                             if (Linkup.BoneLinks(Bone) >= 0
                                 && (!Chan.bGlobalPoseCurrent || Chan.StartBoneIndex != Bone
@@ -458,7 +459,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
     }
 
     Next = &Poses(0);
-    for (INT i = 0; i < Poses.Num(); i++) {
+    for (INT i = 0; i < CountOf(Poses); i++) {
         FBonePose *Pose = Next++;
         INT Bone = Pose->Bone;
         INT Channel = Pose->Channel;
@@ -477,8 +478,8 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
             }
             if (Alpha < 1.f && !BoneState(Bone)) {
                 // FAKEMATCH: the original is RefSkeleton(Bone); see TArray::Item.
-                CachedOrientations(Bone) = Mesh->RefSkeleton.Item(Bone).BonePos.Orientation;
-                CachedPositions(Bone) = Mesh->RefSkeleton.Item(Bone).BonePos.Position;
+                CachedOrientations(Bone) = Item(Mesh->RefSkeleton, Bone).BonePos.Orientation;
+                CachedPositions(Bone) = Item(Mesh->RefSkeleton, Bone).BonePos.Position;
                 BoneState(Bone) = 1;
             }
             if (Alpha != 0.f) {
@@ -500,7 +501,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
             }
         }
     }
-    Poses.Empty();
+    Poses.Empty(0);
 
     if (bRootOnly) {
         FCoords RootCoords = FQuatCoords(CachedOrientations(0));
@@ -515,7 +516,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
         return;
     }
 
-    for (INT i = 0; i < Mesh->RefSkeleton.Num(); i++) {
+    for (INT i = 0; i < CountOf(Mesh->RefSkeleton); i++) {
         if (!BoneState(i)) {
             CachedOrientations(i) = Mesh->RefSkeleton(i).BonePos.Orientation;
             CachedPositions(i) = Mesh->RefSkeleton(i).BonePos.Position;
@@ -584,11 +585,11 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
     }
     unk_16c = 1;
 
-    for (INT i = 0; i < Scalers.Num(); i++) {
+    for (INT i = 0; i < CountOf(Scalers); i++) {
         INT Bone = Scalers(i).Bone;
         if (Bone >= 0) {
             FLOAT Scale = Scalers(i).ScaleUniform;
-            if (CachedCoords.Num() > Bone) {
+            if (CountOf(CachedCoords) > Bone) {
                 CachedCoords(Bone).XAxis *= Scale;
                 CachedCoords(Bone).YAxis *= Scale;
                 CachedCoords(Bone).ZAxis *= Scale;
@@ -596,9 +597,9 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
         }
     }
 
-    for (INT i = 0; i < BoneAdjustments.Num(); i++) {
+    for (INT i = 0; i < CountOf(BoneAdjustments); i++) {
         INT Bone = BoneAdjustments(i).BoneIndex;
-        if (Bone >= 0 && CachedCoords.Num() > Bone) {
+        if (Bone >= 0 && CountOf(CachedCoords) > Bone) {
             if (BoneAdjustments(i).RotationAlpha > 0.f
                 || (BoneAdjustments(i).bRotationFading
                     && BoneAdjustments(i).RotationAlpha == 0.f)) {
@@ -650,10 +651,10 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
     unk_338 = (GMath.UnitZ ^ unk_32c).TransformVectorBy(WorldToMesh);
     unk_344 = unk_32c.TransformVectorBy(WorldToMesh);
 
-    for (INT i = 1; i < CachedCoords.Num() && i < Mesh->RefSkeleton.Num(); i++) {
+    for (INT i = 1; i < CountOf(CachedCoords) && i < CountOf(Mesh->RefSkeleton); i++) {
         INT Parent = Mesh->RefSkeleton(i).ParentIndex;
         CachedCoords(i) = CachedCoords(i).ApplyPivot(CachedCoords(Parent));
-        for (INT j = 0; j < GlobalPoses.Num(); j++) {
+        for (INT j = 0; j < CountOf(GlobalPoses); j++) {
             if (GlobalPoses(j).Bone == i) {
                 MeshAnimChannel &Chan = Channels(GlobalPoses(j).Channel);
                 FLOAT Alpha;
@@ -693,7 +694,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
             }
         }
         ApplyBoneRotations(i);
-        for (INT j = 0; j < BoneDirections.Num(); j++) {
+        for (INT j = 0; j < CountOf(BoneDirections); j++) {
             if (BoneDirections(j).BoneIndex == i) {
                 if (BoneDirections(j).RotationAlpha > 0.f) {
                     FRotator Turned = BoneDirections(j).Turn;

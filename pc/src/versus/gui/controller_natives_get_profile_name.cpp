@@ -11,33 +11,9 @@
 #include "../core/memory_allocator.h"
 #include "../object/property_globals.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 #define RESULT_DECL void *const Result
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    ~FString();
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-};
 
 class UProperty;
 struct FFrame;

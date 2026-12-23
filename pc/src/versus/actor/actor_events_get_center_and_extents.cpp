@@ -13,6 +13,8 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -33,32 +35,6 @@ __declspec(noinline) UBOOL FPointBoxIntersection(const FVector &Point, const FBo
     else
         return 0;
 }
-
-class FArray
-{
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize)
-        : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray();
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    TArray(INT InNum) : FArray(InNum, sizeof(T)) {}
-    ~TArray();
-};
 
 #pragma pack(push, 4)
 struct FStateFrame

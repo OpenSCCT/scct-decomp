@@ -15,6 +15,8 @@
 #include "../window/delegate.h"
 #include "../classes/object_globals.h"
 #include "../core/windows_bitmap.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
 
 typedef int BOOL, INT, INT_PTR;
 typedef struct HWND__ *HWND;
@@ -23,41 +25,7 @@ typedef long LONG, LPARAM, LRESULT;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    void Remove(INT Index, INT Count, INT ElementSize);
-    INT Add(INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    __declspec(noinline) ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
-
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FString();                                                  // RVA 0x48b0
-};
+template<class T> __declspec(noinline) TArray<T>::~TArray() { FArray::Remove(0, ArrayNum, sizeof(T)); }
 
 #include "../window/dialog.h"
 

@@ -1,6 +1,7 @@
 // class_register.cpp -- prepares a class that C++ code declared
 
 #include "struct_linking.h"
+#include "../core/array_free.h"
 
 extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 

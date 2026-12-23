@@ -7,39 +7,12 @@
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
 #include "../classes/object_globals.h"
+#include "containers.h"
+#include "array_free.h"
 
 DWORD appStrihash(const TCHAR *Data);
 
 inline void *operator new(unsigned int Size, void *Mem) { return Mem; }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Add(INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-};
-
-class FString : public FArray
-{
-public:
-    FString(const TCHAR *In);
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }
 
@@ -75,7 +48,7 @@ public:
 // RVA 0x14900: TMap<FString,FString>::Add
 FString &TMapFString::Add(const TCHAR *InKey, const TCHAR *InValue)
 {
-    TPair &Pair = *new(&((TPair *)Pairs.Data)[Pairs.Add(1, sizeof(TPair))]) TPair(InKey, InValue);
+    TPair &Pair = *new(&((TPair *)Pairs.Data)[Pairs.FArray::Add(1, sizeof(TPair))]) TPair(InKey, InValue);
     INT iHash = GetTypeHash(Pair.Key) & (HashCount - 1);
     Pair.HashNext = Hash[iHash];
     Hash[iHash] = Pairs.ArrayNum - 1;

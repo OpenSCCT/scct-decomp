@@ -1,5 +1,4 @@
-// multi_column_list_header.cpp -- destructors of GUIMultiColumnList and of its list of
-// key bindings, generated at link time
+// multi_column_list_header.cpp -- UGUIMultiColumnList and its header: input and lifetime
 //
 // Each destructor runs UObject::ConditionalDestroy before the members and the parent class are
 // destroyed. The unwind code of both reaches the array destructors through link-time conventions.

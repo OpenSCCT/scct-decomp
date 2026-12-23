@@ -1,6 +1,6 @@
-// Work item 0101: RVA 0xaf4e0, LTCG serializer for an unnamed record
-// (three FVectors, an FColor and three floats). Names are neutral where
-// the evidence does not identify the class.
+// particle_archives.cpp -- a spark's ends, its color and its times in an archive
+// The name of the record is a placeholder.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/archive.h"

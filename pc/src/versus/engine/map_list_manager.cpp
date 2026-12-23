@@ -7,6 +7,11 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_destroy.h"
+#include "../core/array_free.h"
+#include "../core/array_construct.h"
+#include "../core/array_remove.h"
 
 typedef unsigned __int64 QWORD;
 #pragma pack(push, 4)
@@ -30,38 +35,6 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
     FString (Core/UnTemplate.h).
 ----------------------------------------------------------------------------*/
 
-class FArray
-{
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-public:
-    INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FString : protected FArray
-{
-public:
-    FString(const FString &Other);                              // 0x4640
-    __declspec(noinline) FString(INT InCount, const TCHAR *InSrc); // 0x4af0
-    ~FString();                                                 // 0x48b0
-    FString &operator=(const FString &Other);                   // 0x4800
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-    __declspec(noinline) FString Left(INT Count) const;          // 0xf7d0
-    FString Right(INT Count) const;                             // 0x40310
-    bool operator==(const TCHAR *Other) const { return appStrcmp(**this, Other) == 0; }
-    bool operator==(const FString &Other) const { return appStrcmp(**this, *Other) == 0; }
-    static FString Printf(const TCHAR *Fmt, ...);               // 0x11b20
-};
-
 /*----------------------------------------------------------------------------
     0xe3610.
 ----------------------------------------------------------------------------*/
@@ -83,8 +56,9 @@ INT UnnamedClass_e3610::MoveMatchToFront(INT Start, INT Number)
     FString Suffix = FString::Printf(L"%02i", Number);
     for (INT i = Start; i < Items.Num(); i++)
     {
-        if ((Items(i).Len() > 6 && Items(i).Right(4) == L"?ERR" && Items(i).Left(Items(i).Len() - 4).Right(2) == Suffix)
-         || (Items(i).Len() > 2 && Items(i).Right(2) == Suffix))
+        if ((Items(i).Len() > 6 && appStrcmp(*Items(i).Right(4), L"?ERR") == 0
+             && appStrcmp(*Items(i).Left(Items(i).Len() - 4).Right(2), *Suffix) == 0)
+         || (Items(i).Len() > 2 && appStrcmp(*Items(i).Right(2), *Suffix) == 0))
         {
             if (i == Start)
                 return Start + 1;
@@ -276,14 +250,13 @@ UnnamedClass_e3950::UnnamedClass_e3950(UnnamedOwner_e3950 *InOwner, BYTE InFlag)
 ----------------------------------------------------------------------------*/
 void Escape(void *);
 
-FString::FString(INT InCount, const TCHAR *InSrc)
+__declspec(noinline) FString::FString(INT InCount, const TCHAR *InSrc)
+    : TArray<TCHAR>(InCount ? InCount + 1 : 0)
 {
-    ArrayMax = ArrayNum = InCount ? InCount + 1 : 0;
-    Data = ArrayNum ? GMalloc->Malloc(ArrayNum * sizeof(TCHAR), L"FArray") : 0;
     if (ArrayNum)
         appStrncpy((TCHAR *)Data, InSrc, InCount + 1);
 }
-FString FString::Left(INT Count) const { return FString(Clamp(Count, 0, Len()), **this); }
+__declspec(noinline) FString FString::Left(INT Count) const { return FString(Clamp(Count, 0, Len()), **this); }
 FSolidColorTexture::FSolidColorTexture(FColor InColor) { Escape(&InColor); Escape(this); }
 
 void Driver_e3610(UnnamedClass_e3610 *O, INT S, INT N) { Escape((void *)O->MoveMatchToFront(S, N)); }

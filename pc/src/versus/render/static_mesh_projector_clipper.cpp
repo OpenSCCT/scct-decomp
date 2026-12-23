@@ -8,48 +8,26 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
-
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Remove(INT Index, INT Count, INT ElementSize); // RVA 0x119c0
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    __declspec(noinline) ~TArray();
-};
+#include "../core/containers.h"
+#include "../core/array_free.h"
 
 class UObject;
 // Out of line in another unit (retail 0x1ef20, thiscall).
-template <> class TArray<UObject *> : public FArray
-{
-public:
-    ~TArray();
-};
-
-template <class T> TArray<T>::~TArray()
-{
-    Remove(0, ArrayNum, sizeof(T));
-}
 
 #pragma pack(push, 4)
 
 // Element types without destructors; only their sizes are known.
 struct UnnamedElement_20 { BYTE Body[0x20]; }; // TArray dtor retail 0xaee510
 struct UnnamedElement_34 { BYTE Body[0x34]; }; // TArray dtor retail 0xa78e00
+
+template <> TArray<UnnamedElement_20>::~TArray()
+{
+    FArray::Remove(0, ArrayNum, sizeof(UnnamedElement_20));
+}
+template <> TArray<UnnamedElement_34>::~TArray()
+{
+    FArray::Remove(0, ArrayNum, sizeof(UnnamedElement_34));
+}
 
 class UnnamedRecord_c97b0
 {

@@ -18,31 +18,14 @@
 #include "../core/config_cache.h"
 #include "../core/core_globals.h"
 #include "field_iterator.h"
-
+#include "../core/containers.h"
 
 enum { INDEX_NONE = -1 };
 enum { CLASS_Localized = 0x20 };
 enum { CPF_Localized = 0x8000 };
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
 #include "../core/name_table.h"
 #include "field.h"
-
 
 class UClass;
 class UStruct;
@@ -245,7 +228,6 @@ const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Packa
     }
     return Optional ? GEmptyLocalized : Key;
 }
-
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);

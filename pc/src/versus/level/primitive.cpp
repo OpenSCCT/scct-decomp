@@ -10,47 +10,18 @@
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x119c0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
-};
-
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &A)
 {
-    INT Index = A.Add(1, sizeof(T));
+    INT Index = A.FArray::Add(1, sizeof(T));
     return &A(Index);
 }
 
@@ -61,6 +32,7 @@ inline FArchive &operator<<(FArchive &Ar, FColor &Color)
 
 #include "../static_mesh/elements.h"
 #include "../object/object.h"
+#include "primitive.h"
 
 class FUnnamedArray_a128d0 : public TArray<FUnnamedElem_a128d0>
 {
@@ -123,24 +95,6 @@ void UStaticMeshInstance::Serialize(FArchive &Ar)
 
 // ---- UPrimitive encroachment helpers (Engine, UnPrim.cpp). ----
 class AActor;
-
-// UPrimitive (Unreal Engine 2): slot 26 (+0x68) GetCollisionBoundingBox,
-// slot 28 (+0x70) GetEncroachExtent, slot 29 (+0x74) GetEncroachCenter.
-class UPrimitive
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25();
-    virtual FBox GetCollisionBoundingBox(const AActor *Owner) const;
-    virtual void V27();
-    virtual FVector GetEncroachExtent(AActor *Owner);
-    virtual FVector GetEncroachCenter(AActor *Owner);
-};
 
 // RVA 0xcc270
 FVector UPrimitive::GetEncroachExtent(AActor *Owner)
@@ -261,7 +215,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<FColor> &A)
         Ar << AR_INDEX(NewNum);
         A.Empty(NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << *new(&((FColor *)A.Data)[A.Add(1, sizeof(FColor))]) FColor;
+            Ar << *new(&((FColor *)A.Data)[A.FArray::Add(1, sizeof(FColor))]) FColor;
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)
@@ -277,7 +231,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FUnnamedArray_a128d0 &A)
         Ar << AR_INDEX(NewNum);
         A.Empty(NewNum);
         for (INT i = 0; i < NewNum; i++) {
-            FUnnamedElem_a128d0 &E = *new(&A(A.Add(1, sizeof(FUnnamedElem_a128d0)))) FUnnamedElem_a128d0;
+            FUnnamedElem_a128d0 &E = *new(&A(A.FArray::Add(1, sizeof(FUnnamedElem_a128d0)))) FUnnamedElem_a128d0;
             Ar << E.Colors << E.Value;
         }
     } else {

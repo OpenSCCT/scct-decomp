@@ -7,7 +7,8 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
-
+#include "../core/containers.h"
+#include "particle_records.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
@@ -23,27 +24,6 @@ struct AActor
     FLOAT Field_2a0;            // 0x2a0, scales the push
     BYTE unk_2a4[0x2e6 - 0x2a4];
     BYTE Physics;               // 0x2e6
-};
-
-// Particle records are 0xc8 bytes.
-struct FParticle
-{
-    FVector Location;           // 0x00
-    BYTE unk_c[0x18 - 0x0c];
-    FVector Velocity;           // 0x18
-    BYTE unk_24[0xb4 - 0x24];
-    FLOAT Field_b4;             // 0xb4
-    BYTE unk_b8[0xbc - 0xb8];
-    DWORD Flags;                // 0xbc
-    BYTE unk_c0[0xc8 - 0xc0];
-};
-
-template<class T> struct TArray
-{
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
 };
 
 // UParticleEmitter (vtable slot 26 is shared by USpriteEmitter, UMeshEmitter
@@ -73,9 +53,9 @@ void UParticleEmitter::UnnamedVirtual_fbc70(AActor *Other, FLOAT Strength)
         FParticle *P = &Particles(0);
         for (INT i = 0; i < ActiveParticles; i++)
         {
-            if (!(P->Flags & 1))
+            if (!(P->flags & 1))
                 continue;
-            if (P->Field_b4 != 0.f)
+            if (P->Mass != 0.f)
             {
                 FLOAT DistSquared = (Other->Location - P->Location).SizeSquared();
                 if (DistSquared < RadiusSquared)
@@ -92,7 +72,7 @@ void UParticleEmitter::UnnamedVirtual_fbc70(AActor *Other, FLOAT Strength)
                         if (Push > 0.f)
                         {
                             P->Velocity += Dir * (Push * DistSquared * InvRadiusSquared);
-                            P->Flags &= ~2;
+                            P->flags &= ~2;
                         }
                     }
                 }

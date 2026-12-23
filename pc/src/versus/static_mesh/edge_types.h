@@ -9,31 +9,11 @@
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 #include "../math/core_clip_vertex.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
+#include "../render/projector_uv.h"
 
 __declspec(dllimport) extern const FVector GDownVector;
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);                    // 0x44e0
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-    INT AddUniqueItem(const T &Item);
-};
 
 template <class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &Item)
 {
@@ -42,10 +22,6 @@ template <class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &It
             return Index;
     return AddItem(Item);
 }
-
-struct FProjectorUV {
-    FLOAT U, V;
-};
 
 struct FStaticMeshUVStream {
     BYTE unk_00[4];

@@ -6,39 +6,17 @@
 #include "../core/archive.h"
 #include "../core/name.h"
 #include "wave_mod_info.h"
+#include "../core/containers.h"
+#include "../core/lazy_array.h"
+#include "audio_subsystem.h"
 
+// This file is not optimised, and retail has the access in line.
+template<> __forceinline BYTE &TArray<BYTE>::operator()(INT Index)
+{
+    return ((BYTE *)Data)[Index];
+}
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FArray {
-public:
-    __forceinline INT Num() const { return ArrayNum; }
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    __forceinline T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-
-class FLazyLoader {
-public:
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-
-    FArchive *SavedAr;
-    INT       SavedPos;
-};
-
-template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {
-public:
-    void Load();
-    void Unload();
-};
 
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &Array);
 
@@ -65,19 +43,7 @@ public:
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
-class UAudioSubsystem {
-public:
-    SLOT(0) SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9)
-    SLOT(10) SLOT(11) SLOT(12) SLOT(13) SLOT(14) SLOT(15) SLOT(16) SLOT(17) SLOT(18) SLOT(19)
-    SLOT(20) SLOT(21) SLOT(22) SLOT(23) SLOT(24) SLOT(25)
-    virtual void RegisterSound(USound *Sound); // slot 26
-    SLOT(27) SLOT(28) SLOT(29)
-    SLOT(30) SLOT(31) SLOT(32) SLOT(33) SLOT(34) SLOT(35) SLOT(36) SLOT(37) SLOT(38) SLOT(39)
-    SLOT(40) SLOT(41) SLOT(42) SLOT(43) SLOT(44) SLOT(45) SLOT(46)
-    virtual UBOOL LowQualitySound(); // slot 47, name invented from its use here
-};
 #undef SLOT
-extern UAudioSubsystem *GAudio;
 
 class FSoundData : public TLazyArray<BYTE> {
 public:
@@ -98,7 +64,7 @@ void FSoundData::Load()
         Owner->Duration = GetPeriod();
         INT Force8Bit = 0;
         INT ForceHalve = 0;
-        if (GAudio && GAudio->LowQualitySound()) {
+        if (GAudio && GAudio->IsLowQualitySound()) {
             Force8Bit = 1;
             ForceHalve = 1;
         }

@@ -13,6 +13,8 @@
 #include "../object/class_flags.h"
 #include "../object/property_globals.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+#include "../core/string_compare.h"
 
 class UClass;
 class UFunction;
@@ -34,34 +36,8 @@ enum { RUC_ArrayLengthSet = 1 };    // the variable is the length of a dynamic a
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    INT AddZeroed(INT ElementSize, INT Count);
-    void InsertZeroed(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    INT Num() const { return ArrayNum; }
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-};
-
 #include "../core/name_table.h"
 #include "../core/output_device.h"
-
-class FString : public FArray {
-public:
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    UBOOL operator==(const FString &Other) const { return appStricmp(**this, *Other) == 0; }
-};
-
 
 extern UObject *GObjTransientPkg;           // the package of objects that are never saved
 
@@ -195,7 +171,6 @@ struct FStateFrame : public FFrame {
     UStruct *StateNode;         // +0x18: the state the object is in
 };
 #pragma pack(pop)
-
 
 // Finds a field in the object's state, then in its class.
 inline UObject *UObject::FindObjectField(FName InName, UBOOL bGlobal)

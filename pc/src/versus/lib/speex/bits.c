@@ -1,4 +1,5 @@
 /* bits.c -- the bit packer of the Speex 1.1.6 speech codec */
+
 #include "speex.h"
 
 /* The room a stream gets when it owns its buffer. */
@@ -44,6 +45,20 @@ void speex_bits_destroy(SpeexBits *bits)
     if (bits->owner) {
         speex_free(bits->bytes);
     }
+}
+
+/* speex_bits_reset: empties the stream, whose buffer stays. */
+void speex_bits_reset(SpeexBits *bits)
+{
+    int i;
+
+    for (i = 0; i < bits->buf_size; i++) {
+        bits->bytes[i] = 0;
+    }
+    bits->nbBits = 0;
+    bits->bytePtr = 0;
+    bits->bitPtr = 0;
+    bits->overflow = 0;
 }
 
 /* speex_bits_read_from: loads a received packet. */
@@ -317,4 +332,18 @@ void speex_bits_insert_terminator(SpeexBits *bits)
     while (bits->bitPtr < 7) {
         speex_bits_pack(bits, 1, 1);
     }
+}
+
+/* speex_bits_rewind: reads from the start again. */
+void speex_bits_rewind(SpeexBits *bits)
+{
+    bits->bytePtr = 0;
+    bits->bitPtr = 0;
+    bits->overflow = 0;
+}
+
+/* speex_bits_nbytes: the number of bytes the stream fills. */
+int speex_bits_nbytes(SpeexBits *bits)
+{
+    return (bits->nbBits + 7) >> 3;
 }

@@ -7,63 +7,12 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
-
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize); // retail 0x119c0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() : FArray() {}
-    TArray(INT InNum) : FArray(InNum, sizeof(T)) {}
-    ~TArray();
-    void Remove(INT Index, INT Count = 1);
-};
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../core/lazy_array.h"
 
 class FArchive;
-
-class FLazyLoader
-{
-public:
-    FArchive *SavedAr;
-    INT SavedPos;
-    FLazyLoader() : SavedAr(0), SavedPos(0) {}
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-};
-
-template <class T> class TLazyArray : public FLazyLoader, public TArray<T>
-{
-public:
-    TLazyArray(INT InNum = 0) : FLazyLoader(), TArray<T>(InNum) {}
-    void Load();
-    void Unload();
-};
 
 struct FMipmapBase
 {

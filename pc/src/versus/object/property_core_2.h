@@ -11,6 +11,14 @@
 #include "../core/config_cache.h"
 #include "../core/core_globals.h"
 #include "../core/name.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_add_item.h"
+#include "../core/array_find.h"
+#include "../core/array_empty_all.h"
+#include "../core/string_compare.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -30,103 +38,8 @@ template <class T> inline T Clamp(const T Value, const T Low, const T High)
     return Value < Low ? Low : Value < High ? Value : High;
 }
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT ElementSize, INT Count);
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    INT Num() const { return ArrayNum; }
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    const T &operator()(INT Index) const { return static_cast<const T *>(Data)[Index]; }
-    T &Last() { return static_cast<T *>(Data)[ArrayNum - 1]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    using FArray::Remove;
-    void Remove(INT Index, INT Count)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-    INT AddUniqueItem(const T &Item);
-    UBOOL FindItem(const T &Item, INT &Index) const
-    {
-        for (Index = 0; Index < ArrayNum; Index++)
-            if ((*this)(Index) == Item)
-                return 1;
-        return 0;
-    }
-    INT FindItemIndex(const T &Item) const
-    {
-        for (INT Index = 0; Index < ArrayNum; Index++)
-            if ((*this)(Index) == Item)
-                return Index;
-        return -1;
-    }
-    INT RemoveItem(const T &Item);
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
 #include "../core/name_table.h"
 #include "../core/output_device.h"
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(INT InCount, const TCHAR *InSrc);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Other);
-    FString &operator+=(const TCHAR *Str);
-    FString operator+(const TCHAR *Str) const;
-    FString operator+(const FString &Str) const;
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-
-    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
-    INT Len() const { return Num() ? Num() - 1 : 0; }
-    UBOOL operator==(const TCHAR *Other) const { return _wcsicmp(**this, Other) == 0; }
-    FString Left(INT Count) const;
-    FString Mid(INT Start, INT Count = 0x7fffffff) const;
-    INT InStr(const TCHAR *Find, UBOOL bRight = 0) const;
-    UBOOL Split(const FString &Separator, FString *LeftPart, FString *RightPart,
-        UBOOL bRight = 0) const;
-};
 
 // One section of a configuration file: its keys may repeat.
 class TMultiMap_FString {

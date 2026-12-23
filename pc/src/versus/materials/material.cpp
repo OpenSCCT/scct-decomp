@@ -5,7 +5,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../object/object.h"
-
+#include "../core/containers.h"
 
 class UClass;
 
@@ -22,16 +22,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
             return 1;
     return 0;
 }
-
-template<class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
 
 extern TArray<UObject *> GObjObjects;
 

@@ -6,22 +6,7 @@
 //   0x4a10 FString::operator*(const TCHAR*) const  - this passed on the stack
 //   0x4ab0 FString::operator*(const FString&) const - args in EAX/ESI
 //   0x4af0 FString::FString(INT, const TCHAR*)       - args in EAX/ESI
-#include "output_device.h"
-
-
-class FString {
-public:
-    FString(const TCHAR* In);               // RVA 0x46c0
-    FString(const FString& Other);          // RVA 0x4640
-    ~FString();                             // RVA 0x48b0
-    FString& operator+=(const TCHAR* Str);  // RVA 0x4930
-    FString operator+(const TCHAR* Str) const;
-
-protected:
-    TCHAR* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
+#include "string_output_device.h"
 
 // RVA 0x4990
 FString FString::operator+(const TCHAR* Str) const
@@ -29,16 +14,8 @@ FString FString::operator+(const TCHAR* Str) const
     return FString(*this) += Str;
 }
 
-// String output device: FString is laid out after FOutputDevice's vtable
-// pointer, so its constructor runs on this+4 before the vtable is stored.
-class FStringOutputDevice : public FString, public FOutputDevice {
-public:
-    FStringOutputDevice(const TCHAR* InStr);
-    void Serialize(const TCHAR* Data, INT Event);
-};
-
 // RVA 0x4b50
-FStringOutputDevice::FStringOutputDevice(const TCHAR* InStr)
-:   FString(InStr)
+FStringOutputDevice::FStringOutputDevice(const TCHAR *InStr)
+    : FString(InStr)
 {
 }

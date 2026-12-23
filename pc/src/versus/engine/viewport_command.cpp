@@ -67,7 +67,8 @@ UBOOL UViewport::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
             Report.Logf(L"   Game class: %s\r\n", Actor->Level->Game->GetClass()->GetName());
             Report.Logf(L"   Difficulty: %i\r\n", Actor->Level->Game->GameDifficulty);
         }
-        appClipboardCopy(*Report.GetText());
+        const FString &Text = Report;
+        appClipboardCopy(*Text);
         return 1;
     } else if (ParseCommand(&Cmd, L"SHOT")) {
         FMemMark Mark(GMem);

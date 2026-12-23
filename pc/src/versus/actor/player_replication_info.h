@@ -10,10 +10,9 @@
 #include "info.h"
 #include "../object/property_core.h"
 #include "../net/net_channel.h"
+#include "net_role.h"
 
 struct FPropertyRetirement;
-
-enum ENetRole { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy, ROLE_Authority };
 
 // Engine.ReplicationInfo: 0x2f8 bytes, 78 virtual functions
 class AReplicationInfo : public AInfo {

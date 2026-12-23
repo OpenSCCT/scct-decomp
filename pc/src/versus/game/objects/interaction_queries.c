@@ -1,3 +1,4 @@
+/* interaction_queries.c -- counts a player's interactions and gives the current one */
 #include "../../script/c_script_frame.h"
 
 /* FAKEMATCH: the original members in this range are not recovered; these padding members are not

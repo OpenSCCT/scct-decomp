@@ -1,7 +1,7 @@
 // octree_child_bounds_link.cpp -- the out-of-line copy of a constructor, linked in as context
 #include "level_collision_layout.h"
 
-// 0x118170
+// FOctreeNodeBounds::FOctreeNodeBounds
 __declspec(noinline) FOctreeNodeBounds::FOctreeNodeBounds(const FOctreeNodeBounds &Parent, INT Index)
 {
     HalfExtent = Parent.HalfExtent * 0.5f;

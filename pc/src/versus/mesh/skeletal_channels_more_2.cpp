@@ -1,4 +1,4 @@
-// Work item 0134. Neutral names: no symbols or strings identify these classes.
+// skeletal_channels_more_2.cpp -- raises one value of an animation channel to at least a target
 
 typedef int INT;
 typedef float FLOAT;

@@ -3,7 +3,7 @@
 #include "call_stl.h"
 #include "services.h"
 
-// ServiceClient::AskLadderService: recorded from ubi/ladder_client.cpp. guess: the original had the
+// ServiceClient::AskLadderService: the same as in ladder_client.cpp. guess: the original had the
 // ladder and the algorithm functions in one file; the compiler numbers the exception states of
 // ServiceClient::HandleAlgorithmAnswer as retail does only when this function comes before it.
 bool ServiceClient::AskLadderService()
@@ -20,7 +20,7 @@ bool ServiceClient::AskLadderService()
         Data.Add( 0 );
         Message.Add( 1 );
         Message.Add( Data );
-        Router->Send( 0xcc, 1, &Message );
+        Router->Send( MESSAGE_SERVICE, 1, &Message );
     }
     return true;
 }
@@ -48,7 +48,7 @@ bool ServiceClient::HandleAlgorithmAnswer()
     AlgorithmCall Answered = ( *Found ).second;
 
     Algorithms.erase( Found );
-    if ( Result == ResultFailed ) {
+    if ( Result == MESSAGE_FAILURE ) {
         if ( Answered.Callback != 0 ) {
             Answered.Callback( Answered.UserData, Answered.Id, Error | 0x82230000, 0, 0 );
         }

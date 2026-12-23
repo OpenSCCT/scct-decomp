@@ -1,5 +1,11 @@
 // static_exec.cpp -- the object system's console commands
 #include "static_exec.h"
+#include "../core/array_insert_zeroed.h"
+#include "../core/array_add_zeroed.h"
+
+// FAKEMATCH: the original indexes the arrays themselves. The bytes need one more inline call between
+// the source and the element here.
+template<class T> inline T &ItemAt(TArray<T> &Array, INT Index) { return Array(Index); }
 
 #define STAR_ROW \
     "******************************************************************************************\r\n"
@@ -48,7 +54,7 @@ UBOOL UObject::StaticExec(const TCHAR *Cmd, FOutputDevice &Ar)
                 && (Property = FindObjectProperty(Class, PropertyName)) != 0) {
                 TCHAR Value[256] = L"";
                 if (Class->Defaults.Num())
-                    Property->ExportText(0, Value, &Class->Defaults(0), &Class->Defaults(0), 1);
+                    Property->ExportText(0, Value, &ItemAt(Class->Defaults, 0), &ItemAt(Class->Defaults, 0), 1);
                 Ar.Log(Value);
             } else
                 Ar.Logf(NAME_ExecWarning, L"Unrecognized property %s", PropertyName);
@@ -113,8 +119,8 @@ UBOOL UObject::StaticExec(const TCHAR *Cmd, FOutputDevice &Ar)
                 Ar.Logf(L"Shortest reachability from root to %s:", Object->GetFullName());
                 TArray<UObject *> Chain = FindReferenceChain_18330(Object);
                 for (INT i = 0; i < Chain.Num(); i++)
-                    Ar.Logf(L"   %s%s", Chain(i)->GetFullName(),
-                        i ? L"" : Chain(0)->GetFlags() & RF_Native ? L" (native)" : L" (root)");
+                    Ar.Logf(L"   %s%s", ItemAt(Chain, i)->GetFullName(),
+                        i ? L"" : ItemAt(Chain, 0)->GetFlags() & RF_Native ? L" (native)" : L" (root)");
                 if (!Chain.Num())
                     Ar.Logf(L"   (Object is not currently rooted)");
                 Ar.Logf(L"");
@@ -174,13 +180,13 @@ UBOOL UObject::StaticExec(const TCHAR *Cmd, FOutputDevice &Ar)
                     FObjectSizeArchive Size(*It);
                     INT i;
                     for (i = 0; i < Classes.Num(); i++)
-                        if (Classes(i).Class == It->GetClass())
+                        if (ItemAt(Classes, i).Class == It->GetClass())
                             break;
                     if (i == Classes.Num())
                         i = Classes.AddItem(FClassUsage(It->GetClass()));
                     if (CheckType || CheckPackage || InsidePackage)
                         new (Objects) FObjectUsage(*It, Size.GetNum(), Size.GetMax());
-                    Classes(i).Add(Size);
+                    ItemAt(Classes, i).Add(Size);
                     Total.Add(Size);
                 }
             }
@@ -215,45 +221,45 @@ UBOOL UObject::StaticExec(const TCHAR *Cmd, FOutputDevice &Ar)
                     FObjectSizeArchive Size(*It);
                     INT i;
                     for (i = 0; i < Classes.Num(); i++)
-                        if (Classes(i).Class == It->GetClass())
+                        if (ItemAt(Classes, i).Class == It->GetClass())
                             break;
                     if (i == Classes.Num())
                         i = Classes.AddItem(FClassUsage(It->GetClass()));
                     if (CheckType || CheckPackage || InsidePackage)
                         new (Objects) FObjectUsage(*It, Size.GetNum(), Size.GetMax());
-                    Classes(i).Add(Size);
+                    ItemAt(Classes, i).Add(Size);
                     Total.Add(Size);
                 }
             }
 
             if (Objects.Num()) {
-                qsort(&Objects(0), Objects.Num(), sizeof(FObjectUsage), CompareObjectUsage);
+                qsort(&ItemAt(Objects, 0), Objects.Num(), sizeof(FObjectUsage), CompareObjectUsage);
                 appSprintf(Line, L"%60s % 10s % 10s\r\n", L"Object", L"NumBytes", L"MaxBytes");
                 WriteText(File, appToAnsi(Line, AnsiLine));
                 Ar.Logf(L"%60s % 10s % 10s", L"Object", L"NumBytes", L"MaxBytes");
                 for (INT i = 0; i < Objects.Num(); i++) {
-                    appSprintf(Line, L"%60s % 10i % 10i\r\n", Objects(i).Object->GetFullName(),
-                        Objects(i).Num, Objects(i).Max);
+                    appSprintf(Line, L"%60s % 10i % 10i\r\n", ItemAt(Objects, i).Object->GetFullName(),
+                        ItemAt(Objects, i).Num, ItemAt(Objects, i).Max);
                     WriteText(File, appToAnsi(Line, AnsiLine));
-                    Ar.Logf(L"%60s % 10i % 10i", Objects(i).Object->GetFullName(),
-                        Objects(i).Num, Objects(i).Max);
+                    Ar.Logf(L"%60s % 10i % 10i", ItemAt(Objects, i).Object->GetFullName(),
+                        ItemAt(Objects, i).Num, ItemAt(Objects, i).Max);
                 }
                 Ar.Log(L"");
             }
 
             if (Classes.Num()) {
-                qsort(&Classes(0), Classes.Num(), sizeof(FClassUsage), CompareClassUsage);
+                qsort(&ItemAt(Classes, 0), Classes.Num(), sizeof(FClassUsage), CompareClassUsage);
                 appSprintf(Line, L" %30s % 6s % 10s  % 10s\r\n", L"Class", L"Count",
                     L"NumBytes", L"MaxBytes");
                 WriteText(File, appToAnsi(Line, AnsiLine));
                 Ar.Logf(L" %30s % 6s % 10s  % 10s ", L"Class", L"Count", L"NumBytes",
                     L"MaxBytes");
                 for (INT i = 0; i < Classes.Num(); i++) {
-                    appSprintf(Line, L" %30s % 6i % 10iK % 10iK\r\n", Classes(i).Class->GetName(),
-                        Classes(i).Count, Classes(i).Num / 1024, Classes(i).Max / 1024);
+                    appSprintf(Line, L" %30s % 6i % 10iK % 10iK\r\n", ItemAt(Classes, i).Class->GetName(),
+                        ItemAt(Classes, i).Count, ItemAt(Classes, i).Num / 1024, ItemAt(Classes, i).Max / 1024);
                     WriteText(File, appToAnsi(Line, AnsiLine));
-                    Ar.Logf(L" %30s % 6i % 10iK % 10iK", Classes(i).Class->GetName(),
-                        Classes(i).Count, Classes(i).Num / 1024, Classes(i).Max / 1024);
+                    Ar.Logf(L" %30s % 6i % 10iK % 10iK", ItemAt(Classes, i).Class->GetName(),
+                        ItemAt(Classes, i).Count, ItemAt(Classes, i).Num / 1024, ItemAt(Classes, i).Max / 1024);
                 }
                 Ar.Log(L"");
             }
@@ -289,33 +295,33 @@ UBOOL UObject::StaticExec(const TCHAR *Cmd, FOutputDevice &Ar)
                     FObjectSizeArchive Size(*It);
                     INT i;
                     for (i = 0; i < Classes.Num(); i++)
-                        if (Classes(i).Class == It->GetClass())
+                        if (ItemAt(Classes, i).Class == It->GetClass())
                             break;
                     if (i == Classes.Num())
                         i = Classes.AddItem(FClassUsage(It->GetClass()));
-                    Classes(i).Add(Size);
+                    ItemAt(Classes, i).Add(Size);
                 }
             }
 
             if (Classes.Num()) {
-                qsort(&Classes(0), Classes.Num(), sizeof(FClassUsage), CompareClassUsage);
+                qsort(&ItemAt(Classes, 0), Classes.Num(), sizeof(FClassUsage), CompareClassUsage);
                 strcpy(AnsiLine, STAR_ROW);
                 WriteText(File, AnsiLine);
                 for (INT i = 0; i < Classes.Num(); i++) {
                     appSprintf(Line,
                         L"Class = %30s - Count = %6i - NumBytes = %10iK - MaxBytes = %10iK\r\n",
-                        Classes(i).Class->GetName(), Classes(i).Count, Classes(i).Num / 1024,
-                        Classes(i).Max / 1024);
+                        ItemAt(Classes, i).Class->GetName(), ItemAt(Classes, i).Count, ItemAt(Classes, i).Num / 1024,
+                        ItemAt(Classes, i).Max / 1024);
                     WriteText(File, appToAnsi(Line, AnsiLine));
                     for (FObjectIterator It; It; ++It) {
                         if (((CheckType && It->IsA(CheckType))
                                 || (CheckPackage && It->GetOuter() == CheckPackage)
                                 || (InsidePackage && It->IsIn(InsidePackage))
                                 || (!CheckType && !CheckPackage && !InsidePackage))
-                            && Classes(i).Class == It->GetClass()) {
+                            && ItemAt(Classes, i).Class == It->GetClass()) {
                             FObjectSizeArchive Size(*It);
                             appSprintf(Line, L" %30s %30s %10.2fK\r\n",
-                                Classes(i).Class->GetName(), It->GetName(),
+                                ItemAt(Classes, i).Class->GetName(), It->GetName(),
                                 Size.GetNum() / 1024.0);
                             WriteText(File, appToAnsi(Line, AnsiLine));
                         }
@@ -332,9 +338,9 @@ UBOOL UObject::StaticExec(const TCHAR *Cmd, FOutputDevice &Ar)
                 ULinker *Linker = static_cast<ULinker *>(TObjectArrays::Loaders(i));
                 INT NameSize = 0;
                 for (INT j = 0; j < Linker->NameMap.Num(); j++)
-                    if (Linker->NameMap(j) != NAME_None)
+                    if (ItemAt(Linker->NameMap, j) != NAME_None)
                         NameSize += sizeof(FNameEntry)
-                            - (64 - (appStrlen(*Linker->NameMap(j)) + 1)) * sizeof(TCHAR);
+                            - (64 - (appStrlen(*ItemAt(Linker->NameMap, j)) + 1)) * sizeof(TCHAR);
                 Ar.Logf(L"%s (%s): Names=%i (%iK/%iK) Imports=%i (%iK) Exports=%i (%iK)"
                     L" Gen=%i Lazy=%i",
                     *Linker->Filename, Linker->LinkerRoot->GetFullName(), Linker->NameMap.Num(),

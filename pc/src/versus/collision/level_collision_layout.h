@@ -15,6 +15,12 @@
 #include "../object/property_globals.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
+#include "../core/array_insert.h"
+#include "../core/array_remove.h"
+#include "../actor/actor_types.h"
+#include "../level/primitive.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl atan2(double Y, double X);
@@ -29,7 +35,6 @@ class UProperty;
 class UPackageMap;
 class UActorChannel;
 struct FPropertyRetirement;
-enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
 class FArchive;
 struct FFrame;
 struct FStateFrame;
@@ -47,38 +52,6 @@ extern Native GNatives[];       // indexed by bytecode token
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
-
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    INT Add(INT Count, INT ElementSize);
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-// A dynamic array of T.
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    const T &operator()(INT Index) const { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-    UBOOL FindItem(const T &Item, INT &Index) const;
-    void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-};
 
 // Core.Object: 0x28 bytes, 22 virtual functions
 // Object flags. Names invented.
@@ -182,7 +155,6 @@ class UMesh;
 class UMeshInstance;
 class UModel;
 class UNetConnection;
-class UPrimitive;
 class USound;
 class UStaticMesh;
 class UStaticMeshInstance;
@@ -195,36 +167,12 @@ struct FProjectorRenderInfoPtr {
     INT Ptr;
 };
 
-struct FPointRegion {
-    AZoneInfo *Zone;
-    INT iLeaf;
-    BYTE ZoneNumber;
-};
-
 struct FLightRenderDataPtr {
     INT Ptr;
 };
 
-struct FBatchReference {
-    INT BatchIndex;
-    INT ElementIndex;
-};
-
-struct FAnimRep {
-    FName AnimSequence;
-    BYTE AnimLoop;
-    BYTE AnimRate;
-    BYTE AnimFrame;
-    BYTE TweenRate;
-};
-
 struct FActorRenderDataPtr {
     INT Ptr;
-};
-
-struct FActorNetChannel {
-    UNetConnection *ActorConnection;
-    UActorChannel *NetChannel;
 };
 
 // Engine.Actor: 0x2f8 bytes
@@ -627,23 +575,6 @@ struct FCheckResult {
     FCheckResult *&GetNext() { return Next; }
 };
 
-// Engine.Primitive
-class UPrimitive : public UObject {
-public:
-    // Both return zero when something is touched.
-    virtual UBOOL PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Location,
-                             const FVector &Extent, DWORD ExtraNodeFlags);
-    virtual UBOOL LineCheck(FCheckResult &Result, AActor *Owner, const FVector &End,
-                            const FVector &Start, const FVector &Extent, DWORD ExtraNodeFlags,
-                            DWORD TraceFlags);
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual FBox GetCollisionBoundingBox(const AActor *Owner) const;
-    virtual UBOOL UseCylinderCollision(const AActor *Owner);
-
-    BYTE unk_28[0x54 - 0x28];
-};
-
 struct FBspNode {
     BYTE unk_00[0x2c];
     INT  iSurf;
@@ -658,6 +589,7 @@ struct FBspSurf {
 
 class UModel : public UPrimitive {
 public:
+    class UPolys    *Polys;
     TArray<FBspNode> Nodes;
     BYTE             unk_60[0x94 - 0x60];
     TArray<FBspSurf> Surfs;

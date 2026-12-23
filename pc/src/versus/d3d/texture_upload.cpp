@@ -4,6 +4,7 @@
 #include "../canvas/canvas_materials.h"
 #include "../math/min_max.h"
 #include "../math/core_math.h"
+#include "../core/array_add_zeroed.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 // The four helpers below are inline: retail keeps one copy of each out of line and Cache reloads
@@ -147,11 +148,11 @@ UBOOL FD3DTexture::Cache(FBaseTexture *Source)
                     D3DFormat = D3DFMT_R5G6B5;
                 RenDev->Direct3DDevice8->CreateTexture(Width, Height, 1, 0, D3DFormat,
                     D3DPOOL_MANAGED, &Texture);
-                ChildRevisions.Empty(NumChildren);
+                ChildRevisions.FArray::Empty(sizeof(INT), NumChildren);
             }
             if (ChildRevisions.Num() != NumChildren) {
-                ChildRevisions.Empty(NumChildren);
-                ChildRevisions.AddZeroed(sizeof(INT), NumChildren);
+                ChildRevisions.FArray::Empty(sizeof(INT), NumChildren);
+                ChildRevisions.FArray::AddZeroed(sizeof(INT), NumChildren);
                 D3DLOCKED_RECT LockedRect;
                 Texture->LockRect(0, &LockedRect, 0, 0);
                 BYTE *Data = (BYTE *)LockedRect.pBits;

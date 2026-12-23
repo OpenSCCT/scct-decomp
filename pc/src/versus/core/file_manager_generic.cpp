@@ -7,6 +7,7 @@
 #include "archive.h"
 #include "output_device.h"
 #include "windows_file_manager.h"
+#include "containers.h"
 
 typedef unsigned long uLong;
 
@@ -14,24 +15,6 @@ extern "C" int __cdecl compress(BYTE *dest, uLong *destLen, const BYTE *source, 
 extern "C" int __cdecl uncompress(BYTE *dest, uLong *destLen, const BYTE *source, uLong sourceLen);
 
 template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-class FString : public FArray
-{
-public:
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString operator+(const TCHAR *Str) const;
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 class FOutputDevice;
 

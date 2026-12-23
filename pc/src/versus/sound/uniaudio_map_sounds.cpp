@@ -23,6 +23,7 @@ public:
 };
 
 #include "sound_packages.h"
+#include "../core/array_destroy.h"
 
 // Walks over every loaded sound. Its members stay calls in the executable.
 class FSoundIterator {

@@ -4,6 +4,7 @@
 
 void Escape(void *);
 
+// UseSmallFunctions
 void UseSmallFunctions()
 {
     FVector (FVector::*Difference)(const FVector &) const = &FVector::operator-;

@@ -1,3 +1,5 @@
+// player_hud_resources.cpp -- the player's HUD page: the controls it looks up
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
@@ -9,11 +11,13 @@
 #include "../core/array_growth.inl"
 
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
+// GetMgmImage
 static inline MgmImageKeyframe *GetMgmImage(MgmChild *Child)
 {
     return static_cast<MgmImage *>(Child->Content)->GetKeyframe();
 }
 
+// MgmPlayerHud::InitResources
 void MgmPlayerHud::InitResources()
 {
     Page->SetVisible(0, 1);

@@ -4,15 +4,12 @@
 #include "../core/owning_arrays.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
+#include "../core/containers.h"
+#include "../lib/directx/d3d8_device.h"
 
 // Compiled on its own in retail, 0xf250: an array of bytes does not take part in the link's code
 // generation.
 extern template TArray<BYTE>::~TArray();
-
-class FString : public TArray<TCHAR> {
-public:
-    ~FString();
-};
 
 // The second base of the render device: one vtable pointer and no destructor. Not identified.
 class FObjectBase_c0d18c {
@@ -29,18 +26,6 @@ public:
     DWORD unk_2c;
     DWORD unk_30;
     FString Description;                // 0x34
-};
-
-struct D3DDISPLAYMODE {
-    DWORD Width, Height;
-    DWORD RefreshRate;
-    INT Format;
-};
-
-struct D3DADAPTER_IDENTIFIER8 {
-    char Driver[512];
-    char Description[512];
-    BYTE unk_400[0x42c - 0x400];
 };
 
 class FD3DMaterialState;

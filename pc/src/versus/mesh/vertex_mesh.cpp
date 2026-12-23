@@ -2,7 +2,9 @@
 //
 // The number of vertices to draw follows from the size of the mesh on screen. Wedges whose vertex
 // is beyond that number are collapsed along the mesh's reduction order.
+#include "../core/array_clear_plain.h"
 #include "vertex_mesh_render.h"
+#include "../core/array_remove.h"
 
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(tan)
@@ -59,7 +61,7 @@ void UVertMeshInstance::Render(FDynamicActor *DynamicActor, FSceneNode *SceneNod
                     for (INT k = 0; k < 3; k++) {
                         INT Wedge = Face.iWedge[2 - k];
                         INT Vertex;
-                        while ((Vertex = Mesh->Wedges(Wedge).VertexIndex) >= NumVerts)
+                        while ((Vertex = Mesh->Wedges(Wedge).iVertex) >= NumVerts)
                             Wedge = Mesh->CollapseWedgeThus(Wedge);
                         IndexBuffer.Indices.AddItem(Wedge);
                     }

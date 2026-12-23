@@ -7,55 +7,48 @@
 
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "../core/containers.h"
 #include "../object/object.h"
-
-class FArray {
-public:
-    void Empty(INT ElementSize, INT Slack);
-    __forceinline INT Num() const { return ArrayNum; }
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
+#include "audio_subsystem.h"
 
 class UClass;
 
-// The array of object pointers whose element access every array of objects shares.
-class FObjectArray : public FArray {
-public:
-    UObject *&operator()(INT i);
-};
+// The access to an element, 0xac2d0. noinline keeps it a call, as in all of retail's unoptimised code.
+template <> __declspec(noinline) inline UObject *&TArray<UObject *>::operator()(INT Index)
+{
+    return ((UObject **)Data)[Index];
+}
 
-template <class T> class TArray : public FObjectArray {
-public:
-    T &operator()(INT i) { return (T &)FObjectArray::operator()(i); }
+// FAKEMATCH: the original is SubSounds(i). The frame of USound::Destroy shows an inline step between
+// it and the function for arrays of objects, which both kinds of array share in retail.
+template <class T> inline T &ElementOf(TArray<T> &Array, INT i)
+{
+    return (T &)((TArray<UObject *> &)Array)(i);
+}
 
-    // FAKEMATCH: the original names no UnusedA and UnusedB. The frame of USound::Destroy holds two
-    // slots for them that nothing reads or writes, from an inline step that is not known. The
-    // indexing without effect stands for the destructor call a pointer does not need.
-    void Empty(INT Slack = 0)
-    {
-        if (1)
-            for (INT i = 0; i < ArrayNum; i++) {
-                INT UnusedA;
-                INT UnusedB;
-                FObjectArray::operator()(i);
-            }
-        FArray::Empty(sizeof(T), Slack);
-    }
-};
+// FAKEMATCH: the original is SubSounds.Empty() and names no UnusedA and UnusedB. The frame of
+// USound::Destroy holds two slots for them that nothing reads or writes, from an inline step that is
+// not known. The indexing without effect stands for the destructor call a pointer does not need.
+template <class T> __forceinline void EmptySounds(TArray<T> &Array)
+{
+    if (1)
+        for (INT i = 0; i < Array.ArrayNum; i++) {
+            INT UnusedA;
+            INT UnusedB;
+            ElementOf(Array, i);
+        }
+    Array.FArray::Empty(sizeof(T), 0);
+}
 
-// TArray<FLOAT>::Empty, 0x1ef90
-// FAKEMATCH: the original is the plain template. Retail links the copy another, optimised source
-// file made of it. A specialisation ahead of the unoptimised code stands in for that copy.
-template <> inline void TArray<FLOAT>::Empty(INT Slack)
+// FAKEMATCH: the original is SubSoundWeights.Empty(), 0x1ef90. Retail links the copy another,
+// optimised source file made of it. A function ahead of the unoptimised code stands in for that copy.
+inline void EmptyWeights(TArray<FLOAT> &Array, INT Slack)
 {
     INT UnusedA;
     INT UnusedB;
-    for (INT i = 0; i < ArrayNum; i++)
+    for (INT i = 0; i < Array.ArrayNum; i++)
         ;
-    FArray::Empty(sizeof(FLOAT), Slack);
+    Array.FArray::Empty(sizeof(FLOAT), Slack);
 }
 
 class UClass : public UObject {
@@ -86,8 +79,8 @@ public:
     TArray<FLOAT>    SubSoundWeights; // 0x78
 };
 
-FObjectArray *GetObjectArray();
-extern FObjectArray GObjObjects;
+TArray<UObject *> *GetObjectArray();
+extern TArray<UObject *> GObjObjects;
 
 // Takes the class name, the number of objects and the last index. Empty in this build.
 void LogVisits(const TCHAR *Name, INT Num, INT Index);
@@ -95,10 +88,10 @@ void LogVisits(const TCHAR *Name, INT Num, INT Index);
 // A place in the array of all objects.
 class FObjectIteratorBase {
 public:
-    void Init(FObjectArray *InObjects, INT InIndex);
+    void Init(TArray<UObject *> *InObjects, INT InIndex);
     operator UBOOL();
 
-    FObjectArray *Objects;
+    TArray<UObject *> *Objects;
     INT           Index;
 };
 
@@ -107,7 +100,7 @@ template <class T> class TObjectIterator : public FObjectIteratorBase {
 public:
     TObjectIterator()
     {
-        FObjectArray *AllObjects = GetObjectArray();
+        TArray<UObject *> *AllObjects = GetObjectArray();
         Init(AllObjects, -1);
         ++*this;
     }
@@ -129,17 +122,6 @@ public:
     T *operator*() { return (T *)(*Objects)(Index); }
     T *operator->() { return (T *)(*Objects)(Index); }
 };
-
-class UAudioSubsystem {
-public:
-#define SLOT(n) virtual void VirtualSlot##n();
-    SLOT(0) SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9) SLOT(10)
-    SLOT(11) SLOT(12) SLOT(13) SLOT(14) SLOT(15) SLOT(16) SLOT(17) SLOT(18) SLOT(19) SLOT(20)
-    SLOT(21) SLOT(22) SLOT(23) SLOT(24) SLOT(25) SLOT(26)
-#undef SLOT
-    virtual void UnregisterSound(USound *Sound); // slot 27
-};
-extern UAudioSubsystem *GAudio;
 
 void RemoveListedSound(USound *Sound);
 

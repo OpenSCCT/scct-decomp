@@ -19,53 +19,12 @@
 #include "input_globals.h"
 #include "../object/stock_class_objects.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_shrink_items.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray();
-    ~FArray();
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    void Shrink()
-    {
-        if (ArrayMax != ArrayNum) {
-            ArrayMax = ArrayNum;
-            Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
-        }
-    }
-};
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString();
-    ~FString();
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-    FString &operator=(const TCHAR *Other);
-    FString &operator=(const FString &Other);
-};
 
 // Hard-coded name indices; texts follow UE2 UInput::StaticInitInput where
 // the use fits (0x1be "Alias", 0x1bf "Command", 0x1c0 "Aliases", 0x3c2
@@ -221,7 +180,7 @@ void __stdcall UInput_ParseCommands_fd500(UInput *Input, const TCHAR *Cmd, TArra
 
 FString &FString::operator=(const TCHAR *Other)
 {
-    if (Other != Data) {
+    if (Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) { ArrayNum = 0; ArrayMax = 0; GMalloc->Free(Data); Data = 0; }
         } else {
@@ -322,7 +281,7 @@ void UInput::BuildBindingObjects()
 {
     for (INT i = 0; i < 255; i++) {
         if (Bindings[i].Len()) {
-            UInput_ParseCommands_fd500(this, Bindings[i].Data, &BindingObjects[i], 1);
+            UInput_ParseCommands_fd500(this, *Bindings[i], &BindingObjects[i], 1);
             BindingObjects[i].Shrink();
         }
     }

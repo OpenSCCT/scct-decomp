@@ -22,15 +22,6 @@ enum {
     WAIT_FOREVER = 0xffffffff
 };
 
-// The types of message a queue looks into: a lobby message carries another type in its data, a
-// success or a failure the type of the request it answers.
-enum {
-    MESSAGE_SUCCESS = 0x26,
-    MESSAGE_FAILURE = 0x27,
-    MESSAGE_LOBBY = 0xcc,
-    MESSAGE_LOBBY_SERVER = 0xd1
-};
-
 // UbiCopyText: copies a text with its terminator.
 inline void UbiCopyText( char* Target, const char* Source )
 {
@@ -78,8 +69,9 @@ public:
     CConnection();
     ~CConnection();
 
-    bool Connect( const char* InAddress, unsigned short InPort, int unk_a2, int unk_a3, int InId,
-        int InKind );
+    bool Connect( const char* InAddress, unsigned short InPort, int Receiver, int KeepAliveTime,
+        int InId, int InKind );
+    bool Close();
     bool Update();
     bool Send( unsigned char Type, unsigned char Priority, const clDataList* Data );
     bool SendSecure( unsigned char Type, unsigned char Priority, const clDataList* Data );
@@ -108,8 +100,8 @@ public:
     CConnectionList();
     virtual ~CConnectionList();
 
-    bool AddConnection( const char* InAddress, unsigned short InPort, int unk_a2, int unk_a3,
-        int Id, int Kind );
+    bool AddConnection( const char* InAddress, unsigned short InPort, int Receiver,
+        int KeepAliveTime, int Id, int Kind );
     bool RemoveConnection( int Id );
     int Update();
     bool Send( int Id, unsigned char Type, unsigned char Priority,

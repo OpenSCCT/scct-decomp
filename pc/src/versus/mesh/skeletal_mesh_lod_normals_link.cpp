@@ -4,6 +4,7 @@
 #include "../math/core_math.h"
 
 #include "lod_model_streams.h"
+#include "skeletal_mesh_records.h"
 
 extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 extern "C" __declspec(dllimport) DOUBLE __cdecl floor(DOUBLE X);
@@ -11,26 +12,19 @@ extern "C" __declspec(dllimport) DOUBLE __cdecl floor(DOUBLE X);
 
 inline FLOAT appFloor(FLOAT Value) { return (FLOAT)floor(Value); }
 
-struct FPackedNormal {
-    DWORD X : 10;
-    DWORD Y : 10;
-    DWORD Z : 10;
-    DWORD unk_30 : 2;
-};
-
 // FAKEMATCH: the original is 0x1448f0. This body differs from it in a few instructions.
 // PackPointNormals (invented name): sums the face normals at every skinning point and packs
 // each into three ten-bit fields.
 void PackPointNormals(FStaticLODModel *Model)
 {
-    if (!Model->Faces.Items.Num())
+    if (!Model->Faces.Num())
         return;
     TArray<FVector> Normals;
     Normals.AddZeroed(Model->SkinPoints.Num());
-    for (INT i = 0; i < Model->Faces.Items.Num(); i++) {
+    for (INT i = 0; i < Model->Faces.Num(); i++) {
         INT Point[3];
         for (INT k = 0; k < 3; k++)
-            Point[k] = Model->Wedges.Items(Model->Faces.Items(i).iWedge[k]).iVertex;
+            Point[k] = Model->Wedges(Model->Faces(i).iWedge[k]).iVertex;
         FVector Normal = (Model->SkinPoints(Point[0]).Point - Model->SkinPoints(Point[1]).Point) ^
                          (Model->SkinPoints(Point[2]).Point - Model->SkinPoints(Point[0]).Point);
         for (INT k = 0; k < 3; k++)
@@ -48,6 +42,6 @@ void PackPointNormals(FStaticLODModel *Model)
         Packed.Z = (INT)PZ;
         Packed.Y = (INT)PY;
         Packed.X = (INT)PX;
-        Model->SkinPoints(i).Normal = *(DWORD *)&Packed;
+        Model->SkinPoints(i).Normal = Packed;
     }
 }

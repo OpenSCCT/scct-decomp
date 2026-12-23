@@ -1,3 +1,5 @@
+// pawn_locomotion_channels.cpp -- sets the animation channels for running and walking back to the
+// start
 #include "pawn_action_events.h"
 #include "../../mesh/mesh_instance_types.h"
 #include "../../mesh/skeletal_animation_types.h"

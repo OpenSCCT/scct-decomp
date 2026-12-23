@@ -5,6 +5,7 @@
 #include "../../build.h"
 #include "../sbase_classes.h"
 #include "../objects/szone_tips.h"
+#include "../../core/string_no_init.h"
 
 // SGadStickyCam: 0x38c bytes. Its destructor destroys an array of three strings; what
 // they hold is not recovered.

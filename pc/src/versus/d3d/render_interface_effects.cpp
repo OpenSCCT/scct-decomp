@@ -3,6 +3,7 @@
 #include "../build.h"
 #include "interface.h"
 #include "shadow_globals.h"
+#include "../core/array_free.h"
 
 // Draws to the texture of the effect source's channel from now on, and clears it.
 void FD3DRenderInterface::Slot70()

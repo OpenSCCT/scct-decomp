@@ -13,11 +13,12 @@
 #include "../object/property_globals.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../canvas/font.h"
 
 #define RESULT_DECL void *const Result
 
 class UProperty;
-class UFont;
 class URenderDevice;
 struct FFrame;
 
@@ -27,25 +28,6 @@ extern Native GNatives[];
 inline void appFree(void *Ptr) { GMalloc->Free(Ptr); }
 
 BYTE appCeilLogTwo(DWORD Arg);                        // RVA 0x12050
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
-
-struct FFontCharacter {
-    INT StartU, StartV, USize, VSize;
-};
-
-class UFont : public UObject {
-public:
-    FFontCharacter *Characters;       // +0x28 (TArray data)
-};
 
 struct FScriptedClient {
     BYTE unk_0[0x140];
@@ -158,7 +140,7 @@ void UScriptedTexture::execTextSize(FFrame &Stack, RESULT_DECL)
     if (!Font)
         return;
     *XL = FCanvasUtil(RenderTarget, Client->RenDev).DrawString(0, 0, *Text, Font, FColor(0, 0, 0, 0));
-    *YL = Font->Characters[0].VSize;
+    *YL = Font->Characters(0).VSize;
 }
 
 // Scaffolding for the LTCG link, not part of the unit. The callees are defined
@@ -193,7 +175,7 @@ __declspec(noinline) INT FCanvasUtil::DrawString(INT X, INT Y, const TCHAR *Text
     INT W = 0, H = 0, Count = 0;
     for (const TCHAR *P = Text; *P; P++)
     {
-        FFontCharacter &C = Font->Characters[*P];
+        FFontCharacter &C = Font->Characters(*P);
         CanvasFlush(this);
         W += C.USize + X;
         H += C.VSize + Y;

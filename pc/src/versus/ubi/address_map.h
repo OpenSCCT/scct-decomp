@@ -11,9 +11,9 @@
 struct LobbyServerAddress {
     char Name[0x81];
     unsigned short Port;
-    unsigned char unk_84;
+    unsigned char State;                    // CLobbySrvConnectionList::ServerUnknown and the others
     ExtAlloc::list<int> Users;
-    int unk_90;
+    int EmptySince;                         // when it was first found without users, or 0
 };
 
 typedef ExtAlloc::map<int, LobbyServerAddress, _STL::less<int> > UbiAddressMap;

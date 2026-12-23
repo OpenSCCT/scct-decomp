@@ -18,46 +18,26 @@
 #include "../core/name.h"
 #include "../core/archive.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_construct.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_clear.h"
+#include "../engine/url.h"
+#include "../net/network_notify.h"
 
-
-class FArray
+template<class T> __declspec(noinline) INT TArray<T>::AddItem(const T &Item)         // RVA 0x1efa0
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() { ArrayNum = 0; ArrayMax = 0; Data = 0; }
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x119c0
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
-};
-template<class T> class TArray : public FArray
-{
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void CountBytes(FArchive &Ar);
-    __declspec(noinline) INT AddItem(const T &Item)         // RVA 0x1efa0
-    {
-        INT Index = FArray::Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
+    INT Index = FArray::Add(1, sizeof(T));
+    (*this)(Index) = Item;
+    return Index;
+}
 
 template<class T> class TTransArray : public TArray<T>
 {
 public:
-    TTransArray(UObject *InOwner) : Owner(InOwner) {}
+    TTransArray(UObject *InOwner, INT InNum = 0) : TArray<T>(InNum), Owner(InOwner) {}
     UObject *Owner;
 };
 
@@ -119,31 +99,7 @@ public:
 class UNetDriver : public UObject {};
 class UEngine;
 
-// Stand-in for FString (Data, ArrayNum, ArrayMax).
-class FString : public FArray
-{
-public:
-    FString();
-    ~FString();
-};
-class FURL
-{
-public:
-    FString Protocol;
-    FString Host;
-    INT Port;
-    FString Map;
-    DWORD unk_28[3];
-    FString Portal;
-    FURL();                                                 // RVA 0xca9b0
-};
 FArchive &operator<<(FArchive &Ar, FURL &U);                // RVA 0x133420
-
-class FNetworkNotify
-{
-public:
-    virtual INT NotifyAcceptingConnection() = 0;
-};
 
 extern UClass *GActorListClassA;                            // 0x10c9241c
 extern UClass *GActorListClassB;                            // 0x10c92420
@@ -158,20 +114,23 @@ public:
     UEngine *Engine;                                        // +0xf0
     FURL URL;                                               // +0xf4
 
-    ULevelBase(UEngine *InEngine);
+    ULevelBase(UEngine *InEngine, const FURL &InURL);
     void Destroy();
     void Serialize(FArchive &Ar);
-    INT NotifyAcceptingConnection();
+    virtual INT NotifyAcceptingConnection();
+    virtual void NotifyAcceptedConnection(UNetConnection *Connection);
+    virtual UBOOL NotifyAcceptingChannel(UChannel *Channel);
+    virtual ULevel *NotifyGetLevel();
+    virtual void NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text);
     void SortActor_f50f0(AActor *Actor);
     UBOOL ActorTest_f5080(AActor *Actor);
 };
 
-
 // RVA 0xf4e30
-ULevelBase::ULevelBase(UEngine *InEngine)
+ULevelBase::ULevelBase(UEngine *InEngine, const FURL &InURL)
     : Actors(this), List3c(this), List4c(this), List5c(this), List6c(this), List7c(this),
       List8c(this), List9c(this), ListAc(this), ListBc(this), ListCc(this), ListDc(this),
-      Engine(InEngine)
+      Engine(InEngine), URL(InURL)
 {
 }
 
@@ -254,13 +213,17 @@ void ULevelBase::SortActor_f50f0(AActor *Actor)
 // link gives them those conventions; their own code is matched elsewhere.
 void Escape(void *);
 void Opaque(void *, void *);
-__declspec(noinline) FURL::FURL() { Escape(this); }
+__declspec(noinline) FURL::FURL(const FURL &Other)
+    : Protocol(Other.Protocol), Host(Other.Host), Port(Other.Port), Map(Other.Map), Op(Other.Op),
+      Portal(Other.Portal), Valid(Other.Valid)
+{
+}
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FURL &U) { Escape(&U); Escape(&U.Host); Escape(&U.Port); return Ar; }
 #define STANDIN(n) __declspec(noinline) UBOOL AActor::Test_##n(ULevelBase *Level) { Escape(this); Escape(&Outer); Escape(&ObjectFlags); return Level == (ULevelBase *)0x##n; }
 STANDIN(f8d50) STANDIN(f8d10) STANDIN(f8cd0) STANDIN(f8c90)
 STANDIN(f8c50) STANDIN(f8c10) STANDIN(f8bd0) STANDIN(f8b90)
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-void Driver_f4e30(void *Mem, UEngine *E) { new (Mem) ULevelBase(E); }
+void Driver_f4e30(void *Mem, UEngine *E, const FURL *URL) { new (Mem) ULevelBase(E, *URL); }
 void Driver_f50f0(ULevelBase *L, AActor *A)
 {
     Escape(&GActorListClassA); Escape(&GActorListClassB);

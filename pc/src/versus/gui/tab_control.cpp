@@ -7,27 +7,7 @@
 #include "../math/core_math.h"
 #include "../core/name.h"
 #include "../object/object.h"
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T>
-class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-};
-
-class FString : protected TArray<TCHAR>
-{
-};
+#include "../core/containers.h"
 
 enum EMenuState
 {

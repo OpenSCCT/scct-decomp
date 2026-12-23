@@ -4,47 +4,16 @@
 #include "../core/feedback_context.h"
 #include "../core/file_manager.h"
 #include "object.h"
+#include "../core/containers.h"
+#include "../core/array_destroy_plain.h"
+#include "../core/array_add_item.h"
 
+// Retail keeps this one out of line, at 0x147e0.
+extern template class TArray<BYTE>;
 class UClass;
 class ULevel;
 
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = FArray::Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
-
 // The byte array, whose destructor retail keeps out of line at 0xf250.
-template <> class TArray<BYTE> : public FArray {
-public:
-    TArray() {}
-    ~TArray();
-    BYTE &operator()(INT i) { return ((BYTE *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    INT AddItem(const BYTE &Item)
-    {
-        INT Index = FArray::Add(1, sizeof(BYTE));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
-
-class FString : public FArray {
-public:
-    FString() {}
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-};
 
 class FFileManager;
 
@@ -59,7 +28,6 @@ UBOOL appLoadFileToArray(TArray<BYTE> &Result, const TCHAR *Filename,
                          FFileManager *FileManager = GFileManager);
 const TCHAR *UnnamedStripPath_11ec0(const TCHAR *Str);
 void __stdcall ParseParms(UObject *Object, const TCHAR *Parms);
-
 
 class UClass : public UObject {
 public:
@@ -191,7 +159,7 @@ __declspec(noinline) UObject *StaticImportObject(ULevel *InLevel, UClass *Class,
             } else {
                 TArray<BYTE> Data;
                 if (appLoadFileToArray(Data, Filename)) {
-                    Data.AddItem(0);
+                    Data(Data.Add()) = 0;
                     const BYTE *Bytes = &Data(0);
                     ParseParms(Factory, Parms);
                     Result = Factory->FactoryCreateBinary(Class, InOuter, Name, Flags, 0,
@@ -215,10 +183,12 @@ __declspec(noinline) UObject *StaticImportObject(ULevel *InLevel, UClass *Class,
 }
 
 // Scaffolding for the link, not part of the unit.
+void Escape(void *);
 UObject *Driver_59c40(ULevel *Level, UClass *Class, UObject *Outer, FName Name, DWORD Flags,
     const TCHAR *Filename, UObject *Context, UFactory *Factory, const TCHAR *Parms,
     FFeedbackContext *Warn)
 {
+    Escape(new TArray<BYTE>[2]);
     return StaticImportObject(Level, Class, Outer, Name, Flags, Filename, Context, Factory, Parms,
                               Warn);
 }

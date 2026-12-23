@@ -2,6 +2,8 @@
 
 #include "srp_window.h"
 
+template class _STL::vector<SrpWindowSlot, ExtAlloc::Allocator<SrpWindowSlot> >;
+
 enum {
     MaxWindowSize = 0x7ffe
 };

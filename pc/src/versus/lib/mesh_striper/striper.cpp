@@ -1,6 +1,133 @@
 // striper.cpp -- turns triangle lists into triangle strips for the vertex cache
 
 #include "striper.h"
+#include "primitive_group.h"
+#include "striper_settings.h"
+#include "face_set.h"
+
+// GenerateMeshStrips: strips, then one list of the faces that joined no strip.
+void GenerateMeshStrips(const unsigned short *InIndices, unsigned int IndexCount,
+                        MeshPrimitiveGroup **OutGroups, unsigned short *OutGroupCount)
+{
+    MeshIndexList Indices;
+    Indices.resize(IndexCount);
+    unsigned short MaxIndex = 0;
+    unsigned int i;
+    for (i = 0; i < IndexCount; i++) {
+        Indices[i] = InIndices[i];
+        if (InIndices[i] > MaxIndex)
+            MaxIndex = InIndices[i];
+    }
+
+    MeshStripList Strips;
+    MeshFaceList Faces;
+    MeshStriper Striper;
+    Striper.Stripify(Indices, GMeshCacheSize, GMeshMinStripLength, MaxIndex, Strips, Faces);
+
+    MeshVertexList Vertices;
+    unsigned int StripCount = 0;
+    if (GbMeshListsOnly) {
+        *OutGroupCount = 1;
+        *OutGroups = new MeshPrimitiveGroup[1];
+        MeshPrimitiveGroup *Groups = *OutGroups;
+
+        unsigned int ListCount = 0;
+        for (i = 0; i < Strips.size(); i++)
+            ListCount += Strips[i]->Faces.size() * 3;
+        ListCount += Faces.size() * 3;
+
+        Groups[0].Type = MESH_TriangleList;
+        Groups[0].IndexCount = ListCount;
+        Groups[0].Indices = new unsigned short[ListCount];
+
+        unsigned int Index = 0;
+        for (i = 0; i < Strips.size(); i++) {
+            for (unsigned int j = 0; j < Strips[i]->Faces.size(); j++) {
+                if (!MeshStriper::IsRepeated(Strips[i]->Faces[j])) {
+                    Groups[0].Indices[Index++] = Strips[i]->Faces[j]->V0;
+                    Groups[0].Indices[Index++] = Strips[i]->Faces[j]->V1;
+                    Groups[0].Indices[Index++] = Strips[i]->Faces[j]->V2;
+                } else {
+                    Groups[0].IndexCount -= 3;
+                }
+            }
+        }
+        for (i = 0; i < Faces.size(); i++) {
+            Groups[0].Indices[Index++] = Faces[i]->V0;
+            Groups[0].Indices[Index++] = Faces[i]->V1;
+            Groups[0].Indices[Index++] = Faces[i]->V2;
+        }
+    } else {
+        Striper.CreateStrips(Strips, Vertices, GbMeshJoinStrips, StripCount);
+
+        *OutGroupCount = StripCount;
+        if (Faces.size() != 0)
+            (*OutGroupCount)++;
+        *OutGroups = new MeshPrimitiveGroup[*OutGroupCount];
+        MeshPrimitiveGroup *Groups = *OutGroups;
+
+        int Start = 0;
+        for (unsigned int StripIndex = 0; StripIndex < StripCount; StripIndex++) {
+            int Length;
+            if (!GbMeshJoinStrips) {
+                for (i = Start; i < Vertices.size(); i++) {
+                    if (Vertices[i] == -1)
+                        break;
+                }
+                Length = i - Start;
+            } else {
+                Length = Vertices.size();
+            }
+
+            Groups[StripIndex].Type = MESH_TriangleStrip;
+            Groups[StripIndex].Indices = new unsigned short[Length];
+            Groups[StripIndex].IndexCount = Length;
+            int Index = 0;
+            for (int j = Start; j < Start + Length; j++)
+                Groups[StripIndex].Indices[Index++] = Vertices[j];
+            Start += Length + 1;
+        }
+
+        if (Faces.size() != 0) {
+            int List = *OutGroupCount - 1;
+            Groups[List].Type = MESH_TriangleList;
+            Groups[List].Indices = new unsigned short[Faces.size() * 3];
+            Groups[List].IndexCount = Faces.size() * 3;
+            int Index = 0;
+            for (i = 0; i < Faces.size(); i++) {
+                Groups[List].Indices[Index++] = Faces[i]->V0;
+                Groups[List].Indices[Index++] = Faces[i]->V1;
+                Groups[List].Indices[Index++] = Faces[i]->V2;
+            }
+        }
+    }
+
+    for (i = 0; i < Strips.size(); i++) {
+        for (unsigned int j = 0; j < Strips[i]->Faces.size(); j++) {
+            delete Strips[i]->Faces[j];
+            Strips[i]->Faces[j] = 0;
+        }
+        delete Strips[i];
+        Strips[i] = 0;
+    }
+    for (i = 0; i < Faces.size(); i++) {
+        delete Faces[i];
+        Faces[i] = 0;
+    }
+}
+
+// The triangle list.
+template class std::vector<unsigned short>;
+
+// MeshStriper::MeshStriper
+MeshStriper::MeshStriper()
+{
+}
+
+// MeshStriper::~MeshStriper
+MeshStriper::~MeshStriper()
+{
+}
 
 #define max(a, b) (((a) > (b)) ? (a) : (b))
 
@@ -666,4 +793,151 @@ float MeshStriper::GetAverageLength(const MeshStripList &Strips)
     }
     float Divisor = (float)StripCount;
     return (float)FaceCount / Divisor;
+}
+
+// MeshStrip::HasNewVertex: whether Face has a vertex that no face in Faces has.
+bool MeshStrip::HasNewVertex(MeshFaceList &Faces, MeshFace *Face)
+{
+    bool bV2 = false;
+    bool bV1 = false;
+    bool bV0 = false;
+    for (unsigned int i = 0; i < Faces.size(); i++) {
+        if (!bV0) {
+            if (Faces[i]->V0 == Face->V0 || Faces[i]->V1 == Face->V0 || Faces[i]->V2 == Face->V0)
+                bV0 = true;
+        }
+        if (!bV1) {
+            if (Faces[i]->V0 == Face->V1 || Faces[i]->V1 == Face->V1 || Faces[i]->V2 == Face->V1)
+                bV1 = true;
+        }
+        if (!bV2) {
+            if (Faces[i]->V0 == Face->V2 || Faces[i]->V1 == Face->V2 || Faces[i]->V2 == Face->V2)
+                bV2 = true;
+        }
+        if (bV0 && bV1 && bV2)
+            return false;
+    }
+    return true;
+}
+
+// MeshStriper::FindAllStrips
+void MeshStriper::FindAllStrips(MeshStripList &Strips, MeshFaceList &Faces, MeshEdgeList &Edges,
+                                int SampleCount)
+{
+    int NextStripId = 0;
+    int NextTrialId = 0;
+    bool bDone = false;
+
+    while (!bDone) {
+        MeshStripList *Trials = new MeshStripList[SampleCount * 6];
+        int NextTrial = 0;
+        MeshFaceSet StartFaces;
+
+        int i;
+        for (i = 0; i < SampleCount; i++) {
+            MeshFace *Face = FindStartFace(Faces, Edges);
+            if (!Face) {
+                bDone = true;
+                break;
+            }
+            if (StartFaces.find(Face) != StartFaces.end())
+                continue;
+            StartFaces.insert(Face);
+
+            MeshEdge *Edge01 = FindEdge(Edges, Face->V0, Face->V1);
+            MeshStrip *Strip01 = new MeshStrip(MeshStripStart(Face, Edge01, true),
+                                              NextStripId++, NextTrialId++);
+            Trials[NextTrial++].push_back(Strip01);
+
+            MeshEdge *Edge10 = FindEdge(Edges, Face->V0, Face->V1);
+            MeshStrip *Strip10 = new MeshStrip(MeshStripStart(Face, Edge10, false),
+                                              NextStripId++, NextTrialId++);
+            Trials[NextTrial++].push_back(Strip10);
+
+            MeshEdge *Edge12 = FindEdge(Edges, Face->V1, Face->V2);
+            MeshStrip *Strip12 = new MeshStrip(MeshStripStart(Face, Edge12, true),
+                                              NextStripId++, NextTrialId++);
+            Trials[NextTrial++].push_back(Strip12);
+
+            MeshEdge *Edge21 = FindEdge(Edges, Face->V1, Face->V2);
+            MeshStrip *Strip21 = new MeshStrip(MeshStripStart(Face, Edge21, false),
+                                              NextStripId++, NextTrialId++);
+            Trials[NextTrial++].push_back(Strip21);
+
+            MeshEdge *Edge20 = FindEdge(Edges, Face->V2, Face->V0);
+            MeshStrip *Strip20 = new MeshStrip(MeshStripStart(Face, Edge20, true),
+                                              NextStripId++, NextTrialId++);
+            Trials[NextTrial++].push_back(Strip20);
+
+            MeshEdge *Edge02 = FindEdge(Edges, Face->V2, Face->V0);
+            MeshStrip *Strip02 = new MeshStrip(MeshStripStart(Face, Edge02, false),
+                                              NextStripId++, NextTrialId++);
+            Trials[NextTrial++].push_back(Strip02);
+        }
+
+        int TrialCount = NextTrial;
+        for (i = 0; i < TrialCount; i++) {
+            Trials[i][0]->Build(Edges, Faces);
+            MeshStripStart Start(0, 0, false);
+            int TrialId = Trials[i][0]->TrialId;
+            MeshStrip *Strip = Trials[i][0];
+            while (FindTraversal(Faces, Edges, Strip, Start)) {
+                Strip = new MeshStrip(Start, NextStripId++, TrialId);
+                Strip->Build(Edges, Faces);
+                Trials[i].push_back(Strip);
+            }
+        }
+
+        int BestTrial = 0;
+        double BestValue = 0.0;
+        for (i = 0; i < TrialCount; i++) {
+            const float LengthWeight = 1.0f;
+            const float CountWeight = 0.0f;
+            float Length = GetAverageLength(Trials[i]);
+            float Count = (float)Trials[i].size();
+            float Value = Length * LengthWeight + Count * CountWeight;
+            if (Value > BestValue) {
+                BestValue = Value;
+                BestTrial = i;
+            }
+        }
+
+        CommitStrips(Strips, Trials[BestTrial]);
+
+        for (i = 0; i < TrialCount; i++) {
+            if (i == BestTrial)
+                continue;
+            int StripCount = Trials[i].size();
+            for (int j = 0; j < StripCount; j++) {
+                MeshStrip *Strip = Trials[i][j];
+                delete Strip;
+            }
+        }
+
+        delete[] Trials;
+    }
+}
+
+template class std::set<MeshFace *>;
+
+// CountDistinctFaces -- uses each member of the set the way the striper does (invented: the
+// driver; MeshStriper::FindAllStrips is the retail user)
+int CountDistinctFaces(MeshFace **Faces, int FaceCount) {
+    MeshFaceSet First;
+    MeshFaceSet Second;
+    MeshFaceSet Third;
+    MeshFaceSet Fourth;
+    for (int i = 0; i < FaceCount; i++) {
+        if (First.find(Faces[i]) == First.end())
+            First.insert(Faces[i]);
+        else if (Second.find(Faces[i]) == Second.end())
+            Second.insert(Faces[i]);
+        else if (Third.find(Faces[i]) == Third.end())
+            Third.insert(Faces[i]);
+        else
+            Fourth.insert(Faces[i]);
+    }
+    Second.erase(Second.begin(), Second.end());
+    Third.erase(Third.begin(), Third.end());
+    return First.size();
 }

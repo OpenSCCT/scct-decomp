@@ -3,23 +3,14 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/name.h"
+#include "../core/containers.h"
+#include "../object/goto_state.h"
 
 typedef unsigned __int64 QWORD;
 
 class UState;
 class UClass;
 class UFunction;
-
-enum EGotoState { GOTO_Abort = 0, GOTO_Success = 1 };
-
-template<class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
-};
 
 #include "../core/name_table.h"
 #include "../object/object.h"
@@ -86,16 +77,16 @@ void AController::execGotoState(FFrame &Stack, void *Result)
     P_GET_UBOOL_OPTX(bKeepPrevious, 0);
     P_FINISH;
 
-    INT Result2 = GOTO_Success;
+    INT Result2 = GOTOSTATE_Success;
     if (S != CurrentStateName)
         Result2 = GotoState(S);
 
-    if (Result2 == GOTO_Success) {
+    if (Result2 == GOTOSTATE_Success) {
         if (!bKeepPrevious)
             PreviousStateName = CurrentStateName;
         if (!GotoLabel(L == NAME_None ? FName(NAME_Begin) : L) && L != NAME_None)
             debugf(L"GotoState (%s %s): Label not found", *S, *L);
-    } else if (Result2 == GOTO_Abort) {
+    } else if (Result2 == GOTOSTATE_NotFound) {
         if (S != NAME_None && S != NAME_Auto)
             debugf(L"GotoState (%s %s): State not found", *S, *L);
     }

@@ -56,11 +56,11 @@ void ASBasePawn::AnimateClimbing(FLOAT DeltaTime)
     if ((fOldFrame > 0.5f && Frame < 0.5f) || Frame > 0.95f)
         bCanStop = 1;
     if ((fOldFrame < 0.25 || fOldFrame > 0.75) && Frame > 0.25 && Frame < 0.75) {
-        Instance->Channels(0).unk_74 = 0;
+        Instance->Channels(0).bMirror = 0;
         bIsLeftPart = 1;
     }
     if (fOldFrame > 0.25 && fOldFrame < 0.75 && (Frame < 0.25 || Frame > 0.75)) {
-        Instance->Channels(0).unk_74 = 1;
+        Instance->Channels(0).bMirror = 1;
         bIsLeftPart = 0;
     }
     fOldFrame = Frame;

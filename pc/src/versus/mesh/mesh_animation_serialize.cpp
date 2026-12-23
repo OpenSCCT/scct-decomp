@@ -1,12 +1,5 @@
-// Work item 0111 (wave 3): Versus RVA 0xb47c0 and 0xb4830, both from an LTCG
-// (VC7.0 /GL) object of the skeletal animation code.
-//  0xb47c0  MotionChunk::~MotionChunk   (implicit destructor; this on the stack, LTCG.
-//           Left compiler-generated: a user-declared one keeps a derived vptr store)
-//  0xb4830  UMeshAnimation::Serialize   (vtable UMeshAnimation slot 10)
-// MotionChunk layout follows Unreal Engine 2 (UnSkeletalMesh.h) with a
-// polymorphic base at offset 0 (vtable 0x10c049cc: virtual destructor plus
-// pure virtuals; its deleting destructor is 0x109c3ad0).  The base is named
-// neutrally (UnnamedMotionBase_3049cc) since no label names it.
+// mesh_animation_serialize.cpp -- UMeshAnimation::Serialize and the destructor of a motion chunk
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -14,7 +7,11 @@
 #include "../core/archive.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
-
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_remove.h"
+#include "../core/array_count.h"
+#include "mesh_animation_data.h"
 
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
@@ -64,166 +61,89 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-};
+template<class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
+{
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~T();
+    FArray::Empty(sizeof(T), Slack);
+}
 
-template <class T> class TArray;
+template<class T> inline __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<T> &A)
+{
+    A.CountBytes(Ar);
+    if (Ar.ArIsLoading) {
+        INT NewNum;
+        Ar << AR_INDEX(NewNum);
+        A.Empty(NewNum);
+        for (INT i = 0; i < NewNum; i++)
+            Ar << *new (A) T;
+    } else {
+        Ar << AR_INDEX(A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
+    }
+    return Ar;
+}
+
 template <class T> inline void *operator new(unsigned int, TArray<T> &A);
 
-template <class T> class TArray : public FArray {
-public:
-    ~TArray();
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    __declspec(noinline) void Empty(INT Slack = 0)
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
-    friend __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray &A)
-    {
-        A.CountBytes(Ar);
-        if (Ar.ArIsLoading) {
-            INT NewNum;
-            Ar << AR_INDEX(NewNum);
-            A.Empty(NewNum);
-            for (INT i = 0; i < NewNum; i++)
-                Ar << *new (A) T;
-        } else {
-            Ar << AR_INDEX(A.ArrayNum);
-            for (INT i = 0; i < A.ArrayNum; i++)
-                Ar << A(i);
-        }
-        return Ar;
-    }
-};
 template <class T> inline void *operator new(unsigned int, TArray<T> &A)
 {
-    INT Index = A.Add(1, sizeof(T));
+    INT Index = A.FArray::Add(1, sizeof(T));
     return &A(Index);
 }
 
-inline FArchive &operator<<(FArchive &Ar, FQuat &Q) { return Ar << Q.X << Q.Y << Q.Z << Q.W; }
 inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
+inline FArchive &operator<<(FArchive &Ar, FCompressedQuatKey &Key)
+{
+    return Ar << Key.X << Key.Y << Key.Z << Key.W;
+}
+inline FArchive &operator<<(FArchive &Ar, FCompressedVectorKey &Key)
+{
+    return Ar << Key.X << Key.Y << Key.Z;
+}
+
+AnalogTrack::AnalogTrack() {}
+__declspec(noinline) AnalogTrack::~AnalogTrack() {}
+
+__declspec(noinline) FArchive &operator<<(FArchive &Ar, AnalogTrack &Track)
+{
+    return Ar << Track.Flags << Track.KeyQuat << Track.KeyPos << Track.KeyTime;
+}
 
 // TArray<T>::~TArray is { Remove(0, ArrayNum); } (out of line, e.g. the shared
 // pointer-array copy at 0x1091ef20); the AnalogTrack copy lives in this unit.
-
-struct AnalogTrack {
-    DWORD Flags;
-    TArray<FQuat> KeyQuat;
-    TArray<FVector> KeyPos;
-    TArray<FLOAT> KeyTime;
-    __declspec(noinline) ~AnalogTrack() {}
-    friend __declspec(noinline) FArchive &operator<<(FArchive &Ar, AnalogTrack &T)
-    {
-        return Ar << T.Flags << T.KeyQuat << T.KeyPos << T.KeyTime;
-    }
-};
-
-class UnnamedMotionBase_3049cc {
-public:
-    virtual ~UnnamedMotionBase_3049cc() {}
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-};
-
-struct MotionChunk : public UnnamedMotionBase_3049cc {
-    FVector RootSpeed3D;
-    FLOAT TrackTime;
-    INT StartBone;
-    DWORD Flags;
-    TArray<INT> BoneIndices;
-    TArray<AnalogTrack> AnimTracks;
-    AnalogTrack RootTrack;
-    TArray<AnalogTrack> ExtraTracks;   // name unknown
-    __declspec(noinline) MotionChunk() {}
-    void Slot1();
-    void Slot2();
-    friend __declspec(noinline) FArchive &operator<<(FArchive &Ar, MotionChunk &M)
-    {
-        return Ar << M.RootSpeed3D << M.TrackTime << M.StartBone << M.Flags
-                  << M.BoneIndices << M.AnimTracks << M.RootTrack;
-    }
-};
-
-
 template <> __declspec(noinline) TArray<AnalogTrack>::~TArray() { Remove(0, ArrayNum); }
 
+__declspec(noinline) FArchive &operator<<(FArchive &Ar, MotionChunk &Move)
+{
+    return Ar << Move.RootSpeed3D << Move.TrackTime << Move.StartBone << Move.Flags
+              << Move.BoneIndices << Move.AnimTracks << Move.RootTrack;
+}
 
-// UObject from Unreal Engine 2 (0x28 bytes); Serialize is retail 0x10915f50.
+inline FArchive &operator<<(FArchive &Ar, FNamedBone &Bone)
+{
+    return Ar << Bone.Name << Bone.Flags << Bone.ParentIndex;
+}
 
-struct FNamedBone {
-    FName Name;
-    DWORD Flags;
-    INT ParentIndex;
-    friend FArchive &operator<<(FArchive &Ar, FNamedBone &B)
-    {
-        return Ar << B.Name << B.Flags << B.ParentIndex;
-    }
-};
+inline FArchive &operator<<(FArchive &Ar, FMeshAnimNotify &Notify)
+{
+    return Ar << Notify.Time << Notify.Function << *(UObject **)&Notify.NotifyObject;
+}
 
-class UAnimNotify;
-struct FMeshAnimNotify {
-    FLOAT Time;
-    FName Function;
-    UAnimNotify *NotifyObject;
-    friend FArchive &operator<<(FArchive &Ar, FMeshAnimNotify &N)
-    {
-        return Ar << N.Time << N.Function << *(UObject **)&N.NotifyObject;
-    }
-};
+__declspec(noinline) FMeshAnimSeq::FMeshAnimSeq() {}
+FMeshAnimSeq::~FMeshAnimSeq() {}
 
-struct FMeshAnimSeq {
-    FName Name;
-    TArray<FName> Groups;
-    INT StartFrame;
-    INT NumFrames;
-    FLOAT Rate;
-    TArray<FMeshAnimNotify> Notifys;
-    INT Unknown28;              // SCCT addition, serialised from version 0x73
-    __declspec(noinline) FMeshAnimSeq() {}
-    friend __declspec(noinline) FArchive &operator<<(FArchive &Ar, FMeshAnimSeq &S)
-    {
-        if (Ar.ArVer >= 0x73)
-            Ar << S.Unknown28;
-        else
-            S.Unknown28 = 0;
-        Ar << S.Name << S.Groups << S.StartFrame << S.NumFrames << S.Notifys << S.Rate;
-        return Ar;
-    }
-};
-
-class UMeshAnimation : public UObject {
-public:
-    INT InternalVersion;
-    TArray<FNamedBone> RefBones;
-    TArray<MotionChunk> Moves;
-    TArray<FMeshAnimSeq> AnimSeqs;
-    void Serialize(FArchive &Ar);
-};
+__declspec(noinline) FArchive &operator<<(FArchive &Ar, FMeshAnimSeq &Sequence)
+{
+    if (Ar.ArVer >= 0x73)
+        Ar << Sequence.Bookmark;
+    else
+        Sequence.Bookmark = 0;
+    Ar << Sequence.Name << Sequence.Groups << Sequence.StartFrame << Sequence.NumFrames
+       << Sequence.Notifys << Sequence.Rate;
+    return Ar;
+}
 
 void UMeshAnimation::Serialize(FArchive &Ar)
 {

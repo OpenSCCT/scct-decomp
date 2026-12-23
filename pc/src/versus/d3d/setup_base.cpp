@@ -121,7 +121,7 @@ void FD3DVertexShaderSetup::SetTransform(FD3DRenderInterface *RI, INT Type, cons
     } else if (Type == 2) {
         RI->CurrentState->CameraToScreen = Matrix;
         RI->RenDev->DeferredState.SetMatrix(9, &RI->CurrentState->CameraToScreen);
-        RI->RenDev->Direct3DDevice8->SetTransform(3, &RI->CurrentState->CameraToScreen);
+        RI->RenDev->Direct3DDevice8->SetTransform(D3DTS_PROJECTION, (D3DMATRIX *)&RI->CurrentState->CameraToScreen);
     }
     SetTransformConstants(RI);
 }

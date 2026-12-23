@@ -9,6 +9,7 @@
 #include "../core/archive.h"
 #include "../core/name.h"
 #include "field_iterator.h"
+#include "../core/containers.h"
 
 enum
 {
@@ -19,15 +20,6 @@ enum
 
 extern "C" __declspec(dllimport) INT __cdecl wcscmp(const TCHAR *, const TCHAR *);
 inline INT appStrcmp(const TCHAR *A, const TCHAR *B) { return wcscmp(A, B); }
-
-template <class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
-};
 
 #include "../core/name_table.h"
 #include "field.h"

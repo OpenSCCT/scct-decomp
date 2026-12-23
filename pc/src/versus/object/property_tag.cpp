@@ -6,19 +6,12 @@
 #include "../../unreal_types.h"
 #include "../core/archive.h"
 #include "../core/name.h"
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
 
 enum { NAME_SIZE = 64 };
-
-template <class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
-};
 
 #include "../core/name_table.h"
 #include "field.h"

@@ -166,7 +166,7 @@ public:
     {
     }
 
-    virtual bool GetBit() = 0;
+    virtual unsigned char GetBit() = 0;
     virtual unsigned char GetByte() = 0;
     virtual void GetBytes( unsigned char* Output, unsigned int Size ) = 0;
     virtual unsigned __int64 GetRange( unsigned __int64 High, unsigned __int64 Low ) = 0;
@@ -180,7 +180,7 @@ public:
     PRNGModule_MGF1( HashAlgorithm::Kind HashKind, const unsigned char* Seed,
         unsigned int SeedSize );
     virtual ~PRNGModule_MGF1();
-    virtual bool GetBit();
+    virtual unsigned char GetBit();
     virtual unsigned char GetByte();
     virtual void GetBytes( unsigned char* Output, unsigned int Size );
     virtual unsigned __int64 GetRange( unsigned __int64 High, unsigned __int64 Low );
@@ -201,7 +201,7 @@ private:
     unsigned int Left;
 };
 
-// Number helpers shared by the generators, at file offsets 0x2684b0 to 0x2685a0.
+// Number helpers shared by the generators.
 int __stdcall UbiParity( unsigned __int64 Value );
 unsigned int __stdcall UbiByteCount( unsigned __int64 Value );
 unsigned int __stdcall UbiBitCount( unsigned __int64 Value );

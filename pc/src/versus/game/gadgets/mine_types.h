@@ -14,6 +14,11 @@
 #include "../../object/property_globals.h"
 #include "../../math/core_math.h"
 #include "../../object/field.h"
+#include "../../core/containers.h"
+#include "../../core/array_add_item.h"
+#include "../../core/array_insert.h"
+#include "../../core/array_remove.h"
+#include "../../actor/actor_types.h"
 
 extern "C" double __cdecl sqrt(double Value);
 
@@ -23,7 +28,6 @@ class UProperty;
 class UPackageMap;
 class UActorChannel;
 struct FPropertyRetirement;
-enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
 class FArchive;
 struct FFrame;
 struct FStateFrame;
@@ -40,52 +44,6 @@ extern Native GNatives[];       // indexed by bytecode token
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
-
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT ElementSize, INT Count = 1);
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Shrink(INT ElementSize);
-};
-
-// A dynamic array of T.
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT AddItem(const T &Item)
-    {
-        INT NewIndex = FArray::Add(1, sizeof(T));
-        (*this)(NewIndex) = Item;
-        return NewIndex;
-    }
-    void Insert(INT Index, INT Count) { FArray::Insert(Index, Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
-    void Shrink();
-};
-
-// A dynamic string: an array of TCHAR that includes the terminating zero.
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *Text);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Text);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 struct FFieldHashEntry {
     UObject *Field;
@@ -284,41 +242,8 @@ struct FProjectorRenderInfoPtr {
     INT Ptr;
 };
 
-struct FPointRegion {
-    AZoneInfo *Zone;
-    INT iLeaf;
-    BYTE ZoneNumber;
-};
-
 struct FLightRenderDataPtr {
     INT Ptr;
-};
-
-struct ECamParam {
-    FVector offset[4];
-    FLOAT Distance[4];
-    INT minYaw;
-    INT maxYaw;
-    INT minPitch;
-    INT maxPitch;
-    FLOAT Damping;
-    FLOAT interSpeed;
-    FLOAT collInterSpeed;
-    FLOAT collCBInterSpeed;
-    FLOAT targetXYSpeed;
-    FLOAT targetZSpeed;
-    FLOAT twigX;
-    FLOAT twigZ;
-    FLOAT biasCut;
-    FLOAT biasSlope;
-    FLOAT offsetSpeed;
-    INT useAngles;
-    INT alignPawn;
-    INT usePitchCurve;
-    INT useCollTarget;
-    INT useCylColl;
-    INT useColl;
-    INT useTwig;
 };
 
 struct FDamagedMesh {
@@ -337,12 +262,6 @@ struct FDamageInfos {
     INT Time;
 };
 
-struct FCompressedPosition {
-    FVector Location;
-    FRotator Rotation;
-    FVector Velocity;
-};
-
 struct FBigServerMoveStruct {
     FLOAT MSATime;
     FLOAT TimeStamp;
@@ -359,26 +278,8 @@ struct FBigServerMoveStruct {
     FVector vectUnit;
 };
 
-struct FBatchReference {
-    INT BatchIndex;
-    INT ElementIndex;
-};
-
-struct FAnimRep {
-    FName AnimSequence;
-    BYTE AnimLoop;
-    BYTE AnimRate;
-    BYTE AnimFrame;
-    BYTE TweenRate;
-};
-
 struct FActorRenderDataPtr {
     INT Ptr;
-};
-
-struct FActorNetChannel {
-    UNetConnection *ActorConnection;
-    UActorChannel *NetChannel;
 };
 
 // Engine.Actor: 0x2f8 bytes
@@ -2552,7 +2453,6 @@ typedef char SizeOfASOrientableObject[sizeof(ASOrientableObject) == 0x3a8 ? 1 : 
 typedef char SizeOfASStickyCam[sizeof(ASStickyCam) == 0x3c0 ? 1 : -1];
 typedef char SizeOfASCamNetwork[sizeof(ASCamNetwork) == 0x438 ? 1 : -1];
 typedef char SizeOfASWeaponDefenseDummy[sizeof(ASWeaponDefenseDummy) == 0x318 ? 1 : -1];
-
 
 class AActor;
 class AAntiPortalActor;

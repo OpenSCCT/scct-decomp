@@ -1,5 +1,4 @@
 // vertex_mesh_sequence_accessors.cpp -- what a vertex mesh instance says about a sequence
-//
 // The slot names are those of mesh/vertex_mesh_instance.h, IsAnimLooping excepted: that name is
 // invented from the member it returns.
 #include "../build.h"

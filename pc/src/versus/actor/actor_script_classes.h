@@ -8,16 +8,11 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "../core/unknown.h"
 #include "../core/name.h"
 #include "../object/field.h"
-
-struct FPointRegion {
-    class AZoneInfo *Zone;
-    INT iLeaf;
-    INT ZoneNumber;
-};
+#include "actor_types.h"
 
 class FArchive;
 class FOutputDevice;

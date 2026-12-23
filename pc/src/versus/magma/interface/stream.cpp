@@ -1,13 +1,9 @@
-// w4_item_0104.cpp -- Versus work item 0104 (RVA 0x151210 - 0x151337)
-
+// stream.cpp -- the text stream of the Magma interface
 #include "../../core/core_globals.h"
+#include "../../core/archive.h"
+#include "system.h"
 
 typedef unsigned int UINT;
-typedef unsigned long DWORD;
-
-// ---------------------------------------------------------------------------
-// 0x151210, 0x151250, 0x151280: Dinkumware basic_string<char> with custom allocator
-// ---------------------------------------------------------------------------
 
 class FCustomHeap {
 public:
@@ -16,7 +12,7 @@ public:
     virtual void Free(void *Ptr) = 0;
 };
 
-// Global allocator pointer (retail 0x10c73bf0; vtable +0x08 is Free).
+// Global allocator pointer (vtable +0x08 is Free).
 
 struct FCustomCharAllocator {
     void deallocate(char *Ptr, UINT) {
@@ -26,7 +22,6 @@ struct FCustomCharAllocator {
 
 extern "C" UINT __cdecl strlen(const char *);
 #pragma intrinsic(strlen)
-
 extern "C" void * __cdecl memcpy(void *, const void *, UINT);
 #pragma intrinsic(memcpy)
 
@@ -68,7 +63,7 @@ public:
     }
 };
 
-// FCustomAnsiString::FCustomAnsiString (RVA 0x151210)
+// FCustomAnsiString::FCustomAnsiString
 // Initializes the small-string buffer and assigns a C string.
 FCustomAnsiString::FCustomAnsiString(const char *_Ptr)
 {
@@ -76,23 +71,21 @@ FCustomAnsiString::FCustomAnsiString(const char *_Ptr)
     assign(_Ptr, strlen(_Ptr));
 }
 
-// FCustomAnsiString::~FCustomAnsiString (RVA 0x151250)
+// FCustomAnsiString::~FCustomAnsiString
 // Releases heap storage if allocated and resets to an empty small string.
 FCustomAnsiString::~FCustomAnsiString()
 {
     _Tidy(true);
 }
 
-// FCustomAnsiString::operator[] (RVA 0x151280)
+// FCustomAnsiString::operator[]
 // Returns a reference to the character at _Off in heap or inline storage.
 char &FCustomAnsiString::operator[](UINT _Off)
 {
     return *(_Myptr() + _Off);
 }
 
-// ---------------------------------------------------------------------------
-// 0x1512a0: std::basic_ostringstream<char, char_traits<char>, CustomAlloc>
-// ---------------------------------------------------------------------------
+// std::basic_ostringstream<char, char_traits<char>, CustomAlloc>
 
 class __declspec(dllimport) BasicStreambuf {
 public:
@@ -126,7 +119,14 @@ public:
     virtual ~CustomOstringstream();
 };
 
-// CustomOstringstream::CustomOstringstream (RVA 0x1512a0)
+// FMagmaStream::~FMagmaStream
+FMagmaStream::~FMagmaStream()
+{
+    delete Archive;
+    Archive = 0;
+}
+
+// CustomOstringstream::CustomOstringstream
 // Constructs the basic_ostream base and custom basic_stringbuf member with ios_base::out.
 CustomOstringstream::CustomOstringstream(int _Mode)
     : BasicOstream(&_Stringbuffer, false)

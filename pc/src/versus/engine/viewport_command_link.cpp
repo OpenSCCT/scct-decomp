@@ -73,10 +73,10 @@ __declspec(noinline) FString &FString::operator+=(const TCHAR *Text)
     if (*Text) {
         if (ArrayNum) {
             INT Index = ArrayNum - 1;
-            Add(appStrlen(Text), sizeof(TCHAR));
+            FArray::Add(appStrlen(Text), sizeof(TCHAR));
             wcscpy((TCHAR *)Data + Index, Text);
         } else {
-            Add(appStrlen(Text) + 1, sizeof(TCHAR));
+            FArray::Add(appStrlen(Text) + 1, sizeof(TCHAR));
             wcscpy((TCHAR *)Data, Text);
         }
     }

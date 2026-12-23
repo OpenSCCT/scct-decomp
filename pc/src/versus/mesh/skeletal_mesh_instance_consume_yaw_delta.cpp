@@ -1,11 +1,14 @@
-// Work item 0126 (w3): Versus RVA 0xb7f30-0xb84fc. Skeletal-animation code
-// near USkeletalMeshInstance (vtable 0x30a048). Field names are neutral where
-// nothing identifies them.
+// skeletal_mesh_instance_consume_yaw_delta.cpp -- how far the root of a skeletal mesh instance has
+// turned, its bone lines and its mesh to world transform
+// The names of the members are placeholders.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
-
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
+#include "skeletal_mesh_records.h"
 
 inline FRotator MakeRotator(INT Pitch, INT Yaw, INT Roll)
 {
@@ -42,7 +45,7 @@ struct UnnamedSettings_b7f30 {
     unsigned char bInvert; // +0x74
 };
 
-// Neutral name: the owner of the rotation tracking fields.
+// guess: USkeletalMeshInstance.
 struct UnnamedRotTracker_b7f30 {
     char unk_0[0xa8];
     UnnamedChannelEntry_b7f30 *Channels;     // +0xa8
@@ -71,45 +74,12 @@ FRotator UnnamedRotTracker_b7f30::ConsumeYawDelta()
     return MakeRotator(0, Delta, 0);
 }
 
+// Gives the place and the direction of every bone.
 
-// ---------------------------------------------------------------------------
-// RVA 0xb8100: fills Out with one (Origin, Direction) pair per bone of a
-// skeletal mesh instance. LTCG: Out in EBX, the other arguments pushed.
-
-// Imported data at 0x10ccacc4 (neutral name; also the start value of FBox::Min).
+// The largest vector, where an empty box starts.
 __declspec(dllimport) extern const FVector GBoxStartMin;
 
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
-
-class FArray {
-public:
-    INT Add(INT Count, INT ElementSize);    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack); // RVA 0x4550
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Reset()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-
-struct FMeshBone {                      // 0x40 bytes
-    char unk_0[0x34];
-    INT ParentIndex;                    // +0x34
-    INT unk_38[2];
-};
 
 struct USkeletalMesh_b8100 {
     char unk_0[0x19c];
@@ -158,8 +128,8 @@ INT USkeletalMeshInstance_b8100::GetBoneLines(void *Owner, INT Unused, TArray<FV
             NumBones--;
             First = 1;
         }
-        Out.Empty(sizeof(FVector), NumBones * 2);
-        Out.Add(NumBones * 2, sizeof(FVector));
+        Out.FArray::Empty(sizeof(FVector), NumBones * 2);
+        Out.FArray::Add(NumBones * 2, sizeof(FVector));
         for (INT i = 0; i < NumBones; i++) {
             Out(i * 2) = SpaceBases[First + i].Origin;
             INT Parent = Mesh->RefSkeleton[First + i].ParentIndex;
@@ -172,14 +142,11 @@ INT USkeletalMeshInstance_b8100::GetBoneLines(void *Owner, INT Unused, TArray<FV
         }
         return NumBones;
     }
-    Out.Reset();
+    Out.Empty();
     return 0;
 }
 
-
-// ---------------------------------------------------------------------------
-// RVA 0xb7fd0: USkeletalMeshInstance vtable slot 71 (0x30a048[71]). Copies the
-// location of each bone into a caller buffer with a stride. Neutral names.
+// Copies the place of every bone into a buffer of the caller.
 struct FBoneSample {                    // 0x20 bytes
     FVector Location;
     FLOAT unk_c[5];
@@ -188,14 +155,12 @@ struct FBoneSample {                    // 0x20 bytes
 template<class T> class TBoneArray : public FArray {
 public:
     TBoneArray() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
-    ~TBoneArray();                       // RVA 0xee510
-    INT AddZeroed(INT ElementSize, INT n); // RVA 0x15400
+    ~TBoneArray();                       // 0xee510
+    INT AddZeroed(INT ElementSize, INT n); // 0x15400
     INT Num() const { return ArrayNum; }
     T &operator()(INT i) { return ((T *)Data)[i]; }
 };
 
-// RVA 0x15400: FArray::AddZeroed, copied so the link gives it its retail
-// convention (this on the stack).
 template<class T> __declspec(noinline) INT TBoneArray<T>::AddZeroed(INT ElementSize, INT n)
 {
     INT Index = Add(n, ElementSize);
@@ -258,7 +223,7 @@ void USkeletalMeshInstance_b7fd0::GetBoneLocations(void *Owner, FVector *Out, IN
         return;
     }
     TBoneArray<FBoneSample> Samples;
-    Samples.AddZeroed(sizeof(FBoneSample), Mesh->SkelInfo->NumBones);
+    Samples.FArray::AddZeroed(sizeof(FBoneSample), Mesh->SkelInfo->NumBones);
     INT Dummy = 0;
     UpdateSkeleton(Owner, 0, 0, 0, &Dummy, 1);
     *Count = Min(*Count, Samples.Num());
@@ -270,16 +235,10 @@ void USkeletalMeshInstance_b7fd0::GetBoneLocations(void *Owner, FVector *Out, IN
     }
 }
 
-// ---------------------------------------------------------------------------
-// RVA 0xb82b0: rebuilds the mesh-to-world coordinate system of a skeletal mesh
-// instance from its owner (UE2 MeshToWorld style). LTCG: this on the stack,
-// ret 8. The FCoords operators use register conventions in retail
-// (0x862a0: this ECX, point EDX, result EAX; 0x40f40 and 0x86360: this EAX,
-// argument EDI, result EBX); they are defined below so the link reproduces them.
+// The coordinate system of the instance in the world: scale, rotation and place of its owner.
 
-FLOAT FSheerSnap(FLOAT Sheer);            // RVA 0x86560
+FLOAT FSheerSnap(FLOAT Sheer);            // 0x86560
 
-// RVA 0x40d90 (item 0155), copied so the link gives it its retail convention.
 __declspec(noinline) FCoords &FCoords::operator*=(const FRotator &Rot)
 {
     FLOAT S, C;
@@ -292,7 +251,6 @@ __declspec(noinline) FCoords &FCoords::operator*=(const FRotator &Rot)
     return *this;
 }
 
-// RVA 0x86410
 __declspec(noinline) FCoords &FCoords::operator*=(const FScale &Scale)
 {
     FLOAT Sheer = FSheerSnap(Scale.SheerRate);
@@ -314,29 +272,25 @@ __declspec(noinline) FCoords &FCoords::operator*=(const FScale &Scale)
     return *this;
 }
 
-// RVA 0x862a0
 __declspec(noinline) FCoords FCoords::operator*(const FVector &Point) const
 {
     return FCoords(*this) *= Point;
 }
-// RVA 0x40f40
 __declspec(noinline) FCoords FCoords::operator*(const FRotator &Rot) const
 {
     return FCoords(*this) *= Rot;
 }
-// RVA 0x86360
 __declspec(noinline) FCoords FCoords::operator*(const FScale &Scale) const
 {
     return FCoords(*this) *= Scale;
 }
-
 
 class UClass_b82b0 {
 public:
     char unk_0[0x28];
     UClass_b82b0 *SuperClass;             // +0x28
 };
-extern UClass_b82b0 UnnamedClass_10cc1568; // a class object (neutral name)
+extern UClass_b82b0 UnnamedClass_10cc1568; // a class object
 
 class AActor_b82b0 {
 public:
@@ -352,8 +306,8 @@ public:
     char unk_ec[0x23c - 0xec];
     FLOAT DrawScale;                      // +0x23c
     char unk_240[0x37c - 0x240];
-    FVector SavedLocation;                // +0x37c (neutral name)
-    INT SavedYaw;                         // +0x388 (neutral name)
+    FVector SavedLocation;                // +0x37c
+    INT SavedYaw;                         // +0x388
 
     UBOOL IsA(UClass_b82b0 *SomeBase) const
     {
@@ -405,9 +359,8 @@ public:
     UBOOL UpdateMeshToWorld(UBOOL bFlag);
 };
 
-// RVA 0xb9c40 (this on the stack under LTCG; declared here as a plain function).
-// FAKEMATCH: the original is an ordinary member function; the link passes its
-// object on the stack, which __stdcall imitates here.
+// FAKEMATCH: the original is an ordinary member function; the link passes its object on the stack,
+// which __stdcall imitates here.
 void __stdcall UnnamedUpdate_b9c40(USkeletalMeshInstance_b82b0 *Inst, AActor_b82b0 *Owner, UBOOL bFlag);
 
 UBOOL USkeletalMeshInstance_b82b0::UpdateMeshToWorld(UBOOL bFlag)

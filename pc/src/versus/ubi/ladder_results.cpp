@@ -2,6 +2,8 @@
 
 #include "ladder_results.h"
 #include "message_data.h"
+#include "../lib/stlport/stlport_tree.h"
+#include "match_players.h"
 
 extern "C" long __cdecl strtol( const char* Text, char** End, int Base );
 
@@ -185,4 +187,33 @@ int CLadderResults::Create( clDataList& Message, CLadderResults** Results )
     }
     *Results = Created;
     return Done;
+}
+
+// CLadderResults::IsAtEnd
+bool CLadderResults::IsAtEnd()
+{
+    if ( Entries.end() == Current ) {
+        return true;
+    }
+    return false;
+}
+
+// clMatchResults::Store: fills a list with the match and with a list for each player.
+clDataList* clMatchResults::Store( clDataList* Output )
+{
+    if ( Output == 0 ) {
+        return 0;
+    }
+    Output->RemoveAll();
+    Output->Add( MatchId );
+    Output->Add( unk_1c );
+
+    clDataList Row;
+    PlayerMap::iterator Position;
+
+    for ( Position = Players.begin(); Position != Players.end(); ++Position ) {
+        ( *Position ).second.Store( &Row );
+        Output->Add( Row );
+    }
+    return Output;
 }

@@ -15,7 +15,7 @@ __declspec(noinline) FLOAT FMagmaManager::ComputeAspectScale(INT Width, INT Heig
     return (1.0f / (FLOAT)Height) * (FLOAT)ScreenX * (3.0f / 4.0f);
 }
 
-// 0x1525b0: a packed color with its three components scaled
+// a packed color with its three components scaled
 __declspec(noinline) FColor ScalePackedColor(DWORD Color, FLOAT Scale)
 {
     INT R = (INT)Min((FLOAT)(Color & 0xFF) * Scale, 255.0f);

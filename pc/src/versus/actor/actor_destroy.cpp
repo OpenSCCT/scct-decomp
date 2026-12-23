@@ -3,39 +3,11 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
+#include "../core/array_empty_all.h"
 
 inline void appFree(void *Memory) { GMalloc->Free(Memory); }
-
-class FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    INT RemoveItem(const T &Item);
-};
 
 template<class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item)
 {

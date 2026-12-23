@@ -1,7 +1,6 @@
 // cool_button_link.cpp -- how the buttons begin, linked in as context
 //
-// The bodies follow the units versus-vd-4cd0, versus-vd-4ed0 and versus-vd-4ff0. Never units of
-// their own here; noinline stands for the callers this link does not have.
+// Never units of their own here; noinline stands for the callers this link does not have.
 #include "property_items.h"
 
 // WControl::WControl

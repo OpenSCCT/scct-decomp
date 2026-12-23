@@ -1,20 +1,11 @@
 // client_travel.cpp -- the host lets clients in and drops them
 #include "splayer_moves.h"
 #include "../../service/travel_globals.h"
+#include "../../service/travel_classes.h"
 
 extern "C" __declspec(dllimport) int __cdecl wcsncmp(const TCHAR *A, const TCHAR *B,
                                                      unsigned int Count);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
-
-// The host's side of travelling, as in engine/travel.h
-class FTravelListener {
-public:
-    INT  unk_0;
-    INT  unk_4;
-    bool bLetIn;
-
-    void TakeRequest(INT Key1, INT Key2, TCHAR *OutHost, INT *OutPort);
-};
 
 struct FGlobalFlags {
     BYTE  unk_0[0x58];

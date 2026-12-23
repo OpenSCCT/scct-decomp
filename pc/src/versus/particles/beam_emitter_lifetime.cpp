@@ -1,6 +1,7 @@
-// Work item 0110: RVA 0xb4750, an inlined-to-LTCG constructor (this in EAX).
-// Class identity unknown: neutral name UnnamedClass_b4750. Vtable at 0x10c049e4.
-// Fields 0x04-0x18 and 0x34 are left untouched by the constructor.
+// beam_emitter_lifetime.cpp -- the constructor of a motion chunk
+// The class name is a placeholder. The constructor leaves the members up to 0x18 and the one at
+// 0x34 alone.
+
 typedef int INT;
 
 class UnnamedClass_b4750

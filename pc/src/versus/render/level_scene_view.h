@@ -12,22 +12,13 @@
 #include "../math/core_math.h"
 #include "../math/core_convex_volume.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 enum { INDEX_NONE = -1 };
 
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
 extern FMatrix GIdentityMatrix;
-
-template <class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
 
 class UClass;
 

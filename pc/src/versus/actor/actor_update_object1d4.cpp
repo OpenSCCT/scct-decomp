@@ -3,6 +3,7 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -113,16 +114,6 @@ public:
 };
 
 class UMaterial;
-
-template<class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
 
 class AActor : public UObject
 {

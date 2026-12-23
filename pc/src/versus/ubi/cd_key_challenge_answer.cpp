@@ -5,6 +5,7 @@
 // structure and of its members are invented.
 
 #include "cd_key_process.h"
+#include "message_types.h"
 
 // The bytes a server sends to be hashed with the key.
 struct ChallengeData {
@@ -12,32 +13,32 @@ struct ChallengeData {
     unsigned Size;
 };
 
-// CCDKeyProcess::AnswerStatus: answers the server's question about a player.
-// It is recorded from ubi/cd_key_messages.cpp. It stands here too because the
-// first function that makes a clDataList decides how the compiler builds the ones after it.
+// CCDKeyProcess::AnswerStatus: tells the server how far the check of a player has come.
+// The same as in cd_key_messages.cpp: the first function that makes a clDataList decides how the
+// compiler builds the ones after it.
 int CCDKeyProcess::AnswerStatus(
     const UbiAddress* To, unsigned char* AuthorizationId, unsigned long Status )
 {
-    int User = 0;
+    int Request = 0;
 
-    User = TakeUser( AuthorizationId );
-    if ( User == 0 ) {
+    Request = TakeStatusRequest( AuthorizationId );
+    if ( Request == 0 ) {
         return 0;
     }
 
-    clDataList Fields;
+    clDataList Answer;
     clDataList Values;
     clDataList Message;
 
-    Message.Add( User );
+    Message.Add( Request );
     Message.Add( KindStatus );
     Message.Add( 1 );
     Values.Add( (int)Status );
-    Fields.Add( 38 );
-    Fields.Add( Values );
-    Message.Add( Fields );
+    Answer.Add( MESSAGE_SUCCESS );
+    Answer.Add( Values );
+    Message.Add( Answer );
     Socket->Post( To->Host, To->Port, Message );
-    return User;
+    return Request;
 }
 
 // CCDKeyProcess::HandleChallenge: answers a challenge with the request it was asked for.
@@ -49,8 +50,8 @@ void CCDKeyProcess::HandleChallenge(
     clDataList Fields;
     unsigned char ActivationId[ActivationIdSize];
     unsigned char AuthorizationId[AuthorizationIdSize];
-    unsigned char Second[ActivationIdSize];
-    unsigned char Digest[20];
+    unsigned char GlobalId[ActivationIdSize];
+    unsigned char ChallengeDigest[20];
     unsigned char KeyDigest[20];
     CdKeyResult Result;
     ChallengeData Challenge;
@@ -59,8 +60,8 @@ void CCDKeyProcess::HandleChallenge(
     Result.Request = Request;
     memset( ActivationId, 0, sizeof( ActivationId ) );
     memset( AuthorizationId, 0, sizeof( AuthorizationId ) );
-    memset( Second, 0, sizeof( Second ) );
-    memset( Digest, 0, sizeof( Digest ) );
+    memset( GlobalId, 0, sizeof( GlobalId ) );
+    memset( ChallengeDigest, 0, sizeof( ChallengeDigest ) );
     memset( KeyDigest, 0, sizeof( KeyDigest ) );
     if ( !Message.GetNumber( &Answer, 0 ) || !Message.GetList( &Fields, 1 ) ) {
         return;
@@ -74,7 +75,7 @@ void CCDKeyProcess::HandleChallenge(
             Result.bSuccess = false;
             Fields.GetNumber( &Error, 0 );
             Result.Error = Error;
-            OnActivation( Result, From, ActivationId, Second );
+            OnActivation( Result, From, ActivationId, GlobalId );
             RemoveRequest( Request );
         } else {
             Result.bSuccess = true;
@@ -83,13 +84,14 @@ void CCDKeyProcess::HandleChallenge(
             if ( !Fields.GetBytes( Challenge.Data, Challenge.Size, 0 ) ) {
                 return;
             }
-            if ( Hash( Challenge.Data, Challenge.Size, Key.Game, strlen( Key.Game ), Digest )
-                && Hash( Key.Key, strlen( Key.Key ), Key.Game, strlen( Key.Game ), KeyDigest ) ) {
-                SendActivation( Request, From, KeyDigest, Digest );
+            if ( Hash( Challenge.Data, Challenge.Size, Key.Game, strlen( Key.Game ),
+                    ChallengeDigest ) && Hash( Key.Key, strlen( Key.Key ), Key.Game,
+                    strlen( Key.Game ), KeyDigest ) ) {
+                SendActivation( Request, From, KeyDigest, ChallengeDigest );
             } else {
                 Result.bSuccess = false;
                 Result.Error = ErrorBadAnswer;
-                OnActivation( Result, From, ActivationId, Second );
+                OnActivation( Result, From, ActivationId, GlobalId );
                 RemoveRequest( Request );
             }
         }
@@ -108,13 +110,14 @@ void CCDKeyProcess::HandleChallenge(
             if ( !Fields.GetBytes( Challenge.Data, Challenge.Size, 0 ) ) {
                 return;
             }
-            if ( !Hash( Challenge.Data, Challenge.Size, Activation.Text, strlen( Activation.Text ), Digest ) ) {
+            if ( !Hash( Challenge.Data, Challenge.Size, Activation.Text, strlen( Activation.Text ),
+                ChallengeDigest ) ) {
                 Result.bSuccess = false;
                 Result.Error = ErrorBadAnswer;
                 OnAuthorization( Result, From, AuthorizationId );
                 RemoveRequest( Request );
             } else {
-                SendAuthorization( Request, From, Activation.Id, Digest );
+                SendAuthorization( Request, From, Activation.Id, ChallengeDigest );
             }
         }
         break;

@@ -1,35 +1,13 @@
-// Skeletal mesh animation linkups, active-channel lookups and sequence counts.
+// skeletal_mesh_instance_get_anim_named.cpp -- the sequences a skeletal mesh instance can play, by
+// number and by name
+
 #include "../build.h"
 #include "mesh_animation_channels.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_shrink.h"
 
 typedef void *HMeshAnim;
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    INT __stdcall AddZeroed(INT ElementSize, INT n); // RVA 0x15400
-    void Shrink(INT ElementSize)
-    {
-        if (ArrayMax != ArrayNum)
-        {
-            ArrayMax = ArrayNum;
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-    }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    void Shrink(); // RVA 0xc0d50 for TArray<MeshAnimChannel>
-};
 
 // 0x2c bytes.
 struct FMeshAnimSeq
@@ -68,7 +46,6 @@ struct MeshAnimLinkup
     BYTE unk_08[4];
     TArray<INT> BoneLinks;
 };
-
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
@@ -115,7 +92,6 @@ public:
 
 // Out-of-line helpers in retail.
 #pragma auto_inline(off)
-// RVA 0xc0d50 (another function; defined for its ESI convention).
 template <class T> void TArray<T>::Shrink()
 {
     FArray::Shrink(sizeof(T));
@@ -123,7 +99,7 @@ template <class T> void TArray<T>::Shrink()
 
 #include "skeletal_animation_linkups.inl"
 
-// RVA 0xb5910 (another function; defined so the link gives it its EBX/EDI convention).
+// Defined here for the link only.
 UBOOL USkeletalMeshInstance::ValidateAnimChannel(INT Channel)
 {
     if (Channel > 256 || Channel < 0)
@@ -131,15 +107,13 @@ UBOOL USkeletalMeshInstance::ValidateAnimChannel(INT Channel)
     if (Channels.Num() <= Channel)
     {
         do
-            Channels.AddZeroed(sizeof(MeshAnimChannel), 1);
+            Channels.FArray::AddZeroed(sizeof(MeshAnimChannel), 1);
         while (Channels.Num() <= Channel);
         Channels.Shrink();
     }
     return 1;
 }
 
-
-// RVA 0xb6f00
 INT USkeletalMeshInstance::GetAnimCount()
 {
     ActualizeAnimLinkups();
@@ -150,7 +124,6 @@ INT USkeletalMeshInstance::GetAnimCount()
     return Count;
 }
 
-// RVA 0xb6f40
 FLOAT USkeletalMeshInstance::GetActiveAnimRate(INT Channel)
 {
     if (ValidateAnimChannel(Channel))
@@ -162,7 +135,6 @@ FLOAT USkeletalMeshInstance::GetActiveAnimRate(INT Channel)
     return 30.0f;
 }
 
-// RVA 0xb6fa0
 HMeshAnim USkeletalMeshInstance::GetAnimIndexed(INT InIndex)
 {
     if (CurrentSkelAnim(0) && CurrentSkelAnim(0)->AnimSeqs.Num() > InIndex)
@@ -170,7 +142,6 @@ HMeshAnim USkeletalMeshInstance::GetAnimIndexed(INT InIndex)
     return 0;
 }
 
-// RVA 0xb7000
 HMeshAnim USkeletalMeshInstance::GetAnimNamed(FName InName)
 {
     ActualizeAnimLinkups();

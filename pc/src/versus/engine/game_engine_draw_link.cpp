@@ -3,6 +3,7 @@
 #define VERSUS_PLANE_FLOATS_CALLED   // retail calls the copy out of line
 #include "game_engine_draw_layout.h"
 #include "../math/core_math.h"
+#include "../actor/actor_types.h"
 
 // FMatrix::operator*=, RVA 0x4fc30
 __declspec(noinline) void FMatrix::operator*=(const FMatrix &Other)
@@ -80,15 +81,6 @@ __declspec(noinline) void UViewport::UpdateScreenEffects()
 }
 
 class AZoneInfo;
-
-struct FPointRegion {
-    AZoneInfo *Zone;
-    INT        iLeaf;
-    BYTE       ZoneNumber;
-
-    FPointRegion() {}
-    FPointRegion(AZoneInfo *InZone) : Zone(InZone), iLeaf(-1), ZoneNumber(0) {}
-};
 
 struct FZoneProperties {
     AZoneInfo *ZoneActor;

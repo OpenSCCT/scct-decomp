@@ -6,6 +6,7 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
+#include "../core/containers.h"
 
 typedef __int64 SQWORD;
 
@@ -17,21 +18,6 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     ASMTransformVector(Coords, *this, Temp);
     return Temp;
 }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
 
 class UClass;
 class UStruct;

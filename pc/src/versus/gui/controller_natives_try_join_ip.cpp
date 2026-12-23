@@ -6,6 +6,7 @@
 #include "../service/travel_globals.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
@@ -16,38 +17,6 @@ struct FStateFrame;
 class UClass;
 class UStruct;
 class UViewport;
-class UInteractionMaster;
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T>
-class TArray : public FArray
-{
-public:
-    T &operator()(INT i)
-    {
-        return ((T *)Data)[i];
-    }
-    const T &operator()(INT i) const
-    {
-        return ((T *)Data)[i];
-    }
-};
-
-class FString : public FArray
-{
-public:
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    static FString __cdecl Printf(const TCHAR *Fmt, ...);
-};
 
 struct FFrame : public FOutputDevice
 {
@@ -60,54 +29,13 @@ struct FFrame : public FOutputDevice
 #define P_FINISH Stack.Code++
 
 #include "../service/matchmaking_subsystem.h"
+#include "../engine/interactions.h"
 
 class UClient : public UObject
 {
 public:
     DWORD unk_28;
     TArray<UViewport *> Viewports; // 0x2c
-};
-
-class UInteractions : public UObject
-{
-public:
-    virtual ~UInteractions();
-};
-
-class UInteraction : public UInteractions
-{
-public:
-    virtual ~UInteraction();
-    virtual void VirtualSlot22();
-    virtual void NativeKeyType();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void NativePreRender();
-    virtual void VirtualSlot27();
-
-    DWORD bActive : 1;
-    DWORD bVisible : 1;
-    DWORD bRequiresTick : 1;
-    DWORD bNativeEvents : 1;
-    UViewport *ViewportOwner;      // 0x2c
-    UInteractionMaster *Master;    // 0x30
-};
-
-class UInteractionMaster : public UInteractions
-{
-public:
-    virtual ~UInteractionMaster();
-
-    UClient *Client;               // 0x28
-    UInteraction *BaseMenu;        // 0x2c
-    UInteraction *Console;         // 0x30
-    TArray<UInteraction *> GlobalInteractions; // 0x34
-};
-
-class UBaseGUIController : public UInteraction
-{
-public:
-    virtual ~UBaseGUIController();
 };
 
 class UGUIController : public UBaseGUIController

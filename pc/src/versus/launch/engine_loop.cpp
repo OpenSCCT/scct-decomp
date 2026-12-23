@@ -10,6 +10,9 @@
 #include "../core/file_manager.h"
 #include "../classes/object_globals.h"
 #include "../lib/crt/kept_text.h"
+#include "../core/containers.h"
+
+extern template class TArray<FString>;
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -39,24 +42,17 @@ void InitSplash(const TCHAR *Filename);
 
 extern UObject *GObjTransientPkg;
 
-// Its destructor is a recorded unit of its own, which this function calls.
-template<> class TArray<FString> : public FArray {
+// Walks the strings of an array. The name is ours.
+class FStringArrayIterator {
 public:
-    ~TArray();
-    FString &operator()(INT i) { return ((FString *)Data)[i]; }
-    // Walks the items. The compiled loop shows the object: the item's address is worked out from
-    // the index on every pass.
-    class TIterator {
-    public:
-        TIterator(TArray<FString> &InArray) : Array(InArray), Index(0) {}
-        void operator++() { ++Index; }
-        operator UBOOL() const { return Index < Array.Num(); }
-        FString &operator*() const { return Array(Index); }
+    FStringArrayIterator(TArray<FString> &InArray) : Array(InArray), Index(0) {}
+    void operator++() { ++Index; }
+    operator UBOOL() const { return Index < Array.Num(); }
+    FString &operator*() const { return Array(Index); }
 
-    private:
-        TArray<FString> &Array;
-        INT Index;
-    };
+private:
+    TArray<FString> &Array;
+    INT Index;
 };
 
 class FConfigFiles {
@@ -135,7 +131,7 @@ UGameEngine *InitEngine()
         FirstRun = 0;
     if (FirstRun < 220) {
         TArray<FString> Saves = GFileManager->FindFiles(L"..\\Save\\*.usa", 1, 0);
-        for (TArray<FString>::TIterator It(Saves); It; ++It) {
+        for (FStringArrayIterator It(Saves); It; ++It) {
             INT Pos = _wtoi(**It + 4);
             FString Section = L"UnrealShare.UnrealSlotMenu";
             FString Key = FString::Printf(L"SlotNames[%i]", Pos);

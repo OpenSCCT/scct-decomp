@@ -1,12 +1,11 @@
-// Work item 0316: Versus RVA 0x86560-0x8667d.
+// mesh_archives_more.cpp -- snapping the sheer of a scale, and the constructor of a mesh's vertex
+// stream
 
 typedef int INT;
 typedef unsigned long DWORD;
 typedef float FLOAT;
 
-// Unnamed piecewise float mapping at 0x86560 (name unknown; neutral name).
-// Wraps values beyond +-0.65 by 0.15, clamps +-0.55 to +-0.5, and pulls
-// values toward zero by 0.05 with a dead zone.
+// Gives a sheer rate dead zones around zero and around one half. Name invented.
 FLOAT UnnamedDeadZone_86560(FLOAT Value)
 {
     if (Value < -0.65f)
@@ -24,7 +23,7 @@ FLOAT UnnamedDeadZone_86560(FLOAT Value)
     return 0.0f;
 }
 
-// Unnamed class constructed at 0x86620 (vtable 0x10c0bd48; neutral name).
+// A vertex stream with an id drawn from the counter that all render resources share.
 extern unsigned __int64 UnnamedClass_86620_NextId; // 0x10c96930
 
 #pragma pack(push, 4)

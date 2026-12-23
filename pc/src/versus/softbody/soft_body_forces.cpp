@@ -2,6 +2,7 @@
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../canvas/canvas_matrix.h"
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 extern "C" double __cdecl sqrt(double);
@@ -16,16 +17,6 @@ inline FPlane::FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW)
     Z = InZ;
     W = InW;
 }
-
-template<class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-};
 
 inline FLOAT SizeSquared(const FVector &V) { return V.X * V.X + V.Y * V.Y + V.Z * V.Z; }
 

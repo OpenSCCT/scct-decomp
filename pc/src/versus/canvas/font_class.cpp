@@ -1,5 +1,9 @@
 // font_class.cpp -- UFont: construction, loading and its remap table
 #include "font_class.h"
+#include "../core/app_memzero.h"
+#include "../core/array_add.h"
+#include "../core/array_add_zeroed.h"
+#include "../core/array_add_zeroed.h"
 
 // 0x110510: UFont::UFont
 UFont::UFont()
@@ -36,15 +40,30 @@ void UFont::Serialize(FArchive &Ar)
         IsRemapped = 0;
 }
 
-// 0x1108c0: FCharRemapTable::Rehash
-void FCharRemapTable::Rehash()
+// The remap table of a new font: empty, with eight hash values
+__declspec(noinline) FCharacterMap::FCharacterMap() : Hash(0), HashCount(8)
+{
+    Rehash();
+}
+
+// FCharacterMap::~FCharacterMap (versus-vd-110ca0), here for the link alone
+FCharacterMap::~FCharacterMap()
+{
+    if (Hash)
+        GMalloc->Free(Hash);
+    Hash = 0;
+    HashCount = 0;
+}
+
+// 0x1108c0: FCharacterMap::Rehash
+void FCharacterMap::Rehash()
 {
     INT *NewHash = new (L"HashMapHash") INT[HashCount];
     INT i;
     for (i = 0; i < HashCount; i++)
         NewHash[i] = -1;
     for (i = 0; i < Pairs.Num(); i++) {
-        FCharRemapPair &Pair = Pairs(i);
+        FPair &Pair = Pairs(i);
         INT iHash = Pair.Key & (HashCount - 1);
         Pair.HashNext = NewHash[iHash];
         NewHash[iHash] = i;
@@ -60,5 +79,5 @@ void Driver_font(void *Mem, UFont *Font, FArchive &Ar)
 {
     Escape(&GMalloc);
     Escape(new (Mem) UFont);
-    Escape(new (Mem) FCharRemapTable);
+    Escape(new (Mem) FCharacterMap);
 }

@@ -3,21 +3,9 @@
 // Compiled without /GL. Retail has such callers too, and one is enough to hold a function to the
 // ordinary member convention when everything else is generated at link time.
 
+#include "containers.h"
+
 typedef unsigned short TCHAR;
-
-class FString {
-public:
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator+=(const TCHAR *Str);
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-
-    void *Data;
-    int ArrayNum;
-    int ArrayMax;
-};
 
 void UseString(const FString &Other, const TCHAR *Text)
 {

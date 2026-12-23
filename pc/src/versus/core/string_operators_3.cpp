@@ -8,6 +8,8 @@
 
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "containers.h"
+#include "array_construct.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *, const TCHAR *);
@@ -17,34 +19,7 @@ template <class T> inline T Clamp(const T X, const T Min, const T Max)
     return X < Min ? Min : X < Max ? X : Max;
 }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() {}
-    FArray(INT InNum, INT ElementSize) : Data(0), ArrayNum(InNum), ArrayMax(InNum) { Realloc(ElementSize); }
-    INT Num() const { return ArrayNum; }
-    void Realloc(INT ElementSize);
-};
 TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT Max);
-
-class FString : public FArray
-{
-public:
-    FString(INT InCount, const TCHAR *InSrc);
-    ~FString();
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    INT Len() const { return Num() ? Num() - 1 : 0; }
-    UBOOL operator!=(const TCHAR *Other) const;
-    INT InStr(const TCHAR *SubStr, UBOOL Right) const;
-    INT InStr(const FString &SubStr, UBOOL Right) const { return InStr(*SubStr, Right); }
-    FString Left(INT Count) const;
-    FString Mid(INT Start, INT Count = 0x7fffffff) const;
-    UBOOL Split(const FString &InS, FString *LeftS, FString *RightS, UBOOL bRight) const;
-};
 
 // 0xf890 (another work item; defined so the link gives it retail's convention)
 INT FString::InStr(const TCHAR *SubStr, UBOOL Right) const
@@ -71,7 +46,7 @@ INT FString::InStr(const TCHAR *SubStr, UBOOL Right) const
 
 // 0x4af0 (another work item)
 FString::FString(INT InCount, const TCHAR *InSrc)
-:   FArray(InCount ? InCount + 1 : 0, sizeof(TCHAR))
+:   TArray<TCHAR>(InCount ? InCount + 1 : 0)
 {
     if (ArrayNum)
         appStrncpy((TCHAR *)Data, InSrc, InCount + 1);

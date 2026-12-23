@@ -1,26 +1,11 @@
-// Work item 0107: RVA 0xb0900.
+// beam_emitter_more.cpp -- UBeamEmitter::CleanUp
+
 #include "../build.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
 
-
-template <class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-// UMeshEmitter vtable slot 23 (0x9f9030); name of the slot not recovered.
+// The slot of the parent's CleanUp.
 class UMeshEmitter
 {
 public:
@@ -29,7 +14,7 @@ public:
     char unk_4[0x4c8];
 };
 
-// Derived class name not recovered; neutral name from the RVA.
+// guess: UBeamEmitter.
 class UnnamedEmitter_b0900 : public UMeshEmitter
 {
 public:

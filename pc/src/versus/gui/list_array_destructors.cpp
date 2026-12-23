@@ -6,29 +6,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
-
-class FArray {
-public:
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    void Remove(INT Index, INT Count);
-};
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
 
 // TArray::Remove
 template<class T> void TArray<T>::Remove(INT Index, INT Count)
@@ -37,16 +17,6 @@ template<class T> void TArray<T>::Remove(INT Index, INT Count)
         ((T *)Data)[i].~T();
     FArray::Remove(Index, Count, sizeof(T));
 }
-
-template<class T> class TArrayNoInit : public TArray<T> {
-public:
-    ~TArrayNoInit() {}
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    ~FString();
-};
 
 // GUI.GUI.GUIListElem
 struct FGUIListElem {

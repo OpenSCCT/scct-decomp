@@ -11,6 +11,11 @@
 #include "../core/memory_allocator.h"
 #include "../classes/object_globals.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_empty.h"
+#include "../core/array_remove.h"
+#include "../core/string_compare.h"
 
 extern "C" {
 __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -42,50 +47,6 @@ __declspec(noinline) inline DWORD appStrihash(const TCHAR *Data)
     return Hash;
 }
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack)
-    {
-        ArrayNum = 0;
-        if (ArrayMax != Slack) {
-            ArrayMax = Slack;
-            Realloc(ElementSize);
-        }
-    }
-    void Realloc(INT ElementSize);
-    INT Num() const { return ArrayNum; }
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    // 0x135970
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
-
 template <class T> TArray<T>::~TArray()
 {
     Remove(0, ArrayNum);
@@ -97,19 +58,6 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     INT Index = Array.FArray::Add(1, Size);
     return &Array(Index);
 }
-
-class FString : public FArray {
-public:
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    UBOOL operator==(const TCHAR *Other) const { return appStricmp(**this, Other) == 0; }
-    UBOOL operator==(const FString &Other) const { return appStricmp(**this, *Other) == 0; }
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-    FString Caps() const;
-    INT InStr(const TCHAR *SubStr, UBOOL Right = 0) const;
-};
 
 inline DWORD GetTypeHash(const TCHAR *S) { return appStrihash(S); }
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }

@@ -4,7 +4,7 @@
 //          in EBX, archive in EAX (tag string "operator<<(TArray)").
 //  0x85fd0 TArray<FUnnamedEntry_86010>::Empty(Slack), array in ESI.
 //  0x86010 FUnnamedEntry_86010::~FUnnamedEntry_86010, this on the stack.
-//  0x86060 operator<<(FArchive&, FUnnamedVec4_86060&), archive ESI, value EAX.
+//  0x86060 operator<<(FArchive&, FSphere&), archive ESI, value EAX.
 //  0x860d0 operator<<(FArchive&, FUnnamedPair_860d0&), archive ESI, value EDI.
 //  0x86170 FUnnamedEntry_86010 constructor, this in EAX.
 // Type names are neutral: nothing in the binary names these structs.
@@ -15,6 +15,8 @@
 #include "../math/core_math.h"
 #include "../math/vector_pair.h"
 #include "../core/sized_elements.h"
+#include "../core/containers.h"
+#include "../core/array_count.h"
 
 #pragma pack(push, 4)
 
@@ -23,35 +25,6 @@ class UObject;
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();                                  // 0x1ef20
-    void Realloc(INT ElementSize);              // 0x4600
-    void Empty(INT ElementSize, INT Slack);     // 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    ~TArray();
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack);
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    ~FString();
-};
 
 // RVA 0x85f30.
 FArchive &operator<<(FArchive &Ar, TArray<FElement16> &A)
@@ -67,7 +40,7 @@ FArchive &operator<<(FArchive &Ar, TArray<FElement16> &A)
                 return Ar;
         } else {
             if (A.ArrayNum) {
-                A.Realloc(sizeof(FElement16));
+                A.FArray::Realloc(sizeof(FElement16));
             } else {
                 A.ArrayNum = 0;
                 A.ArrayMax = 0;
@@ -106,7 +79,7 @@ template <> __declspec(noinline) void TArray<FUnnamedEntry_86010>::Empty(INT Sla
 }
 
 // RVA 0x86060.
-FArchive &operator<<(FArchive &Ar, FUnnamedVec4_86060 &V)
+FArchive &operator<<(FArchive &Ar, FSphere &V)
 {
     if (Ar.Ver() <= 61)
         return Ar << V.X << V.Y << V.Z;
@@ -202,7 +175,7 @@ void Driver_86010(TArray<FUnnamedEntry_86010> *A, INT i, INT j)
 FArchive &Driver_86060(FArchive &Ar, char *Owner)
 {
     FArchive &R = Ar << *(FUnnamedPair_860d0 *)(Owner + 0x28);
-    return R << *(FUnnamedVec4_86060 *)(Owner + 0x40);
+    return R << *(FSphere *)(Owner + 0x40);
 }
 void Driver_86170(FUnnamedEntry_86010 *E, FUnnamedEntry_86010 *F)
 {

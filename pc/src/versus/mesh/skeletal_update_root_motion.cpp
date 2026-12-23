@@ -115,7 +115,7 @@ void USkeletalMeshInstance::UpdateRootMotion(AActor *Owner, BYTE bLocked)
             RootPose.YSize = 0;
             if (Time <= 0.f)
                 Time = 0.f;
-            if (Motion->NumRootKeys > 0) {
+            if (Motion->RootTrack.KeyPos.Num() > 0) {
                 Motion->SampleRootTrack(Time, RootPose.Orientation, RootPose.Position, this, 1,
                                         Chan.bAnimBackwards, Chan.bAnimLoop);
             } else if (Linkup.BoneLinks(0) < 0) {
@@ -156,7 +156,7 @@ void USkeletalMeshInstance::UpdateRootMotion(AActor *Owner, BYTE bLocked)
             unk_280 = WorldCoords;
             RootLocation = WorldCoords.Origin;
             RootRotation = RootCoords.OrthoRotation();
-            if (!bLockRoot && Channels(0).AnimFrame >= Channels(0).LastFrame)
+            if (!bLockRoot && Channels(0).AnimFrame >= Channels(0).AnimLast)
                 Owner->VirtualSlot76();
         }
     }

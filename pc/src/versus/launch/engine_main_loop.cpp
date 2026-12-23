@@ -15,6 +15,11 @@
 #include "../core/output_device.h"
 #include "../core/windows_gdi_types.h"
 #include "../core/app_cycles.h"
+#include "../core/containers.h"
+#include "../core/array_realloc.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_add.h"
 
 #pragma pack(push, 4)
 typedef void *HANDLE;
@@ -47,68 +52,9 @@ inline INT DispatchMessageX(const MSG *Msg)
     return TCHAR_CALL_OS(DispatchMessageW(Msg), DispatchMessageA(Msg));
 }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Add(INT Count, INT ElementSize);              // 0x44e0
-    void Realloc(INT ElementSize)
-    {
-        if (Data == 0)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayMax = 0;
-        ArrayNum = 0;
-    }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    ~TArray()
-    {
-        INT Count = ArrayNum;
-        for (INT i = 0; i < Count; i++)
-            (&(*this)(i))->~T();
-        Remove(0, Count, sizeof(T));
-    }
-    INT Add(INT Count) { return FArray::Add(Count, sizeof(T)); }
-    INT AddOne()
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += 1) > ArrayMax)
-        {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            Realloc(sizeof(T));
-        }
-        return Index;
-    }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString(const TCHAR *In);                         // 0x46c0
-    ~FString();                                       // 0x48b0
-};
-
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
-    INT Index = Array.AddOne();
+    INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
 inline void operator delete(void *, void *) {}

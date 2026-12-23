@@ -19,6 +19,13 @@
 #include "../classes/object_globals.h"
 #include "../core/mem_cache.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../object/subsystem.h"
+#include "interactions.h"
+#include "../object/system_object.h"
+#include "../sound/audio_subsystem.h"
+#include "../service/matchmaking_subsystem.h"
+#include "../object/subsystem_construct.h"
 
 typedef unsigned __int64 QWORD;
 extern "C" void* memset(void* Dest, int Value, unsigned int Count);
@@ -39,19 +46,6 @@ template<class T> inline FArchive& operator<<(FArchive& Ar, T*& Res)
 
 inline void appFree(void* Original) { GMalloc->Free(Original); }
 inline void operator delete(void* Ptr) { appFree(Ptr); }
-
-class FString
-{
-public:
-    TCHAR* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    ~FString();                                    // RVA 0x48b0
-    const TCHAR* operator*() const;
-    static FString Printf(const TCHAR* Fmt, ...);  // RVA 0x11b20
-};
-extern const TCHAR GNullString[];                  // L"" (stand-in use only)
-inline const TCHAR* FString::operator*() const { return ArrayNum ? Data : GNullString; }
 
 extern DWORD GLogGate;                             // stand-in use only
 struct FUnnamedLogSettings { DWORD Field0; DWORD Flags; };
@@ -97,16 +91,6 @@ __declspec(noinline) UBOOL ParseCommand(const TCHAR** Stream, const TCHAR* Match
     else return 0;
 }
 
-class USubsystem : public UObject, public FExec
-{
-public:
-    virtual void VirtualSlot22();
-virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-};
-
 class UViewport : public UObject, public FOutputDevice
 {
 public:
@@ -138,18 +122,15 @@ virtual void Flush(UBOOL AllowPrecache);       // 0x5c
 // Client+0xa4. RVA 0x10fa00 (this in ESI, arguments on the stack).
 UBOOL UnnamedKeyHandler(INT Key, INT Unicode);
 void UnnamedKeyNotify(class UInteractionMaster* Master);
-class UInteractionMaster
+
+// UInteractionMaster::MasterProcessKeyType (versus-vd-10fa00): a body for the link alone
+__declspec(noinline) UBOOL UInteractionMaster::MasterProcessKeyType(EInputKey Key, TCHAR Unicode)
 {
-public:
-    INT Field0;
-    __declspec(noinline) UBOOL MasterProcessKeyType(INT Key, INT Unicode) // stand-in body
-    {
-        UnnamedKeyNotify(this);
-        Field0 = UnnamedKeyHandler(Key, Unicode);
-        UnnamedKeyNotify(this);
-        return Field0;
-    }
-};
+    UnnamedKeyNotify(this);
+    UBOOL Result = UnnamedKeyHandler(Key, Unicode);
+    UnnamedKeyNotify(this);
+    return Result;
+}
 
 void FArray_Remove(void* Array, INT Index, INT Count, INT ElementSize);
 extern const TCHAR GUnnamedCommand[];              // stand-in use only
@@ -181,7 +162,7 @@ __declspec(noinline) void FMemCache::CheckState()
 // object on the stack, which __stdcall imitates here.
 void __stdcall FMemCache_Flush(FMemCache* This, QWORD Id, DWORD Mask, UBOOL IgnoreLocked);
 
-extern USubsystem* GUnnamedSubsystem_946cc;        // retail 0x10c946cc
+extern USystem* GSys;        // retail 0x10c946cc
 
 // TArray<UObject*> (RVA 0x10bd60: RemoveItem, this in EDI).
 struct FObjectArray
@@ -237,17 +218,21 @@ public:
 };
 extern UnnamedSingleton_c8bbf8* GUnnamedSingleton_c8bbf8;
 
-class UGameEngine : public USubsystem
+class UGameEngine : public USubsystem, public FExec
 {
 public:
     UObject*    Cylinder;                          // 0x2c
     UClient*    Client;                            // 0x30
-    USubsystem* Field34;                           // 0x34
+    UAudioSubsystem* Audio;                        // 0x34
     UObject*    Field38;                           // 0x38
     DWORD       Field3C;                           // 0x3c
-    USubsystem* Field40;                           // 0x40
+    UMatchmakingSubsystem* Matchmaking;                       // 0x40
     UObject*    Field44;                           // 0x44
 
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
     virtual void Flush(UBOOL AllowPrecache);       // slot 27 (0x6c)
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();
@@ -261,10 +246,10 @@ public:
 // RVA 0x96b30
 void UGameEngine::ReleaseField34()
 {
-    if (Field34)
+    if (Audio)
     {
-        delete Field34;
-        Field34 = 0;
+        delete Audio;
+        Audio = 0;
     }
 }
 
@@ -272,7 +257,7 @@ void UGameEngine::ReleaseField34()
 void UGameEngine::Destroy()
 {
     GUnnamedEngineList.RemoveItem(this);
-    Field34 = 0;
+    Audio = 0;
     Client = 0;
     UnnamedShutdown_33390();
     GUnnamedGlobal_c8bbe0.Cleanup();
@@ -297,7 +282,7 @@ void UGameEngine::Flush(UBOOL AllowPrecache)
 void UGameEngine::Serialize(FArchive& Ar)
 {
     UObject::Serialize(Ar);
-    Ar << Cylinder << Client << Field34 << Field38 << Field40 << Field44;
+    Ar << Cylinder << Client << Audio << Field38 << Matchmaking << Field44;
 }
 
 // RVA 0x96cb0 (near match: retail materialises Valid with a branch,
@@ -305,7 +290,7 @@ void UGameEngine::Serialize(FArchive& Ar)
 // other instruction matches, shifted by those 4 bytes).
 UBOOL UGameEngine::Exec(const TCHAR* Cmd, FOutputDevice& Ar)
 {
-    if (GUnnamedSubsystem_946cc && GUnnamedSubsystem_946cc->Exec(Cmd, Ar))
+    if (GSys && GSys->Exec(Cmd, Ar))
         return 1;
     if (UObject::StaticExec(Cmd, Ar))
         return 1;
@@ -315,9 +300,9 @@ UBOOL UGameEngine::Exec(const TCHAR* Cmd, FOutputDevice& Ar)
         return 1;
     if (Client && Client->Exec(Cmd, Ar))
         return 1;
-    if (Field34 && Field34->Exec(Cmd, Ar))
+    if (Audio && Audio->Exec(Cmd, Ar))
         return 1;
-    if (Field40 && Field40->Exec(Cmd, Ar))
+    if (Matchmaking && Matchmaking->Exec(Cmd, Ar))
         return 1;
     if (GUnnamedSingleton_c8bbf8 && GUnnamedSingleton_c8bbf8->Exec(Cmd, Ar))
         return 1;
@@ -348,7 +333,7 @@ UBOOL UGameEngine::Key(UViewport* Viewport, INT Key, INT Unicode)
         return 0;
     UInteractionMaster* Master = Client->InteractionMaster;
     if (Master)
-        return Master->MasterProcessKeyType(Key, Unicode);
+        return Master->MasterProcessKeyType((EInputKey)Key, Unicode);
     return 0;
 }
 
@@ -366,7 +351,7 @@ INT Driver_96cb0(UGameEngine* E, const TCHAR* Cmd, FOutputDevice* Ar, UViewport*
     Escape(&GUnnamedSingleton_c8bbf8);
     Escape(&GIsRunning);
     Escape(&GExec);
-    Escape(&GUnnamedSubsystem_946cc);
+    Escape(&GSys);
     E->Destroy();
     E->Flush(0);
     INT R = ((FExec*)E)->Exec(Cmd, *Ar);

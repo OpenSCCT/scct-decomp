@@ -7,7 +7,8 @@
 
 extern INT GClientLinkSink;
 
-// FAKEMATCH: the original is the constructor at 0x171520, which this only stands for: only its signature and what it can throw matter here.
+// FAKEMATCH: the original is the constructor at 0x171520, which this only stands for: only its
+// signature and what it can throw matter here.
 __declspec(noinline) FUbiClient::FUbiClient(UGameServiceSubsystem *InOwner)
     : Pinger(0), MaxPlayers((INT)GMalloc->Malloc(sizeof(INT), L"new"))
 {
@@ -17,24 +18,24 @@ __declspec(noinline) FUbiClient::FUbiClient(UGameServiceSubsystem *InOwner)
     QueryRoom = 0;
     AddressDriver = 0;
     CurrentLobby = -1;
-    Room.GroupId = -1;
-    Stats.Friend = -1;
-    Stats.unk_8[0] = -1;
-    Stats.unk_8[1] = -1;
-    Stats.unk_38[0] = -1;
-    Stats.unk_38[1] = -1;
-    Stats.unk_38[2] = -1;
-    Stats.Invite = -1;
-    Room.unk_4 = -1;
     Room.RoomId = -1;
+    Stats.Friend = -1;
+    Stats.FriendRoom.Room = -1;
+    Stats.FriendRoom.Group = -1;
+    Stats.InviteRoom.Room = -1;
+    Stats.InviteRoom.Group = -1;
+    Stats.InviteRoom.Lobby = -1;
+    Stats.Invite = -1;
+    Room.GroupId = -1;
+    Room.LobbyId = -1;
     Room.LadderGame = -1;
     LadderTeam = 0;
     LadderGameMode = 0;
     unk_cd0 = 0;
-    unk_1578 = 0;
-    State = 0;
-    LoginState = 0;
-    unk_159c = 0;
+    ConnectStartTime = 0;
+    State = UBISTATE_None;
+    LoginState = LOGIN_None;
+    LogonPurpose = LOGONFOR_Playing;
     GClientLinkSink++;
 }
 
@@ -56,7 +57,7 @@ __declspec(noinline) BYTE FUbiClient::StartAddressService()
 // FUbiClient::RequestMatchInfo
 __declspec(noinline) BYTE FUbiClient::RequestMatchInfo(const ANSICHAR *Address, _WORD Port)
 {
-    LoginState = LoginState != 0 ? 3 : 1;
+    LoginState = LoginState != LOGIN_None ? LOGIN_ToServer : LOGIN_ToRouter;
     strncpy(Room.HostAddress.Text, Address, 0x81);
     Room.HostAddress.Port = Port;
     return 1;

@@ -6,18 +6,9 @@
 #define VERSUS_CLASSES_GUI_ARRAY_OWNERS_H
 
 #include "../core/member_array_types.h"
-
-// The array and string members of a script class. The class object gives them their values. The
-// compiler writes the destructor.
-template<class T> class TArrayNoInit : public TArray<T> {
-public:
-    TArrayNoInit();
-};
-
-class FStringNoInit : public FString {
-public:
-    FStringNoInit();
-};
+#include "../core/containers.h"
+#include "../core/string_no_init.h"
+#include "../engine/interactions.h"
 
 class UGUIComponent;
 class UGUIFont;
@@ -58,11 +49,6 @@ public:
 };
 
 // Its destructor is at RVA 0xab4c0.
-class UBaseGUIController : public UObject {
-public:
-    virtual ~UBaseGUIController();
-    BYTE unk_28[0xc50 - 0x28];
-};
 
 class UGUIController : public UBaseGUIController {
 public:

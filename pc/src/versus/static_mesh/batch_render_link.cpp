@@ -1,8 +1,7 @@
-// batch_render_link.cpp -- what drawing the static mesh batches calls, as link
-// context. Never a unit of its own.
+// batch_render_link.cpp -- what drawing the static mesh batches calls, as link context.
 #include "batch_render.h"
 
-// 0x14b370 (static_mesh/static_mesh_batch_constructor.cpp), which retail leaves out of line
+// FStaticMeshBatchSortedIndexBuffer::FStaticMeshBatchSortedIndexBuffer
 __declspec(noinline)
 FStaticMeshBatchSortedIndexBuffer::FStaticMeshBatchSortedIndexBuffer(FStaticMeshBatch *InBatch,
                                                                      INT *InElementIndices,

@@ -8,18 +8,9 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 typedef unsigned __int64 QWORD;
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FString();
-    FString &operator=(const FString &Other);
-};
 
 struct FStateFrame {
     BYTE unk_0[0x1c];

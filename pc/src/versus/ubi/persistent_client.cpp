@@ -50,8 +50,8 @@ bool ServiceClient::ReadPersistentStored( unsigned char* Result, int* Error, int
 }
 
 // ServiceClient::ReadPersistentData: the result, the request and the data of the current answer.
-bool ServiceClient::ReadPersistentData( unsigned char* Result, int* Error, int* RequestId, char* Data,
-    int* Size )
+bool ServiceClient::ReadPersistentData( unsigned char* Result, int* Error, int* RequestId,
+    char* Data, int* Size )
 {
     clDataList Values;
     clDataList Fields;
@@ -68,7 +68,7 @@ bool ServiceClient::ReadPersistentData( unsigned char* Result, int* Error, int* 
     if ( !Values.GetNumber( RequestId, 2 ) ) {
         return false;
     }
-    if ( *Result == ResultOk && *Size != 0 ) {
+    if ( *Result == MESSAGE_SUCCESS && *Size != 0 ) {
         if ( !Fields.GetBytes( Data, *Size, 0 ) ) {
             return false;
         }

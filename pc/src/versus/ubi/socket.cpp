@@ -1,7 +1,269 @@
 // socket.cpp -- the socket wrapper of the ubi.com online library
+
 #include "socket.h"
 #include <string.h>
 #include "statics.h"
+#include <stdio.h>
+
+#include "host_address.h"
+
+// The ranges no host on the public network has.
+static AddressRange ReservedRanges[] = {
+    AddressRange( "0.0.0.0", 7 ),
+    AddressRange( "2.0.0.0", 8 ),
+    AddressRange( "5.0.0.0", 8 ),
+    AddressRange( "10.0.0.0", 8 ),
+    AddressRange( "23.0.0.0", 8 ),
+    AddressRange( "27.0.0.0", 8 ),
+    AddressRange( "31.0.0.0", 8 ),
+    AddressRange( "69.0.0.0", 8 ),
+    AddressRange( "70.0.0.0", 7 ),
+    AddressRange( "72.0.0.0", 5 ),
+    AddressRange( "82.0.0.0", 7 ),
+    AddressRange( "84.0.0.0", 6 ),
+    AddressRange( "88.0.0.0", 5 ),
+    AddressRange( "96.0.0.0", 3 ),
+    AddressRange( "127.0.0.0", 8 ),
+    AddressRange( "128.0.0.0", 16 ),
+    AddressRange( "128.66.0.0", 16 ),
+    AddressRange( "169.254.0.0", 16 ),
+    AddressRange( "172.16.0.0", 12 ),
+    AddressRange( "191.255.0.0", 16 ),
+    AddressRange( "192.0.0.0", 19 ),
+    AddressRange( "192.0.48.0", 20 ),
+    AddressRange( "192.0.64.0", 18 ),
+    AddressRange( "192.0.128.0", 17 ),
+    AddressRange( "192.168.0.0", 16 ),
+    AddressRange( "197.0.0.0", 8 ),
+    AddressRange( "201.0.0.0", 8 ),
+    AddressRange( "204.152.64.0", 23 ),
+    AddressRange( "224.0.0.0", 3 )
+};
+
+// IsInRange: whether an address starts with the same bits as another.
+bool __stdcall IsInRange( in_addr Address, AddressRange Range )
+{
+    unsigned long Mask = 0;
+
+    for ( int i = Range.Bits; i > 0; i-- ) {
+        Mask |= 1 << ( 32 - i );
+    }
+    Mask = htonl( Mask );
+    return ( Range.Address & Mask ) == ( Address.s_addr & Mask ) ? true : false;
+}
+
+enum { LoopbackAddress = 0x100007f };           // 127.0.0.1 in network order
+
+// GetLocalAddress: writes the address and the mask of one of this host's interfaces.
+// Kind picks interfaces with a reserved or a public address; Index counts the matching ones.
+// guess: the source stepped the counter by hand on both ways round the loop.
+bool __stdcall GetLocalAddress( char* Address, char* Netmask, int Kind, int Index )
+{
+    bool bFound = true;
+    INTERFACE_INFO Interfaces[32];
+    in_addr Local;
+    in_addr Mask;
+    SOCKET Socket = socket( AF_INET, SOCK_DGRAM, 0 );
+
+    if ( Socket == INVALID_SOCKET ) {
+        return false;
+    }
+
+    unsigned long Bytes = 0;
+
+    if ( WSAIoctl( Socket, SIO_GET_INTERFACE_LIST, 0, 0, Interfaces, sizeof( Interfaces ), &Bytes,
+            0, 0 ) == 0 ) {
+        int Count = Bytes / sizeof( INTERFACE_INFO );
+        int i = 0;
+
+        while ( i < Count ) {
+            Local = Interfaces[i].iiAddress.AddressIn.sin_addr;
+            Mask = Interfaces[i].iiNetmask.AddressIn.sin_addr;
+            if ( Local.s_addr != LoopbackAddress && Local.s_addr != 0 ) {
+                bool bReserved = false;
+
+                for ( int j = 0; j < sizeof( ReservedRanges ) / sizeof( ReservedRanges[0] ); j++ ) {
+                    if ( IsInRange( Local, ReservedRanges[j] ) ) {
+                        bReserved = true;
+                        break;
+                    }
+                }
+                switch ( Kind ) {
+                case ReservedAddress:
+                    if ( bReserved != true ) {
+                        goto Next;
+                    }
+                    break;
+                case PublicAddress:
+                    if ( bReserved != false ) {
+                        goto Next;
+                    }
+                    break;
+                }
+                if ( Index == 0 ) {
+                    break;
+                }
+                Index--;
+                i++;
+                continue;
+            }
+        Next:
+            i++;
+        }
+        if ( i >= Count ) {
+            bFound = false;
+        }
+    } else {
+        bFound = false;
+    }
+    closesocket( Socket );
+    if ( bFound ) {
+        const unsigned char* Part = (const unsigned char*)&Local;
+        const unsigned char* MaskPart = (const unsigned char*)&Mask;
+
+        sprintf( Address, "%d.%d.%d.%d", Part[0], Part[1], Part[2], Part[3] );
+        sprintf( Netmask, "%d.%d.%d.%d", MaskPart[0], MaskPart[1], MaskPart[2], MaskPart[3] );
+        return true;
+    }
+    return false;
+}
+
+enum { SOCKETS_VERSION = 2 };
+enum { INADDR_NONE = 0xffffffff };
+
+// The address of the host StartSockets was given, 0 when it was given none. The name is invented.
+
+// StartSockets: starts Windows sockets and looks up the address of this host.
+bool __stdcall StartSockets( const char* HostName )
+{
+    WSADATA Data;
+
+    if ( WSAStartup( SOCKETS_VERSION, &Data ) != 0 ) {
+        return false;
+    }
+    if ( HostName != 0 && strcmp( HostName, "" ) != 0 ) {
+        hostent* Host = gethostbyname( HostName );
+
+        if ( Host != 0 ) {
+            GHostAddress = *(unsigned long*)Host->h_addr_list[0];
+            return true;
+        }
+    } else {
+        GHostAddress = 0;
+        return true;
+    }
+    return false;
+}
+
+// ParseAddress: the address a text spells, 0 when it spells none.
+unsigned long __stdcall ParseAddress( const char* Text )
+{
+    unsigned long Address = inet_addr( Text );
+
+    return Address != INADDR_NONE ? Address : 0;
+}
+
+// MakeSocketAddress: fills in a socket address; the address of this host stands in for none.
+bool __stdcall MakeSocketAddress( unsigned int HostAddress, unsigned short Port,
+    sockaddr_in* Address )
+{
+    memset( Address, 0, sizeof( *Address ) );
+    Address->sin_family = AF_INET;
+    Address->sin_port = htons( Port );
+    Address->sin_addr.s_addr = HostAddress != 0 ? HostAddress : GHostAddress;
+    return true;
+}
+
+// The three functions share a file because the compiler uses what it knows of the first two in
+// the callers. The names of the functions are invented; those of Windows sockets are public.
+
+// GetAddressFamily: the address family of a version of the internet protocol.
+// guess: both known versions use the family of version 4.
+void __stdcall GetAddressFamily( char Version, char* Family )
+{
+    if ( Version > 0 && Version <= 2 ) {
+        *Family = AF_INET;
+    }
+}
+
+// NewSocketAddress: makes a socket address for a host, or for this one when none is named.
+bool __stdcall NewSocketAddress( char Version, const char* HostName, unsigned short Port,
+    sockaddr_in** Address, int* Size )
+{
+    GetAddressFamily( Version, &Version );
+    if ( HostName == 0 ) {
+        *Size = sizeof( sockaddr_in );
+        *Address = (sockaddr_in*)UbiAllocate( sizeof( sockaddr_in ) );
+        memset( *Address, 0, sizeof( sockaddr_in ) );
+        ( *Address )->sin_addr.s_addr = GHostAddress;
+        ( *Address )->sin_family = Version;
+        ( *Address )->sin_port = htons( Port );
+        return true;
+    }
+    *Size = sizeof( sockaddr_in );
+    *Address = (sockaddr_in*)UbiAllocate( sizeof( sockaddr_in ) );
+    memset( *Address, 0, sizeof( sockaddr_in ) );
+    ( *Address )->sin_family = Version;
+    ( *Address )->sin_port = htons( Port );
+
+    hostent* Host = gethostbyname( HostName );
+
+    if ( Host != 0 ) {
+        ( *Address )->sin_addr.s_addr = *(unsigned long*)Host->h_addr_list[0];
+        return true;
+    }
+    UbiRelease( *Address );
+    return false;
+}
+
+// UbiSocket::SendTo
+int UbiSocket::SendTo( const char* Data, int Size, const char* Name, unsigned short Port )
+{
+    sockaddr_in* Peer = 0;
+    int PeerSize;
+    int Sent;
+
+    if ( NewSocketAddress( SocketKind, Name, Port, &Peer, &PeerSize ) ) {
+        Sent = sendto( Handle, Data, Size, 0, (sockaddr*)Peer, PeerSize );
+        if ( Sent == SOCKET_ERROR ) {
+            UbiRelease( Peer );
+            Error = WSAGetLastError();
+        } else {
+            UbiRelease( Peer );
+            Error = 0;
+        }
+    } else {
+        Error = WSAGetLastError();
+        Sent = SOCKET_ERROR;
+    }
+    return Sent;
+}
+
+// UbiSocket::UbiSocket
+UbiSocket::UbiSocket()
+    : Handle( INVALID_SOCKET )
+    , Error( 0 )
+    , SocketKind( None )
+{
+}
+
+// ResolveAddress: looks up the address of a host, which may be written as an address.
+bool __stdcall ResolveAddress( const char* HostName, unsigned int* Address )
+{
+    hostent* Host = gethostbyname( HostName );
+
+    if ( Host != 0 ) {
+        char Text[129];
+        in_addr Found;
+
+        Found.s_addr = *(unsigned long*)Host->h_addr_list[0];
+        strncpy( Text, inet_ntoa( Found ), sizeof( Text ) );
+        *Address = inet_addr( Text );
+        return true;
+    }
+    *Address = inet_addr( HostName );
+    return *Address != -1 ? true : false;
+}
 
 // guess: fills in a socket address. Recorded by address.
 bool __stdcall MakeSocketAddress( unsigned int HostAddress, unsigned short Port,

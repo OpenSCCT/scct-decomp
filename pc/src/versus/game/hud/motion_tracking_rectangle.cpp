@@ -1,29 +1,6 @@
 // motion_tracking_rectangle.cpp -- the rectangles the motion tracking vision draws
 #include "../mission/mission_types.h"
-
-// A rectangle on the screen. The names are invented.
-struct FMotionRectangle {
-    FLOAT MinX, MaxX;
-    FLOAT MinY, MaxY;
-
-    FMotionRectangle(FLOAT X1, FLOAT X2, FLOAT Y1, FLOAT Y2)
-    {
-        if (X1 > X2) {
-            MinX = X2;
-            MaxX = X1;
-        } else {
-            MinX = X1;
-            MaxX = X2;
-        }
-        if (Y1 > Y2) {
-            MinY = Y2;
-            MaxY = Y1;
-        } else {
-            MinY = Y1;
-            MaxY = Y2;
-        }
-    }
-};
+#include "motion_rectangle.h"
 
 // The rectangles of a viewport. The names are invented.
 class FMotionRectangles : public TArray<FMotionRectangle> {

@@ -143,7 +143,7 @@ __declspec(noinline) INT FStaticMeshBatch::AddElement(AActor *Actor, INT Section
     Element.MaxVertexIndex =
         Element.MinVertexIndex - Section.MinVertexIndex + Section.MaxVertexIndex;
 
-    INT ElementIndex = Elements.Add(1, sizeof(FStaticMeshBatchElement));
+    INT ElementIndex = Elements.FArray::Add(1, sizeof(FStaticMeshBatchElement));
     Elements(ElementIndex) = Element;
     Indices.Size += Section.NumPrimitives * 3 * sizeof(_WORD);
     Vertices.Size += (Section.MaxVertexIndex - Section.MinVertexIndex + 1) * Vertices.Stride;

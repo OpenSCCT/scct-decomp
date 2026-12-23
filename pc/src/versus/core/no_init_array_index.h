@@ -7,9 +7,4 @@
 
 #include "../static_mesh/static_mesh_arrays.h"
 
-template<class T> class TArrayNoInit : public TArray<T> {
-public:
-    T &operator()(INT Index) { return TArray<T>::operator()(Index); }
-};
-
 #endif

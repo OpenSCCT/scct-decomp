@@ -95,7 +95,7 @@ struct FZoneProperties {
 
 class UModel : public UPrimitive {
 public:
-    BYTE unk_28[0x54 - 0x28];
+    class UPolys *Polys;
     TArray<FBspNode> Nodes;
     BYTE unk_60[0x94 - 0x60];
     TArray<FBspSurf> Surfs;

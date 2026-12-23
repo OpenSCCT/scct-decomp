@@ -7,25 +7,18 @@
 
 extern "C" char* __cdecl strncpy( char* To, const char* From, unsigned int Count );
 
-// ServiceProxy::ServiceProxy: recorded, like the destructor, from ubi/group_manager.cpp and
-// repeated here. The exception states and the stack of FailServer show that the compiler had seen
+// ServiceProxy::ServiceProxy: like the destructor the same as in group_manager.cpp. The exception states and the stack of FailServer show that the compiler had seen
 // functions like them before, but none that makes a clDataList.
 ServiceProxy::ServiceProxy( CConnection* InRouter, clProxyHandler* InHandler, const char* InName,
-    const char* InPassword )
+    const char* InVersion )
 {
     Router = InRouter;
     Handler = InHandler;
     LastMember = 0;
     strncpy( Name, InName, 15 );
     Name[15] = 0;
-    strncpy( Password, InPassword, 32 );
-    Password[32] = 0;
-}
-
-// ServiceProxy::~ServiceProxy
-ServiceProxy::~ServiceProxy()
-{
-    Clear();
+    strncpy( Version, InVersion, 32 );
+    Version[32] = 0;
 }
 
 // ServiceProxy::FailServer: marks a server as not connected and answers every message that waits
@@ -55,9 +48,9 @@ bool ServiceProxy::FailServer( unsigned short Id, int Error )
             ( *It )->Data->GetNumber( &Request, 0 );
             Reply.Add( Request );
             Reply.Add( Details );
-            Data.Add( ResultFailed );
+            Data.Add( MESSAGE_FAILURE );
             Data.Add( Reply );
-            Queue( QueueIncoming, Server, MessageService, Data );
+            Queue( QueueIncoming, Server, MESSAGE_SERVICE, Data );
             if ( ( *It )->Data != 0 ) {
                 delete ( *It )->Data;
             }

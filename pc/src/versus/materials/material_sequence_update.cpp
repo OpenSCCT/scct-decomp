@@ -38,7 +38,7 @@ public:
     INT Add(INT Count, INT ElementSize);    // the engine's FArray::Add
     INT AddItem(UObject **const &Pointer)
     {
-        INT Index = Add(1, sizeof(UObject **));
+        INT Index = FArray::Add(1, sizeof(UObject **));
         ((UObject ***)Data)[Index] = Pointer;
         return Index;
     }

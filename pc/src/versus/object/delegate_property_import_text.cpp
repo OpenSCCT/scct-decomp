@@ -16,6 +16,9 @@
 #include "field_iterator.h"
 #include "../classes/object_globals.h"
 #include "field.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
+#include "../core/array_pop.h"
 
 enum { INDEX_NONE = -1 };
 enum { CPF_Transient = 0x2000, CPF_Config = 0x4000 };
@@ -24,30 +27,6 @@ class UClass;
 class UStruct;
 class UProperty;
 class UObjectProperty;
-
-class FArray
-{
-public:
-	void* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	INT Add( INT Count, INT ElementSize );
-	void Remove( INT Index, INT Count, INT ElementSize );
-	INT Num() const { return ArrayNum; }
-};
-template<class T> class TArray : public FArray
-{
-public:
-	T& operator()( INT i ) { return ((T*)Data)[i]; }
-	INT Add( INT Count = 1 ) { return FArray::Add( Count, sizeof(T) ); }
-	void Remove( INT Index, INT Count = 1 ) { FArray::Remove( Index, Count, sizeof(T) ); }
-	T Pop()
-	{
-		T Result = ((T*)Data)[ArrayNum - 1];
-		Remove( ArrayNum - 1 );
-		return Result;
-	}
-};
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCHAR* B );
 inline TCHAR appToUpper( TCHAR c ) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
@@ -348,7 +327,6 @@ __declspec(noinline) UObject* UObject::StaticFindObject( UClass* ObjectClass, UO
 	}
 	return 0;
 }
-
 
 // ---------------------------------------------------------------------------
 // UDelegateProperty (UnProp.cpp).

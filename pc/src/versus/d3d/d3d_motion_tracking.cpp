@@ -291,7 +291,7 @@ void FD3DRenderInterface::DrawMotionTracking(INT SizeX, INT SizeY)
             RenDev->Direct3DDevice8->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, Vertices,
                 sizeof(FMotionVertex));
         }
-        Viewport->MotionRects.Empty(4);
+        Viewport->MotionRects.FArray::Empty(sizeof(FPlane), 4);
     }
 
     if (RenDev->LevelOfAnisotropy > 1) {

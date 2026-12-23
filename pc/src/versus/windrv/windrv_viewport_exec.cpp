@@ -5,6 +5,7 @@
 inline INT appAtoi(const TCHAR *Text) { return _wtoi(Text); }
 inline const TCHAR *appStrchr(const TCHAR *Text, INT Find) { return wcschr(Text, Find); }
 
+// Clamp
 template <class T> inline T Clamp(const T Value, const T Low, const T High)
 {
     return Value < Low ? Low : Value > High ? High : Value;

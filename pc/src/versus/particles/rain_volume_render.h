@@ -9,6 +9,8 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../render/render_globals.h"
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -92,32 +94,6 @@ struct FBox {
     FBox() {}
     FBox(const FVector &InMin, const FVector &InMax);
     FBox &operator+=(const FVector &Other);
-};
-
-class FArray {
-public:
-    INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T *GetData() { return (T *)Data; }
-    T &operator()(INT i) { return GetData()[i]; }
-    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
 };
 
 class UMaterial;

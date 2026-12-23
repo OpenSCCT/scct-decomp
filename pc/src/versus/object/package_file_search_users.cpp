@@ -5,18 +5,7 @@
 // the unit of that file depends on this one.
 #include "../build.h"
 #include "../../unreal_types.h"
-
-class FArray {
-public:
-    ~FArray();
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray();
-};
-
-class FString;
+#include "../core/containers.h"
 
 void DestroyStorage(FArray *Array) { Array->~FArray(); }
 void DestroyText(TArray<TCHAR> *Array) { Array->~TArray(); }

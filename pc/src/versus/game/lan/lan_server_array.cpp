@@ -3,31 +3,10 @@
 #include "../../build.h"
 #include "../../../unreal_types.h"
 #include "../../core/memory_allocator.h"
-
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-// A dynamic array of T.
-template<class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
-};
+#include "../../core/containers.h"
+#include "../../core/array_free.h"
+#include "../../core/array_destroy.h"
+#include "../../core/array_remove.h"
 
 // One server a client link has heard of; game/lan/lan_links.h names its members.
 struct FLanServer {

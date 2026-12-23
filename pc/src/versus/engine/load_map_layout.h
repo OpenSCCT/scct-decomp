@@ -19,6 +19,14 @@
 #include "../core/windows_system_types.h"
 #include "engine_globals.h"
 #include "../core/mem_cache.h"
+#include "../core/containers.h"
+#include "../core/string_no_init.h"
+#include "../core/array_free.h"
+#include "../core/array_empty.h"
+#include "../core/array_shrink.h"
+#include "../core/array_destroy.h"
+#include "../core/array_add_item.h"
+#include "../core/array_shrink_items.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -48,105 +56,41 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    // Drops the items; keeps memory for Slack new ones.
-    void Empty(INT ElementSize, INT Slack)
-    {
-        ArrayNum = 0;
-        if (Slack) {
-            if (ArrayMax != Slack) {
-                ArrayMax = Slack;
-                if (!Data)
-                    Data = GMalloc->Malloc(ElementSize * Slack, L"FArray::Empty");
-                else
-                    Data = GMalloc->Realloc(Data, ElementSize * Slack, L"FArray");
-            }
-        } else if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    void Shrink(INT ElementSize)
-    {
-        if (ArrayMax != ArrayNum) {
-            ArrayMax = ArrayNum;
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-    }
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
 // Whether the items of an array need their destructor called; names invented.
 template <class T> struct TArrayItem {
     enum { HasDestructor = 0 };
 };
 
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    TArray &operator=(const TArray &Other);
+template <class T> inline void TArray<T>::Empty(INT Slack)
+{
+    if (TArrayItem<T>::HasDestructor)
+        for (INT i = 0; i < ArrayNum; i++)
+            (&(*this)(i))->~T();
+    FArray::Empty(sizeof(T), Slack);
+}
 
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-    void Remove(INT Index, INT Count = 1)
-    {
-        if (TArrayItem<T>::HasDestructor)
-            for (INT i = Index; i < Index + Count; i++)
-                (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    void Shrink() { FArray::Shrink(sizeof(T)); }
-    void Empty(INT Slack = 0)
-    {
-        if (TArrayItem<T>::HasDestructor)
-            for (INT i = 0; i < ArrayNum; i++)
-                (&(*this)(i))->~T();
-        FArray::Empty(sizeof(T), Slack);
-    }
-};
+template <class T> inline void TArray<T>::Remove(INT Index, INT Count)
+{
+    if (TArrayItem<T>::HasDestructor)
+        for (INT i = Index; i < Index + Count; i++)
+            (&(*this)(i))->~T();
+    FArray::Remove(Index, Count, sizeof(T));
+}
+
+inline FString::~FString()
+{
+    TArray<TCHAR>::Empty(0);
+}
 
 #include "../core/name_table.h"
 #include "../core/output_device.h"
 #include "../core/debug_log.h"
 #include "../math/core_math.h"
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString() { Empty(); }
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Other);
-    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
-    FString Right(INT Count) const;
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-};
+#include "../object/field.h"
+#include "../actor/actor_types.h"
+#include "url.h"
+#include "../net/network_notify.h"
+#include "../sound/audio_subsystem.h"
 
 // FAKEMATCH: the original is a plain FString. The link that built the game called its destructor
 // (0x48b0) here and expanded it for the string before it; this class makes the first a call.
@@ -159,22 +103,6 @@ class FOptionsText : public FString {
 public:
     FOptionsText(const TCHAR *In);
     ~FOptionsText();
-};
-
-// The string members of a script class: the class object constructs them.
-class FStringNoInit : public FString {
-public:
-    FStringNoInit() {}
-    FStringNoInit &operator=(const FString &Other)
-    {
-        FString::operator=(Other);
-        return *this;
-    }
-    FStringNoInit &operator=(const TCHAR *Other)
-    {
-        FString::operator=(Other);
-        return *this;
-    }
 };
 
 template <> struct TArrayItem<FString> {
@@ -199,7 +127,7 @@ public:
     }
     void Empty()
     {
-        Pairs.Empty();
+        Pairs.Empty(0);
         HashCount = 8;
         Rehash();
     }
@@ -235,13 +163,6 @@ inline const TCHAR *GetLocalizedPackageName(FName Package)
             return Entry->Filename;
     return *Package;
 }
-
-struct FPointRegion {
-    class AZoneInfo *Zone;
-    INT              iLeaf;
-    INT              ZoneNumber;
-};
-
 
 class FArchive {
 public:
@@ -297,87 +218,8 @@ struct FStateFrame {
 };
 #pragma pack(pop)
 
-class UObject {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual ~UObject();
-    virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result = 0);  // +0x10
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void InitExecution();   // +0x38
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-
-    UObject *GetOuter() const { return Outer; }
-    FName GetFName() const { return Name; }
-    const TCHAR *GetFullName() const;
-    const TCHAR *GetName() const { return *Name; }
-    DWORD GetFlags() const { return ObjectFlags; }
-    void SetFlags(DWORD NewFlags) { ObjectFlags |= NewFlags; }
-    void ClearFlags(DWORD OldFlags) { ObjectFlags &= ~OldFlags; }
-    inline UBOOL IsA(UClass *SomeBase) const;
-    // Whether the object lies inside another one.
-    UBOOL IsIn(UObject *SomeOuter) const
-    {
-        for (UObject *It = GetOuter(); It; It = It->GetOuter())
-            if (It == SomeOuter)
-                return 1;
-        return SomeOuter == 0;
-    }
-    // Whether the state the object is in lets it receive this event.
-    UBOOL IsProbing(FName ProbeName);
-    UFunction *FindFunctionChecked(FName InName, UBOOL Global = 0);
-
-    static UObject *StaticFindObject(UClass *ObjectClass, UObject *InOuter, FName PackageName,
-                                     FName GroupName, FName ObjectName, UBOOL ExactClass);
-    static UObject *StaticLoadObject(UClass *ObjectClass, UObject *InOuter, FName PackageName,
-                                     FName GroupName, FName ObjectName, const TCHAR *Filename,
-                                     DWORD LoadFlags, UPackageMap *Sandbox);
-    static void SafeLoadError(DWORD LoadFlags, const TCHAR *Error, const TCHAR *Format, ...);
-    static UClass *StaticLoadClass(UClass *BaseClass, UObject *InOuter, FName PackageName,
-                                   FName GroupName, FName ObjectName, const TCHAR *Filename,
-                                   DWORD LoadFlags, UPackageMap *Sandbox);
-    static ULinkerLoad *GetPackageLinker(UObject *InOuter, const TCHAR *InFilename, DWORD LoadFlags,
-                                         UPackageMap *Sandbox, FGuid *CompatibleGuid,
-                                         UBOOL *VersionMismatch, const TCHAR *Referencer);
-    static void ResetLoaders(UObject *InOuter, UBOOL DynamicOnly, UBOOL ForceLazyLoad);
-    static void BeginLoad();
-    static void EndLoad();
-    static void SerializeRootSet(FArchive &Ar, DWORD KeepFlags, DWORD RequiredFlags);
-    static void PurgeGarbage();
-    static void CollectGarbage(DWORD KeepFlags);
-
-    INT          Index;
-    UObject     *HashNext;
-    FStateFrame *StateFrame;
-    ULinkerLoad *Linker;
-    INT          LinkerIndex;
-    UObject     *Outer;
-    DWORD        ObjectFlags;
-    FName        Name;
-    UClass      *Class;
-
-    static TArray<UObject *>     GObjObjects;
-    static TArray<ULinkerLoad *> GObjLoaders;
-    static INT                   GObjBeginLoadCount;
-};
-
 // Whether an event reaches the object: events without a probe bit always do (0x40450).
-inline UBOOL UObject::IsProbing(FName ProbeName)
+inline UBOOL UObject::IsProbing(FName ProbeName) const
 {
     if (ProbeName.GetIndex() < NAME_ProbeFirst || ProbeName.GetIndex() >= NAME_ProbeEnd)
         return 1;
@@ -405,12 +247,6 @@ inline void UObject::CollectGarbage(DWORD KeepFlags)
 void CompactObjectTable();
 UBOOL SavePackage(UObject *InOuter, UObject *Base, DWORD TopLevelFlags, const TCHAR *Filename,
                   FOutputDevice *Error, ULinkerLoad *Conform);
-
-class UField : public UObject {
-public:
-    UField *SuperField;             // +0x28
-    UField *Next;                   // +0x2c
-};
 
 class UStruct : public UField {
 public:
@@ -619,6 +455,15 @@ public:
     void eventDetailChange() { ProcessEvent(FindFunctionChecked(NAME_DetailChange), 0); }
 };
 
+// UObject::IsIn
+inline UBOOL UObject::IsIn(UObject *SomeOuter) const
+{
+    for (UObject *It = GetOuter(); It; It = It->GetOuter())
+        if (It == SomeOuter)
+            return 1;
+    return SomeOuter == 0;
+}
+
 // A floor of the map that the spectator camera snaps to.
 struct FSnapCameraFloorStruct {
     FLOAT           FloorZ;
@@ -644,20 +489,6 @@ public:
     UPlayer *Player;                // +0x4a4
 };
 
-// The address of a level: protocol://host:port/map?option#portal
-struct FURL {
-    UBOOL HasOption(const TCHAR *Test) const;
-    const TCHAR *GetOption(const TCHAR *Match, const TCHAR *Default) const;
-
-    FString         Protocol;       // +0x00
-    FString         Host;           // +0x0c
-    INT             Port;           // +0x18
-    FString         Map;            // +0x1c
-    TArray<FString> Op;             // +0x28
-    FString         Portal;         // +0x34
-    INT             Valid;          // +0x40
-};
-
 // The owner of a player controller: a viewport or a connection.
 class UPlayer : public UObject, public FOutputDevice, public FExec {
 public:
@@ -668,11 +499,6 @@ class UNetConnection : public UPlayer {
 public:
     BYTE         unk_34[0xb4 - 0x34];
     UPackageMap *PackageMap;        // +0xb4
-};
-
-class FNetworkNotify {
-public:
-    virtual void VirtualSlot0();
 };
 
 class UNetDriver : public UObject {
@@ -922,57 +748,6 @@ public:
     TArray<UViewport *> Viewports;          // +0x2c
 };
 
-class UAudioSubsystem : public UObject, public FExec {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void SetViewport(UViewport *Viewport);              // +0x60
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void PlayMusic(class USound *Song, INT unk_2);      // +0x7c, name inferred
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual UViewport *GetViewport();                           // +0xc4
-    virtual void CleanUp();                                     // +0xc8: called around a load
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
-    virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
-    virtual void SetMap(FString Map);                           // +0x100, name inferred
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
-    virtual void Mute();                                        // +0x110: called when it is ready
-};
-
 // What the engine keeps at +0x44.
 class UEnginePart_44 : public UObject {
 public:
@@ -1063,7 +838,7 @@ class FStatGraph {
 public:
     void Reset()
     {
-        Lines.Empty();
+        Lines.Empty(0);
         LineNameMap.Empty();
     }
 

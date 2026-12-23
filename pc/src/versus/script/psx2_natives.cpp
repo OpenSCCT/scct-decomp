@@ -16,6 +16,7 @@
 #include "../../unreal_types.h"
 #include "../object/property_globals.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 #define RESULT_DECL void *const Result
 
@@ -24,15 +25,6 @@ struct FFrame;
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FString();
-};
 
 struct FFrame {
     void *VfTable;

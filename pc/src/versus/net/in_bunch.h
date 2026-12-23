@@ -6,24 +6,9 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
+#include "../core/containers.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
-
-class FArray {
-public:
-    FArray(INT InNum, INT ElementSize);
-    ~FArray();
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray(const TArray &Other);
-    ~TArray();
-};
 
 class FBitReader : public FArchive {
 public:

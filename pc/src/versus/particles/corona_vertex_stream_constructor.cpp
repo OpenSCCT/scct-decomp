@@ -1,7 +1,7 @@
 // corona_vertex_stream_constructor.cpp -- the constructor of a corona's vertex stream
-//
 // particles/corona_render.h has the same class with the constructor in the class body, for the code
-// that expands it. This copy is the one the link left out of line.
+// that expands it.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../object/cache_ids.h"

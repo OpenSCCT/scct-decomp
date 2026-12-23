@@ -1,5 +1,4 @@
 // skeletal_lod_types.h -- a skeletal mesh's levels of detail and bone lists in a package
-//
 // Class names not marked otherwise are placeholders: only the sizes and the order in which the
 // members are archived are known.
 #ifndef VERSUS_MESH_SKELETAL_LOD_TYPES_H

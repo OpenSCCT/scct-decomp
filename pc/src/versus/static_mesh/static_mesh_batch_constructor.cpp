@@ -4,6 +4,7 @@
 #include "../render/render_streams.h"
 #include "../math/core_math.h"
 #include "../object/cache_ids.h"
+#include "static_mesh_records.h"
 
 enum ECacheIDBase { CID_RenderData = 0xe1 };
 inline unsigned __int64 MakeCacheID(ECacheIDBase Base)
@@ -12,16 +13,6 @@ inline unsigned __int64 MakeCacheID(ECacheIDBase Base)
 }
 
 #pragma pack(push, 4)
-struct FStaticMeshSection {
-    INT   unk_00;
-    UBOOL IsStrip;
-    _WORD FirstIndex;
-    _WORD MinVertexIndex;
-    _WORD MaxVertexIndex;
-    _WORD NumTriangles;
-    _WORD NumPrimitives;
-    _WORD unk_12;
-};
 
 class UStaticMesh {
 public:
@@ -36,15 +27,6 @@ public:
 };
 
 class FStaticMeshBatch;
-
-struct FStaticMeshBatchElement {
-    AActor *Actor;
-    INT     SectionIndex;
-    INT     FirstIndex;
-    INT     NumPrimitives;
-    _WORD   MinVertexIndex;
-    _WORD   MaxVertexIndex;
-};
 
 class FStaticMeshBatchVertexStream : public FVertexStream {
 public:

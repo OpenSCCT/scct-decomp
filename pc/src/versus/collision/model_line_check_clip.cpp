@@ -1,9 +1,10 @@
-// w4_item_0076.cpp -- Versus work item 0076 (RVA 0x142480)
+// model_line_check_clip.cpp -- UModel: clipping a line to the nodes of the BSP
 
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 
+// FBoxPushOut
 inline FLOAT FBoxPushOut(const FVector &Normal, const FVector &Size)
 {
     FLOAT X = Normal.X * Size.X;
@@ -15,8 +16,7 @@ inline FLOAT FBoxPushOut(const FVector &Normal, const FVector &Size)
     return X + Y + Z;
 }
 
-// Neutral name for the collision clip state at RVA 0x142480 (no symbol in retail).
-struct FCollisionClip_142480 {
+struct FModelLineHullCheck {
     BYTE unk_0[0x4c];
     FVector Extent;         // 0x4c
     BYTE unk_58[0x8];
@@ -30,11 +30,11 @@ struct FCollisionClip_142480 {
     BYTE unk_5e8[0x8];
     INT HitItem;            // 0x5f0
 
-    UBOOL Clip(const FPlane &Plane, INT Item);
+    UBOOL ClipPlane(const FPlane &Plane, INT Item);
 };
 
-// FCollisionClip_142480::Clip (RVA 0x142480)
-UBOOL FCollisionClip_142480::Clip(const FPlane &Plane, INT Item)
+// FModelLineHullCheck::ClipPlane
+UBOOL FModelLineHullCheck::ClipPlane(const FPlane &Plane, INT Item)
 {
     FLOAT PushOut = FBoxPushOut(Plane, Extent);
     FLOAT StartDist = Plane.PlaneDot(Start);
@@ -76,14 +76,14 @@ UBOOL FCollisionClip_142480::Clip(const FPlane &Plane, INT Item)
     return 0;
 }
 
-// Scaffolding for the LTCG link, not part of the unit.
-UBOOL Driver_142480(FCollisionClip_142480 *Check, const FPlane *Planes, INT Count, INT Item)
+// Scaffolding for the link, not part of the unit.
+UBOOL Driver_142480(FModelLineHullCheck *Check, const FPlane *Planes, INT Count, INT Item)
 {
     for (INT i = 0; i < Count; i++) {
-        if (!Check->Clip(Planes[i], Item))
+        if (!Check->ClipPlane(Planes[i], Item))
             return 0;
     }
-    if (!Check->Clip(Planes[0], -1))
+    if (!Check->ClipPlane(Planes[0], -1))
         return 0;
     return 1;
 }

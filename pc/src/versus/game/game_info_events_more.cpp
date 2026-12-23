@@ -11,6 +11,7 @@
 #include "../core/unknown.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 #pragma pack(push, 4)
 
@@ -18,23 +19,6 @@ typedef unsigned __int64 QWORD;
 
 struct FGuid;
 class UFunction;
-
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-class FString : public FArray
-{
-public:
-    FString() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
-    ~FString();
-    FString &operator=(const FString &Other);
-};
 
 struct FStateFrame
 {

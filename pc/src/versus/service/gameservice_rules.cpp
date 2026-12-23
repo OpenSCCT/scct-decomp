@@ -45,7 +45,7 @@ public:
 void UGameServiceSubsystem::SendLadderStats()
 {
     FExpandedNumbers Data;
-    Data.Empty(sizeof(INT), 32);
+    Data.FArray::Empty(sizeof(INT), 32);
     Data.AddFirstItem(GameInfo->GameMode - GM_DiskHunt);
     INT Players = 0;
     for (INT i = 0; i < GameInfo->PRIArray.Num(); i++)
@@ -67,7 +67,7 @@ void UGameServiceSubsystem::SendLadderStats()
     ALevelInfo *Info = unk_3923c0->Level->GetLevelInfo();
     INT Flags = GameInfo->Revenge | GameInfo->allowVoiceChat << 1 | GameInfo->bRandomMap << 2
                 | GameInfo->GameWithRanking << 3 | GameInfo->bAlternateMode << 4
-                | Client->MatchInfo.unk_d4 << 5
+                | Client->MatchInfo.bTutorMode << 5
                 | (Info->NetMode == NM_DedicatedServer ? 0x40 : 0);
     Data.AddItem(Flags);
     Data.AddItem(Client->Standings[0].Level);
@@ -80,7 +80,7 @@ void UGameServiceSubsystem::SendLadderStats()
     Data.AddItem(Mercs->iNBGadgets);
     INT Id = SendGroup(&Data(0), Data.Num(), GROUP_Rules);
     if (Id) {
-        unk_94 = Id;
+        SessionQuery = Id;
         Client->AddGroupRequest(Id, GROUP_Rules, Data);
     }
 }

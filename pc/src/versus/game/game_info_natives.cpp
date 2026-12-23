@@ -4,16 +4,15 @@
 #include "../core/memory_allocator.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_destroy_plain.h"
+#include "../core/array_free.h"
+#include "../core/string_in_str.h"
 
 #pragma pack(push, 4)
 
-extern "C" __declspec(dllimport) const TCHAR *__cdecl wcsstr(const TCHAR *String, const TCHAR *Find);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsncpy(TCHAR *Dest, const TCHAR *Src, unsigned int Count);
-
-inline const TCHAR *appStrstr(const TCHAR *String, const TCHAR *Find)
-{
-    return wcsstr(String, Find);
-}
 
 inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
 {
@@ -29,67 +28,6 @@ template<class T> inline T Clamp(T X, T Min, T Max)
 
 // Writable .data literals in retail Versus
 extern const TCHAR GEmptyString[];        // 0x10c92310: L""
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray()
-        : Data(0)
-        , ArrayNum(0)
-        , ArrayMax(0)
-    {
-    }
-
-    FArray(INT InNum, INT ElementSize)
-        : ArrayNum(InNum)
-        , ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-};
-
-class FString : protected FArray
-{
-public:
-    FString() {}
-    FString(const TCHAR *In);
-    // Out-of-line in retail Core (0x4af0); noinline keeps LTCG from folding it into FString::Left.
-    __declspec(noinline) FString(INT InCount, const TCHAR *InSrc);
-    ~FString();
-
-    FString &operator=(const FString &Other);
-    FString &operator+=(const TCHAR *Str);
-    FString &operator+=(const FString &Str)
-    {
-        return operator+=(*Str);
-    }
-
-    const TCHAR *operator*() const
-    {
-        return ArrayNum ? (const TCHAR *)Data : L"";
-    }
-
-    INT Len() const
-    {
-        return ArrayNum ? ArrayNum - 1 : 0;
-    }
-
-    FString Left(INT Count) const;
-    FString Right(INT Count) const;
-
-    INT InStr(const TCHAR *SubStr) const
-    {
-        const TCHAR *Tmp = appStrstr(**this, SubStr);
-        return Tmp ? (INT)(Tmp - **this) : -1;
-    }
-};
 
 class UStruct;
 struct FFrame;
@@ -192,8 +130,8 @@ void AGameInfo::execParseKillMessage(FFrame &Stack, void *const Result)
 
 // Core string operations used by execParseKillMessage and the script string intrinsics.
 // RVA 0x4af0
-FString::FString(INT InCount, const TCHAR *InSrc)
-    : FArray(InCount ? InCount + 1 : 0, sizeof(TCHAR))
+__declspec(noinline) FString::FString(INT InCount, const TCHAR *InSrc)
+    : TArray<TCHAR>(InCount ? InCount + 1 : 0)
 {
     if (ArrayNum)
         appStrncpy((TCHAR *)Data, InSrc, InCount + 1);

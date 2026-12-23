@@ -1,6 +1,4 @@
 // batch_link.cpp -- what filling a static mesh batch calls, as link context
-//
-// Never a unit of its own.
 #include "batch_streams.h"
 
 FDynamicActor *CreateDynamicActor(AActor *Actor);

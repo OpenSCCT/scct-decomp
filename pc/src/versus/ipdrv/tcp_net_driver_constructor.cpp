@@ -1,5 +1,6 @@
 // tcp_net_driver_constructor.cpp -- how the object system builds IpDrv.TcpNetDriver
 #include "ipdrv_net_classes.h"
+#include "../object/subsystem_construct.h"
 
 // UTcpNetDriver::InternalConstructor
 void UTcpNetDriver::InternalConstructor(void *X)

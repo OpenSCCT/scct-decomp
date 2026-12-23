@@ -3,19 +3,7 @@
 // Not a recorded source. The unit is versus-vd-a7d70, whose file names the class otherwise. The
 // unwind code of the UNetConnection constructor calls this destructor.
 #include "../engine/viewport_classes.h"
-
-class FURL {
-public:
-    ~FURL();
-
-    FString Protocol;
-    FString Host;
-    INT Port;
-    FString Map;
-    TArray<FString> Op;
-    FString Portal;
-    INT Valid;
-};
+#include "../engine/url.h"
 
 // FURL::~FURL
 FURL::~FURL() {}

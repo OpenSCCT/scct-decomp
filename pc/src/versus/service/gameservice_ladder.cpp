@@ -1,7 +1,6 @@
 // gameservice_ladder.cpp -- the game service's questions about the ladder
 #include "gameservice.h"
 
-#define TEXT_LADDER_FAILED 0xa9
 
 static const ANSICHAR GAME_NAME[] = "SPLINTERCELL3PCADVERS";
 
@@ -51,7 +50,7 @@ void UGameServiceSubsystem::LadderSta_GetPlayersInfo(TArray<FGsLadderInfo> &Ladd
 {
     INT Count = LadderInfos.Num();
     if (Count == 0) {
-        NotifyStatEvent(TEXT_LADDER_FAILED);
+        NotifyStatEvent(EVTGS_STAT_REQUESTFAILED);
     } else {
         const ANSICHAR **Names = (const ANSICHAR **)GMalloc->Malloc(Count * sizeof(ANSICHAR *),
                                                                     L"GAMESERVICE");
@@ -71,7 +70,7 @@ void UGameServiceSubsystem::LadderSta_GetPlayersInfo(TArray<FGsLadderInfo> &Ladd
         GMalloc->Free(Names);
         GMalloc->Free(Buffers);
         if (!Id)
-            NotifyStatEvent(TEXT_LADDER_FAILED);
+            NotifyStatEvent(EVTGS_STAT_REQUESTFAILED);
         else
             Client->AddLadderRequest(Id, &LadderInfos, Client->LadderTeam, Client->LadderGameMode);
     }
@@ -88,7 +87,7 @@ void UGameServiceSubsystem::LadderSta_GetNumBlockInfo(TArray<FGsLadderInfo> &Lad
     SetLadderColumns(Client->LadderTeam);
     INT Id = Client->UnkFunc_10b3cc90();
     if (!Id) {
-        NotifyStatEvent(TEXT_LADDER_FAILED);
+        NotifyStatEvent(EVTGS_STAT_REQUESTFAILED);
         return;
     }
     Client->AddLadderRequest(Id, &LadderInfos, Client->LadderTeam, Client->LadderGameMode);
@@ -105,10 +104,49 @@ void UGameServiceSubsystem::LadderSta_GetPlayerBlockInfo(TArray<FGsLadderInfo> &
     SetLadderColumns(Client->LadderTeam);
     INT Id = Client->UnkFunc_10b3cc90();
     if (!Id) {
-        NotifyStatEvent(TEXT_LADDER_FAILED);
+        NotifyStatEvent(EVTGS_STAT_REQUESTFAILED);
         return;
     }
     Client->AddLadderRequest(Id, &LadderInfos, Client->LadderTeam, Client->LadderGameMode);
+}
+
+// UGameServiceSubsystem::LadderDyn_GetPlayerScore
+INT UGameServiceSubsystem::LadderDyn_GetPlayerScore(INT Team, INT GameMode)
+{
+    return Client->Standings[GameMode].GetScore(Team);
+}
+
+// UGameServiceSubsystem::LadderDyn_GetPlayerLevel: 1 while the level is not known.
+INT UGameServiceSubsystem::LadderDyn_GetPlayerLevel(INT Team, INT GameMode)
+{
+    INT Level = Client->Standings[GameMode].Level;
+    if (Level == -1)
+        Level = 1;
+    return Level;
+}
+
+// UGameServiceSubsystem::LadderDyn_GetPlayersCount
+INT UGameServiceSubsystem::LadderDyn_GetPlayersCount(INT GameMode)
+{
+    return Client->Standings[GameMode].NumPlayers;
+}
+
+// UGameServiceSubsystem::LadderDyn_GetPlayerFinishedGamesRatio
+INT UGameServiceSubsystem::LadderDyn_GetPlayerFinishedGamesRatio()
+{
+    return Client->GetFinishedPercent();
+}
+
+// UGameServiceSubsystem::Ladder_SetOptions
+void UGameServiceSubsystem::Ladder_SetOptions(INT Team, INT GameMode)
+{
+    Client->SetLadder(Team, GameMode);
+}
+
+// UGameServiceSubsystem::LadderSta_GetPlayersCount
+INT UGameServiceSubsystem::LadderSta_GetPlayersCount(INT GameMode)
+{
+    return Client->LadderSizes[GameMode];
 }
 
 // Scaffolding for the link, not part of the unit.

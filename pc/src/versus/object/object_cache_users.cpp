@@ -2,18 +2,8 @@
 //
 // Compiled without link-time code generation, as other retail objects that destroy strings and
 // arrays are, so the destructors keep their ordinary convention.
-class FArray {
-public:
-    ~FArray();
-};
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-};
-class FString {
-public:
-    ~FString();
-};
+#include "../core/containers.h"
+
 class FInlineString {
 public:
     ~FInlineString();

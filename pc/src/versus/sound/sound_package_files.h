@@ -12,6 +12,9 @@
 #include "../core/windows_critical_section.h"
 #include "../core/name.h"
 #include "../engine/engine_globals.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
+#include "../core/array_empty_all.h"
 
 typedef void *HANDLE;
 typedef int BOOL;
@@ -106,34 +109,25 @@ vorbis_info *ov_info(OggVorbis_File *File, int Link);
 float ov_time_total(OggVorbis_File *File, int Link);
 }
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
+// Appends like FString::operator+=, but the program has no copy of these outside their callers.
+inline void Append(FString &String, const TCHAR *Text)
+{
+    if (*Text) {
+        if (String.ArrayNum) {
+            INT Index = String.ArrayNum - 1;
+            String.Add(appStrlen(Text));
+            appStrcpy(&String(Index), Text);
+        } else {
+            String.Add(appStrlen(Text) + 1);
+            appStrcpy(&String(0), Text);
         }
     }
-};
+}
+inline void Append(FString &String, const FString &Other)
+{
+    if (Other.ArrayNum)
+        Append(String, &Other(0));
+}
 
 #include "../core/name_table.h"
 #include "../object/object.h"
@@ -143,37 +137,6 @@ inline void *operator new(unsigned int Size, FArray *Array)
     INT Index = Array->Add(1, Size);
     return (BYTE *)Array->Data + Index * Size;
 }
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const TCHAR *In);
-    FString(const FString &Other);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator+=(const TCHAR *Text);
-    // Appends like operator+=, but the program has no copy of these outside their callers.
-    void Append(const TCHAR *Text)
-    {
-        if (*Text) {
-            if (ArrayNum) {
-                INT Index = ArrayNum - 1;
-                Add(appStrlen(Text));
-                appStrcpy(&(*this)(Index), Text);
-            } else {
-                Add(appStrlen(Text) + 1);
-                appStrcpy(&(*this)(0), Text);
-            }
-        }
-    }
-    void Append(const FString &Other)
-    {
-        if (Other.ArrayNum)
-            Append(&Other(0));
-    }
-    FString operator+(const TCHAR *Text) const;
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 // The object classes, as far as these functions use them.
 class UClass;

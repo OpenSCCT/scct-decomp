@@ -16,70 +16,25 @@
 #include "../math/core_math.h"
 #include "triangle.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../core/array_empty_all.h"
+#include "../core/lazy_array.h"
+#include "../level/primitive.h"
+#include "static_mesh_records.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);         // 0x40a0
 
 extern const TCHAR ArrayConstructorTag[];                       // L"Farray::protectedcstor"
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, ArrayConstructorTag);
-    }
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                        // 0x44e0
-    void Empty(INT ElementSize, INT Slack);                     // 0x4550
-    void Realloc(INT ElementSize);                              // 0x4600
-    void Remove(INT Index, INT Count, INT ElementSize);         // 0x119c0
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    TArray(const TArray &Other);
-    ~TArray();
-
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    const T &operator()(INT Index) const { return static_cast<const T *>(Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count = 1);
-    void Empty(INT Slack);
-
-    // Drops the elements and their storage.
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-
-    TArray &operator=(const TArray &Other)
-    {
-        FArray::Empty(sizeof(T), Other.ArrayNum);
-        FArray::Add(Other.ArrayNum, sizeof(T));
-        appMemcpy(Data, Other.Data, Other.ArrayNum * sizeof(T));
-        return *this;
-    }
-};
+template<class T> inline TArray<T> &TArray<T>::operator=(const TArray &Other)
+{
+    FArray::Empty(sizeof(T), Other.ArrayNum);
+    FArray::Add(Other.ArrayNum, sizeof(T));
+    appMemcpy(Data, Other.Data, Other.ArrayNum * sizeof(T));
+    return *this;
+}
 
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
@@ -144,40 +99,12 @@ public:
     }
 };
 
-// An array read from its package only when it is needed.
-class FLazyLoader {
-public:
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-
-    FArchive *SavedAr;
-    INT SavedPos;
-};
-
-template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {
-public:
-    virtual void Load();
-    virtual void Unload();
-};
-
 FArchive &operator<<(FArchive &Ar, FBox &Box);                  // 0x860d0
 FArchive &operator<<(FArchive &Ar, FSphere &Sphere);            // 0x86060
 FArchive &operator<<(FArchive &Ar, FCoords &Coords);            // 0xc2d50
 
 class AActor;
 class UMaterial;
-
-class UPrimitive : public UObject {
-public:
-    virtual void Serialize(FArchive &Ar)
-    {
-        UObject::Serialize(Ar);
-        Ar << BoundingBox << BoundingSphere;
-    }
-
-    FBox BoundingBox;                                           // 0x28
-    FSphere BoundingSphere;                                     // 0x40
-};
 
 // The engine packs its structures to four bytes.
 #pragma pack(push, 4)
@@ -188,11 +115,6 @@ inline unsigned __int64 MakeCacheId(DWORD Kind)
 {
     return GCacheIdCounter++ * 0x100 + Kind;
 }
-
-struct FStaticMeshVertex {
-    FVector Position;
-    FVector Normal;
-};
 
 class FStaticMeshVertexStream {
 public:
@@ -240,34 +162,6 @@ public:
     INT Revision;
 };
 
-struct FStaticMeshSection {
-    UObject *LegacyMaterial;
-    UBOOL IsStrip;
-    _WORD FirstIndex;
-    _WORD MinVertexIndex;
-    _WORD MaxVertexIndex;
-    _WORD NumTriangles;
-    _WORD NumPrimitives;
-    _WORD LegacyFirstIndex;
-
-    FStaticMeshSection()
-    {
-        LegacyMaterial = 0;
-        IsStrip = 0;
-        NumPrimitives = 0;
-        NumTriangles = 0;
-        FirstIndex = 0;
-        MaxVertexIndex = 0xffff;
-        MinVertexIndex = 0xffff;
-    }
-};
-
-struct FStaticMeshMaterial {
-    UMaterial *Material;
-    UBOOL EnableCollision;
-    INT unk_8;
-};
-
 struct FStaticMeshLightInfo {
     AActor *LightActor;
     TArray<BYTE> VisibilityBits;
@@ -275,35 +169,6 @@ struct FStaticMeshLightInfo {
 
     FStaticMeshLightInfo();                                     // 0xcd0e0
     ~FStaticMeshLightInfo();                                    // 0xa4770
-};
-
-// Packages before version 166 keep a triangle and its plane together.
-struct FLegacyCollisionTriangle {
-    FPlane Plane;
-    SWORD VertexIndices[3];
-    SWORD MaterialIndex;
-};
-
-// A collision triangle: the corners' vertices and the material.
-struct FStaticMeshCollisionTriangle {
-    SWORD VertexIndices[3];
-    SWORD MaterialIndex;
-
-    FStaticMeshCollisionTriangle() {}
-    FStaticMeshCollisionTriangle(const FLegacyCollisionTriangle &Old)
-    {
-        VertexIndices[0] = Old.VertexIndices[0];
-        VertexIndices[1] = Old.VertexIndices[1];
-        VertexIndices[2] = Old.VertexIndices[2];
-        MaterialIndex = Old.MaterialIndex;
-    }
-};
-
-struct FStaticMeshCollisionNode {
-    SWORD TriangleIndex;
-    SWORD CoplanarNode;
-    SWORD Children[2];
-    DWORD PackedBox;
 };
 
 // The boxes of collision nodes read from old packages, until they are packed into the nodes.

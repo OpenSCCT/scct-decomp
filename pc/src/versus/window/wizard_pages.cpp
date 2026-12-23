@@ -36,6 +36,7 @@ WWizardPage::WWizardPage(const TCHAR *InText, INT InControlId, WWindow *InOwner)
 {
 }
 
+// Button_SetCheck
 inline void Button_SetCheck(WButton &Button, INT Check)
 {
     SendMessageX(Button, BM_SETCHECK, Check, 0);

@@ -4,33 +4,16 @@
 #include "../core/core_globals.h"
 #include "../core/name.h"
 #include "../classes/object_globals.h"
+#include "../core/containers.h"
+#include "../core/array_destroy.h"
+#include "../core/array_add.h"
+#include "../core/array_remove.h"
 
 class UClass;
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    INT Add()
-    {
-        INT Index = ArrayNum;
-        if (++ArrayNum > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            Realloc(sizeof(T));
-        }
-        return Index;
-    }
-};
 
 #include "../core/name_table.h"
 #include "../core/feedback_context.h"
 #include "object.h"
-
-class FString : public TArray<TCHAR> {
-public:
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 typedef char *va_list;
 #define va_start(List, Last) (List = (va_list)&Last + sizeof(Last))

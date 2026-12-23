@@ -4,7 +4,7 @@
 #include "../core/name.h"
 #include "../object/stock_class_objects.h"
 #include "../object/field.h"
-
+#include "../core/containers.h"
 
 enum ECppProperty { EC_CppProperty };
 
@@ -28,16 +28,6 @@ public:
 
     UProperty(ECppProperty, INT InOffset, FName InCategory, DWORD InFlags);
     virtual ~UProperty();
-};
-
-template <class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
 };
 
 // ---------------------------------------------------------------------------

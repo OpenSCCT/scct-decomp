@@ -3,26 +3,14 @@
 // list at owner+0x40b4. The class name is neutral.
 #include "shader_lists.h"
 #include "../core/memory_allocator.h"
+#include "../core/array_add.h"
+#include "../core/array_free.h"
 
 struct UnnamedOwner_6a790
 {
     char unk_0[0x40b4];
     UnnamedRecord_6a790 *Records;       // +0x40b4: list head
 };
-
-// FArray::Add, the function at RVA 0x118f0. The compiler expands it here.
-inline INT FArray::Add(INT Count, INT ElementSize)
-{
-    INT Index = ArrayNum;
-    if ((ArrayNum += Count) > ArrayMax) {
-        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-        if (Data == 0)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    return Index;
-}
 
 UnnamedRecord_6a790::UnnamedRecord_6a790(UnnamedOwner_6a790 *InOwner, const FShaderDeclaration &InDeclaration)
 {

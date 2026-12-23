@@ -1,5 +1,4 @@
 // trail_emitter_indices.cpp -- the indices of a trail emitter's ribbons
-//
 // The name of the buffer class is invented: its vtable is at 0x10c04950.
 #include "sprite_emitter_fill.h"
 #include "trail_emitter_types.h"

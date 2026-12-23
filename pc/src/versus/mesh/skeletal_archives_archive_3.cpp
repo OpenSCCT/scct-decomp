@@ -13,29 +13,12 @@
 #include "../core/archive.h"
 #include "../core/core_globals.h"
 #include "../classes/object_globals.h"
+#include "../core/containers.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
+#include "../core/lazy_array.h"
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FLazyLoader;
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
-    void Realloc(INT ElementSize);                          // RVA 0x4600
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
-};
 
 // A simple array with only Data and Num (neutral name, as in 0x11a70).
 class FSArray
@@ -46,16 +29,6 @@ public:
     void Realloc(INT ElementSize);                          // RVA 0x11a70
 };
 template <class T> class TSArray : public FSArray {};
-
-class FLazyLoader
-{
-public:
-    virtual void Load();
-    FArchive *SavedAr;
-    INT SavedPos;
-};
-
-template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {};
 
 template <class T> __declspec(noinline) FArchive &operator<<(FArchive &Ar, TLazyArray<T> &This)
 {
@@ -173,7 +146,7 @@ FArchive &operator<<(FArchive &Ar, TArray<FUnnamedStruct_c26a0> &A)
         Ar << AR_INDEX(NewNum);
         A.Empty(NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << A(A.Add(1, sizeof(FUnnamedStruct_c26a0)));
+            Ar << A(A.FArray::Add(1, sizeof(FUnnamedStruct_c26a0)));
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)

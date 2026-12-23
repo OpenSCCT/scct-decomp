@@ -5,18 +5,10 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../core/archive.h"
+#include "../core/containers.h"
 
 enum { CPF_Native = 0x1000, CPF_NeedCtorLink = 0x400000 };
 enum { PPF_Delimited = 2 };
-
-template<class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
-};
 
 #include "../core/name_table.h"
 #include "field.h"

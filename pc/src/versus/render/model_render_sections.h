@@ -11,6 +11,11 @@
 #include "../core/memory_allocator.h"
 #include "../object/cache_ids.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_add.h"
+#include "../core/array_empty_all.h"
+#include "../level/model_vertex.h"
+#include "../level/primitive.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -19,48 +24,6 @@ enum { INDEX_NONE = -1 };
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT Value) { return (INT)floor(Value); }
-
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (Data == 0)
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-            else
-                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-        return Index;
-    }
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Empty()
-    {
-        for (INT i = 0; i < ArrayNum; i++)
-            (&(*this)(i))->~T();
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
 
 // Constructs an element at the end of an array.
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
@@ -73,40 +36,6 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
 template <class T> class TTransArray : public TArray<T> {
 public:
     UObject *Owner;
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V.X, V.Y, V.Z), W(InW) {}
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FPlane TransformFPlane(const FPlane &P) const;
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FMatrix Matrix() const;
 };
 
 // Facts about the machine.
@@ -178,10 +107,6 @@ struct FBspSurf {
     BYTE unk_20[0x2c - 0x20];
 };
 
-struct FVert {
-    SWORD pVertex;
-};
-
 struct FLightMap {
     BYTE unk_0[0x8];
     INT iTexture;
@@ -239,11 +164,6 @@ public:
     FByteArray unk_30;
 };
 #pragma pack(pop)
-
-class UPrimitive : public UObject {
-public:
-    BYTE unk_28[0x50 - 0x28];
-};
 
 class UModel : public UPrimitive {
 public:

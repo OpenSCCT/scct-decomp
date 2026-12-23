@@ -1,16 +1,7 @@
 // progress_bar.cpp -- UGUIProgressBar::Draw
-//
-// Member names and offsets are those the script packages record for GUI.GUIProgressBar.
 #include "script_layout.h"
 
 enum { STY_Normal = 1 };
-
-// The characters of a string. FString::operator* of the header would place its own L"" among the
-// unpooled literals of this file. The name is invented.
-inline const TCHAR *TextOf(const FString &String)
-{
-    return String.Num() ? (const TCHAR *)String.Data : L"";
-}
 
 // GUI.GUIProgressBar
 class UGUIProgressBar : public UGUIComponent {
@@ -59,7 +50,7 @@ void UGUIProgressBar::Draw(UCanvas *Canvas)
         if (MenuFont)
             Canvas->Font = MenuFont->eventGetFont(Canvas->SizeX);
         Canvas->DrawTextJustified(CaptionAlign, Left, Top, Left + TextWidth, Top + Height,
-                                  TextOf(Caption));
+                                  *Caption);
         Left += TextWidth;
         Width -= TextWidth;
     }
@@ -78,7 +69,7 @@ void UGUIProgressBar::Draw(UCanvas *Canvas)
         else
             Text = FString::Printf(L"%0.0f", High);
         Canvas->DrawTextJustified(ValueRightAlign, Left + Width - TextWidth, Top, Left + Width,
-                                  Top + Height, TextOf(Text));
+                                  Top + Height, *Text);
         Width -= TextWidth;
     }
 

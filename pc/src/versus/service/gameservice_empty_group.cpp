@@ -1,7 +1,6 @@
 // gameservice_empty_group.cpp -- a group of statistics without players
 #include "gameservice.h"
 
-#define LOGON_EVENT_FAILED 1
 
 // UGameServiceSubsystem::SendEmptyGroup
 void UGameServiceSubsystem::SendEmptyGroup()
@@ -11,7 +10,7 @@ void UGameServiceSubsystem::SendEmptyGroup()
         TArray<INT> Data;
         Client->AddGroupRequest(Id, 4, Data);
     } else {
-        NotifyLogonEvent(LOGON_EVENT_FAILED);
+        NotifyLogonEvent(EVTLIVE_LOGON_LOGGEDIN);
     }
 }
 

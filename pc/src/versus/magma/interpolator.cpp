@@ -1,9 +1,12 @@
+// interpolator.cpp -- the values between two keys of a timeline
+
 #include "interpolator.h"
 #include <math.h>
 
 extern "C" void *allocate_engine_buffer(unsigned int Bytes, const TCHAR *Tag);
 extern "C" void release_engine_buffer(void *Pointer);
 
+// MgmInterpolator::MgmInterpolator
 MgmInterpolator::MgmInterpolator()
     : SampleCount(0)
 {
@@ -12,6 +15,7 @@ MgmInterpolator::MgmInterpolator()
     BuildTables(300);
 }
 
+// MgmInterpolator
 MgmInterpolator::~MgmInterpolator()
 {
     if (SampleCount > 0) {
@@ -20,11 +24,13 @@ MgmInterpolator::~MgmInterpolator()
     }
 }
 
+// MgmInterpolator::GetCoefficient
 FLOAT MgmInterpolator::GetCoefficient(EMgmInterpolationMode Mode, INT Index) const
 {
     return Tables[Mode][Index];
 }
 
+// MgmInterpolator::Mix
 FLOAT MgmInterpolator::Mix(FLOAT From, FLOAT To, const MgmKeyInterpolation &Blend)
 {
     const FLOAT Difference = To - From;
@@ -36,6 +42,7 @@ FLOAT MgmInterpolator::Mix(FLOAT From, FLOAT To, const MgmKeyInterpolation &Blen
     return From + Difference * Fraction;
 }
 
+// MgmInterpolator::BuildTables
 void MgmInterpolator::BuildTables(INT Count)
 {
     SampleCount = Count;

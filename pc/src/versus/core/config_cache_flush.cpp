@@ -19,6 +19,9 @@
 #include "config_cache.h"
 #include "file_manager.h"
 #include "../classes/object_globals.h"
+#include "containers.h"
+#include "string_compare.h"
+#include "array_free.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
@@ -33,20 +36,6 @@ struct UnnamedPlatformInfo_c946cc
     INT Platform;
 };
 extern UnnamedPlatformInfo_c946cc *GPlatformInfo;
-
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString(const TCHAR *In); // 0x46c0
-    FString(const FString &Other); // 0x4640
-    ~FString();               // 0x48b0
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-    UBOOL operator==(const TCHAR *Other) const { return _wcsicmp(**this, Other) == 0; }
-    UBOOL operator==(const FString &Other) const { return _wcsicmp(**this, *Other) == 0; }
-};
 
 // 0xf6b0: UE2 appStrihash (case-insensitive CRC of a string).
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
@@ -72,24 +61,6 @@ void RehashSectionTable(void *Section);
 UBOOL ConfigFileLoad(void *File, const FString &Name);
 void ConfigFileSave(void *File, const FString &Name);
 INT MapRemoveKey(void *Map, const FString &Key);
-
-// TArray storage (UE2 FArray layout).
-class FArray
-{
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize); // 0x44e0
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 // TMultiMap<FString,FString>::TPair (0x24 bytes; the value part at +0x10 is
 // an SCCT type copied out of unit).
@@ -130,7 +101,7 @@ public:
         {
             Empty(Other.ArrayNum);
             for (INT i = 0; i < Other.ArrayNum; i++)
-                new ((FSectionPair *)Data + Add(1, sizeof(FSectionPair))) FSectionPair(((FSectionPair *)Other.Data)[i]);
+                new ((FSectionPair *)Data + FArray::Add(1, sizeof(FSectionPair))) FSectionPair(((FSectionPair *)Other.Data)[i]);
         }
         return *this;
     }

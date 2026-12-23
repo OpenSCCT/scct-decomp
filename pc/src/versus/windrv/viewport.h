@@ -26,6 +26,7 @@
 #include "../engine/engine_globals.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../sound/audio_subsystem.h"
 
 struct FGuid;
 class UClass;
@@ -135,38 +136,6 @@ public:
     {
         return KeyDownTable[Key < 0 ? 0 : Key < 254 ? Key : 254];
     }
-};
-
-class UAudioSubsystem : public UObject, public FExec {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void SetViewport(UViewport *Viewport);
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual UViewport *GetViewport();
 };
 
 class URenderDevice : public UObject {

@@ -6,32 +6,8 @@
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../core/memory_allocator.h"
-
-class FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Add(INT Count) { return FArray::Add(Count, sizeof(T)); }
-};
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
 
 // A stream of vertices or indices. The names of its methods are invented.
 class FRenderStream {

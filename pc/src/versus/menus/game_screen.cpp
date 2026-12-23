@@ -1,10 +1,12 @@
 // game_screen.cpp -- MgmScreen: construction, input handlers and closing
 #include "../build.h"
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "mgm_screen_types.h"
 #include "mgm_menu_system.h"
 #include "../magma/children.h"
 #include "../magma/page_visitor.h"
+#include "mgm_hud_context.h"
+#include "../magma/files.h"
 
 // GetMgmScreen
 MgmScreen *GetMgmScreen(INT Index)
@@ -18,10 +20,28 @@ INT GetMgmScreenIndex()
     return GMgmScreenIndex;
 }
 
-// MgmScreen::ScreenEvent10
-bool MgmScreen::ScreenEvent10(INT, INT, INT)
+// FindMgmArea
+MgmArea *FindMgmArea(MgmPackage *Package, MgmId Id)
 {
-    return false;
+    return Package->FindArea(Id);
+}
+
+// FindMgmChild
+MgmChild *FindMgmChild(MgmArea *Area, MgmId Id)
+{
+    return Area->FindChild(Id);
+}
+
+// FindMgmArea
+MgmArea *FindMgmArea(MgmPackage *Package, const ANSICHAR *Name)
+{
+    return FindMgmArea(Package, MgmNameId(Name));
+}
+
+// FindMgmChild
+MgmChild *FindMgmChild(MgmArea *Area, const ANSICHAR *Name)
+{
+    return FindMgmChild(Area, MgmNameId(Name));
 }
 
 // MgmScreen::PopWidgetHandler
@@ -35,6 +55,12 @@ void MgmScreen::PopWidgetHandler(MgmWidget *Widget)
         }
     }
     NumWidgetHandlers--;
+}
+
+// GetMgmViewport
+UViewport *GetMgmViewport()
+{
+    return GMgmMenuSystem->Viewport;
 }
 
 // MgmScreen::PopWidgetHandlers
@@ -78,13 +104,19 @@ void MgmScreen::PopPageHandler()
     NumPageHandlers--;
 }
 
-// MgmScreen::MgmScreen (the compiler writes the destructor)
+// MgmScreen::MgmScreen
 MgmScreen::MgmScreen(const FString &InPackageName, const FString &InPageName)
     : PackageName(InPackageName), PageName(InPageName), Package(0), Page(0), DeleteOnClose(0), TopLevel(1),
       NumWidgetHandlers(0), NumPageHandlers(0)
 {
     for (INT i = 0; i < MaxWidgetHandlers; i++)
         HandledWidgets[i] = 0;
+}
+
+// MgmScreen::ScreenEvent10
+bool MgmScreen::ScreenEvent10(INT, INT, INT)
+{
+    return false;
 }
 
 // MgmScreen::InitResources

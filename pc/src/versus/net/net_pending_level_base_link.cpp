@@ -5,7 +5,7 @@
 
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
-    INT Index = Array.Add(1, sizeof(T));
+    INT Index = Array.FArray::Add(1, sizeof(T));
     return (T *)Array.Data + Index;
 }
 

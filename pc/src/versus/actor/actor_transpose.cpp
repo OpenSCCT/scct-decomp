@@ -2,7 +2,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
-
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
@@ -32,17 +32,6 @@ UBOOL UnnamedClass_92b40::IsInPhase(UnnamedTick_92b40 *Other)
         return Current->Counter % Other->Period == 0;
     return 1;
 }
-
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    const TCHAR *operator*() const { return Num() ? Data : L""; }
-    UBOOL operator!=(const FString &Other) const;
-};
 
 // RVA 0x92bf0
 UBOOL FString::operator!=(const FString &Other) const

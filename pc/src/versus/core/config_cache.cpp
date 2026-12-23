@@ -1,5 +1,6 @@
 // config_cache.cpp -- whole sections of the configuration cache
 #include "config_cache_sections.h"
+#include "array_free.h"
 
 // The slots are named from what they do; the vtable is the one of the recorded cache class.
 

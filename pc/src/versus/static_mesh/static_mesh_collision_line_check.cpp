@@ -9,6 +9,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../level/primitive.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -23,8 +24,6 @@ template<class T> inline T Clamp(const T X, const T MinVal, const T MaxVal)
 inline FBox::FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax) {}
 
 extern DWORD GStaticMeshCollisionChecks;                 // 0x10c92294
-
-class UPrimitive;
 
 class AActor
 {
@@ -59,22 +58,10 @@ struct FCheckResult
     FLOAT Time;                // 0x24
 };
 
-class UPrimitive
-{
-public:
-    virtual ~UPrimitive();
-    BYTE unk_4[0x28 - 0x04];
-    FBox BoundingBox;          // 0x28
-
-    virtual UBOOL PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Point, const FVector &Extent, DWORD ExtraNodeFlags);
-    virtual UBOOL LineCheck(FCheckResult &Result, AActor *Owner, const FVector &End, const FVector &Start, const FVector &Extent, DWORD ExtraNodeFlags, DWORD TraceFlags);
-    virtual FBox GetCollisionBoundingBox(const AActor *Owner) const;
-};
-
 class UStaticMesh : public UPrimitive
 {
 public:
-    BYTE unk_40[0x60 - 0x40];
+    BYTE unk_50[0x60 - 0x50];
     void *Field60;             // 0x60
     BYTE unk_64[0xe8 - 0x64];
     void *FieldE8;             // 0xe8

@@ -11,24 +11,9 @@
 #include "../level/poly.h"
 #include "../core/mesh_records.h"
 #include "../core/sized_elements.h"
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
 
 // An array without its capacity.
 class FSimpleArray {
@@ -46,13 +31,6 @@ public:
         ArrayNum = 0;
     }
     void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { FArray::Remove(0, ArrayNum, sizeof(T)); }
-    void Remove(INT Index, INT Count);
 };
 
 // Adds nothing to the array it derives from but its own destructor.
@@ -76,23 +54,8 @@ public:
 struct UnnamedElement_a28e0 {
     BYTE unk_0[0x8];
 };
-template<> class TArray<UnnamedElement_a28e0> : public FSimpleArray {
-public:
-    TArray() {}
-    ~TArray() { FSimpleArray::Remove(0, ArrayNum, sizeof(UnnamedElement_a28e0)); }
-};
 
 // Array destructor at 0xa2960
-template<> class TArray<UnnamedElement_a2960> : public FSimpleArray {
-public:
-    TArray() {}
-    ~TArray() { FSimpleArray::Remove(0, ArrayNum, sizeof(UnnamedElement_a2960)); }
-};
-
-class FString : public FArray {
-public:
-    ~FString();
-};
 
 // Array destructor at 0xa32b0
 #include "../core/string_entry.h"

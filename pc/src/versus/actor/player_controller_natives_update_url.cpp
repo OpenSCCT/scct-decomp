@@ -8,22 +8,10 @@
 #include "../../unreal_types.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
-
+#include "../core/containers.h"
+#include "../engine/url.h"
 
 #pragma pack(push, 4)
-
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FString();                                         // 0x48b0
-    FString operator+(const TCHAR *Text) const;         // 0x4990
-    FString operator+(const FString &Str) const;        // 0xca00
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
 
 struct FFrame;
 typedef void (UObject::*Native)(FFrame &TheStack, void *const Result);
@@ -46,12 +34,6 @@ struct FFrame : public FOutputDevice
 #define P_GET_STR(var) FString var; Stack.Step(Stack.Object, &var);
 #define P_GET_UBOOL(var) UBOOL var = 0; Stack.Step(Stack.Object, &var);
 #define P_FINISH Stack.Code++;
-
-struct FURL
-{
-    BYTE unk_0[0x40];
-    void AddOption(const TCHAR *Str);
-};
 
 class UGameEngine
 {
@@ -92,12 +74,12 @@ void APlayerController::execUpdateURL(FFrame &Stack, RESULT_DECL)
 void Opaque(void *, const TCHAR *);
 void FURL::AddOption(const TCHAR *Str)
 {
-    for (INT i = 0; i < 0x40; i++)
+    for (INT i = 0; i < Op.Num(); i++)
     {
-        if (unk_0[i] == Str[i])
+        if (Op(i).Num() == Str[i])
             Opaque(this, Str + i);
         else
-            Opaque(unk_0 + i, Str);
+            Opaque(&Op(i), Str);
     }
     Opaque(this + 1, Str);
 }

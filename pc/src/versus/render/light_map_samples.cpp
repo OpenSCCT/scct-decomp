@@ -8,7 +8,7 @@ inline INT appFloor(FLOAT F) { return (INT)floor(F); }
 template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 
 // What seven neighbouring bits of a row add to four samples of the row above, of their own row and
-// of the row below, a byte for each sample. Filled at 0x11e9f0; name invented.
+// of the row below, a byte for each sample.
 
 // SpreadLightBits (name invented): a sample for each bit of a light's bitmap, smoothed over its
 // neighbours. A light without a bitmap reaches every sample fully.

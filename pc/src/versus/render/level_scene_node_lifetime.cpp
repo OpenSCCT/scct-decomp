@@ -1,7 +1,4 @@
-// Work item 0362 (w3): Versus RVA 0x114fe0 and 0x115450.
-// Both functions are link-time generated (VC7.0 /GL + /LTCG): register and
-// stack-`this` calling conventions. Class names are neutral; no vtable label
-// or string names them.
+// level_scene_node_lifetime.cpp -- Class names are neutral; no vtable label or string names them.
 typedef unsigned long DWORD;
 typedef int INT;
 
@@ -12,7 +9,7 @@ struct UnnamedGraph_090c0
 {
     char unk_0[0xd8];
     INT Count;                              // +0xd8
-    void Rebuild();                         // retail 0x10a090c0 (this in EAX)
+    void Rebuild();
 };
 
 struct UnnamedLevel_115450
@@ -24,7 +21,7 @@ struct UnnamedLevel_115450
 };
 // FAKEMATCH: the original is an ordinary member function; the link passes its
 // object on the stack, which __stdcall imitates here.
-void __stdcall UnnamedPrepare_f5830(UnnamedLevel_115450 *Level);  // retail 0x109f5830
+void __stdcall UnnamedPrepare_f5830(UnnamedLevel_115450 *Level);
 
 struct UnnamedLevelInfo_115450
 {
@@ -55,7 +52,6 @@ struct UnnamedLink_115450
     ~UnnamedLink_115450();
 };
 
-// Vtable 0x10c03620.
 class UnnamedClass_115450 : public UnnamedLink_115450
 {
 public:
@@ -71,7 +67,7 @@ public:
     virtual void Slot1();
 };
 
-// RVA 0x115450
+// UnnamedClass_115450::UnnamedClass_115450
 UnnamedClass_115450::UnnamedClass_115450(void *InContext, UnnamedOwner_115450 *InOwner)
     : UnnamedLink_115450(InContext, InOwner)
 {

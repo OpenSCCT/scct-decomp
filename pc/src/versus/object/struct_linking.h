@@ -11,6 +11,10 @@
 #include "field_iterator.h"
 #include "rep_record.h"
 #include "field.h"
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_shrink_items.h"
+#include "../core/array_assign.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -126,46 +130,6 @@ public:
     DWORD StateFlags;
     _WORD LabelTableOffset;
     FFieldHash FieldHash;
-};
-
-// The list of fields that are replicated; it owns its memory.
-template <> class TArray<UField *> : public FArray {
-public:
-    UField *&operator()(INT Index) { return static_cast<UField **>(Data)[Index]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(UField *)); }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    void Shrink()
-    {
-        if (ArrayMax != ArrayNum) {
-            ArrayMax = ArrayNum;
-            Data = GMalloc->Realloc(Data, ArrayMax * sizeof(UField *), L"FArray");
-        }
-    }
-};
-
-// The list of them; it owns its memory.
-template <> class TArray<FRepRecord> : public FArray {
-public:
-    TArray() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
-    ~TArray();
-    TArray &operator=(const TArray &Other)
-    {
-        if (this != &Other) {
-            FArray::Empty(sizeof(FRepRecord), Other.Num());
-            appMemcpy(Data, Other.Data, Other.Num() * sizeof(FRepRecord));
-            ArrayNum = Other.ArrayNum;
-        }
-        return *this;
-    }
-    FRepRecord &operator()(INT Index) { return static_cast<FRepRecord *>(Data)[Index]; }
 };
 
 inline void *operator new(unsigned int, TArray<FRepRecord> &Array)

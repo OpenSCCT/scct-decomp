@@ -55,6 +55,30 @@ inline DWORD GetCycles()
 #include "scene_list.h"
 #include "../core/core_globals.h"
 #include "../core/output_device.h"
+#include "../core/containers.h"
+#include "../core/string_no_init.h"
+#include "../core/array_empty_all_plain.h"
+#include "../core/array_realloc.h"
+#include "../core/array_empty.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_add_item.h"
+
+inline INT FArray::Add(INT Count, INT ElementSize)
+{
+    const INT Index = ArrayNum;
+    INT NewNum = ArrayNum + Count;
+    ArrayNum = NewNum;
+    if (NewNum > ArrayMax) {
+        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+        if (Data == 0)
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
+        else
+            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
+    }
+    return Index;
+}
 
 inline void *operator new(size_t Size, FMemStack &Mem, INT Count = 1, INT Align = 8)
 {
@@ -72,83 +96,6 @@ template <class T> inline T *NewZeroed(FMemStack &Mem, INT Count = 1, INT Align 
     appMemzero(Result, Count * sizeof(T));
     return (T *)Result;
 }
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize)
-    {
-        const INT Index = ArrayNum;
-        INT NewNum = ArrayNum + Count;
-        ArrayNum = NewNum;
-        if (NewNum > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (Data == 0)
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-            else
-                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-        return Index;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    void Realloc(INT ElementSize)
-    {
-        if (Data == 0)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Empty");
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    void Empty(INT ElementSize, INT Slack)
-    {
-        ArrayNum = 0;
-        if (ArrayMax != Slack) {
-            ArrayMax = Slack;
-            Realloc(ElementSize);
-        }
-    }
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    __forceinline T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
 
 template <class T> inline TList<T> *RemoveNext(TList<T> *Previous)
 {
@@ -777,7 +724,7 @@ struct FLevelRenderState {
 inline void FLevelRenderState::DrawActor(FDynamicActor *Actor, INT Pass)
 {
     RI->PushState();
-    RI->SetCullMode(SceneNode->Determinant * Actor->Determinant < 0.f);
+    RI->SetCullMode(Actor->Determinant * SceneNode->Determinant < 0.f);
     Actor->Render(SceneNode, Actor->Lights, Actor->Projectors, RI, Pass, &PostActors);
     RI->PopState();
 }
@@ -845,7 +792,6 @@ public:
     void (*ClassConstructor)(void *);
     UBOOL IsChildOf(const UClass *Base) const;
 };
-
 
 inline UObject *UObject::StaticConstructObject(UClass *Class, UObject *Outer, FName Name, DWORD Flags,
     UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot)

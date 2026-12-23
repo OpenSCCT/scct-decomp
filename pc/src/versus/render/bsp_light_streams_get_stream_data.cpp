@@ -8,6 +8,7 @@
 #include "../../unreal_types.h"
 #include "../core/integer_types.h"
 #include "../object/cache_ids.h"
+#include "../core/containers.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -179,14 +180,6 @@ struct FBspSection
     void *Vtbl;            // +0x00
     FBspVertex *Vertices;  // +0x04
     BYTE unk_08[0x30];     // +0x08
-};
-
-template<class T> struct TArray
-{
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
 };
 
 struct UModel

@@ -1,3 +1,5 @@
+// hud_end_game_update.cpp -- the end-of-match page: its update
+
 #include "../build.h"
 #include "../game/pawn/pawn_action_events.h"
 #include "../engine/viewport_types.h"
@@ -8,6 +10,7 @@
 #include "../magma/files.h"
 #include "../magma/children.h"
 
+// EndGameHudPage::OnTick
 bool EndGameHudPage::OnTick(MgmPage *Shown, FLOAT DeltaSeconds)
 {
     INT NumTut = 0, NumTeam = 0;

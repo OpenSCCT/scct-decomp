@@ -4,8 +4,8 @@
 // Invented accessors.
 // FAKEMATCH: the original most likely reads Wedge.U and Wedge.V directly; reading them through a
 // function's result gives the floating-point copy that the executable has.
-inline FLOAT WedgeU(const FMeshWedge &Wedge) { return Wedge.U; }
-inline FLOAT WedgeV(const FMeshWedge &Wedge) { return Wedge.V; }
+inline FLOAT WedgeU(const FMeshWedge &Wedge) { return Wedge.TexUV.U; }
+inline FLOAT WedgeV(const FMeshWedge &Wedge) { return Wedge.TexUV.V; }
 
 // UVertMesh::BuildSections
 INT UVertMesh::BuildSections()
@@ -13,7 +13,7 @@ INT UVertMesh::BuildSections()
     if (Sections.Num())
         return 0;
 
-    VertexStream.Vertices.Empty();
+    VertexStream.Vertices.Empty(0);
     VertexStream.Vertices.Add(Wedges.Num());
     VertexStream.Revision++;
     for (INT i = 0; i < Wedges.Num(); i++) {

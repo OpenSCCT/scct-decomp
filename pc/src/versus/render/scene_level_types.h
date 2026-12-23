@@ -1,6 +1,8 @@
 #ifndef VERSUS_RENDER_SCENE_LEVEL_TYPES_H
 #define VERSUS_RENDER_SCENE_LEVEL_TYPES_H
 
+#include "../net/network_notify.h"
+
 #if !defined(VERSUS_ARRAYS_H) && !defined(VERSUS_ENGINE_STATS_ARRAYS_H)
 #include "../core/array_no_init.h"
 #endif
@@ -15,13 +17,6 @@ public:
     UObject *Owner;
 
     const T &operator()(INT Index) const { return ((const T *)Data)[Index]; }
-};
-
-// Engine.LevelBase uses UObject as its primary base and FNetworkNotify as its
-// secondary interface; its registration gives a total size of 0x13c.
-class FNetworkNotify {
-public:
-    virtual INT NotifyAcceptingConnection() = 0;
 };
 
 class ULevelBase : public UObject, public FNetworkNotify {

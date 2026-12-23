@@ -7,13 +7,12 @@
 // math/coords_operators.cpp, mesh/skeletal_archives_quat_constructor.cpp and
 // math/coords_pivot_inverse.cpp.
 #include "../math/quat_coords.h"
+#include "../math/core_math.h"
 
 // FAKEMATCH: a plain copy of the coordinates (return FCoords(*this) *= X). Copying axis by axis
 // keeps the out-of-line copy constructor away.
 #define COPY(C) FCoords((C).Origin, (C).XAxis, (C).YAxis, (C).ZAxis)
 
-extern const FVector &GMath_UnitY;
-extern const FVector &GMath_UnitZ;
 FLOAT FSheerSnap(FLOAT Sheer);
 
 __declspec(noinline) FCoords FCoords::Transpose() const

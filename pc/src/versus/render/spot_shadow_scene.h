@@ -18,6 +18,11 @@ enum { INDEX_NONE = -1 };
 #include "scene_list.h"
 #include "../math/core_math.h"
 #include "../math/core_view_frustum.h"
+#include "../core/containers.h"
+#include "../core/array_add.h"
+#include "../core/array_clear.h"
+#include "../static_mesh/static_mesh_records.h"
+#include "../actor/actor_types.h"
 
 // Retail expands this at every use in 0x137f70, also at the rarely reached ones.
 __forceinline void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT Align = 8)
@@ -37,47 +42,12 @@ template <class T> inline T *NewZeroed(FMemStack &Mem, INT Count = 1, INT Align 
     return (T *)Result;
 }
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (Data == 0)
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-            else
-                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-        }
-        return Index;
-    }
-    void Empty(INT ElementSize, INT Slack);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
-    // Retail expands this at every use in 0x137f70.
-    __forceinline INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
-
-struct FPointRegion {
-    class AZoneInfo *Zone;
-    INT iLeaf;
-    BYTE ZoneNumber;
-};
+template<class T> __forceinline INT TArray<T>::AddItem(const T &Item)
+{
+    INT Index = FArray::Add(1, sizeof(T));
+    (*this)(Index) = Item;
+    return Index;
+}
 
 extern FMatrix GIdentityMatrix;
 
@@ -184,10 +154,6 @@ public:
     void UpdateLightFade(FLevelSceneNode *SceneNode);
     void Render(FSceneNode *SceneNode, void *InLights, void *InProjectors, FRenderInterface *RI,
                 INT Pass, TList<FDynamicActor *> **PostActors);
-};
-
-struct FStaticMeshSection {
-    BYTE unk_00[0x20];
 };
 
 class UStaticMesh {

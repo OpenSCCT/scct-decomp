@@ -4,11 +4,11 @@
 
 #include "../../build.h"
 #include "../../actor/actor.h"
+#include "../../core/containers.h"
+#include "../../core/string_no_init.h"
 
 // guess: the string type of a script-declared member. Its destructor (RVA 0x179000) only runs
 // the FString destructor; the name is the one unit versus-vd-1ebc0 uses for the same function.
-class FStringNoInit : public FString {
-};
 
 // SZoneTips: 0x330 bytes. Its destructor destroys two pairs of strings; what they hold is not
 // recovered.

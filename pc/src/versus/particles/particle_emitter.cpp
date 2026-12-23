@@ -7,6 +7,7 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -23,17 +24,6 @@ extern "C" double __cdecl sqrt(double);
 #pragma auto_inline(on)
 // ---------------------------------------------------------------- 0xb29a0
 // Name not recovered; vtable 0x10c049fc.
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-};
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-};
 class UnnamedClass_b29a0 {
 public:
     TArray<INT> Items; // 0x04 (element type not recovered)
@@ -152,7 +142,6 @@ void FQuaternionCoords(const FQuat &Q, const FVector &InOrigin, FCoords &C)
     C.ZAxis.Y = yz + wx;
     C.Origin = InOrigin;
 }
-
 
 #pragma auto_inline(on)
 // ---------------------------------------------------------------- scaffolding

@@ -12,7 +12,7 @@
 // FUbiClient::ConfirmPlayers
 void FUbiClient::ConfirmPlayers()
 {
-    if (State == 4 && Room.Flags & ROOM_ConfirmPlayers) {
+    if (State == UBISTATE_Hosting && Room.Flags & ROOM_ConfirmPlayers) {
         INT i;
         INT Waiting = 0;
         for (i = 0; i < Players.Num(); i++)
@@ -22,7 +22,7 @@ void FUbiClient::ConfirmPlayers()
                 if (Requests(i).Type == UBIREQ_CreateRoomAnswer)
                     break;
             if (i >= 0) {
-                UnkFunc_10b3cb30(Room.GroupId, GetLobbyId());
+                UnkFunc_10b3cb30(Room.RoomId, GetLobbyId());
                 Requests.Remove(i);
             }
         }

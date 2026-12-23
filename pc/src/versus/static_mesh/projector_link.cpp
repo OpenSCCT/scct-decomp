@@ -1,10 +1,9 @@
-// projector_link.cpp -- bodies that the static mesh clipper calls, for the link
-// only. Each one is matched in its own unit; linking them gives the clipper retail's register use.
+// projector_link.cpp -- bodies that the static mesh clipper calls, for the link only.
 
 #include "projector.h"
 #include "../math/core_math.h"
 
-// FVector::SafeNormal (0x50d30)
+// FVector::SafeNormal
 __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
@@ -14,7 +13,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
-// FStaticMeshProjectorClipper::CalcOutcode (0xc7e00)
+// FStaticMeshProjectorClipper::CalcOutcode
 __declspec(noinline) void FStaticMeshProjectorClipper::CalcOutcode(FClipVertex &Vertex)
 {
     Vertex.Outcode = 0;
@@ -33,7 +32,7 @@ __declspec(noinline) void FStaticMeshProjectorClipper::CalcOutcode(FClipVertex &
         Vertex.Outcode |= 0x20;
 }
 
-// FStaticMeshProjectorClipper::ClipTriangle (0xc82f0)
+// FStaticMeshProjectorClipper::ClipTriangle
 void FStaticMeshProjectorClipper::ClipTriangle(
     TArray<_WORD> &OutIndices,
     INT IndexA,
@@ -96,7 +95,6 @@ void FStaticMeshProjectorClipper::ClipTriangle(
     }
 }
 
-// 0x114ad0 and 0x90e60: left out of this link, so the callers assume that they change any memory.
 FDynamicActor *CreateDynamicActor(AActor *Actor);
 // FAKEMATCH: the original is an ordinary member function; the link passes its
 // object on the stack, which __stdcall imitates here.

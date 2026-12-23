@@ -2,7 +2,7 @@
 #define VERSUS_D3D_TEXTURE_H
 
 #include "vertex_stream.h"
-#include "../lib/directx/d3d8_textures.h"
+#include "../lib/directx/d3d8_device.h"
 #include "../materials/base_texture.h"
 
 class FCompositeTexture : public FBaseTexture {

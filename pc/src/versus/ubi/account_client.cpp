@@ -3,11 +3,24 @@
 #include "../service/ubi_empty_text.h"
 #include "account_client.h"
 
+// The names are invented, see ubi/account_client.h.
+
+// AccountClient::~AccountClient: deletes the current message and the library's own callbacks.
+AccountClient::~AccountClient()
+{
+    if ( Message != 0 ) {
+        delete Message;
+    }
+    if ( !bUserCallbacks ) {
+        delete Callbacks;
+    }
+}
+
 extern "C" char* __cdecl strcpy( char* Target, const char* Source );
 #pragma intrinsic( strcpy )
 
 // AccountClient::TakeMessage: replaces the held message by the next one of a type
-void AccountClient::TakeMessage( unsigned short Type )
+void AccountClient::TakeMessage( int Type )
 {
     if ( Message ) {
         delete Message;
@@ -30,9 +43,9 @@ bool AccountClient::ReadResult( unsigned char Type, unsigned char* Result, int* 
 
     if ( Message ) {
         *Result = Message->Type;
-        if ( *Result == 0x26 || *Result == 0x27 ) {
+        if ( *Result == MESSAGE_SUCCESS || *Result == MESSAGE_FAILURE ) {
             if ( Message->Data->GetBytes( &Echo, 1, 0 ) && Echo == Type ) {
-                if ( *Result == 0x27 ) {
+                if ( *Result == MESSAGE_FAILURE ) {
                     clDataList Details;
 
                     if ( !Message->Data->GetList( &Details, 1 ) ) {
@@ -69,8 +82,17 @@ bool AccountClient::Open( const char* Address, unsigned short Port )
     return false;
 }
 
-// AccountClient::SendRequest66
-bool AccountClient::SendRequest66( const char* First, const char* Second, const char* Third,
+// AccountClient::ClearConnection
+bool AccountClient::ClearConnection()
+{
+    if ( !Connection ) {
+        return false;
+    }
+    return Connection->Close() ? true : false;
+}
+
+// AccountClient::SendLogin
+bool AccountClient::SendLogin( const char* Name, const char* Password, const char* Version,
     bool bFourth )
 {
     if ( !Connection ) {
@@ -79,55 +101,55 @@ bool AccountClient::SendRequest66( const char* First, const char* Second, const 
     clDataList Data;
     int Fourth = bFourth ? 1 : 0;
 
-    Data.Add( First );
-    Data.Add( Second );
-    Data.Add( Third );
+    Data.Add( Name );
+    Data.Add( Password );
+    Data.Add( Version );
     Data.Add( (const char*)&Fourth, 1 );
     Connection->SendSecure( 0x66, 1, &Data );
     return true;
 }
 
-// AccountClient::SendRequest4d
-bool AccountClient::SendRequest4d( const char* Text )
+// AccountClient::SendLoginWaitModule
+bool AccountClient::SendLoginWaitModule( const char* Name )
 {
     if ( !Connection ) {
         return false;
     }
     clDataList Data;
 
-    Data.Add( Text );
-    Connection->Send( 0x4d, 1, &Data );
+    Data.Add( Name );
+    Connection->Send( MESSAGE_LOGIN_WAIT_MODULE, 1, &Data );
     return true;
 }
 
-// AccountClient::SendRequest5d
-bool AccountClient::SendRequest5d()
+// AccountClient::SendJoinWaitModule
+bool AccountClient::SendJoinWaitModule()
 {
     if ( !Connection ) {
         return false;
     }
     clDataList Data;
 
-    Connection->Send( 0x5d, 1, &Data );
+    Connection->Send( MESSAGE_JOIN_WAIT_MODULE, 1, &Data );
     return true;
 }
 
-// AccountClient::SendRequest13
-bool AccountClient::SendRequest13( const char* Text )
+// AccountClient::SendPlayerInfo
+bool AccountClient::SendPlayerInfo( const char* Name )
 {
     if ( !Connection ) {
         return false;
     }
     clDataList Data;
 
-    Data.Add( Text );
-    Connection->Send( 0x13, 1, &Data );
+    Data.Add( Name );
+    Connection->Send( MESSAGE_PLAYER_INFO, 1, &Data );
     return true;
 }
 
-// AccountClient::SendRequest62
-bool AccountClient::SendRequest62( const char* First, const char* Second, const char* Third,
-    const char* Fourth, const char* Fifth )
+// AccountClient::SendModifyUser
+bool AccountClient::SendModifyUser( const char* Password, const char* First, const char* Second,
+    const char* Third, const char* Fourth )
 {
     if ( !Connection ) {
         return false;
@@ -135,68 +157,99 @@ bool AccountClient::SendRequest62( const char* First, const char* Second, const 
     clDataList Data;
 
     Data.Add( GUbiEmptyText );
+    Data.Add( Password );
     Data.Add( First );
     Data.Add( Second );
     Data.Add( Third );
     Data.Add( Fourth );
-    Data.Add( Fifth );
     Connection->SendSecure( 0x62, 1, &Data );
     return true;
 }
 
-// AccountClient::SendRequest01
-bool AccountClient::SendRequest01( const char* First, const char* Second, const char* Third,
-    const char* Fourth, const char* Fifth, const char* Sixth, const char* Seventh )
+// AccountClient::SendNewUserRequest
+bool AccountClient::SendNewUserRequest( const char* Version, const char* Name,
+    const char* Password, const char* First, const char* Second, const char* Third,
+    const char* Fourth )
 {
     if ( !Connection ) {
         return false;
     }
     clDataList Data;
 
+    Data.Add( Version );
+    Data.Add( Name );
+    Data.Add( Password );
     Data.Add( First );
     Data.Add( Second );
     Data.Add( Third );
     Data.Add( Fourth );
-    Data.Add( Fifth );
-    Data.Add( Sixth );
-    Data.Add( Seventh );
     Connection->SendSecure( 1, 1, &Data );
     return true;
 }
 
-// AccountClient::SendRequestde
-bool AccountClient::SendRequestde( const char* Text )
+// AccountClient::SendMessageOfTheDay
+bool AccountClient::SendMessageOfTheDay( const char* Language )
 {
     if ( !Connection ) {
         return false;
     }
     clDataList Data;
 
-    Data.Add( Text );
-    Connection->Send( 0xde, 1, &Data );
+    Data.Add( Language );
+    Connection->Send( MESSAGE_OF_THE_DAY, 1, &Data );
     return true;
 }
 
-// AccountClient::ReadReply13: the answer to SendRequest13, seven texts about an account.
+// AccountClient::OnPlayerInfo
+bool AccountClient::OnPlayerInfo()
+{
+    unsigned char Result;
+    char First[0x10];
+    char Second[0x21];
+    char Third[0x21];
+    char Fourth[0x41];
+    char Fifth[0x81];
+    char PlayerName[0xb];
+    char Last[0x81];
+    int Error;
+
+    if ( ReadPlayerInfo( &Result, First, Second, Third, Fourth, Fifth, PlayerName, Last,
+        &Error ) ) {
+        Callbacks->OnPlayerInfo( Result, First, Second, Third, Fourth,
+            Fifth, PlayerName, Last, Error );
+        return true;
+    }
+    return false;
+}
+
+// AccountClient::OnRouterLost: drops the message that is held and tells the callbacks.
+bool AccountClient::OnRouterLost()
+{
+    TakeMessage( -1 );
+    Callbacks->OnRouterLost();
+    return true;
+}
+
+// AccountClient::ReadPlayerInfo: the answer to SendPlayerInfo, seven texts about an account.
 // guess: the first of them is the name that was asked for. The binary value is never used; the
 // program constructs and destroys it all the same.
-bool AccountClient::ReadReply13( unsigned char* Result, char* First, char* Second, char* Third,
-    char* Fourth, char* Fifth, char* Name, char* Last, int* Error )
+bool AccountClient::ReadPlayerInfo( unsigned char* Result, char* First, char* Second, char* Third,
+    char* Fourth, char* Fifth, char* PlayerName, char* Last, int* Error )
 {
     clDataList Details;
     clDataBin Bytes;   // NOTE: original constructs this and never uses it
 
-    TakeMessage( 0x13 );
-    if ( !ReadResult( 0x13, Result, Error ) ) {
+    TakeMessage( MESSAGE_PLAYER_INFO );
+    if ( !ReadResult( MESSAGE_PLAYER_INFO, Result, Error ) ) {
         return false;
     }
-    if ( *Result == 0x27 ) {
+    if ( *Result == MESSAGE_FAILURE ) {
         return true;
     }
     if ( !Message->Data->GetList( &Details, 1 ) ) {
         return false;
     }
-    if ( !Details.GetText( Name, 0 ) ) {
+    if ( !Details.GetText( PlayerName, 0 ) ) {
         return false;
     }
     if ( !Details.GetText( First, 1 ) ) {
@@ -220,17 +273,18 @@ bool AccountClient::ReadReply13( unsigned char* Result, char* First, char* Secon
     return true;
 }
 
-// AccountClient::ReadReply5d: a text and a number
-bool AccountClient::ReadReply5d( unsigned char* Result, char* Text, int* Number, int* Error )
+// AccountClient::ReadJoinWaitModule: a text and a number
+bool AccountClient::ReadJoinWaitModule( unsigned char* Result, char* Address, int* Number,
+    int* Error )
 {
     clDataStr* String;
     clDataList Details;
 
-    TakeMessage( 0x5d );
-    if ( !ReadResult( 0x5d, Result, Error ) ) {
+    TakeMessage( MESSAGE_JOIN_WAIT_MODULE );
+    if ( !ReadResult( MESSAGE_JOIN_WAIT_MODULE, Result, Error ) ) {
         return false;
     }
-    if ( *Result == 0x27 ) {
+    if ( *Result == MESSAGE_FAILURE ) {
         return true;
     }
     if ( !Message->Data->GetList( &Details, 1 ) ) {
@@ -239,23 +293,37 @@ bool AccountClient::ReadReply5d( unsigned char* Result, char* Text, int* Number,
     if ( !Details.GetTextData( &String, 0 ) ) {
         return false;
     }
-    CopyText( Text, String->c_str() );
+    CopyText( Address, String->c_str() );
     if ( !Details.GetBytes( Number, 4, 1 ) ) {
         return false;
     }
     return true;
 }
 
-// AccountClient::ReadMessageb5: a number and a text
-bool AccountClient::ReadMessageb5( int* Number, char* Text )
+// AccountClient::ReadLogin
+bool AccountClient::ReadLogin( unsigned char* Result, int* Error )
+{
+    TakeMessage( MESSAGE_LOGIN );
+    return ReadResult( MESSAGE_LOGIN, Result, Error ) ? true : false;
+}
+
+// AccountClient::ReadLoginWaitModule
+bool AccountClient::ReadLoginWaitModule( unsigned char* Result, int* Error )
+{
+    TakeMessage( MESSAGE_LOGIN_WAIT_MODULE );
+    return ReadResult( MESSAGE_LOGIN_WAIT_MODULE, Result, Error ) ? true : false;
+}
+
+// AccountClient::ReadSystemPage: a number and a text
+bool AccountClient::ReadSystemPage( int* Number, char* Text )
 {
     clDataStr* String;
 
-    TakeMessage( 0xb5 );
+    TakeMessage( MESSAGE_SYSTEM_PAGE );
     if ( !Message ) {
         return false;
     }
-    if ( Message->Type != 0xb5 ) {
+    if ( Message->Type != MESSAGE_SYSTEM_PAGE ) {
         return false;
     }
     if ( !Message->Data->GetBytes( Number, 4, 0 ) ) {
@@ -268,29 +336,139 @@ bool AccountClient::ReadMessageb5( int* Number, char* Text )
     return true;
 }
 
-// AccountClient::ReadReplyde: two texts
-bool AccountClient::ReadReplyde( unsigned char* Result, char* First, char* Second, int* Error )
+// AccountClient::ReadNewUserRequest
+bool AccountClient::ReadNewUserRequest( unsigned char* Result, int* Error )
+{
+    TakeMessage( MESSAGE_NEW_USER_REQUEST );
+    return ReadResult( MESSAGE_NEW_USER_REQUEST, Result, Error ) ? true : false;
+}
+
+// AccountClient::ReadModifyUser
+bool AccountClient::ReadModifyUser( unsigned char* Result, int* Error )
+{
+    TakeMessage( MESSAGE_MODIFY_USER );
+    return ReadResult( MESSAGE_MODIFY_USER, Result, Error ) ? true : false;
+}
+
+// AccountClient::ReadMessageOfTheDay: two texts
+bool AccountClient::ReadMessageOfTheDay( unsigned char* Result, char* UbiText, char* GameText,
+    int* Error )
 {
     clDataList Details;
 
-    TakeMessage( 0xde );
+    TakeMessage( MESSAGE_OF_THE_DAY );
     if ( !Message ) {
         return false;
     }
-    if ( !ReadResult( 0xde, Result, Error ) ) {
+    if ( !ReadResult( MESSAGE_OF_THE_DAY, Result, Error ) ) {
         return false;
     }
-    if ( *Result == 0x27 ) {
+    if ( *Result == MESSAGE_FAILURE ) {
         return true;
     }
     if ( !Message->Data->GetList( &Details, 1 ) ) {
         return false;
     }
-    if ( !Details.GetText( First, 0, 513 ) ) {
+    if ( !Details.GetText( UbiText, 0, 513 ) ) {
         return false;
     }
-    if ( !Details.GetText( Second, 1, 513 ) ) {
+    if ( !Details.GetText( GameText, 1, 513 ) ) {
         return false;
     }
     return true;
+}
+
+// AccountClient::OnJoinWaitModule
+bool AccountClient::OnJoinWaitModule()
+{
+    unsigned char Result;
+    char Address[0x81];
+    int Number;
+    int Error;
+
+    if ( ReadJoinWaitModule( &Result, Address, &Number, &Error ) ) {
+        Callbacks->OnJoinWaitModule( Result, Address, Number, Error );
+        return true;
+    }
+    return false;
+}
+
+// AccountClient::OnLogin
+bool AccountClient::OnLogin()
+{
+    unsigned char Result;
+    int Error;
+
+    if ( ReadLogin( &Result, &Error ) ) {
+        Callbacks->OnLogin( Result, Error );
+        return true;
+    }
+    return false;
+}
+
+// AccountClient::OnLoginWaitModule
+bool AccountClient::OnLoginWaitModule()
+{
+    unsigned char Result;
+    int Error;
+
+    if ( ReadLoginWaitModule( &Result, &Error ) ) {
+        Callbacks->OnLoginWaitModule( Result, Error );
+        return true;
+    }
+    return false;
+}
+
+// AccountClient::OnSystemPage
+bool AccountClient::OnSystemPage()
+{
+    int Number;
+    char Text[0x401];
+
+    if ( ReadSystemPage( &Number, Text ) ) {
+        Callbacks->OnSystemPage( Number, Text );
+        return true;
+    }
+    return false;
+}
+
+// AccountClient::OnNewUserRequest
+bool AccountClient::OnNewUserRequest()
+{
+    unsigned char Result;
+    int Error;
+
+    if ( ReadNewUserRequest( &Result, &Error ) ) {
+        Callbacks->OnNewUserRequest( Result, Error );
+        return true;
+    }
+    return false;
+}
+
+// AccountClient::OnModifyUser
+bool AccountClient::OnModifyUser()
+{
+    unsigned char Result;
+    int Error;
+
+    if ( ReadModifyUser( &Result, &Error ) ) {
+        Callbacks->OnModifyUser( Result, Error );
+        return true;
+    }
+    return false;
+}
+
+// AccountClient::OnMessageOfTheDay
+bool AccountClient::OnMessageOfTheDay()
+{
+    unsigned char Result;
+    char UbiText[0x201];
+    char GameText[0x201];
+    int Error;
+
+    if ( ReadMessageOfTheDay( &Result, UbiText, GameText, &Error ) ) {
+        Callbacks->OnMessageOfTheDay( Result, UbiText, GameText, Error );
+        return true;
+    }
+    return false;
 }

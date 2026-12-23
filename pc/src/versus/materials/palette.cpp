@@ -5,21 +5,10 @@
 #include "../core/archive.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
-
+#include "../core/containers.h"
 
  // 0x1ea40, defined in the scaffolding
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Add(INT Count, INT ElementSize);   // 0x44e0
-    void Empty(INT ElementSize, INT Slack); // 0x4550
-    INT Num() const { return ArrayNum; }
-};
 
 inline FArchive &operator<<(FArchive &Ar, FColor &C)
 {

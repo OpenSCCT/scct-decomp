@@ -11,30 +11,14 @@
 #include "../core/name.h"
 #include "../object/field_iterator.h"
 #include "../object/field.h"
+#include "../core/containers.h"
 
 enum { INDEX_NONE = -1 };
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize); // 0x44e0
-};
 
 inline void *appMalloc(DWORD Count, const TCHAR *Tag) { return GMalloc->Malloc(Count, Tag); }
 inline void *operator new[](unsigned int Size, const TCHAR *Tag) { return appMalloc(Size, Tag); }
 inline void *operator new(unsigned int Size, FArray &Array, INT ElementSize) { INT Index = Array.Add(1, ElementSize); return (char *)Array.Data + Index * ElementSize; }
 inline void operator delete[](void *Ptr) { GMalloc->Free(Ptr); }
-
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-};
 
 typedef FName KeyType;
 inline DWORD GetTypeHash(const FName N) { return N.GetIndex(); }

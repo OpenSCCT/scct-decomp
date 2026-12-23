@@ -11,7 +11,7 @@ inline UFunction *UTravelNotify::FindFunctionChecked(FName InName, UBOOL bGlobal
 
 // FAKEMATCH: the original is an accessor of the request array. The operand order of the copy in
 // TakeRequest shows that this one read passes through one more inline call than the others.
-inline FTravelRequest *GetRequests(TOwnedArray<FTravelRequest> &List)
+inline FTravelRequest *GetRequests(TArray<FTravelRequest> &List)
 {
     return (FTravelRequest *)List.Data;
 }

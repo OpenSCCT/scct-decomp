@@ -1,60 +1,21 @@
-// Work item 0317: Versus RVA 0x86750-0x86b3d.
-// A 12-byte-element TArray destructor, a six-float box (min three, max three)
-// with += and +, and the Unreal Engine 2 TArray serializers for a 0x5c-byte
-// record and a 4-byte element. Except 0x86750 (plain thiscall), these come from
-// a VC7.0 /GL object linked with /LTCG (custom register conventions).
-// The LTCG functions match with /O2 /Ob1 /Gy /GX (only explicitly inline
-// functions inlined; exception handling on, as the record destructor shows).
-// 0x86aa0 is a near miss: 6 bytes differ (eax/ecx/edx naming in the saving loop).
-// Neutral names where no string or vtable identifies the type.
-// Unreal Engine 2 builds with 4-byte structure packing.
+// mesh_archives.cpp -- sums of boxes, and a mesh section and its lists in a package
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_count.h"
 
 #pragma pack(push, 4)
 typedef unsigned int size_t;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                          // RVA 0x44e0
-    void Remove(INT Index, INT Count, INT ElementSize);           // RVA 0x119c0
-    void Empty(INT ElementSize, INT Slack);                       // RVA 0x4550
-    void CountBytes(FArchive &Ar, INT ElementSize)
-    {
-        Ar.CountBytes(ArrayNum * ElementSize, ArrayMax * ElementSize);
-    }
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    void Empty(INT Slack = 0);
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
 template <class T> void TArray<T>::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
@@ -72,7 +33,7 @@ template <class T> inline void *operator new(size_t Size, TArray<T> &Array)
 }
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
-    A.CountBytes(Ar, sizeof(T));
+    A.CountBytes(Ar);
     if (Ar.IsLoading())
     {
         INT NewNum;
@@ -90,19 +51,12 @@ template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
     return Ar;
 }
 
-class FString : public FArray {
-public:
-    ~FString();                                                   // RVA 0xc4e0
-    friend FArchive &operator<<(FArchive &Ar, FString &S);        // RVA 0x99710
-};
-
-// RVA 0x86750: TArray<FVector>::~TArray (12-byte elements).
+// TArray<FVector>::~TArray (12-byte elements).
 template TArray<FVector>::~TArray();
 
 template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-// RVA 0x86830: `this` in EDX, Other in EAX.
 FBox &FBox::operator+=(const FBox &Other)
 {
     if (Min.X - Max.X != 1.f)
@@ -121,18 +75,17 @@ FBox &FBox::operator+=(const FBox &Other)
     return *this;
 }
 
-// RVA 0x867c0: `this` in EAX, result in ESI, Other on the stack.
 FBox FBox::operator+(const FBox &Other) const
 {
     return FBox(*this) += Other;
 }
 
-// 32-byte element; serializer at RVA 0x86b40. Neutral name.
+// A vertex of the stream: 32 bytes.
 struct UnnamedElement_86b40 { DWORD V[8]; };
 FArchive &operator<<(FArchive &Ar, UnnamedElement_86b40 &E);
 
-// Parts of the 0x5c-byte record; constructors at RVA 0x86620 and 0x1126e0.
-// Both carry a 64-bit id drawn from a shared counter (0x10c96930).
+// The section's vertex stream and index buffer. Each carries an id drawn from one counter, with a
+// tag for its kind.
 extern unsigned __int64 GUnnamedIdCounter;
 struct UnnamedPart_86620 {
     UnnamedPart_86620();
@@ -153,8 +106,7 @@ struct UnnamedPart_1126e0 {
     DWORD Value;                            // +0x18
 };
 
-// 0x5c-byte record; neutral name. Constructor at RVA 0x86600; its implicit
-// destructor is at RVA 0x861a0.
+// One drawn section of a mesh.
 struct UnnamedRecord_869e0 {
     UnnamedRecord_869e0();
     _WORD Words[9];             // +0x00
@@ -163,7 +115,6 @@ struct UnnamedRecord_869e0 {
     UnnamedPart_1126e0 Part2;   // +0x40
 };
 
-// RVA 0x869e0: Ar in ESI, R in EAX.
 FArchive &operator<<(FArchive &Ar, UnnamedRecord_869e0 &R)
 {
     Ar << R.Words[0];
@@ -180,8 +131,8 @@ FArchive &operator<<(FArchive &Ar, UnnamedRecord_869e0 &R)
     return Ar;
 }
 
-// RVA 0x86910: operator<<(FArchive&, TArray<UnnamedRecord_869e0>&).
-// RVA 0x86aa0: operator<<(FArchive&, TArray<INT>&).
+// operator<<(FArchive&, TArray<UnnamedRecord_869e0>&).
+// operator<<(FArchive&, TArray<INT>&).
 
 // Scaffolding for the link, not part of the unit. The callees below exist in
 // retail (addresses given above) inside the same LTCG image; they are defined
@@ -236,7 +187,7 @@ inline __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 }
 FArchive &operator<<(FArchive &Ar, FString &S)
 {
-    S.CountBytes(Ar, sizeof(TCHAR));
+    S.CountBytes(Ar);
     Ar << AR_INDEX(S.ArrayNum);
     if (Ar.IsLoading())
     {

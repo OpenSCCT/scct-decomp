@@ -4,60 +4,60 @@
 
 #include "clients.h"
 
-// UbiClients::SendAccountRequest5d
-bool UbiClients::SendAccountRequest5d()
+// UbiClients::SendJoinWaitModule
+bool UbiClients::SendJoinWaitModule()
 {
-    return Accounts->SendRequest5d();
+    return Accounts->SendJoinWaitModule();
 }
 
-// UbiClients::SendAccountRequest13
-bool UbiClients::SendAccountRequest13( const char* Text )
+// UbiClients::SendPlayerInfo
+bool UbiClients::SendPlayerInfo( const char* Name )
 {
-    return Accounts->SendRequest13( Text );
+    return Accounts->SendPlayerInfo( Name );
 }
 
-// UbiClients::SendAccountRequest62
-bool UbiClients::SendAccountRequest62( const char* First, const char* Second, const char* Third,
-    const char* Fourth, const char* Fifth )
+// UbiClients::SendModifyUser
+bool UbiClients::SendModifyUser( const char* Password, const char* First, const char* Second,
+    const char* Third, const char* Fourth )
 {
-    return Accounts->SendRequest62( First, Second, Third, Fourth, Fifth );
+    return Accounts->SendModifyUser( Password, First, Second, Third, Fourth );
 }
 
-// UbiClients::SendAccountRequest01
-bool UbiClients::SendAccountRequest01( const char* First, const char* Second, const char* Third,
-    const char* Fourth, const char* Fifth, const char* Sixth, const char* Seventh )
+// UbiClients::SendNewUserRequest
+bool UbiClients::SendNewUserRequest( const char* Version, const char* Name, const char* Password,
+    const char* First, const char* Second, const char* Third, const char* Fourth )
 {
-    return Accounts->SendRequest01( First, Second, Third, Fourth, Fifth, Sixth, Seventh );
+    return Accounts->SendNewUserRequest( Version, Name, Password, First, Second, Third, Fourth );
 }
 
-// UbiClients::SendAccountRequestde
-bool UbiClients::SendAccountRequestde( const char* Text )
+// UbiClients::SendMessageOfTheDay
+bool UbiClients::SendMessageOfTheDay( const char* Language )
 {
-    return Accounts->SendRequestde( Text );
+    return Accounts->SendMessageOfTheDay( Language );
 }
 
-// UbiClients::SendQueryRequest5c
-bool UbiClients::SendQueryRequest5c()
+// UbiClients::SendDisconnectFriends
+bool UbiClients::SendDisconnectFriends()
 {
-    return Queries->SendRequest5c();
+    return Friends->SendDisconnectFriends();
 }
 
-// UbiClients::SendQueryRequest4b
-bool UbiClients::SendQueryRequest4b( const char* First, const char* Second, int Number )
+// UbiClients::SendAddFriend
+bool UbiClients::SendAddFriend( const char* Name, const char* Text, int Number )
 {
-    return Queries->SendRequest4b( First, Second, Number );
+    return Friends->SendAddFriend( Name, Text, Number );
 }
 
-// UbiClients::SendQueryRequest4c
-bool UbiClients::SendQueryRequest4c( const char* Text )
+// UbiClients::SendDelFriend
+bool UbiClients::SendDelFriend( const char* Name )
 {
-    return Queries->SendRequest4c( Text );
+    return Friends->SendDelFriend( Name );
 }
 
-// UbiClients::SendQueryRequest5b
-bool UbiClients::SendQueryRequest5b( const char* Text, const void* Block, int BlockSize )
+// UbiClients::SendPeerPlayer
+bool UbiClients::SendPeerPlayer( const char* Name, const void* Info, int InfoSize )
 {
-    return Queries->SendRequest5b( Text, Block, BlockSize );
+    return Friends->SendPeerPlayer( Name, Info, InfoSize );
 }
 
 // UbiClients::ConfirmLobbyServer
@@ -72,102 +72,100 @@ bool UbiClients::CloseLobby()
     return Lobby->OnRouterLost();
 }
 
-// UbiClients::SendLobbyRequest17
-bool UbiClients::SendLobbyRequest17( int RoomId, int ServerId, const char* Text, int Number )
+// UbiClients::SendJoinLobby
+bool UbiClients::SendJoinLobby( int GroupId, int ServerId, const char* Password, int Flags )
 {
-    return Lobby->SendRequest17( RoomId, ServerId, Text, Number );
+    return Lobby->SendJoinLobby( GroupId, ServerId, Password, Flags );
 }
 
-// UbiClients::SendLobbyRequest08
-bool UbiClients::SendLobbyRequest08( int RoomId, int ServerId )
+// UbiClients::SendLeaveGroup
+bool UbiClients::SendLeaveGroup( int GroupId, int ServerId )
 {
-    return Lobby->SendRequest08( RoomId, ServerId );
+    return Lobby->SendLeaveGroup( GroupId, ServerId );
 }
 
-// UbiClients::SendLobbyRequest11
-bool UbiClients::SendLobbyRequest11( int RoomId, int ServerId, int Number )
+// UbiClients::SendStartMatch
+bool UbiClients::SendStartMatch( int RoomId, int ServerId, int Number )
 {
-    return Lobby->SendRequest11( RoomId, ServerId, Number );
+    return Lobby->SendStartMatch( RoomId, ServerId, Number );
 }
 
-// UbiClients::SendLobbyRequest2d
-bool UbiClients::SendLobbyRequest2d( int RoomId, int ServerId )
+// UbiClients::SendFinishMatch
+bool UbiClients::SendFinishMatch( int RoomId, int ServerId )
 {
-    return Lobby->SendRequest2d( RoomId, ServerId );
+    return Lobby->SendFinishMatch( RoomId, ServerId );
 }
 
-// UbiClients::SendLobbyRequest2c
-bool UbiClients::SendLobbyRequest2c( int RoomId, int ServerId )
+// UbiClients::SendPlayerMatchStarted
+bool UbiClients::SendPlayerMatchStarted( int RoomId, int ServerId )
 {
-    return Lobby->SendRequest2c( RoomId, ServerId );
+    return Lobby->SendPlayerMatchStarted( RoomId, ServerId );
 }
 
-// UbiClients::SendLobbyRequest46
-bool UbiClients::SendLobbyRequest46( int RoomId, int ServerId )
+// UbiClients::SendPlayerMatchFinished
+bool UbiClients::SendPlayerMatchFinished( int RoomId, int ServerId )
 {
-    return Lobby->SendRequest46( RoomId, ServerId );
+    return Lobby->SendPlayerMatchFinished( RoomId, ServerId );
 }
 
-// UbiClients::SendLobbyRequest0a
-bool UbiClients::SendLobbyRequest0a( int RoomId, int ServerId, const char* First, const char*
-    Second )
+// UbiClients::SendKickPlayer
+bool UbiClients::SendKickPlayer( int RoomId, int ServerId, const char* Name, const char* Reason )
 {
-    return Lobby->SendRequest0a( RoomId, ServerId, First, Second );
+    return Lobby->SendKickPlayer( RoomId, ServerId, Name, Reason );
 }
 
-// UbiClients::SendLobbyRequest23
-bool UbiClients::SendLobbyRequest23( int RoomId, int ServerId )
+// UbiClients::SendGameFinished
+bool UbiClients::SendGameFinished( int RoomId, int ServerId )
 {
-    return Lobby->SendRequest23( RoomId, ServerId );
+    return Lobby->SendGameFinished( RoomId, ServerId );
 }
 
-// UbiClients::SendLobbyRequest22
-bool UbiClients::SendLobbyRequest22( int RoomId, int ServerId )
+// UbiClients::SendGameConnected
+bool UbiClients::SendGameConnected( int RoomId, int ServerId )
 {
-    return Lobby->SendRequest22( RoomId, ServerId );
+    return Lobby->SendGameConnected( RoomId, ServerId );
 }
 
-// UbiClients::SendLobbyRequest0f
-bool UbiClients::SendLobbyRequest0f( int RoomId, int ServerId )
+// UbiClients::SendStartGame
+bool UbiClients::SendStartGame( int RoomId, int ServerId )
 {
-    return Lobby->SendRequest0f( RoomId, ServerId );
+    return Lobby->SendStartGame( RoomId, ServerId );
 }
 
-// UbiClients::SendLobbyRequest09
-bool UbiClients::SendLobbyRequest09( int RoomId, int ServerId, int Number )
+// UbiClients::SendGetGroupInfo
+bool UbiClients::SendGetGroupInfo( int GroupId, int ServerId, int Number )
 {
-    return Lobby->SendRequest09( RoomId, ServerId, Number );
+    return Lobby->SendGetGroupInfo( GroupId, ServerId, Number );
 }
 
-// UbiClients::SendLobbyRequest24
-bool UbiClients::SendLobbyRequest24( int RoomId, int ServerId, const char* First, const char*
-    Second )
+// UbiClients::SendBanPlayer
+bool UbiClients::SendBanPlayer( int RoomId, int ServerId, const char* Name, const char* Reason )
 {
-    return Lobby->SendRequest24( RoomId, ServerId, First, Second );
+    return Lobby->SendBanPlayer( RoomId, ServerId, Name, Reason );
 }
 
-// UbiClients::SendLobbyRequest28
-bool UbiClients::SendLobbyRequest28( int RoomId, int ServerId, const char* Text )
+// UbiClients::SendUnbanPlayer
+bool UbiClients::SendUnbanPlayer( int RoomId, int ServerId, const char* Name )
 {
-    return Lobby->SendRequest28( RoomId, ServerId, Text );
+    return Lobby->SendUnbanPlayer( RoomId, ServerId, Name );
 }
 
-// UbiClients::SendLobbyRequest2a
-bool UbiClients::SendLobbyRequest2a( const void* Block, int BlockSize )
+// UbiClients::SendChangePlayerInfo
+bool UbiClients::SendChangePlayerInfo( const void* Info, int InfoSize )
 {
-    return Lobby->SendRequest2a( Block, BlockSize );
+    return Lobby->SendChangePlayerInfo( Info, InfoSize );
 }
 
-// UbiClients::SendLobbyRequest6a
-bool UbiClients::SendLobbyRequest6a( const char* Text )
+// UbiClients::SendGetPlayerGroup
+bool UbiClients::SendGetPlayerGroup( const char* Name )
 {
-    return Lobby->SendRequest6a( Text );
+    return Lobby->SendGetPlayerGroup( Name );
 }
 
 // UbiClients::SendLobbyRequest6d
-bool UbiClients::SendLobbyRequest6d( const char* Text )
+bool UbiClients::SendLobbyRequest6d( const char* Game )
 {
-    return Lobby->SendRequest6d( Text );
+    return Lobby->SendRequest6d( Game );
 }
 
 // UbiClients::OpenLadders

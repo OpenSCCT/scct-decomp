@@ -12,7 +12,7 @@ CCurMessage* CMsgQueue::Take( unsigned short Type )
                 ++It ) {
             CCurMessage* Message = *It;
 
-            if ( Message->Type == MESSAGE_LOBBY_SERVER || Message->Type == MESSAGE_LOBBY ) {
+            if ( Message->Type == MESSAGE_LOBBY || Message->Type == MESSAGE_SERVICE ) {
                 unsigned short LobbyType;
 
                 Message->Data->GetNumber( &LobbyType, 0 );

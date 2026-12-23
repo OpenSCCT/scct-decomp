@@ -5,21 +5,10 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../lib/crt/kept_text.h"
+#include "../core/containers.h"
+#include "../engine/url.h"
 
 #define RESULT_DECL void *const Result
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    ~FString();
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-};
 
 struct FFrame {
     void *VTable;
@@ -29,12 +18,6 @@ struct FFrame {
 };
 
 #define P_FINISH Stack.Code++
-
-struct FURL {
-    FString Protocol;
-    FString Host;
-    INT Port;
-};
 
 class ULevel {
 public:

@@ -1,12 +1,11 @@
 // level_move_actor_link.cpp -- bodies ULevel::MoveActor needs in the link
-//
-// Not a reconstruction and never a unit: the link takes register conventions from these bodies.
 #define VERSUS_ROTATOR_EQUAL_CALLED   // retail calls the copy out of line
 #include "../math/core_math.h"
 
 #include "level_collision_layout.h"
+#include "../actor/event_parms.h"
 
-// 0x40ff0 (math/coords.cpp)
+// as in math/coords.cpp
 __declspec(noinline) FCoords &FCoords::operator/=(const FRotator &Rot)
 {
     FLOAT S, C;
@@ -19,7 +18,7 @@ __declspec(noinline) FCoords &FCoords::operator/=(const FRotator &Rot)
     return *this;
 }
 
-// 0x411a0 (math/coords.cpp)
+// as in math/coords.cpp
 __declspec(noinline) FCoords FCoords::operator/(const FRotator &Rot) const
 {
     return FCoords(*this) /= Rot;
@@ -36,12 +35,13 @@ __declspec(noinline) void AActor::ClearRenderData()
             DropFromLeaf(XLevel, Leaves(i), this);
 }
 
-// 0x92d00 (actor/actor_transpose.cpp)
+// as in actor/actor_transpose.cpp
 __declspec(noinline) FCoords FCoords::operator*(const FCoords &Coords) const
 {
     return FCoords(*this) *= Coords;
 }
 
+// ExpandedBox
 inline FBox ExpandedBox(const FBox &Box, FLOAT W)
 {
     return FBox(Box.Min - FVector(W, W, W), Box.Max + FVector(W, W, W));
@@ -67,7 +67,7 @@ __declspec(noinline) void FCollisionOctree::AddActor(AActor *Actor)
         EnterActor(RootNode, Actor, this, &RootNodeBounds, Actor->StaticMesh == 0);
 }
 
-// 0x57830 (render/scene_render_memory.cpp)
+// as in render/scene_render_memory.cpp
 void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
 {
     while (TopChunk != NewTopChunk) {
@@ -85,7 +85,7 @@ void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
     }
 }
 
-// 0x81810 (math/box_rotation_matrix_constructor.cpp)
+// as in math/box_rotation_matrix_constructor.cpp
 __declspec(noinline) FRotationMatrix::FRotationMatrix(const FRotator &Rot)
 {
     FLOAT SR, SP, SY, CR, CP, CY;
@@ -114,12 +114,9 @@ __declspec(noinline) FRotationMatrix::FRotationMatrix(const FRotator &Rot)
     M[3][3] = 1.f;
 }
 
-// 0x11dc50 (actor/actor_events_bullet_went_tru.cpp)
-struct AActor_eventEncroachingOn_Parms {
-    AActor *Other;
-    UBOOL   ReturnValue;
-};
+// as in actor/actor_events_bullet_went_tru.cpp
 
+// AActor::eventEncroachingOn
 __declspec(noinline) UBOOL AActor::eventEncroachingOn(AActor *Other)
 {
     AActor_eventEncroachingOn_Parms Parms;
@@ -131,7 +128,7 @@ __declspec(noinline) UBOOL AActor::eventEncroachingOn(AActor *Other)
     return Parms.ReturnValue;
 }
 
-// 0x91680 (actor/actor_attachment_is_blocked_by.cpp)
+// as in actor/actor_attachment_is_blocked_by.cpp
 __declspec(noinline) UBOOL ActorsRelated_91680(AActor *A, AActor *B)
 {
     for (; A; A = A->Base) {
@@ -143,13 +140,13 @@ __declspec(noinline) UBOOL ActorsRelated_91680(AActor *A, AActor *B)
     return 0;
 }
 
-// 0x11dd40 (actor/actor_events_bullet_went_tru.cpp)
+// as in actor/actor_events_bullet_went_tru.cpp
 __declspec(noinline) UBOOL FRotator::operator==(const FRotator &R) const
 {
     return Pitch == R.Pitch && Yaw == R.Yaw && Roll == R.Roll;
 }
 
-// 0xc20f0 (actor/pawn_emitter_casts.cpp)
+// as in actor/pawn_emitter_casts.cpp
 template<> __declspec(noinline) APawn *Cast<APawn>(UObject *Object)
 {
     if (Object)

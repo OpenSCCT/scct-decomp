@@ -2,6 +2,9 @@
 
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "../core/containers.h"
+#include "../core/string_compare.h"
+#include "url.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
@@ -10,45 +13,6 @@ extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR
 inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 inline TCHAR *appStrcpy(TCHAR *D, const TCHAR *S) { return wcscpy(D, S); }
 inline INT appStricmp(const TCHAR *S1, const TCHAR *S2) { return _wcsicmp(S1, S2); }
-
-class FArray
-{
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T>
-class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString() {}
-    FString(const FString &Other);
-    ~FString();
-
-    const TCHAR *operator*() const { return ArrayNum ? &(*this)(0) : L""; }
-    INT Len() const { return Num() ? Num() - 1 : 0; }
-
-    FString &operator+=(const TCHAR *Str);
-    FString &operator+=(const FString &Str) { return operator+=(*Str); }
-    UBOOL operator==(const FString &Other) const { return appStricmp(**this, *Other) == 0; }
-    UBOOL operator!=(const FString &Other) const;
-
-    static FString __cdecl Printf(const TCHAR *Fmt, ...);
-};
 
 FString &FString::operator+=(const TCHAR *Str)
 {
@@ -69,11 +33,6 @@ FString &FString::operator+=(const TCHAR *Str)
     return *this;
 }
 
-UBOOL FString::operator!=(const FString &Other) const
-{
-    return appStricmp(**this, *Other) != 0;
-}
-
 extern const TCHAR UrlColon1[];
 extern const TCHAR UrlSlashes[];
 extern const TCHAR UrlColon2[];
@@ -81,25 +40,6 @@ extern const TCHAR UrlFmtInt[];
 extern const TCHAR UrlSlash[];
 extern const TCHAR UrlQuestion[];
 extern const TCHAR UrlHash[];
-
-class FURL
-{
-public:
-    FString Protocol;
-    FString Host;
-    INT Port;
-    FString Map;
-    TArray<FString> Op;
-    FString Portal;
-
-    static FString DefaultProtocol;
-    static FString DefaultHost;
-    static INT DefaultPort;
-
-    FString String(UBOOL FullyQualified) const;
-    UBOOL IsInternal() const;
-    UBOOL IsLocalInternal() const;
-};
 
 // FURL::String (RVA 0x134050)
 FString FURL::String(UBOOL FullyQualified) const

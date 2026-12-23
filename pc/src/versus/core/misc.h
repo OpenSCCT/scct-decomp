@@ -8,6 +8,8 @@
 #include "config_cache.h"
 #include "core_globals.h"
 #include "name.h"
+#include "containers.h"
+#include "array_empty_all_call.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -22,43 +24,8 @@ __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, unsigne
 
 enum { RF_Suppress = 0x1000 };
 
-class FArray {
-public:
-    INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT ElementSize, INT Count);
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    INT Num() const { return ArrayNum; }
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    const T &operator()(INT Index) const { return static_cast<const T *>(Data)[Index]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Empty() { FArray::Empty(sizeof(T), 0); }
-};
-
 #include "name_table.h"
 #include "output_device.h"
-
-class FString : public FArray {
-public:
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString &operator=(const TCHAR *Other);
-    FString &operator+=(const TCHAR *Str);
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-
-    const TCHAR *operator*() const { return ArrayNum ? static_cast<const TCHAR *>(Data) : L""; }
-};
 
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen);

@@ -6,13 +6,7 @@ extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
 
 inline INT appAtoi(const TCHAR *Text) { return _wtoi(Text); }
 
-// The joystick's direction keys. Names invented from the axes that press them.
-enum {
-    IK_PadUp = 0xd4,
-    IK_PadRight = 0xd5,
-    IK_PadDown = 0xd6,
-    IK_PadLeft = 0xd7
-};
+// The directions of the pad, whose buttons are the joystick keys 13 to 16.
 enum { PAD_Up, PAD_Right, PAD_Down, PAD_Left };
 
 // UInput::Exec: VAXISBUTTONS and HAXISBUTTONS press direction keys from an axis; the others log a
@@ -34,37 +28,37 @@ UBOOL UInput::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
                 return 0;
             if (!bAxisLatched[PAD_Up] && Abs_4f020(Speed * SpeedBase) > Limit) {
                 bAxisLatched[PAD_Up] = 1;
-                KeyDownTable[IK_PadUp] = IST_Press;
-                Process(Ar, static_cast<EInputKey>(IK_PadUp), IST_Press, 0.0f);
+                KeyDownTable[IK_Joy13] = IST_Press;
+                Process(Ar, IK_Joy13, IST_Press, 0.0f);
             }
             if (bAxisLatched[PAD_Down] == 1) {
                 bAxisLatched[PAD_Down] = 0;
-                KeyDownTable[IK_PadDown] = IST_Release;
-                Process(Ar, static_cast<EInputKey>(IK_PadDown), IST_Release, 0.0f);
+                KeyDownTable[IK_Joy15] = IST_Release;
+                Process(Ar, IK_Joy15, IST_Release, 0.0f);
             }
         } else if (Speed - DeadZone > 0.0f) {
             if (bAxisLatched[PAD_Right] || bAxisLatched[PAD_Left])
                 return 0;
             if (!bAxisLatched[PAD_Down] && Abs_4f020(Speed * SpeedBase) > Limit) {
                 bAxisLatched[PAD_Down] = 1;
-                KeyDownTable[IK_PadDown] = IST_Press;
-                Process(Ar, static_cast<EInputKey>(IK_PadDown), IST_Press, 0.0f);
+                KeyDownTable[IK_Joy15] = IST_Press;
+                Process(Ar, IK_Joy15, IST_Press, 0.0f);
             }
             if (bAxisLatched[PAD_Up] == 1) {
                 bAxisLatched[PAD_Up] = 0;
-                KeyDownTable[IK_PadUp] = IST_Release;
-                Process(Ar, static_cast<EInputKey>(IK_PadUp), IST_Release, 0.0f);
+                KeyDownTable[IK_Joy13] = IST_Release;
+                Process(Ar, IK_Joy13, IST_Release, 0.0f);
             }
         } else {
             if (bAxisLatched[PAD_Up] == 1) {
                 bAxisLatched[PAD_Up] = 0;
-                KeyDownTable[IK_PadUp] = IST_Release;
-                Process(Ar, static_cast<EInputKey>(IK_PadUp), IST_Release, 0.0f);
+                KeyDownTable[IK_Joy13] = IST_Release;
+                Process(Ar, IK_Joy13, IST_Release, 0.0f);
             }
             if (bAxisLatched[PAD_Down] == 1) {
                 bAxisLatched[PAD_Down] = 0;
-                KeyDownTable[IK_PadDown] = IST_Release;
-                Process(Ar, static_cast<EInputKey>(IK_PadDown), IST_Release, 0.0f);
+                KeyDownTable[IK_Joy15] = IST_Release;
+                Process(Ar, IK_Joy15, IST_Release, 0.0f);
             }
         }
     } else if (ParseCommand(&Cmd, L"HAXISBUTTONS")) {
@@ -82,37 +76,37 @@ UBOOL UInput::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
                 return 0;
             if (!bAxisLatched[PAD_Right] && Abs_4f020(Speed * SpeedBase) > Limit) {
                 bAxisLatched[PAD_Right] = 1;
-                KeyDownTable[IK_PadRight] = IST_Press;
-                Process(Ar, static_cast<EInputKey>(IK_PadRight), IST_Press, 0.0f);
+                KeyDownTable[IK_Joy14] = IST_Press;
+                Process(Ar, IK_Joy14, IST_Press, 0.0f);
             }
             if (bAxisLatched[PAD_Left] == 1) {
                 bAxisLatched[PAD_Left] = 0;
-                KeyDownTable[IK_PadLeft] = IST_Release;
-                Process(Ar, static_cast<EInputKey>(IK_PadLeft), IST_Release, 0.0f);
+                KeyDownTable[IK_Joy16] = IST_Release;
+                Process(Ar, IK_Joy16, IST_Release, 0.0f);
             }
         } else if (Speed + DeadZone < 0.0f) {
             if (bAxisLatched[PAD_Up] || bAxisLatched[PAD_Down])
                 return 0;
             if (!bAxisLatched[PAD_Left] && Abs_4f020(Speed * SpeedBase) > Limit) {
                 bAxisLatched[PAD_Left] = 1;
-                KeyDownTable[IK_PadLeft] = IST_Press;
-                Process(Ar, static_cast<EInputKey>(IK_PadLeft), IST_Press, 0.0f);
+                KeyDownTable[IK_Joy16] = IST_Press;
+                Process(Ar, IK_Joy16, IST_Press, 0.0f);
             }
             if (bAxisLatched[PAD_Right] == 1) {
                 bAxisLatched[PAD_Right] = 0;
-                KeyDownTable[IK_PadRight] = IST_Release;
-                Process(Ar, static_cast<EInputKey>(IK_PadRight), IST_Release, 0.0f);
+                KeyDownTable[IK_Joy14] = IST_Release;
+                Process(Ar, IK_Joy14, IST_Release, 0.0f);
             }
         } else {
             if (bAxisLatched[PAD_Left] == 1) {
                 bAxisLatched[PAD_Left] = 0;
-                KeyDownTable[IK_PadLeft] = IST_Release;
-                Process(Ar, static_cast<EInputKey>(IK_PadLeft), IST_Release, 0.0f);
+                KeyDownTable[IK_Joy16] = IST_Release;
+                Process(Ar, IK_Joy16, IST_Release, 0.0f);
             }
             if (bAxisLatched[PAD_Right] == 1) {
                 bAxisLatched[PAD_Right] = 0;
-                KeyDownTable[IK_PadRight] = IST_Release;
-                Process(Ar, static_cast<EInputKey>(IK_PadRight), IST_Release, 0.0f);
+                KeyDownTable[IK_Joy14] = IST_Release;
+                Process(Ar, IK_Joy14, IST_Release, 0.0f);
             }
         }
     } else if (ParseCommand(&Cmd, L"KEYNAME")) {

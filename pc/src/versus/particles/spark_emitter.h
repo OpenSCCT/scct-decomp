@@ -1,5 +1,4 @@
 // spark_emitter.h -- the members of the spark emitter that its own methods use
-//
 // Names, types and offsets come from the script classes Engine.ParticleEmitter and
 // Engine.SparkEmitter in the retail packages.
 #ifndef VERSUS_PARTICLES_SPARK_EMITTER_H
@@ -8,6 +7,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -20,22 +20,6 @@ extern "C" __declspec(dllimport) int __cdecl rand();
 inline FLOAT appFrand() { return rand() * (1.f / 32768.f); }
 
 inline FLOAT FRange::GetRand() const { return Max + (Min - Max) * appFrand(); }
-
-class FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-};
 
 // An array without its capacity.
 template<class T> class TCompactArray {
@@ -63,10 +47,10 @@ struct FParticle {
 class UParticleEmitter {
 public:
     virtual void VirtualSlot0();
-    virtual void Initialize(INT InMaxParticles);            // RVA 0xf8f50, slot 22
+    virtual void Initialize(INT InMaxParticles);            // 0xf8f50, slot 22
     virtual void SpawnParticle(INT Index, FLOAT SpawnTime, INT Flags, INT SpawnFlags,
-                               const FVector &LocalLocationOffset);     // RVA 0xf9210, slot 28
-    virtual INT UpdateParticles(FLOAT DeltaTime);           // RVA 0xf9ff0, slot 29
+                               const FVector &LocalLocationOffset);     // 0xf9210, slot 28
+    virtual INT UpdateParticles(FLOAT DeltaTime);           // 0xf9ff0, slot 29
 
     BYTE unk_4[0x28 - 0x4];
     FVector Acceleration;

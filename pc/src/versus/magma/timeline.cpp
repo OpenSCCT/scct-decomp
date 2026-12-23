@@ -1,8 +1,14 @@
 // timeline.cpp -- timed keys and event action lists of the Magma library
-
 #include "heap.h"
 #include "contents.h"
 
+class MgmFileNode;
+
+// std::vector<T, MagmaAllocator<T> >: every member, among them _Insert_n and _Xlen.
+template class std::vector<MgmPage *, MagmaAllocator<MgmPage *> >;
+
+template class std::vector<MgmTimedKey *, MagmaAllocator<MgmTimedKey *> >;
+template class std::vector<MgmFileNode *, MagmaAllocator<MgmFileNode *> >;
 
 // MgmTimedKey::MgmTimedKey
 MgmTimedKey::MgmTimedKey(MgmKeyframe *InValue) : Frame(0), Value(InValue), Interpolation(MGMINTERP_None)
@@ -19,6 +25,14 @@ MgmTimedKey::~MgmTimedKey()
     delete Value;
 }
 
+// MgmActionHandler::RunActions
+void MgmActionHandler::RunActions(INT Event)
+{
+    MgmActionVector::const_iterator It;
+    for (It = Actions[Event].begin(); It != Actions[Event].end(); ++It)
+        (*It)->Execute();
+}
+
 // MgmActionHandler::MgmActionHandler
 MgmActionHandler::MgmActionHandler(bool bInActive) : MgmWidgetHandler(bInActive)
 {
@@ -33,14 +47,6 @@ MgmActionHandler::~MgmActionHandler()
             delete *It;
         Actions[i].clear();
     }
-}
-
-// MgmActionHandler::RunActions
-void MgmActionHandler::RunActions(INT Event)
-{
-    MgmActionVector::const_iterator It;
-    for (It = Actions[Event].begin(); It != Actions[Event].end(); ++It)
-        (*It)->Execute();
 }
 
 // MgmActionHandler::AddAction

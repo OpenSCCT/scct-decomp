@@ -13,51 +13,23 @@ void *appMemcpy(void *Dest, const void *Src, INT Count);
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_add.h"
+#include "../core/array_free.h"
+#include "../core/array_clear.h"
+#include "../core/array_new.h"
 
-class FArray
+// The bytes are copied as one block.
+template <> inline TArray<BYTE> &TArray<BYTE>::operator=(const TArray<BYTE> &Other)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray(INT InNum, INT ElementSize)
-        : ArrayNum(InNum)
-        , ArrayMax(InNum)
-    {
-        if (ArrayMax == 0)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
+    if (this != &Other) {
+        FArray::Empty(sizeof(BYTE), Other.ArrayNum);
+        appMemcpy(Data, Other.Data, sizeof(BYTE) * Other.ArrayNum);
+        ArrayNum = Other.ArrayNum;
     }
-    void Empty(INT ElementSize, INT Slack);
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    TArray(INT InNum)
-        : FArray(InNum, sizeof(T))
-    {
-    }
-    ~TArray();
-
-    TArray &operator=(const TArray &Other)
-    {
-        if (this != &Other)
-        {
-            Empty(sizeof(T), Other.ArrayNum);
-            appMemcpy(Data, Other.Data, sizeof(T) * Other.ArrayNum);
-            ArrayNum = Other.ArrayNum;
-        }
-        return *this;
-    }
-
-    T &operator()(INT i)
-    {
-        return ((T *)Data)[i];
-    }
-};
+    return *this;
+}
 
 class FName;
 class UClass;

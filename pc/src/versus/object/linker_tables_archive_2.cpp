@@ -7,25 +7,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/archive.h"
-
+#include "../core/containers.h"
 
 class UObject;
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
-};
-template<class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
 
 FArchive &SerializeIndex(FArchive &Ar, INT &Value);   // RVA 0x1ea40
 
@@ -48,7 +32,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<FObjectPair_3e260
     if (Ar.ArIsLoading) {
         INT NewNum;
         SerializeIndex(Ar, NewNum);
-        A.Empty(sizeof(FObjectPair_3e260), NewNum);
+        A.FArray::Empty(sizeof(FObjectPair_3e260), NewNum);
         for (INT i = 0; i < NewNum; i++)
             Ar << A(A.FArray::Add(1, sizeof(FObjectPair_3e260)));
     } else {

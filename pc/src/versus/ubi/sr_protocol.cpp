@@ -30,15 +30,23 @@ bool SRProtocol::Read( void* Data, int Count, bool bPeek )
         return false;
     }
     if ( bPeek ) {
-        return ReceivedData.Peek( Count, Data );
+        return ReceivedData.Peek( Count, (char*)Data );
     }
-    return ReceivedData.Read( Count, Data );
+    return ReceivedData.Read( Count, (char*)Data );
 }
 
 // SRProtocol::WriteConnected: keeps data to be sent, all of it or nothing.
 int SRProtocol::WriteConnected( const void* Data, int Count )
 {
-    return WaitingData.Write( Data, Count ) ? Count : 0;
+    return WaitingData.Write( (const char*)Data, Count ) ? Count : 0;
+}
+
+// SRProtocol::UpdateConnected
+bool SRProtocol::UpdateConnected()
+{
+    ReceiveConnected();
+    SendWaiting();
+    return true;
 }
 
 // SRProtocol::UpdateConnecting: gives up when no answer came in time.
@@ -86,7 +94,7 @@ bool SRProtocol::SendWaiting()
         if ( Packet == 0 ) {
             break;
         }
-        WaitingData.Read( Length, Packet->Data + SrpHeaderSize );
+        WaitingData.Read( Length, (char*)( Packet->Data + SrpHeaderSize ) );
         Prepare( Packet, SrpFlagBase | SrpVersion, Length );
         Sent.Add( Packet );
     }
@@ -104,7 +112,7 @@ void SRProtocol::SendAcknowledgements()
         if ( Packet == 0 ) {
             break;
         }
-        Packet->SetPeer( PeerAddress, PeerPort, unk_90, SrpFlagBase | SrpVersion );
+        Packet->SetPeer( PeerAddress, PeerPort, PeerId, SrpFlagBase | SrpVersion );
         Packet->Header->SetLength( 0 );
         Packet->Header->Acknowledge( Acknowledgements.front() );
         Packet->Header->SetSequence( SrpNoSequence );
@@ -238,7 +246,7 @@ bool SRProtocol::AcceptSetup( SrpPacket* Packet )
 
     SrpSetup* Setup = (SrpSetup*)( Packet->Data + SrpHeaderSize );
 
-    unk_90 = Setup->ConnectionId;
+    PeerId = Setup->ConnectionId;
     PeerSeed = Setup->ChecksumSeed;
     PeerWindow = Setup->WindowSize;
     PeerPort = Packet->Port;
@@ -350,7 +358,7 @@ void SRProtocol::Reset()
     Early.Reset();
     Sent.SetSendSize( LocalWindow );
     Early.SetReceiveSize( LocalWindow );
-    unk_90 = 0;
+    PeerId = 0;
     PeerSeed = 0;
     ResendDelay = MaxResendDelay;
     Close();
@@ -427,4 +435,46 @@ bool SRProtocol::Connect( unsigned int Address, unsigned short InPeerPort,
     }
     delete Packet;
     return true;
+}
+
+// SRProtocol::~SRProtocol: breaks off a connection that is still open.
+SRProtocol::~SRProtocol()
+{
+    if ( CurrentState >= Connecting && CurrentState <= Closing ) {
+        BreakOff();
+    }
+    UbiTrace( "Delete SRProtocol\n" );
+}
+
+// SRProtocol::SendDue: sends every packet whose time has come, each with an acknowledgement if
+// one waits.
+void SRProtocol::SendDue()
+{
+    unsigned int Now = time( 0 );
+    unsigned short Index = Sent.First;
+
+    while ( SrpWindowSlot* Slot = Sent.NextDue( Index, Now ) ) {
+        if ( Acknowledgements.size() != 0 ) {
+            Slot->Packet->Header->Acknowledge( Acknowledgements.front() );
+            Acknowledgements.pop();
+        }
+        Slot->Packet->Seal( PeerSeed );
+
+        SrpPacket* Packet = Slot->Packet;
+
+        if ( !Endpoint->Send( Packet ) ) {
+            break;
+        }
+
+        unsigned int Due = Now + ResendDelay;
+
+        Slot->SendTime = Now;
+        Slot->ResendTime = Due;
+    }
+}
+
+// SRProtocol::AbortClosed: the handler Reset installs. The name is invented.
+void SRProtocol::AbortClosed()
+{
+    Reset();
 }

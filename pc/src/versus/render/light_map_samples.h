@@ -6,20 +6,9 @@
 
 #include "../core/mem_stack_includes.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
 
 class AActor;
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
 
 // The samples of a light map one light reaches: a bit for each.
 struct FLightBitmap {

@@ -7,7 +7,12 @@
 #include "../math/core_math.h"
 #include "engine_globals.h"
 #include "../object/object.h"
-
+#include "../core/containers.h"
+#include "url_copy.h"
+#include "url_destroy.h"
+#include "../core/array_construct.h"
+#include "../object/subsystem.h"
+#include "../object/subsystem_construct.h"
 
 // UnMath.h: intersection of the line Point1-Point2 with Plane (an out-of-line copy, RVA 0xe7670).
 FVector FLinePlaneIntersection(const FVector &Point1, const FVector &Point2, const FPlane &Plane)
@@ -17,20 +22,6 @@ FVector FLinePlaneIntersection(const FVector &Point1, const FVector &Point2, con
 
 class UClient;
 class UViewport;
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const FString &Other);      // 0x104640
-    const TCHAR *operator*() const { return ArrayNum ? Data : TEXT_Empty; }
-    static const TCHAR TEXT_Empty[];
-    FString(const TCHAR *In);           // 0x1046c0
-    FString &operator=(const FString &Other);
-    ~FString();                         // 0x1048b0
-};
 
 // Inline CRT wrappers (UnFile.h).
 extern "C" __declspec(dllimport) int _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -44,32 +35,6 @@ extern "C" __declspec(dllimport) TCHAR *wcsncpy(TCHAR *Dest, const TCHAR *Src, u
 inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT Max) { wcsncpy(Dest, Src, Max); Dest[Max - 1] = 0; return Dest; }
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize)
-    :   ArrayNum(InNum), ArrayMax(InNum), Data(0)
-    {
-        if (ArrayMax)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-        else
-            Data = 0;
-    }
-    INT Add(INT Count, INT ElementSize);   // 0x1044e0
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    TArray(const TArray &Other);
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-};
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
@@ -85,25 +50,6 @@ template <class T> TArray<T>::TArray(const TArray<T> &Other)
     for (INT i = 0; i < Other.ArrayNum; i++)
         new(*this) T(Other(i));
 }
-
-class FURL {
-public:
-    FString Protocol;                   // +0x00
-    FString Host;                       // +0x0C
-    INT Port;                           // +0x18
-    FString Map;                        // +0x1C
-    TArray<FString> Op;                 // +0x28
-    FString Portal;                     // +0x34
-    UBOOL Valid;                        // +0x40
-    static FString DefaultProtocol;
-    static FString DefaultHost;
-    static FString DefaultMap;
-    static FString DefaultPortal;
-    static FString DefaultLocalMap;
-    static INT DefaultPort;
-    FURL(const TCHAR *LocalFilename = 0);
-    FURL(FURL *Base, const TCHAR *TextURL, INT Type);  // FUN_10a33560
-};
 
 // UnURL.cpp (FUN_10a33490; LTCG: this on the stack, LocalFilename in EDI).
 FURL::FURL(const TCHAR *LocalFilename)
@@ -122,7 +68,7 @@ void FURL_CheckBase(FURL **Base);
 
 // Stand-in for FUN_10a33560 (retail body is about 2.4 KB of URL parsing); it only keeps the
 // constructor out of line with the same LTCG convention (this and all arguments on the stack).
-FURL::FURL(FURL *Base, const TCHAR *TextURL, INT Type)
+FURL::FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type)
 :   Protocol(DefaultProtocol)
 ,   Host(DefaultHost)
 ,   Port(DefaultPort)
@@ -135,14 +81,14 @@ FURL::FURL(FURL *Base, const TCHAR *TextURL, INT Type)
     appStrncpy(TempURL, TextURL, 1024);
     TCHAR *URL = TempURL;
     FURL_CheckBase(&Base);
-    if (Type == 2) {
+    if (Type == TRAVEL_Relative) {
         Protocol = Base->Protocol;
         Host = Base->Host;
         Map = Base->Map;
         Portal = Base->Portal;
         Port = Base->Port;
     }
-    if (Type == 2 || Type == 1) {
+    if (Type == TRAVEL_Relative || Type == TRAVEL_Partial) {
         for (INT i = 0; i < Base->Op.Num(); i++)
             FURL_AddOp(this, Base->Op(i));
     }
@@ -184,9 +130,10 @@ UBOOL ParseToken(const TCHAR *&Str, TCHAR *Result, INT MaxLen, UBOOL UseEscape)
 inline const TCHAR *appCmdLine() { return GCmdLine; }
 // Retail keeps two unpooled copies of L"PLATFORM=" (0x10c495bc for the compare, 0x10c495a8 for the length).
 
-class USubsystem : public UObject, public FExec {
+class UEngine : public USubsystem, public FExec {
 public:
-    virtual void vpad22();
+    UEngine() {}
+    ~UEngine();
     virtual void vpad23();
     virtual void vpad24();
     virtual void vpad25();
@@ -196,13 +143,6 @@ public:
     virtual void vpad29();
     virtual void vpad30();
     virtual void vpad31();
-USubsystem() {}
-};
-
-class UEngine : public USubsystem {
-public:
-    UEngine() {}
-    ~UEngine();
     virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
     BYTE EnginePad2C[0x30 - 0x2C];
     UClient *Client;                   // +0x30
@@ -230,7 +170,6 @@ public:
 UGameEngine::UGameEngine()
 :   LastURL(L"")
 {}
-
 
 // Unnamed object at +0x40 of the first argument of slot 54 (neutral names).
 class UnnamedSink_e77d0 {
@@ -286,10 +225,10 @@ void UGameEngine::BrowseInitialMap_e7880()
          4096, 0))
      || Parm[0] == '-')
         appStrcpy(Parm, *FURL::DefaultLocalMap);
-    FURL URL(&DefaultURL, Parm, 1);
+    FURL URL(&DefaultURL, Parm, TRAVEL_Partial);
     if (!Browse(URL, 0, Error)) {
         if (appStricmp(*Error, L"") == 0 && appStricmp(Parm, *FURL::DefaultLocalMap) != 0)
-            Browse(FURL(&DefaultURL, *FURL::DefaultLocalMap, 1), 0, Error);
+            Browse(FURL(&DefaultURL, *FURL::DefaultLocalMap, TRAVEL_Partial), 0, Error);
     }
 }
 

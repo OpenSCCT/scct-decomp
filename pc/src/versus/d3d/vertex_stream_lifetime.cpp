@@ -10,6 +10,7 @@
 
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "../lib/directx/d3d8_device.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -25,27 +26,6 @@ public:
     virtual INT UseNPatches();
     virtual void Slot06();              // neutral
     virtual void GetStreamData(void *Dest);
-};
-
-struct IDirect3DVertexBuffer8 {
-    virtual void __stdcall S0(); virtual void __stdcall S1(); virtual long __stdcall Release();
-    virtual void __stdcall S3(); virtual void __stdcall S4(); virtual void __stdcall S5();
-    virtual void __stdcall S6(); virtual void __stdcall S7(); virtual void __stdcall S8();
-    virtual void __stdcall S9(); virtual void __stdcall S10();
-    virtual long __stdcall Lock(DWORD Offset, DWORD Size, BYTE **Data, DWORD Flags);
-    virtual long __stdcall Unlock();
-};
-
-struct IDirect3DDevice8 {
-    virtual void __stdcall S00(); virtual void __stdcall S01(); virtual void __stdcall S02(); virtual void __stdcall S03();
-    virtual void __stdcall S04();
-    virtual long __stdcall ResourceManagerDiscardBytes(DWORD Bytes);
-    virtual void __stdcall S06(); virtual void __stdcall S07();
-    virtual void __stdcall S08(); virtual void __stdcall S09(); virtual void __stdcall S10(); virtual void __stdcall S11();
-    virtual void __stdcall S12(); virtual void __stdcall S13(); virtual void __stdcall S14(); virtual void __stdcall S15();
-    virtual void __stdcall S16(); virtual void __stdcall S17(); virtual void __stdcall S18(); virtual void __stdcall S19();
-    virtual void __stdcall S20(); virtual void __stdcall S21(); virtual void __stdcall S22();
-    virtual long __stdcall CreateVertexBuffer(DWORD Length, DWORD Usage, DWORD FVF, DWORD Pool, IDirect3DVertexBuffer8 **VB);
 };
 
 class UD3DRenderDevice;
@@ -123,10 +103,10 @@ void FD3DVertexStream::Cache(FVertexStream *SourceStream)
     if (!Direct3DVertexBuffer8 || CachedSize != StreamSize) {
         if (Direct3DVertexBuffer8)
             Direct3DVertexBuffer8->Release();
-        DWORD Pool = 0;                             // D3DPOOL_DEFAULT
+        D3DPOOL Pool = D3DPOOL_DEFAULT;
         for (INT Retry = 0; Retry < 3; Retry++) {
             if (Retry == 2)
-                Pool = 2;                           // D3DPOOL_SYSTEMMEM
+                Pool = D3DPOOL_SYSTEMMEM;
             if (RenDev->Direct3DDevice8->CreateVertexBuffer(StreamSize, Usage, 0, Pool, &Direct3DVertexBuffer8) >= 0)
                 break;
             RenDev->Direct3DDevice8->ResourceManagerDiscardBytes(0);
@@ -179,7 +159,7 @@ void UnnamedDynamicVertexStream_6a020::Reallocate(INT NewSize)
     Tail = 0;
     DWORD Usage = RenDev->UseHardwareTL ? 0x208 : 0x218;
     for (INT Retry = 0; Retry < 3; Retry++) {
-        DWORD Pool = Retry == 2 ? 2 : 0;
+        D3DPOOL Pool = Retry == 2 ? D3DPOOL_SYSTEMMEM : D3DPOOL_DEFAULT;
         if (RenDev->Direct3DDevice8->CreateVertexBuffer(CachedSize, Usage, 0, Pool, &Direct3DVertexBuffer8) >= 0)
             break;
         RenDev->Direct3DDevice8->ResourceManagerDiscardBytes(0);

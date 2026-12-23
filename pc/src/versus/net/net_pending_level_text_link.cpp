@@ -87,7 +87,7 @@ UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FGuid &Guid)
 }
 
 // 0x4af0
-FString::FString(INT Count, const TCHAR *Text) : FArray(Count ? Count + 1 : 0, sizeof(TCHAR))
+FString::FString(INT Count, const TCHAR *Text) : TArray<TCHAR>(Count ? Count + 1 : 0)
 {
     if (ArrayNum)
         appStrncpy((TCHAR *)Data, Text, Count + 1);
@@ -97,12 +97,6 @@ FString::FString(INT Count, const TCHAR *Text) : FArray(Count ? Count + 1 : 0, s
 FString FString::Left(INT Count) const
 {
     return FString(Clamp(Count, 0, Len()), **this);
-}
-
-// 0xf750
-UBOOL FString::operator==(const TCHAR *Other) const
-{
-    return appStricmp(**this, Other) == 0;
 }
 
 // 0xc550

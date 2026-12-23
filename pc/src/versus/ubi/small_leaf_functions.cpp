@@ -1,47 +1,7 @@
-// small_leaf_functions.cpp -- small Versus functions that call nothing and name no global.
-// Every class, function and member name here is an invented placeholder; the offsets, element
-// sizes and constants are the binary's.
-
-// Unk_10b9b6d0: true when Value is even.
-int __stdcall Unk_10b9b6d0(int Value)
-{
-    return Value % 2 == 0;
-}
-
-// Unk_10b64c10: exclusive-ors each byte with its index less 0x77.
-void __stdcall Unk_10b64c10(unsigned char* Bytes, int Count)
-{
-    int Index;
-
-    for (Index = 0; Index < Count; Index++) {
-        Bytes[Index] ^= (unsigned char)(Index - 0x77);
-    }
-}
-
-struct UnkType_10b76980
-{
-    unsigned char* unk_0;
-    int unk_4;
-    int unk_8;
-    int unk_c;
-    int unk_10;
-    int unk_14;
-    int unk_18;
-};
-
-// Unk_10b76980: clears the unk_18 bytes at unk_0 and the four counters.
-void Unk_10b76980(UnkType_10b76980* Object)
-{
-    int Index;
-
-    for (Index = 0; Index < Object->unk_18; Index++) {
-        Object->unk_0[Index] = 0;
-    }
-    Object->unk_4 = 0;
-    Object->unk_8 = 0;
-    Object->unk_c = 0;
-    Object->unk_14 = 0;
-}
+// small_leaf_functions.cpp -- a virtual function of UStaticMesh that no header declares yet
+//
+// Every class, function and member name here is an invented placeholder. The function stands in
+// slot 16 of the table UStaticMesh installs.
 
 struct UnkElement_109caff0
 {

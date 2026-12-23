@@ -6,7 +6,10 @@
 #include "archive.h"
 #include "file_manager.h"
 #include "../classes/object_globals.h"
-
+#include "containers.h"
+#include "array_destroy.h"
+#include "array_free.h"
+#include "array_construct.h"
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr(const TCHAR*, const TCHAR*);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR*);
@@ -15,26 +18,6 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
     return X < Min ? Min : X < Max ? X : Max;
 }
-
-class FString
-{
-public:
-    TCHAR* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const TCHAR* In);                 // RVA 0x46c0
-    FString(INT InCount, const TCHAR* InSrc); // RVA 0x4af0
-    ~FString();                               // RVA 0x48b0
-    INT Num() const { return ArrayNum; }
-    INT Len() const { return Num() ? Num() - 1 : 0; }
-    const TCHAR& operator()(INT i) const { return Data[i]; }
-    const TCHAR* operator*() const { return Num() ? Data : L""; }
-
-    FString Mid(INT Start, INT Count) const;
-    INT InStr(const TCHAR* SubStr, UBOOL Right) const;
-};
 
 // RVA 0xf820
 FString FString::Mid(INT Start, INT Count) const
@@ -67,17 +50,6 @@ INT FString::InStr(const TCHAR* SubStr, UBOOL Right) const
         return -1;
     }
 }
-
-class FArray
-{
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);      // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);   // RVA 0x4550
-    void Shrink(INT ElementSize);
-};
 
 UBOOL appLoadFileToString(FString& Result, const TCHAR* Filename, FFileManager* FileManager = GFileManager); // RVA 0x12b10
 INT appParseConfigLine(TCHAR* Str);           // RVA 0x11960
@@ -260,7 +232,13 @@ void FConfigFile::Read(const TCHAR* Filename)
 // the linker gives them retail's register conventions.
 void Escape(void*);
 void* Alloc(INT);
-TCHAR* appStrncpy(TCHAR*, const TCHAR*, INT);
+extern "C" __declspec(dllimport) TCHAR* __cdecl wcsncpy(TCHAR*, const TCHAR*, unsigned int);
+inline TCHAR* appStrncpy(TCHAR* Dest, const TCHAR* Src, INT MaxLen)
+{
+    wcsncpy(Dest, Src, MaxLen);
+    Dest[MaxLen - 1] = 0;
+    return Dest;
+}
 DWORD appStrihash(const TCHAR* Data);
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcschr(const TCHAR*, TCHAR);
 extern "C" __declspec(dllimport) INT __cdecl _wtoi(const TCHAR*);
@@ -284,11 +262,10 @@ DWORD appStrihash(const TCHAR* Data)          // RVA 0xf6b0
     return Hash;
 }
 FString::FString(INT InCount, const TCHAR* InSrc)
+    : TArray<TCHAR>(InCount ? InCount + 1 : 0)
 {
-    ArrayNum = ArrayMax = InCount ? InCount + 1 : 0;
-    Data = (TCHAR*)Alloc(ArrayMax * 2);
     if (ArrayNum)
-        appStrncpy(Data, InSrc, InCount + 1);
+        appStrncpy((TCHAR *)Data, InSrc, InCount + 1);
 }
 INT appParseConfigLine(TCHAR* Str)
 {
@@ -323,15 +300,15 @@ UBOOL appLoadFileToString(FString& Result, const TCHAR* Filename, FFileManager* 
         Result.ArrayNum = Result.ArrayMax = Size / 2;
         Result.Data = (TCHAR*)GMalloc->Malloc(Size, L"");
         for (INT i = 0; i < Size / 2 - 1; i++)
-            Result.Data[i] = ((TCHAR*)Ch)[i + 1];
+            Result(i) = ((TCHAR*)Ch)[i + 1];
     }
     else
     {
         Result.ArrayNum = Result.ArrayMax = Size + 1;
         Result.Data = (TCHAR*)GMalloc->Malloc(Size * 2 + 2, L"");
         for (INT i = 0; i < Size; i++)
-            Result.Data[i] = (unsigned char)Ch[i];
-        Result.Data[Size] = 0;
+            Result(i) = (unsigned char)Ch[i];
+        Result(Size) = 0;
     }
     GMalloc->Free(Ch);
     return Success;
@@ -403,7 +380,7 @@ void FConfigSection::Shrink()
 }
 void FConfigFile::Shrink()
 {
-    Pairs.Shrink(sizeof(FConfigPair));
+    Pairs.FArray::Shrink(sizeof(FConfigPair));
     while (HashCount > Pairs.ArrayNum * 2 + 8)
         HashCount /= 2;
     Rehash();

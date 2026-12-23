@@ -12,11 +12,11 @@ UBOOL FSoundPackageFiles::OpenFile(HANDLE *File, UBOOL bHeader)
     while (*File == INVALID_HANDLE_VALUE && i < Folders.Num()) {
         FString Filename(Folders(i));
         if (Path.Num())
-            Filename.Append(&Path(0));
+            Append(Filename, &Path(0));
         if (bHeader)
-            Filename.Append(L".hds");
+            Append(Filename, L".hds");
         else
-            Filename.Append(L".uas");
+            Append(Filename, L".uas");
         *File = TCHAR_CALL_OS(CreateFileW(*Filename, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING,
             FILE_ATTRIBUTE_NORMAL, 0), CreateFileA(TCHAR_TO_ANSI(*Filename), GENERIC_READ,
             FILE_SHARE_READ, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0));

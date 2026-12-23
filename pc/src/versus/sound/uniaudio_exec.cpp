@@ -77,10 +77,10 @@ UBOOL UUNIAudioSubsystem::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
         StopSound(0, 0);
         return 1;
     } else if (ParseCommand(&Cmd, L"WEIRDSOUNDS")) {
-        SetWeirdSounds(appAtof(Cmd));
+        SetWeirdEffect(appAtof(Cmd));
         return 1;
     } else if (ParseCommand(&Cmd, L"VOICELOOPBACK")) {
-        OpenOwnVoice(_wtoi(Cmd));
+        SetVoiceLoopBack(_wtoi(Cmd));
         return 1;
     } else if (ParseCommand(&Cmd, L"VOICEMASK")) {
         SetVoiceMask(_wtoi(Cmd));

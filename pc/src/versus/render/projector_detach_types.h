@@ -9,33 +9,12 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
 
 #define NULL 0
 
 inline void operator delete(void *Memory) { GMalloc->Free(Memory); }
-
-class FArray {
-public:
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x119c0
-
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    INT RemoveItem(const T &Item);                          // RVA 0x10bd60
-};
 
 class AProjector;
 class ULevel;

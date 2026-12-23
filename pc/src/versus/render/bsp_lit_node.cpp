@@ -1,8 +1,8 @@
 // bsp_lit_node.cpp -- adds a BSP node to a draw list with its lights and projectors
 //
-// Each dynamic light that reaches the node gets the node in a list of its own. The projectors on the
-// node become primitives of the projector batches: those cut in advance, then those of this frame,
-// whose frustum clips the node's polygon here.
+// Each dynamic light that reaches the node gets the node in a list of its own. The projectors on
+// the node become primitives of the projector batches: those cut in advance, then those of this
+// frame, whose frustum clips the node's polygon here.
 #include "bsp_lit_node_types.h"
 #include "../math/poly_init.inl"
 
@@ -22,7 +22,7 @@ inline FProjectorRenderBatch::FProjectorRenderBatch(UMaterial *Base, FProjectorR
         VertexStride = 36;
 }
 
-// FBspDrawList::AddLitNode (0x14e9f0; the name is invented)
+// FBspDrawList::AddLitNode (the name is invented)
 void FBspDrawList::AddLitNode(INT iNode, FDynamicLight **Lights, INT NumLights,
                               FProjectorRenderInfo **Projectors, INT NumProjectors,
                               FLevelSceneNode *SceneNode)

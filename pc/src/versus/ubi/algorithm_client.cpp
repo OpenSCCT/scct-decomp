@@ -111,7 +111,7 @@ void ServiceClient::AskAlgorithmService()
     Message.Add( 1 );
     Message.Add( Data );
     AlgorithmState = StateAsked;
-    Router->Send( 0xcc, 1, &Message );
+    Router->Send( MESSAGE_SERVICE, 1, &Message );
 }
 
 // ServiceClient::DisconnectAlgorithms: leaves the service.
@@ -125,7 +125,8 @@ void ServiceClient::DisconnectAlgorithms()
 // ServiceClient::SendAlgorithmCall: sends a call and keeps it under the number the proxy gave it.
 void ServiceClient::SendAlgorithmCall( const AlgorithmCall& NewCall )
 {
-    unsigned int Id = Proxy->Send( "remotealgorithm", 0, 0, MessageAlgorithmCall, NewCall.Message.Get() );
+    unsigned int Id = Proxy->Send( "remotealgorithm", 0, 0, MessageAlgorithmCall,
+        NewCall.Message.Get() );
 
     if ( Id != 0 ) {
         Algorithms.insert( _STL::make_pair( Id, NewCall ) );
@@ -156,6 +157,16 @@ bool ServiceClient::ReadAlgorithmAnswer( unsigned short MessageType, unsigned in
         return false;
     }
     return true;
+}
+
+// ServiceClient::OnAlgorithmService: the answer to AskAlgorithmService.
+void ServiceClient::OnAlgorithmService( unsigned char Result, int Error )
+{
+    if ( Result == MESSAGE_SUCCESS ) {
+        AlgorithmState = StateReady;
+    } else {
+        OnAlgorithmServiceLost();
+    }
 }
 
 // ServiceClient::OnAlgorithmServiceLost: tells every call that is left that the service is gone.

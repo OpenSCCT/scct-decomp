@@ -11,16 +11,9 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/name.h"
-
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);          /* retail 0x10915400 */
-    INT Num() const { return ArrayNum; }
-};
+#include "../core/containers.h"
+#include "mesh_animation_data.h"
+#include "animation_channel.h"
 
 class AActor;
 class USkeletalMeshInstance;
@@ -38,30 +31,10 @@ public:
 
 typedef void *HMeshAnim;
 
-class UMeshAnimation {
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21();
-    virtual HMeshAnim GetAnimNamed(FName Name);   /* +0x58 */
-};
-
 struct MeshAnimLinkup {                           /* 0x18 bytes */
     UMeshAnimation *Anim;
     DWORD Refs;                                   /* +0x4 */
     DWORD unk_8[4];
-};
-
-struct MeshAnimChannel {                          /* 0x90 bytes */
-    DWORD unk_0;
-    INT MeshAnimIndex;                            /* 0x04 */
-    FName AnimSequence;                           /* 0x08 */
-    DWORD unk_c;
-    FLOAT AnimFrame;                              /* 0x10 */
-    DWORD unk_14[0x1f];
 };
 
 struct UMesh {
@@ -166,7 +139,7 @@ UBOOL USkeletalMeshInstance::ValidateAnimChannel(INT Channel)
         return 0;
     if (Blends.Num() <= Channel) {
         do {
-            Blends.Add(1, sizeof(MeshAnimChannel));
+            Blends.FArray::Add(1, sizeof(MeshAnimChannel));
         } while (Blends.Num() <= Channel);
         Blends.Shrink();
     }
@@ -178,7 +151,7 @@ UMeshAnimation *USkeletalMeshInstance::FindAnimObjectForSequence(FName Sequence)
     ActualizeAnimLinkups();
     for (INT i = 0; i < AnimLinkups.Num(); i++) {
         UMeshAnimation *Anim = ((MeshAnimLinkup *)AnimLinkups.Data)[i].Anim;
-        if (Anim && Anim->GetAnimNamed(Sequence))
+        if (Anim && Anim->GetAnimSeq(Sequence))
             return ((MeshAnimLinkup *)AnimLinkups.Data)[i].Anim;
     }
     return 0;
@@ -191,7 +164,7 @@ UBOOL USkeletalMeshInstance::SetAnimFrameNotify(FName Sequence, FLOAT Frame, FLO
     UMeshAnimation *MeshAnim = FindAnimObjectForSequence(Sequence);
     if (!MeshAnim)
         return 0;
-    HMeshAnim Anim = MeshAnim->GetAnimNamed(Sequence);
+    HMeshAnim Anim = MeshAnim->GetAnimSeq(Sequence);
     if (Anim) {
         for (INT i = 0; i < AnimGetNotifyCount(Anim); i++) {
             FLOAT PrevFrame = Frame - Delta;

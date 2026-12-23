@@ -80,7 +80,9 @@ USound *UUNIAudioSubsystem::ChooseBySurface(USound *Sound, AActor *Actor, FVecto
     return 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the unit. Retail has the accessor also from an object that
+// is outside the link, so it keeps the ordinary calling convention. Its address has the same effect.
+USound *&(TArray<USound *>::*GSoundAt)(INT) = &TArray<USound *>::operator();
 void Driver_Surface(UUNIAudioSubsystem *Audio, USound *Sound, AActor *Actor)
 {
     Sound = Audio->ChooseBySurface(Sound, Actor, Actor->Location);

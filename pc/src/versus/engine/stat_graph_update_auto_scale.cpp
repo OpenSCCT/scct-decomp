@@ -6,6 +6,8 @@
 #include "../classes/object_globals.h"
 #include "../math/core_math.h"
 #include "engine_globals.h"
+#include "../core/containers.h"
+#include "../core/string_compare.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR __cdecl towupper(TCHAR);
@@ -45,31 +47,6 @@ __declspec(noinline) DWORD appStrihash(const TCHAR *Data)
     }
     return Hash;
 }
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString(const FString &Other);   // 0x10904640
-    ~FString();                      // 0x109048b0
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    UBOOL operator==(const FString &Other) const { return appStricmp(**this, *Other) == 0; }
-};
 
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }
 

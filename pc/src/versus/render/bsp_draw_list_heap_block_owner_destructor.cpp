@@ -64,7 +64,7 @@ public:
 
 #pragma auto_inline(off)
 
-// FBspDrawList::FBspDrawList: context for the link, matched elsewhere.
+// FBspDrawList::FBspDrawList
 FBspDrawList::FBspDrawList(UModel *InModel, INT InSectionIndex)
     : Model(InModel), SectionIndex(InSectionIndex), NumNodes(0), unk_c(0)
 {
@@ -78,7 +78,7 @@ FPassBspDrawList::FPassBspDrawList(UModel *InModel, INT InSectionIndex)
 {
 }
 
-// FHeapBlockPairOwner::~FHeapBlockPairOwner: context for the link, matched elsewhere.
+// FHeapBlockPairOwner::~FHeapBlockPairOwner
 FHeapBlockPairOwner::~FHeapBlockPairOwner()
 {
     if (SecondBlock)

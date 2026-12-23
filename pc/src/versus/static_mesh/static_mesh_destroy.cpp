@@ -1,42 +1,18 @@
-// Work item 0164: UStaticMesh neighbours (RVA 0xcaff0-0xcb383).
-// The object was built with VC7.0 /GL and linked /LTCG (0xcb020 calls
-// 0xcb060 with `this` in EAX, which calls the TArray destructor with
-// `this` on the stack).
+// static_mesh_destroy.cpp -- UStaticMesh neighbours.
 #include "../build.h"
 #include "triangle.h"
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_destroy.h"
+#include "../core/array_free.h"
+#include "../core/array_remove.h"
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray()
-    {
-        Remove(0, ArrayNum, sizeof(T));
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-// 12-byte element; neutral name (member 2 tracks member 1).
 struct FUnnamedRevision_caff0 { INT Unknown0; INT Revision; INT LastRevision; };
 
-// 12-byte element of the owned render data at +0xbc; neutral name.
 struct FUnnamedElement_cb060 { INT Unknown[3]; };
 
-// Owned object at UStaticMesh+0xbc; destructor is RVA 0xcb060. Neutral name.
 struct FUnnamedRenderData_cb060 {
     INT Unknown0;
     TArray<FUnnamedElement_cb060> Elements; // +4
@@ -54,7 +30,7 @@ public:
     void Destroy();
 };
 
-// RVA 0xcaff0, UStaticMesh vtable slot 16.
+// UStaticMesh vtable slot 16.
 INT UStaticMesh::UpdateRevisions()
 {
     INT i;
@@ -67,7 +43,7 @@ INT UStaticMesh::UpdateRevisions()
     return i;
 }
 
-// RVA 0xcb020, UStaticMesh vtable slot 9.
+// UStaticMesh vtable slot 9.
 void UStaticMesh::Destroy()
 {
     if (RenderData)
@@ -82,24 +58,24 @@ inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y 
 inline FArchive &operator<<(FArchive &Ar, FColor &C) { return Ar << C.R << C.G << C.B << C.A; }
 inline FArchive &operator<<(FArchive &Ar, FStaticMeshUV &UV) { return Ar << UV.U << UV.V; }
 
+// MeshColor
 inline FColor MeshColor(BYTE R, BYTE G, BYTE B, BYTE A)
 {
     return FColor(R, G, B, A);
 }
 
-// Pre-version-111 vertex record (32 bytes); its serializer is RVA 0x86b40
-// (LTCG: archive in ESI, vertex in EAX). Neutral name.
 struct FStaticMeshVertexLegacy_86b40 {
     FVector Position;
     FVector Normal;
     FStaticMeshUV UV;
 };
+// operator<< for FStaticMeshVertexLegacy_86b40
 FArchive &operator<<(FArchive &Ar, FStaticMeshVertexLegacy_86b40 &V)
 {
     return Ar << V.Position << V.Normal << V.UV;
 }
 
-// RVA 0xcb070 (LTCG: archive in EDI, triangle in EAX, returns the archive).
+// operator<< for FStaticMeshTriangle
 FArchive &operator<<(FArchive &Ar, FStaticMeshTriangle &T)
 {
     if (Ar.Ver() < 111)
@@ -137,9 +113,9 @@ FArchive &operator<<(FArchive &Ar, FStaticMeshTriangle &T)
     return Ar;
 }
 
-// ---- Scaffolding for the LTCG link, not part of the unit. ----
+// Scaffolding for the link, not part of the unit.
 void Escape(void *);
-// Retail reaches these through the vtable; taking their address keeps the standard convention.
+// Scaffolding for the link, not part of the unit.
 void Driver_caff0() { INT (UStaticMesh::*P)() = &UStaticMesh::UpdateRevisions; Escape(&P); }
 void Driver_cb020() { Escape(&GMalloc); UStaticMesh Mesh; Escape(&Mesh); }
 void Driver_cb070(FArchive &Ar, FStaticMeshTriangle &T) { Ar << T; }

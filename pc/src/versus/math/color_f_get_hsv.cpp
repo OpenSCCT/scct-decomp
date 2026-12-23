@@ -9,7 +9,7 @@
 #include "../core/memory_allocator.h"
 #include "core_math.h"
 #include "../object/field.h"
-
+#include "../core/containers.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -22,16 +22,6 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
 class __single_inheritance UObject;
 class UClass;
 
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString &operator=(const FString &Other);   // 0x4800
-    FString &operator=(const TCHAR *Other);     // 0x4750
-};
-
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -39,7 +29,7 @@ extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 // it retail's ESI/EDI convention.
 FString &FString::operator=(const TCHAR *Other)
 {
-    if (Other != Data) {
+    if (Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) {
                 ArrayNum = 0;

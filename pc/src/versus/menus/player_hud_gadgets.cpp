@@ -1,3 +1,5 @@
+// player_hud_gadgets.cpp -- the player's HUD page: the gadget in his hand
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
@@ -10,6 +12,7 @@
 
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
+// MgmPlayerHud::UpdateClock
 void MgmPlayerHud::UpdateClock()
 {
     if (!Controller->GameReplicationInfo)
@@ -31,6 +34,7 @@ void MgmPlayerHud::UpdateClock()
     ClockText->SetText(ClockLabel);
 }
 
+// MgmPlayerHud::UpdateHackTimer
 void MgmPlayerHud::UpdateHackTimer()
 {
     for (INT i = 0; i < Hud->ActorToDraw.Num(); ++i) {
@@ -55,6 +59,7 @@ void MgmPlayerHud::UpdateHackTimer()
         HackTimer->SetVisible(0, 1);
 }
 
+// MgmPlayerHud::UpdateAlarmTimer
 void MgmPlayerHud::UpdateAlarmTimer()
 {
     TArray<ASAlarm *> &Alarms = Hud->AlarmsList;

@@ -4,6 +4,8 @@
 
 #include "../build.h"
 #include "memory_allocator.h"
+#include "containers.h"
+#include "array_free.h"
 
 // Unreal's global operator delete (appFree through GMalloc).
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
@@ -12,20 +14,6 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 // ---- RVA 0x103a0: destructor of a holder whose buffer lives at +0xc.
 // FArray layout as in Unreal Engine 2 (Data, ArrayNum, ArrayMax).
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 // Base destructor is RVA 0x14b60 (also LTCG, this on the stack): a TArray
 // destructor that destroys its elements (RVA 0x14f40) and then frees the

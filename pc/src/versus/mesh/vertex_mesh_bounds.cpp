@@ -1,6 +1,7 @@
 // vertex_mesh_bounds.cpp -- bounding volumes of every animation frame of a vertex mesh
 #include "vertex_mesh.h"
 #include "../core/feedback_context.h"
+#include "../core/array_remove.h"
 
 // UVertMeshInstance::MeshBuildBounds
 void UVertMeshInstance::MeshBuildBounds()

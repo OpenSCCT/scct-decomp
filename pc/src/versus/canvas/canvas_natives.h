@@ -9,6 +9,7 @@
 #include "../object/property_globals.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 #define RESULT_DECL void *const Result
 
@@ -22,19 +23,6 @@ typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
 
 template <class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const TCHAR *In);
-    ~FString();
-    FString Left(INT Count) const;
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-};
 
 struct FFrame : public FOutputDevice {
     void *Node;

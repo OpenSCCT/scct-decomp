@@ -2,7 +2,7 @@
 #ifndef VERSUS_ACTOR_ACTOR_H
 #define VERSUS_ACTOR_ACTOR_H
 
-#include "../../unreal_containers.h"
+#include "../core/containers.h"
 #include "../object/object_unmerged.h"
 
 #include "../core/array_no_init.h"

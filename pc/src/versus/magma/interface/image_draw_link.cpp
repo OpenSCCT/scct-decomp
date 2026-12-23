@@ -3,7 +3,7 @@
 
 template <class T> inline T Min(const T A, const T B) { return (A < B) ? A : B; }
 
-// 0x1525b0: a packed color with its three components scaled
+// a packed color with its three components scaled
 __declspec(noinline) FColor ScalePackedColor(DWORD Color, FLOAT Scale)
 {
     INT R = (INT)Min((FLOAT)(Color & 0xFF) * Scale, 255.0f);
@@ -13,7 +13,7 @@ __declspec(noinline) FColor ScalePackedColor(DWORD Color, FLOAT Scale)
     return FColor((BYTE)R, (BYTE)G, (BYTE)B, A);
 }
 
-// 0x154450: the product of two colors
+// the product of two colors
 __declspec(noinline) FMagmaColor FMagmaColor::operator*(const FMagmaColor &Other) const
 {
     return FMagmaColor(B * Other.B, G * Other.G, R * Other.R, A * Other.A);

@@ -6,6 +6,7 @@
 #include "../object/object_unmerged.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
 
 typedef unsigned int UINT;
 
@@ -21,16 +22,6 @@ template<class T> inline T Min(const T A, const T B)
 {
     return A < B ? A : B;
 }
-
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-};
 
 class UClass;
 

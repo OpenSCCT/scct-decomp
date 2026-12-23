@@ -2,24 +2,7 @@
 #include "sound_package_files.h"
 #include "../core/app_memzero.h"
 #include "../core/windows_iunknown.h"
-
-struct IDirectSound3DListener : public IUnknown {
-    virtual void __stdcall VirtualSlot3() = 0;
-    virtual void __stdcall VirtualSlot4() = 0;
-    virtual void __stdcall VirtualSlot5() = 0;
-    virtual void __stdcall VirtualSlot6() = 0;
-    virtual void __stdcall VirtualSlot7() = 0;
-    virtual void __stdcall VirtualSlot8() = 0;
-    virtual void __stdcall VirtualSlot9() = 0;
-    virtual void __stdcall VirtualSlot10() = 0;
-    virtual void __stdcall VirtualSlot11() = 0;
-    virtual void __stdcall VirtualSlot12() = 0;
-    virtual void __stdcall VirtualSlot13() = 0;
-    virtual void __stdcall VirtualSlot14() = 0;
-    virtual void __stdcall VirtualSlot15() = 0;
-    virtual void __stdcall VirtualSlot16() = 0;
-    virtual LONG __stdcall CommitDeferredSettings() = 0;
-};
+#include "../lib/directx/directsound_3d.h"
 
 class USoundWithHandle : public USound {
 public:

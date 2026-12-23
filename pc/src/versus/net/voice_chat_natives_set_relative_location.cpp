@@ -9,20 +9,12 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+#include "../sound/audio_subsystem.h"
 
 #define NULL 0
 #define INDEX_NONE -1
 #define RESULT_DECL void *const Result
-
-template<class T> class TArray {
-public:
-    T  *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
 
 struct FGuid;
 struct FFrame;
@@ -106,42 +98,6 @@ struct FCheckResult : public FIteratorActorList {
           Material(NULL),
           unk_34(0)
     {}
-};
-
-class UAudioSubsystem : public UObject {
-public:
-    virtual void PostLoad();
-    virtual void Destroy();
-    virtual void InitExecution();
-    virtual void ShutdownAfterError();
-    virtual void PostEditChange();
-    virtual void Register();
-    virtual void LanguageChange();
-    virtual void Tick();
-    virtual void Init();
-    virtual void SetViewport();
-    virtual void VirtualSlot25();
-    virtual void RegisterSound();
-    virtual void UnregisterSound();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void PlayMusic();
-    virtual void StopMusic();
-    virtual void StopAllMusic();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void SetVoiceChatQuality(INT Quality);
 };
 
 class UEngine : public UObject {

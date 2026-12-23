@@ -1,6 +1,6 @@
 // ubi_client_rooms_room_added.cpp -- the ubi.com client keeps the list of the rooms of its lobby
 //
-// Class, method and constant names are ours. The events are numbered: nothing names them.
+// Class, method and constant names are ours.
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client_events.h"
 #include "gameservice_subsystem.h"
@@ -31,8 +31,8 @@ void FUbiClient::RoomAdded(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId,
     Node->LevelRange = 100;
     Node->Reliability = -1;
     appMemcpy(&Node->Ping, Info, Min(InfoSize, ROOM_INFO_SIZE));
-    Node->GroupId = RoomId;
-    Node->RoomId = LobbyId;
+    Node->RoomId = RoomId;
+    Node->LobbyId = LobbyId;
     if (Node->bDedicated) {
         Node->NumPlayers = NumPlayers - 1;
         Node->MaxPlayers = MaxPlayers - 1;
@@ -40,7 +40,7 @@ void FUbiClient::RoomAdded(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId,
         Node->NumPlayers = NumPlayers;
         Node->MaxPlayers = MaxPlayers;
     }
-    Node->unk_4 = GroupId;
+    Node->GroupId = GroupId;
     Node->Flags = Flags;
     Node->Port = Port;
     appStrncpy(Node->AddressText, appFromAnsi(Address, 0), ROOM_ADDRESS_LENGTH);
@@ -48,15 +48,15 @@ void FUbiClient::RoomAdded(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId,
     appStrncpy(Node->HostName, appFromAnsi(Host, 0), ROOM_NAME_LENGTH);
     appStrncpy(Node->Version, appFromAnsi(Version, 0), ROOM_NAME_LENGTH);
     appStrncpy(Node->Game, appFromAnsi(Game, 0), ROOM_NAME_LENGTH);
-    if (unk_90 == RoomId && unk_98 == LobbyId) {
+    if (CreatedRoomId == RoomId && CreatedLobbyId == LobbyId) {
         Room = *Node;
         ReadRoomStatus();
-        Room.unk_410 = 1;
-        unk_90 = 0;
-        unk_98 = -1;
+        Room.bValid = 1;
+        CreatedRoomId = 0;
+        CreatedLobbyId = -1;
     }
     Pinger.AddRoom(Node);
-    bEvents[1] = 1;
+    bListChanged[UBILIST_Rooms] = 1;
     ((FRoomDirectory *)Owner)->UpdateRoom(Node, 0);
 }
 

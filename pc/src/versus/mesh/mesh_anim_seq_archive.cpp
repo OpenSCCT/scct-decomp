@@ -1,50 +1,22 @@
 // mesh_anim_seq_archive.cpp -- archive operator of a mesh's animation sequence array
-//
 // The element is the FMeshAnimSeq of mesh/animation_sequence.h; the group and notify arrays keep
 // only their size here.
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_count.h"
+#include "mesh_animation_data.h"
 
 #pragma pack(push, 4)
 typedef unsigned int size_t;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray() {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    void CountBytes(FArchive &Ar, INT ElementSize) {
-        Ar.CountBytes(ArrayNum * ElementSize, ArrayMax * ElementSize);
-    }
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    void Remove(INT Index, INT Count = 1) {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    void Empty(INT Slack = 0);
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
 template <class T> void TArray<T>::Empty(INT Slack) {
     for (INT i = 0; i < ArrayNum; i++)
         (&(*this)(i))->~T();
@@ -55,7 +27,7 @@ template <class T> inline void *operator new(size_t Size, TArray<T> &Array) {
     return &Array(Index);
 }
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A) {
-    A.CountBytes(Ar, sizeof(T));
+    A.CountBytes(Ar);
     if (Ar.IsLoading()) {
         INT NewNum;
         Ar << AR_INDEX(NewNum);
@@ -73,28 +45,8 @@ template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A) {
 
 typedef INT NAME_INDEX;
 
-struct FMeshAnimNotify {
-    FMeshAnimNotify() : Time(0.f), Function(0), NotifyObject(0) {}
-    ~FMeshAnimNotify() {}
-    FLOAT Time;
-    NAME_INDEX Function;
-    void *NotifyObject;
-};
-
-// One named animation of a mesh.
-struct FMeshAnimSeq {
-    FMeshAnimSeq();
-    ~FMeshAnimSeq();
-    NAME_INDEX Name;
-    TArray<NAME_INDEX> Groups;
-    INT StartFrame;
-    INT NumFrames;
-    FLOAT Rate;
-    TArray<FMeshAnimNotify> Notifys;
-    INT unk_28;
-};
 FArchive &operator<<(FArchive &Ar, FMeshAnimSeq &S);
-FArchive &operator<<(FArchive &Ar, TArray<FMeshAnimNotify> &A);     // RVA 0xdf6e0
+FArchive &operator<<(FArchive &Ar, TArray<FMeshAnimNotify> &A);     // 0xdf6e0
 
 // The array serializer instantiated here is TArray<FMeshAnimSeq>.
 
@@ -148,7 +100,7 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 }
 FArchive &operator<<(FArchive &Ar, TArray<_WORD> &S)
 {
-    S.CountBytes(Ar, sizeof(TCHAR));
+    S.CountBytes(Ar);
     Ar << AR_INDEX(S.ArrayNum);
     if (Ar.IsLoading())
     {
@@ -165,9 +117,9 @@ FMeshAnimSeq::~FMeshAnimSeq() {}
 FArchive &operator<<(FArchive &Ar, FMeshAnimSeq &S)
 {
     if (Ar.ArVer >= 115)
-        Ar << S.unk_28;
+        Ar << S.Bookmark;
     else
-        S.unk_28 = 0;
+        S.Bookmark = 0;
     Ar << S.Name;
     Ar << S.Groups;
     Ar << S.StartFrame;
@@ -188,7 +140,7 @@ void Driver_AnimSeqs(FArchive &Ar, FMeshOwner *Mesh)
     Ar << Mesh->AnimSeqs;
     Ar << Mesh->Count;
     Ar << Mesh->Others;
-    Mesh->AnimSeqs.Empty();
+    Mesh->AnimSeqs.Empty(0);
     Mesh->Others.Empty(Mesh->Count);
 }
 #pragma pack(pop)

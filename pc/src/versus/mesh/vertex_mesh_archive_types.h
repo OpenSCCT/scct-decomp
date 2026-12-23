@@ -9,32 +9,11 @@
 #include "../core/archive_bytes.h"
 #include "../core/unknown.h"
 #include "../object/object.h"
+#include "mesh_animation_data.h"
+#include "lod_mesh_records.h"
 
 FArchive &operator<<(FArchive &Ar, FBox &Bound);            // 0x860d0
 FArchive &operator<<(FArchive &Ar, FSphere &Sphere);        // 0x86060
-
-struct FMeshVert {                      // a vertex packed into four bytes
-    FMeshVert() {}
-    DWORD Packed;
-};
-struct FMeshAnimNotify {
-    FMeshAnimNotify() : Time(0.f), Function(NAME_None), NotifyObject(0) {}
-    ~FMeshAnimNotify() {}
-    FLOAT Time;
-    FName Function;
-    UObject *NotifyObject;
-};
-struct FMeshAnimSeq {
-    FMeshAnimSeq();
-    ~FMeshAnimSeq();
-    FName Name;
-    TArray<FName> Groups;
-    INT StartFrame;
-    INT NumFrames;
-    FLOAT Rate;
-    TArray<FMeshAnimNotify> Notifys;
-    DWORD unk_28;
-};
 
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &Array);
 template <> FArchive &operator<<(FArchive &Ar, TArray<_WORD> &Array);       // 0x99710

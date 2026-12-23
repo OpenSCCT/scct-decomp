@@ -1,3 +1,4 @@
+/* player_device.c -- script natives of the player controller for the screenshot and the pad */
 #include "../../script/c_script_frame.h"
 
 struct UnrealClass {

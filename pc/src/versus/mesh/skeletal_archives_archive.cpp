@@ -1,20 +1,6 @@
-// Work item w3 0137 (RVA 0xc0f50-0xc1328): four TArray serializers from an
-// LTCG object (custom register conventions). Element types are not named in
-// the binary, so they carry neutral names after their serializer's RVA.
-//  0xc0f50 operator<<(FArchive&, TArray<FUnnamedRecord_c0f50>&): archive in EAX,
-//          array on the stack (12-byte element: FName, INT, INT).
-//  0xc1060 operator<<(FArchive&, TArray<FUnnamedRecord_c1060>&): array in EBX,
-//          archive on the stack (0x68-byte element with constructor/destructor).
-//  0xc1140 operator<<(FArchive&, TArray<FUnnamedRecord_c1140>&): archive in EAX,
-//          array in EBX (6-byte element, bulk serializer, "operator<<(TArray)").
-//  0xc11e0 operator<<(FArchive&, TArray<FUnnamedRecord_c11e0>&): both on the
-//          stack (0x40-byte element).
-// Callees of other functions (0x1ea40, 0xc0de0, 0xb4750, 0xc2ea0, 0xc2e00) are
-// restated as stand-ins so the LTCG link gives them their retail register forms.
-// 0xc2ea0's members (0xc3280, 0xc2f20, 0xb4910) are restated too: without them
-// the link passes 0xc2ea0's value in EAX instead of EDI.
-// All four match with try_ltcg.py --flags "/O2 /Gy", each rooted at its
-// Driver_<rva> (0xc1060 at ?Driver_c1060@@YAXPAUFDriverOwner_c1060@@AAVFArchive@@@Z).
+// skeletal_archives_archive.cpp -- bones, motion chunks and packed positions in a package
+// The names of the records are placeholders.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -22,6 +8,8 @@
 #include "../core/archive.h"
 #include "../core/integer_types.h"
 #include "../level/model_records.h"
+#include "../core/containers.h"
+#include "../core/array_count.h"
 
 #pragma pack(push, 4)
 
@@ -31,25 +19,6 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);        // 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // 0x4550
-    void Realloc(INT ElementSize);              // 0x4600
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack);
-};
 template <class T> inline void TArray<T>::Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
 
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
@@ -58,7 +27,7 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     return &Array(Index);
 }
 
-// The standard UE2 TArray serializer.
+// An array, element by element.
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
     A.CountBytes(Ar);
@@ -84,7 +53,7 @@ struct FUnnamedRecord_c0f50
     INT B;
     friend FArchive &operator<<(FArchive &Ar, FUnnamedRecord_c0f50 &R) { return Ar << R.Name << R.A << R.B; }
 };
-// RVA 0xc0f50: instance of the template above.
+// Instance of the template above.
 template FArchive &operator<<(FArchive &Ar, TArray<FUnnamedRecord_c0f50> &A);
 
 // ---- 0xc1060 ----
@@ -101,7 +70,7 @@ struct FUnnamedValue_b4910
     friend FArchive &operator<<(FArchive &Ar, FUnnamedValue_b4910 &E);  // 0xb4910
 };
 
-// The element is UnnamedClass_b4750 of item w3 0110 (vtable 0x10c049e4).
+// A motion chunk; mesh/motion_chunk.cpp has another part of it.
 struct FUnnamedRecord_c1060
 {
     FUnnamedRecord_c1060();     // 0xb4750
@@ -113,15 +82,14 @@ struct FUnnamedRecord_c1060
     INT Unk38, Unk3C, Unk40, Unk44, Unk48, Unk4C, Unk50, Unk54, Unk58, Unk5C, Unk60, Unk64;
     friend FArchive &operator<<(FArchive &Ar, FUnnamedRecord_c1060 &R);   // 0xc2ea0
 };
-// Stand-in for 0xc0de0, TArray::Empty destroying its elements (array in ESI,
-// Slack on the stack); another function, not part of this unit's match.
+// Destroys the elements. Defined here for the link only.
 template <> __declspec(noinline) void TArray<FUnnamedRecord_c1060>::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
         (&(*this)(i))->~FUnnamedRecord_c1060();
     FArray::Empty(sizeof(FUnnamedRecord_c1060), Slack);
 }
-// RVA 0xc1060: instance of the template above.
+// Instance of the template above.
 template FArchive &operator<<(FArchive &Ar, TArray<FUnnamedRecord_c1060> &A);
 
 // ---- 0xc1140 ----
@@ -130,7 +98,7 @@ struct FUnnamedRecord_c1140
     BYTE Bytes[6];
 };
 
-// RVA 0xc1140: the bulk serializer for plain-data elements.
+// The bulk serializer for plain-data elements.
 FArchive &operator<<(FArchive &Ar, TArray<FUnnamedRecord_c1140> &A)
 {
     A.CountBytes(Ar);
@@ -145,7 +113,7 @@ FArchive &operator<<(FArchive &Ar, TArray<FUnnamedRecord_c1140> &A)
                 return Ar;
         } else {
             if (A.ArrayNum) {
-                A.Realloc(sizeof(FUnnamedRecord_c1140));
+                A.FArray::Realloc(sizeof(FUnnamedRecord_c1140));
             } else {
                 A.ArrayNum = 0;
                 A.ArrayMax = 0;
@@ -175,13 +143,12 @@ struct FUnnamedRecord_c11e0
     INT Unused;                 // 0x3c, not serialized
     friend FArchive &operator<<(FArchive &Ar, FUnnamedRecord_c11e0 &R) { return Ar << R.Name << R.A << R.Part << R.C << R.B; }
 };
-// RVA 0xc11e0: instance of the template above.
+// Instance of the template above.
 template FArchive &operator<<(FArchive &Ar, TArray<FUnnamedRecord_c11e0> &A);
 
-// ---- Stand-ins for callees of other functions, defined so the link gives them
-// their retail register conventions. Not part of this unit's match. ----
+// The functions below are defined for the link only.
 
-// 0x1ea40 (archive in ESI, index in EDI in retail), from item 0116.
+// The compact index of an archive.
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.IsSaving()) {
@@ -225,7 +192,6 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 
 void Scaffold_Use(void *);
 
-// 0xb4750 (this in EAX, returns this), after item w3 0110.
 __declspec(noinline) FUnnamedRecord_c1060::FUnnamedRecord_c1060()
 {
     Unk1C.Data = 0; Unk1C.ArrayNum = 0; Unk1C.ArrayMax = 0;
@@ -234,7 +200,6 @@ __declspec(noinline) FUnnamedRecord_c1060::FUnnamedRecord_c1060()
     Unk50 = 0; Unk54 = 0; Unk58 = 0; Unk5C = 0; Unk60 = 0; Unk64 = 0;
 }
 
-// 0xc2ea0 (archive in ESI, value in EDI), shape after item w3 0143.
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FUnnamedRecord_c1060 &R)
 {
     Ar << R.Unk04 << R.Unk08 << R.Unk0C;
@@ -242,20 +207,18 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FUnnamedRecord_c1060 &R)
     return Ar << R.Unk1C << R.Unk28 << R.Unk34;
 }
 
-// 0xc3280 (archive in EAX, array in EBX), bulk form like 0xc1140.
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<FUnnamedBulk_c3280> &A)
 {
     A.CountBytes(Ar);
     Ar << AR_INDEX(A.ArrayNum);
     if (Ar.IsLoading()) {
         A.ArrayMax = A.ArrayNum;
-        A.Realloc(sizeof(FUnnamedBulk_c3280));
+        A.FArray::Realloc(sizeof(FUnnamedBulk_c3280));
     }
     Ar.Serialize(A.Data, A.ArrayNum * sizeof(FUnnamedBulk_c3280));
     return Ar;
 }
 
-// 0xc2e00 (archive in ESI, value in EAX).
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FUnnamedPart_c2e00 &P)
 {
     Ar.Serialize(P.Bytes, 4);

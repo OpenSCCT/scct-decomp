@@ -59,10 +59,10 @@ __declspec(noinline) void FD3DVertexStream::Cache(FVertexStream *SourceStream)
     if (!Direct3DVertexBuffer8 || CachedSize != StreamSize) {
         if (Direct3DVertexBuffer8)
             Direct3DVertexBuffer8->Release();
-        DWORD Pool = 0;
+        D3DPOOL Pool = D3DPOOL_DEFAULT;
         for (INT Retry = 0; Retry < 3; Retry++) {
             if (Retry == 2)
-                Pool = 2;
+                Pool = D3DPOOL_SYSTEMMEM;
             if (RenDev->Direct3DDevice8->CreateVertexBuffer(StreamSize, Usage, 0, Pool, &Direct3DVertexBuffer8) >= 0)
                 break;
             RenDev->Direct3DDevice8->ResourceManagerDiscardBytes(0);
@@ -96,10 +96,10 @@ void FD3DDynamicVertexStream::Reallocate(INT NewBufferSize)
     DWORD Usage = 0x208;
     if (!RenDev->UseHardwareTL)
         Usage = 0x218;
-    DWORD Pool = 0;
+    D3DPOOL Pool = D3DPOOL_DEFAULT;
     for (INT Attempt = 0; Attempt < 3; Attempt++) {
         if (Attempt == 2)
-            Pool = 2;
+            Pool = D3DPOOL_SYSTEMMEM;
         if (RenDev->Direct3DDevice8->CreateVertexBuffer(CachedSize, Usage, 0, Pool, &Direct3DVertexBuffer8) >= 0)
             break;
         RenDev->Direct3DDevice8->ResourceManagerDiscardBytes(0);

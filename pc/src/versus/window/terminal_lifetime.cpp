@@ -4,6 +4,8 @@
 // 0x5330 is the matching constructor. Both came out of link-time code
 // generation (`this` on the stack, ret 4 / ret 8; 0x5330 also takes the
 // owner in ECX).
+#include "../core/containers.h"
+
 typedef unsigned short TCHAR;
 typedef int INT;
 typedef unsigned long DWORD;
@@ -11,14 +13,6 @@ typedef unsigned short WORD;
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 
 // Untyped dynamic array (RVA 0x44e0 is Add).
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);
-};
 
 // Root of the node classes (vtable 0x10c0f458); destructor at RVA 0x2146b0.
 // Slot 5 is called through the vtable in retail; declaring it dllimport

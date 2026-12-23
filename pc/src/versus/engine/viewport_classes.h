@@ -14,80 +14,21 @@
 #include "../core/unknown.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_add_item.h"
+#include "interactions.h"
 
-enum ENoInit { E_NoInit };
 enum { INDEX_NONE = -1 };
 
 double appSeconds();
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(ENoInit) {}
-    FArray(INT InNum, INT ElementSize, const TCHAR *Tag) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, Tag);
-    }
-    FArray(INT InMax) : Data(0), ArrayNum(0), ArrayMax(InMax) {}
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    TArray() {}
-    TArray(ENoInit) : FArray(E_NoInit) {}
-    TArray(INT InMax) : FArray(InMax) {}
-    TArray(const TArray &Other);
-    ~TArray();
-    TArray &operator=(const TArray &Other);
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = FArray::Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
-
-// An array whose constructor leaves the memory of the zeroed object alone.
-template <class T> class TArrayNoInit : public TArray<T> {
-public:
-    TArrayNoInit() : TArray<T>(E_NoInit) {}
-};
 
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-// The members of the string are recorded units of their own.
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(ENoInit) : TArray<TCHAR>(E_NoInit) {}
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-};
 
 class UClass;
 
@@ -112,31 +53,6 @@ inline UObject *UObject::StaticConstructObject(UClass *InClass, UObject *InOuter
 
 class UPlayer;
 class UViewport;
-
-// Something that receives the player's messages and keys: a console, a menu.
-class UInteraction : public UObject {
-public:
-    virtual void Message(FString Msg, FLOAT MsgLife);       // slot 22
-
-    DWORD bActive : 1;
-    DWORD bVisible : 1;
-    DWORD bRequiresTick : 1;
-    DWORD bNativeEvents : 1;
-};
-
-// Shares the players' messages and keys out among the interactions.
-class UInteractionMaster : public UObject {
-public:
-    UInteraction *eventAddInteraction(FName PackageName, FName InteractionName, UPlayer *AttachTo);
-    void eventProcess_Message(const FString &Msg, FLOAT MsgLife,
-                              TArray<UInteraction *> InteractionArray);
-    void MasterProcessMessage(const FString &Msg, FLOAT MsgLife);       // name invented
-
-    class UClient *Client;
-    UInteraction *BaseMenu;
-    UInteraction *Console;                  // +0x30
-    TArray<UInteraction *> GlobalInteractions;
-};
 
 #include "../canvas/canvas.h"
 

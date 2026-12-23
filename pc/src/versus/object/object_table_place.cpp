@@ -1,16 +1,12 @@
 // object_table_place.cpp -- the table of all objects and a place in it
 //
 // The function and class names are invented from their use in the object iterators.
+#include "../core/containers.h"
+
 typedef int INT;
 
 class UObject;
 
-template <class T> class TArray {
-public:
-    T  *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 extern TArray<UObject *> GObjObjects;
 
 // GetObjectArray

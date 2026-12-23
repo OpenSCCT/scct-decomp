@@ -2,6 +2,8 @@
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "soft_body_records.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -20,16 +22,6 @@ inline FVector FVector::UnsafeNormal() const
     FLOAT Scale = 1.0f / Size();
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
-
-template<class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-};
 
 // What a trace or a move ran into.
 struct FCheckResult {
@@ -71,22 +63,6 @@ public:
     ULevel *XLevel;
 };
 
-// One mass point of the body.
-struct FESBParticle {
-    DWORD Flags;
-    FVector Location;
-    BYTE unk_10[0x48 - 0x10];
-};
-
-// An actor hung on the body: the particle it hangs on and the two it lines up with. A negative
-// index turns the axis around.
-struct FSBAttachment {
-    AActor *Actor;
-    INT Hook;
-    INT TargetX;
-    INT TargetZ;
-};
-
 class UESoftBody : public UObject {
 public:
     virtual void VirtualSlot22();
@@ -122,7 +98,7 @@ void UESoftBody::UpdateAttachments()
 {
     for (INT i = 0; i < Attachments.Num(); i++) {
         FSBAttachment &Attachment = Attachments(i);
-        AActor *Actor = Attachment.Actor;
+        AActor *Actor = Attachment.AttachedActor;
         Actor->Base = Owner;
         ULevel *Level = Actor->XLevel;
         FCheckResult Hit(1.0f);

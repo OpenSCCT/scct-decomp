@@ -2,20 +2,9 @@
 //
 // Compiled without link-time code generation, as other retail objects that destroy strings are,
 // so the destructors of the string and of its two parts keep their ordinary convention.
-typedef unsigned short TCHAR;
+#include "containers.h"
 
-class FArray {
-public:
-    ~FArray();
-};
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-};
-class FString : public TArray<TCHAR> {
-public:
-    ~FString();
-};
+typedef unsigned short TCHAR;
 
 // Scaffolding for the link, not part of any unit.
 void DestroyText(FArray *Array, TArray<TCHAR> *Characters, FString *Text)

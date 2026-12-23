@@ -9,6 +9,9 @@
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
 
 #pragma pack(push, 4)
 
@@ -18,42 +21,22 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray
+template<class T> inline FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);        // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // RVA 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
-    void AddItem(const T &Item);
-
-    friend FArchive &operator<<(FArchive &Ar, TArray &A)
-    {
-        A.CountBytes(Ar);
-        if (Ar.IsLoading()) {
-            INT NewNum;
-            Ar << AR_INDEX(NewNum);
-            A.Empty(NewNum);
-            for (INT i = 0; i < NewNum; i++)
-                Ar << *new(A) T;
-        } else {
-            Ar << AR_INDEX(A.ArrayNum);
-            for (INT i = 0; i < A.ArrayNum; i++)
-                Ar << A(i);
-        }
-        return Ar;
+    A.CountBytes(Ar);
+    if (Ar.IsLoading()) {
+        INT NewNum;
+        Ar << AR_INDEX(NewNum);
+        A.Empty(NewNum);
+        for (INT i = 0; i < NewNum; i++)
+            Ar << *new(A) T;
+    } else {
+        Ar << AR_INDEX(A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
     }
-};
+    return Ar;
+}
 
 template <class T> void *operator new(unsigned int Size, TArray<T> &Array)
 {
@@ -69,11 +52,13 @@ struct FElement28_9da50 { DWORD Fields[7]; };
 // RVA 0x9da50 (array in EAX, item on the stack). Near miss: retail loads Data
 // before the item pointer (10 bytes of scheduling differ). noinline stands in
 // for retail callers the scaffold cannot reproduce.
-template <class T> __declspec(noinline) void TArray<T>::AddItem(const T &Item)
+template <class T> __declspec(noinline) INT TArray<T>::AddItem(const T &Item)
 {
-    ((T *)Data)[Add(1, sizeof(T))] = Item;
+    INT Index = FArray::Add(1, sizeof(T));
+    (*this)(Index) = Item;
+    return Index;
 }
-template void TArray<FElement28_9da50>::AddItem(const FElement28_9da50 &);
+template INT TArray<FElement28_9da50>::AddItem(const FElement28_9da50 &);
 
 #include "../core/mem_stack.h"
 // Memory stack at retail 0x10c73cac (not GMem; neutral name).

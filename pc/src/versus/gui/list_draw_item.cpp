@@ -1,4 +1,4 @@
-// w4_item_0147.cpp -- Versus GUI list item drawing (UGUIList::DrawItem)
+// list_draw_item.cpp -- Versus GUI list item drawing (UGUIList::DrawItem)
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -6,42 +6,19 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double X);
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Buf, unsigned int Count,
                                                          const TCHAR *Fmt, char *Args);
 
+// appRound
 inline INT appRound(FLOAT F)
 {
     return (INT)floor(F + 0.5f);
 }
 
 struct FGuid;
-
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-};
-
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 struct FGUIListElem {
     FString Item;
@@ -174,15 +151,16 @@ public:
     BYTE                 unk_1e0[0xc];
 };
 
-// UGUIList::DrawItem (RVA 0x15e000, UGUIList vtable slot 44)
+// UGUIList::DrawItem (UGUIList vtable slot 44)
 void UGUIList::DrawItem(UCanvas *Canvas, INT Item, FLOAT X, FLOAT Y, FLOAT W, FLOAT H)
 {
     Style->DrawText(Canvas, MenuState, X, Y, W, H, TextAlign, *Elements(Item).Item);
 }
 
-// Scaffolding for the LTCG link, not part of the 0x15e000 unit.
+// Scaffolding for the link, not part of the unit.
 void Escape(void *);
 
+// UCanvas::DrawTextJustified
 void __cdecl UCanvas::DrawTextJustified(BYTE Justification, FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2,
                                         const TCHAR *Fmt, ...)
 {
@@ -200,6 +178,7 @@ void __cdecl UCanvas::DrawTextJustified(BYTE Justification, FLOAT X1, FLOAT Y1, 
         CurX = X2 - XL;
 }
 
+// UGUIFont::eventGetFont
 UFont *UGUIFont::eventGetFont(INT XRes)
 {
     UGUIFont_eventGetFont_Parms Parms;
@@ -209,6 +188,7 @@ UFont *UGUIFont::eventGetFont(INT XRes)
     return Parms.ReturnValue;
 }
 
+// UGUIStyles::eventOnDrawText
 UBOOL UGUIStyles::eventOnDrawText(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top,
                                   FLOAT Width, FLOAT Height, BYTE Align, const FString &Text)
 {
@@ -226,6 +206,7 @@ UBOOL UGUIStyles::eventOnDrawText(UCanvas *Canvas, BYTE MenuState, FLOAT Left, F
     return Parms.ReturnValue;
 }
 
+// UGUIStyles::DrawText
 void UGUIStyles::DrawText(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FLOAT Width,
                           FLOAT Height, BYTE Align, const TCHAR *Text)
 {

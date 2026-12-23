@@ -6,6 +6,7 @@
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"
 #include "../static_mesh/static_mesh_arrays.h"
+#include "../actor/chatter_state.h"
 
 class FSArray {
 public:
@@ -30,7 +31,6 @@ public:
 struct FSoundSource { BYTE unk_0[0x68]; };
 struct FSoundRecord_28 { BYTE unk_0[0x28]; };
 struct FSoundRecord_4 { BYTE unk_0[0x4]; };
-struct FChatterState { BYTE unk_0[0xc]; };
 
 class FSoundDevice {
 public:

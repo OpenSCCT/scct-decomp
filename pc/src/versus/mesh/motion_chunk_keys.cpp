@@ -3,7 +3,7 @@
 #include "mesh_animation.h"
 
 // GetTrackOrientation returns the requested quaternion, using the final key for negative indices.
-void MotionChunk::GetTrackOrientation(INT TrackIndex, INT KeyIndex, FQuat &Orientation)
+void MotionChunk::GetOrientationKey(INT TrackIndex, INT KeyIndex, FQuat &Orientation)
 {
     const AnalogTrack &Track = AnimTracks(TrackIndex);
     if (KeyIndex < 0)
@@ -20,7 +20,7 @@ void MotionChunk::GetTrackOrientation(INT TrackIndex, INT KeyIndex, FQuat &Orien
 }
 
 // GetTrackPosition returns the requested translation, using the final key for negative indices.
-void MotionChunk::GetTrackPosition(INT TrackIndex, INT KeyIndex, FVector &Position)
+void MotionChunk::GetPositionKey(INT TrackIndex, INT KeyIndex, FVector &Position)
 {
     const AnalogTrack &Track = AnimTracks(TrackIndex);
     if (KeyIndex < 0)

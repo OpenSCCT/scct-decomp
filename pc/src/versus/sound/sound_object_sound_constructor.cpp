@@ -8,6 +8,9 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/lazy_array.h"
 
 typedef unsigned int size_t;
 
@@ -16,46 +19,6 @@ inline void* operator new(size_t Size, EInternal* Mem) { return (void*)Mem; }
 inline void operator delete(void* Object, EInternal* Mem) {}
 
 class FArchive;
-
-class FArray
-{
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : ArrayNum(0), ArrayMax(0), Data(0) {}
-    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        Data = 0;
-        if (ArrayMax)
-            Realloc(ElementSize);
-    }
-    void Realloc(INT ElementSize);
-    ~FArray();
-};
-template<class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    TArray(INT InNum) : FArray(InNum, sizeof(T)) {}
-};
-
-class FLazyLoader
-{
-public:
-    FArchive* SavedAr;
-    INT SavedPos;
-    FLazyLoader() : SavedAr(0), SavedPos(0) {}
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-};
-template<class T> class TLazyArray : public FLazyLoader, public TArray<T>
-{
-public:
-    TLazyArray(INT InNum = 0) : TArray<T>(InNum) {}
-    void Load();
-    void Unload();
-};
 
 class USound;
 class FSoundData : public TLazyArray<BYTE>

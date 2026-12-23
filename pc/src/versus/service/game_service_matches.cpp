@@ -10,7 +10,7 @@ void UGameServiceSubsystem::MatchQueryJoinMatch(INT A, INT B, FString C, FString
     Client->SetGamePassword(appToAnsi(*D, 0));
     TravelOptions = C;
     Player = (UPlayer *)B;
-    Client->JoinMatch(Matches(A).unk_4, Matches(A).RoomId, Matches(A).GroupId, 0);
+    Client->JoinMatch(Matches(A).GroupId, Matches(A).LobbyId, Matches(A).RoomId, 0);
 }
 
 // UGameServiceSubsystem::JoinMatchWithIp

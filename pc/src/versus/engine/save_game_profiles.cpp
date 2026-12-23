@@ -1,6 +1,7 @@
 // save_game_profiles.cpp -- how the PC save game device uses, writes and removes profiles
 #include "save_game_device.h"
 #include "../game/mission/profile_directory.h"
+#include "../object/subsystem_construct.h"
 
 // UPCSaveGameDevice::UPCSaveGameDevice
 UPCSaveGameDevice::UPCSaveGameDevice()

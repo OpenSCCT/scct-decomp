@@ -11,7 +11,9 @@
 #include "../core/debug_log.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
-
+#include "../core/containers.h"
+#include "../core/string_compare.h"
+#include "url.h"
 
 class UnnamedObject_ec;
 /* Object at UGameEngine 0x130 (GLevel); its field 0xec is an owned object. */
@@ -58,39 +60,6 @@ extern FUnnamedGlobal_c8bbf0 *GUnnamedGlobal_c8bbf0;
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
-
-class FString
-{
-public:
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FString(const TCHAR *In);
-    FString &operator=(const FString &Other);
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-    UBOOL operator!=(const TCHAR *Other) const { return appStricmp(**this, Other) != 0; }
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
-
-/* 0x44 bytes; the constructor is FUN_10a33560 (outside this item). */
-class FURL
-{
-public:
-    FURL();
-    FURL(const FURL &Other);
-    __declspec(noinline) FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type);
-    ~FURL();
-    FString Protocol;   /* 0x00 */
-    FString Host;       /* 0x0c */
-    INT Port;           /* 0x18 */
-    FString Map;        /* 0x1c */
-    FString Op;         /* 0x28, TArray<FString> in UE2 */
-    FString Portal;     /* 0x34 */
-    INT Valid;          /* 0x40 */
-};
 
 /* Objects reached through GLevel/GPendingLevel 0xec -> 0x38 -> 0xef0;
    neutral names. */

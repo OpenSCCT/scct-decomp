@@ -10,26 +10,12 @@
 #include "../math/core_math.h"
 #include "../lib/crt/kept_text.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 typedef unsigned __int64 QWORD;
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-class FString {
-public:
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FString();
-    FString operator+(const TCHAR *Str) const;
-
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-
-protected:
-    TCHAR *Data;
-    INT    ArrayNum;
-    INT    ArrayMax;
-};
 
 struct FGuid;
 class UFunction;

@@ -1,9 +1,8 @@
-// Work item 0327: Versus RVA 0x10c310.
+// interaction_more.cpp -- the menus' interaction: key codes and input
 #include "../../build.h"
 #include "../../../unreal_types.h"
 
 // Maps a key code to an internal code; returns 0 for unmapped keys.
-// Neutral name: the caller and meaning of the output codes are not recovered.
 UBOOL MapKeyCode_10c310(INT Key, DWORD *Out)
 {
     switch (Key) {

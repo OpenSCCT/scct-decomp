@@ -76,8 +76,8 @@ void UModel::BuildRenderData()
                 TotalU += DestVertices[VertexIndex].U;
                 TotalV += DestVertices[VertexIndex].V;
                 if (LightMap) {
-                    FVector LightMapCoord = LightMap->WorldToLightMap.TransformFPlane(
-                        FPlane(DestVertices[VertexIndex].Position, 1.0f));
+                    FVector LightMapCoord = LightMap->WorldToLightMap.TransformFVector(
+                        DestVertices[VertexIndex].Position);
                     DestVertices[VertexIndex].U2 = (LightMap->OffsetX + LightMapCoord.X)
                                                    * (1.0f / LIGHTMAP_TEXTURE_SIZE);
                     DestVertices[VertexIndex].V2 = (LightMap->OffsetY + LightMapCoord.Y)

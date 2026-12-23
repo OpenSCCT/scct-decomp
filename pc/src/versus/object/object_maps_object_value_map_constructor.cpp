@@ -5,30 +5,14 @@
 #include "object_unmerged.h"
 #include "../core/memory_allocator.h"
 #include "field.h"
+#include "../core/containers.h"
 
-class FArray
+template<class T> __declspec(noinline) INT TArray<T>::AddItem(const T &Item)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray();
-    INT Add(INT Count, INT ElementSize);     // retail 0x44e0 (@add_array@12)
-    INT Num() const { return ArrayNum; }
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    __declspec(noinline) INT AddItem(const T &Item)
-    {
-        INT Index = FArray::Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
+    INT Index = FArray::Add(1, sizeof(T));
+    (*this)(Index) = Item;
+    return Index;
+}
 
 class UClass;
 class UClass : public UField {};

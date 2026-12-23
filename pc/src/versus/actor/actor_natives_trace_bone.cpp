@@ -10,12 +10,13 @@
 #include "../object/property_globals.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+#include "../level/primitive.h"
 
 #define RESULT_DECL void *const Result
 
 class UClass;
 class UProperty;
-class UPrimitive;
 class UMaterial;
 class USound;
 class UFunction;
@@ -24,30 +25,6 @@ class AERainVolume;
 class UERainPrimitive;
 class ULevel;
 struct FFrame;
-
-struct FRainBounds {
-    FVector Min, Max;
-    FRainBounds() { Min.X = 1.f; Max.X = 0.f; }
-    FRainBounds(const FRainBounds &Other)
-    {
-        Min.X = Other.Min.X; Min.Y = Other.Min.Y; Min.Z = Other.Min.Z;
-        Max.X = Other.Max.X; Max.Y = Other.Max.Y; Max.Z = Other.Max.Z;
-    }
-};
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-};
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
@@ -69,13 +46,6 @@ template <class T> inline T *Cast(UObject *Src)
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
 }
 
-class UPrimitive : public UObject {
-public:
-    virtual void PointCheck();
-    virtual void LineCheck();
-    virtual FRainBounds GetRainBounds(AActor *Owner); // slot 24
-};
-
 struct FBspNode {
     BYTE unk_00[0x2c];
     INT iSurf;         // 0x2c
@@ -93,7 +63,7 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
-    BYTE unk_28[0x2c];
+    class UPolys *Polys;    // 0x50
     TArray<FBspNode> Nodes; // 0x54
     BYTE unk_60[0x34];
     TArray<FBspSurf> Surfs; // 0x94
@@ -190,12 +160,11 @@ public:
 class AERainVolume : public AActor {
 public:
     BYTE unk_1a8[0x180];
-    FRainBounds Bounds;
+    FBox Bounds;
 };
 
 class UERainPrimitive : public UPrimitive {
 public:
-    BYTE unk_28[0x28];
     AERainVolume *Volume; // 0x50
     bool PointInside(const FVector &Point);
 };
@@ -291,11 +260,11 @@ void AActor::execGetRainVolume(FFrame &Stack, RESULT_DECL)
 // retail's register conventions, plus root drivers for try_ltcg.py.
 // ---------------------------------------------------------------------------
 
-UBOOL FPointBoxIntersection(const FVector &Point, const FRainBounds &Box);
+UBOOL FPointBoxIntersection(const FVector &Point, const FBox &Box);
 __declspec(noinline) bool UERainPrimitive::PointInside(const FVector &Point)
 {
     FVector Local = Volume->WorldToLocal().TransformFVector(Point);
-    return FPointBoxIntersection(Local, GetRainBounds(0)) ? true : false;
+    return FPointBoxIntersection(Local, GetRenderBoundingBox(0)) ? true : false;
 }
 
 extern INT GTraceCheckHelper(AActor *Self, DWORD Flags, FVector End,

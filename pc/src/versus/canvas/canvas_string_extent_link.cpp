@@ -3,14 +3,14 @@
 #include "canvas_constants.h"
 #include "canvas_font.h"
 
-// UCanvas::StrLen (0x1009d0, a unit of canvas/canvas_text_size.cpp)
+// UCanvas::StrLen (a unit of canvas/canvas_text_size.cpp)
 void UCanvas::StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL, const TCHAR *Text)
 {
     XL = 0;
     YL = 0;
     if (!InFont) {
-        // A caller reads its font again after the call, as retail does, only when StrLen reads the
-        // member through a reference. The code of StrLen itself is the same either way.
+        // StrLen reads the member through a reference, so a caller reads its font again after the
+        // call.
         UFont *&CanvasFont = Font;
         InFont = CanvasFont;
         if (!InFont)

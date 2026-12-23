@@ -8,6 +8,9 @@
 #include "../core/name.h"
 #include "../core/archive.h"
 #include "object.h"
+#include "../core/containers.h"
+#include "../core/array_clear.h"
+#include "../core/array_count.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -22,18 +25,6 @@ inline FArchive &operator<<(FArchive &Ar, FGuid &Guid)
 {
     return Ar << Guid.A << Guid.B << Guid.C << Guid.D;
 }
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
-    INT Add(INT Count) { return FArray::Add(Count, sizeof(T)); }
-    void CountBytes(FArchive &Ar)
-    {
-        Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T));
-    }
-};
 
 // A class this one was compiled against.
 struct FDependency {

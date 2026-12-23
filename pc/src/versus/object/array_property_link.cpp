@@ -4,23 +4,12 @@
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "field.h"
-
+#include "../core/containers.h"
 
 #define CPF_Native       0x00001000
 #define CPF_NeedCtorLink 0x00400000
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Empty(INT ElementSize, INT Slack);
-    INT Add(INT Count, INT ElementSize);
-    INT __stdcall AddZeroed(INT ElementSize, INT Count);
-};
 
 class UClass;
 

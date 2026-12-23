@@ -1,6 +1,4 @@
 // property_item_destroy.cpp -- the end of a property's line
-//
-// FPropertyItem declares no destructor: the compiler writes FPropertyItem::~FPropertyItem.
 #include "property_items.h"
 
 // Scaffolding for the link, not part of the unit.

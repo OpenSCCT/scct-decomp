@@ -11,6 +11,7 @@
 #include "../core/name.h"
 #include "../core/archive.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) double __cdecl atof(const char *);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -24,37 +25,6 @@ inline UBOOL appIsAlnum(TCHAR c)
 }
 
 ANSICHAR *appToAnsi(const TCHAR *Str, ANSICHAR *ACh = 0);
-
-// ---- Core containers & strings ----
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Add(INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString() {}
-    FString(const TCHAR *In);
-    ~FString();
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return Num() ? &(*this)(0) : L""; }
-    static FString __cdecl Printf(const TCHAR *Fmt, ...);
-};
 
 enum EPropertyFlags
 {
@@ -320,7 +290,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<UViewport *> &A)
     if (Ar.ArIsLoading) {
         INT NewNum;
         SerializeIndex(Ar, NewNum);
-        A.Empty(sizeof(UViewport *), NewNum);
+        A.FArray::Empty(sizeof(UViewport *), NewNum);
         for (INT i = 0; i < NewNum; i++)
             Ar << *(UObject **)&A(A.FArray::Add(1, sizeof(UViewport *)));
     } else {

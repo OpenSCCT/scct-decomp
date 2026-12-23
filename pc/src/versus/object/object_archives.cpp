@@ -11,6 +11,14 @@
 #include "../classes/object_globals.h"
 #include "../core/core_globals.h"
 #include "field.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../core/array_remove.h"
+#include "../core/array_clear.h"
+#include "../core/array_destroy.h"
+// The string has nothing of its own to free: ~TArray does it.
+inline FString::~FString() {}
 
 enum { LOAD_NoWarn = 0x0002, LOAD_Quiet = 0x2000 };
 
@@ -30,46 +38,53 @@ class USound;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FArray
+template<class T> inline FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    FArray(INT InNum, INT ElementSize)
-        : ArrayNum(InNum), ArrayMax(InNum)
+    Ar.CountBytes(A.ArrayNum * sizeof(T), A.ArrayMax * sizeof(T));
+    if (sizeof(T) == 1)
     {
-        if (!ArrayMax)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
+        Ar << AR_INDEX(A.ArrayNum);
+        if (Ar.IsLoading())
+        {
+            A.ArrayMax = A.ArrayNum;
+            if (!A.Data)
+            {
+                if (A.ArrayNum)
+                    A.Data = GMalloc->Malloc(A.ArrayNum, L"FArray");
+            }
+            else if (A.ArrayNum)
+            {
+                A.Realloc(1);
+            }
+            else
+            {
+                A.ArrayNum = A.ArrayMax = 0;
+                GMalloc->Free(A.Data);
+                A.Data = 0;
+                return Ar;
+            }
+        }
+        Ar.Serialize(A.Data, A.ArrayNum);
     }
-    ~FArray()
+    else if (Ar.IsLoading())
     {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
+        INT NewNum;
+        Ar << AR_INDEX(NewNum);
+        A.Empty(NewNum);
+        for (INT i = 0; i < NewNum; i++)
+        {
+            A.Add(1);
+            Ar << A(i);
+        }
     }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Realloc(INT ElementSize);
-    void Empty(INT ElementSize, INT Slack = 0);
-    __forceinline INT Num() const { return ArrayNum; }
-};
-
-class FString : public FArray
-{
-public:
-    FString();
-    FString(const TCHAR *In);
-    ~FString();
-    const TCHAR *operator*() const;
-};
-
-class FLazyLoader;
+    else
+    {
+        Ar << AR_INDEX(A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
+    }
+    return Ar;
+}
 
 // RVA 0x1ea40: FCompactIndex serializer (Ar in ESI, &I in EDI).
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
@@ -118,64 +133,8 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
-
-    friend FArchive &operator<<(FArchive &Ar, TArray<T> &A)
-    {
-        Ar.CountBytes(A.ArrayNum * sizeof(T), A.ArrayMax * sizeof(T));
-        if (sizeof(T) == 1)
-        {
-            Ar << AR_INDEX(A.ArrayNum);
-            if (Ar.IsLoading())
-            {
-                A.ArrayMax = A.ArrayNum;
-                if (!A.Data)
-                {
-                    if (A.ArrayNum)
-                        A.Data = GMalloc->Malloc(A.ArrayNum, L"FArray");
-                }
-                else if (A.ArrayNum)
-                {
-                    A.Realloc(1);
-                }
-                else
-                {
-                    A.ArrayNum = A.ArrayMax = 0;
-                    GMalloc->Free(A.Data);
-                    A.Data = 0;
-                    return Ar;
-                }
-            }
-            Ar.Serialize(A.Data, A.ArrayNum);
-        }
-        else if (Ar.IsLoading())
-        {
-            INT NewNum;
-            Ar << AR_INDEX(NewNum);
-            A.Empty(NewNum);
-            for (INT i = 0; i < NewNum; i++)
-            {
-                A.Add(1);
-                Ar << A(i);
-            }
-        }
-        else
-        {
-            Ar << AR_INDEX(A.ArrayNum);
-            for (INT i = 0; i < A.ArrayNum; i++)
-                Ar << A(i);
-        }
-        return Ar;
-    }
-};
-
 #include "../core/name_table.h"
+#include "../core/lazy_array.h"
 
 template<> __forceinline INT TArray<USound *>::Add(INT Count)
 {
@@ -283,74 +242,68 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FString &A)
     return Ar;
 }
 
-class FLazyLoader
+template<class T> inline FArchive &operator<<(FArchive &Ar, TLazyArray<T> &This)
 {
-public:
-    virtual void Load();
-    void *SavedAr;
-    INT SavedPos;
-};
-
-template<class T> class TLazyArray : public FLazyLoader, public TArray<T>
-{
-public:
-    INT unk_18;
-
-    friend FArchive &operator<<(FArchive &Ar, TLazyArray<T> &This)
+    if (Ar.IsLoading())
     {
-        if (Ar.IsLoading())
+        INT SeekPos = 0;
+        if (Ar.Ver() <= 61)
         {
-            INT SeekPos = 0;
-            if (Ar.Ver() <= 61)
-            {
-                INT SkipCount = 0;
-                Ar.AttachLazyLoader(&This);
-                Ar << AR_INDEX(SkipCount);
-                Ar.Tell();
-            }
-            else if (Ar.Ver() >= 0xaf)
-            {
-                INT Dummy;
-                Ar << Dummy;
-                Ar << (TArray<T> &)This;
-            }
-            else
-            {
-                Ar << SeekPos;
-                if (GLazyLoadFlags & 8)
-                    Ar << (TArray<T> &)This;
-                else
-                    Ar.AttachLazyLoader(&This);
-                if (!GLazyLoadEnabled)
-                    This.Load();
-                Ar.Seek(SeekPos);
-            }
+            INT SkipCount = 0;
+            Ar.AttachLazyLoader(&This);
+            Ar << AR_INDEX(SkipCount);
+            Ar.Tell();
         }
-        else if (Ar.IsSaving() && Ar.Ver() > 61)
+        else if (Ar.Ver() >= 0xaf)
         {
-            if (Ar.Ver() >= 0xaf)
-            {
-                INT Dummy = 0;
-                Ar << Dummy;
-                Ar << (TArray<T> &)This;
-            }
-            else
-            {
-                INT SkipPos = Ar.Tell();
-                Ar << SkipPos;
-                Ar << (TArray<T> &)This;
-                INT EndPos = Ar.Tell();
-                Ar.Seek(SkipPos);
-                Ar << EndPos;
-                Ar.Seek(EndPos);
-            }
+            INT Dummy;
+            Ar << Dummy;
+            Ar << (TArray<T> &)This;
         }
         else
         {
+            Ar << SeekPos;
+            if (GLazyLoadFlags & 8)
+                Ar << (TArray<T> &)This;
+            else
+                Ar.AttachLazyLoader(&This);
+            if (!GLazyLoadEnabled)
+                This.Load();
+            Ar.Seek(SeekPos);
+        }
+    }
+    else if (Ar.IsSaving() && Ar.Ver() > 61)
+    {
+        if (Ar.Ver() >= 0xaf)
+        {
+            INT Dummy = 0;
+            Ar << Dummy;
             Ar << (TArray<T> &)This;
         }
-        return Ar;
+        else
+        {
+            INT SkipPos = Ar.Tell();
+            Ar << SkipPos;
+            Ar << (TArray<T> &)This;
+            INT EndPos = Ar.Tell();
+            Ar.Seek(SkipPos);
+            Ar << EndPos;
+            Ar.Seek(EndPos);
+        }
     }
+    else
+    {
+        Ar << (TArray<T> &)This;
+    }
+    return Ar;
+}
+
+class USound;
+
+// The wave file of a sound, which is read when it is first needed.
+class FSoundData : public TLazyArray<BYTE> {
+public:
+    USound *Owner;
 };
 
 class UClass;
@@ -442,7 +395,7 @@ class USound : public UObject
 public:
     typedef UObject Super;
 
-    TLazyArray<BYTE> Data;          // +0x28 (0x1c bytes)
+    FSoundData Data;                // +0x28 (0x1c bytes)
     FName FileType;                 // +0x44
     FString FileName;               // +0x48 (0x0c bytes)
     INT OriginalSize;               // +0x54
@@ -549,6 +502,8 @@ void USound::Serialize(FArchive &Ar)
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
 extern UClass DriverClassA, DriverClassB;
+// Retail also calls this one from objects built without link-time code generation.
+const TCHAR *(FString::*GStringText)() const = &FString::operator*;
 void Driver_e4b20(USound *S, FArchive *Ar, UObject *O, const TCHAR *N, const TCHAR *M, UBOOL E, FString *Strs)
 {
     Escape(&GMalloc);

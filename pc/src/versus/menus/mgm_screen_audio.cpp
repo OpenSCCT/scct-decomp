@@ -5,7 +5,6 @@
 #include "mgm_hud_context.h"
 #include "mgm_hud_pages.h"
 
-enum ESoundFlags { SF_No3D = 0x10 };
 extern const FVector &GMath_Zero;
 
 void MgmScreen::PlaySound(USound *Sound)

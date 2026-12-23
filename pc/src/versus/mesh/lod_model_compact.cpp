@@ -1,6 +1,15 @@
 // lod_model_compact.cpp -- dropping unused data from a skeletal detail level
-// (Versus 0x145ec0).
+// .
+#include "../core/array_empty_all_plain.h"
 #include "lod_model_compact.h"
+#include "../core/array_clear.h"
+
+// FAKEMATCH: the original is TArray::operator(). An unsigned index gives the operand order that retail
+// has at the wedges; the declaration that does it in the original is not known.
+template <> inline FMeshWedge &TArray<FMeshWedge>::operator()(INT Index)
+{
+    return ((FMeshWedge *)Data)[(DWORD)Index];
+}
 
 extern "C" __declspec(dllimport) void __cdecl qsort(
     void *Base, unsigned Count, unsigned Width, int(__cdecl *Compare)(const void *, const void *));

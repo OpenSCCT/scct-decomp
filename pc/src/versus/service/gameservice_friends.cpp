@@ -1,13 +1,12 @@
 // gameservice_friends.cpp -- answering and inviting the game service's friends
 #include "gameservice.h"
 
-#define TEXT_LEAVE_MATCH_FIRST 0x6a
 
 // The room a friend is invited to.
 struct FGameServiceInvitation {
-    INT      unk_0;
-    INT      unk_4;
-    INT      unk_8;
+    INT      LobbyId;
+    INT      GroupId;
+    INT      RoomId;
     INT      PasswordLength;
     ANSICHAR Password[0x70];
 };
@@ -15,15 +14,16 @@ struct FGameServiceInvitation {
 // UGameServiceSubsystem::GetGroupInfo: asks for the room of an invitation.
 void UGameServiceSubsystem::GetGroupInfo(INT Index)
 {
-    Client->Stats.unk_8[0] = -1;
-    Client->Stats.unk_38[2] = Client->Invites(Index).RoomId;
-    Client->Stats.unk_38[1] = Client->Invites(Index).unk_4;
-    Client->Stats.unk_38[0] = Client->Invites(Index).GroupId;
+    Client->Stats.FriendRoom.Room = -1;
+    Client->Stats.InviteRoom.Lobby = Client->Invites(Index).LobbyId;
+    Client->Stats.InviteRoom.Group = Client->Invites(Index).GroupId;
+    Client->Stats.InviteRoom.Room = Client->Invites(Index).RoomId;
     Client->Stats.Invite = Index;
-    if (Client->Room.unk_410 && Client->Room.RoomId != Client->Stats.unk_38[2])
-        NotifyOnLineEvent(TEXT_LEAVE_MATCH_FIRST);
+    if (Client->Room.bValid && Client->Room.LobbyId != Client->Stats.InviteRoom.Lobby)
+        NotifyOnLineEvent(EVTGS_INVITE_MATCHFOUND);
     else
-        Client->UnkFunc_10b3cb10(Client->Invites(Index).GroupId, Client->Invites(Index).RoomId, 0x40);
+        Client->UnkFunc_10b3cb10(Client->Invites(Index).RoomId, Client->Invites(Index).LobbyId,
+            0x40);
 }
 
 // UGameServiceSubsystem::SendInvitationToAFriend: invites a friend to the room and its password.
@@ -31,12 +31,12 @@ void UGameServiceSubsystem::SendInvitationToAFriend(INT Index)
 {
     if (Index > -1 && Index < Client->Friends.Num()) {
         const ANSICHAR *Name = appToAnsi(Client->Friends(Index).Name, 0);
-        Client->UnkFunc_10b3cc20(Client->Room.GroupId, Client->GetLobbyId(), Name);
+        Client->UnkFunc_10b3cc20(Client->Room.RoomId, Client->GetLobbyId(), Name);
         ANSICHAR Password[0x80];
         FGameServiceInvitation Invitation;
-        Invitation.unk_0 = Client->Room.RoomId;
-        Invitation.unk_4 = Client->Room.unk_4;
-        Invitation.unk_8 = Client->Room.GroupId;
+        Invitation.LobbyId = Client->Room.LobbyId;
+        Invitation.GroupId = Client->Room.GroupId;
+        Invitation.RoomId = Client->Room.RoomId;
         INT Size = 0x10;
         Client->GetGamePassword(Password);
         Invitation.PasswordLength = strlen(Password);
@@ -79,6 +79,99 @@ void UGameServiceSubsystem::RemoveFriend(INT Index)
             appStrcpy(Client->RecentPlayers(Added).Name, Name);
         }
     }
+}
+
+// UGameServiceSubsystem::GetNbFriendsInList
+INT UGameServiceSubsystem::GetNbFriendsInList()
+{
+    return Client->Friends.Num();
+}
+
+// UGameServiceSubsystem::BlackListGetNum
+INT UGameServiceSubsystem::BlackListGetNum()
+{
+    return Client->BannedNames.Num();
+}
+
+// UGameServiceSubsystem::GetFriendStatus
+INT UGameServiceSubsystem::GetFriendStatus(INT Index)
+{
+    if (Index < Client->Friends.Num())
+        return Client->Friends(Index).Status;
+    return 0;
+}
+
+// UGameServiceSubsystem::GetPlayerStatus
+INT UGameServiceSubsystem::GetPlayerStatus(INT Index)
+{
+    if (Index < Client->Players.Num())
+        return Client->Players(Index).Flags;
+    return 0;
+}
+
+// UGameServiceSubsystem::GetFriendIDRoom
+INT UGameServiceSubsystem::GetFriendIDRoom(INT Index)
+{
+    if (Index < Client->Friends.Num())
+        return Client->Friends(Index).RoomId;
+    return -1;
+}
+
+// UGameServiceSubsystem::GetFriendIDLobby
+INT UGameServiceSubsystem::GetFriendIDLobby(INT Index)
+{
+    if (Index < Client->Friends.Num())
+        return Client->Friends(Index).LobbyId;
+    return -1;
+}
+
+// UGameServiceSubsystem::SetJoinFromFriend: 1 to follow a friend, 2 to accept an invitation.
+void UGameServiceSubsystem::SetJoinFromFriend(INT JoinFromFriend)
+{
+    Client->bJoinFriend = JoinFromFriend == 1;
+    Client->bJoinInvite = JoinFromFriend == 2;
+}
+
+// UGameServiceSubsystem::GetInvitationSearchedIndex
+INT UGameServiceSubsystem::GetInvitationSearchedIndex()
+{
+    return Client->Stats.Invite;
+}
+
+// UGameServiceSubsystem::GetLastIndexFriendUpdated
+INT UGameServiceSubsystem::GetLastIndexFriendUpdated()
+{
+    return Client->Stats.Friend;
+}
+
+// UGameServiceSubsystem::GetLastIndexInvitationUpdated
+INT UGameServiceSubsystem::GetLastIndexInvitationUpdated()
+{
+    return Client->Stats.UpdatedInvite;
+}
+
+// UGameServiceSubsystem::FriendIsOnline
+UBOOL UGameServiceSubsystem::FriendIsOnline(INT Index)
+{
+    return Client->Friends(Index).Status != FRIEND_Offline;
+}
+
+// UGameServiceSubsystem::FriendIsPlaying
+UBOOL UGameServiceSubsystem::FriendIsPlaying(INT Index)
+{
+    return Client->Friends(Index).Status == FRIEND_Playing;
+}
+
+// UGameServiceSubsystem::GetInviteCount
+INT UGameServiceSubsystem::GetInviteCount()
+{
+    return Client->Invites.Num();
+}
+
+// UGameServiceSubsystem::RecentPlayerGetNum
+INT UGameServiceSubsystem::RecentPlayerGetNum()
+{
+    return Client->RecentPlayers.Num();
 }
 
 // Scaffolding for the link, not part of the unit.

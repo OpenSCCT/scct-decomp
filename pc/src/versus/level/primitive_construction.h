@@ -3,6 +3,7 @@
 #define VERSUS_LEVEL_PRIMITIVE_CONSTRUCTION_H
 
 #include "../object/object_construction.h"
+#include "primitive.h"
 
 // One corner of a primitive's bounds, copied component by component.
 struct FBoundsCorner {
@@ -14,16 +15,6 @@ struct FBoundsCorner {
 struct FBoundsSphere {
     FLOAT X, Y, Z, W;
     FBoundsSphere() : X(0.f), Y(0.f), Z(0.f), W(0.f) {}
-};
-
-class UPrimitive : public UObject {
-public:
-    UPrimitive() : BoundsMin(GMath_UnitX), BoundsMax(GMath_Zero) {}
-    virtual ~UPrimitive();
-
-    FBoundsCorner BoundsMin;
-    FBoundsCorner BoundsMax;
-    FBoundsSphere BoundsSphere;
 };
 
 struct FElement_2 { BYTE unk_0[0x2]; };

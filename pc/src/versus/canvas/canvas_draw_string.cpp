@@ -22,7 +22,7 @@ INT FCanvasUtil::DrawString(INT StartX, INT StartY, const TCHAR *Text, UFont *Fo
                 break;
             if (Text[i + 1] != Text[i]) {
                 bUnderlineNext = 1;
-                Ch = Font->RemapKeyChar(Text[i + 1]);
+                Ch = Font->RemapChar(Text[i + 1]);
             }
         }
         if (Ch < Font->Characters.Num()) {

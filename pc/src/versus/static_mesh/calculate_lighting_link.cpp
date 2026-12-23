@@ -1,11 +1,8 @@
 // calculate_lighting_link.cpp -- bodies the static mesh lighting is linked with
-//
-// The link fits the registers of a caller to the bodies it calls. Each body below gives retail's
-// bytes at the offset named above it. None of them is part of the unit.
 #include "calculate_lighting.h"
 #include "../math/core_math.h"
 
-// FMatrix::TransformFPlane (0x4fe60, written in assembly)
+// FMatrix::TransformFPlane (written in assembly)
 __declspec(noinline) FPlane FMatrix::TransformFPlane(const FPlane &P) const
 {
     FPlane Result;
@@ -70,7 +67,7 @@ __declspec(noinline) FPlane FMatrix::TransformFPlane(const FPlane &P) const
     return Result;
 }
 
-// FColor::operator+= (0x121880, written in assembly) -- adds the channels with saturation
+// FColor::operator+= (written in assembly) -- adds the channels with saturation
 __declspec(noinline) void FColor::operator+=(FColor C)
 {
     __asm {
@@ -119,12 +116,13 @@ extern "C" __declspec(dllimport) double __cdecl floor(double);
 
 inline INT appFloor(FLOAT Value) { return (INT)floor(Value); }
 
+// Clamp
 inline INT Clamp(INT Value, INT Min, INT Max)
 {
     return Value < Min ? Min : Value < Max ? Value : Max;
 }
 
-// FVector::SafeNormal (0x50d30)
+// FVector::SafeNormal
 __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
@@ -134,7 +132,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
-// FColor::FColor (0xf8870)
+// FColor::FColor
 __declspec(noinline) FColor::FColor(const FPlane &P)
     : B((BYTE)Clamp(appFloor(P.Z * 256.f), 0, 255)),
       G((BYTE)Clamp(appFloor(P.Y * 256.f), 0, 255)),

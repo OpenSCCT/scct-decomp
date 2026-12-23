@@ -1,37 +1,14 @@
-// Work item 0318 (RVA 0x86b40-0x86daa), Engine, built with /GL and linked with
-// /LTCG: two archive serializers and two USpriteEmitter virtuals.
-// - 0x86b40: operator<< for a 32-byte record (two vectors and two floats);
-//   archive in ESI, record in EAX. Used by the TArray serializer at 0x1fd450.
-//   The record's name is not known (UnnamedStruct_86b40).
-// - 0x86bb0: bulk operator<< for TArray<FVector>; array in EBX, archive in EAX.
-// - 0x86c50 / 0x86cc0: USpriteEmitter::Initialize and UpdateParticles (vtable
-//   slots 22 and 29 of USpriteEmitter at 0x30b5b8). Layout as in item 0306.
+// sprite_emitter.cpp -- USpriteEmitter starts and updates its particles, and vertices in a package
+
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_count.h"
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);        // 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // 0x4550
-    void Realloc(INT ElementSize);              // 0x4600
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-};
 
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
@@ -49,13 +26,12 @@ struct UnnamedStruct_86b40
     FLOAT D;
 };
 
-// RVA 0x86b40.
 FArchive &operator<<(FArchive &Ar, UnnamedStruct_86b40 &S)
 {
     return Ar << S.A << S.B << S.C << S.D;
 }
 
-// RVA 0x86bb0: TArray<FVector> serialized in bulk.
+// TArray<FVector> serialized in bulk.
 FArchive &operator<<(FArchive &Ar, TArray<FVector> &A)
 {
     A.CountBytes(Ar);
@@ -67,7 +43,7 @@ FArchive &operator<<(FArchive &Ar, TArray<FVector> &A)
                 return Ar;
             A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(FVector), L"operator<<(TArray)");
         } else if (A.ArrayMax) {
-            A.Realloc(sizeof(FVector));
+            A.FArray::Realloc(sizeof(FVector));
         } else {
             A.ArrayNum = 0;
             A.ArrayMax = 0;
@@ -104,7 +80,7 @@ public:
     BYTE unk_1e4[0x294 - 0x1e4];
     FRangeVector StartSizeRange; // 0x294
     BYTE unk_2ac[0x3d8 - 0x2ac];
-    FLOAT Scale3d8;              // 0x3d8 (neutral name)
+    FLOAT Scale3d8;              // 0x3d8
     BYTE unk_3dc[0x3e8 - 0x3dc];
 };
 
@@ -114,7 +90,7 @@ public:
     virtual void Slot32();
     FVector ProjectionNormal;     // 0x3e8
     FVector RealProjectionNormal; // 0x3f4
-    BYTE Byte400;                 // 0x400 (neutral name)
+    BYTE Byte400;                 // 0x400
     BYTE unk_401[0x408 - 0x401];
 
     USpriteEmitter() {}
@@ -122,7 +98,6 @@ public:
     INT UpdateParticles(FLOAT DeltaTime);
 };
 
-// RVA 0x86c50.
 void USpriteEmitter::Initialize(INT InMaxParticles)
 {
     UParticleEmitter::Initialize(InMaxParticles);
@@ -130,7 +105,6 @@ void USpriteEmitter::Initialize(INT InMaxParticles)
     UniformSize = UniformSize || !Byte400;
 }
 
-// RVA 0x86cc0.
 INT USpriteEmitter::UpdateParticles(FLOAT DeltaTime)
 {
     INT Result = UParticleEmitter::UpdateParticles(DeltaTime);
@@ -145,10 +119,8 @@ INT USpriteEmitter::UpdateParticles(FLOAT DeltaTime)
     return Result;
 }
 
-// ---- Not part of this item: callees defined so LTCG gives them their retail
-// register conventions (copied from items 0116, 0184 and 0307).
+// The functions below are defined for the link only.
 
-// RVA 0x1ea40 (archive in ESI, index in EDI).
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.IsSaving()) {
@@ -192,7 +164,6 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
-// RVA 0x50d30 (result in ECX, this in EDX).
 __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
@@ -202,7 +173,6 @@ __declspec(noinline) FVector FVector::SafeNormal() const
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
-// RVA 0x4f820 (this in ECX, Other in EDX).
 __declspec(noinline) FBox &FBox::operator+=(const FVector &Other)
 {
     if (IsValid())
@@ -217,7 +187,6 @@ __declspec(noinline) FBox &FBox::operator+=(const FVector &Other)
     return *this;
 }
 
-// RVA 0x81ad0 (this in ESI, InMin in EDX, InMax in EDI).
 __declspec(noinline) FBox::FBox(const FVector &InMin, const FVector &InMax)
     : Min(InMin), Max(InMax)
 {
@@ -227,7 +196,6 @@ __declspec(noinline) FBox::FBox(const FVector &InMin, const FVector &InMax)
     *this += InMax;
 }
 
-// RVA 0x81a70 (this in EAX, result in ECX, W on the stack).
 __declspec(noinline) FBox FBox::ExpandBy(FLOAT W) const
 {
     return FBox(Min - FVector(W, W, W), Max + FVector(W, W, W));
@@ -244,9 +212,9 @@ FArchive &SerializeRecords(FArchive &Ar, TArray<UnnamedStruct_86b40> &A)
     if (Ar.IsLoading()) {
         INT NewNum;
         Ar << AR_INDEX(NewNum);
-        A.Empty(sizeof(UnnamedStruct_86b40), NewNum);
+        A.FArray::Empty(sizeof(UnnamedStruct_86b40), NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << *new(&((UnnamedStruct_86b40 *)A.Data)[A.Add(1, sizeof(UnnamedStruct_86b40))]) UnnamedStruct_86b40;
+            Ar << *new(&((UnnamedStruct_86b40 *)A.Data)[A.FArray::Add(1, sizeof(UnnamedStruct_86b40))]) UnnamedStruct_86b40;
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)

@@ -5,23 +5,9 @@
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"
+#include "../level/primitive.h"
 
 class AActor;
-
-class UPrimitive : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual FBox GetRenderBoundingBox(const AActor *Owner);
-    virtual FSphere GetRenderBoundingSphere(const AActor *Owner);
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-
-    FBox BoundingBox;
-    FSphere BoundingSphere;
-};
 
 class UMeshInstance;
 

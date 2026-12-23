@@ -180,7 +180,7 @@ UBOOL ATcpLink::FlushSendBuffer()
                 Sent = send(Socket, (char *)&SendFIFO(0), Count, 0);
             if (Sent == SOCKET_ERROR)
                 return 1;
-            SendFIFO.Remove(0, Sent, sizeof(BYTE));
+            SendFIFO.FArray::Remove(0, Sent, sizeof(BYTE));
             Count = Min<INT>(SendFIFO.Num(), 512);
         }
     }
@@ -195,7 +195,7 @@ void ATcpLink::execSendBinary(FFrame &Stack, RESULT_DECL)
     P_FINISH;
 
     if (GInitialized && Socket != INVALID_SOCKET) {
-        INT Index = SendFIFO.Add(Count, sizeof(BYTE));
+        INT Index = SendFIFO.FArray::Add(Count, sizeof(BYTE));
         for (INT i = 0; i < Count; i++)
             SendFIFO(i + Index) = B[i];
         *(INT *)Result = Count;

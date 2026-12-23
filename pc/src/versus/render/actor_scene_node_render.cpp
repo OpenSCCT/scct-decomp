@@ -1,9 +1,9 @@
-// actor_scene_node_render.cpp -- draws one actor through its own scene node (0x1172f0)
+// actor_scene_node_render.cpp -- draws one actor through its own scene node
 #include "actor_scene_node_render.h"
 
 enum { MAX_CANDIDATE_LIGHTS = 256 };
 
-// FActorSceneNode::Render (0x1172f0)
+// FActorSceneNode::Render
 void FActorSceneNode::Render(FRenderInterface *RI, UBOOL Nested)
 {
     FMemMark Mark(GSceneMem);

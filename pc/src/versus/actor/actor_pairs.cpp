@@ -15,7 +15,9 @@
 #include "../core/name.h"
 #include "../core/archive.h"
 #include "../math/core_math.h"
-
+#include "../core/containers.h"
+#include "../core/array_clear.h"
+#include "../core/array_count.h"
 
 class UObject;
 class UClass;
@@ -23,43 +25,26 @@ class UClass;
 // ---------------------------------------------------------------------------
 // Core declarations (layouts follow Unreal Engine 2).
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);         // 0x44e0
-    void Empty(INT ElementSize, INT Slack);      // 0x4550
-};
-
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-inline void *operator new(unsigned int Size, void *Mem) { return Mem; }
-
-template <class T> class TArray : public FArray
+template<class T> inline FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    friend FArchive &operator<<(FArchive &Ar, TArray &A)
-    {
-        A.CountBytes(Ar);
-        if (Ar.IsLoading()) {
-            INT NewNum;
-            Ar << AR_INDEX(NewNum);
-            A.Empty(NewNum);
-            for (INT i = 0; i < NewNum; i++)
-                Ar << *new(A) T;
-        } else {
-            Ar << AR_INDEX(A.ArrayNum);
-            for (INT i = 0; i < A.ArrayNum; i++)
-                Ar << A(i);
-        }
-        return Ar;
+    A.CountBytes(Ar);
+    if (Ar.IsLoading()) {
+        INT NewNum;
+        Ar << AR_INDEX(NewNum);
+        A.Empty(NewNum);
+        for (INT i = 0; i < NewNum; i++)
+            Ar << *new(A) T;
+    } else {
+        Ar << AR_INDEX(A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
     }
-};
+    return Ar;
+}
+
+inline void *operator new(unsigned int Size, void *Mem) { return Mem; }
 
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {

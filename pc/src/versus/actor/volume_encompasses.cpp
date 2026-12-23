@@ -5,11 +5,11 @@
 #include "../core/unknown.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../level/primitive.h"
 
 struct FGuid;
 
 class AActor;
-class UPrimitive;
 class UMaterial;
 
 struct FCheckResult {
@@ -24,13 +24,6 @@ struct FCheckResult {
     BYTE unk_30[0x8];
 
     FCheckResult(FLOAT InTime = 0.0f, FCheckResult *InNext = 0);
-};
-
-class UPrimitive : public UObject {
-public:
-    virtual ~UPrimitive();
-    virtual UBOOL PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Location,
-                             const FVector &Extent, DWORD ExtraNodeFlags);
 };
 
 class UModel : public UPrimitive {

@@ -6,6 +6,7 @@
 #include "../object/object_flags.h"
 #include "../core/file_manager.h"
 #include "../object/object_destroy.h"
+#include "../core/containers.h"
 
 enum { INDEX_NONE = -1 };
 enum EFileWrite { FILEWRITE_EvenIfReadOnly = 0x04, FILEWRITE_Append = 0x10 };
@@ -51,43 +52,20 @@ UnnamedClass304168::~UnnamedClass304168() { ConditionalDestroy(); }
 // RVA 0xef7d0: AFileLog::execOpenLog.
 class FArchive;
 
-class FArray {
-public:
-    ~FArray();
-    INT Add(INT Count, INT ElementSize);
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    INT Add(INT n) { return FArray::Add(n, sizeof(T)); }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
-    ~FString();
-    FString &operator=(const FString &Other);
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-    TCHAR &operator()(INT i) { return ((TCHAR *)Data)[i]; }
-    INT Len() const { return appStrlen(**this); }
-    FString &operator+=(const TCHAR *Str)
-    {
-        if (*Str) {
-            if (ArrayNum) {
-                INT Index = ArrayNum - 1;
-                Add(appStrlen(Str));
-                appStrcpy(&(*this)(Index), Str);
-            } else if (*Str) {
-                Add(appStrlen(Str) + 1);
-                appStrcpy(&(*this)(0), Str);
-            }
+inline FString &FString::operator+=(const TCHAR *Str)
+{
+    if (*Str) {
+        if (ArrayNum) {
+            INT Index = ArrayNum - 1;
+            Add(appStrlen(Str));
+            appStrcpy(&(*this)(Index), Str);
+        } else if (*Str) {
+            Add(appStrlen(Str) + 1);
+            appStrcpy(&(*this)(0), Str);
         }
-        return *this;
     }
-};
+    return *this;
+}
 
 typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
 extern Native GNatives[];
@@ -118,7 +96,7 @@ void AFileLog::execOpenLog(FFrame &Stack, void *const Result)
     FString FName;
     Stack.Step(Stack.Object, &FName);
     Stack.Code++;
-    for (INT i = 0; i < FName.Len(); i++)
+    for (INT i = 0; i < appStrlen(*FName); i++)
         if ((*FName)[i] == '\\' || (*FName)[i] == '.')
             ((TCHAR *)*FName)[i] = '_';
     FName += FileLog_Extension;

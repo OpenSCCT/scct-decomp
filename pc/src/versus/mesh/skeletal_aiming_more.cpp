@@ -1,7 +1,7 @@
-// Work item 0129: float damping helpers near RVA 0xbdd60.
-// Owner class is unidentified; UnnamedClass_bdd60 is a neutral name.
-#include "../math/core_math.h"
+// skeletal_aiming_more.cpp -- eases one or two angles toward rest or toward a direction
+// The class is a placeholder for USkeletalMeshInstance.
 
+#include "../math/core_math.h"
 
 
 struct UnnamedClass_bdd60
@@ -81,8 +81,7 @@ inline void DecayToZero(FLOAT *Value, FLOAT Step)
     }
 }
 
-// Decays two values toward zero together, splitting the rate by their ratio
-// so they reach zero at the same time. LTCG: X in ECX, this in EDX, Y in ESI.
+// Brings two values to zero together: the longer way gets the larger share of the rate.
 __declspec(noinline) void UnnamedClass_bdd60::DecayPairToZero(FLOAT *X, FLOAT *Y)
 {
     FLOAT RateX = Rate354;
@@ -99,8 +98,8 @@ __declspec(noinline) void UnnamedClass_bdd60::DecayPairToZero(FLOAT *X, FLOAT *Y
     DecayToZero(Y, RateY * Scale308);
 }
 
-// Moves *Value toward asin(Dir320.Z)*Scale (the pitch of Dir320), at most MaxRate*Scale308 per call,
-// keeping it within [Scale*Min318, Scale*Max31C]. LTCG: this in ESI, Value in EDI.
+// Moves *Value toward the pitch of the view direction, by at most MaxRate a second, and keeps it
+// between the vertical limits.
 __declspec(noinline) void UnnamedClass_bdd60::ApproachAsin_bdf40(FLOAT *Value, FLOAT Scale, FLOAT MaxRate)
 {
     FLOAT Delta = appAsin(Clamp(Dir320.Z, -1.f, 1.f)) * Scale - *Value;
@@ -111,8 +110,7 @@ __declspec(noinline) void UnnamedClass_bdd60::ApproachAsin_bdf40(FLOAT *Value, F
     *Value = Clamp(Delta + *Value, Scale, MaxRate);
 }
 
-// Callee published elsewhere (RVA 0x50d30); defined here only so the LTCG
-// link gives it the retail register convention (result in ECX, this in EDX).
+// Defined here for the link only.
 __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
@@ -122,9 +120,8 @@ __declspec(noinline) FVector FVector::SafeNormal() const
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
-// Turns *Yaw and *Pitch toward the heading of Dir320 relative to Dir32C, at a
-// shared rate split so both arrive together. LTCG: this in ESI, Yaw in EBX,
-// Pitch in EDI.
+// Turns *Yaw and *Pitch toward the view direction, measured from the original one. Both arrive
+// together.
 __declspec(noinline) void UnnamedClass_bdd60::ApproachDirection_be020(FLOAT *Yaw, FLOAT *Pitch, FLOAT Scale, FLOAT MaxRate)
 {
     FLOAT RateYaw = MaxRate;

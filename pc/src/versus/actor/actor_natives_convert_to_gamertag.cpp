@@ -5,7 +5,7 @@
 #include "../object/property_globals.h"
 #include "../ubi/ubi_globals.h"
 #include "../object/object.h"
-
+#include "../core/containers.h"
 
 #define RESULT_DECL void *const Result
 
@@ -15,16 +15,6 @@ class UProperty;
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
-
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FString();
-};
 
 class AActor : public UObject {
 public:

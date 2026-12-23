@@ -45,9 +45,9 @@ void FD3DLitSetup::SetLight(FD3DRenderInterface *Interface, INT Index, FDynamicL
         appMemzero(D3DLight, sizeof(D3DLIGHT8));
         if (Light->Actor && Light->Actor->LightEffect == LE_Sunlight) {
             D3DLight->Type = D3DLIGHT_DIRECTIONAL;
-            D3DLight->Direction.X = Light->Direction.X;
-            D3DLight->Direction.Y = Light->Direction.Y;
-            D3DLight->Direction.Z = Light->Direction.Z;
+            D3DLight->Direction.x = Light->Direction.X;
+            D3DLight->Direction.y = Light->Direction.Y;
+            D3DLight->Direction.z = Light->Direction.Z;
             D3DLight->Diffuse.r = Light->Color.X * Light->Alpha * 1.75f;
             D3DLight->Diffuse.g = Light->Color.Y * Light->Alpha * 1.75f;
             D3DLight->Diffuse.b = Light->Color.Z * Light->Alpha * 1.75f;
@@ -55,9 +55,9 @@ void FD3DLitSetup::SetLight(FD3DRenderInterface *Interface, INT Index, FDynamicL
             RI->CurrentState->LitSphere.W == -1.f) {
             // There is no sphere to fit the attenuation to.
             D3DLight->Type = D3DLIGHT_POINT;
-            D3DLight->Position.X = Light->Position.X;
-            D3DLight->Position.Y = Light->Position.Y;
-            D3DLight->Position.Z = Light->Position.Z;
+            D3DLight->Position.x = Light->Position.X;
+            D3DLight->Position.y = Light->Position.Y;
+            D3DLight->Position.z = Light->Position.Z;
             D3DLight->Attenuation0 = 0.f;
             D3DLight->Attenuation1 = 0.f;
             D3DLight->Attenuation2 = 8.f / Square(Light->Radius);
@@ -67,15 +67,15 @@ void FD3DLitSetup::SetLight(FD3DRenderInterface *Interface, INT Index, FDynamicL
             D3DLight->Diffuse.b = Light->Color.Z * Light->Alpha;
             D3DLight->Diffuse.a = 1.f;
         } else {
-            D3DLight->Position.X = Light->Position.X;
-            D3DLight->Position.Y = Light->Position.Y;
-            D3DLight->Position.Z = Light->Position.Z;
+            D3DLight->Position.x = Light->Position.X;
+            D3DLight->Position.y = Light->Position.Y;
+            D3DLight->Position.z = Light->Position.Z;
             if (Light->Actor && (Light->Actor->LightEffect == LE_StaticSpot ||
                 Light->Actor->LightEffect == LE_Spotlight)) {
                 D3DLight->Type = D3DLIGHT_SPOT;
-                D3DLight->Direction.X = Light->Direction.X;
-                D3DLight->Direction.Y = Light->Direction.Y;
-                D3DLight->Direction.Z = Light->Direction.Z;
+                D3DLight->Direction.x = Light->Direction.X;
+                D3DLight->Direction.y = Light->Direction.Y;
+                D3DLight->Direction.z = Light->Direction.Z;
                 FLOAT Angle = appAcos(Square(1.f - Light->Actor->LightCone / 256.f));
                 D3DLight->Phi = Angle * 1.15f;
                 D3DLight->Falloff = 1.f;

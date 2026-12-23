@@ -4,6 +4,7 @@
 #include "../core/localize_globals.h"
 #include "../service/travel_globals.h"
 #include "engine_globals.h"
+#include "../core/array_add_zeroed.h"
 
 // Globals of the engine; names inferred from their use.
 extern UClass *GSortedClass_c92424;
@@ -108,7 +109,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
             TCHAR ConfigName[64];
             appSprintf(ConfigName, L"%s.%s", *LastURL.Map, LocalizeDefaultLanguage);
             GConfig->UnloadFile(ConfigName);
-            GArray_cbcdcc.Empty();
+            GArray_cbcdcc.Empty(0);
             DeleteAndClear(GFirstVertexPool);
             GLevel = 0;
         }
@@ -331,7 +332,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
             while (Last >= 0 && !LevelInfo->MapFloors(Last).FloorMapTexture)
                 Last--;
             if (Last == 0 && !LevelInfo->MapFloors(0).FloorMapTexture) {
-                LevelInfo->MapFloors.Empty();
+                LevelInfo->MapFloors.Empty(0);
             } else {
                 for (i = 0; i < Last; i++) {
                     if (!LevelInfo->MapFloors(i).FloorMapTexture) {
@@ -371,7 +372,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
             for (i = 0; i < GLevel->Actors.Num(); i++) {
                 if (GLevel->Actors(i)) {
                     GLevel->Actors(i)->LastRenderTime = 0;
-                    GLevel->Actors(i)->Touching.Empty();
+                    GLevel->Actors(i)->Touching.Empty(0);
                 }
             }
             for (i = 0; i < GLevel->Actors.Num(); i++)
@@ -474,7 +475,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
                 }
             }
 
-            GLevel->Actors.Empty();
+            GLevel->Actors.Empty(0);
             GLevel->Actors.Add(Actors.Num());
             GLevel->EmptyLists();
             GSortedClass_c92424 = Cast<UClass>(

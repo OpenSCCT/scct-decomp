@@ -1,4 +1,6 @@
-#include "../../unreal_containers.h"
+// mgm_open_screen.cpp -- opening a menu screen
+
+#include "../core/containers.h"
 #include "mgm_hud_pages.h"
 #include "../magma/files.h"
 #include "../magma/children.h"
@@ -6,6 +8,7 @@
 
 ANSICHAR *appToAnsi(const TCHAR *Source, ANSICHAR *Destination);
 
+// OpenMgmScreen
 void OpenMgmScreen(MgmScreen *Screen, UBOOL TopLevel, UBOOL DeleteOnClose)
 {
     Screen->TopLevel = TopLevel;

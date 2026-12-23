@@ -6,16 +6,7 @@
 
 #include "../build.h"
 #include "../object/object_unmerged.h"
-
-template<class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-};
+#include "../core/containers.h"
 
 // An array without its capacity.
 template<class T> class TCompactArray {

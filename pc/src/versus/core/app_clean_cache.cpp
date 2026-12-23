@@ -3,6 +3,8 @@
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
 #include "file_manager.h"
+#include "containers.h"
+#include "array_free.h"
 
 // guess: assertions that this build compiles out. They emit nothing, but the link still sees a
 // branch that never returns, and that decides which calls after it are expanded: retail expands
@@ -11,36 +13,11 @@
 __declspec(noreturn) void FailAssert(const char *Expression);
 #define check(Expression) { if (0) FailAssert(#Expression); }
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count, INT ElementSize);
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    TArray(const TArray &Other);
-    ~TArray()
-    {
-        check(ArrayNum >= 0);
-        Remove(0, ArrayNum);
-    }
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    inline void Remove(INT Index, INT Count = 1);
-};
+template<class T> inline TArray<T>::~TArray()
+{
+    check(ArrayNum >= 0);
+    Remove(0, ArrayNum);
+}
 
 template<class T> void TArray<T>::Remove(INT Index, INT Count)
 {
@@ -48,23 +25,6 @@ template<class T> void TArray<T>::Remove(INT Index, INT Count)
         (&(*this)(i))->~T();
     FArray::Remove(Index, Count, sizeof(T));
 }
-
-class FString {
-public:
-    FString(const FString &Other);
-    ~FString();
-    FString &operator=(const FString &Other);
-    FString operator+(const FString &Str) const;
-    FString operator*(const TCHAR *Str) const;
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-
-    INT Num() const { return ArrayNum; }
-    const TCHAR *operator*() const { return Num() ? Data : L""; }
-
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 // The engine's settings object; object/system_object.h has all of it.
 class USystem {

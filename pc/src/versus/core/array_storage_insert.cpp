@@ -5,19 +5,9 @@
    is reproduced by try_ltcg.py with the driver below. */
 #include "../build.h"
 #include "memory_allocator.h"
-
+#include "containers.h"
 
 extern "C" __declspec(dllimport) void* __cdecl memmove(void* Dest, const void* Src, unsigned int Count);
-
-class FArray
-{
-public:
-    void Insert(INT Index, INT Count, INT ElementSize);
-protected:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 
 void FArray::Insert(INT Index, INT Count, INT ElementSize)
 {

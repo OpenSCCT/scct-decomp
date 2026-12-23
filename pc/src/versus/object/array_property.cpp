@@ -12,27 +12,15 @@
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "field.h"
+#include "../core/containers.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_add_zeroed.h"
 
 #define CPF_CompactArray 0x80000000
 
 class UProperty;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-// 12-byte dynamic array.
-class FArray
-{
-public:
-	void *Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	void Empty()
-	{
-		ArrayNum = 0;
-		if (Data) { GMalloc->Free(Data); Data = 0; ArrayMax = 0; }
-	}
-	INT __stdcall AddZeroed(INT ElementSize, INT Count); // LTCG: this on the stack
-};
 
 // 8-byte dynamic array (no ArrayMax); FSArray after the retail tag "FSArray::Add".
 class FSArray

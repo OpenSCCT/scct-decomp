@@ -5,26 +5,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/archive.h"
+#include "../core/containers.h"
 
    // RVA 0x1ea40
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    void Empty(INT Slack);
-};
 
 template<class T> inline void *operator new(size_t Size, TArray<T> &Array)
 {

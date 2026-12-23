@@ -12,6 +12,12 @@
 #include "../render/scene_list.h"
 #include "../object/object.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_add_item.h"
+#include "../core/array_remove.h"
+#include "soft_body_records.h"
+#include "../actor/draw_type.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -21,45 +27,8 @@ template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 
 #define SMALL_NUMBER (1.e-8f)
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
+template<class T> __declspec(noinline) TArray<T>::~TArray() { Remove(0, ArrayNum); }
 
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray {
-public:
-    TArray() {}
-    __declspec(noinline) ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
 template<class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
@@ -188,11 +157,6 @@ public:
 
 class UStaticMesh;
 
-enum EDrawType {
-    DT_StaticMesh = 8,
-    DT_SoftBody = 13                // guess: how a soft body's own actor is drawn
-};
-
 class AActor : public UObject {
 public:
     FMatrix &LocalToWorld(FMatrix &Result) const;           // 0x9e5b0
@@ -233,12 +197,6 @@ struct FDynamicActor {
     AActor *Actor;
     BYTE unk_04[0x10 - 4];
     FMatrix LocalToWorld;
-};
-
-struct FESBParticle {               // 0x48 bytes
-    BYTE unk_00[4];
-    FVector Location;
-    BYTE unk_10[0x48 - 0x10];
 };
 
 // Holds two particles at their distance.

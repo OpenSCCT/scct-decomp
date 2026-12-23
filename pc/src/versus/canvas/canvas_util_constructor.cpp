@@ -11,6 +11,11 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_realloc.h"
+#include "../core/array_empty.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
 
 typedef unsigned __int64 QWORD;
 #define NULL 0
@@ -96,46 +101,6 @@ template <class T> __forceinline T *ConstructObject(UClass *Class, UObject *Oute
     return (T *)UObject::StaticConstructObject(Class, Outer, Name);
 }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);                           // 0x44e0
-    void Remove(INT Index, INT Count, INT ElementSize);            // 0x119c0
-    void Realloc(INT ElementSize)
-    {
-        if (Data == NULL)
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Empty");
-        else
-            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-    }
-    void Empty(INT ElementSize, INT Slack)
-    {
-        ArrayNum = 0;
-        if (ArrayMax != Slack) {
-            ArrayMax = Slack;
-            Realloc(ElementSize);
-        }
-    }
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = NULL;
-        ArrayNum = ArrayMax = 0;
-    }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
-
 // Holder of a list of object references kept alive (retail 0x10981a50
 // adds one; the object is the global at 0x10c92540). Names neutral.
 class UnnamedRefHolder_1a50
@@ -215,7 +180,6 @@ public:
     virtual QWORD GetCacheId();
 };
 
-
 class FCanvasUtil : public FVertexStream
 {
 public:
@@ -262,7 +226,7 @@ FCanvasUtil::FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI)
     PrimitiveType = 4;
     Material = NULL;
     NumPrimitives = 0;
-    Vertices.Empty(sizeof(FCanvasVertex), 1362);
+    Vertices.FArray::Empty(sizeof(FCanvasVertex), 1362);
     Init(InRI, (FLOAT)RenderTarget->GetWidth(), (FLOAT)RenderTarget->GetHeight());
 }
 
@@ -314,9 +278,9 @@ void FCanvasUtil::DrawLine(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FColor Color)
     BeginPrimitive(4, DrawLine_LineMaterial, 2);
     DWORD C = *(DWORD *)&Color;
     FCanvasVertex *V;
-    V = &Vertices(Vertices.Add(1, sizeof(FCanvasVertex)));
+    V = &Vertices(Vertices.FArray::Add(1, sizeof(FCanvasVertex)));
     if (V) { V->X = X1; V->Y = Y1; V->Z = 0; V->Color = C; V->U = 0; V->V = 0; }
-    V = &Vertices(Vertices.Add(1, sizeof(FCanvasVertex)));
+    V = &Vertices(Vertices.FArray::Add(1, sizeof(FCanvasVertex)));
     if (V) { V->X = X2; V->Y = Y2; V->Z = 0; V->Color = C; V->U = 0; V->V = 0; }
     NumPrimitives++;
 }

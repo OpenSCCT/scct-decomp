@@ -10,6 +10,7 @@
 #include "../../unreal_types.h"
 #include "../core/exec.h"
 #include "../core/name.h"
+#include "../core/containers.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -23,56 +24,18 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 inline INT appAtoi(const TCHAR *Text) { return _wtoi(Text); }
 template <class T> inline T Min(const T A, const T B) { return (A < B) ? A : B; }
 
-class FArray {
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count, INT ElementSize);
-    INT Add(INT Count, INT ElementSize);
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-};
-
 #include "../core/name_table.h"
 #include "../core/file_manager.h"
 #include "../math/core_math.h"
+#include "../actor/actor_types.h"
 
-class FString : public TArray<TCHAR> {
-public:
-    FString() {}
-    FString(const TCHAR *In);
-    FString(const FString &Other);
-    ~FString();
-    FString &operator+=(const TCHAR *Text);
-    static FString __cdecl Printf(const TCHAR *Format, ...);
-    UBOOL operator!=(const FString &Other) const;
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
-
-struct FPointRegion {
-    class AZoneInfo *Zone;
-    INT              iLeaf;
-    INT              ZoneNumber;
-};
-
-// An output device that collects its text in a string.
-class FStringOutputDevice : public FString, public FOutputDevice {
-public:
-    FStringOutputDevice(const TCHAR *InStr = L"");
-    const FString &GetText() const { return *this; }    // name invented
-    virtual void Serialize(const TCHAR *Text, EName Event);
-};
+#include "../core/string_output_device.h"
 
 #include "../core/mem_stack.h"
 #include "../object/object.h"
+#include "url.h"
+#include "../net/network_notify.h"
+#include "interactions.h"
 void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT Align = 8);
 
 class FFileManager;
@@ -137,24 +100,6 @@ public:
 #include "../object/script_members_player_controller.inl"
 };
 
-// The address of a level: protocol://host:port/map?option#portal
-struct FURL {
-    UBOOL HasOption(const TCHAR *Test) const;
-    FString String(UBOOL FullyQualified = 0) const;
-
-    static FString DefaultProtocol;
-    static FString DefaultHost;
-    static INT     DefaultPort;
-
-    FString         Protocol;           // +0x00
-    FString         Host;               // +0x0c
-    INT             Port;               // +0x18
-    FString         Map;                // +0x1c
-    TArray<FString> Op;                 // +0x28
-    FString         Portal;             // +0x34
-    INT             Valid;              // +0x40
-};
-
 // The owner of a player controller: a viewport or a connection. 0x68 bytes.
 class UPlayer : public UObject, public FOutputDevice, public FExec {
 public:
@@ -182,9 +127,6 @@ public:
     class UBaseGUIController *GUIController;    // +0x64
 };
 
-class UInteraction : public UObject {
-};
-
 class UNetConnection : public UPlayer {
 public:
     class UNetDriver *Driver;           // +0x68
@@ -198,11 +140,6 @@ public:
     UNetConnection *ServerConnection;   // +0x38
     BYTE            unk_3c[0x64 - 0x3c];
     INT             MaxClientRate;      // +0x64, name inferred from its use
-};
-
-class FNetworkNotify {
-public:
-    virtual void VirtualSlot0();
 };
 
 class ULevel : public UObject, public FNetworkNotify {

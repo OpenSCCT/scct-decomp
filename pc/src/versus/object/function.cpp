@@ -9,25 +9,10 @@
 #include "../core/name.h"
 #include "../core/archive.h"
 #include "field_iterator.h"
+#include "../core/containers.h"
 
 class UClass;
 struct FFrame;
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);
-    INT Num() { return ArrayNum; }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-};
 
 #include "../core/name_table.h"
 #include "field.h"
@@ -185,13 +170,6 @@ void UFunction::Bind()
 // ---------------------------------------------------------------------------
 // Link-time-optimised functions (compiled /GL, linked /LTCG in retail).
 
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
 void FString_SerializeCount(FArchive &Ar, INT &Count);
 void FString_SerializeChars(FArchive &Ar, FString &S, INT Count);
 void FString_Empty(FString &S);
@@ -256,7 +234,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
     INT SaveNum = A.ArrayNum;
     if (SaveNum)
     {
-        for (TCHAR *Ch = A.Data; *Ch; Ch++)
+        for (TCHAR *Ch = (TCHAR *)A.Data; *Ch; Ch++)
         {
             if (*Ch > 0xff)
             {
@@ -300,7 +278,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
                     INT Key = Ar.Tell() - 1;
                     if (Key > 0)
                         Ch ^= Key;
-                    A.Data[i] = Ch;
+                    A(i) = Ch;
                 }
             }
             else
@@ -309,7 +287,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
                 {
                     BYTE Ch;
                     Ar.Serialize(&Ch, 1);
-                    A.Data[i] = Ch;
+                    A(i) = Ch;
                 }
             }
         }
@@ -324,7 +302,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
                     INT Key = Ar.Tell() - 1;
                     if (Key > 0)
                         Ch ^= Key;
-                    A.Data[i] = (TCHAR)Ch;
+                    A(i) = (TCHAR)Ch;
                 }
             }
             else
@@ -333,7 +311,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
                 {
                     INT Ch;
                     Ar.Serialize(&Ch, 2);
-                    A.Data[i] = (TCHAR)Ch;
+                    A(i) = (TCHAR)Ch;
                 }
             }
         }
@@ -354,7 +332,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
         {
             for (INT i = 0; i < A.ArrayNum; i++)
             {
-                BYTE Ch = A.Data[i] < 0x100 ? (BYTE)A.Data[i] : 0x7f;
+                BYTE Ch = A(i) < 0x100 ? (BYTE)A(i) : 0x7f;
                 INT Key = Ar.Tell();
                 if (Key > 0)
                     Ch ^= Key;
@@ -365,7 +343,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
         {
             for (INT i = 0; i < A.ArrayNum; i++)
             {
-                BYTE Ch = A.Data[i] < 0x100 ? (BYTE)A.Data[i] : 0x7f;
+                BYTE Ch = A(i) < 0x100 ? (BYTE)A(i) : 0x7f;
                 Ar.Serialize(&Ch, 1);
             }
         }
@@ -376,7 +354,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
         {
             for (INT i = 0; i < A.ArrayNum; i++)
             {
-                INT Ch = A.Data[i];
+                INT Ch = A(i);
                 INT Key = Ar.Tell();
                 if (Key > 0)
                     Ch ^= Key;
@@ -387,7 +365,7 @@ FArchive &operator<<(FArchive &Ar, FString &A)
         {
             for (INT i = 0; i < A.ArrayNum; i++)
             {
-                INT Ch = A.Data[i];
+                INT Ch = A(i);
                 Ar.Serialize(&Ch, 2);
             }
         }

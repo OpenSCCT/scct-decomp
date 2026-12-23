@@ -1,27 +1,27 @@
-// Work item 0315: Versus RVA 0x861a0-0x86542.
-// FVector/FCoords/FScale math helpers (Core UnMath.h) plus an owner-chain walk.
+// mesh_archives_get_abs_max.cpp -- vector and coordinate system helpers, the end of an owner chain
+// and the destructor of a mesh section
 
 #include "../math/global_math.h"
 #include "../core/memory_allocator.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
 
 template <class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
 FLOAT FSheerSnap(FLOAT Sheer);
 
-// 0x86230
 FLOAT FVector::GetAbsMax() const
 {
     return Max(Max(Abs(X), Abs(Y)), Abs(Z));
 }
 
-// 0x862a0
 FCoords FCoords::operator*(const FVector &Point) const
 {
     return FCoords(*this) *= Point;
 }
 
-// 0x86410
 FCoords &FCoords::operator*=(const FScale &Scale)
 {
     // Apply sheering.
@@ -49,16 +49,13 @@ FCoords &FCoords::operator*=(const FScale &Scale)
     return *this;
 }
 
-// 0x86360
 FCoords FCoords::operator*(const FScale &Scale) const
 {
     return FCoords(*this) *= Scale;
 }
 
-// 0x86200: walks the owner chain while flag 0x10000000 at +0x2ec is set.
-// Neutral name; the class is an AActor-like object (owner/base pointer at +0x108).
-// Owner is typed as a base class whose identical GetTopOwner the linker folded
-// into this one (/OPT:ICF), which is why retail tail-jumps instead of looping.
+// The last owner of a chain of attached actors. The base class has the same function under another
+// name, which the program shares with this one, so the call is not a loop.
 struct UnnamedBase_86200 {
     UnnamedBase_86200 *GetTopOwner();
 };
@@ -67,7 +64,7 @@ struct UnnamedClass_86200 {
     UnnamedBase_86200 *Owner;       // +0x108
     BYTE unk_10c[0x2ec - 0x10c];
     DWORD BitsLow : 28;             // +0x2ec
-    DWORD bAttachedToOwner : 1;     // +0x2ec bit 28 (neutral name)
+    DWORD bAttachedToOwner : 1;     // +0x2ec bit 28
     UnnamedBase_86200 *GetTopOwner();
 };
 
@@ -78,31 +75,7 @@ UnnamedBase_86200 *UnnamedClass_86200::GetTopOwner()
     return (UnnamedBase_86200 *)this;
 }
 
-// 0x861a0: compiler-generated destructor of a class holding two dynamic arrays:
-// a TArray of 32-byte elements at +0x1c (destructor 0x1ee510, built in this
-// LTCG module) and a 2-byte-element array at +0x44 (destructor 0xc4e0, plain
-// thiscall from another module). Class and element names are neutral.
-
-class FArray {
-public:
-    void Remove(INT Index, INT Count, INT ElementSize);
-    ~FArray()
-    {
-        if (Data)
-            GMalloc->Free(Data);
-        Data = 0;
-        ArrayNum = ArrayMax = 0;
-    }
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
-};
+// A mesh section holds the vertices of its stream and the indices of its buffer.
 
 struct UnnamedElement_861a0 {
     BYTE unk_0[0x20];

@@ -5,6 +5,8 @@
 #include "../core/unknown.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
 
 typedef unsigned __int64   QWORD;
 
@@ -27,25 +29,6 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
              ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst))) != 0);
 }
 #pragma pack(pop)
-
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    INT Num() const { return ArrayNum; }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count = 1)
-    {
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
 
 class UGUI : public UObject {
 public:

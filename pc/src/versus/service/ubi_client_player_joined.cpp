@@ -1,6 +1,6 @@
 // ubi_client_player_joined.cpp -- someone joins the room or a lobby of the ubi.com client
 //
-// Class, method and constant names are ours. The events are numbered: nothing names them.
+// Class, method and constant names are ours.
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client_events.h"
 #include "../core/app_from_ansi.h"
@@ -20,11 +20,11 @@ void FUbiClient::PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, I
 {
     INT i;
     INT Lobby;
-    if (Room.unk_410 && Room.GroupId == *GroupId && Room.RoomId == LobbyId) {
-        Lobby = FindLobby(LobbyId, Room.unk_4);
+    if (Room.bValid && Room.RoomId == *GroupId && Room.LobbyId == LobbyId) {
+        Lobby = FindLobby(LobbyId, Room.GroupId);
         if (Lobby != -1) {
             (*Lobbies)(Lobby).NumPlayers++;
-            bEvents[0] = 1;
+            bListChanged[UBILIST_Lobbies] = 1;
         }
         for (i = 0; i < Players.Num(); i++) {
             if (appStricmp(Players(i).Name, appFromAnsi(Name, 0)) == 0)
@@ -33,7 +33,7 @@ void FUbiClient::PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, I
         INT Index = Players.AddZeroed();
         wcscpy(Players(Index).Name, appFromAnsi(Name, 0));
         Players(Index).Flags = Flags;
-        Players(Index).unk_70 = H;
+        Players(Index).Ping = H;
         Players(Index).JoinTime = appSeconds();
         if (InfoSize == sizeof(FUbiPlayerInfo)) {
             const FUbiPlayerInfo *Data = Info;
@@ -46,7 +46,7 @@ void FUbiClient::PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, I
             Players(Index).Addresses[2].Port = Data->Addresses[2].Port;
         }
         BYTE bOwn = _stricmp(Name, appToAnsi(*Owner->Accounts(Owner->CurrentAccount).Name, 0)) == 0;
-        if (State == 4) {
+        if (State == UBISTATE_Hosting) {
             if (bOwn) {
                 Players(Index).AuthState = AUTH_Waiting;
                 Players(Index).AuthId = AuthId;
@@ -78,20 +78,20 @@ void FUbiClient::PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, I
             }
             if (bRemember) {
                 FArray *List = &RecentPlayers;
-                INT New = List->Add(1, sizeof(FUbiPlayer));
-                List->ZeroItems(New, 1, sizeof(FUbiPlayer));
+                INT New = List->FArray::Add(1, sizeof(FUbiPlayer));
+                ZeroItems(*List, New, 1, sizeof(FUbiPlayer));
                 Index = New;
                 wcscpy(RecentPlayers(Index).Name, appAnsiToText(Name, 0));
                 RecentPlayers(Index).Flags = Flags;
-                RecentPlayers(Index).unk_70 = H;
-                bEvents[2] = 1;
+                RecentPlayers(Index).Ping = H;
+                bListChanged[UBILIST_Players] = 1;
             }
         }
     } else {
         Lobby = FindLobby(LobbyId, *GroupId);
         if (Lobby != -1) {
             (*Lobbies)(Lobby).NumPlayers++;
-            bEvents[0] = 1;
+            bListChanged[UBILIST_Lobbies] = 1;
         }
     }
 }

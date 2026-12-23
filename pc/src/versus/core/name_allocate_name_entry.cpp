@@ -6,26 +6,14 @@
 #include "memory_allocator.h"
 #include "name.h"
 #include "archive.h"
+#include "containers.h"
 
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *wcscpy(TCHAR *, const TCHAR *);
 
 extern const TCHAR Tag_FSArray[];     // L"FSArray"
 extern const TCHAR Tag_FSArray_Add[]; // L"FSArray::Add"
-extern const TCHAR EmptyString[];     // L""
 
-class FString {
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString(const TCHAR *In);
-    ~FString();
-    FString(INT InCount, const TCHAR *InSrc);
-    FString Left(INT Count) const;
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-    const TCHAR *operator*() const { return ArrayNum ? Data : EmptyString; }
-};
 FArchive &operator<<(FArchive &Ar, FString &S);
 
 enum { NAME_SIZE = 64 };
@@ -108,7 +96,7 @@ FArchive &operator<<(FArchive &Ar, FString &S)
         if (LoadUCS2Char)
         {
             for (INT i = 0; i < SaveNum; i++)
-                Ar << S.Data[i];
+                Ar << S(i);
         }
         else
         {
@@ -116,7 +104,7 @@ FArchive &operator<<(FArchive &Ar, FString &S)
             {
                 BYTE ACh;
                 Ar << ACh;
-                S.Data[i] = ACh;
+                S(i) = ACh;
             }
         }
         if (S.ArrayNum == 1)
@@ -127,7 +115,7 @@ FArchive &operator<<(FArchive &Ar, FString &S)
         INT SaveNum = -S.ArrayNum;
         FString_SerializeIndex(Ar, SaveNum);
         for (INT i = 0; i < S.ArrayNum; i++)
-            Ar << S.Data[i];
+            Ar << S(i);
     }
     return Ar;
 }
@@ -144,7 +132,7 @@ FString::FString(INT InCount, const TCHAR *InSrc)
     ArrayNum = ArrayMax = InCount ? InCount + 1 : 0;
     FArray_Realloc(this, sizeof(TCHAR));
     if (ArrayNum)
-        appStrncpy(Data, InSrc, InCount + 1);
+        appStrncpy((TCHAR *)Data, InSrc, InCount + 1);
 }
 // 0xf7d0 (another work item, from item_0088): this in ECX, result in EAX, Count in EDX.
 FString FString::Left(INT Count) const

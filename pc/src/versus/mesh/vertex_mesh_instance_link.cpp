@@ -16,10 +16,10 @@ void AActor::ReplicateAnim(INT Channel, FName Sequence, FLOAT Rate, FLOAT Frame,
     if (bReplicateAnimations && Channel == 0) {
         FLOAT NewRate = Last == 0.f ? 124.f : (Clamp(Rate, -4.f, 4.f) + 4.f) * 31.f;
         if (SimAnim.AnimSequence != Sequence || (FLOAT)SimAnim.AnimRate != NewRate
-            || SimAnim.bAnimLoop != bLooping)
+            || SimAnim.AnimLoop != bLooping)
             bNetDirty = 1;
         SimAnim.AnimSequence = Sequence;
-        SimAnim.bAnimLoop = (SimAnim.bAnimLoop & ~1) | bLooping;
+        SimAnim.AnimLoop = (SimAnim.AnimLoop & ~1) | bLooping;
         SimAnim.AnimRate = (BYTE)NewRate;
         SimAnim.AnimFrame = (BYTE)((Clamp(Frame, -1.f, 1.f) + 1.f) * 127.f);
         SimAnim.TweenRate = (BYTE)(Clamp(TweenRate, 0.f, 63.f) * 4.f);

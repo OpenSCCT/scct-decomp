@@ -1,8 +1,10 @@
 // Native classes and network encryption key sources registered by the Engine package.
+#include "../core/array_clear_plain.h"
 #include "../build.h"
 #include "../object/native_class_init.h"
 #include "../core/registration_array_add.inl"
 #include "../engine/engine_globals.h"
+#include "../object/subsystem.h"
 
 // The Core registrar initializes all 256 entries before Engine selects the first key.
 BYTE GByteTable_10c814d8[256];
@@ -12,7 +14,6 @@ extern "C" void place_UObject(void *Storage);
 
 class UCommandlet : public UObject { public: static UClass PrivateStaticClass; };
 class UPackageMap : public UObject { public: static UClass PrivateStaticClass; };
-class USubsystem : public UObject { public: static UClass PrivateStaticClass; };
 
 #define NATIVE_CLASS_MEMBERS(index) \
     enum { NativeNameIndex = index }; \

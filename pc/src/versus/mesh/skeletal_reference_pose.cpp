@@ -1,24 +1,10 @@
+// skeletal_reference_pose.cpp -- the bones of a skeletal mesh and their reference pose in a package
 #include "../build.h"
 #include "../math/core_math.h"
 #include "../core/name.h"
 #include "../static_mesh/static_mesh_arrays.h"
 #include "../core/lazy_archive.h"
-
-// The pose occupies +8 through +0x33 in a 0x40-byte reference skeleton bone.
-struct FReferenceBonePose
-{
-    FQuat Orientation;
-    FVector Position;
-    FLOAT Length, XSize, YSize, ZSize;
-};
-
-struct FMeshBone
-{
-    FName Name;
-    DWORD Flags;
-    FReferenceBonePose BonePos;
-    INT ParentIndex, NumChildren, Depth;
-};
+#include "skeletal_mesh_records.h"
 
 inline FArchive &operator<<(FArchive &Ar, FQuat &Q)
 {
@@ -43,7 +29,7 @@ inline FArchive &operator<<(FArchive &Ar, FMeshBone &Bone)
 
 inline void *operator new(unsigned int, TArray<FMeshBone> &Array)
 {
-    INT Index = Array.Add(1, sizeof(FMeshBone));
+    INT Index = Array.FArray::Add(1, sizeof(FMeshBone));
     return &Array(Index);
 }
 

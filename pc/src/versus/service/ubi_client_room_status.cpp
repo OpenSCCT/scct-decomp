@@ -11,9 +11,9 @@
 // FUbiClient::ReadRoomStatus
 void FUbiClient::ReadRoomStatus()
 {
-    GKnownMatch = Room.GroupId;
-    GKnownLobby = Room.RoomId;
-    GKnownGroup = Room.unk_4;
+    GKnownMatch = Room.RoomId;
+    GKnownLobby = Room.LobbyId;
+    GKnownGroup = Room.GroupId;
     {
         FString MapName(Room.MapName);
         GKnownMapName = MapName;

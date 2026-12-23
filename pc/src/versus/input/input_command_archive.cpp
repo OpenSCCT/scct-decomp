@@ -2,14 +2,12 @@
 // command's speed
 //
 // The classes are those of input/input_commands.h, whose names are invented. That header declares
-// slot 3 without its archive parameter, so the commands are declared again here. CountBytes is named
-// after the archive call it makes.
+// slot 3 without its archive parameter, so the commands are declared again here. CountBytes is
+// named after the archive call it makes.
 #include "../materials/texture_layout.h"
+#include "../core/containers.h"
 
 class UInput;
-
-class FString : public TArray<TCHAR> {
-};
 
 class FInputCommand {
 public:
@@ -19,7 +17,7 @@ public:
     virtual void CountBytes(FArchive &Ar) = 0;
 };
 
-// "BUTTON" (vtable 0x10c03eb4) and "TOGGLE", which has the same members.
+// "BUTTON" and "TOGGLE", which has the same members.
 class FButtonCommand : public FInputCommand {
 public:
     virtual void CountBytes(FArchive &Ar);
@@ -28,7 +26,7 @@ public:
     UBOOL bInvert;
 };
 
-// "PULSE" (vtable 0x10c03e94); "COUNT" and "Alias" are as large.
+// "PULSE"; "COUNT" and "Alias" are as large.
 class FPulseCommand : public FInputCommand {
 public:
     virtual void CountBytes(FArchive &Ar);
@@ -36,8 +34,7 @@ public:
     INT Offset;
 };
 
-// "AXIS" (vtable 0x10c03ef4). The axis buttons command is as large and has its speed at the same
-// place.
+// "AXIS". The axis buttons command is as large and has its speed at the same place.
 class FAxisCommand : public FInputCommand {
 public:
     virtual void SetAxisValue(FLOAT Value);
@@ -50,7 +47,7 @@ public:
     INT Invert;
 };
 
-// "Function" (vtable 0x10c03ea4).
+// "Function".
 class FFunctionCommand : public FInputCommand {
 public:
     virtual void CountBytes(FArchive &Ar);

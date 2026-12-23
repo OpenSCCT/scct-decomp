@@ -3,14 +3,8 @@
 //
 // Compiled without link-time code generation, as other retail objects that destroy these arrays
 // are, so both destructors keep their ordinary convention.
-class FArray {
-public:
-    ~FArray();
-};
-template <class T> class TArray : public FArray {
-public:
-    ~TArray();
-};
+#include "../core/containers.h"
+
 struct FVector;
 
 // Scaffolding for the link, not part of any unit.

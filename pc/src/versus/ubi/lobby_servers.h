@@ -35,7 +35,7 @@ typedef ExtAlloc::list<PendingMessage*> PendingMessages;
 // CLobbySrvConnectionList: the lobby servers by their number, with the rooms that use each one.
 class CLobbySrvConnectionList : public CConnectionList {
 public:
-    // The state of a server, in its address's unk_84.
+    // The state of a server, in LobbyServerAddress::State.
     enum { ServerUnknown = 0, ServerAsked = 1, ServerClosing = 2 };
 
     // Where a message waits.
@@ -74,8 +74,8 @@ public:
     PendingMessages Received;
     UbiAddressMap Addresses;
     char UserName[0x10];
-    char Password[0x81];
-    char Version[0x81];
+    char LocalAddress[0x81];
+    char LocalNetmask[0x81];
     CConnection* Router;
     int EmptyTime;
     bool bClosing;

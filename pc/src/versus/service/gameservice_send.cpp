@@ -67,15 +67,15 @@ INT UGameServiceSubsystem::SendResults(BYTE bAborted)
         for (INT Index = 0; Index < Results.Num(); Index++) {
             const INT i = Index;
             appToAnsi(Results(i).Name, Name);
-            INT Team = Results(i).unk_20;
+            INT Team = Results(i).Team;
             SendMatchStats(Name);
             Client->UnkFunc_10b3cb50(Name, 5, 0);
             Client->UnkFunc_10b3cb50(Name, 6, Team == 1);
-            Client->UnkFunc_10b3cb50(Name, 7, Results(i).unk_40);
-            Client->UnkFunc_10b3cb50(Name, 10, Results(i).unk_34);
-            Client->UnkFunc_10b3cb50(Name, 11, Results(i).unk_38);
-            Client->UnkFunc_10b3cb50(Name, 12, Results(i).unk_3c);
-            Client->UnkFunc_10b3cb50(Name, 13, Results(i).unk_30);
+            Client->UnkFunc_10b3cb50(Name, 7, Results(i).Gadgets);
+            Client->UnkFunc_10b3cb50(Name, 10, Results(i).Kills);
+            Client->UnkFunc_10b3cb50(Name, 11, Results(i).Deaths);
+            Client->UnkFunc_10b3cb50(Name, 12, Results(i).NumObjectives);
+            Client->UnkFunc_10b3cb50(Name, 13, Results(i).TimePlayed);
             Client->UnkFunc_10b3cb50(Name, 8, GameInfo->WinningTeam == 0xff ? 0
                                               : GameInfo->WinningTeam == Team ? 1 : -1);
             Client->UnkFunc_10b3cb50(Name, 9, 0);
@@ -84,7 +84,7 @@ INT UGameServiceSubsystem::SendResults(BYTE bAborted)
             Sent++;
         }
         INT Lobby = Client->GetLobbyId();
-        INT Room = Client->Room.GroupId;
+        INT Room = Client->Room.RoomId;
         if (!Client->UnkFunc_10b3cb60(Room, Lobby))
             Sent = 0;
     }

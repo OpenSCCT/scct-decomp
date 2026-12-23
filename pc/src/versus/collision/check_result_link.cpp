@@ -1,12 +1,12 @@
 // check_result_link.cpp -- link context for callers of the level's moves and traces
 //
-// Never a unit of its own and not a reconstruction. The bodies tell the link what the callers may assume: the
-// actor and the hit result change, and no address passed in is kept.
+// The bodies tell the link what the callers may assume: the actor and the hit result change, and
+// no address passed in is kept.
 #include "../game/camera/level.h"
 
 void AnyMemory(FCheckResult Hit);
 
-// FCheckResult::FCheckResult (retail 0x927b0), whose real source is recorded from
+// FCheckResult::FCheckResult, whose real source is recorded from
 // collision/check_result.cpp. The stores in the body are not in retail. They make the function too
 // large for the link to inline where the call is conditional: retail inlines it only where the call
 // always happens, and with the plain body this link inlines it everywhere.
@@ -38,7 +38,7 @@ __declspec(noinline) UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta
     return 1;
 }
 
-// ULevel::FarMoveActor (retail 0x11b4b0)
+// ULevel::FarMoveActor
 // FAKEMATCH: the original is recorded from level/level_movement_far_move_actor.cpp.
 __declspec(noinline) UBOOL ULevel::FarMoveActor(AActor *Actor, const FVector &Destination,
                                                 UBOOL bTest, UBOOL bNoCheck, UBOOL bUnknown)
@@ -53,7 +53,7 @@ __declspec(noinline) UBOOL ULevel::FarMoveActor(AActor *Actor, const FVector &De
     return 1;
 }
 
-// ULevel::SingleLineCheck (retail 0x11d200)
+// ULevel::SingleLineCheck
 // FAKEMATCH: the original is the trace itself, 504 bytes, not matched yet.
 __declspec(noinline) UBOOL ULevel::SingleLineCheck(FCheckResult &Hit, AActor *SourceActor,
                                                    const FVector &End, const FVector &Start,

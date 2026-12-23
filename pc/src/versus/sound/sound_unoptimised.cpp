@@ -3,14 +3,7 @@
 // USound::PostLoad (0xe5210), vtable slot 8 of USound, and the destructor of the iterator over all
 // sounds (0xe51f0). Both keep a frame pointer and spill this.
 #include "../object/object.h"
-
-
-template <class T> class TArray {
-public:
-    T  *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
+#include "../core/containers.h"
 
 // Visits every live sound. Its destructor hands the class name, the number of objects and the last
 // index to a log call that is empty in this build. The method name is invented.

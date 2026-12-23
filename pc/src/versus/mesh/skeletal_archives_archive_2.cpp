@@ -1,24 +1,15 @@
-// Work item w3 0138: Versus RVA 0xc14e0-0xc194c. LTCG unit (custom conventions):
-// five TArray serializers (operator<<(FArchive&, TArray<T>&), UnTemplate.h).
-//
-//   0xc14e0  bulk TArray<UnnamedStruct48_c14e0> serializer   (Ar in EAX, array in EBX)
-//   0xc1580  TArray<UnnamedStruct16_c1580>                  (Ar in EAX, array on the stack)
-//   0xc16a0  TArray<UnnamedStruct20_c16a0>                  (Ar in EAX, array in EBX)
-//   0xc1750  TArray<UnnamedStruct16_c1750>                  (Ar in EAX, array on the stack)
-//   0xc1880  TArray<UnnamedStruct272_c1880>                 (Ar on the stack, array in EBX)
-//
-// Element type names are neutral: the evidence gives only their sizes and
-// how their fields are serialized.
-// All five match with try_ltcg.py --flags "/O2 /Gy /GX" and
-// --root "?Driver_<rva>@@YAXPAVFArchive@@PAUHolder_c14e0@@1@Z" (0xc1880 needs /GX:
-// its element constructor 0xc21f0 has an exception frame, which gives it the
-// this-on-the-stack convention and pushes Ar onto the stack in 0xc1880).
+// skeletal_archives_archive_2.cpp -- collision points, spheres and capsules, coordinate systems and
+// levels of detail in a package
+// The names of the records are placeholders.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/archive.h"
 #include "../math/core_math.h"
-
+#include "../core/containers.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
 
 class UObject;
 
@@ -26,45 +17,24 @@ class UObject;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-class FArray
+template<class T> inline FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);        // 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // 0x4550
-    void Realloc(INT ElementSize);              // 0x4600
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
-    INT Add(INT Count) { return FArray::Add(Count, sizeof(T)); }
-
-    friend FArchive &operator<<(FArchive &Ar, TArray &A)
-    {
-        A.CountBytes(Ar);
-        if (Ar.IsLoading()) {
-            INT NewNum;
-            Ar << AR_INDEX(NewNum);
-            A.Empty(NewNum);
-            for (INT i = 0; i < NewNum; i++)
-                Ar << *new(A) T;
-        } else {
-            Ar << AR_INDEX(A.ArrayNum);
-            for (INT i = 0; i < A.ArrayNum; i++)
-                Ar << A(i);
-        }
-        return Ar;
+    A.CountBytes(Ar);
+    if (Ar.IsLoading()) {
+        INT NewNum;
+        Ar << AR_INDEX(NewNum);
+        A.Empty(NewNum);
+        for (INT i = 0; i < NewNum; i++)
+            Ar << *new(A) T;
+    } else {
+        Ar << AR_INDEX(A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
     }
-};
+    return Ar;
+}
 
-// UnTemplate.h: placement new that appends one element to the array.
+// Appends one element to the array.
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
@@ -72,7 +42,7 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
 }
 
 // ---------------------------------------------------------------------------
-// RVA 0xc14e0: a 48-byte plain record array serialized in bulk.
+// A 48-byte plain record array serialized in bulk.
 struct UnnamedStruct48_c14e0
 {
     BYTE Bytes[0x30];
@@ -90,7 +60,7 @@ FArchive &operator<<(FArchive &Ar, TArray<UnnamedStruct48_c14e0> &A)
             A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(UnnamedStruct48_c14e0),
                 L"operator<<(TArray)");
         } else if (A.ArrayMax) {
-            A.Realloc(sizeof(UnnamedStruct48_c14e0));
+            A.FArray::Realloc(sizeof(UnnamedStruct48_c14e0));
         } else {
             A.ArrayNum = 0;
             A.ArrayMax = 0;
@@ -104,7 +74,7 @@ FArchive &operator<<(FArchive &Ar, TArray<UnnamedStruct48_c14e0> &A)
 }
 
 // ---------------------------------------------------------------------------
-// RVA 0xc1580: a 4-byte field followed by a vector (serialized through the
+// A 4-byte field followed by a vector (serialized through the
 // vector's own inline operator<<).
 inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 struct UnnamedStruct16_c1580
@@ -118,7 +88,7 @@ struct UnnamedStruct16_c1580
 };
 
 // ---------------------------------------------------------------------------
-// RVA 0xc16a0: 20-byte record whose serializer (0xc2cf0) lives out of line.
+// 20-byte record whose serializer lives out of line.
 struct UnnamedStruct20_c16a0
 {
     INT A, B, C, D, E;
@@ -126,7 +96,7 @@ struct UnnamedStruct20_c16a0
 FArchive &operator<<(FArchive &Ar, UnnamedStruct20_c16a0 &S);   // 0xc2cf0
 
 // ---------------------------------------------------------------------------
-// RVA 0xc1750: 16-byte record; field 8 was added at licensee version 9 and
+// 16-byte record; field 8 was added at licensee version 9 and
 // defaults to 1 in older archives.
 struct UnnamedStruct16_c1750
 {
@@ -146,8 +116,8 @@ struct UnnamedStruct16_c1750
 };
 
 // ---------------------------------------------------------------------------
-// RVA 0xc1880: 272-byte record with constructor (0xc21f0), destructor and an
-// out-of-line serializer (0xc2710).
+// 272-byte record with constructor, destructor and an
+// out-of-line serializer.
 struct UnnamedMember_c1880
 {
     BYTE Bytes[0x1c];
@@ -169,7 +139,6 @@ FArchive &operator<<(FArchive &Ar, UnnamedStruct272_c1880 &S);   // 0xc2710
 
 // ---------------------------------------------------------------------------
 // Scaffolding for the link, not part of the unit.
-//
 // 0x1ea40 (archive in ESI, index in EDI in retail), from item 0116.
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {

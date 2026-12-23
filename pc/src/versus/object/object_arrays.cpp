@@ -13,6 +13,11 @@
 #include "../core/memory_allocator.h"
 #include "../classes/object_globals.h"
 #include "field.h"
+#include "../core/containers.h"
+#include "../core/array_construct.h"
+#include "../core/array_free.h"
+#include "../core/string_compare.h"
+#include "../core/array_copy.h"
 
 enum { INDEX_NONE = -1 };
 enum { CLASS_IsAUProperty = 0x8000 };
@@ -39,46 +44,6 @@ DWORD appStrihash(const TCHAR *Data)
     return Hash;
 }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray(INT InNum, INT ElementSize)
-        : ArrayNum(InNum), ArrayMax(InNum)
-    {
-        if (ArrayMax == 0)
-            Data = 0;
-        else
-            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"Farray::protectedcstor");
-    }
-    INT Add(INT Count, INT ElementSize);
-    void Empty(INT ElementSize, INT Slack);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-};
-
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString(const FString &Other);
-    ~FString();
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-    UBOOL operator==(const FString &Other) const { return appStricmp(**this, *Other) == 0; }
-};
-
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }
 
 struct FRecord1C { INT V[7]; };
@@ -87,22 +52,6 @@ struct FRecord3C { FString A, B, C, D, E; ~FRecord3C(); };
 
 FRecord2C::~FRecord2C() {}   // RVA 0x6200, bound separately
 FRecord3C::~FRecord3C() {}   // RVA 0x1f720, bound separately
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray(const TArray &Other) : FArray(Other.ArrayNum, sizeof(T))
-    {
-        ArrayNum = 0;
-        for (INT i = 0; i < Other.ArrayNum; i++)
-            new (*this) T(Other(i));
-    }
-    ~TArray();
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((T *)Data)[i]; }
-    void Remove(INT Index, INT Count);
-    void Empty(INT Slack);
-};
 
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {

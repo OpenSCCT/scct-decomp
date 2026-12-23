@@ -1,5 +1,6 @@
 // input_command_parser.cpp -- UInput: compiling the text of a key binding into commands
 #include "input_commands.h"
+#include "../core/array_destroy.h"
 
 // FAxisButtonsCommand's constructor
 #pragma auto_inline(off)

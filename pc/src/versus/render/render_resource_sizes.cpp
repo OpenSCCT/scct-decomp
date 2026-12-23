@@ -5,6 +5,7 @@
 // identified.
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "../mesh/mesh_animation_data.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -79,11 +80,6 @@ public:
     BYTE unk_f0[0x4];
 };
 
-class UMeshAnimation {
-public:
-    INT UnkFunc_109b38e0(INT, INT, INT, INT, INT, INT, INT, INT, INT, INT, INT, INT, INT);
-};
-
 // UNullRenderDevice::UnkFunc_1099eb60 (slot 35)
 void *UNullRenderDevice::UnkFunc_1099eb60(INT, INT, INT)
 {
@@ -138,8 +134,8 @@ INT UVertexStream_c096c8::GetSize()
     return Vertices.ArrayNum * 0xc;
 }
 
-// UMeshAnimation::UnkFunc_109b38e0 (slot 25)
-INT UMeshAnimation::UnkFunc_109b38e0(INT, INT, INT, INT, INT, INT, INT, INT, INT, INT, INT, INT,
+// UMeshAnimation::VirtualSlot25 (slot 25)
+INT UMeshAnimation::VirtualSlot25(INT, INT, INT, INT, INT, INT, INT, INT, INT, INT, INT, INT,
                                      INT)
 {
     return 0;

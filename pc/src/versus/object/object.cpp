@@ -14,6 +14,8 @@
 #include "../core/archive.h"
 #include "../core/core_globals.h"
 #include "object.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
 typedef unsigned __int64 QWORD;
 
 // Core is built with 4-byte packing (FStateFrame::ProbeMask sits at 0x1c).
@@ -33,28 +35,6 @@ inline void operator delete(void *Ptr)
 class UClass;
 class UStruct;
 class UState;
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);   // 0x44e0
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 

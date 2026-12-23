@@ -1,3 +1,4 @@
+/* animation_sequences.c -- what a skeletal mesh instance tells about an animation sequence */
 struct mesh_instance;
 struct notify_object;
 struct sequence_notify {

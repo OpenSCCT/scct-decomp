@@ -7,6 +7,7 @@
 
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -120,19 +121,6 @@ public:
     FMatrix unk_14[5];
     FMatrix ScreenToWorld;
     FVector ViewOrigin;
-};
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
 };
 
 // An array without its capacity.

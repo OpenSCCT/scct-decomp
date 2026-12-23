@@ -10,7 +10,9 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
-
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
+#include "../core/array_remove.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
@@ -19,45 +21,6 @@ inline void operator delete(void* Ptr) { GMalloc->Free(Ptr); }
 
 // FArray from Unreal Engine 2; Add is the published add_array (0x44e0),
 // Remove is 0x119c0.
-class FArray
-{
-public:
-    void* Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T& operator()(INT i) { return ((T*)Data)[i]; }
-    INT AddItem(T Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    INT RemoveItem(const T& Item);  // LTCG instance at 0x10bd60
-    INT AddUniqueItem(const T& Item);
-    // FArray::Add as an inline in this header version.
-    INT GrowBy(INT Count)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax)
-        {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (Data == 0)
-                Data = GMalloc->Malloc(ArrayMax * sizeof(T), L"FArray::Add");
-            else
-                Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
-        }
-        return Index;
-    }
-};
 
 class ULevel;
 class AProjector;
@@ -242,7 +205,15 @@ template<class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T& Ite
     for (Index = 0; Index < Num(); Index++)
         if ((*this)(Index) == Item)
             return Index;
-    Index = GrowBy(1);
+    // FArray::Add in line, as retail has it in this copy.
+    Index = ArrayNum;
+    if (++ArrayNum > ArrayMax) {
+        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+        if (Data == 0)
+            Data = GMalloc->Malloc(ArrayMax * sizeof(T), L"FArray::Add");
+        else
+            Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), L"FArray");
+    }
     (*this)(Index) = Item;
     return Index;
 }
@@ -254,7 +225,6 @@ FPlane::FPlane(const FVector &A, const FVector &B, const FVector &C)
       W(A | ((B - A) ^ (C - A)).SafeNormal())
 {
 }
-
 
 __declspec(noinline) FLOAT BoxPushOut(const FVector &Normal, const FVector &Size)
 {

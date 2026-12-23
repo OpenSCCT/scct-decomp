@@ -5,6 +5,8 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../classes/object_globals.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
 
 enum { INDEX_NONE = -1 };
 enum { DEFAULT_ALIGNMENT = 8 };
@@ -14,35 +16,6 @@ inline INT appStricmp(const TCHAR *String1, const TCHAR *String2)
 {
     return _wcsicmp(String1, String2);
 }
-
-class FArray
-{
-public:
-    void Remove(INT Index, INT Count, INT ElementSize);          // 0x109119c0
-    INT Num() const { return ArrayNum; }
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-protected:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    INT FindItemIndex(const T &Item) const;
-    void Remove(INT Index, INT Count = 1);
-    ~TArray();
-};
 
 // RVA 0x1357f0: TArray<INT>::FindItemIndex(const INT &Item) const
 template<class T> INT TArray<T>::FindItemIndex(const T &Item) const
@@ -65,13 +38,6 @@ template<class T> TArray<T>::~TArray()
 {
     Remove(0, ArrayNum);
 }
-
-class FString : public FArray
-{
-public:
-    ~FString();                          // 0x109048b0
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 // ---- RVA 0x135820: TMapBase<FString, 4-byte value>::Remove(const TCHAR *InKey) ----
 // Neutral names for the specialization; 20-byte pair element (FUnnamedEntry_14 in

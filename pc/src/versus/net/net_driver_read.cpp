@@ -9,16 +9,7 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../object/field.h"
-
-
-template <class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
+#include "../core/containers.h"
 
 class UFunction;
 class UClass;

@@ -7,13 +7,14 @@
 #ifndef VERSUS_UBI_CL_MESSAGE_H
 #define VERSUS_UBI_CL_MESSAGE_H
 
+#include "message_types.h"
 #include "message_data.h"
 #include "data_serialize.h"
 
 // UbiMessageHeader: what every message starts with on the wire. A message to the services has
 // two four-bit addresses after the type, a message of a game the number of its receiver.
 struct UbiMessageHeader {
-    // The helpers of the header, at file offsets 0x25f040 to 0x25f1a0.
+    // The helpers of the header.
     static unsigned long __stdcall GetSize( UbiMessageHeader* Header );
     static int __stdcall GetPriority( UbiMessageHeader* Header );
     static unsigned char __stdcall GetType( UbiMessageHeader* Header );
@@ -42,7 +43,7 @@ enum {
     UBI_PRIORITY_REPLACE = 0x20             // the message may make room for a newer one
 };
 
-// UbiMessageKeys: the keys a connection enciphers its messages with, at file offset 0x261b90.
+// UbiMessageKeys: the keys a connection enciphers its messages with.
 class UbiMessageKeys;
 
 // clMessage: the base of every message.
@@ -91,7 +92,7 @@ public:
     virtual void Decipher( const unsigned char* Bytes, unsigned Size, unsigned char* Output,
         unsigned* OutputSize );
 
-    // The names of a message type, at file offsets 0x25f920 and 0x25f900.
+    // The names of a message type.
     void GetTypeName( unsigned char OfType, char* Name );
     void GetServiceTypeName( unsigned short OfType, char* Name );
 
@@ -118,6 +119,10 @@ public:
     virtual void Decipher( const unsigned char* Bytes, unsigned Size, unsigned char* Output,
         unsigned* OutputSize );
 
+    // The names of a kind of receiver and of the event the message carries.
+    void GetReceiverName( unsigned char Kind, char* Name );
+    void GetEventName( char* Name );
+
     unsigned char* Bytes;
     unsigned Size;
     unsigned short Player;
@@ -129,7 +134,6 @@ public:
     clGSEncryptMessage( UbiMessageKeys* InKeys, unsigned char InType, unsigned char InPriority,
         unsigned char InSender, unsigned char InReceiver, const clDataList* InData );
     clGSEncryptMessage( UbiMessageKeys* InKeys );
-    virtual ~clGSEncryptMessage();
 
     virtual void Encipher( const unsigned char* Bytes, unsigned Size, unsigned char* Output,
         unsigned* OutputSize );

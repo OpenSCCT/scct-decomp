@@ -14,20 +14,9 @@
 #include "../core/archive.h"
 #include "../core/name.h"
 #include "../math/core_math.h"
-
+#include "../core/containers.h"
 
 class UObject;
-
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FString();                                 // RVA 0x48b0
-    FString &operator=(const FString &Other);   // RVA 0x4800
-};
 
 inline INT Abs(INT A) { return A >= 0 ? A : -A; }
 
@@ -91,15 +80,6 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FString &A)
     return Ar;
 }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);         // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);      // RVA 0x4550
-};
 // TMap<FString,FString>::TPair (0x1c bytes, as in pc/src/versus/core/config_maps.cpp).
 struct TPair
 {

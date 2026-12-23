@@ -5,19 +5,7 @@
 #include "archive_bytes.h"
 #include "core_globals.h"
 #include "../classes/object_globals.h"
-
-template<class T> class TArray;
-
-class FLazyLoader
-{
-public:
-    virtual void Load() = 0;
-    virtual void Unload() = 0;
-    FArchive *SavedAr;
-    INT SavedPos;
-};
-
-template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {};
+#include "lazy_array.h"
 
 // operator<< for TLazyArray<T>. Deferred loads remember the archive position.
 template <class T> FArchive &operator<<(FArchive &Ar, TLazyArray<T> &This)

@@ -1,5 +1,5 @@
-// scene_node_matrices_link.cpp -- link context for render/scene_node_matrices.cpp: the matrix
-// members it calls, so that link-time code generation gives them the retail register conventions
+// scene_node_matrices_link.cpp -- what materials/scripted_texture_portal.cpp calls, linked in as
+// context
 #define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #define VERSUS_PLANE_FLOATS_CALLED   // retail calls the copy out of line
 #include "../build.h"
@@ -11,7 +11,7 @@ extern "C" double __cdecl tan(double);
 
 inline FLOAT appTan(FLOAT Value) { return (FLOAT)tan(Value); }
 
-// FPerspectiveMatrix::FPerspectiveMatrix, 0x117cf0
+// FPerspectiveMatrix::FPerspectiveMatrix
 FPerspectiveMatrix::FPerspectiveMatrix(FLOAT FOVX, FLOAT FOVY, FLOAT MultFOVX, FLOAT MultFOVY,
                                        FLOAT MinZ, FLOAT MaxZ)
     : FMatrix(FPlane(MultFOVX / appTan(FOVX), 0.f, 0.f, 0.f),
@@ -21,7 +21,7 @@ FPerspectiveMatrix::FPerspectiveMatrix(FLOAT FOVX, FLOAT FOVY, FLOAT MultFOVX, F
 {
 }
 
-// FInverseRotationMatrix::FInverseRotationMatrix, 0x50ed0
+// FInverseRotationMatrix::FInverseRotationMatrix
 __declspec(noinline) FInverseRotationMatrix::FInverseRotationMatrix(const FRotator &Rot)
 {
     FLOAT S, C;
@@ -37,7 +37,7 @@ __declspec(noinline) FInverseRotationMatrix::FInverseRotationMatrix(const FRotat
                      FPlane(0.f, +S, +C, 0.f), W);
 }
 
-// FMatrix::operator*=, 0x4fc30
+// FMatrix::operator*=
 __declspec(noinline) void FMatrix::operator*=(const FMatrix &Other)
 {
     FMatrix Result;

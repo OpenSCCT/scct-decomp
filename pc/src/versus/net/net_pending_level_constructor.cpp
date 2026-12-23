@@ -1,5 +1,7 @@
 // net_pending_level_constructor.cpp -- starting to join a level over the network
 #include "net_pending_level.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
 
 enum { ENGINE_MIN_NET_VERSION = 2000, ENGINE_VERSION = 2110 };
 

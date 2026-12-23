@@ -4,6 +4,7 @@
 #pragma once
 #include "../script/core_natives.h"
 #include "../core/exec.h"
+#include "../object/subsystem.h"
 
 // Engine.Player, as far as its constructor shows it: an object that is also an output device and
 // that takes console commands.
@@ -26,12 +27,7 @@ public:
     static void InternalConstructor(void *X);
 };
 
-class USubsystem : public UObject, public FExec {
-public:
-    virtual ~USubsystem();
-};
-
-class UNetDriver : public USubsystem {
+class UNetDriver : public USubsystem, public FExec {
 public:
     UNetDriver();
     virtual ~UNetDriver();

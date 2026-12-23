@@ -1,5 +1,4 @@
-// translucent_render.cpp -- draws a level's translucent surfaces and actors from back to
-// front (Versus)
+// translucent_render.cpp -- draws a level's translucent surfaces and actors from back to front
 #include "translucent_render.h"
 
 // FAKEMATCH: the original calls DrawActor, and the inliner expands only that last call. A second
@@ -16,9 +15,7 @@ inline void DrawPostActor(FLevelRenderState *State, FDynamicActor *Actor, UBOOL 
     State->RI->PopState();
 }
 
-// DrawTranslucent, 0x13bc40 (the name is invented)
-// Draws every entry of the back-to-front list with the projectors that fall on it, then the
-// actors that were put off until the end and the coronas.
+// DrawTranslucent
 void DrawTranslucent(FLevelRenderState &State, TList<FProjectorRenderBatch *> *SavedProjectors,
                      const FViewFrustum &ViewFrustum)
 {
@@ -90,8 +87,7 @@ void DrawTranslucent(FLevelRenderState &State, TList<FProjectorRenderBatch *> *S
 
 void Escape(void *);
 
-// Scaffolding for the link, not part of the unit. The double makes the linker align the stack
-// here and arrange the functions below for it, as in retail.
+// Scaffolding for the link, not part of the unit.
 void Driver_BackToFront(FLevelRenderState *State, TList<FProjectorRenderBatch *> *Projectors,
                             const FViewFrustum &ViewFrustum)
 {

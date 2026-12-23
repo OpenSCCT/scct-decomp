@@ -8,25 +8,9 @@
 #include "../core/memory_operators.h"
 #include "object_flags.h"
 #include "object_destroy.h"
+#include "../core/containers.h"
 
 enum { INDEX_NONE = -1 };
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray();
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    ~FString();
-};
 
 class UClass;
 

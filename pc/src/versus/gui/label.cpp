@@ -1,6 +1,4 @@
-// label.cpp -- UGUILabel::Draw
-//
-// Member names and offsets are those the script packages record for GUI.GUILabel.
+// label.cpp -- UGUILabel: drawing its text
 #include "script_layout.h"
 
 // FAKEMATCH: the original is the array template's own destructor (0xc5f0), which retail calls here

@@ -7,6 +7,7 @@
 #include "../math/core_math.h"
 #include "render_globals.h"
 #include "../object/field.h"
+#include "../core/containers.h"
 
 #define PI (3.1415926535897932f)
 
@@ -25,16 +26,6 @@ template<class T> inline T Clamp(const T X, const T InMin, const T InMax)
 {
     return X < InMin ? InMin : X < InMax ? X : InMax;
 }
-
-template<class T> class TArray
-{
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    T &operator()(INT i) { return Data[i]; }
-    INT Num() const { return ArrayNum; }
-};
 
 class UClass;
 

@@ -10,6 +10,8 @@
 #include "../engine/engine_globals.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -21,26 +23,6 @@ enum { INDEX_NONE = -1 };
 enum { CID_RenderTexture = 0xe0, CID_RenderVertices = 0xe1, CID_RenderIndices = 0xe2 };
 
 inline QWORD MakeCacheID(INT Base) { return GCacheIdCounter++ * 256 + Base; }
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    INT Add(INT Count, INT ElementSize);
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        ((T *)Data)[Index] = Item;
-        return Index;
-    }
-};
 
 class FOutputDevice;
 class UClass;

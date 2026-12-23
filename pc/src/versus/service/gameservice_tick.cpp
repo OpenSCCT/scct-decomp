@@ -14,28 +14,28 @@ void UGameServiceSubsystem::Tick(FLOAT DeltaTime)
 {
     if (GSocketClient)
         UnkFunc_10bba2b0();
-    if (unk_9d && Listener) {
-        unk_9d = 0;
-        NotifyLogonEvent(9);
+    if (bConnectionLost && Listener) {
+        bConnectionLost = 0;
+        NotifyLogonEvent(EVTLIVE_LOGON_CONNECTIONLOST);
     }
     if (!Client)
         return;
-    unk_98 = 0;
+    TickPhase = TICKPHASE_InTick;
     if (!Client->IsConnecting()) {
-        if (unk_9c) {
+        if (bStopAfterTick) {
             OnlineStop();
-            unk_98 = 2;
+            TickPhase = TICKPHASE_Outside;
             return;
         }
-        if (unk_44 == 1) {
-            unk_44 = -1;
+        if (ConnectResult == CONNECT_Failed) {
+            ConnectResult = CONNECT_NoNews;
             Logout(0);
-            NotifyLogonEvent(8);
-        } else if (unk_44 == 0) {
-            if (Client->LoginState != 2) {
+            NotifyLogonEvent(EVTLIVE_LOGON_CANNOTACCESSSERVICE);
+        } else if (ConnectResult == CONNECT_Connected) {
+            if (Client->LoginState != LOGIN_AtRouter) {
                 Client->UnkFunc_10b3c950(appToAnsi(*Accounts(CurrentAccount).Name, 0));
             } else {
-                switch (Client->unk_159c) {
+                switch (Client->LogonPurpose) {
                 case 2:
                     Client->UnkFunc_10b3c940(appToAnsi(*Accounts(CurrentAccount).Name, 0),
                                              appToAnsi(*NewName, 0), GServiceVersion, 1);
@@ -51,29 +51,30 @@ void UGameServiceSubsystem::Tick(FLOAT DeltaTime)
                     Client->UnkFunc_10b3c940(appToAnsi(*Accounts(CurrentAccount).Name, 0),
                                              appToAnsi(*Accounts(CurrentAccount).Password, 0),
                                              GServiceVersion, 1);
-                    NotifyLogonEvent(0x40);
+                    NotifyLogonEvent(EVTGS_LOGON_CONNECTED);
                     break;
                 }
             }
-            unk_44 = -1;
+            ConnectResult = CONNECT_NoNews;
         }
-        unk_98 = 1;
+        TickPhase = TICKPHASE_InClient;
         Client->Tick();
-        unk_98 = 0;
-        if (unk_9c) {
+        TickPhase = TICKPHASE_InTick;
+        if (bStopAfterTick) {
             OnlineStop();
-            unk_98 = 2;
+            TickPhase = TICKPHASE_Outside;
             return;
         }
     } else {
-        if (Client->unk_1578 && difftime(time(0), Client->unk_1578) > LOGIN_TIMEOUT) {
+        if (Client->ConnectStartTime && difftime(time(0),
+            Client->ConnectStartTime) > LOGIN_TIMEOUT) {
             Client->StopThread();
-            unk_44 = -1;
+            ConnectResult = CONNECT_NoNews;
             Logout(0);
-            NotifyLogonEvent(8);
+            NotifyLogonEvent(EVTLIVE_LOGON_CANNOTACCESSSERVICE);
         }
     }
-    unk_98 = 2;
+    TickPhase = TICKPHASE_Outside;
 }
 
 // Scaffolding for the link, not part of the unit.

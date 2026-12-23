@@ -21,7 +21,7 @@ INT Driver_AddListed(UGameServiceSubsystem *Service, FString Name, INT GameModes
                 continue;
             if (!bLocked && Node->bLocked)
                 continue;
-            if (Node->unk_f8)
+            if (Node->bGamesInARow)
                 continue;
             if (Node->HostLevel + Node->LevelRange < Level)
                 continue;

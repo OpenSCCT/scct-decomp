@@ -3,8 +3,7 @@
 #include "properties.h"
 #include "../core/memory_operators.h"
 
-// WProperties::~WProperties. That of WPropertiesBase, 0x5b00, is the compiler's own: it closes the
-// list and leaves the vtable alone.
+// WProperties::~WProperties
 WProperties::~WProperties()
 {
     MaybeDestroy();

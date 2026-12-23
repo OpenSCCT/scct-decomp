@@ -10,6 +10,7 @@
 
 #include "../math/matrix_types.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 extern const FVector &GMath_UnitX;
 extern const FVector &GMath_Zero;
@@ -46,16 +47,6 @@ struct FSphere : public FPlane {
     FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
     FSphere(const FVector *Points, INT Count);
     FSphere TransformBy(const FMatrix &M) const;
-};
-
-template <class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    T &operator()(INT i) { return Data[i]; }
-    INT Num() const { return ArrayNum; }
 };
 
 class AActor;

@@ -8,22 +8,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../object/object.h"
-
-class FArray {
-public:
-    INT Add(INT Count, INT ElementSize);
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddItem(const T &Item);
-};
+#include "../core/containers.h"
 
 // An array that belongs to an object.
 template <class T> class TTransArray : public TArray<T> {
@@ -106,7 +91,5 @@ public:
     TTransArray<AActor *> List_cc;
     TTransArray<AActor *> List_dc;
 };
-
-
 
 #endif

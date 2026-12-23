@@ -23,7 +23,7 @@ public:
     FLevelSceneNode *ViewScene;     // 0x1d8
 };
 
-// 0x117c90: FSpotShadowSceneNode::AsSceneNode
+// FSpotShadowSceneNode::AsSceneNode
 FSceneNode *FSpotShadowSceneNode::AsSceneNode()
 {
     return ViewScene;

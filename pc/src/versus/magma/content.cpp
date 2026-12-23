@@ -1,5 +1,4 @@
 // content.cpp -- how a button and a text entry of the Magma library take input
-
 #include "heap.h"
 #include "contents.h"
 #include "inlines.h"
@@ -94,27 +93,6 @@ void MgmButtonContent::Tick(FLOAT, FLOAT DeltaSeconds)
         Link.Timing->Advance(&Time, &bPlaying, Link.Area, DeltaSeconds);
 }
 
-// MgmAreaContent::SetPlaying
-void MgmAreaContent::SetPlaying(bool bValue)
-{
-    if (Link.Area)
-        Link.Timing->SetPlaying(Link.Area, bValue);
-}
-
-// MgmAreaContent::SetTime
-void MgmAreaContent::SetTime(FLOAT Seconds)
-{
-    if (Link.Area)
-        Link.Timing->SetTime(Link.Area, Seconds);
-}
-
-// MgmAreaContent::Tick
-void MgmAreaContent::Tick(FLOAT Seconds, FLOAT DeltaSeconds)
-{
-    if (Link.Area)
-        Link.Timing->Start(Link.Area, Seconds, DeltaSeconds);
-}
-
 // MgmTextEntry::GetBounds
 MgmImageRegion &MgmTextEntry::GetBounds(MgmImageRegion &Bounds)
 {
@@ -158,6 +136,27 @@ INT MgmTextEntry::GetType() const
     return MGMCONTENT_EditBox;
 }
 
+// MgmAreaContent::SetPlaying
+void MgmAreaContent::SetPlaying(bool bValue)
+{
+    if (Link.Area)
+        Link.Timing->SetPlaying(Link.Area, bValue);
+}
+
+// MgmAreaContent::SetTime
+void MgmAreaContent::SetTime(FLOAT Seconds)
+{
+    if (Link.Area)
+        Link.Timing->SetTime(Link.Area, Seconds);
+}
+
+// MgmAreaContent::Tick
+void MgmAreaContent::Tick(FLOAT Seconds, FLOAT DeltaSeconds)
+{
+    if (Link.Area)
+        Link.Timing->Start(Link.Area, Seconds, DeltaSeconds);
+}
+
 // MgmCheckButton::GetState
 INT MgmCheckButton::GetState() const
 {
@@ -171,4 +170,16 @@ INT MgmCheckButton::GetState() const
         return bFocused ? 8 : 5;
     }
     return MgmWidget::GetState();
+}
+
+// MgmText::GetType
+INT MgmText::GetType() const
+{
+    return MGMCONTENT_Text;
+}
+
+// MgmRectContent::GetType
+INT MgmRectContent::GetType() const
+{
+    return MGMCONTENT_Placeholder;
 }

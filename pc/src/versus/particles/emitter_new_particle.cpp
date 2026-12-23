@@ -1,5 +1,6 @@
 // emitter_new_particle.cpp -- bringing one particle of an emitter to life
 #include "emitter_new_particle_types.h"
+#include "../sound/audio_subsystem.h"
 
 extern "C" double __cdecl fmod(double, double);
 #pragma intrinsic(fmod)
@@ -41,19 +42,6 @@ public:
     TArray<FStaticMeshVertex> Vertices;
     BYTE unk_6c[0x7c - 0x6c];
     TArray<FColor> Colors;
-};
-
-class UAudioSubsystem : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual UBOOL PlaySound(AActor *Actor, INT Id, class USound *Sound, const FVector &Location,
-                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, INT Flags, INT unk_9,
-                            INT unk_10, INT Bone);          // slot 28
 };
 
 class UEngine : public UObject {

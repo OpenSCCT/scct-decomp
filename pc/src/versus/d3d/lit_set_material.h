@@ -10,6 +10,9 @@
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_add.h"
+#include "../lib/directx/d3d8_device.h"
 
 class UClass;
 
@@ -180,77 +183,7 @@ inline void *operator new(unsigned int Size, const TCHAR *Tag)
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
 
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        ArrayNum += Count;
-        if (ArrayNum > ArrayMax) {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (!Data) {
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
-            } else {
-                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
-            }
-        }
-        return Index;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-enum D3DTEXTUREOP {
-    D3DTOP_DISABLE = 1,
-    D3DTOP_SELECTARG1 = 2,
-    D3DTOP_SELECTARG2 = 3,
-    D3DTOP_MODULATE = 4,
-    D3DTOP_MODULATE2X = 5,
-    D3DTOP_MODULATE4X = 6,
-    D3DTOP_ADD = 7,
-    D3DTOP_SUBTRACT = 10,
-    D3DTOP_BLENDDIFFUSEALPHA = 12,
-    D3DTOP_BLENDTEXTUREALPHA = 13,
-    D3DTOP_BLENDFACTORALPHA = 14,
-    D3DTOP_BLENDCURRENTALPHA = 16,
-    D3DTOP_MODULATEALPHA_ADDCOLOR = 18,
-    D3DTOP_MULTIPLYADD = 25
-};
-
-#define D3DTA_DIFFUSE 0
-#define D3DTA_CURRENT 1
-#define D3DTA_TEXTURE 2
-#define D3DTA_TFACTOR 3
-#define D3DTA_SPECULAR 4
-#define D3DTA_COMPLEMENT 0x10
-#define D3DTA_ALPHAREPLICATE 0x20
-
-enum D3DTEXTUREADDRESS {
-    D3DTADDRESS_WRAP = 1,
-    D3DTADDRESS_CLAMP = 3,
-    D3DTADDRESS_BORDER = 4
-};
-
-enum D3DBLEND {
-    D3DBLEND_ZERO = 1,
-    D3DBLEND_ONE = 2,
-    D3DBLEND_SRCCOLOR = 3,
-    D3DBLEND_INVSRCCOLOR = 4,
-    D3DBLEND_SRCALPHA = 5,
-    D3DBLEND_INVSRCALPHA = 6,
-    D3DBLEND_DESTCOLOR = 9
-};
-
-#define D3DTTFF_COUNT2 2
-#define D3DTTFF_COUNT3 3
-#define D3DTTFF_COUNT4 4
-#define D3DTTFF_PROJECTED 256
-#define D3DTSS_TCI_CAMERASPACENORMAL 0x10000
-#define D3DTSS_TCI_CAMERASPACEPOSITION 0x20000
-#define D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR 0x30000
 
 enum ETexClampMode {
     TC_Wrap,
@@ -327,7 +260,7 @@ class FD3DMaterialStateArray : public FArray {
 public:
     INT AddItem(FD3DMaterialState *Item)
     {
-        INT Index = Add(1, sizeof(FD3DMaterialState *));
+        INT Index = FArray::Add(1, sizeof(FD3DMaterialState *));
         ((FD3DMaterialState **)Data)[Index] = Item;
         return Index;
     }
@@ -335,7 +268,7 @@ public:
     {
         INT Index = ArrayNum - 1;
         FD3DMaterialState *Result = ((FD3DMaterialState **)Data)[Index];
-        Remove(Index, 1, sizeof(FD3DMaterialState *));
+        FArray::Remove(Index, 1, sizeof(FD3DMaterialState *));
         return Result;
     }
     FD3DMaterialState *Get(FD3DMaterialState *Template)

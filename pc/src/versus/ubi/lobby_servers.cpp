@@ -1,20 +1,72 @@
 // lobby_servers.cpp -- the ubi.com library's connections to the servers of its lobbies
 
 #include "lobby_servers.h"
+#include <string.h>
+
+// CLobbySrvConnectionList::CLobbySrvConnectionList: no servers, no messages and no user yet.
+CLobbySrvConnectionList::CLobbySrvConnectionList( CConnection* InRouter )
+{
+    Router = InRouter;
+    bClosing = false;
+    memset( UserName, 0, sizeof( UserName ) );
+    memset( LocalAddress, 0, sizeof( LocalAddress ) );
+    memset( LocalNetmask, 0, sizeof( LocalNetmask ) );
+    EmptyTime = 0;
+}
+
+// CLobbySrvConnectionList::~CLobbySrvConnectionList: drops the waiting messages, then the
+// connections.
+CLobbySrvConnectionList::~CLobbySrvConnectionList()
+{
+    ClearSent();
+    ClearReceived();
+    RemoveAll();
+}
+
+extern "C" long __cdecl time( long* Out );
+extern "C" double __cdecl difftime( long End, long Start );
+
+// CLobbySrvConnectionList::Tick: removes the servers whose connection is lost and closes those
+// that have been empty for 30 seconds. False once there has been nothing left for five seconds.
+bool CLobbySrvConnectionList::Tick()
+{
+    int Lost;
+
+    while ( ( Lost = Update() ) != 0 ) {
+        if ( !RemoveServer( Lost ) ) {
+            break;
+        }
+    }
+
+    long Now = time( 0 );
+
+    if ( Addresses.size() == 0 && Received.size() == 0 ) {
+        if ( EmptyTime == 0 ) {
+            EmptyTime = time( 0 );
+        }
+        if ( difftime( Now, EmptyTime ) > 5.0 ) {
+            return false;
+        }
+        return true;
+    }
+    EmptyTime = 0;
+
+    UbiAddressMap::iterator It = Addresses.begin();
+
+    while ( It != Addresses.end() ) {
+        if ( ( *It ).second.State == ServerClosing && ( *It ).second.Users.size() == 0 ) {
+            if ( ( *It ).second.EmptySince == 0 ) {
+                ( *It ).second.EmptySince = Now;
+            } else if ( difftime( Now, ( *It ).second.EmptySince ) > 30.0 ) {
+                Disconnect( ( *It ).first );
+            }
+        }
+        ++It;
+    }
+    return true;
+}
 
 extern "C" char* __cdecl strncpy( char* Target, const char* Source, size_t Size );
-
-// SendToAllServers: sends a lobby message to every connected server. Its unit is recorded
-// elsewhere; it is repeated here because the compiler treats the first function that destroys a
-// list of data differently from those that follow it.
-bool CLobbySrvConnectionList::SendToAllServers( int Type, int Priority, clDataList Data )
-{
-    clDataList Message;
-
-    Message.Add( Type );
-    Message.Add( Data );
-    return SendToAll( MESSAGE_LOBBY_SERVER, Priority, &Message );
-}
 
 // FailMessages: answers every message that waits for a server with an error.
 void CLobbySrvConnectionList::FailMessages( int ServerId, int Error )
@@ -30,7 +82,7 @@ void CLobbySrvConnectionList::FailMessages( int ServerId, int Error )
     if ( Found == Addresses.end() ) {
         return;
     }
-    ( *Found ).second.unk_84 = ServerUnknown;
+    ( *Found ).second.State = ServerUnknown;
 
     PendingMessages::iterator It;
 
@@ -48,7 +100,7 @@ void CLobbySrvConnectionList::FailMessages( int ServerId, int Error )
             Answer.Add( Values );
             Message.Add( MESSAGE_FAILURE );
             Message.Add( Answer );
-            AddMessage( WaitsForGame, RoomId, MessageServer, MESSAGE_LOBBY_SERVER,
+            AddMessage( WaitsForGame, RoomId, MessageServer, MESSAGE_LOBBY,
                 ( *It )->Priority, Message );
 
             PendingMessages::iterator Current = It;
@@ -96,7 +148,7 @@ bool CLobbySrvConnectionList::Connect( int ServerId, const char* InAddress,
     UbiAddressMap::iterator Found = Addresses.find( ServerId );
 
     if ( Found == Addresses.end() || FindConnection( ServerId ) != 0
-        || ( *Found ).second.unk_84 != ServerAsked ) {
+        || ( *Found ).second.State != ServerAsked ) {
         return false;
     }
 
@@ -104,7 +156,7 @@ bool CLobbySrvConnectionList::Connect( int ServerId, const char* InAddress,
     const char* Name = ( *Found ).second.Name;
 
     if ( !AddConnection( Name, Port, 2, 0x1e, ServerId, 0 ) ) {
-        ( *Found ).second.unk_84 = ServerUnknown;
+        ( *Found ).second.State = ServerUnknown;
         FailMessages( ServerId, 0x10 );
         return false;
     }
@@ -115,11 +167,11 @@ bool CLobbySrvConnectionList::Connect( int ServerId, const char* InAddress,
 
     Data.Add( UserName );
     Data.Add( Flag != 0 );
-    Data.Add( Password );
-    Data.Add( Version );
+    Data.Add( LocalAddress );
+    Data.Add( LocalNetmask );
     Data.Add( LocalPort );
-    if ( !Connection->Send( 0xd2, 2, &Data ) ) {
-        ( *Found ).second.unk_84 = ServerUnknown;
+    if ( !Connection->Send( LOBBY_SERVER_LOGIN, 2, &Data ) ) {
+        ( *Found ).second.State = ServerUnknown;
         FailMessages( ServerId, 0x11 );
         return false;
     }
@@ -141,10 +193,10 @@ bool CLobbySrvConnectionList::AskAddress( int ServerId )
     Values.Add( ServerId );
     Message.Add( 3 );
     Message.Add( Values );
-    if ( !Router->Send( MESSAGE_LOBBY_SERVER, 1, &Message ) ) {
+    if ( !Router->Send( MESSAGE_LOBBY, 1, &Message ) ) {
         return false;
     }
-    ( *Found ).second.unk_84 = ServerAsked;
+    ( *Found ).second.State = ServerAsked;
     return true;
 }
 
@@ -188,7 +240,7 @@ void CLobbySrvConnectionList::AddMessage( int Where, int RoomId, int ServerId,
     Added->Priority = Priority;
     Added->Type = Type;
     if ( Where & WaitsForGame ) {
-        Received.push_back( Added );
+        Received.insert( Received.end(), Added );
     }
     if ( Where & WaitsForServer ) {
         Sent.push_back( Added );
@@ -213,11 +265,11 @@ bool CLobbySrvConnectionList::AddServer( int ServerId, const char* InAddress,
 
     LobbyServerAddress Added;
 
-    Added.unk_84 = ServerUnknown;
+    Added.State = ServerUnknown;
     strncpy( Added.Name, InAddress, 0x80 );
     Added.Name[0x80] = 0;
     Added.Port = InPort;
-    Added.unk_90 = 0;
+    Added.EmptySince = 0;
     Addresses.insert( It, _STL::pair<const int, LobbyServerAddress>( ServerId, Added ) );
     return true;
 }

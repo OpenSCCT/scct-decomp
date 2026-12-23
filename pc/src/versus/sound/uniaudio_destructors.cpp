@@ -9,6 +9,8 @@
 #include "../core/exec.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
+#include "../actor/chatter_state.h"
+#include "audio_subsystem.h"
 
 class FOutputDevice;
 
@@ -35,7 +37,6 @@ public:
 struct FSoundSource { BYTE unk_0[0x68]; };
 struct FSoundRecord_28 { BYTE unk_0[0x28]; };
 struct FSoundRecord_4 { BYTE unk_0[0x4]; };
-struct FChatterState { BYTE unk_0[0xc]; };
 
 class FSoundDevice {
 public:
@@ -47,16 +48,6 @@ public:
     TSArray<FSoundRecord_4>  unk_40;
     TSArray<FChatterState>   Chatters;      // +0x48
     BYTE                     unk_50[0x10];
-};
-
-class USubsystem : public UObject {
-public:
-    virtual ~USubsystem();
-};
-
-class UAudioSubsystem : public USubsystem, public FExec {
-public:
-    virtual ~UAudioSubsystem();
 };
 
 class UUNIAudioSubsystem : public UAudioSubsystem {

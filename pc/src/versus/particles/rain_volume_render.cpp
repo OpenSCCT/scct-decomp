@@ -1,6 +1,11 @@
 // rain_volume_render.cpp -- drawing the rain planes of a rain volume
 #include "rain_volume_render.h"
 
+// FAKEMATCH: the original indexes the arrays themselves. The bytes need one more inline call between
+// the source and the element here.
+template<class T> inline T *DataOf(TArray<T> &Array) { return (T *)Array.Data; }
+template<class T> inline T &ItemAt(TArray<T> &Array, INT Index) { return DataOf(Array)[Index]; }
+
 // FAKEMATCH: the original is an expression in RenderRainVolume, 0x104d70, that is not found yet.
 //
 // Retail keeps the conversion of these lengths to DOUBLE in the frame and shares it between the
@@ -120,22 +125,22 @@ void __stdcall RenderRainVolume(AERainVolume *Volume, FLevelSceneNode *SceneNode
             Vertex.Position.Z = Box.Max.Z;
             Vertex.U = RandomU;
             Vertex.V = RandomV;
-            Volume->m_pPrimitive->VertexStream.Vertices(Index) = Vertex;
+            ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index) = Vertex;
             Vertex.Position.Y = WIDEN(Box.Max.Y) + (WIDEN(OffsetY) > 0.0 ? -OffsetY : 0.0);
             Vertex.U = RandomU + SizeU;
-            Volume->m_pPrimitive->VertexStream.Vertices(Index + 1) = Vertex;
+            ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 1) = Vertex;
             Vertex.Position.X = Bottom;
             Vertex.Position.Y = WIDEN(Box.Min.Y) + (WIDEN(OffsetY) > 0.0 ? WIDEN(OffsetY) : 0.0);
             Vertex.Position.Z = Box.Min.Z;
             Vertex.U = RandomU + ScrollV1;
             Vertex.V = RandomV + SizeV;
-            Volume->m_pPrimitive->VertexStream.Vertices(Index + 2) = Vertex;
+            ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 2) = Vertex;
             Vertex.Position.Y = WIDEN(Box.Max.Y) + (WIDEN(OffsetY) < 0.0 ? WIDEN(OffsetY) : 0.0);
             Vertex.U = RandomU + SizeU + ScrollV1;
-            Volume->m_pPrimitive->VertexStream.Vertices(Index + 3) = Vertex;
-            Volume->m_pPrimitive->VertexStream.Vertices(Index + 4) =
+            ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 3) = Vertex;
+            ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 4) =
                 Volume->m_pPrimitive->VertexStream.Vertices(Index + 2);
-            Volume->m_pPrimitive->VertexStream.Vertices(Index + 5) =
+            ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 5) =
                 Volume->m_pPrimitive->VertexStream.Vertices(Index + 1);
 
             if (WIDEN(OffsetY) != 0.0 && fabs(WIDEN(OffsetY)) <= WIDEN(SizeY)) {
@@ -149,30 +154,30 @@ void __stdcall RenderRainVolume(AERainVolume *Volume, FLevelSceneNode *SceneNode
                     Vertex.Position.Z = Box.Max.Z;
                     Vertex.U = RandomU;
                     Vertex.V = RandomV;
-                    Volume->m_pPrimitive->VertexStream.Vertices(Index) = Vertex;
+                    ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index) = Vertex;
                     Vertex.Position.Y = (-OffsetY) + Box.Min.Y;
                     Vertex.U = OffsetU + RandomU;
-                    Volume->m_pPrimitive->VertexStream.Vertices(Index + 1) = Vertex;
+                    ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 1) = Vertex;
                     Vertex.Position.X = Bottom;
                     Vertex.Position.Y = Box.Min.Y;
                     Vertex.Position.Z = Box.Min.Z;
                     Vertex.V = RandomV + SizeV;
-                    Volume->m_pPrimitive->VertexStream.Vertices(Index + 2) = Vertex;
+                    ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 2) = Vertex;
                 } else {
                     Vertex.Position.X = (-OffsetX) + Top;
                     Vertex.Position.Y = (-OffsetY) + Box.Max.Y;
                     Vertex.Position.Z = Box.Max.Z;
                     Vertex.U = OffsetU + RandomU;
                     Vertex.V = RandomV;
-                    Volume->m_pPrimitive->VertexStream.Vertices(Index) = Vertex;
+                    ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index) = Vertex;
                     Vertex.Position.Y = Box.Max.Y;
                     Vertex.U = RandomU;
-                    Volume->m_pPrimitive->VertexStream.Vertices(Index + 1) = Vertex;
+                    ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 1) = Vertex;
                     Vertex.Position.X = Bottom;
                     Vertex.Position.Z = Box.Min.Z;
                     Vertex.U = OffsetU + RandomU;
                     Vertex.V = RandomV + SizeV;
-                    Volume->m_pPrimitive->VertexStream.Vertices(Index + 2) = Vertex;
+                    ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 2) = Vertex;
                 }
             }
         }
@@ -238,25 +243,25 @@ void __stdcall RenderRainVolume(AERainVolume *Volume, FLevelSceneNode *SceneNode
                 Vertex.Position.Z = Box.Max.Z;
                 Vertex.U = RandomU;
                 Vertex.V = RandomV;
-                Volume->m_pPrimitive->VertexStream.Vertices(Index) = Vertex;
+                ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index) = Vertex;
                 Vertex.Position.X = WIDEN(Box.Max.X) + (WIDEN(OffsetX) > 0.0 ? -OffsetX : 0.0);
                 Vertex.U = RandomU + SizeU;
-                Volume->m_pPrimitive->VertexStream.Vertices(Index + 1) = Vertex;
+                ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 1) = Vertex;
                 Vertex.Position.X = WIDEN(Box.Min.X)
                     + (WIDEN(OffsetX) > 0.0 ? WIDEN(OffsetX) : 0.0);
                 Vertex.Position.Y = Bottom;
                 Vertex.Position.Z = Box.Min.Z;
                 Vertex.U = RandomU + ScrollV2;
                 Vertex.V = RandomV + SizeV;
-                Volume->m_pPrimitive->VertexStream.Vertices(Index + 2) = Vertex;
+                ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 2) = Vertex;
                 Vertex.Position.X = WIDEN(Box.Max.X)
                     + (WIDEN(OffsetX) < 0.0 ? WIDEN(OffsetX) : 0.0);
                 Vertex.U = RandomU + SizeU + ScrollV2;
                 Vertex.V = RandomV + SizeV;
-                Volume->m_pPrimitive->VertexStream.Vertices(Index + 3) = Vertex;
-                Volume->m_pPrimitive->VertexStream.Vertices(Index + 4) =
+                ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 3) = Vertex;
+                ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 4) =
                     Volume->m_pPrimitive->VertexStream.Vertices(Index + 2);
-                Volume->m_pPrimitive->VertexStream.Vertices(Index + 5) =
+                ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 5) =
                     Volume->m_pPrimitive->VertexStream.Vertices(Index + 1);
 
                 if (WIDEN(OffsetX) != 0.0 && fabs(WIDEN(OffsetX)) < WIDEN(SizeX)) {
@@ -271,30 +276,30 @@ void __stdcall RenderRainVolume(AERainVolume *Volume, FLevelSceneNode *SceneNode
                         Vertex.Position.Z = Box.Max.Z;
                         Vertex.U = RandomU;
                         Vertex.V = RandomV;
-                        Volume->m_pPrimitive->VertexStream.Vertices(Index) = Vertex;
+                        ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index) = Vertex;
                         Vertex.Position.X = (-OffsetX) + Box.Min.X;
                         Vertex.U = OffsetU + RandomU;
-                        Volume->m_pPrimitive->VertexStream.Vertices(Index + 1) = Vertex;
+                        ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 1) = Vertex;
                         Vertex.Position.X = Box.Min.X;
                         Vertex.Position.Y = Bottom;
                         Vertex.Position.Z = Box.Min.Z;
                         Vertex.V = RandomV + SizeV;
-                        Volume->m_pPrimitive->VertexStream.Vertices(Index + 2) = Vertex;
+                        ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 2) = Vertex;
                     } else {
                         Vertex.Position.X = (-OffsetX) + Box.Max.X;
                         Vertex.Position.Y = (-OffsetY) + Top;
                         Vertex.Position.Z = Box.Max.Z;
                         Vertex.U = OffsetU + RandomU;
                         Vertex.V = RandomV;
-                        Volume->m_pPrimitive->VertexStream.Vertices(Index) = Vertex;
+                        ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index) = Vertex;
                         Vertex.Position.X = Box.Max.X;
                         Vertex.U = RandomU;
-                        Volume->m_pPrimitive->VertexStream.Vertices(Index + 1) = Vertex;
+                        ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 1) = Vertex;
                         Vertex.Position.Y = Bottom;
                         Vertex.Position.Z = Box.Min.Z;
                         Vertex.U = OffsetU + RandomU;
                         Vertex.V = RandomV + SizeV;
-                        Volume->m_pPrimitive->VertexStream.Vertices(Index + 2) = Vertex;
+                        ItemAt(Volume->m_pPrimitive->VertexStream.Vertices, Index + 2) = Vertex;
                     }
                 }
             }

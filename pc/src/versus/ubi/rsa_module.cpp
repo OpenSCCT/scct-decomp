@@ -8,6 +8,22 @@ PKCModule_RSA::PKCModule_RSA()
     Cipher = new RSA;
 }
 
+// PKCModule_RSA::~PKCModule_RSA
+PKCModule_RSA::~PKCModule_RSA()
+{
+    if ( Cipher != 0 ) {
+        delete Cipher;
+    }
+    Cipher = 0;
+}
+
+// PKCModule_RSA::AddRandom
+int PKCModule_RSA::AddRandom( UbiRandomState* Random, const unsigned char* Data,
+    unsigned int Size )
+{
+    return Cipher->AddRandom( Random, Data, Size );
+}
+
 // PKCModule_RSA::GenerateKeys
 unsigned char PKCModule_RSA::GenerateKeys( UbiRsaPublicKey* PublicKey,
     UbiRsaPrivateKey* PrivateKey, UbiRsaKeyRequest* Request, UbiRandomState* Random )

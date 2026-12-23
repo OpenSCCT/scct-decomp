@@ -1,4 +1,4 @@
-// gui_controller.cpp -- GUI.GUIController: input, drawing and the map natives
+// gui_controller.cpp -- UGUIController: input, drawing and its script natives
 #include "gui_controller_layout.h"
 #include "../engine/engine_globals.h"
 

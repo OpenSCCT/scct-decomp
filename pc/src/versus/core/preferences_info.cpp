@@ -8,36 +8,8 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "name.h"
+#include "containers.h"
 
-class FString
-{
-public:
-	FString( const TCHAR* In );               // 0x46c0
-	FString( const FString& Other );          // 0x4640
-	~FString();                               // 0x48b0
-	const TCHAR* operator*() const { return ArrayNum ? Data : L""; }
-protected:
-	TCHAR* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-};
-
-class FArray
-{
-public:
-	void* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	INT Num() const { return ArrayNum; }
-	INT Add( INT Count, INT ElementSize );    // 0x44e0
-	void Empty( INT ElementSize, INT Slack ); // 0x4550
-};
-template<class T> class TArray : public FArray
-{
-public:
-	T& operator()( INT i ) { return ((T*)Data)[i]; }
-	void Empty( INT Slack = 0 );
-};
 // RVA 0x1f0b0 for FPreferencesInfo (LTCG: this in ESI).
 template<class T> void TArray<T>::Empty( INT Slack )
 {
@@ -89,7 +61,7 @@ inline INT appStricmp( const TCHAR* A, const TCHAR* B ) { return _wcsicmp( A, B 
 void UObject::GetPreferences( TArray<FPreferencesInfo>& Results, const TCHAR* ParentCaption, UBOOL ForceRefresh )
 {
 	CacheDrivers( ForceRefresh );
-	Results.Empty();
+	Results.Empty(0);
 	for( INT i=0; i<GObjPreferences.Num(); i++ )
 	{
 		if( appStricmp( *GObjPreferences(i).ParentCaption, ParentCaption )==0 )
@@ -128,11 +100,11 @@ void Driver_1e8a0( TArray<FPreferencesInfo>* Results, const TCHAR* Caption )
 	Escape( &UObject::GObjPreferences );
 	UObject::GetPreferences( *Results, Caption, 0 );
 	// CacheDrivers and others also call Empty, which keeps it out of line.
-	UObject::GObjPreferences.Empty();
+	UObject::GObjPreferences.Empty(0);
 	Escape( Results );
-	Results[1].Empty();
+	Results[1].Empty(0);
 	Escape( Results );
-	Results[2].Empty();
+	Results[2].Empty(0);
 }
 void Driver_1e930( void* Mem, const TCHAR* Str )
 {

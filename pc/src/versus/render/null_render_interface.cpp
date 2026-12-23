@@ -12,6 +12,8 @@
 #include "../math/core_math.h"
 #include "render_proxy_materials.h"
 #include "../object/object.h"
+#include "../core/containers.h"
+#include "../core/array_add_item.h"
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
@@ -19,26 +21,6 @@ class FVertexStream;
 class FIndexBuffer;
 
 class FOutputDevice;
-
-class FArray {
-public:
-    INT Add(INT Count, INT ElementSize);
-
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add(1, sizeof(T));
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
 
 extern UObject *GObjTransientPkg;
 

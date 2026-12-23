@@ -13,6 +13,9 @@
 #include "../object/field_iterator.h"
 #include "../classes/object_globals.h"
 #include "../object/field.h"
+#include "containers.h"
+#include "array_remove.h"
+#include "array_pop.h"
 
 enum { INDEX_NONE = -1 };
 enum { CPF_Transient = 0x2000, CPF_Config = 0x4000 };
@@ -21,30 +24,6 @@ class UClass;
 class UStruct;
 class UProperty;
 class UObjectProperty;
-
-class FArray
-{
-public:
-	void* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	INT Add( INT Count, INT ElementSize );
-	void Remove( INT Index, INT Count, INT ElementSize );
-	INT Num() const { return ArrayNum; }
-};
-template<class T> class TArray : public FArray
-{
-public:
-	T& operator()( INT i ) { return ((T*)Data)[i]; }
-	INT Add( INT Count = 1 ) { return FArray::Add( Count, sizeof(T) ); }
-	void Remove( INT Index, INT Count = 1 ) { FArray::Remove( Index, Count, sizeof(T) ); }
-	T Pop()
-	{
-		T Result = ((T*)Data)[ArrayNum - 1];
-		Remove( ArrayNum - 1 );
-		return Result;
-	}
-};
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCHAR* B );
 inline TCHAR appToUpper( TCHAR c ) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
@@ -368,15 +347,6 @@ inline UBOOL appIsDigit(TCHAR c) { return c >= '0' && c <= '9'; }
 
 enum { NAME_SIZE = 64 };
 
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString &operator=(const TCHAR *Other);
-};
-
 extern const TCHAR Text_NameNumber[];  // marker searched by 0x11960
 
 #pragma auto_inline(off)
@@ -430,7 +400,7 @@ UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen)
 // 0x4750: FString::operator= (this in ESI, Other in EDI).
 FString &FString::operator=(const TCHAR *Other)
 {
-    if (Other != Data) {
+    if (Other != (const TCHAR *)Data) {
         if (*Other == 0) {
             if (Data) { ArrayNum = 0; ArrayMax = 0; GMalloc->Free(Data); Data = 0; }
         } else {

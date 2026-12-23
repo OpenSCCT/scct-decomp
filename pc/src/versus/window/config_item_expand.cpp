@@ -1,6 +1,7 @@
 // config_item_expand.cpp -- the lines below the configuration window's class item
 #include "property_items.h"
 
+// operator new
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);

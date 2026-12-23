@@ -13,6 +13,7 @@
 #include "../../unreal_types.h"
 #include "../core/output_device.h"
 #include "../math/core_math.h"
+#include "../core/containers.h"
 
 extern FMatrix FMatrix_Identity;            // 0x10cc9560
 extern FVector *GUnnamedVector_ccacc0;      // 0x10ccacc0, neutral name
@@ -55,13 +56,6 @@ extern UObject *GTransientPackage;          // 0x10c925b4
 extern void (*GUnnamedHook_cc4574)(UObject *);  // 0x10cc4574
 extern UnnamedBlend_1122a0 *FCanvasUtil_BlendMaterial;  // 0x10c9231c, was a local static
 
-struct FArray
-{
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);
-};
 struct FUnnamedRoots { BYTE unk_0[0x28]; FArray Roots; };
 extern FUnnamedRoots *GUnnamedRoots_c92540;  // 0x10c92540
 

@@ -9,7 +9,7 @@ void FRoomDirectory::UpdateRoom(FRoomInfo *Room, bool bInvalidatePort)
 {
     for (INT i = 0; i < NumRooms; i++) {
         FRoomInfo *Listed = &Rooms[i];
-        if (Room->RoomId == Listed->RoomId && Room->GroupId == Listed->GroupId) {
+        if (Room->LobbyId == Listed->LobbyId && Room->RoomId == Listed->RoomId) {
             *Listed = *Room;
             if (bInvalidatePort)
                 Listed->HostAddress.Port = 0xffff;

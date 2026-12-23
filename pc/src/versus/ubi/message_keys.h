@@ -45,7 +45,7 @@ public:
     bool AllocateBuffers();
     void ReleaseBuffers();
     bool MakeKey( unsigned int Size );
-    bool GenerateKeys();
+    unsigned char GenerateKeys();
     void FeedRandom();
 
     // SelectCipher: the cipher a caller asks for, or the one that goes with the mode.

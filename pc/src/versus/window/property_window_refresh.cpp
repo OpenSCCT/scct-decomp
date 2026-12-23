@@ -6,6 +6,7 @@
 #define LB_GETTOPINDEX 0x018e
 #define LB_SETTOPINDEX 0x0197
 
+// GetSelected
 inline UBOOL GetSelected(WListBox &List, INT Index)
 {
     return SendMessageX(List, LB_GETSEL, Index, 0);

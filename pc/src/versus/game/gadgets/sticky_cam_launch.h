@@ -12,6 +12,7 @@
 #include "../../core/name.h"
 #include "../../math/core_math.h"
 #include "../../object/object.h"
+#include "../../sound/audio_subsystem.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl atan2(double Y, double X);
@@ -75,19 +76,6 @@ class USkeletalMeshInstance : public UMeshInstance {
 public:
     INT FindBoneIndex(FName BoneName);
     FCoords GetBoneCoords(DWORD BoneIndex, UBOOL bForce);
-};
-
-class UAudioSubsystem : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual UBOOL PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,
-                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, UBOOL unk_7, UBOOL unk_8,
-                            UBOOL unk_9, INT unk_10);   // name invented
 };
 
 class UEngine : public UObject {

@@ -6,7 +6,7 @@
 #include "../../build.h"
 #include "../../../unreal_types.h"
 #include "../../core/name.h"
-#include "../../../unreal_containers.h"
+#include "../../core/containers.h"
 #include "system.h"
 #include "../../object/object.h"
 
@@ -19,6 +19,7 @@ class AActor;
 class APlayerController;
 
 #include "../../game/mission/persistent_data_types.h"
+#include "../../sound/audio_subsystem.h"
 
 // UPersistentData::eventInitSounds
 inline void UPersistentData::eventInitSounds()
@@ -30,63 +31,6 @@ class UViewport {
 public:
     BYTE unk_0[0x30];
     APlayerController *Actor; // 0x30
-};
-
-class UAudioSubsystem {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void ProcessEvent();
-    virtual void ProcessDelegate();
-    virtual void ProcessState();
-    virtual void ProcessRemoteFunction();
-    virtual void PostLoad();
-    virtual void Destroy();
-    virtual void Serialize();
-    virtual void VirtualSlot11();
-    virtual void GotoState();
-    virtual void GotoLabel();
-    virtual void InitExecution();
-    virtual void ShutdownAfterError();
-    virtual void PostEditChange();
-    virtual void VirtualSlot17();
-    virtual void ScriptConsoleExec();
-    virtual void Register();
-    virtual void LanguageChange();
-    virtual void VirtualSlot21();
-    virtual void Tick();
-    virtual void Init();
-    virtual void SetViewport();
-    virtual void VirtualSlot25();
-    virtual void RegisterSound();
-    virtual void UnregisterSound();
-    virtual UBOOL PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,
-                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, INT Flags,
-                            FLOAT FadeDuration, FLOAT Priority, INT Bone); // 0x70
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void PlayMusic();
-    virtual void StopMusic();
-    virtual void StopAllMusic();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void NoteDestroy();
-    virtual UViewport *GetViewport(); // 0xc4
-
 };
 
 // The sound slot and flag of menu sounds. The names are invented.

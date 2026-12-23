@@ -6,6 +6,7 @@
 #include "../math/core_math.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -20,17 +21,6 @@ class UClass;
 class UCanvas;
 class UMaterial;
 class UGUIStyles;
-
-template<class T>
-class TArray {
-public:
-    T  *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    T &operator()(INT i) { return Data[i]; }
-    const T &operator()(INT i) const { return Data[i]; }
-};
 
 class UMaterial : public UObject {
 public:

@@ -6,8 +6,7 @@
 #include "interface_interaction.h"
 #include "../../menus/mgm_menu_system.h"
 #include "../../render/render_interface.h"
-
-enum EInputAction { IST_None = 0, IST_Press = 1, IST_Hold = 2, IST_Release = 3 };
+#include "../../input/input_keys.h"
 
 class FCanvasUtil {
 public:

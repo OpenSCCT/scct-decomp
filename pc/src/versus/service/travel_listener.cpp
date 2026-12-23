@@ -1,6 +1,8 @@
 // travel_listener.cpp -- the host's side of travelling: who asked to be let in
 #include "../engine/travel.h"
 #include "travel_game.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
 
 extern "C" {
 __declspec(dllimport) int __cdecl rand();

@@ -2,17 +2,9 @@
 // Class names are neutral: nothing in the evidence names them. The empty base with a
 // destructor supplies the frame state that covers the FString construction.
 #include "../core/name.h"
+#include "../core/containers.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-class FString
-{
-public:
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FString(const TCHAR *In);
-    ~FString();
-};
 struct UnnamedBase_fc5d0 { ~UnnamedBase_fc5d0(); };
 class UnnamedClass_fc5d0 : public UnnamedBase_fc5d0
 {

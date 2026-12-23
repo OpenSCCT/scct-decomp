@@ -3,6 +3,8 @@
 #include <string.h>
 
 #include "connection.h"
+#include "connect_elem.h"
+#include "link.h"
 
 // CCurMessage::CCurMessage: keeps a copy of the data.
 CCurMessage::CCurMessage( unsigned char InType, const clDataList* InData, int InServerId )
@@ -31,24 +33,15 @@ CConnection::CConnection()
     Kind = 0;
 }
 
-// CConnection::~CConnection
-CConnection::~CConnection()
-{
-    if ( Element != 0 ) {
-        delete Element;
-        Element = 0;
-    }
-}
-
 // CConnection::Connect: opens a new connection in place of the old one.
-bool CConnection::Connect( const char* InAddress, unsigned short InPort, int unk_a2, int unk_a3,
-    int InId, int InKind )
+bool CConnection::Connect( const char* InAddress, unsigned short InPort, int Receiver,
+    int KeepAliveTime, int InId, int InKind )
 {
     if ( Element != 0 ) {
         delete Element;
         Element = 0;
     }
-    Element = new clConnectElem( 0x22, unk_a3, 4, unk_a2, 0x69, 0, 0 );
+    Element = new clConnectElem( 0x22, KeepAliveTime, 4, Receiver, 0x69, 0, 0 );
 
     bool bConnected;
 
@@ -64,6 +57,16 @@ bool CConnection::Connect( const char* InAddress, unsigned short InPort, int unk
         }
     }
     return bConnected;
+}
+
+// CConnection::Close
+bool CConnection::Close()
+{
+    if ( Element ) {
+        delete Element;
+        Element = 0;
+    }
+    return true;
 }
 
 // CConnection::Update
@@ -126,14 +129,14 @@ CConnectionList::CConnectionList()
 }
 
 // CConnectionList::AddConnection: connects to a server that is not in the list yet.
-bool CConnectionList::AddConnection( const char* InAddress, unsigned short InPort, int unk_a2,
-    int unk_a3, int Id, int Kind )
+bool CConnectionList::AddConnection( const char* InAddress, unsigned short InPort, int Receiver,
+    int KeepAliveTime, int Id, int Kind )
 {
     CConnection* Connection = FindConnection( Id );
 
     if ( Connection == 0 ) {
         Connection = new CConnection;
-        if ( Connection->Connect( InAddress, InPort, unk_a2, unk_a3, Id, Kind ) ) {
+        if ( Connection->Connect( InAddress, InPort, Receiver, KeepAliveTime, Id, Kind ) ) {
             iterator It = begin();
 
             while ( It != end() && Id >= ( *It )->Id ) {
@@ -233,4 +236,86 @@ CConnection* CConnectionList::FindConnection( int Id )
         }
     }
     return 0;
+}
+
+// clConnectElem::SendKeys: sends one step of the key exchange with its bytes.
+void clConnectElem::SendKeys( int Step, const char* Bytes, int Size )
+{
+    clDataList Message;
+    clDataList Body;
+    int Version = 1;
+
+    Message.Add( Version );
+    Body.Add( Step );
+    Body.Add( Size );
+    Body.Add( Bytes, Size );
+    Message.Add( Body );
+    Send( MESSAGE_KEYS, 8, 2, &Message );
+}
+
+enum {
+    MaxMessagesPerRead = 100
+};
+
+// DecodeMessage: decodes a message from its bytes. Releases both if that fails.
+// The helper and its name are inferred: the compiler expanded it in both cases of the switch.
+inline bool DecodeMessage( clMessage* Message, unsigned char* Data, int Size )
+{
+    if ( !Message->Decode( Data, Size ) ) {
+        UbiDebugPrint( "Error decoding message\n" );
+        delete Message;
+        UbiRelease( Data );
+        return false;
+    }
+    return true;
+}
+
+// clSRPGSConnect::ReceiveMessages: decodes the messages that arrived whole.
+bool clSRPGSConnect::ReceiveMessages()
+{
+    unsigned char Header[8];
+    unsigned int Count = 0;
+
+    do {
+        if ( !Link->Read( Header, UBI_GAME_HEADER_SIZE, true ) ) {
+            return true;
+        }
+
+        int Size = UbiMessageHeader::GetSize( (UbiMessageHeader*)Header );
+        unsigned char* Data = (unsigned char*)UbiAllocate( Size );
+
+        if ( !Link->Read( Data, Size, false ) ) {
+            UbiRelease( Data );
+            return true;
+        }
+        ++Count;
+
+        clMessage* Message;
+        unsigned char Kind = GetMessageKind( Data );
+
+        switch ( Kind ) {
+        case clMessage::Service:
+            Message = new clGSMessage( Keys );
+            if ( !DecodeMessage( Message, Data, Size ) ) {
+                return false;
+            }
+            break;
+        case clMessage::Game:
+            Message = new clGameMessage( Keys );
+            if ( !DecodeMessage( Message, Data, Size ) ) {
+                return false;
+            }
+            break;
+        default:
+            UbiRelease( Data );
+            return false;
+        }
+        if ( !Incoming.Append( Message ) ) {
+            UbiDebugPrint( "Error decoding message\n" );
+            UbiRelease( Data );
+            return false;
+        }
+        UbiRelease( Data );
+    } while ( Count <= MaxMessagesPerRead );
+    return true;
 }

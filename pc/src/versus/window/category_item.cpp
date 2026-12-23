@@ -1,6 +1,7 @@
 // category_item.cpp -- the item that heads the properties of one category
 #include "property_items.h"
 
+// operator new
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);

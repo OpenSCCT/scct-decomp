@@ -6,17 +6,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "core_math.h"
-
+#include "../core/containers.h"
 
 struct FVector2D { FLOAT U, V; };
-
-struct FArray
-{
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);
-};
 
 // Base vertex shared by source and clip vertices (0x20 bytes).
 struct FClipVertBase

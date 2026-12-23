@@ -8,6 +8,7 @@
 #include "../../../unreal_types.h"
 #include "../../core/name.h"
 #include "../../object/object.h"
+#include "../../actor/actor_types.h"
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
@@ -65,15 +66,6 @@ inline UBOOL NEQ(UObject *A, UObject *B, UPackageMap *Map, UActorChannel *Channe
     Channel->bActorMustStayDirty = 1;
     return B != 0;
 }
-
-struct FAnimRep
-{
-    FName AnimSequence;
-    BYTE  bAnimLoop;
-    BYTE  AnimRate;
-    BYTE  AnimFrame;
-    BYTE  TweenRate;
-};
 
 class AActor : public UObject
 {
@@ -210,10 +202,10 @@ void AActor::ReplicateAnim(INT Channel, FName SequenceName, FLOAT Rate, FLOAT Fr
     if (bReplicateAnimations && Channel == 0)
     {
         FLOAT NewRate = (Last == 0.f) ? 124.f : (Clamp(Rate, -4.f, 4.f) + 4.f) * 31.f;
-        if (SimAnim.AnimSequence != SequenceName || (FLOAT)SimAnim.AnimRate != NewRate || SimAnim.bAnimLoop != bLooping)
+        if (SimAnim.AnimSequence != SequenceName || (FLOAT)SimAnim.AnimRate != NewRate || SimAnim.AnimLoop != bLooping)
             bNetDirty = 1;
         SimAnim.AnimSequence = SequenceName;
-        SimAnim.bAnimLoop    = (SimAnim.bAnimLoop & ~1) | bLooping;
+        SimAnim.AnimLoop    = (SimAnim.AnimLoop & ~1) | bLooping;
         SimAnim.AnimRate     = (BYTE)NewRate;
         SimAnim.AnimFrame    = (BYTE)((Clamp(Frame, -1.f, 1.f) + 1.f) * 127.f);
         SimAnim.TweenRate    = (BYTE)(Clamp(TweenRate, 0.f, 63.f) * 4.f);

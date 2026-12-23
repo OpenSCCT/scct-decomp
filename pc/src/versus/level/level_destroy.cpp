@@ -6,18 +6,9 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../object/object.h"
-
+#include "../core/containers.h"
 
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
-
-template <class T> class TArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-};
 
 class ULevel;
 struct FProjectorPrimitive;
@@ -85,7 +76,7 @@ public:
     FCollisionOctree *Field_3A48;
     BYTE unk_3a4c[0x4ab0 - 0x3a4c];
     TArray<FProjectorRenderInfo *> DynamicProjectors;
-    union { TArray<FProjectorRenderInfo *> Projectors_4ABC; TArray<TArray<FProjectorPrimitive *> *> Primitives_4ABC; };
+    TArray<TArray<FProjectorPrimitive *> *> Primitives_4ABC;
     TArray<TArray<FProjectorRenderInfo *> *> Projectors_4AC8;
     double Field_4AD4;
     virtual void Destroy();

@@ -6,11 +6,11 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../sound/audio_subsystem.h"
 
 struct FGuid;
 struct FFrame;
 class UStruct;
-class UAudioSubsystem;
 class UEngine;
 class ULevel;
 
@@ -35,39 +35,6 @@ struct FFrame : public FOutputDevice {
 
 #define P_GET_UBOOL(Var) DWORD Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
-
-class USubsystem : public UObject {
-public:
-    virtual ~USubsystem();
-    virtual void Tick();
-};
-
-class UAudioSubsystem : public USubsystem {
-public:
-    virtual ~UAudioSubsystem();
-    virtual void Init();
-    virtual void SetViewport();
-    virtual void VirtualSlot25();
-    virtual void RegisterSound();
-    virtual void UnregisterSound();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void PlayMusic();
-    virtual void StopMusic();
-    virtual void StopAllMusic();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual UBOOL OutputVoiceToSpeakers(UBOOL bOutput);
-};
 
 class UEngine : public USubsystem {
 public:

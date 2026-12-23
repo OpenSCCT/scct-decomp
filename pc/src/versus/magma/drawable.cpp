@@ -1,11 +1,9 @@
 // drawable.cpp -- how the base of what Magma elements show passes input on
-
 #include "heap.h"
 #include "../../unreal_types.h"
 #include "contents.h"
 
 // Class and member names are invented.
-
 
 // MgmContent::OnKeyDown
 bool MgmContent::OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event)
@@ -41,4 +39,16 @@ bool MgmContent::OnMouseDblClick(MgmWidget &Widget, const MgmMouseEvent &Event)
 bool MgmContent::OnMouseMove(MgmWidget &Widget, const MgmMouseEvent &Event)
 {
     return Widget.MouseMove(Event);
+}
+
+// MgmContent::OnMouseEnter
+bool MgmContent::OnMouseEnter(MgmWidget &Widget)
+{
+    return Widget.MouseEnter();
+}
+
+// MgmContent::OnMouseLeave
+bool MgmContent::OnMouseLeave(MgmWidget &Widget)
+{
+    return Widget.MouseLeave();
 }

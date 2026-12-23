@@ -3,7 +3,7 @@
 
 enum { TRACE_SafeInteraction = 0x80086 };   // the flags of the traces, name invented
 
-// Retail calls this body (0x4f7a0) from functions whose loads around the call show that the
+// Retail calls this body from functions whose loads around the call show that the
 // compiler had it at hand, as for an inline function it chose not to expand.
 __declspec(noinline) inline UBOOL FVector::Normalize()
 {

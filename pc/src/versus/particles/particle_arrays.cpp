@@ -1,39 +1,28 @@
-// Work item 0364: Versus RVA 0xa2960.
-// An out-of-line TArray<T> destructor compiled /GL (this on the stack, ret 4)
-// for an element of 200 bytes. The element type is unknown; its name is neutral.
+// particle_arrays.cpp -- the destructor of the emitters' array of particles
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/sized_elements.h"
+#include "../core/containers.h"
+#include "../core/array_remove.h"
 
-class FArray
+// FAKEMATCH: the original is not known. Every other copy of this destructor clears ArrayMax as well;
+// the two here leave it alone.
+inline FArray::~FArray()
 {
-public:
-	void* Data;
-	INT ArrayNum;
-	INT ArrayMax;
-	FArray() : Data( 0 ), ArrayNum( 0 ), ArrayMax( 0 ) {}
-	~FArray()
+	if( Data )
 	{
-		if( Data )
-		{
-			GMalloc->Free( Data );
-			Data = 0;
-		}
-		ArrayNum = 0;
+		GMalloc->Free( Data );
+		Data = 0;
 	}
-	void Remove( INT Index, INT Count, INT ElementSize );
-};
+	ArrayNum = 0;
+}
 
-template<class T> class TArray : public FArray
+template<class T> __declspec(noinline) TArray<T>::~TArray()
 {
-public:
-	TArray() {}
-	__declspec(noinline) ~TArray()
-	{
-		FArray::Remove( 0, ArrayNum, sizeof(T) );
-	}
-};
+	FArray::Remove( 0, ArrayNum, sizeof(T) );
+}
 
 template class TArray<UnnamedElement_a2960>;
 

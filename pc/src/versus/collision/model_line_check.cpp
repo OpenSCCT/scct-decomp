@@ -363,16 +363,14 @@ INT FindHitNode(UModel *Model, const FVector &Point, INT iNode)
 }
 
 // Scaffolding for the link, not part of the unit.
+inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Escape(void *);
-typedef UBOOL (UModel::*FPointCheck)(FCheckResult &, AActor *, const FVector &, const FVector &,
-                                     DWORD);
 void Driver_HullCheck(FCheckResult &Hit, UModel *Model, AActor *Owner, const FVector &Location,
                       const FVector &Extent, DWORD Flags, FModelLineHullCheck *Check)
 {
     Escape(&GIdentityMatrix);
-    FPointCheck PointCheck = &UModel::PointCheck;
-    Escape(&PointCheck);
-    if (Model->PointCheck(Hit, Owner, Location, Extent, Flags)) {
+    Escape(new (Check) UModel);
+    if (Model->UModel::PointCheck(Hit, Owner, Location, Extent, Flags)) {
         Check->Filter(0, 0, 0, Model->RootOutside);
         Escape(Check);
         Hit.Item = FindHitNode(Model, Hit.Location, Hit.Item);

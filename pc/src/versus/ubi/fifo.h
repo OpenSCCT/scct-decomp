@@ -32,6 +32,12 @@ public:
     bool Peek( int Size, char* Target ) const;
     bool Clear();
 
+    // HasRoom: whether the queue holds no more than it should.
+    bool HasRoom() const
+    {
+        return Used <= Limit;
+    }
+
     int Used;
     int Limit;
 };

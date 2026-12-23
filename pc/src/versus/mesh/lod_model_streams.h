@@ -1,5 +1,4 @@
 // lod_model_streams.h -- one level of detail of a skeletal mesh and its render streams
-//
 // The class name comes from the shipped editor's class list. Member names are descriptive.
 // Members named unk_<offset> hold data whose use is not identified.
 #ifndef VERSUS_MESH_LOD_MODEL_STREAMS_H
@@ -11,56 +10,18 @@
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
 #include "../core/mesh_records.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../core/array_add_item.h"
+#include "../core/lazy_array.h"
+#include "skeletal_mesh_records.h"
+#include "lod_mesh_records.h"
 
 template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
-
-class FArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = ArrayMax = 0;
-    }
-    INT Add(INT Count, INT ElementSize);                    // 0x44e0
-    INT AddZeroed(INT ElementSize, INT Count);              // 0x15400
-    void Remove(INT Index, INT Count, INT ElementSize);     // 0x119c0
-    // The slack-free form frees the block itself.
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-template <class T> class TArray : public FArray {
-public:
-    ~TArray() { Remove(0, ArrayNum); }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    const T &operator()(INT i) const { return ((const T *)Data)[i]; }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
-    INT AddZeroed(INT Count = 1) { return FArray::AddZeroed(sizeof(T), Count); }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
-    INT AddItem(const T &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-};
 
 #pragma pack(push, 4)
 // Triangle corner indices with the identifier the renderer caches them under.
@@ -73,37 +34,9 @@ public:
     INT Revision;
 };
 
-template <class T> class TLazyArray {
-public:
-    virtual void Load();
-
-    DWORD unk_4, unk_8;
-    TArray<T> Items;
-};
-
-// A point as the skinning loop reads it: the normal is packed into the last word.
-struct FSkinPoint {
-    FVector Point;
-    DWORD Normal;
-};
-
-struct FSkinSection {
-    _WORD MaterialIndex;
-    _WORD unk_2;
-    _WORD MinIndex, MaxIndex;
-    _WORD NumVertices;
-    _WORD unk_a, unk_c, unk_e;
-    _WORD FirstFace, NumFaces;
-};
-
 struct FVertexInfluence {
     FLOAT Weight;
     _WORD PointIndex, BoneIndex;
-};
-
-struct FMeshWedge {
-    _WORD iVertex;
-    FLOAT U, V;
 };
 
 struct FStaticLODModel {
@@ -122,17 +55,6 @@ struct FStaticLODModel {
     INT unk_f8[2];
     INT NumSharedWedges;                                    // +0x100
     INT unk_104[3];
-};
-// A face of the full mesh, before any reduction.
-struct FMeshTriangle {
-    _WORD iWedge[3];
-    BYTE MaterialIndex, unk_7;
-    DWORD unk_8;
-};
-
-// One bone of the reference skeleton.
-struct FMeshBone {
-    INT unk_0[16];
 };
 
 class USkeletalMesh {

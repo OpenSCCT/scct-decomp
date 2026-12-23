@@ -1,8 +1,7 @@
-// camera_calls.cpp -- ordinary callers of what ASPlayerCam::UpdateCamera calls,
-// linked in as context
-//
-// Never a unit of its own. Compiled without /GL, so the link keeps these functions on the calling
-// conventions their declarations give, as in retail.
+// camera_calls.cpp -- calls of what ASPlayerCam::UpdateCamera calls, for the link only
+// Never a unit of its own. It is compiled without /GL, so the link keeps these functions on the
+// calling conventions their declarations give, as in retail.
+
 #include "camera_level.h"
 
 void UseRotatorVector(FRotator *Rotations, FVector *Directions)

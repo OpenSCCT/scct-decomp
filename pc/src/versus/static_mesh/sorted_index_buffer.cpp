@@ -1,5 +1,4 @@
 // sorted_index_buffer.cpp -- the triangles of a static mesh section, sorted back to front
-// (Versus 0x14c4d0, 0x14c500, 0x14c520).
 #include "render_types.h"
 #include "../core/mem_mark.h"
 #include "../math/app_round_to_int.h"
@@ -9,6 +8,7 @@ extern "C" __declspec(dllimport) void __cdecl qsort(
 
 template <class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 
+// New
 template <class T> inline T *New(FMemStack &Mem, INT Count)
 {
     return (T *)Mem.PushBytes(Count * sizeof(T), 8);

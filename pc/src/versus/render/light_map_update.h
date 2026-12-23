@@ -77,8 +77,20 @@ public:
     TArray<FLightBitmap> Bitmaps;
     TArray<AActor *>     DynamicLights;
 
+    virtual unsigned __int64 GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetWidth();
+    virtual INT GetHeight();
+    virtual INT GetFirstMip();
+    virtual INT GetNumMips();
+    virtual ETextureFormat GetFormat();
+    virtual ETexClampMode GetUClamp();
+    virtual ETexClampMode GetVClamp();
+    virtual void *GetRawTextureData(INT MipIndex);
     virtual void GetTextureData(INT MipIndex, void *Dest, INT Stride, ETextureFormat Format,
                                 UBOOL bColoredMips);
+    virtual void UnloadRawTextureData(INT MipIndex);
+    virtual UTexture *GetUTexture();
 };
 
 class UModel {

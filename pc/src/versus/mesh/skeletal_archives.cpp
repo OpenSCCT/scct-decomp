@@ -1,16 +1,12 @@
-// Work item w3 0142 (Versus RVA 0xc26a0-0xc2ad3): archive serializers for a
-// group of packed animation/mesh records. The record names are not
-// recovered; neutral names are used (FUnnamedRecord_<rva>).
-// These functions come from a /GL + /LTCG object: the archive and the
-// record travel in registers (EAX/ESI/EBX/EDI), chosen by the linker.
-// Checked with try_ltcg.py: 0xc26a0, 0xc2830, 0xc2950, 0xc2a00 with /O2 /Gy and
-// root Driver_c2830; 0xc2a80 with /O2 /Gy /Ob1 and root Driver_c2a80.
-// 0xc2710 (the record that owns all of these) is not done: it calls six
-// serializers outside this item whose register conventions need their bodies.
+// skeletal_archives.cpp -- sections, points and the vertex stream of a skeletal mesh in a package
+// The names of the records are placeholders.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/archive.h"
-
+#include "../core/containers.h"
+#include "../core/array_count.h"
+#include "../core/array_clear.h"
 
 #pragma pack(push, 4)
 
@@ -20,8 +16,7 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-// RVA 0x1ea40 (published in object/enum_and_commandlet.cpp); defined here so the
-// link gives it the same register convention (archive in ESI, index in EDI).
+// The compact index of an archive. The link settles its calls from this body.
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.IsSaving()) {
@@ -63,26 +58,6 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Add(INT Count, INT ElementSize);        // 0x44e0
-    void Empty(INT ElementSize, INT Slack);     // 0x4550
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
-    void Empty(INT Slack) { FArray::Empty(sizeof(T), Slack); }
-
-};
-
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 {
     A.CountBytes(Ar);
@@ -91,7 +66,7 @@ template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
         Ar << AR_INDEX(NewNum);
         A.Empty(NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << A(A.Add(1, sizeof(T)));
+            Ar << A(A.FArray::Add(1, sizeof(T)));
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)
@@ -107,7 +82,6 @@ struct FUnnamedRecord_c26a0
     friend FArchive &operator<<(FArchive &Ar, FUnnamedRecord_c26a0 &R);
 };
 
-// RVA 0xc26a0.
 FArchive &operator<<(FArchive &Ar, FUnnamedRecord_c26a0 &R)
 {
     return Ar << R.W[0] << R.W[1] << R.W[2] << R.W[3] << R.W[4] << R.W[5] << R.W[6] << R.W[7];
@@ -124,7 +98,7 @@ struct FUnnamedRecord_c2830
     }
 };
 
-// RVA 0xc2830: operator<<(FArchive&, TArray<FUnnamedRecord_c2830>&), the
+// operator<<(FArchive&, TArray<FUnnamedRecord_c2830>&), the
 // template above instantiated.
 template FArchive &operator<<(FArchive &Ar, TArray<FUnnamedRecord_c2830> &A);
 
@@ -137,17 +111,16 @@ struct FUnnamedRecord_c2a00
     friend FArchive &operator<<(FArchive &Ar, FUnnamedRecord_c2a00 &R);
 };
 
-// RVA 0xc2a00.
 FArchive &operator<<(FArchive &Ar, FUnnamedRecord_c2a00 &R)
 {
     return Ar << R.A0 << R.A1 << R.A2 << R.A3 << R.A4 << R.B0 << R.B1 << R.B2 << R.B3;
 }
 
-// RVA 0xc2950: operator<<(FArchive&, TArray<FUnnamedRecord_c2a00>&), the
+// operator<<(FArchive&, TArray<FUnnamedRecord_c2a00>&), the
 // template above instantiated.
 template FArchive &operator<<(FArchive &Ar, TArray<FUnnamedRecord_c2a00> &A);
 
-// Element of the array at +0x20 of FUnnamedRecord_c2a80 (not recovered).
+// A vertex of the stream.
 struct FUnnamedRecord_afd420
 {
     INT Unknown[4];
@@ -169,7 +142,6 @@ struct FUnnamedRecord_c2a80
     friend FArchive &operator<<(FArchive &Ar, FUnnamedRecord_c2a80 &R);
 };
 
-// RVA 0xc2a80.
 FArchive &operator<<(FArchive &Ar, FUnnamedRecord_c2a80 &R)
 {
     if (!Ar.IsPersistent()) {

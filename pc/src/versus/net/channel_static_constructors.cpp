@@ -5,20 +5,11 @@
 #include "../../unreal_types.h"
 #include "../engine/engine_globals.h"
 #include "../object/object.h"
+#include "../core/containers.h"
 
 enum EChannelType {
     CHTYPE_Control = 1,
     CHTYPE_Actor = 2
-};
-
-template <class T> class TArray {
-public:
-    T &operator()(INT Index) { return ((T *)Data)[Index]; }
-
-private:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
 };
 
 class UClass;

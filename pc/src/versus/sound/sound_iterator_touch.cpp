@@ -10,6 +10,8 @@
 #include "../core/archive.h"
 #include "../core/core_globals.h"
 #include "../classes/object_globals.h"
+#include "../core/containers.h"
+#include "../core/lazy_array.h"
 
 class UnnamedClass_4bc0
 {
@@ -76,30 +78,8 @@ UnnamedClass_4bc0* UnnamedCast_e5b30(UnnamedClass_4bc0* Src)
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-class FLazyLoader;
-
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    void Realloc(INT ElementSize);   // 0x4600
-    void Free();
-};
-
-template <class T> class TArray : public FArray {};
-
-class FLazyLoader
-{
-public:
-    virtual void Load();
-    FArchive *SavedAr;
-    INT SavedPos;
-};
-
-template <class T> class TLazyArray : public FLazyLoader, public TArray<T> {};
+// Frees the storage of an array. The name is ours.
+void FreeArray(FArray &Array);
 
 // Retail callees given register conventions by LTCG; defined here so the
 // linker can choose them (scaffolding, matched elsewhere).
@@ -160,7 +140,7 @@ FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A)
         } else if (A.ArrayNum) {
             A.Realloc(1);
         } else {
-            A.Free();
+            FreeArray(A);
             return Ar;
         }
     }

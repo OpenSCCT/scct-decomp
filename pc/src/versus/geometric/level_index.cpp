@@ -6,11 +6,38 @@
 #include "../math/core_math.h"
 
 #include "index.h"
+#include "../core/array_remove.h"
 
 extern "C" __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Count,
     unsigned int Width, int (__cdecl *Compare)(const void *, const void *));
 
 int __cdecl CompareInts(const void *A, const void *B);
+
+// FArray::Add for one element. Retail has its growth in line in every function of this file.
+inline INT AddOne(FArray &Array, INT ElementSize)
+{
+    INT Index = Array.ArrayNum;
+    if (++Array.ArrayNum > Array.ArrayMax) {
+        Array.ArrayMax = Array.ArrayNum + 3 * Array.ArrayNum / 8 + 32;
+        if (!Array.Data)
+            Array.Data = GMalloc->Malloc(Array.ArrayMax * ElementSize, L"FArray::Add");
+        else
+            Array.Data = GMalloc->Realloc(Array.Data, Array.ArrayMax * ElementSize, L"FArray");
+    }
+    return Index;
+}
+template<> inline INT TArray<FGeometricElement *>::AddItem(FGeometricElement *const &Item)
+{
+    INT Index = AddOne(*this, sizeof(FGeometricElement *));
+    (*this)(Index) = Item;
+    return Index;
+}
+template<> inline INT TArray<INT>::AddItem(const INT &Item)
+{
+    INT Index = AddOne(*this, sizeof(INT));
+    (*this)(Index) = Item;
+    return Index;
+}
 
 struct FPlatformInfo {
     unsigned char unk_0[0x80];

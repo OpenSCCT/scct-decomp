@@ -12,6 +12,7 @@
 #include "../ubi/ubi_account.h"
 #include "game_service_pinger.h"
 #include "../core/windows_critical_section.h"
+#include "live_events.h"
 
 extern "C" {
 __declspec(dllimport) char *__cdecl strncpy(char *Dest, const char *Src, unsigned int Count);
@@ -92,7 +93,7 @@ struct FUbiPlayer {
     _WORD Flags;                           // 0x68
     BYTE unk_6a[0x6c - 0x6a];
     INT AuthState;                         // 0x6c: 0 refused, 1 checked, 2 waiting
-    _WORD unk_70;                          // 0x70
+    _WORD Ping;                            // 0x70: UNKNOWN_PING while it is not known
     BYTE unk_72[0x74 - 0x72];
     DOUBLE JoinTime;                       // 0x74
 };
@@ -106,8 +107,11 @@ struct FUbiStanding {
     INT Score;                             // 0xc
     INT NumGames;                          // 0x10
     INT NumDisconnections;                 // 0x14
-    INT unk_18;                            // 0x18: guess: the size of the ladder
+    INT NumPlayers;                        // 0x18: the size of the ladder
     FLOAT UpdateTime;                      // 0x1c
+
+    // Team is 0 for the spies, 1 for the mercenaries and 2 for both together.
+    INT GetScore(INT Team) const { return (&SpyScore)[Team]; }
 };
 
 // One player's line of a finished match.
@@ -124,6 +128,22 @@ struct FUbiMatchResult {
     INT NumDisconnections;                 // 0x40
 };
 
+// The part of a request that asked for the data of a group.
+struct FUbiGroupAnswer {
+    INT Query;
+    INT Kind;
+    INT Attempt;
+    INT *Data;                             // the request owns it
+    INT DataCount;
+};
+
+// The part of a request about a room.
+struct FUbiRoomAnswer {
+    INT Query;                             // 0x0
+    BYTE unk_4[0x8 - 0x4];
+    BYTE bCreating;                        // 0x8: guess: nothing recovered sets it
+};
+
 // The part of a request that asked for a page of the shown ladder.
 struct FUbiLadderAnswer {
     class FLadderRows *Rows;
@@ -134,9 +154,9 @@ struct FUbiLadderAnswer {
 
 // The part of a request that asked for the player's own standing.
 struct FUbiStandingAnswer {
-    BYTE unk_0[0x4 - 0x0];
+    INT Attempt;
     INT Query;                             // 0x4
-    BYTE unk_8[0xc - 0x8];
+    INT Standing;
     INT Ladder;                            // 0xc
 };
 
@@ -153,9 +173,15 @@ struct FUbiLobby {
     FRoomList Rooms;                       // 0x54
 };
 
+// FUbiFriend::Status
+enum {
+    FRIEND_Offline = 1,
+    FRIEND_Playing = 11
+};
+
 struct FUbiFriend {
-    INT Status;
-    INT GroupId;
+    INT Status;                    // FRIEND_Offline and the others
+    INT LobbyId;
     INT RoomId;
     BYTE unk_c[0x14 - 0xc];
     TCHAR Name[0x10];
@@ -166,18 +192,18 @@ struct FUbiBannedName {
 };
 
 struct FUbiInvite {
-    INT RoomId;
-    INT unk_4;
+    INT LobbyId;
     INT GroupId;
+    INT RoomId;
     TCHAR Name[0x10];
     TCHAR Text[0x12];
 };
 
 // An invitation as the service sends it.
 struct FUbiInviteHeader {
-    INT RoomId;
-    INT unk_4;
+    INT LobbyId;
     INT GroupId;
+    INT RoomId;
     INT Length;
 };
 struct FUbiInviteMessage : public FUbiInviteHeader {
@@ -201,23 +227,26 @@ struct FUbiMatchInfo {
     INT unk_0;                             // 0x0
     INT GameMode;                          // 0x4
     INT LadderGame;                        // 0x8
-    INT unk_c;                             // 0xc
+    INT MapAmateur;                        // 0xc
     INT HostLevel;                         // 0x10
-    INT unk_14;                            // 0x14
-    BYTE unk_18[0x24 - 0x18];
+    INT GameState;                         // 0x14
+    INT bSpyAvailable;                     // 0x18
+    INT bSentryAvailable;                  // 0x1c
+    INT TimeRemaining;                     // 0x20
     ANSICHAR MapName[0x20];                // 0x24
     ANSICHAR MapPublicName[0x20];          // 0x44
     FUbiAddress LocalAddresses[3];         // 0x64
     FUbiAddress HostAddress;               // 0xac
-    INT unk_c4;                            // 0xc4
+    INT bPunkBuster;                       // 0xc4
     INT bLocked;                           // 0xc8
     signed char HostReliability;           // 0xcc: percent, or -1
     BYTE unk_cd[0xd0 - 0xcd];
     INT LevelRange;                        // 0xd0
-    INT unk_d4;                            // 0xd4
-    INT unk_d8;                            // 0xd8
-    INT unk_dc;                            // 0xdc
-    BYTE unk_e0[0xe8 - 0xe0];
+    INT bTutorMode;                        // 0xd4
+    INT bAlternateMode;                    // 0xd8
+    INT bDedicated;                        // 0xdc
+    INT bGamesInARow;                      // 0xe0
+    INT PlayerTime;                        // 0xe4
 };
 
 // What the client waits for.
@@ -236,13 +265,8 @@ struct FUbiRequest {
     INT Type;                      // EUbiRequest
     FLOAT Timeout;                 // when to stop waiting, or when to ask again
     union {                        // these are used differently by each type
-        struct {
-            INT unk_8;
-            INT unk_c;
-            INT unk_10;
-            INT unk_14;            // UBIREQ_Group: a buffer the request owns
-            INT unk_18;
-        };
+        FUbiGroupAnswer Group;
+        FUbiRoomAnswer Room;
         FUbiLadderAnswer Ladder;
         FUbiStandingAnswer Standing;
     };
@@ -250,31 +274,31 @@ struct FUbiRequest {
     void SetStandings(INT Query, INT Attempt, INT C, INT Ladder);
     void SetLadder(INT Query, TArray<FGsLadderInfo> *LadderInfos, INT Role, INT GameMode)
     {
-        unk_8 = (INT)LadderInfos;
-        unk_c = Query;
-        unk_10 = Role;
-        unk_14 = GameMode;
+        Ladder.Rows = (class FLadderRows *)LadderInfos;
+        Ladder.Query = Query;
+        Ladder.Role = Role;
+        Ladder.Ladder = GameMode;
     }
     void SetGroup(INT Query, INT Kind, const TArray<INT> &Data)
     {
-        unk_8 = Query;
-        unk_c = Kind;
-        unk_10 = 0;
-        unk_18 = Data.Num();
-        if (unk_18) {
-            INT Size = unk_18 * sizeof(INT);
-            unk_14 = (INT)GMalloc->Malloc(Size, L"GAMESERVICE");
-            appMemcpy((void *)unk_14, Data.Data, Size);
+        Group.Query = Query;
+        Group.Kind = Kind;
+        Group.Attempt = 0;
+        Group.DataCount = Data.Num();
+        if (Group.DataCount) {
+            INT Size = Group.DataCount * sizeof(INT);
+            Group.Data = (INT *)GMalloc->Malloc(Size, L"GAMESERVICE");
+            appMemcpy(Group.Data, Data.Data, Size);
         } else {
-            unk_14 = 0;
+            Group.Data = 0;
         }
     }
     ~FUbiRequest()
     {
-        if (Type == UBIREQ_Group && unk_14) {
-            GMalloc->Free((void *)unk_14);
-            unk_14 = 0;
-            unk_18 = 0;
+        if (Type == UBIREQ_Group && Group.Data) {
+            GMalloc->Free(Group.Data);
+            Group.Data = 0;
+            Group.DataCount = 0;
         }
     }
 };
@@ -447,8 +471,9 @@ public:
     virtual void StandingsAnswered(BYTE Result, INT Reason, INT Query);
 };
 
-// The client's base class. Its routines at RVA 0x23c900 to 0x23cde0 forward to the object at
-// 0x14; their names are not known.
+// The front object of the ubi.com library, which passes everything on to Implementation. The type
+// information of the program names it clGLClient, as ubi/gl_client.h does. The names of its
+// functions are ours.
 class FUbiClientBase : public FUbiEvents0, public FUbiEvents4, public FUbiEvents8,
                        public FUbiEventsC, public FUbiEvents10 {
 public:
@@ -466,42 +491,44 @@ public:
     INT UnkFunc_10b3c9a0(const ANSICHAR *Language);
     INT UnkFunc_10b3cab0(INT LobbyId);
     INT UnkFunc_10b3cc00(INT A, INT B);
-    INT UnkFunc_10b3cb10(INT A, INT B, INT C);
+    INT UnkFunc_10b3cb10(INT RoomId, INT LobbyId, INT Filter);
     INT UnkFunc_10b3cb40(INT Query);
     INT UnkFunc_10b3cb80(INT RoomId, INT LobbyId);
     INT UnkFunc_10b3cbd0(INT RoomId, INT LobbyId, INT C, INT D, INT E, INT F);
-    INT UnkFunc_10b3cd30(INT Query, INT *Ladder);
+    INT UnkFunc_10b3cd30(INT Query, INT *Size);
     INT UnkFunc_10b3cd40(INT Query, INT *Count);
-    INT UnkFunc_10b3cd50(INT Query, INT B);
+    INT UnkFunc_10b3cd50(INT Query, INT Row);
     INT UnkFunc_10b3cd60(INT Query);
     INT UnkFunc_10b3cd90(INT Query);
-    INT UnkFunc_10b3c900(INT A, INT B);
-    INT UnkFunc_10b3c9b0(INT A, INT B);
-    INT UnkFunc_10b3ca70(INT A, INT B);
+    INT UnkFunc_10b3c900(INT Milliseconds, INT Limit);
+    INT UnkFunc_10b3c9b0(INT Milliseconds, INT Limit);
+    INT UnkFunc_10b3ca70(INT Milliseconds, INT Limit);
     INT UnkFunc_10b3cac0(INT GroupId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Game,
                          INT Type, _WORD MaxPlayers, _WORD MaxVisitors, const void *Info,
                          INT InfoSize, INT K, INT L, const ANSICHAR *Password,
                          const ANSICHAR *Version, const ANSICHAR *GameVersion);
     INT UnkFunc_10b3cae0(INT GroupId, INT LobbyId, const ANSICHAR *Password, INT Flags);
-    INT UnkFunc_10b3caf0(INT GroupId, INT RoomId, const ANSICHAR *Password, INT D,
+    INT UnkFunc_10b3caf0(INT RoomId, INT LobbyId, const ANSICHAR *Password, INT D,
                          const ANSICHAR *GameVersion, INT Flags);
     INT UnkFunc_10b3cb00(INT GroupId, INT LobbyId);
-    INT UnkFunc_10b3cb30(INT GroupId, INT LobbyId);
+    INT UnkFunc_10b3cb30(INT RoomId, INT LobbyId);
     INT UnkFunc_10b3cb70();
-    INT UnkFunc_10b3cb90(INT GroupId, INT LobbyId);
-    INT UnkFunc_10b3cbc0(INT GroupId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Reason);
-    INT UnkFunc_10b3cbf0(INT GroupId, INT LobbyId);
+    INT UnkFunc_10b3cb90(INT RoomId, INT LobbyId);
+    INT UnkFunc_10b3cbc0(INT RoomId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Reason);
+    INT UnkFunc_10b3cbf0(INT RoomId, INT LobbyId);
     INT UnkFunc_10b3cc30(const void *Info, INT InfoSize);
     INT UnkFunc_10b3cc50(const ANSICHAR *Game);
-    INT UnkFunc_10b3cc80(INT A, INT B);
+    INT UnkFunc_10b3cc80(INT Milliseconds, INT Limit);
     INT UnkFunc_10b3cc90();
     INT UnkFunc_10b3cca0(const ANSICHAR *Game, INT B, INT Ladder);
     INT UnkFunc_10b3ccc0(const ANSICHAR **Names, INT Count);
     INT UnkFunc_10b3cd20(const ANSICHAR **Columns, INT Count);
-    INT UnkFunc_10b3c940(const ANSICHAR *Name, const ANSICHAR *Password, const ANSICHAR *Version, INT D);
+    INT UnkFunc_10b3c940(const ANSICHAR *Name, const ANSICHAR *Password, const ANSICHAR *Version,
+        INT D);
     INT UnkFunc_10b3c950(const ANSICHAR *Name);
     INT UnkFunc_10b3c990(const ANSICHAR *Version, const ANSICHAR *Name, const ANSICHAR *Password,
-                         const ANSICHAR *D, const ANSICHAR *E, const ANSICHAR *F, const ANSICHAR *G);
+                         const ANSICHAR *D, const ANSICHAR *E, const ANSICHAR *F,
+                             const ANSICHAR *G);
     void UnkFunc_10b3c9c0();
     INT UnkFunc_10b3c9e0(const ANSICHAR *Name, const ANSICHAR *B, INT C);
     INT UnkFunc_10b3c9f0(const ANSICHAR *Name);
@@ -509,14 +536,15 @@ public:
     INT UnkFunc_10b3ca20(const ANSICHAR *Name);
     INT UnkFunc_10b3ca60(const ANSICHAR *Name, const void *Data, INT Size);
     void UnkFunc_10b3caa0();
-    INT UnkFunc_10b3cb20(INT A, INT Lobby, INT C);
+    INT UnkFunc_10b3cb20(INT RoomId, INT LobbyId, INT C);
     INT UnkFunc_10b3cb50(const ANSICHAR *Name, INT Field, INT Value);
-    BYTE UnkFunc_10b3cb60(INT A, INT Lobby);
-    INT UnkFunc_10b3cba0(INT A, INT Lobby, INT C, INT D, INT E, INT F, INT G, const ANSICHAR *Password,
+    BYTE UnkFunc_10b3cb60(INT RoomId, INT LobbyId);
+    INT UnkFunc_10b3cba0(INT RoomId, INT LobbyId, INT C, INT D, INT E, INT F, INT G,
+        const ANSICHAR *Password,
                          const void *Info, INT InfoSize, INT K, INT L);
-    INT UnkFunc_10b3cbe0(INT A, INT Lobby);
-    INT UnkFunc_10b3cc10(INT A, INT Lobby, const ANSICHAR *Name, const ANSICHAR *D);
-    INT UnkFunc_10b3cc20(INT A, INT Lobby, const ANSICHAR *Name);
+    INT UnkFunc_10b3cbe0(INT RoomId, INT LobbyId);
+    INT UnkFunc_10b3cc10(INT RoomId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Reason);
+    INT UnkFunc_10b3cc20(INT RoomId, INT LobbyId, const ANSICHAR *Name);
     INT UnkFunc_10b3cc40(const ANSICHAR *Name);
     void UnkFunc_10b3cc70();
     INT UnkFunc_10b3ccb0(const ANSICHAR *Name, INT Count);
@@ -527,7 +555,7 @@ public:
     INT UnkFunc_10b3cdd0(INT A, void *Items, INT Count, void *Callback, void *Context, INT *Result);
     INT ReadQueryInt(INT Query, const ANSICHAR *Column, INT *Value);
     INT UnkFunc_10b3cd80(INT Query, const ANSICHAR *Column, ANSICHAR *Value);
-    INT UnkFunc_10b3cdc0(INT A, INT B);
+    INT UnkFunc_10b3cdc0(INT Milliseconds, INT Limit);
     bool UnkFunc_10b3c910(const ANSICHAR *Address, _WORD Port);
 
     void *Implementation;          // 0x14
@@ -536,6 +564,42 @@ public:
 struct sockaddr_in;
 class UNetConnection;
 class UNetDriver;
+
+// What the client is doing about a match.
+enum EUbiState {
+    UBISTATE_None,
+    UBISTATE_Joining,              // it asks for a room of another player's
+    UBISTATE_Creating,             // it asks for a room of its own
+    UBISTATE_Joined,               // it is in the room and travels to the host
+    UBISTATE_Hosting
+};
+
+// How far the client is with its servers.
+enum EUbiLogin {
+    LOGIN_None,
+    LOGIN_ToRouter,                // the thread tries the routers in turn
+    LOGIN_AtRouter,
+    LOGIN_ToServer,                // the thread tries the server the router named
+    LOGIN_AtServer,
+    LOGIN_LoggedOn
+};
+
+// Why the client logs on.
+enum ELogonPurpose {
+    LOGONFOR_Playing,
+    LOGONFOR_NewAccount,
+    LOGONFOR_NewPassword
+};
+
+// The lists whose changes the script is told about.
+enum EUbiList {
+    UBILIST_Lobbies,
+    UBILIST_Rooms,
+    UBILIST_Players,
+    UBILIST_Friends,
+    UBILIST_BlackList,
+    UBILIST_Max
+};
 
 class FUbiClient : public FUbiClientBase, public FUbiThread {
 public:
@@ -691,9 +755,15 @@ public:
                 return i;
         return -1;
     }
-    UBOOL IsLoggedOff() { return LoginState == 2; }
-    INT GetMode() { return unk_159c; }
-    UBOOL IsConnecting() { return LoginState == 1 || LoginState == 3; }
+    UBOOL IsLoggedOn() { return LoginState == LOGIN_LoggedOn; }
+    void SetLadder(INT Team, INT GameMode)
+    {
+        LadderGameMode = GameMode;
+        LadderTeam = Team;
+    }
+    UBOOL IsLoggedOff() { return LoginState == LOGIN_AtRouter; }
+    INT GetMode() { return LogonPurpose; }
+    UBOOL IsConnecting() { return LoginState == LOGIN_ToRouter || LoginState == LOGIN_ToServer; }
 
     void NotifyMatchEvent(BYTE Event);
     void ConnectionFailed();
@@ -724,8 +794,8 @@ public:
     }
     void StartLadderService()
     {
-        if (!bUnkService4)
-            bUnkService4 = UnkFunc_10b3cda0(UBI_GAME_NAME) >= 0;
+        if (!bAlgorithmService)
+            bAlgorithmService = UnkFunc_10b3cda0(UBI_GAME_NAME) >= 0;
     }
     INT GetLobbyGroup()
     {
@@ -733,31 +803,32 @@ public:
     }
 
     BYTE bThreadRunning;                   // 0x3c
-    BYTE bEvents[5];                       // 0x3d
+    BYTE bListChanged[UBILIST_Max];        // 0x3d: told to the script by the next Tick
     ANSICHAR ServerPassword[0x21];         // 0x42
     ANSICHAR GamePassword[0x11];           // 0x63
     ANSICHAR SavedPassword[0x11];          // 0x74
     BYTE unk_85[0x88 - 0x85];
     INT MaxPlayers;                        // 0x88
     INT MaxVisitors;                       // 0x8c
-    INT unk_90;                            // 0x90
+    INT CreatedRoomId;                     // 0x90
     BYTE unk_94[0x98 - 0x94];
-    INT unk_98;                            // 0x98
+    INT CreatedLobbyId;                    // 0x98
     BYTE unk_9c[0x4b4 - 0x9c];
-    BYTE unk_4b4;                          // 0x4b4
+    BYTE bMessageOfTheDayReceived;         // 0x4b4: the script has yet to be told
     BYTE bAuthIdPending;                   // 0x4b5
     BYTE unk_4b6;                          // 0x4b6
-    BYTE unk_4b7;                          // 0x4b7
-    BYTE unk_4b8;                          // 0x4b8
+    BYTE bJoinMatchAfterLobby;             // 0x4b7
+    BYTE bRoomLeft;                        // 0x4b8
     BYTE unk_4b9[0x4bc - 0x4b9];
     FUbiStats Stats;                       // 0x4bc
     FRoomList Rooms;                       // 0x504
     FRoomList FriendRooms;                 // 0x518
-    BYTE unk_52c;                          // 0x52c
-    BYTE unk_52d;                          // 0x52d
+    BYTE bJoinFriend;                      // 0x52c: the player follows a friend to Stats.FriendRoom
+    // 0x52d: the player accepts the invitation to Stats.InviteRoom
+    BYTE bJoinInvite;
     BYTE unk_52e[0x530 - 0x52e];
-    INT unk_530;                           // 0x530
-    INT unk_534;                           // 0x534
+    INT HostedRoomId;                      // 0x530
+    INT HostedLobbyId;                     // 0x534
     FUbiMatchInfo MatchInfo;               // 0x538
     UGameServiceSubsystem *Owner;          // 0x620
     INT bQueryingAddresses;                // 0x624
@@ -765,10 +836,10 @@ public:
         BYTE Services;                     // 0x628: one bit for each part of the library in use
         struct {
             BYTE bAddressService : 1;
-            BYTE bUnkService1 : 1;
-            BYTE bUnkService2 : 1;
-            BYTE bUnkService3 : 1;
-            BYTE bUnkService4 : 1;
+            BYTE bLobbyService : 1;
+            BYTE bFriendService : 1;
+            BYTE bLadderService : 1;
+            BYTE bAlgorithmService : 1;
         };
     };
     BYTE unk_629[0x62c - 0x629];
@@ -799,8 +870,8 @@ public:
     TArray<FUbiLobby> *NextLobbies;        // 0x80c
     TArray<FUbiLobby> LobbiesA;            // 0x810
     TArray<FUbiLobby> LobbiesB;            // 0x81c
-    INT unk_828;                           // 0x828
-    INT unk_82c;                           // 0x82c
+    INT bRefillLobbies;                    // 0x828: the next lobby begins a new list
+    INT bInRoom;                           // 0x82c
     INT CurrentLobby;                      // 0x830
     INT PreviousLobby;                     // 0x834
     INT WantedLobby;                       // 0x838
@@ -823,12 +894,12 @@ public:
     _WORD ThreadPort;                      // 0x14f4
     ANSICHAR ThreadAddress[0x81];          // 0x14f6
     BYTE unk_1577[0x1578 - 0x1577];
-    INT unk_1578;                          // 0x1578
-    INT State;                             // 0x157c
+    INT ConnectStartTime;                  // 0x1578: in seconds, 0 while nothing is under way
+    INT State;                             // 0x157c: EUbiState
     TArray<FUbiServer> Routers;            // 0x1580
-    TArray<FUbiServer> NATServers;            // 0x158c
-    INT LoginState;                        // 0x1598
-    INT unk_159c;                          // 0x159c
+    TArray<FUbiServer> NATServers;         // 0x158c
+    INT LoginState;                        // 0x1598: EUbiLogin
+    INT LogonPurpose;                      // 0x159c: ELogonPurpose
 };
 // FUbiClient::ClearLobbies
 inline void FUbiClient::ClearLobbies()

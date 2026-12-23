@@ -4,36 +4,9 @@
 #include "../../unreal_types.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
-
+#include "../core/containers.h"
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *, const TCHAR *);
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    INT Num() const { return ArrayNum; }
-};
-
-class FString : public TArray<TCHAR>
-{
-public:
-    FString() {}
-    ~FString();                                     // 0x48b0
-    FString &operator=(const FString &Other);       // 0x4800
-    FString operator+(const TCHAR *Str) const;      // 0x4990
-    FString operator+(const FString &Str) const;    // 0xca00
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
-};
 
 struct FFrame;
 typedef void (UObject::*Native)(FFrame &TheStack, void *Result);

@@ -15,6 +15,11 @@
 #include "../engine/engine_globals.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "draw_type.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -27,57 +32,10 @@ extern "C" double __cdecl sqrt(double);
 
 inline void *operator new(size_t, void *Mem) { return Mem; }
 
-enum EDrawType { DT_Mesh = 2 };
 enum ELightType { LT_Echelon = 0x16 };
 
 extern const TCHAR FArrayAddTag[];
 extern const TCHAR FArrayTag[];
-
-class FArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data) { GMalloc->Free(Data); Data = 0; }
-        ArrayMax = ArrayNum = 0;
-    }
-    INT Add(INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-    INT Num() const { return ArrayNum; }
-};
-
-template <class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    ~TArray() { Remove(0, ArrayNum); }
-    INT Add(INT n = 1) { return FArray::Add(n, sizeof(T)); }
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++) (&(*this)(i))->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-    T &operator()(INT i) { return ((T *)Data)[i]; }
-    INT GrowBy(INT Count)
-    {
-        INT Index = ArrayNum;
-        if ((ArrayNum += Count) > ArrayMax)
-        {
-            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
-            if (Data == 0)
-                Data = GMalloc->Malloc(ArrayMax * sizeof(T), FArrayAddTag);
-            else
-                Data = GMalloc->Realloc(Data, ArrayMax * sizeof(T), FArrayTag);
-        }
-        return Index;
-    }
-    INT AddUniqueItem(const T &Item);
-};
 
 template <class T> inline void *operator new(size_t, TArray<T> &Array)
 {
@@ -220,8 +178,9 @@ public:
 
 #include "../engine/client_types.h"
 #include "../render/projector_render_info.h"
+#include "../level/primitive.h"
+#include "../object/subsystem.h"
 
-class USubsystem : public UObject {};
 class URenderDevice : public USubsystem {
 public:
     BYTE unk_28[0x58 - 0x28];
@@ -265,17 +224,9 @@ public:
 
 class AActor;
 
-class UPrimitive : public UObject
-{
-public:
-    virtual void P22(); virtual void P23(); virtual void P24();
-    virtual FSphere GetRenderBoundingSphere(const AActor *Owner); // slot 25 (0x64)
-};
-
 class UMeshInstance : public UPrimitive
 {
 public:
-    virtual void M26(); virtual void M27(); virtual void M28(); virtual void M29();
     virtual void M30(); virtual void M31(); virtual void M32(); virtual void M33();
     virtual void M34(); virtual void M35(); virtual void M36(); virtual void M37();
     virtual void M38(); virtual void M39(); virtual void M40(); virtual void M41();
@@ -496,13 +447,28 @@ __declspec(noinline) void FLineBatcher::DrawLine(FVector P1, FVector P2, FColor 
 
 #include "../render/projector_render_info.inl"
 
+// Makes room for Count more items in line, where retail keeps other calls of FArray::Add.
+template <class T> inline INT GrowBy(TArray<T> &Array, INT Count)
+{
+    INT Index = Array.ArrayNum;
+    if ((Array.ArrayNum += Count) > Array.ArrayMax)
+    {
+        Array.ArrayMax = Array.ArrayNum + 3 * Array.ArrayNum / 8 + 32;
+        if (Array.Data == 0)
+            Array.Data = GMalloc->Malloc(Array.ArrayMax * sizeof(T), L"FArray::Add");
+        else
+            Array.Data = GMalloc->Realloc(Array.Data, Array.ArrayMax * sizeof(T), L"FArray");
+    }
+    return Index;
+}
+
 template <class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &Item)
 {
     INT Index;
     for (Index = 0; Index < Num(); Index++)
         if ((*this)(Index) == Item)
             return Index;
-    Index = GrowBy(1);
+    Index = GrowBy(*this, 1);
     (*this)(Index) = Item;
     return Index;
 }

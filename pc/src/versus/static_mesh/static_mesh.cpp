@@ -11,44 +11,13 @@
 #include "../core/memory_operators.h"
 #include "../object/object.h"
 #include "../object/object_destroy.h"
-
+#include "../core/containers.h"
+#include "../core/array_free.h"
+#include "../core/array_remove.h"
+#include "../level/primitive.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 inline void operator delete(void *, void *) {}
-
-class FArray
-{
-public:
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
-    {
-        if (Data)
-        {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayMax = 0;
-        ArrayNum = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize); // RVA 0x119c0
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template<class T> class TArray : public FArray
-{
-public:
-    TArray() {}
-    ~TArray();
-    void Remove(INT Index, INT Count = 1)
-    {
-        for (INT i = Index; i < Index + Count; i++)
-            (&((T *)Data)[i])->~T();
-        FArray::Remove(Index, Count, sizeof(T));
-    }
-};
 
 template<class T> TArray<T>::~TArray()
 {
@@ -103,7 +72,6 @@ struct UnnamedElement_def50 { ~UnnamedElement_def50(); INT Value; };
 // destructor 0x86750, both ordinary thiscall code outside this unit).
 struct UnnamedElement_86750 { BYTE unk_0[0xc]; };
 
-class FString;
 // Destructors compiled elsewhere as ordinary thiscall functions.
 // TArray<TCHAR>::~TArray is RVA 0xc4e0, TArray<FString>::~TArray RVA 0xc5f0,
 // TArray<UnnamedElement_86750>::~TArray RVA 0x86750.
@@ -111,19 +79,8 @@ extern template class TArray<TCHAR>;
 extern template class TArray<FString>;
 extern template class TArray<UnnamedElement_86750>;
 
-class FString : public TArray<TCHAR>
-{
-};
-
 // UObject (Core): only what the destructor touches.
 enum { INDEX_NONE = -1 };
-
-class UPrimitive : public UObject
-{
-public:
-    virtual ~UPrimitive(); // RVA 0x97350
-    BYTE unk_28[0x50 - 0x28];
-};
 
 // Owner interface notified when the resource below goes away (slot 17).
 class FUnnamedResourceOwner

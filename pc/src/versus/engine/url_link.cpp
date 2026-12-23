@@ -4,22 +4,7 @@
 // constructor is a FAKEMATCH: it only stands for retail's at RVA 0x133560: both take every argument on the stack.
 // Never a unit of its own.
 #include "../object/objects.h"
-
-enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
-
-class FURL {
-public:
-    FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type);
-    ~FURL();
-
-    FString Protocol;
-    FString Host;
-    INT Port;
-    FString Map;
-    TArray<FString> Op;
-    FString Portal;
-    INT Valid;
-};
+#include "url.h"
 
 __declspec(noinline) FURL::FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type)
     : Protocol(L"unreal"), Host(L""), Port(Type), Map(TextURL), Portal(L""), Valid(1)

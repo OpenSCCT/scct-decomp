@@ -23,45 +23,46 @@ public:
     }
 
     ~AccountClient();
+    void SetCallbacks( clLoginCB* InCallbacks );
     bool SetConnection( CConnection* InConnection, CMsgQueue* InMessages );
     bool ClearConnection();
     bool Open( const char* Address, unsigned short Port );
     bool OnRouterLost();
-    bool SendRequest66( const char* First, const char* Second, const char* Third, bool bFourth );
-    bool SendRequest4d( const char* Text );
-    bool SendRequest5d();
-    bool SendRequest13( const char* Text );
-    bool SendRequest62( const char* First, const char* Second, const char* Third,
-        const char* Fourth, const char* Fifth );
-    bool SendRequest01( const char* First, const char* Second, const char* Third,
-        const char* Fourth, const char* Fifth, const char* Sixth, const char* Seventh );
-    bool SendRequestde( const char* Text );
+    bool SendLogin( const char* Name, const char* Password, const char* Version, bool bFourth );
+    bool SendLoginWaitModule( const char* Name );
+    bool SendJoinWaitModule();
+    bool SendPlayerInfo( const char* Name );
+    bool SendModifyUser( const char* Password, const char* First, const char* Second,
+        const char* Third, const char* Fourth );
+    bool SendNewUserRequest( const char* Version, const char* Name, const char* Password,
+        const char* First, const char* Second, const char* Third, const char* Fourth );
+    bool SendMessageOfTheDay( const char* Language );
 
     // ReadReply<number>: reads the reply to a request, ReadMessage<number> a message that comes
     // on its own.
-    bool ReadReply01( unsigned char* Result, int* Error );
-    bool ReadReply13( unsigned char* Result, char* First, char* Second, char* Third, char* Fourth,
-        char* Fifth, char* Name, char* Last, int* Error );
-    bool ReadReply4d( unsigned char* Result, int* Error );
-    bool ReadReply5d( unsigned char* Result, char* Text, int* Number, int* Error );
-    bool ReadReply62( unsigned char* Result, int* Error );
-    bool ReadReply66( unsigned char* Result, int* Error );
-    bool ReadReplyde( unsigned char* Result, char* First, char* Second, int* Error );
-    bool ReadMessageb5( int* Number, char* Text );
+    bool ReadNewUserRequest( unsigned char* Result, int* Error );
+    bool ReadPlayerInfo( unsigned char* Result, char* First, char* Second, char* Third,
+        char* Fourth, char* Fifth, char* PlayerName, char* Last, int* Error );
+    bool ReadLoginWaitModule( unsigned char* Result, int* Error );
+    bool ReadJoinWaitModule( unsigned char* Result, char* Address, int* Number, int* Error );
+    bool ReadModifyUser( unsigned char* Result, int* Error );
+    bool ReadLogin( unsigned char* Result, int* Error );
+    bool ReadMessageOfTheDay( unsigned char* Result, char* UbiText, char* GameText, int* Error );
+    bool ReadSystemPage( int* Number, char* Text );
 
     // OnMessage<number>: hands a message of one type to the callbacks.
-    bool OnMessage01();
-    bool OnMessage13();
-    bool OnMessage4d();
-    bool OnMessage5d();
-    bool OnMessage62();
-    bool OnMessage66();
-    bool OnMessageb5();
-    bool OnMessagede();
+    bool OnNewUserRequest();
+    bool OnPlayerInfo();
+    bool OnLoginWaitModule();
+    bool OnJoinWaitModule();
+    bool OnModifyUser();
+    bool OnLogin();
+    bool OnSystemPage();
+    bool OnMessageOfTheDay();
 
 private:
     // TakeMessage: replaces the held message by the next one of a type.
-    void TakeMessage( unsigned short Type );
+    void TakeMessage( int Type );
     void CopyText( char* Target, const char* Source );
     bool ReadResult( unsigned char Type, unsigned char* Result, int* Error );
 

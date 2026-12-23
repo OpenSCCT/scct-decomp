@@ -2,6 +2,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "config_cache.h"
+#include "containers.h"
 
 extern "C" {
 void *__cdecl _alloca(unsigned int Size);
@@ -28,27 +29,6 @@ inline TCHAR *winToUNICODE(TCHAR *Dest, const ANSICHAR *Source, INT Count)
     (TCHAR *)appAlloca(winGetSizeUNICODE(Text) * sizeof(TCHAR)), Text, winGetSizeUNICODE(Text))
 
 ANSICHAR *appToAnsi(const TCHAR *Text, ANSICHAR *Buffer);
-
-class FArray {
-public:
-    INT Num() const { return ArrayNum; }
-
-    void *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-};
-
-template <class T> class TArray : public FArray {
-public:
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-};
-
-class FString : public TArray<TCHAR> {
-public:
-    FString(const TCHAR *In);
-    ~FString();
-    const TCHAR *operator*() const { return Num() ? static_cast<const TCHAR *>(Data) : L""; }
-};
 
 template <class TK, class TI> class TMapBase {
 public:

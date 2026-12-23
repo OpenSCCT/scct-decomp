@@ -2,7 +2,8 @@
 
 #include "lobby_servers.h"
 
-typedef _STL::map<int, LobbyServerAddress, _STL::less<int>, ExtAlloc::Allocator<UbiAddressMap::value_type> >
+typedef _STL::map<int, LobbyServerAddress, _STL::less<int>,
+    ExtAlloc::Allocator<UbiAddressMap::value_type> >
     UbiAddressMapBase;
 typedef _STL::_Rb_tree_node<UbiAddressMap::value_type>* UbiAddressNode;
 
@@ -23,8 +24,8 @@ namespace _STL {
     }
 }
 
-// SendToAllServers: sends a lobby message to every connected server. Its unit is recorded
-// elsewhere; it is repeated here because the compiler treats the first function that destroys a
+// SendToAllServers: sends a lobby message to every connected server. It is repeated from
+// lobby_connection.cpp because the compiler treats the first function that destroys a
 // list of data differently from those that follow it.
 bool CLobbySrvConnectionList::SendToAllServers( int Type, int Priority, clDataList Data )
 {
@@ -32,7 +33,7 @@ bool CLobbySrvConnectionList::SendToAllServers( int Type, int Priority, clDataLi
 
     Message.Add( Type );
     Message.Add( Data );
-    return SendToAll( MESSAGE_LOBBY_SERVER, Priority, &Message );
+    return SendToAll( MESSAGE_LOBBY, Priority, &Message );
 }
 
 // RemoveServer: tells the game that every room of a server has left it, that the server is
@@ -53,18 +54,18 @@ bool CLobbySrvConnectionList::RemoveServer( int ServerId )
     for ( User = ( *Found ).second.Users.begin(); User != ( *Found ).second.Users.end(); User++ ) {
         Values.Add( *User );
         Values.Add( ServerId );
-        Message.Add( 0x37 );
+        Message.Add( LOBBY_GROUP_REMOVED );
         Message.Add( Values );
-        AddMessage( WaitsForGame, *User, ServerId, MESSAGE_LOBBY_SERVER, 0, Message );
+        AddMessage( WaitsForGame, *User, ServerId, MESSAGE_LOBBY, 0, Message );
         Values.RemoveAll();
         Message.RemoveAll();
     }
     ( *Found ).second.Users.clear();
     if ( IsClosing( ServerId ) ) {
         Values.Add( ServerId );
-        Message.Add( 0x12 );
+        Message.Add( LOBBY_SERVER_LEFT );
         Message.Add( Values );
-        AddMessage( WaitsForGame, 0, ServerId, MESSAGE_LOBBY_SERVER, 0, Message );
+        AddMessage( WaitsForGame, 0, ServerId, MESSAGE_LOBBY, 0, Message );
         Disconnect( ServerId );
     }
     Values.RemoveAll();
@@ -72,9 +73,9 @@ bool CLobbySrvConnectionList::RemoveServer( int ServerId )
     Addresses.erase( Found );
     if ( Addresses.size() == 0 ) {
         Values.Add( ServerId );
-        Message.Add( 0x2b );
+        Message.Add( LOBBY_LAST_SERVER_LEFT );
         Message.Add( Values );
-        AddMessage( WaitsForGame, 0, 0, MESSAGE_LOBBY_SERVER, 0, Message );
+        AddMessage( WaitsForGame, 0, 0, MESSAGE_LOBBY, 0, Message );
     }
     return true;
 }
