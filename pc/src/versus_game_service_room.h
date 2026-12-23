@@ -33,22 +33,26 @@ struct FRoomInfo {
     INT MaxPlayers;                        // 0x10
     DWORD Flags;                           // 0x14
     INT Ping;                              // 0x18: milliseconds, or ROOM_PING_UNKNOWN
-    BYTE unk_1c[0x20 - 0x1c];
-    INT unk_20;                            // 0x20
-    BYTE unk_24[0x2c - 0x24];
+    INT GameMode;                          // 0x1c: 4 is the first one
+    INT LadderGame;                        // 0x20
+    INT unk_24;                            // 0x24
+    INT HostLevel;                         // 0x28
     INT unk_2c;                            // 0x2c
     BYTE unk_30[0x3c - 0x30];
-    ANSICHAR MapName[0x40];                // 0x3c
+    ANSICHAR MapName[0x20];                // 0x3c
+    ANSICHAR MapPublicName[0x20];          // 0x5c
     FUbiAddress LocalAddresses[3];         // 0x7c
     FUbiAddress HostAddress;               // 0xc4
-    BYTE unk_dc[0xe0 - 0xdc];
+    INT unk_dc;                            // 0xdc
     INT bLocked;                           // 0xe0
     signed char Reliability;               // 0xe4: percent, or -1
     BYTE unk_e5[0xe8 - 0xe5];
-    INT Quality;                           // 0xe8: percent
-    BYTE unk_ec[0xf4 - 0xec];
+    INT LevelRange;                        // 0xe8: how far a player may be from HostLevel
+    INT unk_ec;                            // 0xec
+    INT unk_f0;                            // 0xf0
     INT bDedicated;                        // 0xf4: the host takes a place without playing
-    BYTE unk_f8[0x100 - 0xf8];
+    INT unk_f8;                            // 0xf8
+    INT PlayerTime;                        // 0xfc
     TCHAR Name[0x21];                      // 0x100
     TCHAR HostName[0x21];                  // 0x142
     TCHAR AddressText[0x81];               // 0x184

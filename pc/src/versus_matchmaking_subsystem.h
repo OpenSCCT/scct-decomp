@@ -168,7 +168,7 @@ public:
     virtual UBOOL HasReceivedRequestFrom(INT FriendIndex);
     virtual UBOOL HasSentRequestTo(INT FriendIndex);
     virtual FString GetFriendGameTitle(INT Index);
-    virtual void VirtualSlot169();
+    virtual void VirtualSlot169(INT A, INT B, FString C);
     virtual void PlayerKickOut(const TCHAR *Name);
     virtual void PlayerKickBan(const TCHAR *Name);
     virtual INT GetInviteCount();
@@ -202,7 +202,10 @@ public:
     virtual void VirtualSlot199();
     virtual void VirtualSlot200();
     virtual void VirtualSlot201();
-    virtual void VirtualSlot202();
+    virtual void VirtualSlot202(FString A, INT B, INT C, INT D);
+    virtual void VirtualSlot203(INT A, INT B);
+    virtual void VirtualSlot204(FString A, INT B, INT C, INT D);
+    virtual void VirtualSlot205();
 
     static UClass PrivateStaticClass;
 

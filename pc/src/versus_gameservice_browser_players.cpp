@@ -3,7 +3,9 @@
 // The function name is ours: versus_ase_server_reply.cpp calls it for the players' part of its
 // answer. The names of the replicated classes and members are those of the script packages.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
+#include "versus_gameservice_subsystem.h"
 
 extern "C" __declspec(dllimport) DOUBLE __cdecl floor(DOUBLE Value);
 
@@ -36,6 +38,13 @@ public:
     DWORD bAdmin : 1;
     DWORD bIsSpectator : 1;
     DWORD bOnlySpectator : 1;
+};
+
+// Engine.GameReplicationInfo
+class AGameReplicationInfo {
+public:
+    BYTE unk_0[0x3ac];
+    TArray<APlayerReplicationInfo *> PRIArray;     // 0x3ac
 };
 
 extern FUbiClient *GSocketClient;          // 0x10c9224c

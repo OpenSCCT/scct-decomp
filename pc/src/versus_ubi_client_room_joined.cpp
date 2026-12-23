@@ -1,8 +1,10 @@
 // versus_ubi_client_room_joined.cpp -- the answer to the ubi.com client's wish to join a room
 //
 // Class, method and constant names are ours. The events are numbered: nothing names them.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
 #include "versus_array_iterator.h"
+#include "versus_gameservice_subsystem.h"
 
 // FUbiClient::JoinRoomAnswered
 void FUbiClient::JoinRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId)

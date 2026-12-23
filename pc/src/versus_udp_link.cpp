@@ -193,6 +193,16 @@ void AUdpLink::execReadBinary(FFrame &Stack, RESULT_DECL)
         *(INT *)Result = 0;
 }
 
+// AUdpLink::execGetPlateForm: 1, or -1 for a link that hides its platform.
+void AUdpLink::execGetPlateForm(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+    if (debugUseAnonymousPlateform)
+        *(INT *)Result = -1;
+    else
+        *(INT *)Result = 1;
+}
+
 // Scaffolding for the link, not part of the unit.
 void Driver_UdpLink(AUdpLink *Link, Native *Natives, DWORD *Data, const FString &Text)
 {

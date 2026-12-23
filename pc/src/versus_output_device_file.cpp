@@ -28,17 +28,7 @@ extern UBOOL GInCriticalLog;                // the function's own guard
 // Event 0x245 goes to the window's title, not to the file.
 enum { FILEWRITE_Flags = 0x28, FILEWRITE_Append = 0x10 };
 
-// The class is not named in the program.
-class FOutputDeviceFile : public FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *Data, EName Event);
-    virtual void Flush();
-
-    FArchive *LogAr;
-    TCHAR Filename[1024];
-    UBOOL Opened;
-    UBOOL Dead;
-};
+#include "versus_core_output_device_file.h"
 
 inline const TCHAR *SafeString(EName Event)
 {

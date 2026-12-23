@@ -2,6 +2,7 @@
 //
 // Class and method names are ours.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 
 #define GAME_VERSION 167
@@ -42,10 +43,10 @@ void FUbiClient::LeaveRoom()
 void FUbiClient::CreateRoom()
 {
     ANSICHAR Version[0x21];
-    unk_5fc = 0;
+    MatchInfo.unk_c4 = 0;
     _itoa(GAME_VERSION, Version, 10);
     UnkFunc_10b3cac0(GetLobbyGroup(), GetLobbyId(), ServerPassword, UBI_GAME_NAME, 5, MaxPlayers,
-        MaxVisitors, MatchInfo, 0xe8, 0, 0, GamePassword, "1.0", Version);
+        MaxVisitors, &MatchInfo, sizeof(MatchInfo), 0, 0, GamePassword, "1.0", Version);
 }
 
 // FUbiClient::FindLobby: the place in the list of the lobby with these two numbers, or -1.

@@ -2,9 +2,11 @@
 //
 // The packets go around the engine's connections. Names are ours.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 #include "versus_ubi_globals.h"
 #include "versus_windows_sockets.h"
+#include "versus_gameservice_subsystem.h"
 
 typedef unsigned int SOCKET;
 

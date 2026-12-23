@@ -2,17 +2,20 @@
 //
 // Link context only, never a unit of its own. UGameServiceSubsystem's exception clean-up calls
 // these destructors, and the link picks how they take the array from their bodies. They are
-// recorded at 0x170550, 0x170640 and 0x1706e0. Only the element sizes matter here.
+// recorded at 0x170550, 0x170640 and 0x1706e0.
 #include "versus_build.h"
 #include "versus_owning_arrays.h"
 
-struct FGameServiceAccount {
-    ~FGameServiceAccount();
-    BYTE unk_0[0x1c];
+// A dynamic string; its destructor is a function of its own.
+class FString : public FArray {
+public:
+    ~FString();
 };
-struct FGameServiceMatch { BYTE unk_0[0x414]; };
-struct FGameServiceResult { BYTE unk_0[0x44]; };
 
-template class TArray<FGameServiceAccount>;
-template class TArray<FGameServiceMatch>;
+#include "versus_ubi_account.h"
+#include "versus_gameservice_result.h"
+#include "versus_game_service_room.h"
+
+template class TArray<FUbiAccount>;
+template class TArray<FRoomInfo>;
 template class TArray<FGameServiceResult>;

@@ -2,7 +2,9 @@
 //
 // Class, method and constant names are ours. The events and the service's reasons are numbers:
 // nothing names them.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
+#include "versus_gameservice_subsystem.h"
 
 // FString::Empty: frees the text. The body follows the unit versus-fstring-empty.
 inline void FString::Empty()

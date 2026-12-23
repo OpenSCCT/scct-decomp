@@ -4,7 +4,9 @@
 // port the packet came from. The room's host and the players then send each other packets, which
 // keeps those addresses open in their routers. Class, method and variable names are ours.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_addresses.h"
+#include "versus_gameservice_subsystem.h"
 
 // FUbiClient::NotifyOnLineEvent
 void FUbiClient::NotifyOnLineEvent(INT Event)
@@ -85,7 +87,7 @@ void FUbiClient::AddressAnswered(BYTE Handle, INT Result, const INT *Slot,
     NumQueries--;
     FUbiAddress *Answer;
     if (State == 2)
-        Answer = &HostAddress;
+        Answer = &MatchInfo.HostAddress;
     else
         Answer = &QueriedAddresses[Index];
     if (Result >= 0) {

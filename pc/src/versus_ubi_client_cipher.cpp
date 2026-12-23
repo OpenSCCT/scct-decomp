@@ -3,9 +3,11 @@
 // The cipher is the public RC4 stream cipher; its key is the first four letters of a fixed text.
 // The section and key names are the file's. Class and method names are ours.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 #include "versus_core_config_cache.h"
 #include "versus_ubi_globals.h"
+#include "versus_gameservice_subsystem.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 

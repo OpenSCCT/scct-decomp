@@ -6,18 +6,7 @@
 extern "C" double log(double Value);
 extern "C" __declspec(dllimport) void __stdcall Sleep(DWORD Milliseconds);
 
-// FAKEMATCH: the original is FSoundDevice::SetVolume, which the link inlined into the function
-// below. The recorded copy that other callers use is linked in too, so this one needs a name.
-inline void SetSourceVolume(FSoundSource *Source, FLOAT Volume)
-{
-    IDirectSoundBuffer *Buffer = Source->Buffer;
-    INT Level = (INT)(868.589f * log(Volume));
-    if (Level < DSBVOLUME_MIN)
-        Level = DSBVOLUME_MIN;
-    else if (Level > DSBVOLUME_MAX)
-        Level = DSBVOLUME_MAX;
-    Buffer->SetVolume(Level);
-}
+#include "versus_sound_device_source_levels.inl"
 
 // UUNIAudioSubsystem::FadeOutAndStop
 void UUNIAudioSubsystem::FadeOutAndStop()
@@ -32,9 +21,9 @@ void UUNIAudioSubsystem::FadeOutAndStop()
         for (INT i = 0; i < Device.Sources.Num(); i++) {
             if (Device.Sources(i).SlotId) {
                 if (Device.Sources(i).Flags & SOURCE_Music)
-                    SetSourceVolume(&Device.Sources(i), MusicVolume);
+                    Device.SetVolume(&Device.Sources(i), MusicVolume);
                 else
-                    SetSourceVolume(&Device.Sources(i),
+                    Device.SetVolume(&Device.Sources(i),
                                      Clamp(Device.Sources(i).Volume * SoundVolume
                                            / StartSoundVolume, MIN_VOLUME, MAX_VOLUME));
             }

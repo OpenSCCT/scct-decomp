@@ -46,6 +46,13 @@ UBOOL APawn::IsNetRelevantFor(APlayerController *RealViewer, AActor *Viewer,
     }
 }
 
+// APlayerController::IsNetRelevantFor: a controller matters to its own player alone.
+UBOOL APlayerController::IsNetRelevantFor(APlayerController *RealViewer, AActor *Viewer,
+                                          const FVector &SrcLocation)
+{
+    return this == RealViewer;
+}
+
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
 void Driver_PawnNetRelevant(APawn *Pawn, APlayerController *RealViewer, AActor *Viewer,

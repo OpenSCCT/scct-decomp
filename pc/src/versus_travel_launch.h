@@ -25,13 +25,6 @@ UObject *StaticAllocateObject(UClass *ObjectClass, UObject *InOuter, FName InNam
                               UObject *Template, FOutputDevice *Error, UObject *Ptr,
                               UObject *SubobjectRoot);
 
-// FAKEMATCH: the comparison is a member of FString itself (0x92bf0); the shared header's FString does
-// not declare it.
-class FComparedString : public FString {
-public:
-    UBOOL operator!=(const FString &Other) const;
-};
-
 // A game address: protocol, host, port, map and options.
 class FURL {
 public:

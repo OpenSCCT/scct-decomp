@@ -1,6 +1,5 @@
 // versus_gameservice_array_destructors.cpp -- destructors of the game service subsystem's members
 //
-// Only the size of an array's element is known, from the FArray::Remove call its array makes.
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
@@ -32,35 +31,24 @@ public:
     ~FString();
 };
 
-// A saved account.
-struct FGameServiceAccount {
-    FString Name;
-    FString Password;
-    _WORD   Flags;
+#include "versus_ubi_account.h"
+#include "versus_gameservice_result.h"
+#include "versus_game_service_room.h"
 
-    ~FGameServiceAccount();
-};
-
-// FGameServiceAccount::~FGameServiceAccount
-FGameServiceAccount::~FGameServiceAccount()
-{
-}
-
-struct FServiceRecord_44 { BYTE unk_0[0x44]; };
-struct FServiceRecord_414 { BYTE unk_0[0x414]; };
-
-template class TArray<FServiceRecord_44>;
-template class TArray<FServiceRecord_414>;
+template class TArray<FGameServiceResult>;
+template class TArray<FRoomInfo>;
 
 struct FServiceMembers {
-    TArray<FServiceRecord_44>  A;
-    TArray<FServiceRecord_414> B;
-    FGameServiceAccount        C;
+    TArray<FGameServiceResult>  A;
+    TArray<FRoomInfo>          B;
 };
 
 // Scaffolding for the link, not part of the unit.
-void Driver_ServiceMembers(FServiceMembers *First, FServiceMembers *Second)
+void Driver_ServiceMembers(FServiceMembers *First, FServiceMembers *Second, FUbiAccount *Accounts,
+                           INT NumAccounts)
 {
+    for (INT i = 0; i < NumAccounts; i++)
+        (&Accounts[i])->~FUbiAccount();
     First->~FServiceMembers();
     Second->~FServiceMembers();
 }

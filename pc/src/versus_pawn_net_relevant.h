@@ -169,6 +169,9 @@ public:
 
 // Engine.PlayerController; none of its members is used here.
 class APlayerController : public AActor {
+public:
+    virtual UBOOL IsNetRelevantFor(APlayerController *RealViewer, AActor *Viewer,
+                                   const FVector &SrcLocation);
 };
 
 // The class sizes the packages record.

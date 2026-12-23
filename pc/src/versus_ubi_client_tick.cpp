@@ -2,7 +2,9 @@
 //
 // Class, method and constant names are ours.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
+#include "versus_gameservice_subsystem.h"
 
 // Milliseconds the library may take.
 #define UBI_TICK_TIME 500

@@ -11,12 +11,12 @@ void UGameServiceSubsystem::StartMatch(AGameReplicationInfo *GRI)
         APlayerReplicationInfo *PRI = GRI->PRIArray(i);
         if (!PRI->bOnlySpectator) {
             PlayerCount++;
-            if (Client->unk_157c == UBI_LADDER_MATCH)
+            if (Client->State == UBI_LADDER_MATCH)
                 SetPlayerGadgets(PRI);
         }
     }
-    if (Client->unk_157c == UBI_LADDER_MATCH) {
-        Client->UnkFunc_10b3cb20(Client->unk_83c, Client->GetLobbyId(), 0);
+    if (Client->State == UBI_LADDER_MATCH) {
+        Client->UnkFunc_10b3cb20(Client->Room.GroupId, Client->GetLobbyId(), 0);
         if (PlayerCount > 1)
             SendLadderStats();
     }

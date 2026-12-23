@@ -25,7 +25,7 @@ void UGameServiceSubsystem::AddResult(APlayerReplicationInfo *PRI, BYTE bLeft)
 // UGameServiceSubsystem::NotifyPlayerDisconnection
 void UGameServiceSubsystem::NotifyPlayerDisconnection(APlayerReplicationInfo *PRI)
 {
-    if (Client->unk_c4c) {
+    if (Client->Room.unk_410) {
         if (!PRI->bOnlySpectator) {
             AddResult(PRI, 1);
             if (GameInfo && Results.Num() == 1)
@@ -51,7 +51,7 @@ void UGameServiceSubsystem::SendMatchStats(const ANSICHAR *Name)
     Client->UnkFunc_10b3cb50(Name, 4, Map.D);
     Client->UnkFunc_10b3cb50(Name, 15, 0);
     Client->UnkFunc_10b3cb50(Name, 16, 0);
-    Client->UnkFunc_10b3cb50(Name, 18, Client->unk_85c && PlayerCount == 4);
+    Client->UnkFunc_10b3cb50(Name, 18, Client->Room.LadderGame && PlayerCount == 4);
 }
 
 // Scaffolding for the link, not part of the unit.

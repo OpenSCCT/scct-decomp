@@ -1,7 +1,9 @@
 // versus_ubi_client_room_found.cpp -- the service describes a room to the ubi.com client
 //
 // Class, method and constant names are ours. The events are numbered: nothing names them.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
+#include "versus_gameservice_subsystem.h"
 
 #define ROOM_NAME_LENGTH 0x21
 #define ROOM_ADDRESS_LENGTH 0x81
@@ -42,8 +44,8 @@ void FUbiClient::RoomFound(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId,
         Node->RoomId = Stats.unk_8[2];
         Node->GroupId = Stats.unk_8[0];
         appStrncpy(Node->Name, appFromAnsi(Name, 0), ROOM_NAME_LENGTH);
-        Owner->Rooms.Reset();
-        Owner->Rooms.AddItem(*Node);
+        Owner->Matches.Reset();
+        Owner->Matches.AddItem(*Node);
         Owner->NotifyOnLineEvent(0x20);
     } else if (Stats.unk_38[0] == RoomId && Stats.unk_38[2] == LobbyId) {
         FriendRooms.Init();
@@ -68,8 +70,8 @@ void FUbiClient::RoomFound(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId,
         Node->RoomId = Stats.unk_38[2];
         Node->GroupId = Stats.unk_38[0];
         appStrncpy(Node->Name, appFromAnsi(Name, 0), ROOM_NAME_LENGTH);
-        Owner->Rooms.Reset();
-        Owner->Rooms.AddItem(*Node);
+        Owner->Matches.Reset();
+        Owner->Matches.AddItem(*Node);
         Owner->NotifyOnLineEvent(0x6a);
     }
     INT Lobby = FindLobby(LobbyId, GroupId);

@@ -13,7 +13,7 @@ void UGameServiceSubsystem::MatchFinished(AGameReplicationInfo *GRI)
     }
     INT Sent = 0;
     if (GameInfo && PlayerCount > 1) {
-        if (Client->unk_157c == UBI_LADDER_MATCH) {
+        if (Client->State == UBI_LADDER_MATCH) {
             SendSession();
             SendObjectives();
         }

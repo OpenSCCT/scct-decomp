@@ -1,5 +1,4 @@
 // versus_strategic_map_position.cpp -- where the player stands on the strategic map
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_strategic_map_layout.h"
 #include "versus_core_math.h"
 

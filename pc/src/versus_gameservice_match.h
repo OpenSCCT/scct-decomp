@@ -102,7 +102,7 @@ public:
     }
 };
 
-enum { UBI_LADDER_MATCH = 4 };                   // FGameServiceClient::unk_157c
+enum { UBI_LADDER_MATCH = 4 };                   // FUbiClient::State
 
 // A time no match reaches.
 extern const FLOAT GNever;                       // 0x10bff190: 1e30
@@ -122,7 +122,6 @@ struct UMapFile {
     BYTE     unk_0[0x50];
     FMapGuid Guid;                               // 0x50
 };
-
 
 // UClass with the number that says which classes it is made from; see versus_class_primes.h.
 class UPrimeClass : public UStruct {

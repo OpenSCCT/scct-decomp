@@ -2,6 +2,7 @@
 //
 // Class, method and variable names are ours.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_addresses.h"
 
 // Ticks until a player's next packet to the host.
@@ -27,9 +28,9 @@ void FUbiClient::TickAddressQueries()
                     ANSICHAR Netmask[0x81];
                     if (!UnkFunc_10b6eae0(Address, Netmask, 1, 0))
                         UnkFunc_10b6eae0(Address, Netmask, 0, 0);
-                    HostAddress.Port = GListenPort;
-                    HostAddress.Address = inet_addr(Address);
-                    strcpy(HostAddress.Text, Address);
+                    MatchInfo.HostAddress.Port = GListenPort;
+                    MatchInfo.HostAddress.Address = inet_addr(Address);
+                    strcpy(MatchInfo.HostAddress.Text, Address);
                     JoinLobbyToHost(WantedLobby);
                 } else if (State == 1) {
                     if (!AuthorizeCDKey(0)) {

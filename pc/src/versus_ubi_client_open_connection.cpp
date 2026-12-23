@@ -1,8 +1,7 @@
 // versus_ubi_client_open_connection.cpp -- the ubi.com client's own network driver
 //
 // The address queries leave through this driver's socket until the game has a driver of its own.
-// The client's class is laid out in versus_ubi_client.h, whose engine declarations cannot be
-// combined with those of versus_core_objects.h. Class and member names of the client are ours.
+// Class and member names of the client are ours.
 #include "versus_core_objects.h"
 
 enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
@@ -50,13 +49,7 @@ public:
     static UClass PrivateStaticClass;
 };
 
-class FUbiClient {
-public:
-    BYTE OpenConnection(const TCHAR *Address, _WORD Port);
-
-    BYTE unk_0[0x730];
-    UNetDriver *AddressDriver;
-};
+#include "versus_ubi_client.h"
 
 // FUbiClient::OpenConnection: replaces the driver by one for this address.
 BYTE FUbiClient::OpenConnection(const TCHAR *Address, _WORD Port)

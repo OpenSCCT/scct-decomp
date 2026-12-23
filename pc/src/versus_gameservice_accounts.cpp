@@ -4,19 +4,19 @@
 
 enum { LANMODE_None = 0, LANMODE_Online = 3 };
 
-// TArray<FGameServiceAccount>::Remove: the accounts have strings to free.
-template<> void TArray<FGameServiceAccount>::Remove(INT Index, INT Count)
+// TArray<FUbiAccount>::Remove: the accounts have strings to free.
+template<> void TArray<FUbiAccount>::Remove(INT Index, INT Count)
 {
     for (INT i = Index; i < Index + Count; i++)
-        (*this)(i).~FGameServiceAccount();
-    FArray::Remove(Index, Count, sizeof(FGameServiceAccount));
+        (*this)(i).~FUbiAccount();
+    FArray::Remove(Index, Count, sizeof(FUbiAccount));
 }
 
 // UGameServiceSubsystem::OnlineStart
 void UGameServiceSubsystem::OnlineStart()
 {
     if (!Client) {
-        Client = new FGameServiceClient(this);
+        Client = new FUbiClient(this);
         unk_44 = -1;
     }
     lan_mode = LANMODE_Online;
@@ -31,7 +31,7 @@ void UGameServiceSubsystem::OnlineStop()
         } else if (unk_98 == 1) {
             unk_9c = 1;
         } else {
-            Client->Delete(1);
+            delete Client;
             Client = 0;
             lan_mode = LANMODE_None;
             unk_9c = 0;
@@ -46,9 +46,9 @@ void UGameServiceSubsystem::Logout(INT bSilent)
     PlayerCount = 0;
     unk_44 = -1;
     Matches.ArrayNum = 0;
-    unk_58.Empty();
-    unk_64.Empty();
-    unk_70.Empty();
+    TravelOptions.Empty();
+    NewName.Empty();
+    NewPassword.Empty();
     Client->Pinger.RemoveAllRooms();
     unk_94 = 0;
     Client->Reset();
@@ -88,12 +88,11 @@ void Driver_Accounts(UGameServiceSubsystem *Service, FString *Text, INT Index)
 INT *GAccountsLinkLanMode = &lan_mode;
 
 // What the client's login functions refer to, so that this link has the same externals as theirs.
-struct ubi_cdkey_socket;
-extern "C" INT __stdcall UnkFunc_10b6a6a0(ubi_cdkey_socket *Socket, INT Port, const ANSICHAR *Name,
+extern "C" INT __stdcall UnkFunc_10b6a6a0(FUbiServer *Socket, INT Port, const ANSICHAR *Name,
                                           const ANSICHAR *Game, const ANSICHAR *Version, INT F);
 extern const ANSICHAR *GGameName;
 extern const ANSICHAR *GGameVersion;
-void AccountsLinkReferences(TArray<ubi_cdkey_socket> *Sockets)
+void AccountsLinkReferences(TArray<FUbiServer> *Sockets)
 {
     UnkFunc_10b6a6a0(0, 0, GGameName, GGameName, GGameVersion, 0);
     Sockets->~TArray();

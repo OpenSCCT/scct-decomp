@@ -1,14 +1,14 @@
 // versus_gameservice_text.cpp -- names and messages of the ubi.com client that the menus show
 #include "versus_gameservice.h"
 
-// FGameServiceClient::GetLobbyName
-FString FGameServiceClient::GetLobbyName(INT Index)
+// FUbiClient::GetLobbyName
+FString FUbiClient::GetLobbyName(INT Index)
 {
     return FString((*Lobbies)(Index).Name);
 }
 
-// FGameServiceClient::GetUbiMOTD: every line break becomes a bar.
-FString FGameServiceClient::GetUbiMOTD()
+// FUbiClient::GetUbiMOTD: every line break becomes a bar.
+FString FUbiClient::GetUbiMOTD()
 {
     INT Length = wcslen(UbiMOTD);
     for (INT i = 0; i < Length; i++) {
@@ -23,8 +23,8 @@ FString FGameServiceClient::GetUbiMOTD()
     return FString(UbiMOTD);
 }
 
-// FGameServiceClient::GetGameMOTD: every line break becomes a bar.
-FString FGameServiceClient::GetGameMOTD()
+// FUbiClient::GetGameMOTD: every line break becomes a bar.
+FString FUbiClient::GetGameMOTD()
 {
     INT Length = wcslen(GameMOTD);
     for (INT i = 0; i < Length; i++) {
@@ -48,7 +48,7 @@ FString UGameServiceSubsystem::GetLobbyName(INT Index)
 // UGameServiceSubsystem::MatchQueryGetMapPublicName
 FString UGameServiceSubsystem::MatchQueryGetMapPublicName(INT Index, INT Unused)
 {
-    return FString(Matches(Index).unk_5c);
+    return FString(Matches(Index).MapPublicName);
 }
 
 // UGameServiceSubsystem::GetUbiMOTD

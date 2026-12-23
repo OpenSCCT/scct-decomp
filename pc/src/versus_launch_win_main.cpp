@@ -109,12 +109,7 @@ public:
 
 #include "versus_window_terminals.h"
 
-// guess: the log file's device. WLog's constructor takes the addresses of both members.
-class FOutputDeviceFile : public FOutputDevice {
-public:
-    FArchive *LogAr;
-    TCHAR Filename[1024];
-};
+#include "versus_core_output_device_file.h"
 
 class FFileManager {
 public:

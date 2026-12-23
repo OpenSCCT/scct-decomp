@@ -70,8 +70,8 @@ void UGameServiceSubsystem::SendLadderStats()
                 | Client->MatchInfo.unk_d4 << 5
                 | (Info->NetMode == NM_DedicatedServer ? 0x40 : 0);
     Data.AddItem(Flags);
-    Data.AddItem(Client->unk_ca4);
-    Data.AddItem(Client->MatchInfo.unk_d0);
+    Data.AddItem(Client->Standings[0].Level);
+    Data.AddItem(Client->MatchInfo.LevelRange);
     Data.AddItem(GetSpyGadgets());
     ASTeamInfo *Spies = GameInfo->Teams[0];
     Data.AddItem(Spies->iNBGadgets);

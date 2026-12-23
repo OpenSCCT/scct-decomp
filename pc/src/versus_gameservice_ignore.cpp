@@ -8,15 +8,15 @@ void UGameServiceSubsystem::BLIgnorePlayer(FString Value)
 {
     Client->UnkFunc_10b3ca00(appToAnsi(*Value, 0));
     INT Friend = -1;
-    for (INT i = 0; i < Client->unk_638.Num(); i++)
-        if (appStricmp(Client->unk_638(i).Name, *Value) == 0) {
+    for (INT i = 0; i < Client->RecentPlayers.Num(); i++)
+        if (appStricmp(Client->RecentPlayers(i).Name, *Value) == 0) {
             Friend = i;
             break;
         }
     if (Friend > -1)
-        Client->unk_638.Remove(Friend);
-    INT Index = Client->BlackList.AddZeroed();
-    appStrcpy(Client->BlackList(Index).Name, *Value);
+        Client->RecentPlayers.Remove(Friend);
+    INT Index = Client->BannedNames.AddZeroed();
+    appStrcpy(Client->BannedNames(Index).Name, *Value);
 }
 
 // UGameServiceSubsystem::AddRecentPlayer: lists a player who is in no list yet.
@@ -29,11 +29,11 @@ void UGameServiceSubsystem::AddRecentPlayer(const FString &PlayerName)
         && _stricmp(Name, appToAnsi(*Accounts(CurrentAccount).Name, 0)) == 0)
         return;
     INT i;
-    for (i = 0; i < Client->unk_638.Num(); i++)
-        if (appStricmp(*PlayerName, Client->unk_638(i).Name) == 0)
+    for (i = 0; i < Client->RecentPlayers.Num(); i++)
+        if (appStricmp(*PlayerName, Client->RecentPlayers(i).Name) == 0)
             return;
-    for (i = 0; i < Client->BlackList.Num(); i++)
-        if (appStricmp(Client->BlackList(i).Name, *PlayerName) == 0) {
+    for (i = 0; i < Client->BannedNames.Num(); i++)
+        if (appStricmp(Client->BannedNames(i).Name, *PlayerName) == 0) {
             bAllowed = 0;
             break;
         }
@@ -41,8 +41,8 @@ void UGameServiceSubsystem::AddRecentPlayer(const FString &PlayerName)
         if (appStricmp(Client->Friends(i).Name, *PlayerName) == 0)
             return;
     if (bAllowed) {
-        INT Index = Client->unk_638.AddZeroed();
-        appStrcpy(Client->unk_638(Index).Name, *PlayerName);
+        INT Index = Client->RecentPlayers.AddZeroed();
+        appStrcpy(Client->RecentPlayers(Index).Name, *PlayerName);
         NotifyOnLineEvent(TEXT_FRIEND_REQUEST_SENT);
     }
 }

@@ -4,27 +4,7 @@
 
 extern "C" double log(double X);
 
-// FSoundDevice::SetVolume and SetPitch, which the link inlined into the function below. The copies
-// that other callers use are in versus_uniaudio_device.cpp.
-inline void SetSourceVolume(FSoundSource *Source, FLOAT Volume)
-{
-    IDirectSoundBuffer *Buffer = Source->Buffer;
-    INT Level = (INT)(868.589f * log(Volume));
-    if (Level < DSBVOLUME_MIN)
-        Level = DSBVOLUME_MIN;
-    else if (Level > DSBVOLUME_MAX)
-        Level = DSBVOLUME_MAX;
-    Buffer->SetVolume(Level);
-}
-
-inline void SetSourcePitch(FSoundDevice &Device, FSoundSource *Source, FLOAT Pitch)
-{
-    IDirectSoundBuffer *Buffer = Source->Buffer;
-    if (Source->Flags & SOURCE_Stream)
-        Buffer->SetFrequency(Device.Streams(Source->Sound->Handle - 1).Frequency * Pitch);
-    else
-        Buffer->SetFrequency(Device.Samples(Source->Sound->Handle - 1).Frequency * Pitch);
-}
+#include "versus_sound_device_source_levels.inl"
 
 template<class T> void Sort(T *First, INT Num);
 
@@ -155,7 +135,7 @@ void UUNIAudioSubsystem::Update(FSceneNode *Scene)
                     && Device.Sources(i).Actor != Viewport->Actor)
                     Velocity = Device.Sources(i).Actor->Velocity - ListenerVelocity;
                 if ((Device.Sources(i).Flags & 0x20) && !DisablePitch)
-                    SetSourcePitch(Device, &Device.Sources(i),
+                    Device.SetPitch(&Device.Sources(i),
                                     Clamp(Device.Sources(i).Actor->SoundPitch / 64.f, 0.5f, 2.f)
                                     * WeirdSounds);
                 if ((Device.Sources(i).SlotId & 0xe) == 8) {
@@ -190,7 +170,7 @@ void UUNIAudioSubsystem::Update(FSceneNode *Scene)
                 }
                 Volume *= 1.f - Device.Sources(i).FadeElapsed / Device.Sources(i).FadeTime;
             }
-            SetSourceVolume(&Device.Sources(i), Clamp(Volume, MIN_VOLUME, MAX_VOLUME));
+            Device.SetVolume(&Device.Sources(i), Clamp(Volume, MIN_VOLUME, MAX_VOLUME));
             if (!(Device.Sources(i).Flags & SOURCE_Unpositioned)) {
                 FLOAT Radius = Device.Sources(i).Radius;
                 AActor *Actor = Device.Sources(i).Actor;

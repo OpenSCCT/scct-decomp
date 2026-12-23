@@ -8,17 +8,17 @@
 void UGameServiceSubsystem::MatchQueryJoinMatch(INT A, INT B, FString C, FString D)
 {
     Client->SetGamePassword(appToAnsi(*D, 0));
-    unk_58 = C;
-    unk_54 = B;
-    Client->JoinMatch(Matches(A).unk_4, Matches(A).unk_8, Matches(A).unk_0, 0);
+    TravelOptions = C;
+    Player = (UPlayer *)B;
+    Client->JoinMatch(Matches(A).unk_4, Matches(A).RoomId, Matches(A).GroupId, 0);
 }
 
 // UGameServiceSubsystem::JoinMatchWithIp
 void UGameServiceSubsystem::JoinMatchWithIp(INT A, FString B, FString C)
 {
     Client->SetGamePassword(appToAnsi(*C, 0));
-    unk_58 = B;
-    unk_54 = A;
+    TravelOptions = B;
+    Player = (UPlayer *)A;
     Client->JoinMatch(GKnownGroup, GKnownLobby, GKnownMatch, 1);
 }
 

@@ -1,7 +1,9 @@
 // versus_ubi_client_rooms.cpp -- the ubi.com client keeps the list of the rooms of its lobby
 //
 // Class, method and constant names are ours. The events are numbered: nothing names them.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
+#include "versus_gameservice_subsystem.h"
 
 #define ROOM_NAME_LENGTH 0x21
 #define ROOM_ADDRESS_LENGTH 0x81
@@ -26,7 +28,7 @@ void FUbiClient::RoomAdded(INT A, const ANSICHAR *Name, INT RoomId, INT LobbyId,
         return;
     FRoomNode *Node = *(*Lobbies)(Lobby).Rooms.Add();
     appStrncpy(Node->Name, appFromAnsi(Name, 0), ROOM_NAME_LENGTH);
-    Node->Quality = 100;
+    Node->LevelRange = 100;
     Node->Reliability = -1;
     appMemcpy(&Node->Ping, Info, Min(InfoSize, ROOM_INFO_SIZE));
     Node->GroupId = RoomId;

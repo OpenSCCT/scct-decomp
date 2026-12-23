@@ -2,7 +2,6 @@
 //
 // Never a unit of its own. The bodies tell the link which registers these engine functions take
 // their arguments in.
-#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_core_math.h"
 
 #include "versus_sbase_motion_tracking_scene.h"
@@ -74,8 +73,3 @@ __declspec(noinline) FPlane FSceneNode::Project(const FVector &Point)
     return FPlane(Result.X * RHW, Result.Y * RHW, Result.Z * RHW, Result.W);
 }
 
-// FMatrix::TransformFVector (retail 0x4ff40)
-__declspec(noinline) FVector FMatrix::TransformFVector(const FVector &V) const
-{
-    return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.0f));
-}

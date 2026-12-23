@@ -2,7 +2,9 @@
 //
 // Class, method and record names are ours; the column names are the service's.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
+#include "versus_gameservice_subsystem.h"
 
 // FUbiClient::ReadStanding: reads one ladder's columns of a query's answer.
 void FUbiClient::ReadStanding(const FUbiStandingAnswer *Answer)
@@ -41,8 +43,8 @@ void FUbiClient::UpdateHostStanding()
         INT Level = Standings[0].Level;
         if (Level < 0)
             Level = 0;
-        if (HostLevel != Level) {
-            HostLevel = Level;
+        if (MatchInfo.HostLevel != Level) {
+            MatchInfo.HostLevel = Level;
             bChanged = true;
         }
         INT Reliability;
@@ -52,12 +54,12 @@ void FUbiClient::UpdateHostStanding()
         } else {
             Reliability = -1;
         }
-        if (HostReliability != Reliability) {
-            HostReliability = Reliability;
+        if (MatchInfo.HostReliability != Reliability) {
+            MatchInfo.HostReliability = Reliability;
             bChanged = true;
         }
         if (bChanged)
-            Owner->VirtualSlot94();
+            Owner->UpdateMatch();
     }
 }
 

@@ -9,13 +9,6 @@ extern "C" __declspec(dllimport) double __cdecl difftime(long End, long Start);
 
 void UnkFunc_10bba2b0();
 
-// The client as versus_ubi_client.h declares it; FGameServiceClient is the same class.
-class FUbiClient {
-public:
-    void Tick();
-    BYTE StartAddressService();
-};
-
 // UGameServiceSubsystem::Tick
 void UGameServiceSubsystem::Tick(FLOAT DeltaTime)
 {
@@ -39,13 +32,13 @@ void UGameServiceSubsystem::Tick(FLOAT DeltaTime)
             Logout(0);
             NotifyLogonEvent(8);
         } else if (unk_44 == 0) {
-            if (Client->unk_1598 != 2) {
+            if (Client->LoginState != 2) {
                 Client->UnkFunc_10b3c950(appToAnsi(*Accounts(CurrentAccount).Name, 0));
             } else {
                 switch (Client->unk_159c) {
                 case 2:
                     Client->UnkFunc_10b3c940(appToAnsi(*Accounts(CurrentAccount).Name, 0),
-                                             appToAnsi(*unk_64, 0), GServiceVersion, 1);
+                                             appToAnsi(*NewName, 0), GServiceVersion, 1);
                     break;
                 case 1:
                     Client->UnkFunc_10b3c990(GServiceVersion,
@@ -54,7 +47,7 @@ void UGameServiceSubsystem::Tick(FLOAT DeltaTime)
                                              "", "", "", "");
                     break;
                 case 0:
-                    ((FUbiClient *)Client)->StartAddressService();
+                    Client->StartAddressService();
                     Client->UnkFunc_10b3c940(appToAnsi(*Accounts(CurrentAccount).Name, 0),
                                              appToAnsi(*Accounts(CurrentAccount).Password, 0),
                                              GServiceVersion, 1);
@@ -65,7 +58,7 @@ void UGameServiceSubsystem::Tick(FLOAT DeltaTime)
             unk_44 = -1;
         }
         unk_98 = 1;
-        ((FUbiClient *)Client)->Tick();
+        Client->Tick();
         unk_98 = 0;
         if (unk_9c) {
             OnlineStop();
@@ -74,7 +67,7 @@ void UGameServiceSubsystem::Tick(FLOAT DeltaTime)
         }
     } else {
         if (Client->unk_1578 && difftime(time(0), Client->unk_1578) > LOGIN_TIMEOUT) {
-            Client->UnkFunc_10a72f10();
+            Client->StopThread();
             unk_44 = -1;
             Logout(0);
             NotifyLogonEvent(8);

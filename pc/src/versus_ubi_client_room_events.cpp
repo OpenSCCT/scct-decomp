@@ -1,7 +1,9 @@
 // versus_ubi_client_room_events.cpp -- the ubi.com client in rooms and lobbies
 //
 // Class, method and constant names are ours. The events are numbered: nothing names them.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
+#include "versus_gameservice_subsystem.h"
 
 #define GAME_VERSION 167
 
@@ -9,14 +11,6 @@
 void __stdcall UnkFunc_10b357c0(void *Client, void *Game, const FAuthId *AuthId);
 
 void UnkFunc_10a70880(FUbiClient *Client);
-
-// TArray::Remove: the requests can own memory. The unit is in versus_ubi_client_tick_requests.cpp.
-template<> void TArray<FUbiRequest>::Remove(INT Index, INT Count)
-{
-    for (INT i = Index; i < Index + Count; i++)
-        (&(*this)(i))->~FUbiRequest();
-    FArray::Remove(Index, Count, sizeof(FUbiRequest));
-}
 
 // FUbiClient::JoinLobbyAnswered
 void FUbiClient::JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, INT LobbyId)
@@ -65,7 +59,7 @@ void FUbiClient::PlayerLeft(const ANSICHAR *Name, INT RoomId, INT LobbyId)
                 if (State == 4) {
                     if (Players(i).AuthState == 2)
                         UnkFunc_10b357c0(CDKeyClient, &CDKeyServer, &Players(i).AuthId);
-                    Owner->VirtualSlot94();
+                    Owner->UpdateMatch();
                 }
                 Players.Remove(i);
                 ConfirmPlayers();
@@ -110,7 +104,7 @@ void FUbiClient::MatchResults(INT Query, BYTE Result, INT C, const FUbiPlayerRes
     }
     if (i < 0)
         return;
-    if (!Room.unk_20) {
+    if (!Room.LadderGame) {
         Requests.Remove(i);
         return;
     }

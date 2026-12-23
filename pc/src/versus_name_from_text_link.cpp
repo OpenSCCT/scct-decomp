@@ -25,19 +25,19 @@ FNameEntry *AllocateNameEntry(const TCHAR *Name, DWORD Index, DWORD Flags,
     return Entry;
 }
 
-// FAKEMATCH: the original is FName's own constructor (0x1ff70); the class around it is invented.
-FNameFromText::FNameFromText(const TCHAR *Name, EFindName FindType)
+// FName::FName: finds the name in the table, or adds it
+FName::FName(const TCHAR *Name, EFindName FindType)
 {
     if (!Name[0]) {
         Index = 0;
         return;
     }
     INT iHash = appStrihash(Name) & 4095;
-    for (FNameEntry *Hash = FName::NameHash[iHash]; Hash; Hash = Hash->HashNext) {
+    for (FNameEntry *Hash = NameHash[iHash]; Hash; Hash = Hash->HashNext) {
         if (_wcsicmp(Name, Hash->Name) == 0) {
             Index = Hash->Index;
             if (FindType == FNAME_Intrinsic)
-                FName::Names(Index)->Flags |= NAMEFLAG_4000000;
+                Names(Index)->Flags |= NAMEFLAG_4000000;
             return;
         }
     }
@@ -45,14 +45,14 @@ FNameFromText::FNameFromText(const TCHAR *Name, EFindName FindType)
         Index = 0;
         return;
     }
-    if (FName::Available.Num()) {
-        Index = FName::Available(FName::Available.Num() - 1);
-        FName::Available.FArray::Remove(FName::Available.Num() - 1, 1, sizeof(INT));
+    if (Available.Num()) {
+        Index = Available(Available.Num() - 1);
+        Available.FArray::Remove(Available.Num() - 1, 1, sizeof(INT));
     } else {
-        Index = FName::Names.Add(1, sizeof(FNameEntry *));
+        Index = Names.Add(1, sizeof(FNameEntry *));
     }
-    FName::NameHash[iHash] = AllocateNameEntry(Name, Index, 0, FName::NameHash[iHash]);
-    FName::Names(Index) = FName::NameHash[iHash];
+    NameHash[iHash] = AllocateNameEntry(Name, Index, 0, NameHash[iHash]);
+    Names(Index) = NameHash[iHash];
     if (FindType == FNAME_Intrinsic)
-        FName::Names(Index)->Flags |= NAMEFLAG_4000000;
+        Names(Index)->Flags |= NAMEFLAG_4000000;
 }

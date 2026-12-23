@@ -72,7 +72,7 @@ public:
     BYTE     unk_28[0xc1c];
     BITFIELD bFirstTime : 1;             // 0xc44
     BITFIELD bInGame : 1;
-    BITFIELD bInMatch : 1;
+    BITFIELD unk_4b8 : 1;
 };
 
 // Engine.Viewport
@@ -94,12 +94,6 @@ public:
 };
 
 extern UGameEngine *GEngine;                    // 0x10c923c4
-
-// The client as versus_ubi_client.h declares it; FGameServiceClient is the same class.
-class FUbiClient {
-public:
-    void GetServerPassword(ANSICHAR *Password);
-};
 
 inline USMatchInfo *GetMatchInfo()
 {
@@ -141,10 +135,10 @@ void AseReportServer()
         GameType = "";
         break;
     }
-    ((FUbiClient *)GSocketClient)->GetServerPassword(Name);
+    GSocketClient->GetServerPassword(Name);
     sprintf(Version, "%d", GAME_BUILD);
-    AseWriteServer(Name, GameType, GSocketClient->MatchInfo.unk_44, Version, 0,
-                   GSocketClient->unk_62c.Num(), GSocketClient->unk_88);
+    AseWriteServer(Name, GameType, GSocketClient->MatchInfo.MapPublicName, Version, 0,
+                   GSocketClient->Players.Num(), GSocketClient->MaxPlayers);
 }
 
 // AseReportRules: the rules of the match, one name and value each.
@@ -187,7 +181,7 @@ void AseReportRules()
     AseWriteRule("Balanced", BoolText(Info->BalanceTeams));
     AseWriteRule("Game Type", Info->GameWithRanking ? "Ranking" : "Free");
     AseWriteRule("Dedicated Server", BoolText(0));
-    AseWriteRule("Status", GViewport->GUIController->bInGame && GViewport->GUIController->bInMatch
+    AseWriteRule("Status", GViewport->GUIController->bInGame && GViewport->GUIController->unk_4b8
                                ? "Playing"
                                : "Waiting");
     AseWriteRule("Tutor", BoolText(GSocketClient->MatchInfo.unk_d4 != 0));
@@ -196,8 +190,8 @@ void AseReportRules()
         AseWriteRule("VoiceChatInLobby",
                      BoolText(GEngine->GPersistentData->allowVoiceChatInLobby));
     AseWriteRule("Mode", "Versus");
-    AseWriteRule("Map", GSocketClient->MatchInfo.unk_44);
-    AseWriteRule("Password", BoolText(GSocketClient->MatchInfo.bPassword != 0));
+    AseWriteRule("Map", GSocketClient->MatchInfo.MapPublicName);
+    AseWriteRule("Password", BoolText(GSocketClient->MatchInfo.bLocked != 0));
 }
 
 // Scaffolding for the link, not part of the unit.

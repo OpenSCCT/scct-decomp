@@ -1,11 +1,10 @@
 // versus_game_service_pinger.h -- the object that times the hosts of the listed game rooms
 //
-// Class and member names are ours.
+// Class and member names are ours. The includer brings TArray.
 #ifndef VERSUS_GAME_SERVICE_PINGER_H
 #define VERSUS_GAME_SERVICE_PINGER_H
 
 #include "versus_game_service_room.h"
-#include "versus_ubi_arrays.h"
 
 typedef unsigned int SOCKET;
 

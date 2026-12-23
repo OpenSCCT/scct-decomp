@@ -2,7 +2,9 @@
 //
 // Class, method and member names are ours.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
+#include "versus_gameservice_subsystem.h"
 
 // How far the client is with its servers.
 enum { LOGIN_None = 0, LOGIN_Trying = 1, LOGIN_Connected = 2, LOGIN_Moved = 4 };

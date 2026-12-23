@@ -1,5 +1,4 @@
 // versus_sbase_motion_tracking_tick.cpp -- the frames around what the motion tracking vision locks
-#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "versus_sbase_motion_tracking_scene.h"
 
 // The least an actor's frame reaches from its middle.

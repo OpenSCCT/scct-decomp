@@ -112,11 +112,12 @@ UBOOL ASBasePawn::Tick(FLOAT DeltaTime, ELevelTick TickType)
 
     if (Role == ROLE_Authority) {
         if (CurrentRainVolume) {
-            // FAKEMATCH: the rate at which this volume cools. Retail loads m_RainFalloff before
-            // DeltaTime, which a factor of one gives; the original wording is not known.
+            // The volume's own rate stands in brackets: the shipped editor's copy, 0x11206102,
+            // loads it before DeltaTime too, and this compiler without a link gives that order
+            // only with them.
             if (CurrentRainVolume->IsA(&AERainVolume::PrivateStaticClass))
                 HeatIntensity = Clamp(
-                    HeatIntensity - DeltaTime * (((AERainVolume *)CurrentRainVolume)->m_RainFalloff * 1.f)
+                    HeatIntensity - DeltaTime * (((AERainVolume *)CurrentRainVolume)->m_RainFalloff)
                         / (HeatTransitionTime / (1.f - InRainHeatIntensity) * 100.f),
                     InRainHeatIntensity, 1.f);
             else

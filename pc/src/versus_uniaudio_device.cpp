@@ -65,28 +65,11 @@ void FSoundDevice::SetRolloffFactor(FLOAT Factor)
     Listener->SetRolloffFactor(Factor, DS3D_DEFERRED);
 }
 
-// FSoundDevice::SetVolume
-void FSoundDevice::SetVolume(FSoundSource *Source, FLOAT Volume)
-{
-    IDirectSoundBuffer *Buffer = Source->Buffer;
-    INT Level = (INT)(868.589f * log(Volume));
-    if (Level < DSBVOLUME_MIN)
-        Level = DSBVOLUME_MIN;
-    else if (Level > DSBVOLUME_MAX)
-        Level = DSBVOLUME_MAX;
-    Buffer->SetVolume(Level);
-}
+#include "versus_sound_device_source_levels.inl"
 
-// FSoundDevice::SetPitch
-void FSoundDevice::SetPitch(FSoundSource *Source, FLOAT Pitch)
-{
-    if (Source->Flags & SOURCE_Stream)
-        Source->Buffer->SetFrequency(Streams(Source->Sound->Handle - 1).Frequency * Pitch);
-    else
-        Source->Buffer->SetFrequency(Samples(Source->Sound->Handle - 1).Frequency * Pitch);
-}
-
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the unit. It stands for the callers in which retail calls
+// the two level functions, so the link may expand nothing here.
+#pragma inline_depth(0)
 INT Driver_Device(FSoundDevice *Device, FSoundSource *Source, FLOAT Value)
 {
     Device->PlaySource(Source);

@@ -3,6 +3,7 @@
 // The body follows versus_core_fstring_link.cpp. noinline stands for the callers this link does not
 // have. Never a unit of its own.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);

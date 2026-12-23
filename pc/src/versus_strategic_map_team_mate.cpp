@@ -12,6 +12,18 @@ double __cdecl sqrt(double Value);
 #define PI 3.1415926535897932f
 #define MAP_DEPTH 262144.f          // half the height the map picture covers; name invented
 
+// FAKEMATCH: the original is the inline constructor of versus_core_math.h, which the compiler leaves
+// a call in execUpdateTeamMate. With one definition it expands the second of the two calls there
+// (68.51% with versus_program_size_link.cpp).
+__declspec(noinline) inline FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ,
+    const FPlane &InW)
+{
+    M[0][0] = InX.X; M[0][1] = InX.Y; M[0][2] = InX.Z; M[0][3] = InX.W;
+    M[1][0] = InY.X; M[1][1] = InY.Y; M[1][2] = InY.Z; M[1][3] = InY.W;
+    M[2][0] = InZ.X; M[2][1] = InZ.Y; M[2][2] = InZ.Z; M[2][3] = InZ.W;
+    M[3][0] = InW.X; M[3][1] = InW.Y; M[3][2] = InW.Z; M[3][3] = InW.W;
+}
+
 // Engine.TexRotator
 class UTexRotator : public UMaterial {
 public:

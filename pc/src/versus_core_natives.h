@@ -90,6 +90,7 @@ public:
     FString &operator+=(const TCHAR *Text);
     FString operator+(const TCHAR *Text) const;
     FString operator+(const FString &Other) const;
+    UBOOL operator!=(const FString &Other) const;
     FString Mid(INT Start, INT Count) const;
     INT InStr(const TCHAR *Text, UBOOL bRight = 0) const;
     const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }

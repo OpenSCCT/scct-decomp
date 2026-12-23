@@ -320,14 +320,15 @@ void ASBasePawn::physWalking(FLOAT DeltaTime, INT Iterations)
             Hit.Normal = FloorNormal;
         }
 
-        // FAKEMATCH: the original is a test the compiler found to be constant, not known, 0x1c6b40.
-        // The flag is never set. Without its tests the code at +0x1173 differs. Name invented.
+        // The flag is never set. The shipped editor's copy keeps it in a register and tests it at
+        // 0x11203eed and 0x1120413e. Name invented.
         UBOOL bNoFloor = 0;
         if (!bNoFloor && Hit.Time < 1.f && Hit.Normal.Z >= MIN_FLOOR_NORMAL_Z) {
             // Slide down a slope that is too steep to stand on.
             if (Hit.Normal.Z < 1.f && Hit.Normal.Z * 8.f < 3.3f) {
                 FVector Gravity(0.f, 0.f, -1500.f);
-                FVector Fall = DeltaTime * Gravity / 16.f * DeltaTime;
+                // The shipped editor's copy takes the larger of 0.5 and 8 here, 0x11203f63.
+                FVector Fall = DeltaTime * Gravity / (2.f * Max(0.5f, 8.f)) * DeltaTime;
                 FVector Slide = Fall - Hit.Normal * (Fall | Hit.Normal);
                 Delta = Slide;
                 if ((Slide | Fall) >= 0.f) {

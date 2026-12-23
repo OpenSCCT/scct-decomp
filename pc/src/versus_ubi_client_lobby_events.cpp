@@ -1,8 +1,10 @@
 // versus_ubi_client_lobby_events.cpp -- the ubi.com client keeps the list of the lobbies
 //
 // Class, method and constant names are ours. The events are numbered: nothing names them.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
 #include "versus_ubi_array_inlines.h"
+#include "versus_gameservice_subsystem.h"
 
 #define LOBBY_NAME_LENGTH 0x21
 #define LOBBY_NUMBER_LENGTH 4              // "001 " before the name

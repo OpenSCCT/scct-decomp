@@ -3,8 +3,10 @@
 // Each answer comes with a reply that says whether the request succeeded and why not. Names are
 // ours.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 #include "versus_ubi_globals.h"
+#include "versus_gameservice_subsystem.h"
 
 // How the service answered a request.
 struct FCDKeyReply {

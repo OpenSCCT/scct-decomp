@@ -5,9 +5,11 @@
 // character array would add a cookie, and both functions keep retail's calling conventions. Never a
 // unit of its own.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 #include "versus_ubi_globals.h"
 #include "versus_windows_sockets.h"
+#include "versus_gameservice_subsystem.h"
 
 typedef unsigned int SOCKET;
 

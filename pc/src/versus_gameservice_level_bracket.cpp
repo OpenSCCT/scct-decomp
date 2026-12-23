@@ -10,7 +10,7 @@ INT UGameServiceSubsystem::GetLevelBracket(INT Level)
 }
 
 // Scaffolding for the link, not part of the unit.
-INT Driver_LevelBracket(UGameServiceSubsystem *Service, FGameServiceMatch *Found)
+INT Driver_LevelBracket(UGameServiceSubsystem *Service, FRoomInfo *Found)
 {
-    return Service->GetLevelBracket(Found[1].unk_18) + Service->GetLevelBracket(Found[2].unk_18);
+    return Service->GetLevelBracket(Found[1].Ping) + Service->GetLevelBracket(Found[2].Ping);
 }

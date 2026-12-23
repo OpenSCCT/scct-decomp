@@ -529,7 +529,7 @@ public:
     virtual void VirtualSlot46();
     virtual UBOOL IsLowQualitySound();                              // slot 47, invented name
     virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
+    virtual UViewport *GetViewport();                               // slot 49, invented name
     virtual void VirtualSlot50();
     virtual void GetAllPlayingSounds(TArray<FVector> *SoundLocation, TArray<INT> *SoundIntensity);
     virtual FLOAT GetSoundVolume();
@@ -568,6 +568,7 @@ public:
     virtual UBOOL IsVoiceChatter(BYTE Id);
     virtual void OpenOwnVoice(UBOOL bOpen);
     virtual UBOOL IsLowQualitySound();
+    virtual UViewport *GetViewport();
     virtual void GetAllPlayingSounds(TArray<FVector> *SoundLocation, TArray<INT> *SoundIntensity);
     virtual FLOAT GetSoundVolume();
     virtual void SetSoundVolume(FLOAT Volume);

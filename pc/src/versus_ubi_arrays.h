@@ -2,6 +2,7 @@
 #ifndef VERSUS_UBI_ARRAYS_H
 #define VERSUS_UBI_ARRAYS_H
 
+#include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
 
@@ -42,7 +43,7 @@ public:
         FArray::Insert(Index, Count, sizeof(T));
         FArray::ZeroItems(Index, Count, sizeof(T));
     }
-    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
+    void Remove(INT Index, INT Count = 1);
     void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
     // Removes every item and keeps the storage.
     void Reset()
@@ -60,6 +61,14 @@ public:
         return Index;
     }
 };
+
+// Destroys the elements it takes out.
+template<class T> inline void TArray<T>::Remove(INT Index, INT Count)
+{
+    for (INT i = Index; i < Index + Count; i++)
+        (&(*this)(i))->~T();
+    FArray::Remove(Index, Count, sizeof(T));
+}
 
 class FString {
 public:

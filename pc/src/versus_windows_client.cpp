@@ -70,3 +70,9 @@ void UWindowsClient::MakeCurrent(UViewport *Viewport)
         Viewport->UpdateWindowFrame();
     }
 }
+
+// UWindowsClient::GetCurrentViewport
+UViewport *UWindowsClient::GetCurrentViewport()
+{
+    return CurrentViewport;
+}

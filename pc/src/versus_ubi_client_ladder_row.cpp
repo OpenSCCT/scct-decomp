@@ -2,6 +2,7 @@
 //
 // Class, method and record names are ours; the column names are the service's.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 #include "versus_ubi_ladder.h"
 

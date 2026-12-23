@@ -2,8 +2,10 @@
 //
 // The method's name is ours. The launcher's class and member names follow
 // versus_gameservice_travel.h.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
 #include "versus_travel_globals.h"
+#include "versus_gameservice_subsystem.h"
 
 enum ETravelType { TRAVEL_Absolute, TRAVEL_Partial, TRAVEL_Relative };
 

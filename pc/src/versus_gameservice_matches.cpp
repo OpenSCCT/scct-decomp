@@ -10,24 +10,24 @@ INT Driver_AddListed(UGameServiceSubsystem *Service, FString Name, INT GameModes
 {
     if (LobbyIndex == -1)
         return 0;
-    TArray<FGameServiceLobby> &Lobbies = *Service->Client->Lobbies;
+    TArray<FUbiLobby> &Lobbies = *Service->Client->Lobbies;
     if (LobbyIndex < Lobbies.Num() && Lobbies.Num() > 0) {
-        FGameServiceMatchList &List = Lobbies(LobbyIndex).Matches;
-        FGameServiceMatchNode *Node;
+        FRoomList &List = Lobbies(LobbyIndex).Rooms;
+        FRoomNode *Node;
         for (Node = List.Begin(); Node != List.End(); Node = Node->Next) {
-            if (GameModes != -1 && !(GameModes & (1 << (Node->unk_1c - 4))))
+            if (GameModes != -1 && !(GameModes & (1 << (Node->GameMode - 4))))
                 continue;
-            if (!bFull && Node->unk_c == Node->unk_10)
+            if (!bFull && Node->NumPlayers == Node->MaxPlayers)
                 continue;
-            if (!bLocked && Node->unk_e0)
+            if (!bLocked && Node->bLocked)
                 continue;
             if (Node->unk_f8)
                 continue;
-            if (Node->unk_28 + Node->unk_e8 < Level)
+            if (Node->HostLevel + Node->LevelRange < Level)
                 continue;
-            if (Node->unk_28 - Node->unk_e8 > Level)
+            if (Node->HostLevel - Node->LevelRange > Level)
                 continue;
-            if (LadderGame != -1 && LadderGame != Node->unk_20)
+            if (LadderGame != -1 && LadderGame != Node->LadderGame)
                 continue;
             Service->Matches.AddItem(*Node);
         }

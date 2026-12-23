@@ -4,6 +4,7 @@
 #ifndef VERSUS_UBI_LADDER_H
 #define VERSUS_UBI_LADDER_H
 
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 
 // What a player did in one role, or in both.

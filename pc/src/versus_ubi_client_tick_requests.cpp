@@ -2,18 +2,15 @@
 //
 // Class, method and constant names are ours.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_ladder.h"
 #include "versus_ubi_globals.h"
+#include "versus_gameservice_subsystem.h"
 
 // Seconds until a request of each type is sent again.
 
 // TArray::Remove: the requests can own memory.
-template<> void TArray<FUbiRequest>::Remove(INT Index, INT Count)
-{
-    for (INT i = Index; i < Index + Count; i++)
-        (&(*this)(i))->~FUbiRequest();
-    FArray::Remove(Index, Count, sizeof(FUbiRequest));
-}
+template void TArray<FUbiRequest>::Remove(INT Index, INT Count);
 
 // TArray::Empty: the rows own their names.
 template<> void TArray<FLadderRow>::Empty(INT Slack)

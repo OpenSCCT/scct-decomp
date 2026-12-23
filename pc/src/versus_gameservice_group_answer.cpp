@@ -11,7 +11,7 @@ int __cdecl strcmp(const char *A, const char *B);
 enum { GROUP_Ladder = 1, GROUP_Empty = 4 };
 enum { LOGON_Failed = 1, LOGON_OldVersion = 0x5e };     // NotifyLogonEvent's argument
 
-// What a request of the type REQUEST_Group holds: the last five members of FGameServiceRequest.
+// What a request of the type UBIREQ_Group holds: the last five members of FUbiRequest.
 struct FGroupRequest {
     INT  Id;
     INT  Kind;
@@ -27,11 +27,11 @@ struct FUbiGroupItem {
 };
 
 // TArray::Remove: a request can own the numbers it sent.
-template<> void TArray<FGameServiceRequest>::Remove(INT Index, INT Count)
+template<> void TArray<FUbiRequest>::Remove(INT Index, INT Count)
 {
     for (INT i = Index; i < Index + Count; i++)
-        (&(*this)(i))->~FGameServiceRequest();
-    FArray::Remove(Index, Count, sizeof(FGameServiceRequest));
+        (&(*this)(i))->~FUbiRequest();
+    FArray::Remove(Index, Count, sizeof(FUbiRequest));
 }
 
 // OnGroupAnswer: the callback SendGroup leaves with the service. The answer to the ladder group
@@ -42,7 +42,7 @@ void __stdcall OnGroupAnswer(UGameServiceSubsystem *Service, INT Id, INT Result,
 {
     INT i;
     for (i = Service->Client->Requests.Num() - 1; i >= 0; i--)
-        if (Service->Client->Requests(i).Type == REQUEST_Group
+        if (Service->Client->Requests(i).Type == UBIREQ_Group
             && Service->Client->Requests(i).unk_8 == Id)
             break;
     if (i >= 0) {

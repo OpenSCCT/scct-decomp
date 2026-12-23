@@ -1,4 +1,4 @@
-// versus_gameservice_join_match_link.cpp -- FGameServiceClient::JoinMatch as link context
+// versus_gameservice_join_match_link.cpp -- FUbiClient::JoinMatch as link context
 //
 // This file is never a unit of its own. The linker picks the registers a caller passes from the
 // function it calls, so the functions that join a match name this file as ltcg_context. The bodies
@@ -8,45 +8,45 @@
 #include "versus_lan_settings.h"
 #include "versus_ubi_globals.h"
 
-// FGameServiceClient::FindLobbyEntry (0x1747a0)
-INT FGameServiceClient::FindLobbyEntry(INT LobbyId, INT GroupId)
+// FUbiClient::FindLobby (0x1747a0)
+INT FUbiClient::FindLobby(INT LobbyId, INT GroupId)
 {
     for (INT i = 0; i < Lobbies->Num(); i++) {
-        if ((*Lobbies)(i).unk_4 == GroupId && (*Lobbies)(i).unk_8 == LobbyId)
+        if ((*Lobbies)(i).GroupId == GroupId && (*Lobbies)(i).LobbyId == LobbyId)
             return i;
     }
     return -1;
 }
 
-// FGameServiceClient::JoinLobby (0x1727f0)
-void FGameServiceClient::JoinLobby(INT Lobby)
+// FUbiClient::JoinLobby (0x1727f0)
+void FUbiClient::JoinLobby(INT Lobby)
 {
-    unk_838 = Lobby;
-    if (unk_834 != -1) {
-        CurrentLobby = unk_834;
-        unk_834 = -1;
+    WantedLobby = Lobby;
+    if (PreviousLobby != -1) {
+        CurrentLobby = PreviousLobby;
+        PreviousLobby = -1;
     }
     if (CurrentLobby != -1)
         UnkFunc_10b3cb00(GetLobbyGroup(), GetLobbyId());
     else if (Lobby != -1)
-        UnkFunc_10b3cb10((*Lobbies)(Lobby).unk_4, (*Lobbies)(Lobby).unk_8, 0x140);
+        UnkFunc_10b3cb10((*Lobbies)(Lobby).GroupId, (*Lobbies)(Lobby).LobbyId, 0x140);
 }
 
 extern "C" int __stdcall Resolve(const ANSICHAR *Host);
 extern "C" _WORD __stdcall SwapPort(INT Port);
-extern FGameServiceClient *GServiceClient;       // 0x10c92248
+extern FUbiClient *GServiceClient;       // 0x10c92248
 
 // Retail passes these three by address to the code that parses a match's description, so a store
 // through a pointer may change them.
 INT *GKnownLinkAddresses[3] = { &GKnownMatch, &GKnownLobby, &GKnownGroup };
 
-BYTE OpenServiceConnection(FGameServiceClient *Client, const TCHAR *Address, _WORD Port);
-void ResetServiceQueries(FGameServiceClient *Client);
+BYTE OpenServiceConnection(FUbiClient *Client, const TCHAR *Address, _WORD Port);
+void ResetServiceQueries(FUbiClient *Client);
 
-// FGameServiceClient::JoinMatch
-void FGameServiceClient::JoinMatch(INT Group, INT Lobby, INT Match, INT bKnown)
+// FUbiClient::JoinMatch
+void FUbiClient::JoinMatch(INT Group, INT Lobby, INT Match, INT bKnown)
 {
-    INT Index = FindLobbyEntry(Lobby, Group);
+    INT Index = FindLobby(Lobby, Group);
     if (Index == -1 && !bKnown)
         return;
     if (Index == -1 || bKnown) {
@@ -59,78 +59,75 @@ void FGameServiceClient::JoinMatch(INT Group, INT Lobby, INT Match, INT bKnown)
         Match = GMatchAfterLobby;
         unk_4b7 = 0;
     }
-    unk_c4c = 0;
-    if (unk_52c && unk_4c4 == Match && unk_4cc == Lobby && unk_4c8 == Group) {
+    Room.unk_410 = 0;
+    if (unk_52c && Stats.unk_8[0] == Match && Stats.unk_8[2] == Lobby && Stats.unk_8[1] == Group) {
         Owner->MatchQueryLeaveMatch();
-        Rooms.Current = Rooms.Used->Next;
-        *(FGameServiceMatch *)&unk_83c = *Rooms.Current;
+        Room = *Rooms.Begin();
         unk_52c = 0;
         unk_52d = 0;
-        unk_c4c = 1;
-    } else if (unk_52d && unk_4f4 == Match && unk_4fc == Lobby && unk_4f8 == Group) {
+        Room.unk_410 = 1;
+    } else if (unk_52d && Stats.unk_38[0] == Match && Stats.unk_38[2] == Lobby && Stats.unk_38[1] == Group) {
         Owner->MatchQueryLeaveMatch();
-        FriendRooms.Current = FriendRooms.Used->Next;
-        *(FGameServiceMatch *)&unk_83c = *FriendRooms.Current;
-        unk_c4c = 1;
-        INT InviteLobby = Invites(unk_500).unk_8;
-        INT InviteGroup = Invites(unk_500).unk_4;
-        INT InviteMatch = Invites(unk_500).unk_0;
+        Room = *FriendRooms.Begin();
+        Room.unk_410 = 1;
+        INT InviteLobby = Invites(Stats.Invite).GroupId;
+        INT InviteGroup = Invites(Stats.Invite).unk_4;
+        INT InviteMatch = Invites(Stats.Invite).RoomId;
         for (INT i = 0; i < Invites.Num(); i++)
-            if (Invites(i).unk_8 == InviteLobby && Invites(i).unk_4 == InviteGroup
-                && Invites(i).unk_0 == InviteMatch)
+            if (Invites(i).GroupId == InviteLobby && Invites(i).unk_4 == InviteGroup
+                && Invites(i).RoomId == InviteMatch)
                 Invites.Remove(i--);
         unk_52c = 0;
         unk_52d = 0;
     } else {
         if (bKnown) {
-            memset(&unk_83c, 0, sizeof(FGameServiceMatch));
-            unk_840 = GKnownGroup;
-            unk_844 = GKnownLobby;
-            unk_83c = GKnownMatch;
-            unk_c4c = 1;
+            memset(&Room, 0, sizeof(Room));
+            Room.unk_4 = GKnownGroup;
+            Room.RoomId = GKnownLobby;
+            Room.GroupId = GKnownMatch;
+            Room.unk_410 = 1;
         } else {
-            FGameServiceMatchNode *Node = (*Lobbies)(CurrentLobby).Matches.Begin();
-            (*Lobbies)(CurrentLobby).Matches.Current = Node;
-            for (; Node != (*Lobbies)(CurrentLobby).Matches.End(); Node = Node->Next)
-                if (Node->unk_0 == Match) {
-                    *(FGameServiceMatch *)&unk_83c = *Node;
-                    unk_c4c = 1;
+            FRoomNode *Node = (*Lobbies)(CurrentLobby).Rooms.Begin();
+            for (; Node != (*Lobbies)(CurrentLobby).Rooms.End(); Node = Node->Next)
+                if (Node->GroupId == Match) {
+                    Room = *Node;
+                    Room.unk_410 = 1;
                     break;
                 }
         }
     }
-    if (!unk_c4c) {
+    if (!Room.unk_410) {
         Owner->NotifyMatchEvent(0x18);
         return;
     }
-    if (unk_730)
-        unk_730 = 0;
+    if (AddressDriver)
+        AddressDriver = 0;
     const TCHAR *Address;
     if (bKnown) {
-        strcpy(ServerAddress, appToAnsi(*GServerAddress, 0));
-        *(INT *)(ServerAddress + 0x10) = Resolve(appToAnsi(*GServerAddress, 0));
-        ServerPort = SwapPort((_WORD)GServerPort);
-        if (!ServerAddress[0])
-            strcpy(ServerAddress, appToAnsi(UserName, 0));
-        Address = appFromAnsi(ServerAddress, 0);
+        strcpy(Room.HostAddress.Text, appToAnsi(*GServerAddress, 0));
+        Room.HostAddress.Address = Resolve(appToAnsi(*GServerAddress, 0));
+        Room.HostAddress.Port = SwapPort((_WORD)GServerPort);
+        if (!Room.HostAddress.Text[0])
+            strcpy(Room.HostAddress.Text, appToAnsi(Room.AddressText, 0));
+        Address = appFromAnsi(Room.HostAddress.Text, 0);
     } else {
-        if (!ServerAddress[0])
-            strcpy(ServerAddress, appToAnsi(UserName, 0));
-        Address = appFromAnsi(ServerAddress, 0);
+        if (!Room.HostAddress.Text[0])
+            strcpy(Room.HostAddress.Text, appToAnsi(Room.AddressText, 0));
+        Address = appFromAnsi(Room.HostAddress.Text, 0);
     }
-    OpenServiceConnection(this, Address, SwapPort(ServerPort));
-    unk_157c = 1;
+    OpenServiceConnection(this, Address, SwapPort(Room.HostAddress.Port));
+    State = 1;
     for (INT Slot = 0; Slot < 3; Slot++)
         if (!QueryAddress(Slot, Index)) {
             ResetServiceQueries(this);
             break;
         }
-    if (!unk_85c) {
+    if (!Room.LadderGame) {
         if (!AuthorizeCDKey(0)) {
             ResetServiceQueries(this);
-            unk_c4c = 0;
-            unk_157c = 0;
-            GServiceClient->UnkFunc_10a72ec0();
+            Room.unk_410 = 0;
+            State = 0;
+            GServiceClient->StartThread();
         }
     }
 }

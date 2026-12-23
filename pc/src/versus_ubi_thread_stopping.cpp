@@ -2,6 +2,7 @@
 //
 // Class, method and member names are ours, except those of the Windows calls.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 
 extern "C" __declspec(dllimport) DWORD __stdcall WaitForSingleObject(void *Object,

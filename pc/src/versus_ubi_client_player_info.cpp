@@ -1,9 +1,11 @@
 // versus_ubi_client_player_info.cpp -- the service tells what it knows of a player
 //
 // Class, method and constant names are ours. The events are numbered: nothing names them.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
 #include "versus_app_from_ansi.h"
 #include "versus_ubi_array_zero.h"
+#include "versus_gameservice_subsystem.h"
 
 #define PLAYER_NAME_LENGTH 0x10
 

@@ -1,14 +1,15 @@
 // versus_ubi_client.h -- the ubi.com client object the game service subsystem drives
 //
 // The object is 0x15a0 bytes. Class and member names are ours unless a comment says otherwise;
-// offsets and sizes come from the constructor at RVA 0x171520 and from the functions around it.
+// offsets and sizes come from the constructor at RVA 0x171520 and from the functions around it. The
+// includer brings TArray and FString.
 #ifndef VERSUS_UBI_CLIENT_H
 #define VERSUS_UBI_CLIENT_H
 
 #include "unreal_types.h"
 #include "versus_malloc.h"
-#include "versus_ubi_arrays.h"
 #include "versus_game_service_room.h"
+#include "versus_ubi_account.h"
 #include "versus_game_service_pinger.h"
 #include "versus_windows_critical_section.h"
 
@@ -37,6 +38,9 @@ __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION *Sect
 __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION *Section);
 }
 #pragma intrinsic(memcmp, memcpy, memset, strcpy, strlen)
+
+class UGameServiceSubsystem;
+struct FGsLadderInfo;
 
 #define UBI_GAME_NAME "SPLINTERCELL3PCADVERS"
 #define UBI_CD_KEY_GAME_NAME "SPLINTERCELL3PC"
@@ -192,6 +196,30 @@ struct FUbiServer {
     _WORD Port;                    // 0x82
 };
 
+// What the client tells the service about its match: the part of FRoomInfo from 0x18 on.
+struct FUbiMatchInfo {
+    INT unk_0;                             // 0x0
+    INT GameMode;                          // 0x4
+    INT LadderGame;                        // 0x8
+    INT unk_c;                             // 0xc
+    INT HostLevel;                         // 0x10
+    INT unk_14;                            // 0x14
+    BYTE unk_18[0x24 - 0x18];
+    ANSICHAR MapName[0x20];                // 0x24
+    ANSICHAR MapPublicName[0x20];          // 0x44
+    FUbiAddress LocalAddresses[3];         // 0x64
+    FUbiAddress HostAddress;               // 0xac
+    INT unk_c4;                            // 0xc4
+    INT bLocked;                           // 0xc8
+    signed char HostReliability;           // 0xcc: percent, or -1
+    BYTE unk_cd[0xd0 - 0xcd];
+    INT LevelRange;                        // 0xd0
+    INT unk_d4;                            // 0xd4
+    INT unk_d8;                            // 0xd8
+    INT unk_dc;                            // 0xdc
+    BYTE unk_e0[0xe8 - 0xe0];
+};
+
 // What the client waits for.
 enum EUbiRequest {
     UBIREQ_Ladder = 1,             // a page of the shown ladder
@@ -220,6 +248,27 @@ struct FUbiRequest {
     };
 
     void SetStandings(INT Query, INT Attempt, INT C, INT Ladder);
+    void SetLadder(INT Query, TArray<FGsLadderInfo> *LadderInfos, INT Role, INT GameMode)
+    {
+        unk_8 = (INT)LadderInfos;
+        unk_c = Query;
+        unk_10 = Role;
+        unk_14 = GameMode;
+    }
+    void SetGroup(INT Query, INT Kind, const TArray<INT> &Data)
+    {
+        unk_8 = Query;
+        unk_c = Kind;
+        unk_10 = 0;
+        unk_18 = Data.Num();
+        if (unk_18) {
+            INT Size = unk_18 * sizeof(INT);
+            unk_14 = (INT)GMalloc->Malloc(Size, L"GAMESERVICE");
+            appMemcpy((void *)unk_14, Data.Data, Size);
+        } else {
+            unk_14 = 0;
+        }
+    }
     ~FUbiRequest()
     {
         if (Type == UBIREQ_Group && unk_14) {
@@ -238,17 +287,6 @@ struct FUbiMappedAddress {
     _WORD Port;
 };
 
-struct FUbiAccount {
-    FString Name;
-    FString Password;
-    _WORD Flags;
-};
-// The accounts own their texts.
-class FUbiAccounts : public TArray<FUbiAccount> {
-public:
-    void Remove(INT Index, INT Count = 1);
-};
-
 // What a player tells the service about its machine.
 struct FUbiPlayerInfo {
     FAuthId AuthId;
@@ -259,152 +297,6 @@ struct FUbiPlayerInfo {
 struct FUbiPlayerResult {
     ANSICHAR Name[0x24];
     const FUbiMatchResult *Result;
-};
-
-class APlayerReplicationInfo;
-
-class AGameReplicationInfo {
-public:
-    BYTE unk_0[0x310];
-    BYTE Flags;                            // 0x310
-    BYTE unk_311[0x3ac - 0x311];
-    TArray<APlayerReplicationInfo *> PRIArray;     // 0x3ac
-};
-
-// The subsystem that owns the client, UGameServiceSubsystem, without its notifications.
-class FUbiOwner {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void Logout(INT bSilent);
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
-    virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
-    virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
-    virtual void VirtualSlot68();
-    virtual void VirtualSlot69();
-    virtual void VirtualSlot70();
-    virtual void VirtualSlot71();
-    virtual void VirtualSlot72();
-    virtual void VirtualSlot73();
-    virtual void VirtualSlot74();
-    virtual void VirtualSlot75();
-    virtual void VirtualSlot76();
-    virtual void VirtualSlot77();
-    virtual void VirtualSlot78();
-    virtual void VirtualSlot79();
-    virtual void VirtualSlot80();
-    virtual void VirtualSlot81();
-    virtual void VirtualSlot82();
-    virtual void VirtualSlot83();
-    virtual void VirtualSlot84();
-    virtual void VirtualSlot85();
-    virtual void VirtualSlot86();
-    virtual void VirtualSlot87();
-    virtual void VirtualSlot88();
-    virtual void VirtualSlot89();
-    virtual void VirtualSlot90();
-    virtual void VirtualSlot91();
-    virtual void VirtualSlot92();
-    virtual void VirtualSlot93();
-    virtual void VirtualSlot94();
-    void ParseAuthId(FString Text, FAuthId *AuthId);
-    FString FormatBytes(const void *Bytes, INT Count);
-
-    BYTE unk_4[0x30 - 0x4];
-    class FUbiClient *Client;              // 0x30
-    FUbiAccounts Accounts;                 // 0x34
-    INT CurrentAccount;                    // 0x40
-    // -1 nothing new, 0 connected, 1 no server answered. The image reads it anew for each test in Tick.
-    // volatile: FUbiClient::Run sets it on the client's own thread while UGameServiceSubsystem::Tick polls it
-    volatile INT unk_44;                   // 0x44
-    TArray<FRoomInfo> Rooms;               // 0x48
-    class UPlayer *Player;                 // 0x54
-    FString TravelOptions;                 // 0x58
-    FString NewName;                       // 0x64
-    FString NewPassword;                   // 0x70
-    BYTE unk_7c[0x88 - 0x7c];
-    AGameReplicationInfo *GameInfo;        // 0x88
-    INT unk_8c;                            // 0x8c
-    FLOAT unk_90;                          // 0x90
-    INT unk_94;                            // 0x94
-};
-
-// The names of its notifications are those of versus_gameservice.h.
-class UGameServiceSubsystem : public FUbiOwner {
-public:
-    void NotifyLogonEvent(INT Event);
-    void NotifyMatchEvent(BYTE Event);
-    void NotifyFriendEvent(BYTE Event);
-    void NotifyStatEvent(BYTE Event);
-    void NotifyOnLineEvent(BYTE Event);
-    void NotifyCDKeyEvent(BYTE Event);
-    void NotifyKickAck(BYTE bBan, const ANSICHAR *Name);
-    INT SendGroup(const INT *Values, INT Count, INT Kind);
-    UBOOL IsResultsTimeOver();
-    void SendEmptyGroup();
-    INT SendResults(BYTE bPartial);
 };
 
 // The service's own thread class; its methods are in versus_ubi_thread.cpp.
@@ -606,6 +498,33 @@ public:
     INT UnkFunc_10b3cca0(const ANSICHAR *Game, INT B, INT Ladder);
     INT UnkFunc_10b3ccc0(const ANSICHAR **Names, INT Count);
     INT UnkFunc_10b3cd20(const ANSICHAR **Columns, INT Count);
+    INT UnkFunc_10b3c940(const ANSICHAR *Name, const ANSICHAR *Password, const ANSICHAR *Version, INT D);
+    INT UnkFunc_10b3c950(const ANSICHAR *Name);
+    INT UnkFunc_10b3c990(const ANSICHAR *Version, const ANSICHAR *Name, const ANSICHAR *Password,
+                         const ANSICHAR *D, const ANSICHAR *E, const ANSICHAR *F, const ANSICHAR *G);
+    void UnkFunc_10b3c9c0();
+    INT UnkFunc_10b3c9e0(const ANSICHAR *Name, const ANSICHAR *B, INT C);
+    INT UnkFunc_10b3c9f0(const ANSICHAR *Name);
+    INT UnkFunc_10b3ca00(const ANSICHAR *Name);
+    INT UnkFunc_10b3ca20(const ANSICHAR *Name);
+    INT UnkFunc_10b3ca60(const ANSICHAR *Name, const void *Data, INT Size);
+    void UnkFunc_10b3caa0();
+    INT UnkFunc_10b3cb20(INT A, INT Lobby, INT C);
+    INT UnkFunc_10b3cb50(const ANSICHAR *Name, INT Field, INT Value);
+    BYTE UnkFunc_10b3cb60(INT A, INT Lobby);
+    INT UnkFunc_10b3cba0(INT A, INT Lobby, INT C, INT D, INT E, INT F, INT G, const ANSICHAR *Password,
+                         const void *Info, INT InfoSize, INT K, INT L);
+    INT UnkFunc_10b3cbe0(INT A, INT Lobby);
+    INT UnkFunc_10b3cc10(INT A, INT Lobby, const ANSICHAR *Name, const ANSICHAR *D);
+    INT UnkFunc_10b3cc20(INT A, INT Lobby, const ANSICHAR *Name);
+    INT UnkFunc_10b3cc40(const ANSICHAR *Name);
+    void UnkFunc_10b3cc70();
+    INT UnkFunc_10b3ccb0(const ANSICHAR *Name, INT Count);
+    INT UnkFunc_10b3cce0(const ANSICHAR **Names, INT Count);
+    INT UnkFunc_10b3cd00(INT Rank, INT Count);
+    INT UnkFunc_10b3cd10(const ANSICHAR *Column, INT B);
+    void UnkFunc_10b3cdb0();
+    INT UnkFunc_10b3cdd0(INT A, void *Items, INT Count, void *Callback, void *Context, INT *Result);
     INT ReadQueryInt(INT Query, const ANSICHAR *Column, INT *Value);
     INT UnkFunc_10b3cd80(INT Query, const ANSICHAR *Column, ANSICHAR *Value);
     INT UnkFunc_10b3cdc0(INT A, INT B);
@@ -623,7 +542,6 @@ public:
     FUbiClient(UGameServiceSubsystem *InOwner);
     virtual ~FUbiClient();
     void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
-    void operator delete(void *Object) { GMalloc->Free(Object); }
 
     void SetServerPassword(const ANSICHAR *Password);
     void SetGamePassword(const ANSICHAR *Password);
@@ -758,6 +676,36 @@ public:
     void ReadServers(const ANSICHAR *Text);
     virtual DWORD Run();
 
+    // The share of the last matches the player finished, or -1 while there are fewer than ten.
+    INT GetFinishedPercent()
+    {
+        INT Started = Standings[0].NumGames;
+        INT Finished = Started - Standings[0].NumDisconnections;
+        return Started >= 10 ? Finished * 100 / Started : -1;
+    }
+    // The place in the lobby list of the lobby with these two numbers, or -1.
+    INT GetLobbyIndex(INT GroupId, INT LobbyId)
+    {
+        for (INT i = 0; i < Lobbies->Num(); i++)
+            if (GroupId == (*Lobbies)(i).GroupId && LobbyId == (*Lobbies)(i).LobbyId)
+                return i;
+        return -1;
+    }
+    UBOOL IsLoggedOff() { return LoginState == 2; }
+    INT GetMode() { return unk_159c; }
+    UBOOL IsConnecting() { return LoginState == 1 || LoginState == 3; }
+
+    void NotifyMatchEvent(BYTE Event);
+    void ConnectionFailed();
+    void SetRoom(const FRoomInfo &Match);
+    static void AddLog(INT Id);
+    void AddLadderRequest(INT Id, TArray<FGsLadderInfo> *LadderInfos, INT Team, INT GameMode);
+    void AddGroupRequest(INT Id, INT Kind, const TArray<INT> &Data);
+    FString GetLobbyName(INT Index);
+    FString GetUbiMOTD();
+    FString GetGameMOTD();
+    void Reset();
+
     // The number of the lobby the player is in.
     INT GetLobbyId()
     {
@@ -810,16 +758,7 @@ public:
     BYTE unk_52e[0x530 - 0x52e];
     INT unk_530;                           // 0x530
     INT unk_534;                           // 0x534
-    BYTE MatchInfo[0x10];                  // 0x538: up to Owner, for the service: 0xe8 bytes
-    INT HostLevel;                         // 0x548
-    BYTE unk_54c[0x5e4 - 0x54c];
-    FUbiAddress HostAddress;               // 0x5e4
-    INT unk_5fc;                           // 0x5fc
-    BYTE unk_600[0x604 - 0x600];
-    signed char HostReliability;           // 0x604: percent, or -1
-    BYTE unk_605[0x614 - 0x605];
-    INT unk_614;                           // 0x614
-    BYTE unk_618[0x620 - 0x618];
+    FUbiMatchInfo MatchInfo;               // 0x538
     UGameServiceSubsystem *Owner;          // 0x620
     INT bQueryingAddresses;                // 0x624
     union {
@@ -831,7 +770,7 @@ public:
             BYTE bUnkService3 : 1;
             BYTE bUnkService4 : 1;
         };
-    };// 0x628
+    };
     BYTE unk_629[0x62c - 0x629];
     TArray<FUbiPlayer> Players;            // 0x62c
     TArray<FUbiPlayer> RecentPlayers;      // 0x638
@@ -871,7 +810,8 @@ public:
     TArray<FUbiFriend> Friends;            // 0xc74
     TArray<FUbiBannedName> BannedNames;    // 0xc80
     TArray<FUbiInvite> Invites;            // 0xc8c
-    BYTE unk_c98[0xca0 - 0xc98];
+    INT LadderTeam;                        // 0xc98
+    INT LadderGameMode;                    // 0xc9c
     INT LadderSizes[1];                    // 0xca0: rows of each ladder, or -1
     FUbiStanding Standings[1];             // 0xca4
     TArray<FUbiRequest> Requests;          // 0xcc4
@@ -890,5 +830,13 @@ public:
     INT LoginState;                        // 0x1598
     INT unk_159c;                          // 0x159c
 };
+// FUbiClient::ClearLobbies
+inline void FUbiClient::ClearLobbies()
+{
+    Pinger.RemoveAllRooms();
+    // BUG: the comparison is the wrong way round, so no list is ever cleared.
+    for (INT i = 0; i > Lobbies->Num(); i++)
+        (*Lobbies)(i).Rooms.RemoveAll();
+}
 
 #endif

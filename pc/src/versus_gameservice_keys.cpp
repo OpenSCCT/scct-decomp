@@ -16,7 +16,7 @@ FString UGameServiceSubsystem::GetCurrentVersion()
 // UGameServiceSubsystem::ActivateCdKey
 void UGameServiceSubsystem::ActivateCdKey(FString Value)
 {
-    Client->ActivateCdKey(Value, 0);
+    Client->ActivateCDKey(Value, 0);
 }
 
 // UGameServiceSubsystem::GetCdKeyGlobalId
@@ -40,7 +40,7 @@ INT UGameServiceSubsystem::GetAuthState(FString AuthIdText)
 // UGameServiceSubsystem::GetPlayerGlobalId
 BYTE UGameServiceSubsystem::GetPlayerGlobalId(FString PlayerName, void *GlobalId)
 {
-    return Client->GetPlayerGlobalId(PlayerName, GlobalId);
+    return Client->GetPlayerGlobalId(PlayerName, (FGlobalId *)GlobalId);
 }
 
 // Scaffolding for the link, not part of the unit.

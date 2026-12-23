@@ -271,6 +271,7 @@ public:
         return StaticAllocateObject(&PrivateStaticClass, Outer, Name, SetFlags, 0, GError, 0, 0);
     }
     void operator delete(void *) {}
+    UnnamedSlot_1048 *FindSlot(BYTE Key);                   // 0x10c760
 
     static UClass PrivateStaticClass;
 };

@@ -51,7 +51,7 @@ UBOOL UWindowsViewport::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
         Text = appStrchr(Text, 'x') ? appStrchr(Text, 'x') + 1
             : appStrchr(Text, 'X') ? appStrchr(Text, 'X') + 1 : L"";
         INT BitDepth = appAtoi(Text);
-        UBOOL bFullscreen = VirtualSlot38() || bFullscreenOnly;
+        UBOOL bFullscreen = IsFullscreen() || bFullscreenOnly;
         if (appStrchr(Text, 'w') || appStrchr(Text, 'W'))
             bFullscreen = 0;
         else if (appStrchr(Text, 'f') || appStrchr(Text, 'F'))
@@ -83,7 +83,7 @@ UBOOL UWindowsViewport::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
         Text = appStrchr(Text, 'x') ? appStrchr(Text, 'x') + 1
             : appStrchr(Text, 'X') ? appStrchr(Text, 'X') + 1 : L"";
         INT BitDepth = appAtoi(Text);
-        UBOOL bFullscreen = VirtualSlot38() || bFullscreenOnly;
+        UBOOL bFullscreen = IsFullscreen() || bFullscreenOnly;
         if (appStrchr(Text, 'w') || appStrchr(Text, 'W'))
             bFullscreen = 0;
         else if (appStrchr(Text, 'f') || appStrchr(Text, 'F'))

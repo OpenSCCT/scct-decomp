@@ -4,18 +4,16 @@
 enum { MAX_PACKET = 0x440, MAX_RECENT_CONNECTIONS = 17, KEY_LENGTH = 0x48 };
 
 // The slot of a key. A key that neither slot holds replaces the older of the two.
-//
-// FAKEMATCH: the original is a member of the connection; its out-of-line copy is 0x10c760.
-inline UnnamedSlot_1048 *FindSlot(UTcpipConnection *C, BYTE Key)
+inline UnnamedSlot_1048 *UTcpipConnection::FindSlot(BYTE Key)
 {
-    if (Key == C->Keys[0])
-        return &C->KeySlots[0];
-    if (Key == C->Keys[1])
-        return &C->KeySlots[1];
-    INT Index = 1 - C->CurrentKey;
-    C->CurrentKey = Index;
-    C->Keys[Index] = Key;
-    UnnamedSlot_1048 *Slot = &C->KeySlots[Index];
+    if (Key == Keys[0])
+        return &KeySlots[0];
+    if (Key == Keys[1])
+        return &KeySlots[1];
+    INT Index = 1 - CurrentKey;
+    CurrentKey = Index;
+    Keys[Index] = Key;
+    UnnamedSlot_1048 *Slot = &KeySlots[Index];
     LoadSlot(Slot, GEncryptionKeySources(Key), KEY_LENGTH);
     return Slot;
 }
@@ -117,7 +115,7 @@ void UTcpNetDriver::TickDispatch(FLOAT DeltaTime)
         if (Length > 0) {
             Length--;
             BYTE Key = Buffer[2 + Length];
-            UnnamedSlot_1048 *Slot = FindSlot(Connection, Key);
+            UnnamedSlot_1048 *Slot = Connection->FindSlot(Key);
             DecryptPacket(Buffer + 2, Length, Slot);
             Connection->ReceivedRawPacket(Buffer + 2, Length);
         }

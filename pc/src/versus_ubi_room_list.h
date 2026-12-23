@@ -48,23 +48,24 @@ struct FRoomCursor {
     FRoomNode *Node;
 };
 
-// The list under the name versus_gameservice.h has for it.
-struct FGameServiceMatchList {
-    struct FGameServiceMatchNode *&Remove(struct FGameServiceMatchNode *&Node);
-    void RemoveAll();
-};
-
 class FRoomList {
 public:
     FRoomList() : bInitialized(0) { Init(); }
     void Init();
     FRoomNode **Add();
+    // Moves a room to the free list and Node to the room after it.
     FRoomNode *&Remove(FRoomNode *&Node)
     {
-        FGameServiceMatchList *List = (FGameServiceMatchList *)this;
-        return (FRoomNode *&)List->Remove((FGameServiceMatchNode *&)Node);
+        if (Node != Head) {
+            FRoomNode *Removed = Node;
+            Node = Node->Next;
+            Removed->Unlink();
+            Count--;
+            Removed->Link(Free);
+        }
+        return Node;
     }
-    void RemoveAll() { ((FGameServiceMatchList *)this)->RemoveAll(); }
+    void RemoveAll();
     FRoomNode *Begin() { return Current.Node = Head->Next; }
     FRoomNode *End() { return Current.Node = Head; }
 

@@ -2,6 +2,7 @@
 //
 // Names are ours; those of the globals follow versus_travel.h.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 #include "versus_known_match.h"
 #include "versus_ubi_globals.h"

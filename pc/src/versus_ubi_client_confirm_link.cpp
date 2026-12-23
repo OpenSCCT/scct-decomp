@@ -3,6 +3,7 @@
 // The bodies follow the units versus-ubi-client-confirm-players and those of
 // versus_gameservice_socket.cpp. Never a unit of its own.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 
 #define ROOM_ConfirmPlayers 0x1000

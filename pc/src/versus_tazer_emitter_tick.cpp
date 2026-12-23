@@ -31,10 +31,9 @@ enum { TRACE_Tazer = 0x86 };
 #define BEAM_WIDTH      15.0f
 #define TRACE_SETBACK   30.0f       // the trace starts this far behind the muzzle
 
-// The square root of a squared length. Name invented.
-// FAKEMATCH: the original is some form of FVector::Size whose result reaches the caller through one
-// more conversion, which the x87 code shows; the second precision here gives that conversion.
-inline DOUBLE Root(FLOAT Value) { return (FLOAT)sqrt(Value); }
+// The square root of a squared length, bracketed as a whole like the one in FVector::Size.
+// Name invented.
+inline FLOAT Root(FLOAT Value) { return ((FLOAT)sqrt(Value)); }
 
 // ASTazerEmitter::Tick: stretches the beam from the muzzle of its owner's weapon to the pawn it
 // hits. When the owner is also the target, the beam ends at what the weapon points at instead.

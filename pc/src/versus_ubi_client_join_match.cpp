@@ -2,11 +2,13 @@
 //
 // Class, method and member names are ours; those of the known match follow
 // versus_gameservice_join_match_link.cpp.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
 #include "versus_ubi_client_addresses.h"
 #include "versus_known_match.h"
 #include "versus_lan_settings.h"
 #include "versus_ubi_globals.h"
+#include "versus_gameservice_subsystem.h"
 
 // FUbiClient::JoinMatch
 void FUbiClient::JoinMatch(INT Group, INT Lobby, INT Match, INT bKnown)
@@ -29,14 +31,14 @@ void FUbiClient::JoinMatch(INT Group, INT Lobby, INT Match, INT bKnown)
     Room.unk_410 = 0;
     INT i;
     if (unk_52c && Stats.unk_8[0] == Match && Stats.unk_8[2] == Lobby && Stats.unk_8[1] == Group) {
-        Owner->VirtualSlot84();
+        Owner->MatchQueryLeaveMatch();
         Room = *Rooms.Begin();
         unk_52c = 0;
         unk_52d = 0;
         Room.unk_410 = 1;
     } else if (unk_52d && Stats.unk_38[0] == Match && Stats.unk_38[2] == Lobby
                && Stats.unk_38[1] == Group) {
-        Owner->VirtualSlot84();
+        Owner->MatchQueryLeaveMatch();
         Room = *FriendRooms.Begin();
         Room.unk_410 = 1;
         INT InviteGroup = Invites(Stats.Invite).GroupId;

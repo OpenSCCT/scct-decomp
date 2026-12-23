@@ -40,9 +40,7 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Source, INT MaxLen)
 template <class T> class TArray : public FArray {
 public:
     TArray() {}
-    // FAKEMATCH: the original is a plain inline destructor. Retail expands it at all three places
-    // that need it here; without the keyword this build calls it.
-    __forceinline ~TArray() { Remove(0, ArrayNum); }
+    ~TArray() { Remove(0, ArrayNum); }
     TArray &operator=(const TArray &Other);
     T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
     INT Num() const { return ArrayNum; }

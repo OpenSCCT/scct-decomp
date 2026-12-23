@@ -2,6 +2,12 @@
 #include "versus_uniaudio_subsystem.h"
 #include "versus_core_math_functions.h"
 
+// UUNIAudioSubsystem::GetViewport
+UViewport *UUNIAudioSubsystem::GetViewport()
+{
+    return Viewport;
+}
+
 // UUNIAudioSubsystem::GetCurrentMusic
 USound *UUNIAudioSubsystem::GetCurrentMusic()
 {

@@ -886,7 +886,12 @@
       "src/versus_sbase_motion_tracking_scene.h",
       "src/versus_sbase_mission_types.h",
       "src/versus_sbase_hud_justified_text_link.cpp",
-      "src/versus_sbase_hud_binocular_objectives_users.cpp"
+      "src/versus_sbase_hud_binocular_objectives_users.cpp",
+      "src/versus_static_mesh_point_check.cpp",
+      "src/versus_static_mesh_collision_checks.h",
+      "src/versus_integer_types.h",
+      "src/versus_render_globals.h",
+      "src/versus_program_size_link.cpp"
     ],
     "rebuilt_symbol": "?execDrawObjectivesBinocularsAtt@ASHud@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1065,33 +1070,47 @@
       "stubs": [
         "??1FString@@QAE@XZ",
         "??3@YAXPAX@Z",
+        "??YFBox@@QAEAAU0@ABUFVector@@@Z",
         "?ASObjective_PrivateStaticClass@@3VUClass@@A",
         "?Add@FArray@@QAEHHH@Z",
         "?CanvasStyleMaterial_FinalBlend@@3PAVUFinalBlend@@A",
         "?CanvasStyleMaterial_LastMaterial@@3PAVUMaterial@@A",
         "?CanvasStyleMaterial_LastResult@@3PAVUMaterial@@A",
         "?CanvasStyleMaterial_LastStyle@@3EA",
+        "?DecompressBoundingBox@@YAXABUFBox@@KAAU1@@Z",
         "?DrawJustifiedText@@YAXPAVUCanvas@@EMMMMPBG@Z",
         "?DrawTile@FCanvasUtil@@QAEXMMMMMMMMMPAVUMaterial@@UFColor@@@Z",
         "?Escape@@YAXPAX@Z",
+        "?GCollisionCheckTag@@3HA",
+        "?GEngine@@3PAVUEngine@@A",
         "?GError@@3PAVFOutputDevice@@A",
+        "?GMath_UnitX@@3ABUFVector@@B",
+        "?GMath_UnitY@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_Zero@@3ABUFVector@@B",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GTransientPackage@@3PAVUObject@@A",
+        "?GTriangleCheckTags@@3PAHA",
         "?GUnnamedObjectHook_4574@@3P6AXPAVUObject@@@ZA",
         "?GUnnamedRefHolder_1a50@@3PAVUnnamedRefHolder_1a50@@A",
         "?GetStyleMaterial@UCanvas@@QAEPAVUMaterial@@PAV2@@Z",
         "?GetVarArgs@@YAHPAGHPBGPAX@Z",
         "?IsA@UObject@@QAEKPAVUClass@@@Z",
+        "?Normalize@FVector@@QAEKXZ",
+        "?OtherWork@@YAXXZ",
         "?PointRegion@UModel@@QBE?AUFPointRegion@@PAVAZoneInfo@@ABUFVector@@@Z",
+        "?PointTriangleCheck@@YAKABUFVector@@0000@Z",
         "?PrepareLevel@@YAXPAVULevel@@@Z",
         "?Printf@FString@@SA?AV1@PBGZZ",
         "?PrivateStaticClass@ASFlag@@2VUClass@@A",
         "?PrivateStaticClass@ASFlagDropZone@@2VUClass@@A",
         "?PrivateStaticClass@ASObjectiveTrigger@@2VUClass@@A",
         "?Rebuild@UModel@@QAEXXZ",
+        "?SafeNormal@FVector@@QBE?AU1@XZ",
         "?SetUpActorScene@@YAXPAVFSceneNode@@@Z",
         "?StaticConstructObject@@YAPAVUObject@@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z",
         "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "?TransformNormal@FMatrix@@QBE?AUFPlane@@ABUFVector@@@Z",
         "?UBitmapMaterial_PrivateStaticClass@@3VUClass@@A",
         "?UFinalBlend_PrivateStaticClass@@3VUClass@@A",
         "?UnnamedMaterialClass_2fa8@@3VUClass@@A",
@@ -1102,8 +1121,8 @@
         "__except_list",
         "__ftol2"
       ],
-      "rebuilt_offset": 1120,
-      "rebuilt_address": 268439648,
+      "rebuilt_offset": 4208,
+      "rebuilt_address": 268439664,
       "fields": [
         [
           3,
@@ -1573,23 +1592,23 @@
       ],
       "symbols": {
         "__ehhandler$?execDrawObjectivesBinocularsAtt@ASHud@@QAEXAAUFFrame@@QAX@Z": 268446065,
-        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268445927,
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268445935,
         "??0FActorSceneNode@@QAE@PAVUViewport@@PAVFRenderTarget@@PAVAActor@@2M@Z": 268443872,
         "__real@3f000000": 268447812,
         "?AimedObjective@@3PAVAActor@@A": 268451840,
         "__real@42500000": 268447888,
         "__real@424c0000": 268447884,
-        "?ASObjective_PrivateStaticClass@@3VUClass@@A": 268445922,
-        "?ASObjective_PrivateStaticClass@@3VUClass@@A+0x10c": 268446190,
-        "?PrivateStaticClass@ASObjectiveTrigger@@2VUClass@@A": 268445936,
-        "?PrivateStaticClass@ASObjectiveTrigger@@2VUClass@@A+0x10c": 268446204,
-        "?PrivateStaticClass@ASFlagDropZone@@2VUClass@@A": 268445935,
-        "?IsKindOfClass@UObject@@QBEKPAVUClass@@@Z": 268439584,
+        "?ASObjective_PrivateStaticClass@@3VUClass@@A": 268445923,
+        "?ASObjective_PrivateStaticClass@@3VUClass@@A+0x10c": 268446191,
+        "?PrivateStaticClass@ASObjectiveTrigger@@2VUClass@@A": 268445948,
+        "?PrivateStaticClass@ASObjectiveTrigger@@2VUClass@@A+0x10c": 268446216,
+        "?PrivateStaticClass@ASFlagDropZone@@2VUClass@@A": 268445947,
+        "?IsKindOfClass@UObject@@QBEKPAVUClass@@@Z": 268439600,
         "__real@00000000": 268447804,
         "__real@42c60000": 268447880,
-        "__ftol2": 268445943,
+        "__ftol2": 268445957,
         "?Project@FSceneNode@@QAE?AUFPlane@@ABUFVector@@@Z": 268444112,
-        "?TransformFVector@FMatrix@@QBE?AUFVector@@ABU2@@Z": 268444224,
+        "?TransformFVector@FMatrix@@QBE?AUFVector@@ABU2@@Z": 268444336,
         "__real@3f800000": 268447808,
         "__real@42200000": 268447876,
         "__real@41000000": 268447872,
@@ -1599,15 +1618,15 @@
         "??_C@_11LOCGONAA@?$AA?$AA@": 268447800,
         "?ClippedPrint@UCanvas@@QAEXPAVUFont@@MMKPBG@Z": 268443696,
         "__real@41400000": 268447860,
-        "?PrivateStaticClass@ASFlag@@2VUClass@@A": 268445934,
+        "?PrivateStaticClass@ASFlag@@2VUClass@@A": 268445946,
         "??_C@_1CA@JFANEHMP@?$AA?$CF?$AA?4?$AA0?$AAf?$AA?5?$AA?$CF?$AAs?$AA?5?$AA?1?$AA?5?$AA?$CF?$AAi?$AA?5?$AA?$CF?$AA?$CF?$AA?$AA@": 268447752,
-        "?Printf@FString@@SA?AV1@PBGZZ": 268445933,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268445945,
         "??_C@_1BA@GHJAIEAL@?$AA?$CF?$AA?4?$AA0?$AAf?$AA?5?$AA?$CF?$AAs?$AA?$AA@": 268447784,
         "??1FString@@QAE@XZ": 268445920,
         "__real@41700000": 268447856,
         "__real@41a00000": 268447852,
         "__real@43960000": 268447848,
-        "?DrawTextJustified@UCanvas@@QAAXEMMMMPBGZZ": 268444304,
+        "?DrawTextJustified@UCanvas@@QAAXEMMMMPBGZZ": 268444224,
         "__real@3fe0000000000000": 268447840,
         "__real@41500000": 268447836,
         "__real@40c00000": 268447832,
@@ -1741,6 +1760,25 @@
           "src/versus_player_profile_class.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_sbase_hud_binocular_objectives_users_ctx.obj src/versus_sbase_hud_binocular_objectives_users.cpp"
+      },
+      {
+        "id": "ctx-versus-static-mesh-point-check",
+        "inputs": [
+          "src/versus_static_mesh_point_check.cpp",
+          "src/versus_static_mesh_collision_checks.h",
+          "src/versus_build.h",
+          "src/unreal_types.h",
+          "src/versus_integer_types.h",
+          "src/versus_render_globals.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_static_mesh_point_check_ctx.obj src/versus_static_mesh_point_check.cpp"
+      },
+      {
+        "id": "ctx-versus-program-size-link",
+        "inputs": [
+          "src/versus_program_size_link.cpp"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -1754,7 +1792,7 @@
     },
     "match": {
       "bytes_sha256": "fcd8427520082ba6416bd43c9b9317523290aa99a310409ae797711222260d6c",
-      "inputs_sha256": "6559e0711ad5fe284306857e0e0a83faedddb4004f815fb2e1744cfd35b0ce99"
+      "inputs_sha256": "b3a68e8bc2fc363f0ade83f3863299a389ac0a15331dbc526dd6568d2ab6d0c1"
     },
     "ltcg_callees": [
       "versus-canvas-draw-glyph-line"
@@ -7963,7 +8001,7 @@
     },
     "match": {
       "bytes_sha256": "5e4d8d866cd0f16cf45741e55cf585cff353bd6675099024a040756ef28304cc",
-      "inputs_sha256": "3dc641354d330dd8c603c888e4de43588cba242c139c72f4b29562477c38bf3d"
+      "inputs_sha256": "a6bbb347b1a68d1d24e21fbbee9f761bae51e962333d8777a62cd8d3ff5a2949"
     }
   },
   {
@@ -14834,7 +14872,7 @@
     },
     "match": {
       "bytes_sha256": "46f30676b9f0fc1df5bbf919f0f429761da9f39bde71db5312c41b2a5a02aefd",
-      "inputs_sha256": "36641f6f7e4d718bb087171b834634dd2727c47ae0f2e3d1b09ff49684a7869d"
+      "inputs_sha256": "d2bd36781e2bf8ce3b4612a3a62a5d6acda550fae777fac953187763d46517cc"
     }
   },
   {
@@ -14883,7 +14921,7 @@
     },
     "match": {
       "bytes_sha256": "3df425cdc5103b2d14a0aad570a7ed76b2f7dcb44ac7b036aae6561cc7fe5ae4",
-      "inputs_sha256": "46027cba9a594abcb31496b8c885a99f86fe41c1d66d6b0aec962bef6f5f976d"
+      "inputs_sha256": "d7f1069b0bdbbbfe16c7902405ff42703df87e82871ad02e86ac4195e3d3ad9c"
     }
   },
   {
@@ -14987,7 +15025,7 @@
     },
     "match": {
       "bytes_sha256": "af91de6c0335ac688ad3d2ad359fb1bb8bb5cb29aff0576b466fa8d0074761b6",
-      "inputs_sha256": "8f20de0126d4b01559b049e490452ddc72c042793e76778f608f388b712325e3"
+      "inputs_sha256": "1c155a1e50ee9ee46a83b8ab3dd7b9ac7a3617786f740e03e1025e1496a8da93"
     }
   },
   {
@@ -15036,7 +15074,7 @@
     },
     "match": {
       "bytes_sha256": "645d009a75ad0f95954d80431dced72fe6147c1754382fc5e931f5d5d61de72f",
-      "inputs_sha256": "3f7e09527ef1dd6907f559cea67becfcf25e9bce238ba19a322865c81f6f014d"
+      "inputs_sha256": "c655ac9302f756b8e19c1679af47eae2a21ced4b420deed971abfa5aff8b2f2f"
     }
   },
   {
@@ -15085,7 +15123,7 @@
     },
     "match": {
       "bytes_sha256": "d9330bcc76bb15edab9b471b8a5753faa8038c41651be1edd597890de21c15ef",
-      "inputs_sha256": "0813b77c380b62b16efd9a9bd82f30f6576cb61cdb71a89f0f9ad672f021ba46"
+      "inputs_sha256": "25d19e1217c2ae6c394f95091e55172302f7c8c67df2500808702b911e22bbd3"
     }
   },
   {
@@ -15133,7 +15171,7 @@
     },
     "match": {
       "bytes_sha256": "105459fdd900d177798aa609ec7d1629f4c0dfa2a305917b1502064ac64922d8",
-      "inputs_sha256": "730d346607eba870f3e1193c7e56b0c1c9b4b29ffa20ec7f9a4993c7405ec137"
+      "inputs_sha256": "ba069cd190ab3b12eadcadc621e8f06b5496237fbd836a88b704dc13a2de6c75"
     }
   },
   {
@@ -15181,7 +15219,7 @@
     },
     "match": {
       "bytes_sha256": "be7a7acf828be497de83b10b567f812c51ac9f7af9397afb6232e2bdca657abc",
-      "inputs_sha256": "2c1b2f3877d37944e200f6b7d285c5618bc90add370fa96ca63dd2e06197fdbd"
+      "inputs_sha256": "16c0ebb2714ab62dcc6404dc7552484cce1ad3010db21f8c3bc17f21419543c8"
     }
   },
   {
@@ -15201,7 +15239,7 @@
     },
     "match": {
       "bytes_sha256": "37f7ce5d78d514147c528dcdb19ad697430f619985f241c12e75676116f73540",
-      "inputs_sha256": "906f30445ec99cf3bda3ca4ef8ff089745064bcfe518d09009fb6590a7a3b7d9"
+      "inputs_sha256": "0a7b45023e26dfb360a7f188a22c973a27604390028b5c93a242dcaab1f0d883"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -15396,7 +15434,7 @@
     },
     "match": {
       "bytes_sha256": "032406e0bb9b6e28a333323d30bf1c63de12697b919f3fb82cae874db7b473ad",
-      "inputs_sha256": "69a2c53235dc90bb4e833de390d131eeb4086624deb10b0c11113acf2ae62d7a"
+      "inputs_sha256": "38007c7fdf2aaaf890763e4838e33efa41d47b1d97eec52c71a8f76d3a76992b"
     }
   },
   {
@@ -15416,7 +15454,7 @@
     },
     "match": {
       "bytes_sha256": "fb8473b961de325d2ad258a6a4119b20d56a8a6e9486e19675a6066e64ff760f",
-      "inputs_sha256": "ab772690f33c660e315bfc33098c13d162f3f793afaefb0ea796f0cf7f096d20"
+      "inputs_sha256": "80adc8b51b3e585b0b06f53a185cd9e463d87f9a98cd8ddeb7c966c0aec15911"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -15610,7 +15648,7 @@
     },
     "match": {
       "bytes_sha256": "cf393e6e3d2dcfec34e4fa9188d635ab49e04efc753530ef905077e4592bda12",
-      "inputs_sha256": "67b14b71b1e88027222d973d56d0a4d1ec13d7ab5a06f8d3778534b9c36d0084"
+      "inputs_sha256": "6f4131e94685d454b7d197ec119bfa209ef6526e30638d1baee88009e3fc8304"
     }
   },
   {
@@ -15744,7 +15782,7 @@
     },
     "match": {
       "bytes_sha256": "ed251040d50227fbef3bcdb45316a2f34884e32e251c45f75a3d6400a1d8461e",
-      "inputs_sha256": "828f6b010dcad32b27696b54be9ef05cfd3013f3b76cff149369e0aa7b06c533"
+      "inputs_sha256": "ec67229399a035c2e6ed608933708a95c61ab15ea27b3253aa5c0f7e2894474d"
     }
   },
   {
@@ -15755,7 +15793,7 @@
     "identification": "SBase.SXBoxLiveRef.RemoveAccount is registered at native slot 1486 by the store at VA 0x10a898eb. The complete handler reads one script argument, advances past the terminator and calls slot 44 of the online interface.",
     "match": {
       "bytes_sha256": "9436038d93570cc6e8faba5f79f9a2d5738c99bd96e050700b6879d4175d9948",
-      "inputs_sha256": "1d5ba477fb6f6830fc14348643fb89dc4477d70afc8f0002a106480c65295bd9"
+      "inputs_sha256": "885ffc46a2c2bf848d29cdf0383e99114cc56e64fafca6a48aa7ece2d702e055"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -15857,7 +15895,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L5951": {
+      "$L5967": {
         "va": 280854088,
         "basis": "Retail operand of the complete function."
       },
@@ -15889,7 +15927,7 @@
     },
     "match": {
       "bytes_sha256": "3908536a8801a44d8bb02fb059911a3c13d28bdeac75915177297a05133b7c0c",
-      "inputs_sha256": "661d71880cd9e2b3fe0d0a88ab00debe90f62cb7147d9faa2b82b9064fe14587"
+      "inputs_sha256": "2dfcfd0c8dfedd9f03d3dfa5c4ba5431b9629da1bb782102dc9c05dff11ebf66"
     }
   },
   {
@@ -15909,7 +15947,7 @@
     },
     "match": {
       "bytes_sha256": "1478787cf2095cd33820e2f8f198a067ee5d99949ad206ec9c3947a17ff799ed",
-      "inputs_sha256": "c7fe110cf77d04c81cb8309e4b3bb36dc776dd0ee648e30201ae2a4bf455b191"
+      "inputs_sha256": "e914cb0b66b07785518ff96af8d33b6510de161c12679836d6b97f38de24fe0b"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -16104,7 +16142,7 @@
     },
     "match": {
       "bytes_sha256": "0dd5743aa9c280e6af3aa42fbf1d8df4614118f478af39a4dd85eac1a047013c",
-      "inputs_sha256": "83ef16fae31f2a7f185cfb406a9043c5c69fae93018295fc5e97afd8b398f713"
+      "inputs_sha256": "e1346451a72d22c0b30b16e698fa3a483ad8f103f2f863e20c9e7dd7385b4c78"
     }
   },
   {
@@ -16124,7 +16162,7 @@
     },
     "match": {
       "bytes_sha256": "9ce673ae175da3fe8fe1cc428173d2dcb71d887da91f000860ba415cc10993c8",
-      "inputs_sha256": "c36726e51b106c99cb0b755cfae8610cec0f018e7376029ea03f70473df43d21"
+      "inputs_sha256": "f74d5d44696be2bb2fd705b0d1ce65ca5d787f5ddcf68960c350c54c38a5a258"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -16195,7 +16233,7 @@
     "identification": "SBase.SXBoxLiveRef.JoinLobby is registered at native slot 1492 by the store at VA 0x10a89733. The complete handler reads one script argument, advances past the terminator and calls slot 49 of the online interface.",
     "match": {
       "bytes_sha256": "44705547e43662abf38e4f3d3146f7c1e8c09a298fe4a933143e87a4223b4d8d",
-      "inputs_sha256": "15815e5df27e62cea7cbb138a7d65a32028632e05fb7fb9eed2045681c26e215"
+      "inputs_sha256": "06de04b9149f6a8258e9a7c42082f564ddb0c553b0114f42de8b2170f1489101"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -16275,7 +16313,7 @@
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "match": {
       "bytes_sha256": "12d1ed7f5fad6dfd74fb5846658dd0a4c135bd8f8da8f1fd37ec710a7c0eb698",
-      "inputs_sha256": "ac556cbaa10755e7b050c741ca52d44d1be9bde460d94bf02bcb1c96eec8923f"
+      "inputs_sha256": "621e81f8151f3d76313ad550177a18bbe4b6d69df503eaf85c295624259783c1"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -16345,7 +16383,7 @@
     "identification": "SBase.SXBoxLiveRef.RefreshServerListOnLobby is registered at native slot 1682 by the store at VA 0x10a896c5. The complete handler reads one script argument, advances past the terminator and calls slot 51 of the online interface.",
     "match": {
       "bytes_sha256": "43f40fbdb510457b061a107485413c78f38e84cd9a2fed4516cc8463c6b50383",
-      "inputs_sha256": "db276b2bedcf7a9ef9f75714546a58317f8605ca5a7d1eff7bf82934fa0360af"
+      "inputs_sha256": "2920a866964a9156d9d3b8d9b3b588ed17c1656e91916c63a33b613bdda8eaa7"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -16446,7 +16484,7 @@
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "link_bindings": {
-      "$L6592": {
+      "$L6608": {
         "va": 280805472,
         "basis": "Retail operand of the complete function."
       },
@@ -16482,7 +16520,7 @@
     },
     "match": {
       "bytes_sha256": "3d78a54f351a63ae5a67ce88ce84b66f8b37f3fd38c58f865c5c31c3cf0a7a6e",
-      "inputs_sha256": "aad65fcdad3d57b99e5250ad143be3a58afb0036de322dbf58604559a1f108ba"
+      "inputs_sha256": "94082bb62637e385b82c4eccb207c6ad684feb5ba2de4d0e0a514e249c8a25f8"
     }
   },
   {
@@ -16502,7 +16540,7 @@
     },
     "match": {
       "bytes_sha256": "3e0bc4e9e1058c51d6a832a2144f21dd5b6e2fb6333ce52c3f0f2badb66a4a46",
-      "inputs_sha256": "a44246fb7a1ffbdf6ae6704a9db19370c31ad82298924c16655872144ed84915"
+      "inputs_sha256": "c75313e2e44a06188b011f391db5d10f1d662c1f30fe6f9d2db68eee18a5b95f"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -16696,7 +16734,7 @@
     },
     "match": {
       "bytes_sha256": "50a03c687fa010294758d1e2370edb894d8a6e45b350eeb4b1ec5d50f7e03514",
-      "inputs_sha256": "9531a1519babb930a5a16e7e480d289cff6118d85f8f959def844cad2b0f39a6"
+      "inputs_sha256": "15ec129f9a4ff170687e4e3674c1f7e25b66c1fceaff3eabd750e3a30c486f78"
     }
   },
   {
@@ -16830,7 +16868,7 @@
     },
     "match": {
       "bytes_sha256": "4315349fec16c72fa82d609cd4babac493f2a879b3368a96ee325e52338a28f3",
-      "inputs_sha256": "5e476c58c2510704c64be78d896b331b04f5325733e31604ad02756b484050d1"
+      "inputs_sha256": "525c81d484cb61718d41447e8c6c1d1812cb6a2d28686788a5fd80c81dc5fa23"
     }
   },
   {
@@ -16964,7 +17002,7 @@
     },
     "match": {
       "bytes_sha256": "43aa4bccaee93b5ce44c91ff6f9e87ef493bbfa7666fbd6a9d707aceebf58d20",
-      "inputs_sha256": "993a66320eaaba1a752267da5f5b85f9b57a58f39983bfd8a72a9e8b72b6eb5f"
+      "inputs_sha256": "fa987ff05813167688a20cb85b2dd5f24a70fed2f6feb0ba141fcf00114b9ec8"
     }
   },
   {
@@ -17058,7 +17096,7 @@
     },
     "match": {
       "bytes_sha256": "4bae846b1c19def533dc94b2e52744bae5836e62b7cfefcb3f12ddf858ac06e3",
-      "inputs_sha256": "8c959c2eb4c33f2bbbdca81b02f01c13df671d4b6925e05720ade487da440f72"
+      "inputs_sha256": "aed88b07dbae681f01876b4217c82dd3ef3909ea223ca1b269e111a524e5290c"
     }
   },
   {
@@ -17178,7 +17216,7 @@
     },
     "match": {
       "bytes_sha256": "0294f6afc6dca3adc03e43c21e3df6c7a8fc9fb1e7d4afbdad577f99aa50d907",
-      "inputs_sha256": "71663edb24595afa0407b9cbb1084170f9d9e5e2d3604f21c2263a13f77af3b0"
+      "inputs_sha256": "34c35d914ad0d8d177d30e078333d00e4449abf416abfb57c0daf9f5dcff2d1d"
     }
   },
   {
@@ -17298,7 +17336,7 @@
     },
     "match": {
       "bytes_sha256": "2b21578005f46af09ccae5c6b974e0d20b4ed7cde3442eb634dbd963ec167109",
-      "inputs_sha256": "ba6710d9a927f5491a80a03ddac5c519fdc1cb0be9fa29a895cd518cd936627f"
+      "inputs_sha256": "9caee660c14c5faad81cf663d4e912dd8277636776aaaddae1096e2507e0e6cf"
     }
   },
   {
@@ -17418,7 +17456,7 @@
     },
     "match": {
       "bytes_sha256": "644abb57e394d541c56d5c508005062141944d650446ae5c9e0086e06915a47d",
-      "inputs_sha256": "c0803accdcab497a447a88017af2e71019f7750e4a8e9c55d38e4b5d469da19e"
+      "inputs_sha256": "bf7cd70150e4f4d484c89afa9c5dc15fe60941add9267574fc2ed5ed9b70f121"
     }
   },
   {
@@ -17438,7 +17476,7 @@
     },
     "match": {
       "bytes_sha256": "c7624c70ee9689028ac44502115a446d094de814bf32bf1cd0313720811f0308",
-      "inputs_sha256": "41b713381fda541449159bea8062a326b2c1d6719947a5b08ff785ac22eb6c53"
+      "inputs_sha256": "8fb1e7d4cd48f4ede873112a944c07f7b554416ce0cb5f64528a6341db6ac50d"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -17618,7 +17656,7 @@
     },
     "match": {
       "bytes_sha256": "5fe7bd80a4293ee01db76c71415c3f66b746a52ac84bd599c62cab10cb4a5a7e",
-      "inputs_sha256": "4eeabb03fe394f77060fdfdcdc842b3b09591a1ad0a798af9c1209c458d75544"
+      "inputs_sha256": "82bb6bd5548dfbfbfc48bb9d9ef7802e614c16b3a6c4ab010f9ed48317c4c196"
     }
   },
   {
@@ -17738,7 +17776,7 @@
     },
     "match": {
       "bytes_sha256": "09c661322b0dfceb59b883e76204b2aed627816124e58c37a528964855d51cce",
-      "inputs_sha256": "ca8e8117eeb801dc769c85b2fc84c53bc3ff871333516ab6f4c03f189fffb735"
+      "inputs_sha256": "6aef7f5c3c8e2c5d5e3eafcd22bede0a1d96a5d1237df0d06fef88e322b27bcc"
     }
   },
   {
@@ -17858,7 +17896,7 @@
     },
     "match": {
       "bytes_sha256": "74cf13667e19603c73c94e766d71ded4b207fd9d28c3937a712516d34d2514ae",
-      "inputs_sha256": "ba02dadfb35909c632cb0c7b10edbc0809289210bd92c5eb239e0190ef038bc0"
+      "inputs_sha256": "d9c1919d085ec0d0a8ddd7a4e197807d2e8f4883ad66ec461c92736a07ea3b3c"
     }
   },
   {
@@ -17978,7 +18016,7 @@
     },
     "match": {
       "bytes_sha256": "ee110e652c31ae0f6c3bfe9485965e177f1b8e7af10467bed7f290812b9e6038",
-      "inputs_sha256": "c5ac1213440febfb303bfff5fdce3c49432e38aef7604b25f1dd9be98e7143aa"
+      "inputs_sha256": "2563c337f6e61f7d245b8d5ebcdd731d8b9d2f9387548e3381747536e5c85920"
     }
   },
   {
@@ -18098,7 +18136,7 @@
     },
     "match": {
       "bytes_sha256": "08315af344d382ef475e33be22967191217cdb11679f58543bfa9f9ed1894749",
-      "inputs_sha256": "83a11f2f2417a4fe902a95558db5135990a502340d532f6899ed9c8347e8189f"
+      "inputs_sha256": "102282a570b6e2fac6e40f1296d7bc5f0d99ca436a066469fcd7c8362ea3a769"
     }
   },
   {
@@ -18218,7 +18256,7 @@
     },
     "match": {
       "bytes_sha256": "7687871d230a3501be84f953f580ca9c3944f183ca3b190ed041a310fa282d81",
-      "inputs_sha256": "aa17d0b73fc48cc6af0fd4f1bdfab462bcd2cf5d46923e4672817d78ec10873d"
+      "inputs_sha256": "30164d06a42bcb8be9e7276b3c4349b75ae7d38ef4ca1a539f0d977710de7c9a"
     }
   },
   {
@@ -18312,7 +18350,7 @@
     },
     "match": {
       "bytes_sha256": "68d666dda001d909b673a025f3ace33b1e6be7de90da901e7bc169bd45ce1e76",
-      "inputs_sha256": "69724a2e2348202af48b9c65a5374a06b2ffe8f574e35a8ca909225189d2e493"
+      "inputs_sha256": "52a12e10e37259195736ad023f4c0cf30fb28b31146fcb36957646b47eaf7146"
     }
   },
   {
@@ -18432,7 +18470,7 @@
     },
     "match": {
       "bytes_sha256": "903a6874fab102e722b488972bfec5c1292a32fe2d90d359d1139659295f8218",
-      "inputs_sha256": "45ef7dbe3f347252668a2ae98a550d2acdfa00cb8f20a70ae4f2b1fce378f328"
+      "inputs_sha256": "ab7abad59fea4fa414ba336cd43103294b7a6935f6cea12cba8830b870ad6a4e"
     }
   },
   {
@@ -18526,7 +18564,7 @@
     },
     "match": {
       "bytes_sha256": "729fba47dae5302ccbe01bb05c2e5ac7a95808d05dad6db1a658338305c3218a",
-      "inputs_sha256": "dcca3a31b96bee4005d1dec1e4496ad6a3b49ec0c6f76a79057cd4e3b05242f4"
+      "inputs_sha256": "ac6bf048ed017e27cc02979e00899b6749fe84e3add6be0633eb48c377ecd32b"
     }
   },
   {
@@ -18646,7 +18684,7 @@
     },
     "match": {
       "bytes_sha256": "a57ef2cbe3eddd7204bc6a1df011776b9598ae5059e386fe9e77caff18113b31",
-      "inputs_sha256": "6dda3d58498d245dbdbd31975ec6932eecaacefb214050cd9eb69dbd2f525d7d"
+      "inputs_sha256": "8ee28ccda19f366a0ed6091c858e857cb86fe51f5978e45dbce68ef2d93a8f51"
     }
   },
   {
@@ -18766,7 +18804,7 @@
     },
     "match": {
       "bytes_sha256": "d39b94a8a0dd3c9447b80b0cd5d9bffac6b517e7e32b2b25457237c304588e8b",
-      "inputs_sha256": "deb63acd29dedceffceb343b966f58ba9ffc671d2951f497f2dcf783dc1a7b45"
+      "inputs_sha256": "961c3431470b89e4105c0d7260a11f8f3589c804d5409115e883c19c0494c769"
     }
   },
   {
@@ -18886,7 +18924,7 @@
     },
     "match": {
       "bytes_sha256": "436211c5f658f36e27aba8e141dc61cf470fc19e717522d4be21f83ff98eb153",
-      "inputs_sha256": "c4653c7ffd6b8083ef4802163d4a892cc78b4be9dabe6a82b569954befd806bf"
+      "inputs_sha256": "ae7338c3db09e3f5f49c8c40d3b3e6fffb67a58520ae248a73bbcaa4030e7c6e"
     }
   },
   {
@@ -19006,7 +19044,7 @@
     },
     "match": {
       "bytes_sha256": "e52a426c747d5c64b933e2a73a1b47af9e37a98d98b0388861a0cecac0870ddc",
-      "inputs_sha256": "c61e8fb761f7071a672bfeac8676a52dab80277a234a3667f83553c5d6a056b7"
+      "inputs_sha256": "d373ebc1a7ae0ba4bc307da22d3941b4e65d1b2aafec643d6b2d18b1617966c6"
     }
   },
   {
@@ -19126,7 +19164,7 @@
     },
     "match": {
       "bytes_sha256": "a151908ddcd7587531d937703bac642658cf0cf3e69140d11c932474d0ad6081",
-      "inputs_sha256": "715ad4c84a57eb40413ea8b3f7dfc578924ba05453823b372119d0c1e41b3769"
+      "inputs_sha256": "acdae16424e46e31c8b7913dcf0d73e2d9178cb7082958121c277bca8d4c942a"
     }
   },
   {
@@ -19246,7 +19284,7 @@
     },
     "match": {
       "bytes_sha256": "a2f6023d20d9a7aef45b622521ebbaaea8e1376ab7dfc50db846fde3ad14bffa",
-      "inputs_sha256": "fb0c21b09929cdf5d9bf92fa5618738a37018be7e53d39b95233f2eef72ae542"
+      "inputs_sha256": "a507de1b371f8e126166b7ceaef1d8cf9fd31f3df5c5c03e41f3c3a9e03fc292"
     }
   },
   {
@@ -19266,7 +19304,7 @@
     },
     "match": {
       "bytes_sha256": "110de048932aa71c39ca0861d3a1650d813efaa1acf1bc4e6465fd16d72a96db",
-      "inputs_sha256": "4dec482b602c95fa625930398d372cb6dc03fd57cb7abee7edd00d71f9b1d86b"
+      "inputs_sha256": "454467e5e53b03cee735028d3be3939288479151f8eb05a11447ad6071477b96"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -19442,7 +19480,7 @@
     },
     "match": {
       "bytes_sha256": "0d414e2ffb71625960f9f110c91b015f356adc9a83f90cdbad5aa261c70699ba",
-      "inputs_sha256": "7d7c2a5910c7253764f716317d71f450b391f40a5f42f4809a8ab5b7bcbd59c1"
+      "inputs_sha256": "f72415a70ad0bca46c336e7cd6545effe46065ad9eb5f6a0d010cb93a7506539"
     }
   },
   {
@@ -19475,7 +19513,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L5963": {
+      "$L5979": {
         "va": 280854088,
         "basis": "Retail operand of the complete function."
       },
@@ -19507,7 +19545,7 @@
     },
     "match": {
       "bytes_sha256": "8fc9530c31c35313e23a3a108d9d566c05908e19bca021d89a1893d15ae3db84",
-      "inputs_sha256": "3a15b19f006ca29c051adda1db98a61a86dfc117c43b32584a2a586b518d4c42"
+      "inputs_sha256": "549634ad1dec3e9987e8db018628fe38d08eeb3adc889cced7f9b5faf0a556fd"
     }
   },
   {
@@ -19540,7 +19578,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6121": {
+      "$L6137": {
         "va": 280805416,
         "basis": "Retail operand of the complete function."
       },
@@ -19576,7 +19614,7 @@
     },
     "match": {
       "bytes_sha256": "06813b226ac64979dc0489cb7ddb8e03b56b331106a481838cec5894dbfc93c7",
-      "inputs_sha256": "ef9049dc401149c8392a889c7a4adc5e174d147872f7bad45f4be4f30c1f7c74"
+      "inputs_sha256": "f78714a3bc9dfbc73e9b4d9459831947c848a58765ead7097e984954f2bdfbcb"
     }
   },
   {
@@ -19705,7 +19743,7 @@
     },
     "match": {
       "bytes_sha256": "57ea07c12f65c800f35b3d02b7ea3dc493bbda76ed60e6be2364b63da77fd3bb",
-      "inputs_sha256": "d1c990dc0e6231871614cfbf149e4d5caa4a0f0071728d57f36ca10403ff8d90"
+      "inputs_sha256": "9005ad4d8ec9144fcdd8b7219cb91fc6b455a7bdecd010ae6ef4f662a2975d40"
     }
   },
   {
@@ -19738,7 +19776,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6180": {
+      "$L6196": {
         "va": 280805368,
         "basis": "Retail operand of the complete function."
       },
@@ -19774,7 +19812,7 @@
     },
     "match": {
       "bytes_sha256": "662ba96cbb1aad71b0e2741d6631b5fddfb76a6e38391360fc58f4b75a556907",
-      "inputs_sha256": "d741e1b139495079780c788aaacc98b9cbb18e6939c733ad01bf599d80de3d43"
+      "inputs_sha256": "a0a5bc5e137694a6086ac2494f6bfbcb46ebbddb8a2b9ae1d5ee68b473ed0485"
     }
   },
   {
@@ -19785,7 +19823,7 @@
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "match": {
       "bytes_sha256": "8e68f1b9ebd1507442ef7a09772e83786ee133cb54bc635f5a109103ebac11c4",
-      "inputs_sha256": "e12759bbe32e28e2605d094723e93e28f3d791e57d6f017d65ecfb71f4f7204b"
+      "inputs_sha256": "9a247c9078b807938892f9ff6344d74dad207fce0c0d732e99eda066817a036b"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -19929,7 +19967,7 @@
     },
     "match": {
       "bytes_sha256": "3a624655107f4e910cdb67258061e2b8b4ce0e48ed147544e800d5ea306f61c0",
-      "inputs_sha256": "bbf24ab9bac456843ba5eaa2a5f1d83255cefdf4b409d5936db536ba128c7d9a"
+      "inputs_sha256": "2b6b60c95d0d67f00ed9273d47060550ce6ca65996cf938ee60d60879a26ccce"
     }
   },
   {
@@ -19982,7 +20020,7 @@
     },
     "match": {
       "bytes_sha256": "b07d12cbcc77aae1a6bbbb43ebbac0ec5b2b7abe2cf2ac9c5f582757be2b85f9",
-      "inputs_sha256": "98662bfcbb0887b6fab55148166367f2ea1c2faffaaecf500ee3e79d6045c86d"
+      "inputs_sha256": "a5ac15ce9ef820a4f907798957c663c92a6e40c020259a38b22a1c6c1a2bd608"
     }
   },
   {
@@ -20095,7 +20133,7 @@
     },
     "match": {
       "bytes_sha256": "569932728b8c101c5bef9096b756761af20fff3a801dd5ab11ba27b0b4e13c70",
-      "inputs_sha256": "c0f279084d3262f283ce7cd1fa89143554566e30de2c7f836c463669cc62452d"
+      "inputs_sha256": "d6b6a3b491c1c258746e0f5a688488ea1949cf5161f43d04589be9a67ffe8a77"
     }
   },
   {
@@ -20164,7 +20202,7 @@
     },
     "match": {
       "bytes_sha256": "c8746da2fc98f85a7aa73d9b806c8c85a162698ab908b9aefbbc5fe533959fad",
-      "inputs_sha256": "54cd6d4542c52e5342362f0f6361162f8d4deff2bf10175591c8235087e9b1dd"
+      "inputs_sha256": "3ce7b92bc894a9252c8ce99d2d26cdf1f937ef5335ea836cedc72f761f18324a"
     }
   },
   {
@@ -20213,7 +20251,7 @@
     },
     "match": {
       "bytes_sha256": "6e3ac68859d5a740add4310a6f1059c31a0c4bb0574fe5ac8cef97013f938122",
-      "inputs_sha256": "c1cb249b2cf01a14c389dfe39d785e71eb62a95231c4b48a18b7eb6568ad6682"
+      "inputs_sha256": "f1a11fe5629b5ee150573927782d296f571fd8a55ec666d1257794f264c56ed5"
     }
   },
   {
@@ -20246,7 +20284,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L5973": {
+      "$L5989": {
         "va": 280854088,
         "basis": "Retail operand of the complete function."
       },
@@ -20278,7 +20316,7 @@
     },
     "match": {
       "bytes_sha256": "275dc99e642354bc46c58bd5c1758b2c436e29c457cba857d9965744ceef9e42",
-      "inputs_sha256": "cf460fdaf136c583bfbea4ae06f3761e24644698b33e0bd7614fb32325889696"
+      "inputs_sha256": "14860cee81104f6d5e5f7d472948c980f245292a60c52a621aeb2ec0f2c91e1d"
     }
   },
   {
@@ -20377,7 +20415,7 @@
     },
     "match": {
       "bytes_sha256": "e262c62249d106e66d2a12a7eb9c5a5a997c7b5830c290441765aa8130beed40",
-      "inputs_sha256": "7e2d861979048803cccfee922a4e4bed2e492e7fee7ed8fc8e4fd2475b3d28a4"
+      "inputs_sha256": "941d5819eeb8ac6dfbaf01d48aaccb26f5d038c335cfbfc99c124be83eb2ce04"
     }
   },
   {
@@ -20476,7 +20514,7 @@
     },
     "match": {
       "bytes_sha256": "ed5c9a413fe91fe54288b5b6d55e6fab1044135892d853a261ba2065d0493a6d",
-      "inputs_sha256": "654ad8cecf94b29582975ce6c9759c6d66b030ba4facd67deeae2f41f94dd73d"
+      "inputs_sha256": "e4d0c0aed7252fc8126bf338bc1e27ca0f7e1900996d3d67e8ccb54125ee20e1"
     }
   },
   {
@@ -20496,7 +20534,7 @@
     },
     "match": {
       "bytes_sha256": "f3dc17ae1dd4b5da4103e5d54b4691a0178b1c1f1bc38f70532198398521b5c5",
-      "inputs_sha256": "a4f290889706ae926e49c03343e1d4a15464a09d03c3f8fb648e60244b6c5646"
+      "inputs_sha256": "ca48d71e6582aca5129479d07c07bc11e2484194338207c6443ba70d2de5f300"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -20589,7 +20627,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6244": {
+      "$L6260": {
         "va": 280805416,
         "basis": "Retail operand of the complete function."
       },
@@ -20625,7 +20663,7 @@
     },
     "match": {
       "bytes_sha256": "47597e1e30a97e39b0f89a1de661ea8268d6393c468c722ba45c3dc7122ae5a9",
-      "inputs_sha256": "a62e3f2eb829731ed81541806a67060d115fcbe70569554e9cc2779a3d94322b"
+      "inputs_sha256": "afddda756879a1bcc6d8d26bb1c33f5086b0d02a2c4597c0add881a14f5130f4"
     }
   },
   {
@@ -20636,7 +20674,7 @@
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "match": {
       "bytes_sha256": "acddaa07bb9a63d36f53ff18dbee633fc79890a0eb5208207bb571a653734fb3",
-      "inputs_sha256": "f094dce7590c9598398119e5ab5b40d442492922357394223254409863916042"
+      "inputs_sha256": "7049ddd7a96443f455dfeece11df7eaf4afe05e194e638bba9794eb198aa4951"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -20706,7 +20744,7 @@
     "identification": "SBase.SXBoxLiveRef.StartMatch is registered at native slot 1527 by the store at VA 0x10a884f0. The complete handler reads one script argument, advances past the terminator and calls slot 87 of the online interface.",
     "match": {
       "bytes_sha256": "f4f713881492b0a6212e9a5dddebffd674038d386c630e8cc0812f2d0aeec831",
-      "inputs_sha256": "4ed08ca7bb906f9c8c877b2a315ea0353486f4b0b5d1ebe4707bd50076cf99e3"
+      "inputs_sha256": "f561178c997bb6fd515e7c1ebe28d5628e3e522de0d1319e6bf05c526f2e90d5"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -20786,7 +20824,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchFinished is registered at native slot 1764 by the store at VA 0x10a884b9. The complete handler reads one script argument, advances past the terminator and calls slot 88 of the online interface.",
     "match": {
       "bytes_sha256": "3841f2ed2c2d35c4c9d96e64c4fc6d6406f8ded2dd679ce16ba2e84212e74b1d",
-      "inputs_sha256": "8cfb468014baa26c4ae807a83401efd7b1f50c4be0846db318f87f8d12913088"
+      "inputs_sha256": "d1a9bf0800cd251dfac4ad6ed3c3b1b64cf76d942c50be33e02ec80330936d0f"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -20866,7 +20904,7 @@
     "identification": "SBase.SXBoxLiveRef.NotifyPlayerDisconnection is registered at native slot 1765 by the store at VA 0x10a88482. The complete handler reads one script argument, advances past the terminator and calls slot 89 of the online interface.",
     "match": {
       "bytes_sha256": "3fae5e89b8bd362ebf8b2fe53ed453bb811d66fc3bcf41958481c73b2173a215",
-      "inputs_sha256": "e308c0521367e7558b940b280c842340e027d95bcb67f2e210c4e287ab484e49"
+      "inputs_sha256": "37093a678767d3daef0d662c1a31a667db246d039f24acdb8184fc6690f46875"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -20955,7 +20993,7 @@
     },
     "match": {
       "bytes_sha256": "a3cbdd236d3109f2b51ba7ea61923fe007311f2900a4d45a93de99acd52f00ec",
-      "inputs_sha256": "11917c009141ab4741beeeedf55060be1503a02304044a9baa037eb50376ee89"
+      "inputs_sha256": "197f0629545b969b6821a2c6688cab7fd68b2b53c50c6c7d9f46cd797c1d5a33"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -21150,7 +21188,7 @@
     },
     "match": {
       "bytes_sha256": "0de30428e32a544d700d350a61345e45b60133a5383eaccd829f3f2d4de5287b",
-      "inputs_sha256": "d906379852ed8482f2e78e4a6159a25603385779f69b6fcd6eb4ac9f22a91421"
+      "inputs_sha256": "d6fcc19a7ff8e3e1ba8d4016e90e8864718aed32763b0ca8e142444b5a91972f"
     }
   },
   {
@@ -21359,7 +21397,7 @@
     },
     "match": {
       "bytes_sha256": "6b49df48274f621c5332ea80fca639fb9b38c5a584c62ab12c3bedecbc07852d",
-      "inputs_sha256": "df3e6718be7ad1495a003db4a70108c741314fed71f13b06c13beabc403cda4b"
+      "inputs_sha256": "b1b538f40990eaed314b663c1689b81dd39fcd1e90830f78b21b91baef2947d9"
     }
   },
   {
@@ -21370,7 +21408,7 @@
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "match": {
       "bytes_sha256": "5c96095525b77ac6908d443b7180fa2c7590a4ecec9f2ed97e9200de1e328a47",
-      "inputs_sha256": "26db0f8408921a0e08f57f3af8190592d6cfe839f721763477461f89c2b7bdc2"
+      "inputs_sha256": "3e57edf1f3e4cc827139679e447d4b7343ab977d47646df1078a1ceb9294fee1"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -21440,7 +21478,7 @@
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "match": {
       "bytes_sha256": "ea790e63b36ae2c8218533c86dd954de82b1503072c42e7e3b69cd487bf29754",
-      "inputs_sha256": "4571e84ece691aa2771f24d636bc43136571f59bc4667eda5ba8252b5b47e369"
+      "inputs_sha256": "02b7c7c6894bba56530422ae9eaf546399dca514631a18e6e0680d4ff9d583a2"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -21568,7 +21606,7 @@
     },
     "match": {
       "bytes_sha256": "fcc38bafa9389c080dc5c16e2dd1cf3def906e003330e87e975f65bc60f388fd",
-      "inputs_sha256": "800771700004e14ea0bb0c3042468be05351f3377ae82621887adb2cbab96c26"
+      "inputs_sha256": "3813c79e1cb043b47503aa0c691fa1d114a632b04e66627ef66d2f02d263968f"
     }
   },
   {
@@ -21637,7 +21675,7 @@
     },
     "match": {
       "bytes_sha256": "d76bf0fc02fc754d1b60b83f6d634d24f65aee770231b60b010d6b4f831712c3",
-      "inputs_sha256": "8800d8434b1c956821f2bca44820e9708dc5d2a3722827d3e6549aafff002bdf"
+      "inputs_sha256": "a761fe706c66a3a97dbf2909b0a6edcb9216af303340d0f293b3dd15bfbb7f30"
     }
   },
   {
@@ -21648,7 +21686,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchSetServerMaxPlayers is registered at native slot 1688 by the store at VA 0x10a88a86. The complete handler reads one script argument, advances past the terminator and calls slot 97 of the online interface.",
     "match": {
       "bytes_sha256": "578b5f1cbf67891564e3b57ac14af4c735d31fbdad2e169c27d760f1715a0cf3",
-      "inputs_sha256": "091b486c901c774f3794365c16fee592788a25ffc388ddecad4ccd1ff3fd6c35"
+      "inputs_sha256": "442acb907af720917ce83d24e15993c219f49977d2848cfc294f6fa939b2a992"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -21786,7 +21824,7 @@
     },
     "match": {
       "bytes_sha256": "5597d80187b5c4a03e145dcc0f0845a039cb4bfac3688b1d6023d911a63de16a",
-      "inputs_sha256": "e41707364faeb89ecb320dad1f4d590864a812b2f2ea87150a325b3cc303c81e"
+      "inputs_sha256": "db9d1d06f407f6c6f11292a8bc45c962ce640e7300299293a0e1e83a3600b73a"
     }
   },
   {
@@ -21855,7 +21893,7 @@
     },
     "match": {
       "bytes_sha256": "eced915ee13bd2d98116a360c663854a28a3eaeb337a4cc22db874c7624946cc",
-      "inputs_sha256": "d8d428736c6f6fe0c7a33298ea80fd9e291f63f320da2e7f2e9368d3b382e38f"
+      "inputs_sha256": "e4cf0a9d25813deffc34a6d59b634a8582325357f1c28658f54264eea6b4a08d"
     }
   },
   {
@@ -21866,7 +21904,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchSetMapAmateur is registered at native slot 1863 by the store at VA 0x10a889e1. The complete handler reads one script argument, advances past the terminator and calls slot 100 of the online interface.",
     "match": {
       "bytes_sha256": "5af9a14d375a4e0d868553640fa11eaf7f0bc15c4e60e64d1a9d1243a2bf472d",
-      "inputs_sha256": "c60bd47af9b048c0aa9853ae466bca6c1ca9ee01e8816723b83bfc087d8efcb9"
+      "inputs_sha256": "8e3d40181deacb47d18ce883a65716662f5beba053a89f867f351e428f5dbd7f"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -21946,7 +21984,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchSetGameMode is registered at native slot 1515 by the store at VA 0x10a889aa. The complete handler reads one script argument, advances past the terminator and calls slot 101 of the online interface.",
     "match": {
       "bytes_sha256": "97a7a064d8ef74244474e4dc5eff5612036e30c4eb2a457e2283eeecc0265179",
-      "inputs_sha256": "2baa3f5d12561c98914ba0bb6c3b914aff41f5169e9e5c03bb173226b5b19cdc"
+      "inputs_sha256": "75279eb5b92f56d3724e6fe47d1e4def8750285db8a80fe7b85c311afe6499b6"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -22114,7 +22152,7 @@
     },
     "match": {
       "bytes_sha256": "0ec37755d8b85dbc76b9a43e9e4ce1fa4081ddfa8b76aec9150e6e8e718c0f68",
-      "inputs_sha256": "8ae2b4ed823553ca85d6f8c16d769d684354eb61eec71c2432bc79a2fc0fc677"
+      "inputs_sha256": "7b57947a3eb13a082fba20d3d7679fa3d147cd84f52f1bb0ddd0b62b34091735"
     }
   },
   {
@@ -22125,7 +22163,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchSetbGamesInARowPlaying is registered at native slot 1871 by the store at VA 0x10a8893c. The complete handler reads one script argument, advances past the terminator and calls slot 103 of the online interface.",
     "match": {
       "bytes_sha256": "44fbc0931312ce11dfe60ae96c2c26902bdd3ecd3d28e6dd87383f55d7d82c07",
-      "inputs_sha256": "6e406ba91ae4f30ba9fa0e226087e95c08564a2f69bb1139e94787dbb1a6bb53"
+      "inputs_sha256": "a3bf5d8d2d77300f5d3c6da776b140437cddb85606e86c7ab9f62430b4ea3b68"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -22205,7 +22243,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchSetGameLevel is registered at native slot 1517 by the store at VA 0x10a88905. The complete handler reads one script argument, advances past the terminator and calls slot 104 of the online interface.",
     "match": {
       "bytes_sha256": "29ff0ee8d5d533b727f47bbe38ad028d394de25b16322736c5552bb9e4615914",
-      "inputs_sha256": "656a6b32b1a284a95c3a49cee12ca42ef6cb2adab5607de26003498f660a06d8"
+      "inputs_sha256": "f7c204fb5f439686ee7d409d9a456b64e20f2a8f852981799afc05f6220f9b45"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -22285,7 +22323,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchSetGameLevelGap is registered at native slot 1518 by the store at VA 0x10a888ce. The complete handler reads one script argument, advances past the terminator and calls slot 105 of the online interface.",
     "match": {
       "bytes_sha256": "186b8f09da1f8464618da99066ff1d6c74eeecc771965963f7b866c50685d645",
-      "inputs_sha256": "e25a7f24d7af80f09f49c869e7cb5b32402da0018c7cb4620d9fbb61b6a9ae2d"
+      "inputs_sha256": "a01e45afb213ec30589a4b87bc08e49bb1d90c8541f0928511c205b31eb88190"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -22365,7 +22403,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchSetGameState is registered at native slot 1519 by the store at VA 0x10a88897. The complete handler reads one script argument, advances past the terminator and calls slot 106 of the online interface.",
     "match": {
       "bytes_sha256": "05e956eb84e6d74fbb4ffbf03785d147c5ce654d18c96f80fa3bf622ec8e2003",
-      "inputs_sha256": "6ae1296a62db0028f68df2e45eb55f0c328b2ba2a89fd681047165eb3a6cbec4"
+      "inputs_sha256": "659a864dfd87111357775d2fbd894d3f5cd2c13f1f4f9f7fc6361880f5abbddb"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -22445,7 +22483,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchSetNbPublicSlots is registered at native slot 1520 by the store at VA 0x10a88860. The complete handler reads one script argument, advances past the terminator and calls slot 111 of the online interface.",
     "match": {
       "bytes_sha256": "845a78503daf0e06f0421cf7f620f23c2d9f634a44883109611e06e78d98bbfa",
-      "inputs_sha256": "5557a2667149d7b0e74c7fc9754dd67d0c200ca8bf624983f6117af1fdd5d132"
+      "inputs_sha256": "dd779d86ba3a6cdc8b68bcf2ab5092e89898317fcb440b0e0a34e7278e4db7cd"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -22525,7 +22563,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchSetNbPrivateSlots is registered at native slot 1521 by the store at VA 0x10a88829. The complete handler reads one script argument, advances past the terminator and calls slot 112 of the online interface.",
     "match": {
       "bytes_sha256": "abc2ba0880c9d4276dc6d61ba9effdda62d48a6c6b109445e72cdaaad14a2be9",
-      "inputs_sha256": "72ddd285e610330771b49745975b529ffbb1466dd4f31899c8ea6037f4de782d"
+      "inputs_sha256": "e3363a2bdae5f6c1cbdd7343150f639b2b45b69dba9ac8c9a647f40f246a77d5"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -22605,7 +22643,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchFillPublicSlots is registered at native slot 1522 by the store at VA 0x10a887f2. The complete handler reads one script argument, advances past the terminator and calls slot 113 of the online interface.",
     "match": {
       "bytes_sha256": "6b08055301d7a1d4d241a199e0c0e1ebe32146bae5bfc9567aa37a9ae658ec63",
-      "inputs_sha256": "0c209853fa6cbc86043bfb86205ac755e9e58217f572dd8f273e2f5238cc4edf"
+      "inputs_sha256": "465d8216b1aade95f167ee99c477ee5b9d664aa270d286f168f6963cd81bb3e8"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -22685,7 +22723,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchFillPrivateSlots is registered at native slot 1523 by the store at VA 0x10a887bb. The complete handler reads one script argument, advances past the terminator and calls slot 114 of the online interface.",
     "match": {
       "bytes_sha256": "6e36d0abcf719eb7248afcaf947b3b7ddb481a90254a4bc2061d94d02d959a65",
-      "inputs_sha256": "aee1a7159993431605c2a53c848e188ca26493be2ec3c7a07aa82cd8c909fdce"
+      "inputs_sha256": "2816f0008b0bb773a28484d713961266e2c8a15fdd0e84761e07a778656291b3"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -22774,7 +22812,7 @@
     },
     "match": {
       "bytes_sha256": "873bc5ad7ee21d45f055176a61809252fadc10d8505ae9498fc4caf0bf3d7a2f",
-      "inputs_sha256": "a6453ddaa86dda0ef0c25a780d59bf46b02380406c7dc01ef0d58eabf9be124f"
+      "inputs_sha256": "6680679645fd4dd428b7e1aef2f76fd397514f90f723a1680267bf662b218ab8"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -22844,7 +22882,7 @@
     },
     "match": {
       "bytes_sha256": "e43ef502f811056fbd0645332ccc3af9753c7aa6382b77896188b0fcb937490d",
-      "inputs_sha256": "eb172dd3ab8266be71e8ff09458ef5b91daea80c929268288398cfe96bc127d9"
+      "inputs_sha256": "b8c8f5409e23a986192427d0e5c3b0a09a1a866037a246734d677545044ff727"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -22914,7 +22952,7 @@
     },
     "match": {
       "bytes_sha256": "b0adebf9d2825f3bcf8ab6301fc28bc9e9c42c14beae93b2356305751d9ac0d3",
-      "inputs_sha256": "757f4282fded00592253492f34ffd17d4cfd79672254db548983eb453280482d"
+      "inputs_sha256": "2a2a835333225115411fe41c0b60a022b3ac47ec21be2c1996d72abfe9daf6b7"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -23109,7 +23147,7 @@
     },
     "match": {
       "bytes_sha256": "b6ae8d85ea8cf8a0c2c966280099fec84f37068204087e5cd68d1f8299d5e02b",
-      "inputs_sha256": "5b851b28d8aa762a5542624b7028106c52d32762652fde5a578e0c4c19e4c356"
+      "inputs_sha256": "5ad58ad8da25cebd0f24b832442176fa1812bceec0fc4e57f29a8a855b8a921e"
     }
   },
   {
@@ -23178,7 +23216,7 @@
     },
     "match": {
       "bytes_sha256": "e35789f45f700fd962aad0ca89514471e29100fdf708cad7e631fb21f8c2c11f",
-      "inputs_sha256": "06ec9f9017002374f8190bbdd9889600e0ed7476c34d9e67e5844e264357eee6"
+      "inputs_sha256": "618a3968fef6e59aad6c28cf09e049c7e492ddbc5ea5fff66717e5350219f710"
     }
   },
   {
@@ -23247,7 +23285,7 @@
     },
     "match": {
       "bytes_sha256": "7973c78816480e4d8c98add63d7d768bb0e16cd7e10c958e575e40e8fa92497e",
-      "inputs_sha256": "40f491cc8541c6ad9d41b7d6234946aa5bf417bcc3f88972b63db5ce9d84b3cb"
+      "inputs_sha256": "7e7ccddc6ac3ec565215f6790a4bc1c12de174bd719b8dc674cf90b18f3fff4c"
     }
   },
   {
@@ -23267,7 +23305,7 @@
     },
     "match": {
       "bytes_sha256": "84807e905831ce2eec1680d32d2c5363c89d1d7e1bcdcca0ac63e53a968be8fe",
-      "inputs_sha256": "27811fd71c0f53d211710a3530fb2f8d829607c60672d6cb2402d91c764e3764"
+      "inputs_sha256": "ffc82323dfed1688b665b6794305c45c54deeddf72158931dd6c658742d686e5"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -23337,7 +23375,7 @@
     },
     "match": {
       "bytes_sha256": "68d0d6669ae2c9ad53807ffab42edf13bc8fd6eab4549f0a154edf144004679f",
-      "inputs_sha256": "d499c315eaa77942143472a787d5d9a6a8a1c29ed23131e7b4369971410e7fe7"
+      "inputs_sha256": "824733c4e935a2ae746619c3987b8cab62429b9c6943bf98f9068608b267613b"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -23417,7 +23455,7 @@
     },
     "match": {
       "bytes_sha256": "9f2571db4e0b28902b1fd9bdd2aa004ea85a232ecd59ba0e1a9e661b45eb1c52",
-      "inputs_sha256": "51d16bcc9f11c61f8c25395949294f0b44044077102b468b3dee1fac0ca214ca"
+      "inputs_sha256": "8b6107aedb6eac62a330317c24cf72217d0335981a9bfcf5e8c8f88ae0bfee0a"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -23497,7 +23535,7 @@
     },
     "match": {
       "bytes_sha256": "13ed0a4462ff143c60a74a2fcbb7ff04a041978e99ca87c1523ae0f608fc5655",
-      "inputs_sha256": "24bf4cd616314c7a46197a36970db7e6a90b7c839d0d5c49cce503adf9054d82"
+      "inputs_sha256": "143ed951a35061aef32237bc66f05642b36b738819b2ffd1c5b75a9882d93658"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -23577,7 +23615,7 @@
     },
     "match": {
       "bytes_sha256": "f4905dce74167625239692777f36051abf217527f9c7de362b2069eb5d87235c",
-      "inputs_sha256": "f937c1f9c359fe6c3752a60f36b66aa06fb0c1824141cf84f12bb9ddd65ce56e"
+      "inputs_sha256": "8fe79ea436f8cb4d1ef8b65b406a0167605299b58112bc6c3f2247dff275ea69"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -23756,7 +23794,7 @@
     },
     "match": {
       "bytes_sha256": "6ebcbf6dc8f37d16135a3a1f9250906dcd22c726241cd1cedb65d2777b303262",
-      "inputs_sha256": "702c11130af95af8f9176f19fcfb83f4c895251f4a6e6b6c6fa866824d1862f9"
+      "inputs_sha256": "1242d908695377b2f13877c9b89d352a79e61ee02fc9d405c3e7303449b6a41c"
     }
   },
   {
@@ -23875,7 +23913,7 @@
     },
     "match": {
       "bytes_sha256": "c32635e02e779727479af4fa8c36bff5ff6633be4b85404a7a776b6710ce0db9",
-      "inputs_sha256": "6c656b1f9e3b02af3839c6aa50542a044a4a8744626ddeac44754a83d19168f1"
+      "inputs_sha256": "2e704fb443e14ac1b4f8c446f1f299c97aa41cb4e2d8b8ff6ac5549bf5a5b68e"
     }
   },
   {
@@ -23886,7 +23924,7 @@
     "identification": "SBase.SXBoxLiveRef.GetGroupInfo is registered at native slot 1735 by the store at VA 0x10a88225. The complete handler reads one script argument, advances past the terminator and calls slot 135 of the online interface.",
     "match": {
       "bytes_sha256": "9c29ff5a62aacd7b86995a966868e134bcf9eec14c07078073302c06b30bdf61",
-      "inputs_sha256": "80d71efe2eca28ab38a64166c515289fab609c582f4e3f75a76b7d30adc611a9"
+      "inputs_sha256": "8184ec8f382cd0a5321de7ba67fdd81a141f971fb4e8219eb7e263ad016490e9"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -23966,7 +24004,7 @@
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "match": {
       "bytes_sha256": "6246e1d06861a3fdd84d9d41dd34b667fd78b97be2c8cf8d3e1c2871a8bc98df",
-      "inputs_sha256": "d248dc5a9859ebd85f0d4f79b007a5fae0e56c5f5e6abb8b3347130d505f064b"
+      "inputs_sha256": "d94f8102eb067fc7773320d70817ec954212659ae9331ea3dce0a5113a4faa8b"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -24036,7 +24074,7 @@
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "match": {
       "bytes_sha256": "b69f9ec6f19eba73627b7fb57a0f038a64550ad32dfca787cf1a4439c18d5561",
-      "inputs_sha256": "4208308f326dada1a68f92bd97d55488fd8a224e25f96053667915f96c09a33d"
+      "inputs_sha256": "e3c319ea5ed53a129bd2572b231c0f9d0f29b584b978dbf21093f1b4ff5261c1"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -24115,7 +24153,7 @@
     },
     "match": {
       "bytes_sha256": "14795edb0db14b400bed343ed3b25fc39c8d1c24c0274c8f1d638aac66c0fe88",
-      "inputs_sha256": "b7bba15901c79ab3d3c0d251d350848e4019f3d96494b1257ff4f3bd4f009ec5"
+      "inputs_sha256": "36fad5d633c4674a53b36f75a2030ea03fca16c7bd9c588860e5bcb184c274dc"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -24185,7 +24223,7 @@
     },
     "match": {
       "bytes_sha256": "19f5aab9ceb51154e4da275e8fa3d703370c25a506c0c769745ffa448f31a77d",
-      "inputs_sha256": "751443fc3fd9ac9d363efe46cec5eed10f03a4790e07ac3682d64b0ec1ad236b"
+      "inputs_sha256": "53a61ee54e1a979b7b3a0aec52f63958e06162e7ed74f360878e918434ea7561"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -24256,7 +24294,7 @@
     "identification": "SBase.SXBoxLiveRef.SetJoinFromFriend is registered at native slot 1729 by the store at VA 0x10a88180. The complete handler reads one script argument, advances past the terminator and calls slot 137 of the online interface.",
     "match": {
       "bytes_sha256": "624a3ab4498356209f48de15c71a8163b613d2b8cb417b6e8c07f3c3a05ecde6",
-      "inputs_sha256": "5e167ed37d6a719b3f53a216219acb4bc93a668d9b327c977c9097a2563b0b44"
+      "inputs_sha256": "197f7ab5b96ef2cb92a289615bdbdd6dfab89ea627a05dc8db3ef4840c62ff59"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -24345,7 +24383,7 @@
     },
     "match": {
       "bytes_sha256": "13a13d060567b8c05185577931b205313cc3a7b0527b890efc13c41c10c8a5b8",
-      "inputs_sha256": "9e3436fc277157d1b882dba98ddbe0b61c4f7521c3bfd4af7abbb394f7121d20"
+      "inputs_sha256": "d578510f5e312c0ed8f8f6cd0e6a76b3476ccfa191cc1cc2982928fc328e8958"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -24415,7 +24453,7 @@
     },
     "match": {
       "bytes_sha256": "bc1e4a956800220f9c83f8ff47f79353227fa8387b3cf33fc19917e310ed59c1",
-      "inputs_sha256": "ad770f1ec3876caed9615033d90064df1deae087c5579c53609eb595d69640f3"
+      "inputs_sha256": "b7176fd20d2725e48e604fe58be92085cb3bf3e9cde2da881f3daeafe48e1caf"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -24485,7 +24523,7 @@
     },
     "match": {
       "bytes_sha256": "55deafc30830fcae4b5c1d4bdf1d1388ad48c8d7a74d535406f629fd5faecfd8",
-      "inputs_sha256": "c8f5fd824e248cb3675e9d4bdec1c9cc31534bd3be2052d1a4a63f0414504200"
+      "inputs_sha256": "4b1444c48f796a51cc505ac7e2f0093d46b583c0a2e6898e315b6f6ceb3de1fb"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -24578,7 +24616,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L5983": {
+      "$L5999": {
         "va": 280854088,
         "basis": "Retail operand of the complete function."
       },
@@ -24610,7 +24648,7 @@
     },
     "match": {
       "bytes_sha256": "eaf6775f5aad0082d7da0d56febbe160188f50c257e4c712197dc096dfe9982b",
-      "inputs_sha256": "6aa92f6f863b48c186c1c7345d2b2613d13695b959eab787e232e280bb0a024b"
+      "inputs_sha256": "f316ecc0abd2e0a5695c93c345cb82a3d25ecc9a3489334dd453d34ca9c0c545"
     }
   },
   {
@@ -24630,7 +24668,7 @@
     },
     "match": {
       "bytes_sha256": "781759ef97097dc628daf7aaf0b28d0f406a40e796713c451a5202bb7971e4b5",
-      "inputs_sha256": "c2c821c1c7669eb77b2230d102c4f2ac66d88841f0b1fe6acf3972a385c11694"
+      "inputs_sha256": "a0369cd78cbbfc1cf40ba7175588176fc02226971cd33b14da9b7291dd28dea9"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -24691,7 +24729,7 @@
     "identification": "SBase.SXBoxLiveRef.SendInvitationToAFriend is registered at native slot 1739 by the store at VA 0x10a87f23. The complete handler reads one script argument, advances past the terminator and calls slot 141 of the online interface.",
     "match": {
       "bytes_sha256": "17dc15e9de987f507646fd51f97acf74f28ca8feb04840fcb476c0822b37f286",
-      "inputs_sha256": "d6e9ce920ed59d74e17814cdbfefd5b00f7e7807add73095eb6123ac3a865907"
+      "inputs_sha256": "eaa05dbff470f5a8cf7567f1ecb8ad8337cf8a410bda7d34c3c6030cf105b88e"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -24771,7 +24809,7 @@
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "match": {
       "bytes_sha256": "9df11f0b297296f58fee19a580828424d67e72cc23370ef2fba2a0ed9170c5de",
-      "inputs_sha256": "b7e8fafdfe2507504d759ab40f625268faa84fac0eb325c2597dd1dd6b6fc99f"
+      "inputs_sha256": "9b355c8368c237301e162cb4ffddd6b0bf02b36f4724515f7181848bd200e52c"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -24850,7 +24888,7 @@
     },
     "match": {
       "bytes_sha256": "e554d2b3da5dba0180cf39531300a343932e2f2f337e389ce07ccfe6b9c36da9",
-      "inputs_sha256": "f8bf1020921d34ec1855eb307e73c22dfff0ad893fc97555b2471a290fab7f8f"
+      "inputs_sha256": "0afb38b80a651fa5203c0f7418c8290e4fcdb9f0de65ab50e830fd9ff140a5c3"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -24911,7 +24949,7 @@
     "identification": "SBase.SXBoxLiveRef.OpenGameInviteList is registered at native slot 1535 by the store at VA 0x10a87e47. The complete handler reads one script argument, advances past the terminator and calls slot 149 of the online interface.",
     "match": {
       "bytes_sha256": "44a473cd2e787313379143834a9b23a4c3fe1860ce6a4365db94a8308477c777",
-      "inputs_sha256": "db6b285d761953f9104de10e80ed4aaad4a881c3a7bd856cb8c4c91db47caa2b"
+      "inputs_sha256": "cdc574b5ef056e5dc03cc3eefbb1f18b59e4868fd16f3fbc3ea180c48df3448b"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -24991,7 +25029,7 @@
     "identification": "SBase.SXBoxLiveRef.AddToGameInviteList is registered at native slot 1536 by the store at VA 0x10a87e10. The complete handler reads one script argument, advances past the terminator and calls slot 150 of the online interface.",
     "match": {
       "bytes_sha256": "8c9dd526c742ef3bfab92c286239b9f6655b66cad2a24aaaa6d2e7c89ea3d77f",
-      "inputs_sha256": "fb6ccb222b6ee98b576b21a590c9e37a96a37c08417b76dec26d4ed5da36c48b"
+      "inputs_sha256": "6b3d8af8b9183640548a07edca8fb6e8f852dbbccae55bb86bc532e1e19ab86a"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -25071,7 +25109,7 @@
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "match": {
       "bytes_sha256": "8206642a2a2cd3cb0b103aae1ea634773ec6ba4a317da862f3c0dfed1d50fc5e",
-      "inputs_sha256": "02460193d207bb0cc1ed8c48d881118006ac1f48b008c94956345e46b3003ed0"
+      "inputs_sha256": "a5ef71c06de4935247a6ce000079293abf0553f31868c87c341dddd850d89ff5"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -25163,7 +25201,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6290": {
+      "$L6306": {
         "va": 280854088,
         "basis": "Retail operand of the complete function."
       },
@@ -25199,7 +25237,7 @@
     },
     "match": {
       "bytes_sha256": "838667cf6efd412d54b2ccab0fcb355297753f75f18263bed449dfa7c0e79b73",
-      "inputs_sha256": "6879e35d403d0f250fd8c1ab4dc9557c07e4a70e9322ed928deb7be5f836738d"
+      "inputs_sha256": "8c7dcf2a4cfed797ec2a3d5b0ee573f522d58b057d772f002b5bab81c31d04a7"
     }
   },
   {
@@ -25210,7 +25248,7 @@
     "identification": "SBase.SXBoxLiveRef.FriendCancelGameInvite is registered at native slot 1539 by the store at VA 0x10a87d34. The complete handler reads one script argument, advances past the terminator and calls slot 153 of the online interface.",
     "match": {
       "bytes_sha256": "78120ff8f0eeb70a5a94afaf0c34b0a7f1df3d9a00921096d4926820151c8394",
-      "inputs_sha256": "3a51197b07a419a81f66bfcc1efa9359685113b0aa26eb2530fcf770ae358f0a"
+      "inputs_sha256": "4e68a3c1c2889a878fd6da0856f83eace683ffb4c49cbd290e0826719924326b"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -25383,7 +25421,7 @@
     },
     "match": {
       "bytes_sha256": "13750a945b1a7fa267dd0d5cfb6b8a24fa06bfac9328be69013735d4676d6b34",
-      "inputs_sha256": "0e4fde3605aedf7df3520fe99fbb4b6ff66148f4237a2613fbc8f8ab6436f8b1"
+      "inputs_sha256": "828c0e9f752be067177c801569bb7053631e42a609907b939f1680cafb6937d0"
     }
   },
   {
@@ -25452,7 +25490,7 @@
     },
     "match": {
       "bytes_sha256": "4b8df9077552b0f77b2b5cb2e8ade97a4fd52d7782cca71467b636a3c193ff57",
-      "inputs_sha256": "9169906bf0aedee7348dd9d411de7f2e891c26493580b6639a0af38cf64d6688"
+      "inputs_sha256": "4c2089ec1bbfdae660a939c5687fc2ffca6b2d2cc6a9c0ca183bf96be8c476b2"
     }
   },
   {
@@ -25463,7 +25501,7 @@
     "identification": "SBase.SXBoxLiveRef.RemoveFriend is registered at native slot 1541 by the store at VA 0x10a87cc6. The complete handler reads one script argument, advances past the terminator and calls slot 158 of the online interface.",
     "match": {
       "bytes_sha256": "2f1e3662b0cb8c20a15dbedd57615a982c21f444c0fb9267dd890e911542451a",
-      "inputs_sha256": "f921c83680633099c984b13b542837c0145f69babfa1f37fea7d9513220947c3"
+      "inputs_sha256": "0c5f59b69400ca070baa2a59f62a9cab9b9775d4920cb958c446354777a2a8f4"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -25677,7 +25715,7 @@
     },
     "match": {
       "bytes_sha256": "f1bf0bbe15bd082248ce49594a968d72ef696fb81841cb9496713d04367b0f1d",
-      "inputs_sha256": "332cf499c87b9f0a5340bfd55ead379d9d1fec61df181920f67ed0abed58677f"
+      "inputs_sha256": "83054abb633f5c6d111e0b09bb0157ec84a14824fa6e38259f046361a5731e47"
     }
   },
   {
@@ -25822,7 +25860,7 @@
     },
     "match": {
       "bytes_sha256": "98f0c3396ace3f08828dcc9c2a5eeb1438cd78dac069a900542ed496b91135ae",
-      "inputs_sha256": "f28a678ec066b8cf15758b605726664c81cbee13bab9be318da19babae0a0e56"
+      "inputs_sha256": "a09b7b81051a62f14b40bec23ef86a4e15fe985554a8830a81a1461775f5d21e"
     }
   },
   {
@@ -25833,7 +25871,7 @@
     "identification": "SBase.SXBoxLiveRef.RemoveRedundantInvitation is registered at native slot 1746 by the store at VA 0x10a87c21. The complete handler reads one script argument, advances past the terminator and calls slot 154 of the online interface.",
     "match": {
       "bytes_sha256": "22efaa5d6ee697a95cdd2a966fa8f0020dd379fb7c30930428dc892f4a6eb1e3",
-      "inputs_sha256": "348bfbf67b0e93d88660d3fe22cde129a187b69ea5b26c3a2331e48548bf989c"
+      "inputs_sha256": "a17a3a3314e53171e185129b54870dbb709ee3e8468dcbf65672e0a312a7a710"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -25922,7 +25960,7 @@
     },
     "match": {
       "bytes_sha256": "83b74138585a0a25fbf7dfe91e23cd4c54b020697a3d17fd3b2ac2859ed20ed1",
-      "inputs_sha256": "1fa0dc002d351efd6782fc2bd8b261dbfa53f507ca7357a25f964523f8ee1c4a"
+      "inputs_sha256": "44c62d5442b9c5ae9121db6b308c56b21a71a5b66d7daa24754762a6d5b69d7c"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -26002,7 +26040,7 @@
     },
     "match": {
       "bytes_sha256": "472382e254b085a7cb36f86a4b7e75c69f444fec2b1a2b976b93f41c98500463",
-      "inputs_sha256": "df57b59621e13313bda17a396efb416fc49eb09b1cfc7675bba147596eb6e8a9"
+      "inputs_sha256": "41735beabe740c950b23b6937b11078c709ea5faad1e13683bfe633369acbbe1"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -26082,7 +26120,7 @@
     },
     "match": {
       "bytes_sha256": "1e45794f4f327a4b8e12ad386cc3b37478a642c6ce00fba7424d04e11a6f2698",
-      "inputs_sha256": "ed6faea9de82280d53aba719d01396e4c384ed4f25afb9eae180659bd33dbbf3"
+      "inputs_sha256": "8fc970f7b10aeca110bfe018b3be497650c7e835fb06219db6a637f7597c4c80"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -26162,7 +26200,7 @@
     },
     "match": {
       "bytes_sha256": "550c724de625ec59661f0fc2bb9898bbccae742487bcb036329ab6e234313844",
-      "inputs_sha256": "1c47449daa0d32d08e0b6e47e9c0003b344619c4dafa57d26cbc4417d91ea5ef"
+      "inputs_sha256": "57448a601a3ed68bea591fa39c4481952b997ee83dcff6995e128770dc328a38"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -26242,7 +26280,7 @@
     },
     "match": {
       "bytes_sha256": "76cb3e66bda2e9e6e2f74c802fdd6f744e118d9abe62361fc9dfb4179dfaf99d",
-      "inputs_sha256": "1306d60eab3d1649a43e202a7a2c312b16dd941fbdcdc70b1b0d83a7dc1c3ba4"
+      "inputs_sha256": "e9c2ac8f55eb39e54f8267ff9ebd75e2a851567db2db960d222e62ddd7fd3a0c"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -26322,7 +26360,7 @@
     },
     "match": {
       "bytes_sha256": "3be4a5b8d24d8c7ac3638df39bcee5c2f55b131482a6df805143f6685799155e",
-      "inputs_sha256": "4130b0c803d32dc362c158d8f0e37caab8994b6a90ae9fd94a54540f6a6ee870"
+      "inputs_sha256": "d4bd6c0fcd725e56107b41146f4672d0503271f7952c6618e3aa58f5e46514ec"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -26402,7 +26440,7 @@
     },
     "match": {
       "bytes_sha256": "0f071c006dadb210c17d11c851e5c07de7374a9f1ead55948313acf7b082c3e9",
-      "inputs_sha256": "8a8999c7f465ce63e9708f1ab837e69d78c9d0a194c8719d752979de344a9804"
+      "inputs_sha256": "fc690d42722a44afb36a7f7325617f7ccf2d3d79bb36ed7110a183da16bce54b"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -26482,7 +26520,7 @@
     },
     "match": {
       "bytes_sha256": "ae558be51a829b2587a2904c74f98d914be081546e1bb68178b3ebfa08616028",
-      "inputs_sha256": "4fbfadc41396f95fb23c3038487fe5e6f0cab2f8617369697463cb77fba795c4"
+      "inputs_sha256": "94b8c5664dfe7ceefa7b9bf0632d2c8666224e22f827803ca1bdb78306d449a8"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -26687,7 +26725,7 @@
     },
     "match": {
       "bytes_sha256": "1ab8e37338ac146829975c1b3732ed415f0a0b992a0f594a85bced6cb599c887",
-      "inputs_sha256": "0fb4ed1f6f8c605b04ac47da0dfbf11c4ffb94b93a5b3947fe49e405357bbf5d"
+      "inputs_sha256": "fa5946ca8236f577e0520c9c7b88d4ccf192ab284d5e3dc57c81535f5523a0e7"
     }
   },
   {
@@ -26720,7 +26758,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6324": {
+      "$L6340": {
         "va": 280854088,
         "basis": "Retail operand of the complete function."
       },
@@ -26748,7 +26786,7 @@
     },
     "match": {
       "bytes_sha256": "d0287ca9b653cabd00dd1af07e783e26c421a4dd9be9617a0f3ab1891a4d2730",
-      "inputs_sha256": "a9d5b9b1e74aa8a23201fb55e774bc7b4c0ebd5c57e9a41a569497b51ee46154"
+      "inputs_sha256": "c1f8836c1922bece9682517680cdd2865a2b5d88abd55435d6ef07ffe0b5c25e"
     }
   },
   {
@@ -26781,7 +26819,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6363": {
+      "$L6379": {
         "va": 280854088,
         "basis": "Retail operand of the complete function."
       },
@@ -26809,7 +26847,7 @@
     },
     "match": {
       "bytes_sha256": "b93ec1bd76aa6410f8f7362d97b353319694281914c12ec64a6f47caef52f5a2",
-      "inputs_sha256": "6749713ed5abbed6a13202c63ea721c2ce3c403f436dd429675cf4646548b11d"
+      "inputs_sha256": "89e702bc7c74e7589b3ace3fa0def06f70a132e99a53254c18f2769d18f1a7d6"
     }
   },
   {
@@ -26868,7 +26906,7 @@
     },
     "match": {
       "bytes_sha256": "0aeaa4bbfa0b6bea07c25eb929caa88e62db9ba7f4fea19e72ac57492899e0af",
-      "inputs_sha256": "62390e3bcad7c94f5a659d499e285241c7a298d0bdcb6758fba2aa9e9d3ecf85"
+      "inputs_sha256": "696f735a11a50932236bf2e82868392791e6cb6ceb5b960c9e6df5e0fdd8d484"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -27063,7 +27101,7 @@
     },
     "match": {
       "bytes_sha256": "6bb7f5bb791967230211330665c7eaf8652009cb19783bd36ea77d5a641e2512",
-      "inputs_sha256": "7fd1e46b3de03b16f1ab5a86405e7e200a1d23accb15b15b046041e869705e67"
+      "inputs_sha256": "78ab571a29787f66d062d8eadf595c42aea0149b583d4a8aab2f618d9490bde0"
     }
   },
   {
@@ -27096,7 +27134,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6407": {
+      "$L6423": {
         "va": 280854088,
         "basis": "Retail operand of the complete function."
       },
@@ -27124,7 +27162,7 @@
     },
     "match": {
       "bytes_sha256": "0837119234997925f2f178659d231eee77337ec32e91f7ea8e608a3fa65feabd",
-      "inputs_sha256": "03f97bb303ac3cd59d97c5cc974b0acb09f7ca5df182ed0692d19c0877bfaa3f"
+      "inputs_sha256": "7ace514dfc7302a8099b99523d951f20bafce36a4281b13e0008abf65a13b49c"
     }
   },
   {
@@ -27144,7 +27182,7 @@
     },
     "match": {
       "bytes_sha256": "a2c29f872a3c6d3a7fd59c455cdd5b22e220523f02ea36da03e440d171d8af98",
-      "inputs_sha256": "ee989587b8f1436d6a8d523d0681b36510e249061939dd75e15e59dc388e179a"
+      "inputs_sha256": "2371af06a9688e4b3a1247d8559d0468e5c4398f29a8bbeb6ae92f72489580f3"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -27339,7 +27377,7 @@
     },
     "match": {
       "bytes_sha256": "fc17660408de47b3162cca127ba7595594625f544d82451c4d8d78b4cdcc49b4",
-      "inputs_sha256": "49d692f884f31acb49ba365fd09502c2b93fb8eb0001fc98f33121647636b852"
+      "inputs_sha256": "3bef4c198f738b57aa1953ab368f5947bdcfa9760fa543a3ceb64d61f8f518c0"
     }
   },
   {
@@ -27372,7 +27410,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6443": {
+      "$L6459": {
         "va": 280854088,
         "basis": "Retail operand of the complete function."
       },
@@ -27408,7 +27446,7 @@
     },
     "match": {
       "bytes_sha256": "ef4bdacd443c96da15a615c52b0ee84efa5e689b6a950aac1e9856fb078efcf4",
-      "inputs_sha256": "e717940b32d5e55b703c640bcc5389376bf5338f836cd4a4f12af7e37caa6bea"
+      "inputs_sha256": "4fa33ca813f6f3ebba0f459ad17996c3a98377908e45ec85ef8c6e2db5eb2ae7"
     }
   },
   {
@@ -27441,7 +27479,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6479": {
+      "$L6495": {
         "va": 280854088,
         "basis": "Retail operand of the complete function."
       },
@@ -27477,7 +27515,7 @@
     },
     "match": {
       "bytes_sha256": "08f8704d2a58369b7ac81474ed78600255d00accf0b77b8e2aeaca4fe515e40c",
-      "inputs_sha256": "a8669d9932c19e444789037b0b89ac1827b652383883cd574efe9f8838757374"
+      "inputs_sha256": "56e21fe462f46afbcfa87a4bf44f95c24c2352b88b42d4b48fb758d1d221ceeb"
     }
   },
   {
@@ -27526,7 +27564,7 @@
     },
     "match": {
       "bytes_sha256": "5fe028b4b6e59bad86d61c45098bc7cccaf3adeb8d6b5cfa0c2616162eaf4625",
-      "inputs_sha256": "11fca7111d6622746ddbc39d374adc9c999e48e8c224a955218a6ff5788d9d5c"
+      "inputs_sha256": "d71e69ffe1da7fbc54178dc6e6adaaf58c4b402b9374ef855cccd73b061f0929"
     }
   },
   {
@@ -27595,7 +27633,7 @@
     },
     "match": {
       "bytes_sha256": "c52fcb814227b3e6172f2782012101a96d831fffe70f10aba6195f69a5b98ef0",
-      "inputs_sha256": "aacff259b1e9c02bf9ebfb4465d043428fdcc687e769b52971d58dfa226ce3e4"
+      "inputs_sha256": "42f9a61e26d0194597940549d71c8d98933cf0830c1373900768b718b4c36154"
     }
   },
   {
@@ -27644,7 +27682,7 @@
     },
     "match": {
       "bytes_sha256": "249e57c6292acbd251bcd0ccb16f70d56e7a611a1d4b1e7dda619542357de3d4",
-      "inputs_sha256": "99cac2db50bcb5d781954492a3116a0bd771e2dbf668af204239f9d0bd0619c3"
+      "inputs_sha256": "3811a97895924cb8dd8bb71641a2c3b92a6d4561b8cf6577c0e4eddb9d4e7032"
     }
   },
   {
@@ -27748,7 +27786,7 @@
     },
     "match": {
       "bytes_sha256": "028c92d2b6d9fc2b19413e338cfe2ca2d2e3d8105353affb1d20350c0997f6d2",
-      "inputs_sha256": "8990786d1d45ef9f0405231283a289ff8d0f9be43a4f83a578b356980cfc2381"
+      "inputs_sha256": "b08c5bfc7b82b20627233937b90f19f02ff8b1514f6d267068e36198ccb505c4"
     }
   },
   {
@@ -27868,7 +27906,7 @@
     },
     "match": {
       "bytes_sha256": "ad355ff0635414e4559b64ff38d7dd0cd23f4480210160ebd38963c97255fb38",
-      "inputs_sha256": "10ecd8d9281d3d0af817836f73d1029633c078a92b7e4e7ee45c9f62c31a611b"
+      "inputs_sha256": "af965d937097f5676e0be5196fb044cdae20351a6af54f02ac0bb41e132cb35c"
     }
   },
   {
@@ -27988,7 +28026,7 @@
     },
     "match": {
       "bytes_sha256": "ad0e40ea4f3b987c61cfa3dd0d0d683d0f7ff1d2f8221dae90f2fd6aeb539df2",
-      "inputs_sha256": "6fc7065f560e4fac9a74b5f0f2a99b05d7a9355127f539edb3a13d951cb3bda8"
+      "inputs_sha256": "a901160adf7559966fff7fc8e7e2a88f568974884bda51846e32ce920d7ac72e"
     }
   },
   {
@@ -28008,7 +28046,7 @@
     },
     "match": {
       "bytes_sha256": "b4c5ac863d3970b7f1a8cb3a5a30ecb11d724fa2d50e9d127e51fb9c88cbb5fe",
-      "inputs_sha256": "134a0440dcec11a54f26b57199c1245d6a8432c2e77295f936acab00a90485ec"
+      "inputs_sha256": "2daa7429990a69fa3bd2eba8a3f88eeb9ab108348f9e07a1c855d3225e388850"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -28088,7 +28126,7 @@
     },
     "match": {
       "bytes_sha256": "f842a963408ccc5cb97743b8246be1316741dce2ff3f7f178a9259e69c9e73ff",
-      "inputs_sha256": "c044685d27bd578912180b82e34ed8ee18be5e96c1c654ba9355a810c7d4dfa9"
+      "inputs_sha256": "700308e2680828f6d1cab495c9fbf7f2a3c953f17f2ba50433cf16b4c84924e9"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -28287,7 +28325,7 @@
     },
     "match": {
       "bytes_sha256": "580f9f4ee194af07d9757696981aa61f88e994e08f090c5849c564b639403b15",
-      "inputs_sha256": "b03e4226b7e23538b2725985cef09f5ffaa6992e0e12f44a09cd2a39e13b9d46"
+      "inputs_sha256": "09e5edb642da4e4e4053d8980694d4deb8cefd74251d862fadf61abe1dc48aa7"
     }
   },
   {
@@ -28446,7 +28484,7 @@
     },
     "match": {
       "bytes_sha256": "6b0880fe2e9901cfd6b1cb03c7959ae3e9164b1e9ec34d11cfa1f69450de7aed",
-      "inputs_sha256": "bd6fc1b6019fa55a340e34deac7fd5d19edc27b3530dc995025613d3d64ed3a4"
+      "inputs_sha256": "e46d4e54dcce4dcdb023e2247ad9c010efb349acc9f78a77d8804aa2da92ed49"
     }
   },
   {
@@ -28628,7 +28666,7 @@
     },
     "match": {
       "bytes_sha256": "4c4b095bc81e1869d870c414f7332787df095acffe118b03c8515b76bc797434",
-      "inputs_sha256": "4588a4855624bc177aade0386c39a3aed7c36279a02b6c648372d3461dfac74f"
+      "inputs_sha256": "dac2659cc0f895a635afdf4a6baeeab909b75391eaa386d46959246ac5600b68"
     }
   },
   {
@@ -28677,7 +28715,7 @@
     },
     "match": {
       "bytes_sha256": "a1b7570ea1b9b2c42ce89d14fdef8911c7f91e6ca572b54812841ef045c805f4",
-      "inputs_sha256": "d7c24094d0f518568b0477193fb1626bd75a6bae0492953032d51f06c97856dd"
+      "inputs_sha256": "38be37a7944a596d9e71cbf74f076ef0dc6ea97b3ff820b534b30bfb36aecdb7"
     }
   },
   {
@@ -28697,7 +28735,7 @@
     },
     "match": {
       "bytes_sha256": "3fb9b779b02224bedb635a6df94dfc08789d87532fdd8db3b76071b5d0ff7846",
-      "inputs_sha256": "f4fb6e82e4a726f5565cc23ceb9f8891f126c045e7b0ae90562ff4730094c5fc"
+      "inputs_sha256": "c0afa56c461f6a56439332cf29c24649ff0f932d399b7f578e44083f9734f4f0"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -28865,7 +28903,7 @@
     },
     "match": {
       "bytes_sha256": "4eb1e9f643273036ea7fbb15fb555936d0cd8992ed781f8d9ac54f65f9be813e",
-      "inputs_sha256": "2c747682425bfe3ca3c032c72aff62c20feefcd6bac8acdd0de9df2d2d03516c"
+      "inputs_sha256": "97a4671f5573804c167061229d6708ff37f9dfaaca8d521d455522a6230bfb3e"
     }
   },
   {
@@ -28898,7 +28936,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L5993": {
+      "$L6009": {
         "va": 280854088,
         "basis": "Retail operand of the complete function."
       },
@@ -28930,7 +28968,7 @@
     },
     "match": {
       "bytes_sha256": "89860071fd2e0765452747b0a289a0a3fbfccd883afb6cd5053904197c0c9ae3",
-      "inputs_sha256": "d84252068364b7e1a2509e72894b8d1eacc950733543044f369bd100f9f02021"
+      "inputs_sha256": "63f484ad48619081cc283795483dde1c61b5736cc1f71ac38545e0145080f4bf"
     }
   },
   {
@@ -28963,7 +29001,7 @@
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_live_service_matches.obj src/versus_live_service_matches.cpp",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L6003": {
+      "$L6019": {
         "va": 280854088,
         "basis": "Retail operand of the complete function."
       },
@@ -28995,7 +29033,7 @@
     },
     "match": {
       "bytes_sha256": "d2f445cd1dc432d6a3c97c07a05230e26aab86325b84ad1d5225632703629f71",
-      "inputs_sha256": "b586766f673421b5815c29facb691505291fe105c5064fd70f56ade93ad4678f"
+      "inputs_sha256": "762787003b98cee1be1194d362a11e13f2906613e1ac1a03c2ff1fcc37dc71ba"
     }
   },
   {
@@ -29015,7 +29053,7 @@
     },
     "match": {
       "bytes_sha256": "3e32073a613989439e3da4355678521d9657df3c6cb51910254055f18c48b201",
-      "inputs_sha256": "43cb21103de41643594f9e08d879ebeae1fb67176a120b73b718431d83e4833e"
+      "inputs_sha256": "c58026f11e184f04dc8eb68f572a251c8f3eb85f11a149f70b0f78fddbe08486"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -29203,7 +29241,7 @@
     },
     "match": {
       "bytes_sha256": "58c2519ea447a9bd76d208ab6d5d1b757e98ddefc017ebdc3ca7e968152956b2",
-      "inputs_sha256": "66866cc43b80d17b2ca3654e5328e925761bdb29d032a9eb62a087bb7879da6c"
+      "inputs_sha256": "fefab9c12ab0d9b103bfe170dc2aa56edc2c07e3f0371cb995ea9117e55e1c53"
     }
   },
   {
@@ -29331,7 +29369,7 @@
     },
     "match": {
       "bytes_sha256": "da668a3da106b092d95ab268235b3165e4781493e1509d31558a0baf521efa95",
-      "inputs_sha256": "c378ab64097fe6c3b998f10c01a975eef80712c1763e2a6b7162cc4d4bbbb446"
+      "inputs_sha256": "fba5510297b5364e5f82c7460ae0948b1b08b326bc2a9ba21600ac4ca0cec5f4"
     }
   },
   {
@@ -29422,7 +29460,7 @@
     },
     "match": {
       "bytes_sha256": "434b0e3f8d7e5009531be11d1b7e4764a91ca67a18ff56fbc03f289d802828bc",
-      "inputs_sha256": "9b24f32c462d433857e0495388c2127bebee01b35b5a656a07d9bd02f654762b"
+      "inputs_sha256": "57da7ef68373f50c0f1c2994694c434a826f9c7423d64eec14a477fd2e0910c4"
     }
   },
   {
@@ -29433,7 +29471,7 @@
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "match": {
       "bytes_sha256": "40add7f36ab1655e5311da803821e8a9b97bedd1c7e7fe0c1bea256f2bcba90a",
-      "inputs_sha256": "f2705a947ce63c56156c5c6f434f8b46509a3d6f54cc67c17bc23dca1ecc86a9"
+      "inputs_sha256": "a78e8682b69a0eeb15569e7fc2a25446acd3bc059c86515663c85d15cb544968"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -29512,7 +29550,7 @@
     },
     "match": {
       "bytes_sha256": "66c25e2cf5c9f80f5bb837c58f1c7fc590c52928b1aff3c39b248a82395660c8",
-      "inputs_sha256": "289885aaaf91207139e3f7fb25f2ed58edc3a1141f4466fa1fb58731057cd9a0"
+      "inputs_sha256": "e6699d1a54738ff55ca54bbaf790fe4fe2e7e36deb9eb2594e90dd5006cbb669"
     },
     "inputs": [
       "src/versus_live_service_calls.cpp",
@@ -29611,7 +29649,7 @@
     },
     "match": {
       "bytes_sha256": "59d3b7bdf24906a81de30dd8b71df8499d2a08931fb4eb313cb4b024d8b048bc",
-      "inputs_sha256": "e198ad8ad00f8ff8a2ba1a975afb20ea07bb725acb547c2f23ac02f8ca3def36"
+      "inputs_sha256": "233b2f256cf8e27f661eb0347d16ed0134d2364ee7ea8e5b400ffeacecabd45e"
     }
   },
   {
@@ -29660,7 +29698,7 @@
     },
     "match": {
       "bytes_sha256": "63c98681488a387085564b0cd820f2bc473a4c22fb65f3b9ab33874a3f6463dc",
-      "inputs_sha256": "42ffeed1afd29f53968c6e76476704011dff5621af4d5da4bdc76c2b5b8a2c33"
+      "inputs_sha256": "c588109c6ff6d032ef1be94b7aa6cc8f8d248f6eb0ac1c236500565c387da3df"
     }
   },
   {
@@ -29671,7 +29709,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchSetTutoratMode is registered at native slot 1841 by the store at VA 0x10a88716. The complete handler reads one script argument, advances past the terminator and calls slot 117 of the online interface.",
     "match": {
       "bytes_sha256": "60cfaf01b921f33d86159c0aa81c68637784575c0b3bc0fdddfc9496300b950d",
-      "inputs_sha256": "d7a372bff7e18a8442f92bd4a431440f422f50e72fb8fad0548fcdccd408d44b"
+      "inputs_sha256": "3904282a15f75e544450a05bc5d766246080b1f9e779498f26b396d8ac764077"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -29860,7 +29898,7 @@
     },
     "match": {
       "bytes_sha256": "9d20d545a75fb1e589736cb088835e1d15e109f62e7f38c177ddfd58d241a4ec",
-      "inputs_sha256": "c6867074de309a1cfb3e8719b8ab229c1cbf81bc5b28cc2925898e0068d1cdff"
+      "inputs_sha256": "e78224236466254f80ceaa8f362c0838904bff6f6e33a4134e5e3ef29da5bb82"
     }
   },
   {
@@ -29871,7 +29909,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchSetAlternateMode is registered at native slot 1842 by the store at VA 0x10a886df. The complete handler reads one script argument, advances past the terminator and calls slot 119 of the online interface.",
     "match": {
       "bytes_sha256": "01fff342cec38780455c3ee4661d4715368c738e66f6333defe666bb52f85879",
-      "inputs_sha256": "d154931800dfdd65afcb3541f9df21420a4b966d932ccf2978f50a7c20168b13"
+      "inputs_sha256": "2c7776bbcf80a9921652af01ce59126e21d0d951b1dc61d08c9d33f27c5c43c6"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -30060,7 +30098,7 @@
     },
     "match": {
       "bytes_sha256": "929de1a2763b03d15ab65441bcd0acd3718b4955c0b303b5e3ec855825c75ddb",
-      "inputs_sha256": "ad146656d93bfef15308519a7dc55641622dafee08752851e1e51fd12386f24a"
+      "inputs_sha256": "9d9d0e73676dfaf9f434b54abddf6cba26e31ad8ac882c3b0fc0333e2578c491"
     }
   },
   {
@@ -30180,7 +30218,7 @@
     },
     "match": {
       "bytes_sha256": "ea569bda33d62846b3c4aca1e326130653eba2c921cd97e21df4f8db4af74110",
-      "inputs_sha256": "36e376b7afd4dd39cacebf2073ddbd81b4be927b0ad0118eeef65fff733b6cf4"
+      "inputs_sha256": "1d31f545a556f7c816f38ef3a87bc8d0e222733a95af82d4c27d8dcd803b9aef"
     }
   },
   {
@@ -30191,7 +30229,7 @@
     "identification": "SBase.SXBoxLiveRef.MatchSetPlayerTime is registered at native slot 1846 by the store at VA 0x10a886a8. The complete handler reads one script argument, advances past the terminator and calls slot 123 of the online interface.",
     "match": {
       "bytes_sha256": "f863dc45d37d2ff25d5764ecb571a0f3a2c9916aa17886ed14bd35164e126784",
-      "inputs_sha256": "dd98065dae3987078273da1c12f7b41c3091d3b24eef1268db5eda714262f049"
+      "inputs_sha256": "fc2e4533eaaa5baab6e957649bd6a2ce6403f08807fd8623c4aa5b6b9593188e"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",

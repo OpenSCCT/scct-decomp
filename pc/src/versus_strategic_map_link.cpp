@@ -1,5 +1,4 @@
 // versus_strategic_map_link.cpp -- the matrix products of the strategic map, linked in as context
-#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_strategic_map_layout.h"
 
 // FMatrix::operator*

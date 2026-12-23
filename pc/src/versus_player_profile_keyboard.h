@@ -29,12 +29,6 @@ inline TCHAR *winToUNICODE(TCHAR *Dest, const ANSICHAR *Text, INT Count)
     winToUNICODE((TCHAR *)appAlloca(winGetSizeUNICODE(str) * sizeof(TCHAR)), str, \
                  winGetSizeUNICODE(str))
 
-// FAKEMATCH: the original is FName's own constructor (0x1ff70); this class only wraps it.
-class FNameFromText : public FName {
-public:
-    FNameFromText(const TCHAR *Name, EFindName FindType);
-};
-
 // The class of an object that has a configuration file.
 class UInputClass : public UStruct {
 public:

@@ -36,6 +36,18 @@ void UWindowsViewport::Repaint(UBOOL bBlit)
     GetOuterUClient()->Engine->Draw(this, bBlit, 0, 0);
 }
 
+// UWindowsViewport::IsFullscreen
+UBOOL UWindowsViewport::IsFullscreen()
+{
+    return BlitFlags & BLIT_Fullscreen;
+}
+
+// UWindowsViewport::GetWindow
+HWND UWindowsViewport::GetWindow()
+{
+    return Window->hWnd;
+}
+
 // UWindowsViewport::ReadInput: polls the devices of the foreground window's viewport, then
 // passes the held keys to the script.
 void UWindowsViewport::ReadInput(FLOAT DeltaSeconds)

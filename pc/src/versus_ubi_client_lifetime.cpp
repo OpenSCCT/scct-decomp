@@ -2,9 +2,12 @@
 //
 // Class, method and member names are ours, except those of the Windows calls.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 #include "versus_core_config_cache.h"
 #include "versus_ubi_globals.h"
+#include "versus_memory_operators.h"
+#include "versus_gameservice_subsystem.h"
 
 extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 #pragma intrinsic(memset)
@@ -46,27 +49,10 @@ void UnkFunc_10a708a0();
 
 // The one client, for the callbacks.
 
-#define UBI_MATCH_INFO_SIZE 0xe8       // MatchInfo and the members after it, up to Owner
-
-// This client, under the name versus_gameservice.h has for it.
-class FGameServiceClient {
-public:
-    void Reset();
-};
-
 // FRoomPinger::RemoveAllRooms
 void FRoomPinger::RemoveAllRooms()
 {
     Entries.ArrayNum = 0;
-}
-
-// FUbiClient::ClearLobbies
-inline void FUbiClient::ClearLobbies()
-{
-    Pinger.RemoveAllRooms();
-    // BUG: the comparison is the wrong way round, so no list is ever cleared.
-    for (INT i = 0; i > Lobbies->Num(); i++)
-        (*Lobbies)(i).Rooms.RemoveAll();
 }
 
 // FUbiStats::FUbiStats
@@ -104,18 +90,18 @@ FUbiClient::FUbiClient(UGameServiceSubsystem *InOwner)
     Stats.unk_38[1] = -1;
     Stats.unk_38[2] = -1;
     State = 0;
-    memset(MatchInfo, 0, UBI_MATCH_INFO_SIZE);
-    unk_5fc = 0;
-    unk_614 = 0;
-    HostAddress.Address = 0;
-    HostAddress.Port = 0xffff;
-    HostAddress.Text[0] = 0;
+    memset(&MatchInfo, 0, sizeof(MatchInfo));
+    MatchInfo.unk_c4 = 0;
+    MatchInfo.unk_dc = 0;
+    MatchInfo.HostAddress.Address = 0;
+    MatchInfo.HostAddress.Port = 0xffff;
+    MatchInfo.HostAddress.Text[0] = 0;
     for (i = 0; i < 4; i++)
         QueryHandles[i] = 0xff;
     for (i = 0; i < 3; i++) {
-        QueriedAddresses[i].Address = HostAddress.Address = 0;
-        QueriedAddresses[i].Port = HostAddress.Port = 0xffff;
-        QueriedAddresses[i].Text[0] = HostAddress.Text[0] = 0;
+        QueriedAddresses[i].Address = MatchInfo.HostAddress.Address = 0;
+        QueriedAddresses[i].Port = MatchInfo.HostAddress.Port = 0xffff;
+        QueriedAddresses[i].Text[0] = MatchInfo.HostAddress.Text[0] = 0;
     }
     Lobbies = &LobbiesA;
     NextLobbies = &LobbiesB;
@@ -167,7 +153,7 @@ FUbiClient::~FUbiClient()
 {
     UnkFunc_10a708a0();
     UnkFunc_10b35780(0);
-    ((FGameServiceClient *)this)->Reset();
+    Reset();
 }
 
 // Scaffolding for the link, not part of the unit.

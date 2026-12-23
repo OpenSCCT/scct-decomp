@@ -1,8 +1,10 @@
 // versus_ubi_client_room_removed.cpp -- the ubi.com client learns that a room is gone
 //
 // Class, method and constant names are ours. The events are numbered: nothing names them.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
 #include "versus_array_iterator.h"
+#include "versus_gameservice_subsystem.h"
 
 // FUbiClient::RoomRemoved: a room closed, or a whole lobby.
 void FUbiClient::RoomRemoved(INT RoomId, INT LobbyId)

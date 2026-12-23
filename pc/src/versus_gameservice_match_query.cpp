@@ -8,17 +8,17 @@
 #define PLAYER_TIME_RANGE 3600      // guess: seconds
 
 // Destroys the elements and keeps the storage. A match has nothing to destroy.
-template<> inline void TArray<FGameServiceMatch>::Reset()
+template<> inline void TArray<FRoomInfo>::Reset()
 {
     for (INT i = 0; i < ArrayNum; i++)
-        (*this)(i).~FGameServiceMatch();
+        (*this)(i).~FRoomInfo();
     ArrayNum = 0;
 }
 
 // Compares the version a match was made with to another; name invented.
-inline INT CompareVersion(const TCHAR *Version, const FGameServiceMatch *Match)
+inline INT CompareVersion(const TCHAR *Version, const FRoomInfo *Match)
 {
-    const TCHAR *MatchVersion = Match->unk_38c;
+    const TCHAR *MatchVersion = Match->Game;
     return appStrcmp(MatchVersion, Version);
 }
 
@@ -42,13 +42,13 @@ INT UGameServiceSubsystem::MatchQuery(FString MapName, INT GameModes, INT Ladder
         return 0;
     Matches.Reset();
     if (LobbyIndex < Client->Lobbies->Num() && Client->Lobbies->Num() > 0) {
-        FGameServiceMatchList &List = (*Client->Lobbies)(LobbyIndex).Matches;
-        for (FGameServiceMatchNode *Node = List.Begin(); Node != List.End(); Node = Node->Next) {
-            if (GameModes != ANY && !(GameModes & (1 << (Node->unk_1c - 4))))
+        FRoomList &List = (*Client->Lobbies)(LobbyIndex).Rooms;
+        for (FRoomNode *Node = List.Begin(); Node != List.End(); Node = Node->Next) {
+            if (GameModes != ANY && !(GameModes & (1 << (Node->GameMode - 4))))
                 continue;
-            if (!bFull && Node->unk_c == Node->unk_10)
+            if (!bFull && Node->NumPlayers == Node->MaxPlayers)
                 continue;
-            if (!unk_1 && Node->unk_e0)
+            if (!unk_1 && Node->bLocked)
                 continue;
             if (Private == 1) {
                 if (!Node->unk_dc)
@@ -66,7 +66,7 @@ INT UGameServiceSubsystem::MatchQuery(FString MapName, INT GameModes, INT Ladder
             if (MapName.Len()) {
                 UBOOL bOther;
                 {
-                    FString Map(Node->unk_3c);
+                    FString Map(Node->MapName);
                     bOther = MapName != Map;
                 }
                 if (bOther)
@@ -74,8 +74,8 @@ INT UGameServiceSubsystem::MatchQuery(FString MapName, INT GameModes, INT Ladder
             }
             if (bCheckBlackList) {
                 UBOOL bListed = 0;
-                for (INT i = 0; i < Client->BlackList.Num(); i++) {
-                    if (!appStricmp(Node->unk_100, Client->BlackList(i).Name)) {
+                for (INT i = 0; i < Client->BannedNames.Num(); i++) {
+                    if (!appStricmp(Node->Name, Client->BannedNames(i).Name)) {
                         bListed = 1;
                         break;
                     }
@@ -83,9 +83,9 @@ INT UGameServiceSubsystem::MatchQuery(FString MapName, INT GameModes, INT Ladder
                 if (bListed)
                     continue;
             }
-            if (Node->unk_28 + Node->unk_e8 < PlayerLevel)
+            if (Node->HostLevel + Node->LevelRange < PlayerLevel)
                 continue;
-            if (Node->unk_28 - Node->unk_e8 > PlayerLevel)
+            if (Node->HostLevel - Node->LevelRange > PlayerLevel)
                 continue;
             if (Alternate != ANY) {
                 if (Alternate == 0) {
@@ -105,26 +105,26 @@ INT UGameServiceSubsystem::MatchQuery(FString MapName, INT GameModes, INT Ladder
                         continue;
                 }
             }
-            if (PlayerTime >= 0 && Node->unk_fc < PlayerTime - PLAYER_TIME_RANGE
-                && PlayerTime + PLAYER_TIME_RANGE > Node->unk_fc)
+            if (PlayerTime >= 0 && Node->PlayerTime < PlayerTime - PLAYER_TIME_RANGE
+                && PlayerTime + PLAYER_TIME_RANGE > Node->PlayerTime)
                 continue;
-            if (LadderGame != ANY && LadderGame != Node->unk_20)
+            if (LadderGame != ANY && LadderGame != Node->LadderGame)
                 continue;
             for (LobbyIndex = 0; LobbyIndex < MatchQueryGetNumMatch(0); LobbyIndex++) {
-                INT Bracket = GetLevelBracket(Matches(LobbyIndex).unk_18);
-                INT NewBracket = GetLevelBracket(Node->unk_18);
+                INT Bracket = GetLevelBracket(Matches(LobbyIndex).Ping);
+                INT NewBracket = GetLevelBracket(Node->Ping);
                 if (NewBracket > Bracket)
                     continue;
                 if (NewBracket < Bracket)
                     break;
-                INT Slots = Matches(LobbyIndex).unk_c;
-                if (Node->unk_c < Slots)
+                INT Slots = Matches(LobbyIndex).NumPlayers;
+                if (Node->NumPlayers < Slots)
                     continue;
-                if (Node->unk_c > Slots)
+                if (Node->NumPlayers > Slots)
                     break;
-                if (Node->unk_18 > Matches(LobbyIndex).unk_18)
+                if (Node->Ping > Matches(LobbyIndex).Ping)
                     continue;
-                if (Node->unk_18 < Matches(LobbyIndex).unk_18)
+                if (Node->Ping < Matches(LobbyIndex).Ping)
                     break;
             }
             if (LobbyIndex < MatchQueryGetNumMatch(0)) {

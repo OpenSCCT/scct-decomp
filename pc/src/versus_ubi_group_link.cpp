@@ -4,7 +4,9 @@
 // linked together with versus_core_link.cpp. This copy only shows the link how the function takes
 // its arguments. Never a unit of its own.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
+#include "versus_gameservice_subsystem.h"
 
 struct FUbiGroupItem {
     INT unk_0;

@@ -10,23 +10,23 @@ void UGameServiceSubsystem::BLUnIgnorePlayer(FString Value)
 {
     Client->UnkFunc_10b3ca20(appToAnsi(*Value, 0));
     INT Friend = -1;
-    for (INT i = 0; i < Client->unk_638.Num(); i++)
-        if (appStricmp(Client->unk_638(i).Name, *Value) == 0) {
+    for (INT i = 0; i < Client->RecentPlayers.Num(); i++)
+        if (appStricmp(Client->RecentPlayers(i).Name, *Value) == 0) {
             Friend = i;
             break;
         }
     if (Friend == -1) {
-        INT Index = Client->unk_638.AddZeroed();
-        appStrcpy(Client->unk_638(Index).Name, *Value);
+        INT Index = Client->RecentPlayers.AddZeroed();
+        appStrcpy(Client->RecentPlayers(Index).Name, *Value);
     }
     INT Ignored = -1;
-    for (i = 0; i < Client->BlackList.Num(); i++)
-        if (appStricmp(Client->BlackList(i).Name, *Value) == 0) {
+    for (i = 0; i < Client->BannedNames.Num(); i++)
+        if (appStricmp(Client->BannedNames(i).Name, *Value) == 0) {
             Ignored = i;
             break;
         }
     if (Ignored > -1)
-        Client->BlackList.Remove(Ignored);
+        Client->BannedNames.Remove(Ignored);
 }
 
 // Scaffolding for the link, not part of the unit.

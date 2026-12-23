@@ -7,9 +7,9 @@ void UGameServiceSubsystem::UnlockMatch()
 {
     ANSICHAR Password[0x80];
     Password[0] = 0;
-    Client->MatchInfo.bPassword = 0;
+    Client->MatchInfo.bLocked = 0;
     Client->ClearGamePassword();
-    Client->UnkFunc_10b3cba0(Client->unk_83c, Client->GetLobbyId(), -1, -1, -1, -1, -1, Password,
+    Client->UnkFunc_10b3cba0(Client->Room.GroupId, Client->GetLobbyId(), -1, -1, -1, -1, -1, Password,
                              &Client->MatchInfo, sizeof(Client->MatchInfo), 0, 0);
     server_locked = 0;
 }
@@ -21,9 +21,9 @@ void UGameServiceSubsystem::LockMatch()
     Client->GetSavedPassword(Password);
     INT Length = strlen(Password);
     if (Length) {
-        Client->MatchInfo.bPassword = 1;
+        Client->MatchInfo.bLocked = 1;
         Client->RestoreGamePassword();
-        Client->UnkFunc_10b3cba0(Client->unk_83c, Client->GetLobbyId(), -1, -1, -1, -1, -1,
+        Client->UnkFunc_10b3cba0(Client->Room.GroupId, Client->GetLobbyId(), -1, -1, -1, -1, -1,
                                  Password, &Client->MatchInfo, sizeof(Client->MatchInfo), 0, 0);
         server_locked = 1;
     }
@@ -33,9 +33,9 @@ void UGameServiceSubsystem::LockMatch()
 void UGameServiceSubsystem::UpdateMatch()
 {
     ANSICHAR Password[0x80];
-    if (Client->unk_157c == UBI_LADDER_MATCH) {
+    if (Client->State == UBI_LADDER_MATCH) {
         Client->GetGamePassword(Password);
-        Client->UnkFunc_10b3cba0(Client->unk_83c, Client->GetLobbyId(), -1, -1, -1, -1, -1,
+        Client->UnkFunc_10b3cba0(Client->Room.GroupId, Client->GetLobbyId(), -1, -1, -1, -1, -1,
                                  Password, &Client->MatchInfo, sizeof(Client->MatchInfo), 0, 0);
     }
 }
@@ -43,22 +43,22 @@ void UGameServiceSubsystem::UpdateMatch()
 // UGameServiceSubsystem::MatchQueryLeaveMatch
 void UGameServiceSubsystem::MatchQueryLeaveMatch()
 {
-    if (Client->unk_c4c) {
+    if (Client->Room.unk_410) {
         Client->LeaveRoom();
-        Client->unk_c4c = 0;
+        Client->Room.unk_410 = 0;
     }
     GameInfo = 0;
     ResultsTimeout = GNever;
-    if (Client->unk_157c == UBI_LADDER_MATCH)
+    if (Client->State == UBI_LADDER_MATCH)
         Client->CheckWaitingCDKeys();
-    memset(Client->unk_644, 0, sizeof(Client->unk_644));
-    Client->unk_62c.Empty(4);
-    Client->unk_157c = 0;
-    Client->unk_6a4 = 0xff;
-    Client->unk_6a5 = 0xff;
-    Client->unk_6a6 = 0xff;
-    Client->unk_6a7 = 0xff;
-    Client->unk_6a8 = 0;
+    memset(&Client->AuthId, 0, sizeof(Client->AuthId) + sizeof(Client->OwnAddresses));
+    Client->Players.Empty(4);
+    Client->State = 0;
+    Client->QueryHandles[0] = 0xff;
+    Client->QueryHandles[1] = 0xff;
+    Client->QueryHandles[2] = 0xff;
+    Client->QueryHandles[3] = 0xff;
+    Client->QueryRoom = 0;
 }
 
 // Scaffolding for the link, not part of the unit.

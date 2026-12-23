@@ -1,16 +1,10 @@
 // versus_ubi_client_standings_answered.cpp -- the service answers a query of a ladder
 //
 // Class, method and constant names are ours. The events are numbered: nothing names them.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
 #include "versus_ubi_ladder.h"
-
-// TArray::Remove: the requests can own memory. The unit is in versus_ubi_client_tick_requests.cpp.
-template<> void TArray<FUbiRequest>::Remove(INT Index, INT Count)
-{
-    for (INT i = Index; i < Index + Count; i++)
-        (&(*this)(i))->~FUbiRequest();
-    FArray::Remove(Index, Count, sizeof(FUbiRequest));
-}
+#include "versus_gameservice_subsystem.h"
 
 // FUbiClient::StandingsAnswered
 void FUbiClient::StandingsAnswered(BYTE Result, INT Reason, INT Query)

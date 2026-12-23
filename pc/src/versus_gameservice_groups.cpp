@@ -18,7 +18,7 @@ enum {
     GROUP_Objectives = 3,
     GROUP_Empty    = 4
 };
-enum { REQUEST_Match = 3 };              // FGameServiceRequest::Type
+enum { REQUEST_Match = 3 };              // FUbiRequest::Type
 
 // UGameServiceSubsystem::SendGroup: asks the service to store a group of numbers and returns the
 // request's number, or 0 if it failed.
@@ -111,7 +111,7 @@ void UGameServiceSubsystem::AddObjectiveStats(ASObjective *Objective, TArray<INT
 void UGameServiceSubsystem::SendObjectives()
 {
     if (GameInfo->GameMode == GM_Multi) {
-        FGameServiceClient *Service = Client;
+        FUbiClient *Service = Client;
         INT i;
         for (i = Service->Requests.Num() - 1; i >= 0; i--)
             if (Service->Requests(i).Type == REQUEST_Match)

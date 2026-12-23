@@ -2,7 +2,9 @@
 //
 // Class and method names are ours, taken from the data each routine handles.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
+#include "versus_gameservice_subsystem.h"
 
 // The CD key library.
 int __stdcall UbiCdKeyValidate(void *Client, void *Game, const FAuthId *AuthId,

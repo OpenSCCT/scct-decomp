@@ -72,12 +72,11 @@ public:
 typedef char SizeOfASMines[sizeof(ASMines) == 0x36c ? 1 : -1];
 typedef char SizeOfASPresDetector[sizeof(ASPresDetector) == 0x394 ? 1 : -1];
 
-// Dot: the dot product of two vectors, X and Y summed before Z is added. The name is ours.
-// FAKEMATCH: the original is most likely FVector's own operator|, whose plain X + Y + Z sum adds
-// the terms in another order here.
+// Dot: the dot product of two vectors. The shipped editor's copy of the function below,
+// 0x111c9b20, also sums X and Y first at both places, 0x111c9d88 and 0x111c9df1. The name is ours.
 inline FLOAT Dot(const FVector &A, const FVector &B)
 {
-    return A.Z * B.Z + (A.X * B.X + A.Y * B.Y);
+    return (A.X * B.X + A.Y * B.Y) + A.Z * B.Z;
 }
 
 // FindGadget: the first gadget of a class in the pawn's list, or 0. The name is ours.

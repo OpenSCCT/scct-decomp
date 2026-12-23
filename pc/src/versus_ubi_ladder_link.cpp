@@ -5,6 +5,7 @@
 // FPlainArray::Empty for FArray::Empty, whose body retail's callers do not know. Never a unit of
 // its own.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 #include "versus_ubi_ladder.h"
 

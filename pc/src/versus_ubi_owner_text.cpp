@@ -7,13 +7,8 @@
 
 extern "C" __declspec(dllimport) int __cdecl wcsncmp(const TCHAR *A, const TCHAR *B, unsigned int Count);
 
-struct FAuthId;
-
-class FUbiOwner {
-public:
-    void ParseAuthId(FString Text, FAuthId *AuthId);
-    FString FormatBytes(const void *Bytes, INT Count);
-};
+#include "versus_ubi_client.h"
+#include "versus_gameservice_subsystem.h"
 
 inline INT Min(INT A, INT B)
 {
@@ -92,8 +87,8 @@ INT HexDigit(const TCHAR *Text)
     return 0;
 }
 
-// FUbiOwner::FormatBytes: two digits for each byte.
-FString FUbiOwner::FormatBytes(const void *Bytes, INT Count)
+// UGameServiceSubsystem::FormatBytes: two digits for each byte.
+FString UGameServiceSubsystem::FormatBytes(const void *Bytes, INT Count)
 {
     FString Result;
     FString Digits;
@@ -105,8 +100,8 @@ FString FUbiOwner::FormatBytes(const void *Bytes, INT Count)
     return Result;
 }
 
-// FUbiOwner::ParseAuthId: the bytes the text gives, 127 at most; nothing checks the target's size.
-void FUbiOwner::ParseAuthId(FString Text, FAuthId *AuthId)
+// UGameServiceSubsystem::ParseAuthId: the bytes the text gives, 127 at most; nothing checks the target's size.
+void UGameServiceSubsystem::ParseAuthId(FString Text, FAuthId *AuthId)
 {
     INT i = 0;
     appMemzero(AuthId, sizeof(void *));
@@ -124,7 +119,7 @@ void FUbiOwner::ParseAuthId(FString Text, FAuthId *AuthId)
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_OwnerText(FUbiOwner *Owner, FString *Texts, FAuthId *AuthId, INT Count)
+void Driver_OwnerText(UGameServiceSubsystem *Owner, FString *Texts, FAuthId *AuthId, INT Count)
 {
     Owner->ParseAuthId(Texts[0], AuthId);
     Texts[1] = Owner->FormatBytes(AuthId, Count);

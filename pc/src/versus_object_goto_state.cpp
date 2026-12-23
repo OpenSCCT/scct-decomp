@@ -1,4 +1,4 @@
-// versus_object_goto_state.cpp -- UObject::GotoState, which moves an object to another script state
+// versus_object_goto_state.cpp -- moving an object to another script state, and asking for the current one
 #include "versus_core_natives.h"
 #include "versus_core_field_iterator.h"
 
@@ -50,6 +50,7 @@ __declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
 class UStateObject : public UObject {
 public:
     virtual INT GotoState(FName NewState);
+    UBOOL IsInState(FName StateName) const;
 
     UBOOL IsProbing(FName ProbeName);
     UFunction *FindFunctionChecked(FName InName, UBOOL bGlobal = 0);
@@ -120,6 +121,15 @@ INT UStateObject::GotoState(FName NewState)
     } else {
         return GOTOSTATE_NotFound;
     }
+}
+
+// UObject::IsInState: whether the current state is StateName or extends it.
+UBOOL UStateObject::IsInState(FName StateName) const
+{
+    for (UField *State = StateFrame ? StateFrame->StateNode : 0; State; State = State->SuperField)
+        if (State->GetFName() == StateName)
+            return 1;
+    return 0;
 }
 
 // Scaffolding for the link, not part of the unit: the function is reached through its vtable.

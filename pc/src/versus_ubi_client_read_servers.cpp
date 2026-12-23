@@ -3,6 +3,7 @@
 // Class, method and member names are ours. The names of the server kinds come from the keys the
 // configuration reader asks for (versus_server_address_config.cpp).
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 
 // The configuration reader of the ubi.com library. The names of the kinds are those of its keys.

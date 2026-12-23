@@ -4,19 +4,19 @@
 
 #include "unreal_types.h"
 
-class FGameServiceClient;
 class FUbiClient;
 
 extern FUbiClient *GUbiClient;
-extern FGameServiceClient *GSocketClient;
+extern FUbiClient *GSocketClient;
 extern unsigned int GSpareSockets[];
 extern TCHAR GUbiAccountsDir[];
 extern ANSICHAR GServiceVersion[];
 extern _WORD GListenPort;
 
 struct FLANPartyPacket;
-class FLanServerList;
 class FString;
+struct FLanServer;
+template<class T> class TArray;
 extern int GCdKeyRequest;
 extern FLOAT GRequestRetryDelays[];
 extern FLOAT GRequestTimeouts[];
@@ -29,7 +29,7 @@ extern FLANPartyPacket *LANPartyPacket;
 extern FString GServerAddress;
 extern FString GKnownMapName;
 extern FString GKnownServerName;
-extern FLanServerList GLanServers;
+extern TArray<FLanServer> GLanServers;
 
 extern const FLOAT GStandingsInterval;
 extern INT GMatchAfterLobby;

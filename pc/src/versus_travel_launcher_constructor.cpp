@@ -86,7 +86,7 @@ FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItem
             if (!NetDriver->InitConnect(!bOwnNetDriver ? NetDriver->Notify : this, Target, Error))
                 unk_2d = false;
         } else {
-            if ((FComparedString &)NetDriver->ServerConnection->Host != Target.Host) {
+            if (NetDriver->ServerConnection->Host != Target.Host) {
                 sockaddr_in Addr;
                 Addr.sin_addr.S_un.S_un_b.s_b1 = 0;
                 Addr.sin_addr.S_un.S_un_b.s_b2 = 0;

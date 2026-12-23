@@ -2,6 +2,7 @@
 //
 // Class, method and member names are ours.
 #include "versus_build.h"
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client.h"
 
 // FUbiClient::AuthorizeServerCDKey

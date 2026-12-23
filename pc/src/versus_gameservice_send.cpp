@@ -21,13 +21,13 @@ INT UGameServiceSubsystem::SendResults(BYTE bAborted)
         }
     }
     INT Sent = 0;
-    if (bPlaying && (!bAborted || Client->unk_157c == UBI_LADDER_MATCH)) {
+    if (bPlaying && (!bAborted || Client->State == UBI_LADDER_MATCH)) {
         ANSICHAR Name[0x10];
         APlayerReplicationInfo *Player = 0;
         for (INT i = 0; i < GameInfo->PRIArray.Num(); i++) {
             APlayerReplicationInfo *PRI = GameInfo->PRIArray(i);
             appToAnsi(*PRI->PlayerName, Name);
-            if (!appStricmp(*PRI->PlayerName, Client->UserName)) {
+            if (!appStricmp(*PRI->PlayerName, Client->Room.HostName)) {
                 Player = GameInfo->PRIArray(i);
                 break;
             }
@@ -84,7 +84,7 @@ INT UGameServiceSubsystem::SendResults(BYTE bAborted)
             Sent++;
         }
         INT Lobby = Client->GetLobbyId();
-        INT Room = Client->unk_83c;
+        INT Room = Client->Room.GroupId;
         if (!Client->UnkFunc_10b3cb60(Room, Lobby))
             Sent = 0;
     }

@@ -32,7 +32,7 @@ void USPlayerProfile::LoadKeyboard(const TCHAR *ProfileName, BYTE ConfigNumber)
         GConfig->SetString(ANSI_TO_TCHAR("Engine.Input"), 0, ANSI_TO_TCHAR("IK_F6"),
                            ANSI_TO_TCHAR("TeamTalk"), Filename);
         It->LoadConfig(0, It->Class, Filename);
-        FNameFromText ConfigName(Filename, FNAME_Add);
+        FName ConfigName(Filename, FNAME_Add);
         ((UInputClass *)It->Class)->ConfigName = ConfigName;
         It->VirtualSlot34();
     }

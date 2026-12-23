@@ -8,10 +8,10 @@
 int __cdecl UnkFunc_10bb9e20(int Port, int B, int C);
 void __cdecl UnkFunc_10bb9a80();
 
-FGameServiceClient *GSocketClient;               // 0x10c9224c
+FUbiClient *GSocketClient;               // 0x10c9224c
 
 // UnkFunc_10a70880: opens the socket for a client.
-void UnkFunc_10a70880(FGameServiceClient *Client)
+void UnkFunc_10a70880(FUbiClient *Client)
 {
     GSocketClient = Client;
     UnkFunc_10bb9e20(PACKET_PORT, 1, 0);
@@ -27,7 +27,7 @@ void UnkFunc_10a708a0()
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_Socket(FGameServiceClient **Clients)
+void Driver_Socket(FUbiClient **Clients)
 {
     UnkFunc_10a70880(Clients[3]);
     UnkFunc_10a708a0();

@@ -1,9 +1,11 @@
 // versus_ubi_client_player_joined.cpp -- someone joins the room or a lobby of the ubi.com client
 //
 // Class, method and constant names are ours. The events are numbered: nothing names them.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
 #include "versus_app_from_ansi.h"
 #include "versus_ubi_array_inlines.h"
+#include "versus_gameservice_subsystem.h"
 
 enum { AUTH_Checked = 1, AUTH_Waiting = 2 };       // FUbiPlayer::AuthState
 
@@ -54,7 +56,7 @@ void FUbiClient::PlayerJoined(const ANSICHAR *Name, INT B, const INT *GroupId, I
                 UbiCdKeyValidate(CDKeyClient, &CDKeyServer, &Players(Index).AuthId,
                                  UBI_CD_KEY_GAME_NAME, 3);
             }
-            Owner->VirtualSlot94();
+            Owner->UpdateMatch();
         } else {
             Players(Index).AuthState = AUTH_Checked;
         }

@@ -105,6 +105,7 @@ public:
     DECLARE_NATIVE(execSendBinary)
     DECLARE_NATIVE(execReadText)
     DECLARE_NATIVE(execReadBinary)
+    DECLARE_NATIVE(execGetPlateForm)
 
     void eventReceivedText(FIpAddr Addr, const FString &Text);
     void eventReceivedLine(FIpAddr Addr, const FString &Line);

@@ -299,7 +299,7 @@ public:
     virtual void VirtualSlot35();
     virtual void VirtualSlot36();
     virtual INT SetField_c8(INT New);
-    virtual void VirtualSlot38();
+    virtual UBOOL IsFullscreen();                                   // slot 38, invented name
     virtual UBOOL ResizeViewport(DWORD BlitFlags, INT NewX, INT NewY, UBOOL bSaveSize);
     virtual void SetModeCursor();
     virtual void UpdateWindowFrame();
@@ -369,6 +369,7 @@ public:
     virtual void VirtualSlot29();
     virtual UViewport *NewViewport(FName Name);
     virtual void MakeCurrent(UViewport *Viewport);
+    virtual UViewport *GetCurrentViewport();                        // slot 32, invented name
 };
 
 struct FAccessibilityFlags {
@@ -440,6 +441,7 @@ public:
     virtual void ShutdownAfterError();
     virtual void ReadInput(FLOAT DeltaSeconds);
     virtual UBOOL Lock(BYTE *HitData, INT *HitSize);
+    virtual UBOOL IsFullscreen();
     virtual UBOOL ResizeViewport(DWORD BlitFlags, INT NewX, INT NewY, UBOOL bSaveSize);
     virtual void SetModeCursor();
     virtual void UpdateWindowFrame();
@@ -447,6 +449,7 @@ public:
         INT OpenY);
     virtual void CloseWindow();
     virtual void UpdateInput(UBOOL bReset, FLOAT DeltaSeconds);
+    virtual HWND GetWindow();
     virtual void SetMouseCapture(UBOOL bCapture, UBOOL bClip, UBOOL bFocusOnly);
     virtual void Repaint(UBOOL bBlit);
     virtual void TryRenderDevice(FName PackageName, FName ClassName, INT NewX, INT NewY,
@@ -504,6 +507,7 @@ public:
     virtual void Tick();
     virtual UViewport *NewViewport(FName Name);
     virtual void MakeCurrent(UViewport *Viewport);
+    virtual UViewport *GetCurrentViewport();
     virtual void NotifyDestroy(void *Source);
 
     UBOOL UseJoystick;

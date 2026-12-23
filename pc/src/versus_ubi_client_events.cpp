@@ -1,9 +1,11 @@
 // versus_ubi_client_events.cpp -- what the ubi.com client does when the service calls it
 //
 // Class, method and constant names are ours. The events are numbered: nothing names them.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
 #include "versus_app_from_ansi.h"
 #include "versus_ubi_globals.h"
+#include "versus_gameservice_subsystem.h"
 
 enum { PLAYER_Waiting = 0x10 };            // FUbiPlayer::Flags
 enum { ROOM_ConfirmPlayers = 0x1000 };     // FRoomInfo::Flags
@@ -14,13 +16,12 @@ extern "C" int __cdecl strcmp(const char *A, const char *B);
 
 // Set when the service was lost during a match, to be reported after it.
 
-// TArray::Remove: the requests can own memory. The unit is in versus_ubi_client_tick_requests.cpp.
-template<> void TArray<FUbiRequest>::Remove(INT Index, INT Count)
-{
-    for (INT i = Index; i < Index + Count; i++)
-        (&(*this)(i))->~FUbiRequest();
-    FArray::Remove(Index, Count, sizeof(FUbiRequest));
-}
+// Engine.GameReplicationInfo
+class AGameReplicationInfo {
+public:
+    BYTE unk_0[0x310];
+    BYTE Flags;                            // 0x310
+};
 
 // FUbiClient::Disconnected
 void FUbiClient::Disconnected()
@@ -81,7 +82,7 @@ void FUbiClient::StartMatchAnswered(BYTE Result, INT Reason, INT C, INT D)
 {
     if (Result != UBI_RESULT_Ok) {
         Owner->GameInfo = 0;
-        Owner->unk_90 = GTimeNever;
+        Owner->ResultsTimeout = GTimeNever;
         INT Event;
         if (Reason == 0x23)
             Event = 0xa5;
@@ -168,8 +169,8 @@ void FUbiClient::MatchStarted(INT RoomId, INT LobbyId, INT Query)
         UnkFunc_10b3cb80(RoomId, LobbyId);
         UnkFunc_10b3cb70();
         UnkFunc_10b3cb40(Query);
-        if (Owner->unk_8c > 1 && State == 4)
-            Owner->unk_90 = appSeconds() + 1.0;
+        if (Owner->PlayerCount > 1 && State == 4)
+            Owner->ResultsTimeout = appSeconds() + 1.0;
         Scores.ArrayNum = 0;
     }
 }

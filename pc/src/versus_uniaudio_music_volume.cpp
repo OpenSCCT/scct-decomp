@@ -4,18 +4,7 @@
 
 extern "C" double log(double Value);
 
-// FSoundDevice::SetVolume, which the link inlined into the function below. The copy that other
-// callers use is in versus_uniaudio_device.cpp.
-inline void FSoundDevice::SetVolume(FSoundSource *Source, FLOAT Volume)
-{
-    IDirectSoundBuffer *Buffer = Source->Buffer;
-    INT Level = (INT)(868.589f * log(Volume));
-    if (Level < DSBVOLUME_MIN)
-        Level = DSBVOLUME_MIN;
-    else if (Level > DSBVOLUME_MAX)
-        Level = DSBVOLUME_MAX;
-    Buffer->SetVolume(Level);
-}
+#include "versus_sound_device_source_levels.inl"
 
 // UUNIAudioSubsystem::UpdateMusicVolume
 void UUNIAudioSubsystem::UpdateMusicVolume()

@@ -116,7 +116,7 @@ public:
     virtual void VirtualSlot35();
     virtual void VirtualSlot36();
     virtual void VirtualSlot37();
-    virtual UBOOL VirtualSlot38();
+    virtual UBOOL IsFullscreen();
     virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 
     BYTE unk_68[0x70 - 0x68];

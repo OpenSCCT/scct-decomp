@@ -1,9 +1,11 @@
 // versus_ubi_client_name_banned.cpp -- the ubi.com client's list of names it refuses
 //
 // Class, method and constant names are ours.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
 #include "versus_app_from_ansi.h"
 #include "versus_ubi_array_inlines.h"
+#include "versus_gameservice_subsystem.h"
 
 #define BANNED_NAME_LENGTH 0x10
 

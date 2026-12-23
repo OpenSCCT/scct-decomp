@@ -1,7 +1,9 @@
 // versus_ubi_client_join_failed.cpp -- why the service did not let the player into a room
 //
 // The method's name is ours. The events are numbered: nothing names them.
+#include "versus_ubi_arrays.h"
 #include "versus_ubi_client_events.h"
+#include "versus_gameservice_subsystem.h"
 
 // FUbiClient::JoinFailed: tells the player why.
 void FUbiClient::JoinFailed(_WORD Reason)
