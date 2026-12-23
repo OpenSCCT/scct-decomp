@@ -121,7 +121,7 @@ void UGameServiceSubsystem::SendObjectives()
             TArray<INT> Data;
             Data.Empty(32);
             Data.AddItem(Match);
-            ULevel *Level = unk_3923c0->unk_130;
+            ULevel *Level = unk_3923c0->Level;
             INT Count = Level->unk_cc.Num();
             for (INT j = 0; j < Count; j++) {
                 AActor *Actor = Level->unk_cc(j);

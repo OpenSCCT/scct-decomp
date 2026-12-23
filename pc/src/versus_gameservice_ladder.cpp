@@ -59,7 +59,7 @@ void UGameServiceSubsystem::LadderSta_GetPlayersInfo(TArray<FGsLadderInfo> &Ladd
                                                                       L"GAMESERVICE");
         for (INT i = 0; i < Count; i++) {
             ANSICHAR *Buffer = Buffers[i];
-            strcpy(Buffer, appToAnsi(*LadderInfos(i).Name, 0));
+            strcpy(Buffer, appToAnsi(*LadderInfos(i).Gamertag, 0));
             Names[i] = Buffer;
         }
         Client->UnkFunc_10b3cca0(GAME_NAME, 0, Client->LadderGameMode);

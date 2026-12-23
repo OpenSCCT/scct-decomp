@@ -1,9 +1,13 @@
 // versus_cl_message.cpp -- the messages of the ubi.com online library: their header, their
 // construction and the bytes of a game's message
+#include <stdio.h>
+
 #include "versus_cl_message.h"
 
 extern "C" __declspec( dllimport ) unsigned long __stdcall htonl( unsigned long HostLong );
 extern "C" __declspec( dllimport ) unsigned long __stdcall ntohl( unsigned long NetLong );
+
+enum { UBI_MAX_MESSAGE_SIZE = 3000000 };
 
 // UbiMessageHeader::GetSize
 unsigned long __stdcall UbiMessageHeader::GetSize( UbiMessageHeader* Header )
@@ -12,6 +16,12 @@ unsigned long __stdcall UbiMessageHeader::GetSize( UbiMessageHeader* Header )
 
     memcpy( (unsigned char*)&Size + 1, Header->Size, sizeof( Header->Size ) );
     return ntohl( Size );
+}
+
+// GetMessageKind
+unsigned char __stdcall GetMessageKind( const unsigned char* Bytes )
+{
+    return ( (UbiMessageHeader*)Bytes )->Flags >> 6;
 }
 
 // UbiMessageHeader::GetPriority
@@ -51,11 +61,56 @@ void __stdcall UbiMessageHeader::SetSize( UbiMessageHeader* Header, unsigned lon
     memcpy( Header->Size, (unsigned char*)&Size + 1, sizeof( Header->Size ) );
 }
 
+// UbiMessageHeader::SetKind
+void __stdcall UbiMessageHeader::SetKind( UbiMessageHeader* Header, unsigned char Kind )
+{
+    Header->Flags = ( Header->Flags & UBI_PRIORITY_MASK ) | ( Kind << 6 );
+}
+
+// UbiMessageHeader::SetPriority: keeps only whether the message may make room for a newer one.
+void __stdcall UbiMessageHeader::SetPriority( UbiMessageHeader* Header, unsigned char Priority )
+{
+    Header->Flags |= Priority & UBI_PRIORITY_REPLACE;
+}
+
+// UbiMessageHeader::SetType
+void __stdcall UbiMessageHeader::SetType( UbiMessageHeader* Header, unsigned char Type )
+{
+    Header->Type = Type;
+}
+
+// UbiMessageHeader::SetSender
+void __stdcall UbiMessageHeader::SetSender( UbiMessageHeader* Header, unsigned char Sender )
+{
+    Header->Addresses = ( Sender << 4 ) | ( Header->Addresses & 0xf );
+}
+
 // UbiMessageHeader::SetReceiver
 void __stdcall UbiMessageHeader::SetReceiver( UbiMessageHeader* Header, unsigned char Receiver )
 {
     Header->Addresses &= 0xf0;
     Header->Addresses |= Receiver & 0xf;
+}
+
+// IsMessageSizeValid: rejects a buffer shorter than a header and a header whose size is out of
+// range.
+bool __stdcall IsMessageSizeValid( const unsigned char* Bytes, int Size )
+{
+    int MessageSize;
+
+    if ( Size < UBI_SERVICE_HEADER_SIZE ) {
+        return false;
+    }
+    MessageSize = UbiMessageHeader::GetSize( (UbiMessageHeader*)Bytes );
+    if ( MessageSize > UBI_MAX_MESSAGE_SIZE ) {
+        printf( "On a lSize>MAXMESSAGESIZE\n" );
+        return false;
+    }
+    if ( MessageSize < UBI_SERVICE_HEADER_SIZE ) {
+        printf( "On a lSize<GSHEADERSIZE\n" );
+        return false;
+    }
+    return true;
 }
 
 // clGSMessage::clGSMessage: a message of its own copy of the data, or of an empty list.

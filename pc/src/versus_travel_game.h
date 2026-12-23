@@ -34,10 +34,5 @@ public:
     FGameServiceClient *Client;         // +0x30
 };
 
-struct UnkType_3923C0 {
-    BYTE                   unk_0[0x40];
-    UGameServiceSubsystem *GameService;     // +0x40
-    BYTE                   unk_44[0xec];
-    ULevel                *Level;           // +0x130
-};
-extern UnkType_3923C0 *unk_3923c0;
+#include "versus_running_engine.h"
+

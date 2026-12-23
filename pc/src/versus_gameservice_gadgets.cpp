@@ -6,7 +6,7 @@
 void UGameServiceSubsystem::SetPlayerGadgets(APlayerReplicationInfo *PRI)
 {
     INT Gadgets = 0;
-    ULevel *Level = unk_3923c0->unk_130;
+    ULevel *Level = unk_3923c0->Level;
     for (INT i = 0; i < Level->unk_6c.Num(); i++) {
         AActor *Actor = Level->unk_6c(i);
         if (Actor && Actor->IsA(&ASPlayerController::PrivateStaticClass)) {

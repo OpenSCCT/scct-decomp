@@ -29,8 +29,8 @@ void UGameServiceSubsystem::LockMatch()
     }
 }
 
-// UGameServiceSubsystem::VirtualSlot94
-void UGameServiceSubsystem::VirtualSlot94()
+// UGameServiceSubsystem::UpdateMatch
+void UGameServiceSubsystem::UpdateMatch()
 {
     ANSICHAR Password[0x80];
     if (Client->unk_157c == UBI_LADDER_MATCH) {
@@ -40,8 +40,8 @@ void UGameServiceSubsystem::VirtualSlot94()
     }
 }
 
-// UGameServiceSubsystem::LeaveMatch
-void UGameServiceSubsystem::LeaveMatch()
+// UGameServiceSubsystem::MatchQueryLeaveMatch
+void UGameServiceSubsystem::MatchQueryLeaveMatch()
 {
     if (Client->unk_c4c) {
         Client->LeaveRoom();
@@ -66,6 +66,6 @@ void Driver_Join(UGameServiceSubsystem *Service)
 {
     Service->UGameServiceSubsystem::LockMatch();
     Service->UGameServiceSubsystem::UnlockMatch();
-    Service->UGameServiceSubsystem::VirtualSlot94();
-    Service->UGameServiceSubsystem::LeaveMatch();
+    Service->UGameServiceSubsystem::UpdateMatch();
+    Service->UGameServiceSubsystem::MatchQueryLeaveMatch();
 }

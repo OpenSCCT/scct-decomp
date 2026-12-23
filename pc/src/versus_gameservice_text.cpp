@@ -45,8 +45,8 @@ FString UGameServiceSubsystem::GetLobbyName(INT Index)
     return Client->GetLobbyName(Index);
 }
 
-// UGameServiceSubsystem::GetMatchMapName
-FString UGameServiceSubsystem::GetMatchMapName(INT Index, INT Unused)
+// UGameServiceSubsystem::MatchQueryGetMapPublicName
+FString UGameServiceSubsystem::MatchQueryGetMapPublicName(INT Index, INT Unused)
 {
     return FString(Matches(Index).unk_5c);
 }
@@ -67,7 +67,7 @@ FString UGameServiceSubsystem::GetGameMOTD()
 void Driver_Text(UGameServiceSubsystem *Service, FString *Result, INT Index)
 {
     *Result = Service->UGameServiceSubsystem::GetLobbyName(Index);
-    *Result = Service->UGameServiceSubsystem::GetMatchMapName(Index, 0);
+    *Result = Service->UGameServiceSubsystem::MatchQueryGetMapPublicName(Index, 0);
     *Result = Service->UGameServiceSubsystem::GetUbiMOTD();
     *Result = Service->UGameServiceSubsystem::GetGameMOTD();
 }

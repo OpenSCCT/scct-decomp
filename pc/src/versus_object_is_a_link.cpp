@@ -1,5 +1,4 @@
-// versus_object_is_a_link.cpp -- link context for the callers of UObject::IsA. The function itself
-// is matched in versus_leaf_092b40.cpp; its body is here so that the linker knows what it keeps.
+// versus_object_is_a_link.cpp -- UObject::IsA, for its own record and for the links of its callers
 #define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "versus_sbase_actor_layout.h"
 

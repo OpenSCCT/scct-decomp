@@ -4,12 +4,7 @@
 
 __declspec(nothrow) void appClipboardCopy(const TCHAR *Text);
 
-// The game-wide state the current level hangs from; identity unknown.
-struct UnkType_3923C0 {
-    BYTE          unk_0[0x130];
-    class ULevel *Level;
-};
-extern UnkType_3923C0 *unk_3923c0;
+#include "versus_running_engine.h"
 
 // The loader of a level's package, up to the number that marks amateur maps.
 class ULinkerLoad : public UObject {

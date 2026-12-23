@@ -176,3 +176,8 @@ float vbr_analysis(VBRState *vbr, float *sig, int len, int pitch, float pitch_co
     vbr->last_log_energy[0] = log_energy;
     return qual;
 }
+
+/* vbr_destroy: the control owns no memory. */
+void vbr_destroy(VBRState *vbr)
+{
+}

@@ -24,6 +24,13 @@ clTCPProtocol::~clTCPProtocol()
     Close();
 }
 
+// clTCPProtocol::SetTimeout
+bool clTCPProtocol::SetTimeout( int InTimeout )
+{
+    Timeout = InTimeout;
+    return true;
+}
+
 // clTCPProtocol::Receive: takes in every byte that has arrived.
 bool clTCPProtocol::Receive()
 {

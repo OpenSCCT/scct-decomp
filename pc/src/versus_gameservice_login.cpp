@@ -1,4 +1,4 @@
-// versus_gameservice_login.cpp -- UGameServiceSubsystem::Login
+// versus_gameservice_login.cpp -- UGameServiceSubsystem::Logon
 #include "versus_gameservice.h"
 #include "versus_ubi_globals.h"
 
@@ -9,8 +9,8 @@ public:
     BYTE RequestMatchInfo(const ANSICHAR *Address, _WORD Port);
 };
 
-// UGameServiceSubsystem::Login
-void UGameServiceSubsystem::Login(INT Index, INT B)
+// UGameServiceSubsystem::Logon
+void UGameServiceSubsystem::Logon(INT Index, INT B)
 {
     CurrentAccount = Index;
     if (Client->unk_1598 == 2) {
@@ -32,5 +32,5 @@ void UGameServiceSubsystem::Login(INT Index, INT B)
 // Scaffolding for the link, not part of the unit.
 void Driver_Login(UGameServiceSubsystem *Service, INT Index)
 {
-    Service->UGameServiceSubsystem::Login(Index, 0);
+    Service->UGameServiceSubsystem::Logon(Index, 0);
 }

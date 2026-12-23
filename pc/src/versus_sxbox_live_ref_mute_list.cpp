@@ -1,11 +1,12 @@
 // versus_sxbox_live_ref_mute_list.cpp -- the PC build keeps no list of muted players
 #include "versus_splayer_moves.h"
 
-// SBase.SXBoxLiveRef
-class USXBoxLiveRef : public UObject {
-public:
-    DECLARE_NATIVE(execMuteListCheck)
+// The array and string members of a script class: the class object supplies their values.
+template<class T> class TArrayNoInit : public TArray<T> {
 };
+class FStringNoInit : public FString {
+};
+#include "versus_sxbox_live_ref.h"
 
 // SBase.SXBoxLiveRef.MuteListCheck: does nothing with the player's two part identifier.
 void USXBoxLiveRef::execMuteListCheck(FFrame &Stack, RESULT_DECL)

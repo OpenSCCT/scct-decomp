@@ -20,7 +20,7 @@ public:
     DWORD unk_0[0x48 / sizeof(DWORD)];
 };
 
-extern UEngine *unk_3923c0;
+#include "versus_running_engine.h"
 
 // FUbiClient::EnterRoom
 void FUbiClient::EnterRoom()
@@ -29,7 +29,7 @@ void FUbiClient::EnterRoom()
     FString URL = FString::Printf(L"%s:%d%s?AUTHID=%s", appFromAnsi(JoinAddress.Text, 0),
                                   JoinAddress.Port, *Owner->TravelOptions, AuthText);
     GTravelLauncher = new FTravelLauncher(Owner->Player, FString(*URL), 0, TRAVEL_Absolute,
-                                          unk_3923c0, (UBOOL)Owner);
+                                          (UEngine *)unk_3923c0, (UBOOL)Owner);
     Owner->NotifyMatchEvent(0x17);
 }
 

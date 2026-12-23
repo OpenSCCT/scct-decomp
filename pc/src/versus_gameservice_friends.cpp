@@ -48,8 +48,8 @@ void UGameServiceSubsystem::SendInvitationToAFriend(INT Index)
     }
 }
 
-// UGameServiceSubsystem::RemoveFriend
-void UGameServiceSubsystem::RemoveFriend(FString Name)
+// UGameServiceSubsystem::AddFriend: asks the player and takes him off the recent players.
+void UGameServiceSubsystem::AddFriend(FString Name)
 {
     Client->UnkFunc_10b3c9e0(appToAnsi(*Name, 0), "", 0);
     INT Friend = -1;
@@ -62,8 +62,8 @@ void UGameServiceSubsystem::RemoveFriend(FString Name)
         Client->unk_638.Remove(Friend);
 }
 
-// UGameServiceSubsystem::VirtualSlot158: accepts the player at this place as a friend.
-void UGameServiceSubsystem::VirtualSlot158(INT Index)
+// UGameServiceSubsystem::RemoveFriend: the player at this place becomes a recent player again.
+void UGameServiceSubsystem::RemoveFriend(INT Index)
 {
     if (Index >= 0 && Index < Client->Friends.Num()) {
         const TCHAR *Name = Client->Friends(Index).Name;
@@ -86,6 +86,6 @@ void Driver_Friends(UGameServiceSubsystem *Service, FString *Texts, INT Index)
 {
     Service->UGameServiceSubsystem::GetGroupInfo(Index);
     Service->UGameServiceSubsystem::SendInvitationToAFriend(Index);
-    Service->UGameServiceSubsystem::RemoveFriend(Texts[0]);
-    Service->UGameServiceSubsystem::VirtualSlot158(Index);
+    Service->UGameServiceSubsystem::AddFriend(Texts[0]);
+    Service->UGameServiceSubsystem::RemoveFriend(Index);
 }

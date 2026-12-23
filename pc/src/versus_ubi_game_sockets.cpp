@@ -9,3 +9,9 @@ UbiGameSockets::UbiGameSockets( UbiAddressConnection* InConnection )
     Connection = InConnection;
     Sockets = new UbiGameSocketMap;
 }
+
+// UbiGameSockets::~UbiGameSockets
+UbiGameSockets::~UbiGameSockets()
+{
+    delete Sockets;
+}

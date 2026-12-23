@@ -7,7 +7,8 @@ void FTravelListener::Tick()
 {
     for (INT i = Requests.Num() - 1; i >= 0; i--) {
         if (_lan_mode == LAN_MODE_CDKEYS && Requests(i).Status != AUTH_Accepted) {
-            INT Status = unk_3923c0->GameService->CheckCDKey(FString(Requests(i).AuthID));
+            INT Status = ((UGameServiceSubsystem *)unk_3923c0->Matchmaking)
+                             ->CheckCDKey(FString(Requests(i).AuthID));
             if (Status != Requests(i).Status) {
                 Requests(i).Status = Status;
                 if (Status == AUTH_Accepted) {

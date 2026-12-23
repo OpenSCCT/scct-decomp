@@ -15,6 +15,14 @@ void QueryClient::SetCallbacks( clFriendsCB* InCallbacks )
     Callbacks = InCallbacks;
 }
 
+// QueryClient::ClearConnection
+bool QueryClient::ClearConnection()
+{
+    Connection = 0;
+    Messages = 0;
+    return true;
+}
+
 // QueryClient::ReadResult: reads the result of a reply to a request; a refusal carries an error
 // number.
 bool QueryClient::ReadResult( unsigned char Type, unsigned char* Result, int* Error )

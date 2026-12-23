@@ -9,16 +9,22 @@ FString UGameServiceSubsystem::GetLoggedInUserName()
     return "";
 }
 
-// UGameServiceSubsystem::GetMatchMapPublicName
-FString UGameServiceSubsystem::GetMatchMapPublicName(INT Index, INT Unused)
+// UGameServiceSubsystem::MatchQueryGetServerName
+FString UGameServiceSubsystem::MatchQueryGetServerName(INT Index, INT Unused)
 {
     return FString(Matches(Index).unk_100);
 }
 
-// UGameServiceSubsystem::GetMatchServerName
-FString UGameServiceSubsystem::GetMatchServerName(INT Index, INT Unused)
+// UGameServiceSubsystem::MatchQueryGetMapName
+FString UGameServiceSubsystem::MatchQueryGetMapName(INT Index, INT Unused)
 {
     return FString(Matches(Index).unk_3c);
+}
+
+// UGameServiceSubsystem::GetResultPlayerName
+FString UGameServiceSubsystem::GetResultPlayerName(INT Index)
+{
+    return FString(Results(Index).Name);
 }
 
 // UGameServiceSubsystem::Serialize
@@ -41,11 +47,12 @@ void UGameServiceSubsystem::SetAccountPassword(INT Index, const FString &Passwor
     Accounts(Index).Password = Password;
 }
 
-// UGameServiceSubsystem::CreateAccount
-void UGameServiceSubsystem::CreateAccount(INT A, const FString &Name, const FString &Password)
+// UGameServiceSubsystem::ChangePassword
+void UGameServiceSubsystem::ChangePassword(INT Account, const FString &OldPassword,
+    const FString &NewPassword)
 {
-    unk_64 = Name;
-    unk_70 = Password;
+    unk_64 = OldPassword;
+    unk_70 = NewPassword;
     Client->unk_159c = 2;
 }
 
@@ -192,8 +199,8 @@ FString UGameServiceSubsystem::RecentPlayerGetName(INT Index)
     return FString(Client->unk_638(Index).Name);
 }
 
-// UGameServiceSubsystem::GetServerPort
-INT UGameServiceSubsystem::GetServerPort()
+// UGameServiceSubsystem::GetServerPublicPort
+INT UGameServiceSubsystem::GetServerPublicPort()
 {
     return ntohs(Client->ServerPort);
 }
@@ -229,8 +236,8 @@ UBOOL UGameServiceSubsystem::IsFriendAlreadyInRoom(INT Index)
     return 0;
 }
 
-// UGameServiceSubsystem::GetServerAddress
-const TCHAR *UGameServiceSubsystem::GetServerAddress()
+// UGameServiceSubsystem::GetServerPublicIP
+const TCHAR *UGameServiceSubsystem::GetServerPublicIP()
 {
     return appFromAnsi(Client->ServerAddress, 0);
 }

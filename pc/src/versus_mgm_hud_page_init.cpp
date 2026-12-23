@@ -11,3 +11,9 @@ void MgmHudPage::InitResources()
     MgmGameScreen::InitResources();
     SelectDefaultWidget(Page);
 }
+
+// MgmHudPage::OnActivate
+bool MgmHudPage::OnActivate(MgmPage *Shown)
+{
+    return true;
+}

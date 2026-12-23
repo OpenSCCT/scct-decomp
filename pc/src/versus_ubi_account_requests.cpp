@@ -49,6 +49,17 @@ bool AccountClient::ReadResult( unsigned char Type, unsigned char* Result, int* 
     return false;
 }
 
+// AccountClient::SetConnection: false when the client has a connection already.
+bool AccountClient::SetConnection( CConnection* InConnection, CMsgQueue* InMessages )
+{
+    if ( Connection != 0 ) {
+        return false;
+    }
+    Connection = InConnection;
+    Messages = InMessages;
+    return true;
+}
+
 // AccountClient::Open: connects and starts the secure transmission
 bool AccountClient::Open( const char* Address, unsigned short Port )
 {

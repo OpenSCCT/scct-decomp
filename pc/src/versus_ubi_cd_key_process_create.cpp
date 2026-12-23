@@ -54,3 +54,12 @@ void UbiReleaseCdKeyProcesses()
         GCdKeyProcesses = 0;
     }
 }
+
+// UbiHasCdKeySocket: whether the socket of a process could be opened.
+unsigned char __stdcall UbiHasCdKeySocket( CCDKeyProcess* Process )
+{
+    if ( Process != 0 ) {
+        return Process->Socket->bOpen;
+    }
+    return 0;
+}

@@ -2,7 +2,6 @@
 #include "versus_gameservice.h"
 #include "versus_travel_globals.h"
 
-
 // The parameters of the listener's events and delegates
 struct USXBoxLiveRef_eventEvent_Parms {
     BYTE EventType;
@@ -18,63 +17,58 @@ struct USXBoxLiveRef_eventOnlineKickAck_Parms {
     FString _playerName;
 };
 
-struct FScriptDelegate {
-    INT unk_0;
-    INT unk_4;
+// The array and string members of a script class: the class object supplies their values.
+template<class T> class TArrayNoInit : public TArray<T> {
 };
-
-// SBase.SXBoxLiveRef
-class USXBoxLiveRef : public UObject {
-public:
-    BYTE            unk_28[0x40];
-    FScriptDelegate __OnOnLineEvent__Delegate;
-    BYTE            unk_70[0x40];
-    FScriptDelegate __OnCDKeyEvent__Delegate;
-
-    static UClass PrivateStaticClass;
-
-    void eventLogonEvent(BYTE EventType)
-    {
-        USXBoxLiveRef_eventEvent_Parms Parms;
-        Parms.EventType = EventType;
-        ProcessEvent(FindFunctionChecked(NAME_LogonEvent, 0), &Parms, 0);
-    }
-    void eventMatchEvent(BYTE EventType)
-    {
-        USXBoxLiveRef_eventEvent_Parms Parms;
-        Parms.EventType = EventType;
-        ProcessEvent(FindFunctionChecked(NAME_MatchEvent, 0), &Parms, 0);
-    }
-    void eventFriendEvent(BYTE EventType)
-    {
-        USXBoxLiveRef_eventEvent_Parms Parms;
-        Parms.EventType = EventType;
-        ProcessEvent(FindFunctionChecked(NAME_FriendEvent, 0), &Parms, 0);
-    }
-    void eventStatEvent(BYTE EventType)
-    {
-        USXBoxLiveRef_eventEvent_Parms Parms;
-        Parms.EventType = EventType;
-        ProcessEvent(FindFunctionChecked(NAME_StatEvent, 0), &Parms, 0);
-    }
-    UBOOL delegateOnOnLineEvent(BYTE EventType)
-    {
-        USXBoxLiveRef_delegateEvent_Parms Parms;
-        Parms.EventType = EventType;
-        Parms.ReturnValue = 0;
-        ProcessDelegate(NAME_OnOnLineEvent, &__OnOnLineEvent__Delegate, &Parms, 0);
-        return Parms.ReturnValue;
-    }
-    UBOOL delegateOnCDKeyEvent(BYTE EventType)
-    {
-        USXBoxLiveRef_delegateEvent_Parms Parms;
-        Parms.EventType = EventType;
-        Parms.ReturnValue = 0;
-        ProcessDelegate(NAME_OnCDKeyEvent, &__OnCDKeyEvent__Delegate, &Parms, 0);
-        return Parms.ReturnValue;
-    }
-    void eventOnlineKickAck(UBOOL _ban, const FString &_playerName);
+class FStringNoInit : public FString {
 };
+#include "versus_sxbox_live_ref.h"
+
+inline void USXBoxLiveRef::eventLogonEvent(BYTE EventType)
+{
+    USXBoxLiveRef_eventEvent_Parms Parms;
+    Parms.EventType = EventType;
+    ProcessEvent(FindFunctionChecked(NAME_LogonEvent, 0), &Parms, 0);
+}
+
+inline void USXBoxLiveRef::eventMatchEvent(BYTE EventType)
+{
+    USXBoxLiveRef_eventEvent_Parms Parms;
+    Parms.EventType = EventType;
+    ProcessEvent(FindFunctionChecked(NAME_MatchEvent, 0), &Parms, 0);
+}
+
+inline void USXBoxLiveRef::eventFriendEvent(BYTE EventType)
+{
+    USXBoxLiveRef_eventEvent_Parms Parms;
+    Parms.EventType = EventType;
+    ProcessEvent(FindFunctionChecked(NAME_FriendEvent, 0), &Parms, 0);
+}
+
+inline void USXBoxLiveRef::eventStatEvent(BYTE EventType)
+{
+    USXBoxLiveRef_eventEvent_Parms Parms;
+    Parms.EventType = EventType;
+    ProcessEvent(FindFunctionChecked(NAME_StatEvent, 0), &Parms, 0);
+}
+
+inline UBOOL USXBoxLiveRef::delegateOnOnLineEvent(BYTE EventType)
+{
+    USXBoxLiveRef_delegateEvent_Parms Parms;
+    Parms.EventType = EventType;
+    Parms.ReturnValue = 0;
+    ProcessDelegate(NAME_OnOnLineEvent, &__OnOnLineEvent__Delegate, &Parms, 0);
+    return Parms.ReturnValue;
+}
+
+inline UBOOL USXBoxLiveRef::delegateOnCDKeyEvent(BYTE EventType)
+{
+    USXBoxLiveRef_delegateEvent_Parms Parms;
+    Parms.EventType = EventType;
+    Parms.ReturnValue = 0;
+    ProcessDelegate(NAME_OnCDKeyEvent, &__OnCDKeyEvent__Delegate, &Parms, 0);
+    return Parms.ReturnValue;
+}
 
 // Engine's object that shows travel errors; its class is not known beyond this event.
 class UTravelNotify : public UObject {

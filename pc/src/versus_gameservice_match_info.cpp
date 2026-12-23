@@ -1,11 +1,11 @@
-// versus_gameservice_match_info.cpp -- UGameServiceSubsystem::RequestMatchInfo
+// versus_gameservice_match_info.cpp -- UGameServiceSubsystem::RequestServerWithIp
 #include "versus_gameservice_travel.h"
 #include "versus_lan_settings.h"
 #include "versus_ubi_globals.h"
 
-// UGameServiceSubsystem::RequestMatchInfo: asks the host at an address about its match. The
+// UGameServiceSubsystem::RequestServerWithIp: asks the host at an address about its match. The
 // launcher contacts it as if the player travelled there.
-void UGameServiceSubsystem::RequestMatchInfo(const FString &Address, INT Port, INT Viewport)
+void UGameServiceSubsystem::RequestServerWithIp(const FString &Address, INT Port, INT Viewport)
 {
     GServerAddress = Address;
     GServerPort = Port;
@@ -18,5 +18,5 @@ void UGameServiceSubsystem::RequestMatchInfo(const FString &Address, INT Port, I
 // Scaffolding for the link, not part of the unit.
 void Driver_MatchInfo(UGameServiceSubsystem *Service, const FString &Address, const INT *Values)
 {
-    Service->UGameServiceSubsystem::RequestMatchInfo(Address, Values[0], Values[1]);
+    Service->UGameServiceSubsystem::RequestServerWithIp(Address, Values[0], Values[1]);
 }

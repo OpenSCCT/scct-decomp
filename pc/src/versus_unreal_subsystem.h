@@ -4,11 +4,6 @@
 
 #include "versus_unreal_object.h"
 
-// Core.Subsystem: 0x28 bytes, 23 virtual functions
-class USubsystem : public UObject {
-public:
-    virtual ~USubsystem();
-    virtual void VirtualSlot22();
-};
+#include "versus_subsystem.h"
 
 #endif // VERSUS_UNREAL_SUBSYSTEM_H

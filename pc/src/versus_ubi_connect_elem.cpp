@@ -583,6 +583,12 @@ void clConnectElem::HandleSessionKey( const clDataList* Data )
     bSecure = true;
 }
 
+// clConnectElem::ClearSecure
+void clConnectElem::ClearSecure()
+{
+    bSecure = false;
+}
+
 // clConnectElem::SendSessionKey
 void clConnectElem::SendSessionKey( int Step, const char* Bytes, int Size )
 {

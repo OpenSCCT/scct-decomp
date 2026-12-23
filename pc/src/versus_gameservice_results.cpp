@@ -44,7 +44,7 @@ UBOOL UGameServiceSubsystem::IsResultsTimeOver()
 void UGameServiceSubsystem::SendMatchStats(const ANSICHAR *Name)
 {
     Client->UnkFunc_10b3cb50(Name, 0, GameInfo->sessionId);
-    const FMapGuid &Map = unk_3923c0->unk_130->unk_10->Guid;
+    const FMapGuid &Map = unk_3923c0->Level->unk_10->Guid;
     Client->UnkFunc_10b3cb50(Name, 1, Map.A);
     Client->UnkFunc_10b3cb50(Name, 2, Map.B);
     Client->UnkFunc_10b3cb50(Name, 3, Map.C);

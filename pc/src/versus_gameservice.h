@@ -209,11 +209,7 @@ template<class T> T *Cast(UObject *Object)
     return 0;
 }
 
-// Object.GsLadderInfo: one row of a ladder; the name comes first.
-struct FGsLadderInfo {
-    FString Name;
-    BYTE    unk_c[0x60];
-};
+#include "versus_ladder_info.h"
 
 // A saved account: two strings and a flag.
 struct FGameServiceAccount {
@@ -687,214 +683,7 @@ public:
     FGameServiceClient(class UGameServiceSubsystem *InOwner);
 };
 
-// The object the natives reach the service through.
-struct UnkType_3923C0 {
-    BYTE                         unk_0[0x40];
-    class UGameServiceSubsystem *unk_40;
-    BYTE                         unk_44[0xec];
-    class ULevel                *unk_130;
-    BYTE                         unk_134[0x4];
-    class ULevel                *unk_138;
-};
-extern UnkType_3923C0 *unk_3923c0;
-
-// Core.Subsystem: 0x2c bytes, 23 virtual functions
-class USubsystem : public UObject, public FExec {
-public:
-    virtual ~USubsystem();
-    virtual void Tick(FLOAT DeltaTime);
-};
-
-// Engine.MatchmakingSubsystem: 0x30 bytes, 203 virtual functions
-class UMatchmakingSubsystem : public USubsystem {
-public:
-    virtual ~UMatchmakingSubsystem();
-    virtual FString GetLobbyName(INT Index);
-    virtual void VirtualSlot24();
-    virtual const TCHAR *GetServerAddress();
-    virtual INT GetServerPort();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void OnlineStart();
-    virtual void OnlineStop();
-    virtual void Login(INT Index, INT B);
-    virtual void VirtualSlot32();
-    virtual void Logout(INT bSilent);
-    virtual INT IsLoggedOn();
-    virtual INT UsedSilentLogon();
-    virtual void VirtualSlot36();
-    virtual FString GetUserName(INT Index);
-    virtual void VirtualSlot38();
-    virtual FString GetLoggedInUserName();
-    virtual void CreateAccount(INT A, const FString &Name, const FString &Password);
-    virtual FString GetUbiMOTD();
-    virtual FString GetGameMOTD();
-    virtual void SetAccountPassword(INT Index, const FString &Password);
-    virtual void RemoveAccount(INT Index);
-    virtual INT AddAccount(const FString &Name, const FString &Password, INT bLogin);
-    virtual void SetAccountFlag(INT Index, INT bSet);
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void LeaveLobby();
-    virtual void VirtualSlot51();
-    virtual INT MatchQuery(FString MapName, INT GameModes, INT LadderGame, INT LowerLevel,
-                           INT UpperLevel, INT PlayerLevel, INT LobbyIndex, FString ServerName,
-                           INT Private, INT unk_1, INT unk_2, INT bAnyVersion, INT bFull,
-                           INT bCheckBlackList, INT Alternate, INT Tutor, INT PlayerTime);
-    virtual INT MatchQueryGetNumMatch(INT LobbyIndex);
-    virtual FString GetMatchMapPublicName(INT Index, INT Unused);
-    virtual FString GetMatchServerName(INT Index, INT Unused);
-    virtual FString GetMatchMapName(INT Index, INT Unused);
-    virtual INT MatchQueryGetGameMode(INT A, INT B);
-    virtual INT MatchQueryGetMapAmateur(INT A, INT B);
-    virtual INT MatchQueryIsLadderGame(INT A, INT B);
-    virtual INT MatchQueryGetGameLevel(INT A, INT B);
-    virtual void VirtualSlot61();
-    virtual INT MatchQueryGetGameState(INT A, INT B);
-    virtual INT MatchQueryGetTimeRemaining(INT A, INT B);
-    virtual INT MatchQueryIsSpyAvailable(INT A, INT B);
-    virtual INT MatchQueryIsSentryAvailable(INT A, INT B);
-    virtual INT MatchQueryGetNumSlotsUsed(INT A, INT B);
-    virtual INT MatchQueryGetNumSlotsFree(INT A, INT B);
-    virtual INT MatchQueryGetPrivateSlotsFree(INT A, INT B);
-    virtual INT MatchQueryGetPublicSlotsFree(INT A, INT B);
-    virtual INT MatchQueryGetPrivateSlotsUsed(INT A, INT B);
-    virtual INT MatchQueryGetPublicSlotsUsed(INT A, INT B);
-    virtual INT MatchQueryGetMaxPlayers(INT A, INT B);
-    virtual INT MatchQueryGetNbrPlayers(INT A, INT B);
-    virtual INT MatchQueryGetbGamesInARowPlaying(INT A, INT B);
-    virtual INT MatchQueryIsPunkBusterEnabled(INT A, INT B);
-    virtual INT MatchQueryIsLocked(INT A, INT B);
-    virtual FString MatchQueryGetCompatibilityVersion(INT Index);
-    virtual FString GetCurrentVersion();
-    virtual void MatchQueryJoinMatch(INT A, INT B, FString C, FString D);
-    virtual void RequestMatchInfo(const FString &Address, INT Port, INT C);
-    virtual void JoinMatchWithIp(INT A, FString B, FString C);
-    virtual void VirtualSlot82();
-    virtual void VirtualSlot83();
-    virtual void LeaveMatch();
-    virtual void CreateMatch(INT A, FString B, FString C, INT D);
-    virtual void MatchConnected();
-    virtual void StartMatch(class AGameReplicationInfo *GRI);
-    virtual void MatchFinished(class AGameReplicationInfo *GRI);
-    virtual void NotifyPlayerDisconnection(class APlayerReplicationInfo *PRI);
-    virtual INT GetResultsCount();
-    virtual FString GetResultPlayerName(INT Index);
-    virtual INT GetResultTeamInfo(INT Index, INT &PrevScore, INT &Score, INT &PrevLevel, INT &Level);
-    virtual void VirtualSlot93();
-    virtual void VirtualSlot94();
-    virtual void MatchSetServerName(FString Value);
-    virtual void MatchSetServerPassword(FString Value);
-    virtual void VirtualSlot97();
-    virtual void MatchSetMapName(FString Value);
-    virtual void MatchSetMapPublicName(FString Value);
-    virtual void VirtualSlot100();
-    virtual void VirtualSlot101();
-    virtual void VirtualSlot102();
-    virtual void VirtualSlot103();
-    virtual void VirtualSlot104();
-    virtual void VirtualSlot105();
-    virtual void VirtualSlot106();
-    virtual void VirtualSlot107();
-    virtual void VirtualSlot108();
-    virtual void VirtualSlot109();
-    virtual void VirtualSlot110();
-    virtual void VirtualSlot111();
-    virtual void VirtualSlot112();
-    virtual void VirtualSlot113();
-    virtual void VirtualSlot114();
-    virtual void VirtualSlot115();
-    virtual void VirtualSlot116();
-    virtual void VirtualSlot117();
-    virtual INT MatchQueryIsTutoratMode(INT A, INT B);
-    virtual void VirtualSlot119();
-    virtual INT MatchQueryIsAlternateMode(INT A, INT B);
-    virtual void VirtualSlot121();
-    virtual INT MatchQueryIsDedicatedServerMode(INT A, INT B);
-    virtual void VirtualSlot123();
-    virtual void VirtualSlot124();
-    virtual void VirtualSlot125();
-    virtual void VirtualSlot126();
-    virtual FString BlackListGetName(INT Index);
-    virtual void BLIgnorePlayer(FString Value);
-    virtual void BLUnIgnorePlayer(FString Value);
-    virtual void VirtualSlot130();
-    virtual void VirtualSlot131();
-    virtual void VirtualSlot132();
-    virtual void VirtualSlot133();
-    virtual void AskUBICOMWhichRoomHeIs(const FString &FriendName);
-    virtual void GetGroupInfo(INT Index);
-    virtual INT GetFriendLobbyIndex();
-    virtual void VirtualSlot137();
-    virtual void VirtualSlot138();
-    virtual void VirtualSlot139();
-    virtual UBOOL IsFriendAlreadyInRoom(INT Index);
-    virtual void SendInvitationToAFriend(INT Index);
-    virtual INT GetInvitationLobbyIndex(INT InvitationIndex);
-    virtual void VirtualSlot143();
-    virtual void CurrentInvitationDelete();
-    virtual FString GetFriendSearchedName();
-    virtual void VirtualSlot146();
-    virtual void AddFriend(const FString &PlayerName);
-    virtual void VirtualSlot148();
-    virtual void VirtualSlot149();
-    virtual void VirtualSlot150();
-    virtual void VirtualSlot151();
-    virtual void AnswerGameInvite(INT A, INT B, INT C, FString D);
-    virtual void VirtualSlot153();
-    virtual void RemoveRedundantInvitation(INT Index);
-    virtual FString GetInvitePassword(INT Index);
-    virtual void VirtualSlot156();
-    virtual void RemoveFriend(FString Name);
-    virtual void VirtualSlot158(INT Index);
-    virtual FString GetFriendName(INT Index);
-    virtual void VirtualSlot160();
-    virtual void VirtualSlot161();
-    virtual void VirtualSlot162();
-    virtual void VirtualSlot163();
-    virtual void VirtualSlot164();
-    virtual void VirtualSlot165();
-    virtual void VirtualSlot166();
-    virtual void VirtualSlot167();
-    virtual FString GetFriendGameTitle(INT Index);
-    virtual void VirtualSlot169();
-    virtual void PlayerKickOut(const TCHAR *Name);
-    virtual void PlayerKickBan(const TCHAR *Name);
-    virtual void VirtualSlot172();
-    virtual FString GetInviteSenderName(INT Index);
-    virtual void VirtualSlot174();
-    virtual FString RecentPlayerGetName(INT Index);
-    virtual void VirtualSlot176();
-    virtual void VirtualSlot177();
-    virtual void RequestAvailableContent();
-    virtual void DownloadContent(FString Value);
-    virtual INT LadderDyn_GetPlayerScore(INT A, INT B);
-    virtual INT LadderDyn_GetPlayerLevel(INT A, INT B);
-    virtual void VirtualSlot182();
-    virtual void VirtualSlot183();
-    virtual void VirtualSlot184();
-    virtual void LadderSta_GetPlayersInfo(TArray<FGsLadderInfo> &LadderInfos);
-    virtual void LadderSta_GetNumBlockInfo(TArray<FGsLadderInfo> &LadderInfos, INT Rank, INT NbPlayers);
-    virtual void LadderSta_GetPlayerBlockInfo(TArray<FGsLadderInfo> &LadderInfos, const TCHAR *Name, INT NbPlayers);
-    virtual void VirtualSlot188();
-    virtual BYTE LoadCdKeyInfo();
-    virtual void ActivateCdKey(FString Value);
-    virtual FString GetCdKeyGlobalId();
-    virtual void AuthorizeServerCdKey();
-    virtual INT GetAuthState(FString AuthIdText);
-    virtual BYTE GetPlayerGlobalId(FString PlayerName, void *GlobalId);
-    virtual void VirtualSlot195();
-    virtual void LockMatch();
-    virtual void UnlockMatch();
-    virtual void VirtualSlot198();
-    virtual void VirtualSlot199();
-    virtual void VirtualSlot200();
-    virtual void VirtualSlot201();
-    virtual void VirtualSlot202();
-
-    UObject *Listener;    // cleared by the ListenerDestroyed native
-};
+#include "versus_matchmaking_subsystem.h"
 
 // GameService.GameServiceSubsystem: 0xa0 bytes
 class UGameServiceSubsystem : public UMatchmakingSubsystem {
@@ -905,15 +694,15 @@ public:
     virtual void Serialize(FArchive &Ar);
     virtual void Tick(FLOAT DeltaTime);
     virtual FString GetLobbyName(INT Index);
-    virtual const TCHAR *GetServerAddress();
-    virtual INT GetServerPort();
+    virtual const TCHAR *GetServerPublicIP();
+    virtual INT GetServerPublicPort();
     virtual void OnlineStart();
     virtual void OnlineStop();
-    virtual void Login(INT Index, INT B);
+    virtual void Logon(INT Account, INT B);
     virtual void Logout(INT bSilent);
     virtual FString GetUserName(INT Index);
     virtual FString GetLoggedInUserName();
-    virtual void CreateAccount(INT A, const FString &Name, const FString &Password);
+    virtual void ChangePassword(INT Account, const FString &OldPassword, const FString &NewPassword);
     virtual FString GetUbiMOTD();
     virtual FString GetGameMOTD();
     virtual void SetAccountPassword(INT Index, const FString &Password);
@@ -925,15 +714,15 @@ public:
                            INT UpperLevel, INT PlayerLevel, INT LobbyIndex, FString ServerName,
                            INT Private, INT unk_1, INT unk_2, INT bAnyVersion, INT bFull,
                            INT bCheckBlackList, INT Alternate, INT Tutor, INT PlayerTime);
-    virtual FString GetMatchMapPublicName(INT Index, INT Unused);
-    virtual FString GetMatchServerName(INT Index, INT Unused);
-    virtual FString GetMatchMapName(INT Index, INT Unused);
+    virtual FString MatchQueryGetServerName(INT Index, INT Unused);
+    virtual FString MatchQueryGetMapName(INT Index, INT Unused);
+    virtual FString MatchQueryGetMapPublicName(INT Index, INT Unused);
     virtual FString MatchQueryGetCompatibilityVersion(INT Index);
     virtual FString GetCurrentVersion();
     virtual void MatchQueryJoinMatch(INT A, INT B, FString C, FString D);
-    virtual void RequestMatchInfo(const FString &Address, INT Port, INT C);
+    virtual void RequestServerWithIp(const FString &Ip, INT Port, INT Viewport);
     virtual void JoinMatchWithIp(INT A, FString B, FString C);
-    virtual void LeaveMatch();
+    virtual void MatchQueryLeaveMatch();
     virtual void CreateMatch(INT A, FString B, FString C, INT D);
     virtual void MatchConnected();
     virtual void StartMatch(class AGameReplicationInfo *GRI);
@@ -942,7 +731,7 @@ public:
     virtual INT GetResultsCount();
     virtual FString GetResultPlayerName(INT Index);
     virtual INT GetResultTeamInfo(INT Index, INT &PrevScore, INT &Score, INT &PrevLevel, INT &Level);
-    virtual void VirtualSlot94();
+    virtual void UpdateMatch();
     virtual void MatchSetMapName(FString Value);
     virtual void MatchSetMapPublicName(FString Value);
     virtual FString BlackListGetName(INT Index);
@@ -956,12 +745,12 @@ public:
     virtual INT GetInvitationLobbyIndex(INT InvitationIndex);
     virtual void CurrentInvitationDelete();
     virtual FString GetFriendSearchedName();
-    virtual void AddFriend(const FString &PlayerName);
+    virtual void AddRecentPlayer(const FString &PlayerName);
     virtual void VirtualSlot148();
     virtual void RemoveRedundantInvitation(INT Index);
     virtual FString GetInvitePassword(INT Index);
-    virtual void RemoveFriend(FString Name);
-    virtual void VirtualSlot158(INT Index);
+    virtual void AddFriend(FString Name);
+    virtual void RemoveFriend(INT Index);
     virtual FString GetFriendName(INT Index);
     virtual FString GetFriendGameTitle(INT Index);
     virtual void PlayerKickOut(const TCHAR *Name);

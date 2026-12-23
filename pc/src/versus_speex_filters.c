@@ -208,3 +208,11 @@ void fir_mem_up(const float *x, const float *a, float *y, int N, int M, float *m
         mem[i + 1] = xx[i];
     }
 }
+
+/* comb_filter_mem_init: a filter without history. */
+void comb_filter_mem_init(CombFilterMem *mem)
+{
+    mem->last_pitch = 0;
+    mem->last_pitch_gain[0] = mem->last_pitch_gain[1] = mem->last_pitch_gain[2] = 0;
+    mem->smooth_gain = 1;
+}

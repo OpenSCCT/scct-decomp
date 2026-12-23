@@ -19,8 +19,8 @@ void UGameServiceSubsystem::BLIgnorePlayer(FString Value)
     appStrcpy(Client->BlackList(Index).Name, *Value);
 }
 
-// UGameServiceSubsystem::AddFriend: asks a player who is in no list yet to be a friend.
-void UGameServiceSubsystem::AddFriend(const FString &PlayerName)
+// UGameServiceSubsystem::AddRecentPlayer: lists a player who is in no list yet.
+void UGameServiceSubsystem::AddRecentPlayer(const FString &PlayerName)
 {
     BYTE bAllowed = 1;
     ANSICHAR Name[0x10];
@@ -51,5 +51,5 @@ void UGameServiceSubsystem::AddFriend(const FString &PlayerName)
 void Driver_Ignore(UGameServiceSubsystem *Service, FString *Texts)
 {
     Service->UGameServiceSubsystem::BLIgnorePlayer(Texts[0]);
-    Service->UGameServiceSubsystem::AddFriend(Texts[1]);
+    Service->UGameServiceSubsystem::AddRecentPlayer(Texts[1]);
 }

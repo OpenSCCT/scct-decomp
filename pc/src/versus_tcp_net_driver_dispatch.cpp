@@ -51,7 +51,8 @@ void UTcpNetDriver::TickDispatch(FLOAT DeltaTime)
         _WORD Length = *(_WORD *)Buffer;
         if (Size != SOCKET_ERROR && Length + 2 > Size) {
             if (ServerConnection) {
-                UGameServiceSubsystem *Service = unk_3923c0->GameService;
+                UGameServiceSubsystem *Service =
+                    (UGameServiceSubsystem *)unk_3923c0->Matchmaking;
                 if (Service->Client)
                     Service->Client->PacketReceived((FUbiHolePacket *)Buffer, Size,
                         ServerConnection, &From);

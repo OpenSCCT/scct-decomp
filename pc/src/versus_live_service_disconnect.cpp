@@ -2,11 +2,12 @@
 #include "versus_sbase_actor_layout.h"
 #include "versus_ubi_globals.h"
 
-// SBase.SXBoxLiveRef; only the native below is declared.
-class USXBoxLiveRef : public UObject {
-public:
-    DECLARE_NATIVE(execHandleDisconnectionAtTheEndOfTheMatch)
+// The array and string members of a script class: the class object supplies their values.
+template<class T> class TArrayNoInit : public TArray<T> {
 };
+class FStringNoInit : public FString {
+};
+#include "versus_sxbox_live_ref.h"
 
 // Set when the server cancelled the match. The name is invented.
 

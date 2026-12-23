@@ -128,22 +128,6 @@ public:
     TArrayNoInit<AActor *>         DestroyOnEventFrom;
 };
 
-// Core.Object.GsLadderInfo. Its strings are not listed here: the destructor is out of line.
-struct FGsLadderInfo {
-    ~FGsLadderInfo();
-    BYTE unk_0[0x6c];
-};
-
-// The script package declares no variables for this class. The element type follows the array
-// destructor at RVA 0x19edb0, which the ladder natives share.
-class USXBoxLiveRef : public UObject {
-public:
-    virtual ~USXBoxLiveRef();
-
-    BYTE                        unk_28[0x44 - 0x28];
-    FStringNoInit               unk_44;
-    FStringNoInit               unk_50;
-    TArrayNoInit<FGsLadderInfo> unk_5c;
-};
+#include "versus_sxbox_live_ref.h"
 
 #endif

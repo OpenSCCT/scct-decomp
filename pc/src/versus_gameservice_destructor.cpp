@@ -4,8 +4,6 @@
 // its own, with the array on the stack. Member names follow versus_gameservice.h; an unk_ member
 // is known by its offset only. Of the element types only the size and the destructor matter here.
 #include "versus_member_array_types.h"
-#include "versus_unreal_subsystem.h"
-#include "versus_core_exec.h"
 #include "versus_memory_operators.h"
 
 struct FGameServiceAccount {
@@ -16,19 +14,13 @@ struct FGameServiceAccount {
 struct FGameServiceMatch { BYTE unk_0[0x414]; };
 struct FGameServiceResult { BYTE unk_0[0x44]; };
 
-// The base of UGameServiceSubsystem. Its destructor is at 0x16a9f0. The name is invented.
-class UMatchmakingSubsystem : public USubsystem, public FExec {
-public:
-    virtual ~UMatchmakingSubsystem();
-    virtual UBOOL Exec(const TCHAR *Cmd, class FOutputDevice &Ar);
-};
+#include "versus_matchmaking_subsystem.h"
 
 class UGameServiceSubsystem : public UMatchmakingSubsystem {
 public:
     virtual ~UGameServiceSubsystem();
 
     class FGameServiceClient    *Client;
-    INT                          unk_30;
     TArray<FGameServiceAccount>  Accounts;
     INT                          CurrentAccount;
     INT                          unk_44;

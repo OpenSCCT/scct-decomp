@@ -41,8 +41,8 @@ bool FTravelListener::ReceivedText(const TCHAR *ServerURL, UNetConnection *From,
                     if (ParseToken(Text, Name, 20, 1) == 1)
                         Text++;
                     UnkType_3923C0 *Game = unk_3923c0;
-                    for (INT i = 0; i < Game->GameService->Client->BannedNames.Num(); i++) {
-                        if (!appStricmp(Name, Game->GameService->Client->BannedNames(i).Name)) {
+                    for (INT i = 0; i < ((UGameServiceSubsystem *)Game->Matchmaking)->Client->BannedNames.Num(); i++) {
+                        if (!appStricmp(Name, ((UGameServiceSubsystem *)Game->Matchmaking)->Client->BannedNames(i).Name)) {
                             bBanned = true;
                             break;
                         }
@@ -53,7 +53,8 @@ bool FTravelListener::ReceivedText(const TCHAR *ServerURL, UNetConnection *From,
                     From->Destroy();
                     return true;
                 }
-                Status = unk_3923c0->GameService->CheckCDKey(FString(Text));
+                Status = ((UGameServiceSubsystem *)unk_3923c0->Matchmaking)
+                             ->CheckCDKey(FString(Text));
             }
             if ((bLetIn || bAsked) && !bBanned) {
                 INT Index = Requests.FArray::Add(1, sizeof(FTravelRequest));

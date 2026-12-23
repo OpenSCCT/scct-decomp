@@ -13,11 +13,7 @@ struct FUbiNotices {
     DWORD unk_58 : 17;                     // 0x58
     DWORD bInvited : 1;
 };
-struct UnkType_3923C0 {
-    BYTE unk_0[0x184];
-    FUbiNotices *Notices;                  // 0x184
-};
-extern UnkType_3923C0 *unk_3923c0;
+#include "versus_running_engine.h"
 
 // FUbiClient::Invited
 void FUbiClient::Invited(const ANSICHAR *Name, const FUbiInviteMessage *Message, INT C)

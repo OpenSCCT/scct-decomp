@@ -29,16 +29,7 @@ public:
     UNetDriver *NetDriver;
 };
 
-// The object of the game that holds its levels; its class is not known.
-struct UnkType_3923C0 {
-    BYTE unk_0[0x40];
-    UGameServiceSubsystem *GameService;
-    BYTE unk_44[0x130 - 0x44];
-    ULevel *unk_130;
-    BYTE unk_134[0x138 - 0x134];
-    ULevel *unk_138;
-};
-extern UnkType_3923C0 *unk_3923c0;
+#include "versus_running_engine.h"
 
 #define SEND_NO_DRIVER (-666)
 
@@ -58,12 +49,12 @@ INT UNetDriver::SendTo(const void *Data, INT Size, DWORD Address, _WORD Port, IN
 INT SendGamePacket(const void *Data, INT Size, in_addr Address, _WORD Port, INT Spare)
 {
     UNetDriver *Driver = 0;
-    if (unk_3923c0->unk_130)
-        Driver = unk_3923c0->unk_130->NetDriver;
-    if (!Driver && unk_3923c0->unk_138)
-        Driver = unk_3923c0->unk_138->NetDriver;
+    if (unk_3923c0->Level)
+        Driver = unk_3923c0->Level->NetDriver;
+    if (!Driver && unk_3923c0->Entry)
+        Driver = unk_3923c0->Entry->NetDriver;
     if (!Driver)
-        Driver = unk_3923c0->GameService->Client->AddressDriver;
+        Driver = ((UGameServiceSubsystem *)unk_3923c0->Matchmaking)->Client->AddressDriver;
     if (Driver)
         return Driver->SendTo(Data, Size, Address.s_addr, Port, Spare);
     return SEND_NO_DRIVER;

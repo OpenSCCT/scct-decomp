@@ -31,6 +31,36 @@ void __stdcall UbiGetRandomBytes( PRNGAlgorithm* Random, unsigned char* Output,
     }
 }
 
+// UbiEncrypt
+bool __stdcall UbiEncrypt( CryptoAlgorithm* Cipher, const unsigned char* Data, unsigned int Size,
+    unsigned char* Output, unsigned int* OutputSize )
+{
+    if ( Cipher == 0 ) {
+        return false;
+    }
+    return Cipher->Encrypt( Data, Size, Output, OutputSize );
+}
+
+// UbiDecrypt
+bool __stdcall UbiDecrypt( CryptoAlgorithm* Cipher, const unsigned char* Data, unsigned int Size,
+    unsigned char* Output, unsigned int* OutputSize )
+{
+    if ( Cipher == 0 ) {
+        return false;
+    }
+    return Cipher->Decrypt( Data, Size, Output, OutputSize );
+}
+
+// UbiGenerateKeys: makes a pair of keys.
+unsigned char __stdcall UbiGenerateKeys( PKCAlgorithm* Cipher, UbiRsaPublicKey* PublicKey,
+    UbiRsaPrivateKey* PrivateKey, UbiRsaKeyRequest* Request, UbiRandomState* Random )
+{
+    if ( Cipher == 0 ) {
+        return 0;
+    }
+    return Cipher->GenerateKeys( PublicKey, PrivateKey, Request, Random );
+}
+
 // UbiPublicEncrypt
 bool __stdcall UbiPublicEncrypt( PKCAlgorithm* Cipher, const unsigned char* Data,
     unsigned int Size, unsigned char* Output, unsigned int* OutputSize, UbiRsaPublicKey* Key,

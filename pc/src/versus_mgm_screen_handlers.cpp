@@ -18,6 +18,12 @@ INT GetMgmScreenIndex()
     return GMgmScreenIndex;
 }
 
+// MgmScreen::ScreenEvent10
+bool MgmScreen::ScreenEvent10(INT, INT, INT)
+{
+    return false;
+}
+
 // MgmScreen::PopWidgetHandler
 void MgmScreen::PopWidgetHandler(MgmWidget *Widget)
 {

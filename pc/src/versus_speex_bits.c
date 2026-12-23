@@ -299,6 +299,15 @@ void speex_bits_advance(SpeexBits *bits, int n)
     bits->bitPtr = (bits->bitPtr + n) & 7;
 }
 
+/* speex_bits_remaining: the number of bits not read yet, or -1 after reading past the end. */
+int speex_bits_remaining(SpeexBits *bits)
+{
+    if (bits->overflow) {
+        return -1;
+    }
+    return bits->nbBits - (bits->bytePtr << 3) - bits->bitPtr;
+}
+
 /* speex_bits_insert_terminator: closes the last byte with a zero and ones. */
 void speex_bits_insert_terminator(SpeexBits *bits)
 {

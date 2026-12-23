@@ -20,11 +20,12 @@ class AInternetInfo : public AInfo { public: static UClass PrivateStaticClass; }
 class UClient : public UObject { public: static UClass PrivateStaticClass; };
 class UPlayer : public UObject { public: static UClass PrivateStaticClass; };
 class UPrimitive : public UObject { public: static UClass PrivateStaticClass; };
-class USubsystem : public UObject { public: static UClass PrivateStaticClass; };
+class FString;
+template<class T> class TArray;
+#include "versus_matchmaking_subsystem.h"
 class UViewport : public UPlayer { public: static UClass PrivateStaticClass; };
 class UAudioSubsystem : public USubsystem { public: static UClass PrivateStaticClass; };
 class UESoftBody : public UPrimitive { public: static UClass PrivateStaticClass; };
-class UMatchmakingSubsystem : public USubsystem { public: static UClass PrivateStaticClass; };
 class UNetConnection : public UPlayer { public: static UClass PrivateStaticClass; };
 class UNetDriver : public USubsystem { public: static UClass PrivateStaticClass; };
 class URenderDevice : public USubsystem { public: static UClass PrivateStaticClass; };
@@ -173,7 +174,6 @@ public:
     static UClass PrivateStaticClass;
     static void InternalConstructor(void *Storage);
 };
-
 
 void RegisterD3DDrvClasses()
 {

@@ -2,11 +2,7 @@
 #include "versus_build.h"
 #include "versus_live_service_text.h"
 
-// Object.GsLadderInfo: one row of a ladder; the name comes first.
-struct FGsLadderInfo {
-    FString Name;
-    BYTE    unk_c[0x60];
-};
+#include "versus_ladder_info.h"
 
 // Scaffolding for the link, not part of the unit.
 void Driver_LadderInfos(TArray<FGsLadderInfo> *A, TArray<FGsLadderInfo> *B, INT Index)

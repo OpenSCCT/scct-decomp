@@ -47,7 +47,6 @@ public:
     virtual ~ASVitre();
 };
 
-
 // SBase.SMineProxInteraction: 0x364 bytes, 80 virtual functions
 class ASMineProxInteraction : public ASInteractObject {
 public:
@@ -428,7 +427,6 @@ public:
     FString unk_324;
     BYTE    unk_330[0xc];
 };
-
 
 // SBase.SAmbientSoundTrigger: 0x300 bytes, 78 virtual functions
 class ASAmbientSoundTrigger : public ATriggers {
@@ -919,7 +917,6 @@ public:
     BYTE unk_364[0x2c];
 };
 
-
 // SBase.STriggerLight: 0x32c bytes, 78 virtual functions
 class ASTriggerLight : public ALight {
 public:
@@ -947,62 +944,6 @@ public:
 };
 
 #include "versus_player_profile.h"
-
-// SBase.SXBoxLiveRef: 0xb8 bytes, 22 virtual functions
-class USXBoxLiveRef : public UObject {
-public:
-    virtual ~USXBoxLiveRef();
-
-    BYTE                       unk_28[0x1c];
-    FString                    unk_44;
-    FString                    unk_50;
-    TArrayNoInit<struct FGsLadderInfo> LadderInfos;
-    BYTE                       unk_68[0x50];
-
-    DECLARE_NATIVE(execGetUserName)
-    DECLARE_NATIVE(execGetLobbyName)
-    DECLARE_NATIVE(execMatchQueryGetMapAmateur)
-    DECLARE_NATIVE(execMatchQueryGetGameMode)
-    DECLARE_NATIVE(execMatchQueryIsLadderGame)
-    DECLARE_NATIVE(execMatchQueryGetGameLevel)
-    DECLARE_NATIVE(execMatchQueryGetGameState)
-    DECLARE_NATIVE(execMatchQueryGetTimeRemaining)
-    DECLARE_NATIVE(execMatchQueryIsSpyAvailable)
-    DECLARE_NATIVE(execMatchQueryIsSentryAvailable)
-    DECLARE_NATIVE(execMatchQueryGetNumSlotsUsed)
-    DECLARE_NATIVE(execMatchQueryGetMaxPlayers)
-    DECLARE_NATIVE(execMatchQueryGetNbrPlayers)
-    DECLARE_NATIVE(execMatchQueryGetbGamesInARowPlaying)
-    DECLARE_NATIVE(execMatchQueryGetNumSlotsFree)
-    DECLARE_NATIVE(execMatchQueryGetPrivateSlotsFree)
-    DECLARE_NATIVE(execMatchQueryGetPublicSlotsFree)
-    DECLARE_NATIVE(execMatchQueryGetPrivateSlotsUsed)
-    DECLARE_NATIVE(execMatchQueryGetPublicSlotsUsed)
-    DECLARE_NATIVE(execMatchQueryIsPunkBusterEnabled)
-    DECLARE_NATIVE(execMatchQueryIsLocked)
-    DECLARE_NATIVE(execMatchQueryGetCompatibilityVersion)
-    DECLARE_NATIVE(execActivateCdKey)
-    DECLARE_NATIVE(execGetResultPlayerName)
-    DECLARE_NATIVE(execMatchSetServerName)
-    DECLARE_NATIVE(execMatchSetServerPassword)
-    DECLARE_NATIVE(execMatchSetMapName)
-    DECLARE_NATIVE(execMatchSetMapPublicName)
-    DECLARE_NATIVE(execBlackListGetName)
-    DECLARE_NATIVE(execBLIgnorePlayer)
-    DECLARE_NATIVE(execBLUnIgnorePlayer)
-    DECLARE_NATIVE(execAddFriend)
-    DECLARE_NATIVE(execGetFriendName)
-    DECLARE_NATIVE(execGetInvitePassword)
-    DECLARE_NATIVE(execGetFriendGameTitle)
-    DECLARE_NATIVE(execGetInviteSenderName)
-    DECLARE_NATIVE(execRecentPlayerGetName)
-    DECLARE_NATIVE(execDownloadContent)
-    DECLARE_NATIVE(execLadderDyn_GetPlayerScore)
-    DECLARE_NATIVE(execLadderDyn_GetPlayerLevel)
-    DECLARE_NATIVE(execMatchQueryIsTutoratMode)
-    DECLARE_NATIVE(execMatchQueryIsAlternateMode)
-    DECLARE_NATIVE(execMatchQueryIsDedicatedServerMode)
-};
 
 // SBase.STeamInfo: 0x378 bytes, 78 virtual functions
 class ASTeamInfo : public ATeamInfo {

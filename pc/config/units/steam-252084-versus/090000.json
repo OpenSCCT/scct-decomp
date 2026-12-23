@@ -5391,17 +5391,26 @@
     "id": "versus-leaf-092b40",
     "offset": 600896,
     "size": 50,
-    "rebuilt_symbol": "?UnkFunc_10992b40@UnkType_10992b40@@QAEHPAVUnkOther_10992b40@@@Z",
+    "rebuilt_symbol": "?IsA@UObject@@QBEKPAVUClass@@@Z",
     "inputs": [
-      "src/versus_leaf_092b40.cpp"
+      "src/versus_object_is_a_link.cpp",
+      "src/versus_sbase_actor_layout.h",
+      "src/versus_build.h",
+      "src/unreal_types.h",
+      "src/versus_core_field_hash.h",
+      "src/versus_core_names.h",
+      "src/versus_hardcoded_names.inl",
+      "src/versus_core_class_flags.h",
+      "src/versus_core_property_globals.h",
+      "src/versus_core_math.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_leaf_092b40.obj src/versus_leaf_092b40.cpp",
-    "identification": "Complete Versus function at file offset 0x92b40 (VA 0x10992b40), 50 bytes: returns 1 when its argument is null or is the object at +0x24, else 1 when the value at +0x110 of that object leaves no remainder modulo the dword at +0x10c of the argument, else 0. Class and method names are invented; the bytes come from the binary.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_object_is_a_link.obj src/versus_object_is_a_link.cpp",
+    "identification": "UObject::IsA: whether the object is of a class or of one made from it. The product of primes of the object's class is divisible by the prime of each class it is made from. 36 functions call it, the ShouldTrace functions of the actor classes among them.",
     "coff_alignment": 16,
     "match": {
       "bytes_sha256": "28a5e02068a604fca8ea3fa6086033b695641e6742f58b129f94a11f93c86d06",
-      "inputs_sha256": "0fa840704686a744c3157d46c55ece07a93ec7c7d3c5b36b227a0a812fbd3cfa"
+      "inputs_sha256": "5d874dedf303532edd181a8879b02325e6104a75c79f7016c1f7920f1d0390dd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9728,6 +9737,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_unreal_property.h",
       "src/versus_unreal_subsystem.h",
+      "src/versus_subsystem.h",
       "src/versus_core_classes.h",
       "src/versus_net_channel.h",
       "src/versus_engine_classes.h",
@@ -9793,7 +9803,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "0531e3dd03a74f67fda4377856474f7b92a9859f14faeff8a37a22aebcefb53c"
+      "inputs_sha256": "bc706d2bd724e1034bc1266800f27d2182fccb3a882874301c3f96eaa59d5145"
     }
   },
   {
@@ -9810,6 +9820,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_unreal_property.h",
       "src/versus_unreal_subsystem.h",
+      "src/versus_subsystem.h",
       "src/versus_core_classes.h",
       "src/versus_net_channel.h",
       "src/versus_engine_classes.h",
@@ -9883,7 +9894,7 @@
     },
     "match": {
       "bytes_sha256": "25ab35b9103911671b5c85fa9ad962e2c44ea288fddae99aff6b4fbb6761c97b",
-      "inputs_sha256": "a49df4ba7737eeccfb2673db311797157bf920bb1ef04520fa3fcec130982bc2"
+      "inputs_sha256": "cc3c391a3f3670c6edfeefe890fdcf96257bfeab422387f08f3192845bbd7b47"
     }
   },
   {
@@ -9898,6 +9909,7 @@
       "src/unreal_types.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_subsystem.h",
       "src/versus_memory_operators.h",
       "src/versus_malloc.h"
     ],
@@ -9926,7 +9938,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "90c0dc043585dac50e8214c640179f1a4c3f94458dc10b711c5c277af76a8f5f"
+      "inputs_sha256": "e059df3b4c935fcdc0cfe8ea086aace3db8ffda5036b5b933f9e878db56f5bc1"
     }
   },
   {
@@ -9943,6 +9955,7 @@
       "src/unreal_types.h",
       "src/versus_core_names.h",
       "src/versus_hardcoded_names.inl",
+      "src/versus_subsystem.h",
       "src/versus_memory_operators.h",
       "src/versus_malloc.h"
     ],
@@ -9981,7 +9994,7 @@
     },
     "match": {
       "bytes_sha256": "d71a1fbb090241128247d901c0661bbff7aa9b5eeadd074d25e9ed2759ebf684",
-      "inputs_sha256": "801fb84e06bacc0f04d7b0a1e0076a1cb5a5b37a26d256c1f8d43772610bb8f0"
+      "inputs_sha256": "4ac4be009481352bde5ed4c3e92302011f28fc5fa476c62e1d9afb114bdfdc09"
     }
   },
   {
@@ -13290,6 +13303,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_unreal_property.h",
       "src/versus_unreal_subsystem.h",
+      "src/versus_subsystem.h",
       "src/versus_core_classes.h",
       "src/versus_net_channel.h",
       "src/versus_engine_classes.h",
@@ -13355,7 +13369,7 @@
     },
     "match": {
       "bytes_sha256": "ffbbe19da0217487d0e617c6d6ffb05aaf03f551d02c7f49b930b1ab18f9e6ac",
-      "inputs_sha256": "a238516908693ec4514cdc38ee350ff1195c9ccfeb6afcd80020d27c60151acc"
+      "inputs_sha256": "adda508d6d67dcc1d5709074c2089494c9f77b5f7992effd675182a4d3a54c57"
     }
   },
   {
@@ -13372,6 +13386,7 @@
       "src/versus_hardcoded_names.inl",
       "src/versus_unreal_property.h",
       "src/versus_unreal_subsystem.h",
+      "src/versus_subsystem.h",
       "src/versus_core_classes.h",
       "src/versus_net_channel.h",
       "src/versus_engine_classes.h",
@@ -13445,7 +13460,7 @@
     },
     "match": {
       "bytes_sha256": "aeae34a0b97409a31026598f375b52c02b2728c82f14bace8e54366c8400421a",
-      "inputs_sha256": "746052b5ed7a3ceab043d06bf3c82261a26b603fc6a5fcfc8f49772ecd63fbc8"
+      "inputs_sha256": "9cdf68baefd0cf04786f95e3ea4d3d2eba4c7b0e5b9a90dd22c4db5fbe686741"
     }
   },
   {

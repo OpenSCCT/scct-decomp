@@ -54,11 +54,11 @@ bool LobbyClient::SendRequest0a( int RoomId, int ServerId, const char* First, co
     return false;
 }
 
-// FAKEMATCH: the original is some inline call inside SendRequest1f that is not identified. The
-// depth to which the compiler expands the constructors there shows one more than the others have.
-inline void AddText( clDataList& Data, const char* Text )
+// guess: whether the caller of SendRequest1f gives a flag; a negative one is left as it is. That some
+// inline function is called there shows in how far the compiler expands the constructors.
+inline bool IsGiven( signed char Flag )
 {
-    Data.Add( Text );
+    return Flag >= 0;
 }
 
 // LobbyClient::SendRequest1f: sends the values that are given, with a mask of which they are.
@@ -75,19 +75,19 @@ bool LobbyClient::SendRequest1f( int RoomId, int ServerId, signed char Flag4000,
     int Mask = 0;
 
     Data.Add( RoomId );
-    if ( Flag4000 >= 0 ) {
+    if ( IsGiven( Flag4000 ) ) {
         if ( Flag4000 != 0 ) {
             Flags |= 0x4000;
         }
         Mask |= 0x200;
     }
-    if ( Flag10 >= 0 ) {
+    if ( IsGiven( Flag10 ) ) {
         if ( Flag10 != 0 ) {
             Flags |= 0x10;
         }
         Mask |= 2;
     }
-    if ( Flag800 >= 0 ) {
+    if ( IsGiven( Flag800 ) ) {
         if ( Flag800 != 0 ) {
             Flags |= 0x800;
         }
@@ -119,7 +119,7 @@ bool LobbyClient::SendRequest1f( int RoomId, int ServerId, signed char Flag4000,
         Data.Add( Second );
     }
     if ( Mask & 0x20 ) {
-        AddText( Data, Text );
+        Data.Add( Text );
     }
     if ( Mask & 0x40 ) {
         clDataBin Bytes;

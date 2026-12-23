@@ -28,6 +28,12 @@ CBlowFish::~CBlowFish()
     Clear();
 }
 
+// CBlowFish::Clear
+void CBlowFish::Clear()
+{
+    memset( P, 0, sizeof( P ) + sizeof( S ) );
+}
+
 // CBlowFish::Round: the round function.
 unsigned long CBlowFish::Round( unsigned long Value )
 {

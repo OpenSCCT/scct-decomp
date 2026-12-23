@@ -20,6 +20,7 @@ CCurMessage::~CCurMessage()
 {
     delete Data;
 }
+
 // CConnection::CConnection
 CConnection::CConnection()
 {

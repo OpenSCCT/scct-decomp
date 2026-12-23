@@ -61,14 +61,14 @@ void FGameServiceClient::JoinMatch(INT Group, INT Lobby, INT Match, INT bKnown)
     }
     unk_c4c = 0;
     if (unk_52c && unk_4c4 == Match && unk_4cc == Lobby && unk_4c8 == Group) {
-        Owner->LeaveMatch();
+        Owner->MatchQueryLeaveMatch();
         Rooms.Current = Rooms.Used->Next;
         *(FGameServiceMatch *)&unk_83c = *Rooms.Current;
         unk_52c = 0;
         unk_52d = 0;
         unk_c4c = 1;
     } else if (unk_52d && unk_4f4 == Match && unk_4fc == Lobby && unk_4f8 == Group) {
-        Owner->LeaveMatch();
+        Owner->MatchQueryLeaveMatch();
         FriendRooms.Current = FriendRooms.Used->Next;
         *(FGameServiceMatch *)&unk_83c = *FriendRooms.Current;
         unk_c4c = 1;

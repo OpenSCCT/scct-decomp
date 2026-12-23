@@ -2,7 +2,7 @@
 #include "versus_build.h"
 #include "versus_live_service_text.h"
 #include "versus_unreal_script.h"
-#include "versus_live_service_accounts.h"
+#include "versus_live_service.h"
 
 // An out parameter: Var points at the script variable, or at a local when the expression was not
 // a variable. The variable's owner hears that a network client may need the new value.
@@ -23,7 +23,7 @@ void USXBoxLiveRef::execGetResultTeamInfo(FFrame &Stack, RESULT_DECL)
     P_GET_INT_REF(PrevLevel);
     P_GET_INT_REF(Level);
     P_FINISH;
-    *(INT *)Result = unk_3923c0->unk_40->GetResultTeamInfo(Index, *PrevScore, *Score, *PrevLevel,
+    *(INT *)Result = unk_3923c0->Matchmaking->GetResultTeamInfo(Index, *PrevScore, *Score, *PrevLevel,
                                                            *Level);
 }
 
@@ -32,7 +32,7 @@ void USXBoxLiveRef::execLadderSta_GetPlayersInfo(FFrame &Stack, RESULT_DECL)
 {
     P_GET_LADDER_INFOS(LadderInfos);
     P_FINISH;
-    unk_3923c0->unk_40->LadderSta_GetPlayersInfo(*LadderInfos);
+    unk_3923c0->Matchmaking->LadderSta_GetPlayersInfo(*LadderInfos);
 }
 
 // USXBoxLiveRef::execLadderSta_GetNumBlockInfo
@@ -42,7 +42,7 @@ void USXBoxLiveRef::execLadderSta_GetNumBlockInfo(FFrame &Stack, RESULT_DECL)
     P_GET_INT(Rank);
     P_GET_INT(NbPlayers);
     P_FINISH;
-    unk_3923c0->unk_40->LadderSta_GetNumBlockInfo(*LadderInfos, Rank, NbPlayers);
+    unk_3923c0->Matchmaking->LadderSta_GetNumBlockInfo(*LadderInfos, Rank, NbPlayers);
 }
 
 // USXBoxLiveRef::execLadderSta_GetPlayerBlockInfo
@@ -52,5 +52,5 @@ void USXBoxLiveRef::execLadderSta_GetPlayerBlockInfo(FFrame &Stack, RESULT_DECL)
     P_GET_STR(Name);
     P_GET_INT(NbPlayers);
     P_FINISH;
-    unk_3923c0->unk_40->LadderSta_GetPlayerBlockInfo(*LadderInfos, *Name, NbPlayers);
+    unk_3923c0->Matchmaking->LadderSta_GetPlayerBlockInfo(*LadderInfos, *Name, NbPlayers);
 }

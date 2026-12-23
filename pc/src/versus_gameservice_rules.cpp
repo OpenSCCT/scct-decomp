@@ -64,7 +64,7 @@ void UGameServiceSubsystem::SendLadderStats()
     }
     Data.AddItem(GameInfo->TimeLimit);
     Data.AddItem(GameInfo->GamesInARow);
-    ALevelInfo *Info = unk_3923c0->unk_130->GetLevelInfo();
+    ALevelInfo *Info = unk_3923c0->Level->GetLevelInfo();
     INT Flags = GameInfo->Revenge | GameInfo->allowVoiceChat << 1 | GameInfo->bRandomMap << 2
                 | GameInfo->GameWithRanking << 3 | GameInfo->bAlternateMode << 4
                 | Client->MatchInfo.unk_d4 << 5

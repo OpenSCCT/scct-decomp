@@ -6,6 +6,13 @@ enum {
     KeyExchangeMessage = 0xdb
 };
 
+// clSRProtocol::Connect: a protocol that does not say how cannot connect.
+bool clSRProtocol::Connect( unsigned int Address, unsigned short Port, unsigned short LocalPort,
+    int unk_arg4 )
+{
+    return false;
+}
+
 // clSRPGSConnect::clSRPGSConnect
 clSRPGSConnect::clSRPGSConnect( clSRProtocol* InLink, unsigned InKeepAliveTime,
     unsigned char InSender, unsigned char InReceiver, int InTimeout )

@@ -93,6 +93,12 @@ CipherModule_GSXor::CipherModule_GSXor( const unsigned char* Key, unsigned int L
     Cipher = new CGSXor;
 }
 
+// CipherModule_GSXor::SetKey: the scrambling has no key.
+bool CipherModule_GSXor::SetKey( const unsigned char* Key, unsigned int Length )
+{
+    return true;
+}
+
 // CipherModule_GSXor::Encrypt: the output has to have exactly the size of the data.
 bool CipherModule_GSXor::Encrypt( const unsigned char* Data, unsigned int Size,
     unsigned char* Output, unsigned int* OutputSize )
