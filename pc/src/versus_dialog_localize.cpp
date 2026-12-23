@@ -1,5 +1,6 @@
 // versus_dialog_localize.cpp -- translates the texts of a dialog's controls
 #include "versus_property_items.h"
+#include "versus_localize_source.h"
 
 #define WM_SETTEXT 0x000c
 #define WM_GETTEXT 0x000d
@@ -15,12 +16,6 @@
 const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package,
     const TCHAR *LangExt = 0, UBOOL bOptional = 0);
 const TCHAR *LineFormat(const TCHAR *Source);
-
-// Where the texts of a dialog are looked up; the name is ours.
-struct FLocalizeSource {
-    const TCHAR *Section;
-    const TCHAR *Package;
-};
 
 // LocalizeTextEnumProc: a control whose text is an IDC_ key gets the text the key names. The
 // retail names of the OK and Cancel buttons are written out.

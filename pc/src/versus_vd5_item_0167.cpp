@@ -78,21 +78,7 @@ struct FUnnamedElem_cd440 { DWORD Value; };
 // (RVA 0x1128d0, see w3_item_0353) and destructor (RVA 0xa4780).
 typedef unsigned __int64 QWORD;
 extern QWORD UnnamedClass_1128d0_Serial; // global at 0x10c96930
-FArchive &operator<<(FArchive &Ar, TArray<FColor> &A);
-#pragma pack(push, 4)
-struct FUnnamedElem_a128d0
-{
-    TArray<FColor> Colors;      // +0x04
-    QWORD Id;                   // +0x10
-    INT Value;                  // +0x18
-    __declspec(noinline) FUnnamedElem_a128d0();
-    virtual ~FUnnamedElem_a128d0();
-    friend FArchive &operator<<(FArchive &Ar, FUnnamedElem_a128d0 &E)
-    {
-        return Ar << E.Colors << E.Value;
-    }
-};
-#pragma pack(pop)
+#include "versus_static_mesh_elements.h"
 
 class FUnnamedArray_cce40 : public TArray<FUnnamedElem_a128d0>
 {
@@ -119,7 +105,7 @@ __declspec(noinline) void FSArray::Realloc(INT ElementSize)                  // 
     Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
 }
 
-FUnnamedElem_a128d0::FUnnamedElem_a128d0()                                  // RVA 0x1128d0
+__declspec(noinline) FUnnamedElem_a128d0::FUnnamedElem_a128d0()                                  // RVA 0x1128d0
 {
     Colors.Data = 0;
     Colors.ArrayNum = 0;

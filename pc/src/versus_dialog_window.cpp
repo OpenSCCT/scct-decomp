@@ -1,5 +1,6 @@
 // versus_dialog_window.cpp -- showing a dialog and finding its texts
 #include "versus_wizard_dialog.h"
+#include "versus_localize_source.h"
 
 #define SW_HIDE 0
 #define SW_SHOW 5
@@ -13,13 +14,6 @@ __declspec(dllimport) INT __stdcall EnumChildWindows(HWND Parent,
 }
 
 INT __stdcall LocalizeTextEnumProc(HWND Window, LONG Param);
-
-// Where the texts of a dialog are looked up; the name is ours.
-struct FLocalizeSource {
-    const TCHAR *Section;
-    const TCHAR *Package;
-    WWindow *Window;
-};
 
 // WDialog::LocalizeText
 void WDialog::LocalizeText(const TCHAR *Section, const TCHAR *Package)

@@ -85,17 +85,7 @@ template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &A)
     return Ar;
 }
 
-// 20-byte element with a destructor (0xa4770, thiscall), a constructor
-// (0xcd0e0, this in EAX) and a serializer (0xcd0f0, Ar in EDI, value in ESI).
-struct FUnnamedElem_a4770
-{
-    UObject *Object;        // 0x00
-    TArray<BYTE> Bytes;     // 0x04 (its destructor is the body of 0xa4770)
-    INT Value;              // 0x10
-    FUnnamedElem_a4770();
-    ~FUnnamedElem_a4770();
-    friend FArchive &operator<<(FArchive &Ar, FUnnamedElem_a4770 &E);
-};
+#include "versus_static_mesh_elements.h"
 
 // 28-byte element whose destructor (0xa4780) takes this in EAX.
 struct FUnnamedElem_a4780

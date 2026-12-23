@@ -110,15 +110,7 @@ struct FBox
     __declspec(noinline) void GetCenterAndExtents(FVector &Center, FVector &Extents) const;
 };
 
-// Convex volume: its bounding planes and their number. No evidence is on file for these names.
-struct FConvexVolume
-{
-    FPlane BoundingPlanes[32];
-    INT NumPlanes;
-
-    FConvexVolume() : NumPlanes(0) {}
-    __declspec(noinline) BYTE ClipBox(const FVector &Origin, const FVector &Extent) const;
-};
+#include "versus_core_convex_volume.h"
 
 struct FConvexVolumeList
 {
@@ -315,7 +307,7 @@ void FBox::GetCenterAndExtents(FVector &Center, FVector &Extents) const
     Center = FVector(Min.X + Extents.X, Min.Y + Extents.Y, Min.Z + Extents.Z);
 }
 
-BYTE FConvexVolume::ClipBox(const FVector &Origin, const FVector &Extent) const
+__declspec(noinline) BYTE FConvexVolume::BoxCheck(const FVector &Origin, const FVector &Extent) const
 {
     BYTE Result = 3;
     INT a = Sink(1, 2, 3, 4), b = Sink(5, 6, 7, 8);
@@ -337,14 +329,14 @@ UBOOL FZoneVisibility::BoxIsVisible(const FBox &Box)
     FConvexVolumeList *List = Portals;
     while (List)
     {
-        if (List->Volume->ClipBox(Origin, Extent) & 1)
+        if (List->Volume->BoxCheck(Origin, Extent) & 1)
             goto Visible;
         List = List->Next;
     }
     return (UBOOL)(k & m & n & 0);
 Visible:
     for (List = AntiPortals; List; List = List->Next)
-        if (!(List->Volume->ClipBox(Origin, Extent) & 2))
+        if (!(List->Volume->BoxCheck(Origin, Extent) & 2))
             return 0;
     return 1;
 }

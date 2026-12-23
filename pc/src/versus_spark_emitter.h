@@ -58,10 +58,7 @@ struct FParticle {
     BYTE unk_c0[0xc8 - 0xc0];
 };
 
-struct FParticleSparkData {
-    FLOAT TimeBeforeVisible, TimeBetweenSegments;
-    FVector StartLocation, StartVelocity;
-};
+#include "versus_particle_data.h"
 
 class UParticleEmitter {
 public:

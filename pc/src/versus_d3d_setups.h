@@ -33,6 +33,7 @@ public:
     INT ArrayNum;
     INT ArrayMax;
 
+    // 0x44e0: the link expands some calls and leaves others.
     INT Add(INT Count, INT ElementSize)
     {
         INT Index = ArrayNum;

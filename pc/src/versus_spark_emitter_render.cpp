@@ -10,10 +10,7 @@ struct FSparkVertex {
     FLOAT U, V;
 };
 
-struct FParticleSparkData {
-    FLOAT TimeBeforeVisible, TimeBetweenSegments;
-    FVector StartLocation, StartVelocity;
-};
+#include "versus_particle_data.h"
 
 class USparkEmitter : public UParticleEmitter {
 public:

@@ -42,13 +42,7 @@ public:
     TArrayNoInit<UParticleEmitter *> Emitters;
 };
 
-// Engine.SparkEmitter
-struct FParticleSparkData {
-    FLOAT   TimeBeforeVisible;
-    FLOAT   TimeBetweenSegments;
-    FVector StartLocation;
-    FVector StartVelocity;
-};
+#include "versus_particle_data.h"
 
 class USparkEmitter : public UParticleEmitter {
 public:
@@ -90,11 +84,6 @@ struct FParticleBeamEndPoint {
 struct FParticleBeamScale {
     FVector FrequencyScale;
     FLOAT   RelativeLength;
-};
-
-struct FParticleBeamData {
-    FVector Location;
-    FLOAT   T;
 };
 
 class UBeamEmitter : public UParticleEmitter {

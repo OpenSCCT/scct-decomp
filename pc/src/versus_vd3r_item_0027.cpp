@@ -6,17 +6,7 @@
 // out-of-line record destructor a call in 0x62d0, as retail has it.
 #include "versus_build.h"
 #include "unreal_containers.h"
-
-struct UnnamedRecord_6200
-{
-    FString A;      // +0x00
-    FString B;      // +0x0c
-    FString C;      // +0x18
-    DWORD D;        // +0x24
-    DWORD E;        // +0x28
-    ~UnnamedRecord_6200();
-    // RVA 0x6260: implicit copy constructor.
-};
+#include "versus_property_record.h"
 
 // RVA 0x6200
 UnnamedRecord_6200::~UnnamedRecord_6200()

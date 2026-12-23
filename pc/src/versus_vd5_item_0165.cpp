@@ -11,7 +11,6 @@
 #include "versus_core_archive.h"
 #include "versus_core_math.h"
 
-
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
@@ -60,25 +59,7 @@ inline FArchive &operator<<(FArchive &Ar, FColor &Color)
     return Ar << Color.R << Color.G << Color.B << Color.A;
 }
 
-// 20-byte element (destructor 0xa4770, constructor 0xcd0e0, serializer 0xcd0f0).
-struct FUnnamedElem_a4770
-{
-    INT Unknown[5];
-    FUnnamedElem_a4770();
-    ~FUnnamedElem_a4770();
-    friend FArchive &operator<<(FArchive &Ar, FUnnamedElem_a4770 &E);
-};
-
-// 0x1c-byte record: constructor 0xa128d0, destructor 0xa4780.
-struct FUnnamedElem_a128d0
-{
-    INT Header;                 // +0x00
-    TArray<FColor> Colors;      // +0x04
-    INT unk_10, unk_14;         // +0x10
-    INT Value;                  // +0x18
-    __declspec(noinline) FUnnamedElem_a128d0();
-    __declspec(noinline) ~FUnnamedElem_a128d0();
-};
+#include "versus_static_mesh_elements.h"
 
 class FUnnamedArray_a128d0 : public TArray<FUnnamedElem_a128d0>
 {
@@ -150,10 +131,8 @@ void UStaticMeshInstance::Serialize(FArchive &Ar)
     }
 }
 
-
 // ---- UPrimitive encroachment helpers (Engine, UnPrim.cpp). ----
 class AActor;
-
 
 // UPrimitive (Unreal Engine 2): slot 26 (+0x68) GetCollisionBoundingBox,
 // slot 28 (+0x70) GetEncroachExtent, slot 29 (+0x74) GetEncroachCenter.
@@ -184,7 +163,6 @@ FVector UPrimitive::GetEncroachCenter(AActor *Owner)
 {
     return GetCollisionBoundingBox(Owner).GetCenter();
 }
-
 
 // A simple array with only Data and Num (neutral name, as in 0x11a70).
 class FSArray
@@ -251,8 +229,8 @@ template <> __declspec(noinline) INT TSArray<FUnnamedElem_cc470>::Add(INT Count)
 // their retail register conventions. Not part of the unit. ----
 void External_Scaffold(void *);
 void External_Scaffold2(void *, void *);
-FUnnamedElem_a128d0::FUnnamedElem_a128d0() {}
-FUnnamedElem_a128d0::~FUnnamedElem_a128d0() { Colors.Empty(0); }
+__declspec(noinline) FUnnamedElem_a128d0::FUnnamedElem_a128d0() {}
+__declspec(noinline) FUnnamedElem_a128d0::~FUnnamedElem_a128d0() { Colors.Empty(0); }
 __declspec(noinline) FUnnamedElem_a4770::FUnnamedElem_a4770() { External_Scaffold(this); }
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FUnnamedElem_a4770 &E) { External_Scaffold2(&Ar, &E); return Ar; }
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)

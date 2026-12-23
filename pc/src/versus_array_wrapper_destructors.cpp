@@ -10,6 +10,7 @@
 #include "versus_core_math.h"
 #include "versus_poly.h"
 #include "versus_core_mesh_records.h"
+#include "versus_sized_elements.h"
 
 class FArray {
 public:
@@ -82,19 +83,20 @@ public:
 };
 
 // Array destructor at 0xa2960
-struct UnnamedElement_a2960 {
-    BYTE unk_0[0xc8];
-};
 template<> class TArray<UnnamedElement_a2960> : public FSimpleArray {
 public:
     TArray() {}
     ~TArray() { FSimpleArray::Remove(0, ArrayNum, sizeof(UnnamedElement_a2960)); }
 };
 
-// Array destructor at 0xa32b0
-struct FUnnamedEntry_14 {
-    BYTE unk_0[0x14];
+class FString : public FArray {
+public:
+    ~FString();
 };
+
+// Array destructor at 0xa32b0
+#include "versus_string_entry.h"
+
 template<> inline TArray<FUnnamedEntry_14>::~TArray() { Remove(0, ArrayNum); }
 
 // Array destructor at 0xa36e0
@@ -129,15 +131,7 @@ struct FServiceRecord_1C {
     BYTE unk_0[0x1c];
 };
 
-// Array destructor at 0x1ee510
-struct FParticleSparkData {
-    BYTE unk_0[0x20];
-};
-
-// Array destructor at 0x1fb4d0
-struct FParticleBeamData {
-    BYTE unk_0[0x10];
-};
+#include "versus_particle_data.h"
 
 // Array destructor at 0x17bf30
 class AActor;

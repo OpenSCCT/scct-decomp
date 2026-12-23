@@ -277,10 +277,7 @@ struct FParticleBeamEndPoint {
     FLOAT Weight;
 };
 
-struct FParticleBeamData {
-    FVector Location;
-    FLOAT T;
-};
+#include "versus_particle_data.h"
 
 enum EBeamEndPointType {
     PTEP_Velocity,

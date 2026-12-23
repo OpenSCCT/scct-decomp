@@ -4,7 +4,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
-
+#include "versus_sized_elements.h"
 
 class FArray
 {
@@ -34,9 +34,6 @@ public:
 		FArray::Remove( 0, ArrayNum, sizeof(T) );
 	}
 };
-
-// A plain-data element (no destructor).
-struct UnnamedElement_a2960 { char Bytes[200]; };
 
 template class TArray<UnnamedElement_a2960>;
 

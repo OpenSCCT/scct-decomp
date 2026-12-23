@@ -94,6 +94,7 @@ INT Compare(FTreeItem *A, FTreeItem *B);
 template <class T> class TObjectIterator {
 public:
     TObjectIterator() : Objects(&UObject::GObjObjects), Index(-1) { ++*this; }
+    // The link calls this from the constructor and expands it in the loops.
     TObjectIterator &operator++()
     {
         while (++Index < Objects->Num()

@@ -213,12 +213,7 @@ struct FColor {
     FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : R(InR), G(InG), B(InB), A(InA) {}
 };
 
-struct FConvexVolume {
-    FPlane BoundingPlanes[32];
-    INT NumPlanes;
-
-    FConvexVolume() : NumPlanes(0) {}
-};
+#include "versus_core_convex_volume.h"
 
 // The same structure as in versus_view_frustum.h.
 struct FViewFrustum {

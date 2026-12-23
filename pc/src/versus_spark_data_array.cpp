@@ -5,11 +5,7 @@
 #include "versus_owning_arrays.h"
 #include "versus_memory_operators.h"
 
-// The Versus Engine package serializes this struct as two floats followed by two vectors.
-struct FParticleSparkData {
-    FLOAT TimeBeforeVisible, TimeBetweenSegments;
-    FVector StartLocation, StartVelocity;
-};
+#include "versus_particle_data.h"
 
 class UParticleEmitter : public UObject {
 public:
@@ -60,11 +56,6 @@ struct FParticleBeamEndPoint {
 struct FParticleBeamScale {
     FVector FrequencyScale;
     FLOAT RelativeLength;
-};
-
-struct FParticleBeamData {
-    FVector Location;
-    FLOAT T;
 };
 
 class UBeamEmitter : public UParticleEmitter {

@@ -5,19 +5,10 @@
 // label or string identifies these classes.
 #include "versus_build.h"
 #include "unreal_containers.h"
+#include "versus_property_record.h"
 typedef unsigned short TCHAR;
 typedef int INT;
 typedef unsigned long DWORD;
-
-// Record held at +0x3c: implicit copy constructor is retail 0x6260,
-// implicit destructor 0x6200.
-struct UnnamedRecord_6200 {
-    FString A;      // +0x00
-    FString B;      // +0x0c
-    FString C;      // +0x18
-    DWORD D;        // +0x24
-    DWORD E;        // +0x28
-};
 
 // First base (vtable at +0); its destructor is retail 0x216f50.
 class UnnamedObject_216f50 {

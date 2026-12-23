@@ -97,14 +97,8 @@ public:
     ~FString();                       // 0x109048b0
 };
 
-// 20-byte array element whose destructor (0x109a3370) frees the string at +4.
-struct FUnnamedEntry_14
-{
-    INT A;
-    FString S;
-    INT B;
-    ~FUnnamedEntry_14();
-};
+#include "versus_string_entry.h"
+
 FUnnamedEntry_14::~FUnnamedEntry_14() {}
 
 class UnnamedBuffer
