@@ -177,15 +177,15 @@ UBOOL ULevel::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
         UBOOL bVerbose = ParseCommand(&Cmd, L"VERBOSE");
         for (TObjectIterator<UClass> It; It; ++It) {
             UClass *Class = *It;
-            if (Class->ClassReps.Num()) {
+            if (Class->NetFields.Num()) {
                 INT Depth = 0;
                 for (UClass *Super = Class; Super; Super = Super->GetSuperClass())
                     Depth++;
                 for (UClass *Each = Class; Each; Each = Each->GetSuperClass()) {
-                    if (Each->ClassReps.Num()) {
-                        for (INT i = 0; i < Each->ClassReps.Num(); i++) {
+                    if (Each->NetFields.Num()) {
+                        for (INT i = 0; i < Each->NetFields.Num(); i++) {
                             TCHAR Type[32];
-                            UField *Field = Each->ClassReps(i).Property;
+                            UField *Field = Each->NetFields(i);
                             UProperty *Property = Cast<UProperty>(Field);
                             UFunction *Function = Cast<UFunction>(Field);
                             if (Property) {

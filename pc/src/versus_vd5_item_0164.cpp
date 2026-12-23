@@ -133,7 +133,7 @@ FArchive &operator<<(FArchive &Ar, FStaticMeshTriangle &T)
     {
         FVector LegacyNormal;
         Ar << LegacyNormal;
-        Ar << T.LegacyMaterial << T.LegacyPolyFlags;
+        Ar << (UObject *&)T.LegacyMaterial << T.LegacyPolyFlags;
     }
     else
         Ar << T.MaterialIndex;

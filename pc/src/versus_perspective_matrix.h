@@ -2,7 +2,7 @@
 #ifndef VERSUS_PERSPECTIVE_MATRIX_H
 #define VERSUS_PERSPECTIVE_MATRIX_H
 
-#include "versus_core_math.h"
+#include "versus_core_perspective_matrix.h"
 
 extern "C" DOUBLE __cdecl tan(DOUBLE X);
 #pragma intrinsic(tan)
@@ -17,9 +17,5 @@ __declspec(noinline) inline FMatrix::FMatrix(const FPlane &InX, const FPlane &In
     M[2][0] = InZ.X; M[2][1] = InZ.Y; M[2][2] = InZ.Z; M[2][3] = InZ.W;
     M[3][0] = InW.X; M[3][1] = InW.Y; M[3][2] = InW.Z; M[3][3] = InW.W;
 }
-
-struct FPerspectiveMatrix : public FMatrix {
-    FPerspectiveMatrix(FLOAT HalfFOV, FLOAT Width, FLOAT Height, FLOAT MinZ, FLOAT MaxZ);
-};
 
 #endif

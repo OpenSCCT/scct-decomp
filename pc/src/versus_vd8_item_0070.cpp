@@ -5,7 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_clipping_planes.h"
-#include "versus_core_math.h"
+#include "versus_core_perspective_matrix.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
@@ -39,11 +39,6 @@ __declspec(noinline) FMatrix FMatrix::operator*(const FMatrix &Other) const
     Result.M[3][3] = M[3][0] * Other.M[0][3] + M[3][1] * Other.M[1][3] + M[3][2] * Other.M[2][3] + M[3][3] * Other.M[3][3];
     return Result;
 }
-
-struct FPerspectiveMatrix : public FMatrix
-{
-    FPerspectiveMatrix(FLOAT FOV, FLOAT Width, FLOAT Height, FLOAT MinZ, FLOAT MaxZ);
-};
 
 // Defined here (retail RVA 0x140d40) so LTCG gives it the same calling convention (this=ESI).
 __declspec(noinline) FPerspectiveMatrix::FPerspectiveMatrix(FLOAT FOV, FLOAT Width, FLOAT Height, FLOAT MinZ, FLOAT MaxZ)

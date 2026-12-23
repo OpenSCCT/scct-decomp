@@ -7,6 +7,9 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_math.h"
+#include "versus_poly.h"
+#include "versus_core_mesh_records.h"
 
 class FArray {
 public:
@@ -111,12 +114,6 @@ struct FModelRecord_5c {
 };
 template<> inline TArray<FModelRecord_5c>::~TArray() { Remove(0, ArrayNum); }
 
-// Array destructor at 0xab9d0
-class FPoly {
-public:
-    BYTE unk_0[0xe4];
-};
-
 // Array destructor at 0xc0e20
 struct FElement_28 {
     BYTE unk_0[0x28];
@@ -140,11 +137,6 @@ struct FParticleSparkData {
 // Array destructor at 0x1fb4d0
 struct FParticleBeamData {
     BYTE unk_0[0x10];
-};
-
-// Array destructor at 0x17f6a0
-struct FSkeletalVertexInfluence {
-    BYTE unk_0[0x8];
 };
 
 // Array destructor at 0x17bf30

@@ -111,7 +111,7 @@ bool CLobbySrvConnectionList::Connect( int ServerId, const char* InAddress,
 
     CConnection* Connection = FindConnection( ServerId );
     clDataList Data;
-    clDataList Unused;
+    clDataList Unused;   // NOTE: original constructs this and never uses it
 
     Data.Add( UserName );
     Data.Add( Flag != 0 );

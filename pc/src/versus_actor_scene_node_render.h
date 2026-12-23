@@ -10,6 +10,7 @@
 #include "versus_scene_list.h"
 #include "versus_mem_mark.h"
 #include "versus_core_math.h"
+#include "versus_core_view_frustum.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -42,16 +43,6 @@ public:
             (&(*this)(i))->~T();
         FArray::Remove(Index, Count, sizeof(T));
     }
-};
-
-// Eight corners and six bounding planes: the volume that a view, a spot light or a projector
-// covers.
-struct FViewFrustum {
-    FVector Vertices[8];
-    FPlane Planes[6];
-    FSphere Bounds;
-
-    UBOOL SphereCheck(const FSphere &Sphere) const; // 0x117ca0
 };
 
 class AActor;

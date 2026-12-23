@@ -1,8 +1,6 @@
 // versus_cache_tick_guard.cpp -- the destructor of a guard object in UGameEngine::LoadMap
 #include "versus_mem_cache.h"
 
-extern FMemCache GCache;
-
 // A local object of UGameEngine::LoadMap whose destructor ages the memory cache however the load
 // ends: the first unwind state of LoadMap calls it. Class name invented.
 struct FCacheTickGuard {

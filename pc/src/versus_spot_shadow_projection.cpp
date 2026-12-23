@@ -3,6 +3,7 @@
 #define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_spot_shadow_setup.h"
 #include "versus_clipping_planes.h"
+#include "versus_core_perspective_matrix.h"
 
 extern "C" DOUBLE __cdecl fabs(DOUBLE X);
 extern "C" DOUBLE __cdecl atan(DOUBLE X);
@@ -13,10 +14,6 @@ inline FLOAT appAtan(FLOAT X) { return (FLOAT)atan(X); }
 
 #define min(a, b) (((a) < (b)) ? (a) : (b))
 #define max(a, b) (((a) > (b)) ? (a) : (b))
-
-struct FPerspectiveMatrix : public FMatrix {
-    FPerspectiveMatrix(FLOAT HalfFOV, FLOAT Width, FLOAT Height, FLOAT MinZ, FLOAT MaxZ);
-};
 
 class UViewport {
 public:

@@ -1,14 +1,6 @@
 // versus_sound_sort.cpp -- sorting the sounds that compete for a source, loudest first
 #include "versus_build.h"
-#include "unreal_types.h"
-
-// One sound that asks for a source: 0x10 bytes. The caller is the subsystem's update.
-struct FSoundRequest {
-    INT   unk_0;
-    FLOAT Priority;                     // +0x4
-    INT   unk_8;
-    INT   unk_c;
-};
+#include "versus_sound_request.h"
 
 // Below zero when A comes before B.
 inline FLOAT Compare(const FSoundRequest &A, const FSoundRequest &B)

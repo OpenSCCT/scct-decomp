@@ -712,7 +712,7 @@ bool LobbyClient::ReadBinary( int* Number, int* ServerId, char* Buffer, const in
 {
     clDataBin Block;
     clDataList Values;
-    clDataList Answer;
+    clDataList Answer;   // NOTE: original constructs this and never uses it
 
     if ( Message == 0 ) {
         return false;

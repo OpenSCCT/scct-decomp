@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
+#include "versus_core_mesh_records.h"
 
 extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 extern "C" __declspec(dllimport) DOUBLE __cdecl floor(DOUBLE X);
@@ -101,11 +102,6 @@ struct FSkinPoint {
 struct FMeshWedge {
     _WORD iVertex;
     FLOAT U, V;
-};
-
-struct FMeshFace {
-    _WORD iWedge[3];
-    _WORD MaterialIndex;
 };
 
 struct FStaticLODModel {

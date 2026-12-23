@@ -16,14 +16,13 @@ CCurMessage::CCurMessage( unsigned char InType, const clDataList* InData, int In
     ServerId = InServerId;
 }
 
-// ServiceClient::OnMessage02: reads whether a server can be reached. Two of its lists are never
-// used.
+// ServiceClient::OnMessage02: reads whether a server can be reached.
 bool ServiceClient::OnMessage02( unsigned char* Result, int* Error )
 {
     clDataList Answer;
     clDataList Values;
-    clDataList UnusedServers;
-    clDataList UnusedServer;
+    clDataList UnusedServers;   // NOTE: original constructs this and never uses it
+    clDataList UnusedServer;   // NOTE: original constructs this and never uses it
     unsigned short Id;
 
     TakeMessage( 0x02 );

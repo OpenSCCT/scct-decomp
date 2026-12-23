@@ -4,17 +4,12 @@
 #define VERSUS_PLANE_FLOATS_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "versus_core_math.h"
+#include "versus_core_perspective_matrix.h"
 
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(tan)
 
 inline FLOAT appTan(FLOAT Value) { return (FLOAT)tan(Value); }
-
-struct FPerspectiveMatrix : public FMatrix {
-    FPerspectiveMatrix(FLOAT FOVX, FLOAT FOVY, FLOAT MultFOVX, FLOAT MultFOVY, FLOAT MinZ,
-                       FLOAT MaxZ);
-};
 
 // FPerspectiveMatrix::FPerspectiveMatrix, 0x117cf0
 FPerspectiveMatrix::FPerspectiveMatrix(FLOAT FOVX, FLOAT FOVY, FLOAT MultFOVX, FLOAT MultFOVY,

@@ -7,14 +7,7 @@
 #include "versus_unreal_object.h"
 #include "versus_core_math.h"
 #include "versus_static_mesh_arrays.h"
-
-// One side of the volume: its plane and its corners.
-struct FConvexVolumeFace {
-    ~FConvexVolumeFace();                                   // RVA 0x10c140
-
-    FQuat Plane;
-    TArray<FVector> Points;
-};
+#include "versus_core_convex_volume_face.h"
 
 // Lists its size, not its members.
 class UPrimitive : public UObject {

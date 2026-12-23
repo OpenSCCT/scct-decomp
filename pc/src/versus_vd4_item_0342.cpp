@@ -17,6 +17,7 @@
 #include "versus_core_archive.h"
 #include "versus_core_globals.h"
 #include "versus_object_globals.h"
+#include "versus_core_mem_cache.h"
 
 typedef unsigned __int64 QWORD;
 extern "C" void* memset(void* Dest, int Value, unsigned int Count);
@@ -206,42 +207,27 @@ public:
 void FArray_Remove(void* Array, INT Index, INT Count, INT ElementSize);
 extern const TCHAR GUnnamedCommand[];              // stand-in use only
 
-struct FCacheItem
+// FMemCache::CheckState: the recorded unit is versus-mem-cache-check-state. Its body is here for the link alone.
+__declspec(noinline) void FMemCache::CheckState()
 {
-    const TCHAR* Name;
-    DWORD Fields04[4];
-    FCacheItem* Next;                              // 0x14
-};
-
-// GCache, retail 0x10ca77f0.
-struct FMemCache
-{
-    DWORD Initialized;                             // 0x00
-    DWORD Fields04[4];
-    void* Buffer14;                                // 0x14
-    struct FCacheItem* First;                      // 0x18
-    struct FCacheItem* Last;                       // 0x1c
-    unsigned char Data20[0x10004];
-    void* Buffer10024;                             // 0x10024
-    // RVA 0x21fec0 (this in EDX): stand-in body.
-    __declspec(noinline) void Exit()
-    {
-        memset(Data20, 0, sizeof(Data20));
-        Fields04[0] = 0;
-    }
-    // RVA 0x220440 (this in EDI, arguments on the stack): stand-in body.
-    __declspec(noinline) UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar)
-    {
-        if (ParseCommand(&Cmd, GUnnamedCommand))
-        {
-            for (FCacheItem* Item = First; Item != Last; Item = Item->Next)
-                Ar.Log(Item->Name);
-            return 1;
+    FCacheItem *Item;
+    for (Item = CacheItems; Item != LastItem; Item = Item->LinearNext) {
+        if (Item->Id != 0) {
+            FCacheItem *HashItem;
+            for (HashItem = HashItems[GHash((DWORD)Item->Id)]; HashItem; HashItem = HashItem->HashNext)
+                ;
         }
-        return 0;
     }
-};
-extern FMemCache GCache;
+    for (Item = UnusedItems; Item; Item = Item->LinearNext)
+        ;
+    for (INT i = 0; i < HASH_COUNT; i++) {
+        for (Item = HashItems[i]; Item; Item = Item->HashNext) {
+            for (FCacheItem *Other = Item->HashNext; Other; Other = Other->HashNext)
+                ;
+        }
+    }
+}
+
 // RVA 0x21ffd0, FMemCache::Flush(QWORD Id, DWORD Mask, UBOOL IgnoreLocked);
 // link-time code generation passes `this` on the stack, written as __stdcall.
 void __stdcall FMemCache_Flush(FMemCache* This, QWORD Id, DWORD Mask, UBOOL IgnoreLocked);
@@ -341,13 +327,7 @@ void UGameEngine::Destroy()
     Client = 0;
     UnnamedShutdown_33390();
     GUnnamedGlobal_c8bbe0.Cleanup();
-    if (GCache.Initialized)
-    {
-        GCache.Exit();
-        appFree(GCache.Buffer14);
-        appFree(GCache.Buffer10024);
-        GCache.Initialized = 0;
-    }
+    GCache.Exit();
     if (GUnnamedSingleton_c8bbf8)
     {
         delete GUnnamedSingleton_c8bbf8;

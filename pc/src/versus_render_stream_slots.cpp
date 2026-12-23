@@ -6,7 +6,8 @@
 
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "versus_core_math.h"
+#include "versus_core_stream_vertex.h"
+#include "versus_texture_format.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -23,8 +24,6 @@ struct FVertexComponent {
     INT Type;
     INT Function;
 };
-
-enum ETextureFormat { TEXF_RGBA8 = 5 };
 
 class UStaticMesh;
 class FStaticMeshBatch;
@@ -85,13 +84,6 @@ public:
     TArray<FColor> Colors;                      // 0x04
 
     virtual INT GetSize();
-};
-
-// A stream of vertices of 32 bytes.
-struct FStreamVertex {
-    FVector Point;
-    FVector Normal;
-    FLOAT U, V;
 };
 
 class FStreamVertexStream : public FVertexStream {

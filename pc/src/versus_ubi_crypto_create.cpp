@@ -2,34 +2,26 @@
 // out its digests, generators and ciphers
 //
 // An algorithm is handled by its address. Every algorithm that was handed out is kept in a map
-// that owns it. The names of the functions are invented. guess: the inline helpers, a map made
-// on first use and passed on in one expression, are read from how the stack slots are shared.
+// that owns it. The names of the functions are invented. guess: the two inline helpers
+// are read from how the stack slots are shared.
 #include "versus_ubi_crypto_globals.h"
 
-// OwnedMap: the map an algorithm is entered in.
-// FAKEMATCH: the original has one more level of inlining where a map is made or returned. This
-// function stands for it; what it was is not known.
+// CreateMap: makes a map on its first use.
 template <class M>
-inline M*& OwnedMap( M*& Map )
-{
-    return Map;
-}
-
-// CreatedMap: the same, made on first use.
-template <class M>
-inline M*& CreatedMap( M*& Map )
+inline void CreateMap( M*& Map )
 {
     if ( Map == 0 ) {
         Map = new M;
     }
-    return OwnedMap( Map );
 }
 
-// KeepAlgorithm: enters an algorithm under its own address.
+// KeepAlgorithm: enters an algorithm under its own address and gives it back.
 template <class M, class T>
-inline void KeepAlgorithm( M*& Map, T* Algorithm )
+inline T* KeepAlgorithm( M*& Map, T* Algorithm )
 {
+    CreateMap( Map );
     Map->insert( _STL::pair<void* const, T*>( Algorithm, Algorithm ) );
+    return Algorithm;
 }
 
 // UbiCreateHash
@@ -48,8 +40,7 @@ HashAlgorithm* __stdcall UbiCreateHash( HashAlgorithm::Kind Kind )
     if ( Hash == 0 ) {
         return 0;
     }
-    KeepAlgorithm( CreatedMap( GUbiHashes ), Hash );
-    return Hash;
+    return KeepAlgorithm( GUbiHashes, Hash );
 }
 
 // UbiReleaseHash: deletes one that was handed out, and the map with the last of them.
@@ -87,8 +78,7 @@ PRNGAlgorithm* __stdcall UbiCreateRandom( PRNGAlgorithm::Kind Kind,
     if ( Random == 0 ) {
         return 0;
     }
-    KeepAlgorithm( CreatedMap( GUbiRandoms ), Random );
-    return Random;
+    return KeepAlgorithm( GUbiRandoms, Random );
 }
 
 // UbiReleaseRandom: deletes one that was handed out, and the map with the last of them.
@@ -129,8 +119,7 @@ CryptoAlgorithm* __stdcall UbiCreateCipher( CryptoAlgorithm::Kind Kind,
     if ( Cipher == 0 ) {
         return 0;
     }
-    KeepAlgorithm( CreatedMap( GUbiCiphers ), Cipher );
-    return Cipher;
+    return KeepAlgorithm( GUbiCiphers, Cipher );
 }
 
 // UbiReleaseCipher: deletes one that was handed out, and the map with the last of them.
@@ -167,8 +156,7 @@ PKCAlgorithm* __stdcall UbiCreatePublicKeyCipher( PKCAlgorithm::Kind Kind )
     if ( Cipher == 0 ) {
         return 0;
     }
-    KeepAlgorithm( CreatedMap( GUbiPublicKeyCiphers ), Cipher );
-    return Cipher;
+    return KeepAlgorithm( GUbiPublicKeyCiphers, Cipher );
 }
 
 // UbiReleasePublicKeyCipher: deletes one that was handed out, and the map with the last of them.

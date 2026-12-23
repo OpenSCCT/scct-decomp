@@ -13,6 +13,7 @@
 #include "versus_core_feedback_context.h"
 #include "versus_core_file_manager.h"
 #include "versus_core_math.h"
+#include "versus_core_mem_cache.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -106,14 +107,6 @@ struct FPlatformInfo_46cc {
 };
 
 extern FPlatformInfo_46cc *GPlatformInfo;
-
-class FMemCache {
-public:
-    void Flush(QWORD Id = 0, DWORD Mask = ~0, UBOOL bIgnoreLocked = 0);
-    void Tick();
-};
-
-extern FMemCache GCache;
 
 // The class of an actor, as far as cleaning up calls it.
 class UActorClass : public UClass {

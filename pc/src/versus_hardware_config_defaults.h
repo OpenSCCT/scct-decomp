@@ -8,7 +8,7 @@
 #include "versus_timing.h"
 #include "versus_windows_system_types.h"
 #include "versus_directdraw.h"
-
+#include "versus_d3d8_format.h"
 
 #ifndef NULL
 #define NULL 0
@@ -48,11 +48,6 @@ enum D3DDEVTYPE {
 
 enum D3DRESOURCETYPE {
     D3DRTYPE_TEXTURE = 3
-};
-
-enum D3DFORMAT {
-    D3DFMT_X8R8G8B8 = 22,
-    D3DFMT_DXT3 = 0x33545844
 };
 
 struct D3DCAPS8 {

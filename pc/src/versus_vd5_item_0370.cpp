@@ -2,7 +2,7 @@
 #define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "versus_core_math.h"
+#include "versus_core_perspective_matrix.h"
 #include "versus_cache_ids.h"
 
 typedef unsigned __int64 QWORD;
@@ -16,9 +16,6 @@ extern "C" double __cdecl sqrt(double);
 struct FVector4 : FPlane {
     FVector4() {}
     FVector4(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FPlane(InX, InY, InZ, InW) {}
-};
-struct FPerspectiveMatrix : FMatrix {
-    FPerspectiveMatrix(FLOAT FOVX, FLOAT FOVY, FLOAT MultFOVX, FLOAT MultFOVY, FLOAT MinZ, FLOAT MaxZ);
 };
 
 inline FLOAT appTan(FLOAT V) { return (FLOAT)tan(V); }

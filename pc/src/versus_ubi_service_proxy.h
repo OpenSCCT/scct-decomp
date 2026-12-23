@@ -13,6 +13,15 @@
 // ServiceMember: a service that runs on a server. guess: unk_24 and unk_26 are its kind and its
 // group; every search for a service compares them with the name.
 struct ServiceMember {
+    ServiceMember( const char* InName, unsigned short A, unsigned short B )
+    {
+        strncpy( Name, InName, 0x20 );
+        Name[0x20] = 0;
+        unk_24 = A;
+        unk_26 = B;
+        bReady = false;
+    }
+
     char Name[0x21];
     unsigned short unk_22;
     unsigned short unk_24;

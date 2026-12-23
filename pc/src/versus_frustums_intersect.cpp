@@ -6,17 +6,9 @@
 #include "unreal_types.h"
 #include "versus_render_globals.h"
 #include "versus_core_math.h"
+#include "versus_core_view_frustum.h"
 
 inline FLOAT Square(FLOAT F) { return F * F; }
-
-// Eight corners and six bounding planes, with a sphere round them.
-struct FViewFrustum {
-    FVector Vertices[8];
-    FPlane Planes[6];
-    FSphere Bounds;
-
-    UBOOL Intersects(const FViewFrustum &Other) const;
-};
 
 // The four corners of each face. The name is invented.
 

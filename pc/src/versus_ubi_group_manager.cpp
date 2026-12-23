@@ -190,28 +190,21 @@ bool ServiceProxy::RemoveAllServers()
 }
 
 // ServiceProxy::AddService: gives a new service the next number; false when it is known
-// FAKEMATCH: the original compares with Servers.end(), without the cast. With it the compiler
-// expands one step more of the insertion, as the program has it.
 bool ServiceProxy::AddService( unsigned short Server, const char* Name, int, unsigned short A,
     unsigned short B )
 {
     ServiceServerMap::iterator Found = Servers.find( Server );
 
-    if ( Found == ( (const ServiceServerMap&)Servers ).end() ) {
+    if ( Found == Servers.end() ) {
         return false;
     }
     if ( FindService( Server, Name, A, B ) != 0 ) {
         return false;
     }
 
-    ServiceMember Added;
     unsigned short Member = ++LastMember;
+    ServiceMember Added( Name, A, B );
 
-    strncpy( Added.Name, Name, 0x20 );
-    Added.Name[0x20] = 0;
-    Added.unk_24 = A;
-    Added.unk_26 = B;
-    Added.bReady = false;
     ( *Found ).second.Members.insert( _STL::pair<const unsigned short, ServiceMember>( Member,
         Added ) );
     return true;

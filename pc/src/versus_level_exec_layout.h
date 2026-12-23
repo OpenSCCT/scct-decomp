@@ -11,6 +11,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_names.h"
 #include "versus_core_math.h"
+#include "versus_poly.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -108,15 +109,10 @@ public:
     UField *Next;
 };
 
-// One replicated field of a class.
-struct FRepRecord {
-    UField *Property;
-};
-
 class UClass : public UField {
 public:
     BYTE               unk_30[0xa0 - 0x30];
-    TArray<FRepRecord> ClassReps;
+    TArray<UField *>   NetFields;
 
     UClass *GetSuperClass() const { return (UClass *)SuperField; }
 
@@ -200,13 +196,6 @@ DECLARE_PROPERTY_CLASS(UDelegateProperty)
 class UMeshAnimation : public UObject {
 public:
     DECLARE_STATIC_CLASS
-};
-
-// One polygon of a brush.
-struct FPoly {
-    BYTE  unk_0[0xe0];
-    _WORD NumVertices;
-    BYTE  unk_e2[0xe4 - 0xe2];
 };
 
 class UPolys : public UObject {

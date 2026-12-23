@@ -31,15 +31,6 @@ inline void *operator new(size_t Size) { return GMalloc->Malloc(Size, L"new"); }
         | DSBCAPS_STATIC)
 #define DS3DMODE_NORMAL 0
 
-struct DSBUFFERDESC {
-    DWORD         dwSize;
-    DWORD         dwFlags;
-    DWORD         dwBufferBytes;
-    DWORD         dwReserved;
-    WAVEFORMATEX *lpwfxFormat;
-    GUID          guid3DAlgorithm;
-};
-
 struct DS3DBUFFER {
     DWORD   dwSize;
     FVector vPosition;

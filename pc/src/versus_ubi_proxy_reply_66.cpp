@@ -19,7 +19,7 @@ void CProxyHandler::OnLogin( unsigned short ProxyId, unsigned short Result,
 {
     clDataList Request;
     clDataList Reply;
-    clDataList Values;
+    clDataList Values;   // NOTE: original constructs this and never uses it
 
     if ( Result != 0x26 && Result != 0x27 ) {
         return;

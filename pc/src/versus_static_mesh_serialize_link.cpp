@@ -227,7 +227,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FStaticMeshTriangle &Tri
     if (Ar.Ver() < 112) {
         FVector Unused;
         Ar << Unused;
-        Ar << Triangle.LegacyMaterial << Triangle.LegacyPolyFlags;
+        Ar << (UObject *&)Triangle.LegacyMaterial << Triangle.LegacyPolyFlags;
     } else {
         Ar << Triangle.MaterialIndex;
     }

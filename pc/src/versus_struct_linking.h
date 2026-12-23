@@ -9,6 +9,7 @@
 #include "versus_core_field_hash.h"
 #include "versus_core_archive.h"
 #include "versus_core_field_iterator.h"
+#include "versus_core_rep_record.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -221,13 +222,6 @@ public:
             Data = GMalloc->Realloc(Data, ArrayMax * sizeof(UField *), L"FArray");
         }
     }
-};
-
-// A property that is replicated, or one element of it.
-struct FRepRecord {
-    UProperty *Property;
-    INT Index;
-    FRepRecord(UProperty *InProperty, INT InIndex) : Property(InProperty), Index(InIndex) {}
 };
 
 // The list of them; it owns its memory.

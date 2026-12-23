@@ -13,7 +13,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
-
+#include "versus_core_mesh_records.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
@@ -98,13 +98,6 @@ public:
     }
 };
 
-// The editor skinning loop reads Weight with x87 and indexes the vertex and reference skeleton.
-struct FSkeletalVertexInfluence
-{
-    FLOAT Weight;
-    _WORD VertexIndex;
-    _WORD BoneIndex;
-};
 inline FArchive &operator<<(FArchive &Ar, FSkeletalVertexInfluence &S)
 {
     return Ar << S.Weight << S.VertexIndex << S.BoneIndex;

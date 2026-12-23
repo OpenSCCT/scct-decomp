@@ -14,7 +14,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
-
+#include "versus_core_mesh_records.h"
 
 class FLazyLoader;
 
@@ -110,15 +110,10 @@ public:
     void Unload();
 };
 
-struct FMeshFace
+inline FArchive &operator<<(FArchive &Ar, FMeshFace &F)
 {
-    _WORD iWedge[3];
-    _WORD MeshMaterialIndex;
-    friend FArchive &operator<<(FArchive &Ar, FMeshFace &F)
-    {
-        return Ar << F.iWedge[0] << F.iWedge[1] << F.iWedge[2] << F.MeshMaterialIndex;
-    }
-};
+    return Ar << F.iWedge[0] << F.iWedge[1] << F.iWedge[2] << F.MaterialIndex;
+}
 
 // Element types not recovered; sizes chosen only to keep instances distinct.
 struct UnnamedElem_a7bf30 { INT A; };

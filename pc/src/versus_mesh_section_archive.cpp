@@ -8,7 +8,7 @@
 #include "versus_malloc.h"
 #include "versus_core_archive.h"
 #include "versus_cache_ids.h"
-#include "versus_core_math.h"
+#include "versus_core_stream_vertex.h"
 
 #pragma pack(push, 4)
 typedef unsigned int size_t;
@@ -89,14 +89,6 @@ inline FArchive &operator<<(FArchive &Ar, FMeshVert &V)
     return Ar << V.Packed;
 }
 
-// One vertex of a vertex stream.
-struct FStreamVertex {
-    FStreamVertex() {}
-    FVector Position;
-    FVector Normal;
-    FLOAT U;
-    FLOAT V;
-};
 FArchive &operator<<(FArchive &Ar, FStreamVertex &V);
 FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A);
 

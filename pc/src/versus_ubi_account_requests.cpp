@@ -173,7 +173,7 @@ bool AccountClient::ReadReply13( unsigned char* Result, char* First, char* Secon
     char* Fourth, char* Fifth, char* Name, char* Last, int* Error )
 {
     clDataList Details;
-    clDataBin Bytes;
+    clDataBin Bytes;   // NOTE: original constructs this and never uses it
 
     TakeMessage( 0x13 );
     if ( !ReadResult( 0x13, Result, Error ) ) {

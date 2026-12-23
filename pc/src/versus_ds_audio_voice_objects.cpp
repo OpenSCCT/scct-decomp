@@ -51,11 +51,11 @@ FVoiceChat::FVoiceChat(FVoiceSubsystem *InSubsystem) : FVoiceBuffer(this)
     NextOffset = 0;
     Notify = 0;
     memset(Positions, 0, sizeof(Positions));
-    CaptureEvent = slot_CreateEventW(0, 0, 0, 0);
+    CaptureEvent = CreateEventW(0, 0, 0, 0);
     Outputs = new FVoiceOutput[VOICE_CHANNELS];
     for (i = 0; i < VOICE_CHANNELS; i++)
         Outputs[i].Subsystem = InSubsystem;
-    StopEvent = slot_CreateEventW(0, 0, 0, 0);
+    StopEvent = CreateEventW(0, 0, 0, 0);
     Thread = CreateThread(0, 0x7800, VoiceCaptureThread, this, 0, &Id);
     SetThreadPriority(Thread, 2);
 }

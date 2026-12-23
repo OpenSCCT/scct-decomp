@@ -94,7 +94,7 @@ bool LobbyClient::OnMessage33()
 {
     int RoomId;
     clDataList Values;
-    clDataList Unused;
+    clDataList Unused;   // NOTE: original constructs this and never uses it
     char Name[0x21];
 
     WaitFor( 0x33 );

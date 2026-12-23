@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_math.h"
+#include "versus_core_mesh_records.h"
 
 class FArray {
 public:
@@ -116,11 +117,6 @@ struct FMeshWedge {
         TexUV = Other.TexUV;
         return *this;
     }
-};
-
-struct FMeshFace {
-    _WORD iWedge[3];
-    _WORD MaterialIndex;
 };
 
 struct FStaticLODModel {

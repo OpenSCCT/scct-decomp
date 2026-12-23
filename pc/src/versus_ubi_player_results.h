@@ -11,6 +11,8 @@ class clDataList;
 // clPlayerResults: numbered values of one player.
 class clPlayerResults : public virtual ExtAlloc::OverrideAllocOperators {
 public:
+    typedef ExtAlloc::map<unsigned int, int, _STL::less<unsigned int> > ValueMap;
+
     clPlayerResults();
 
     virtual ~clPlayerResults()
@@ -25,7 +27,7 @@ public:
     void Set( unsigned int ValueId, int Value );
     clDataList* Store( clDataList* Output );
 
-    ExtAlloc::map<unsigned int, int, _STL::less<unsigned int> > Values;
+    ValueMap Values;
     char Name[16];
     int LastId;
     int Count;

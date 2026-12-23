@@ -5,7 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
-
+#include "versus_core_clip_vertex.h"
 
 template<class T> class TArray
 {
@@ -48,12 +48,6 @@ template<class T> INT TArray<T>::AddUniqueItem(const T &Item)
             return Index;
     return AddItem(Item);
 }
-
-struct FClipVertex
-{
-    BYTE unk_0[0x1c];
-    BYTE Outcode;
-};
 
 struct FClipVertexData  // 0x34 bytes
 {

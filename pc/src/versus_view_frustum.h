@@ -5,18 +5,11 @@
 #define VERSUS_VIEW_FRUSTUM_H
 
 #include "versus_core_math.h"
+#include "versus_core_view_frustum.h"
 
 extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 #pragma intrinsic(sqrt)
 
 extern FMatrix GIdentityMatrix;
-
-struct FViewFrustum {
-    FVector Vertices[8]; // 0x00
-    FPlane Planes[6];    // 0x60
-    FSphere Bounds;      // 0xc0
-
-    void Set(const FMatrix &Matrix);
-};
 
 #endif

@@ -12,6 +12,7 @@
 #include "versus_scene_list.h"
 #include "versus_render_globals.h"
 #include "versus_core_math.h"
+#include "versus_core_convex_volume.h"
 
 typedef unsigned int size_t;
 
@@ -41,14 +42,6 @@ inline FLOAT FDistSquared(const FVector &V1, const FVector &V2)
 {
     return Square(V2.X - V1.X) + Square(V2.Y - V1.Y) + Square(V2.Z - V1.Z);
 }
-
-class FConvexVolume {
-public:
-    FPlane BoundingPlanes[32];
-    INT NumPlanes;
-
-    BYTE BoxCheck(const FVector &Origin, const FVector &Extent) const;
-};
 
 class AActor;
 class ULevel;

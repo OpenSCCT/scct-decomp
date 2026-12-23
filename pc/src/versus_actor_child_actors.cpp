@@ -8,17 +8,13 @@
 #include "unreal_types.h"
 #include "versus_core_names.h"
 #include "versus_core_property_globals.h"
+#include "versus_core_expr_token.h"
 
 typedef unsigned short WORD;
 
 #define NULL 0
 #define RESULT_DECL void *const Result
 #define MAX_SIMPLE_RETURN_VALUE_SIZE 32
-
-enum EExprToken {
-    EX_IteratorPop  = 0x30,
-    EX_IteratorNext = 0x31,
-};
 
 template <class T> class TArray {
 public:

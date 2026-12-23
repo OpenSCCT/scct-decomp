@@ -9,7 +9,6 @@
 #include "unreal_types.h"
 #include "versus_core_math.h"
 
-
 struct FFrame;
 class UObject
 {
@@ -155,33 +154,23 @@ FLOAT ASPawnAttaque::Unnamed_b03c0(ASPawnAttaque *Other, FLOAT Delay, FLOAT Lead
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
-struct FVec3
-{
-    FLOAT X, Y, Z;
-    FVec3() {}
-    FVec3(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVec3 operator-(const FVec3 &V) const { return FVec3(X - V.X, Y - V.Y, Z - V.Z); }
-    FVec3 operator/(FLOAT Scale) const { FLOAT RScale = 1.f / Scale; return FVec3(X * RScale, Y * RScale, Z * RScale); }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-};
-
 class AFallActor
 {
 public:
     BYTE unk_0[0x200];
-    FVec3 SuggestFallVelocity(const FVec3 &Dest, const FVec3 &Start, FLOAT XYSpeed,
+    FVector SuggestFallVelocity(const FVector &Dest, const FVector &Start, FLOAT XYSpeed,
                               FLOAT BaseZ, FLOAT JumpZ, FLOAT MaxXYSpeed);
 };
 
-FVec3 AFallActor::SuggestFallVelocity(const FVec3 &Dest, const FVec3 &Start, FLOAT XYSpeed,
+FVector AFallActor::SuggestFallVelocity(const FVector &Dest, const FVector &Start, FLOAT XYSpeed,
                                       FLOAT BaseZ, FLOAT JumpZ, FLOAT MaxXYSpeed)
 {
-    FVec3 SuggestedVelocity = Dest - Start;
+    FVector SuggestedVelocity = Dest - Start;
     FLOAT DistZ = SuggestedVelocity.Z;
     SuggestedVelocity.Z = 0.f;
     FLOAT XYDist = SuggestedVelocity.Size();
     if (XYDist == 0.f || XYSpeed == 0.f)
-        return FVec3(0.f, 0.f, BaseZ < JumpZ ? JumpZ : BaseZ);
+        return FVector(0.f, 0.f, BaseZ < JumpZ ? JumpZ : BaseZ);
     SuggestedVelocity = SuggestedVelocity / XYDist;
 
     FLOAT ReachTime = XYDist / XYSpeed;
@@ -205,7 +194,7 @@ FVec3 AFallActor::SuggestFallVelocity(const FVec3 &Dest, const FVec3 &Start, FLO
             ZVel = BaseZ;
         }
     }
-    return FVec3(SuggestedVelocity.X * XYSpeed, SuggestedVelocity.Y * XYSpeed, ZVel);
+    return FVector(SuggestedVelocity.X * XYSpeed, SuggestedVelocity.Y * XYSpeed, ZVel);
 }
 
 // ---------------------------------------------------------------------------
@@ -300,9 +289,9 @@ void AChannelActor::FadeChannels(INT Start, INT End, FLOAT Amount)
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_b01e0(AFallActor *A, FVec3 *D, FVec3 *S, FLOAT XY, FLOAT J, FLOAT M)
+void Driver_b01e0(AFallActor *A, FVector *D, FVector *S, FLOAT XY, FLOAT J, FLOAT M)
 {
-    FVec3 R = A->SuggestFallVelocity(*D, *S, XY, 0.f, J, M);
+    FVector R = A->SuggestFallVelocity(*D, *S, XY, 0.f, J, M);
     Escape(&R);
     R = A->SuggestFallVelocity(*S, *D, J, 0.f, M, M);
     Escape(&R);

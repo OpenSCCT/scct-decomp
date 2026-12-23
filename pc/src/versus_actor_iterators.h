@@ -11,17 +11,13 @@
 #include "versus_mem_mark.h"
 #include "versus_core_property_globals.h"
 #include "versus_core_math.h"
+#include "versus_core_expr_token.h"
 
 typedef unsigned short WORD;
 
 #define NULL 0
 #define RESULT_DECL void *const Result
 #define MAX_SIMPLE_RETURN_VALUE_SIZE 32
-
-enum EExprToken {
-    EX_IteratorPop  = 0x30,
-    EX_IteratorNext = 0x31,
-};
 
 enum ETraceFlags {
     TRACE_Actors       = 0x9f,      // name invented: what TraceActors looks for

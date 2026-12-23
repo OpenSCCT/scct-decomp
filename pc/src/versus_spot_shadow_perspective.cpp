@@ -1,7 +1,7 @@
 // versus_spot_shadow_perspective.cpp -- the matrix of a spot light's perspective shadow map, in the
 // space of the viewer's own projection (Versus)
 #define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
-#include "versus_core_math.h"
+#include "versus_core_perspective_matrix.h"
 
 #include "versus_spot_shadow_setup.h"
 #include "versus_clipping_planes.h"
@@ -17,10 +17,6 @@ inline FLOAT appAtan(FLOAT X) { return (FLOAT)atan(X); }
 
 #define min(a, b) (((a) < (b)) ? (a) : (b))
 #define max(a, b) (((a) > (b)) ? (a) : (b))
-
-struct FPerspectiveMatrix : public FMatrix {
-    FPerspectiveMatrix(FLOAT HalfFOV, FLOAT Width, FLOAT Height, FLOAT MinZ, FLOAT MaxZ);
-};
 
 // 0x13c2c0, name invented: the world-to-screen matrix of a viewer moved back by a distance that
 // depends on the angle between Direction and the view. Returns the cosine of that angle.

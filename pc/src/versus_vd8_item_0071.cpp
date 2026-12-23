@@ -140,107 +140,6 @@ FMatrix FMatrix::Inverse() const
     return Result;
 }
 
-// ---- 0x1409c0: FConvexVolume::Set (neutral method name) ----
-// Original used a function-local static FPlane[8] initialized on first call (guard at 0x10d50ea0,
-// array at 0x10d50e20); declared extern so try_ltcg can bind the writable data addresses.
-
-extern DWORD FConvexVolume_Set_Guard;
-extern FPlane FConvexVolume_Set_ClipVertices[8];
-
-struct FConvexVolume
-{
-    FVector BoundingVertices[8];
-    FPlane BoundingPlanes[6];
-    FSphere BoundingSphere;
-
-    __declspec(noinline) void Set(const FMatrix &Matrix);
-};
-
-void FConvexVolume::Set(const FMatrix &Matrix)
-{
-    if (!(FConvexVolume_Set_Guard & 1))
-    {
-        FConvexVolume_Set_Guard |= 1;
-        FConvexVolume_Set_ClipVertices[0].X = 1.0f;  FConvexVolume_Set_ClipVertices[0].Y = 1.0f;  FConvexVolume_Set_ClipVertices[0].Z = 0.0f; FConvexVolume_Set_ClipVertices[0].W = 1.0f;
-        FConvexVolume_Set_ClipVertices[1].X = 1.0f;  FConvexVolume_Set_ClipVertices[1].Y = 1.0f;  FConvexVolume_Set_ClipVertices[1].Z = 1.0f; FConvexVolume_Set_ClipVertices[1].W = 1.0f;
-        FConvexVolume_Set_ClipVertices[2].X = -1.0f; FConvexVolume_Set_ClipVertices[2].Y = 1.0f;  FConvexVolume_Set_ClipVertices[2].Z = 0.0f; FConvexVolume_Set_ClipVertices[2].W = 1.0f;
-        FConvexVolume_Set_ClipVertices[3].X = -1.0f; FConvexVolume_Set_ClipVertices[3].Y = 1.0f;  FConvexVolume_Set_ClipVertices[3].Z = 1.0f; FConvexVolume_Set_ClipVertices[3].W = 1.0f;
-        FConvexVolume_Set_ClipVertices[4].X = -1.0f; FConvexVolume_Set_ClipVertices[4].Y = -1.0f; FConvexVolume_Set_ClipVertices[4].Z = 0.0f; FConvexVolume_Set_ClipVertices[4].W = 1.0f;
-        FConvexVolume_Set_ClipVertices[5].X = -1.0f; FConvexVolume_Set_ClipVertices[5].Y = -1.0f; FConvexVolume_Set_ClipVertices[5].Z = 1.0f; FConvexVolume_Set_ClipVertices[5].W = 1.0f;
-        FConvexVolume_Set_ClipVertices[6].X = 1.0f;  FConvexVolume_Set_ClipVertices[6].Y = -1.0f; FConvexVolume_Set_ClipVertices[6].Z = 0.0f; FConvexVolume_Set_ClipVertices[6].W = 1.0f;
-        FConvexVolume_Set_ClipVertices[7].X = 1.0f;  FConvexVolume_Set_ClipVertices[7].Y = -1.0f; FConvexVolume_Set_ClipVertices[7].Z = 1.0f; FConvexVolume_Set_ClipVertices[7].W = 1.0f;
-    }
-
-    FMatrix InvMatrix = Matrix;
-    InvMatrix = InvMatrix.Inverse();
-
-    for (INT VertexIndex = 0; VertexIndex < 8; VertexIndex++)
-    {
-        FPlane Projected = InvMatrix.TransformFPlane(FConvexVolume_Set_ClipVertices[VertexIndex]);
-        BoundingVertices[VertexIndex].X = Projected.X / Projected.W;
-        BoundingVertices[VertexIndex].Y = Projected.Y / Projected.W;
-        BoundingVertices[VertexIndex].Z = Projected.Z / Projected.W;
-    }
-
-    BoundingSphere = FSphere(BoundingVertices, 8);
-
-    BoundingPlanes[0].X = Matrix.M[0][3] - Matrix.M[0][0];
-    BoundingPlanes[0].Y = Matrix.M[1][3] - Matrix.M[1][0];
-    BoundingPlanes[0].Z = Matrix.M[2][3] - Matrix.M[2][0];
-    BoundingPlanes[0].W = -(Matrix.M[3][3] - Matrix.M[3][0]);
-
-    BoundingPlanes[1].X = Matrix.M[0][3] + Matrix.M[0][0];
-    BoundingPlanes[1].Y = Matrix.M[1][3] + Matrix.M[1][0];
-    BoundingPlanes[1].Z = Matrix.M[2][3] + Matrix.M[2][0];
-    BoundingPlanes[1].W = -(Matrix.M[3][0] + Matrix.M[3][3]);
-
-    BoundingPlanes[2].X = Matrix.M[0][3] + Matrix.M[0][1];
-    BoundingPlanes[2].Y = Matrix.M[1][3] + Matrix.M[1][1];
-    BoundingPlanes[2].Z = Matrix.M[2][3] + Matrix.M[2][1];
-    BoundingPlanes[2].W = -(Matrix.M[3][1] + Matrix.M[3][3]);
-
-    BoundingPlanes[3].X = Matrix.M[0][3] - Matrix.M[0][1];
-    BoundingPlanes[3].Y = Matrix.M[1][3] - Matrix.M[1][1];
-    BoundingPlanes[3].Z = Matrix.M[2][3] - Matrix.M[2][1];
-    BoundingPlanes[3].W = -(Matrix.M[3][3] - Matrix.M[3][1]);
-
-    BoundingPlanes[4].X = Matrix.M[0][3] - Matrix.M[0][2];
-    BoundingPlanes[4].Y = Matrix.M[1][3] - Matrix.M[1][2];
-    BoundingPlanes[4].Z = Matrix.M[2][3] - Matrix.M[2][2];
-    BoundingPlanes[4].W = -(Matrix.M[3][3] - Matrix.M[3][2]);
-
-    BoundingPlanes[5].X = Matrix.M[0][2];
-    BoundingPlanes[5].Y = Matrix.M[1][2];
-    BoundingPlanes[5].Z = Matrix.M[2][2];
-    BoundingPlanes[5].W = -Matrix.M[3][2];
-
-    for (INT PlaneIndex = 0; PlaneIndex < 6; PlaneIndex++)
-    {
-        FPlane &Plane = BoundingPlanes[PlaneIndex];
-        FLOAT InvLength = 1.0f / Plane.Size();
-        Plane.X *= InvLength;
-        Plane.Y *= InvLength;
-        Plane.Z *= InvLength;
-        Plane.W *= InvLength;
-    }
-}
-
-// ---- 0x140d40: FPerspectiveMatrix::FPerspectiveMatrix ----
-
-struct FPerspectiveMatrix : public FMatrix
-{
-    __declspec(noinline) FPerspectiveMatrix(FLOAT HalfFOV, FLOAT Width, FLOAT Height, FLOAT MinZ, FLOAT MaxZ);
-};
-
-FPerspectiveMatrix::FPerspectiveMatrix(FLOAT HalfFOV, FLOAT Width, FLOAT Height, FLOAT MinZ, FLOAT MaxZ)
-    : FMatrix(
-        FPlane(1.0f / appTan(HalfFOV), 0.0f, 0.0f, 0.0f),
-        FPlane(0.0f, Width / appTan(HalfFOV) / Height, 0.0f, 0.0f),
-        FPlane(0.0f, 0.0f, MaxZ / (MaxZ - MinZ), 1.0f),
-        FPlane(0.0f, 0.0f, -MinZ * (MaxZ / (MaxZ - MinZ)), 0.0f))
-{
-}
-
 // ---- 0x140e00: FVector::SafeNormalInPlace (neutral method name) ----
 
 FVector FVector::SafeNormalInPlace()
@@ -281,23 +180,6 @@ DWORD *Driver_140950(FMemStack *Mem, INT Count, INT Align)
     DWORD *B = NewZeroed<DWORD>(*Mem, Count + 1, Align);
     Escape(A);
     return B;
-}
-
-void Driver_1409c0(FConvexVolume *V, const FMatrix *M)
-{
-    Escape(&FConvexVolume_Set_Guard);
-    Escape(FConvexVolume_Set_ClipVertices);
-    Escape(&FMatrix::Identity);
-    V->Set(*M);
-    V[1].Set(M[1]);
-}
-
-void Driver_140d40(FMatrix *Out, FLOAT HalfFOV, FLOAT Width, FLOAT Height, FLOAT MinZ, FLOAT MaxZ, const FPlane *Planes)
-{
-    FMatrix M1(Planes[0], Planes[1], Planes[2], Planes[3]);
-    UseMatrix(M1);
-    Out[0] = FPerspectiveMatrix(HalfFOV, Width, Height, MinZ, MaxZ);
-    Out[1] = FPerspectiveMatrix(HalfFOV, Width, Height, MinZ, MaxZ);
 }
 
 void Driver_140e00(FVector *V, FVector *Out)

@@ -4,7 +4,7 @@
 
 #include "versus_build.h"
 #include "versus_core_names.h"
-#include "versus_core_math.h"
+#include "versus_core_stream_vertex.h"
 #include "versus_static_mesh_arrays.h"
 #include "versus_archive.h"
 #include "versus_core_unknown.h"
@@ -15,12 +15,6 @@ FArchive &operator<<(FArchive &Ar, FSphere &Sphere);        // 0x86060
 struct FMeshVert {                      // a vertex packed into four bytes
     FMeshVert() {}
     DWORD Packed;
-};
-struct FStreamVertex {
-    FStreamVertex() {}
-    FVector Position;
-    FVector Normal;
-    FLOAT U, V;
 };
 struct FMeshAnimNotify {
     FMeshAnimNotify() : Time(0.f), Function(NAME_None), NotifyObject(0) {}

@@ -7,6 +7,7 @@
 
 #include "versus_object_construction.h"
 #include "versus_cache_ids.h"
+#include "versus_static_mesh_triangle.h"
 
 class FArchive;
 
@@ -90,9 +91,6 @@ public:
 struct FStaticMeshUVStream {
     ~FStaticMeshUVStream();                                 // 0xcd430
     BYTE unk_0[0x20];
-};
-struct FStaticMeshTriangle {
-    BYTE unk_0[0x104];
 };
 
 // The part of a lazy array that remembers where its data is in the package file.

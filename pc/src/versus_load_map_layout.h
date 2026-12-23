@@ -18,6 +18,7 @@
 #include "versus_render_globals.h"
 #include "versus_windows_system_types.h"
 #include "versus_engine_globals.h"
+#include "versus_core_mem_cache.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -252,29 +253,6 @@ public:
 
     class UObject *Context;
 };
-
-// The engine's cache of variable-size blocks.
-class FMemCache {
-public:
-    void CheckState();
-    void Tick();
-    void Exit()
-    {
-        if (Initialized) {
-            CheckState();
-            GMalloc->Free(ItemMemory);
-            GMalloc->Free(CacheMemory);
-            Initialized = 0;
-        }
-    }
-
-    UBOOL Initialized;
-    BYTE  unk_4[0x14 - 0x4];
-    void *ItemMemory;               // +0x14
-    BYTE  unk_18[0x10024 - 0x18];
-    void *CacheMemory;              // +0x10024
-};
-extern FMemCache GCache;
 
 // Empties the cache while a level loads and restarts it on every way out of the function.
 class FCacheTickGuard {

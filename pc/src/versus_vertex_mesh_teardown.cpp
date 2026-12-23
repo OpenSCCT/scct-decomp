@@ -3,14 +3,7 @@
 // The class registration at RVA 0xa2214 names the class. The vertex stream is a member with a
 // destructor of its own, which the unwind code calls.
 #include "versus_member_array_types.h"
-
-// One vertex of a vertex stream.
-struct FStreamVertex {
-    FVector Position;
-    FVector Normal;
-    FLOAT U;
-    FLOAT V;
-};
+#include "versus_core_stream_vertex.h"
 
 // A list of vertices with a cache identifier. The compiler writes its destructor.
 class FMeshVertexStream {

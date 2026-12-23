@@ -11,6 +11,7 @@
 #include "versus_core_globals.h"
 #include "versus_object_globals.h"
 #include "versus_engine_globals.h"
+#include "versus_core_mem_cache.h"
 
 typedef unsigned __int64 QWORD;
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR* S);
@@ -70,6 +71,7 @@ enum { NAME_Log = 0x24c };
 class FOutputDevice
 {
 public:
+    void __cdecl Logf(const TCHAR* Format, ...);
     virtual void Serialize(const TCHAR* V, INT Event);
     virtual void Flush();
     // RVA 0x117a0 (this in EBX, text on the stack), as the unit versus-outputdevice-log.
@@ -181,37 +183,24 @@ public:
 
 extern const TCHAR GUnnamedCommand[];              // stand-in use only
 
-struct FCacheItem
+// FMemCache::Exec: the recorded unit is versus-mem-cache-exec. Its body is here for the link alone.
+__declspec(noinline) UBOOL FMemCache::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
 {
-    const TCHAR* Name;
-    DWORD Fields04[4];
-    FCacheItem* Next;                              // 0x14
-};
-
-// GCache, retail 0x10ca77f0.
-struct FMemCache
-{
-    DWORD Initialized;                             // 0x00
-    DWORD Fields04[4];
-    void* Buffer14;                                // 0x14
-    struct FCacheItem* First;                      // 0x18
-    struct FCacheItem* Last;                       // 0x1c
-    unsigned char Data20[0x10004];
-    void* Buffer10024;                             // 0x10024
-    // FAKEMATCH: the original is FMemCache::Exec (0x220440, this in EDI, arguments on the stack),
-    // which lists the state of every item for the DUMPCACHE command. This body is invented.
-    __declspec(noinline) UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar)
-    {
-        if (ParseCommand(&Cmd, GUnnamedCommand))
-        {
-            for (FCacheItem* Item = First; Item != Last; Item = Item->Next)
-                Ar.Log(Item->Name);
-            return 1;
+    if (ParseCommand(&Cmd, L"DUMPCACHE")) {
+        for (FCacheItem *Item = CacheItems; Item != LastItem; Item = Item->LinearNext) {
+            const TCHAR *State;
+            if (Item->Cost >= COST_INFINITE)
+                State = L"Locked";
+            else if (Item->Id == 0)
+                State = L"Empty";
+            else
+                State = Time - Item->Time >= 1 ? L"Stale" : L"Fresh";
+            Ar.Logf(L"%02X [%i]: %s", (BYTE)Item->Id, Item->LinearNext->Data - Item->Data, State);
         }
-        return 0;
+        return 1;
     }
-};
-extern FMemCache GCache;
+    return 0;
+}
 
 extern USubsystem* GPlatformInfo;        // retail 0x10c946cc
 

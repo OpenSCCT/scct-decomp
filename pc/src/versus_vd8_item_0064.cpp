@@ -10,6 +10,7 @@
 #include "versus_zone_visibility.h"
 #include "versus_malloc.h"
 #include "versus_core_memory.h"
+#include "versus_core_mem_cache.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -59,44 +60,6 @@ inline void *operator new(unsigned int Size, FMemStack &Mem)
 {
     return Mem.PushBytes(Size, DEFAULT_ALIGNMENT);
 }
-
-// ---------------------------------------------------------------------------
-// FMemCache (Core/UnCache.cpp)
-// ---------------------------------------------------------------------------
-class FMemCache
-{
-public:
-    class FCacheItem
-    {
-    public:
-        QWORD Id;
-        BYTE *Data;
-        _WORD Time;
-        BYTE Segment;
-        BYTE Extra;
-        INT Cost;
-        FCacheItem *LinearNext;
-        FCacheItem *LinearPrev;
-        FCacheItem *HashNext;
-
-        void Unlock()
-        {
-            Cost -= COST_INFINITE;
-        }
-    };
-
-    INT Initialized;
-    _WORD Time;
-    QWORD MruId;
-    FCacheItem *MruItem;
-    DWORD Unknown14[4];
-    FCacheItem *HashItems[HASH_COUNT];
-
-    static DWORD GHash(DWORD Val) { return (Val ^ (Val >> 12) ^ (Val >> 24)) & (HASH_COUNT - 1); }
-    __declspec(noinline) BYTE *Get(QWORD Id, FCacheItem *&Item, INT Alignment = DEFAULT_ALIGNMENT);
-};
-
-extern FMemCache GCache; // 0x10ca77f0
 
 // ---------------------------------------------------------------------------
 // Engine / Rendering structures

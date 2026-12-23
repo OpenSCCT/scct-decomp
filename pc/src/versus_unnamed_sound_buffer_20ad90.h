@@ -11,20 +11,6 @@
 
 extern "C" void *memset(void *Dest, int Value, unsigned int Count);
 
-struct DSBUFFERDESC {
-    DWORD         dwSize;
-    DWORD         dwFlags;
-    DWORD         dwBufferBytes;
-    DWORD         dwReserved;
-    WAVEFORMATEX *lpwfxFormat;
-    GUID          guid3DAlgorithm;
-};
-
-struct IDirectSound : public IUnknown {
-    virtual long __stdcall CreateSoundBuffer(const DSBUFFERDESC *Desc,
-                                             IDirectSoundBuffer **Buffer, IUnknown *Outer) = 0;
-};
-
 // The function at RVA 0x2087a0 has an empty body (unit versus-leaf-2087a0); this caller passes
 // it one argument. The name is a placeholder.
 void UnnamedDebugHook_2087a0(INT Unknown);

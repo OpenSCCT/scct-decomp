@@ -3,14 +3,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"
-
-
-struct FConvexVolume {
-    FPlane BoundingPlanes[32];
-    INT NumPlanes;
-
-    FConvexVolume() {}
-};
+#include "versus_core_convex_volume.h"
 
 class FRenderInterface {
 public:

@@ -6,6 +6,7 @@
 #include "versus_app_memzero.h"
 #include "versus_malloc.h"
 #include "versus_core_math.h"
+#include "versus_core_mesh_records.h"
 
 template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 
@@ -97,12 +98,6 @@ struct FMeshWedge {
         UV = Other.UV;
         return *this;
     }
-};
-
-// A face of the render mesh.
-struct FMeshFace {
-    _WORD iWedge[3];
-    _WORD MaterialIndex;
 };
 
 // A face of the full mesh, before any reduction.

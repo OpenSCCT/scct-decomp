@@ -7855,7 +7855,8 @@
       "src/versus_core_exec.h",
       "src/versus_core_archive.h",
       "src/versus_core_globals.h",
-      "src/versus_object_globals.h"
+      "src/versus_object_globals.h",
+      "src/versus_core_mem_cache.h"
     ],
     "rebuilt_symbol": "?ReleaseField34@UGameEngine@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -7871,7 +7872,7 @@
     },
     "match": {
       "bytes_sha256": "86bedc61aac13b1525829441fd1c79cb0609429e6a7cd312cdeea7976ae351c3",
-      "inputs_sha256": "fd119108b9b0b484311e18276c56508499ce1b0d95175900dbd400e0b0ec808c"
+      "inputs_sha256": "953e9ec7bc2ba3c2f447d58415b35c9eb52a82989a56639fff6cb8891340e0f4"
     }
   },
   {
@@ -7890,7 +7891,7 @@
     },
     "match": {
       "bytes_sha256": "b2ec7b8537233cd8a387186872493cbb13accf02acbe0d1e126812e6617e13b1",
-      "inputs_sha256": "a8fbccaf52b68f88f65e41836568f7fa7caff29460aabc6728a507fbf3d149d2"
+      "inputs_sha256": "6f6b9732d05809b705ea31bc174ba9b8cc12afd9afa9403dae441a7086987d2d"
     },
     "inputs": [
       "src/versus_vd4_item_0342.cpp",
@@ -7900,7 +7901,8 @@
       "src/versus_core_exec.h",
       "src/versus_core_archive.h",
       "src/versus_core_globals.h",
-      "src/versus_object_globals.h"
+      "src/versus_object_globals.h",
+      "src/versus_core_mem_cache.h"
     ],
     "rebuilt_symbol": "?Destroy@UGameEngine@@UAEXXZ",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_vd4_item_0342_70l.obj src/versus_vd4_item_0342.cpp",
@@ -7925,7 +7927,7 @@
         "va": 278230912,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GCache@@3UFMemCache@@A": {
+      "?GCache@@3VFMemCache@@A": {
         "va": 281704432,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -7937,7 +7939,7 @@
         "va": 281492464,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GCache@@3UFMemCache@@A+0x14": {
+      "?GCache@@3VFMemCache@@A+0x14": {
         "va": 281704452,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -7968,11 +7970,13 @@
         "?ConditionalRelease@UObject@@UAEXH@Z",
         "?Destroy@UObject@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
+        "?Exec@FMemCache@@QAEKPBGAAVFOutputDevice@@@Z",
         "?FArray_Remove@@YAXPAXHHH@Z",
-        "?FMemCache_Flush@@YGXPAUFMemCache@@_KKK@Z",
-        "?GCache@@3UFMemCache@@A",
+        "?FMemCache_Flush@@YGXPAVFMemCache@@_KKK@Z",
+        "?GCache@@3VFMemCache@@A",
         "?GCmdLine@@3PAGA",
         "?GExec@@3PAVFExec@@A",
+        "?GIsRunning@@3KA",
         "?GLogGate@@3KA",
         "?GLogOwner@@3PAUFUnnamedLogOwner@@A",
         "?GMalloc@@3PAVFMalloc@@A",
@@ -7983,7 +7987,6 @@
         "?GUnnamedLogParam@@3QBGB",
         "?GUnnamedSingleton_c8bbf8@@3PAVUnnamedSingleton_c8bbf8@@A",
         "?GUnnamedSubsystem_946cc@@3PAVUSubsystem@@A",
-        "?GIsRunning@@3KA",
         "?Printf@FString@@SA?AV1@PBGZZ",
         "?Serialize@UObject@@QAEXAAVFArchive@@@Z",
         "?StaticExec@UObject@@SAKPBGAAVFOutputDevice@@@Z",
@@ -8025,8 +8028,8 @@
         "__imp__wcslen",
         "__purecall"
       ],
-      "rebuilt_offset": 1792,
-      "rebuilt_address": 268440320,
+      "rebuilt_offset": 1824,
+      "rebuilt_address": 268440352,
       "fields": [
         [
           11,
@@ -8056,12 +8059,12 @@
         [
           49,
           "abs",
-          "?GCache@@3UFMemCache@@A"
+          "?GCache@@3VFMemCache@@A"
         ],
         [
           56,
           "abs",
-          "?GCache@@3UFMemCache@@A"
+          "?GCache@@3VFMemCache@@A"
         ],
         [
           61,
@@ -8076,7 +8079,7 @@
         [
           72,
           "abs",
-          "?GCache@@3UFMemCache@@A+0x14"
+          "?GCache@@3VFMemCache@@A+0x14"
         ],
         [
           84,
@@ -8091,7 +8094,7 @@
         [
           101,
           "abs",
-          "?GCache@@3UFMemCache@@A"
+          "?GCache@@3VFMemCache@@A"
         ],
         [
           106,
@@ -8120,19 +8123,19 @@
         ]
       ],
       "symbols": {
-        "?GUnnamedEngineList@@3UFObjectArray@@A": 268441231,
-        "?RemoveItem@FObjectArray@@QAEHABQAVUObject@@@Z": 268440144,
-        "?UnnamedShutdown_33390@@YAXXZ": 268441246,
-        "?GUnnamedGlobal_c8bbe0@@3UFUnnamedGlobal_c8bbe0@@A": 268441232,
-        "?Cleanup@FUnnamedGlobal_c8bbe0@@QAEXXZ": 268440208,
-        "?GCache@@3UFMemCache@@A": 268441223,
+        "?GUnnamedEngineList@@3UFObjectArray@@A": 268441249,
+        "?RemoveItem@FObjectArray@@QAEHABQAVUObject@@@Z": 268440176,
+        "?UnnamedShutdown_33390@@YAXXZ": 268441263,
+        "?GUnnamedGlobal_c8bbe0@@3UFUnnamedGlobal_c8bbe0@@A": 268441250,
+        "?Cleanup@FUnnamedGlobal_c8bbe0@@QAEXXZ": 268440240,
+        "?GCache@@3VFMemCache@@A": 268441240,
         "?Exit@FMemCache@@QAEXXZ": 268440032,
-        "?GMalloc@@3PAVFMalloc@@A": 268441228,
-        "?GCache@@3UFMemCache@@A+0x14": 268441243,
-        "?GLogOwner@@3PAUFUnnamedLogOwner@@A+0x24": 268506795,
-        "?GUnnamedSingleton_c8bbf8@@3PAVUnnamedSingleton_c8bbf8@@A": 268441234,
-        "??1UnnamedSingleton_c8bbf8@@QAE@XZ": 268440240,
-        "?Destroy@UObject@@UAEXXZ": 268441219
+        "?GMalloc@@3PAVFMalloc@@A": 268441246,
+        "?GCache@@3VFMemCache@@A+0x14": 268441260,
+        "?GLogOwner@@3PAUFUnnamedLogOwner@@A+0x24": 268506812,
+        "?GUnnamedSingleton_c8bbf8@@3PAVUnnamedSingleton_c8bbf8@@A": 268441252,
+        "??1UnnamedSingleton_c8bbf8@@QAE@XZ": 268440272,
+        "?Destroy@UObject@@UAEXXZ": 268441235
       }
     }
   },
@@ -8148,7 +8151,8 @@
       "src/versus_core_exec.h",
       "src/versus_core_archive.h",
       "src/versus_core_globals.h",
-      "src/versus_object_globals.h"
+      "src/versus_object_globals.h",
+      "src/versus_core_mem_cache.h"
     ],
     "rebuilt_symbol": "?Flush@UGameEngine@@UAEXK@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -8156,11 +8160,11 @@
     "identification": "Engine virtual function; Serialize and Flush are the engine's names for the slot and role, ReleaseField34 is a placeholder.",
     "coff_alignment": 16,
     "link_bindings": {
-      "?GCache@@3UFMemCache@@A": {
+      "?GCache@@3VFMemCache@@A": {
         "va": 281704432,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?FMemCache_Flush@@YGXPAUFMemCache@@_KKK@Z": {
+      "?FMemCache_Flush@@YGXPAVFMemCache@@_KKK@Z": {
         "va": 280100816,
         "basis": "Retail operand at the same position of the complete function."
       }
@@ -8174,7 +8178,7 @@
     },
     "match": {
       "bytes_sha256": "be788944f74950274bdd30ee643498000e138a79cb3e9ccedbc550caf7a5bb97",
-      "inputs_sha256": "32f111aa7b27c901478c65297f3a84310fd55a85e3262462611be32c064620d9"
+      "inputs_sha256": "3f160e0b8fc1d8bfdddc0fe3803c752b54ab978712c164ae4b70cbeac6379a47"
     }
   },
   {
@@ -8284,7 +8288,8 @@
       "src/versus_core_exec.h",
       "src/versus_core_archive.h",
       "src/versus_core_globals.h",
-      "src/versus_object_globals.h"
+      "src/versus_object_globals.h",
+      "src/versus_core_mem_cache.h"
     ],
     "rebuilt_symbol": "?Serialize@UGameEngine@@QAEXAAVFArchive@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -8306,7 +8311,7 @@
     },
     "match": {
       "bytes_sha256": "15cdadae286c0c2120c707dd3c623fce01dc6746cf9320da6e8b6c77259a5fc5",
-      "inputs_sha256": "11103526edeac83bf12c769e3331bc4aa90d0e695f2f1ecf2ab37e971a471992"
+      "inputs_sha256": "0f0d123d07c09c1a0838954c72a4330791bab255cd2c8e89afc50775e096d088"
     }
   },
   {
@@ -8322,7 +8327,8 @@
       "src/versus_core_archive.h",
       "src/versus_core_globals.h",
       "src/versus_object_globals.h",
-      "src/versus_engine_globals.h"
+      "src/versus_engine_globals.h",
+      "src/versus_core_mem_cache.h"
     ],
     "rebuilt_symbol": "?Exec@UGameEngine@@UAEKPBGAAVFOutputDevice@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -8341,7 +8347,7 @@
         "va": 277973216,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GCache@@3UFMemCache@@A": {
+      "?GCache@@3VFMemCache@@A": {
         "va": 281704432,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -8410,7 +8416,7 @@
         "?Destroy@UObject@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
         "?Flush@UGameEngine@@UAEXK@Z",
-        "?GCache@@3UFMemCache@@A",
+        "?GCache@@3VFMemCache@@A",
         "?GCmdLine@@3PAGA",
         "?GExec@@3PAVFExec@@A",
         "?GLogGate@@3KA",
@@ -8422,6 +8428,7 @@
         "?GUnnamedCommand@@3QBGB",
         "?GUnnamedLogParam@@3QBGB",
         "?Key@UGameEngine@@UAEKPAVUViewport@@HH@Z",
+        "?Logf@FOutputDevice@@QAAXPBGZZ",
         "?Printf@FString@@SA?AV1@PBGZZ",
         "?StaticExec@UObject@@SAKPBGAAVFOutputDevice@@@Z",
         "?TEXT_FLUSH@@3QBGB",
@@ -8461,8 +8468,8 @@
         "__imp__wcslen",
         "__purecall"
       ],
-      "rebuilt_offset": 1584,
-      "rebuilt_address": 268440112,
+      "rebuilt_offset": 1664,
+      "rebuilt_address": 268440192,
       "fields": [
         [
           3,
@@ -8482,7 +8489,7 @@
         [
           89,
           "abs",
-          "?GCache@@3UFMemCache@@A"
+          "?GCache@@3VFMemCache@@A"
         ],
         [
           94,
@@ -8556,22 +8563,22 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?Exec@UGameEngine@@UAEKPBGAAVFOutputDevice@@@Z": 268440888,
-        "?GPlatformInfo@@3PAVUSubsystem@@A": 268440830,
-        "?StaticExec@UObject@@SAKPBGAAVFOutputDevice@@@Z": 268440836,
-        "?GCache@@3UFMemCache@@A": 268440823,
+        "__ehhandler$?Exec@UGameEngine@@UAEKPBGAAVFOutputDevice@@@Z": 268440968,
+        "?GPlatformInfo@@3PAVUSubsystem@@A": 268440910,
+        "?StaticExec@UObject@@SAKPBGAAVFOutputDevice@@@Z": 268440917,
+        "?GCache@@3VFMemCache@@A": 268440903,
         "?Exec@FMemCache@@QAEKPBGAAVFOutputDevice@@@Z": 268439984,
-        "?GExec@@3PAVFExec@@A": 268440825,
-        "?GStatGraph@@3PAVFStatGraph@@A": 268440831,
-        "?Exec@FStatGraph@@QAEKPBGAAVFOutputDevice@@@Z": 268440064,
-        "?TEXT_VER@@3QBGB": 268447744,
+        "?GExec@@3PAVFExec@@A": 268440905,
+        "?GStatGraph@@3PAVFStatGraph@@A": 268440911,
+        "?Exec@FStatGraph@@QAEKPBGAAVFOutputDevice@@@Z": 268440144,
+        "?TEXT_VER@@3QBGB": 268447844,
         "?ParseCommand@@YAKPAPBGPBG@Z": 268439808,
-        "?TEXT_VerFormat@@3QBGB": 268447752,
-        "?Printf@FString@@SA?AV1@PBGZZ": 268440835,
+        "?TEXT_VerFormat@@3QBGB": 268447852,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268440916,
         "?Log@FOutputDevice@@QAEXABVFString@@@Z": 268439712,
-        "??1FString@@QAE@XZ": 268440816,
-        "?TEXT_FLUSH@@3QBGB": 268447768,
-        "?TEXT_FlushedEngineCaches@@3QBGB": 268447780,
+        "??1FString@@QAE@XZ": 268440896,
+        "?TEXT_FLUSH@@3QBGB": 268447868,
+        "?TEXT_FlushedEngineCaches@@3QBGB": 268447880,
         "?Log@FOutputDevice@@QAEXPBG@Z": 268439632
       }
     },
@@ -8587,7 +8594,7 @@
     },
     "match": {
       "bytes_sha256": "d1abf60ae1fcd0eb0d80fc4cc081764472045b3206bd2e9b9d7561d9bac037a3",
-      "inputs_sha256": "66b4ae3e01bfbbe3698d3693cab7ea65cb1b08c40df2f0fc57e25f0bd9340eee"
+      "inputs_sha256": "68c1a1c42fd18715c863385819f62f7c77807706f5d031a9d3565433a525d340"
     }
   },
   {
@@ -8598,7 +8605,7 @@
     "identification": "Complete Versus function at RVA 0x96e80. No direct call reaches it; its address is stored in the retail .rdata section at RVA 0x304260 (a virtual method or function table).",
     "match": {
       "bytes_sha256": "02006d02140c935576248a77597bcb8faad6fd3584994c1da83082a4bfd0eb7e",
-      "inputs_sha256": "e0e24d3cfa4d07a791e1897be90dad5a3ca9e2f0bd42e84f83dac076620549eb"
+      "inputs_sha256": "c3279e78071760b2e6677a07062e3f2545035492ce5ccaf08cb40be23c91043c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -8617,7 +8624,8 @@
       "src/versus_core_exec.h",
       "src/versus_core_archive.h",
       "src/versus_core_globals.h",
-      "src/versus_object_globals.h"
+      "src/versus_object_globals.h",
+      "src/versus_core_mem_cache.h"
     ],
     "rebuilt_symbol": "?Key@UGameEngine@@UAEKPAVUViewport@@HH@Z",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_vd4_item_0342_70lgx.obj src/versus_vd4_item_0342.cpp",
@@ -8641,11 +8649,13 @@
         "?ConditionalRelease@UObject@@UAEXH@Z",
         "?Destroy@UObject@@UAEXXZ",
         "?Escape@@YAXPAX@Z",
+        "?Exec@FMemCache@@QAEKPBGAAVFOutputDevice@@@Z",
         "?FArray_Remove@@YAXPAXHHH@Z",
-        "?FMemCache_Flush@@YGXPAUFMemCache@@_KKK@Z",
-        "?GCache@@3UFMemCache@@A",
+        "?FMemCache_Flush@@YGXPAVFMemCache@@_KKK@Z",
+        "?GCache@@3VFMemCache@@A",
         "?GCmdLine@@3PAGA",
         "?GExec@@3PAVFExec@@A",
+        "?GIsRunning@@3KA",
         "?GLogGate@@3KA",
         "?GLogOwner@@3PAUFUnnamedLogOwner@@A",
         "?GMalloc@@3PAVFMalloc@@A",
@@ -8656,7 +8666,6 @@
         "?GUnnamedLogParam@@3QBGB",
         "?GUnnamedSingleton_c8bbf8@@3PAVUnnamedSingleton_c8bbf8@@A",
         "?GUnnamedSubsystem_946cc@@3PAVUSubsystem@@A",
-        "?GIsRunning@@3KA",
         "?Printf@FString@@SA?AV1@PBGZZ",
         "?Serialize@UObject@@QAEXAAVFArchive@@@Z",
         "?StaticExec@UObject@@SAKPBGAAVFOutputDevice@@@Z",
@@ -8700,8 +8709,8 @@
         "__imp__wcslen",
         "__purecall"
       ],
-      "rebuilt_offset": 2464,
-      "rebuilt_address": 268440992,
+      "rebuilt_offset": 2448,
+      "rebuilt_address": 268440976,
       "fields": [
         [
           1,
@@ -8715,7 +8724,7 @@
         ]
       ],
       "symbols": {
-        "?GIsRunning@@3KA": 268441380,
+        "?GIsRunning@@3KA": 268441355,
         "?MasterProcessKeyType@UInteractionMaster@@QAEKHH@Z": 268439984
       }
     }

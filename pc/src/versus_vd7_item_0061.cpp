@@ -10,6 +10,7 @@
 #include "versus_malloc.h"
 #include "versus_core_globals.h"
 #include "versus_core_math.h"
+#include "versus_core_convex_volume.h"
 
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(tan)
@@ -21,16 +22,6 @@ enum EOutcode
 {
     OUTCODE_Inside  = 1,
     OUTCODE_Outside = 2,
-};
-
-class FConvexVolume
-{
-public:
-    FPlane BoundingPlanes[32];
-    INT NumPlanes;
-
-    BYTE SphereCheck(const FSphere &Sphere) const;
-    BYTE BoxCheck(const FVector &Origin, const FVector &Extent) const;
 };
 
 // RVA 0x135ac0: Destructor for unnamed scene allocation struct (neutral name;
@@ -295,8 +286,6 @@ UBOOL __fastcall Driver_135b80(const FSphere *S, const FZoneVisibility *Zones)
     if (!S) Escape(&GIsSSE);
     return Zones->FilterSphere(*S);
 }
-
-
 
 FLOAT Driver_135c10(const FDynamicActor *DynActor, const FVector *Pt)
 {

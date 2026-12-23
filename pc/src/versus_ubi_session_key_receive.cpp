@@ -40,7 +40,7 @@ void clConnectElem::HandleKeyMessage( const clDataList* Data )
 // clConnectElem::HandleSessionKey: takes the session key the other end made.
 void clConnectElem::HandleSessionKey( const clDataList* Data )
 {
-    clDataList Unused;
+    clDataList Unused;   // NOTE: original constructs this and never uses it
     int Step = 0;
     unsigned InputSize;
 

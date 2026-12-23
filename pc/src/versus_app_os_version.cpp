@@ -8,18 +8,7 @@ enum { VER_PLATFORM_WIN32_WINDOWS = 1, VER_PLATFORM_WIN32_NT = 2 };
 
 extern "C" __declspec(dllimport) INT __stdcall GetVersionExW(OSVERSIONINFOW *VersionInformation);
 
-enum EWindowsVersion {
-    WINVER_95 = 0,
-    WINVER_98 = 1,
-    WINVER_2000 = 3,
-    WINVER_XP = 4,
-    WINVER_NT = 5,
-    WINVER_Unknown = 0xff
-};
-
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-
-extern EWindowsVersion GWindowsVersion;
 
 // Writes the name of the Windows version. The function's name is invented.
 void appGetWindowsVersion()

@@ -3,14 +3,7 @@
 // The class name is that of versus_convex_volume_archive.cpp, invented.
 #include "versus_texture_layout.h"
 #include "versus_core_math.h"
-
-struct FConvexVolumeFace {
-    FConvexVolumeFace();
-    ~FConvexVolumeFace();
-
-    FQuat Plane;
-    TArray<FVector> Points;             // +0x10
-};
+#include "versus_core_convex_volume_face.h"
 
 // FConvexVolumeFace::~FConvexVolumeFace
 FConvexVolumeFace::~FConvexVolumeFace()

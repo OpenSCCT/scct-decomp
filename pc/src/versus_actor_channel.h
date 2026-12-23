@@ -13,6 +13,7 @@
 #include "versus_core_names.h"
 #include "versus_core_feedback_context.h"
 #include "versus_core_math.h"
+#include "versus_core_rep_record.h"
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
@@ -309,12 +310,6 @@ public:
 struct FStateFrame : public FFrame {
     BYTE    unk_14[0x4];
     UState *StateNode;          // 0x18
-};
-
-// One replicated property or element of a class.
-struct FRepRecord {
-    UProperty *Property;
-    INT        Index;
 };
 
 class UClass : public UState {

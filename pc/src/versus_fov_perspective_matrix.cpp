@@ -2,17 +2,12 @@
 #define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "versus_build.h"
 #include "unreal_types.h"
-#include "versus_core_math.h"
+#include "versus_core_perspective_matrix.h"
 
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(tan)
 
 inline FLOAT appTan(FLOAT Value) { return (FLOAT)tan(Value); }
-
-struct FPerspectiveMatrix : public FMatrix {
-    FPerspectiveMatrix(FLOAT FOVX, FLOAT FOVY, FLOAT MultFOVX, FLOAT MultFOVY, FLOAT MinZ,
-                       FLOAT MaxZ);
-};
 
 // FMatrix::FMatrix: context for the link, matched elsewhere. As an inline function it is compiled
 // after its callers, which then load what they need again after the call as retail does.

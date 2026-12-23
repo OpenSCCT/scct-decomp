@@ -27,6 +27,8 @@ extern "C" {
 __declspec(dllimport) HANDLE __stdcall CreateThread(void *Attributes, DWORD StackSize,
                                                     DWORD(__stdcall *Start)(void *),
                                                     void *Parameter, DWORD Flags, DWORD *Id);
+__declspec(dllimport) HANDLE __stdcall CreateEventW(void *Attributes, int ManualReset,
+                                                    int InitialState, const TCHAR *Name);
 __declspec(dllimport) int __stdcall SetThreadPriority(HANDLE Thread, int Priority);
 __declspec(dllimport) int __stdcall SetEvent(HANDLE Event);
 __declspec(dllimport) int __stdcall CloseHandle(HANDLE Object);
@@ -35,10 +37,6 @@ __declspec(dllimport) DWORD __stdcall WaitForMultipleObjects(DWORD Count, const 
                                                              int WaitAll, DWORD Milliseconds);
 __declspec(dllimport) void __stdcall Sleep(DWORD Milliseconds);
 }
-
-// The Unicode layer's pointer to CreateEventW.
-extern "C" HANDLE(__stdcall *slot_CreateEventW)(void *Attributes, int ManualReset,
-                                                int InitialState, const TCHAR *Name);
 
 struct DSCBUFFERDESC {
     DWORD         dwSize;

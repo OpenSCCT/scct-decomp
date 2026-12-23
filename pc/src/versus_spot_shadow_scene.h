@@ -17,6 +17,7 @@ enum { INDEX_NONE = -1 };
 #include "versus_core_memory.h"
 #include "versus_scene_list.h"
 #include "versus_core_math.h"
+#include "versus_core_view_frustum.h"
 
 // Retail expands this at every use in 0x137f70, also at the rarely reached ones.
 __forceinline void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT Align = 8)
@@ -79,14 +80,6 @@ struct FPointRegion {
 };
 
 extern FMatrix GIdentityMatrix;
-
-// The same structure as in versus_view_frustum.h.
-struct FViewFrustum {
-    FVector Vertices[8];
-    FPlane Planes[6];
-
-    UBOOL SphereCheck(const FSphere &Sphere) const;
-};
 
 class AActor;
 class FRenderInterface;
@@ -166,7 +159,6 @@ public:
 class FSpotShadowLight : public FDynamicLight {
 public:
     FViewFrustum Frustum;             // 0x50
-    BYTE unk_110[0x120 - 0x110];
     FMatrix WorldToCamera;            // 0x120
     FMatrix CameraToScreen;           // 0x160
     BYTE unk_1a0[0x280 - 0x1a0];

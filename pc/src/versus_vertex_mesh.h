@@ -9,7 +9,8 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
-#include "versus_core_math.h"
+#include "versus_core_stream_vertex.h"
+#include "versus_core_mesh_records.h"
 
 typedef unsigned int size_t;
 
@@ -78,20 +79,6 @@ struct FMeshVert {
 // One corner of a triangle.
 struct FMeshWedge {
     _WORD VertexIndex;
-    FLOAT U;
-    FLOAT V;
-};
-
-// One triangle: three wedges and a material.
-struct FMeshFace {
-    _WORD WedgeIndex[3];
-    _WORD MaterialIndex;
-};
-
-// One vertex of a vertex stream.
-struct FStreamVertex {
-    FVector Position;
-    FVector Normal;
     FLOAT U;
     FLOAT V;
 };

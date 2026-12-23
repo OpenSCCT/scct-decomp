@@ -10,6 +10,7 @@
 #include "versus_app_memzero.h"
 #include "versus_malloc.h"
 #include "versus_core_math.h"
+#include "versus_core_mesh_records.h"
 
 template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
@@ -103,11 +104,6 @@ struct FVertexInfluence {
 struct FMeshWedge {
     _WORD iVertex;
     FLOAT U, V;
-};
-
-struct FMeshFace {
-    _WORD iWedge[3];
-    _WORD MaterialIndex;
 };
 
 struct FStaticLODModel {

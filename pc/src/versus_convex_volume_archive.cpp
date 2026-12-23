@@ -1,14 +1,6 @@
 // versus_convex_volume_archive.cpp -- the archive of a convex volume
 #include "versus_skeletal_archive_types.h"
-
-// One side of the volume: its plane and its corners. Name invented.
-struct FConvexVolumeFace {
-    FConvexVolumeFace();                                    // RVA 0x10c150
-    ~FConvexVolumeFace();                                   // RVA 0x10c140
-
-    FQuat Plane;
-    TArray<FVector> Points;
-};
+#include "versus_core_convex_volume_face.h"
 
 template <> FArchive &operator<<(FArchive &Ar, TArray<FVector> &Array);     // RVA 0x86bb0
 
@@ -37,7 +29,6 @@ void UConvexVolume::Serialize(FArchive &Ar)
     UPrimitive::Serialize(Ar);
     Ar << Faces << Planes << VolumeBox;
 }
-
 
 // The serializer of the array of faces.
 #include "versus_element_array_archive.inl"

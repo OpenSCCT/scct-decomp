@@ -4,17 +4,12 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_clipping_planes.h"
-#include "versus_core_math.h"
+#include "versus_core_perspective_matrix.h"
 
 class UViewport;
 class FRenderInterface;
 
 #define PI (3.1415926535897932)
-
-struct FPerspectiveMatrix : public FMatrix {
-    FPerspectiveMatrix(FLOAT FOVX, FLOAT FOVY, FLOAT MultFOVX, FLOAT MultFOVY, FLOAT MinZ,
-                       FLOAT MaxZ);
-};
 
 class FRenderTarget {
 public:

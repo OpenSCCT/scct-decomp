@@ -5,7 +5,7 @@
 #include "versus_core_math.h"
 #include "versus_core_names.h"
 
-class UObject;
+class UMaterial;
 
 struct FStaticMeshUV {
     FLOAT U, V;
@@ -13,13 +13,15 @@ struct FStaticMeshUV {
 
 // Legacy packages store a material reference and flags in the final eight bytes of each triangle.
 struct FStaticMeshTriangle {
+    FStaticMeshTriangle() {}
+
     FVector Vertices[3];          // 0x00
     FStaticMeshUV UVs[3][8];      // 0x24
     FColor Colors[3];             // 0xe4
     INT MaterialIndex;            // 0xf0
     INT SmoothingMask;            // 0xf4
     INT NumUVs;                   // 0xf8
-    UObject *LegacyMaterial;      // 0xfc
+    UMaterial *LegacyMaterial;    // 0xfc
     DWORD LegacyPolyFlags;        // 0x100
 };
 

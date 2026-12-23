@@ -3,7 +3,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_math.h"
-
+#include "versus_static_mesh_triangle.h"
 
 class FMalloc;
 
@@ -47,24 +47,7 @@ public:
     virtual void Unload();
 };
 
-struct FStaticMeshUV {
-    FLOAT U, V;
-};
-
 class UMaterial;
-
-struct FStaticMeshTriangle {
-    FStaticMeshTriangle() {}
-
-    FVector       Vertices[3];
-    FStaticMeshUV UVs[3][8];
-    FColor        Colors[3];
-    INT           MaterialIndex;
-    DWORD         SmoothingMask;
-    INT           NumUVs;
-    UMaterial    *LegacyMaterial; // 0xfc
-    DWORD         unk_100;
-};
 
 struct FStaticMeshSection {
     UMaterial *LegacyMaterial;

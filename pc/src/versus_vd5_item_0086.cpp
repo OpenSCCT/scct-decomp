@@ -4,6 +4,8 @@
 // which UPolys sets to itself. Its deleting destructor (0xab800) and member
 // destructor (0xab830) follow it in retail. LTCG gives it the this-on-the-stack
 // convention, as its InternalConstructor calls it.
+#include "versus_core_math.h"
+#include "versus_poly.h"
 typedef int INT;
 typedef unsigned int size_t;
 
@@ -47,8 +49,6 @@ public:
     TTransArray(UObject *InOwner, INT InNum = 0) : TArray<T>(InNum), Owner(InOwner) {}
     UObject *Owner;
 };
-
-class FPoly { public: INT unk_0[0x5c]; };
 
 class UPolys : public UObject
 {

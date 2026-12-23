@@ -4,12 +4,11 @@
 // eight children (new[]-allocated, so the count sits at Children[-4]).
 #include "versus_build.h"
 #include "versus_malloc.h"
-
+#include "versus_core_math.h"
 
 inline void operator delete[](void *Ptr) { GMalloc->Free(Ptr); }
 
-struct FVec3 { FLOAT X, Y, Z; };
-struct FBoxMinMax { FVec3 Min; FVec3 Max; };
+struct FBoxMinMax { FVector Min; FVector Max; };
 struct FCube { FLOAT X, Y, Z, W; };
 
 extern FLOAT OctreeChildScale_118170; // constant at 0x10c10a10 (0.5)

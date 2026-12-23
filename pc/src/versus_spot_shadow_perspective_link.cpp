@@ -2,7 +2,7 @@
 // the functions it
 // calls, with bodies that give them the retail register conventions
 #define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
-#include "versus_core_math.h"
+#include "versus_core_perspective_matrix.h"
 
 #include "versus_spot_shadow_setup.h"
 #include "versus_clipping_planes.h"
@@ -18,10 +18,6 @@ inline FLOAT appTan(FLOAT X) { return (FLOAT)tan(X); }
 
 #define min(a, b) (((a) < (b)) ? (a) : (b))
 #define max(a, b) (((a) > (b)) ? (a) : (b))
-
-struct FPerspectiveMatrix : public FMatrix {
-    FPerspectiveMatrix(FLOAT HalfFOV, FLOAT Width, FLOAT Height, FLOAT MinZ, FLOAT MaxZ);
-};
 
 class UViewport {
 public:

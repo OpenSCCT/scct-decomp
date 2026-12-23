@@ -15,13 +15,10 @@ inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Source) { return wcscpy(Dest, Source); }
 inline TCHAR *appStrchr(const TCHAR *Text, INT Character) { return wcschr(Text, Character); }
 
-// The function's own buffer, declared outside it so that the link names it.
-extern TCHAR BaseDirResult[256];
-
 // appBaseDir: the folder the program was started from, with its trailing separator.
 const TCHAR *appBaseDir()
 {
-    TCHAR *const Result = BaseDirResult;
+    static TCHAR Result[256] = L"";
     if (!Result[0]) {
         GetModuleFileNameW(hInstance, Result, 256);
         INT i;

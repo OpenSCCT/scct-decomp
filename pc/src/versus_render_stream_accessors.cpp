@@ -63,7 +63,7 @@ public:
     unsigned __int64 CacheId;
 };
 
-struct FStreamVertex {
+struct FTrailVertex {
     FVector Position;
     DWORD Color;
     FLOAT U, V;
@@ -72,7 +72,7 @@ struct FStreamVertex {
 // A stream that owns its trail vertices (vtable 0x10c04908).
 class FTrailVertexStreamBase : public FVertexStream {
 public:
-    TArray<FStreamVertex> Vertices;
+    TArray<FTrailVertex> Vertices;
     unsigned __int64 CacheId;
 };
 
@@ -117,7 +117,7 @@ class FRainVertexStream : public FVertexStream {
 public:
     virtual INT GetSize();
 
-    TArray<FStreamVertex> Vertices;
+    TArray<FTrailVertex> Vertices;
     unsigned __int64 CacheId;
 };
 
@@ -193,7 +193,7 @@ unsigned __int64 FSpriteVertexStream::GetCacheId()
 // FTrailVertexStream::GetSize
 INT FTrailVertexStream::GetSize()
 {
-    return NumVertices * sizeof(FStreamVertex);
+    return NumVertices * sizeof(FTrailVertex);
 }
 
 // FTrailIndexBuffer::GetSize
@@ -217,7 +217,7 @@ INT FStaticMeshUVStream::GetSize()
 // FRainVertexStream::GetSize
 INT FRainVertexStream::GetSize()
 {
-    return Vertices.Num() * sizeof(FStreamVertex);
+    return Vertices.Num() * sizeof(FTrailVertex);
 }
 
 // FModelVertexStream::GetSize

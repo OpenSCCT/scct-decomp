@@ -6,7 +6,6 @@
 #ifndef VERSUS_UNIAUDIO_START_SCENE_H
 #define VERSUS_UNIAUDIO_START_SCENE_H
 
-
 #include "versus_build.h"
 #include "versus_uniaudio_start_math.h"
 #include "versus_unreal_object.h"
@@ -304,15 +303,6 @@ struct FSoundSequence {
 };
 #pragma pack(pop)
 
-struct IDirectSound : public IUnknown {
-    virtual HRESULT __stdcall CreateSoundBuffer(const void *Description,
-                                                IDirectSoundBuffer **Buffer, IUnknown *Outer) = 0;
-    virtual HRESULT __stdcall GetCaps(void *Caps) = 0;
-    virtual HRESULT __stdcall DuplicateSoundBuffer(IDirectSoundBuffer *Original,
-                                                   IDirectSoundBuffer **Duplicate) = 0;
-    virtual HRESULT __stdcall SetCooperativeLevel(void *Window, DWORD Level) = 0;
-};
-
 struct IDirectSound3DBuffer : public IUnknown {
     virtual HRESULT __stdcall GetAllParameters(void *Parameters) = 0;
     virtual HRESULT __stdcall GetConeAngles(DWORD *Inside, DWORD *Outside) = 0;
@@ -448,7 +438,6 @@ struct FSoundStream {
     void               *unk_20;
     INT                 Frequency;      // +0x24
 };
-
 
 // Whether one remote player's voice is wanted and has a channel.
 struct FChatterState {

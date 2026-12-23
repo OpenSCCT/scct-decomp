@@ -57,7 +57,7 @@ void UVertMeshInstance::Render(FDynamicActor *DynamicActor, FSceneNode *SceneNod
                 if (Mesh->FaceLevel(FaceIndex) <= NumVerts) {
                     FMeshFace Face = Mesh->Faces(FaceIndex);
                     for (INT k = 0; k < 3; k++) {
-                        INT Wedge = Face.WedgeIndex[2 - k];
+                        INT Wedge = Face.iWedge[2 - k];
                         INT Vertex;
                         while ((Vertex = Mesh->Wedges(Wedge).VertexIndex) >= NumVerts)
                             Wedge = Mesh->CollapseWedgeThus(Wedge);

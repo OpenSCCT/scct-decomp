@@ -8,6 +8,7 @@
 #include "versus_mem_stack.h"
 #include "versus_scene_list.h"
 #include "versus_core_names.h"
+#include "versus_core_mem_cache.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -119,37 +120,6 @@ public:
     T &operator()(INT i) { return ((T *)Data)[i]; }
     const T &operator()(INT i) const { return ((const T *)Data)[i]; }
 };
-
-// The cache of variable-size blocks that the render data lives in.
-class FMemCache {
-public:
-    enum { COST_INFINITE = 0x1000000 };
-
-    struct FCacheItem {
-        QWORD Id;
-        BYTE *Data;
-        _WORD Time;
-        BYTE Segment;
-        BYTE Extra;
-        INT Cost;
-        FCacheItem *LinearNext;
-        FCacheItem *LinearPrev;
-        FCacheItem *HashNext;
-
-        void Unlock() { Cost -= COST_INFINITE; }
-    };
-
-    BYTE *Get(QWORD Id, FCacheItem *&Item, INT Alignment);
-    BYTE *Create(QWORD Id, FCacheItem *&Item, INT CreateSize, INT Alignment, INT SafetyPad);
-
-    INT Initialized;
-    INT Time;
-    QWORD MruId;
-    FCacheItem *MruItem;
-    BYTE unk_14[0x10];
-    FCacheItem *HashItems[16384];
-};
-extern FMemCache GCache;
 
 inline QWORD MakeCacheID(DWORD Base, DWORD Index) { return (QWORD)Index * 256 + Base; }
 

@@ -1,4 +1,4 @@
-// versus_directsound_buffer.h -- the DirectSound interface of a sound buffer
+// versus_directsound_buffer.h -- the DirectSound interfaces of the device and of a sound buffer
 #ifndef VERSUS_DIRECTSOUND_BUFFER_H
 #define VERSUS_DIRECTSOUND_BUFFER_H
 
@@ -26,6 +26,26 @@ struct IDirectSoundBuffer : public IUnknown {
     virtual HRESULT __stdcall Unlock(void *First, DWORD FirstBytes, void *Second,
                                      DWORD SecondBytes) = 0;
     virtual HRESULT __stdcall Restore() = 0;
+};
+
+struct WAVEFORMATEX;
+
+struct DSBUFFERDESC {
+    DWORD         dwSize;
+    DWORD         dwFlags;
+    DWORD         dwBufferBytes;
+    DWORD         dwReserved;
+    WAVEFORMATEX *lpwfxFormat;
+    GUID          guid3DAlgorithm;
+};
+
+struct IDirectSound : public IUnknown {
+    virtual HRESULT __stdcall CreateSoundBuffer(const DSBUFFERDESC *Description,
+                                                IDirectSoundBuffer **Buffer, IUnknown *Outer) = 0;
+    virtual HRESULT __stdcall GetCaps(void *Caps) = 0;
+    virtual HRESULT __stdcall DuplicateSoundBuffer(IDirectSoundBuffer *Original,
+                                                   IDirectSoundBuffer **Duplicate) = 0;
+    virtual HRESULT __stdcall SetCooperativeLevel(void *Window, DWORD Level) = 0;
 };
 
 #endif

@@ -16,6 +16,7 @@
 #include "versus_sound_globals.h"
 #include "versus_directsound_buffer.h"
 #include "versus_ds_audio_voice.h"
+#include "versus_sound_request.h"
 
 extern "C" double sqrt(double X);
 
@@ -167,7 +168,6 @@ public:
         }
     }
 };
-
 
 template<class T> class TSArray : public FSArray {
 public:
@@ -471,15 +471,6 @@ struct FSoundSequence {
 };
 #pragma pack(pop)
 
-struct IDirectSound : public IUnknown {
-    virtual HRESULT __stdcall CreateSoundBuffer(const void *Description,
-                                                IDirectSoundBuffer **Buffer, IUnknown *Outer) = 0;
-    virtual HRESULT __stdcall GetCaps(void *Caps) = 0;
-    virtual HRESULT __stdcall DuplicateSoundBuffer(IDirectSoundBuffer *Original,
-                                                   IDirectSoundBuffer **Duplicate) = 0;
-    virtual HRESULT __stdcall SetCooperativeLevel(void *Window, DWORD Level) = 0;
-};
-
 struct IDirectSound3DBuffer : public IUnknown {
     virtual HRESULT __stdcall GetAllParameters(void *Parameters) = 0;
     virtual HRESULT __stdcall GetConeAngles(DWORD *Inside, DWORD *Outside) = 0;
@@ -612,7 +603,6 @@ struct FSoundStream {
     void               *unk_20;
     INT                 Frequency;      // +0x24
 };
-
 
 // Whether one remote player's voice is wanted and has a channel.
 struct FChatterState {
@@ -821,14 +811,6 @@ public:
     virtual void VirtualSlot67();
     virtual void Mute();                                            // slot 68, invented name
     virtual void FadeOut();                                         // slot 69, invented name
-};
-
-// One sound that asks for a source: 0x10 bytes.
-struct FSoundRequest {
-    AActor *Actor;
-    FLOAT   Priority;                   // +0x4
-    DWORD   Flags;                      // +0x8, SOURCE_ values
-    INT     Id;                         // +0xc
 };
 
 #pragma pack(push, 4)

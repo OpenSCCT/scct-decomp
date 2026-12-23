@@ -5,6 +5,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_memory_operators.h"
+#include "versus_core_mem_cache.h"
 
 enum { INDEX_NONE = -1 };
 enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
@@ -68,31 +69,6 @@ template <class T> inline T Align(const T Ptr, INT Alignment)
 {
     return (T)(((DWORD)Ptr + Alignment - 1) & ~(Alignment - 1));
 }
-
-class FMemCache {
-public:
-    class FCacheItem {
-    public:
-        QWORD Id;
-        BYTE *Data;
-        _WORD Time;
-        BYTE Segment;
-        BYTE Extra;
-        INT Cost;
-        FCacheItem *LinearNext;
-        FCacheItem *LinearPrev;
-        FCacheItem *HashNext;
-    };
-    INT Initialized;
-    _WORD Time;
-    QWORD MruId;
-    FCacheItem *MruItem;
-    DWORD Unknown14[4];
-    FCacheItem *HashItems[HASH_COUNT];
-
-    static DWORD GHash(DWORD Val) { return (Val ^ (Val >> 12) ^ (Val >> 24)) & (HASH_COUNT - 1); }
-    BYTE *Get(QWORD Id, FCacheItem *&Item, INT Alignment);
-};
 
 BYTE *FMemCache::Get(QWORD Id, FCacheItem *&Item, INT Alignment)
 {

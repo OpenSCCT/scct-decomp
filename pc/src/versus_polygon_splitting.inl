@@ -30,6 +30,8 @@ __declspec(noinline) FVector FLinePlaneIntersection(const FVector &Point1, const
     return Point1 + (Point2 - Point1) * ((Plane.W - (Point1 | Plane)) / ((Point2 - Point1) | Plane));
 }
 
+#include "versus_poly_init.inl"
+
 // RVA 0xe7110
 FLOAT FPoly::Area()
 {

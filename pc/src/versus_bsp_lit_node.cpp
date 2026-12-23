@@ -4,6 +4,7 @@
 // node become primitives of the projector batches: those cut in advance, then those of this frame,
 // whose frustum clips the node's polygon here.
 #include "versus_bsp_lit_node_types.h"
+#include "versus_poly_init.inl"
 
 extern TList<FProjectorRenderBatch *> *GProjectorList;
 

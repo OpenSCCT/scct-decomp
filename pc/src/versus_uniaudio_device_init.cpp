@@ -23,15 +23,6 @@ __declspec(dllimport) void *__stdcall CreateThread(void *Attributes, DWORD Stack
 #define DSBCAPS_PRIMARYBUFFER 0x1
 #define DSBCAPS_CTRL3D 0x10
 
-struct DSBUFFERDESC {
-    DWORD         dwSize;
-    DWORD         dwFlags;
-    DWORD         dwBufferBytes;
-    DWORD         dwReserved;
-    WAVEFORMATEX *lpwfxFormat;
-    GUID          guid3DAlgorithm;
-};
-
 // The interface and property sets, named after what they are; the values are the published ones.
 
 void ReportSoundError(HRESULT Result);                  // RVA 0x20d170, invented name

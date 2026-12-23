@@ -9,6 +9,7 @@
 #include "versus_malloc.h"
 #include "versus_d3d_shadow_globals.h"
 #include "versus_core_math.h"
+#include "versus_core_view_frustum.h"
 
 extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 #pragma intrinsic(sqrt)
@@ -22,15 +23,6 @@ extern const FCoords GMath_UnitCoords;                  // 0x10ccac44
 __declspec(dllimport) extern const FMatrix GMath_Identity; // through the pointer at 0x10ca7060
 
 inline void *appMalloc(DWORD Count, const TCHAR *Tag) { return GMalloc->Malloc(Count, Tag); }
-
-// The same structure as in versus_view_frustum.h, without its math types.
-struct FViewFrustum {
-    FVector Vertices[8]; // 0x00
-    FPlane Planes[6];    // 0x60
-    FPlane Bounds;       // 0xc0
-
-    void Set(const FMatrix &Matrix);
-};
 
 class FSceneNode;
 

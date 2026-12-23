@@ -5,10 +5,12 @@
 #ifndef VERSUS_LIGHT_MAP_UPDATE_H
 #define VERSUS_LIGHT_MAP_UPDATE_H
 
+#include "versus_build.h"
 #include "versus_registration_arrays.h"
 #include "versus_base_texture.h"
 #include "versus_mem_mark.h"
 #include "versus_core_math.h"
+#include "versus_core_mem_cache.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -18,40 +20,6 @@ template <class T> inline T Align(const T Ptr, INT Alignment)
 {
     return (T)(((DWORD)Ptr + Alignment - 1) & ~(Alignment - 1));
 }
-
-// The engine's cache of variable-size blocks, as in versus_mem_cache.h.
-class FMemCache {
-public:
-    enum { COST_INFINITE = 0x1000000, HASH_COUNT = 16384 };
-
-    struct FCacheItem {
-        void Unlock() { Cost -= COST_INFINITE; }
-
-        QWORD Id;
-        BYTE *Data;
-        _WORD Time;
-        BYTE Segment;
-        BYTE Extra;
-        INT Cost;
-        FCacheItem *LinearNext;
-        FCacheItem *LinearPrev;
-        FCacheItem *HashNext;
-    };
-
-    BYTE *Get(QWORD Id, FCacheItem *&Item, INT Alignment);
-    BYTE *Create(QWORD Id, FCacheItem *&Item, INT CreateSize, INT Alignment, INT SafetyPad);
-    void Flush(QWORD Id, DWORD Mask, DWORD IgnoreLocked);
-
-    static DWORD GHash(DWORD Val) { return (Val ^ (Val >> 12) ^ (Val >> 24)) & (HASH_COUNT - 1); }
-
-    INT Initialized;
-    _WORD Time;
-    QWORD MruId;
-    FCacheItem *MruItem;
-    INT unk_14[4];
-    FCacheItem *HashItems[HASH_COUNT];
-};
-extern FMemCache GCache;
 
 FPlane FGetHSV(BYTE H, BYTE S, BYTE V);
 

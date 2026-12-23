@@ -10,6 +10,7 @@
 #include "unreal_types.h"
 #include "versus_clipping_planes.h"
 #include "versus_core_math.h"
+#include "versus_core_convex_volume.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -174,13 +175,6 @@ public:
             return Model->Zones(Zone).ZoneActor;
         return GetLevelInfo();
     }
-};
-
-struct FConvexVolume {
-    FPlane BoundingPlanes[32];
-    INT NumPlanes;
-
-    FConvexVolume() {}
 };
 
 class FRenderInterface;

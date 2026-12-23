@@ -5,17 +5,12 @@
 // versus_render_streams.h, GetNumVertices and LimitVertices excepted, which are invented too.
 #include "versus_static_mesh_arrays.h"
 #include "versus_render_streams.h"
-#include "versus_core_math.h"
+#include "versus_core_stream_vertex.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);    // 0x40a0
 
 template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 
-struct FStreamVertex {
-    FVector Position;
-    FVector Normal;
-    FLOAT U, V;
-};
 struct FSpriteParticleVertex {
     FVector Position;
     DWORD Color;

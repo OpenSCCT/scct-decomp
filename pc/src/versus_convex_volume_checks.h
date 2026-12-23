@@ -7,16 +7,8 @@
 #include "unreal_types.h"
 #include "versus_core_globals.h"
 #include "versus_core_math.h"
+#include "versus_core_convex_volume.h"
 
 enum { CF_Inside = 0x01, CF_Outside = 0x02 };
-
-class FConvexVolume {
-public:
-    FPlane BoundingPlanes[32];
-    INT NumPlanes;
-
-    BYTE SphereCheck(const FSphere &Sphere) const;
-    BYTE BoxCheck(const FVector &Origin, const FVector &Extent) const;
-};
 
 #endif

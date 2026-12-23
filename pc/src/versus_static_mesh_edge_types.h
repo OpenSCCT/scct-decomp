@@ -8,6 +8,7 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 #include "versus_core_math.h"
+#include "versus_core_clip_vertex.h"
 
 __declspec(dllimport) extern const FVector GDownVector;
 
@@ -62,14 +63,6 @@ class AActor {
 public:
     BYTE unk_00[0x100];
     UStaticMesh *StaticMesh;
-};
-
-// A vertex of the mesh in world space and in the projector's texture space.
-struct FClipVertex {
-    FVector Position;
-    FVector Screen;
-    FLOAT Alpha;
-    BYTE Outcode;
 };
 
 // A vertex made where an edge crosses a plane of the frustum.

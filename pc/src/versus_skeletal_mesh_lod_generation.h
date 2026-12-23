@@ -9,6 +9,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_math.h"
+#include "versus_core_mesh_records.h"
 
 template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template <class T> T Max(const T A, const T B);
@@ -123,21 +124,6 @@ struct FMeshWedge {
         iVertex = Other.iVertex;
         U = Other.U;
         V = Other.V;
-        return *this;
-    }
-};
-
-struct FMeshFace {
-    _WORD iWedge[3];
-    _WORD MaterialIndex;
-
-    FMeshFace() {}
-    FMeshFace &operator=(const FMeshFace &Other)
-    {
-        iWedge[0] = Other.iWedge[0];
-        iWedge[1] = Other.iWedge[1];
-        iWedge[2] = Other.iWedge[2];
-        MaterialIndex = Other.MaterialIndex;
         return *this;
     }
 };

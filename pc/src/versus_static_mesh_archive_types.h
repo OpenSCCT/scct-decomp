@@ -14,6 +14,7 @@
 #include "versus_cache_ids.h"
 #include "versus_object_globals.h"
 #include "versus_core_math.h"
+#include "versus_static_mesh_triangle.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);         // 0x40a0
 
@@ -225,10 +226,6 @@ public:
     INT Revision;
 };
 
-struct FStaticMeshUV {
-    FLOAT U, V;
-};
-
 class FStaticMeshUVStream {
 public:
     FStaticMeshUVStream();                                      // 0xcd6a0
@@ -276,18 +273,6 @@ struct FStaticMeshSection {
         MaxVertexIndex = 0xffff;
         MinVertexIndex = 0xffff;
     }
-};
-
-// Old packages store a material and flags in the final eight bytes of each triangle.
-struct FStaticMeshTriangle {
-    FVector Vertices[3];
-    FStaticMeshUV UVs[3][8];
-    FColor Colors[3];
-    INT MaterialIndex;
-    INT SmoothingMask;
-    INT NumUVs;
-    UObject *LegacyMaterial;
-    DWORD LegacyPolyFlags;
 };
 
 struct FStaticMeshMaterial {

@@ -7382,42 +7382,7 @@
     "id": "windows-dispatch-createeventw",
     "size": 37,
     "offset": 2638619,
-    "inputs": [
-      "src/versus_windows_dispatch.c",
-      "src/windows_dispatch_types.h",
-      "src/versus_unicows_thunks.h",
-      "src/versus_unicows_resolve.h",
-      "src/versus_unicows_thunk_data.c"
-    ],
-    "rebuilt_symbol": "_kernel32_CreateEventW_Thunk@16",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_windows_dispatch.obj src/versus_windows_dispatch.c",
-    "link_bindings": {
-      "_kernel32_dll": {
-        "va": 280884800,
-        "basis": "Retail DLL name kernel32.dll."
-      },
-      "_name_CreateEventW": {
-        "va": 280907788,
-        "basis": "Retail export name CreateEventW."
-      },
-      "_slot_CreateEventW": {
-        "va": 281496420,
-        "basis": "Writable dispatch slot initially pointing to this wrapper."
-      },
-      "_override_CreateEventW": {
-        "va": 282401504,
-        "basis": "Per-API function pointer in zero-initialized writable storage. ResolveThunk uses its fourth parameter as an override before loading unicows.dll."
-      },
-      "_GodotFailCreateEventW@16": {
-        "va": 280107172,
-        "basis": "Fallback implementation supplied to the resolver."
-      },
-      "_ResolveThunk@20": {
-        "va": 280106807,
-        "basis": "Named unicows.lib resolve.obj routine at RVA 0x221737 (pc/evidence/library-functions.tsv)."
-      }
-    },
     "identification": "Retail resolver requests kernel32.dll!CreateEventW. The pointer at RVA 0x374b64 initially points to this wrapper and receives the resolved implementation.",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -7429,7 +7394,41 @@
     },
     "match": {
       "bytes_sha256": "d95a8cfa1ca0ad59f906cd791d29adcd97511a0e97de8a15b2ed011c78cec789",
-      "inputs_sha256": "f31f10681f743516865e67f1af853d0b01a9717c72518af6ad1ade1da5b3d9eb"
+      "inputs_sha256": "ca67d7be1f38c0fa59aaf5f928d34007d47232d12d23be6276e0e0e476c1401d"
+    },
+    "inputs": [
+      "src/versus_windows_dispatch.c",
+      "src/versus_unicows_thunks.h",
+      "src/windows_dispatch_types.h",
+      "src/versus_unicows_resolve.h"
+    ],
+    "rebuilt_symbol": "_user32_DispatchMessageW_Thunk@4",
+    "build_command": "cl /nologo /O1 /Gy /c /Folocal/versus_windows_dispatch_71s.obj src/versus_windows_dispatch.c",
+    "link_bindings": {
+      "_GodotFailDispatchMessageW@4": {
+        "va": 280107172,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_override_DispatchMessageW": {
+        "va": 282401504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_slot_DispatchMessageW": {
+        "va": 281496420,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_name_DispatchMessageW": {
+        "va": 280907788,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_user32_dll": {
+        "va": 280884800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_ResolveThunk@20": {
+        "va": 280106807,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {

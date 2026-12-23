@@ -5,7 +5,7 @@
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_core_math.h"
-
+#include "versus_static_mesh_triangle.h"
 
 class FArray {
 public:
@@ -45,21 +45,6 @@ template <class T> TArray<T>::TArray(const TArray &Other) : FArray(Other.ArrayNu
     for (INT i = 0; i < Other.ArrayNum; i++)
         new (*this) T(Other(i));
 }
-
-struct FStaticMeshUV {
-    FLOAT U, V;
-};
-
-struct FStaticMeshTriangle {
-    FVector       Vertices[3];
-    FStaticMeshUV UVs[3][8];
-    FColor        Colors[3];
-    INT           MaterialIndex;
-    DWORD         SmoothingMask;
-    INT           NumUVs;
-    INT           unk_fc;
-    INT           unk_100;
-};
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);

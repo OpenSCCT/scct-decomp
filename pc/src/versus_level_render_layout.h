@@ -15,16 +15,7 @@ inline FLOAT appAbs(FLOAT Value)
     return Value;
 }
 
-// Eight corners and six bounding planes: the volume that a view, a spot light or a projector
-// covers.
-struct FViewFrustum {
-    FVector Vertices[8];
-    FPlane Planes[6];
-    FSphere Bounds;
-
-    UBOOL SphereCheck(const FSphere &Sphere) const;
-    UBOOL Intersects(const FViewFrustum &Other) const;
-};
+#include "versus_core_view_frustum.h"
 
 struct FLevelRenderState;
 

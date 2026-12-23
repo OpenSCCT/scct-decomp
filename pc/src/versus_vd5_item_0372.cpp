@@ -1,13 +1,10 @@
 // Work item 0372: box/sphere octree helpers (RVA 0x118110-0x1183af).
 // Names are neutral; the layout is Min (0..8) / Max (0xc..0x14) like FBox,
 // and a sphere is centre XYZ plus extent W at 0xc.
-typedef int INT;
-typedef float FLOAT;
+#include "versus_core_math.h"
 
-struct FVec3 { FLOAT X, Y, Z; };
-struct FBoxMinMax { FVec3 Min; FVec3 Max; };
+struct FBoxMinMax { FVector Min; FVector Max; };
 struct FCube { FLOAT X, Y, Z, W; };
-
 
 // 0x118110: do two boxes overlap?
 INT __fastcall BoxesOverlap_118110(const FBoxMinMax *A, const FBoxMinMax *B)
@@ -31,7 +28,7 @@ void ChildCube_118170(FCube *Out, INT Index, const FCube *In)
 #pragma auto_inline(on)
 
 // 0x118340: which child holds the point, or -1 if it straddles.
-INT __fastcall ChildIndex_118340(const FBoxMinMax *B, const FVec3 *P)
+INT __fastcall ChildIndex_118340(const FBoxMinMax *B, const FVector *P)
 {
     INT Index = 0;
     if (B->Min.X > P->X) Index = 4;

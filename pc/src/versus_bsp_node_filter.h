@@ -17,30 +17,8 @@ template <class T> __declspec(noinline) T *New(FMemStack &Mem, INT Count, INT Al
     return (T *)Mem.PushBytes(Count * sizeof(T), Align);
 }
 
-class FPoly {
-public:
-    enum { MAX_VERTICES = 16 };
-
-    FVector Base;
-    FVector Normal;
-    FVector Vertex[MAX_VERTICES];
-    DWORD PolyFlags;
-    DWORD unk_dc;
-    _WORD NumVertices;
-
-    void Reverse();
-    FLOAT Area();
-};
-
-// The planes that bound what is seen through a chain of portals.
-class FConvexVolume {
-public:
-    FPlane BoundingPlanes[32];
-    INT NumPlanes;
-
-    BYTE SphereCheck(const FSphere &Sphere) const;
-    FPoly ClipPolygon(FPoly Polygon) const;
-};
+#include "versus_poly.h"
+#include "versus_core_convex_volume.h"
 
 struct FZoneVisibility {
     TList<FConvexVolume *> *Portals;

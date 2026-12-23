@@ -15,7 +15,7 @@ bool clGSMessage::Decode( const unsigned char* Bytes, unsigned Size )
 {
     clDataBin Body;
     clDataSerialize Serializer;
-    clDataList Unused;
+    clDataList Unused;   // NOTE: original constructs this and never uses it
 
     Data = new clDataList;
     if ( Size < UBI_SERVICE_HEADER_SIZE ) {
