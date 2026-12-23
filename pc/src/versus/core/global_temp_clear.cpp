@@ -1,0 +1,50 @@
+// global_temp_clear.cpp -- UGlobalTempObjects::Destroy and Serialize
+//
+// The class keeps the addresses of global object pointers, so that it can clear those pointers
+// when the objects they name go away.
+#include "../object/script_object_types.h"
+#include "archive_bytes.h"
+#include "memory_allocator.h"
+
+class FObjectPointerArray : public TArray<UObject **> {
+public:
+    UObject **operator()(INT Index) const { return ((UObject ***)Data)[Index]; }
+    void Clear()
+    {
+        ArrayNum = 0;
+        if (Data) {
+            GMalloc->Free(Data);
+            Data = 0;
+            ArrayMax = 0;
+        }
+    }
+};
+
+class UGlobalTempObjects : public UObject {
+public:
+    virtual ~UGlobalTempObjects();
+    virtual void Destroy();
+    virtual void Serialize(FArchive &Ar);
+
+    FObjectPointerArray GlobalObjectPtrs;
+};
+
+// UGlobalTempObjects::Destroy
+void UGlobalTempObjects::Destroy()
+{
+    UObject::Destroy();
+    for (INT i = 0; i < GlobalObjectPtrs.ArrayNum; i++)
+        *GlobalObjectPtrs(i) = 0;
+    GlobalObjectPtrs.Clear();
+}
+
+// UGlobalTempObjects::Serialize
+void UGlobalTempObjects::Serialize(FArchive &Ar)
+{
+    UObject::Serialize(Ar);
+    if (!Ar.IsLoading() && !Ar.IsSaving()) {
+        for (INT i = 0; i < GlobalObjectPtrs.ArrayNum; i++)
+            *GlobalObjectPtrs(i) = 0;
+        GlobalObjectPtrs.Clear();
+    }
+}

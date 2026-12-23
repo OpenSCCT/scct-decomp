@@ -181,8 +181,8 @@ the referenced object. `clDataStrRef` prints a quoted string and measures its
 length. `clDataLong` keeps both the network-order integer and the result of
 `ntohl`, which it prints in decimal. Several virtual tables share a function
 body, and each address counts once. Class names come from RTTI. Method and field
-names describe the observed behavior. [C++ source](src/versus_cldata.cpp) ·
-[Integer conversion](src/versus_cldata_long.cpp)
+names describe the observed behavior. [C++ source](src/versus/ubi/cldata.cpp) ·
+[Integer conversion](src/versus/ubi/cldata_long.cpp)
 
 Visual C++ 6 reproduces these bodies, their alignment and both printf format
 strings. The verifier compares the complete writable string literals with the

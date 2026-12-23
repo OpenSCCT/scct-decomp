@@ -1,0 +1,64 @@
+// Work item 0208 (w3): Versus RVA 0xe6bf0-0xe7109.
+// 0xe7030 is a script event thunk on a UObject-derived class (name not recovered):
+//   one 4-byte parameter, event name FName index 0xa37, compiled with /GL (this in ESI,
+//   the parameter in EAX).
+// 0xe7060 reverses the winding of a polygon (FPoly::Reverse-style): negates the normal
+//   and swaps the vertices end for end. The layout differs from stock UE2 FPoly
+//   (vertex count is a WORD at 0xe0), so the class keeps a neutral name.
+#include "../core/name.h"
+#include "../math/core_math.h"
+#include "../object/object.h"
+
+
+class UFunction;
+
+// Name not recovered.
+class UnnamedClass_e7030 : public UObject {
+public:
+    // __declspec(noinline) stands in for the retail call site (0xe6455, in a large
+    // render routine) where the LTCG inliner declined this event.
+    __declspec(noinline) void eventUnnamed_e7030(INT Value);
+};
+
+void UnnamedClass_e7030::eventUnnamed_e7030(INT Value)
+{
+    struct UnnamedClass_e7030_eventUnnamed_e7030_Parms {
+        INT Value;
+    } Parms;
+    Parms.Value = Value;
+    ProcessEvent(FindFunctionChecked(FName(NAME_RenderTexture)), &Parms);
+}
+
+template <class T> inline void Exchange(T &A, T &B)
+{
+    const T Temp = A;
+    A = B;
+    B = Temp;
+}
+
+// Polygon class; name not recovered (FPoly-like).
+class UnnamedPoly_e7060 {
+public:
+    FVector Base;          // 0x00
+    FVector Normal;        // 0x0c
+    FVector Vertex[16];    // 0x18
+    _WORD unk_d8[4];       // 0xd8
+    _WORD NumVertices;     // 0xe0
+    void Reverse();
+};
+
+void UnnamedPoly_e7060::Reverse()
+{
+    Normal *= -1;
+    INT c = NumVertices / 2;
+    for (INT i = 0; i < c; i++) {
+        FVector Temp;
+        Temp = Vertex[i];
+        Vertex[i] = Vertex[(NumVertices - 1) - i];
+        Vertex[(NumVertices - 1) - i] = Temp;
+    }
+}
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void *);
+void Driver_e7030(UnnamedClass_e7030 *A, INT V) { A->eventUnnamed_e7030(V); }

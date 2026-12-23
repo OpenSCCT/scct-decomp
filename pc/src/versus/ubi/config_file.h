@@ -1,0 +1,64 @@
+// config_file.h -- the settings file of the ubi.com library: sections of named values
+
+#ifndef VERSUS_UBI_CONFIG_FILE_H
+#define VERSUS_UBI_CONFIG_FILE_H
+
+#include "config_stl.h"
+#include "../service/ubi_empty_text.h"
+#include "pointer_map.h"
+
+// The class names and their bases come from the type information of the image. The names of
+// their members, and of what the functions do, are invented.
+void* __stdcall UbiReallocate( void* Memory, size_t Size ) throw();
+
+// clElement: a value, and where it stood among the values of its section.
+class clElement : public virtual ExtAlloc::OverrideAllocOperators {
+public:
+    clElement( const char* Text, int InIndex )
+        : Value( Text )
+    {
+        Index = InIndex;
+    }
+
+    ~clElement();
+
+    clDataText Value;
+    int Index;
+};
+
+// clSection: the values under one heading.
+class clSection : public clPointerMap<clDataText, clElement*> {
+public:
+    clSection( const char* InName, int InIndex );
+
+    bool GetText( const char* Key, const char* Default, char* Text, int Size );
+    int GetNumber( const char* Key, int Default );
+    void Set( const char* Key, const char* Value );
+
+    int Index;
+    int Count;
+    char Name[128];
+};
+
+// clConfigFile: the sections of a file, read from its text.
+class clConfigFile : public clPointerMap<clDataText, clSection*> {
+public:
+    clConfigFile( const char** Text );
+
+    bool GetText( const char* Section, const char* Key, const char* Default, char* Text, int Size );
+    int GetNumber( const char* Section, const char* Key, int Default );
+
+private:
+    char* ReadLine( char** Line, const char* Text );
+    bool ParseSection( const char* Line, char* Name );
+    bool ParseEntry( const char* Line, char* Key, char* Value );
+    void Set( const char* Section, const char* Key, const char* Value );
+
+    int Count;
+    __int64 Position;
+};
+
+// The configuration in use. The name is invented.
+extern clConfigFile* ConfigFile;    // 0x10c7503c
+
+#endif

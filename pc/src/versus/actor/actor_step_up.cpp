@@ -1,0 +1,251 @@
+// actor_step_up.cpp -- AActor::stepUp (0x12c9f0): lifts an actor over a low obstacle,
+// moves it along and sets it down again, or slides it along the wall that stopped it.
+//
+// No evidence is on file for the names stepUp, processHitWall, TwoWallAdjust, SafeNormal and
+// GZeroVector or for the parameter names. The step height and the constant's name are in the
+// retail script package (Engine.Actor.MAXSTEPHEIGHT, 34.0). The local names are ours.
+
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/name.h"
+#include "../math/core_math.h"
+#include "../object/object.h"
+
+typedef unsigned int UINT;
+typedef unsigned __int64 QWORD;
+
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+extern "C" double __cdecl fabs(double);
+#pragma intrinsic(fabs)
+
+inline FLOAT Abs(FLOAT A) { return (FLOAT)fabs(A); }
+
+enum EPhysics
+{
+    PHYS_Falling = 2,
+};
+
+class AActor;
+class UPrimitive;
+class UMaterial;
+class UFunction;
+class UClass;
+
+struct FCheckResult
+{
+    FCheckResult *Next;     // 0x00
+    AActor *Actor;          // 0x04
+    FVector Location;       // 0x08
+    FVector Normal;         // 0x14
+    UPrimitive *Primitive;  // 0x20
+    FLOAT Time;             // 0x24
+    INT Item;               // 0x28
+    UMaterial *Material;    // 0x2c
+    INT unk_30;             // 0x30
+    INT unk_34;             // 0x34
+
+    FCheckResult(FLOAT InTime, FCheckResult *InNext = 0); // 0x927b0
+};
+
+struct FStateFrame
+{
+    BYTE unk_00[0x1c];
+    QWORD ProbeMask;        // 0x1c
+};
+
+class UClass : public UObject
+{
+public:
+    BYTE unk_28[0x10c - 0x28];
+    DWORD ClassPrime;        // 0x10c
+    DWORD ClassPrimeProduct; // 0x110
+};
+
+inline UBOOL UObject::IsA(UClass *SomeBase) const
+{
+    return (!SomeBase || Class == SomeBase) ? 1 : ((Class->ClassPrimeProduct % SomeBase->ClassPrime) == 0);
+}
+
+class ULevel
+{
+public:
+    UBOOL MoveActor(AActor *Actor, const FVector &Delta, const FRotator &NewRotation,
+                    FCheckResult &Hit, UBOOL Test = 0, UBOOL IgnorePawns = 0,
+                    UBOOL bIgnoreBases = 0, UBOOL bNoFail = 0, UBOOL bUnused = 0); // 0x11b780
+    UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
+                          const FVector &Start, DWORD TraceFlags,
+                          const FVector &Extent = GMath_Zero); // 0x11d200
+};
+
+struct AActor_eventHitWall_Parms
+{
+    FVector HitNormal;
+    AActor *HitWall;
+};
+
+class AActor : public UObject
+{
+public:
+      virtual void Vf58(); virtual void Vf5c();
+    virtual void Vf60(); virtual void Vf64(); virtual void Vf68(); virtual void Vf6c();
+    virtual void Vf70(); virtual void Vf74(); virtual void Vf78(); virtual void Vf7c();
+    virtual void Vf80(); virtual void Vf84(); virtual void Vf88(); virtual void Vf8c();
+    virtual void Vf90(); virtual void Vf94(); virtual void Vf98(); virtual void Vf9c();
+    virtual void Vfa0(); virtual void Vfa4(); virtual void Vfa8(); virtual void Vfac();
+    virtual void Vfb0(); virtual void Vfb4(); virtual void Vfb8(); virtual void Vfbc();
+    virtual void Vfc0(); virtual void Vfc4(); virtual void Vfc8(); virtual void Vfcc();
+    virtual void Vfd0(); virtual void Vfd4(); virtual void Vfd8(); virtual void Vfdc();
+    virtual void Vfe0(); virtual void Vfe4(); virtual void Vfe8(); virtual void Vfec();
+    virtual void Vff0(); virtual void Vff4(); virtual void Vff8(); virtual void Vffc();
+    virtual void Vf100(); virtual void Vf104();
+    virtual void processHitWall(const FVector &HitNormal, AActor *HitActor); // 0x108 (slot 66)
+    virtual void Vf10c();
+    virtual void Vf110(); virtual void Vf114(); virtual void Vf118();
+    virtual void stepUp(const FVector &GravDir, const FVector &DesiredDir,
+                        FVector Delta, FCheckResult &Hit); // 0x11c (slot 71)
+
+    BYTE unk_28[0x80 - 0x28];
+    FVector Location;        // 0x80
+    FVector Velocity;        // 0x8c
+    BYTE unk_98[0xe0 - 0x98];
+    FRotator Rotation;       // 0xe0
+    BYTE unk_ec[0x1a4 - 0xec];
+    ULevel *XLevel;          // 0x1a4
+    BYTE unk_1a8[0x26c - 0x1a8];
+    FLOAT CollisionHeight;   // 0x26c
+    BYTE unk_270[0x2d8 - 0x270];
+    BYTE Physics;            // 0x2d8
+    BYTE unk_2d9[3];         // 0x2d9
+
+    ULevel *GetLevel() const { return XLevel; }
+    void TwoWallAdjust(const FVector &DesiredDir, FVector &Delta,
+                       const FVector &HitNormal, const FVector &OldHitNormal,
+                       FLOAT HitTime); // 0xb0630
+    void eventHitWall(FVector HitNormal, AActor *HitWall); // 0x12f760
+};
+
+class APawn : public AActor
+{
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BYTE unk_2dc[0x3c4 - 0x2dc];
+    FLOAT UncrouchTime;      // 0x3c4
+    BYTE unk_3c8[0x400 - 0x3c8];
+    FLOAT CrouchHeight;      // 0x400
+    FLOAT CrouchRadius;      // 0x404
+    BYTE unk_408[0x4a8 - 0x408];
+    DWORD unk_4a8_0 : 4;
+    DWORD bWantsToCrouch : 1; // 0x10
+    DWORD unk_4a8_5 : 1;
+    DWORD bTryToUncrouch : 1; // 0x40
+    DWORD bCanCrouch : 1;     // 0x80
+
+    UBOOL CanCrouchWalk(const FVector &StartLocation, const FVector &EndLocation); // 0x12cdd0
+};
+
+#define MAXSTEPHEIGHT 34.f
+
+// 0x12c9f0
+//
+// A surface whose normal has a height under 0.08 counts as upright. Against one the actor goes up
+// by the step height, then ahead; on any other surface it goes ahead and up along the slope.
+void AActor::stepUp(const FVector &GravDir, const FVector &DesiredDir,
+                    FVector Delta, FCheckResult &Hit)
+{
+    FVector Down = GravDir * MAXSTEPHEIGHT;
+
+    if (Abs(Hit.Normal.Z) < 0.08f)
+    {
+        GetLevel()->MoveActor(this, -1.f * Down, Rotation, Hit);
+        GetLevel()->MoveActor(this, Delta, Rotation, Hit);
+    }
+    else
+    {
+        FVector Climb = Delta;
+        Climb.Z += Delta.Size() * Hit.Normal.Z;
+        GetLevel()->MoveActor(this, Climb, Rotation, Hit);
+    }
+
+    if (Hit.Time < 1.f)
+    {
+        // An upright wall stopped the move after some way: set down and step again with the rest.
+        if (Abs(Hit.Normal.Z) < 0.08f && Hit.Time * Delta.SizeSquared() > 144.f)
+        {
+            GetLevel()->MoveActor(this, Down, Rotation, Hit);
+            stepUp(GravDir, DesiredDir, Delta * (1.f - Hit.Time), Hit);
+            return;
+        }
+
+        // Report the wall and slide the rest of the move along it, level with the ground.
+        processHitWall(Hit.Normal, Hit.Actor);
+        if (Physics == PHYS_Falling)
+            return;
+
+        Hit.Normal.Z = 0.f;
+        Hit.Normal = Hit.Normal.SafeNormal();
+        FVector FirstNormal = Hit.Normal;
+        FVector Wanted = Delta;
+        Delta = (Delta - Hit.Normal * (Delta | Hit.Normal)) * (1.f - Hit.Time);
+        if ((Delta | Wanted) >= 0.f)
+        {
+            GetLevel()->MoveActor(this, Delta, Rotation, Hit);
+            if (Hit.Time < 1.f)
+            {
+                processHitWall(Hit.Normal, Hit.Actor);
+                if (Physics == PHYS_Falling)
+                    return;
+                TwoWallAdjust(DesiredDir, Delta, Hit.Normal, FirstNormal, Hit.Time);
+                GetLevel()->MoveActor(this, Delta, Rotation, Hit);
+            }
+        }
+    }
+    GetLevel()->MoveActor(this, Down, Rotation, Hit);
+}
+
+// Callees defined here so LTCG assigns their retail register conventions.
+
+// RVA 0x50d30
+__declspec(noinline) FVector FVector::SafeNormal() const
+{
+    FLOAT SquareSum = X * X + Y * Y + Z * Z;
+    if (SquareSum < 1.e-8f)
+        return GMath_Zero;
+    FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
+    return FVector(X * Scale, Y * Scale, Z * Scale);
+}
+
+// RVA 0xb0630
+__declspec(noinline) void AActor::TwoWallAdjust(const FVector &DesiredDir, FVector &Delta,
+                                                const FVector &HitNormal, const FVector &OldHitNormal,
+                                                FLOAT HitTime)
+{
+    if ((OldHitNormal | HitNormal) <= 0.f)
+    {
+        FVector Dir = HitNormal ^ OldHitNormal;
+        Dir = Dir.SafeNormal();
+        Delta = Dir * ((Dir | Delta) * (1.f - HitTime));
+        if ((Delta | DesiredDir) < 0.f)
+            Delta = Delta * -1.f;
+    }
+    else
+    {
+        Delta = (Delta - HitNormal * (HitNormal | Delta)) * (1.f - HitTime);
+        if ((Delta | DesiredDir) <= 0.f)
+            Delta = GMath_Zero;
+    }
+}
+
+// Scaffolding for the link, not part of the unit.
+void Escape(const void *);
+void Driver_12c9f0(AActor *A, const FVector *G, const FVector *D, FVector Delta, FCheckResult *H)
+{
+    Escape(GMath_Zero.Vector);
+    A->AActor::stepUp(*G, *D, Delta, *H);
+    A->TwoWallAdjust(*D, Delta, *G, *D, 0.5f);
+    A->TwoWallAdjust(*D, Delta, *D, *G, 0.5f);
+    FVector N = G->SafeNormal();
+    Escape(&N);
+}

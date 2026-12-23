@@ -1,0 +1,32 @@
+// Work item 0220 (w3): Versus RVA 0xedec0.
+// DECLARE_CLASS operator new for an unrecovered UObject class whose
+// PrivateStaticClass sits at 0x10cbfe70; compiled with /GL (SetFlags arrives
+// in ECX). Kept apart from w3_item_0220.cpp because the FName copy here is a
+// plain dword push, which the event thunks' FName (with a copy constructor)
+// cannot produce.
+#include "../core/name.h"
+#include "../core/output_device.h"
+#include "../object/object.h"
+
+
+class UClass;
+class FOutputDevice;
+
+// Owning class not recovered.
+class UnnamedClass_edec0 : public UObject {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+    __declspec(noinline) void *operator new(unsigned int Size, UObject *Outer, FName Name, DWORD SetFlags)
+    {
+        return StaticAllocateObject(StaticClass(), Outer, Name, SetFlags, 0, GError, 0, 0);
+    }
+};
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void *);
+void *Driver_edec0(UObject *O, FName N, DWORD F)
+{
+    Escape(&GError);
+    return UnnamedClass_edec0::operator new(sizeof(UnnamedClass_edec0), O, N, F);
+}

@@ -1,0 +1,63 @@
+#include "interaction_array.h"
+#include "../script/script_frame.h"
+#include "interaction_types.h"
+#include "viewport_types.h"
+
+class UClient : public UObject {
+public:
+    class UEngine *Engine;
+    TArray<UViewport *> Viewports;
+};
+
+#include "interaction_master.h"
+
+namespace InteractionEventNames {
+#define REGISTER_NAME(symbol, index, flags, text) const EName NAME_##symbol = static_cast<EName>(index);
+#include "../object/hardcoded_names.inl"
+#undef REGISTER_NAME
+}
+
+struct FInteractionRenderParams {
+    TArray<UInteraction *> Interactions;
+    UCanvas *Canvas;
+};
+
+void UInteractionMaster::eventProcess_PreRender(TArray<UInteraction *> Interactions, UCanvas *Canvas)
+{
+    FInteractionRenderParams Parms;
+    Parms.Interactions = Interactions;
+    Parms.Canvas = Canvas;
+    ProcessEvent(FindFunctionChecked(InteractionEventNames::NAME_Process_PreRender, 0), &Parms, 0);
+}
+
+void UInteractionMaster::eventProcess_PostRender(TArray<UInteraction *> Interactions, UCanvas *Canvas)
+{
+    FInteractionRenderParams Parms;
+    Parms.Interactions = Interactions;
+    Parms.Canvas = Canvas;
+    ProcessEvent(FindFunctionChecked(InteractionEventNames::NAME_Process_PostRender, 0), &Parms, 0);
+}
+
+void UInteractionMaster::MasterProcessPreRender(UCanvas *Canvas)
+{
+    for (INT i = 0; i < Client->Viewports.Num(); i++)
+        eventProcess_PreRender(Client->Viewports(i)->LocalInteractions, Canvas);
+    for (INT i = 0; i < GlobalInteractions.Num(); i++) {
+        UInteraction *Interaction = GlobalInteractions(i);
+        if (Interaction->bNativeEvents && Interaction->bVisible)
+            Interaction->NativePreRender(Canvas);
+    }
+    eventProcess_PreRender(GlobalInteractions, Canvas);
+}
+
+void UInteractionMaster::MasterProcessPostRender(UCanvas *Canvas)
+{
+    for (INT i = 0; i < Client->Viewports.Num(); i++)
+        eventProcess_PostRender(Client->Viewports(i)->LocalInteractions, Canvas);
+    for (INT i = 0; i < GlobalInteractions.Num(); i++) {
+        UInteraction *Interaction = GlobalInteractions(i);
+        if (Interaction->bNativeEvents && Interaction->bVisible)
+            Interaction->NativePostRender(Canvas);
+    }
+    eventProcess_PostRender(GlobalInteractions, Canvas);
+}

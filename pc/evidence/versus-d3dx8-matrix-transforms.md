@@ -39,7 +39,7 @@ identified by the archive member. The tests establish size optimization.
 unspecified because the default and `/G6` produce the same bytes.
 
 Rebuild the two recorded source units with `pc/verify_build.py` and
-`--source src/d3dx_matrix_transforms.cpp`. To repeat the archive check,
+`--source src/versus/lib/d3dx/matrix_transforms.cpp`. To repeat the archive check,
 extract `obj/i386/d3dxmath.obj` from the release library and give the member
 to `tools/link_x86.py`'s `link_function` with each unit's recorded symbol,
 size, retail VA and `link_bindings`. Both returned byte strings must hash

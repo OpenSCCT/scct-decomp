@@ -1,0 +1,312 @@
+// exec_hook.cpp -- the launcher's console commands: the log window and the property windows
+//
+// The commands and messages are the retail strings. The class name follows the role; UEngine,
+// UClient, UViewport and AActor are inferred from how the members are used, since the two class
+// objects the iterators look for are not identified. Members nothing names keep their offsets.
+//
+// FAKEMATCH: the match needs the FDist of launch/exec_hook_link.cpp, which has a call retail's
+// FDist does not. With the recorded FDist linked instead the handler scores 87.6 percent.
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/memory_allocator.h"
+#include "exec_hook.h"
+#include "../core/name.h"
+#include "../window/window_globals.h"
+
+#include "../core/windows_gdi_types.h"
+
+extern "C" {
+__declspec(dllimport) HWND __stdcall SetFocus(HWND Window);
+__declspec(dllimport) int __stdcall SetForegroundWindow(HWND Window);
+}
+
+void operator delete(void *Mem);
+
+// The link expands this at the second of the three windows, after the loops, and calls it for
+// the other two.
+inline void *operator new(unsigned int Size)
+{
+    return GMalloc->Malloc(Size, L"new");
+}
+
+template <class T> class TArray {
+public:
+    T *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    INT Num() const { return ArrayNum; }
+    T &operator()(INT Index) { return Data[Index]; }
+};
+
+#include "../core/name_table.h"
+#include "../math/core_math.h"
+
+FLOAT FDist(const FVector &V1, const FVector &V2);
+
+class FString {
+public:
+    TCHAR *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    ~FString();
+    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
+};
+
+#include "../window/property_window.h"
+#include "../window/terminal.h"
+#include "../object/object.h"
+
+class FStringOutputDevice : public FString, public FOutputDevice {
+public:
+    FStringOutputDevice(const TCHAR *InStr = L"");
+    virtual void Serialize(const TCHAR *Text, EName Event);
+};
+
+class UClass;
+
+class UClass : public UObject {
+public:
+    UClass *SuperField;
+    BYTE unk_2c[0xac - 0x2c];
+    TArray<BYTE> Defaults;
+    static UClass PrivateStaticClass;
+    UObject *GetDefaultObject() { return (UObject *)&Defaults(0); }
+};
+
+class AActor : public UObject {
+public:
+    BYTE unk_28[0x80 - 0x28];
+    FVector Location;
+    BYTE unk_8c[0x1a4 - 0x8c];
+    void *XLevel;
+    BYTE unk_1a8[0x2e8 - 0x1a8];
+    DWORD unk_2e8 : 15;
+    DWORD bDeleteMe : 1;
+    DWORD unk_2ea : 16;
+    BYTE unk_2ec[0x2f4 - 0x2ec];
+    DWORD unk_2f4;
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+    void *GetLevel() const { return XLevel; }
+};
+
+class UViewportBase : public UObject {
+public:
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+    virtual HWND GetWindow();
+    BYTE unk_28[0x2c - 0x28];
+};
+class UViewport : public UViewportBase, public FExec {
+public:
+    AActor *Actor;
+};
+
+class UClient : public UObject {
+public:
+    BYTE unk_28[0x2c - 0x28];
+    TArray<UViewport *> Viewports;
+};
+
+class UEngine : public UObject {
+public:
+    BYTE unk_28[0x30 - 0x28];
+    UClient *Client;
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+};
+
+// Walks the object table and stops at each object of the class or of one derived from it.
+template <class T> class TObjectIterator {
+public:
+    TObjectIterator() : Array(&UObject::GObjObjects), Index(-1) { ++*this; }
+    __declspec(noinline) TObjectIterator &operator++()
+    {
+        while (++Index < Array->Num() && (!(*Array)(Index) || !IsOfClass((*Array)(Index))))
+            ;
+        return *this;
+    }
+    operator UBOOL() { return Index < Array->Num(); }
+    T *operator*() { return (T *)(*Array)(Index); }
+    T *operator->() { return (T *)(*Array)(Index); }
+
+private:
+    static UBOOL IsOfClass(UObject *Object)
+    {
+        for (UClass *Class = Object->Class; Class; Class = Class->SuperField)
+            if (Class == T::StaticClass())
+                return 1;
+        return 0;
+    }
+    TArray<UObject *> *Array;
+    INT Index;
+};
+
+class UExporter {
+public:
+    static void ExportToOutputDevice(UObject *Object, UExporter *InExporter, FOutputDevice &Out,
+        const TCHAR *FileType, INT Indent);
+};
+
+UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
+UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FName &Name);
+UBOOL ParseObject(const TCHAR *Stream, const TCHAR *Match, UClass *Class, UObject *&DestRes,
+    UObject *InParent);
+void appClipboardCopy(const TCHAR *Str);
+
+#define ANY_PACKAGE ((UObject *)-1)
+
+// FExecHook::Exec
+UBOOL FExecHook::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
+{
+    if (ParseCommand(&Cmd, L"SHOWLOG")) {
+        TObjectIterator<UEngine> EngineIt;
+        if (EngineIt && EngineIt->Client && EngineIt->Client->Viewports.Num() && GLogWindow) {
+            EngineIt->Client->Viewports(0)->Exec(L"ENDFULLSCREEN", *GLog);
+            GLogWindow->Show(1);
+            SetFocus(*GLogWindow);
+            GLogWindow->Display.ScrollCaret();
+        }
+        return 1;
+    } else if (ParseCommand(&Cmd, L"TakeFocus")) {
+        TObjectIterator<UEngine> EngineIt;
+        if (EngineIt && EngineIt->Client && EngineIt->Client->Viewports.Num())
+            SetForegroundWindow(EngineIt->Client->Viewports(0)->GetWindow());
+        return 1;
+    } else if (ParseCommand(&Cmd, L"EditDefault")) {
+        TObjectIterator<UEngine> EngineIt;
+        UClass *Class;
+        if (EngineIt && ParseObject(Cmd, L"Class=", &UClass::PrivateStaticClass,
+            *(UObject **)&Class, ANY_PACKAGE)) {
+            AActor *Default = (AActor *)Class->GetDefaultObject();
+            if (Default) {
+                Default->unk_2f4 |= 0x40;
+                WObjectProperties *P = new WObjectProperties(L"EditActor", 0, L"", 0, 1);
+                P->OpenWindow(EngineIt->Client->Viewports(0)->GetWindow());
+                P->Root.SetObjects((UObject **)&Default, 1);
+                P->Show(1);
+            }
+        } else
+            Ar.Logf(L"Missing class");
+        return 1;
+    } else if (ParseCommand(&Cmd, L"EditActor")) {
+        TObjectIterator<UEngine> EngineIt;
+        AActor *Found = 0;
+        if (EngineIt) {
+            UClass *Class;
+            FName ActorName;
+            if (ParseObject(Cmd, L"Class=", &UClass::PrivateStaticClass, *(UObject **)&Class,
+                ANY_PACKAGE)) {
+                if (ParseCommand(&Cmd, L"Defaults"))
+                    Found = (AActor *)Class->GetDefaultObject();
+                else {
+                    AActor *Player = EngineIt->Client ? EngineIt->Client->Viewports(0)->Actor : 0;
+                    FLOAT MinDist = 999999.0;
+                    for (TObjectIterator<AActor> It; It; ++It) {
+                        FLOAT Dist = Player ? FDist(It->Location, Player->Location) : 0.0;
+                        if (!Player || It->GetLevel() == Player->GetLevel()) {
+                            AActor *Actor = *It;
+                            if (!Actor->bDeleteMe && Actor->IsA(Class) && Dist < MinDist) {
+                                MinDist = Dist;
+                                Found = Actor;
+                            }
+                        }
+                    }
+                }
+            } else if (Parse(Cmd, L"Name=", ActorName)) {
+                for (TObjectIterator<AActor> It; It; ++It)
+                    if (!It->bDeleteMe && It->GetName() == *ActorName) {
+                        Found = *It;
+                        break;
+                    }
+            }
+            if (Found) {
+                WObjectProperties *P = new WObjectProperties(L"EditActor", 0, L"", 0, 1);
+                P->OpenWindow(EngineIt->Client->Viewports(0)->GetWindow());
+                P->Root.SetObjects((UObject **)&Found, 1);
+                P->Show(1);
+            } else
+                Ar.Logf(L"Target not found");
+        }
+        return 1;
+    } else if (ParseCommand(&Cmd, L"CopyToClipboard")) {
+        TObjectIterator<UEngine> EngineIt;
+        UClass *Class;
+        if (EngineIt && ParseObject(Cmd, L"Class=", &UClass::PrivateStaticClass,
+            *(UObject **)&Class, ANY_PACKAGE)) {
+            AActor *Found = 0;
+            if (ParseCommand(&Cmd, L"Defaults"))
+                Found = (AActor *)Class->GetDefaultObject();
+            else {
+                AActor *Player = EngineIt->Client ? EngineIt->Client->Viewports(0)->Actor : 0;
+                FLOAT MinDist = 999999.0;
+                for (TObjectIterator<AActor> It; It; ++It) {
+                    FLOAT Dist = Player ? FDist(It->Location, Player->Location) : 0.0;
+                    if (!Player || It->GetLevel() == Player->GetLevel()) {
+                        AActor *Actor = *It;
+                        if (!Actor->bDeleteMe && Actor->IsA(Class) && Dist < MinDist) {
+                            MinDist = Dist;
+                            Found = Actor;
+                        }
+                    }
+                }
+            }
+            if (Found) {
+                FStringOutputDevice Text;
+                UExporter::ExportToOutputDevice(Found, 0, Text, L"T3D", 0);
+                appClipboardCopy(*Text);
+            } else
+                Ar.Logf(L"Actor not found");
+        } else
+            Ar.Logf(L"Missing class");
+        return 1;
+    } else if (ParseCommand(&Cmd, L"HideLog")) {
+        if (GLogWindow)
+            GLogWindow->Show(0);
+        return 1;
+    } else if (ParseCommand(&Cmd, L"Preferences")) {
+        TObjectIterator<UEngine> EngineIt;
+        if (EngineIt && EngineIt->Client && EngineIt->Client->Viewports.Num())
+            EngineIt->Client->Viewports(0)->Exec(L"ENDFULLSCREEN", *GLog);
+        if (!Preferences) {
+            Preferences = new WConfigProperties(L"Preferences", L"Advanced Options");
+            Preferences->NotifyHook = this;
+            Preferences->OpenWindow(GLogWindow ? GLogWindow->hWnd : 0);
+            Preferences->ForceRefresh();
+        }
+        Preferences->Show(1);
+        SetFocus(*Preferences);
+        return 1;
+    } else
+        return 0;
+}
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void *);
+static FExecHook ExecHook;
+void Driver_ExecHook()
+{
+    Escape(&ExecHook);
+    Escape(&GMalloc);
+}

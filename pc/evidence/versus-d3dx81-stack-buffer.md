@@ -66,7 +66,7 @@ $retail = Join-Path $steamRoot 'Versus/System/SCCT_Versus.ex'
 python pc/evidence/versus_d3dx81_stack_buffer.py $archive $retail
 python pc/evidence/versus_d3dx81_stack_buffer.py $archive $retail --cl $ddkCompiler
 python pc/evidence/versus_d3dx81_stack_buffer.py $archive $retail --cl $vc70Compiler
-python pc/verify_build.py $steamRoot --cl $vc70Compiler --source src/d3dx_stack.cpp --source src/d3dx_buffer.cpp
+python pc/verify_build.py $steamRoot --cl $vc70Compiler --source src/versus/lib/d3dx/stack.cpp --source src/versus/lib/d3dx/buffer.cpp
 ```
 
 The auditor checks the archive and member hashes, resolves the original named COFF sections with the recorded retail link bindings, and compares each complete body. For the one private exception-handler label whose name varies by compiler invocation, it locates the unique compiler-generated handler stub before applying the recorded binding.

@@ -1,0 +1,119 @@
+// Work item 0291: UCanvas::execDrawTile (RVA 0x101360).
+// Retail compiled this with VC7.0 /GL and linked with /LTCG: UCanvas::DrawTile
+// (retail 0xff300) takes `this` in ESI and the material in EAX, and
+// FOutputDevice::Logf (retail 0x118d0) takes `this` in EBX. This SCCT build
+// passes no fog plane to DrawTile and does not add SpaceX to CurX.
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/memory_allocator.h"
+#include "../core/core_globals.h"
+#include "../math/core_math.h"
+#include "../object/object_unmerged.h"
+#include "../core/output_device.h"
+
+class UObject;
+struct FFrame;
+typedef void (UObject::*Native)(FFrame &TheStack, RESULT_DECL);
+extern Native GNatives[];
+
+struct FFrame : public FOutputDevice
+{
+    void *Node;
+    UObject *Object;
+    BYTE *Code;
+    void Step(UObject *Context, RESULT_DECL)
+    {
+        INT B = *Code++;
+        (Context->*GNatives[B])(*this, Result);
+    }
+};
+
+#define P_GET_FLOAT(v) FLOAT v = 0.f; Stack.Step(Stack.Object, &v);
+#define P_GET_OBJECT(cls, v) cls *v = 0; Stack.Step(Stack.Object, &v);
+#define P_FINISH Stack.Code++;
+
+template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
+
+class UMaterial;
+
+#include "canvas.h"
+
+void UCanvas::execDrawTile(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_OBJECT(UMaterial, Mat);
+    P_GET_FLOAT(XL);
+    P_GET_FLOAT(YL);
+    P_GET_FLOAT(U);
+    P_GET_FLOAT(V);
+    P_GET_FLOAT(UL);
+    P_GET_FLOAT(VL);
+    P_FINISH;
+    if (!Mat)
+    {
+        Stack.Logf(L"DrawTile: Missing Material");
+        return;
+    }
+    if (Style)
+        DrawTile(Mat, OrgX + CurX, OrgY + CurY, XL, YL, U, V, UL, VL, Z, DrawColor);
+    CurX += XL;
+    CurYL = Max(CurYL, YL);
+}
+
+// Scaffolding for the link, not part of the unit: stand-in bodies so the
+// linker gives the callees retail's register conventions (approximations;
+// only their conventions matter here).
+typedef char *va_list;
+typedef unsigned int size_t;
+struct FLogFilter { INT unk_0[1]; DWORD Flags; };
+struct FLogOwner { BYTE unk_0[0x930]; FLogFilter *Filter; };
+extern UBOOL GLogFilterActive;
+extern FLogOwner *GLogOwner;
+extern const TCHAR Text_LogFlushParam[];
+extern const TCHAR Text_Logf[];
+extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Dest, size_t Count, const TCHAR *Fmt, va_list Args);
+const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
+#pragma auto_inline(off)
+// UE2 ParseParam (retail 0x121c0: Stream in EDI, Param in ESI).
+UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
+{
+    const TCHAR *Start = Stream;
+    if (*Stream)
+    {
+        while ((Start = appStrfind(Start + 1, Param)) != 0)
+        {
+            if (Start > Stream && (Start[-1] == '-' || Start[-1] == '/'))
+                return 1;
+        }
+    }
+    return 0;
+}
+void FOutputDevice::Logf(const TCHAR *Fmt, ...)
+{
+    if (!GLogFilterActive || !(GLogOwner->Filter->Flags & 0x1000))
+    {
+        TCHAR *Buffer = (TCHAR *)GMalloc->Malloc(0x10000, Text_Logf);
+        _vsnwprintf(Buffer, 0x8000, Fmt, (va_list)&Fmt + sizeof(Fmt));
+        Serialize(Buffer, NAME_Log);
+        GMalloc->Free(Buffer);
+    }
+    if (!ParseParam(GCmdLine, Text_LogFlushParam))
+        Flush();
+}
+void ExtPrepare(UCanvas *, UMaterial *);
+void ExtTile(UCanvas *, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FColor);
+void UCanvas::DrawTile(UMaterial *Material, FLOAT X, FLOAT Y, FLOAT XL, FLOAT YL,
+                  FLOAT U, FLOAT V, FLOAT UL, FLOAT VL, FLOAT Z, FColor Color)
+{
+    ExtPrepare(this, Material);
+    ExtTile(this, X, Y, XL, YL, U, V, UL, VL, Z, Color);
+    ExtPrepare(this, 0);
+}
+#pragma auto_inline(on)
+void Escape(void *);
+void Driver_101360(UCanvas *C, FFrame *S, void *R)
+{
+    Escape(&GNatives);
+    void (UCanvas::*P)(FFrame &, void *const) = &UCanvas::execDrawTile;
+    Escape(&P);
+    (C->*P)(*S, R);
+}

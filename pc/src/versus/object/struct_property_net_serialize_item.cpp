@@ -1,0 +1,208 @@
+// Work item w3_0022: UStructProperty::NetSerializeItem (RVA 0x567e0), UE2 UnProp.cpp.
+// The object was built with /GL and linked with /LTCG. Retail expands the
+// rounding inline (floor(x + 0.5)) in the Vector and Plane cases but calls
+// appRound (0xf4d0) in the CompressedPosition case, so those cases are written
+// with appFloor(x + 0.5f) and appRound is kept out of line. appCeilLogTwo
+// (0x12050) gets its argument in EDX and TFieldIterator<UProperty, CLASS_IsAUProperty> (0x1f260,
+// 0x1f850) gets register conventions from the linker.
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/integer_types.h"
+#include "../core/name.h"
+#include "../core/archive.h"
+#include "field_iterator.h"
+#include "../math/fast_math_tables.h"
+#include "../math/core_math.h"
+#include "field.h"
+
+extern "C" __declspec(dllimport) double __cdecl floor(double);
+
+enum { INDEX_NONE = -1 };
+
+inline INT appFloor(FLOAT F) { return (INT)floor(F); }
+// 0xf4d0
+__declspec(noinline) INT appRound(FLOAT F) { return appFloor(F + 0.5f); }
+
+// 0x12050: appCeilLogTwo. Retail keeps it out of line; the linker passes
+// its argument in EDX.
+__declspec(noinline) BYTE appCeilLogTwo(DWORD Arg)
+{
+    if (--Arg == (DWORD)-1)
+        return 0;
+    BYTE Shift = Arg <= 0x10000 ? (Arg <= 0x100 ? 0 : 8) : (Arg <= 0x1000000 ? 16 : 24);
+    return Shift + GCeilLogTable[Arg >> Shift];
+}
+
+template<class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
+template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
+template<class T> inline T Clamp(const T X, const T Min, const T Max) { return X < Min ? Min : X < Max ? X : Max; }
+
+struct FCompressedPosition
+{
+    FVector Location;
+    FRotator Rotation;
+    FVector Velocity;
+};
+
+class UClass;
+class UStruct;
+class UPackageMap;
+
+class UStruct : public UField
+{
+public:
+    UField *Children;       // +0x30
+    UStruct *GetInheritanceSuper();
+};
+class UClass : public UStruct
+{
+public:
+    BYTE unk_34[0x88 - 0x34];
+    DWORD ClassFlags;       // +0x88
+};
+
+class UPackageMap : public UObject
+{
+public:
+    virtual void V22();
+    virtual void V23();
+    virtual void V24();
+virtual INT ObjectToIndex(UObject *Object);             // +0x64
+};
+
+class UProperty : public UField
+{
+public:
+    SWORD ArrayDim;         // +0x30
+    SWORD ElementSize;      // +0x32
+    DWORD PropertyFlags;    // +0x34
+    INT unk_38;
+    INT Offset;             // +0x3c
+      virtual void V27(); virtual void V28();
+    virtual void V29(); virtual void V30();
+    virtual UBOOL NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Data) const; // +0x7c
+};
+
+class UStructProperty : public UProperty
+{
+public:
+    BYTE unk_40[0x58 - 0x40];
+    UStruct *Struct;        // +0x58
+    UBOOL NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Data) const;
+};
+
+// 0x1f850
+template <class T, DWORD ClassFlag>
+void TFieldIterator<T, ClassFlag>::IterateToNext()
+{
+    while (Struct) {
+        while (Field) {
+            if (Field->Class->ClassFlags & ClassFlag)
+                return;
+            Field = Field->Next;
+        }
+        Struct = Struct->GetInheritanceSuper();
+        if (Struct)
+            Field = Struct->Children;
+    }
+}
+
+// 0x567e0
+UBOOL UStructProperty::NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Data) const
+{
+    if (Struct->GetFName() == NAME_Vector)
+    {
+        FVector &V = *(FVector *)Data;
+        INT X(appFloor(V.X + 0.5f)), Y(appFloor(V.Y + 0.5f)), Z(appFloor(V.Z + 0.5f));
+        DWORD Bits = Clamp<DWORD>(appCeilLogTwo(1 + Max(Max(Abs(X), Abs(Y)), Abs(Z))), 1, 20) - 1;
+        Ar.SerializeInt(Bits, 20);
+        INT Bias = 1 << (Bits + 1);
+        DWORD Max = 1 << (Bits + 2);
+        DWORD DX(X + Bias), DY(Y + Bias), DZ(Z + Bias);
+        Ar.SerializeInt(DX, Max);
+        Ar.SerializeInt(DY, Max);
+        Ar.SerializeInt(DZ, Max);
+        if (Ar.IsLoading())
+            V = FVector((INT)DX - Bias, (INT)DY - Bias, (INT)DZ - Bias);
+    }
+    else if (Struct->GetFName() == NAME_Rotator)
+    {
+        FRotator &R = *(FRotator *)Data;
+        BYTE Pitch(R.Pitch >> 8), Yaw(R.Yaw >> 8), Roll(R.Roll >> 8), B;
+        B = (Pitch != 0);
+        Ar.SerializeBits(&B, 1);
+        if (B)
+            Ar << Pitch;
+        else
+            Pitch = 0;
+        B = (Yaw != 0);
+        Ar.SerializeBits(&B, 1);
+        if (B)
+            Ar << Yaw;
+        else
+            Yaw = 0;
+        B = (Roll != 0);
+        Ar.SerializeBits(&B, 1);
+        if (B)
+            Ar << Roll;
+        else
+            Roll = 0;
+        if (Ar.IsLoading())
+            R = FRotator(Pitch << 8, Yaw << 8, Roll << 8);
+    }
+    else if (Struct->GetFName() == NAME_Plane)
+    {
+        FPlane &P = *(FPlane *)Data;
+        SWORD X(appFloor(P.X + 0.5f)), Y(appFloor(P.Y + 0.5f)), Z(appFloor(P.Z + 0.5f)), W(appFloor(P.W + 0.5f));
+        Ar << X << Y << Z << W;
+        if (Ar.IsLoading())
+            P = FPlane(X, Y, Z, W);
+    }
+    else if (Struct->GetFName() == NAME_CompressedPosition)
+    {
+        FCompressedPosition &C = *(FCompressedPosition *)Data;
+        INT VX(appRound(C.Velocity.X)), VY(appRound(C.Velocity.Y)), VZ(appRound(C.Velocity.Z));
+        DWORD VBits = Clamp<DWORD>(appCeilLogTwo(1 + Max(Max(Abs(VX), Abs(VY)), Abs(VZ))), 1, 20) - 1;
+        INT X(appRound(C.Location.X)), Y(appRound(C.Location.Y)), Z(appRound(C.Location.Z));
+        DWORD Bits = Clamp<DWORD>(appCeilLogTwo(1 + Max(Max(Abs(X), Abs(Y)), Abs(Z))), 1, 20) - 1;
+        Ar.SerializeInt(Bits, 20);
+        INT Bias = 1 << (Bits + 1);
+        DWORD Max = 1 << (Bits + 2);
+        DWORD DX(X + Bias), DY(Y + Bias), DZ(Z + Bias);
+        Ar.SerializeInt(DX, Max);
+        Ar.SerializeInt(DY, Max);
+        Ar.SerializeInt(DZ, Max);
+        if (Ar.IsLoading())
+            C.Location = FVector((INT)DX - Bias, (INT)DY - Bias, (INT)DZ - Bias);
+        BYTE Pitch(C.Rotation.Pitch >> 8), Yaw(C.Rotation.Yaw >> 8);
+        Ar << Pitch << Yaw;
+        if (Ar.IsLoading())
+            C.Rotation = FRotator(Pitch << 8, Yaw << 8, 0);
+        Ar.SerializeInt(VBits, 20);
+        Bias = 1 << (VBits + 1);
+        Max = 1 << (VBits + 2);
+        DX = VX + Bias; DY = VY + Bias; DZ = VZ + Bias;
+        Ar.SerializeInt(DX, Max);
+        Ar.SerializeInt(DY, Max);
+        Ar.SerializeInt(DZ, Max);
+        if (Ar.IsLoading())
+            C.Velocity = FVector((INT)DX - Bias, (INT)DY - Bias, (INT)DZ - Bias);
+    }
+    else
+    {
+        for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Struct); It; ++It)
+            if (Map->ObjectToIndex(*It) != INDEX_NONE)
+                for (INT i = 0; i < It->ArrayDim; i++)
+                    It->NetSerializeItem(Ar, Map, (BYTE *)Data + It->Offset + i * It->ElementSize);
+    }
+    return 1;
+}
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void *);
+inline void *operator new(unsigned int, void *Mem) { return Mem; }
+void Driver_567e0(void *Mem)
+{
+    // Emits the vtable so the function keeps its virtual (thiscall) form.
+    Escape(new (Mem) UStructProperty);
+}

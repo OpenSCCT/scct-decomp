@@ -1,0 +1,111 @@
+// object_exec_invert.cpp -- UObject::execInvert, the script native Object.Invert (Core)
+//
+// Versus RVA 0x46dc0. The unit is link-time optimised (VC7.0 /GL, /LTCG): the call to
+// FCoords::Inverse passes the address of the result in esi.
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../object/property_globals.h"
+#include "../math/core_math.h"
+#include "../object/object.h"
+
+#define RESULT_DECL void *const Result
+
+class UProperty;
+struct FFrame;
+
+typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
+extern Native GNatives[];
+// the property the last variable expression addressed
+
+inline FLOAT FTriple(const FVector &X, const FVector &Y, const FVector &Z)
+{
+    return (X.X * (Y.Y * Z.Z - Y.Z * Z.Y))
+         + (X.Y * (Y.Z * Z.X - Y.X * Z.Z))
+         + (X.Z * (Y.X * Z.Y - Y.Y * Z.X));
+}
+
+// RVA 0x40ab0
+void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
+
+inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
+{
+    FVector Temp;
+    ASMTransformVector(Coords, *this, Temp);
+    return Temp;
+}
+
+// The zero vector, reached through a reference at 0x10ccacc0. The name is invented.
+
+struct FFrame {
+    void *VfTable;
+    void *Node;                 // +0x04
+    UObject *Object;            // +0x08
+    BYTE *Code;                 // +0x0c
+
+    __forceinline void Step(UObject *Context, RESULT_DECL)
+    {
+        INT B = *Code++;
+        (Context->*GNatives[B])(*this, Result);
+    }
+};
+
+// An out parameter: Var points at the script variable, or at a local when the expression
+// was not a variable.
+#define P_GET_VECTOR_REF(Var) \
+    FVector Var##T; GPropAddr = 0; Stack.Step(Stack.Object, &Var##T); \
+    if (GPropObject) GPropObject->NetDirty(GProperty); \
+    FVector *Var = GPropAddr ? (FVector *)GPropAddr : &Var##T
+#define P_FINISH Stack.Code++
+
+// UObject::execInvert (RVA 0x46dc0): inverts the coordinate system the three axes span.
+void UObject::execInvert(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_VECTOR_REF(X);
+    P_GET_VECTOR_REF(Y);
+    P_GET_VECTOR_REF(Z);
+    P_FINISH;
+
+    FCoords Temp = FCoords(GMath_Zero, *X, *Y, *Z).Inverse();
+    *X = Temp.XAxis;
+    *Y = Temp.YAxis;
+    *Z = Temp.ZAxis;
+}
+
+// Scaffolding for the link, not part of the unit: retail reaches the native through the
+// native table, and GPropObject, GProperty and GNatives have their address taken elsewhere.
+// GPropAddr is left alone: retail orders its stores freely among the stores to Stack.Code.
+void Escape(void *);
+extern "C" void Driver_46dc0(Native *Out)
+{
+    *Out = &UObject::execInvert;
+    Escape(&GPropObject);
+    Escape(&GProperty);
+    Escape(GNatives);
+}
+
+// FCoords::Inverse (RVA 0x50220), defined here only so the link gives it the register
+// convention retail callers use; it is the subject of math/coords_pivot_inverse.cpp.
+#pragma auto_inline(off)
+FCoords FCoords::Inverse() const
+{
+    FLOAT Div = FTriple(XAxis, YAxis, ZAxis);
+    if (!Div) Div = 1.f;
+
+    FLOAT RDet = 1.f / Div;
+    return FCoords
+    (   -Origin.TransformVectorBy(*this)
+    ,   RDet * FVector
+        (   (YAxis.Y * ZAxis.Z - YAxis.Z * ZAxis.Y)
+        ,   (ZAxis.Y * XAxis.Z - ZAxis.Z * XAxis.Y)
+        ,   (XAxis.Y * YAxis.Z - XAxis.Z * YAxis.Y) )
+    ,   RDet * FVector
+        (   (YAxis.Z * ZAxis.X - ZAxis.Z * YAxis.X)
+        ,   (ZAxis.Z * XAxis.X - XAxis.Z * ZAxis.X)
+        ,   (XAxis.Z * YAxis.X - XAxis.X * YAxis.Z) )
+    ,   RDet * FVector
+        (   (YAxis.X * ZAxis.Y - YAxis.Y * ZAxis.X)
+        ,   (ZAxis.X * XAxis.Y - ZAxis.Y * XAxis.X)
+        ,   (XAxis.X * YAxis.Y - XAxis.Y * YAxis.X) )
+    );
+}
+#pragma auto_inline(on)

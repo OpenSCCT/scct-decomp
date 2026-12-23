@@ -1,0 +1,33 @@
+// object_lookup.h -- finding a script function by name, for units that inline it
+#ifndef VERSUS_GAME_OBJECTS_OBJECT_LOOKUP_H
+#define VERSUS_GAME_OBJECTS_OBJECT_LOOKUP_H
+
+#include "actor_layout.h"
+#include "../../core/core_globals.h"
+
+UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
+
+inline UObject *UObject::FindInStateOrClass(FName InName, INT Global)
+{
+    if (StateFrame && StateFrame->StateNode && !Global) {
+        UObject *Found = FindFieldInHash(StateFrame->StateNode, &StateFrame->StateNode->FieldHash,
+                                         InName);
+        if (Found)
+            return Found;
+    }
+    return FindFieldInHash(Class, &Class->FieldHash, InName);
+}
+
+inline UFunction *CastFunction(UObject *Found)
+{
+    return Found && (Found->GetClass()->ClassCastFlags & CLASS_IsAUFunction) ? (UFunction *)Found : 0;
+}
+
+inline UFunction *UObject::FindFunctionChecked(FName InName, INT Global)
+{
+    if (!GIsScriptable)
+        return 0;
+    return CastFunction(FindInStateOrClass(InName, Global));
+}
+
+#endif // VERSUS_SBASE_OBJECT_LOOKUP_H

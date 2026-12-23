@@ -1,0 +1,102 @@
+// canvas_exec_strlen.cpp -- UCanvas::execStrLen, the Engine.Canvas.StrLen script native
+//
+// Versus RVA 0x100da0. The Engine native registration table binds this address as
+// Engine.Canvas.StrLen. The unit is link-time optimised (VC7.0 /GL, /LTCG): UCanvas::WrappedPrint
+// (RVA 0x100590, unit versus-canvas-wrapped-print) takes `this` on the stack and Text in EAX.
+// The member names of UCanvas are those of canvas/canvas_constants.h, which does not declare this
+// native.
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../object/property_globals.h"
+#include "../math/core_math.h"
+#include "../core/name.h"
+#include "../object/object.h"
+
+#define RESULT_DECL void *const Result
+
+class UProperty;
+class UFont;
+struct FFrame;
+
+typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
+extern Native GNatives[];
+
+class FString {
+public:
+    TCHAR *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
+    ~FString();
+    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
+};
+
+struct FFrame {
+    void *VfTable;
+    void *Node;                 // +0x04
+    UObject *Object;            // +0x08
+    BYTE *Code;                 // +0x0c
+
+    __forceinline void Step(UObject *Context, RESULT_DECL)
+    {
+        INT B = *Code++;
+        (Context->*GNatives[B])(*this, Result);
+    }
+    // Steps an out parameter: GPropAddr is cleared once the opcode is fetched.
+    __forceinline void StepRef(UObject *Context, RESULT_DECL)
+    {
+        INT B = *Code++;
+        GPropAddr = 0;
+        (Context->*GNatives[B])(*this, Result);
+    }
+};
+
+#include "canvas.h"
+
+// Measuring form of WrappedPrint, expanded inline in execStrLen: retail stores each scale
+// in a temporary before it is pushed. The name is invented.
+inline void UCanvas::WrappedStrLen(UFont *InFont, INT &XL, INT &YL, FLOAT ScaleX, FLOAT ScaleY,
+    const TCHAR *Text)
+{
+    WrappedPrint(0, XL, YL, InFont, ScaleX, ScaleY, 0, (TCHAR *)Text);
+}
+
+#define P_GET_STR(var) FString var; Stack.Step(Stack.Object, &var);
+#define P_GET_FLOAT_REF(var) FLOAT var##T = 0.f; Stack.StepRef(Stack.Object, &var##T); \
+    if (GPropObject) GPropObject->NetDirty(GProperty); \
+    FLOAT *var = GPropAddr ? (FLOAT *)GPropAddr : &var##T;
+#define P_FINISH Stack.Code++;
+
+// UCanvas::execStrLen
+// Measures InText with the canvas font, scaled from a 640x480 layout to the clip size, and
+// leaves the pen where it was.
+void UCanvas::execStrLen(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_STR(InText);
+    P_GET_FLOAT_REF(XL);
+    P_GET_FLOAT_REF(YL);
+    P_FINISH;
+
+    INT XLi, YLi;
+    INT OldCurX = (INT)CurX;
+    INT OldCurY = (INT)CurY;
+    CurX = 0.f;
+    CurY = 0.f;
+    WrappedStrLen(Font, XLi, YLi, ClipX * (1.f / 640.f), ClipY * (1.f / 480.f), *InText);
+    *XL = (FLOAT)XLi;
+    *YL = (FLOAT)YLi;
+    CurY = (FLOAT)OldCurY;
+    CurX = (FLOAT)OldCurX;
+}
+
+// Scaffolding for the LTCG link, not part of the unit: the driver stores the native the way the
+// registration table does and has the addresses of the globals taken.
+void Escape(void *);
+void Driver_100da0(Native *Out)
+{
+    *Out = (Native)&UCanvas::execStrLen;
+    Escape(&GPropAddr);
+    Escape(&GPropObject);
+    Escape(&GProperty);
+    Escape(GNatives);
+}

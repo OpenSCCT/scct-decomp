@@ -1,0 +1,110 @@
+// Work item 0339: Versus RVA 0x92dc0-0x92f63.
+// AActor probe events (LTCG copies), FRotator/FVector inequality, and two
+// by-value comparison helpers.
+#define VERSUS_ROTATOR_NOT_EQUAL_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_NOT_EQUAL_CALLED   // retail calls the copy out of line
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/name.h"
+#include "../math/core_math.h"
+#include "../object/object.h"
+
+typedef unsigned __int64 QWORD;
+
+extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
+inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
+
+// UE2 FStateFrame: probe mask lives at +0x1c.
+#pragma pack(push, 4)
+struct FStateFrame
+{
+    BYTE unk_0[0x1c];
+    QWORD ProbeMask;
+};
+#pragma pack(pop)
+
+class UFunction;
+
+class AActor : public UObject
+{
+public:
+    void eventProbe13b(INT A);
+    void eventProbe144(INT A);
+};
+
+struct ProbeEvent_Parms
+{
+    INT A;
+};
+
+// RVA 0x92dc0 (LTCG: this in ESI). Probe event for name index 0x13b (probe bit 15).
+__declspec(noinline) void AActor::eventProbe13b(INT A)
+{
+    if (!StateFrame || (StateFrame->ProbeMask & ((QWORD)1 << 15)))
+    {
+        ProbeEvent_Parms Parms;
+        Parms.A = A;
+        ProcessEvent(FindFunctionChecked(NAME_Bump), &Parms);
+    }
+}
+
+// RVA 0x92e70 (LTCG: this in ESI). Probe event for name index 0x144 (probe bit 24).
+__declspec(noinline) void AActor::eventProbe144(INT A)
+{
+    if (!StateFrame || (StateFrame->ProbeMask & ((QWORD)1 << 24)))
+    {
+        ProbeEvent_Parms Parms;
+        Parms.A = A;
+        ProcessEvent(FindFunctionChecked(NAME_AnimEnd), &Parms);
+    }
+}
+
+// RVA 0x92e20 (LTCG: this in ECX, R in EAX).
+__declspec(noinline) UBOOL FRotator::operator!=(const FRotator &R) const
+{
+    return Pitch != R.Pitch || Yaw != R.Yaw || Roll != R.Roll;
+}
+
+// RVA 0x92e40 (LTCG: this in EDX, V in ECX).
+__declspec(noinline) UBOOL FVector::operator!=(const FVector &V) const
+{
+    return X != V.X || Y != V.Y || Z != V.Z;
+}
+
+class FString
+{
+public:
+    TCHAR *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    ~FString();
+    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
+};
+
+// RVA 0x92ec0. Case-insensitive string inequality, strings passed by value.
+// Unnamed free function.
+UBOOL StringsDiffer_92ec0(FString A, FString B)
+{
+    return appStricmp(*A, *B) != 0;
+}
+
+// Unnamed 8-byte key: an INT followed by two bytes.
+struct UnnamedKey_92f40
+{
+    INT Value;
+    BYTE A;
+    BYTE B;
+};
+
+// RVA 0x92f40. Unnamed free function.
+UBOOL KeysDiffer_92f40(UnnamedKey_92f40 X, UnnamedKey_92f40 Y)
+{
+    return X.Value != Y.Value || X.B != Y.B || X.A != Y.A;
+}
+
+// Scaffolding for the LTCG link, not part of the unit. __declspec(noinline)
+// above stands in for retail call sites the LTCG inliner declined.
+void Driver_92dc0(AActor *A, AActor *B, AActor *C, INT X) { A->eventProbe13b(X); B->eventProbe13b(X + 1); C->eventProbe13b(0); }
+void Driver_92e70(AActor *A, AActor *B, AActor *C, INT X) { A->eventProbe144(X); B->eventProbe144(X + 1); C->eventProbe144(0); }
+UBOOL Driver_92e20(const FRotator *A, const FRotator *B, const FRotator *C, const FRotator *D) { return (*A != *B) + (*C != *D) + (*B != *C) + (*D != *A); }
+UBOOL Driver_92e40(const FVector *A, const FVector *B, const FVector *C, const FVector *D) { return (*A != *B) + (*C != *D) + (*B != *C) + (*D != *A); }

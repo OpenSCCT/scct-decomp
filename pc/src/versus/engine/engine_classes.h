@@ -1,0 +1,911 @@
+// engine_classes.h -- classes of the Engine package as the Versus executable builds them
+#ifndef VERSUS_ENGINE_ENGINE_CLASSES_H
+#define VERSUS_ENGINE_ENGINE_CLASSES_H
+
+#include "../build.h"
+#include "../actor/actor.h"
+#include "../object/commandlet.h"
+#include "../../unreal_containers.h"
+#include "interaction.h"
+#include "../object/object_unmerged.h"
+#include "../actor/pawn.h"
+#include "../core/classes.h"
+#include "../canvas/canvas_constants.h"
+#include "../render/projector_material.h"
+#include "../core/array_no_init.h"
+
+#include "../render/scene_level_types.h"
+
+// Engine.SImpactManager: 0x554 bytes, 78 virtual functions
+class ASImpactManager : public AActor {
+public:
+    virtual ~ASImpactManager();
+
+    BYTE unk_2f8[0x25c];
+};
+
+// Engine.FileLog: 0x308 bytes, 78 virtual functions
+class AFileLog : public AInfo {
+public:
+    virtual ~AFileLog();
+
+    BYTE    unk_2f8[0x4];
+    FString unk_2fc;
+};
+
+// Engine.GameStats: 0x300 bytes, 78 virtual functions
+class AGameStats : public AInfo {
+public:
+    virtual ~AGameStats();
+
+    BYTE unk_2f8[0x8];
+};
+
+// Engine.Light: 0x30c bytes, 78 virtual functions
+class ALight : public AActor {
+public:
+    virtual ~ALight();
+
+    BYTE unk_2f8[0x14];
+};
+
+// Engine.Note: 0x304 bytes, 78 virtual functions
+class ANote : public AActor {
+public:
+    virtual ~ANote();
+
+    FString unk_2f8;
+};
+
+// Engine.Camera: 0x604 bytes, 84 virtual functions
+class ACamera : public APlayerController {
+public:
+    virtual ~ACamera();
+};
+
+// Engine.SkyZoneInfo: 0x340 bytes, 78 virtual functions
+class ASkyZoneInfo : public AZoneInfo {
+public:
+    virtual ~ASkyZoneInfo();
+};
+
+// Engine.Decoration: 0x32c bytes, 78 virtual functions
+class ADecoration : public AActor {
+public:
+    virtual ~ADecoration();
+
+    BYTE unk_2f8[0x34];
+};
+
+// Engine.Projectile: 0x324 bytes, 80 virtual functions
+class AProjectile : public AActor {
+public:
+    virtual ~AProjectile();
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+
+    BYTE unk_2f8[0x2c];
+};
+
+// Engine.Effects: 0x2f8 bytes, 78 virtual functions
+class AEffects : public AActor {
+public:
+    virtual ~AEffects();
+};
+
+// Engine.SImpactEffectBase: 0x304 bytes, 78 virtual functions
+class ASImpactEffectBase : public AActor {
+public:
+    virtual ~ASImpactEffectBase();
+
+    BYTE unk_2f8[0xc];
+};
+
+// Engine.Projector: 0x47c bytes, 83 virtual functions
+class AProjector : public AActor {
+public:
+    virtual ~AProjector();
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+    virtual void VirtualSlot80();
+    virtual void VirtualSlot81();
+    virtual void VirtualSlot82();
+
+    BYTE unk_2f8[0x184];
+};
+
+// Engine.SBulletImpact: 0x480 bytes, 83 virtual functions
+class ASBulletImpact : public AProjector {
+public:
+    virtual ~ASBulletImpact();
+
+    BYTE unk_47c[0x4];
+};
+
+// Engine.PlayerStart: 0x338 bytes, 78 virtual functions
+class APlayerStart : public AActor {
+public:
+    virtual ~APlayerStart();
+
+    BYTE unk_2f8[0x40];
+};
+
+// Engine.Keypoint: 0x2f8 bytes, 78 virtual functions
+class AKeypoint : public AActor {
+public:
+    virtual ~AKeypoint();
+};
+
+// Engine.Triggers: 0x2f8 bytes, 78 virtual functions
+class ATriggers : public AActor {
+public:
+    virtual ~ATriggers();
+};
+
+// Engine.Trigger: 0x32c bytes, 78 virtual functions
+class ATrigger : public ATriggers {
+public:
+    virtual ~ATrigger();
+
+    BYTE    unk_2f8[0x4];
+    FString unk_2fc;
+    BYTE    unk_308[0x24];
+};
+
+// Engine.LocalMessage: 0x314 bytes, 78 virtual functions
+class ALocalMessage : public AInfo {
+public:
+    virtual ~ALocalMessage();
+
+    BYTE unk_2f8[0x1c];
+};
+
+// Engine.MotionTrackingVision: 0x328 bytes, 78 virtual functions
+class AMotionTrackingVision : public AActor {
+public:
+    virtual ~AMotionTrackingVision();
+
+    TArrayNoInit<struct FLockedObject> LockedObjects;
+    BYTE                   unk_304[0x4];
+    FString                unk_308;
+    BYTE                   unk_314[0x14];
+};
+
+#include "../actor/game_replication_info.h"
+
+// Engine.InternetInfo: 0x2f8 bytes, 78 virtual functions
+class AInternetInfo : public AInfo {
+public:
+    virtual ~AInternetInfo();
+};
+
+
+// Engine.LevelSummary: 0x50 bytes, 22 virtual functions
+class ULevelSummary : public UObject {
+public:
+    virtual ~ULevelSummary();
+
+    FString unk_28;
+    FString unk_34;
+    BYTE    unk_40[0x4];
+    FString unk_44;
+};
+
+// Engine.Brush: 0x354 bytes, 78 virtual functions
+class ABrush : public AActor {
+public:
+    virtual ~ABrush();
+
+    BYTE unk_2f8[0x5c];
+};
+
+// Engine.LineOfSightTrigger: 0x314 bytes, 78 virtual functions
+class ALineOfSightTrigger : public ATriggers {
+public:
+    virtual ~ALineOfSightTrigger();
+
+    BYTE unk_2f8[0x1c];
+};
+
+// Engine.Volume: 0x370 bytes, 78 virtual functions
+class AVolume : public ABrush {
+public:
+    virtual ~AVolume();
+
+    BYTE    unk_354[0x8];
+    FString unk_35c;
+    BYTE    unk_368[0x8];
+};
+
+// Engine.BlockingVolume: 0x370 bytes, 78 virtual functions
+class ABlockingVolume : public AVolume {
+public:
+    virtual ~ABlockingVolume();
+};
+
+// Engine.AntiPortalActor: 0x2f8 bytes, 78 virtual functions
+class AAntiPortalActor : public AActor {
+public:
+    virtual ~AAntiPortalActor();
+};
+
+// Engine.CarriedObject: 0x30c bytes, 78 virtual functions
+class ACarriedObject : public AActor {
+public:
+    virtual ~ACarriedObject();
+
+    BYTE unk_2f8[0x14];
+};
+
+// USound's member at 0x28: an object with the vtable at RVA 0x308b00 that owns a byte array.
+class UnkType_308B00 {
+public:
+    ~UnkType_308B00();
+    BYTE unk_0[0x18];
+};
+
+// Engine.Sound: 0x84 bytes, 23 virtual functions
+class USound : public UObject {
+public:
+    virtual ~USound();
+    virtual void VirtualSlot22();
+
+    UnkType_308B00        unk_28;
+    BYTE                  unk_40[0x8];
+    FString               unk_48;
+    BYTE                  unk_54[0x18];
+    TArray<class USound *> SubSounds;
+    TArray<INT> unk_78;
+};
+
+// Engine.I3DL2Listener: 0x9c bytes, 22 virtual functions
+class UI3DL2Listener : public UObject {
+public:
+    virtual ~UI3DL2Listener();
+
+    BYTE unk_28[0x74];
+};
+
+// Engine.ParticleEmitter: 0x3e8 bytes, 32 virtual functions
+class UParticleEmitter : public UObject {
+public:
+    virtual ~UParticleEmitter();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+
+    BYTE                          unk_28[0xf8];
+    TArrayNoInit<struct FParticleColorScale> ColorScale;
+    BYTE                          unk_12c[0x30];
+    FString                       unk_15c;
+    BYTE                          unk_168[0xbc];
+    TArrayNoInit<struct FParticleRevolutionScale> RevolutionScale;
+    BYTE                          unk_230[0x58];
+    BYTE unk_288[0xc]; // SizeScale, an array of the kind at RVA 0x11aa0, which has no capacity
+    BYTE                          unk_294[0x18];
+    TArrayNoInit<struct FParticleSound> Sounds;
+    BYTE                          unk_2b8[0x34];
+    TArrayNoInit<FLOAT> SubdivisionScale;
+    BYTE                          unk_2f8[0x8c];
+    TArrayNoInit<struct FParticleVelocityScale> VelocityScale;
+    BYTE                          unk_390[0x14];
+    BYTE unk_3a4[0xc]; // Particles, an array of the kind at RVA 0x11aa0, which has no capacity
+    BYTE                          unk_3b0[0x38];
+};
+
+// Engine.BeamEmitter: 0x4f4 bytes, 33 virtual functions
+class UBeamEmitter : public UParticleEmitter {
+public:
+    virtual ~UBeamEmitter();
+    virtual void VirtualSlot32();
+
+    BYTE                   unk_3e8[0x8];
+    TArrayNoInit<struct FParticleBeamEndPoint> BeamEndPoints;
+    BYTE                   unk_3fc[0x4c];
+    TArrayNoInit<struct FParticleBeamScale> LFScaleFactors;
+    TArrayNoInit<struct FParticleBeamScale> HFScaleFactors;
+    BYTE                   unk_460[0x6c];
+    TArrayNoInit<struct FParticleBeamData> HFPoints;
+    TArrayNoInit<FVector> LFPoints;
+    TArrayNoInit<class AActor *> HitActors;
+    BYTE                   unk_4f0[0x4];
+};
+
+// Engine.CheatManager: 0x28 bytes, 22 virtual functions
+class UCheatManager : public UObject {
+public:
+    virtual ~UCheatManager();
+};
+
+// Engine.PlayerInput: 0x7c bytes, 22 virtual functions
+class UPlayerInput : public UObject {
+public:
+    virtual ~UPlayerInput();
+
+    BYTE unk_28[0x54];
+};
+
+#include "../core/global_temp_objects.h"
+
+// Engine.Polys: 0x38 bytes, 22 virtual functions
+class UPolys : public UObject {
+public:
+    virtual ~UPolys();
+
+    TArray<class FPoly> Element;
+    BYTE                   unk_34[0x4];
+};
+
+class UInteractionMaster : public UInteractions {
+public:
+    virtual ~UInteractionMaster();
+
+    BYTE                  unk_28[0xc];
+    TArrayNoInit<class UInteraction *> GlobalInteractions;
+    BYTE                  unk_40[0x4];
+};
+
+// Engine.MeshInstance: 0x50 bytes, 71 virtual functions
+class UMeshInstance : public UPrimitive {
+public:
+    virtual ~UMeshInstance();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+    virtual void VirtualSlot45();
+    virtual void VirtualSlot46();
+    virtual void VirtualSlot47();
+    virtual void VirtualSlot48();
+    virtual void VirtualSlot49();
+    virtual void VirtualSlot50();
+    virtual void VirtualSlot51();
+    virtual void VirtualSlot52();
+    virtual void VirtualSlot53();
+    virtual void VirtualSlot54();
+    virtual void VirtualSlot55();
+    virtual void VirtualSlot56();
+    virtual void VirtualSlot57();
+    virtual void VirtualSlot58();
+    virtual void VirtualSlot59();
+    virtual void VirtualSlot60();
+    virtual void VirtualSlot61();
+    virtual void VirtualSlot62();
+    virtual void VirtualSlot63();
+    virtual void VirtualSlot64();
+    virtual void VirtualSlot65();
+    virtual void VirtualSlot66();
+    virtual void VirtualSlot67();
+    virtual void VirtualSlot68();
+    virtual void VirtualSlot69();
+    virtual void VirtualSlot70();
+};
+
+// Engine.LodMeshInstance: 0x78 bytes, 72 virtual functions
+class ULodMeshInstance : public UMeshInstance {
+public:
+    virtual ~ULodMeshInstance();
+    virtual void VirtualSlot71();
+
+    BYTE unk_50[0x28];
+};
+
+#include "../canvas/canvas_materials.h"
+
+
+// Engine.TexCoordMaterial: 0x54 bytes, 35 virtual functions
+class UTexCoordMaterial : public URenderedMaterial {
+public:
+    virtual ~UTexCoordMaterial();
+
+    BYTE unk_4c[0x8];
+};
+
+// Engine.ColorModifier: 0x58 bytes, 35 virtual functions
+class UColorModifier : public UModifier {
+public:
+    virtual ~UColorModifier();
+
+    BYTE unk_50[0x8];
+};
+
+// Engine.EchelonLightingMaterial: 0x58 bytes, 35 virtual functions
+class UEchelonLightingMaterial : public UMaterial {
+public:
+    virtual ~UEchelonLightingMaterial();
+
+    BYTE unk_4c[0xc];
+};
+
+
+
+// Engine.ConstantMaterial: 0x4c bytes, 36 virtual functions
+class UConstantMaterial : public URenderedMaterial {
+public:
+    virtual ~UConstantMaterial();
+    virtual void VirtualSlot35();
+};
+
+// Engine.ConstantColor: 0x50 bytes, 36 virtual functions
+class UConstantColor : public UConstantMaterial {
+public:
+    virtual ~UConstantColor();
+
+    BYTE unk_4c[0x4];
+};
+
+// Engine.FadeColor: 0x60 bytes, 36 virtual functions
+class UFadeColor : public UConstantMaterial {
+public:
+    virtual ~UFadeColor();
+
+    BYTE unk_4c[0x14];
+};
+
+// Engine.TexModifier: 0x58 bytes, 36 virtual functions
+class UTexModifier : public UModifier {
+public:
+    virtual ~UTexModifier();
+    virtual void VirtualSlot35();
+
+    BYTE unk_50[0x8];
+};
+
+// Engine.TexPanner: 0xa8 bytes, 36 virtual functions
+class UTexPanner : public UTexModifier {
+public:
+    virtual ~UTexPanner();
+
+    BYTE unk_58[0x50];
+};
+
+// Engine.TexPannerTriggered: 0xb8 bytes, 36 virtual functions
+class UTexPannerTriggered : public UTexPanner {
+public:
+    virtual ~UTexPannerTriggered();
+
+    BYTE unk_a8[0x10];
+};
+
+// Engine.TexFriendlyPanner: 0xac bytes, 36 virtual functions
+class UTexFriendlyPanner : public UTexModifier {
+public:
+    virtual ~UTexFriendlyPanner();
+
+    BYTE unk_58[0x54];
+};
+
+// Engine.TexScaler: 0xa8 bytes, 36 virtual functions
+class UTexScaler : public UTexModifier {
+public:
+    virtual ~UTexScaler();
+
+    BYTE unk_58[0x50];
+};
+
+// Engine.TexRotator: 0xd8 bytes, 36 virtual functions
+class UTexRotator : public UTexModifier {
+public:
+    virtual ~UTexRotator();
+
+    BYTE unk_58[0x80];
+};
+
+// Engine.TexOscillator: 0xcc bytes, 36 virtual functions
+class UTexOscillator : public UTexModifier {
+public:
+    virtual ~UTexOscillator();
+
+    BYTE unk_58[0x74];
+};
+
+// Engine.TexOscillatorTriggered: 0xdc bytes, 36 virtual functions
+class UTexOscillatorTriggered : public UTexOscillator {
+public:
+    virtual ~UTexOscillatorTriggered();
+
+    BYTE unk_cc[0x10];
+};
+
+// Engine.TexEnvMap: 0x5c bytes, 36 virtual functions
+class UTexEnvMap : public UTexModifier {
+public:
+    virtual ~UTexEnvMap();
+
+    BYTE unk_58[0x4];
+};
+
+// Engine.TexMatrix: 0x98 bytes, 36 virtual functions
+class UTexMatrix : public UTexModifier {
+public:
+    virtual ~UTexMatrix();
+
+    BYTE unk_58[0x40];
+};
+
+// Engine.TexCoordSource: 0x5c bytes, 36 virtual functions
+class UTexCoordSource : public UTexModifier {
+public:
+    virtual ~UTexCoordSource();
+
+    BYTE unk_58[0x4];
+};
+
+// Engine.VertexColor: 0x4c bytes, 35 virtual functions
+class UVertexColor : public URenderedMaterial {
+public:
+    virtual ~UVertexColor();
+};
+
+// Engine.MaterialSwitch: 0x60 bytes, 35 virtual functions
+class UMaterialSwitch : public UModifier {
+public:
+    virtual ~UMaterialSwitch();
+
+    BYTE                  unk_50[0x4];
+    TArrayNoInit<class UMaterial *> Materials;
+};
+
+// Engine.MaterialSequence: 0x70 bytes, 35 virtual functions
+class UMaterialSequence : public UModifier {
+public:
+    virtual ~UMaterialSequence();
+
+    TArrayNoInit<struct FMaterialSequenceItem> SequenceItems;
+    BYTE                  unk_5c[0x14];
+};
+
+// Engine.OpacityModifier: 0x58 bytes, 35 virtual functions
+class UOpacityModifier : public UModifier {
+public:
+    virtual ~UOpacityModifier();
+
+    BYTE unk_50[0x8];
+};
+
+// Engine.Mesh: 0x54 bytes, 31 virtual functions
+class UMesh : public UPrimitive {
+public:
+    virtual ~UMesh();
+    virtual void VirtualSlot30();
+
+    BYTE unk_50[0x4];
+};
+
+// Engine.MeshEmitter: 0x3fc bytes, 32 virtual functions
+class UMeshEmitter : public UParticleEmitter {
+public:
+    virtual ~UMeshEmitter();
+
+    BYTE unk_3e8[0x14];
+};
+
+// Engine.Mover: 0x4e8 bytes, 80 virtual functions
+class AMover : public AActor {
+public:
+    virtual ~AMover();
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+
+    BYTE                   unk_2f8[0x140];
+    TArrayNoInit<struct FSpecialBehavior> SpecialBehaviors;
+    BYTE                   unk_444[0x64];
+    TArrayNoInit<class AAntiPortalActor *> AntiPortals;
+    BYTE                   unk_4b4[0x34];
+};
+
+// Engine.MoverRotating: 0x500 bytes, 80 virtual functions
+class AMoverRotating : public AMover {
+public:
+    virtual ~AMoverRotating();
+
+    BYTE unk_4e8[0x18];
+};
+
+// Engine.PackageMapLevel: 0x74 bytes, 32 virtual functions
+class UPackageMapLevel : public UPackageMap {
+public:
+    virtual ~UPackageMapLevel();
+
+    BYTE unk_70[0x4];
+};
+
+// Engine.Emitter: 0x364 bytes, 81 virtual functions
+class AEmitter : public AActor {
+public:
+    virtual ~AEmitter();
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+    virtual void VirtualSlot80();
+
+    TArrayNoInit<class UParticleEmitter *> Emitters;
+    BYTE                  unk_304[0x60];
+};
+
+// Engine.ParticleMaterial: 0x2dc bytes, 35 virtual functions
+class UParticleMaterial : public URenderedMaterial {
+public:
+    virtual ~UParticleMaterial();
+
+    BYTE unk_4c[0x290];
+};
+
+// Engine.ProjectorPrimitive: 0x50 bytes, 30 virtual functions
+class UProjectorPrimitive : public UPrimitive {
+public:
+    virtual ~UProjectorPrimitive();
+};
+
+// Engine.ShadowProjector: 0x498 bytes, 83 virtual functions
+class AShadowProjector : public AProjector {
+public:
+    virtual ~AShadowProjector();
+
+    BYTE unk_47c[0x1c];
+};
+
+// Engine.RenderResource: 0x2c bytes, 22 virtual functions
+class URenderResource : public UObject {
+public:
+    virtual ~URenderResource();
+
+    BYTE unk_28[0x4];
+};
+
+// Engine.VertexStreamBase: 0x38 bytes, 24 virtual functions
+class UVertexStreamBase : public URenderResource {
+public:
+    virtual ~UVertexStreamBase();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+
+    BYTE unk_2c[0xc];
+};
+
+// Engine.MatchInfo: 0x90 bytes, 22 virtual functions
+class UMatchInfo : public UObject {
+public:
+    virtual ~UMatchInfo();
+
+    FString unk_28;
+    FString unk_34;
+    FString unk_40;
+    FString unk_4c;
+    BYTE    unk_58[0x8];
+    FString unk_60;
+    FString unk_6c;
+    FString unk_78;
+    FString unk_84;
+};
+
+// Engine.MeshObject: 0x28 bytes, 22 virtual functions
+class UMeshObject : public UObject {
+public:
+    virtual ~UMeshObject();
+};
+
+// Engine.ScriptedTexture: 0x78 bytes, 37 virtual functions
+class UScriptedTexture : public UBitmapMaterial {
+public:
+    virtual ~UScriptedTexture();
+
+    BYTE unk_64[0x14];
+};
+
+#include "../materials/shadow_bitmap_material.h"
+
+// Engine.Animation: 0x28 bytes, 22 virtual functions
+class UAnimation : public UObject {
+public:
+    virtual ~UAnimation();
+};
+
+// Engine.AnimNotify: 0x2c bytes, 23 virtual functions
+class UAnimNotify : public UObject {
+public:
+    virtual ~UAnimNotify();
+    virtual void VirtualSlot22();
+
+    BYTE unk_28[0x4];
+};
+
+// Engine.AnimNotify_Effect: 0x68 bytes, 23 virtual functions
+class UAnimNotify_Effect : public UAnimNotify {
+public:
+    virtual ~UAnimNotify_Effect();
+
+    BYTE unk_2c[0x3c];
+};
+
+// Engine.AnimNotify_DestroyEffect: 0x34 bytes, 23 virtual functions
+class UAnimNotify_DestroyEffect : public UAnimNotify {
+public:
+    virtual ~UAnimNotify_DestroyEffect();
+
+    BYTE unk_2c[0x8];
+};
+
+// Engine.AnimNotify_Sound: 0x3c bytes, 23 virtual functions
+class UAnimNotify_Sound : public UAnimNotify {
+public:
+    virtual ~UAnimNotify_Sound();
+
+    BYTE unk_2c[0x10];
+};
+
+// Engine.AnimNotify_StopSound: 0x30 bytes, 23 virtual functions
+class UAnimNotify_StopSound : public UAnimNotify {
+public:
+    virtual ~UAnimNotify_StopSound();
+
+    BYTE unk_2c[0x4];
+};
+
+// Engine.AnimNotify_Script: 0x30 bytes, 23 virtual functions
+class UAnimNotify_Script : public UAnimNotify {
+public:
+    virtual ~UAnimNotify_Script();
+
+    BYTE unk_2c[0x4];
+};
+
+// Engine.AnimNotify_Scripted: 0x2c bytes, 23 virtual functions
+class UAnimNotify_Scripted : public UAnimNotify {
+public:
+    virtual ~UAnimNotify_Scripted();
+};
+
+// Engine.SparkEmitter: 0x424 bytes, 32 virtual functions
+class USparkEmitter : public UParticleEmitter {
+public:
+    virtual ~USparkEmitter();
+
+    BYTE                   unk_3e8[0x18];
+    TArrayNoInit<struct FParticleSparkData> SparkData;
+    BYTE                   unk_40c[0x18];
+};
+
+// Engine.SpriteEmitter: 0x408 bytes, 33 virtual functions
+class USpriteEmitter : public UParticleEmitter {
+public:
+    virtual ~USpriteEmitter();
+    virtual void VirtualSlot32();
+
+    BYTE unk_3e8[0x20];
+};
+
+// Engine.StaticMeshActor: 0x2fc bytes, 78 virtual functions
+class AStaticMeshActor : public AActor {
+public:
+    virtual ~AStaticMeshActor();
+
+    BYTE unk_2f8[0x4];
+};
+
+// Engine.Palette: 0x3c bytes, 22 virtual functions
+class UPalette : public UObject {
+public:
+    virtual ~UPalette();
+
+    TArray<FColor> Colors;
+    BYTE                  unk_34[0x8];
+};
+
+#include "../materials/cubemap.h"
+
+// Engine.TrailEmitter: 0x424 bytes, 32 virtual functions
+class UTrailEmitter : public UParticleEmitter {
+public:
+    virtual ~UTrailEmitter();
+
+    BYTE                   unk_3e8[0x10];
+    TArrayNoInit<struct FParticleTrailData> TrailData;
+    TArrayNoInit<struct FParticleTrailInfo> TrailInfo;
+    BYTE                   unk_410[0x14];
+};
+
+// Engine.DecorationList: 0x304 bytes, 78 virtual functions
+class ADecorationList : public AKeypoint {
+public:
+    virtual ~ADecorationList();
+
+    TArrayNoInit<struct FDecorationType> Decorations;
+};
+
+// Engine.DecoVolumeObject: 0x2f8 bytes, 78 virtual functions
+class ADecoVolumeObject : public AActor {
+public:
+    virtual ~ADecoVolumeObject();
+};
+
+// Engine.ESoftBodyActor: 0x394 bytes, 80 virtual functions
+class AESoftBodyActor : public AActor {
+public:
+    virtual ~AESoftBodyActor();
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+
+    BYTE                   unk_2f8[0x4];
+    TArrayNoInit<struct FSBAttachment> Attach;
+    TArrayNoInit<FPlane> collPlanes;
+    TArrayNoInit<struct FRangeVector> collBoxes;
+    TArrayNoInit<FPlane> collSpheres;
+    BYTE                   unk_32c[0x68];
+};
+
+#include "../softbody/softbody.h"
+
+// Engine.SLogManager: 0x354 bytes, 78 virtual functions
+class ASLogManager : public AActor {
+public:
+    virtual ~ASLogManager();
+
+    FString                    unk_2f8;
+    FString                    unk_304;
+    BYTE                       unk_310[0x8];
+    TArrayNoInit<struct FLogVar> LogValues;
+    TArrayNoInit<INT> intValues;
+    TArrayNoInit<FLOAT> floatValues;
+    TArray<FString>            unk_33c;
+    TArrayNoInit<struct FLogTimer> TimerValues;
+};
+
+// Engine.Inventory: 0x338 bytes, 78 virtual functions
+class AInventory : public AActor {
+public:
+    virtual ~AInventory();
+
+    FString unk_2f8;
+    FString unk_304;
+    FString MagmaIconName;
+    FString unk_31c;
+    BYTE    unk_328[0x10];
+};
+
+// Engine.LANErrorHandler: 0x38 bytes, 22 virtual functions
+class ULANErrorHandler : public UObject {
+public:
+    virtual ~ULANErrorHandler();
+
+    BYTE unk_28[0x10];
+};
+
+// Engine.ERainVolume: 0x340 bytes, 78 virtual functions
+class AERainVolume : public AActor {
+public:
+    virtual ~AERainVolume();
+
+    BYTE unk_2f8[0x48];
+};
+
+#include "../magma/interface/interface_interaction.h"
+
+// Engine.FlicFlocEmitter: 0x424 bytes, 33 virtual functions
+class UFlicFlocEmitter : public USpriteEmitter {
+public:
+    virtual ~UFlicFlocEmitter();
+
+    BYTE unk_408[0x1c];
+};
+
+#include "../game/mission/persistent_data_types.h"
+
+#endif // VERSUS_ENGINE_CLASSES_H

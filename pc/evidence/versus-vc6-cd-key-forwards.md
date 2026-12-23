@@ -1,7 +1,7 @@
 # The three CD key forwards built with Visual C++ 6
 
 2026-12-23. This note supports `recipe_evidence` for the functions at file offsets `0x2357b0`, `0x2357e0` and
-`0x2357f0` of Versus, 13 bytes each. Their source is `versus_ubi_cd_key_forwards.cpp`.
+`0x2357f0` of Versus, 13 bytes each. Their source is `versus/ubi/cd_key_forwards.cpp`.
 
 They lie 0x90 bytes before the first block of [versus-vc6-9044.md](versus-vc6-9044.md), which starts at
 `0x235840`, the lowest VC6 unit recorded when that note was written. The three were recorded later.

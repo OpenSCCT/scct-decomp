@@ -125,17 +125,17 @@ and a link through `FS:[0]`. C cannot produce that frame, so these units are
 C++ translation units built by Microsoft C/C++ 13.10.3052 with
 `/O2 /Gy /GX`.
 
-`src/versus_object_destructors.cpp` reproduces 215 complete Versus class
+`src/versus/classes/object_destructors.cpp` reproduces 215 complete Versus class
 destructors (109 bytes each). Each runs the inlined
 `UObject::ConditionalDestroy()` before its parent destructor, as the engine's
 `DECLARE_CLASS` destructor does. Class names come from the registered
 placement constructors that install each vtable. Parent names come from the
 vtable that each parent destructor installs.
-`src/versus_member_destructors.cpp` adds 39 destructors that also destroy one
+`src/versus/classes/member_destructors.cpp` adds 39 destructors that also destroy one
 member between `ConditionalDestroy()` and the parent destructor, either through
 the member's out-of-line destructor or through a one-argument release helper.
 Their frames have two unwind states: the member, then the parent.
-`src/versus_multi_member_destructors.cpp` adds 46 destructors with two to
+`src/versus/classes/multi_member_destructors.cpp` adds 46 destructors with two to
 seventeen members, destroyed in descending offset order with one unwind state
 each. VC7.1 rotates `eax`, `ecx` and `edx` when consecutive inlined member
 destructors pass `this` straight to a release helper. Retail computes every

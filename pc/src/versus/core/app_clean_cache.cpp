@@ -1,0 +1,114 @@
+// app_clean_cache.cpp -- clearing old files out of the package cache
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "memory_allocator.h"
+#include "file_manager.h"
+
+// guess: assertions that this build compiles out. They emit nothing, but the link still sees a
+// branch that never returns, and that decides which calls after it are expanded: retail expands
+// the destructor of the function's last list and calls it for the first. What each one tests is
+// not known.
+__declspec(noreturn) void FailAssert(const char *Expression);
+#define check(Expression) { if (0) FailAssert(#Expression); }
+
+class FArray {
+public:
+    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
+    ~FArray()
+    {
+        if (Data) {
+            GMalloc->Free(Data);
+            Data = 0;
+        }
+        ArrayNum = ArrayMax = 0;
+    }
+    INT Num() const { return ArrayNum; }
+    void Remove(INT Index, INT Count, INT ElementSize);
+
+    void *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+};
+
+template<class T> class TArray : public FArray {
+public:
+    TArray(const TArray &Other);
+    ~TArray()
+    {
+        check(ArrayNum >= 0);
+        Remove(0, ArrayNum);
+    }
+    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
+    inline void Remove(INT Index, INT Count = 1);
+};
+
+template<class T> void TArray<T>::Remove(INT Index, INT Count)
+{
+    for (INT i = Index; i < Index + Count; i++)
+        (&(*this)(i))->~T();
+    FArray::Remove(Index, Count, sizeof(T));
+}
+
+class FString {
+public:
+    FString(const FString &Other);
+    ~FString();
+    FString &operator=(const FString &Other);
+    FString operator+(const FString &Str) const;
+    FString operator*(const TCHAR *Str) const;
+    static FString __cdecl Printf(const TCHAR *Format, ...);
+
+    INT Num() const { return ArrayNum; }
+    const TCHAR *operator*() const { return Num() ? Data : L""; }
+
+    TCHAR *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+};
+
+// The engine's settings object; object/system_object.h has all of it.
+class USystem {
+public:
+    INT unk_0[12];
+    INT PurgeCacheDays;
+    INT unk_34[3];
+    FString CachePath;
+    FString CacheExt;
+};
+extern USystem *GSys;
+
+INT GetFileAgeDays(const TCHAR *Filename);
+
+// appCleanFileCache: deletes the temporary files and the cached packages past their age.
+void appCleanFileCache()
+{
+    {
+        FString Temp = FString::Printf(L"%s\\*.tmp", *GSys->CachePath);
+        TArray<FString> Found = GFileManager->FindFiles(*Temp, 1, 0);
+        for (INT i = 0; i < Found.Num(); i++) {
+            Temp = FString::Printf(L"%s\\%s", *GSys->CachePath, *Found(i));
+            GFileManager->Delete(*Temp);
+        }
+    }
+    TArray<FString> Found =
+        GFileManager->FindFiles(*(GSys->CachePath * L"*" + GSys->CacheExt), 1, 0);
+    if (GSys->PurgeCacheDays) {
+        for (INT i = 0; i < Found.Num(); i++) {
+            FString Temp = FString::Printf(L"%s\\%s", *GSys->CachePath, *Found(i));
+            if (GetFileAgeDays(*Temp) > GSys->PurgeCacheDays)
+                GFileManager->Delete(*Temp);
+        }
+    }
+}
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void *);
+void MayThrow(void *);
+TArray<FString> MakeList();
+void Driver_e080()
+{
+    Escape(&GMalloc);
+    TArray<FString> List = MakeList();
+    MayThrow(&List);
+    appCleanFileCache();
+}

@@ -1,0 +1,290 @@
+// w4_item_0123.cpp -- UGUIController input, sound, and EAX status methods
+// Versus RVA 0x156dc0-0x156f9f:
+//   0x156dc0 UGUIController::MousePressed
+//   0x156e00 UGUIController::MouseReleased
+//   0x156e20 UGUIController::PlayInterfaceSound
+//   0x156e70 UGUIController::PlaySound
+//   0x156ed0 UGUIController::execGetEAXStatus
+//   0x156f20 UGUIController::execSetEAXStatus
+
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/exec.h"
+#include "../core/unknown.h"
+#include "../core/name.h"
+#include "../core/output_device.h"
+#include "../math/core_math.h"
+#include "../object/object.h"
+
+#define RESULT_DECL void *const Result
+#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
+
+enum EClickSound {
+    CS_None  = 0,
+    CS_Click = 1,
+    CS_Edit  = 2,
+    CS_Up    = 3,
+    CS_Down  = 4
+};
+
+struct FGuid;
+struct FFrame;
+class UClass;
+class UStruct;
+class USound;
+class ULevel;
+class UEngine;
+class UViewport;
+class UInteractionMaster;
+class UAudioSubsystem;
+class AActor;
+class APlayerController;
+class UGUIComponent;
+class UGUIPage;
+
+typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
+extern Native GNatives[];              // 0x10c819d8
+
+struct FFrame : public FOutputDevice {
+    UStruct *Node;
+    UObject *Object;
+    BYTE    *Code;
+    BYTE    *Locals;
+
+    inline void Step(UObject *Context, RESULT_DECL)
+    {
+        INT B = *Code++;
+        (Context->*GNatives[B])(*this, Result);
+    }
+};
+
+#define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
+#define P_FINISH         Stack.Code++
+
+class USubsystem : public UObject, public FExec {
+public:
+    virtual ~USubsystem();
+    virtual void Tick();
+};
+
+class UAudioSubsystem : public USubsystem {
+public:
+    virtual ~UAudioSubsystem();
+    virtual void Init();
+    virtual void SetViewport();
+    virtual void VirtualSlot25();
+    virtual void RegisterSound();
+    virtual void UnregisterSound();
+    virtual UBOOL PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,
+                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, INT Flags,
+                            FLOAT FadeDuration, FLOAT Priority, INT Unknown);
+};
+
+class UEngine : public USubsystem {
+public:
+    BYTE             unk_2c[0x8];
+    UAudioSubsystem *Audio; // 0x34
+};
+
+class ULevel : public UObject {
+public:
+    BYTE     unk_28[0xc8];
+    UEngine *Engine; // 0xf0
+};
+
+class AActor : public UObject {
+public:
+    BYTE    unk_28[0x17c];
+    ULevel *XLevel; // 0x1a4
+};
+
+class APlayerController : public AActor {
+public:
+};
+
+class UViewport : public UObject {
+public:
+    BYTE               unk_28[0x8];
+    APlayerController *Actor; // 0x30
+};
+
+class UGUI : public UObject {
+public:
+    virtual ~UGUI();
+
+    BYTE Controller[0x4];
+};
+
+class UGUIComponent : public UGUI {
+public:
+    virtual ~UGUIComponent();
+    virtual void PreDraw();
+    virtual void Draw();
+    virtual void PerformHitTest();
+    virtual void UpdateBounds();
+    virtual void ActualWidth();
+    virtual void ActualHeight();
+    virtual void ActualLeft();
+    virtual void ActualTop();
+    virtual void SaveCanvasState();
+    virtual void RestoreCanvasState();
+    virtual void UnderCursor();
+    virtual void VirtualSlot33();
+    virtual UBOOL MousePressed(UBOOL IsRepeat); // slot 34 (+0x88)
+    virtual UBOOL MouseReleased();              // slot 35 (+0x8c)
+    virtual void VirtualSlot36();
+    virtual void NativeKeyType();
+    virtual void NativeKeyEvent();
+    virtual void SetDims();
+    virtual void CloneDims();
+    virtual void SpecialHit();
+    virtual void NativeInvalidate();            // slot 42 (+0xa8)
+    virtual void MyTextLength();
+};
+
+class UGUIPage : public UGUIComponent {
+public:
+    virtual ~UGUIPage();
+};
+
+class UInteractions : public UObject {
+public:
+    virtual ~UInteractions();
+};
+
+class UInteraction : public UInteractions {
+public:
+    virtual ~UInteraction();
+    virtual void VirtualSlot22();
+    virtual void NativeKeyType();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void NativePreRender();
+    virtual void VirtualSlot27();
+
+    UInteractionMaster *Master;        // 0x28
+    UViewport          *ViewportOwner; // 0x2c
+    DWORD               unk_30;        // 0x30
+};
+
+class UGUIController : public UInteraction {
+public:
+    virtual ~UGUIController();
+    virtual void ChangeFocus(UGUIComponent *Who); // slot 28 (+0x70)
+    virtual UBOOL MousePressed(UBOOL IsRepeat);   // slot 29 (+0x74)
+    virtual UBOOL MouseReleased();                // slot 30 (+0x78)
+
+    BYTE           unk_34[0xc4c];
+    UGUIPage      *ActivePage;            // 0xc80
+    BYTE           unk_c84[0x90];
+    UGUIComponent *FocusedControl;        // 0xd14
+    BYTE           unk_d18[0x24];
+    USound        *ClickSound;            // 0xd3c
+    USound        *EditSound;             // 0xd40
+    USound        *UpSound;               // 0xd44
+    USound        *DownSound;             // 0xd48
+    BYTE           TicSound[0x4];
+    DWORD          bForceMouseCheck : 1;  // 0xd50 bit 0
+    DWORD          bIgnoreUntilPress : 1; // 0xd50 bit 1
+
+    // Retail kept PlayInterfaceSound out of line across 5 callers.
+    __declspec(noinline) void PlayInterfaceSound(BYTE SoundType);
+    void PlaySound(USound *Sound);
+
+    DECLARE_NATIVE(execGetEAXStatus)
+    DECLARE_NATIVE(execSetEAXStatus)
+};
+
+// UGUIController::MousePressed (RVA 0x156dc0)
+UBOOL UGUIController::MousePressed(UBOOL IsRepeat)
+{
+    bIgnoreUntilPress = 0;
+
+    if (FocusedControl && FocusedControl != ActivePage)
+        return FocusedControl->MousePressed(IsRepeat);
+
+    if (ActivePage)
+        ActivePage->NativeInvalidate();
+
+    return 0;
+}
+
+// UGUIController::MouseReleased (RVA 0x156e00)
+UBOOL UGUIController::MouseReleased()
+{
+    if (!bIgnoreUntilPress && FocusedControl)
+        return FocusedControl->MouseReleased();
+
+    return 0;
+}
+
+// UGUIController::PlayInterfaceSound (RVA 0x156e20)
+void UGUIController::PlayInterfaceSound(BYTE SoundType)
+{
+    USound *Sound = 0;
+    switch (SoundType) {
+    case CS_Click:
+        Sound = ClickSound;
+        break;
+    case CS_Edit:
+        Sound = EditSound;
+        break;
+    case CS_Up:
+        Sound = UpSound;
+        break;
+    case CS_Down:
+        Sound = DownSound;
+        break;
+    default:
+        return;
+    }
+
+    if (Sound)
+        PlaySound(Sound);
+}
+
+// UGUIController::PlaySound (RVA 0x156e70)
+void UGUIController::PlaySound(USound *Sound)
+{
+    if (ViewportOwner->Actor && ViewportOwner->Actor->XLevel &&
+        ViewportOwner->Actor->XLevel->Engine && ViewportOwner->Actor->XLevel->Engine->Audio) {
+        ViewportOwner->Actor->XLevel->Engine->Audio->PlaySound(
+            0, 0, Sound, GMath_Zero, 1.0f, 4096.0f, 1.0f, 0x10, 0.0f, 0.0f, -1);
+    }
+}
+
+// UGUIController::execGetEAXStatus (RVA 0x156ed0)
+void UGUIController::execGetEAXStatus(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+
+    if (ViewportOwner->Actor && ViewportOwner->Actor->XLevel &&
+        ViewportOwner->Actor->XLevel->Engine && ViewportOwner->Actor->XLevel->Engine->Audio) {
+        *(UBOOL *)Result =
+            ViewportOwner->Actor->XLevel->Engine->Audio->Exec(L"GETEAXSTATUS", *GLog);
+    }
+}
+
+// UGUIController::execSetEAXStatus (RVA 0x156f20)
+void UGUIController::execSetEAXStatus(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_UBOOL(bEnable);
+    P_FINISH;
+
+    if (ViewportOwner->Actor && ViewportOwner->Actor->XLevel &&
+        ViewportOwner->Actor->XLevel->Engine && ViewportOwner->Actor->XLevel->Engine->Audio) {
+        if (bEnable)
+            ViewportOwner->Actor->XLevel->Engine->Audio->Exec(L"SETEAXSTATUS TRUE", *GLog);
+        else
+            ViewportOwner->Actor->XLevel->Engine->Audio->Exec(L"SETEAXSTATUS FALSE", *GLog);
+    }
+}
+
+// Scaffolding for the LTCG link, not part of the unit.
+void Escape(const void *);
+void Driver_156e20(UGUIController *C, BYTE SoundType, USound *Sound)
+{
+    Escape(GMath_Zero.Vector);
+    C->PlayInterfaceSound(SoundType);
+    C->PlaySound(Sound);
+}

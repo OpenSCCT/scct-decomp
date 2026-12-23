@@ -1,5 +1,5 @@
 // versus_parse_callers.h -- link-only call sites for the Versus Core parsers
-#include "src/versus_build.h"
+#include "src/versus/build.h"
 #include "src/unreal_types.h"
 
 UBOOL ParseCommand(const TCHAR** Stream, const TCHAR* Match);

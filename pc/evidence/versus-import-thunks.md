@@ -32,7 +32,7 @@ result is the one slot that retail's import directory binds to the same DLL and 
 ## What it does not prove
 
 - Which of retail's callers needed the jump. The calls in the `versus_import_*.cpp` files are scaffolding
-  with invented arguments, except in `versus_magma_string_buffer.cpp`, whose string buffer is retail's own
+  with invented arguments, except in `versus/magma/interface/string_buffer.cpp`, whose string buffer is retail's own
   class: retail's table at VA `0x10c032a0` holds the seven jumps.
 - The names of imports by ordinal (22 of WS2_32.dll, 3 of DSOUND.dll). They come from the import library
   of Visual C++ 6 and, for `DirectSoundCreate8` and `DirectSoundCaptureCreate8`, from the DLL's export table.

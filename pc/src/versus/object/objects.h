@@ -1,0 +1,213 @@
+// objects.h -- object system declarations shared by the Versus object-loading units
+//
+// Offsets and vtable slots come from the retail code at 0x1a3e0-0x20080 and 0x58000-0x5a000. The
+// names follow the retail strings, the known symbols of other units, or the role of each member.
+#ifndef VERSUS_OBJECT_OBJECTS_H
+#define VERSUS_OBJECT_OBJECTS_H
+
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/integer_types.h"
+#include "../core/memory_allocator.h"
+#include "../core/guid.h"
+#include "../core/config_cache.h"
+#include "../core/name.h"
+#include "../classes/object_globals.h"
+
+enum { INDEX_NONE = -1 };
+
+extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *S);
+extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR *Src);
+extern "C" __declspec(dllimport) TCHAR *__cdecl wcsncpy(TCHAR *Dest, const TCHAR *Src, unsigned int Count);
+extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
+extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *S, const TCHAR *Find);
+extern "C" __declspec(dllimport) TCHAR *__cdecl _wcsupr(TCHAR *S);
+extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
+extern "C" __declspec(dllimport) int __cdecl _wcsnicmp(const TCHAR *A, const TCHAR *B, unsigned int N);
+extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *S);
+
+inline void *operator new(unsigned int, void *Mem) { return Mem; }
+
+class FArray {
+public:
+    void *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+
+    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
+    ~FArray()
+    {
+        if (Data)
+            GMalloc->Free(Data);
+        Data = 0;
+        ArrayNum = ArrayMax = 0;
+    }
+    INT Num() const { return ArrayNum; }
+    INT Add(INT Count, INT ElementSize);
+    void Remove(INT Index, INT Count, INT ElementSize);
+    void Empty(INT ElementSize, INT Slack);
+};
+
+template<class T> class TArray : public FArray {
+public:
+    TArray() {}
+    ~TArray() { FArray::Remove(0, ArrayNum, sizeof(T)); }
+    T &operator()(INT i) { return ((T *)Data)[i]; }
+    const T &operator()(INT i) const { return ((T *)Data)[i]; }
+    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
+    void Remove(INT Index, INT Count = 1) { FArray::Remove(Index, Count, sizeof(T)); }
+    void Empty(INT Slack = 0) { FArray::Empty(sizeof(T), Slack); }
+};
+
+#include "../core/name_table.h"
+#include "../core/feedback_context.h"
+#include "field.h"
+
+// The dynamic string; its members are recorded units of their own.
+class FString {
+public:
+    void *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+
+    FString() : Data(0), ArrayNum(0), ArrayMax(0) {}
+    FString(const FString &Other);
+    FString(const TCHAR *In);
+    ~FString();
+    FString &operator=(const FString &Other);
+    FString &operator=(const TCHAR *Other);
+    FString &operator+=(const TCHAR *Str);
+    static FString __cdecl Printf(const TCHAR *Format, ...);
+    INT Num() const { return ArrayNum; }
+    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
+    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
+};
+
+
+class UClass;
+class ULinkerLoad;
+class UPackageMap;
+
+// Object loading flags, named by the behaviour they select.
+enum ELoadFlags {
+    LOAD_NoWarn = 0x02,
+    LOAD_Throw = 0x08,
+    LOAD_Verify = 0x10,
+    LOAD_AllowMissing = 0x20,
+    LOAD_NoFile = 0x40
+};
+
+class UStruct : public UField {
+public:
+    virtual UStruct *GetInheritanceSuper();
+
+    UField *Children;
+};
+
+class UClass : public UStruct {
+public:
+    BYTE unk_34[0x88 - 0x34];
+    DWORD ClassFlags;
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    UClass *GetSuperClass() const { return (UClass *)SuperField; }
+
+    // Whether this class is SomeBase or derives from it.
+    UBOOL IsChildOf(const UClass *SomeBase) const
+    {
+        for (const UClass *TempClass = this; TempClass; TempClass = TempClass->GetSuperClass())
+            if (TempClass == SomeBase)
+                return 1;
+        return 0;
+    }
+};
+
+// Core.Package: 0x34 bytes.
+class UPackage : public UObject {
+public:
+    BYTE unk_28[0x4];
+    DWORD PackageFlags;
+    void *DllHandle;
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    UPackage();
+    void *operator new(unsigned int, UObject *InOuter, FName InName, DWORD Flags)
+    {
+        return StaticAllocateObject(StaticClass(), InOuter, InName, Flags, 0, GError, 0, 0);
+    }
+};
+
+INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
+void appThrowf(const TCHAR *Format, ...);
+void SafeLoadError(DWORD LoadFlags, const TCHAR *Error, const TCHAR *Format, ...);
+
+// The names' shared result buffer, and the literals the inlined copies of GetFullName share.
+extern TCHAR FullNameClassFormat[];     // "%s "
+extern TCHAR FullNameNone[];            // "None"
+
+// The object's class name, a space and its path.
+inline const TCHAR *UObject::GetFullName(TCHAR *Buffer) const
+{
+    TCHAR *Result = Buffer ? Buffer : PathResult;
+    if (this) {
+        appSprintf(Result, FullNameClassFormat, GetClass()->GetName());
+        GetPathName(0, Result + wcslen(Result));
+    } else
+        wcscpy(Result, FullNameNone);
+    return Result;
+}
+
+// Whether the object's class is SomeBase or derives from it.
+inline UBOOL UObject::IsA(UClass *SomeBase) const
+{
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
+        if (TempClass == SomeBase)
+            return 1;
+    return 0;
+}
+
+// The object as a T, or 0 when it is not one.
+template<class T> T *Cast(UObject *Src)
+{
+    return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
+}
+
+// UObject::StaticFindObject for the class T.
+template<class T> inline T *FindObject(UObject *InOuter, FName PackageName, FName GroupName,
+                                       FName ObjectName, UBOOL ExactClass = 0)
+{
+    return (T *)UObject::StaticFindObject(T::StaticClass(), InOuter, PackageName, GroupName,
+                                          ObjectName, ExactClass);
+}
+
+template<class T> inline T *FindObject(UObject *InOuter, const TCHAR *Name, UBOOL ExactClass = 0)
+{
+    return (T *)UObject::StaticFindObject(T::StaticClass(), InOuter, Name, ExactClass);
+}
+
+// Walks every live object.
+class FObjectIterator {
+public:
+    FObjectIterator();
+    // Empty, and folded with other empty functions at 0x4a550. The link passes `this` on the stack.
+    __stdcall ~FObjectIterator();
+    void operator++()
+    {
+        while (++Index < Objects->Num() && !(*Objects)(Index))
+            ;
+    }
+    operator UBOOL() { return Index < Objects->Num(); }
+    UObject *operator*() { return (*Objects)(Index); }
+    UObject *operator->() { return (*Objects)(Index); }
+
+protected:
+    TArray<UObject *> *Objects;
+    INT Index;
+};
+
+
+#endif // VERSUS_CORE_OBJECTS_H

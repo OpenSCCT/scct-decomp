@@ -1,0 +1,48 @@
+// mine_prox_script_call.cpp -- how a proximity mine calls script functions by name
+#include "../mission/mission_types.h"
+#include "../../core/name.h"
+#include "../../core/name_table.h"
+#include "../../core/output_device.h"
+
+UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
+
+inline UObject *UObject::FindInStateOrClass(FName InName, INT Global)
+{
+    if (StateFrame && StateFrame->StateNode && !Global) {
+        UObject *Found = FindFieldInHash(StateFrame->StateNode, &StateFrame->StateNode->FieldHash,
+                                         InName);
+        if (Found)
+            return Found;
+    }
+    return FindFieldInHash(Class, &Class->FieldHash, InName);
+}
+
+inline UFunction *CastFunction(UObject *Found)
+{
+    if (Found && (Found->GetClass()->ClassCastFlags & CLASS_IsAUFunction))
+        return (UFunction *)Found;
+    return 0;
+}
+
+inline const TCHAR *GetNameText(FName Name) { return FName::Names(Name.Index)->Name; }
+
+// ASMineProx::CallScriptFunc: runs a script function of an object by its name.
+void ASMineProx::CallScriptFunc(UObject *Object, FName FunctionName, void *Parms)
+{
+    INT NoParms;
+    void *Args = Parms ? Parms : &NoParms;
+    UFunction *Function = CastFunction(Object->FindInStateOrClass(FunctionName, 0));
+    if (Function)
+        Object->ProcessEvent(Function, Args, 0);
+    else
+        GLog->Logf(L"WARNING: CallScriptFunc trying to call a non existent '%s' function",
+                   GetNameText(FunctionName));
+}
+
+// Scaffolding for the link, not part of the unit.
+void Driver_CallScriptFunc(ASMineProx *Mine, UObject *Object, UObject *Other)
+{
+    INT Parms = 1;
+    Mine->CallScriptFunc(Object, NAME_TakeDamage, &Parms);
+    Mine->CallScriptFunc(Other, NAME_NotifyNoise, 0);
+}

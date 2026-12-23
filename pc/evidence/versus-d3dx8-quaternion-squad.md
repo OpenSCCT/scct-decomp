@@ -38,7 +38,7 @@ with `/O2 /Os /Gy`, establishing size optimization. VC7.1 13.10.3052
 emits 986 bytes with `/O1 /Gy` and differs in instruction operands.
 
 For the source replay, use `pc/verify_build.py` with
-`--source src/d3dx_quaternion_squad.cpp`. For the original member,
+`--source src/versus/lib/d3dx/quaternion_squad.cpp`. For the original member,
 extract `obj/i386/d3dxmath.obj` from the matching library and use
 `tools/link_x86.py`'s `link_function` with the same unit's symbol,
 length, retail virtual address and bindings. The stock read-only-data

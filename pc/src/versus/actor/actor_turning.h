@@ -1,0 +1,68 @@
+// actor_turning.h -- what AActor::physicsRotation and its callees read (Versus)
+//
+// Member names and offsets come from the script class index.
+#ifndef VERSUS_ACTOR_ACTOR_TURNING_H
+#define VERSUS_ACTOR_ACTOR_TURNING_H
+
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/name.h"
+#include "../math/core_math.h"
+#include "../object/object.h"
+
+inline INT appTrunc(FLOAT Value) { return (INT)Value; }
+
+struct FStateFrame {
+    BYTE unk_0[0x18];
+    unsigned __int64 ProbeMask;             // +0x18
+};
+
+class UFunction;
+class UPrimitive;
+class UMaterial;
+class ULevel;
+
+class AActor : public UObject {
+public:
+    BYTE     unk_28[0xe0 - 0x28];
+    FRotator Rotation;                      // +0xe0
+    BYTE     unk_ec[0x1a4 - 0xec];
+    ULevel  *XLevel;                        // +0x1a4
+    BYTE     unk_1a8[0x280 - 0x1a8];
+    FRotator RotationRate;                  // +0x280
+    FRotator DesiredRotation;               // +0x28c
+    BYTE     unk_298[0x2f0 - 0x298];
+    DWORD    unk_2f0_0 : 27;                // +0x2f0
+    DWORD    bFixedRotationDir : 1;
+    DWORD    bRotateToDesired : 1;
+
+    ULevel *GetLevel() const { return XLevel; }
+
+    INT fixedTurn(INT Current, INT Desired, INT DeltaRate);
+    void physicsRotation(FLOAT DeltaTime);
+    void eventEndedRotation();
+};
+
+struct FCheckResult {
+    FCheckResult *Next;
+    AActor       *Actor;
+    FVector       Location;
+    FVector       Normal;
+    UPrimitive   *Primitive;
+    FLOAT         Time;
+    INT           Item;
+    UMaterial    *Material;
+    INT           unk_30;
+    UBOOL         bNonBlocking;
+
+    FCheckResult(FLOAT InTime, FCheckResult *InNext = 0);
+};
+
+class ULevel : public UObject {
+public:
+    UBOOL MoveActor(AActor *Actor, const FVector &Delta, const FRotator &NewRotation,
+                    FCheckResult &Hit, UBOOL bTest = 0, UBOOL bIgnorePawns = 0,
+                    UBOOL bIgnoreBases = 0, UBOOL bNoFail = 0, UBOOL bUnused = 0);
+};
+
+#endif

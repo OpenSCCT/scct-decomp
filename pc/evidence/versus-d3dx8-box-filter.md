@@ -25,4 +25,4 @@ VC7.1 13.10.3052 also matches under size optimization. The original
 object's compiler record establishes the producer.
 
 Replay both source receipts with `pc/verify_build.py --source
-src/d3dx_box_filter.cpp` and the locked Versus image.
+src/versus/lib/d3dx/box_filter.cpp` and the locked Versus image.

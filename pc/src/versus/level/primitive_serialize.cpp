@@ -1,0 +1,40 @@
+// primitive_serialize.cpp -- UPrimitive::Serialize
+//
+// UPrimitive is named by its class registration (vtable 0x10c0a7d4). The box and sphere structures
+// are named for what the two serializers read: two points with a flag, and a point with a radius.
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/archive.h"
+#include "../math/core_math.h"
+#include "../object/object.h"
+
+inline void *operator new(unsigned int, void *Mem) { return Mem; }
+
+FArchive &operator<<(FArchive &Ar, FBox &Box);          // 0x860d0
+FArchive &operator<<(FArchive &Ar, FSphere &Sphere);    // 0x86060
+
+class UPrimitive : public UObject {
+public:
+    virtual void Serialize(FArchive &Ar);
+
+    FBox     BoundingBox;               // 0x28
+    FSphere  BoundingSphere;            // 0x40
+    UObject *unk_50;
+};
+
+// UPrimitive::Serialize
+void UPrimitive::Serialize(FArchive &Ar)
+{
+    UObject::Serialize(Ar);
+    Ar << BoundingBox << BoundingSphere;
+    if (!Ar.ArIsPersistent)
+        Ar << unk_50;
+}
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void *);
+
+void Driver_PrimitiveSerialize(void *Mem)
+{
+    Escape(new (Mem) UPrimitive);
+}

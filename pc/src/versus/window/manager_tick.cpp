@@ -1,0 +1,21 @@
+// manager_tick.cpp -- what the window manager does with the existing windows
+#include "registration.h"
+#include "window_globals.h"
+
+// UWindowManager::Serialize: the windows refer to objects the collector must keep.
+void UWindowManager::Serialize(FArchive &Ar)
+{
+    UObject::Serialize(Ar);
+    INT i;
+    for (i = 0; i < GWindows.Num(); i++)
+        GWindows(i)->Serialize(Ar);
+    for (i = 0; i < GWindowsToDelete.Num(); i++)
+        GWindowsToDelete(i)->Serialize(Ar);
+}
+
+// UWindowManager::Tick: deletes the windows that wait for it. Each takes itself off the list.
+void UWindowManager::Tick(FLOAT DeltaTime)
+{
+    while (GWindowsToDelete.Num())
+        delete GWindowsToDelete(0);
+}

@@ -1,0 +1,54 @@
+// object_tag_archive.cpp -- the archive that finds the objects still in use
+//
+// Its constructor marks every object and name as unreachable; serializing through the archive
+// clears the marks of what it meets.
+
+#include "objects.h"
+#include "../core/archive.h"
+#include "../core/name_table.h"
+#include "../engine/engine_globals.h"
+
+// Walks every live object; expanded in place by the constructor below.
+class FRawObjectIterator {
+public:
+    FRawObjectIterator() : Objects(&UObject::GObjObjects), Index(-1) { ++*this; }
+    void operator++()
+    {
+        while (++Index < Objects->Num() && !(*Objects)(Index))
+            ;
+    }
+    operator UBOOL() { return Index < Objects->Num(); }
+    UObject *operator*() { return (*Objects)(Index); }
+    UObject *operator->() { return (*Objects)(Index); }
+
+protected:
+    TArray<UObject *> *Objects;
+    INT Index;
+};
+
+class FArchiveTagUsed : public FArchive {
+public:
+    FArchiveTagUsed();
+
+private:
+    UObject *Context;
+};
+
+// FArchiveTagUsed::FArchiveTagUsed
+FArchiveTagUsed::FArchiveTagUsed() : Context(0)
+{
+    GSerializedObject_10c925fc = 0;
+    for (FRawObjectIterator It; It; ++It)
+        It->SetFlags(RF_Unreachable | RF_TagGarbage);
+    for (INT i = 0; i < FName::Names.Num(); i++)
+        if (FName::Names(i))
+            FName::Names(i)->Flags |= RF_Unreachable;
+}
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void *);
+void Driver_ArchiveTagUsed()
+{
+    FArchiveTagUsed *Archive = new FArchiveTagUsed;
+    Escape(Archive);
+}

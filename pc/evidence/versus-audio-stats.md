@@ -15,7 +15,7 @@ method name `Init` are invented after that unit.
 
 ## What was tested
 
-Each row is one compile of `src/versus_audio_stats.cpp`, compared with the
+Each row is one compile of `src/versus/sound/audio_stats.cpp`, compared with the
 retail bytes outside relocation fields.
 
 | Compiler | Switches | Result |

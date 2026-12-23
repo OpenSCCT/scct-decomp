@@ -27,7 +27,7 @@ describes the folder and how the byte gate identifies it.
 
 ## Exact functions
 
-One source file, `src/versus_ase_server.cpp`, compiled by every compiler with `/O2 /G6 /Gy`. An entry is the number
+One source file, `src/versus/ubi/ase_server.cpp`, compiled by every compiler with `/O2 /G6 /Gy`. An entry is the number
 of bytes that differ from retail. Bytes that hold a relocated address are left out of this count. The byte gate checks
 those for Visual C++ 5.
 

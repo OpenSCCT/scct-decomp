@@ -1,0 +1,75 @@
+// core_add_equal.cpp -- UObject += script natives for int and float (Core)
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../object/property_globals.h"
+#include "../object/object.h"
+
+#define RESULT_DECL void *const Result
+
+class UProperty;
+struct FFrame;
+
+typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
+extern Native GNatives[];
+
+struct FFrame {
+    void *VfTable;
+    void *Node;                 // +0x04
+    UObject *Object;            // +0x08
+    BYTE *Code;                 // +0x0c
+
+    void Step(UObject *Context, RESULT_DECL)
+    {
+        INT B = *Code++;
+        (Context->*GNatives[B])(*this, Result);
+    }
+};
+
+#define P_GET_INT(Var) INT Var = 0; Stack.Step(Stack.Object, &Var)
+#define P_GET_FLOAT(Var) FLOAT Var = 0.0f; Stack.Step(Stack.Object, &Var)
+#define P_GET_INT_REF(Var) \
+    INT Var##T = 0; GPropAddr = 0; Stack.Step(Stack.Object, &Var##T); \
+    if (GPropObject) GPropObject->NetDirty(GProperty); \
+    INT *Var = GPropAddr ? (INT *)GPropAddr : &Var##T
+#define P_GET_FLOAT_REF(Var) \
+    FLOAT Var##T = 0.0f; GPropAddr = 0; Stack.Step(Stack.Object, &Var##T); \
+    if (GPropObject) GPropObject->NetDirty(GProperty); \
+    FLOAT *Var = GPropAddr ? (FLOAT *)GPropAddr : &Var##T
+#define P_FINISH Stack.Code++
+
+// UObject::execAddEqual_IntInt
+void UObject::execAddEqual_IntInt(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_INT_REF(A);
+    P_GET_INT(B);
+    P_FINISH;
+    *(INT *)Result = (*A += B);
+}
+
+// UObject::execAddEqual_FloatFloat
+void UObject::execAddEqual_FloatFloat(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_FLOAT_REF(A);
+    P_GET_FLOAT(B);
+    P_FINISH;
+    *(FLOAT *)Result = (*A += B);
+}
+
+// Scaffolding for the link, not part of the unit.
+// The natives are reached through GNatives, so their addresses escape; the
+// globals they touch have their addresses taken elsewhere in the program.
+void Escape(void *);
+void Driver_44700(Native *Out)
+{
+    *Out = &UObject::execAddEqual_IntInt;
+    Escape(&GPropObject);
+    Escape(&GProperty);
+    Escape(GNatives);
+}
+void Driver_453c0(Native *Out)
+{
+    *Out = &UObject::execAddEqual_FloatFloat;
+    Escape(&GPropObject);
+    Escape(&GProperty);
+    Escape(GNatives);
+}

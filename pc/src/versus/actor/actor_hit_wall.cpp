@@ -1,0 +1,164 @@
+// actor_hit_wall.cpp -- AActor::processHitWall (0x12cd80): tells the script about a wall the
+// actor ran into, unless the wall is a pawn.
+
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/name.h"
+#include "../math/core_math.h"
+#include "../object/object.h"
+
+typedef unsigned int UINT;
+typedef unsigned __int64 QWORD;
+
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+extern "C" double __cdecl fabs(double);
+#pragma intrinsic(fabs)
+
+inline FLOAT Abs(FLOAT A) { return (FLOAT)fabs(A); }
+
+class AActor;
+class UPrimitive;
+class UMaterial;
+class UFunction;
+class UClass;
+
+struct FCheckResult
+{
+    FCheckResult *Next;     // 0x00
+    AActor *Actor;          // 0x04
+    FVector Location;       // 0x08
+    FVector Normal;         // 0x14
+    UPrimitive *Primitive;  // 0x20
+    FLOAT Time;             // 0x24
+    INT Item;               // 0x28
+    UMaterial *Material;    // 0x2c
+    INT unk_30;             // 0x30
+    INT unk_34;             // 0x34
+
+    FCheckResult(FLOAT InTime, FCheckResult *InNext = 0); // 0x927b0
+};
+
+struct FStateFrame
+{
+    BYTE unk_00[0x1c];
+    QWORD ProbeMask;        // 0x1c
+};
+
+class UClass : public UObject
+{
+public:
+    BYTE unk_28[0x10c - 0x28];
+    DWORD ClassPrime;        // 0x10c
+    DWORD ClassPrimeProduct; // 0x110
+};
+
+inline UBOOL UObject::IsA(UClass *SomeBase) const
+{
+    return (!SomeBase || Class == SomeBase) ? 1 : ((Class->ClassPrimeProduct % SomeBase->ClassPrime) == 0);
+}
+
+class ULevel
+{
+public:
+    UBOOL MoveActor(AActor *Actor, const FVector &Delta, const FRotator &NewRotation,
+                    FCheckResult &Hit, UBOOL Test = 0, UBOOL IgnorePawns = 0,
+                    UBOOL bIgnoreBases = 0, UBOOL bNoFail = 0, UBOOL bUnused = 0); // 0x11b780
+    UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
+                          const FVector &Start, DWORD TraceFlags,
+                          const FVector &Extent = GMath_Zero); // 0x11d200
+};
+
+struct AActor_eventHitWall_Parms
+{
+    FVector HitNormal;
+    AActor *HitWall;
+};
+
+class AActor : public UObject
+{
+public:
+      virtual void Vf58(); virtual void Vf5c();
+    virtual void Vf60(); virtual void Vf64(); virtual void Vf68(); virtual void Vf6c();
+    virtual void Vf70(); virtual void Vf74(); virtual void Vf78(); virtual void Vf7c();
+    virtual void Vf80(); virtual void Vf84(); virtual void Vf88(); virtual void Vf8c();
+    virtual void Vf90(); virtual void Vf94(); virtual void Vf98(); virtual void Vf9c();
+    virtual void Vfa0(); virtual void Vfa4(); virtual void Vfa8(); virtual void Vfac();
+    virtual void Vfb0(); virtual void Vfb4(); virtual void Vfb8(); virtual void Vfbc();
+    virtual void Vfc0(); virtual void Vfc4(); virtual void Vfc8(); virtual void Vfcc();
+    virtual void Vfd0(); virtual void Vfd4(); virtual void Vfd8(); virtual void Vfdc();
+    virtual void Vfe0(); virtual void Vfe4(); virtual void Vfe8(); virtual void Vfec();
+    virtual void Vff0(); virtual void Vff4(); virtual void Vff8(); virtual void Vffc();
+    virtual void Vf100(); virtual void Vf104();
+    virtual void processHitWall(const FVector &HitNormal, AActor *HitActor); // 0x108 (slot 66)
+    virtual void Vf10c();
+    virtual void Vf110(); virtual void Vf114(); virtual void Vf118();
+    virtual void stepUp(const FVector &GravDir, const FVector &DesiredDir,
+                        FVector Delta, FCheckResult &Hit); // 0x11c (slot 71)
+
+    BYTE unk_28[0x80 - 0x28];
+    FVector Location;        // 0x80
+    FVector Velocity;        // 0x8c
+    BYTE unk_98[0xe0 - 0x98];
+    FRotator Rotation;       // 0xe0
+    BYTE unk_ec[0x1a4 - 0xec];
+    ULevel *XLevel;          // 0x1a4
+    BYTE unk_1a8[0x26c - 0x1a8];
+    FLOAT CollisionHeight;   // 0x26c
+    BYTE unk_270[0x2d8 - 0x270];
+    BYTE Physics;            // 0x2d8
+    BYTE unk_2d9[3];         // 0x2d9
+
+    ULevel *GetLevel() const { return XLevel; }
+    void TwoWallAdjust(const FVector &DesiredDir, FVector &Delta,
+                       const FVector &HitNormal, const FVector &OldHitNormal,
+                       FLOAT HitTime); // 0xb0630
+    void eventHitWall(FVector HitNormal, AActor *HitWall); // 0x12f760
+};
+
+class APawn : public AActor
+{
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BYTE unk_2dc[0x3c4 - 0x2dc];
+    FLOAT UncrouchTime;      // 0x3c4
+    BYTE unk_3c8[0x400 - 0x3c8];
+    FLOAT CrouchHeight;      // 0x400
+    FLOAT CrouchRadius;      // 0x404
+    BYTE unk_408[0x4a8 - 0x408];
+    DWORD unk_4a8_0 : 4;
+    DWORD bWantsToCrouch : 1; // 0x10
+    DWORD unk_4a8_5 : 1;
+    DWORD bTryToUncrouch : 1; // 0x40
+    DWORD bCanCrouch : 1;     // 0x80
+
+    UBOOL CanCrouchWalk(const FVector &StartLocation, const FVector &EndLocation); // 0x12cdd0
+};
+
+// AActor::processHitWall, 0x12cd80
+__declspec(noinline) void AActor::processHitWall(const FVector &HitNormal, AActor *HitActor)
+{
+    if (!HitActor->IsA(APawn::StaticClass()))
+        eventHitWall(HitNormal, HitActor);
+}
+
+// Callees defined here so LTCG assigns their retail register conventions.
+
+// RVA 0x12f760
+__declspec(noinline) void AActor::eventHitWall(FVector HitNormal, AActor *HitWall)
+{
+    AActor_eventHitWall_Parms Parms;
+    Parms.HitNormal = HitNormal;
+    Parms.HitWall = HitWall;
+    if (!StateFrame || (StateFrame->ProbeMask & 0x200))
+        ProcessEvent(FindFunctionChecked(NAME_HitWall), &Parms);
+}
+
+// Scaffolding for the link, not part of the unit.
+void Driver_12cd80(AActor *Actor, const FVector &HitNormal, AActor *Wall)
+{
+    Actor->AActor::processHitWall(HitNormal, Wall);
+    Actor->eventHitWall(HitNormal, Wall);
+}

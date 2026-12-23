@@ -4,34 +4,40 @@
     "offset": 1904832,
     "size": 4438,
     "inputs": [
-      "src/versus_pawn_pipe_climb_physics.cpp",
-      "src/versus_pawn_pipe_climb_layout.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_pipe_physics.cpp",
+      "src/versus/game/pawn/pawn_pipe_climb_layout.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_field_hash.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_geometric_base.h",
-      "src/versus_geometric_ledge.h",
-      "src/versus_pawn_modes_link.cpp",
-      "src/versus_pawn_modes_layout.h",
-      "src/versus_pawn_modes_users.cpp",
-      "src/versus_pawn_pipe_climb_events_link.cpp",
-      "src/versus_pawn_pipe_climb_math_link.cpp",
-      "src/versus_pawn_pipe_climb_math_users.cpp",
-      "src/versus_pawn_pipe_climb_link.cpp",
-      "src/versus_pawn_pipe_climb_level_link.cpp",
-      "src/versus_pawn_pipe_climb_level_users.cpp",
-      "src/versus_program_size_link.cpp"
+      "src/versus/object/field_hash.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/class_flags.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/math/core_math.h",
+      "src/versus/geometric/geometric_base.h",
+      "src/versus/geometric/ledge.h",
+      "src/versus/game/pawn/pawn_modes_link.cpp",
+      "src/versus/game/pawn/pawn_modes_layout.h",
+      "src/versus/game/pawn/pawn_modes_users.cpp",
+      "src/versus/game/pawn/pawn_pipe_climb_events_link.cpp",
+      "src/versus/game/pawn/pawn_pipe_climb_math_link.cpp",
+      "src/versus/game/pawn/pawn_pipe_climb_math_users.cpp",
+      "src/versus/game/pawn/pawn_pipe_climb_link.cpp",
+      "src/versus/game/pawn/pawn_pipe_climb_level_link.cpp",
+      "src/versus/game/pawn/pawn_pipe_climb_level_users.cpp",
+      "src/versus/core/program_size_link.cpp"
     ],
     "rebuilt_symbol": "?physOnPipe@ASBasePawn@@QAEXM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_pipe_climb_physics_70l.obj src/versus_pawn_pipe_climb_physics.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_pipe_physics_70l.obj src/versus/game/pawn/pawn_pipe_physics.cpp",
     "identification": "Moves a pawn that climbs or slides on an upright pipe and hands it over to a ledge, fence or hand pipe at its ends. The name is that of the symbol list for this address.",
     "link_bindings": {
-      "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z": {
+      "?ASMTransformFVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z": {
         "va": 278137392,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -51,7 +57,7 @@
         "va": 281086892,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GMath_UnitZ@@3ABUFVector@@B": {
+      "?GMath_UnitZ@@3UFConstantVector@@A": {
         "va": 281849020,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -217,12 +223,13 @@
         "?Driver_PhysOnPipe@@YAXPAVASBasePawn@@M@Z"
       ],
       "stubs": [
+        "?ASMTransformFVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?AnyMemory@@YAXUFCheckResult@@@Z",
         "?Escape@@YAXPAX@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?GMath@@3UFGlobalMath@@A",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3UFConstantVector@@A",
         "?GetElements@ULevel@@QAEAAV?$TArray@PAVFGeometricElement@@@@ABUFVector@@0M@Z",
         "?LineChecked@@YAXPAVAActor@@UFVector@@PBU2@2@Z",
@@ -237,7 +244,7 @@
         [
           92,
           "rel32",
-          "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z"
+          "?ASMTransformFVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z"
         ],
         [
           158,
@@ -292,7 +299,7 @@
         [
           609,
           "abs",
-          "?GMath_UnitZ@@3ABUFVector@@B"
+          "?GMath_UnitZ@@3UFConstantVector@@A"
         ],
         [
           901,
@@ -666,12 +673,12 @@
         ]
       ],
       "symbols": {
-        "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z": 268447648,
+        "?ASMTransformFVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z": 268447648,
         "?PointDistToLine@@YAMAAUFVector@@ABU1@11@Z": 268445936,
         "__real@3f800000": 268447748,
         "?PointLineDist@@YAMABUFVector@@00@Z": 268446544,
         "__real@41a00000": 268447836,
-        "?GMath_UnitZ@@3ABUFVector@@B": 268447653,
+        "?GMath_UnitZ@@3UFConstantVector@@A": 268447653,
         "__real@43fa0000": 268447832,
         "?SafeNormal@FVector@@QBE?AU1@XZ": 268445824,
         "__real@3dcccccd": 268447828,
@@ -738,147 +745,195 @@
     },
     "ltcg_context": [
       {
-        "id": "ctx-versus-pawn-modes-link",
+        "id": "ctx-game-pawn-pawn-modes-link",
         "inputs": [
-          "src/versus_pawn_modes_link.cpp",
-          "src/versus_pawn_modes_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_modes_link.cpp",
+          "src/versus/game/pawn/pawn_modes_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/math/core_math.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_modes_link_ctx.obj src/versus_pawn_modes_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_modes_link_ctx.obj src/versus/game/pawn/pawn_modes_link.cpp"
       },
       {
-        "id": "ctx-versus-pawn-modes-users",
+        "id": "ctx-game-pawn-pawn-modes-users",
         "inputs": [
-          "src/versus_pawn_modes_users.cpp",
-          "src/versus_pawn_modes_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_modes_users.cpp",
+          "src/versus/game/pawn/pawn_modes_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/math/core_math.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_pawn_modes_users_ctx.obj src/versus_pawn_modes_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/pawn_modes_users_ctx.obj src/versus/game/pawn/pawn_modes_users.cpp"
       },
       {
-        "id": "ctx-versus-pawn-pipe-climb-events-link",
+        "id": "ctx-game-pawn-pawn-pipe-climb-events-link",
         "inputs": [
-          "src/versus_pawn_pipe_climb_events_link.cpp",
-          "src/versus_pawn_pipe_climb_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_pipe_climb_events_link.cpp",
+          "src/versus/game/pawn/pawn_pipe_climb_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/math/core_math.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_pipe_climb_events_link_ctx.obj src/versus_pawn_pipe_climb_events_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_pipe_climb_events_link_ctx.obj src/versus/game/pawn/pawn_pipe_climb_events_link.cpp"
       },
       {
-        "id": "ctx-versus-pawn-pipe-climb-math-link",
+        "id": "ctx-game-pawn-pawn-pipe-climb-math-link",
         "inputs": [
-          "src/versus_pawn_pipe_climb_math_link.cpp",
-          "src/versus_pawn_pipe_climb_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_pipe_climb_math_link.cpp",
+          "src/versus/math/core_math.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/game/pawn/pawn_pipe_climb_layout.h",
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_pipe_climb_math_link_ctx.obj src/versus_pawn_pipe_climb_math_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_pipe_climb_math_link_ctx.obj src/versus/game/pawn/pawn_pipe_climb_math_link.cpp"
       },
       {
-        "id": "ctx-versus-pawn-pipe-climb-math-users",
+        "id": "ctx-game-pawn-pawn-pipe-climb-math-users",
         "inputs": [
-          "src/versus_pawn_pipe_climb_math_users.cpp",
-          "src/versus_pawn_pipe_climb_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_pipe_climb_math_users.cpp",
+          "src/versus/game/pawn/pawn_pipe_climb_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/math/core_math.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_pawn_pipe_climb_math_users_ctx.obj src/versus_pawn_pipe_climb_math_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/pawn_pipe_climb_math_users_ctx.obj src/versus/game/pawn/pawn_pipe_climb_math_users.cpp"
       },
       {
-        "id": "ctx-versus-pawn-pipe-climb-link",
+        "id": "ctx-game-pawn-pawn-pipe-climb-link",
         "inputs": [
-          "src/versus_pawn_pipe_climb_link.cpp",
-          "src/versus_pawn_pipe_climb_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_pipe_climb_link.cpp",
+          "src/versus/game/pawn/pawn_pipe_climb_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/math/core_math.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_pipe_climb_link_ctx.obj src/versus_pawn_pipe_climb_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_pipe_climb_link_ctx.obj src/versus/game/pawn/pawn_pipe_climb_link.cpp"
       },
       {
-        "id": "ctx-versus-pawn-pipe-climb-level-link",
+        "id": "ctx-game-pawn-pawn-pipe-climb-level-link",
         "inputs": [
-          "src/versus_pawn_pipe_climb_level_link.cpp",
-          "src/versus_pawn_pipe_climb_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_pipe_climb_level_link.cpp",
+          "src/versus/game/pawn/pawn_pipe_climb_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/math/core_math.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_pipe_climb_level_link_ctx.obj src/versus_pawn_pipe_climb_level_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_pipe_climb_level_link_ctx.obj src/versus/game/pawn/pawn_pipe_climb_level_link.cpp"
       },
       {
-        "id": "ctx-versus-pawn-pipe-climb-level-users",
+        "id": "ctx-game-pawn-pawn-pipe-climb-level-users",
         "inputs": [
-          "src/versus_pawn_pipe_climb_level_users.cpp",
-          "src/versus_pawn_pipe_climb_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_pipe_climb_level_users.cpp",
+          "src/versus/game/pawn/pawn_pipe_climb_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/math/core_math.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_pawn_pipe_climb_level_users_ctx.obj src/versus_pawn_pipe_climb_level_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/pawn_pipe_climb_level_users_ctx.obj src/versus/game/pawn/pawn_pipe_climb_level_users.cpp"
       },
       {
-        "id": "ctx-versus-program-size-link",
+        "id": "ctx-core-program-size-link",
         "inputs": [
-          "src/versus_program_size_link.cpp"
+          "src/versus/core/program_size_link.cpp"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/program_size_link_ctx.obj src/versus/core/program_size_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -891,7 +946,7 @@
     },
     "match": {
       "bytes_sha256": "cf25c88a762bf26334cc25fba8fb4a0b747cbdd549c724e65fca3b6e1631e684",
-      "inputs_sha256": "6278472bb7ea8d2fad0687c8c7aba5599d3cbdc74d8fd9b6d778dd5480c522be"
+      "inputs_sha256": "9d15dd74f509838abf95b7feb61b6d4d93df45675c60462290b7f655de888c27"
     }
   },
   {
@@ -899,24 +954,29 @@
     "offset": 1909280,
     "size": 981,
     "inputs": [
-      "src/versus_pawn_reposition_physics.cpp",
-      "src/versus_pawn_physics_layout.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_reposition_physics.cpp",
+      "src/versus/game/pawn/pawn_physics_layout.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_field_hash.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_core_math.h",
-      "src/versus_geometric_base.h",
-      "src/versus_geometric_ledge.h",
-      "src/versus_level_checks_link.cpp",
-      "src/versus_level_checks_users.cpp"
+      "src/versus/object/field_hash.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/class_flags.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/math/core_math.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/geometric/geometric_base.h",
+      "src/versus/geometric/ledge.h",
+      "src/versus/level/level_checks_link.cpp",
+      "src/versus/level/level_checks_users.cpp"
     ],
     "rebuilt_symbol": "?physReposition@ASBasePawn@@QAEXM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_reposition_physics_70l.obj src/versus_pawn_reposition_physics.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_reposition_physics_70l.obj src/versus/game/pawn/pawn_reposition_physics.cpp",
     "identification": "moves the pawn towards vVandammePos at fPhysReposLinearSpeed while it turns to vWallJumpDir, then sends TopSynchro when it is there; the name is invented after the member",
     "link_bindings": {
       "__real@40a00000": {
@@ -1100,40 +1160,50 @@
     ],
     "ltcg_context": [
       {
-        "id": "ctx-versus-level-checks-link",
+        "id": "ctx-level-level-checks-link",
         "inputs": [
-          "src/versus_level_checks_link.cpp",
-          "src/versus_pawn_physics_layout.h",
-          "src/versus_build.h",
+          "src/versus/level/level_checks_link.cpp",
+          "src/versus/game/pawn/pawn_physics_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_checks_link_ctx.obj src/versus_level_checks_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/level_checks_link_ctx.obj src/versus/level/level_checks_link.cpp"
       },
       {
-        "id": "ctx-versus-level-checks-users",
+        "id": "ctx-level-level-checks-users",
         "inputs": [
-          "src/versus_level_checks_users.cpp",
-          "src/versus_pawn_physics_layout.h",
-          "src/versus_build.h",
+          "src/versus/level/level_checks_users.cpp",
+          "src/versus/game/pawn/pawn_physics_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_checks_users_ctx.obj src/versus_level_checks_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/level_checks_users_ctx.obj src/versus/level/level_checks_users.cpp"
       }
     ],
     "recipe_evidence": {
@@ -1146,7 +1216,7 @@
     },
     "match": {
       "bytes_sha256": "daf98ad8d25e52384a275cc06ff0f049530a6dbf4b5ede88b5bc37fd85a75fe2",
-      "inputs_sha256": "b487775ff453c11d43689ba415c813fc6f333d122b83c4a01d611c8b7fe040db"
+      "inputs_sha256": "9ec2768a02f1374370668c3a4da8460539ce4a9e857155f9f9f269af72771655"
     }
   },
   {
@@ -1154,24 +1224,29 @@
     "offset": 1910272,
     "size": 333,
     "inputs": [
-      "src/versus_pawn_place_on_reposition.cpp",
-      "src/versus_pawn_physics_layout.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_place_on_reposition.cpp",
+      "src/versus/game/pawn/pawn_physics_layout.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_field_hash.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_core_math.h",
-      "src/versus_geometric_base.h",
-      "src/versus_geometric_ledge.h",
-      "src/versus_level_checks_link.cpp",
-      "src/versus_level_checks_users.cpp"
+      "src/versus/object/field_hash.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/class_flags.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/math/core_math.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/geometric/geometric_base.h",
+      "src/versus/geometric/ledge.h",
+      "src/versus/level/level_checks_link.cpp",
+      "src/versus/level/level_checks_users.cpp"
     ],
     "rebuilt_symbol": "?placeOnVandammePos@ASBasePawn@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_place_on_reposition_70l.obj src/versus_pawn_place_on_reposition.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_place_on_reposition_70l.obj src/versus/game/pawn/pawn_place_on_reposition.cpp",
     "identification": "moves the pawn the rest of the way to vVandammePos, facing vWallJumpDir, and stops it, unless bNoReposAtEnd asks once not to; the name is descriptive",
     "link_bindings": {
       "??0FCheckResult@@QAE@MPAU0@@Z": {
@@ -1254,40 +1329,50 @@
     },
     "ltcg_context": [
       {
-        "id": "ctx-versus-level-checks-link",
+        "id": "ctx-level-level-checks-link",
         "inputs": [
-          "src/versus_level_checks_link.cpp",
-          "src/versus_pawn_physics_layout.h",
-          "src/versus_build.h",
+          "src/versus/level/level_checks_link.cpp",
+          "src/versus/game/pawn/pawn_physics_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_level_checks_link_ctx.obj src/versus_level_checks_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/level_checks_link_ctx.obj src/versus/level/level_checks_link.cpp"
       },
       {
-        "id": "ctx-versus-level-checks-users",
+        "id": "ctx-level-level-checks-users",
         "inputs": [
-          "src/versus_level_checks_users.cpp",
-          "src/versus_pawn_physics_layout.h",
-          "src/versus_build.h",
+          "src/versus/level/level_checks_users.cpp",
+          "src/versus/game/pawn/pawn_physics_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_checks_users_ctx.obj src/versus_level_checks_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/level_checks_users_ctx.obj src/versus/level/level_checks_users.cpp"
       }
     ],
     "recipe_evidence": {
@@ -1300,7 +1385,7 @@
     },
     "match": {
       "bytes_sha256": "7e47528b70dda2327450cd7bdd84706842c6fe8ae2bc52e7f7a90aa9b345ef24",
-      "inputs_sha256": "d53876a2996ed3b15ee2a826cf7edd8fe2d4927742eab6dae9e3ac65ce4b9596"
+      "inputs_sha256": "ba3a40fb662a955d3f717744359c6f94b769bd23582b23c6d6aa081eec3b050b"
     }
   },
   {
@@ -1308,23 +1393,28 @@
     "offset": 1910608,
     "size": 586,
     "inputs": [
-      "src/versus_pawn_follow_attacker.cpp",
-      "src/versus_pawn_action_layout.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_follow_attacker.cpp",
+      "src/versus/game/pawn/pawn_action_layout.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_field_hash.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_core_math.h",
-      "src/versus_pawn_actions.h",
-      "src/versus_pawn_action_link.cpp",
-      "src/versus_pawn_action_users.cpp"
+      "src/versus/object/field_hash.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/class_flags.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/math/core_math.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/game/pawn/pawn_actions.h",
+      "src/versus/game/pawn/pawn_action_link.cpp",
+      "src/versus/game/pawn/pawn_action_users.cpp"
     ],
     "rebuilt_symbol": "?physFollowParent@ASBasePawn@@QAEKMHK@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_follow_attacker_70lob1.obj src/versus_pawn_follow_attacker.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/pawn_follow_attacker_70lob1.obj src/versus/game/pawn/pawn_follow_attacker.cpp",
     "identification": "Moves a grabbed pawn to its grab offset from the attacker. Called for PHYS_FollowParent by the pawn's physics dispatch, so the name follows that enumerator and is not proven.",
     "link_bindings": {
       "__real@38d1b717": {
@@ -1437,36 +1527,46 @@
     },
     "ltcg_context": [
       {
-        "id": "ctx-versus-pawn-action-link",
+        "id": "ctx-game-pawn-pawn-action-link",
         "inputs": [
-          "src/versus_pawn_action_link.cpp",
-          "src/versus_pawn_action_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_action_link.cpp",
+          "src/versus/game/pawn/pawn_action_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_action_link_ctx.obj src/versus_pawn_action_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/pawn_action_link_ctx.obj src/versus/game/pawn/pawn_action_link.cpp"
       },
       {
-        "id": "ctx-versus-pawn-action-users",
+        "id": "ctx-game-pawn-pawn-action-users",
         "inputs": [
-          "src/versus_pawn_action_users.cpp",
-          "src/versus_pawn_action_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_action_users.cpp",
+          "src/versus/game/pawn/pawn_action_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/versus_pawn_action_users_ctx.obj src/versus_pawn_action_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/pawn_action_users_ctx.obj src/versus/game/pawn/pawn_action_users.cpp"
       }
     ],
     "recipe_evidence": {
@@ -1480,7 +1580,7 @@
     },
     "match": {
       "bytes_sha256": "04d3eb5c52638ae3978ea3004a5afc1a4a1c3500c614f75f875a2edbc4b7eb4e",
-      "inputs_sha256": "81fe84f3be73e1d01a667618c9129c4bc0984b39d3620cf3df6e1bbd1e4aeb5d"
+      "inputs_sha256": "ef8140ebfae6864b763d229400e297bf0ed3019dd86f6aa4c247d39a57e67cc8"
     }
   },
   {
@@ -1488,24 +1588,29 @@
     "offset": 1911200,
     "size": 149,
     "inputs": [
-      "src/versus_pawn_set_physics.cpp",
-      "src/versus_pawn_action_layout.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_set_physics.cpp",
+      "src/versus/game/pawn/pawn_action_layout.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_field_hash.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_core_math.h",
-      "src/versus_pawn_actions.h",
-      "src/versus_pawn_action_link.cpp",
-      "src/versus_pawn_set_physics_link.cpp",
-      "src/versus_pawn_action_users.cpp"
+      "src/versus/object/field_hash.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/class_flags.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/math/core_math.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/game/pawn/pawn_actions.h",
+      "src/versus/game/pawn/pawn_action_link.cpp",
+      "src/versus/game/pawn/pawn_set_physics_link.cpp",
+      "src/versus/game/pawn/pawn_action_users.cpp"
     ],
     "rebuilt_symbol": "?setPhysics@ASBasePawn@@UAEXEPAVAActor@@ABUFVector@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_set_physics_70lob1.obj src/versus_pawn_set_physics.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/pawn_set_physics_70lob1.obj src/versus/game/pawn/pawn_set_physics.cpp",
     "identification": "Changes the pawn's movement mode, ends a reposition first and has the change sent with the next move. Slot 54 of the ASBasePawn vtable, an override of the AActor slot the setPhysics script native calls.",
     "link_bindings": {
       "?placeOnVandammePos@ASBasePawn@@QAEXXZ": {
@@ -1554,53 +1659,68 @@
     },
     "ltcg_context": [
       {
-        "id": "ctx-versus-pawn-action-link",
+        "id": "ctx-game-pawn-pawn-action-link",
         "inputs": [
-          "src/versus_pawn_action_link.cpp",
-          "src/versus_pawn_action_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_action_link.cpp",
+          "src/versus/game/pawn/pawn_action_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_action_link_ctx.obj src/versus_pawn_action_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/pawn_action_link_ctx.obj src/versus/game/pawn/pawn_action_link.cpp"
       },
       {
-        "id": "ctx-versus-pawn-set-physics-link",
+        "id": "ctx-game-pawn-pawn-set-physics-link",
         "inputs": [
-          "src/versus_pawn_set_physics_link.cpp",
-          "src/versus_pawn_action_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_set_physics_link.cpp",
+          "src/versus/game/pawn/pawn_action_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_pawn_actions.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/game/pawn/pawn_actions.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_set_physics_link_ctx.obj src/versus_pawn_set_physics_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/pawn_set_physics_link_ctx.obj src/versus/game/pawn/pawn_set_physics_link.cpp"
       },
       {
-        "id": "ctx-versus-pawn-action-users",
+        "id": "ctx-game-pawn-pawn-action-users",
         "inputs": [
-          "src/versus_pawn_action_users.cpp",
-          "src/versus_pawn_action_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_action_users.cpp",
+          "src/versus/game/pawn/pawn_action_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/versus_pawn_action_users_ctx.obj src/versus_pawn_action_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/pawn_action_users_ctx.obj src/versus/game/pawn/pawn_action_users.cpp"
       }
     ],
     "recipe_evidence": {
@@ -1614,7 +1734,7 @@
     },
     "match": {
       "bytes_sha256": "e8486efb5b67aff0987b6f5a48a05589abe6eb01a8bca3ce7dd443c2ee435d5a",
-      "inputs_sha256": "0475983a4913ec215d6fa8152b73f37bcf7475476f3dd57d204e32cefa232025"
+      "inputs_sha256": "1589d34257e6e8652752ae3b7541b7b3aaa5f23f420a85a799ba71b4603009a6"
     }
   },
   {
@@ -1622,28 +1742,33 @@
     "offset": 1911360,
     "size": 2148,
     "inputs": [
-      "src/versus_pawn_ladder_physics.cpp",
-      "src/versus_pawn_ladder_layout.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_ladder_physics.cpp",
+      "src/versus/game/pawn/pawn_ladder_layout.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_field_hash.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_geometric_base.h",
-      "src/versus_geometric_ledge.h",
-      "src/versus_pawn_ladder_link.cpp",
-      "src/versus_level_checks_users.cpp",
-      "src/versus_pawn_physics_layout.h",
-      "src/versus_core_math.h",
-      "src/versus_check_result_call_users.cpp",
-      "src/versus_point_dist_link.cpp",
-      "src/versus_program_size_link.cpp"
+      "src/versus/object/field_hash.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/class_flags.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/geometric/geometric_base.h",
+      "src/versus/geometric/ledge.h",
+      "src/versus/game/pawn/pawn_ladder_link.cpp",
+      "src/versus/level/level_checks_users.cpp",
+      "src/versus/game/pawn/pawn_physics_layout.h",
+      "src/versus/math/core_math.h",
+      "src/versus/collision/check_result_call_users.cpp",
+      "src/versus/math/point_dist_link.cpp",
+      "src/versus/core/program_size_link.cpp"
     ],
     "rebuilt_symbol": "?physOnLadder@ASBasePawn@@QAEXM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_ladder_physics_70l.obj src/versus_pawn_ladder_physics.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_ladder_physics_70l.obj src/versus/game/pawn/pawn_ladder_physics.cpp",
     "identification": "ASBasePawn::physOnLadder: holds a pawn's hands on the narrow ladder (ZipP1 to ZipP2), turns it to face the ladder and climbs or slides it rung by rung, stopping at the top. The name is that of the symbol list for this address; member names come from the retail script packages.",
     "link_bindings": {
       "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z": {
@@ -2103,82 +2228,102 @@
     ],
     "ltcg_context": [
       {
-        "id": "ctx-versus-pawn-ladder-link",
+        "id": "ctx-game-pawn-pawn-ladder-link",
         "inputs": [
-          "src/versus_pawn_ladder_link.cpp",
-          "src/versus_pawn_ladder_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_ladder_link.cpp",
+          "src/versus/game/pawn/pawn_ladder_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_ladder_link_ctx.obj src/versus_pawn_ladder_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_ladder_link_ctx.obj src/versus/game/pawn/pawn_ladder_link.cpp"
       },
       {
-        "id": "ctx-versus-level-checks-users",
+        "id": "ctx-level-level-checks-users",
         "inputs": [
-          "src/versus_level_checks_users.cpp",
-          "src/versus_pawn_physics_layout.h",
-          "src/versus_build.h",
+          "src/versus/level/level_checks_users.cpp",
+          "src/versus/game/pawn/pawn_physics_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_level_checks_users_ctx.obj src/versus_level_checks_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/level_checks_users_ctx.obj src/versus/level/level_checks_users.cpp"
       },
       {
-        "id": "ctx-versus-check-result-call-users",
+        "id": "ctx-collision-check-result-call-users",
         "inputs": [
-          "src/versus_check_result_call_users.cpp",
-          "src/versus_pawn_physics_layout.h",
-          "src/versus_build.h",
+          "src/versus/collision/check_result_call_users.cpp",
+          "src/versus/game/pawn/pawn_physics_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_check_result_call_users_ctx.obj src/versus_check_result_call_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/check_result_call_users_ctx.obj src/versus/collision/check_result_call_users.cpp"
       },
       {
-        "id": "ctx-versus-point-dist-link",
+        "id": "ctx-math-point-dist-link",
         "inputs": [
-          "src/versus_point_dist_link.cpp",
-          "src/versus_pawn_physics_layout.h",
-          "src/versus_build.h",
+          "src/versus/math/point_dist_link.cpp",
+          "src/versus/game/pawn/pawn_physics_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_point_dist_link_ctx.obj src/versus_point_dist_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/point_dist_link_ctx.obj src/versus/math/point_dist_link.cpp"
       },
       {
-        "id": "ctx-versus-program-size-link",
+        "id": "ctx-core-program-size-link",
         "inputs": [
-          "src/versus_program_size_link.cpp"
+          "src/versus/core/program_size_link.cpp"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/program_size_link_ctx.obj src/versus/core/program_size_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -2191,7 +2336,7 @@
     },
     "match": {
       "bytes_sha256": "135d51c9bccb43e259a2d90b070bf6878150c6a6d4b65929523e34ae79866afe",
-      "inputs_sha256": "c6804ff41ccda299f51f90305f67e77a7897826bab27b23a15947681e4b9536e"
+      "inputs_sha256": "6a5c5cb567c32c55f5ad5080688628eb92ad1c2c5b9e31a5308290a3e8c4f27f"
     }
   },
   {
@@ -2199,21 +2344,26 @@
     "offset": 1913520,
     "size": 60,
     "inputs": [
-      "src/versus_pawn_net_receive.cpp",
-      "src/versus_pawn_action_layout.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_tick.cpp",
+      "src/versus/game/pawn/pawn_action_layout.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_field_hash.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_core_math.h",
-      "src/versus_pawn_actions.h"
+      "src/versus/object/field_hash.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/class_flags.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/math/core_math.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/game/pawn/pawn_actions.h"
     ],
     "rebuilt_symbol": "?PreNetReceive@ASBasePawn@@UAEXPAUFActorStateRecord@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_pawn_net_receive_70.obj src/versus_pawn_net_receive.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/pawn_tick_70.obj src/versus/game/pawn/pawn_tick.cpp",
     "identification": "Saves the replicated pawn position, animation action and desired yaw/pitch before a network update is read, then calls AActor's version. Slot 26 of the ASBasePawn vtable. The name is guessed from its use beside the PostNetReceive event.",
     "coff_alignment": 16,
     "link_bindings": {
@@ -2231,7 +2381,7 @@
     },
     "match": {
       "bytes_sha256": "f108b4bb549b0df4e4a0f192c3b75e0a62605990ebde998c825dce7b8789e9d9",
-      "inputs_sha256": "00f85bb6b9dbb1919bf5beadc10199d945c1ab5df6ff779464c8b54ca9acc0bf"
+      "inputs_sha256": "f954311dea3b5bcfe9efe41bc99c0983b1529c82c08a3e56ec31f5510f88cb9c"
     }
   },
   {
@@ -2239,24 +2389,29 @@
     "offset": 1913584,
     "size": 1500,
     "inputs": [
-      "src/versus_pawn_net_receive.cpp",
-      "src/versus_pawn_action_layout.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_tick.cpp",
+      "src/versus/game/pawn/pawn_action_layout.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_field_hash.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_core_math.h",
-      "src/versus_pawn_actions.h",
-      "src/versus_pawn_action_link.cpp",
-      "src/versus_pawn_net_receive_link.cpp",
-      "src/versus_pawn_action_users.cpp"
+      "src/versus/object/field_hash.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/class_flags.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/math/core_math.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/game/pawn/pawn_actions.h",
+      "src/versus/game/pawn/pawn_action_link.cpp",
+      "src/versus/game/pawn/pawn_net_receive_link.cpp",
+      "src/versus/game/pawn/pawn_action_users.cpp"
     ],
     "rebuilt_symbol": "?PostNetReceive@ASBasePawn@@UAEXPAUFActorStateRecord@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_net_receive_70lob1.obj src/versus_pawn_net_receive.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/pawn_tick_70lob1.obj src/versus/game/pawn/pawn_tick.cpp",
     "identification": "Puts the old replicated state back after a network update and applies the new state through SetCollision, SetBase and MoveActor. Slot 27 of the ASBasePawn vtable. The name is guessed from the PostNetReceive event it raises.",
     "link_bindings": {
       "?AddActor@FCollisionOctreeA@@QAEXPAVAActor@@@Z": {
@@ -2535,16 +2690,16 @@
         "?SetCollision@AActor@@QAEXKKK@Z": 268442352,
         "?SetDrawType@AActor@@QAEXW4EDrawType@@@Z": 268444720,
         "?eventBump@AActor@@QAEXPAV1@@Z": 268444816,
-        "?GMath_UnitZ@@3UFConstantVector@@A": 268445409,
-        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": 268445415,
-        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c": 268445683,
-        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A": 268445416,
+        "?GMath_UnitZ@@3UFConstantVector@@A": 268445408,
+        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": 268445414,
+        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c": 268445682,
+        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A": 268445415,
         "?IsA@UObject@@QBEKPAVUClass@@@Z": 268443904,
-        "?GMath_Zero@@3UFConstantVector@@A": 268445410,
+        "?GMath_Zero@@3UFConstantVector@@A": 268445409,
         "??9FVector@@QBEKABU0@@Z": 268439552,
         "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": 268445404,
         "??9FRotator@@QBEKABU0@@Z": 268439600,
-        "?GMath@@3UFGlobalMath@@A": 268445408,
+        "?GMath@@3UFGlobalMath@@A": 268445407,
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268445394,
         "?Transpose@FCoords@@QBE?AU1@XZ": 268444896,
         "??DFCoords@@QBE?AU0@ABU0@@Z": 268445088,
@@ -2560,52 +2715,67 @@
     ],
     "ltcg_context": [
       {
-        "id": "ctx-versus-pawn-action-link",
+        "id": "ctx-game-pawn-pawn-action-link",
         "inputs": [
-          "src/versus_pawn_action_link.cpp",
-          "src/versus_pawn_action_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_action_link.cpp",
+          "src/versus/game/pawn/pawn_action_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_action_link_ctx.obj src/versus_pawn_action_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/pawn_action_link_ctx.obj src/versus/game/pawn/pawn_action_link.cpp"
       },
       {
-        "id": "ctx-versus-pawn-net-receive-link",
+        "id": "ctx-game-pawn-pawn-net-receive-link",
         "inputs": [
-          "src/versus_pawn_net_receive_link.cpp",
-          "src/versus_pawn_action_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_net_receive_link.cpp",
+          "src/versus/game/pawn/pawn_action_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_net_receive_link_ctx.obj src/versus_pawn_net_receive_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/pawn_net_receive_link_ctx.obj src/versus/game/pawn/pawn_net_receive_link.cpp"
       },
       {
-        "id": "ctx-versus-pawn-action-users",
+        "id": "ctx-game-pawn-pawn-action-users",
         "inputs": [
-          "src/versus_pawn_action_users.cpp",
-          "src/versus_pawn_action_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_action_users.cpp",
+          "src/versus/game/pawn/pawn_action_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/versus_pawn_action_users_ctx.obj src/versus_pawn_action_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/pawn_action_users_ctx.obj src/versus/game/pawn/pawn_action_users.cpp"
       }
     ],
     "recipe_evidence": {
@@ -2619,7 +2789,7 @@
     },
     "match": {
       "bytes_sha256": "98ffe67fe319460bb1e4781d558a7c9671c05bfa901b33a41cabdfa5961679a5",
-      "inputs_sha256": "0d7f02f42b006d2a8a1d8cdffc016cae371c7254066b8bded09f3daca81787dc"
+      "inputs_sha256": "0bf720efdf83814d60378b25e362f1cc18ca8b673679e79c4b5028c2057813a3"
     }
   },
   {
@@ -2627,28 +2797,33 @@
     "offset": 1915088,
     "size": 1250,
     "inputs": [
-      "src/versus_pawn_rotated_fall_physics.cpp",
-      "src/versus_pawn_fall_layout.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_rotated_fall_physics.cpp",
+      "src/versus/game/pawn/pawn_fall_layout.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_field_hash.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_core_math.h",
-      "src/versus_geometric_base.h",
-      "src/versus_geometric_ledge.h",
-      "src/versus_pawn_fall_link.cpp",
-      "src/versus_check_result.cpp",
-      "src/versus_level_trace_vector.h",
-      "src/versus_level_trace_types.h",
-      "src/versus_pawn_fall_users.cpp",
-      "src/versus_program_size_link.cpp"
+      "src/versus/object/field_hash.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/class_flags.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/math/core_math.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/geometric/geometric_base.h",
+      "src/versus/geometric/ledge.h",
+      "src/versus/game/pawn/pawn_fall_link.cpp",
+      "src/versus/collision/check_result.cpp",
+      "src/versus/collision/level_trace_vector.h",
+      "src/versus/collision/level_trace_types.h",
+      "src/versus/game/pawn/pawn_fall_users.cpp",
+      "src/versus/core/program_size_link.cpp"
     ],
     "rebuilt_symbol": "?physFallingRotated@ASBasePawn@@QAEXMHUFRotator@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_rotated_fall_physics_70l.obj src/versus_pawn_rotated_fall_physics.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_rotated_fall_physics_70l.obj src/versus/game/pawn/pawn_rotated_fall_physics.cpp",
     "identification": "ASBasePawn::physFallingRotated: moves a falling pawn whose animation drives its root by the pending root-motion delta, turning it by a given rotation; first lets a falling pawn drop-attack an enemy right below. Name as the caller physRootMotion (recorded) declares it; member and event names are those of the retail script packages.",
     "link_bindings": {
       "__real@00000000": {
@@ -2939,58 +3114,68 @@
     },
     "ltcg_context": [
       {
-        "id": "ctx-versus-pawn-fall-link",
+        "id": "ctx-game-pawn-pawn-fall-link",
         "inputs": [
-          "src/versus_pawn_fall_link.cpp",
-          "src/versus_pawn_fall_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_fall_link.cpp",
+          "src/versus/game/pawn/pawn_fall_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_fall_link_ctx.obj src/versus_pawn_fall_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_fall_link_ctx.obj src/versus/game/pawn/pawn_fall_link.cpp"
       },
       {
-        "id": "ctx-versus-check-result",
+        "id": "ctx-collision-check-result",
         "inputs": [
-          "src/versus_check_result.cpp",
-          "src/versus_level_trace_vector.h",
-          "src/versus_build.h",
+          "src/versus/collision/check_result.cpp",
+          "src/versus/collision/level_trace_vector.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_level_trace_types.h"
+          "src/versus/collision/level_trace_types.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_check_result_ctx.obj src/versus_check_result.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/check_result_ctx.obj src/versus/collision/check_result.cpp"
       },
       {
-        "id": "ctx-versus-pawn-fall-users",
+        "id": "ctx-game-pawn-pawn-fall-users",
         "inputs": [
-          "src/versus_pawn_fall_users.cpp",
-          "src/versus_core_math.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_fall_users.cpp",
+          "src/versus/math/core_math.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_pawn_fall_layout.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/game/pawn/pawn_fall_layout.h",
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_pawn_fall_users_ctx.obj src/versus_pawn_fall_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/pawn_fall_users_ctx.obj src/versus/game/pawn/pawn_fall_users.cpp"
       },
       {
-        "id": "ctx-versus-program-size-link",
+        "id": "ctx-core-program-size-link",
         "inputs": [
-          "src/versus_program_size_link.cpp"
+          "src/versus/core/program_size_link.cpp"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/program_size_link_ctx.obj src/versus/core/program_size_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -3003,7 +3188,7 @@
     },
     "match": {
       "bytes_sha256": "b8ff50c867d2b8b044aa53ddc6963d97dba954b7982e7ff9ce0c595b939f0143",
-      "inputs_sha256": "84328136f03138b514b8a60ae18b73097f8ae93351e719a13ace4d433cafc595"
+      "inputs_sha256": "3919a88dda8598f476a357103e6f1cbf6de4ed077bc0af4d0287849f8b7432ad"
     }
   },
   {
@@ -3011,28 +3196,33 @@
     "offset": 1916352,
     "size": 10171,
     "inputs": [
-      "src/versus_pawn_falling_physics.cpp",
-      "src/versus_pawn_falling_layout.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_falling_physics.cpp",
+      "src/versus/game/pawn/pawn_falling_layout.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_field_hash.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_core_math.h",
-      "src/versus_geometric_base.h",
-      "src/versus_geometric_ledge.h",
-      "src/versus_render_globals.h",
-      "src/versus_pawn_falling_link.cpp",
-      "src/versus_check_result.cpp",
-      "src/versus_level_trace_vector.h",
-      "src/versus_level_trace_types.h",
-      "src/versus_pawn_falling_users.cpp"
+      "src/versus/object/field_hash.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/class_flags.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/math/core_math.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/geometric/geometric_base.h",
+      "src/versus/geometric/ledge.h",
+      "src/versus/render/render_globals.h",
+      "src/versus/game/pawn/pawn_falling_link.cpp",
+      "src/versus/collision/check_result.cpp",
+      "src/versus/collision/level_trace_vector.h",
+      "src/versus/collision/level_trace_types.h",
+      "src/versus/game/pawn/pawn_falling_users.cpp"
     ],
     "rebuilt_symbol": "?physFalling@ASBasePawn@@UAEXMH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_falling_physics_70l.obj src/versus_pawn_falling_physics.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_falling_physics_70l.obj src/versus/game/pawn/pawn_falling_physics.cpp",
     "identification": "Slot 68 of the ASBasePawn vtable, the physics slot physFalling holds in the pawn classes; the body applies gravity in steps, moves the pawn through ULevel::MoveActor and calls processHitWall and processLanded; it prints no string of its own. Local and constant names are invented.",
     "link_bindings": {
       "__real@00000000": {
@@ -4395,51 +4585,61 @@
     },
     "ltcg_context": [
       {
-        "id": "ctx-versus-pawn-falling-link",
+        "id": "ctx-game-pawn-pawn-falling-link",
         "inputs": [
-          "src/versus_pawn_falling_link.cpp",
-          "src/versus_pawn_falling_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_falling_link.cpp",
+          "src/versus/game/pawn/pawn_falling_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_falling_link_ctx.obj src/versus_pawn_falling_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_falling_link_ctx.obj src/versus/game/pawn/pawn_falling_link.cpp"
       },
       {
-        "id": "ctx-versus-check-result",
+        "id": "ctx-collision-check-result",
         "inputs": [
-          "src/versus_check_result.cpp",
-          "src/versus_level_trace_vector.h",
-          "src/versus_build.h",
+          "src/versus/collision/check_result.cpp",
+          "src/versus/collision/level_trace_vector.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_level_trace_types.h"
+          "src/versus/collision/level_trace_types.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_check_result_ctx.obj src/versus_check_result.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/check_result_ctx.obj src/versus/collision/check_result.cpp"
       },
       {
-        "id": "ctx-versus-pawn-falling-users",
+        "id": "ctx-game-pawn-pawn-falling-users",
         "inputs": [
-          "src/versus_pawn_falling_users.cpp",
-          "src/versus_pawn_falling_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_falling_users.cpp",
+          "src/versus/game/pawn/pawn_falling_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_pawn_falling_users_ctx.obj src/versus_pawn_falling_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /c /Folocal/pawn_falling_users_ctx.obj src/versus/game/pawn/pawn_falling_users.cpp"
       }
     ],
     "recipe_evidence": {
@@ -4452,7 +4652,7 @@
     },
     "match": {
       "bytes_sha256": "4fbba398bf9ae754b7aaf55fa79c5b81604f1d355d6c1433b9d5b9167657698d",
-      "inputs_sha256": "7956102f74e9af3f18ef8970277cfab5ef9cbec575bcf5dd4b92da4c0d10ea44"
+      "inputs_sha256": "d6334106a9a9782fd18e211406bfb6e9fb97e3d3a377c43c10c5ffe3f9c5cac2"
     }
   },
   {
@@ -4460,31 +4660,37 @@
     "offset": 1926528,
     "size": 93,
     "inputs": [
-      "src/versus_pawn_notify_bump.cpp",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_notify_bump.cpp",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_unknown.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_vd6_item_0389.cpp",
-      "src/versus_core_math.h"
+      "src/versus/core/unknown.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/object.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_events_bullet_went_tru.cpp",
+      "src/versus/math/core_math.h"
     ],
     "rebuilt_symbol": "?NotifyBump@APawn@@QAEXPAVAActor@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_notify_bump.obj src/versus_pawn_notify_bump.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_notify_bump.obj src/versus/game/pawn/pawn_notify_bump.cpp",
     "ltcg_context": [
       {
         "id": "pawn-notify-bump-controller-event",
         "inputs": [
-          "src/versus_vd6_item_0389.cpp",
-          "src/versus_build.h",
+          "src/versus/actor/actor_events_bullet_went_tru.cpp",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_unknown.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_math.h"
+          "src/versus/core/unknown.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/math/core_math.h",
+          "src/versus/object/object.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h"
         ],
-        "build_command": "cl /nologo /O2 /Ob1 /Gy /GL /c /Folocal/versus_vd6_item_0389_ob1.obj src/versus_vd6_item_0389.cpp"
+        "build_command": "cl /nologo /O2 /Ob1 /Gy /GL /c /Folocal/actor_events_bullet_went_tru_ob1.obj src/versus/actor/actor_events_bullet_went_tru.cpp"
       }
     ],
     "ltcg_link": {
@@ -4493,7 +4699,7 @@
         "?Driver_11dbf0@@YAXPAVAController@@PAVAActor@@@Z"
       ],
       "stubs": [
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@K@Z",
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?Sink@@YAXH@Z",
         "__allshl",
         "__fltused"
@@ -4509,12 +4715,12 @@
         [
           75,
           "rel32",
-          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@K@Z"
+          "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
         ]
       ],
       "symbols": {
         "?eventNotifyBump@AController@@QAEKPAVAActor@@@Z": 268439648,
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@K@Z": 268439792
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268439792
       }
     },
     "identification": "Complete Versus function at RVA 0x1d6580, a __thiscall method with one stack argument. It reads the AController pointer at +0x38c of its receiver and, when that is set, calls AController::eventNotifyBump (the receipted unit versus-vd-11dbf0, whose record names this call site at RVA 0x1d6594) with the receiver in ESI, the link-time convention of that callee. When there is no controller or the event returns zero it fires the script event whose hardcoded name index is 315, Bump in the Versus name table, guarded by the probe mask bit 15 of the state frame, through FindFunctionChecked and the ProcessEvent slot at vtable +0x10. The names NotifyBump, eventBump and the owning class APawn are inferred from the two events and from the controller member; no export, registration or string names this function, so they are recorded as inferred, not original. The member name Controller follows its type. The context object compiles the callee's source with /Ob1 so that the link keeps the call to eventNotifyBump out of line, as retail has it; with the callee's recorded /O2 the two-object link inlines it.",
@@ -4523,14 +4729,14 @@
         "va": 279043056,
         "basis": "Retail call target at RVA 0x1d6594: the receipted AController::eventNotifyBump at RVA 0x11dbf0."
       },
-      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@K@Z": {
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
         "basis": "Retail call target at RVA 0x1d65ca: the UObject function lookup at RVA 0x16830 that the receipted event units bind under this name."
       }
     },
     "match": {
       "bytes_sha256": "fc19d453f090ef0b04077f464086d53efb2fe9f8d2f32c5282edc0e5ee86b6c7",
-      "inputs_sha256": "a2387048f52e9d2bf9cb601e0d8f54b18cef015163b14a40bc1867ccf0479720"
+      "inputs_sha256": "0f4cddb2b334e5deb4cdd53d80b96a9ea72b6578a38f58f0e58ecccc7f496961"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -4546,15 +4752,15 @@
     "offset": 1926624,
     "size": 446,
     "inputs": [
-      "src/versus_pawn_unk_1d65e0.cpp",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_unk_1d65e0.cpp",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_math.h",
-      "src/versus_program_size_link.cpp"
+      "src/versus/math/core_math.h",
+      "src/versus/core/program_size_link.cpp"
     ],
     "rebuilt_symbol": "?sub_1d65e0@ASBasePawn@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_unk_1d65e0.obj src/versus_pawn_unk_1d65e0.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_unk_1d65e0.obj src/versus/game/pawn/pawn_unk_1d65e0.cpp",
     "identification": "Complete Versus function at RVA 0x1d65e0, a __thiscall method without arguments. It returns at once while the byte at +0x2de is below 3. A non-zero vector at +0x4c8 is copied to +0x8c and reset from the zero-vector reference. Then, when the vector at +0x4bc is non-zero or the integer at +0x644 is set, it turns the actor with ULevel::MoveActor on the level at +0x1a4 (zero delta, yaw from +0x388, plus +0x644 while flag 0x800 of the word at +0xaf0 is clear) and places it with ULevel::FarMoveActor at the vector at +0x37c, plus the pending vector in the flag-clear case, and clears flag 0x800. The receiver class ASBasePawn follows from the flag word at +0xaf0, which ASBasePawn::ExecuteAction (RVA 0x1d6840, called by native 1411) also sets and clears; no export, registration or string names this function. The method name sub_1d65e0 and the unk_<offset> members are placeholders. XLevel is named after its type, the receiver of the two ULevel calls; the callee and global names are the ones existing receipts bind at the same addresses. Which members belong to AActor, APawn or ASBasePawn is not recovered.",
     "link_bindings": {
       "__real@00000000": {
@@ -4696,15 +4902,15 @@
     },
     "match": {
       "bytes_sha256": "cd3ecbac8037d67b23fe17b0bc350cf864dc4dab2006c387535c2a89f802c134",
-      "inputs_sha256": "c41f0ce1b0ec09f99e987d46628f6b1d7385efe47c71e4e34aab058a383c1ed8"
+      "inputs_sha256": "7f9c3b657882ae9af795ea606efed3fdfb0ecfc0d11b3334decd113fd0a58b52"
     },
     "ltcg_context": [
       {
-        "id": "ctx-versus-program-size-link",
+        "id": "ctx-core-program-size-link",
         "inputs": [
-          "src/versus_program_size_link.cpp"
+          "src/versus/core/program_size_link.cpp"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_program_size_link_ctx.obj src/versus_program_size_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/program_size_link_ctx.obj src/versus/core/program_size_link.cpp"
       }
     ]
   },
@@ -4713,13 +4919,13 @@
     "offset": 1927072,
     "size": 82,
     "inputs": [
-      "src/versus_pawn_unk_1d67a0.cpp",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_unk_1d67a0.cpp",
+      "src/versus/build.h",
       "src/unreal_types.h"
     ],
     "rebuilt_symbol": "?sub_1d67a0@ASBasePawn@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_unk_1d67a0.obj src/versus_pawn_unk_1d67a0.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_unk_1d67a0.obj src/versus/game/pawn/pawn_unk_1d67a0.cpp",
     "identification": "Complete Versus function at RVA 0x1d67a0. Its only direct caller, at RVA 0x1b0eef, passes the receiver in EAX, a link-time calling convention. When the counter at +0x73c is positive the function copies the value at +0x3b0 of the object at +0x1a0 into +0x750 and stores to +0x744 either the value at +0x740, when the AController at +0x38c is set and its byte at +0x2dd is not 3, or the counter itself. It then copies +0x740 to +0x748 and clears the counter. The receiver class ASBasePawn is a guess from the neighbouring pawn functions (RVA 0x1d6580 reads the same AController pointer at +0x38c, and ASBasePawn::execExecuteAction follows at RVA 0x1d6800); no export, registration or string names this function. The method name sub_1d67a0, the unk_<offset> members and UnkType_1a0 are placeholders, not original names.",
     "link_bindings": {},
     "ltcg_link": {
@@ -4742,7 +4948,7 @@
     },
     "match": {
       "bytes_sha256": "16fe3e68b42a8ff8defa29e918cf8533e52854f74efd289071786801dfd7d552",
-      "inputs_sha256": "08badb79bc9f0289f7b699663cd7509ee1c15148578d9b576813cae5039a9cf5"
+      "inputs_sha256": "633bba35815dd6d46a838368d5d44fa84183d9c0fa74d897b3368d9297a9e4a2"
     }
   },
   {
@@ -4750,53 +4956,57 @@
     "size": 64,
     "offset": 1927168,
     "inputs": [
-      "src/versus_simple_natives.cpp",
-      "src/versus_build.h",
-      "src/versus_unreal_script.h",
+      "src/versus/script/simple_natives.cpp",
+      "src/versus/build.h",
+      "src/versus/script/script_frame.h",
       "src/unreal_types.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_unreal_object.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_engine_classes.h",
-      "src/versus_unreal_actor.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/object_unmerged.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/engine/engine_classes.h",
+      "src/versus/actor/actor.h",
       "src/unreal_containers.h",
       "src/unreal_math.h",
-      "src/versus_array_no_init.h",
-      "src/versus_commandlet.h",
-      "src/versus_unreal_interaction.h",
-      "src/versus_unreal_pawn.h",
-      "src/versus_core_classes.h",
-      "src/versus_net_channel.h",
-      "src/versus_canvas.h",
-      "src/versus_engine_canvas.h",
-      "src/versus_projector_material.h",
-      "src/versus_canvas_materials.h",
-      "src/versus_material.h",
-      "src/versus_texture_format.h",
-      "src/versus_arrays.h",
-      "src/versus_canvas_matrix.h",
-      "src/versus_matrix_types.h",
-      "src/versus_plane.h",
-      "src/versus_scene_level_types.h",
-      "src/versus_info.h",
-      "src/versus_game_replication_info.h",
-      "src/versus_global_temp_objects.h",
-      "src/versus_shadow_bitmap_material.h",
-      "src/versus_cubemap.h",
-      "src/versus_softbody.h",
-      "src/versus_magma_interaction.h",
-      "src/versus_persistent_data_types.h",
-      "src/versus_sbase_classes.h",
-      "src/versus_ipdrv_classes.h",
-      "src/versus_sbase_interaction_types.h",
-      "src/versus_player_camera.h",
-      "src/versus_player_profile.h",
-      "src/versus_player_profile_class.h"
+      "src/versus/core/array_no_init.h",
+      "src/versus/object/commandlet.h",
+      "src/versus/engine/interaction.h",
+      "src/versus/actor/pawn.h",
+      "src/versus/core/classes.h",
+      "src/versus/net/net_channel.h",
+      "src/versus/canvas/canvas_constants.h",
+      "src/versus/canvas/canvas.h",
+      "src/versus/render/projector_material.h",
+      "src/versus/canvas/canvas_materials.h",
+      "src/versus/materials/material.h",
+      "src/versus/materials/texture_format.h",
+      "src/versus/core/arrays.h",
+      "src/versus/canvas/canvas_matrix.h",
+      "src/versus/math/matrix_types.h",
+      "src/versus/math/plane.h",
+      "src/versus/render/scene_level_types.h",
+      "src/versus/actor/info.h",
+      "src/versus/actor/game_replication_info.h",
+      "src/versus/core/global_temp_objects.h",
+      "src/versus/materials/shadow_bitmap_material.h",
+      "src/versus/materials/cubemap.h",
+      "src/versus/softbody/softbody.h",
+      "src/versus/magma/interface/interface_interaction.h",
+      "src/versus/game/mission/persistent_data_types.h",
+      "src/versus/game/sbase_classes.h",
+      "src/versus/ipdrv/ipdrv_classes.h",
+      "src/versus/game/objects/objects_interaction_types.h",
+      "src/versus/game/camera/player_cam.h",
+      "src/versus/game/mission/player_profile.h",
+      "src/versus/game/mission/player_profile_class.h"
     ],
     "rebuilt_symbol": "?execExecuteAction@ASBasePawn@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/versus_simple_natives.obj src/versus_simple_natives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/simple_natives.obj src/versus/script/simple_natives.cpp",
     "link_bindings": {
       "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
         "va": 281549272,
@@ -4819,7 +5029,7 @@
     },
     "match": {
       "bytes_sha256": "0dee109942fddb6657b8a96a5480b4adfb40c8cfe26a6d7490bdc760afaad8bb",
-      "inputs_sha256": "ac3c2ad53e5192f40c7bb0069d6f418e0d1e148220174e70baae82b07b6085bb"
+      "inputs_sha256": "c99d7658115d0132705204f4dde23cf7c7ec551e805e39d92c47527c6e70152c"
     }
   },
   {
@@ -4827,38 +5037,42 @@
     "offset": 1927232,
     "size": 29891,
     "inputs": [
-      "src/versus_pawn_execute_action.cpp",
-      "src/versus_pawn_action_layout.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_execute_action.cpp",
+      "src/versus/game/pawn/pawn_action_layout.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_field_hash.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_core_math.h",
-      "src/versus_pawn_actions.h",
-      "src/versus_pawn_action_link.cpp",
-      "src/versus_pawn_execute_action_link.cpp",
-      "src/versus_pawn_set_collision_link.cpp",
-      "src/versus_mem_mark.h",
-      "src/versus_core_memory.h",
-      "src/versus_pawn_action_callees_link.cpp",
-      "src/versus_pawn_action_users.cpp",
-      "src/versus_check_result.cpp",
-      "src/versus_level_trace_vector.h",
-      "src/versus_level_trace_types.h",
-      "src/versus_core_math_link.cpp",
-      "src/versus_core_natives.h",
-      "src/versus_core_globals.h",
-      "src/versus_localize_globals.h",
-      "src/versus_object_globals.h",
-      "src/versus_core_name_table.h",
-      "src/versus_core_output_device.h"
+      "src/versus/object/field_hash.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/class_flags.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/math/core_math.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/game/pawn/pawn_actions.h",
+      "src/versus/game/pawn/pawn_action_link.cpp",
+      "src/versus/game/pawn/pawn_execute_action_link.cpp",
+      "src/versus/game/pawn/pawn_set_collision_link.cpp",
+      "src/versus/core/mem_mark.h",
+      "src/versus/core/mem_stack.h",
+      "src/versus/game/pawn/pawn_action_callees_link.cpp",
+      "src/versus/game/pawn/pawn_action_users.cpp",
+      "src/versus/collision/check_result.cpp",
+      "src/versus/collision/level_trace_vector.h",
+      "src/versus/collision/level_trace_types.h",
+      "src/versus/math/core_math_link.cpp",
+      "src/versus/script/core_natives.h",
+      "src/versus/core/core_globals.h",
+      "src/versus/core/localize_globals.h",
+      "src/versus/classes/object_globals.h",
+      "src/versus/core/name_table.h"
     ],
     "rebuilt_symbol": "?ExecuteAction@ASBasePawn@@QAEXH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_execute_action_70lob1.obj src/versus_pawn_execute_action.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/pawn_execute_action_70lob1.obj src/versus/game/pawn/pawn_execute_action.cpp",
     "identification": "ASBasePawn::ExecuteAction, the body of the script native ExecuteAction (execExecuteAction at 0x1d6800 calls it): starts one of the pawn actions of the script enumeration ESAction by its number, setting movement mode, root motion, collision and animations. The function name is the native's; action, member and animation names are those of the retail script packages and name table. Names of helper functions it calls are descriptive.",
     "link_bindings": {
       "?GMath@@3UFGlobalMath@@A": {
@@ -8482,120 +8696,149 @@
     ],
     "ltcg_context": [
       {
-        "id": "ctx-versus-pawn-action-link",
+        "id": "ctx-game-pawn-pawn-action-link",
         "inputs": [
-          "src/versus_pawn_action_link.cpp",
-          "src/versus_pawn_action_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_action_link.cpp",
+          "src/versus/game/pawn/pawn_action_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_action_link_ctx.obj src/versus_pawn_action_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/pawn_action_link_ctx.obj src/versus/game/pawn/pawn_action_link.cpp"
       },
       {
-        "id": "ctx-versus-pawn-execute-action-link",
+        "id": "ctx-game-pawn-pawn-execute-action-link",
         "inputs": [
-          "src/versus_pawn_execute_action_link.cpp",
-          "src/versus_pawn_action_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_execute_action_link.cpp",
+          "src/versus/game/pawn/pawn_action_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_pawn_actions.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/game/pawn/pawn_actions.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_execute_action_link_ctx.obj src/versus_pawn_execute_action_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/pawn_execute_action_link_ctx.obj src/versus/game/pawn/pawn_execute_action_link.cpp"
       },
       {
-        "id": "ctx-versus-pawn-set-collision-link",
+        "id": "ctx-game-pawn-pawn-set-collision-link",
         "inputs": [
-          "src/versus_pawn_set_collision_link.cpp",
-          "src/versus_pawn_action_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_set_collision_link.cpp",
+          "src/versus/game/pawn/pawn_action_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_mem_mark.h",
-          "src/versus_core_memory.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/mem_mark.h",
+          "src/versus/core/mem_stack.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_set_collision_link_ctx.obj src/versus_pawn_set_collision_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/pawn_set_collision_link_ctx.obj src/versus/game/pawn/pawn_set_collision_link.cpp"
       },
       {
-        "id": "ctx-versus-pawn-action-callees-link",
+        "id": "ctx-game-pawn-pawn-action-callees-link",
         "inputs": [
-          "src/versus_pawn_action_callees_link.cpp",
-          "src/versus_pawn_action_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_action_callees_link.cpp",
+          "src/versus/game/pawn/pawn_action_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_pawn_actions.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/game/pawn/pawn_actions.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_pawn_action_callees_link_ctx.obj src/versus_pawn_action_callees_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/pawn_action_callees_link_ctx.obj src/versus/game/pawn/pawn_action_callees_link.cpp"
       },
       {
-        "id": "ctx-versus-pawn-action-users",
+        "id": "ctx-game-pawn-pawn-action-users",
         "inputs": [
-          "src/versus_pawn_action_users.cpp",
-          "src/versus_pawn_action_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_action_users.cpp",
+          "src/versus/game/pawn/pawn_action_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/versus_pawn_action_users_ctx.obj src/versus_pawn_action_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/pawn_action_users_ctx.obj src/versus/game/pawn/pawn_action_users.cpp"
       },
       {
-        "id": "ctx-versus-check-result",
+        "id": "ctx-collision-check-result",
         "inputs": [
-          "src/versus_check_result.cpp",
-          "src/versus_level_trace_vector.h",
-          "src/versus_build.h",
+          "src/versus/collision/check_result.cpp",
+          "src/versus/collision/level_trace_vector.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_level_trace_types.h"
+          "src/versus/collision/level_trace_types.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_check_result_ctx.obj src/versus_check_result.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/check_result_ctx.obj src/versus/collision/check_result.cpp"
       },
       {
-        "id": "ctx-versus-core-math-link",
+        "id": "ctx-math-core-math-link",
         "inputs": [
-          "src/versus_core_math_link.cpp",
-          "src/versus_core_natives.h",
-          "src/versus_build.h",
+          "src/versus/math/core_math_link.cpp",
+          "src/versus/script/core_natives.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_globals.h",
-          "src/versus_localize_globals.h",
-          "src/versus_object_globals.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_name_table.h",
-          "src/versus_core_output_device.h",
-          "src/versus_core_math.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/core_globals.h",
+          "src/versus/core/localize_globals.h",
+          "src/versus/classes/object_globals.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/name_table.h",
+          "src/versus/math/core_math.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/versus_core_math_link_ctx.obj src/versus_core_math_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -8609,7 +8852,7 @@
     },
     "match": {
       "bytes_sha256": "f9bd1954f21bb1ee240e2b540139a544c4520307cee918628733003982d9be46",
-      "inputs_sha256": "fed6f149960bdcfcf8a5ead6ae13e3f2bad2d2ba81af10802bcca4bcdb7ea67e"
+      "inputs_sha256": "a2bafe2755f0598fd9b1fbbdca6a718d3d0fc206ffa056284215463bf60611fc"
     }
   },
   {
@@ -8617,24 +8860,30 @@
     "offset": 1958448,
     "size": 1547,
     "inputs": [
-      "src/versus_sbase_pawn_wake_animation.cpp",
-      "src/versus_sbase_pawn_moves.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/sbase_pawn_wake_animation.cpp",
+      "src/versus/game/pawn/sbase_pawn_moves.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h",
-      "src/versus_core_field_hash.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_geometric_base.h",
-      "src/versus_geometric_ledge.h",
-      "src/versus_mesh_instance_types.h",
-      "src/versus_skeletal_animation_types.h"
+      "src/versus/core/memory_allocator.h",
+      "src/versus/object/field_hash.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/class_flags.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/math/core_math.h",
+      "src/versus/geometric/geometric_base.h",
+      "src/versus/geometric/ledge.h",
+      "src/versus/mesh/mesh_instance_types.h",
+      "src/versus/mesh/skeletal_animation_types.h"
     ],
     "rebuilt_symbol": "?PlayWakeAnimation@ASBasePawn@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_sbase_pawn_wake_animation_70lx.obj src/versus_sbase_pawn_wake_animation.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/sbase_pawn_wake_animation_70lx.obj src/versus/game/pawn/sbase_pawn_wake_animation.cpp",
     "identification": "Chooses and plays the get-up sequence (AWake* and Wake* names of the SBasePawn script class) that matches the death sequence the pawn is lying in, with root motion for the falls on the back, and stores iLastWakeTime. Called from ASBasePawn::ExecuteAction. The method names are invented.",
     "link_bindings": {
       "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": {
@@ -8664,7 +8913,9 @@
       ],
       "stubs": [
         "?Escape@@YAXPAX@Z",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_UnitZPtr@@3PBUFVector@@B",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GMath_ZeroPtr@@3PBUFVector@@B",
         "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
         "__fltused",
@@ -8805,11 +9056,11 @@
         ]
       ],
       "symbols": {
-        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268441155,
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268441157,
         "?GMath_UnitZPtr@@3PBUFVector@@B": 268441153,
-        "?GMath_ZeroPtr@@3PBUFVector@@B": 268441154,
+        "?GMath_ZeroPtr@@3PBUFVector@@B": 268441155,
         "__real@00000000": 268443648,
-        "__ftol2": 268441157
+        "__ftol2": 268441159
       },
       "constants": {
         "__real@00000000": 4
@@ -8826,7 +9077,7 @@
     },
     "match": {
       "bytes_sha256": "47a116f0a552012496212130ba2b446b93cf8af45f2a7be839825d8a58f072d1",
-      "inputs_sha256": "5d90580d478230b7321f4eb8d567a9cffc55dd38a509c428caee6c7249e27ab3"
+      "inputs_sha256": "8507281cdd47ce2731c50775310ee8b95a2dd604ac6164f9b16ecc35dfc74e48"
     }
   },
   {
@@ -8834,33 +9085,38 @@
     "offset": 1960000,
     "size": 1403,
     "inputs": [
-      "src/versus_sbase_pawn_basic_actions.cpp",
-      "src/versus_sbase_pawn_mesh_channels.h",
-      "src/versus_sbase_pawn_moves.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/sbase_pawn_basic_actions.cpp",
+      "src/versus/game/pawn/sbase_pawn_mesh_channels.h",
+      "src/versus/game/pawn/sbase_pawn_moves.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_malloc.h",
-      "src/versus_core_field_hash.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_geometric_base.h",
-      "src/versus_geometric_ledge.h",
-      "src/versus_sbase_pawn_actions.h",
-      "src/versus_pawn_set_collision_link.cpp",
-      "src/versus_pawn_action_layout.h",
-      "src/versus_core_math.h",
-      "src/versus_mem_mark.h",
-      "src/versus_core_memory.h",
-      "src/versus_sbase_pawn_basic_actions_link.cpp"
+      "src/versus/core/memory_allocator.h",
+      "src/versus/object/field_hash.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/class_flags.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/geometric/geometric_base.h",
+      "src/versus/geometric/ledge.h",
+      "src/versus/game/pawn/sbase_pawn_actions.h",
+      "src/versus/game/pawn/pawn_set_collision_link.cpp",
+      "src/versus/game/pawn/pawn_action_layout.h",
+      "src/versus/math/core_math.h",
+      "src/versus/core/mem_mark.h",
+      "src/versus/core/mem_stack.h",
+      "src/versus/game/pawn/sbase_pawn_basic_actions_link.cpp"
     ],
     "rebuilt_symbol": "?PlayWalkingAction@ASBasePawn@@QAEXH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_basic_actions_70l.obj src/versus_sbase_pawn_basic_actions.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/sbase_pawn_basic_actions_70l.obj src/versus/game/pawn/sbase_pawn_basic_actions.cpp",
     "identification": "Puts the pawn on the ground and selects the animations it waits, walks, runs and turns with for one of the SA_WALK actions. The name is invented.",
     "link_bindings": {
-      "?GMath_UnitZPtr@@3PBUFVector@@B": {
+      "?GMath_UnitZ@@3UFConstantVector@@A": {
         "va": 281849020,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -8894,7 +9150,7 @@
         "?Escape@@YAXPAX@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z",
-        "?GMath_UnitZPtr@@3PBUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMem@@3VFMemStack@@A",
         "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
         "?RemoveActor@FCollisionOctreeA@@QAEXPAVAActor@@@Z",
@@ -8907,7 +9163,7 @@
         [
           17,
           "abs",
-          "?GMath_UnitZPtr@@3PBUFVector@@B"
+          "?GMath_UnitZ@@3UFConstantVector@@A"
         ],
         [
           165,
@@ -8941,7 +9197,7 @@
         ]
       ],
       "symbols": {
-        "?GMath_UnitZPtr@@3PBUFVector@@B": 268444135,
+        "?GMath_UnitZ@@3UFConstantVector@@A": 268444135,
         "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268444137,
         "$selector_0": 268440988,
         "$cases_0": 268440956,
@@ -8959,40 +9215,51 @@
     },
     "ltcg_context": [
       {
-        "id": "ctx-versus-pawn-set-collision-link",
+        "id": "ctx-game-pawn-pawn-set-collision-link",
         "inputs": [
-          "src/versus_pawn_set_collision_link.cpp",
-          "src/versus_pawn_action_layout.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/pawn_set_collision_link.cpp",
+          "src/versus/game/pawn/pawn_action_layout.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_core_math.h",
-          "src/versus_mem_mark.h",
-          "src/versus_core_memory.h"
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/mem_mark.h",
+          "src/versus/core/mem_stack.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_set_collision_link_ctx.obj src/versus_pawn_set_collision_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_set_collision_link_ctx.obj src/versus/game/pawn/pawn_set_collision_link.cpp"
       },
       {
-        "id": "ctx-versus-sbase-pawn-basic-actions-link",
+        "id": "ctx-game-pawn-sbase-pawn-basic-actions-link",
         "inputs": [
-          "src/versus_sbase_pawn_basic_actions_link.cpp",
-          "src/versus_sbase_pawn_moves.h",
-          "src/versus_build.h",
+          "src/versus/game/pawn/sbase_pawn_basic_actions_link.cpp",
+          "src/versus/game/pawn/sbase_pawn_moves.h",
+          "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus_malloc.h",
-          "src/versus_core_field_hash.h",
-          "src/versus_core_names.h",
-          "src/versus_hardcoded_names.inl",
-          "src/versus_core_class_flags.h",
-          "src/versus_core_property_globals.h",
-          "src/versus_geometric_base.h",
-          "src/versus_geometric_ledge.h"
+          "src/versus/core/memory_allocator.h",
+          "src/versus/object/field_hash.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/property_globals.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/math/core_math.h",
+          "src/versus/geometric/geometric_base.h",
+          "src/versus/geometric/ledge.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_sbase_pawn_basic_actions_link_ctx.obj src/versus_sbase_pawn_basic_actions_link.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/sbase_pawn_basic_actions_link_ctx.obj src/versus/game/pawn/sbase_pawn_basic_actions_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -9005,7 +9272,7 @@
     },
     "match": {
       "bytes_sha256": "7f3cbbdc6dc0c16355965319f9e397d2263eaac91a320f66d6303b61a30946a8",
-      "inputs_sha256": "124dd09273ccc91daaeeccc341252b0db28ffcc6e61a163f6c62e9c336c7cd02"
+      "inputs_sha256": "2a3519e9939e30046d8b5a55ce44e290f3924850b4f5d8466dd594eb9bdccfaf"
     }
   },
   {
@@ -9013,19 +9280,23 @@
     "offset": 1961520,
     "size": 810,
     "inputs": [
-      "src/versus_pawn_death_animation.cpp",
-      "src/versus_pawn_action_events.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_death_animation.cpp",
+      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_output_device.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/core/output_device.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
       "src/unreal_math.h",
       "src/unreal_containers.h"
     ],
     "rebuilt_symbol": "?PlayDeathAnimation@ASBasePawn@@QAEXH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Ob1 /Gy /GL /c /Folocal/versus_pawn_death_animation.obj src/versus_pawn_death_animation.cpp",
+    "build_command": "cl /nologo /O2 /Ob1 /Gy /GL /c /Folocal/pawn_death_animation.obj src/versus/game/pawn/pawn_death_animation.cpp",
     "identification": "ASBasePawn::ExecuteAction contains nine calls to this method across seven SBase.u actions, including SA_GRAB_DROPATTACKED on the shared backward-death path. The caller supplies one of six constant directions. Standing and crouching use separate verified six-entry tables. Engine.u declares the PawnType enumeration and SBase.u declares IK_Type_, SPawnType, bLyingOnGround and the twenty consecutive ADeath animation names at +0x8b4 through +0x900. The four drop-attack name indices are registered by FName::StaticInit. The virtual call at slot 73 resolves to the receipted AActor::PlayAnim. PlayDeathAnimation and the direction labels are descriptive. The recorded recipe is a byte-exact candidate.",
     "ltcg_link": {
       "roots": [
@@ -9078,7 +9349,7 @@
     },
     "match": {
       "bytes_sha256": "3fa8c88fd9dd8561fc7350972312e026772f30af90bbce40a437486aa639edd1",
-      "inputs_sha256": "d2abc1a7e2ca17a270a5c5d04e058c635975f23ebeca098db15d163960506c42"
+      "inputs_sha256": "02f7d9f48b491080136bdf0801d74a9ff9644789920eaa9ab7bb49b57d978607"
     }
   },
   {
@@ -9088,20 +9359,24 @@
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "identification": "The 15 named SBase damage actions share the call at 0x1d7e6a. SBase.u declares PlayFirstPersonDamage(IntProperty TheAction), the SWeapon property MyWeapon, WeaponLoaded, and all 36 standing and crouched damage sequences. FName::StaticInit names the head bone, four special impact sequences, and the moving response. The helper selects channel 17 or 23, updates the skeletal blend and calls the pawn's PlayAnim slot. Its name describes this role. Five compiler-generated tables authenticate all 56 branch targets.",
     "inputs": [
-      "src/versus_pawn_damage_animation.cpp",
-      "src/versus_pawn_action_events.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_damage_animation.cpp",
+      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_output_device.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/core/output_device.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
       "src/unreal_math.h",
       "src/unreal_containers.h",
-      "src/versus_mesh_instance_types.h",
-      "src/versus_skeletal_animation_types.h"
+      "src/versus/mesh/mesh_instance_types.h",
+      "src/versus/mesh/skeletal_animation_types.h"
     ],
     "rebuilt_symbol": "?PlayDamageAnimation@ASBasePawn@@QAEXH@Z",
-    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_pawn_damage_animation.obj src/versus_pawn_damage_animation.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/pawn_damage_animation.obj src/versus/game/pawn/pawn_damage_animation.cpp",
     "ltcg_callees": [
       "versus-pawn-set-ledge-animations",
       "versus-skeletal-apply-blend-params",
@@ -9273,7 +9548,7 @@
     },
     "match": {
       "bytes_sha256": "12e3df191dcf66ce28f026ac51b2c249a515e09d6a8658195f9d239bb9d2ffb5",
-      "inputs_sha256": "e6443fd80e0eed982658b3ca9b8a7918675a610d9cd0a92510720d76eeaf5762"
+      "inputs_sha256": "4a495db2343fc31d5fd63f66278b818ee9580746c4de5273c46abb16fd8636bb"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -9292,19 +9567,23 @@
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "identification": "ASBasePawn::ExecuteAction actions SA_JUMP_ST_0H and SA_JUMP_ST_2H set ClientSmoothFlags and call this shared helper at 0x1d88a4. SBase.u names the jump-start and left/right forward sequences, bIsLeftPart and LastZipP. The linked Engine.u Pawn Boolean chain establishes bWantsToCrouch at +0x4a8 mask 0x10. The two standing actions select the jump sequence from planar velocity and the normalized channel-four frame. Its C++ method name describes this role. VC70 and VC71 both reproduce the full body.",
     "inputs": [
-      "src/versus_pawn_jump_animation.cpp",
-      "src/versus_pawn_action_events.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_jump_animation.cpp",
+      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_output_device.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/core/output_device.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
       "src/unreal_math.h",
       "src/unreal_containers.h",
-      "src/versus_mesh_instance_types.h"
+      "src/versus/mesh/mesh_instance_types.h"
     ],
     "rebuilt_symbol": "?PlayJumpAnimation@ASBasePawn@@QAEXH@Z",
-    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_pawn_jump_animation.obj src/versus_pawn_jump_animation.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/pawn_jump_animation.obj src/versus/game/pawn/pawn_jump_animation.cpp",
     "ltcg_callees": [
       "versus-pawn-set-ledge-animations"
     ],
@@ -9359,7 +9638,7 @@
     },
     "match": {
       "bytes_sha256": "d6fedd32a5efbacdd35b0364c4e8bac34c7c09c118d4c2b1b779e2b7bede82da",
-      "inputs_sha256": "d08b5847e9a3be0b8a464361ac4a1964d619504d15e56f446d3220fc01f0f092"
+      "inputs_sha256": "8df7c250beca63ade11661c74d7f1c22644f204bbc5e736600ea0468938a899d"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -9376,21 +9655,26 @@
     "offset": 1965120,
     "size": 559,
     "inputs": [
-      "src/versus_pawn_land_animation.cpp",
-      "src/versus_pawn_action_layout.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_land_animation.cpp",
+      "src/versus/game/pawn/pawn_action_layout.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_core_field_hash.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_class_flags.h",
-      "src/versus_core_property_globals.h",
-      "src/versus_core_math.h",
-      "src/versus_pawn_actions.h"
+      "src/versus/object/field_hash.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/object/class_flags.h",
+      "src/versus/object/property_globals.h",
+      "src/versus/math/core_math.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/core/output_device.h",
+      "src/versus/game/pawn/pawn_actions.h"
     ],
     "rebuilt_symbol": "?PlayLandAnimation@ASBasePawn@@QAEXH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_pawn_land_animation_70l.obj src/versus_pawn_land_animation.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/pawn_land_animation_70l.obj src/versus/game/pawn/pawn_land_animation.cpp",
     "identification": "ASBasePawn::PlayLandAnimation: plays the sequence of a landing action. The name is invented from its role: the action selects a landing animation of the pawn.",
     "link_bindings": {
       "$selector_0": {
@@ -9498,7 +9782,7 @@
     },
     "match": {
       "bytes_sha256": "04d76ab739ab61df68fb8be9aaada1c9c84cfeb45d3c658b7bf1f3df98f4f045",
-      "inputs_sha256": "bbdc416cec18022d0e54ea3607e921e6f417e5b02f22bf10b8a830eaa95742a3"
+      "inputs_sha256": "54186e66f531cf1960a6080380f57bbdfae06821d25d71a6f1a49eada22b03c2"
     }
   },
   {
@@ -9506,22 +9790,26 @@
     "offset": 1965824,
     "size": 422,
     "inputs": [
-      "src/versus_pawn_jump_physics.cpp",
-      "src/versus_pawn_collision_math.h",
-      "src/versus_level_trace_vector.h",
-      "src/versus_build.h",
+      "src/versus/game/pawn/pawn_physics.cpp",
+      "src/versus/game/pawn/pawn_collision_math.h",
+      "src/versus/collision/level_trace_vector.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_pawn_action_events.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_core_output_device.h",
+      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/core/output_device.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h",
       "src/unreal_math.h",
       "src/unreal_containers.h",
-      "src/versus_global_math.h"
+      "src/versus/math/global_math.h"
     ],
     "rebuilt_symbol": "?MyDoJump@ASBasePawn@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Ob1 /Gy /GL /GX /c /Folocal/versus_pawn_jump_physics.obj src/versus_pawn_jump_physics.cpp",
+    "build_command": "cl /nologo /O2 /Ob1 /Gy /GL /GX /c /Folocal/pawn_physics.obj src/versus/game/pawn/pawn_physics.cpp",
     "identification": "The shipped editor guard names ASBasePawn::MyDoJump at editor RVA 0x3f9ed5. Steam native 1412 calls the function at 0x1e00be and the SA_DBL_JUMP_IMP case calls it at 0x1d8e85. SBase.u identifies nJumpNumber, vWallJumpDir and sAction. The Engine.u Actor field chain identifies bWorldGeometry, and EPhysics supplies all seven physics values. VC70 emits the full 422 bytes, including the distinct vector product on the second jump. VC71 13.10.3052 instead emits a 416-byte body with a different x87 schedule.",
     "ltcg_link": {
       "roots": [
@@ -9632,7 +9920,7 @@
     },
     "match": {
       "bytes_sha256": "839ff3a7dca845f6b535a0dfb623d32f3bd6e2e7a19fab989505a1aeb4d54a33",
-      "inputs_sha256": "a36d2b9246ebeb39781f77f9eaeb3723307b8db2f60b2b134b55a2c541ef562c"
+      "inputs_sha256": "3d469d9226c09d87db6336e812ebf513ac10b8dbe66eb756f790c446591f8dfb"
     }
   }
 ]

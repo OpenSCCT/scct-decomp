@@ -1,0 +1,7 @@
+// wide_string_copy.cpp -- reallocation of the Magma library's wide string
+
+#include "heap.h"
+#include "contents.h"
+
+// std::basic_string<wchar_t> over the Magma allocator: every member, among them _Copy.
+template class std::basic_string<wchar_t, std::char_traits<wchar_t>, MagmaAllocator<wchar_t> >;

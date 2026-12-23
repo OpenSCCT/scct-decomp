@@ -27,5 +27,5 @@ with `/O1 /Gy` and `/O2 /Os /Gy`. Their `/O2 /Gy` builds emit 48 bytes
 per initializer and their `/Od /Gy` builds emit 89. The archived original
 sections establish the producer.
 
-Replay with the two source selectors `src/d3dx_box_filter_dispatch.cpp`
-and `src/d3dx_box_filter.cpp` in `pc/verify_build.py`.
+Replay with the two source selectors `src/versus/lib/d3dx/box_filter_dispatch.cpp`
+and `src/versus/lib/d3dx/box_filter.cpp` in `pc/verify_build.py`.

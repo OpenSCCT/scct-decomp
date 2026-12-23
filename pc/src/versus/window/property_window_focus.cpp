@@ -1,0 +1,22 @@
+// property_window_focus.cpp -- a property window's focused item and its end
+#include "property_items.h"
+#include "window_globals.h"
+
+// WPropertiesBase::SetItemFocus: moves the focus to the current line of the list, or drops it.
+void WPropertiesBase::SetItemFocus(UBOOL bFocus)
+{
+    if (FocusItem)
+        FocusItem->OnItemKillFocus(0);
+    FocusItem = 0;
+    if (bFocus && List.GetCount() > 0)
+        FocusItem = List.GetItem(List.GetCurrent());
+    if (FocusItem)
+        FocusItem->OnItemSetFocus();
+}
+
+// WPropertiesBase::OnDestroy
+void WPropertiesBase::OnDestroy()
+{
+    WWindow::OnDestroy();
+    GWindowsToDelete.AddItem(this);
+}

@@ -54,4 +54,4 @@ settings. The release member's CodeView record establishes the original
 compiler. The source controls establish the size-optimized recipe.
 
 Replay with `pc/verify_build.py` and the two source selectors
-`src/d3dx_curve_math.cpp` and `src/d3dx_matrix_math.cpp`.
+`src/versus/lib/d3dx/curve_math.cpp` and `src/versus/lib/d3dx/matrix_math.cpp`.

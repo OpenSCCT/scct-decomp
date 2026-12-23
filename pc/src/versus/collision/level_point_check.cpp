@@ -1,0 +1,296 @@
+// level_point_check.cpp -- ULevel::SinglePointCheck, with the bodies its link needs
+//
+// SinglePointCheck finds the world geometry or actor nearest to a point. MultiPointCheck and the
+// memory stack functions are here because the link takes register conventions from their bodies.
+// The octree query (0x11a0a0) follows its unit in collision/octree.cpp.
+#include "level_trace_vector.h"
+#include "level_trace_types.h"
+#include "../core/memory_allocator.h"
+#include "../core/name.h"
+
+struct FBox
+{
+    FVector Min;
+    FVector Max;
+
+    FBox() {}
+    FBox(const FVector &InMin, const FVector &InMax); // 0x81ad0
+};
+
+inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
+template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
+
+#include "../core/mem_mark.h"
+#include "../object/object.h"
+
+inline void *operator new(unsigned int Size, FMemStack &Mem)
+{
+    return Mem.PushBytes(Size, 8);
+}
+
+class AActor;
+class ALevelInfo;
+class UPrimitive;
+class UMaterial;
+class UFunction;
+class ULevel;
+
+class UPrimitive : public UObject
+{
+public:
+    virtual UBOOL PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Location,
+                             const FVector &Extent, DWORD ExtraNodeFlags); // slot 22 (+0x58)
+};
+
+struct FBspNode
+{
+    BYTE unk_00[0x2c];
+    INT iSurf;                  // 0x2c
+    BYTE unk_30[0x5c - 0x30];
+};
+
+struct FBspSurf
+{
+    BYTE unk_00[0x14];
+    DWORD PolyFlags;            // 0x14
+    BYTE unk_18[0x2c - 0x18];
+};
+
+template <class T> class TArray {
+public:
+    T *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    T &operator()(INT i) { return Data[i]; }
+};
+
+class UModel : public UPrimitive
+{
+public:
+    BYTE unk_28[0x54 - 0x28];
+    TArray<FBspNode> Nodes;     // 0x54
+    BYTE unk_60[0x94 - 0x60];
+    TArray<FBspSurf> Surfs;     // 0x94
+};
+
+class AActor : public UObject
+{
+public:
+    BYTE unk_28[0x1a4 - 0x28];
+    ULevel *XLevel;             // 0x1a4
+
+    void Event_11db70(AActor *SourceActor, FVector HitLocation, FVector HitNormal, FVector Dir);
+};
+
+class ALevelInfo : public AActor
+{
+};
+
+extern FVector *GZeroVector_10ccacc0;
+class FCollisionOctree;
+
+struct FOctreeNodeBounds
+{
+    FVector Center;
+    FLOAT HalfExtent;
+};
+extern FOctreeNodeBounds RootNodeBounds; // 0x373c9c
+
+struct FOctreeNode
+{
+    void ActorPointCheck(FCollisionOctree *Octree, const FOctreeNodeBounds *Bounds); // 0x119360
+};
+
+class FCollisionOctree
+{
+public:
+    FOctreeNode *RootNode;      // 0x00
+    INT CheckTag;               // 0x04
+    FCheckResult *ChkResult;    // 0x08
+    FMemStack *ChkMem;          // 0x0c
+    BYTE unk_10[0x1c - 0x10];
+    FVector ChkStart;           // 0x1c
+    BYTE unk_28[0x4c - 0x28];
+    FVector ChkExtent;          // 0x4c
+    DWORD ChkTraceFlags;        // 0x58
+    DWORD ChkExtraNodeFlags;    // 0x5c
+    BYTE unk_60[0x68 - 0x60];
+    FBox ChkBox;                // 0x68
+
+    FCheckResult *ActorPointCheck(FMemStack &Mem, const FVector &Location, const FVector &Extent,
+                                  DWORD TraceFlags, DWORD ExtraNodeFlags, UBOOL bSingleResult);
+};
+
+class ULevel
+{
+public:
+    BYTE unk_00[0x2c];
+    TArray<AActor *> Actors;    // 0x2c
+    BYTE unk_38[0x13c - 0x38];
+    UModel *Model;              // 0x13c
+    BYTE unk_140[0x3a48 - 0x140];
+    FCollisionOctree *Hash;     // 0x3a48
+
+    ALevelInfo *GetLevelInfo() { return (ALevelInfo *)Actors(0); }
+
+    UBOOL SinglePointCheck(FCheckResult &Hit, const FVector &Location, const FVector &Extent,
+                           DWORD ExtraNodeFlags, ALevelInfo *Level, UBOOL bActors);
+    UBOOL EncroachingWorldGeometry(FCheckResult &Hit, const FVector &Location,
+                                   const FVector &Extent, DWORD ExtraNodeFlags, ALevelInfo *Level);
+    FCheckResult *MultiPointCheck(FMemStack &Mem, const FVector &Location, const FVector &Extent,
+                                  DWORD ExtraNodeFlags, ALevelInfo *Level, UBOOL bActors,
+                                  UBOOL bOnlyWorld, UBOOL bSingleResult);
+    UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
+                          const FVector &Start, DWORD TraceFlags, const FVector &Extent);
+    FCheckResult *MultiLineCheck(FMemStack &Mem, FVector End, const FVector &Start,
+                                 const FVector &Extent, DWORD TraceFlags, AActor *SourceActor,
+                                 ALevelInfo *LevelInfo);
+};
+
+// ULevel::SinglePointCheck
+UBOOL ULevel::SinglePointCheck(FCheckResult &Hit, const FVector &Location, const FVector &Extent,
+                               DWORD ExtraNodeFlags, ALevelInfo *Level, UBOOL bActors)
+{
+    FMemMark Mark(GMem);
+    FCheckResult *Hits = MultiPointCheck(GMem, Location, Extent, ExtraNodeFlags, Level, bActors,
+                                         0, 0);
+    if (!Hits)
+    {
+        Mark.Pop();
+        return 1;
+    }
+    Hit = *Hits;
+    for (Hits = Hits->GetNext(); Hits != 0; Hits = Hits->GetNext())
+    {
+        if ((Hits->Location - Location).SizeSquared() < (Hit.Location - Location).SizeSquared())
+            Hit = *Hits;
+    }
+    Mark.Pop();
+    return 0;
+}
+
+__declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
+{
+    FTaggedMemory *Chunk = 0;
+    for (FTaggedMemory **Link = &UnusedChunks; *Link; Link = &(*Link)->Next)
+    {
+        if ((*Link)->DataSize >= MinSize)
+        {
+            Chunk = *Link;
+            *Link = (*Link)->Next;
+            break;
+        }
+    }
+    if (!Chunk)
+    {
+        INT DataSize = Max(MinSize, DefaultChunkSize - (INT)sizeof(FTaggedMemory));
+        Chunk = (FTaggedMemory *)appMalloc(DataSize + sizeof(FTaggedMemory), L"MemChunk");
+        Chunk->DataSize = DataSize;
+    }
+    Chunk->Next = TopChunk;
+    TopChunk = Chunk;
+    Top = Chunk->Data;
+    End = Top + Chunk->DataSize;
+    return Top;
+}
+
+__declspec(noinline) void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
+{
+    while (TopChunk != NewTopChunk)
+    {
+        FTaggedMemory *Released = TopChunk;
+        TopChunk = TopChunk->Next;
+        Released->Next = UnusedChunks;
+        UnusedChunks = Released;
+    }
+    if (TopChunk)
+    {
+        Top = TopChunk->Data;
+        End = Top + TopChunk->DataSize;
+    }
+    else
+    {
+        Top = 0;
+        End = 0;
+    }
+}
+
+__declspec(noinline) FCheckResult::FCheckResult(const FCheckResult &Other)
+{
+    Next = Other.Next;
+    Actor = Other.Actor;
+    Location = Other.Location;
+    Normal = Other.Normal;
+    Primitive = Other.Primitive;
+    Time = Other.Time;
+    Item = Other.Item;
+    Material = Other.Material;
+    Field30 = Other.Field30;
+    bNonBlocking = Other.bNonBlocking;
+}
+
+// FCollisionOctree::ActorPointCheck (0x11a0a0)
+__declspec(noinline) FCheckResult *FCollisionOctree::ActorPointCheck(
+    FMemStack &Mem, const FVector &Location, const FVector &Extent,
+    DWORD TraceFlags, DWORD ExtraNodeFlags, UBOOL bSingleResult)
+{
+    CheckTag++;
+    ChkMem = &Mem;
+    ChkResult = 0;
+    ChkStart = Location;
+    ChkExtent = Extent;
+    ChkExtraNodeFlags = ExtraNodeFlags;
+    ChkTraceFlags = TraceFlags;
+    if (bSingleResult)
+        ChkTraceFlags |= 0x200;
+    ChkBox = FBox(ChkStart - ChkExtent, ChkStart + ChkExtent);
+    RootNode->ActorPointCheck(this, &RootNodeBounds);
+    return ChkResult;
+}
+
+// FAKEMATCH: MultiPointCheck uses FCheckResult(1.f) itself. The retail link kept that call out of
+// line here and expanded it in other callers. This stand-in keeps the call.
+struct FPointCheckHit : public FCheckResult
+{
+    FPointCheckHit(FLOAT InTime);
+};
+
+__declspec(noinline) FPointCheckHit::FPointCheckHit(FLOAT InTime)
+{
+    Next = 0;
+    Actor = 0;
+    Location = *GZeroVector_10ccacc0;
+    Normal = *GZeroVector_10ccacc0;
+    Primitive = 0;
+    Time = InTime;
+    Item = -1;
+    Material = 0;
+    bNonBlocking = 0;
+}
+
+// ULevel::MultiPointCheck
+__declspec(noinline) FCheckResult *ULevel::MultiPointCheck(FMemStack &Mem, const FVector &Location,
+                                      const FVector &Extent, DWORD ExtraNodeFlags,
+                                      ALevelInfo *Level, UBOOL bActors, UBOOL bOnlyWorld,
+                                      UBOOL bSingleResult)
+{
+    FCheckResult *Result = 0;
+    if (Level != 0)
+    {
+        FPointCheckHit Hit(1.0f);
+        if (Level->XLevel->Model->PointCheck(Hit, 0, Location, Extent, 0) == 0)
+        {
+            Hit.Next = Result;
+            Result = new(Mem) FCheckResult(Hit);
+            Result->Actor = Level;
+            if (bSingleResult)
+                return Result;
+        }
+    }
+    if (bActors && Hash)
+    {
+        Result = Hash->ActorPointCheck(Mem, Location, Extent, bOnlyWorld ? 0x86 : 0x9f,
+                                       ExtraNodeFlags, bSingleResult);
+    }
+    return Result;
+}

@@ -26,5 +26,5 @@ complete original section with `/O1 /Gy` and `/O2 /Os /Gy`. Their
 VC7.1 13.10.3052 also matches with size optimization. The original member
 provides the compiler identification.
 
-Replay with `pc/verify_build.py --source src/d3dx_plane_math.cpp` and the
+Replay with `pc/verify_build.py --source src/versus/lib/d3dx/plane_math.cpp` and the
 locked Versus image.

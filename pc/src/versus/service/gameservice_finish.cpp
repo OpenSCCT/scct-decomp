@@ -1,0 +1,33 @@
+// gameservice_finish.cpp -- the end of a match as the game service sees it
+#include "gameservice_match.h"
+#include "../ubi/ubi_globals.h"
+
+// UGameServiceSubsystem::MatchFinished
+void UGameServiceSubsystem::MatchFinished(AGameReplicationInfo *GRI)
+{
+    if (GMatchCancelled) {
+        GameInfo = 0;
+        PlayerCount = 0;
+        ResultsTimeout = GNever;
+        return;
+    }
+    INT Sent = 0;
+    if (GameInfo && PlayerCount > 1) {
+        if (Client->State == UBI_LADDER_MATCH) {
+            SendSession();
+            SendObjectives();
+        }
+        Sent = SendResults(0);
+    }
+    if (!Sent)
+        Client->CreateRoomFailed();
+    GameInfo = 0;
+    PlayerCount = 0;
+    ResultsTimeout = GNever;
+}
+
+// Scaffolding for the link, not part of the unit.
+void Driver_MatchFinished(UGameServiceSubsystem *Service, AGameReplicationInfo **GRIs)
+{
+    Service->UGameServiceSubsystem::MatchFinished(GRIs[1]);
+}

@@ -1,0 +1,45 @@
+// object_arrays.h -- the object system's own arrays
+//
+// The arrays stand together in retail at 0x10cc9e74-0x10cc9ec4. Root, Objects and Available are
+// known from the functions that fill them; the other names are invented.
+#ifndef VERSUS_OBJECT_OBJECT_ARRAYS_H
+#define VERSUS_OBJECT_OBJECT_ARRAYS_H
+
+#include "class_core.h"
+
+
+// An array that can free its elements and its storage at once.
+template <class T> class TObjectArray : public TArray<T> {
+public:
+    INT RemoveItem(const T &Item);
+    void Clear()
+    {
+        for (INT i = 0; i < ArrayNum; i++)
+            (&(*this)(i))->~T();
+        ArrayNum = 0;
+        if (Data) {
+            GMalloc->Free(Data);
+            Data = 0;
+            ArrayMax = 0;
+        }
+    }
+};
+
+#include "../core/preferences_info.h"
+#include "registry_object_info.h"
+
+class TObjectArrays {
+public:
+    static void PurgeGarbage();
+
+    static TObjectArray<UObject *> Objects;
+    static TObjectArray<UObject *> Loaded;
+    static TObjectArray<INT> Available;
+    static TObjectArray<UObject *> Loaders;
+    static TObjectArray<UObject *> Root;
+    static TObjectArray<FPreferencesInfo> Preferences;
+    static TObjectArray<FRegistryObjectInfo> Registry;
+    static UBOOL bInitialized;
+};
+
+#endif

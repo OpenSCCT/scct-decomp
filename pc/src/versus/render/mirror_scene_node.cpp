@@ -1,0 +1,251 @@
+// Work item w3 0369: Versus RVA 0x1178e0-0x117c54 (VC7.0 /GL, linked /LTCG).
+// Engine scene manager (UE2 UnSceneManager): two FLevelSceneNode subclasses
+// and the mirror matrix one of them is built from.
+//  0x1178e0  FSkySceneNode::FSkySceneNode (vtable 0x10c03688; the matrix moves
+//            the view into the frame of the zone's zone actor)
+//  0x117a00  FMirrorMatrix::FMirrorMatrix: the unit coordinate system mirrored
+//            by a plane, as a matrix (UE2 FCoords::MirrorByPlane + Matrix())
+//  0x117c00  FMirrorSceneNode::FMirrorSceneNode (vtable 0x10c03654, ParentSurf
+//            at 0x1d8)
+// The class names follow UE2; retail's vtables are not labelled.
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../math/core_math.h"
+
+
+inline void* operator new(unsigned int, void* Mem) { return Mem; }
+
+extern FMatrix GIdentityMatrix;
+
+struct FMirrorMatrix : public FMatrix { FMirrorMatrix(const FPlane& Plane); };                       // 0x117a00
+
+// FGlobalMath at 0x10ccac00; its sine/cosine helper is RVA 0x40950.
+// Constant vectors reached through references (0x10ccacb8..0x10ccacc4).
+
+template<class T> class TArray
+{
+public:
+    T* Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    INT Num() const { return ArrayNum; }
+    T& operator()(INT i) { return Data[i]; }
+};
+
+class AActor
+{
+public:
+    BYTE unk_0[0x80];
+    FVector Location;           // 0x080
+    BYTE unk_8c[0xe0 - 0x8c];
+    FRotator Rotation;          // 0x0e0
+};
+class AZoneInfo : public AActor {};
+class ALevelInfo : public AZoneInfo {};
+
+struct FZoneProperties
+{
+    AZoneInfo* ZoneActor;       // 0x00
+    INT Unknown04, Unknown08, Unknown0C;
+};
+class UModel
+{
+public:
+    BYTE unk_0[0x114];
+    TArray<FZoneProperties> Zones;  // 0x114
+};
+class ULevel
+{
+public:
+    BYTE unk_0[0x2c];
+    TArray<AActor*> Actors;         // 0x2c
+    BYTE unk_38[0x13c - 0x38];
+    UModel* Model;                  // 0x13c
+    ALevelInfo* GetLevelInfo() { return (ALevelInfo*)Actors(0); }
+    AZoneInfo* GetZoneActor(INT iZone)
+    {
+        return (iZone < Model->Zones.Num() && Model->Zones(iZone).ZoneActor) ? Model->Zones(iZone).ZoneActor : GetLevelInfo();
+    }
+};
+
+class UViewport
+{
+public:
+    BYTE unk_0[0xa0];
+    INT SizeX;              // 0xa0
+    INT SizeY;              // 0xa4
+    BYTE unk_a8[0x148 - 0xa8];
+    BYTE NextStencilBit;    // 0x148 (neutral name)
+};
+class FRenderTarget;
+
+class FSceneNode
+{
+public:
+    UViewport* Viewport;          // 0x04
+    FRenderTarget* RenderTarget;  // 0x08
+    FSceneNode* Parent;           // 0x0c
+    INT Recursion;                // 0x10
+    FMatrix WorldToCamera;        // 0x14
+    FMatrix CameraToWorld;        // 0x54
+    FMatrix CameraToScreen;       // 0x94
+    FMatrix ScreenToCamera;       // 0xd4
+    FMatrix WorldToScreen;        // 0x114
+    FMatrix ScreenToWorld;        // 0x154
+    FVector ViewOrigin;           // 0x194
+    FVector CameraX;              // 0x1a0
+    FVector CameraY;              // 0x1ac
+    FLOAT Determinant;            // 0x1b8
+
+    FSceneNode(FSceneNode* InParent);   // 0x112c70
+    virtual ~FSceneNode() {}
+};
+
+
+class FLevelSceneNode : public FSceneNode
+{
+public:
+    ULevel* Level;              // 0x1bc
+    UModel* Model;              // 0x1c0
+    AActor* ViewActor;          // 0x1c4
+    INT ViewZone;               // 0x1c8
+    INT InvisibleZone;          // 0x1cc
+    DWORD StencilRef;           // 0x1d0
+
+    FLevelSceneNode(FLevelSceneNode* InParent, INT InViewZone, FMatrix LocalToParent);
+    virtual ~FLevelSceneNode() {}
+};
+
+class FSkySceneNode : public FLevelSceneNode
+{
+public:
+    FSkySceneNode(FLevelSceneNode* InParent, INT InZone);
+};
+
+class FMirrorSceneNode : public FLevelSceneNode
+{
+public:
+    INT Unknown1D4;             // 0x1d4
+    INT ParentSurf;             // 0x1d8
+    FMirrorSceneNode(FLevelSceneNode* InParent, const FPlane& MirrorPlane, INT InViewZone, INT InParentSurf);
+};
+
+// RVA 0x1178e0 (LTCG: this, InParent and InZone on the stack, ret 0xc).
+__declspec(noinline) FSkySceneNode::FSkySceneNode(FLevelSceneNode* InParent, INT InZone)
+    : FLevelSceneNode(InParent, InZone,
+        FTranslationMatrix(-InParent->Level->GetZoneActor(InZone)->Location) *
+        FInverseRotationMatrix(InParent->Level->GetZoneActor(InZone)->Rotation) *
+        FTranslationMatrix(InParent->ViewOrigin))
+{
+}
+
+// RVA 0x117a00 (LTCG: Plane in EAX, this in EBX).
+__declspec(noinline) FMirrorMatrix::FMirrorMatrix(const FPlane& Plane)
+{
+    FVector Origin = Plane * (2.f * Plane.W);
+    FVector XAxis = GMath_UnitX.Vector->MirrorByVector(Plane);
+    FVector YAxis = GMath_UnitY.Vector->MirrorByVector(Plane);
+    FVector ZAxis = GMath_UnitZ.Vector->MirrorByVector(Plane);
+    FVector NegOrigin = -Origin;
+    *(FMatrix*)this = FMatrix(
+        FPlane(XAxis.X, YAxis.X, ZAxis.X, 0.f),
+        FPlane(XAxis.Y, YAxis.Y, ZAxis.Y, 0.f),
+        FPlane(XAxis.Z, YAxis.Z, ZAxis.Z, 0.f),
+        FPlane(NegOrigin | XAxis, NegOrigin | YAxis, NegOrigin | ZAxis, 1.f));
+}
+
+// RVA 0x117c00 (LTCG: MirrorPlane in EAX; this, InParent, InViewZone and
+// InParentSurf on the stack, ret 0x10).
+__declspec(noinline) FMirrorSceneNode::FMirrorSceneNode(FLevelSceneNode* InParent, const FPlane& MirrorPlane, INT InViewZone, INT InParentSurf)
+    : FLevelSceneNode(InParent, InViewZone, FMirrorMatrix(MirrorPlane))
+{
+    ParentSurf = InParentSurf;
+}
+
+// Scaffolding for the link, not part of the unit: bodies of the callees
+// (items 0202, 0207, 0299, 0307, 0356, 0363) so LTCG gives them their retail
+// register conventions, and drivers.
+void Escape(void*);
+__declspec(noinline) FTranslationMatrix::FTranslationMatrix(const FVector& Delta)
+    : FMatrix(
+        FPlane(1.f, 0.f, 0.f, 0.f),
+        FPlane(0.f, 1.f, 0.f, 0.f),
+        FPlane(0.f, 0.f, 1.f, 0.f),
+        FPlane(Delta.X, Delta.Y, Delta.Z, 1.f))
+{
+}
+__declspec(noinline) void FMatrix::operator*=(const FMatrix& Other)
+{
+    *this = *this * Other;
+}
+__declspec(noinline) FInverseRotationMatrix::FInverseRotationMatrix(const FRotator& Rot)
+{
+    FLOAT S, C;
+    GMath.SinCos(-Rot.Yaw, &S, &C);
+    FPlane W(GMath_Zero, 1.f);
+    *(FMatrix*)this = FMatrix(FPlane(+C, +S, 0.f, 0.f), FPlane(-S, +C, 0.f, 0.f), FPlane(GMath_UnitZ, 0.f), W);
+    GMath.SinCos(-Rot.Pitch, &S, &C);
+    *this *= FMatrix(FPlane(+C, 0.f, +S, 0.f), FPlane(GMath_UnitY, 0.f), FPlane(-S, 0.f, +C, 0.f), W);
+    GMath.SinCos(-Rot.Roll, &S, &C);
+    *this *= FMatrix(FPlane(GMath_UnitX, 0.f), FPlane(0.f, +C, -S, 0.f), FPlane(0.f, +S, +C, 0.f), W);
+}
+// RVA 0x115530 (item 0363): InParent in EAX, this on the stack.
+#include "level_scene_child.inl"
+
+#include "scene_child.inl"
+#include "../math/matrix_inverse.inl"
+
+FLOAT FMatrix::Determinant() const
+{
+    return  M[0][0] * (
+                M[1][1] * (M[2][2] * M[3][3] - M[2][3] * M[3][2]) -
+                M[2][1] * (M[1][2] * M[3][3] - M[1][3] * M[3][2]) +
+                M[3][1] * (M[1][2] * M[2][3] - M[1][3] * M[2][2])
+                ) -
+            M[1][0] * (
+                M[0][1] * (M[2][2] * M[3][3] - M[2][3] * M[3][2]) -
+                M[2][1] * (M[0][2] * M[3][3] - M[0][3] * M[3][2]) +
+                M[3][1] * (M[0][2] * M[2][3] - M[0][3] * M[2][2])
+                ) +
+            M[2][0] * (
+                M[0][1] * (M[1][2] * M[3][3] - M[1][3] * M[3][2]) -
+                M[1][1] * (M[0][2] * M[3][3] - M[0][3] * M[3][2]) +
+                M[3][1] * (M[0][2] * M[1][3] - M[0][3] * M[1][2])
+                ) -
+            M[3][0] * (
+                M[0][1] * (M[1][2] * M[2][3] - M[1][3] * M[2][2]) -
+                M[1][1] * (M[0][2] * M[2][3] - M[0][3] * M[2][2]) +
+                M[2][1] * (M[0][2] * M[1][3] - M[0][3] * M[1][2])
+                );
+}
+
+#include "../math/matrix_product.inl"
+void Driver_115530(void* Mem, FLevelSceneNode* P, INT Zone, FMatrix* M)
+{
+    Escape(&GIdentityMatrix);
+    Escape(new(Mem) FLevelSceneNode(P, Zone, *M));
+}
+void Driver_1178e0(void* Mem, FLevelSceneNode* P, INT Zone)
+{
+    Escape(&GMath);
+    Escape(new(Mem) FSkySceneNode(P, Zone));
+}
+void Driver_117c00(void* Mem, FLevelSceneNode* P, const FPlane* Plane, INT Zone, INT Surf)
+{
+    Escape(new(Mem) FMirrorSceneNode(P, *Plane, Zone, Surf));
+}
+void Driver_117a00(FMatrix* Out, const FPlane* P)
+{
+    new (Out) FMirrorMatrix(*P);
+}
+// Many direct FMatrix constructions, as in retail, fix 0x4fbc0's register convention.
+void Driver_4fbc0(FMatrix* Out, const FPlane* P)
+{
+    for (INT i = 0; i < 8; i++)
+    {
+        new (&Out[i * 4 + 0]) FMatrix(P[0], P[1], P[2], P[3]);
+        new (&Out[i * 4 + 1]) FMatrix(P[4], P[5], P[6], P[7]);
+        new (&Out[i * 4 + 2]) FMatrix(P[8], P[9], P[10], P[11]);
+        new (&Out[i * 4 + 3]) FMatrix(P[12], P[13], P[14], P[15]);
+    }
+}

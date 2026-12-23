@@ -1,0 +1,242 @@
+// core_token_natives.h -- what the bytecode token natives of Core.Object read
+//
+// Shared by the versus_core_token_*.cpp files. The layouts are the
+// ones the natives' own bytes show; members no native reads are named by offset.
+#ifndef VERSUS_SCRIPT_CORE_TOKEN_NATIVES_H
+#define VERSUS_SCRIPT_CORE_TOKEN_NATIVES_H
+
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../object/field_hash.h"
+#include "../core/name.h"
+#include "../core/core_globals.h"
+#include "../object/class_flags.h"
+#include "../object/property_globals.h"
+#include "../object/field.h"
+
+class UClass;
+class UFunction;
+class UProperty;
+class UStruct;
+struct FFrame;
+
+#define RESULT_DECL void *const Result
+#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
+
+typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
+extern Native GNatives[];       // indexed by bytecode token
+
+// What the last variable expression addressed.
+
+extern DWORD GRuntimeUCFlags;       // name invented
+enum { RUC_ArrayLengthSet = 1 };    // the variable is the length of a dynamic array
+
+extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
+inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
+
+// The untyped storage of every dynamic array.
+class FArray {
+public:
+    void *Data;
+    INT   ArrayNum;
+    INT   ArrayMax;
+
+    INT AddZeroed(INT ElementSize, INT Count);
+    void InsertZeroed(INT Index, INT Count, INT ElementSize);
+    void Remove(INT Index, INT Count, INT ElementSize);
+    INT Num() const { return ArrayNum; }
+};
+
+template <class T> class TArray : public FArray {
+public:
+    T &operator()(INT Index) { return ((T *)Data)[Index]; }
+};
+
+#include "../core/name_table.h"
+#include "../core/output_device.h"
+
+class FString : public FArray {
+public:
+    ~FString();
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
+    UBOOL operator==(const FString &Other) const { return appStricmp(**this, *Other) == 0; }
+};
+
+
+extern UObject *GObjTransientPkg;           // the package of objects that are never saved
+
+// The bytecode of a function or state: UClass's constructor clears a pointer and a count here.
+struct FScriptCode {        // name invented
+    BYTE *Data;
+    INT   Count;
+
+    BYTE &operator()(INT Index) { return Data[Index]; }
+};
+
+class UStruct : public UField {
+public:
+    virtual void VirtualSlot27();
+UField      *Children;          // +0x30
+    INT          PropertiesSize;    // +0x34: bytes of one instance
+    BYTE         unk_38[0x4];
+    FScriptCode  Script;            // +0x3c
+    BYTE         unk_44[0x80 - 0x44];
+    FFieldHash   FieldHash;         // +0x80
+};
+
+class UProperty : public UField {
+public:
+    virtual void VirtualSlot27();
+virtual void VirtualSlot28(); virtual void VirtualSlot29(); virtual void VirtualSlot30();
+    virtual void VirtualSlot31(); virtual void VirtualSlot32(); virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void CopySingleValue(void *Dest, void *Src, UObject *Owner = 0);    // +0x8c
+    virtual void CopyCompleteValue(void *Dest, void *Src, UObject *Owner = 0);  // +0x90
+    virtual void DestroyValue(void *Dest);                                      // +0x94
+
+    short ArrayDim;             // +0x30: elements of a fixed array
+    short ElementSize;          // +0x32: bytes of one element
+    BYTE  unk_34[0x8];
+    INT   Offset;               // +0x3c: of the value in its owner
+    BYTE  unk_40[0x18];
+};
+
+class UBoolProperty : public UProperty {
+public:
+    DWORD BitMask;              // +0x58: the property's bit in its word
+};
+
+class UClass : public UStruct {
+public:
+    virtual void VirtualSlot27();
+DWORD ClassFlags;           // +0x88
+    BYTE  unk_8c[0x104 - 0x8c];
+    void (*ClassConstructor)(void *);       // +0x104
+
+    static UClass PrivateStaticClass;
+
+    UClass *GetSuperClass() const { return (UClass *)SuperField; }
+    UBOOL IsChildOf(const UClass *Base) const
+    {
+        for (const UClass *Test = this; Test; Test = Test->GetSuperClass())
+            if (Test == Base)
+                return 1;
+        return 0;
+    }
+};
+
+class UArrayProperty : public UProperty {
+public:
+    static UClass PrivateStaticClass;
+
+    UProperty *Inner;           // +0x58: the element's property
+};
+
+inline UBOOL UObject::IsA(UClass *Base) const
+{
+    if (!Base)
+        return 1;
+    for (const UClass *Test = Class; Test; Test = Test->GetSuperClass())
+        if (Test == Base)
+            return 1;
+    return 0;
+}
+
+template <class T> inline T *Cast(UObject *Object)
+{
+    return Object && Object->IsA(&T::PrivateStaticClass) ? (T *)Object : 0;
+}
+
+// The state of one executing script function.
+struct FFrame : public FOutputDevice {
+    UStruct *Node;              // the function or state being executed
+    UObject *Object;            // the object it executes on
+    BYTE    *Code;              // next bytecode to read
+    BYTE    *Locals;            // the function's parameters and local variables
+
+    // Executes one bytecode expression and stores its value in Result.
+    void Step(UObject *Context, RESULT_DECL)
+    {
+        INT B = *Code++;
+        (Context->*GNatives[B])(*this, Result);
+    }
+    INT ReadInt()
+    {
+        INT Value = *(INT *)Code;
+        Code += sizeof(INT);
+        return Value;
+    }
+    INT ReadWord()
+    {
+        INT Value = *(_WORD *)Code;
+        Code += sizeof(_WORD);
+        return Value;
+    }
+    FName ReadName()
+    {
+        FName Value = *(FName *)Code;
+        Code += sizeof(FName);
+        return Value;
+    }
+    UObject *ReadObject()
+    {
+        UObject *Value = *(UObject **)Code;
+        Code += sizeof(INT);
+        return Value;
+    }
+};
+
+UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
+
+#pragma pack(push, 4)
+// The frame of an object that runs state code.
+struct FStateFrame : public FFrame {
+    BYTE     unk_14[0x4];
+    UStruct *StateNode;         // +0x18: the state the object is in
+};
+#pragma pack(pop)
+
+
+// Finds a field in the object's state, then in its class.
+inline UObject *UObject::FindObjectField(FName InName, UBOOL bGlobal)
+{
+    if (StateFrame && StateFrame->StateNode && !bGlobal) {
+        UObject *Found = FindFieldInHash(StateFrame->StateNode, &StateFrame->StateNode->FieldHash,
+                                         InName);
+        if (Found)
+            return Found;
+    }
+    return FindFieldInHash(Class, &Class->FieldHash, InName);
+}
+
+inline UFunction *CastFunction(UObject *Found)
+{
+    return Found && (Found->Class->ClassFlags & CLASS_IsAUFunction) ? (UFunction *)Found : 0;
+}
+
+// Finds a function in the object's state, then in its class.
+inline UFunction *UObject::FindFunction(FName InName, UBOOL bGlobal)
+{
+    if (!GIsScriptable)
+        return 0;
+    return CastFunction(FindObjectField(InName, bGlobal));
+}
+
+template <class T> inline T Clamp(const T X, const T Min, const T Max)
+{
+    return X < Min ? Min : X < Max ? X : Max;
+}
+
+// Parameter readers of a script native.
+#define P_GET_INT(Var) INT Var = 0; Stack.Step(Stack.Object, &Var)
+#define P_GET_OBJECT(Class, Var) Class *Var = 0; Stack.Step(Stack.Object, &Var)
+#define P_GET_OBJECT_OPTX(Class, Var, Default) \
+    Class *Var = Default; Stack.Step(Stack.Object, &Var)
+#define P_GET_NAME(Var) FName Var = NAME_None; Stack.Step(Stack.Object, &Var)
+#define P_FINISH Stack.Code++
+
+// Scaffolding for the link, not part of any unit: the natives are reached through GNatives, whose
+// address escapes.
+void Escape(void *);
+
+#endif // VERSUS_CORE_TOKEN_NATIVES_H

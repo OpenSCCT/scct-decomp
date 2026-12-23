@@ -32,7 +32,7 @@ The retail public dispatcher at `0x289035` uses the Slerp fast-table slot.
 The recorded VC7.0 RTM 13.00.9466 rebuild gave the same results on all
 four tests. Size optimization and floating-point intrinsics account for
 the code-generating choices. The original named member identifies the producer.
-Rebuild with `pc/verify_build.py` and `--source src/d3dx_matrix_math.cpp`.
+Rebuild with `pc/verify_build.py` and `--source src/versus/lib/d3dx/matrix_math.cpp`.
 To replay the original independently, give the extracted COFF member and
 each recorded unit to `tools/link_x86.py`'s `link_function`, using
 the locked-image read-only constant reader.

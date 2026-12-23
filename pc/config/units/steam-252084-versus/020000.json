@@ -4,24 +4,28 @@
     "offset": 131200,
     "size": 56,
     "inputs": [
-      "src/versus_localized_package_name.cpp",
-      "src/versus_core_objects.h",
-      "src/versus_build.h",
+      "src/versus/object/localized_package_name.cpp",
+      "src/versus/object/objects.h",
+      "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus_integer_types.h",
-      "src/versus_malloc.h",
-      "src/versus_core_guid.h",
-      "src/versus_core_config_cache.h",
-      "src/versus_core_names.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_object_globals.h",
-      "src/versus_core_name_table.h",
-      "src/versus_core_feedback_context.h",
-      "src/versus_core_output_device.h"
+      "src/versus/core/integer_types.h",
+      "src/versus/core/memory_allocator.h",
+      "src/versus/core/guid.h",
+      "src/versus/core/config_cache.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/classes/object_globals.h",
+      "src/versus/core/name_table.h",
+      "src/versus/core/feedback_context.h",
+      "src/versus/core/output_device.h",
+      "src/versus/object/field.h",
+      "src/versus/object/object.h",
+      "src/versus/core/unknown.h",
+      "src/versus/object/object_flags.h"
     ],
     "rebuilt_symbol": "?GetLocalizedPackageName@@YAPBGVFName@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /GF- /c /Folocal/versus_localized_package_name_70lob1gf.obj src/versus_localized_package_name.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /GF- /c /Folocal/localized_package_name_70lob1gf.obj src/versus/object/localized_package_name.cpp",
     "identification": "Looks a package name up in the table of renamed package files and falls back to the name itself",
     "link_bindings": {
       "?GPackageFileNames@@3PAUFPackageFileName@@A": {
@@ -78,7 +82,7 @@
     },
     "match": {
       "bytes_sha256": "d9de84e33ce33435deea60dd6b799b30c982914075e5a583c5d37b43d398a4ad",
-      "inputs_sha256": "3e11677e104f03a380087e082747636cf96e6977684254759f9ff3fe5be57e38"
+      "inputs_sha256": "f1bad0c98ffeb425e10c865ff35e79d54eb670b19507dc663e779a9abe5854e9"
     }
   },
   {
@@ -86,18 +90,19 @@
     "offset": 131264,
     "size": 110792,
     "inputs": [
-      "src/versus_name_init.cpp",
-      "src/versus_build.h",
-      "src/versus_name_registry.h",
-      "src/versus_core_names.h",
+      "src/versus/core/name_init.cpp",
+      "src/versus/build.h",
+      "src/versus/object/object_flags.h",
+      "src/versus/object/name_registry.h",
+      "src/versus/core/name.h",
       "src/unreal_types.h",
-      "src/versus_hardcoded_names.inl",
-      "src/versus_malloc.h",
-      "src/versus_core_name_table.h"
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/core/memory_allocator.h",
+      "src/versus/core/name_table.h"
     ],
     "rebuilt_symbol": "?StaticInit@FName@@SAXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/versus_name_init.obj src/versus_name_init.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/name_init.obj src/versus/core/name_init.cpp",
     "identification": "FName::StaticInit, named by its guard in the shipped editor at VA 0x10fd8b4f. It clears the 4096 name hash buckets and registers 3762 entries through AllocateNameEntry and FName::Hardcode. It then loads FNames.txt, shrinks the indexed table, compares names within each bucket and suppresses DevNetTraffic. LoadNamesFromFile and the flag and storage labels are descriptive reconstruction names.",
     "ltcg_callees": [
       "versus-name-hardcode"
@@ -79248,7 +79253,7 @@
     },
     "match": {
       "bytes_sha256": "78f557909157160b604ea463858acd1c5650d50fd99314b825f706728251faf3",
-      "inputs_sha256": "5370547bb139464b14898ef3093f38ec4c5ec58688140098125ae23400b37270"
+      "inputs_sha256": "2c569e2dbaacf0aa17d31819737c0a2c1c7ed10005e07bf5d9ad766772abb2ba"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",

@@ -126,12 +126,12 @@ spellings, all with the intrinsics on, gave no `fsincos`. The name is invented.
 
 | place | why |
 | --- | --- |
-| `versus_d3dx_x3d_math.cpp`, `versus_d3dx_x3d_matrix_transformation.cpp`, `versus_d3dx_x3d_quaternion_squad_setup.cpp`, `versus_d3dx_x3d_helpers.cpp` | 3DNow! routines: `naked` functions, or functions whose main body is assembly |
-| `versus_d3dx_x86_matrix_multiply.cpp`, `versus_d3dx_x86_vector_transform.cpp`, `versus_d3dx_x86_vec3_normalize.cpp`, `versus_d3dx_coordinate_transform.cpp`, `versus_d3dx_box_filter_mmx.cpp` | the main body is hand-scheduled assembly |
-| `versus_d3dx_get_feature_flags.cpp`, `versus_d3dx_intel_sse_processor.cpp` | `cpuid` blocks written into the function itself, with no helper behind them |
-| `appSeconds` in `versus_app_clock.cpp`, `versus_app_platform_init.cpp` | `rdtsc` blocks written into the function itself. They store both halves, `appSeconds` the low one first and `appPlatformInit` the high one first: they are not two copies of one helper |
+| `versus/lib/d3dx/x3d_math.cpp`, `versus/lib/d3dx/x3d_matrix_transformation.cpp`, `versus/lib/d3dx/x3d_quaternion_squad_setup.cpp`, `versus/lib/d3dx/x3d_helpers.cpp` | 3DNow! routines: `naked` functions, or functions whose main body is assembly |
+| `versus/lib/d3dx/x86_matrix_multiply.cpp`, `versus/lib/d3dx/x86_math.cpp`, `versus/lib/d3dx/x86_vec3_normalize.cpp`, `versus/lib/d3dx/coordinate_transform.cpp`, `versus/lib/d3dx/box_filter_mmx.cpp` | the main body is hand-scheduled assembly |
+| `versus/lib/d3dx/get_feature_flags.cpp`, `versus/lib/d3dx/intel_sse_processor.cpp` | `cpuid` blocks written into the function itself, with no helper behind them |
+| `appSeconds` in `versus/core/app_clock.cpp`, `versus/core/app_platform_init.cpp` | `rdtsc` blocks written into the function itself. They store both halves, `appSeconds` the low one first and `appPlatformInit` the high one first: they are not two copies of one helper |
 | `appCycles` at 0x4000, `appMemzero` at 0x42a0 | the unit is the helper |
-| the empty `__asm` block in `versus_light_map_update.cpp` | marked `FAKEMATCH`: it steers the compiler |
+| the empty `__asm` block in `versus/render/light_map_update.cpp` | marked `FAKEMATCH`: it steers the compiler |
 | `vorbis_ftoi` in `campaign_vorbis_os.h` | `fld / fistp` is also what 13.10 makes of a cast with `/QIfist`: the bytes prove nothing |
 
 The breakpoints in `UD3DRenderDevice::SetRes` (0x5c330) were `__asm int 3`. The intrinsic `__debugbreak` of 13.00

@@ -26,5 +26,5 @@ with `/O1 /Gy` or `/O2 /Os /Gy`. Both compilers emit 128 bytes at
 `/O2 /Gy` and 119 at `/Od /Gy`. VC7.1 13.10.3052 also reproduces the
 size-optimized body. The original COFF record identifies the compiler.
 
-Replay with `pc/verify_build.py --source src/d3dx_settings.cpp` and the
+Replay with `pc/verify_build.py --source src/versus/lib/d3dx/settings.cpp` and the
 locked Versus image.

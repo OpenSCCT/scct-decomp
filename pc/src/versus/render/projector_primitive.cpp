@@ -1,0 +1,79 @@
+// projector_primitive.cpp -- UProjectorPrimitive: whether a box touches the
+// volume a projector lights (Versus)
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../math/core_math.h"
+
+
+// How far a box of the given half size reaches along a plane's normal.
+inline FLOAT FBoxPushOut(const FVector &Normal, const FVector &Size)
+{
+    FLOAT X = Normal.X * Size.X;
+    FLOAT Y = Normal.Y * Size.Y;
+    FLOAT Z = Normal.Z * Size.Z;
+    *(DWORD *)&X &= 0x7fffffff;
+    *(DWORD *)&Y &= 0x7fffffff;
+    *(DWORD *)&Z &= 0x7fffffff;
+    return X + Y + Z;
+}
+
+class AActor {
+public:
+    BYTE unk_00[0xe0];
+    FRotator Rotation;          // 0xe0
+    BYTE unk_ec[0x2f8 - 0xec];
+};
+
+class AProjector : public AActor {
+public:
+    FPlane FrustumPlanes[6];    // 0x2f8
+    BYTE unk_358[0x444 - 0x358];
+    FBox Box;                   // 0x444
+};
+
+struct FCheckResult {
+    FCheckResult *Next;
+    AActor *Actor;
+    FVector Location;
+    FVector Normal;
+};
+
+// Only the one method. UPrimitive's vtable has it in slot 22.
+class UProjectorPrimitive {
+public:
+    virtual UBOOL PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Location,
+                             const FVector &Extent, DWORD ExtraNodeFlags);
+};
+
+// UProjectorPrimitive::PointCheck: returns 0 when Location lies inside the frustum planes and the
+// bounding box of the projector, both grown by Extent.
+UBOOL UProjectorPrimitive::PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Location,
+                                      const FVector &Extent, DWORD ExtraNodeFlags)
+{
+    AProjector *Projector = (AProjector *)Owner;
+
+    for (INT PlaneIndex = 0; PlaneIndex < 6; PlaneIndex++) {
+        FLOAT Distance = Projector->FrustumPlanes[PlaneIndex].PlaneDot(Location);
+        FLOAT PushOut = FBoxPushOut(Projector->FrustumPlanes[PlaneIndex], Extent);
+        if (Distance < -PushOut)
+            return 1;
+    }
+
+    FVector Min = Projector->Box.Min - Extent;
+    FVector Max = Projector->Box.Max + Extent;
+    FVector Axes[3] = { GMath_UnitX, GMath_UnitY, GMath_UnitZ };
+    for (INT Axis = 0; Axis < 3; Axis++) {
+        FPlane Plane(Axes[Axis], (&Min.X)[Axis]);
+        if (Plane.PlaneDot(Location) < 0.f)
+            return 1;
+        (&Plane.X)[Axis] = -(&Plane.X)[Axis];
+        Plane.W = -(&Max.X)[Axis];
+        if (Plane.PlaneDot(Location) < 0.f)
+            return 1;
+    }
+
+    Result.Actor = Owner;
+    Result.Normal = Owner->Rotation.Vector();
+    Result.Location = Location;
+    return 0;
+}

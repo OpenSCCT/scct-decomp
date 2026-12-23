@@ -1,0 +1,124 @@
+// level_serialize_link.cpp -- the string map of ULevel::Serialize, linked in as context
+//
+// The bodies are those of the units at 0x4750, 0x14850, 0x14900, 0x149f0, 0x150f0, 0xab0d0 and
+// 0xedbc0 under the names ULevel::Serialize calls them by. Never a unit of its own.
+#include "level_serialize_layout.h"
+
+extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
+void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);
+DWORD appStrihash(const TCHAR *Text);
+
+inline void *operator new(unsigned int Size, FArray &Array)
+{
+    INT Index = Array.Add(1, Size);
+    return (BYTE *)Array.Data + Index * Size;
+}
+inline void *operator new[](unsigned int Size, const TCHAR *Tag)
+{
+    return GMalloc->Malloc(Size, Tag);
+}
+
+// The function of the unit at 0x4750.
+__declspec(noinline) FString &FString::operator=(const TCHAR *Other)
+{
+    if (Other != Data) {
+        if (*Other == 0) {
+            if (Data) {
+                ArrayNum = 0;
+                ArrayMax = 0;
+                GMalloc->Free(Data);
+                Data = 0;
+            }
+        } else {
+            if (Data == 0) {
+                ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
+                Data = (TCHAR *)GMalloc->Malloc(ArrayMax * sizeof(TCHAR), L"FString::=");
+            } else {
+                ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
+                Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), L"FArray");
+            }
+            appMemcpy(Data, Other, ArrayNum * sizeof(TCHAR));
+        }
+    }
+    return *this;
+}
+
+// The function of the unit at 0x149f0.
+template <class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
+{
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~T();
+    FArray::Empty(sizeof(T), Slack);
+}
+
+// The function of the unit at 0x150f0.
+template <class T> __declspec(noinline) TArray<T> &TArray<T>::operator=(const TArray &Other)
+{
+    if (this != &Other) {
+        Empty(Other.ArrayNum);
+        for (INT i = 0; i < Other.ArrayNum; i++)
+            new (*this) T(Other(i));
+    }
+    return *this;
+}
+
+// The function of the unit at 0xab0d0.
+template <class TK, class TI> __declspec(noinline) TMapBase<TK, TI>::~TMapBase()
+{
+    if (Hash)
+        GMalloc->Free(Hash);
+    Hash = 0;
+    HashCount = 0;
+}
+
+// The function of the unit at 0x14850.
+template <class TK, class TI> __declspec(noinline) void TMapBase<TK, TI>::Rehash()
+{
+    INT *NewHash = new (L"HashMapHash") INT[HashCount];
+    INT i;
+    for (i = 0; i < HashCount; i++)
+        NewHash[i] = -1;
+    for (i = 0; i < Pairs.Num(); i++) {
+        TPair &Pair = Pairs(i);
+        INT iHash = appStrihash(*Pair.Key) & (HashCount - 1);
+        Pair.HashNext = NewHash[iHash];
+        NewHash[iHash] = i;
+    }
+    if (Hash)
+        GMalloc->Free(Hash);
+    Hash = NewHash;
+}
+
+// The function of the unit at 0x14900.
+template <class TK, class TI> __declspec(noinline)
+TI &TMapBase<TK, TI>::Add(const TCHAR *InKey, const TCHAR *InValue)
+{
+    TPair &Pair = *new (Pairs) TPair(InKey, InValue);
+    INT iHash = appStrihash(*Pair.Key) & (HashCount - 1);
+    Pair.HashNext = Hash[iHash];
+    Hash[iHash] = Pairs.Num() - 1;
+    if (HashCount * 2 + 8 < Pairs.Num()) {
+        HashCount *= 2;
+        Rehash();
+    }
+    return Pair.Value;
+}
+
+// The function of the unit at 0xedbc0.
+template <class TK, class TI> __declspec(noinline)
+TI &TMapBase<TK, TI>::Set(const TCHAR *InKey, const TCHAR *InValue)
+{
+    for (INT i = Hash[appStrihash(InKey) & (HashCount - 1)]; i != -1; ) {
+        TPair &Pair = Pairs(i);
+        if (Pair.Key == InKey) {
+            Pair.Value = InValue;
+            return Pair.Value;
+        }
+        i = Pair.HashNext;
+    }
+    return Add(InKey, InValue);
+}
+
+template class TMapBase<FString, FString>;
+template TArray<FStringMap::TPair> &TArray<FStringMap::TPair>::operator=(
+    const TArray<FStringMap::TPair> &);

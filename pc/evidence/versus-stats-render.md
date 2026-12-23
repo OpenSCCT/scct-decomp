@@ -15,6 +15,6 @@ Both `/O2` and `/Ox` reproduce all 56,949 bytes, all 250 cleanup states and the 
 The regular build verifies the renderer. A second check follows its installed exception handler in both images, compares all 250 unwind transitions and their calls to `FString::~FString`, and checks the initial contents of five writable globals. Run both from the repository root with the installed Steam folder and the recorded compiler.
 
 ```powershell
-python pc/verify_build.py $SteamRoot --cl $Cl --source src/versus_stats_render.cpp
+python pc/verify_build.py $SteamRoot --cl $Cl --source src/versus/engine/stats_render.cpp
 python pc/evidence/versus_stats_render_eh.py $SteamRoot --cl $Cl
 ```

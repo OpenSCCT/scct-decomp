@@ -654,6 +654,18 @@ static void NoteComment( file_t *file, const char *text, int length, int firstLi
 static int FindFile( const char *path );
 static int LoadFile( const char *editionDir, const char *path );
 
+/* Takes every "folder/.." out of a path, so that one file has one name. */
+static void CollapseParents( char *path ) {
+	char *up, *folder;
+
+	while ( ( up = strstr( path, "/../" ) ) != NULL ) {
+		for ( folder = up; folder > path && folder[-1] != '/'; ) {
+			folder--;
+		}
+		memmove( folder, up + 4, strlen( up + 4 ) + 1 );
+	}
+}
+
 /* Resolves `name` beside the including file and records the include edge. */
 static void AddInclude( const char *editionDir, int fileIndex, const char *name, int length, int line ) {
 	char path[1024];
@@ -668,6 +680,7 @@ static void AddInclude( const char *editionDir, int fileIndex, const char *name,
 	memcpy( path, files[fileIndex].path, (size_t)dirLength );
 	memcpy( path + dirLength, name, (size_t)length );
 	path[dirLength + length] = 0;
+	CollapseParents( path );
 	target = LoadFile( editionDir, path );
 	if ( target < 0 ) {
 		return;		/* a quoted name the project lacks: the compiler finds it through INCLUDE */

@@ -1,0 +1,232 @@
+// engine_init_cleanup.cpp -- UEngine::Init with the engine's global operator new
+//
+// The exception clean-up calls the global operator delete (0x150880), so the two new expressions are
+// plain ones. With an allocation tag it would free through a tagged delete that the compiler expands.
+#include "../math/engine_math.h"
+#include "../object/script_object_types.h"
+#include "../core/memory_allocator.h"
+#include "../core/exec.h"
+#include "../core/mem_stack.h"
+#include "../service/travel_globals.h"
+#include "../core/output_device.h"
+#include "../engine/engine_globals.h"
+#include "../classes/object_globals.h"
+#include "../core/app_cycles.h"
+#include "../core/core_globals.h"
+
+extern "C" __declspec(dllimport) void __cdecl srand(unsigned int Seed);
+
+extern UObject *GObjTransientPkg;
+// The array of all live objects, with the accessors the iterator uses.
+class FObjectArray : public TArray<UObject *> {
+public:
+    INT Num() const { return ArrayNum; }
+    UObject *&operator()(INT Index) { return ((UObject **)Data)[Index]; }
+};
+extern FObjectArray GObjObjects;
+
+inline void *operator new(unsigned int Size)
+{
+    return GMalloc->Malloc(Size, L"new");
+}
+
+inline UBOOL UObject::IsA(UClass *SomeBase) const
+{
+    for (UField *Super = Class; Super; Super = Super->SuperField) {
+        if (Super == SomeBase)
+            return 1;
+    }
+    return 0;
+}
+
+// The objects that garbage collection keeps.
+class FRootArray : public TArray<UObject *> {
+public:
+    INT Add(INT Count, INT ElementSize);    // the engine's FArray::Add
+    INT AddItem(UObject *const &Item)
+    {
+        INT Index = Add(1, sizeof(UObject *));
+        ((UObject **)Data)[Index] = Item;
+        return Index;
+    }
+};
+
+inline void UObject::AddToRoot() { ((FRootArray &)GObjRoot).AddItem(this); }
+
+// Visits every live object.
+class FObjectIterator {
+public:
+    FObjectIterator() : Objects(&GObjObjects), Index(-1) { ++*this; }
+    void operator++()
+    {
+        while (++Index < Objects->Num() && !(*Objects)(Index))
+            ;
+    }
+    operator UBOOL() { return Index < Objects->Num(); }
+    UObject *operator*() { return (*Objects)(Index); }
+    UObject *operator->() { return (*Objects)(Index); }
+
+protected:
+    FObjectArray *Objects;
+    INT Index;
+};
+
+class UClassObject : public UClass {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+};
+void AssignAllPrimes();
+
+class AActor : public UObject {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+};
+
+// An object made in a package: StaticAllocateObject gives the memory.
+template<class T> struct TNewObject {
+    static void *Allocate(UObject *Outer = GObjTransientPkg, FName Name = NAME_None,
+                          DWORD SetFlags = 0)
+    {
+        return UObject::StaticAllocateObject(T::StaticClass(), Outer, Name, SetFlags, 0, GError,
+                                             0, 0);
+    }
+};
+inline void *operator new(unsigned int Size, void *Where) { return Where; }
+
+extern FVector *GMath_UnitX;
+extern FVector *GMath_Zero;
+
+// A box between two corners. An empty box has the unit vector X for its lower corner and zero for
+// its upper one, which no real box can have.
+struct FBoundingBox {
+    FVector Min;
+    FVector Max;
+
+    FBoundingBox() : Min(*GMath_UnitX), Max(*GMath_Zero) {}
+};
+
+struct FSphere : public FVector {
+    FLOAT W;
+
+    FSphere() {}
+    FSphere(INT) : FVector(0, 0, 0), W(0) {}
+};
+
+class UPrimitive : public UObject {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    __forceinline UPrimitive() : BoundingSphere(0) {}
+    virtual ~UPrimitive();
+
+    FBoundingBox Box;              // +0x28
+    FSphere BoundingSphere;        // +0x40
+};
+
+class UGlobalTempObjects : public UObject {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    UGlobalTempObjects();
+
+    BYTE GlobalObjectPtrs[0xc];    // +0x28
+};
+
+// Recorded on its own as a unit whose types clash with the ones here. The constructor's body is
+// repeated so that the link gives the call the register convention of the executable.
+class FTravelListener {
+public:
+    FTravelListener(bool bInLetIn);
+    virtual ~FTravelListener();
+
+    INT unk_04;
+    bool bLetIn;
+    struct FRequests {
+        void *Data;
+        INT ArrayNum;
+        INT ArrayMax;
+
+        FRequests() : Data(0), ArrayNum(0), ArrayMax(0) {}
+        ~FRequests();
+        void Empty()
+        {
+            ArrayNum = 0;
+            if (Data) {
+                GMalloc->Free(Data);
+                Data = 0;
+                ArrayMax = 0;
+            }
+        }
+    } Requests;
+};
+__declspec(noinline) FTravelListener::FTravelListener(bool bInLetIn)
+{
+    bLetIn = bInLetIn;
+    Requests.Empty();
+}
+
+class FURL {
+public:
+    static void StaticInit();
+};
+
+class FEngineStats {
+public:
+    void Init();
+};
+
+class FStatGraph {
+public:
+    FStatGraph();
+
+    BYTE unk_00[0x60];
+};
+
+// Globals of the engine. The names are invented except GEngineStats.
+extern FEngineStats GEngineStats;
+
+class UEngine : public UObject, public FExec {
+public:
+    virtual void Tick();
+    virtual void Init();
+    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
+
+    UPrimitive *Cylinder;          // +0x2c
+};
+
+// UEngine::Init
+void UEngine::Init()
+{
+    GUnknown_10c8bbf4 = 0;
+    GTravelListener = new FTravelListener(false);
+    FURL::StaticInit();
+    GEngineMem.Init(65536);
+    GEngineStats.Init();
+    srand(appCycles());
+    if (!GStatGraph)
+        GStatGraph = new FStatGraph;
+
+    Cylinder = new(TNewObject<UPrimitive>::Allocate()) UPrimitive;
+    AddToRoot();
+    GGlobalTempObjects = new(TNewObject<UGlobalTempObjects>::Allocate()) UGlobalTempObjects;
+
+    for (FObjectIterator It; It; ++It) {
+        if (!It->Linker && It->IsA(UClassObject::StaticClass()))
+            StaticLoadObject(UClassObject::StaticClass(), It->Outer, FName(NAME_None),
+                             FName(NAME_None), FName(It->Name), 0, 0x2002, 0);
+    }
+    GClassPrimeRoot = AActor::StaticClass();
+    AssignAllPrimes();
+}
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void *);
+void Driver_EngineInit(void *Where)
+{
+    Escape(new (Where) UEngine);
+    Escape(&GMath_UnitX);
+}

@@ -1,0 +1,103 @@
+// sound_device.cpp -- starting and leaving voice chat on the sound device
+#include "uniaudio_subsystem.h"
+#include "ds_audio_voice.h"
+
+struct FVoiceSubsystem;
+
+// The voice capture and mixing object. Its functions are in sound/ds_audio_voice.cpp,
+// sound/ds_audio_voice_objects.cpp and sound/ds_audio_voice_link.cpp.
+inline void *operator new(size_t Size) { return GMalloc->Malloc(Size, L"new"); }
+inline void operator delete(void *Object) { GMalloc->Free(Object); }
+
+struct APlayerController_eventServerChangeVoiceChatter_Parms {
+    APlayerController *Player;
+    UBOOL              bEnabled;
+};
+
+inline void APlayerController::eventServerChangeVoiceChatter(APlayerController *Player,
+                                                             UBOOL bEnabled)
+{
+    APlayerController_eventServerChangeVoiceChatter_Parms Parms;
+    Parms.Player = Player;
+    Parms.bEnabled = bEnabled;
+    ProcessEvent(FindFunctionChecked(NAME_ServerChangeVoiceChatter, 0), &Parms, 0);
+}
+
+// The sound subsystem in use. Slot 49 gives the viewport of the player at this computer; the shared
+// header does not declare its result.
+class UnkEngine : public UObject {
+public:
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+    virtual void VirtualSlot45();
+    virtual void VirtualSlot46();
+    virtual void VirtualSlot47();
+    virtual void VirtualSlot48();
+    virtual UViewport *GetViewport();
+};
+extern UnkEngine *GVoiceEngine;
+
+// The voice part of the sound device.
+class FSoundDeviceVoice : public FSoundDevice {
+public:
+    UBOOL CreateVoice();
+    void LeaveVoiceChat();
+};
+
+// FSoundDevice::CreateVoice: replaces the voice object and starts it.
+UBOOL FSoundDeviceVoice::CreateVoice()
+{
+    delete Voice;
+    Voice = 0;
+    ChatterId = 0;
+    Voice = new FVoiceChat((FVoiceSubsystem *)this);
+    Voice->Start();
+    return 1;
+}
+
+// FSoundDevice::LeaveVoiceChat: tells the server that this player's voices are off, then stops.
+void FSoundDeviceVoice::LeaveVoiceChat()
+{
+    ChatterId = 0;
+    for (INT i = 0; i < 4; i++) {
+        if (Voice && (Voice->DeviceFlags & (1 << i))) {
+            APlayerController *Player = GVoiceEngine->GetViewport()->Actor;
+            GVoiceEngine->GetViewport()->Actor->eventServerChangeVoiceChatter(Player, 0);
+        }
+    }
+    Chatters.Empty();
+    if (Voice)
+        Voice->Stop();
+}
+
+// Scaffolding for the link, not part of the unit.
+void Escape(FMalloc **Allocator);
+void Driver_Voice(FSoundDeviceVoice *A, FSoundDeviceVoice *B)
+{
+    Escape(&GMalloc);
+    A->CreateVoice();
+    B->CreateVoice();
+    A->LeaveVoiceChat();
+    B->LeaveVoiceChat();
+}

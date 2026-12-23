@@ -61,8 +61,8 @@ def build_report(folder, target):
             details["demangled_name"] = source_name(symbol)
         function = dict(name=symbol, size=str(size), fuzzy_match_percent=100 if verified else 0, metadata=details)
         # Units are grouped by the source file that rebuilds them, as the map draws folders.
-        stem = Path(source).stem
-        category = "runtime" if stem.startswith("crt_") else "game"
+        stem = re.sub(r"^src/(versus/)?|\.\w+$", "", source)
+        category = "runtime" if stem.startswith(("crt_", "lib/crt/")) else "game"
         totals[category][0] += size
         totals[category][1] += size if verified else 0
         totals[category][2] += 1

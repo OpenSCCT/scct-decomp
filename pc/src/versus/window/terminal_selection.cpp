@@ -1,0 +1,18 @@
+// terminal_selection.cpp -- the end of a terminal's text
+#include "property_items.h"
+#include "terminal.h"
+
+// WTerminal::SelectTyping: selects what has been typed since the last line. The name is ours;
+// noinline stands for the callers this link does not have.
+__declspec(noinline) void WTerminal::SelectTyping()
+{
+    INT Length = Display.GetLength();
+    Display.SetSelection(Max(Length - appStrlen(Typing), 0), Length);
+}
+
+// Scaffolding for the link, not part of the unit.
+void Driver_160a0(WTerminal **Windows)
+{
+    Windows[0]->SelectTyping();
+    Windows[1]->SelectTyping();
+}

@@ -1,0 +1,145 @@
+// Work item 0164: UStaticMesh neighbours (RVA 0xcaff0-0xcb383).
+// The object was built with VC7.0 /GL and linked /LTCG (0xcb020 calls
+// 0xcb060 with `this` in EAX, which calls the TArray destructor with
+// `this` on the stack).
+#include "../build.h"
+#include "triangle.h"
+#include "../core/memory_allocator.h"
+#include "../core/archive.h"
+#include "../object/object.h"
+
+class FArray {
+public:
+    void *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    void Remove(INT Index, INT Count, INT ElementSize);
+};
+
+template<class T> class TArray : public FArray {
+public:
+    ~TArray()
+    {
+        Remove(0, ArrayNum, sizeof(T));
+        if (Data)
+            GMalloc->Free(Data);
+        Data = 0;
+        ArrayNum = ArrayMax = 0;
+    }
+    INT Num() const { return ArrayNum; }
+    T &operator()(INT i) { return ((T *)Data)[i]; }
+};
+
+// 12-byte element; neutral name (member 2 tracks member 1).
+struct FUnnamedRevision_caff0 { INT Unknown0; INT Revision; INT LastRevision; };
+
+// 12-byte element of the owned render data at +0xbc; neutral name.
+struct FUnnamedElement_cb060 { INT Unknown[3]; };
+
+// Owned object at UStaticMesh+0xbc; destructor is RVA 0xcb060. Neutral name.
+struct FUnnamedRenderData_cb060 {
+    INT Unknown0;
+    TArray<FUnnamedElement_cb060> Elements; // +4
+    void operator delete(void *P) { GMalloc->Free(P); }
+};
+
+// UStaticMesh fragment (offsets only; the vtable pointer lives in Pad).
+class UStaticMesh : public UObject {
+public:
+    BYTE unk_28[0xbc - 0x28];
+    FUnnamedRenderData_cb060 *RenderData;       // 0xbc
+    BYTE unk_c0[0xdc - 0xc0];
+    TArray<FUnnamedRevision_caff0> Revisions;   // 0xdc
+    INT UpdateRevisions();
+    void Destroy();
+};
+
+// RVA 0xcaff0, UStaticMesh vtable slot 16.
+INT UStaticMesh::UpdateRevisions()
+{
+    INT i;
+    for (i = 0; i < Revisions.Num(); i++)
+    {
+        FUnnamedRevision_caff0 &R = Revisions(i);
+        if (R.Revision != R.LastRevision)
+            return R.LastRevision = R.Revision;
+    }
+    return i;
+}
+
+// RVA 0xcb020, UStaticMesh vtable slot 9.
+void UStaticMesh::Destroy()
+{
+    if (RenderData)
+    {
+        delete RenderData;
+        RenderData = 0;
+    }
+    UObject::Destroy();
+}
+
+inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
+inline FArchive &operator<<(FArchive &Ar, FColor &C) { return Ar << C.R << C.G << C.B << C.A; }
+inline FArchive &operator<<(FArchive &Ar, FStaticMeshUV &UV) { return Ar << UV.U << UV.V; }
+
+inline FColor MeshColor(BYTE R, BYTE G, BYTE B, BYTE A)
+{
+    return FColor(R, G, B, A);
+}
+
+// Pre-version-111 vertex record (32 bytes); its serializer is RVA 0x86b40
+// (LTCG: archive in ESI, vertex in EAX). Neutral name.
+struct FStaticMeshVertexLegacy_86b40 {
+    FVector Position;
+    FVector Normal;
+    FStaticMeshUV UV;
+};
+FArchive &operator<<(FArchive &Ar, FStaticMeshVertexLegacy_86b40 &V)
+{
+    return Ar << V.Position << V.Normal << V.UV;
+}
+
+// RVA 0xcb070 (LTCG: archive in EDI, triangle in EAX, returns the archive).
+FArchive &operator<<(FArchive &Ar, FStaticMeshTriangle &T)
+{
+    if (Ar.Ver() < 111)
+    {
+        FStaticMeshVertexLegacy_86b40 OldVertices[3];
+        Ar << OldVertices[0] << OldVertices[1] << OldVertices[2];
+        T.Vertices[0] = OldVertices[0].Position;
+        T.UVs[0][0] = OldVertices[0].UV;
+        T.Colors[0] = MeshColor(255, 255, 255, 255);
+        T.Vertices[1] = OldVertices[1].Position;
+        T.UVs[1][0] = OldVertices[1].UV;
+        T.Colors[1] = MeshColor(255, 255, 255, 255);
+        T.Vertices[2] = OldVertices[2].Position;
+        T.UVs[2][0] = OldVertices[2].UV;
+        T.Colors[2] = MeshColor(255, 255, 255, 255);
+        T.NumUVs = 1;
+    }
+    else
+    {
+        Ar << T.Vertices[0] << T.Vertices[1] << T.Vertices[2];
+        Ar << T.NumUVs;
+        for (INT UVIndex = 0; UVIndex < T.NumUVs; UVIndex++)
+            Ar << T.UVs[0][UVIndex] << T.UVs[1][UVIndex] << T.UVs[2][UVIndex];
+        Ar << T.Colors[0] << T.Colors[1] << T.Colors[2];
+    }
+    if (Ar.Ver() < 112)
+    {
+        FVector LegacyNormal;
+        Ar << LegacyNormal;
+        Ar << (UObject *&)T.LegacyMaterial << T.LegacyPolyFlags;
+    }
+    else
+        Ar << T.MaterialIndex;
+    Ar << T.SmoothingMask;
+    return Ar;
+}
+
+// ---- Scaffolding for the LTCG link, not part of the unit. ----
+void Escape(void *);
+// Retail reaches these through the vtable; taking their address keeps the standard convention.
+void Driver_caff0() { INT (UStaticMesh::*P)() = &UStaticMesh::UpdateRevisions; Escape(&P); }
+void Driver_cb020() { Escape(&GMalloc); UStaticMesh Mesh; Escape(&Mesh); }
+void Driver_cb070(FArchive &Ar, FStaticMeshTriangle &T) { Ar << T; }

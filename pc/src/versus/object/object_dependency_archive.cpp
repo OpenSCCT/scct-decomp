@@ -1,0 +1,33 @@
+// object_dependency_archive.cpp -- listing the objects that an object needs from elsewhere
+#include "object_archives.h"
+#include "../classes/object_globals.h"
+
+// UObject::GetFullName, expanded in place here; its own copy is another unit.
+inline const TCHAR *UObject::GetFullName(TCHAR *Text) const
+{
+    TCHAR *Result = Text ? Text : PathResult;
+    if (this) {
+        appSprintf(Result, L"%s ", GetClass()->GetName());
+        GetPathName(0, Result + wcslen(Result));
+    } else
+        wcscpy(Result, L"None");
+    return Result;
+}
+
+// FDependencyArchive::operator<<
+FArchive &FDependencyArchive::operator<<(UObject *&Object)
+{
+    if (Object && Object->GetOuter() != Package) {
+        INT i;
+        for (i = 0; i < Excluded.Num(); i++)
+            if (Excluded(i) == Object->GetOuter())
+                break;
+        if (i == Excluded.Num()) {
+            if (!bListed)
+                Output.Logf(L"   %s references:", Object->GetFullName());
+            Output.Logf(L"      %s", Object->GetFullName());
+            bListed = 1;
+        }
+    }
+    return *this;
+}

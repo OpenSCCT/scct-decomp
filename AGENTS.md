@@ -131,6 +131,13 @@ the checker reports them.
 ## Layout (R23, R32, R33, R35)
 
 - Four-space indent, K&R braces, as the committed sources have. One statement per line.
+- **Versus files lie in `pc/src/versus/<folder>/`,** one folder for each part of the program: `core`, `math`,
+  `object`, `script`, `engine`, `level`, `actor`, `collision`, `render`, `d3d`, `materials`, `mesh`, `sound`, `net`,
+  `service`, `gui`, `menus`, `magma`, `game/` (the game itself, with `pawn`, `player`, `camera`, `gadgets` and others),
+  `ubi` and `lib/` (libraries by name). A file is named after its class or its job, in snake_case, without a prefix, an
+  address or a work item number. Functions of one class stand together. Functions nobody has identified go to the
+  folder's `unidentified.cpp`. Includes are relative to the including file. Files that Campaign units read stay
+  directly in `pc/src`.
 - A unit opens with `/* unit.c -- purpose */` (or `//` in C++), then its includes, its data, its
   functions in binary order.
 - Every function has a header comment naming it. Say what it does only when that is known;
@@ -251,7 +258,7 @@ made on them are in "Decisions, 2026-11-22" below. The open questions are kept h
    emit it.
 6. **One header for two programs.** Campaign and Versus are two engine branches with
    different layouts of the same classes. The shared `unreal_*.h` headers declare both, the
-   Versus variant under `#ifdef SCCT_VERSUS` (defined by `versus_build.h`, which every Versus
+   Versus variant under `#ifdef SCCT_VERSUS` (defined by `versus/build.h`, which every Versus
    unit includes first). R37 keeps conditionals for build variants the original had, and
    these are two sources, not two builds of one. Headers per program would say that more
    truthfully; the split is mechanical and the checker already scopes R1 to one program.

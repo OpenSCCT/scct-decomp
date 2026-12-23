@@ -1,0 +1,397 @@
+// win_main.cpp -- the game's entry point
+//
+// One copy only, the command line, the packages' folders, the core's start-up, the splash screen,
+// the log window, the engine and its shutdown.
+//
+// Names follow the retail strings and the known symbols of the callees. The local names, the
+// platform enumerators and the names of the class objects below are invented.
+
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/memory_allocator.h"
+#include "../core/mem_stack.h"
+#include "../core/config_cache.h"
+#include "../core/core_globals.h"
+#include "../d3d/shadow_globals.h"
+#include "../core/app_instance.h"
+#include "../classes/object_globals.h"
+#include "../service/travel_globals.h"
+#include "../core/name.h"
+#include "launch_globals.h"
+
+typedef void *HANDLE;
+typedef struct HWND__ *HWND;
+typedef struct HINSTANCE__ *HINSTANCE;
+
+#define WAIT_TIMEOUT 258
+#define WAIT_FAILED ((DWORD)-1)
+
+extern "C" {
+__declspec(dllimport) HANDLE __stdcall CreateMutexW(void *Security, INT bInitialOwner,
+    const TCHAR *Name);
+__declspec(dllimport) HANDLE __stdcall CreateMutexA(void *Security, INT bInitialOwner,
+    const ANSICHAR *Name);
+__declspec(dllimport) DWORD __stdcall WaitForSingleObject(HANDLE Handle, DWORD Milliseconds);
+__declspec(dllimport) INT __stdcall ReleaseMutex(HANDLE Mutex);
+__declspec(dllimport) INT __stdcall CloseHandle(HANDLE Object);
+__declspec(dllimport) TCHAR *__stdcall GetCommandLineW();
+__declspec(dllimport) INT __stdcall DestroyWindow(HWND Window);
+__declspec(dllimport) INT __stdcall SetPropW(HWND Window, const TCHAR *Name, HANDLE Data);
+__declspec(dllimport) INT __stdcall SetPropA(HWND Window, const ANSICHAR *Name, HANDLE Data);
+__declspec(dllimport) HANDLE __stdcall RemovePropW(HWND Window, const TCHAR *Name);
+__declspec(dllimport) HANDLE __stdcall RemovePropA(HWND Window, const ANSICHAR *Name);
+__declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR *Src);
+__declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *Text, const TCHAR *Find);
+__declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
+void *__cdecl _alloca(unsigned int Size);
+}
+
+// Each system call has a Unicode and an ANSI form; this build always takes the first.
+#define GUnicodeOS 1
+#define TCHAR_CALL_OS(funcW, funcA) (GUnicodeOS ? (funcW) : (funcA))
+INT winGetSizeANSI(const TCHAR *Source);
+ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);
+#define TCHAR_TO_ANSI(str) \
+    winToANSI((ANSICHAR *)_alloca(winGetSizeANSI(str)), str, winGetSizeANSI(str))
+#define CreateMutexX(Security, Owner, Name) \
+    TCHAR_CALL_OS(CreateMutexW(Security, Owner, Name), \
+        CreateMutexA(Security, Owner, TCHAR_TO_ANSI(Name)))
+#define SetPropX(Window, Name, Data) \
+    TCHAR_CALL_OS(SetPropW(Window, Name, Data), SetPropA(Window, TCHAR_TO_ANSI(Name), Data))
+#define RemovePropX(Window, Name) \
+    TCHAR_CALL_OS(RemovePropW(Window, Name), RemovePropA(Window, TCHAR_TO_ANSI(Name)))
+
+inline void *operator new(unsigned int Size, const TCHAR *Tag)
+{
+    return GMalloc->Malloc(Size, Tag);
+}
+inline void *operator new[](unsigned int Size, const TCHAR *Tag)
+{
+    return GMalloc->Malloc(Size, Tag);
+}
+
+class FArray {
+public:
+    void *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+
+    INT Add(INT Count, INT ElementSize);
+    void Insert(INT Index, INT Count, INT ElementSize);
+};
+
+template <class T> class TArray : public FArray {
+public:
+    T &operator()(INT Index) { return ((T *)Data)[Index]; }
+};
+
+template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
+{
+    INT Index = Array.FArray::Add(1, sizeof(T));
+    return &Array(Index);
+}
+template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array, INT Index)
+{
+    Array.FArray::Insert(Index, 1, sizeof(T));
+    return &Array(Index);
+}
+
+class FString : public FArray {
+public:
+    FString();
+    FString(const TCHAR *In);
+    ~FString();
+    FString &operator=(const TCHAR *Other);
+    FString operator*(const TCHAR *Str) const;
+    FString operator+(const TCHAR *Str) const;
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
+};
+
+#include "../window/terminal.h"
+
+#include "../core/output_device_file.h"
+#include "../core/file_manager.h"
+#include "../object/object.h"
+
+class UClass;
+struct UnnamedPeriodic;
+class UEngine {};
+class UGameEngine : public UEngine {};
+
+// The platform's settings: where packages live, and which platform's packages to use.
+struct FPlatformInfo_46cc {
+    INT unk_0[16];
+    FArray CachePath;
+    FArray CacheExt;
+    INT unk_58;
+    TArray<FString> Paths;
+    INT Platform;
+    INT unk_6c[3];
+    INT unk_78;
+    INT unk_7c;
+    INT unk_80;
+};
+extern FPlatformInfo_46cc *GPlatformInfo;
+
+extern WLog *GLogWindow;
+extern UBOOL unk_10c92328;
+extern UBOOL unk_10c923b0;
+extern UBOOL unk_10c96908;
+
+// Settings that later code overwrites. What the unnamed ones are for is not known.
+
+// Classes that engine code looks up by pointer.
+extern UClass *GClass_f5250_A, *GClass_f5250_B;
+extern UnnamedPeriodic *GUnnamed_10c92428, *GUnnamed_10c92430, *GUnnamed_10c92434;
+extern UnnamedPeriodic *GUnnamed_10c92438;
+extern char Unnamed_10cc1568;           // a class object whose class is not named
+class APlayerController {
+public:
+    static UClass PrivateStaticClass;
+};
+class AInfo {
+public:
+    static UClass PrivateStaticClass;
+};
+class AProjectile {
+public:
+    static UClass PrivateStaticClass;
+};
+class ASObjective {
+public:
+    static UClass PrivateStaticClass;
+};
+class AMover {
+public:
+    static UClass PrivateStaticClass;
+};
+
+const TCHAR *appPackage();
+inline const TCHAR *appCmdLine() { return GCmdLine; }
+UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
+UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen);
+void appInit(const TCHAR *Package, const TCHAR *CmdLine, FMalloc *Malloc, FOutputDevice *Log,
+    FOutputDevice *Error, FOutputDevice *Warn, FFileManager *FileManager);
+void InitSplash(const TCHAR *Filename);
+void InitWindowing();
+void WriteHardwareConfigDefaults_00b440();
+void UnnamedShutdown_140e0();
+UGameEngine *InitEngine();
+void MainLoop(UEngine *Engine);
+
+// The registration of the GUI classes, under the name its own unit gives it.
+class UnkType_10a649c0 {
+public:
+    static void Unk_10a649c0();
+};
+void RegisterCoreClasses_3f530();
+void RegisterD3DDrvClasses();
+void RegisterEngineClasses();
+void RegisterIpDrvClasses();
+void RegisterSBaseClasses();
+void RegisterSoftBodyClasses();
+void RegisterUNIAudioClasses();
+void RegisterWinDrvClasses();
+void RegisterGameServiceClasses();
+void RegisterWindowClasses();
+void RegisterMenusClasses();
+extern "C" {
+void register_core_natives(void);
+void register_engine_natives(void);
+void register_gui_natives(void);
+void register_ipdrv_natives(void);
+void register_sbase_natives(void);
+}
+
+enum EPlatform { PLATFORM_PS2 = 1, PLATFORM_Xbox = 2, PLATFORM_PC = 3 };
+
+// appStrcpy
+inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src)
+{
+    return wcscpy(Dest, Src);
+}
+
+// WinMain: starts the core, the splash screen, the log and the engine, runs the main loop and
+// shuts everything down.
+//
+// The link keeps this function's stack aligned to eight bytes, for the functions with doubles below
+// it. That is why each C call's arguments are removed at once.
+extern "C" INT __stdcall WinMain(HINSTANCE hInInstance, HINSTANCE hPrevInstance,
+    ANSICHAR *CmdLineAnsi, INT nCmdShow)
+{
+    HANDLE hMutex = CreateMutexX(0, 1, L"SC_CHAOS_THEORY");
+    DWORD WaitResult = WaitForSingleObject(hMutex, 0);
+    if (WaitResult == WAIT_TIMEOUT || WaitResult == WAIT_FAILED)
+        return 0;
+
+    // The order of these is inferred from how the compiler scheduled the stores.
+    GShadowMapSize = 1024;
+    GShadowMapPitch = 2048;
+    GShadowMapFormat = 80;
+    GShadowDepthScale = 65535.0f;
+    GShadowBlurSize = 512;
+    unk_10c78b80 = 256;
+    unk_10c78ba0 = 256;
+    GBlurWidth = 512;
+    unk_10c78b5c = 256;
+    unk_10c78b6c = 128;
+    unk_10c78b54 = 64;
+    unk_10c78b7c = 32;
+    unk_10c78b70 = 512;
+    GBlurHeight = 256;
+    unk_10c78b58 = 128;
+    unk_10c78b60 = 64;
+    unk_10c78b78 = 32;
+    GShadowDetail = 0;
+    unk_10c9775c = new (L"new") BYTE[500];
+
+    GIsStarted = 1;
+    hInstance = hInInstance;
+    hInstanceWindow = hInInstance;
+    const TCHAR *CmdLine = GetCommandLineW();
+    appStrcpy(L"Launch", appPackage());
+
+    unk_10c92328 = 0;
+    if (Parse(CmdLine, L"-connect ", GJoinIpAddress, 64)) {
+        TCHAR *Port = wcsstr(GJoinIpAddress, L":");
+        if (Port) {
+            *Port = 0;
+            GJoinIpPort = _wtoi(Port + 1);
+            unk_10c92328 = 1;
+        }
+        *GetCommandLineW() = 0;
+    }
+    unk_10c923b0 = 0;
+    if (Parse(CmdLine, L"-host", GJoinIpAddress, 64)) {
+        unk_10c923b0 = 1;
+        *GetCommandLineW() = 0;
+    }
+    if (!((wcsstr(CmdLine, L"Autoplay.sds") || wcsstr(CmdLine, L"Autoplay.sdc"))
+        && wcsstr(CmdLine, L"?GameMode=") && wcsstr(CmdLine, L"?team=")
+        && wcsstr(CmdLine, L"PLATFORM=") && wcsstr(CmdLine, L"HWND=")))
+        *GetCommandLineW() = 0;
+
+    unk_10c96908 = 1;
+    GIsClient = 1;
+    RegisterCoreClasses_3f530();
+    RegisterD3DDrvClasses();
+    RegisterEngineClasses();
+    UnkType_10a649c0::Unk_10a649c0();
+    RegisterIpDrvClasses();
+    RegisterSBaseClasses();
+    RegisterSoftBodyClasses();
+    RegisterUNIAudioClasses();
+    RegisterWinDrvClasses();
+    RegisterGameServiceClasses();
+    RegisterWindowClasses();
+    RegisterMenusClasses();
+    GClass_f5250_A = (UClass *)&Unnamed_10cc1568;
+    GClass_f5250_B = &APlayerController::PrivateStaticClass;
+    GUnnamed_10c92428 = (UnnamedPeriodic *)&AInfo::PrivateStaticClass;
+    GUnnamed_10c92430 = (UnnamedPeriodic *)&AProjectile::PrivateStaticClass;
+    GUnnamed_10c92434 = (UnnamedPeriodic *)&AMover::PrivateStaticClass;
+    GUnnamed_10c92438 = (UnnamedPeriodic *)&ASObjective::PrivateStaticClass;
+
+    appInit(L"Launch", CmdLine, &Malloc, &GLogFile, &Error, &Warn, &FileManager);
+
+    GPlatformInfo->Platform = PLATFORM_PC;
+    GPlatformInfo->unk_78 = PLATFORM_PC;
+    switch (GPlatformInfo->Platform) {
+    case PLATFORM_PC:
+        new (GPlatformInfo->Paths, 1) FString(L"../System/_PC_/*.u");
+        new (GPlatformInfo->Paths) FString(L"../Packages/Textures/*.utx");
+        new (GPlatformInfo->Paths) FString(L"../Packages/Textures/*.utc");
+        new (GPlatformInfo->Paths) FString(L"../Packages/StaticMeshes/*.usx");
+        new (GPlatformInfo->Paths) FString(L"../Packages/Maps/*.sds");
+        new (GPlatformInfo->Paths) FString(L"../Packages/Maps/*.sdc");
+        GPlatformInfo->unk_80 = 3;
+        break;
+    case PLATFORM_Xbox:
+        new (GPlatformInfo->Paths, 1) FString(L"../System/XBOX/*.u");
+        new (GPlatformInfo->Paths) FString(L"../Packages/TexturesXBOX/*.utx");
+        new (GPlatformInfo->Paths) FString(L"../Packages/StaticMeshesXBOX/*.usx");
+        new (GPlatformInfo->Paths) FString(L"../Packages/MapsXBOX/*.sds");
+        GPlatformInfo->unk_80 = 2;
+        break;
+    case PLATFORM_PS2:
+        new (GPlatformInfo->Paths, 1) FString(L"../System/PSX2/*.u");
+        new (GPlatformInfo->Paths) FString(L"../Packages/TexturesPSX2/*.utx");
+        new (GPlatformInfo->Paths) FString(L"../Packages/StaticMeshesPSX2/*.usx");
+        new (GPlatformInfo->Paths) FString(L"../Packages/MapsPSX2/*.sds");
+        GPlatformInfo->unk_80 = 1;
+        break;
+    default:
+        new (GPlatformInfo->Paths) FString(L"../Packages/Maps/*.sds");
+        new (GPlatformInfo->Paths) FString(L"../Packages/Maps/*.sdc");
+        GPlatformInfo->unk_80 = -1;
+        break;
+    }
+    if (GPlatformInfo->Platform == PLATFORM_PC) {
+        wcscpy(L"..\\packages\\sounds\\", L"..\\packages\\soundsPC\\");
+        new (GPlatformInfo->Paths, 0) FString(L"../packages/soundsPC/*.uax");
+    }
+
+    GIsServer = 1;
+    GIsClient = !ParseParam(appCmdLine(), L"SERVER");
+    GIsScriptable = 1;
+    GLazyLoad = !GIsClient || ParseParam(appCmdLine(), L"LAZY");
+
+    FString Splash = FString(L"") * L"Launch" + L"SCCT_Versus.bmp";
+    if (GFileManager->FileSize(*Splash) < 0)
+        Splash = L"SCCT_Versus.bmp";
+    wcscpy(L"Launch", appPackage());
+    if (!ParseParam(appCmdLine(), L"server"))
+        InitSplash(*Splash);
+
+    INT FirstRun = 0;
+    GConfig->GetInt(L"FirstRun", 0, L"FirstRun", FirstRun, 0);
+    if (GIsClient && !FirstRun)
+        WriteHardwareConfigDefaults_00b440();
+    if (GIsRequestingExit) {
+        DestroyWindow(hWndSplash);
+        GMem.Exit();
+        UObject::StaticExit();
+        UnnamedShutdown_140e0();
+        return 0;
+    }
+
+    InitWindowing();
+    GLogWindow = new (L"new") WLog(GLogFile.Filename, GLogFile.LogAr, L"GameLog");
+    GLogWindow->OpenWindow(0, 0);
+    GLogWindow->Log(NAME_Title, L"Start");
+    if (GIsClient)
+        SetPropX(*GLogWindow, L"IsBrowser", (HANDLE)1);
+
+    FString Unused1;    // NOTE: original constructs this and never uses it
+    FString Unused2;    // NOTE: original constructs this and never uses it
+    register_core_natives();
+    register_engine_natives();
+    register_gui_natives();
+    register_ipdrv_natives();
+    register_sbase_natives();
+    UEngine *Engine = InitEngine();
+    if (Engine) {
+        GLogWindow->Log(NAME_Title, L"Run");
+        DestroyWindow(hWndSplash);
+        if (!GIsRequestingExit)
+            MainLoop(Engine);
+    }
+    RemovePropX(*GLogWindow, L"IsBrowser");
+    GLogWindow->Log(NAME_Title, L"Exit");
+    delete GLogWindow;
+    GMem.Exit();
+    UObject::StaticExit();
+    unk_10c96908 = 0;
+    UnnamedShutdown_140e0();
+    GIsStarted = 0;
+    CloseHandle(hMutex);
+    ReleaseMutex(hMutex);
+    return 0;
+}
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void *);
+void Driver_WinMain(HINSTANCE Instance)
+{
+    Escape((void *)&WinMain);
+}

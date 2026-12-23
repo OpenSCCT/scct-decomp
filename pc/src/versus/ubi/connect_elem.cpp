@@ -1,0 +1,605 @@
+// connect_elem.cpp -- the connection the ubi.com online library sends messages over
+//
+// The class names come from the type information of the image, the names of the messages from
+// the texts the connection prints. The other names are invented.
+
+#include <string.h>
+
+#include "connect_elem.h"
+
+enum {
+    MESSAGE_CONNECT_ID = 6,
+    MESSAGE_KEEP_ALIVE = 0x3a,              // guess: sent when nothing was sent for a while
+    MESSAGE_KEYS = 0xdb,                    // guess: read off the uses of this number
+    EVENT_UDPCONNECT = 0xed
+};
+
+// The steps of the exchange of keys.
+enum {
+    KEYS_PUBLIC_KEY = 1,
+    KEYS_SESSION_KEY = 2,
+    KEYS_CLEAR = 3
+};
+
+enum {
+    MAX_SEND_SIZE = 1000,
+    SECURE_TIMEOUT = 5
+};
+
+static int GNextInstance = 1;
+
+// DecodeDatagram: makes a message of a datagram and takes its bytes. A game's message starts
+// with the number the other end gave the connection.
+clMessage* __stdcall DecodeDatagram( unsigned char* Bytes, int Size, int* ConnectId,
+    UbiMessageKeys* Keys )
+{
+    clMessage* Result = 0;
+
+    if ( !IsMessageSizeValid( Bytes, Size ) ) {
+        UbiRelease( Bytes );
+        return 0;
+    }
+    switch ( GetMessageKind( Bytes ) ) {
+    case clMessage::Service: {
+        clGSMessage* Message = new clGSMessage( Keys );
+
+        Result = Message;
+        if ( !Message->Decode( Bytes, Size ) ) {
+            delete Message;
+            return 0;
+        }
+        break;
+    }
+    case clMessage::EncryptedService: {
+        clGSEncryptMessage* Message = new clGSEncryptMessage( Keys );
+
+        Result = Message;
+        if ( !Message->Decode( Bytes, Size ) ) {
+            delete Message;
+            return 0;
+        }
+        break;
+    }
+    case clMessage::Game: {
+        clGameMessage* Message = new clGameMessage( Keys );
+
+        Result = Message;
+        if ( !Message->Decode( Bytes, Size ) ) {
+            delete Message;
+            return 0;
+        }
+
+        int BodySize = Message->Size - sizeof( *ConnectId );
+
+        *ConnectId = *(int*)Message->Bytes;
+
+        unsigned char* Body = (unsigned char*)UbiAllocate( BodySize );
+
+        memcpy( Body, Message->Bytes + sizeof( *ConnectId ), BodySize );
+        UbiRelease( Message->Bytes );
+        Message->Size = BodySize;
+        Message->Bytes = Body;
+        break;
+    }
+    default:
+        UbiDebugPrint( "Wrong UDPMessage Property\n" );
+        break;
+    }
+    UbiRelease( Bytes );
+    return Result;
+}
+
+// clConnectElem::clConnectElem: makes the links the flags ask for.
+clConnectElem::clConnectElem( int LinkFlags, unsigned InKeepAliveTime, unsigned char InSender,
+    unsigned char InReceiver, int InTimeout, int SendBufferSize, int ReceiveBufferSize )
+{
+    Keys = new UbiMessageKeys( UbiMessageKeys::OwnKey );
+    bSecure = false;
+    Instance = GNextInstance;
+    GNextInstance++;
+    Address = 0;
+    Port = 0;
+    LastKeepAlive = 0;
+    KeepAliveTime = InKeepAliveTime;
+    Sender = InSender;
+    Receiver = InReceiver;
+    Timeout = InTimeout;
+    RemoteId = 0;
+    LocalId = 0;
+    SeedRandom();
+    if ( LinkFlags & Stream ) {
+        Tcp = new clTCPClient;
+        Tcp->SetTimeout( Timeout );
+    } else {
+        Tcp = 0;
+    }
+    if ( LinkFlags & Datagrams ) {
+        Udp = new UbiDatagramSocket( SendBufferSize, ReceiveBufferSize );
+    } else {
+        Udp = 0;
+    }
+    SharedUdp = 0;
+}
+
+// clConnectElem::clConnectElem: takes links that are open already.
+clConnectElem::clConnectElem( clTCPClient* InStream, UbiDatagramSocket* InSharedLink,
+    unsigned InKeepAliveTime, unsigned char InSender, unsigned char InReceiver, int InTimeout )
+{
+    unsigned short RemotePort;
+
+    Keys = new UbiMessageKeys( UbiMessageKeys::OwnKey );
+    bSecure = false;
+    Instance = GNextInstance;
+    GNextInstance++;
+    SeedRandom();
+    if ( InStream != 0 ) {
+
+        InStream->GetAddress( &Address, &RemotePort );
+        InStream->SetTimeout( InTimeout );
+    }
+    Port = 0;
+    LastKeepAlive = 0;
+    KeepAliveTime = InKeepAliveTime;
+    Sender = InSender;
+    Receiver = InReceiver;
+    Timeout = InTimeout;
+    RemoteId = 0;
+    LocalId = 0;
+    Tcp = InStream;
+    SharedUdp = InSharedLink;
+    Udp = 0;
+}
+
+// clConnectElem::~clConnectElem
+clConnectElem::~clConnectElem()
+{
+    Disconnect();
+    delete Tcp;
+    delete Udp;
+    delete Keys;
+}
+
+// clConnectElem::SendConnectId: tells the other end the number its datagrams must start with.
+void clConnectElem::SendConnectId( int Id )
+{
+    clDataList Data;
+
+    UbiDebugPrint( "Send UDPConnectID: %d\n", Id );
+    Data.Add( Id );
+    Send( MESSAGE_CONNECT_ID, 2, 8, &Data );
+}
+
+// clConnectElem::ReadConnectId: takes the number the other end wants to see.
+void clConnectElem::ReadConnectId( const clDataList* Data )
+{
+    Data->GetNumber( &RemoteId, 0 );
+    UbiDebugPrint( "Read UDPConnectID: %d\n", RemoteId );
+    SendConnectEvent();
+}
+
+// clConnectElem::SendConnectEvent: sends a first datagram, which shows the other end the port.
+void clConnectElem::SendConnectEvent()
+{
+    UbiDebugPrint( "Send EVENT_UDPCONNECT\n" );
+
+    unsigned char Empty = 0;
+
+    SendToGame( EVENT_UDPCONNECT, 0, UBI_PRIORITY_REPLACE, &Empty, sizeof( Empty ) );
+}
+
+// clConnectElem::Connect: opens the links; datagrams go to the port after the stream's.
+bool clConnectElem::Connect( const char* Name, unsigned short InPort, unsigned short LocalPort )
+{
+    ResolveAddress( Name, &Address );
+    if ( Tcp != 0 ) {
+        if ( !Tcp->Connect( Address, InPort ) ) {
+            return false;
+        }
+    }
+    if ( Udp != 0 ) {
+        if ( !Udp->Open( 0, LocalPort, false, true ) ) {
+            return false;
+        }
+        LocalId = rand();
+        while ( LocalId == 0 ) {
+            LocalId = rand();
+        }
+        SendConnectId( LocalId );
+        Update();
+        Port = InPort + 1;
+    }
+    return true;
+}
+
+// clConnectElem::Disconnect
+bool clConnectElem::Disconnect()
+{
+    Update();
+    if ( Tcp != 0 ) {
+        if ( !Tcp->Close() ) {
+            return false;
+        }
+    }
+    if ( Udp != 0 ) {
+        if ( !Udp->Close() ) {
+            return false;
+        }
+        RemoteId = 0;
+        LocalId = 0;
+    }
+    return true;
+}
+
+// clConnectElem::Update: moves what arrived and what waits, and keeps the stream alive.
+bool clConnectElem::Update()
+{
+    if ( Tcp != 0 ) {
+        if ( !Tcp->bConnected ) {
+            return false;
+        }
+        if ( !Tcp->SendQueued() ) {
+            return false;
+        }
+        if ( !Tcp->Receive() ) {
+            return false;
+        }
+    }
+    if ( !ReceiveMessages() ) {
+        return false;
+    }
+    SendMessages();
+    if ( Tcp != 0 ) {
+        long Now = time( 0 );
+        unsigned IdleTime = Tcp->GetIdleTime();
+
+        if ( IdleTime > KeepAliveTime
+            && (unsigned)( Now - LastKeepAlive ) > KeepAliveTime && KeepAliveTime != 0 ) {
+            clDataList Data;
+            clGSMessage* Message =
+                new clGSMessage( Keys, MESSAGE_KEEP_ALIVE, 0, Sender, Receiver, &Data );
+
+            Queue( Message );
+            LastKeepAlive = Now;
+            delete Message;
+        }
+        if ( Tcp->Error != 0 ) {
+            return false;
+        }
+    }
+
+    clPointerList<clGameMessage*>::iterator Position = Unsent.begin();
+
+    while ( Position != Unsent.end() ) {
+        UbiDatagramSocket* Link;
+
+        if ( Udp != 0 ) {
+            Link = Udp;
+        } else {
+            Link = SharedUdp;
+        }
+        if ( Link != 0 ) {
+            clGameMessage* Message = *Position;
+            unsigned Size = Message->Size;
+            unsigned char* Bytes = (unsigned char*)UbiAllocate( Size + sizeof( RemoteId ) );
+
+            *(int*)Bytes = RemoteId;
+            memcpy( Bytes + sizeof( RemoteId ), Message->Bytes, Size );
+            Size += sizeof( RemoteId );
+
+            clGameMessage* Datagram = new clGameMessage( Keys, Message->Player, Message->Type,
+                Message->Priority, Bytes, Size );
+
+            UbiRelease( Bytes );
+
+            unsigned char* Encoded = Datagram->Encode( &Size );
+            bool bSent = Link->SendTo( Encoded, Size, Address, Port );
+
+            delete Datagram;
+            UbiRelease( Encoded );
+            if ( !bSent ) {
+                break;
+            }
+        }
+        Unsent.Erase( Position++ );
+    }
+    return true;
+}
+
+// clConnectElem::SendMessages: hands the stream what waits, a piece at a time.
+bool clConnectElem::SendMessages()
+{
+    if ( Tcp != 0 && !Tcp->bConnected ) {
+        return false;
+    }
+
+    bool bSent = true;
+
+    while ( Outgoing.Total != 0 && bSent ) {
+        int Size;
+        unsigned char* Bytes = Outgoing.Gather( MAX_SEND_SIZE, &Size );
+
+        if ( Tcp != 0 ) {
+            bSent = Tcp->Send( (const char*)Bytes, Size );
+        }
+        if ( bSent ) {
+            Outgoing.RemoveSent( Size );
+        }
+        UbiRelease( Bytes );
+    }
+    return true;
+}
+
+// clConnectElem::Send: queues a message between two services.
+bool clConnectElem::Send( unsigned char Type, unsigned char InSender, unsigned char InReceiver,
+    const clDataList* Data )
+{
+    clGSMessage* Message = new clGSMessage( Keys, Type, 0, InSender, InReceiver, Data );
+
+    Outgoing.Insert( 0, Message );
+    delete Message;
+    return true;
+}
+
+// clConnectElem::Queue: queues a message, enciphered with the keys of this connection.
+bool clConnectElem::Queue( clMessage* Message )
+{
+    UbiMessageKeys* MessageKeys = Message->Keys;
+
+    Message->Keys = Keys;
+    Outgoing.Insert( 0, Message );
+    Message->Keys = MessageKeys;
+    return true;
+}
+
+// clConnectElem::SendInOrder: queues a message behind all others.
+bool clConnectElem::SendInOrder( unsigned char Type, const clDataList* Data )
+{
+    clGSMessage* Message = new clGSMessage( Keys, Type, 0, Sender, Receiver, Data );
+
+    Outgoing.Append( Message );
+    delete Message;
+    return true;
+}
+
+// clConnectElem::SendSecure: queues a message enciphered with the session key.
+bool clConnectElem::SendSecure( unsigned char Type, unsigned char InSender,
+    unsigned char InReceiver, const clDataList* Data )
+{
+    if ( !bSecure ) {
+        return false;
+    }
+    UbiDebugPrint( "Sending Encrypted Message\n" );
+
+    clGSEncryptMessage* Message =
+        new clGSEncryptMessage( Keys, Type, 0, InSender, InReceiver, Data );
+
+    Outgoing.Insert( 0, Message );
+    delete Message;
+    return true;
+}
+
+// clConnectElem::SendToGame: queues a message to another player's game.
+bool clConnectElem::SendToGame( unsigned char Type, unsigned short Player,
+    unsigned char Priority, const unsigned char* Bytes, unsigned Size )
+{
+    clGameMessage* Message = new clGameMessage( Keys, Player, Type, Priority, Bytes, Size );
+    bool bResult = QueueGameMessage( Message );
+
+    delete Message;
+    return bResult;
+}
+
+// clConnectElem::IsDatagramLinkReady: whether the two ends know each other's numbers; asks
+// again when they do not.
+bool clConnectElem::IsDatagramLinkReady()
+{
+    if ( Udp == 0 && SharedUdp == 0 ) {
+        return true;
+    }
+    if ( RemoteId != 0 ) {
+        if ( Port == 0 ) {
+            SendConnectId( LocalId );
+        } else {
+            return true;
+        }
+    }
+    return false;
+}
+
+// clConnectElem::TakeServiceMessage: the next message of the stream. The connection's own
+// messages stop here.
+clMessage* clConnectElem::TakeServiceMessage()
+{
+    clMessage* Message = Incoming.Take();
+
+    if ( Message != 0 && Message->MessageKind == clMessage::Service ) {
+        switch ( Message->Type ) {
+        case MESSAGE_KEYS:
+            HandleKeyMessage( ( (clGSMessage*)Message )->Data );
+            delete Message;
+            return 0;
+        case MESSAGE_CONNECT_ID:
+            ReadConnectId( ( (clGSMessage*)Message )->Data );
+            delete Message;
+            return 0;
+        }
+    }
+    return Message;
+}
+
+// clConnectElem::ReceiveDatagram: the message of the next datagram that carries this
+// connection's number.
+clMessage* clConnectElem::ReceiveDatagram()
+{
+    if ( Udp != 0 ) {
+        unsigned RemoteAddress;
+        unsigned short RemotePort;
+        int Size;
+        unsigned char* Bytes = Udp->Receive( &RemoteAddress, &RemotePort, &Size );
+
+        if ( Bytes != 0 ) {
+            int ConnectId;
+            clMessage* Message = DecodeDatagram( Bytes, Size, &ConnectId, Keys );
+
+            if ( Message == 0 ) {
+                UbiDebugPrint( "UDPMessage Not decoded\n" );
+                return 0;
+            }
+            if ( ConnectId == LocalId ) {
+                Port = RemotePort;
+                if ( Message->MessageKind == clMessage::Game
+                    && Message->Type == EVENT_UDPCONNECT ) {
+                    UbiDebugPrint( "Read EVENT_UDPCONNECT\n" );
+                    delete Message;
+                    return 0;
+                }
+                return Message;
+            }
+            UbiDebugPrint( "Incorrect UDPConnectID %d\n", ConnectId );
+            delete Message;
+        }
+    }
+    return 0;
+}
+
+// clConnectElem::InitializeSecureTransmission: exchanges keys with the other end and waits
+// until both have them.
+bool clConnectElem::InitializeSecureTransmission()
+{
+    UbiDebugPrint( "InitializeSecureTransmission\n" );
+    if ( bSecure ) {
+        UbiDebugPrint( "Encryption Already Enabled: returning true\n" );
+        return true;
+    }
+    if ( !Tcp->bConnected ) {
+        UbiDebugPrint( "Connection Not Ready: returning false\n" );
+        return false;
+    }
+
+    UbiRsaPublicKey PublicKey;
+
+    Keys->GetPublicKey( &PublicKey );
+    SendKeys( KEYS_PUBLIC_KEY, (const char*)&PublicKey, sizeof( PublicKey ) );
+
+    unsigned Start = time( 0 );
+
+    while ( time( 0 ) - Start < SECURE_TIMEOUT ) {
+        UbiDebugPrint( "Waiting\n" );
+        if ( !Update() ) {
+            UbiDebugPrint( "Disconnected: returning false\n" );
+            return false;
+        }
+        delete TakeServiceMessage();
+        if ( bSecure ) {
+            UbiDebugPrint( "Encryption Established: returning true\n" );
+            return true;
+        }
+    }
+    UbiDebugPrint( "Encryption Timeout: returning false\n" );
+    bSecure = false;
+    return false;
+}
+
+// clConnectElem::HandleKeyMessage: a step of the exchange of keys.
+void clConnectElem::HandleKeyMessage( const clDataList* Data )
+{
+    clDataList Body;
+    unsigned short Step;
+
+    if ( !Data->GetNumber( &Step, 0 ) ) {
+        return;
+    }
+    if ( !Data->GetList( &Body, 1 ) ) {
+        return;
+    }
+    switch ( Step ) {
+    case KEYS_PUBLIC_KEY:
+        HandlePublicKey( &Body );
+        break;
+    case KEYS_SESSION_KEY:
+        HandleSessionKey( &Body );
+        break;
+    case KEYS_CLEAR:
+        ClearSecure();
+        break;
+    }
+}
+
+// clConnectElem::HandlePublicKey: answers the other end's public key with the session key.
+void clConnectElem::HandlePublicKey( const clDataList* Data )
+{
+    int Step = 0;
+    int KeySize;
+    UbiRsaPublicKey PublicKey;
+
+    UbiDebugPrint( "Read Public Key Msg\n" );
+    if ( Data->GetNumber( &Step, 0 ) && Data->GetNumber( &KeySize, 1 )
+        && Data->GetBytes( &PublicKey, KeySize, 2 ) ) {
+        unsigned OutputSize;
+        UbiSessionKey SessionKey = Keys->SessionKey;
+
+        Keys->EncryptWithPublicKey(
+            &PublicKey, SessionKey.Bytes, SessionKey.Size, 0, &OutputSize );
+
+        unsigned char* Output = (unsigned char*)UbiAllocate( OutputSize );
+
+        Keys->EncryptWithPublicKey(
+            &PublicKey, SessionKey.Bytes, SessionKey.Size, Output, &OutputSize );
+        SendSessionKey( 1, (const char*)Output, OutputSize );
+        bSecure = true;
+        UbiRelease( Output );
+    }
+}
+
+// clConnectElem::HandleSessionKey: takes the session key the other end made.
+void clConnectElem::HandleSessionKey( const clDataList* Data )
+{
+    clDataList Unused;   // NOTE: original constructs this and never uses it
+    int Step = 0;
+    unsigned InputSize;
+
+    if ( !Data->GetNumber( &Step, 0 ) ) {
+        return;
+    }
+    if ( !Data->GetNumber( (int*)&InputSize, 1 ) ) {
+        return;
+    }
+
+    unsigned char* Input = (unsigned char*)UbiAllocate( InputSize );
+
+    if ( !Data->GetBytes( Input, InputSize, 2 ) ) {
+        UbiRelease( Input );
+        return;
+    }
+
+    UbiSessionKey SessionKey;
+
+    Keys->DecryptWithPrivateKey( Input, InputSize, 0, &SessionKey.Size );
+    SessionKey.Bytes = (unsigned char*)UbiAllocate( SessionKey.Size );
+    Keys->DecryptWithPrivateKey( Input, InputSize, SessionKey.Bytes, &SessionKey.Size );
+    Keys->SetSessionKey( &SessionKey );
+    UbiRelease( SessionKey.Bytes );
+    UbiRelease( Input );
+    bSecure = true;
+}
+
+// clConnectElem::ClearSecure
+void clConnectElem::ClearSecure()
+{
+    bSecure = false;
+}
+
+// clConnectElem::SendSessionKey
+void clConnectElem::SendSessionKey( int Step, const char* Bytes, int Size )
+{
+    clDataList Message;
+    clDataList Body;
+    int Kind = KEYS_SESSION_KEY;
+
+    Message.Add( Kind );
+    Body.Add( Step );
+    Body.Add( Size );
+    Body.Add( Bytes, Size );
+    Message.Add( Body );
+    Send( MESSAGE_KEYS, 8, 2, &Message );
+}

@@ -1,0 +1,77 @@
+// mission_taken.cpp -- how a mission counts an objective that was taken
+#include "mission_types.h"
+
+struct ASMission_eventNotifyTaken_Parms {
+    AController *Scorer;
+    ASObjectiveTrigger *Trigger;
+};
+
+struct ASMission_eventDoBroadcastLocalizedMessage_Parms {
+    INT i;
+};
+
+inline void ASMission::eventNotifyTaken(AController *Scorer, ASObjectiveTrigger *Trigger)
+{
+    ASMission_eventNotifyTaken_Parms Parms;
+    Parms.Scorer = Scorer;
+    Parms.Trigger = Trigger;
+    ProcessEvent(FindFunctionChecked(NAME_NotifyTaken, 0), &Parms, 0);
+}
+
+inline void ASMission::eventDoBroadcastLocalizedMessage(INT i)
+{
+    ASMission_eventDoBroadcastLocalizedMessage_Parms Parms;
+    Parms.i = i;
+    ProcessEvent(FindFunctionChecked(NAME_DoBroadcastLocalizedMessage, 0), &Parms, 0);
+}
+
+inline void ASMission::eventUpdateObjectivesLeft()
+{
+    ProcessEvent(FindFunctionChecked(NAME_UpdateObjectivesLeft, 0), 0, 0);
+}
+
+// Tells an objective to start again.
+inline void eventDoReset(ASObjective *Objective)
+{
+    Objective->ProcessEvent(Objective->FindFunctionChecked(NAME_DoReset, 0), 0, 0);
+}
+
+// ASMission::execNotifyChildTaken: counts an objective of the mission that was taken. A chained
+// mission goes on to its next objective, the others are taken with enough of theirs.
+void ASMission::execNotifyChildTaken(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_OBJECT(AController, Scorer);
+    P_FINISH;
+
+    if (ObjectiveTaken)
+        return;
+    if (!IsKindOf(Objectives(CurrentObjectiveIndex), ASMission::StaticClass()))
+        ObjectivesLeft = Max(0, ObjectivesLeft - 1);
+    eventUpdateObjectivesLeft();
+    if (bChained) {
+        CurrentObjectiveIndex++;
+        if (CurrentObjectiveIndex < Objectives.Num()) {
+            eventDoReset(Objectives(CurrentObjectiveIndex));
+            eventDoBroadcastLocalizedMessage(CurrentObjectiveIndex);
+        } else {
+            eventNotifyTaken(Scorer, 0);
+            ObjectivesLeft = 0;
+        }
+    } else {
+        INT Taken = 0;
+        for (INT i = 0; i < Objectives.Num(); i++)
+            if (Objectives(i) && Objectives(i)->ObjectiveTaken)
+                Taken++;
+        if (Taken == Objectives.Num() || (Taken >= MinimumObjectives && MinimumObjectives > 0)) {
+            eventNotifyTaken(Scorer, 0);
+            ObjectivesLeft = 0;
+        }
+    }
+}
+
+// Scaffolding for the link, not part of the unit.
+void RegisterNative(Native Function);
+void Driver_NotifyChildTaken()
+{
+    RegisterNative((Native)&ASMission::execNotifyChildTaken);
+}

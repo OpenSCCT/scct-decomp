@@ -1,0 +1,187 @@
+// Work item 0191: Versus RVA 0x49250-0x4944a (Core UnScript.cpp natives).
+//   0x49250 UObject::execWarn
+//   0x492f0 UObject::execLocalize
+// Built with try_ltcg.py --root "?Driver_49250@@YAXXZ" --flags "/O2 /Ob1 /Gy /GX"; both match.
+// execLocalize takes an optional section prefix: "Prefix.Section" when both names are set.
+// Core was built with /GL and linked with /LTCG. The natives themselves keep
+// the ordinary thiscall convention (they are reached through GNatives), but
+// their callees use link-time register conventions:
+//   FOutputDevice::Logf (0x118d0): this in EBX.
+//   Localize (0x128b0): LangExt in EAX, Package in EBX, Key in EDI.
+//   FString::operator=(const TCHAR*) (0x4750): this in ESI, Other in EDI.
+// Those callees are defined here only so the link gives them their retail
+// conventions; their bodies are simplified and are not part of this unit.
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/name.h"
+#include "../core/memory_allocator.h"
+#include "../core/core_globals.h"
+#include "../core/config_cache.h"
+
+typedef char *va_list;
+
+
+extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
+extern "C" __declspec(dllimport) INT __cdecl _vsnwprintf(TCHAR *, unsigned int, const TCHAR *, va_list);
+void appMemcpy(void *Dest, const void *Src, INT Count);
+
+class FArray
+{
+public:
+    void *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
+};
+
+template<class T> class TArray : public FArray
+{
+public:
+    T &operator()(INT i) { return ((T *)Data)[i]; }
+};
+
+#include "../core/name_table.h"
+#include "../object/object.h"
+
+
+class FString : public FArray
+{
+public:
+    FString() {}
+    ~FString();                          // 0x48b0
+    FString &operator=(const TCHAR *Other);
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
+};
+
+struct FFrame;
+typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
+extern Native GNatives[];                // 0x10c819d8
+
+struct FFrame : public FOutputDevice
+{
+    void *Node;
+    UObject *Object;
+    BYTE *Code;
+    void *Locals;
+    void Step(UObject *Context, void *const Result)
+    {
+        INT B = *Code++;
+        (Context->*GNatives[B])(*this, Result);
+    }
+};
+
+#define P_GET_STR(Var) FString Var; Stack.Step(Stack.Object, &Var)
+#define P_GET_NAME(Var) FName Var = NAME_None; Stack.Step(Stack.Object, &Var)
+#define P_FINISH Stack.Code++
+
+INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);   // 0xf4f0
+const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt = 0, UBOOL Optional = 0);
+
+// RVA 0x49250
+void UObject::execWarn(FFrame &Stack, void *const Result)
+{
+    P_GET_STR(S);
+    P_FINISH;
+    Stack.Logf(L"%s", *S);
+}
+
+// RVA 0x492f0
+void UObject::execLocalize(FFrame &Stack, void *const Result)
+{
+    P_GET_NAME(SectionPrefix);
+    P_GET_NAME(SectionName);
+    P_GET_NAME(KeyName);
+    P_GET_NAME(PackageName);
+    P_FINISH;
+    if (SectionPrefix == NAME_None) {
+        *(FString *)Result = Localize(*SectionName, *KeyName, *PackageName);
+    } else if (SectionName == NAME_None) {
+        *(FString *)Result = Localize(*SectionPrefix, *KeyName, *PackageName);
+    } else {
+        TCHAR Section[128];
+        appSprintf(Section, L"%s.%s", *SectionPrefix, *SectionName);
+        *(FString *)Result = Localize(Section, *KeyName, *PackageName);
+    }
+}
+
+// ---- Callees defined only for their link-time conventions (not part of the unit).
+extern const TCHAR Logf_LogFlushParam[];
+UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
+void FOutputDevice::Logf(const TCHAR *Fmt, ...)
+{
+    TCHAR *Buffer = (TCHAR *)GMalloc->Malloc(0x10000, L"Logf");
+    va_list ArgPtr = (va_list)&Fmt + sizeof(Fmt);
+    _vsnwprintf(Buffer, 0x8000, Fmt, ArgPtr);
+    Serialize(Buffer, NAME_Log);
+    GMalloc->Free(Buffer);
+    if (!ParseParam(GCmdLine, Logf_LogFlushParam))
+        Flush();
+}
+
+extern TCHAR GLanguage[];
+extern TCHAR GEmptyLocalized[];
+extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
+const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package, const TCHAR *LangExt, UBOOL Optional)
+{
+    if (!GIsStarted || !GConfig)
+        return Key;
+    if (!LangExt)
+        LangExt = GLanguage;
+    TCHAR Filename[256];
+    for (;;) {
+        appSprintf(Filename, L"%s.%s", Package, LangExt);
+        if (const TCHAR *Result = GConfig->GetStr(Section, 0, Key, Filename))
+            return Result;
+        if (_wcsicmp(LangExt, L"int") == 0)
+            break;
+        LangExt = L"int";
+    }
+    return Optional ? GEmptyLocalized : Key;
+}
+
+const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
+UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
+{
+    const TCHAR *Start = Stream;
+    if (*Stream)
+    {
+        while ((Start = appStrfind(Start + 1, Param)) != 0)
+        {
+            if (Start > Stream && (Start[-1] == '-' || Start[-1] == '/'))
+                return 1;
+        }
+    }
+    return 0;
+}
+
+FString &FString::operator=(const TCHAR *Other)
+{
+    if (Other != (const TCHAR *)Data) {
+        if (*Other == 0) {
+            if (Data) { ArrayNum = 0; ArrayMax = 0; GMalloc->Free(Data); Data = 0; }
+        } else {
+            if (Data == 0) {
+                ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
+                Data = (TCHAR *)GMalloc->Malloc(ArrayMax * sizeof(TCHAR), L"FString::=");
+            } else {
+                ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
+                Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), L"FArray");
+            }
+            appMemcpy(Data, Other, ArrayNum * sizeof(TCHAR));
+        }
+    }
+    return *this;
+}
+
+// ---- Scaffolding for the link, not part of the unit.
+void Escape(void *);
+extern Native Driver_Table[];
+void Driver_49250()
+{
+    Escape(&FName::Names);
+    Escape(&GIsStarted);
+    Escape(&GConfig);
+    Escape(&GMalloc);
+    Driver_Table[0] = &UObject::execWarn;
+    Driver_Table[1] = &UObject::execLocalize;
+}

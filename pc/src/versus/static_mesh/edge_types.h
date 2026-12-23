@@ -1,0 +1,111 @@
+// edge_types.h -- what cutting one edge of a static mesh needs (Versus 0xc7e80)
+//
+// The clipper and its vertices are those of static_mesh/projector.h, with ClipEdge as the
+// member function that it is. The names of the clipper and of its members are invented.
+#ifndef VERSUS_STATIC_MESH_EDGE_TYPES_H
+#define VERSUS_STATIC_MESH_EDGE_TYPES_H
+
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../math/core_math.h"
+#include "../math/core_clip_vertex.h"
+
+__declspec(dllimport) extern const FVector GDownVector;
+
+class FArray {
+public:
+    void *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+
+    INT Num() const { return ArrayNum; }
+    INT Add(INT Count, INT ElementSize);                    // 0x44e0
+};
+
+template <class T> class TArray : public FArray {
+public:
+    T &operator()(INT Index) { return ((T *)Data)[Index]; }
+    INT Add(INT Count = 1) { return FArray::Add(Count, sizeof(T)); }
+    INT AddItem(const T &Item)
+    {
+        INT Index = Add();
+        (*this)(Index) = Item;
+        return Index;
+    }
+    INT AddUniqueItem(const T &Item);
+};
+
+template <class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &Item)
+{
+    for (INT Index = 0; Index < ArrayNum; Index++)
+        if ((*this)(Index) == Item)
+            return Index;
+    return AddItem(Item);
+}
+
+struct FProjectorUV {
+    FLOAT U, V;
+};
+
+struct FStaticMeshUVStream {
+    BYTE unk_00[4];
+    TArray<FProjectorUV> UVs;
+    BYTE unk_10[0x20 - 0x10];
+};
+
+class UStaticMesh {
+public:
+    BYTE unk_00[0xb0];
+    TArray<FStaticMeshUVStream> UVStreams;
+};
+
+class AActor {
+public:
+    BYTE unk_00[0x100];
+    UStaticMesh *StaticMesh;
+};
+
+// A vertex made where an edge crosses a plane of the frustum.
+struct FClippedVertex : public FClipVertex {
+    FProjectorUV UV;
+    INT VertexA, VertexB;
+    BYTE Plane;
+};
+
+template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
+{
+    INT Index = Array.Add();
+    return &Array(Index);
+}
+template <class T> inline void operator delete(void *, TArray<T> &) {}
+
+class FProjectorRenderInfo;
+
+// Cuts every section of an actor's static mesh to a projector's frustum.
+class FStaticMeshProjectorClipper {
+public:
+    UBOOL bHasUVs;
+    AActor *Primitive;
+    TArray<FClipVertex> Vertices;
+    TArray<FClippedVertex> ClippedVertices;
+    TArray<INT> Indices;
+    FProjectorRenderInfo *RenderInfo;
+    FLOAT NearZ;
+    FLOAT FarZ;
+
+    // An index below zero names a vertex of the mesh, -1 - Index; the others name clipped vertices.
+    FClipVertex &GetVertex(INT Index)
+    {
+        FClipVertex *Vertex;
+        if (Index < 0)
+            Vertex = &Vertices(-1 - Index);
+        else
+            Vertex = &ClippedVertices(Index);
+        return *Vertex;
+    }
+    void CalcOutcode(FClipVertex &Vertex);                  // 0xc7e00
+    INT ClipEdge(INT IndexA, INT IndexB, BYTE Plane);
+    void ClipTriangle(TArray<_WORD> &OutIndices, INT IndexA, INT IndexB, INT IndexC);
+};
+
+#endif

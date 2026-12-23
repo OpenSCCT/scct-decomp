@@ -1,0 +1,126 @@
+// level_drop_to_floor.h -- the types ULevel::DropToFloor uses
+//
+// Those of game/objects/deco_types.h, with a copy constructor for FVector and the check result.
+#ifndef VERSUS_COLLISION_LEVEL_DROP_TO_FLOOR_H
+#define VERSUS_COLLISION_LEVEL_DROP_TO_FLOOR_H
+
+#include "../core/array_storage.h"
+#include "../math/core_math.h"
+#include "../object/object.h"
+
+#define MAXWORD 0xffff
+
+// An assertion, compiled out (inferred, no text of one survives). It leaves no code, but the way out counts when the link decides
+// which inline functions to expand after it.
+__declspec(noreturn) void appFailAssert(const char *Expr, const char *File, INT Line);
+#define check(e) { if (0) appFailAssert(#e, "", 0); }
+
+template <class T> class TArray : public FArray {
+public:
+    T &operator()(INT Index) { return ((T *)Data)[Index]; }
+    INT Num() const { return ArrayNum; }
+};
+
+class UClass;
+class AActor;
+class APawn;
+class ULevel;
+struct FCheckResult;
+
+// What has a shape. Only the slots used here have names.
+class UPrimitive {
+public:
+    virtual void Virtual00();
+    virtual void Virtual01();
+    virtual void Virtual02();
+    virtual void Virtual03();
+    virtual void Virtual04();
+    virtual void Virtual05();
+    virtual void Virtual06();
+    virtual void Virtual07();
+    virtual void Virtual08();
+    virtual void Virtual09();
+    virtual void Virtual10();
+    virtual void Virtual11();
+    virtual void Virtual12();
+    virtual void Virtual13();
+    virtual void Virtual14();
+    virtual void Virtual15();
+    virtual void Virtual16();
+    virtual void Virtual17();
+    virtual void Virtual18();
+    virtual void Virtual19();
+    virtual void Virtual20();
+    virtual void Virtual21();
+    virtual UBOOL PointCheck(FCheckResult &Result, AActor *Owner, const FVector &Location,
+                             const FVector &Extent, DWORD ExtraNodeFlags);
+    virtual void Virtual23();
+    virtual FBox GetRenderBoundingBox(const AActor *Owner);
+    virtual FPlane GetRenderBoundingSphere(const AActor *Owner);
+};
+class UStaticMesh : public UPrimitive {};
+class UModel : public UPrimitive {};
+
+// Engine.Actor. The member names are the script class's.
+class AActor : public UObject {
+public:
+    BYTE         unk_28[0x80 - 0x28];
+    FVector      Location;              // 0x80
+    BYTE         unk_8c[0xe0 - 0x8c];
+    FRotator     Rotation;              // 0xe0
+    BYTE         unk_ec[0x100 - 0xec];
+    UStaticMesh *StaticMesh;            // 0x100
+    BYTE         unk_104[0x1a4 - 0x104];
+    ULevel      *XLevel;                // 0x1a4
+    BYTE         unk_1a8[0x238 - 0x1a8];
+    UModel      *Brush;                 // 0x238
+    FLOAT        DrawScale;             // 0x23c
+    BYTE         unk_240[0x268 - 0x240];
+    FLOAT        CollisionRadius;       // 0x268
+    FLOAT        CollisionHeight;       // 0x26c
+    BYTE         unk_270[0x2d9 - 0x270];
+    BYTE         DrawType;              // 0x2d9
+    BYTE         unk_2da[0x2ec - 0x2da];
+    DWORD        unk_2ec;               // 0x2ec
+    DWORD        unk_2f0;               // 0x2f0
+    BYTE         unk_2f4[4];
+};
+
+// The first arrays of a level, and its geometry.
+class ULevel : public UObject {
+public:
+    // FAKEMATCH: the original is an ordinary member function; the link passes its
+    // object on the stack, which __stdcall imitates here.
+    UBOOL __stdcall DestroyActor(AActor *Actor, UBOOL bNetForce);               // 0x11a790
+    UBOOL FarMoveActor(AActor *Actor, const FVector &DestLocation, UBOOL bTest,
+                       UBOOL bNoCheck, UBOOL bAttachedMove);                    // 0x11b4b0
+    UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
+                          const FVector &Start, DWORD TraceFlags,
+                          const FVector &Extent);                               // 0x11d200
+    UBOOL DropToFloor(AActor *Actor, INT bAlign, AActor *Volume);               // 0xf74a0
+    AActor *GetLevelInfo() { return Actors(0); }
+
+    BYTE             unk_28[0x2c - 0x28];
+    TArray<AActor *> Actors;            // 0x2c
+    BYTE             unk_38[0x13c - 0x38];
+    UModel          *Model;             // 0x13c
+};
+
+class UMaterial;
+
+struct FCheckResult {
+    FCheckResult *Next;
+    AActor       *Actor;
+    FVector       Location;
+    FVector       Normal;
+    UPrimitive   *Primitive;
+    FLOAT         Time;
+    INT           Item;
+    UMaterial    *Material;
+    INT           unk_30;
+    UBOOL         bNonBlocking;
+
+    FCheckResult(FLOAT InTime, FCheckResult *InNext = 0);
+};
+
+#endif

@@ -1,0 +1,198 @@
+// reference_chain.cpp -- the chain of objects that keeps an object from being collected
+//
+// The archive that walks the root set has no destructor of its own: the unwind code of
+// FindReferenceChain reaches the compiler's, which only restores the vtable of FArchive.
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/memory_allocator.h"
+#include "../core/archive.h"
+#include "object.h"
+
+typedef unsigned int size_t;
+
+inline void *operator new(size_t, void *Mem) { return Mem; }
+
+struct FObjectArray
+{
+    UObject **Data;
+    INT ArrayNum;
+};
+// UObject::GObjObjects. Declared extern "C" only so the verifier's stub layout
+// does not place another stub at GObjObjects+4 (ArrayNum).
+extern "C" FObjectArray GObjObjects;
+
+// Simplified object iterator (no class filter).
+struct FRawObjectIterator
+{
+    FObjectArray *Objects;
+    INT Index;
+    FRawObjectIterator() : Objects(&GObjObjects), Index(-1) { ++*this; }
+    void operator++() { while (++Index < Objects->ArrayNum && !Objects->Data[Index]); }
+    operator int() { return Index < Objects->ArrayNum; }
+    UObject *operator->() { return Objects->Data[Index]; }
+};
+
+// RVA 0x18480: archive that walks the root set (vtable 0x10c0cda0).
+class FArchiveUnnamed_18480 : public FArchive
+{
+public:
+    void *Map;
+    INT A;
+    INT B;
+    FArchiveUnnamed_18480(void *InMap);
+};
+
+FArchiveUnnamed_18480::FArchiveUnnamed_18480(void *InMap)
+    : Map(InMap), A(0), B(0)
+{
+    for (FRawObjectIterator It; It; ++It)
+        It->ObjectFlags |= 0x10;
+    UObject::SerializeRootSet(*this, 0x4000000, 0);
+    for (FRawObjectIterator It2; It2; ++It2)
+        It2->ObjectFlags &= ~0x10;
+}
+
+// Engine containers used by RVA 0x18330.
+void *appMemcpy(void *Dest, const void *Src, INT Count);
+
+class FArray
+{
+public:
+    void *Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
+    FArray(INT InNum, INT ElementSize) : ArrayNum(InNum), ArrayMax(InNum)
+    {
+        Data = ArrayMax ? GMalloc->Malloc(ArrayMax * ElementSize, L"FArray") : 0;
+    }
+    ~FArray()
+    {
+        if (Data)
+            GMalloc->Free(Data);
+        Data = 0;
+        ArrayNum = ArrayMax = 0;
+    }
+    INT Add(INT Count, INT ElementSize);
+    void Insert(INT Index, INT Count, INT ElementSize);
+    void Realloc(INT ElementSize);
+    void Remove(INT Index, INT Count, INT ElementSize);
+};
+
+extern "C" void *memmove(void *, const void *, size_t);
+#pragma intrinsic(memmove)
+__declspec(noinline) void FArray::Insert(INT Index, INT Count, INT ElementSize)
+{
+    INT OldNum = ArrayNum;
+    if ((ArrayNum += Count) > ArrayMax) {
+        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+        Realloc(ElementSize);
+    }
+    memmove((unsigned char *)Data + (Index + Count) * ElementSize,
+            (unsigned char *)Data + Index * ElementSize,
+            (OldNum - Index) * ElementSize);
+}
+
+template <class T> class TArray : public FArray
+{
+public:
+    TArray() {}
+    TArray(const TArray &Other);
+    ~TArray();
+    T &operator()(INT i) { return ((T *)Data)[i]; }
+    INT AddItem(const T &Item)
+    {
+        INT Index = Add(1, sizeof(T));
+        (*this)(Index) = Item;
+        return Index;
+    }
+    void InsertItem(INT Index, const T &Item)
+    {
+        Insert(Index, 1, sizeof(T));
+        (*this)(Index) = Item;
+    }
+};
+
+template <class T> __declspec(noinline) TArray<T>::TArray(const TArray<T> &Other)
+    : FArray(Other.ArrayNum, sizeof(T))
+{
+    appMemcpy(Data, Other.Data, ArrayNum * sizeof(T));
+}
+template <class T> __declspec(noinline) TArray<T>::~TArray()
+{
+    Remove(0, ArrayNum, sizeof(T));
+}
+
+inline DWORD GetTypeHash(const UObject *O) { return O ? O->Index : 0; }
+
+// Value stored per object while walking references (layout only).
+struct FReferenceLink
+{
+    UBOOL Linked;
+    UObject *Referencer;
+};
+
+class FReferenceMap
+{
+public:
+    struct TPair
+    {
+        INT HashNext;
+        UObject *Key;
+        FReferenceLink Value;
+    };
+    TArray<TPair> Pairs;
+    INT *Hash;
+    INT HashCount;
+    FReferenceMap();
+    ~FReferenceMap();
+    FReferenceLink *Find(UObject *const &Key)
+    {
+        for (INT i = Hash[GetTypeHash(Key) & (HashCount - 1)]; i != -1; i = Pairs(i).HashNext)
+            if (Pairs(i).Key == Key)
+                return &Pairs(i).Value;
+        return 0;
+    }
+    const FReferenceLink *Find(UObject *const &Key) const;
+};
+__declspec(noinline) const FReferenceLink *FReferenceMap::Find(UObject *const &Key) const
+{
+    for (INT i = Hash[GetTypeHash(Key) & (HashCount - 1)]; i != -1; i = ((TPair *)Pairs.Data)[i].HashNext)
+        if (((TPair *)Pairs.Data)[i].Key == Key)
+            return &((TPair *)Pairs.Data)[i].Value;
+    return 0;
+}
+void Rehash_Stub(FReferenceMap *M);
+__declspec(noinline) FReferenceMap::FReferenceMap() : Hash(0), HashCount(8) { Rehash_Stub(this); }
+__declspec(noinline) FReferenceMap::~FReferenceMap() { Rehash_Stub(this); }
+
+// RVA 0x18330: the chain of referencers from the root set down to Obj.
+TArray<UObject *> FindReferenceChain_18330(UObject *Obj)
+{
+    UObject *Current = Obj;
+    FReferenceMap Map;
+    FArchiveUnnamed_18480 Ar(&Map);
+    TArray<UObject *> Chain;
+    const FReferenceMap &ConstMap = Map;
+    if (ConstMap.Find(Obj)) {
+        Chain.AddItem(Current);
+        FReferenceLink *Link;
+        while ((Link = Map.Find(Current))->Linked) {
+            Current = Link->Referencer;
+            Chain.InsertItem(0, Current);
+        }
+    }
+    return Chain;
+}
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void *);
+void Driver_18480(void *Mem, void *Map)
+{
+    Escape(&GObjObjects);
+    new (Mem) FArchiveUnnamed_18480(Map);
+}
+void Driver_18330(UObject *O, TArray<UObject *> *Out)
+{
+    *Out = FindReferenceChain_18330(O);
+}

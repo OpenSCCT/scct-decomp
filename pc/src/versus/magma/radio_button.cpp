@@ -1,0 +1,40 @@
+// radio_button.cpp -- the radio button of the Magma library
+
+#include "heap.h"
+#include "contents.h"
+#include <algorithm>
+
+// MgmRadioButton::Press
+bool MgmRadioButton::Press()
+{
+    if (bEnabled && !bChecked) {
+        SetChecked(true);
+        return Activate();
+    }
+    return false;
+}
+
+// MgmRadioButton::ClearGroup
+void MgmRadioButton::ClearGroup(MgmRadioButtonVector &Visited)
+{
+    for (INT i = 0; i < 4; i++) {
+        MgmRadioButton *Button = (MgmRadioButton *)Neighbors[i];
+        if (Button && IsRadioButton(Button)
+            && std::find(Visited.begin(), Visited.end(), Button) == Visited.end()) {
+            Button->MgmCheckButton::SetChecked(false);
+            Visited.push_back(Button);
+            Button->ClearGroup(Visited);
+        }
+    }
+}
+
+// MgmRadioButton::SetChecked
+void MgmRadioButton::SetChecked(bool Value)
+{
+    if (Value) {
+        MgmRadioButtonVector Visited;
+        Visited.push_back(this);
+        ClearGroup(Visited);
+    }
+    MgmCheckButton::SetChecked(Value);
+}

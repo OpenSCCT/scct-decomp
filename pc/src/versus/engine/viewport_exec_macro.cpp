@@ -1,0 +1,186 @@
+// Work item 0323: UViewport::ExecMacro (Versus RVA 0x10bb40), the "EXEC <file>"
+// handler reached from UViewport::Exec (0x10b3b0). Built /GL: Filename arrives
+// in ECX, Ar in EAX, this on the stack (ret 4).
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/name.h"
+#include "../core/memory_allocator.h"
+#include "../core/exec.h"
+#include "../core/core_globals.h"
+#include "../core/feedback_context.h"
+#include "../object/stock_class_objects.h"
+#include "../object/object.h"
+
+
+class FArray
+{
+public:
+    void* Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    INT Add(INT Count, INT ElementSize);                 // RVA 0x44e0
+    void Remove(INT Index, INT Count, INT ElementSize);
+};
+
+class FString
+{
+public:
+    TCHAR* Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    const TCHAR* operator*() const { return ArrayNum ? Data : L""; }
+};
+
+// UTextBuffer: UObject (0x2c) + FOutputDevice (0x2c) + Pos/Top + Text (0x34).
+class UTextBuffer : public UObject
+{
+public:
+    BYTE unk_28[0x2c - 0x28];
+    void* OutputVtbl;
+    INT Pos;
+    FString Text;
+};
+
+class UObjectArray : public FArray
+{
+public:
+    UObject*& operator()(INT i) { return ((UObject**)Data)[i]; }
+    INT AddItem(UObject* const& Item) { INT Index = Add(1, sizeof(UObject*)); (*this)(Index) = Item; return Index; }
+    INT RemoveItem(UObject* const& Item);              // RVA 0x10bd60
+};
+
+class UClass;
+class ULevel;
+class FFeedbackContext;
+class AActor { public: BYTE unk_0[0x1a4]; ULevel* XLevel; };
+
+extern UObject* GObjTransientPkg;                      // UObject::GObjTransientPkg, 0x10c925b4
+
+class UFactory;
+class UPackage;
+// UFactory::StaticImportObject (RVA 0x59c40, cdecl).
+UObject* StaticImportObject(ULevel* InLevel, UClass* Class, UObject* InOuter, FName Name, DWORD Flags,
+                            const TCHAR* Filename, UObject* Context, UFactory* Factory,
+                            const TCHAR* Parms, FFeedbackContext* Warn);
+inline UObject* GetTransientPackage() { return GObjTransientPkg; }
+template<class T> inline T* ImportObject(ULevel* InLevel, UObject* Outer, FName Name, DWORD Flags,
+                                         const TCHAR* Filename, UObject* Context = 0,
+                                         FFeedbackContext* Warn = GWarn)
+{
+    return (T*)StaticImportObject(InLevel, &UTextBuffer_PrivateStaticClass, Outer, Name, Flags, Filename, Context, 0, 0, Warn);
+}
+UBOOL ParseLine(const TCHAR** Stream, TCHAR* Result, INT MaxLen, UBOOL Exact = 0);  // RVA 0x127b0
+
+class UViewport : public UObject, public FOutputDevice, public FExec
+{
+public:
+    AActor* Actor;                                     // 0x30
+    UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar);
+    void ExecMacro(const TCHAR* Filename, FOutputDevice& Ar);
+};
+
+void UViewport::ExecMacro(const TCHAR* Filename, FOutputDevice& Ar)
+{
+    UTextBuffer* Text = ImportObject<UTextBuffer>(Actor->XLevel, GetTransientPackage(), NAME_None, 0, Filename);
+    if (Text)
+    {
+        ((UObjectArray&)GObjRoot).AddItem(Text);
+        TCHAR Temp[256];
+        const TCHAR* Data = *Text->Text;
+        while (ParseLine(&Data, Temp, 256))
+            Exec(Temp, Ar);
+        ((UObjectArray&)GObjRoot).RemoveItem(Text);
+        delete Text;
+    }
+    else
+        Ar.Logf(NAME_ExecWarning, L"Can't find file '%s'", Filename);
+}
+
+// ---- Stand-in bodies for LTCG callees (so the linker picks retail conventions) ----
+
+__declspec(noinline) UBOOL ParseLine(const TCHAR** Stream, TCHAR* Result, INT MaxLen, UBOOL Exact)
+{
+    UBOOL GotStream = 0;
+    UBOOL IsQuoted = 0;
+    UBOOL Ignore = 0;
+    *Result = 0;
+    while (**Stream != 0 && **Stream != 10 && **Stream != 13 && --MaxLen > 0) {
+        if (!IsQuoted && !Exact && (*Stream)[0] == '/' && (*Stream)[1] == '/')
+            Ignore = 1;
+        if (!IsQuoted && !Exact && **Stream == '|')
+            break;
+        IsQuoted = IsQuoted ^ (**Stream == 34);
+        GotStream = 1;
+        if (!Ignore)
+            *(Result++) = *((*Stream)++);
+        else
+            (*Stream)++;
+    }
+    if (Exact) {
+        if (**Stream == 13) (*Stream)++;
+        if (**Stream == 10) (*Stream)++;
+    } else {
+        while (**Stream == 10 || **Stream == 13 || **Stream == '|')
+            (*Stream)++;
+    }
+    *Result = 0;
+    return **Stream != 0 || GotStream;
+}
+
+__declspec(noinline) INT UObjectArray::RemoveItem(UObject* const& Item)
+{
+    INT OriginalNum = ArrayNum;
+    for (INT Index = 0; Index < ArrayNum; Index++)
+        if ((*this)(Index) == Item)
+            Remove(Index--, 1, sizeof(UObject*));
+    return OriginalNum - ArrayNum;
+}
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void*);
+// RVA 0x126c0 (Str in EAX, Result in EBX): stand-in body.
+__declspec(noinline) UBOOL ParseToken(const TCHAR *&Str, TCHAR *Result, INT MaxLen, UBOOL UseEscape)
+{
+    INT Len = 0;
+    while (*Str == ' ' || *Str == 9)
+        Str++;
+    if (*Str == '"') {
+        Str++;
+        while (*Str && *Str != '"' && (Len + 1) < MaxLen) {
+            TCHAR c = *Str++;
+            if (c == '\\' && UseEscape) {
+                c = *Str++;
+                if (!c)
+                    break;
+            }
+            if ((Len + 1) < MaxLen)
+                Result[Len++] = c;
+        }
+        if (*Str == '"')
+            Str++;
+    } else {
+        for (; *Str && *Str != ' ' && *Str != 9; Str++)
+            if ((Len + 1) < MaxLen)
+                Result[Len++] = *Str;
+    }
+    Result[Len] = 0;
+    return Len != 0;
+}
+
+// Scaffolding: the EXEC branch of UViewport::Exec (0x10b3b0), the retail caller.
+UBOOL Driver_10bb40(UViewport* V, const TCHAR* Cmd, FOutputDevice* Ar)
+{
+    Escape(&GWarn); Escape(&UObject::GObjRoot); Escape(&GObjTransientPkg); Escape(&GMalloc);
+    TCHAR Filename[1024];
+    if (ParseToken(Cmd, Filename, 1024, 0))
+        V->ExecMacro(Filename, *Ar);
+    return 1;
+}
+
+// Scaffolding: another Logf caller (GLog->Logf) so the linker sees retail-like call sites.
+extern FOutputDevice* GLogDevice;
+void Driver_Logf(const TCHAR* S, INT N)
+{
+    Escape(&GLogDevice);
+    GLogDevice->Logf(NAME_ExecWarning, S, N);
+}
