@@ -85,8 +85,8 @@ public:
 class UParticleEmitter : public UObject {
 public:
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
+    virtual void FreeParticles();
+    virtual void ResetEmitter();
     virtual void VirtualSlot25();
     virtual void VirtualSlot26();
     virtual void VirtualSlot27();

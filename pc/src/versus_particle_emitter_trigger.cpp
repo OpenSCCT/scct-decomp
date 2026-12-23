@@ -7,14 +7,14 @@
 void UParticleEmitter::execTrigger(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
-    if (unk_1e4_0)
-        unk_1e0_11 = !unk_1e0_11;
-    if (unk_1e4_1)
-        VirtualSlot24();
+    if (TriggerDisabled)
+        Disabled = !Disabled;
+    if (ResetOnTrigger)
+        ResetEmitter();
     FLOAT Alpha = appFrand();
-    unk_3e4 = (unk_320 - unk_324) * Alpha + unk_3e4 + unk_324;
-    if (unk_3e4) {
-        unk_1e4_3 = 0;
-        unk_1e4_4 = 0;
+    CurrentSpawnOnTrigger = (unk_320 - unk_324) * Alpha + CurrentSpawnOnTrigger + unk_324;
+    if (CurrentSpawnOnTrigger) {
+        Inactive = 0;
+        AllParticlesDead = 0;
     }
 }

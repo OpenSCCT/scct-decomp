@@ -7,18 +7,18 @@
 // A running total of the elements all emitters hold; the name is a placeholder.
 extern INT GUnnamedCount_c92414;
 
-// UParticleEmitter::VirtualSlot23
-// Takes the array's elements off the running total, frees the array and clears unk_3b0 and
-// unk_1e4_2.
-void UParticleEmitter::VirtualSlot23()
+// UParticleEmitter::FreeParticles
+// Takes the array's elements off the running total, frees the array and clears ActiveParticles and
+// Initialized.
+void UParticleEmitter::FreeParticles()
 {
-    GUnnamedCount_c92414 -= unk_3a4.ArrayNum;
-    unk_3a4.ArrayNum = 0;
-    if (unk_3a4.Data) {
-        GMalloc->Free(unk_3a4.Data);
-        unk_3a4.Data = 0;
+    GUnnamedCount_c92414 -= Particles.ArrayNum;
+    Particles.ArrayNum = 0;
+    if (Particles.Data) {
+        GMalloc->Free(Particles.Data);
+        Particles.Data = 0;
     }
-    unk_3b0 = 0;
-    unk_3a4.ArrayMax = 0;
-    unk_1e4_2 = 0;
+    ActiveParticles = 0;
+    Particles.ArrayMax = 0;
+    Initialized = 0;
 }

@@ -175,7 +175,7 @@ public:
 class UParticleEmitter : public UObject {
 public:
     virtual void Initialize(INT InMaxParticles);            // slot 22
-    virtual void VirtualSlot23();
+    virtual void FreeParticles();
     virtual void Reset();                                   // slot 24
     virtual void VirtualSlot25();
     virtual void HandleActorForce(AActor *Other, FLOAT DeltaTime);      // slot 26
