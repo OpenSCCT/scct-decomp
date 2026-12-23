@@ -370,15 +370,15 @@ struct FUbiPlayerInfo;
 
 class FUbiEvents0 {
 public:
-    virtual void LogonAnswered(BYTE Result, const ANSICHAR *Name, INT C, INT D, INT E, INT F, INT G,
-        INT H, INT Reason);
+    virtual void AccountInfoAnswered(BYTE Result, const ANSICHAR *Name, INT C, INT D, INT E, INT F,
+        INT G, INT H, INT Reason);
     virtual void ServerAddressAnswered(BYTE Result, const ANSICHAR *Address, INT Port, INT Reason);
-    virtual void ConnectAnswered(BYTE Result, INT Reason);
+    virtual void RouterLogonAnswered(BYTE Result, INT Reason);
     virtual void ServiceLogonAnswered(BYTE Result, INT Reason);
     virtual void VirtualSlot4(INT A, INT B);
     virtual void Disconnected();
     virtual void CreateAccountAnswered(BYTE Result, INT Reason);
-    virtual void ChangeAccountAnswered(BYTE Result, INT Reason);
+    virtual void AccountChangeAnswered(BYTE Result, INT Reason);
     virtual void MessageOfTheDay(BYTE Result, const ANSICHAR *Ubi, const ANSICHAR *Game,
         INT Reason);
     virtual ~FUbiEvents0();
@@ -407,7 +407,7 @@ class FUbiEvents8 {
 public:
     virtual void LobbyServiceAnswered(BYTE Result, INT Reason);
     virtual void LobbyClosed(INT LobbyId);
-    virtual void UnkFunc_10a76ae0();
+    virtual void LobbyServiceLost();
     virtual void CreateRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
     virtual void JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, INT LobbyId);
     virtual void JoinRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
@@ -479,84 +479,84 @@ class FUbiClientBase : public FUbiEvents0, public FUbiEvents4, public FUbiEvents
 public:
     FUbiClientBase();
     virtual ~FUbiClientBase();
-    INT UnkFunc_10b3c930();
-    INT UnkFunc_10b3c960();
-    INT UnkFunc_10b3c970(const ANSICHAR *Name);
-    INT UnkFunc_10b3c980(const ANSICHAR *Password, const ANSICHAR *Name, INT C, INT D, INT E);
-    BYTE UnkFunc_10b3ca80(const ANSICHAR *Game, INT B, INT C);
-    BYTE UnkFunc_10b3c9d0(INT A, INT B);
-    BYTE UnkFunc_10b3ca40();
-    BYTE UnkFunc_10b3cc60(const void *Columns);
-    INT UnkFunc_10b3cda0(const ANSICHAR *Game);
-    INT UnkFunc_10b3c9a0(const ANSICHAR *Language);
-    INT UnkFunc_10b3cab0(INT LobbyId);
-    INT UnkFunc_10b3cc00(INT A, INT B);
-    INT UnkFunc_10b3cb10(INT RoomId, INT LobbyId, INT Filter);
-    INT UnkFunc_10b3cb40(INT Query);
-    INT UnkFunc_10b3cb80(INT RoomId, INT LobbyId);
-    INT UnkFunc_10b3cbd0(INT RoomId, INT LobbyId, INT C, INT D, INT E, INT F);
-    INT UnkFunc_10b3cd30(INT Query, INT *Size);
-    INT UnkFunc_10b3cd40(INT Query, INT *Count);
-    INT UnkFunc_10b3cd50(INT Query, INT Row);
-    INT UnkFunc_10b3cd60(INT Query);
-    INT UnkFunc_10b3cd90(INT Query);
-    INT UnkFunc_10b3c900(INT Milliseconds, INT Limit);
-    INT UnkFunc_10b3c9b0(INT Milliseconds, INT Limit);
-    INT UnkFunc_10b3ca70(INT Milliseconds, INT Limit);
-    INT UnkFunc_10b3cac0(INT GroupId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Game,
+    INT CloseRouter();
+    INT RequestServerAddress();
+    INT RequestAccountInfo(const ANSICHAR *Name);
+    INT SendAccountChange(const ANSICHAR *Password, const ANSICHAR *Name, INT C, INT D, INT E);
+    BYTE OpenLobbies(const ANSICHAR *Game, INT B, INT C);
+    BYTE OpenFriends(INT A, INT B);
+    BYTE RequestBlackList();
+    BYTE OpenLadders(const void *Columns);
+    INT OpenAlgorithms(const ANSICHAR *Game);
+    INT RequestMessageOfTheDay(const ANSICHAR *Language);
+    INT ConfirmLobbyServer(INT LobbyId);
+    INT SendLobbyRequest0f(INT A, INT B);
+    INT RequestRoomInfo(INT RoomId, INT LobbyId, INT Filter);
+    INT OpenResults(INT Query);
+    INT SendMatchStarted(INT RoomId, INT LobbyId);
+    INT SendLobbyRequest21(INT RoomId, INT LobbyId, INT C, INT D, INT E, INT F);
+    INT GetLadderSize(INT Query, INT *Size);
+    INT GetLadderResultCount(INT Query, INT *Count);
+    INT SeekLadderResult(INT Query, INT Row);
+    INT NextLadderResult(INT Query);
+    INT DropLadderResults(INT Query);
+    INT TickAccounts(INT Milliseconds, INT Limit);
+    INT TickFriends(INT Milliseconds, INT Limit);
+    INT TickLobbies(INT Milliseconds, INT Limit);
+    INT SendCreateRoom(INT GroupId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Game,
                          INT Type, _WORD MaxPlayers, _WORD MaxVisitors, const void *Info,
                          INT InfoSize, INT K, INT L, const ANSICHAR *Password,
                          const ANSICHAR *Version, const ANSICHAR *GameVersion);
-    INT UnkFunc_10b3cae0(INT GroupId, INT LobbyId, const ANSICHAR *Password, INT Flags);
-    INT UnkFunc_10b3caf0(INT RoomId, INT LobbyId, const ANSICHAR *Password, INT D,
+    INT SendJoinLobby(INT GroupId, INT LobbyId, const ANSICHAR *Password, INT Flags);
+    INT SendJoinRoom(INT RoomId, INT LobbyId, const ANSICHAR *Password, INT D,
                          const ANSICHAR *GameVersion, INT Flags);
-    INT UnkFunc_10b3cb00(INT GroupId, INT LobbyId);
-    INT UnkFunc_10b3cb30(INT RoomId, INT LobbyId);
-    INT UnkFunc_10b3cb70();
-    INT UnkFunc_10b3cb90(INT RoomId, INT LobbyId);
-    INT UnkFunc_10b3cbc0(INT RoomId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Reason);
-    INT UnkFunc_10b3cbf0(INT RoomId, INT LobbyId);
-    INT UnkFunc_10b3cc30(const void *Info, INT InfoSize);
-    INT UnkFunc_10b3cc50(const ANSICHAR *Game);
-    INT UnkFunc_10b3cc80(INT Milliseconds, INT Limit);
-    INT UnkFunc_10b3cc90();
-    INT UnkFunc_10b3cca0(const ANSICHAR *Game, INT B, INT Ladder);
-    INT UnkFunc_10b3ccc0(const ANSICHAR **Names, INT Count);
-    INT UnkFunc_10b3cd20(const ANSICHAR **Columns, INT Count);
-    INT UnkFunc_10b3c940(const ANSICHAR *Name, const ANSICHAR *Password, const ANSICHAR *Version,
+    INT SendLeave(INT GroupId, INT LobbyId);
+    INT SendPlayersReady(INT RoomId, INT LobbyId);
+    INT CloseResults();
+    INT SendMatchFinished(INT RoomId, INT LobbyId);
+    INT SendKick(INT RoomId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Reason);
+    INT SendMatchConnected(INT RoomId, INT LobbyId);
+    INT SendPlayerInfo(const void *Info, INT InfoSize);
+    INT SendLobbyRequest6d(const ANSICHAR *Game);
+    INT TickLadders(INT Milliseconds, INT Limit);
+    INT SendLadderRequest();
+    INT AskLadder(const ANSICHAR *Game, INT B, INT Ladder);
+    INT AskPlayers(const ANSICHAR **Names, INT Count);
+    INT SetLadderFields(const ANSICHAR **Columns, INT Count);
+    INT SendLogon(const ANSICHAR *Name, const ANSICHAR *Password, const ANSICHAR *Version,
         INT D);
-    INT UnkFunc_10b3c950(const ANSICHAR *Name);
-    INT UnkFunc_10b3c990(const ANSICHAR *Version, const ANSICHAR *Name, const ANSICHAR *Password,
+    INT SendServiceLogon(const ANSICHAR *Name);
+    INT SendCreateAccount(const ANSICHAR *Version, const ANSICHAR *Name, const ANSICHAR *Password,
                          const ANSICHAR *D, const ANSICHAR *E, const ANSICHAR *F,
                              const ANSICHAR *G);
-    void UnkFunc_10b3c9c0();
-    INT UnkFunc_10b3c9e0(const ANSICHAR *Name, const ANSICHAR *B, INT C);
-    INT UnkFunc_10b3c9f0(const ANSICHAR *Name);
-    INT UnkFunc_10b3ca00(const ANSICHAR *Name);
-    INT UnkFunc_10b3ca20(const ANSICHAR *Name);
-    INT UnkFunc_10b3ca60(const ANSICHAR *Name, const void *Data, INT Size);
-    void UnkFunc_10b3caa0();
-    INT UnkFunc_10b3cb20(INT RoomId, INT LobbyId, INT C);
-    INT UnkFunc_10b3cb50(const ANSICHAR *Name, INT Field, INT Value);
-    BYTE UnkFunc_10b3cb60(INT RoomId, INT LobbyId);
-    INT UnkFunc_10b3cba0(INT RoomId, INT LobbyId, INT C, INT D, INT E, INT F, INT G,
+    void CloseFriends();
+    INT SendAddFriend(const ANSICHAR *Name, const ANSICHAR *B, INT C);
+    INT SendRemoveFriend(const ANSICHAR *Name);
+    INT SendIgnorePlayer(const ANSICHAR *Name);
+    INT SendUnignorePlayer(const ANSICHAR *Name);
+    INT SendInvitation(const ANSICHAR *Name, const void *Data, INT Size);
+    void CloseLobbies();
+    INT SendStartMatch(INT RoomId, INT LobbyId, INT C);
+    INT SetResult(const ANSICHAR *Name, INT Field, INT Value);
+    BYTE SendResultsToService(INT RoomId, INT LobbyId);
+    INT SendRoomChange(INT RoomId, INT LobbyId, INT C, INT D, INT E, INT F, INT G,
         const ANSICHAR *Password,
                          const void *Info, INT InfoSize, INT K, INT L);
-    INT UnkFunc_10b3cbe0(INT RoomId, INT LobbyId);
-    INT UnkFunc_10b3cc10(INT RoomId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Reason);
-    INT UnkFunc_10b3cc20(INT RoomId, INT LobbyId, const ANSICHAR *Name);
-    INT UnkFunc_10b3cc40(const ANSICHAR *Name);
-    void UnkFunc_10b3cc70();
-    INT UnkFunc_10b3ccb0(const ANSICHAR *Name, INT Count);
-    INT UnkFunc_10b3cce0(const ANSICHAR **Names, INT Count);
-    INT UnkFunc_10b3cd00(INT Rank, INT Count);
-    INT UnkFunc_10b3cd10(const ANSICHAR *Column, INT B);
-    void UnkFunc_10b3cdb0();
-    INT UnkFunc_10b3cdd0(INT A, void *Items, INT Count, void *Callback, void *Context, INT *Result);
+    INT SendLobbyRequest23(INT RoomId, INT LobbyId);
+    INT SendBan(INT RoomId, INT LobbyId, const ANSICHAR *Name, const ANSICHAR *Reason);
+    INT SendUnban(INT RoomId, INT LobbyId, const ANSICHAR *Name);
+    INT FindPlayer(const ANSICHAR *Name);
+    void CloseLadders();
+    INT AskLadderPlayer(const ANSICHAR *Name, INT Count);
+    INT AskPlayersInfo(const ANSICHAR **Names, INT Count);
+    INT AskLadderRange(INT Rank, INT Count);
+    INT SetLadderGroup(const ANSICHAR *Column, INT B);
+    void CloseAlgorithms();
+    INT CallAlgorithm(INT A, void *Items, INT Count, void *Callback, void *Context, INT *Result);
     INT ReadQueryInt(INT Query, const ANSICHAR *Column, INT *Value);
-    INT UnkFunc_10b3cd80(INT Query, const ANSICHAR *Column, ANSICHAR *Value);
-    INT UnkFunc_10b3cdc0(INT Milliseconds, INT Limit);
-    bool UnkFunc_10b3c910(const ANSICHAR *Address, _WORD Port);
+    INT GetLadderResultText(INT Query, const ANSICHAR *Column, ANSICHAR *Value);
+    INT TickAlgorithms(INT Milliseconds, INT Limit);
+    bool OpenRouter(const ANSICHAR *Address, _WORD Port);
 
     void *Implementation;          // 0x14
 };
@@ -607,11 +607,11 @@ public:
     virtual ~FUbiClient();
     void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 
-    void SetServerPassword(const ANSICHAR *Password);
+    void SetRoomName(const ANSICHAR *Name);
     void SetGamePassword(const ANSICHAR *Password);
     void ClearGamePassword();
     void RestoreGamePassword();
-    void GetServerPassword(ANSICHAR *Password);
+    void GetRoomName(ANSICHAR *Name);
     void GetSavedPassword(ANSICHAR *Password);
     void GetGamePassword(ANSICHAR *Password);
 
@@ -642,14 +642,14 @@ public:
     void AddStandingsRequest(INT Query, INT Attempt, INT C, INT Ladder);
     void AddCreateRoomRequest(INT Query);
     void Tick();
-    virtual void LogonAnswered(BYTE Result, const ANSICHAR *Name, INT C, INT D, INT E, INT F, INT G,
-        INT H, INT Reason);
+    virtual void AccountInfoAnswered(BYTE Result, const ANSICHAR *Name, INT C, INT D, INT E, INT F,
+        INT G, INT H, INT Reason);
     virtual void ServerAddressAnswered(BYTE Result, const ANSICHAR *Address, INT Port, INT Reason);
-    virtual void ConnectAnswered(BYTE Result, INT Reason);
+    virtual void RouterLogonAnswered(BYTE Result, INT Reason);
     virtual void ServiceLogonAnswered(BYTE Result, INT Reason);
     virtual void Disconnected();
     virtual void CreateAccountAnswered(BYTE Result, INT Reason);
-    virtual void ChangeAccountAnswered(BYTE Result, INT Reason);
+    virtual void AccountChangeAnswered(BYTE Result, INT Reason);
     virtual void MessageOfTheDay(BYTE Result, const ANSICHAR *Ubi, const ANSICHAR *Game,
         INT Reason);
     virtual void FriendServiceAnswered(BYTE Result, INT Reason);
@@ -661,7 +661,7 @@ public:
                               const ANSICHAR *Game);
     virtual void LobbyServiceAnswered(BYTE Result, INT Reason);
     virtual void LobbyClosed(INT LobbyId);
-    virtual void UnkFunc_10a76ae0();
+    virtual void LobbyServiceLost();
     virtual void CreateRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
     virtual void JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, INT LobbyId);
     virtual void JoinRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, INT LobbyId);
@@ -732,7 +732,7 @@ public:
     void NotifyOnLineEvent(INT Event);
     BYTE StartThread();
     void StopThread();
-    BYTE RequestMatchInfo(const ANSICHAR *Address, _WORD Port);
+    BYTE StartConnecting(const ANSICHAR *Address, _WORD Port);
     void StartWaitingMatch();
     void StartMatch();
     BYTE LoadServers(const TCHAR *UserName);
@@ -762,7 +762,7 @@ public:
         LadderTeam = Team;
     }
     UBOOL IsLoggedOff() { return LoginState == LOGIN_AtRouter; }
-    INT GetMode() { return LogonPurpose; }
+    INT GetLogonPurpose() { return LogonPurpose; }
     UBOOL IsConnecting() { return LoginState == LOGIN_ToRouter || LoginState == LOGIN_ToServer; }
 
     void NotifyMatchEvent(BYTE Event);
@@ -792,10 +792,10 @@ public:
             NextLobbies = &LobbiesB;
         }
     }
-    void StartLadderService()
+    void StartAlgorithms()
     {
         if (!bAlgorithmService)
-            bAlgorithmService = UnkFunc_10b3cda0(UBI_GAME_NAME) >= 0;
+            bAlgorithmService = OpenAlgorithms(UBI_GAME_NAME) >= 0;
     }
     INT GetLobbyGroup()
     {
@@ -804,7 +804,7 @@ public:
 
     BYTE bThreadRunning;                   // 0x3c
     BYTE bListChanged[UBILIST_Max];        // 0x3d: told to the script by the next Tick
-    ANSICHAR ServerPassword[0x21];         // 0x42
+    ANSICHAR RoomName[0x21];         // 0x42
     ANSICHAR GamePassword[0x11];           // 0x63
     ANSICHAR SavedPassword[0x11];          // 0x74
     BYTE unk_85[0x88 - 0x85];

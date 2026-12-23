@@ -8,15 +8,15 @@
 // The CD key library.
 int __stdcall UbiCdKeyValidate(void *Client, void *Game, const FAuthId *AuthId,
                                const ANSICHAR *Name, INT Version);
-int __stdcall UnkFunc_10b357c0(void *Client, void *Game, const FAuthId *AuthId);
-int __stdcall UnkFunc_10b357d0(void *Client, void *Game, const FAuthId *AuthId, INT State);
+int __stdcall UbiCdKeyDisconnect(void *Client, void *Game, const FAuthId *AuthId);
+int __stdcall UbiCdKeyAnswerState(void *Client, void *Game, const FAuthId *AuthId, INT State);
 
-void UnkFunc_10a708a0();
+void StopServerReport();
 
-// FUbiClient::SetServerPassword
-void FUbiClient::SetServerPassword(const ANSICHAR *Password)
+// FUbiClient::SetRoomName
+void FUbiClient::SetRoomName(const ANSICHAR *Name)
 {
-    strncpy(ServerPassword, Password, sizeof(ServerPassword));
+    strncpy(RoomName, Name, sizeof(RoomName));
 }
 
 // FUbiClient::SetGamePassword
@@ -54,10 +54,10 @@ void FUbiClient::GetGamePassword(ANSICHAR *Password)
 void FUbiClient::LeaveRoom()
 {
     bRoomLeft = 1;
-    UnkFunc_10b3cb00(Room.RoomId, Room.LobbyId);
+    SendLeave(Room.RoomId, Room.LobbyId);
     bRefillLobbies = 1;
     PreviousLobby = CurrentLobby;
-    UnkFunc_10b3cc50(UBI_GAME_NAME);
+    SendLobbyRequest6d(UBI_GAME_NAME);
 }
 
 // FUbiClient::CheckWaitingCDKeys
@@ -65,10 +65,10 @@ void FUbiClient::CheckWaitingCDKeys()
 {
     for (INT i = 0; i < Players.Num(); i++) {
         if (Players(i).AuthState == 2) {
-            UnkFunc_10b357c0(CDKeyClient, &CDKeyServer, &Players(i).AuthId);
+            UbiCdKeyDisconnect(CDKeyClient, &CDKeyServer, &Players(i).AuthId);
             Players(i).AuthState = 1;
         }
     }
-    UnkFunc_10b357c0(CDKeyClient, &CDKeyServer, &AuthId);
-    UnkFunc_10a708a0();
+    UbiCdKeyDisconnect(CDKeyClient, &CDKeyServer, &AuthId);
+    StopServerReport();
 }

@@ -5,30 +5,30 @@
 
 #define PACKET_PORT 8888
 
-int __cdecl UnkFunc_10bb9e20(int Port, int B, int C);
-void __cdecl UnkFunc_10bb9a80();
+int __cdecl AseStart(int Port, int B, int C);
+void __cdecl AseStop();
 
-FUbiClient *GSocketClient;               // 0x10c9224c
+FUbiClient *GReportedClient;             // 0x10c9224c
 
-// UnkFunc_10a70880: opens the socket for a client.
-void UnkFunc_10a70880(FUbiClient *Client)
+// StartServerReport: opens the socket for a client.
+void StartServerReport(FUbiClient *Client)
 {
-    GSocketClient = Client;
-    UnkFunc_10bb9e20(PACKET_PORT, 1, 0);
+    GReportedClient = Client;
+    AseStart(PACKET_PORT, 1, 0);
 }
 
-// UnkFunc_10a708a0: closes the socket.
-void UnkFunc_10a708a0()
+// StopServerReport: closes the socket.
+void StopServerReport()
 {
-    if (GSocketClient) {
-        GSocketClient = 0;
-        UnkFunc_10bb9a80();
+    if (GReportedClient) {
+        GReportedClient = 0;
+        AseStop();
     }
 }
 
 // Scaffolding for the link, not part of the unit.
 void Driver_Socket(FUbiClient **Clients)
 {
-    UnkFunc_10a70880(Clients[3]);
-    UnkFunc_10a708a0();
+    StartServerReport(Clients[3]);
+    StopServerReport();
 }

@@ -47,23 +47,23 @@ public:
     TArray<APlayerReplicationInfo *> PRIArray;     // 0x3ac
 };
 
-extern FUbiClient *GSocketClient;          // 0x10c9224c
+extern FUbiClient *GReportedClient;        // 0x10c9224c
 
 // AseReportPlayers: one line for each player.
 void AseReportPlayers()
 {
     DOUBLE Now = appSeconds();
-    for (INT i = 0; i < GSocketClient->Players.Num(); i++) {
+    for (INT i = 0; i < GReportedClient->Players.Num(); i++) {
         // The frame holds Ping before the other two texts, as it does when Ping is the shortest.
         // guess: 63. Any length from 61 to 63 gives the same bytes.
         ANSICHAR Ping[63];
         ANSICHAR Time[64];
         ANSICHAR Score[64];
         Ping[0] = 0;
-        const TCHAR *Name = GSocketClient->Players(i).Name;
-        if (GSocketClient->Players(i).Ping != UNKNOWN_PING)
-            sprintf(Ping, "%d", GSocketClient->Players(i).Ping);
-        DOUBLE Seconds = Now - GSocketClient->Players(i).JoinTime;
+        const TCHAR *Name = GReportedClient->Players(i).Name;
+        if (GReportedClient->Players(i).Ping != UNKNOWN_PING)
+            sprintf(Ping, "%d", GReportedClient->Players(i).Ping);
+        DOUBLE Seconds = Now - GReportedClient->Players(i).JoinTime;
         DOUBLE Hours = floor(Seconds * (1.0 / 3600.0));
         Seconds -= Hours * 3600.0;
         DOUBLE Minutes = floor(Seconds * (1.0 / 60.0));
@@ -74,11 +74,11 @@ void AseReportPlayers()
             sprintf(Time, "%02.0f:%02.0f", Minutes, Seconds);
         Score[0] = 0;
         const ANSICHAR *Team = 0;
-        if (GSocketClient->Owner->GameInfo) {
-            for (INT j = 0; j < GSocketClient->Owner->GameInfo->PRIArray.Num(); j++) {
-                if (appStricmp(*GSocketClient->Owner->GameInfo->PRIArray(j)->PlayerName, Name)
+        if (GReportedClient->Owner->GameInfo) {
+            for (INT j = 0; j < GReportedClient->Owner->GameInfo->PRIArray.Num(); j++) {
+                if (appStricmp(*GReportedClient->Owner->GameInfo->PRIArray(j)->PlayerName, Name)
                     == 0) {
-                    APlayerReplicationInfo *PRI = GSocketClient->Owner->GameInfo->PRIArray(j);
+                    APlayerReplicationInfo *PRI = GReportedClient->Owner->GameInfo->PRIArray(j);
                     if (PRI->bOnlySpectator)
                         Team = "Spectator";
                     else if (PRI->Team)

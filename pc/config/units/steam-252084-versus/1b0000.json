@@ -15,7 +15,7 @@
     },
     "match": {
       "bytes_sha256": "62cbba1b97deb1186bab1c943ed3f47337001f9562fa4e26d66a836839b64df4",
-      "inputs_sha256": "128a41572c60d913323f31623ea5597f4134cc08db1c62c97b0805366a75f3ca"
+      "inputs_sha256": "fc9fecb955f82b96be87e060259ad078ef8790ca1b8ed557cda1fad1a1f0afca"
     },
     "inputs": [
       "src/versus/game/player/views.cpp",
@@ -51,7 +51,6 @@
       "src/versus/math/coords_over_rotator_users.cpp",
       "src/versus/game/camera/debug_view.cpp",
       "src/versus/game/camera/layout.h",
-      "src/versus/game/camera/get_view.cpp",
       "src/versus/game/objects/actor_layout.h",
       "src/versus/math/coords_pivot_inverse.cpp",
       "src/versus/game/gadgets/weapon_laser.cpp",
@@ -59,8 +58,9 @@
       "src/versus/service/travel_globals.h",
       "src/versus/level/primitive.h",
       "src/versus/core/archive.h",
-      "src/versus/game/camera/controller_view.cpp",
-      "src/versus/game/camera/level.h"
+      "src/versus/game/camera/level.h",
+      "src/versus/game/camera/player_cam.cpp",
+      "src/versus/game/objects/objects_globals.h"
     ],
     "rebuilt_symbol": "?GetBaseView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/views_70l.obj src/versus/game/player/views.cpp",
@@ -84,11 +84,17 @@
       ],
       "stubs": [
         "??0FCheckResult@@QAE@MPAU0@@Z",
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??4FString@@QAEAAV0@ABV0@@Z",
         "??DFCoords@@QBE?AU0@ABU0@@Z",
         "??_0FCoords@@QAEAAU0@ABUFRotator@@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?AttachToActor@AProjector@@QAEXPAVAActor@@@Z",
+        "?CameraLoaded@@3PAKA",
+        "?CameraLoading@@3PAKA",
         "?Escape@@YAXPAX@Z",
+        "?FInterpConstantTo@@YAMMMMM@Z",
         "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
@@ -97,19 +103,23 @@
         "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3ABUFVector@@B",
         "?GMath_Zero@@3UFConstantVector@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GetBoneCoords@UMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?IsZero@FVector@@QBEKXZ",
+        "?LoadCameraParameters@ASPlayerCam@@QAEKH@Z",
         "?MatchRefBone@UMeshInstance@@QAEHVFName@@@Z",
         "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z",
         "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
         "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z",
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKPAU3@@Z",
         "?OrthoRotation@FCoords@@QBE?AUFRotator@@XZ",
         "?PrivateStaticClass@AController@@2VUClass@@A",
         "?PrivateStaticClass@APawn@@2VUClass@@A",
         "?SafeNormalInPlace@FVector@@QAE?AU1@XZ",
         "?SetDrawScale3D@AActor@@QAEXUFVector@@@Z",
         "?SetDrawScale@AActor@@QAEXM@Z",
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z",
         "?SmoothAngle@ASPlayerCam@@QAEHHHMM@Z",
         "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
@@ -139,7 +149,7 @@
       "symbols": {
         "?SetViewTarget@APlayerController@@QAEXPAVAActor@@@Z": 268441104,
         "?GetDebugView@ASPlayerCam@@QAEXKAAUFVector@@AAUFRotator@@K@Z": 268441392,
-        "?GetView@ASPlayerCam@@QAEXAAUFVector@@AAUFRotator@@@Z": 268441872
+        "?GetView@ASPlayerCam@@QAEXAAUFVector@@AAUFRotator@@@Z": 268443600
       }
     },
     "ltcg_context": [
@@ -272,32 +282,6 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/debug_view_ctx.obj src/versus/game/camera/debug_view.cpp"
       },
       {
-        "id": "ctx-game-camera-get-view",
-        "inputs": [
-          "src/versus/game/camera/get_view.cpp",
-          "src/versus/game/objects/actor_layout.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/math/core_math.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/get_view_ctx.obj src/versus/game/camera/get_view.cpp"
-      },
-      {
         "id": "ctx-math-coords-pivot-inverse",
         "inputs": [
           "src/versus/math/coords_pivot_inverse.cpp",
@@ -342,9 +326,9 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/weapon_laser_ctx.obj src/versus/game/gadgets/weapon_laser.cpp"
       },
       {
-        "id": "ctx-game-camera-controller-view",
+        "id": "ctx-game-camera-player-cam",
         "inputs": [
-          "src/versus/game/camera/controller_view.cpp",
+          "src/versus/game/camera/player_cam.cpp",
           "src/versus/game/camera/level.h",
           "src/versus/game/objects/actor_layout.h",
           "src/versus/build.h",
@@ -364,9 +348,10 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/array_insert.h",
           "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
+          "src/versus/actor/actor_types.h",
+          "src/versus/game/objects/objects_globals.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/controller_view_ctx.obj src/versus/game/camera/controller_view.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/player_cam_ctx.obj src/versus/game/camera/player_cam.cpp"
       }
     ]
   },
@@ -386,7 +371,7 @@
     },
     "match": {
       "bytes_sha256": "878c053cfdc910215accc609745deed9f23e5f34d8c791607d12dd3a5b4017eb",
-      "inputs_sha256": "3af5f64782751d03338be9183897bd47a97a635594d65b644abde89427270cbb"
+      "inputs_sha256": "41bd326538650179064d50a73ec17d39d8a6cc45312fd4ae44290aeb7b4ab37e"
     },
     "inputs": [
       "src/versus/game/player/approach_view.cpp",
@@ -423,7 +408,6 @@
       "src/versus/math/coords_over_rotator_users.cpp",
       "src/versus/game/camera/debug_view.cpp",
       "src/versus/game/camera/layout.h",
-      "src/versus/game/camera/get_view.cpp",
       "src/versus/game/objects/actor_layout.h",
       "src/versus/math/coords_pivot_inverse.cpp",
       "src/versus/game/gadgets/weapon_laser.cpp",
@@ -431,8 +415,9 @@
       "src/versus/service/travel_globals.h",
       "src/versus/level/primitive.h",
       "src/versus/core/archive.h",
-      "src/versus/game/camera/controller_view.cpp",
-      "src/versus/game/camera/level.h"
+      "src/versus/game/camera/level.h",
+      "src/versus/game/camera/player_cam.cpp",
+      "src/versus/game/objects/objects_globals.h"
     ],
     "rebuilt_symbol": "?GetApproachCamView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/approach_view_70l.obj src/versus/game/player/approach_view.cpp",
@@ -492,11 +477,17 @@
       ],
       "stubs": [
         "??0FCheckResult@@QAE@MPAU0@@Z",
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??4FString@@QAEAAV0@ABV0@@Z",
         "??DFCoords@@QBE?AU0@ABU0@@Z",
         "??_0FCoords@@QAEAAU0@ABUFRotator@@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?AttachToActor@AProjector@@QAEXPAVAActor@@@Z",
+        "?CameraLoaded@@3PAKA",
+        "?CameraLoading@@3PAKA",
         "?Escape@@YAXPAX@Z",
+        "?FInterpConstantTo@@YAMMMMM@Z",
         "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
@@ -505,19 +496,23 @@
         "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3ABUFVector@@B",
         "?GMath_Zero@@3UFConstantVector@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GetBoneCoords@UMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?IsZero@FVector@@QBEKXZ",
+        "?LoadCameraParameters@ASPlayerCam@@QAEKH@Z",
         "?MatchRefBone@UMeshInstance@@QAEHVFName@@@Z",
         "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z",
         "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
         "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z",
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKPAU3@@Z",
         "?OrthoRotation@FCoords@@QBE?AUFRotator@@XZ",
         "?PrivateStaticClass@AController@@2VUClass@@A",
         "?PrivateStaticClass@APawn@@2VUClass@@A",
         "?SafeNormalInPlace@FVector@@QAE?AU1@XZ",
         "?SetDrawScale3D@AActor@@QAEXUFVector@@@Z",
         "?SetDrawScale@AActor@@QAEXM@Z",
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z",
         "?SmoothAngle@ASPlayerCam@@QAEHHHMM@Z",
         "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
@@ -612,13 +607,13 @@
       "symbols": {
         "?SetViewTarget@APlayerController@@QAEXPAVAActor@@@Z": 268440736,
         "__real@4622f8e0": 268443652,
-        "__ftol2": 268442686,
-        "?GMath@@3UFGlobalMath@@A": 268442665,
+        "__ftol2": 268443446,
+        "?GMath@@3UFGlobalMath@@A": 268443423,
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268440832,
         "__real@41f00000": 268443664,
         "__real@44fa0000": 268443676,
         "__real@00000000": 268443648,
-        "?SafeNormal@FVector@@QBE?AU1@XZ": 268441568,
+        "?SafeNormal@FVector@@QBE?AU1@XZ": 268441504,
         "__real@42a00000": 268443672,
         "?eventChangeState@ASPlayerController@@QAEXVFName@@0K@Z": 268440672,
         "?GetBaseView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z": 268440416
@@ -793,32 +788,6 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/debug_view_ctx.obj src/versus/game/camera/debug_view.cpp"
       },
       {
-        "id": "ctx-game-camera-get-view",
-        "inputs": [
-          "src/versus/game/camera/get_view.cpp",
-          "src/versus/game/objects/actor_layout.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/math/core_math.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/get_view_ctx.obj src/versus/game/camera/get_view.cpp"
-      },
-      {
         "id": "ctx-math-coords-pivot-inverse",
         "inputs": [
           "src/versus/math/coords_pivot_inverse.cpp",
@@ -863,9 +832,9 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/weapon_laser_ctx.obj src/versus/game/gadgets/weapon_laser.cpp"
       },
       {
-        "id": "ctx-game-camera-controller-view",
+        "id": "ctx-game-camera-player-cam",
         "inputs": [
-          "src/versus/game/camera/controller_view.cpp",
+          "src/versus/game/camera/player_cam.cpp",
           "src/versus/game/camera/level.h",
           "src/versus/game/objects/actor_layout.h",
           "src/versus/build.h",
@@ -885,9 +854,10 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/array_insert.h",
           "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
+          "src/versus/actor/actor_types.h",
+          "src/versus/game/objects/objects_globals.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/controller_view_ctx.obj src/versus/game/camera/controller_view.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/player_cam_ctx.obj src/versus/game/camera/player_cam.cpp"
       }
     ]
   },
@@ -907,7 +877,7 @@
     },
     "match": {
       "bytes_sha256": "850f3bfe8662bad8cc790560c97595f44a140142d02edb530c5839a8da736ae8",
-      "inputs_sha256": "1f992df3a3f86c1200e84cc1996e7db1c2571dc5f5ad81a1984899784ff5f1bb"
+      "inputs_sha256": "87741f902f5529a3189275fca3ad872dec6449fb2c22e7790d44ac33e5ebea56"
     },
     "inputs": [
       "src/versus/game/player/views.cpp",
@@ -943,7 +913,6 @@
       "src/versus/math/coords_over_rotator_users.cpp",
       "src/versus/game/camera/debug_view.cpp",
       "src/versus/game/camera/layout.h",
-      "src/versus/game/camera/get_view.cpp",
       "src/versus/game/objects/actor_layout.h",
       "src/versus/math/coords_pivot_inverse.cpp",
       "src/versus/game/gadgets/weapon_laser.cpp",
@@ -951,8 +920,9 @@
       "src/versus/service/travel_globals.h",
       "src/versus/level/primitive.h",
       "src/versus/core/archive.h",
-      "src/versus/game/camera/controller_view.cpp",
-      "src/versus/game/camera/level.h"
+      "src/versus/game/camera/level.h",
+      "src/versus/game/camera/player_cam.cpp",
+      "src/versus/game/objects/objects_globals.h"
     ],
     "rebuilt_symbol": "?GetUsedCamView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/views_70l.obj src/versus/game/player/views.cpp",
@@ -992,11 +962,17 @@
       ],
       "stubs": [
         "??0FCheckResult@@QAE@MPAU0@@Z",
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??4FString@@QAEAAV0@ABV0@@Z",
         "??DFCoords@@QBE?AU0@ABU0@@Z",
         "??_0FCoords@@QAEAAU0@ABUFRotator@@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?AttachToActor@AProjector@@QAEXPAVAActor@@@Z",
+        "?CameraLoaded@@3PAKA",
+        "?CameraLoading@@3PAKA",
         "?Escape@@YAXPAX@Z",
+        "?FInterpConstantTo@@YAMMMMM@Z",
         "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
@@ -1005,19 +981,23 @@
         "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3ABUFVector@@B",
         "?GMath_Zero@@3UFConstantVector@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GetBoneCoords@UMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?IsZero@FVector@@QBEKXZ",
+        "?LoadCameraParameters@ASPlayerCam@@QAEKH@Z",
         "?MatchRefBone@UMeshInstance@@QAEHVFName@@@Z",
         "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z",
         "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
         "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z",
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKPAU3@@Z",
         "?OrthoRotation@FCoords@@QBE?AUFRotator@@XZ",
         "?PrivateStaticClass@AController@@2VUClass@@A",
         "?PrivateStaticClass@APawn@@2VUClass@@A",
         "?SafeNormalInPlace@FVector@@QAE?AU1@XZ",
         "?SetDrawScale3D@AActor@@QAEXUFVector@@@Z",
         "?SetDrawScale@AActor@@QAEXM@Z",
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z",
         "?SmoothAngle@ASPlayerCam@@QAEHHHMM@Z",
         "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
@@ -1106,11 +1086,11 @@
       ],
       "symbols": {
         "?SetViewTarget@APlayerController@@QAEXPAVAActor@@@Z": 268441104,
-        "__ftol2": 268442942,
-        "?GMath@@3UFGlobalMath@@A": 268442921,
+        "__ftol2": 268443702,
+        "?GMath@@3UFGlobalMath@@A": 268443679,
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268441200,
-        "__real@40400000": 268443664,
-        "__real@40a00000": 268443660,
+        "__real@40400000": 268447760,
+        "__real@40a00000": 268447756,
         "?GetBaseView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z": 268439552
       },
       "constants": {
@@ -1248,32 +1228,6 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/debug_view_ctx.obj src/versus/game/camera/debug_view.cpp"
       },
       {
-        "id": "ctx-game-camera-get-view",
-        "inputs": [
-          "src/versus/game/camera/get_view.cpp",
-          "src/versus/game/objects/actor_layout.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/math/core_math.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/get_view_ctx.obj src/versus/game/camera/get_view.cpp"
-      },
-      {
         "id": "ctx-math-coords-pivot-inverse",
         "inputs": [
           "src/versus/math/coords_pivot_inverse.cpp",
@@ -1318,9 +1272,9 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/weapon_laser_ctx.obj src/versus/game/gadgets/weapon_laser.cpp"
       },
       {
-        "id": "ctx-game-camera-controller-view",
+        "id": "ctx-game-camera-player-cam",
         "inputs": [
-          "src/versus/game/camera/controller_view.cpp",
+          "src/versus/game/camera/player_cam.cpp",
           "src/versus/game/camera/level.h",
           "src/versus/game/objects/actor_layout.h",
           "src/versus/build.h",
@@ -1340,9 +1294,10 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/array_insert.h",
           "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
+          "src/versus/actor/actor_types.h",
+          "src/versus/game/objects/objects_globals.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/controller_view_ctx.obj src/versus/game/camera/controller_view.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/player_cam_ctx.obj src/versus/game/camera/player_cam.cpp"
       }
     ]
   },
@@ -1362,7 +1317,7 @@
     },
     "match": {
       "bytes_sha256": "f7d18fc3c4e754585fbd300875eb7a2b7481b1f4001ae630e3ca7d832e714b9e",
-      "inputs_sha256": "4e1c0b1115bdc95400a5b7d5456bb6b7708d106c1dffe7549a333fd86215499f"
+      "inputs_sha256": "e7bcd7c55a535f476836a70fc6f3b54d9c72753787d4035fb3fc9cbb3c191fa6"
     },
     "inputs": [
       "src/versus/game/player/views.cpp",
@@ -1398,7 +1353,6 @@
       "src/versus/math/coords_over_rotator_users.cpp",
       "src/versus/game/camera/debug_view.cpp",
       "src/versus/game/camera/layout.h",
-      "src/versus/game/camera/get_view.cpp",
       "src/versus/game/objects/actor_layout.h",
       "src/versus/math/coords_pivot_inverse.cpp",
       "src/versus/game/gadgets/weapon_laser.cpp",
@@ -1406,8 +1360,9 @@
       "src/versus/service/travel_globals.h",
       "src/versus/level/primitive.h",
       "src/versus/core/archive.h",
-      "src/versus/game/camera/controller_view.cpp",
-      "src/versus/game/camera/level.h"
+      "src/versus/game/camera/level.h",
+      "src/versus/game/camera/player_cam.cpp",
+      "src/versus/game/objects/objects_globals.h"
     ],
     "rebuilt_symbol": "?GetMiradorView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/views_70l.obj src/versus/game/player/views.cpp",
@@ -1435,11 +1390,17 @@
       ],
       "stubs": [
         "??0FCheckResult@@QAE@MPAU0@@Z",
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??4FString@@QAEAAV0@ABV0@@Z",
         "??DFCoords@@QBE?AU0@ABU0@@Z",
         "??_0FCoords@@QAEAAU0@ABUFRotator@@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?AttachToActor@AProjector@@QAEXPAVAActor@@@Z",
+        "?CameraLoaded@@3PAKA",
+        "?CameraLoading@@3PAKA",
         "?Escape@@YAXPAX@Z",
+        "?FInterpConstantTo@@YAMMMMM@Z",
         "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
@@ -1448,19 +1409,23 @@
         "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3ABUFVector@@B",
         "?GMath_Zero@@3UFConstantVector@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GetBoneCoords@UMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?IsZero@FVector@@QBEKXZ",
+        "?LoadCameraParameters@ASPlayerCam@@QAEKH@Z",
         "?MatchRefBone@UMeshInstance@@QAEHVFName@@@Z",
         "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z",
         "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
         "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z",
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKPAU3@@Z",
         "?OrthoRotation@FCoords@@QBE?AUFRotator@@XZ",
         "?PrivateStaticClass@AController@@2VUClass@@A",
         "?PrivateStaticClass@APawn@@2VUClass@@A",
         "?SafeNormalInPlace@FVector@@QAE?AU1@XZ",
         "?SetDrawScale3D@AActor@@QAEXUFVector@@@Z",
         "?SetDrawScale@AActor@@QAEXM@Z",
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z",
         "?SmoothAngle@ASPlayerCam@@QAEHHHMM@Z",
         "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
@@ -1494,7 +1459,7 @@
       ],
       "symbols": {
         "?SetViewTarget@APlayerController@@QAEXPAVAActor@@@Z": 268441104,
-        "?GMath@@3UFGlobalMath@@A": 268442921,
+        "?GMath@@3UFGlobalMath@@A": 268443679,
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268441200,
         "?GetBaseView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z": 268439552
       }
@@ -1629,32 +1594,6 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/debug_view_ctx.obj src/versus/game/camera/debug_view.cpp"
       },
       {
-        "id": "ctx-game-camera-get-view",
-        "inputs": [
-          "src/versus/game/camera/get_view.cpp",
-          "src/versus/game/objects/actor_layout.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/math/core_math.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/get_view_ctx.obj src/versus/game/camera/get_view.cpp"
-      },
-      {
         "id": "ctx-math-coords-pivot-inverse",
         "inputs": [
           "src/versus/math/coords_pivot_inverse.cpp",
@@ -1699,9 +1638,9 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/weapon_laser_ctx.obj src/versus/game/gadgets/weapon_laser.cpp"
       },
       {
-        "id": "ctx-game-camera-controller-view",
+        "id": "ctx-game-camera-player-cam",
         "inputs": [
-          "src/versus/game/camera/controller_view.cpp",
+          "src/versus/game/camera/player_cam.cpp",
           "src/versus/game/camera/level.h",
           "src/versus/game/objects/actor_layout.h",
           "src/versus/build.h",
@@ -1721,9 +1660,10 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/array_insert.h",
           "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
+          "src/versus/actor/actor_types.h",
+          "src/versus/game/objects/objects_globals.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/controller_view_ctx.obj src/versus/game/camera/controller_view.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/player_cam_ctx.obj src/versus/game/camera/player_cam.cpp"
       }
     ]
   },
@@ -1743,7 +1683,7 @@
     },
     "match": {
       "bytes_sha256": "e5dc768e64abb99d1ac31f8d48a797ef354e0b158da6259e39b76e8859b983af",
-      "inputs_sha256": "5929fcebc162ec002d367c52219a47182ea0021b618c21d819649b51f39b3aa0"
+      "inputs_sha256": "01cdc35b44193480c110418a0e2f4870d96ea62028cdd61f7053c42249b84a1a"
     },
     "inputs": [
       "src/versus/game/player/views.cpp",
@@ -1779,7 +1719,6 @@
       "src/versus/math/coords_over_rotator_users.cpp",
       "src/versus/game/camera/debug_view.cpp",
       "src/versus/game/camera/layout.h",
-      "src/versus/game/camera/get_view.cpp",
       "src/versus/game/objects/actor_layout.h",
       "src/versus/math/coords_pivot_inverse.cpp",
       "src/versus/game/gadgets/weapon_laser.cpp",
@@ -1787,8 +1726,9 @@
       "src/versus/service/travel_globals.h",
       "src/versus/level/primitive.h",
       "src/versus/core/archive.h",
-      "src/versus/game/camera/controller_view.cpp",
-      "src/versus/game/camera/level.h"
+      "src/versus/game/camera/level.h",
+      "src/versus/game/camera/player_cam.cpp",
+      "src/versus/game/objects/objects_globals.h"
     ],
     "rebuilt_symbol": "?GetSpectatorView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z",
     "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/views_70l.obj src/versus/game/player/views.cpp",
@@ -1804,11 +1744,17 @@
       ],
       "stubs": [
         "??0FCheckResult@@QAE@MPAU0@@Z",
+        "??0FString@@QAE@PBG@Z",
+        "??1FString@@QAE@XZ",
+        "??4FString@@QAEAAV0@ABV0@@Z",
         "??DFCoords@@QBE?AU0@ABU0@@Z",
         "??_0FCoords@@QAEAAU0@ABUFRotator@@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?AttachToActor@AProjector@@QAEXPAVAActor@@@Z",
+        "?CameraLoaded@@3PAKA",
+        "?CameraLoading@@3PAKA",
         "?Escape@@YAXPAX@Z",
+        "?FInterpConstantTo@@YAMMMMM@Z",
         "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FindLocalPlayerController@ALevelInfo@@QAEXXZ",
@@ -1817,19 +1763,23 @@
         "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3ABUFVector@@B",
         "?GMath_Zero@@3UFConstantVector@@A",
+        "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GetBoneCoords@UMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
         "?IsZero@FVector@@QBEKXZ",
+        "?LoadCameraParameters@ASPlayerCam@@QAEKH@Z",
         "?MatchRefBone@UMeshInstance@@QAEHVFName@@@Z",
         "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z",
         "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
         "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z",
+        "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKPAU3@@Z",
         "?OrthoRotation@FCoords@@QBE?AUFRotator@@XZ",
         "?PrivateStaticClass@AController@@2VUClass@@A",
         "?PrivateStaticClass@APawn@@2VUClass@@A",
         "?SafeNormalInPlace@FVector@@QAE?AU1@XZ",
         "?SetDrawScale3D@AActor@@QAEXUFVector@@@Z",
         "?SetDrawScale@AActor@@QAEXM@Z",
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z",
         "?SmoothAngle@ASPlayerCam@@QAEHHHMM@Z",
         "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
@@ -1980,32 +1930,6 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/debug_view_ctx.obj src/versus/game/camera/debug_view.cpp"
       },
       {
-        "id": "ctx-game-camera-get-view",
-        "inputs": [
-          "src/versus/game/camera/get_view.cpp",
-          "src/versus/game/objects/actor_layout.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/math/core_math.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/get_view_ctx.obj src/versus/game/camera/get_view.cpp"
-      },
-      {
         "id": "ctx-math-coords-pivot-inverse",
         "inputs": [
           "src/versus/math/coords_pivot_inverse.cpp",
@@ -2050,9 +1974,9 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/weapon_laser_ctx.obj src/versus/game/gadgets/weapon_laser.cpp"
       },
       {
-        "id": "ctx-game-camera-controller-view",
+        "id": "ctx-game-camera-player-cam",
         "inputs": [
-          "src/versus/game/camera/controller_view.cpp",
+          "src/versus/game/camera/player_cam.cpp",
           "src/versus/game/camera/level.h",
           "src/versus/game/objects/actor_layout.h",
           "src/versus/build.h",
@@ -2072,9 +1996,10 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/array_insert.h",
           "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
+          "src/versus/actor/actor_types.h",
+          "src/versus/game/objects/objects_globals.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/controller_view_ctx.obj src/versus/game/camera/controller_view.cpp"
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/player_cam_ctx.obj src/versus/game/camera/player_cam.cpp"
       }
     ]
   },
@@ -2482,7 +2407,6 @@
       "src/versus/actor/controller_line_of_sight_link.cpp",
       "src/versus/actor/controller_layout.h",
       "src/versus/math/vector_users.cpp",
-      "src/versus/game/player/hear_players.cpp",
       "src/versus/game/player/format_bytes_link.cpp",
       "src/versus/core/text.h",
       "src/versus/core/config_cache.h",
@@ -2799,29 +2723,29 @@
       "symbols": {
         "__ehhandler$?Tick@ASPlayerController@@UAEKMW4ELevelTick@@@Z": 268445408,
         "__real@3fc999999999999a": 268447864,
-        "?UpdatePlayersHeard@ASPlayerController@@QAEXXZ": 268443936,
+        "?UpdatePlayersHeard@ASPlayerController@@QAEXXZ": 268440560,
         "?_lan_mode@@3HA": 268445271,
-        "?Cast@?$@VUNetConnection@@@@YAPAVUNetConnection@@PAVUObject@@@Z": 268440592,
+        "?Cast@?$@VUNetConnection@@@@YAPAVUNetConnection@@PAVUObject@@@Z": 268441120,
         "??0FString@@QAE@ABV0@@Z": 268445249,
         "?FormatBytes@ASPlayerController@@QAE?AVFString@@PBXH@Z": 268444464,
         "??4FString@@QAEAAV0@ABV0@@Z": 268445253,
         "??1FString@@QAE@XZ": 268445252,
-        "?eventPunkBusterCheckPlayer@ASPlayerController@@QAEXABVFString@@@Z": 268440640,
-        "?UpdateTimers@AActor@@QAEXM@Z": 268442144,
+        "?eventPunkBusterCheckPlayer@ASPlayerController@@QAEXABVFString@@@Z": 268441168,
+        "?UpdateTimers@AActor@@QAEXM@Z": 268442672,
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268445256,
         "?GTravelNotifyObject@@3PAVUTravelNotify@@A": 268445264,
-        "?eventInfoEventLAN@UTravelNotify@@QAEXE@Z": 268440880,
+        "?eventInfoEventLAN@UTravelNotify@@QAEXE@Z": 268441408,
         "?GTravelKey2@@3HA": 268445262,
         "?GTravelKey1@@3HA": 268445261,
-        "?eventtravelFinished@ASPlayerController@@QAEXHH@Z": 268440784,
+        "?eventtravelFinished@ASPlayerController@@QAEXHH@Z": 268441312,
         "?GGlobalContext@@3PAUFGlobalContext@@A": 268445257,
         "?GTravelListener@@3PAVFTravelListener@@A": 268445263,
-        "?eventPlayerAreReady@ASPlayerController@@QAEXPAV1@@Z": 268440832,
-        "?eventPlayerTick@APlayerController@@QAEXM@Z": 268442352,
+        "?eventPlayerAreReady@ASPlayerController@@QAEXPAV1@@Z": 268441360,
+        "?eventPlayerTick@APlayerController@@QAEXM@Z": 268442880,
         "__real@00000000": 268447824,
         "__real@3e4ccccd": 268447860,
-        "?ShowSelf@AController@@QAEXXZ": 268441072,
-        "?ActionsWereSent@ASBasePawn@@QAEXXZ": 268440928
+        "?ShowSelf@AController@@QAEXXZ": 268441600,
+        "?ActionsWereSent@ASBasePawn@@QAEXXZ": 268441456
       },
       "constants": {
         "__real@3fc999999999999a": 8,
@@ -2924,36 +2848,6 @@
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/vector_users_ctx.obj src/versus/math/vector_users.cpp"
       },
       {
-        "id": "ctx-game-player-hear-players",
-        "inputs": [
-          "src/versus/game/player/hear_players.cpp",
-          "src/versus/math/core_math.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/game/player/tick_layout.h",
-          "src/versus/actor/actor_tick_layout.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/array_add_item.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h",
-          "src/versus/engine/url.h",
-          "src/versus/engine/travel_type.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/hear_players_ctx.obj src/versus/game/player/hear_players.cpp"
-      },
-      {
         "id": "ctx-game-player-format-bytes-link",
         "inputs": [
           "src/versus/game/player/format_bytes_link.cpp",
@@ -2995,7 +2889,7 @@
     },
     "match": {
       "bytes_sha256": "ab6a31afff936870ce1c59384529aef4394a4c59bc0c09b53a832c63854cf8ac",
-      "inputs_sha256": "2158964821c1f8579a2a5c5ac079d3d14d09f7672a91e99c0f7a3bad9edf8b53"
+      "inputs_sha256": "13f1282321586e2678378333e66e84502ab90253a406c6db80ffea5342f41f6c"
     }
   },
   {
@@ -3735,17 +3629,17 @@
     "offset": 1774016,
     "size": 524,
     "inputs": [
-      "src/versus/game/player/hear_players.cpp",
-      "src/versus/math/core_math.h",
-      "src/versus/build.h",
-      "src/unreal_types.h",
+      "src/versus/game/player/splayer_controller.cpp",
       "src/versus/game/player/tick_layout.h",
       "src/versus/actor/actor_tick_layout.h",
+      "src/versus/build.h",
+      "src/unreal_types.h",
       "src/versus/object/field_hash.h",
       "src/versus/core/name.h",
       "src/versus/object/hardcoded_names.inl",
       "src/versus/object/class_flags.h",
       "src/versus/object/property_globals.h",
+      "src/versus/math/core_math.h",
       "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
@@ -3758,11 +3652,14 @@
       "src/versus/core/array_remove.h",
       "src/versus/actor/actor_types.h",
       "src/versus/engine/url.h",
-      "src/versus/engine/travel_type.h"
+      "src/versus/engine/travel_type.h",
+      "src/versus/service/travel_globals.h",
+      "src/versus/service/travel_classes.h",
+      "src/versus/net/network_notify.h"
     ],
     "rebuilt_symbol": "?UpdatePlayersHeard@ASPlayerController@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/hear_players_70l.obj src/versus/game/player/hear_players.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/splayer_controller_70l.obj src/versus/game/player/splayer_controller.cpp",
     "identification": "ASPlayerController member the controller's tick calls while its pawn lies on the ground: starts and ends HearPC with the players of the other side near it. Members from the script class SBase.SPlayerController; function name invented.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
@@ -3775,7 +3672,28 @@
         "?Driver_HearPlayers@@YAXPAVASPlayerController@@@Z"
       ],
       "stubs": [
+        "??0FString@@QAE@ABV0@@Z",
+        "??1FString@@QAE@XZ",
+        "??4FString@@QAEAAV0@ABV0@@Z",
+        "?ActionsWereSent@ASBasePawn@@QAEXXZ",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "?FormatBytes@ASPlayerController@@QAE?AVFString@@PBXH@Z",
+        "?GGlobalContext@@3PAUFGlobalContext@@A",
+        "?GTravelKey1@@3HA",
+        "?GTravelKey2@@3HA",
+        "?GTravelListener@@3PAVFTravelListener@@A",
+        "?GTravelNotifyObject@@3PAVUTravelNotify@@A",
+        "?PrivateStaticClass@UNetConnection@@2VUClass@@A",
+        "?ShowSelf@AController@@QAEXXZ",
+        "?UpdateTimers@AActor@@QAEXM@Z",
+        "?_lan_mode@@3HA",
+        "?eventInfoEventLAN@UTravelNotify@@QAEXE@Z",
+        "?eventInitInputSystem@APlayerController@@QAEXXZ",
+        "?eventPlayerAreReady@ASPlayerController@@QAEXPAV1@@Z",
+        "?eventPlayerTick@APlayerController@@QAEXM@Z",
+        "?eventPunkBusterCheckPlayer@ASPlayerController@@QAEXABVFString@@@Z",
+        "?eventSendActions@ASBasePawn@@QAEXXZ",
+        "?eventtravelFinished@ASPlayerController@@QAEXHH@Z",
         "__fltused"
       ],
       "rebuilt_offset": 1024,
@@ -3793,7 +3711,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440096
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440100
       }
     },
     "recipe_evidence": {
@@ -3806,7 +3724,7 @@
     },
     "match": {
       "bytes_sha256": "4b588104b439f1048f4de22aaafc76aa3cfb72acc56a4a4072cf45584eb672c2",
-      "inputs_sha256": "66d8d77c25e1b94edfe3577aba9208b3c033af7b5a4b43e8c5f09ae71159f313"
+      "inputs_sha256": "edb742b00b523574db63fd5e4a89b7987f3d17efc571007ba4a4cc1932cf5969"
     }
   },
   {
@@ -4114,7 +4032,7 @@
     },
     "match": {
       "bytes_sha256": "0e3f473d4d2e8fae34b9d55388389ad110799df6ea85a2f2fb460776b81b70c2",
-      "inputs_sha256": "aabb04f2a3ddd68dff1f618a62ac0ee3691bb3a771283b1006a2855d3228d3d8"
+      "inputs_sha256": "7489577d6600b71e5f5cfe0634d1c9b7226873b2452e619433c4825c640a421c"
     }
   },
   {
@@ -4343,7 +4261,7 @@
     },
     "match": {
       "bytes_sha256": "5da7b9d2476ce4c4ad5f5eb1fdb1a826bcdfa4f6755d40ee700ec8af3132565d",
-      "inputs_sha256": "add1d1287c6a3d9a3bd1e2bd908e9efbab230ed648d670d06024e0768e8ecfe0"
+      "inputs_sha256": "8a7628110b42af363b62c70ff0f2ddc09fba3013777f421ceade15a13e4727ee"
     }
   },
   {
@@ -4441,7 +4359,6 @@
       "src/versus/geometric/ledge.h",
       "src/versus/sound/audio_subsystem.h",
       "src/versus/object/subsystem.h",
-      "src/versus/game/player/client_move_taken.cpp",
       "src/versus/game/pawn/sbase_pawn_uncompress_actions.cpp",
       "src/versus/game/pawn/sbase_pawn_received_actions.cpp",
       "src/versus/game/pawn/sbase_pawn_moves.h",
@@ -4534,8 +4451,8 @@
         "?eventScriptBigServerMove@ASPlayerController@@QAEXMUFVector@@00HEHHHHHHH@Z",
         "__ftol2"
       ],
-      "rebuilt_offset": 3104,
-      "rebuilt_address": 268441632,
+      "rebuilt_offset": 3152,
+      "rebuilt_address": 268441680,
       "fields": [
         [
           41,
@@ -4673,15 +4590,15 @@
         "__ftol2": 268446956,
         "__real@3c23d70a": 268447860,
         "?UnCompressActions@ASBasePawn@@QAEXHHAAH00000AAE@Z": 268446336,
-        "__real@461c4000": 268447852,
+        "__real@461c4000": 268447856,
         "?ExecuteReceivedActions@ASBasePawn@@QAEXPAHH@Z": 268446448,
-        "??0FCheckResult@@QAE@MPAU0@@Z": 268439616,
+        "??0FCheckResult@@QAE@MPAU0@@Z": 268439664,
         "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268446784,
         "__real@3f800000": 268447748,
         "__real@40400000": 268447772,
-        "$cases_0": 268443488,
-        "__real@3a83126f": 268447856,
-        "?ServerMove@ASPlayerController@@QAEXMUFVector@@0HEEHE@Z": 268443632
+        "$cases_0": 268443536,
+        "__real@3a83126f": 268447852,
+        "?ServerMove@ASPlayerController@@QAEXMUFVector@@0HEEHE@Z": 268443584
       },
       "constants": {
         "__real@3c23d70a": 4,
@@ -4695,38 +4612,6 @@
       }
     },
     "ltcg_context": [
-      {
-        "id": "ctx-game-player-client-move-taken",
-        "inputs": [
-          "src/versus/game/player/client_move_taken.cpp",
-          "src/versus/game/player/splayer_moves.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/exec.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/math/core_math.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/array_empty_all.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h",
-          "src/versus/geometric/geometric_base.h",
-          "src/versus/geometric/ledge.h",
-          "src/versus/sound/audio_subsystem.h",
-          "src/versus/object/subsystem.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/client_move_taken_ctx.obj src/versus/game/player/client_move_taken.cpp"
-      },
       {
         "id": "ctx-game-pawn-sbase-pawn-uncompress-actions",
         "inputs": [
@@ -4915,7 +4800,7 @@
     },
     "match": {
       "bytes_sha256": "f2dab488b0a81d6e10619495a42f4b352669f13bb00dfe95344024b89bafe6bf",
-      "inputs_sha256": "8df3732fdca8f65c5389742b49ec587dd6b65c064f7d805068a96186005af9aa"
+      "inputs_sha256": "100fe1cd2b7c973a67cb86a1c216df1c4939f6cb319de4169149022a2d211f54"
     }
   },
   {
@@ -7058,7 +6943,7 @@
     },
     "match": {
       "bytes_sha256": "f5ba522d35c50adca66c8abd8fa7f7e5c388910ec30a275da48c2c5ac93eb8e9",
-      "inputs_sha256": "d91409f627e7dfcdea9f36b60e92b232c4b0dbbc9a7ed3f281f3097183b18587"
+      "inputs_sha256": "6971e10bff47e5921654b29d735914e944d28ec51721caecd770356fe208e075"
     }
   },
   {
@@ -7113,7 +6998,7 @@
     },
     "match": {
       "bytes_sha256": "18520521a307e7971342232ebe81a5da85b03780257eb1a1e9d05853eac01a6d",
-      "inputs_sha256": "192b19b92a9b54149e94c3f217d52a0e2425ffa78fd7d45bbc23d46ef29a8739"
+      "inputs_sha256": "cf058db3c89563b8c93fd9721314659351f0605e18f8515592122dd54c55ed61"
     }
   },
   {
@@ -7235,7 +7120,7 @@
     },
     "match": {
       "bytes_sha256": "206f49ecfb5c047e941d8f7bc363d918d59ab0088d6678e861ace54ea9cc2533",
-      "inputs_sha256": "f0915f313ce8aa6603b849e8a68c0b3dcb7b109bcbe99e24828e31077c645191"
+      "inputs_sha256": "0dc9c9983f4ac171c1b51fca81ef50c7d7b7a063579479980b30b45a3e14f535"
     }
   },
   {
@@ -7290,7 +7175,7 @@
     },
     "match": {
       "bytes_sha256": "1da44081b555ee58e95e088dd10a8883bab640a05fcce572282e42aa9224b119",
-      "inputs_sha256": "8c991a5463f414cd87b0e56e163a5d95dc831ec65a0eaa598a57fe538ccbcdb0"
+      "inputs_sha256": "b4e71fc9327ae69d408e59ef95abe2f803df13d54f64bf0c025e6be80e4b7ed8"
     }
   },
   {
@@ -7345,7 +7230,7 @@
     },
     "match": {
       "bytes_sha256": "46b496b0aac1c00256a153e8220252be9d944cedd43dbcbf6e05eb4857901d20",
-      "inputs_sha256": "c2ef05b0b2ac597ef2eb929344d590e5f92893e6cd596610d56b9b374f7fe1e2"
+      "inputs_sha256": "7cc7e00804c82db35c514d216f8572848a123c4bfa2a41fe56982906dfd1859e"
     }
   },
   {
@@ -7436,7 +7321,7 @@
     },
     "match": {
       "bytes_sha256": "49ee530c55fa18d0b53d2cbd346120343287834c5cabc37d85e79614336479c2",
-      "inputs_sha256": "f65823583acd76bd30697fe2a40bc18472beb26725f5521a138258b21cabf325"
+      "inputs_sha256": "b03844ef59e050dad8085837cb5ba2a082ce993a94f7aa9031405e4d226290d8"
     }
   },
   {
@@ -7491,7 +7376,7 @@
     },
     "match": {
       "bytes_sha256": "094d09216633e38ad823b4e2c1348a66ea22aafbbd0b95d10fec774c3c262380",
-      "inputs_sha256": "b8c958d5af79c8f7d04e3ef105f5640c6b6982526f8d4b72c674e0aed22c3d95"
+      "inputs_sha256": "933180dd36fdd4bae5ece43069fc0fee8519e3114fed42e9159346c584cbb927"
     }
   },
   {
@@ -7582,7 +7467,7 @@
     },
     "match": {
       "bytes_sha256": "0447761f0061ca4f77d83bb34b5c25459d100f4ecd60f0581bc2823e51c55aa0",
-      "inputs_sha256": "582b97a25118408106509bbd6247efd1a2e313203ce554733cba483efbd7ba75"
+      "inputs_sha256": "eb48b0e4d3cc26fd18fc1474155c77d6a7372f84fea84a9053b938c56aaebb89"
     }
   },
   {
@@ -7673,7 +7558,7 @@
     },
     "match": {
       "bytes_sha256": "a8805defc8cdccac57dd68653371d5899e8500945c392ca8daadf8559208b51b",
-      "inputs_sha256": "e0a9a0b287b66774bace4d696b715fdfe429281a36780477ab2b6cecb4a133b3"
+      "inputs_sha256": "53c86742a24ff95af8e6204d60406d79379c0f25a7d5b2e8ed6474524469be82"
     }
   },
   {
@@ -7764,7 +7649,7 @@
     },
     "match": {
       "bytes_sha256": "3000d5aa9129e72445a5bd25eefc705ee0d9091e99dfae0aa843e598deac0fe8",
-      "inputs_sha256": "9209b6cae3171ec86596ca68a5916d1f763ed265b2fd3998888060cedd15508a"
+      "inputs_sha256": "b105ba0511d9bc737598d162aa4cb5b46441059ddbad8994b313d79ca2aff86d"
     }
   },
   {
@@ -7819,7 +7704,7 @@
     },
     "match": {
       "bytes_sha256": "400b979b6a517150fb3c8b15fc1cfecde268cab943b24d5fbf63aeb5c7c1092c",
-      "inputs_sha256": "e568489a85b04f9bbff248de1f2bcae4c122e15bf6e9e36f39118ef760eb7e07"
+      "inputs_sha256": "0eed8986c34d551ef722eb689abfef72311c571fea0a2a2bcd9373e3fc97caba"
     }
   },
   {
@@ -7874,7 +7759,7 @@
     },
     "match": {
       "bytes_sha256": "c17370a0cf7953b97fcc963087f4f6e08190af4dfc685bf9e6ee5ba50a4fd7f4",
-      "inputs_sha256": "ac3c605b848c03cb7b1c508ae42774655620f4a4ce8ff08af39caf94c89baf5b"
+      "inputs_sha256": "0e3daec530e826cc2d1fcb23bada9b140ec309524a1b83a51269ae7b1f3cd179"
     }
   },
   {
@@ -8044,7 +7929,7 @@
     },
     "match": {
       "bytes_sha256": "deec09b235b58ada629fbabe334b866907521cbffda3242c38a498455f2c47db",
-      "inputs_sha256": "13b44cd0b8097dbeae080bd5ccc20ccab1997334bbd901c311b8d28dd38b23f0"
+      "inputs_sha256": "254b920d7096dee62d6890b43a80488207ca84cdbb8c0a8570bc7d72f7744053"
     }
   },
   {
@@ -8395,7 +8280,7 @@
     },
     "match": {
       "bytes_sha256": "8902f3e6d6c424988a0ec8b9aee67cafb6e96ea31effd8e56e2ac3c0e9d5b470",
-      "inputs_sha256": "0540cc4dfdcfe2058f0f947b2525ce012ee7359b9a17943fa26bf6ec238389c4"
+      "inputs_sha256": "8c03a230122c8fe06b6afe4a86ea6c395775c6c9b1f82850e886f9dea7ef874a"
     }
   },
   {
@@ -8507,7 +8392,7 @@
     },
     "match": {
       "bytes_sha256": "f30c2edd373a60357d0952ba4c06814a74767cd3d970d846d745fbcc003daea1",
-      "inputs_sha256": "9666c5a34d9e4a71ea97fb842cbdea261dc1edff52bace77e546e7ceb03644c9"
+      "inputs_sha256": "f3183ae5d20fa96f3858a2387683adc228bd42ce5ed6d918fb0142c7007bf664"
     }
   },
   {
@@ -8972,7 +8857,7 @@
     },
     "match": {
       "bytes_sha256": "683333b90dfb2fc4a9ab52f5f365666cb787359561da7224638669d4c3a0eb87",
-      "inputs_sha256": "2a668390309ad1f9b90e126fce07b1f888f30f9376bb233e5df81193ab218482"
+      "inputs_sha256": "c366b3c9c5fba30363fd4f7e32b75a26685135ab4ecaf6e629378c2f0e0d3f8e"
     }
   },
   {
@@ -9370,7 +9255,7 @@
     },
     "match": {
       "bytes_sha256": "ad3726e307a8b5fa718b3991216e46100be3faffff47c18a243185ab452ebc71",
-      "inputs_sha256": "7fc19614906af37cc2255eed1a758465fbbf3cf09ee593aeacfc6ff69a46faa4"
+      "inputs_sha256": "8832c1fa82a99c317598fe699fdc345d197ac1963395e0ee19b92be1a8bdfb9a"
     }
   },
   {
@@ -9535,7 +9420,7 @@
     },
     "match": {
       "bytes_sha256": "90f5f5c3a98ef743d85213ca7c18a475a9780b16c546f0bac7168120a766349c",
-      "inputs_sha256": "2dd07583cc3be4e324a7916832d271c7a6b16e9f02fcd544dd490478354d89ff"
+      "inputs_sha256": "853b51f6eb6d25ce80d474c8c17a344518431a247b0976b509eb0f40be39646b"
     }
   },
   {
@@ -9783,7 +9668,7 @@
     },
     "match": {
       "bytes_sha256": "8a984a6fa6f06606f548f511e2e2f0d4fb4b53fa0b0345b1714e9bb7fa79fb76",
-      "inputs_sha256": "84ff6bd416d890476c66f6fc3f7b2038d8d990ca64d0ac0a11b0e5f503d0f1af"
+      "inputs_sha256": "277b95d9aaa82607691feb23ab06f94fcc5e283d252300a52aac2f4b2e9c251c"
     }
   },
   {
@@ -9948,7 +9833,7 @@
     },
     "match": {
       "bytes_sha256": "f50075199b9688718ee0d34ab6f456de1bb6cacb92bf1ba6847264c8fccd40b2",
-      "inputs_sha256": "65b8c6afe1a80e92eea2a83da0ce56000f6776a0a436823752fff837fbeb1c0b"
+      "inputs_sha256": "e5c5e3770ede18cb9e627624ab0fdb2a713014ccc7a00185aba0824768cd080f"
     }
   },
   {
@@ -10113,7 +9998,7 @@
     },
     "match": {
       "bytes_sha256": "b530dda818e8b27d3c1c5436c153a3f956bc36200014edb1dc3bb6ca24323a5e",
-      "inputs_sha256": "d6fbde30ad271dc8bd075cc13532a199b9c326cadffcde313e40d9b26c901811"
+      "inputs_sha256": "75ae487cc720f127f663f923170cb5fe93f74e3446788df94469b7bb7d810764"
     }
   },
   {
@@ -16151,7 +16036,7 @@
     },
     "match": {
       "bytes_sha256": "d4c8cbb9fde136d9cea9c2e40e1510341561eb67e543904b3504b944b83e9a1e",
-      "inputs_sha256": "544cef2148141fc69f072452f3c7f39e69d7fd43f4090b1db1b4fb40b39d4783"
+      "inputs_sha256": "14999f9b9b8b08795ce566a2da1e65bb70124e0797a1fd93628634d15d94c768"
     }
   },
   {
@@ -16576,7 +16461,7 @@
     },
     "match": {
       "bytes_sha256": "aa3035586268464e7b7ba3b5a096c3177dc3dda14a717e5c7b4bd4a0a0875f41",
-      "inputs_sha256": "7ad4ab191601f80b618cb2018ed6f1f436fbc8b2b90b91e15b84e21c378be335"
+      "inputs_sha256": "eba8b01f13e91f69d62235009a890a4a07ff506a935e8b6f39e11581f4048ffc"
     }
   },
   {

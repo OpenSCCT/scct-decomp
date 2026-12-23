@@ -8,7 +8,7 @@
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(ANSICHAR *Dest, const ANSICHAR *Fmt, ...);
 
-BYTE __stdcall UnkFunc_10b6ea00(const ANSICHAR *Host);
+BYTE __stdcall StartSockets(const ANSICHAR *Host);
 
 // UGameServiceSubsystem::UGameServiceSubsystem
 UGameServiceSubsystem::UGameServiceSubsystem()
@@ -24,7 +24,7 @@ UGameServiceSubsystem::UGameServiceSubsystem()
 ,   bStopAfterTick(0)
 ,   bConnectionLost(0)
 {
-    UnkFunc_10b6ea00(0);
+    StartSockets(0);
     Results.Empty(MAX_RESULTS);
     sprintf(GServiceVersion, "SC3PCA%.1f", GAME_VERSION);
 }

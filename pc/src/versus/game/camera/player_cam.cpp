@@ -245,6 +245,68 @@ TurnBack:
     return (Current - Target) & 0xffff;
 }
 
+class UMesh {
+public:
+    UMeshInstance *MeshGetInstance(const AActor *Owner);
+};
+
+class UMeshInstance {
+public:
+    INT MatchRefBone(FName Name);
+    FCoords GetBoneCoords(DWORD Bone, DWORD bUnknown);
+};
+
+// ASPlayerCam::GetControllerView: the view from the controller's pawn: from the bone that the
+// camera is attached to, or from its eyes. Name invented.
+void ASPlayerCam::GetControllerView(FVector &OutLocation, FRotator &OutRotation)
+{
+    if (m_EPC && m_EPC->Pawn) {
+        if (m_bAttachToBone) {
+            m_EPC->Pawn->Mesh->MeshGetInstance(m_EPC->Pawn);
+            INT Bone = m_EPC->Pawn->MeshInstance->MatchRefBone(m_parentBone);
+            FCoords BoneCoords =
+                m_EPC->Pawn->MeshInstance->GetBoneCoords(Bone < 0 ? 0 : Bone, 0);
+            FCoords ViewCoords;
+            ViewCoords.XAxis = -BoneCoords.YAxis;
+            ViewCoords.YAxis = -BoneCoords.ZAxis;
+            ViewCoords.ZAxis = BoneCoords.XAxis;
+            OutRotation = ViewCoords.OrthoRotation();
+            FVector Position = BoneCoords.Origin;
+            OutLocation = Position;
+            if (m_EPC->SPawnType == 0)
+                OutLocation += FVector(0, 0, 15);
+            else
+                m_EPC->Rotation = OutRotation;
+            FCoords Coords = GMath.UnitCoords / OutRotation;
+            Coords = GMath.UnitCoords * Coords;
+            Coords.Origin = GMath_Zero;
+            OutLocation += m_vRelativeLocation.TransformPointBy(Coords);
+        } else {
+            OutRotation = m_EPC->Rotation;
+            OutRotation.Roll = 0;
+            OutLocation += FVector(0, 0, m_EPC->Pawn->EyeHeight) + m_EPC->Pawn->WalkBob;
+            UpdateView(OutRotation);
+        }
+        OutLocation += m_EPC->ShakeOffset;
+        if (m_SmoothDisplacement && m_Smoothvalue > 0.0f)
+            OutRotation.Yaw = SmoothAngle(m_PrevRotation.Yaw, OutRotation.Yaw, m_Smoothvalue,
+                                          Level->m_dT);
+        m_PrevRotation = OutRotation;
+        if (DebugCamMode != 1)
+            vFixedPos = OutLocation;
+    }
+}
+
+// ASPlayerCam::GetView: where the camera is and where it looks. The introduction cinematic moves
+// the camera itself. Name invented.
+__declspec(noinline) void ASPlayerCam::GetView(FVector &OutLocation, FRotator &OutRotation)
+{
+    if (DebugCamMode == 1 && m_EPC->SPawnType == 1)
+        GetDebugView(0, OutLocation, OutRotation, 0);
+    else if (StateFrame->StateNode->GetFName() != NAME_s_IntroCinematic)
+        GetControllerView(OutLocation, OutRotation);
+}
+
 // Scaffolding for the link, not part of the units.
 void Driver_TraceFromTarget(ASPlayerCam *Camera, FVector *Points, DWORD Flags)
 {
@@ -268,4 +330,16 @@ void Driver_SmoothAngle(ASPlayerCam *Camera, INT *Angles, FLOAT *Times)
 {
     Angles[2] = Camera->SmoothAngle(Angles[0], Angles[1], Times[0], Times[1]);
     Angles[3] = Camera->SmoothAngle(Angles[4], Angles[5], Times[2], Times[3]);
+}
+
+void Driver_GetControllerView(ASPlayerCam *Camera, FVector *Location, FRotator *Rotation)
+{
+    Camera->GetControllerView(Location[0], Rotation[0]);
+    Camera->GetControllerView(Location[1], Rotation[1]);
+}
+
+void Driver_GetView(ASPlayerCam *Camera, FVector *Location, FRotator *Rotation)
+{
+    Camera->GetView(Location[0], Rotation[0]);
+    Camera->GetView(Location[1], Rotation[1]);
 }

@@ -13,7 +13,7 @@ void FUbiClient::JoinRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, IN
         bInRoom = 1;
         for (TArrayIterator<FUbiLobby> Lobby(*Lobbies); Lobby.IsValid(); Lobby.Next()) {
             if (Lobby->LobbyId != LobbyId)
-                UnkFunc_10b3cab0(Lobby->LobbyId);
+                ConfirmLobbyServer(Lobby->LobbyId);
         }
         Players.Empty(4);
         for (INT i = Invites.Num() - 1; i >= 0; i--) {
@@ -26,7 +26,7 @@ void FUbiClient::JoinRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, IN
         } else if (State == UBISTATE_Hosting) {
             HostedRoomId = RoomId;
             HostedLobbyId = LobbyId;
-            UnkFunc_10b3cc00(RoomId, LobbyId);
+            SendLobbyRequest0f(RoomId, LobbyId);
         }
     } else {
         Room.bValid = 0;

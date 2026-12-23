@@ -12,7 +12,7 @@
 #include "sxbox_live_ref.h"
 
 // The two strings the IPJoin natives return; nothing here says what fills them.
-extern FString unk_3bca68;
-extern FString unk_3bca74;
+extern FString GKnownMapName;
+extern FString GKnownServerName;
 
 #endif // VERSUS_LIVE_SERVICE_H

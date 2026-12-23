@@ -3,8 +3,8 @@
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client.h"
 
-// 0x176ae0: FUbiClient::UnkFunc_10a76ae0
-void FUbiClient::UnkFunc_10a76ae0()
+// 0x176ae0: FUbiClient::LobbyServiceLost
+void FUbiClient::LobbyServiceLost()
 {
-    UnkFunc_10b3c930();
+    CloseRouter();
 }

@@ -19,7 +19,7 @@ BYTE FUbiClient::StartAddressService()
     if (!bQueryingAddresses) {
         INT Count = NATServers.Num();
         for (INT i = 0; i < Count; i++) {
-            INT Result = UnkFunc_10b6a6a0(&NATServers(i), 8879,
+            INT Result = UbiAddressStart(&NATServers(i), 8879,
                 appToAnsi(*Owner->Accounts(Owner->CurrentAccount).Name, 0), UBI_GAME_NAME, "1.0",
                     120);
             if (Result >= 0 || (Result & 0x8000ffff) == 0x80005000) {
@@ -49,7 +49,7 @@ BYTE FUbiClient::QueryAddress(INT Slot, INT Lobby)
                 break;
             }
         }
-        if (UnkFunc_10b6a810(&QueryHandles[Slot + 1], SendAddressPacket, Context, AddressAnswer,
+        if (UbiAddressRequest(&QueryHandles[Slot + 1], SendAddressPacket, Context, AddressAnswer,
             Context) >= 0) {
             QueryTime = time(0);
             NumQueries++;
@@ -69,9 +69,9 @@ void FUbiClient::JoinLobby(INT Lobby)
         PreviousLobby = -1;
     }
     if (CurrentLobby != -1)
-        UnkFunc_10b3cb00(GetLobbyGroup(), GetLobbyId());
+        SendLeave(GetLobbyGroup(), GetLobbyId());
     else if (Lobby != -1)
-        UnkFunc_10b3cae0(Wanted->GroupId, Wanted->LobbyId, "", 0x140);
+        SendJoinLobby(Wanted->GroupId, Wanted->LobbyId, "", 0x140);
 }
 
 // FUbiClient::JoinLobbyToHost: enters a lobby to open a room in it.

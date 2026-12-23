@@ -24,7 +24,7 @@ BYTE FUbiClient::StartAddressService()
     if (!bQueryingAddresses) {
         INT Count = NATServers.Num();
         for (INT i = 0; i < Count; i++) {
-            INT Result = UnkFunc_10b6a6a0(&NATServers(i), 8879,
+            INT Result = UbiAddressStart(&NATServers(i), 8879,
                 appToAnsi(*Owner->Accounts(Owner->CurrentAccount).Name, 0), UBI_GAME_NAME, "1.0",
                     120);
             if (Result >= 0 || (Result & 0x8000ffff) == 0x80005000) {
@@ -44,7 +44,7 @@ void FUbiClient::StopAddressService()
         AddressDriver = 0;
     ResetAddressQueries();
     if (Services & 1) {
-        UnkFunc_10b6a7c0();
+        UbiAddressStop();
         Services &= ~1;
     }
 }
@@ -66,7 +66,7 @@ BYTE FUbiClient::QueryAddress(INT Slot, INT Lobby)
                 break;
             }
         }
-        if (UnkFunc_10b6a810(&QueryHandles[Slot + 1], SendAddressPacket, Context, AddressAnswer,
+        if (UbiAddressRequest(&QueryHandles[Slot + 1], SendAddressPacket, Context, AddressAnswer,
             Context) >= 0) {
             QueryTime = time(0);
             NumQueries++;

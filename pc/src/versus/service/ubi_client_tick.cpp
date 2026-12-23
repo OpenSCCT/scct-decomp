@@ -10,7 +10,7 @@
 #define UBI_TICK_TIME 500
 #define UBI_TICK_LIMIT 800
 
-INT __stdcall UnkFunc_10b357a0(void *CDKeyClient, INT Milliseconds);
+INT __stdcall UbiCdKeyTick(void *CDKeyClient, INT Milliseconds);
 
 // FRoomPinger::Stop
 void FRoomPinger::Stop()
@@ -25,8 +25,8 @@ void FUbiClient::Tick()
         bMessageOfTheDayReceived = 0;
         Owner->NotifyOnLineEvent(EVTGS_MOTD_RECVD);
     }
-    UnkFunc_10b3c900(UBI_TICK_TIME, UBI_TICK_LIMIT);
-    UnkFunc_10b3ca70(UBI_TICK_TIME, UBI_TICK_LIMIT);
+    TickAccounts(UBI_TICK_TIME, UBI_TICK_LIMIT);
+    TickLobbies(UBI_TICK_TIME, UBI_TICK_LIMIT);
     if (bListChanged[UBILIST_Lobbies]) {
         bListChanged[UBILIST_Lobbies] = 0;
         Owner->NotifyOnLineEvent(EVTGS_LOBBY_LOBBYLISTUPDATED);
@@ -48,14 +48,14 @@ void FUbiClient::Tick()
         Owner->NotifyOnLineEvent(EVTGS_BLACKLIST_LISTUPDATED);
     }
     if (CDKeyClient)
-        UnkFunc_10b357a0(CDKeyClient, UBI_TICK_TIME);
+        UbiCdKeyTick(CDKeyClient, UBI_TICK_TIME);
     if (LoginState == LOGIN_LoggedOn) {
         if (Services & 4)
-            UnkFunc_10b3c9b0(UBI_TICK_TIME, UBI_TICK_LIMIT);
+            TickFriends(UBI_TICK_TIME, UBI_TICK_LIMIT);
         if (Services & 8)
-            UnkFunc_10b3cc80(UBI_TICK_TIME, UBI_TICK_LIMIT);
+            TickLadders(UBI_TICK_TIME, UBI_TICK_LIMIT);
         if (Services & 0x10)
-            UnkFunc_10b3cdc0(UBI_TICK_TIME, UBI_TICK_LIMIT);
+            TickAlgorithms(UBI_TICK_TIME, UBI_TICK_LIMIT);
         if (State == UBISTATE_None) {
             if (PingerState != 0)
                 Pinger.Restart();

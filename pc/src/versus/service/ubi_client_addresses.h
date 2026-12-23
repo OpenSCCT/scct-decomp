@@ -58,14 +58,14 @@ typedef void (__stdcall *FAddressAnswer)(BYTE Handle, INT Result, const INT *Slo
     const FUbiMappedAddress *Address);
 typedef void (__stdcall *FAddressSend)(INT A, const INT *Slot, const void *Data, INT Size,
     const FUbiMappedAddress *Address);
-INT __stdcall UnkFunc_10b6a6a0(FUbiServer *Server, INT Port, const ANSICHAR *User,
+INT __stdcall UbiAddressStart(FUbiServer *Server, INT Port, const ANSICHAR *User,
     const ANSICHAR *Game,
     const ANSICHAR *Version, INT Timeout);
-void UnkFunc_10b6a7c0();
-INT UnkFunc_10b6a7f0();
-INT __stdcall UnkFunc_10b6a810(BYTE *Handle, FAddressSend Send, const INT *SendSlot,
+void UbiAddressStop();
+INT UbiAddressTick();
+INT __stdcall UbiAddressRequest(BYTE *Handle, FAddressSend Send, const INT *SendSlot,
     FAddressAnswer Answer, const INT *AnswerSlot);
-BYTE __stdcall UnkFunc_10b6eae0(ANSICHAR *Address, ANSICHAR *Netmask, INT C, INT D);
+BYTE __stdcall GetLocalAddress(ANSICHAR *Address, ANSICHAR *Netmask, INT Kind, INT Index);
 
 void __stdcall SendAddressPacket(INT A, const INT *Slot, const void *Data, INT Size,
     const FUbiMappedAddress *Address);

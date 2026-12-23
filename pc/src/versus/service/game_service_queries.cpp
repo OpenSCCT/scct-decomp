@@ -93,20 +93,20 @@ INT UGameServiceSubsystem::GetLobbyUserCount(INT Index)
 void UGameServiceSubsystem::LeaveLobby()
 {
     if (Client->CurrentLobby != -1)
-        Client->UnkFunc_10b3cb00(Client->GetLobbyGroup(), Client->GetLobbyId());
+        Client->SendLeave(Client->GetLobbyGroup(), Client->GetLobbyId());
     Client->CurrentLobby = -1;
 }
 
 // UGameServiceSubsystem::MatchSetMapName
-void UGameServiceSubsystem::MatchSetMapName(FString Value)
+void UGameServiceSubsystem::MatchSetMapName(FString MapName)
 {
-    strncpy(Client->MatchInfo.MapName, appToAnsi(*Value, 0), 0x20);
+    strncpy(Client->MatchInfo.MapName, appToAnsi(*MapName, 0), 0x20);
 }
 
 // UGameServiceSubsystem::MatchSetMapPublicName
-void UGameServiceSubsystem::MatchSetMapPublicName(FString Value)
+void UGameServiceSubsystem::MatchSetMapPublicName(FString PublicName)
 {
-    strncpy(Client->MatchInfo.MapPublicName, appToAnsi(*Value, 0), 0x20);
+    strncpy(Client->MatchInfo.MapPublicName, appToAnsi(*PublicName, 0), 0x20);
 }
 
 // UGameServiceSubsystem::MatchQueryGetCompatibilityVersion
@@ -120,7 +120,7 @@ FString UGameServiceSubsystem::MatchQueryGetCompatibilityVersion(INT Index)
 // UGameServiceSubsystem::MatchConnected
 void UGameServiceSubsystem::MatchConnected()
 {
-    Client->UnkFunc_10b3cbf0(Client->Room.RoomId, Client->GetLobbyId());
+    Client->SendMatchConnected(Client->Room.RoomId, Client->GetLobbyId());
 }
 
 // UGameServiceSubsystem::BlackListGetName
@@ -135,26 +135,26 @@ FString UGameServiceSubsystem::BlackListGetName(INT Index)
 void UGameServiceSubsystem::PlayerKickOut(const TCHAR *Name)
 {
     const ANSICHAR *AnsiName = appToAnsi(Name, 0);
-    Client->UnkFunc_10b3cbc0(Client->Room.RoomId, Client->GetLobbyId(), AnsiName, "");
+    Client->SendKick(Client->Room.RoomId, Client->GetLobbyId(), AnsiName, "");
 }
 
 // UGameServiceSubsystem::PlayerKickBan
 void UGameServiceSubsystem::PlayerKickBan(const TCHAR *Name)
 {
     const ANSICHAR *AnsiName = appToAnsi(Name, 0);
-    Client->UnkFunc_10b3cc10(Client->Room.RoomId, Client->GetLobbyId(), AnsiName, "");
+    Client->SendBan(Client->Room.RoomId, Client->GetLobbyId(), AnsiName, "");
 }
 
 // UGameServiceSubsystem::AskUBICOMWhichRoomHeIs
 void UGameServiceSubsystem::AskUBICOMWhichRoomHeIs(const FString &FriendName)
 {
-    Client->UnkFunc_10b3cc40(appToAnsi(*FriendName, 0));
+    Client->FindPlayer(appToAnsi(*FriendName, 0));
 }
 
 // UGameServiceSubsystem::VirtualSlot148
 void UGameServiceSubsystem::VirtualSlot148()
 {
-    Client->UnkFunc_10b3cbe0(Client->Room.RoomId, Client->GetLobbyId());
+    Client->SendLobbyRequest23(Client->Room.RoomId, Client->GetLobbyId());
 }
 
 // UGameServiceSubsystem::GetFriendLobbyIndex

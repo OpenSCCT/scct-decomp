@@ -3,19 +3,19 @@
 
 
 // UGameServiceSubsystem::BLIgnorePlayer: takes a player off the friends and ignores him.
-void UGameServiceSubsystem::BLIgnorePlayer(FString Value)
+void UGameServiceSubsystem::BLIgnorePlayer(FString PlayerName)
 {
-    Client->UnkFunc_10b3ca00(appToAnsi(*Value, 0));
+    Client->SendIgnorePlayer(appToAnsi(*PlayerName, 0));
     INT Friend = -1;
     for (INT i = 0; i < Client->RecentPlayers.Num(); i++)
-        if (appStricmp(Client->RecentPlayers(i).Name, *Value) == 0) {
+        if (appStricmp(Client->RecentPlayers(i).Name, *PlayerName) == 0) {
             Friend = i;
             break;
         }
     if (Friend > -1)
         Client->RecentPlayers.Remove(Friend);
     INT Index = Client->BannedNames.AddZeroed();
-    appStrcpy(Client->BannedNames(Index).Name, *Value);
+    appStrcpy(Client->BannedNames(Index).Name, *PlayerName);
 }
 
 // UGameServiceSubsystem::AddRecentPlayer: lists a player who is in no list yet.

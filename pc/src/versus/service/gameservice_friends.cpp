@@ -22,7 +22,7 @@ void UGameServiceSubsystem::GetGroupInfo(INT Index)
     if (Client->Room.bValid && Client->Room.LobbyId != Client->Stats.InviteRoom.Lobby)
         NotifyOnLineEvent(EVTGS_INVITE_MATCHFOUND);
     else
-        Client->UnkFunc_10b3cb10(Client->Invites(Index).RoomId, Client->Invites(Index).LobbyId,
+        Client->RequestRoomInfo(Client->Invites(Index).RoomId, Client->Invites(Index).LobbyId,
             0x40);
 }
 
@@ -31,7 +31,7 @@ void UGameServiceSubsystem::SendInvitationToAFriend(INT Index)
 {
     if (Index > -1 && Index < Client->Friends.Num()) {
         const ANSICHAR *Name = appToAnsi(Client->Friends(Index).Name, 0);
-        Client->UnkFunc_10b3cc20(Client->Room.RoomId, Client->GetLobbyId(), Name);
+        Client->SendUnban(Client->Room.RoomId, Client->GetLobbyId(), Name);
         ANSICHAR Password[0x80];
         FGameServiceInvitation Invitation;
         Invitation.LobbyId = Client->Room.LobbyId;
@@ -44,14 +44,14 @@ void UGameServiceSubsystem::SendInvitationToAFriend(INT Index)
             memcpy(Invitation.Password, Password, Invitation.PasswordLength + 1);
             Size += Invitation.PasswordLength + 1;
         }
-        Client->UnkFunc_10b3ca60(appToAnsi(Client->Friends(Index).Name, 0), &Invitation, Size);
+        Client->SendInvitation(appToAnsi(Client->Friends(Index).Name, 0), &Invitation, Size);
     }
 }
 
 // UGameServiceSubsystem::AddFriend: asks the player and takes him off the recent players.
 void UGameServiceSubsystem::AddFriend(FString Name)
 {
-    Client->UnkFunc_10b3c9e0(appToAnsi(*Name, 0), "", 0);
+    Client->SendAddFriend(appToAnsi(*Name, 0), "", 0);
     INT Friend = -1;
     for (INT i = 0; i < Client->RecentPlayers.Num(); i++)
         if (appStricmp(Client->RecentPlayers(i).Name, *Name) == 0) {
@@ -67,7 +67,7 @@ void UGameServiceSubsystem::RemoveFriend(INT Index)
 {
     if (Index >= 0 && Index < Client->Friends.Num()) {
         const TCHAR *Name = Client->Friends(Index).Name;
-        Client->UnkFunc_10b3c9f0(appToAnsi(Name, 0));
+        Client->SendRemoveFriend(appToAnsi(Name, 0));
         INT Friend = -1;
         for (INT i = 0; i < Client->RecentPlayers.Num(); i++)
             if (appStricmp(Client->RecentPlayers(i).Name, Name) == 0) {

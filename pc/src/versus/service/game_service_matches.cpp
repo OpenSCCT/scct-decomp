@@ -2,23 +2,23 @@
 #include "gameservice_match.h"
 #include "../object/known_match.h"
 
-// The match to join by its host's address: what the last answer to RequestMatchInfo said.
-
 // UGameServiceSubsystem::MatchQueryJoinMatch
-void UGameServiceSubsystem::MatchQueryJoinMatch(INT A, INT B, FString C, FString D)
+void UGameServiceSubsystem::MatchQueryJoinMatch(INT MatchIndex, INT Viewport, FString Parameters,
+    FString Password)
 {
-    Client->SetGamePassword(appToAnsi(*D, 0));
-    TravelOptions = C;
-    Player = (UPlayer *)B;
-    Client->JoinMatch(Matches(A).GroupId, Matches(A).LobbyId, Matches(A).RoomId, 0);
+    Client->SetGamePassword(appToAnsi(*Password, 0));
+    TravelOptions = Parameters;
+    Player = (UPlayer *)Viewport;
+    Client->JoinMatch(Matches(MatchIndex).GroupId, Matches(MatchIndex).LobbyId,
+        Matches(MatchIndex).RoomId, 0);
 }
 
 // UGameServiceSubsystem::JoinMatchWithIp
-void UGameServiceSubsystem::JoinMatchWithIp(INT A, FString B, FString C)
+void UGameServiceSubsystem::JoinMatchWithIp(INT Viewport, FString Parameters, FString Password)
 {
-    Client->SetGamePassword(appToAnsi(*C, 0));
-    TravelOptions = B;
-    Player = (UPlayer *)A;
+    Client->SetGamePassword(appToAnsi(*Password, 0));
+    TravelOptions = Parameters;
+    Player = (UPlayer *)Viewport;
     Client->JoinMatch(GKnownGroup, GKnownLobby, GKnownMatch, 1);
 }
 

@@ -8,9 +8,9 @@
 #define GAME_VERSION 167
 
 // The CD key library: takes a player's key from the players of a server.
-void __stdcall UnkFunc_10b357c0(void *Client, void *Game, const FAuthId *AuthId);
+void __stdcall UbiCdKeyDisconnect(void *Client, void *Game, const FAuthId *AuthId);
 
-void UnkFunc_10a70880(FUbiClient *Client);
+void StartServerReport(FUbiClient *Client);
 
 // FUbiClient::JoinLobbyAnswered
 void FUbiClient::JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, INT LobbyId)
@@ -24,7 +24,7 @@ void FUbiClient::JoinLobbyAnswered(BYTE Result, INT Reason, INT C, INT GroupId, 
         Lobby->Rooms.RemoveAll();
         if (State == UBISTATE_Creating) {
             CreateRoom();
-            UnkFunc_10a70880(this);
+            StartServerReport(this);
         } else {
             Owner->NotifyOnLineEvent(EVTGS_LOBBY_JOINED);
             if (bJoinMatchAfterLobby)
@@ -58,7 +58,7 @@ void FUbiClient::PlayerLeft(const ANSICHAR *Name, INT RoomId, INT LobbyId)
             if (appStricmp(Players(i).Name, appFromAnsi(Name, 0)) == 0) {
                 if (State == UBISTATE_Hosting) {
                     if (Players(i).AuthState == 2)
-                        UnkFunc_10b357c0(CDKeyClient, &CDKeyServer, &Players(i).AuthId);
+                        UbiCdKeyDisconnect(CDKeyClient, &CDKeyServer, &Players(i).AuthId);
                     Owner->UpdateMatch();
                 }
                 Players.Remove(i);
@@ -84,7 +84,7 @@ void FUbiClient::CreateRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, 
         CreatedRoomId = RoomId;
         CreatedLobbyId = LobbyId;
         _itoa(GAME_VERSION, Version, 10);
-        UnkFunc_10b3caf0(RoomId, LobbyId, GamePassword, 0, Version, 0x80);
+        SendJoinRoom(RoomId, LobbyId, GamePassword, 0, Version, 0x80);
     } else {
         ResetAddressQueries();
         Room.bValid = 0;

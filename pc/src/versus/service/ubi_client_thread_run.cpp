@@ -22,14 +22,14 @@ DWORD FUbiClient::Run()
             for (INT i = 0; i < Count; i++) {
                 if (bConnected)
                     break;
-                if (UnkFunc_10b3c910(Routers(i).Address, Routers(i).Port)) {
+                if (OpenRouter(Routers(i).Address, Routers(i).Port)) {
                     LoginState = LOGIN_AtRouter;
                     bConnected = 1;
                 }
             }
             if (bConnected)
                 Owner->ConnectResult = CONNECT_Connected;
-        } else if (UnkFunc_10b3c910(ThreadAddress, ThreadPort)) {
+        } else if (OpenRouter(ThreadAddress, ThreadPort)) {
             LoginState = LOGIN_AtServer;
             bConnected = 1;
         }

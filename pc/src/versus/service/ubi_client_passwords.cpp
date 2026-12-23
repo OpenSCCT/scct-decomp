@@ -5,10 +5,10 @@
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client.h"
 
-// FUbiClient::SetServerPassword
-void FUbiClient::SetServerPassword(const ANSICHAR *Password)
+// FUbiClient::SetRoomName
+void FUbiClient::SetRoomName(const ANSICHAR *Name)
 {
-    strncpy(ServerPassword, Password, sizeof(ServerPassword));
+    strncpy(RoomName, Name, sizeof(RoomName));
 }
 
 // FUbiClient::SetGamePassword
@@ -30,10 +30,10 @@ void FUbiClient::RestoreGamePassword()
     strncpy(GamePassword, SavedPassword, sizeof(GamePassword));
 }
 
-// FUbiClient::GetServerPassword
-void FUbiClient::GetServerPassword(ANSICHAR *Password)
+// FUbiClient::GetRoomName
+void FUbiClient::GetRoomName(ANSICHAR *Name)
 {
-    strncpy(Password, ServerPassword, sizeof(ServerPassword));
+    strncpy(Name, RoomName, sizeof(RoomName));
 }
 
 // FUbiClient::GetSavedPassword
@@ -51,18 +51,18 @@ void FUbiClient::GetGamePassword(ANSICHAR *Password)
 // Scaffolding for the link, not part of the unit.
 void Driver_Passwords(FUbiClient *Client, ANSICHAR *Text)
 {
-    Client->SetServerPassword(Text);
+    Client->SetRoomName(Text);
     Client->SetGamePassword(Text);
     Client->ClearGamePassword();
     Client->RestoreGamePassword();
-    Client->GetServerPassword(Text);
+    Client->GetRoomName(Text);
     Client->GetSavedPassword(Text);
     Client->GetGamePassword(Text);
-    Client[1].SetServerPassword(Text + 1);
+    Client[1].SetRoomName(Text + 1);
     Client[1].SetGamePassword(Text + 1);
     Client[1].ClearGamePassword();
     Client[1].RestoreGamePassword();
-    Client[1].GetServerPassword(Text + 1);
+    Client[1].GetRoomName(Text + 1);
     Client[1].GetSavedPassword(Text + 1);
     Client[1].GetGamePassword(Text + 1);
 }

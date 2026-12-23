@@ -9,12 +9,13 @@
 
 // UGameServiceSubsystem::MatchSetServerName. MatchSetServerPassword and DownloadContent share this
 // body.
-void UGameServiceSubsystem::MatchSetServerName(FString Value)
+void UGameServiceSubsystem::MatchSetServerName(FString ServerName)
 {
 }
 
 // UGameServiceSubsystem::AnswerGameInvite
-void UGameServiceSubsystem::AnswerGameInvite(INT A, INT B, INT C, FString D)
+void UGameServiceSubsystem::AnswerGameInvite(INT FriendIndex, INT Answer, INT Viewport,
+    FString Parameters)
 {
 }
 

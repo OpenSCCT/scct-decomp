@@ -54,8 +54,8 @@ __declspec(noinline) BYTE FUbiClient::StartAddressService()
     return QueryHandles[0];
 }
 
-// FUbiClient::RequestMatchInfo
-__declspec(noinline) BYTE FUbiClient::RequestMatchInfo(const ANSICHAR *Address, _WORD Port)
+// FUbiClient::StartConnecting
+__declspec(noinline) BYTE FUbiClient::StartConnecting(const ANSICHAR *Address, _WORD Port)
 {
     LoginState = LoginState != LOGIN_None ? LOGIN_ToServer : LOGIN_ToRouter;
     strncpy(Room.HostAddress.Text, Address, 0x81);

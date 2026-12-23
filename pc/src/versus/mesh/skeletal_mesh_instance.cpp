@@ -1,11 +1,33 @@
 // skeletal_mesh_instance.cpp -- where a bone and the root of a skeletal mesh instance are
 // The names of the members and of most methods are invented.
-
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/timing.h"
 #include "../math/core_math.h"
 #include "../core/containers.h"
+
+struct mesh_instance;
+struct sequence_notify;
+struct animation_sequence {
+    int name;
+    const int *groups;
+    int group_count, group_capacity;
+    int start_frame, frame_count;
+    float rate;
+    const struct sequence_notify *notifies;
+    int notify_count;
+};
+
+extern "C" int __fastcall sequence_has_group(const mesh_instance *self, void *unused, const animation_sequence *clip, int group)
+{
+    if (!clip)
+        return 0;
+    for (int i = 0; i < clip->group_count; i++) {
+        if (clip->groups[i] == group)
+            return 1;
+    }
+    return 0;
+}
 
 typedef __int64 SQWORD;
 
@@ -182,8 +204,9 @@ FVector USkeletalMeshInstance::ConsumeDelta()
     return Delta;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
+
 INT appRound(FLOAT F);
 FLOAT appAtan2(FLOAT Y, FLOAT X);
 FLOAT appSqrt(FLOAT F);

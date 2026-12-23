@@ -9,10 +9,10 @@
 // The CD key library.
 int __stdcall UbiCdKeyValidate(void *Client, void *Game, const FAuthId *AuthId,
                                const ANSICHAR *Name, INT Version);
-int __stdcall UnkFunc_10b357c0(void *Client, void *Game, const FAuthId *AuthId);
-int __stdcall UnkFunc_10b357d0(void *Client, void *Game, const FAuthId *AuthId, INT State);
+int __stdcall UbiCdKeyDisconnect(void *Client, void *Game, const FAuthId *AuthId);
+int __stdcall UbiCdKeyAnswerState(void *Client, void *Game, const FAuthId *AuthId, INT State);
 
-void UnkFunc_10a708a0();
+void StopServerReport();
 
 // FUbiClient::GetAuthState: how far the check of the player with this identity has come.
 INT FUbiClient::GetAuthState(FString AuthIdText)
@@ -42,7 +42,7 @@ void FUbiClient::AnswerAuthState(INT Unused, const FAuthId *InAuthId)
             }
         }
     }
-    UnkFunc_10b357d0(CDKeyClient, &CDKeyServer, InAuthId, Answer);
+    UbiCdKeyAnswerState(CDKeyClient, &CDKeyServer, InAuthId, Answer);
 }
 
 // FUbiClient::RefuseCDKey: removes the player whose CD key the service refused.
@@ -67,7 +67,7 @@ void FUbiClient::RefuseCDKey(const FAuthId *InAuthId, INT Reason)
                 break;
             }
             const ANSICHAR *Name = appToAnsi(Players(i).Name, 0);
-            UnkFunc_10b3cbc0(Room.RoomId, GetLobbyId(), Name, Text);
+            SendKick(Room.RoomId, GetLobbyId(), Name, Text);
             Players(i).AuthState = 0;
             return;
         }
@@ -79,12 +79,12 @@ void FUbiClient::CheckWaitingCDKeys()
 {
     for (INT i = 0; i < Players.Num(); i++) {
         if (Players(i).AuthState == 2) {
-            UnkFunc_10b357c0(CDKeyClient, &CDKeyServer, &Players(i).AuthId);
+            UbiCdKeyDisconnect(CDKeyClient, &CDKeyServer, &Players(i).AuthId);
             Players(i).AuthState = 1;
         }
     }
-    UnkFunc_10b357c0(CDKeyClient, &CDKeyServer, &AuthId);
-    UnkFunc_10a708a0();
+    UbiCdKeyDisconnect(CDKeyClient, &CDKeyServer, &AuthId);
+    StopServerReport();
 }
 
 // FUbiClient::GetAuthId
@@ -136,7 +136,7 @@ void FUbiClient::CheckCDKey(const FAuthId *InAuthId)
             return;
         }
     }
-    UnkFunc_10b357c0(CDKeyClient, &CDKeyServer, InAuthId);
+    UbiCdKeyDisconnect(CDKeyClient, &CDKeyServer, InAuthId);
 }
 
 // FUbiClient::GetGlobalIdText

@@ -8,7 +8,7 @@
 
 // The configuration reader of the ubi.com library. The names of the kinds are those of its keys.
 enum EUbiServerKind { UBISERVER_Router = 0, UBISERVER_CDKeyServer = 1, UBISERVER_NATServer = 3 };
-bool __stdcall UnkFunc_10b70480(const ANSICHAR **Text);
+bool __stdcall OpenConfiguration(const ANSICHAR **Text);
 bool __stdcall Unk_10b704d0(int Kind, int Index, char *Address, unsigned short *Port);
 void UbiDestroySharedInstance();
 
@@ -18,7 +18,7 @@ void FUbiClient::ReadServers(const ANSICHAR *Text)
     ANSICHAR Address[0x81];
     _WORD Port;
     INT Index;
-    UnkFunc_10b70480(&Text);
+    OpenConfiguration(&Text);
     for (INT i = 0; i < 10; i++) {
         if (Unk_10b704d0(UBISERVER_Router, i, Address, &Port)) {
             Index = Routers.FArray::Add(1, sizeof(FUbiServer));

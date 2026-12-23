@@ -29,23 +29,23 @@ void FUbiClient::Reset()
     State = UBISTATE_None;
     ConnectStartTime = 0;
     if (Services & SERVICE_Algorithms) {
-        UnkFunc_10b3cdb0();
+        CloseAlgorithms();
         Services &= ~SERVICE_Algorithms;
     }
     if (Services & SERVICE_Ladders) {
-        UnkFunc_10b3cc70();
+        CloseLadders();
         Services &= ~SERVICE_Ladders;
     }
     StopAddressService();
     if (Services & SERVICE_Friends) {
-        UnkFunc_10b3c9c0();
+        CloseFriends();
         Services &= ~SERVICE_Friends;
     }
     if (Services & SERVICE_Lobbies) {
-        UnkFunc_10b3caa0();
+        CloseLobbies();
         Services &= ~SERVICE_Lobbies;
     }
-    UnkFunc_10b3c930();
+    CloseRouter();
 }
 
 // Scaffolding for the link, not part of the unit.

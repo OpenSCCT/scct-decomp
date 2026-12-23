@@ -18,15 +18,15 @@ void FUbiClient::StandingsAnswered(BYTE Result, INT Reason, INT Query)
     }
     if (i < 0) {
         if (Result == UBI_RESULT_Ok)
-            UnkFunc_10b3cd90(Query);
+            DropLadderResults(Query);
         return;
     }
     INT Event;
     if (Result == UBI_RESULT_Ok) {
         INT Size;
         INT Count;
-        UnkFunc_10b3cd30(Query, &Size);
-        UnkFunc_10b3cd40(Query, &Count);
+        GetLadderSize(Query, &Size);
+        GetLadderResultCount(Query, &Count);
         if (Requests(i).Type == UBIREQ_Ladder) {
             LadderSizes[Requests(i).Ladder.Ladder] = Size;
             Requests(i).Ladder.Rows->Empty(Count);
@@ -34,12 +34,12 @@ void FUbiClient::StandingsAnswered(BYTE Result, INT Reason, INT Query)
             Standings[Requests(i).Standing.Ladder].NumPlayers = Size;
         }
         if (Count) {
-            UnkFunc_10b3cd50(Query, 0);
+            SeekLadderResult(Query, 0);
             if (Requests(i).Type == UBIREQ_Ladder) {
                 Requests(i).Ladder.Rows->AddZeroed(Count);
                 for (DWORD Row = 0; Row < (DWORD)Count; Row++) {
                     ReadLadderRow(&Requests(i).Ladder, Row);
-                    UnkFunc_10b3cd60(Query);
+                    NextLadderResult(Query);
                 }
             } else {
                 ReadStanding(&Requests(i).Standing);
@@ -49,7 +49,7 @@ void FUbiClient::StandingsAnswered(BYTE Result, INT Reason, INT Query)
         } else {
             Event = EVTGS_STAT_USERNOTFOUND;
         }
-        UnkFunc_10b3cd90(Query);
+        DropLadderResults(Query);
     } else {
         if (Requests(i).Type == UBIREQ_Ladder)
             Requests(i).Ladder.Rows->Empty(0);

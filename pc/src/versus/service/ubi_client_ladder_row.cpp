@@ -14,7 +14,7 @@ void FUbiClient::ReadLadderRow(const FUbiLadderAnswer *Answer, INT Row)
     FLadderRow &Entry = (*Answer->Rows)(Row);
     INT Query = Answer->Query;
     ANSICHAR Text[0x81];
-    UnkFunc_10b3cd80(Query, "ALIAS", Text);
+    GetLadderResultText(Query, "ALIAS", Text);
     Text[LADDER_NAME_LENGTH] = 0;
     {
         FString Name(Text);

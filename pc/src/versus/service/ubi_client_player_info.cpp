@@ -59,7 +59,7 @@ void FUbiClient::PlayerFound(const ANSICHAR *Name, INT GroupId, INT LobbyId)
         if (Room.bValid && LobbyId != Room.LobbyId)
             Owner->NotifyOnLineEvent(EVTLIVE_FRIEND_MATCHFOUND);
         else
-            UnkFunc_10b3cb10(GroupId, LobbyId, 0x40);
+            RequestRoomInfo(GroupId, LobbyId, 0x40);
     }
 }
 

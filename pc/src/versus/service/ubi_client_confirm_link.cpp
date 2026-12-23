@@ -22,22 +22,22 @@ void FUbiClient::ConfirmPlayers()
                 if (Requests(i).Type == UBIREQ_CreateRoomAnswer)
                     break;
             if (i >= 0) {
-                UnkFunc_10b3cb30(Room.RoomId, GetLobbyId());
+                SendPlayersReady(Room.RoomId, GetLobbyId());
                 Requests.Remove(i);
             }
         }
     }
 }
 
-int __cdecl UnkFunc_10bb9e20(int Port, int B, int C);
+int __cdecl AseStart(int Port, int B, int C);
 
-FUbiClient *GSocketClient;
+FUbiClient *GReportedClient;
 
-// UnkFunc_10a70880: opens the socket for a client.
-void UnkFunc_10a70880(FUbiClient *Client)
+// StartServerReport: opens the socket for a client.
+void StartServerReport(FUbiClient *Client)
 {
-    GSocketClient = Client;
-    UnkFunc_10bb9e20(8888, 1, 0);
+    GReportedClient = Client;
+    AseStart(8888, 1, 0);
 }
 
 // Scaffolding for the link.
@@ -45,6 +45,6 @@ void Driver_ConfirmLink(FUbiClient *Client)
 {
     Client[0].ConfirmPlayers();
     Client[1].ConfirmPlayers();
-    UnkFunc_10a70880(Client);
-    UnkFunc_10a70880(Client + 1);
+    StartServerReport(Client);
+    StartServerReport(Client + 1);
 }

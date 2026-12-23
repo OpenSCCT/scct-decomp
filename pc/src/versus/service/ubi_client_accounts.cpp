@@ -5,12 +5,12 @@
 #include "ubi_client_events.h"
 #include "gameservice_subsystem.h"
 
-// FUbiClient::ConnectAnswered
-void FUbiClient::ConnectAnswered(BYTE Result, INT Reason)
+// FUbiClient::RouterLogonAnswered
+void FUbiClient::RouterLogonAnswered(BYTE Result, INT Reason)
 {
     INT Event;
     if (Result == UBI_RESULT_Ok) {
-        UnkFunc_10b3c960();
+        RequestServerAddress();
         Owner->NotifyLogonEvent(EVTGS_LOGON_CONNECTING_WAITMODULE);
         return;
     }
@@ -59,7 +59,7 @@ void FUbiClient::ConnectAnswered(BYTE Result, INT Reason)
 void FUbiClient::ServerAddressAnswered(BYTE Result, const ANSICHAR *Address, INT Port, INT Reason)
 {
     if (Result == UBI_RESULT_Ok) {
-        if (RequestMatchInfo(Address, Port))
+        if (StartConnecting(Address, Port))
             return;
         LogonPurpose = LOGONFOR_Playing;
         Owner->Logout(0);
@@ -111,9 +111,9 @@ void FUbiClient::CreateAccountAnswered(BYTE Result, INT Reason)
     Owner->NotifyLogonEvent(Event);
 }
 
-// FUbiClient::LogonAnswered
-void FUbiClient::LogonAnswered(BYTE Result, const ANSICHAR *Name, INT C, INT D, INT E, INT F, INT G,
-                               INT H, INT Reason)
+// FUbiClient::AccountInfoAnswered
+void FUbiClient::AccountInfoAnswered(BYTE Result, const ANSICHAR *Name, INT C, INT D, INT E, INT F,
+    INT G, INT H, INT Reason)
 {
     if (Owner->CurrentAccount == -1)
         return;
@@ -122,7 +122,7 @@ void FUbiClient::LogonAnswered(BYTE Result, const ANSICHAR *Name, INT C, INT D, 
     if (LogonPurpose != LOGONFOR_NewPassword)
         return;
     if (Result == UBI_RESULT_Ok) {
-        UnkFunc_10b3c980(appToAnsi(*Owner->NewPassword, 0), Name, C, F, E);
+        SendAccountChange(appToAnsi(*Owner->NewPassword, 0), Name, C, F, E);
     } else {
         INT Event;
         if (Reason == 13)
@@ -153,13 +153,13 @@ void FUbiClient::LobbyServiceAnswered(BYTE Result, INT Reason)
     if (Result == UBI_RESULT_Ok) {
         bLobbyService = 1;
         LoginState = LOGIN_LoggedOn;
-        bFriendService = UnkFunc_10b3c9d0(0, 0);
-        UnkFunc_10b3ca40();
-        bLadderService = UnkFunc_10b3cc60("en");
-        StartLadderService();
+        bFriendService = OpenFriends(0, 0);
+        RequestBlackList();
+        bLadderService = OpenLadders("en");
+        StartAlgorithms();
         RequestStandings(0, 0);
         FString Language = Stats.GetLanguage();
-        UnkFunc_10b3c9a0(appToAnsi(*Language, 0));
+        RequestMessageOfTheDay(appToAnsi(*Language, 0));
         Owner->SendEmptyGroup();
     } else {
         bLobbyService = 0;

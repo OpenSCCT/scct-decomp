@@ -17,7 +17,7 @@ void UGameServiceSubsystem::SetLadderColumns(INT Team)
         Columns[6] = "SPY_WINRATIO";
         Columns[7] = "SPY_TIME";
         Columns[0] = "ALIAS";
-        Client->UnkFunc_10b3cd20(Columns, 8);
+        Client->SetLadderFields(Columns, 8);
     } else if (Team == 1) {
         const ANSICHAR *Columns[8];
         Columns[1] = "QUERY_RANK";
@@ -28,7 +28,7 @@ void UGameServiceSubsystem::SetLadderColumns(INT Team)
         Columns[6] = "SEN_WINRATIO";
         Columns[7] = "SEN_TIME";
         Columns[0] = "ALIAS";
-        Client->UnkFunc_10b3cd20(Columns, 8);
+        Client->SetLadderFields(Columns, 8);
     } else {
         const ANSICHAR *Columns[10];
         Columns[1] = "GLOBAL_RANK";
@@ -41,7 +41,7 @@ void UGameServiceSubsystem::SetLadderColumns(INT Team)
         Columns[8] = "SPY_TIME";
         Columns[9] = "SEN_TIME";
         Columns[0] = "ALIAS";
-        Client->UnkFunc_10b3cd20(Columns, 10);
+        Client->SetLadderFields(Columns, 10);
     }
 }
 
@@ -61,12 +61,12 @@ void UGameServiceSubsystem::LadderSta_GetPlayersInfo(TArray<FGsLadderInfo> &Ladd
             strcpy(Buffer, appToAnsi(*LadderInfos(i).Gamertag, 0));
             Names[i] = Buffer;
         }
-        Client->UnkFunc_10b3cca0(GAME_NAME, 0, Client->LadderGameMode);
-        Client->UnkFunc_10b3cce0(Names, Count);
+        Client->AskLadder(GAME_NAME, 0, Client->LadderGameMode);
+        Client->AskPlayersInfo(Names, Count);
         if (Client->LadderTeam != 2)
-            Client->UnkFunc_10b3cd10(Client->LadderTeam == 0 ? "SPY_SCORE" : "SEN_SCORE", 0);
+            Client->SetLadderGroup(Client->LadderTeam == 0 ? "SPY_SCORE" : "SEN_SCORE", 0);
         SetLadderColumns(Client->LadderTeam);
-        INT Id = Client->UnkFunc_10b3cc90();
+        INT Id = Client->SendLadderRequest();
         GMalloc->Free(Names);
         GMalloc->Free(Buffers);
         if (!Id)
@@ -80,12 +80,12 @@ void UGameServiceSubsystem::LadderSta_GetPlayersInfo(TArray<FGsLadderInfo> &Ladd
 void UGameServiceSubsystem::LadderSta_GetNumBlockInfo(TArray<FGsLadderInfo> &LadderInfos, INT Rank,
                                                       INT NbPlayers)
 {
-    Client->UnkFunc_10b3cca0(GAME_NAME, 0, Client->LadderGameMode);
-    Client->UnkFunc_10b3cd00(Rank, NbPlayers);
+    Client->AskLadder(GAME_NAME, 0, Client->LadderGameMode);
+    Client->AskLadderRange(Rank, NbPlayers);
     if (Client->LadderTeam != 2)
-        Client->UnkFunc_10b3cd10(Client->LadderTeam == 0 ? "SPY_SCORE" : "SEN_SCORE", 0);
+        Client->SetLadderGroup(Client->LadderTeam == 0 ? "SPY_SCORE" : "SEN_SCORE", 0);
     SetLadderColumns(Client->LadderTeam);
-    INT Id = Client->UnkFunc_10b3cc90();
+    INT Id = Client->SendLadderRequest();
     if (!Id) {
         NotifyStatEvent(EVTGS_STAT_REQUESTFAILED);
         return;
@@ -97,12 +97,12 @@ void UGameServiceSubsystem::LadderSta_GetNumBlockInfo(TArray<FGsLadderInfo> &Lad
 void UGameServiceSubsystem::LadderSta_GetPlayerBlockInfo(TArray<FGsLadderInfo> &LadderInfos,
                                                          const TCHAR *Name, INT NbPlayers)
 {
-    Client->UnkFunc_10b3cca0(GAME_NAME, 0, Client->LadderGameMode);
-    Client->UnkFunc_10b3ccb0(appToAnsi(Name, 0), NbPlayers);
+    Client->AskLadder(GAME_NAME, 0, Client->LadderGameMode);
+    Client->AskLadderPlayer(appToAnsi(Name, 0), NbPlayers);
     if (Client->LadderTeam != 2)
-        Client->UnkFunc_10b3cd10(Client->LadderTeam == 0 ? "SPY_SCORE" : "SEN_SCORE", 0);
+        Client->SetLadderGroup(Client->LadderTeam == 0 ? "SPY_SCORE" : "SEN_SCORE", 0);
     SetLadderColumns(Client->LadderTeam);
-    INT Id = Client->UnkFunc_10b3cc90();
+    INT Id = Client->SendLadderRequest();
     if (!Id) {
         NotifyStatEvent(EVTGS_STAT_REQUESTFAILED);
         return;

@@ -21,9 +21,9 @@ void FUbiClient::ServiceLogonAnswered(BYTE Result, INT Reason)
 {
     if (Result == UBI_RESULT_Ok) {
         if (LogonPurpose == LOGONFOR_NewPassword)
-            UnkFunc_10b3c970(appToAnsi(*Owner->Accounts(Owner->CurrentAccount).Name, 0));
+            RequestAccountInfo(appToAnsi(*Owner->Accounts(Owner->CurrentAccount).Name, 0));
         else
-            bLobbyService = UnkFunc_10b3ca80(UBI_GAME_NAME, 1, 0);
+            bLobbyService = OpenLobbies(UBI_GAME_NAME, 1, 0);
     } else {
         Owner->Accounts.Remove(Owner->CurrentAccount);
         if (LogonPurpose == LOGONFOR_NewPassword) {
@@ -36,8 +36,8 @@ void FUbiClient::ServiceLogonAnswered(BYTE Result, INT Reason)
     }
 }
 
-// FUbiClient::ChangeAccountAnswered
-void FUbiClient::ChangeAccountAnswered(BYTE Result, INT Reason)
+// FUbiClient::AccountChangeAnswered
+void FUbiClient::AccountChangeAnswered(BYTE Result, INT Reason)
 {
     INT Event;
     if (Result == UBI_RESULT_Ok) {

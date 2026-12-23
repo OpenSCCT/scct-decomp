@@ -7,13 +7,13 @@
 extern "C" __declspec(dllimport) long __cdecl time(long *Result);
 extern "C" __declspec(dllimport) double __cdecl difftime(long End, long Start);
 
-void UnkFunc_10bba2b0();
+void AseUpdate();
 
 // UGameServiceSubsystem::Tick
 void UGameServiceSubsystem::Tick(FLOAT DeltaTime)
 {
-    if (GSocketClient)
-        UnkFunc_10bba2b0();
+    if (GReportedClient)
+        AseUpdate();
     if (bConnectionLost && Listener) {
         bConnectionLost = 0;
         NotifyLogonEvent(EVTLIVE_LOGON_CONNECTIONLOST);
@@ -33,22 +33,22 @@ void UGameServiceSubsystem::Tick(FLOAT DeltaTime)
             NotifyLogonEvent(EVTLIVE_LOGON_CANNOTACCESSSERVICE);
         } else if (ConnectResult == CONNECT_Connected) {
             if (Client->LoginState != LOGIN_AtRouter) {
-                Client->UnkFunc_10b3c950(appToAnsi(*Accounts(CurrentAccount).Name, 0));
+                Client->SendServiceLogon(appToAnsi(*Accounts(CurrentAccount).Name, 0));
             } else {
                 switch (Client->LogonPurpose) {
                 case 2:
-                    Client->UnkFunc_10b3c940(appToAnsi(*Accounts(CurrentAccount).Name, 0),
+                    Client->SendLogon(appToAnsi(*Accounts(CurrentAccount).Name, 0),
                                              appToAnsi(*NewName, 0), GServiceVersion, 1);
                     break;
                 case 1:
-                    Client->UnkFunc_10b3c990(GServiceVersion,
+                    Client->SendCreateAccount(GServiceVersion,
                                              appToAnsi(*Accounts(CurrentAccount).Name, 0),
                                              appToAnsi(*Accounts(CurrentAccount).Password, 0),
                                              "", "", "", "");
                     break;
                 case 0:
                     Client->StartAddressService();
-                    Client->UnkFunc_10b3c940(appToAnsi(*Accounts(CurrentAccount).Name, 0),
+                    Client->SendLogon(appToAnsi(*Accounts(CurrentAccount).Name, 0),
                                              appToAnsi(*Accounts(CurrentAccount).Password, 0),
                                              GServiceVersion, 1);
                     NotifyLogonEvent(EVTGS_LOGON_CONNECTED);

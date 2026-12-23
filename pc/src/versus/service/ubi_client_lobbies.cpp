@@ -24,19 +24,19 @@ void FUbiClient::JoinLobby(INT Lobby)
         PreviousLobby = -1;
     }
     if (CurrentLobby != -1)
-        UnkFunc_10b3cb00(GetLobbyGroup(), GetLobbyId());
+        SendLeave(GetLobbyGroup(), GetLobbyId());
     else if (Lobby != -1)
-        UnkFunc_10b3cae0(Wanted->GroupId, Wanted->LobbyId, "", 0x140);
+        SendJoinLobby(Wanted->GroupId, Wanted->LobbyId, "", 0x140);
 }
 
 // FUbiClient::LeaveRoom
 void FUbiClient::LeaveRoom()
 {
     bRoomLeft = 1;
-    UnkFunc_10b3cb00(Room.RoomId, Room.LobbyId);
+    SendLeave(Room.RoomId, Room.LobbyId);
     bRefillLobbies = 1;
     PreviousLobby = CurrentLobby;
-    UnkFunc_10b3cc50(UBI_GAME_NAME);
+    SendLobbyRequest6d(UBI_GAME_NAME);
 }
 
 // FUbiClient::CreateRoom: opens a room in the lobby the player is in.
@@ -45,7 +45,7 @@ void FUbiClient::CreateRoom()
     ANSICHAR Version[0x21];
     MatchInfo.bPunkBuster = 0;
     _itoa(GAME_VERSION, Version, 10);
-    UnkFunc_10b3cac0(GetLobbyGroup(), GetLobbyId(), ServerPassword, UBI_GAME_NAME, 5, MaxPlayers,
+    SendCreateRoom(GetLobbyGroup(), GetLobbyId(), RoomName, UBI_GAME_NAME, 5, MaxPlayers,
         MaxVisitors, &MatchInfo, sizeof(MatchInfo), 0, 0, GamePassword, "1.0", Version);
 }
 
@@ -65,14 +65,14 @@ void FUbiClient::JoinRoom()
     ANSICHAR Version[0x21];
     SendAddresses();
     _itoa(GAME_VERSION, Version, 10);
-    UnkFunc_10b3caf0(Room.RoomId, Room.LobbyId, GamePassword, 0, Version, 0x80);
+    SendJoinRoom(Room.RoomId, Room.LobbyId, GamePassword, 0, Version, 0x80);
 }
 
 // FUbiClient::SendAddresses: tells the service the player's identity and addresses.
 void FUbiClient::SendAddresses()
 {
     appMemcpy(OwnAddresses, QueriedAddresses, sizeof(OwnAddresses));
-    UnkFunc_10b3cc30(&AuthId, sizeof(AuthId) + sizeof(OwnAddresses));
+    SendPlayerInfo(&AuthId, sizeof(AuthId) + sizeof(OwnAddresses));
 }
 
 // Scaffolding for the link, not part of the unit.

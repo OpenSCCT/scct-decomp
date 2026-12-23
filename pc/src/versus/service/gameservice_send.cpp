@@ -40,13 +40,13 @@ INT UGameServiceSubsystem::SendResults(BYTE bAborted)
                 appToAnsi(*PRI->PlayerName, Name);
                 SendMatchStats(Name);
                 INT Team = PRI->Team->TeamIndex;
-                Client->UnkFunc_10b3cb50(Name, 6, Team == 1);
-                Client->UnkFunc_10b3cb50(Name, 7, PRI->selGadgets);
-                Client->UnkFunc_10b3cb50(Name, 10, PRI->Kills);
-                Client->UnkFunc_10b3cb50(Name, 11, PRI->Deaths);
-                Client->UnkFunc_10b3cb50(Name, 12, PRI->iNbObjectivesTaken);
-                Client->UnkFunc_10b3cb50(Name, 13, Elapsed);
-                Client->UnkFunc_10b3cb50(Name, 8, GameInfo->WinningTeam == 0xff ? 0
+                Client->SetResult(Name, 6, Team == 1);
+                Client->SetResult(Name, 7, PRI->selGadgets);
+                Client->SetResult(Name, 10, PRI->Kills);
+                Client->SetResult(Name, 11, PRI->Deaths);
+                Client->SetResult(Name, 12, PRI->iNbObjectivesTaken);
+                Client->SetResult(Name, 13, Elapsed);
+                Client->SetResult(Name, 8, GameInfo->WinningTeam == 0xff ? 0
                                               : GameInfo->WinningTeam == Team ? 1 : -1);
                 INT bPresent;
                 INT Status;
@@ -57,10 +57,10 @@ INT UGameServiceSubsystem::SendResults(BYTE bAborted)
                     Status = 1;
                     bPresent = 0;
                 }
-                Client->UnkFunc_10b3cb50(Name, 9, Status);
-                Client->UnkFunc_10b3cb50(Name, 5, bPresent);
-                Client->UnkFunc_10b3cb50(Name, 14, GameInfo->GetEndReason(!bAborted));
-                Client->UnkFunc_10b3cb50(Name, 17, Spectators);
+                Client->SetResult(Name, 9, Status);
+                Client->SetResult(Name, 5, bPresent);
+                Client->SetResult(Name, 14, GameInfo->GetEndReason(!bAborted));
+                Client->SetResult(Name, 17, Spectators);
                 Sent++;
             }
         }
@@ -69,23 +69,23 @@ INT UGameServiceSubsystem::SendResults(BYTE bAborted)
             appToAnsi(Results(i).Name, Name);
             INT Team = Results(i).Team;
             SendMatchStats(Name);
-            Client->UnkFunc_10b3cb50(Name, 5, 0);
-            Client->UnkFunc_10b3cb50(Name, 6, Team == 1);
-            Client->UnkFunc_10b3cb50(Name, 7, Results(i).Gadgets);
-            Client->UnkFunc_10b3cb50(Name, 10, Results(i).Kills);
-            Client->UnkFunc_10b3cb50(Name, 11, Results(i).Deaths);
-            Client->UnkFunc_10b3cb50(Name, 12, Results(i).NumObjectives);
-            Client->UnkFunc_10b3cb50(Name, 13, Results(i).TimePlayed);
-            Client->UnkFunc_10b3cb50(Name, 8, GameInfo->WinningTeam == 0xff ? 0
+            Client->SetResult(Name, 5, 0);
+            Client->SetResult(Name, 6, Team == 1);
+            Client->SetResult(Name, 7, Results(i).Gadgets);
+            Client->SetResult(Name, 10, Results(i).Kills);
+            Client->SetResult(Name, 11, Results(i).Deaths);
+            Client->SetResult(Name, 12, Results(i).NumObjectives);
+            Client->SetResult(Name, 13, Results(i).TimePlayed);
+            Client->SetResult(Name, 8, GameInfo->WinningTeam == 0xff ? 0
                                               : GameInfo->WinningTeam == Team ? 1 : -1);
-            Client->UnkFunc_10b3cb50(Name, 9, 0);
-            Client->UnkFunc_10b3cb50(Name, 14, GameInfo->GetEndReason());
-            Client->UnkFunc_10b3cb50(Name, 17, Spectators);
+            Client->SetResult(Name, 9, 0);
+            Client->SetResult(Name, 14, GameInfo->GetEndReason());
+            Client->SetResult(Name, 17, Spectators);
             Sent++;
         }
         INT Lobby = Client->GetLobbyId();
         INT Room = Client->Room.RoomId;
-        if (!Client->UnkFunc_10b3cb60(Room, Lobby))
+        if (!Client->SendResultsToService(Room, Lobby))
             Sent = 0;
     }
     if (bAborted) {

@@ -17,10 +17,10 @@ void USXBoxLiveRef::execOnlineStart(FFrame &Stack, RESULT_DECL)
 // USXBoxLiveRef::execLogon
 void USXBoxLiveRef::execLogon(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_INT(A);
-    P_GET_INT(B);
+    P_GET_INT(UserIndex);
+    P_GET_INT(PadIndex);
     P_FINISH;
-    unk_3923c0->Matchmaking->Logon(A, B);
+    unk_3923c0->Matchmaking->Logon(UserIndex, PadIndex);
 }
 
 // USXBoxLiveRef::execChangePassword
@@ -46,38 +46,39 @@ void USXBoxLiveRef::execAddAccount(FFrame &Stack, RESULT_DECL)
 // USXBoxLiveRef::execMatchQueryGetServerName
 void USXBoxLiveRef::execMatchQueryGetServerName(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_INT(A);
-    P_GET_INT(B);
+    P_GET_INT(MatchIndex);
+    P_GET_INT(LobbyIndex);
     P_FINISH;
-    *(FString *)Result = unk_3923c0->Matchmaking->MatchQueryGetServerName(A, B);
+    *(FString *)Result = unk_3923c0->Matchmaking->MatchQueryGetServerName(MatchIndex, LobbyIndex);
 }
 
 // USXBoxLiveRef::execMatchQueryGetMapName
 void USXBoxLiveRef::execMatchQueryGetMapName(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_INT(A);
-    P_GET_INT(B);
+    P_GET_INT(MatchIndex);
+    P_GET_INT(LobbyIndex);
     P_FINISH;
-    *(FString *)Result = unk_3923c0->Matchmaking->MatchQueryGetMapName(A, B);
+    *(FString *)Result = unk_3923c0->Matchmaking->MatchQueryGetMapName(MatchIndex, LobbyIndex);
 }
 
 // USXBoxLiveRef::execMatchQueryGetMapPublicName
 void USXBoxLiveRef::execMatchQueryGetMapPublicName(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_INT(A);
-    P_GET_INT(B);
+    P_GET_INT(MatchIndex);
+    P_GET_INT(LobbyIndex);
     P_FINISH;
-    *(FString *)Result = unk_3923c0->Matchmaking->MatchQueryGetMapPublicName(A, B);
+    *(FString *)Result =
+        unk_3923c0->Matchmaking->MatchQueryGetMapPublicName(MatchIndex, LobbyIndex);
 }
 
 // USXBoxLiveRef::execRequestServerWithIp
 void USXBoxLiveRef::execRequestServerWithIp(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_STR(Ip);
-    P_GET_INT(B);
-    P_GET_INT(C);
+    P_GET_STR(IpAddress);
+    P_GET_INT(Port);
+    P_GET_INT(Viewport);
     P_FINISH;
-    unk_3923c0->Matchmaking->RequestServerWithIp(Ip, B, C);
+    unk_3923c0->Matchmaking->RequestServerWithIp(IpAddress, Port, Viewport);
 }
 
 // USXBoxLiveRef::execMatchSetSpyAvailable
@@ -123,10 +124,10 @@ void USXBoxLiveRef::execAddRecentPlayer(FFrame &Stack, RESULT_DECL)
 // USXBoxLiveRef::execAnswerFriendRequest
 void USXBoxLiveRef::execAnswerFriendRequest(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_INT(Index);
+    P_GET_INT(FriendIndex);
     P_GET_INT(Answer);
     P_FINISH;
-    unk_3923c0->Matchmaking->AnswerFriendRequest(Index, Answer);
+    unk_3923c0->Matchmaking->AnswerFriendRequest(FriendIndex, Answer);
 }
 
 // USXBoxLiveRef::execLadder_SetOptions

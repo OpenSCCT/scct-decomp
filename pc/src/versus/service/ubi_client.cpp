@@ -28,7 +28,7 @@ void FUbiClient::Disconnected()
 {
     BYTE bLoggedOn = Owner->CurrentAccount != -1;
     if (CurrentLobby != -1) {
-        UnkFunc_10b3cb00((*Lobbies)(CurrentLobby).GroupId, (*Lobbies)(CurrentLobby).LobbyId);
+        SendLeave((*Lobbies)(CurrentLobby).GroupId, (*Lobbies)(CurrentLobby).LobbyId);
         CurrentLobby = -1;
         WantedLobby = -1;
     }
@@ -105,7 +105,7 @@ void FUbiClient::ConfirmPlayers()
                 if (Requests(i).Type == UBIREQ_CreateRoomAnswer)
                     break;
             if (i >= 0) {
-                UnkFunc_10b3cb30(Room.RoomId, GetLobbyId());
+                SendPlayersReady(Room.RoomId, GetLobbyId());
                 Requests.Remove(i);
             }
         }
@@ -116,7 +116,7 @@ void FUbiClient::ConfirmPlayers()
 void FUbiClient::LockRoomAnswered(BYTE Result, INT Reason, INT RoomId, INT LobbyId)
 {
     if (Result == UBI_RESULT_Ok)
-        UnkFunc_10b3cbd0(RoomId, LobbyId, 0, 0, 0, 0);
+        SendLobbyRequest21(RoomId, LobbyId, 0, 0, 0, 0);
     else
         Owner->NotifyMatchEvent(EVTLIVE_MATCH_INVALID_MATCH);
 }
@@ -134,7 +134,7 @@ void FUbiClient::UnlockRoomAnswered(BYTE Result, INT Reason, INT RoomId, INT Lob
 void FUbiClient::RoomChanged(INT RoomId, INT LobbyId, INT C, INT D, INT E, INT F, INT G)
 {
     if (State == UBISTATE_Hosting && LobbyId == GetLobbyId() && RoomId == Room.RoomId)
-        UnkFunc_10b3cbf0(RoomId, LobbyId);
+        SendMatchConnected(RoomId, LobbyId);
 }
 
 // FUbiClient::RoomFlagsChanged
@@ -166,9 +166,9 @@ void FUbiClient::MatchStarted(INT RoomId, INT LobbyId, INT Query)
 {
     if (Room.bValid && RoomId == Room.RoomId && LobbyId == GetLobbyId()) {
         AddCreateRoomRequest(Query);
-        UnkFunc_10b3cb80(RoomId, LobbyId);
-        UnkFunc_10b3cb70();
-        UnkFunc_10b3cb40(Query);
+        SendMatchStarted(RoomId, LobbyId);
+        CloseResults();
+        OpenResults(Query);
         if (Owner->PlayerCount > 1 && State == UBISTATE_Hosting)
             Owner->ResultsTimeout = appSeconds() + 1.0;
         Scores.ArrayNum = 0;

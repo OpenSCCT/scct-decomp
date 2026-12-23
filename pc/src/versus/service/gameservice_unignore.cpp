@@ -6,22 +6,22 @@ template<> inline TArray<TCHAR>::~TArray() { Remove(0, ArrayNum); }
 inline FString::~FString() { Empty(); }
 
 // UGameServiceSubsystem::BLUnIgnorePlayer: takes a player off the ignored ones and lists him.
-void UGameServiceSubsystem::BLUnIgnorePlayer(FString Value)
+void UGameServiceSubsystem::BLUnIgnorePlayer(FString PlayerName)
 {
-    Client->UnkFunc_10b3ca20(appToAnsi(*Value, 0));
+    Client->SendUnignorePlayer(appToAnsi(*PlayerName, 0));
     INT Friend = -1;
     for (INT i = 0; i < Client->RecentPlayers.Num(); i++)
-        if (appStricmp(Client->RecentPlayers(i).Name, *Value) == 0) {
+        if (appStricmp(Client->RecentPlayers(i).Name, *PlayerName) == 0) {
             Friend = i;
             break;
         }
     if (Friend == -1) {
         INT Index = Client->RecentPlayers.AddZeroed();
-        appStrcpy(Client->RecentPlayers(Index).Name, *Value);
+        appStrcpy(Client->RecentPlayers(Index).Name, *PlayerName);
     }
     INT Ignored = -1;
     for (i = 0; i < Client->BannedNames.Num(); i++)
-        if (appStricmp(Client->BannedNames(i).Name, *Value) == 0) {
+        if (appStricmp(Client->BannedNames(i).Name, *PlayerName) == 0) {
             Ignored = i;
             break;
         }

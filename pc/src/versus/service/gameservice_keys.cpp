@@ -14,9 +14,9 @@ FString UGameServiceSubsystem::GetCurrentVersion()
 }
 
 // UGameServiceSubsystem::ActivateCdKey
-void UGameServiceSubsystem::ActivateCdKey(FString Value)
+void UGameServiceSubsystem::ActivateCdKey(FString CdKeyId)
 {
-    Client->ActivateCDKey(Value, 0);
+    Client->ActivateCDKey(CdKeyId, 0);
 }
 
 // UGameServiceSubsystem::GetCdKeyGlobalId

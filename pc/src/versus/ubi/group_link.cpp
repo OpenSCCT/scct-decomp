@@ -16,7 +16,7 @@ void __cdecl OnGroupAnswer();
 
 class FUbiGroupSender {
 public:
-    INT UnkFunc_10b3cdd0(INT Kind, const FUbiGroupItem *Items, INT Count, void (__cdecl *Callback)(),
+    INT CallAlgorithm(INT Kind, const FUbiGroupItem *Items, INT Count, void (__cdecl *Callback)(),
         UGameServiceSubsystem *Owner, INT *Id);
 };
 
@@ -34,7 +34,8 @@ INT UGameServiceSubsystem::SendGroup(const INT *Values, INT Count, INT Kind)
         Items[i].unk_0 = 0;
     }
     Id = 0;
-    if (((FUbiGroupSender *)Client)->UnkFunc_10b3cdd0(Kind, Items, Count, &OnGroupAnswer, this, &Id) < 0)
+    if (((FUbiGroupSender *)Client)->CallAlgorithm(Kind, Items, Count, &OnGroupAnswer, this,
+            &Id) < 0)
         Id = 0;
     if (Items)
         GMalloc->Free(Items);

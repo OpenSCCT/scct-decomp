@@ -7,7 +7,7 @@
 class FUbiClient;
 
 extern FUbiClient *GUbiClient;
-extern FUbiClient *GSocketClient;
+extern FUbiClient *GReportedClient;
 extern unsigned int GSpareSockets[];
 extern TCHAR GUbiAccountsDir[];
 extern ANSICHAR GServiceVersion[];

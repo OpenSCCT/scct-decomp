@@ -43,15 +43,15 @@ UBOOL UGameServiceSubsystem::IsResultsTimeOver()
 // UGameServiceSubsystem::SendMatchStats
 void UGameServiceSubsystem::SendMatchStats(const ANSICHAR *Name)
 {
-    Client->UnkFunc_10b3cb50(Name, 0, GameInfo->sessionId);
+    Client->SetResult(Name, 0, GameInfo->sessionId);
     const FMapGuid &Map = unk_3923c0->Level->unk_10->Guid;
-    Client->UnkFunc_10b3cb50(Name, 1, Map.A);
-    Client->UnkFunc_10b3cb50(Name, 2, Map.B);
-    Client->UnkFunc_10b3cb50(Name, 3, Map.C);
-    Client->UnkFunc_10b3cb50(Name, 4, Map.D);
-    Client->UnkFunc_10b3cb50(Name, 15, 0);
-    Client->UnkFunc_10b3cb50(Name, 16, 0);
-    Client->UnkFunc_10b3cb50(Name, 18, Client->Room.LadderGame && PlayerCount == 4);
+    Client->SetResult(Name, 1, Map.A);
+    Client->SetResult(Name, 2, Map.B);
+    Client->SetResult(Name, 3, Map.C);
+    Client->SetResult(Name, 4, Map.D);
+    Client->SetResult(Name, 15, 0);
+    Client->SetResult(Name, 16, 0);
+    Client->SetResult(Name, 18, Client->Room.LadderGame && PlayerCount == 4);
 }
 
 // Scaffolding for the link, not part of the unit.

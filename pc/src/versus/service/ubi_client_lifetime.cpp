@@ -34,18 +34,18 @@ inline void FArray::Empty(INT ElementSize, INT Slack)
 // The CD key library: makes a client on a port, and takes the functions it calls.
 #define CD_KEY_PORT 8878
 #define NUM_CD_KEY_PORTS 10
-void *__stdcall UnkFunc_10b35750(INT Port);
-void __stdcall UnkFunc_10b35780(INT A);
-void __stdcall UnkFunc_10b35800(void *Client, void (__cdecl *Callback)());
-void __stdcall UnkFunc_10b35810(void *Client, void (__cdecl *Callback)());
-void __stdcall UnkFunc_10b35820(void *Client, void (__cdecl *Callback)());
-void __stdcall UnkFunc_10b35830(void *Client, void (__cdecl *Callback)());
-void __cdecl UnkFunc_10a7a3a0();
-void __cdecl UnkFunc_10a7a4f0();
-void __cdecl UnkFunc_10a7a5e0();
-void __cdecl UnkFunc_10a7a750();
+void *__stdcall UbiStartCdKeyProcess(INT Port);
+void __stdcall UbiStopCdKeyProcess(INT A);
+void __stdcall UbiSetCdKeyActivationAnswer(void *Client, void (__cdecl *Callback)());
+void __stdcall UbiSetCdKeyAuthorizationAnswer(void *Client, void (__cdecl *Callback)());
+void __stdcall UbiSetCdKeyValidationAnswer(void *Client, void (__cdecl *Callback)());
+void __stdcall UbiSetCdKeyStateQuestion(void *Client, void (__cdecl *Callback)());
+void __cdecl ActivationAnswer();
+void __cdecl AuthorizationAnswer();
+void __cdecl ValidationAnswer();
+void __cdecl PlayerStateQuestion();
 
-void UnkFunc_10a708a0();
+void StopServerReport();
 
 // The one client, for the callbacks.
 
@@ -122,7 +122,7 @@ FUbiClient::FUbiClient(UGameServiceSubsystem *InOwner)
     memset(GameMOTD, 0, sizeof(GameMOTD));
     memset(&AuthId, 0, sizeof(AuthId) + sizeof(OwnAddresses));
     memset(&Room, 0, sizeof(Room));
-    memset(ServerPassword, 0, sizeof(ServerPassword));
+    memset(RoomName, 0, sizeof(RoomName));
     memset(GamePassword, 0, sizeof(GamePassword));
     memset(SavedPassword, 0, sizeof(SavedPassword));
     memset(&JoinAddress, 0, sizeof(JoinAddress));
@@ -134,12 +134,12 @@ FUbiClient::FUbiClient(UGameServiceSubsystem *InOwner)
     if (!GConfig->GetInt(L"URL", 0, L"CDKeyPort", Port, 0))
         Port = CD_KEY_PORT;
     for (i = 0; i < NUM_CD_KEY_PORTS; i++) {
-        CDKeyClient = UnkFunc_10b35750(Port + i);
+        CDKeyClient = UbiStartCdKeyProcess(Port + i);
         if (CDKeyClient) {
-            UnkFunc_10b35800(CDKeyClient, &UnkFunc_10a7a3a0);
-            UnkFunc_10b35810(CDKeyClient, &UnkFunc_10a7a4f0);
-            UnkFunc_10b35820(CDKeyClient, &UnkFunc_10a7a5e0);
-            UnkFunc_10b35830(CDKeyClient, &UnkFunc_10a7a750);
+            UbiSetCdKeyActivationAnswer(CDKeyClient, &ActivationAnswer);
+            UbiSetCdKeyAuthorizationAnswer(CDKeyClient, &AuthorizationAnswer);
+            UbiSetCdKeyValidationAnswer(CDKeyClient, &ValidationAnswer);
+            UbiSetCdKeyStateQuestion(CDKeyClient, &PlayerStateQuestion);
             break;
         }
     }
@@ -154,8 +154,8 @@ FUbiClient::FUbiClient(UGameServiceSubsystem *InOwner)
 // FUbiClient::~FUbiClient
 FUbiClient::~FUbiClient()
 {
-    UnkFunc_10a708a0();
-    UnkFunc_10b35780(0);
+    StopServerReport();
+    UbiStopCdKeyProcess(0);
     Reset();
 }
 

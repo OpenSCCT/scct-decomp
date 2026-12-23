@@ -27,8 +27,8 @@ void FUbiClient::StopThread()
     LeaveCriticalSection(&ThreadSection);
 }
 
-// FUbiClient::RequestMatchInfo: has the thread ask the host at this address.
-BYTE FUbiClient::RequestMatchInfo(const ANSICHAR *Address, _WORD Port)
+// FUbiClient::StartConnecting: has the thread ask the host at this address.
+BYTE FUbiClient::StartConnecting(const ANSICHAR *Address, _WORD Port)
 {
     LoginState = LoginState ? LOGIN_ToServer : LOGIN_ToRouter;
     strncpy(ThreadAddress, Address, sizeof(ThreadAddress));
@@ -41,7 +41,7 @@ BYTE FUbiClient::RequestMatchInfo(const ANSICHAR *Address, _WORD Port)
 // Scaffolding for the link, not part of the unit.
 void Driver_MatchInfo(FUbiClient *Client, const ANSICHAR *Address, INT *Values)
 {
-    Client[0].RequestMatchInfo(Address, Values[0]);
-    Client[1].RequestMatchInfo(Address + 1, Values[1]);
+    Client[0].StartConnecting(Address, Values[0]);
+    Client[1].StartConnecting(Address + 1, Values[1]);
     Client[2].StopThread();
 }

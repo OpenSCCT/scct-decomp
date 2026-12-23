@@ -88,13 +88,13 @@ void Driver_Accounts(UGameServiceSubsystem *Service, FString *Text, INT Index)
 INT *GAccountsLinkLanMode = &lan_mode;
 
 // What the client's login functions refer to, so that this link has the same externals as theirs.
-extern "C" INT __stdcall UnkFunc_10b6a6a0(FUbiServer *Socket, INT Port, const ANSICHAR *Name,
+extern "C" INT __stdcall UbiAddressStart(FUbiServer *Socket, INT Port, const ANSICHAR *Name,
                                           const ANSICHAR *Game, const ANSICHAR *Version, INT F);
 extern const ANSICHAR *GGameName;
 extern const ANSICHAR *GGameVersion;
 void AccountsLinkReferences(TArray<FUbiServer> *Sockets)
 {
-    UnkFunc_10b6a6a0(0, 0, GGameName, GGameName, GGameVersion, 0);
+    UbiAddressStart(0, 0, GGameName, GGameName, GGameVersion, 0);
     Sockets->~TArray();
 }
 

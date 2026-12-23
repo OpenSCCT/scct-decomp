@@ -19,15 +19,15 @@ void FUbiClient::TickAddressQueries()
 {
     INT i = 0;
     if (bQueryingAddresses) {
-        UnkFunc_10b6a7f0();
+        UbiAddressTick();
         if (NumQueries > 0) {
             if (time(0) - QueryTime > 15) {
                 ResetAddressQueries();
                 if (State == UBISTATE_Creating) {
                     ANSICHAR Address[0x81];
                     ANSICHAR Netmask[0x81];
-                    if (!UnkFunc_10b6eae0(Address, Netmask, 1, 0))
-                        UnkFunc_10b6eae0(Address, Netmask, 0, 0);
+                    if (!GetLocalAddress(Address, Netmask, 1, 0))
+                        GetLocalAddress(Address, Netmask, 0, 0);
                     MatchInfo.HostAddress.Port = GListenPort;
                     MatchInfo.HostAddress.Address = inet_addr(Address);
                     strcpy(MatchInfo.HostAddress.Text, Address);

@@ -127,10 +127,10 @@ void AseReportServer()
         GameType = "";
         break;
     }
-    GSocketClient->GetServerPassword(Name);
+    GReportedClient->GetRoomName(Name);
     sprintf(Version, "%d", GAME_BUILD);
-    AseWriteServer(Name, GameType, GSocketClient->MatchInfo.MapPublicName, Version, 0,
-                   GSocketClient->Players.Num(), GSocketClient->MaxPlayers);
+    AseWriteServer(Name, GameType, GReportedClient->MatchInfo.MapPublicName, Version, 0,
+                   GReportedClient->Players.Num(), GReportedClient->MaxPlayers);
 }
 
 // AseReportRules: the rules of the match, one name and value each.
@@ -176,14 +176,14 @@ void AseReportRules()
     AseWriteRule("Status", GViewport->GUIController->bInGame && GViewport->GUIController->bInMatch
                                ? "Playing"
                                : "Waiting");
-    AseWriteRule("Tutor", BoolText(GSocketClient->MatchInfo.bTutorMode != 0));
-    AseWriteRule("Alternate", BoolText(GSocketClient->MatchInfo.bAlternateMode != 0));
+    AseWriteRule("Tutor", BoolText(GReportedClient->MatchInfo.bTutorMode != 0));
+    AseWriteRule("Alternate", BoolText(GReportedClient->MatchInfo.bAlternateMode != 0));
     if (GEngine && GEngine->GPersistentData)
         AseWriteRule("VoiceChatInLobby",
                      BoolText(GEngine->GPersistentData->allowVoiceChatInLobby));
     AseWriteRule("Mode", "Versus");
-    AseWriteRule("Map", GSocketClient->MatchInfo.MapPublicName);
-    AseWriteRule("Password", BoolText(GSocketClient->MatchInfo.bLocked != 0));
+    AseWriteRule("Map", GReportedClient->MatchInfo.MapPublicName);
+    AseWriteRule("Password", BoolText(GReportedClient->MatchInfo.bLocked != 0));
 }
 
 // Scaffolding for the link, not part of the unit.
