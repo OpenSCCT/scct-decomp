@@ -40,7 +40,7 @@ struct UbiAddress {
 
 // What the caller's callbacks are told of a finished request.
 struct CdKeyResult {
-    unsigned long Request;
+    int Request;
     bool bSuccess;
     unsigned short Error;
 };
@@ -82,37 +82,37 @@ public:
     CCDKeyProcess( unsigned short InPort );
     virtual ~CCDKeyProcess();
 
-    unsigned long SendDisconnection(
-        const UbiAddress* To, unsigned char* AuthorizationId, unsigned long Reason );
+    int SendDisconnection(
+        const UbiAddress* To, unsigned char* AuthorizationId, int Reason );
     bool HandleMessage( const char* Host, unsigned short InPort, clDataList& Message );
-    void HandleChallenge( unsigned long Request, const UbiAddress* From, clDataList& Message );
-    void HandleActivation( unsigned long Request, const UbiAddress* From, clDataList& Message );
-    void HandleAuthorization( unsigned long Request, const UbiAddress* From, clDataList& Message );
-    void HandleValidation( unsigned long Request, const UbiAddress* From, clDataList& Message );
-    void HandleDisconnection( unsigned long Request, const UbiAddress* From, clDataList& Message );
+    void HandleChallenge( int Request, const UbiAddress* From, clDataList& Message );
+    void HandleActivation( int Request, const UbiAddress* From, clDataList& Message );
+    void HandleAuthorization( int Request, const UbiAddress* From, clDataList& Message );
+    void HandleValidation( int Request, const UbiAddress* From, clDataList& Message );
+    void HandleDisconnection( int Request, const UbiAddress* From, clDataList& Message );
 
-    void SendChallenge( unsigned long Request, const UbiAddress* To, unsigned short Kind,
+    void SendChallenge( int Request, const UbiAddress* To, unsigned short Kind,
         unsigned short Timeout );
-    void SendActivation( unsigned long Request, const UbiAddress* To, const unsigned char* unk_arg3,
+    void SendActivation( int Request, const UbiAddress* To, const unsigned char* unk_arg3,
         const unsigned char* unk_arg4 );
-    void SendAuthorization( unsigned long Request, const UbiAddress* To,
+    void SendAuthorization( int Request, const UbiAddress* To,
         const unsigned char* ActivationId, const unsigned char* unk_arg4 );
-    void OnSent( unsigned long Request );
+    void OnSent( int Request );
 
-    void AddRequest( unsigned long Request, unsigned short Kind, unsigned short Timeout,
+    void AddRequest( int Request, unsigned short Kind, unsigned short Timeout,
         const char* Host, unsigned short Port );
     void RemoveRequest( unsigned long Request );
     void CheckTimeouts();
     void SendKeepAlives();
 
     unsigned short TakeChallengeKind( unsigned long Request );
-    void AddChallengeKind( unsigned long Request, unsigned short Kind );
+    void AddChallengeKind( int Request, unsigned short Kind );
     bool TakeAuthorizationId( unsigned long Request, unsigned char* AuthorizationId );
-    void AddAuthorizationId( unsigned long Request, const unsigned char* AuthorizationId );
-    unsigned long TakeUser( unsigned char* AuthorizationId );
-    void AddUser( unsigned long User, const unsigned char* AuthorizationId );
+    void AddAuthorizationId( int Request, const unsigned char* AuthorizationId );
+    int TakeUser( unsigned char* AuthorizationId );
+    void AddUser( int User, const unsigned char* AuthorizationId );
 
-    void SendFailure( const UbiAddress* To, unsigned long Request, unsigned short Kind,
+    void SendFailure( const UbiAddress* To, int Request, unsigned short Kind,
         unsigned short Error );
     bool Hash( const void* First, unsigned FirstSize, const void* Second, unsigned SecondSize,
         unsigned char* Digest );
@@ -122,7 +122,7 @@ public:
     void OnAuthorization( const CdKeyResult& Result, const UbiAddress* From,
         const unsigned char* AuthorizationId );
     void OnValidation( const CdKeyResult& Result, const UbiAddress* From,
-        const unsigned char* AuthorizationId, unsigned long User, const unsigned char* unk_arg5 );
+        const unsigned char* AuthorizationId, int User, const unsigned char* unk_arg5 );
     void OnDisconnection( const UbiAddress* From, const unsigned char* AuthorizationId );
 
     ExtAlloc::map<unsigned long, CdKeyRequest> Requests;

@@ -10,10 +10,10 @@
 // CCDKeyProcess::SendDisconnection: tells a server that a user it knows has left.
 // Its own record is AnswerStatus in versus_ubi_cd_key_requests.cpp. It stands here too because the
 // first function that makes a clDataList decides how the compiler builds the ones after it.
-unsigned long CCDKeyProcess::SendDisconnection(
-    const UbiAddress* To, unsigned char* AuthorizationId, unsigned long Reason )
+int CCDKeyProcess::SendDisconnection(
+    const UbiAddress* To, unsigned char* AuthorizationId, int Reason )
 {
-    unsigned long User = 0;
+    int User = 0;
 
     User = TakeUser( AuthorizationId );
     if ( User == 0 ) {
@@ -24,20 +24,20 @@ unsigned long CCDKeyProcess::SendDisconnection(
     clDataList Status;
     clDataList Message;
 
-    Message.AddNumber( User );
-    Message.AddNumber( RequestStatus );
-    Message.AddNumber( 1 );
-    Status.AddNumber( Reason );
-    Fields.AddNumber( 38 );
-    Fields.AddList( Status );
-    Message.AddList( Fields );
+    Message.Add( User );
+    Message.Add( RequestStatus );
+    Message.Add( 1 );
+    Status.Add( Reason );
+    Fields.Add( 38 );
+    Fields.Add( Status );
+    Message.Add( Fields );
     Socket->Post( To->Host, To->Port, Message );
     return User;
 }
 
 // CCDKeyProcess::HandleActivation: passes the answer to an activation request on.
 void CCDKeyProcess::HandleActivation(
-    unsigned long Request, const UbiAddress* From, clDataList& Message )
+    int Request, const UbiAddress* From, clDataList& Message )
 {
     unsigned char Answer = 0;
     unsigned short Error = 0;
@@ -50,12 +50,12 @@ void CCDKeyProcess::HandleActivation(
     Result.Error = 0;
     memset( First, 0, sizeof( First ) );
     memset( Second, 0, sizeof( Second ) );
-    if ( !Message.GetByte( Answer, 0 ) || !Message.GetList( Fields, 1 ) ) {
+    if ( !Message.GetNumber( &Answer, 0 ) || !Message.GetList( &Fields, 1 ) ) {
         return;
     }
     if ( Answer == AnswerFailure ) {
         Result.bSuccess = false;
-        Fields.GetShort( Error, 0 );
+        Fields.GetNumber( &Error, 0 );
         Result.Error = Error;
         OnActivation( Result, From, First, Second );
     } else {
@@ -84,9 +84,9 @@ void CCDKeyProcess::CheckTimeouts()
     clDataList Answer;
     clDataList Fields;
 
-    Fields.AddNumber( 1 );
-    Answer.AddNumber( AnswerFailure );
-    Answer.AddList( Fields );
+    Fields.Add( 1 );
+    Answer.Add( AnswerFailure );
+    Answer.Add( Fields );
 
     UbiAddress From;
 

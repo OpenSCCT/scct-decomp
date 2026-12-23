@@ -10,13 +10,17 @@
 
 class UbiDatagramSocket : public virtual ExtAlloc::OverrideAllocOperators {
 public:
+    enum { ErrorConnectionReset = 10054 };
+
     UbiDatagramSocket( int InSendBufferSize, int InReceiveBufferSize );
     ~UbiDatagramSocket();
 
     bool Open( unsigned int Address, unsigned short Port, bool bBroadcast, bool bReuseAddress );
     bool Close();
+    bool SendTo( const char* Data, int Size, const char* Host, unsigned short Port );
     bool SendTo( const unsigned char* Data, int Size, unsigned int Address,
         unsigned short Port );
+    char* Receive( char* Host, unsigned short* Port, int* Size );
     unsigned char* Receive( unsigned int* Address, unsigned short* Port, int* Size );
 
     int SendBufferSize;                         // the system's own size when zero

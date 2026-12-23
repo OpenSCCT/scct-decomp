@@ -33,7 +33,12 @@ public:
     FLOAT GetTime() const { return Time; }
     INT GetFrame() const;
     INT NumChildren() const { return Children.size(); }
-    MgmChild *GetElement(INT Index) const { return Children[Index]; }
+    MgmChild *GetElement(INT Index) const
+    {
+        MgmChildVector::const_iterator It = Children.begin();
+        It += Index;
+        return *It;
+    }
     MgmImageRegion &GetBounds(MgmImageRegion &Bounds) const;
     MgmChild *FindChild(MgmId Id);
     MgmChild *GetChild(MgmId Id);
@@ -83,6 +88,7 @@ public:
     bool UpdateMouse(const MgmMouseEvent &Event);
     void Activate();
     void Deactivate();
+    void SelectFocused();
     void PagePushed(MgmPage *Pushed);
     void PagePopped(MgmPage *Popped);
     MgmPageHandlerReference PopHandler();

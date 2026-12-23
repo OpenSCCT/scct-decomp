@@ -1,9 +1,6 @@
 // versus_linker_load_constructor.cpp -- opening a package file for loading
 #include "versus_linker_tables.h"
 
-// L"Aborted". FAKEMATCH: the original is the literal, which retail keeps apart from its equal.
-extern TCHAR OldVersionAborted[];
-
 inline FString::~FString()
 {
     ArrayNum = 0;
@@ -69,7 +66,7 @@ ULinkerLoad::ULinkerLoad(UObject *InParent, const TCHAR *InFilename, DWORD InLoa
         if (!GWarn->YesNof(L"The file %s was saved by a previous version which is not backwards "
                             L"compatible with this one.  Reading it will likely fail, and may cause a "
                             L"crash. Do you want to try anyway?", *Name))
-            throw OldVersionAborted;
+            throw L"Aborted";
 
     ImportMap.Empty(Summary.ImportCount);
     ExportMap.Empty(Summary.ExportCount);

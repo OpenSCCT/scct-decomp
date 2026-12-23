@@ -8,36 +8,13 @@
 #define VERSUS_UBI_SERVICES_H
 
 #include "versus_ubi_callbacks.h"
-#include "versus_ubi_group_data.h"
+#include "versus_stlport_tree.h"
+#include "versus_ubi_message_data.h"
+#include "versus_ubi_pointer_map.h"
 #include "versus_ubi_ladder_request.h"
 
 extern "C" void* __cdecl memset( void* Memory, int Value, size_t Count );
 #pragma intrinsic( memset )
-
-// clPointerMap: a map from a key to an object it deletes.
-template <class K, class T>
-class clPointerMap : public ExtAlloc::map<K, T, _STL::less<K> > {
-public:
-    typedef typename ExtAlloc::map<K, T, _STL::less<K> >::iterator iterator;
-
-    clPointerMap()
-    {
-    }
-
-    virtual ~clPointerMap()
-    {
-        RemoveAll();
-    }
-
-    virtual void RemoveAll()
-    {
-        Erase( begin(), end() );
-    }
-
-    virtual void Erase( iterator Position );
-    virtual int Erase( iterator First, iterator Last );
-    virtual void Erase( const K& Key );
-};
 
 // clCountedBase, clCounted: an object with the number of pointers that share it.
 class clCountedBase : public virtual ExtAlloc::OverrideAllocOperators {

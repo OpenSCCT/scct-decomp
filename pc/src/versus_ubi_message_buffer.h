@@ -7,7 +7,8 @@
 #ifndef VERSUS_UBI_MESSAGE_BUFFER_H
 #define VERSUS_UBI_MESSAGE_BUFFER_H
 
-#include "versus_ubi_cd_key_data.h"
+#include "versus_ubi_datagram_socket.h"
+#include "versus_ubi_simple_message.h"
 
 // A datagram on its way out or just come in.
 struct UbiDatagram {
@@ -15,50 +16,7 @@ struct UbiDatagram {
     bool unk_81;
     unsigned short Port;
     char* Data;
-    int Size;
-};
-
-// UbiDatagramSocket: a socket for datagrams, with the sizes its buffers are to have.
-class UbiDatagramSocket : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    enum { ErrorConnectionReset = 10054 };
-
-    UbiDatagramSocket( int InSendBufferSize, int InReceiveBufferSize );
-    ~UbiDatagramSocket();
-
-    bool Open( unsigned Address, unsigned short Port, bool bBroadcast, bool bReuseAddress );
-    char* Receive( char* Host, unsigned short* Port, int* Size );
-    bool SendTo( const char* Data, int Size, const char* Host, unsigned short Port );
-
-    int SendBufferSize;
-    int ReceiveBufferSize;
-    int unk_0c[4];
-    int Error;
-};
-
-// clSimpleMessage: a list of data, enciphered as a whole.
-class clSimpleMessage : public clExtalloc_Override_Baseclass {
-public:
-    virtual ~clSimpleMessage();
-
-    bool Write( char* Target, int* TargetSize );
-    bool Read( clDataList* Values );
-
-    unsigned char Type;
-    void* Cipher;
-    char* Data;
     unsigned Size;
-};
-
-// clCDKeyMessage: a message to or from the server of the CD keys.
-class clCDKeyMessage : public clSimpleMessage {
-public:
-    clCDKeyMessage( const clDataList* Values );
-    clCDKeyMessage( const char* Bytes, int BytesSize );
-
-    virtual ~clCDKeyMessage()
-    {
-    }
 };
 
 // CMessageBuffer: sends and receives the messages, and keeps those that wait to be sent.

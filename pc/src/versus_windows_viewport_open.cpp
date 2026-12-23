@@ -40,8 +40,6 @@ const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }
 inline INT appStrcmp(const TCHAR *A, const TCHAR *B) { return wcscmp(A, B); }
 
-extern const TCHAR NoTitle[];           // L"" in zero-filled data
-
 // Parse: reads the number that follows Match in Stream.
 inline UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, DWORD &Value)
 {
@@ -99,7 +97,7 @@ void UWindowsViewport::OpenWindow(DWORD InParentWindow, UBOOL bTemporary, INT Ne
         INT Height = Area.Max.Y - Area.Min.Y;
         if (!Window->hWnd) {
             ParentWindow = (HWND)InParentWindow;
-            Window->PerformCreateWindowEx(WS_EX_APPWINDOW, NoTitle, Style, X, Y, Width, Height,
+            Window->PerformCreateWindowEx(WS_EX_APPWINDOW, L"", Style, X, Y, Width, Height,
                 (HWND)InParentWindow, 0, hInstanceWindow);
             if (ParentWindow && (Actor->ShowFlags & SHOW_ChildWindow))
                 SetWindowLongW(Window->hWnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);

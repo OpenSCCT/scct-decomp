@@ -3,12 +3,7 @@
 // UD3DRenderDevice (its deleting destructor sits at 0x604e0), but the class
 // and member names here are neutral since the layout is not recovered.
 
-struct IUnknownLike
-{
-    virtual long __stdcall QueryInterface(const void *Iid, void **Out) = 0;
-    virtual unsigned long __stdcall AddRef() = 0;
-    virtual unsigned long __stdcall Release() = 0;
-};
+#include "windows_iunknown.h"
 
 #define SAFE_RELEASE(p) { if (p) { (p)->Release(); (p) = 0; } }
 
@@ -16,31 +11,31 @@ class UnnamedRenderDevice_5ffe0
 {
 public:
     char unk_0[0x30e1c];
-    IUnknownLike *Res1c;          // 0x30e1c
-    IUnknownLike *Res20;          // 0x30e20
-    IUnknownLike *Res24;          // 0x30e24
-    IUnknownLike *Res28;          // 0x30e28
-    IUnknownLike *Res2c;          // 0x30e2c
-    IUnknownLike *Res30[4];       // 0x30e30
-    IUnknownLike *Res40;          // 0x30e40
+    IUnknown *Res1c;          // 0x30e1c
+    IUnknown *Res20;          // 0x30e20
+    IUnknown *Res24;          // 0x30e24
+    IUnknown *Res28;          // 0x30e28
+    IUnknown *Res2c;          // 0x30e2c
+    IUnknown *Res30[4];       // 0x30e30
+    IUnknown *Res40;          // 0x30e40
     char unk_30e44[0x30e5c - 0x30e44];
-    IUnknownLike *Res5c;          // 0x30e5c
-    IUnknownLike *Res60;          // 0x30e60
-    IUnknownLike *Res64;          // 0x30e64
-    IUnknownLike *Res68;          // 0x30e68
-    IUnknownLike *Res6c;          // 0x30e6c
-    IUnknownLike *Res70;          // 0x30e70
-    IUnknownLike *Res74;          // 0x30e74
-    IUnknownLike *Res78;          // 0x30e78
-    IUnknownLike *Res7c;          // 0x30e7c
-    IUnknownLike *Res80;          // 0x30e80
-    IUnknownLike *Res84;          // 0x30e84
-    IUnknownLike *Res88;          // 0x30e88
-    IUnknownLike *Res8c;          // 0x30e8c
-    IUnknownLike *Res90;          // 0x30e90
-    IUnknownLike *Res94[2];       // 0x30e94
+    IUnknown *Res5c;          // 0x30e5c
+    IUnknown *Res60;          // 0x30e60
+    IUnknown *Res64;          // 0x30e64
+    IUnknown *Res68;          // 0x30e68
+    IUnknown *Res6c;          // 0x30e6c
+    IUnknown *Res70;          // 0x30e70
+    IUnknown *Res74;          // 0x30e74
+    IUnknown *Res78;          // 0x30e78
+    IUnknown *Res7c;          // 0x30e7c
+    IUnknown *Res80;          // 0x30e80
+    IUnknown *Res84;          // 0x30e84
+    IUnknown *Res88;          // 0x30e88
+    IUnknown *Res8c;          // 0x30e8c
+    IUnknown *Res90;          // 0x30e90
+    IUnknown *Res94[2];       // 0x30e94
     char unk_30e9c[0x30ea4 - 0x30e9c];
-    IUnknownLike *Resa4;          // 0x30ea4
+    IUnknown *Resa4;          // 0x30ea4
 
     void ReleaseResources();
 };

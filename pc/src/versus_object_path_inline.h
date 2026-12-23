@@ -5,7 +5,6 @@
 #include "versus_core_objects.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
-extern TCHAR PathSeparator[];           // "."
 extern TCHAR PathNone[];                // "None"
 
 // appStrcat
@@ -19,7 +18,7 @@ inline const TCHAR *UObject::GetPathName(UObject *StopOuter, TCHAR *Buffer) cons
         *Result = 0;
         if (Outer != StopOuter) {
             Outer->GetPathName(StopOuter, Result);
-            appStrcat(Result, PathSeparator);
+            appStrcat(Result, L".");
         }
         appStrcat(Result, GetName());
     } else

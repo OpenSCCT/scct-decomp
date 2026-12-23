@@ -1,51 +1,5 @@
-struct Material;
-/* The validated value is an explicit stack argument to an x86 member call. */
-struct StackInt { int value; };
-/* The original names of slots 28, 29 and 31 are unconfirmed. */
-struct MaterialMethods {
-    void *before_validated[23];
-    int (__fastcall *get_validated)(struct Material *);
-    void (__fastcall *set_validated)(struct Material *, struct StackInt value);
-    void (__fastcall *pre_set)(struct Material *, float seconds);
-    int (__fastcall *u_size)(struct Material *);
-    int (__fastcall *v_size)(struct Material *);
-    int (__fastcall *query28)(struct Material *);
-    int (__fastcall *query29)(struct Material *);
-    unsigned char (__fastcall *uv_streams)(struct Material *);
-    int (__fastcall *query31)(struct Material *);
-    void *unknown32;
-    struct Material *(__fastcall *check_fallback)(struct Material *);
-};
-struct Material {
-    const struct MaterialMethods *methods;
-    unsigned char before_fallback[0x38];
-    struct Material *fallback;
-    struct Material *default_material;
-    unsigned flags;
-    unsigned char before_inputs[4];
-};
-struct Shader {
-    struct Material base;
-    struct Material *diffuse, *opacity, *specular, *specularity_mask;
-    struct Material *self_illumination, *illumination_mask, *detail;
-};
-struct LitSpecular {
-    struct Material base;
-    struct Material *diffuse, *specular, *specularity_mask;
-};
-struct Combiner {
-    struct Material base;
-    unsigned char operations[4];
-    struct Material *material1, *material2, *mask;
-};
-struct Modifier {
-    struct Material base;
-    struct Material *material;
-};
-struct TextureModifier {
-    struct Modifier base;
-    unsigned char coordinate_source;
-};
+#include "versus_material_methods.h"
+
 enum FrameBufferBlending {
     FB_Overwrite, FB_Modulate, FB_AlphaBlend, FB_AlphaModulate,
     FB_Translucent, FB_Darken, FB_Brighten
@@ -53,11 +7,6 @@ enum FrameBufferBlending {
 struct FinalBlend {
     struct Modifier base;
     unsigned char blending;
-};
-struct EMFChannelTextures {
-    struct Material base;
-    struct Material **channels;
-    int count;
 };
 static __inline int child_u_size(struct Material *child) {
     return child ? child->methods->u_size(child) : 0;

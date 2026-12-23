@@ -83,7 +83,7 @@ namespace _STL {
             }
         }
 
-        static _Node_alloc_obj* volatile _S_free_list[_NFREELISTS];
+        static _Node_alloc_obj*  _S_free_list[_NFREELISTS];
         static size_t _S_heap_size;
         static char* _S_end_free;
         static char* _S_start_free;
@@ -94,7 +94,7 @@ namespace _STL {
     inline void* __cdecl __node_alloc<Threads, Instance>::_M_allocate( size_t Size )
     {
         void* Result;
-        _Node_alloc_obj* volatile* List = _S_free_list + ( Size - 1 ) / (size_t)_ALIGN;
+        _Node_alloc_obj* * List = _S_free_list + ( Size - 1 ) / (size_t)_ALIGN;
         _Node_Alloc_Lock<Threads, Instance> Lock;
 
         if ( ( Result = *List ) != 0 ) {
@@ -109,7 +109,7 @@ namespace _STL {
     template <bool Threads, int Instance>
     inline void __cdecl __node_alloc<Threads, Instance>::_M_deallocate( void* Memory, size_t Size )
     {
-        _Node_alloc_obj* volatile* List = _S_free_list + ( Size - 1 ) / (size_t)_ALIGN;
+        _Node_alloc_obj* * List = _S_free_list + ( Size - 1 ) / (size_t)_ALIGN;
         _Node_Alloc_Lock<Threads, Instance> Lock;
 
         ( (_Node_alloc_obj*)Memory )->_M_free_list_link = *List;
@@ -139,7 +139,7 @@ namespace _STL {
             size_t BytesToGet = 2 * TotalBytes + _S_round_up( _S_heap_size >> 4 );
 
             if ( BytesLeft > 0 ) {
-                _Node_alloc_obj* volatile* List =
+                _Node_alloc_obj* * List =
                     _S_free_list + ( BytesLeft - 1 ) / (size_t)_ALIGN;
 
                 ( (_Node_alloc_obj*)_S_start_free )->_M_free_list_link = *List;
@@ -148,7 +148,7 @@ namespace _STL {
             _S_start_free = (char*)__new_alloc::allocate( BytesToGet );
             if ( 0 == _S_start_free ) {
                 size_t i;
-                _Node_alloc_obj* volatile* List;
+                _Node_alloc_obj* * List;
                 _Node_alloc_obj* Block;
 
                 for ( i = Size; i <= (size_t)_MAX_BYTES; i += (size_t)_ALIGN ) {
@@ -177,7 +177,7 @@ namespace _STL {
         int Count = 20;
         Size = _S_round_up( Size );
         char* Chunk = _S_chunk_alloc( Size, Count );
-        _Node_alloc_obj* volatile* List;
+        _Node_alloc_obj* * List;
         _Node_alloc_obj* Result;
         _Node_alloc_obj* Current;
         _Node_alloc_obj* Next;

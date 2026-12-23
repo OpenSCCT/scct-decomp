@@ -8,6 +8,7 @@
 #include "versus_window_delegate.h"
 #include "versus_input_globals.h"
 #include "versus_window_globals.h"
+#include "versus_notify_icon.h"
 
 typedef DWORD COLORREF;
 struct tagWNDCLASSEXW {
@@ -93,10 +94,7 @@ extern const TCHAR WindowClassFormat[];
 extern TArray<UObject *> GObjRoot;
 const TCHAR *appPackage();
 INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
-struct NOTIFYICONDATAW;
-typedef BOOL (__stdcall *ShellNotifyIconProc)(DWORD Message, NOTIFYICONDATAW *Data);
 typedef BOOL (__stdcall *SpecialFolderPathProc)(HWND Owner, LPWSTR Path, INT Folder, BOOL Create);
-extern ShellNotifyIconProc ShellNotifyIconW;
 extern SpecialFolderPathProc ShellGetSpecialFolderPathW;
 extern UINT WindowMessageUnrealOpen;
 extern HFONT WindowTextFont, WindowSmallFont;

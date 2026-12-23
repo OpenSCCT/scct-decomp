@@ -16,10 +16,17 @@ public:
 
     // Takes a keyframe and moves it by the current position.
     void Combine(MgmKeyframe &Result, const MgmKeyframe &Source);
+    const MgmPositionKeyframe *GetPosition() const
+    {
+        return PositionCount ? &Positions[PositionCount - 1] : 0;
+    }
     void PushPosition(const MgmPositionKeyframe &Position);
     void PopPosition();
     void PushDepth();
     void PopDepth();
+
+    // Changes how the current level treats the depth values.
+    void SetMode(INT Mode);
     void PushColor()
     {
         ++ColorCount;
@@ -69,5 +76,8 @@ public:
 };
 
 extern MgmRenderState *GMgmRenderState;
+
+// How much finer the depth steps get with each level: 0.01.
+extern const FLOAT GMgmDepthScale;
 
 #endif

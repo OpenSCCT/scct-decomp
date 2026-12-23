@@ -7,8 +7,8 @@
 #include "versus_core_config_cache.h"
 #include "versus_timing.h"
 #include "versus_windows_system_types.h"
+#include "versus_directdraw.h"
 
-typedef long HRESULT;
 
 #ifndef NULL
 #define NULL 0
@@ -26,18 +26,6 @@ template <class T> inline T Min(const T A, const T B)
 extern "C" __declspec(dllimport) void __stdcall GlobalMemoryStatus(MEMORYSTATUS *lpBuffer);
 
 // DirectDraw 7. Only the methods this unit calls carry their parameter lists.
-#define DDSCAPS_OFFSCREENPLAIN 0x00000040
-#define DDSCAPS_TEXTURE 0x00001000
-#define DDSCAPS_3DDEVICE 0x00002000
-#define DDSCAPS_VIDEOMEMORY 0x00004000
-#define DDSCAPS_LOCALVIDMEM 0x10000000
-
-struct DDSCAPS2 {
-    DWORD dwCaps;
-    DWORD dwCaps2;
-    DWORD dwCaps3;
-    DWORD dwCaps4;
-};
 
 struct IDirectDraw {
     virtual HRESULT __stdcall QueryInterface(const GUID &riid, void **ppvObject) = 0;
@@ -45,35 +33,6 @@ struct IDirectDraw {
     virtual DWORD __stdcall Release() = 0;
 };
 
-struct IDirectDraw7 {
-    virtual HRESULT __stdcall QueryInterface(const GUID &riid, void **ppvObject) = 0;
-    virtual DWORD __stdcall AddRef() = 0;
-    virtual DWORD __stdcall Release() = 0;
-    virtual HRESULT __stdcall Compact() = 0;
-    virtual HRESULT __stdcall CreateClipper() = 0;
-    virtual HRESULT __stdcall CreatePalette() = 0;
-    virtual HRESULT __stdcall CreateSurface() = 0;
-    virtual HRESULT __stdcall DuplicateSurface() = 0;
-    virtual HRESULT __stdcall EnumDisplayModes() = 0;
-    virtual HRESULT __stdcall EnumSurfaces() = 0;
-    virtual HRESULT __stdcall FlipToGDISurface() = 0;
-    virtual HRESULT __stdcall GetCaps() = 0;
-    virtual HRESULT __stdcall GetDisplayMode() = 0;
-    virtual HRESULT __stdcall GetFourCCCodes() = 0;
-    virtual HRESULT __stdcall GetGDISurface() = 0;
-    virtual HRESULT __stdcall GetMonitorFrequency() = 0;
-    virtual HRESULT __stdcall GetScanLine() = 0;
-    virtual HRESULT __stdcall GetVerticalBlankStatus() = 0;
-    virtual HRESULT __stdcall Initialize() = 0;
-    virtual HRESULT __stdcall RestoreDisplayMode() = 0;
-    virtual HRESULT __stdcall SetCooperativeLevel() = 0;
-    virtual HRESULT __stdcall SetDisplayMode() = 0;
-    virtual HRESULT __stdcall WaitForVerticalBlank() = 0;
-    virtual HRESULT __stdcall GetAvailableVidMem(DDSCAPS2 *lpDDSCaps2, DWORD *lpdwTotal,
-        DWORD *lpdwFree) = 0;
-};
-
-extern "C" const GUID IID_IDirectDraw7;
 extern "C" HRESULT __stdcall DirectDrawCreate(GUID *lpGUID, IDirectDraw **lplpDD,
     void *pUnkOuter);
 

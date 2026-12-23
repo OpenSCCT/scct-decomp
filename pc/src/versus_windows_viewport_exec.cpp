@@ -46,10 +46,10 @@ UBOOL UWindowsViewport::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
     } else if (ParseCommand(&Cmd, L"SETRES")) {
         INT X = appAtoi(Cmd);
         const TCHAR *Text = appStrchr(Cmd, 'x') ? appStrchr(Cmd, 'x') + 1
-            : appStrchr(Cmd, 'X') ? appStrchr(Cmd, 'X') + 1 : NoHeightText;
+            : appStrchr(Cmd, 'X') ? appStrchr(Cmd, 'X') + 1 : L"";
         INT Y = appAtoi(Text);
         Text = appStrchr(Text, 'x') ? appStrchr(Text, 'x') + 1
-            : appStrchr(Text, 'X') ? appStrchr(Text, 'X') + 1 : NoColorDepthText;
+            : appStrchr(Text, 'X') ? appStrchr(Text, 'X') + 1 : L"";
         INT BitDepth = appAtoi(Text);
         UBOOL bFullscreen = VirtualSlot38() || bFullscreenOnly;
         if (appStrchr(Text, 'w') || appStrchr(Text, 'W'))
@@ -78,10 +78,10 @@ UBOOL UWindowsViewport::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
     } else if (ParseCommand(&Cmd, L"TEMPSETRES")) {
         INT X = appAtoi(Cmd);
         const TCHAR *Text = appStrchr(Cmd, 'x') ? appStrchr(Cmd, 'x') + 1
-            : appStrchr(Cmd, 'X') ? appStrchr(Cmd, 'X') + 1 : NoTemporaryHeightText;
+            : appStrchr(Cmd, 'X') ? appStrchr(Cmd, 'X') + 1 : L"";
         INT Y = appAtoi(Text);
         Text = appStrchr(Text, 'x') ? appStrchr(Text, 'x') + 1
-            : appStrchr(Text, 'X') ? appStrchr(Text, 'X') + 1 : NoTemporaryColorDepthText;
+            : appStrchr(Text, 'X') ? appStrchr(Text, 'X') + 1 : L"";
         INT BitDepth = appAtoi(Text);
         UBOOL bFullscreen = VirtualSlot38() || bFullscreenOnly;
         if (appStrchr(Text, 'w') || appStrchr(Text, 'W'))

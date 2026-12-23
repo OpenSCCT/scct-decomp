@@ -4,17 +4,10 @@
 // node gives one or two edges. The sorted edges give the element count between them. Names are
 // invented.
 #include "versus_geometric_build_node.h"
+#include "versus_geometric_edge.h"
 
 extern "C" __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Count,
     unsigned int Width, int (__cdecl *Compare)(const void *, const void *));
-
-// Where an element begins or ends along the axis.
-struct FElementEdge {
-    FLOAT Position;
-    INT Kind; // 1 begins, 2 ends, 3 both at once
-
-    FElementEdge(FLOAT InPosition, INT InKind) : Position(InPosition), Kind(InKind) {}
-};
 
 // FAKEMATCH: the original is FArray::Add (0x44e0), for the calls retail left out of line.
 struct FArrayCall : public FArray {

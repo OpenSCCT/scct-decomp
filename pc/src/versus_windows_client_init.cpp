@@ -9,7 +9,6 @@
 #define DIRECTINPUT_VERSION 0x0800
 #define FAILED(Result) ((LONG)(Result) < 0)
 
-extern const TCHAR WindowClassFormat[];
 const TCHAR *appPackage();
 INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
@@ -29,7 +28,7 @@ void UWindowsClient::Init(UEngine *InEngine)
     Engine = InEngine;
 
     TCHAR ClassName[256];
-    appSprintf(ClassName, WindowClassFormat, appPackage(), L"WWindowsViewportWindow");
+    appSprintf(ClassName, L"%sUnreal%s", appPackage(), L"WWindowsViewportWindow");
     WWindow::RegisterWindowClass(ClassName, CS_OWNDC);
 
     LONG Result = DirectInput8Create(hInstanceWindow, DIRECTINPUT_VERSION, IID_IDirectInput8W,

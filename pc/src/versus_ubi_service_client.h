@@ -12,30 +12,10 @@
 #define VERSUS_UBI_SERVICE_CLIENT_H
 
 #include "versus_ubi_callbacks.h"
-#include "versus_ubi_cd_key_data.h"
+#include "versus_ubi_message_data.h"
+#include "versus_ubi_pointer_map.h"
+#include "versus_stlport_tree.h"
 #include "versus_ubi_ladder_request.h"
-
-// clPointerMap: a map from a key to an object it deletes.
-template <class K, class T>
-class clPointerMap : public ExtAlloc::map<K, T, _STL::less<K> > {
-public:
-    typedef typename ExtAlloc::map<K, T, _STL::less<K> >::iterator iterator;
-
-    virtual ~clPointerMap()
-    {
-        RemoveAll();
-    }
-
-    virtual void RemoveAll()
-    {
-        Erase( begin(), end() );
-    }
-
-    // The compiler numbers this group of overloads backwards: Erase( Key ) has the first slot.
-    virtual iterator Erase( iterator Position );
-    virtual int Erase( iterator First, iterator Last );
-    virtual void Erase( const K& Key );
-};
 
 // clCountedBase, clCounted: an object with the number of pointers that share it.
 class clCountedBase : public virtual ExtAlloc::OverrideAllocOperators {

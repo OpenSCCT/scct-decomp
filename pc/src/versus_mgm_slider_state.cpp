@@ -372,6 +372,24 @@ bool MgmSlider::IsDragging()
     return bDragging;
 }
 
+// MgmSlider::OnKeyUp
+bool MgmSlider::OnKeyUp(MgmWidget &Widget, const MgmKeyEvent &Event)
+{
+    bool bHandled = Widget.KeyUp(Event);
+    switch (Event.Key) {
+    case MGMKEY_Enter:
+    case MGMKEY_ConfirmButton:
+        Widget.Press();
+        return true;
+    case MGMKEY_Escape:
+    case MGMKEY_CancelButton:
+        Widget.Cancel();
+        return true;
+    default:
+        return bHandled;
+    }
+}
+
 // MgmSlider::OnMouseDown
 bool MgmSlider::OnMouseDown(MgmWidget &Widget, const MgmMouseEvent &Event)
 {

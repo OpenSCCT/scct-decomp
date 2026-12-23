@@ -138,7 +138,7 @@ public:
     INT CurrentKey;
     MgmContent *Content;
     MgmTimedKeyVector Keys;
-    MgmWidgetHandlerVector DrawHandlers;
+    MgmDrawHandlerVector DrawHandlers;
     INT MaskMode;
 };
 
@@ -157,12 +157,16 @@ public:
     virtual ~MgmWidget();
     virtual void Accept(MgmVisitor &Visitor);
     virtual INT GetState() const;
-    virtual void BeginFocus(INT Direction);
-    virtual void EndFocus();
+    virtual bool BeginFocus(INT Direction);
+    virtual bool EndFocus();
     virtual bool Press();
-    virtual bool Release();
+    virtual bool Cancel();
 
     // Each tells the widget's handlers. True means one of them took the event.
+    bool SetFocus();
+    bool KillFocus();
+    bool Activate();
+    bool Escape();
     bool KeyDown(const MgmKeyEvent &Event);
     bool KeyUp(const MgmKeyEvent &Event);
     bool MouseDown(const MgmMouseEvent &Event);
@@ -216,6 +220,9 @@ public:
 
     void ClearGroup(MgmRadioButtonVector &Visited);
 };
+
+// Whether a child takes input, by the type of its content.
+bool IsWidget(const MgmChild *Child);
 
 // Whether a child is a radio button: its content is of that type.
 bool IsRadioButton(const MgmChild *Child);

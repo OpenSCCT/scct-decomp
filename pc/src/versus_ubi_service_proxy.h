@@ -10,60 +10,8 @@
 #ifndef VERSUS_UBI_SERVICE_PROXY_H
 #define VERSUS_UBI_SERVICE_PROXY_H
 
-#include "versus_stlport_containers.h"
-
-// clData: the base of every piece of data.
-class clData : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    enum Type {
-        List = 3
-    };
-
-    clData( Type InType )
-        : DataType( InType )
-    {
-    }
-
-    virtual ~clData()
-    {
-    }
-
-    virtual void Format( clDataText& Output, unsigned Indent ) const = 0;
-    virtual void FormatAll( clDataText& Output, unsigned Indent ) const = 0;
-    virtual void AppendText( clDataText& Output ) const = 0;
-    virtual void Print() const = 0;
-    virtual unsigned ByteSize() const = 0;
-
-private:
-    Type DataType;
-};
-
-// clDataList: a list of data; what every message is.
-class clDataList : public clData, public clPointerList<clData*> {
-public:
-    clDataList()
-        : clData( List )
-    {
-    }
-
-    virtual ~clDataList()
-    {
-    }
-
-    virtual void Format( clDataText& Output, unsigned Indent ) const;
-    virtual void FormatAll( clDataText& Output, unsigned Indent ) const;
-    virtual void AppendText( clDataText& Output ) const;
-    virtual void Print() const;
-    virtual unsigned ByteSize() const;
-    virtual unsigned Count() const;
-
-    // Add: puts a number, written as text, or a copy of a list at the end.
-    void Add( const int& Value );
-    void Add( const clDataList& Value );
-
-    // The number at an index: false when there is none or it is of another type.
-    bool GetNumber( int* Value, unsigned Index ) const;
-};
+#include "versus_stlport_tree.h"
+#include "versus_ubi_message_data.h"
 
 class CConnection;
 class clProxyHandler;

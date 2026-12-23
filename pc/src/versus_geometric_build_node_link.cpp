@@ -3,19 +3,12 @@
 // Link context only: the caller's registers and stack slots depend on these bodies. Names are
 // invented.
 #include "versus_geometric_build_node.h"
+#include "versus_geometric_edge.h"
 
 extern "C" __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Count,
     unsigned int Width, int (__cdecl *Compare)(const void *, const void *));
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src,
     unsigned int Count);
-
-// Where an element begins or ends along the axis.
-struct FElementEdge {
-    FLOAT Position;
-    INT Kind; // 1 begins, 2 ends, 3 both at once
-
-    FElementEdge(FLOAT InPosition, INT InKind) : Position(InPosition), Kind(InKind) {}
-};
 
 // CompareElementEdges
 // Orders edges by position.

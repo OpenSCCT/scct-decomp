@@ -65,6 +65,17 @@ typedef MgmReference<MgmPageHandler> MgmPageHandlerReference;
 typedef std::vector<MgmPageHandlerReference, MagmaAllocator<MgmPageHandlerReference> >
     MgmPageHandlerVector;
 
+// Hears about the drawing of a child. True ends the walk over the child's handlers.
+class MgmDrawHandler : public MgmHandler {
+public:
+    virtual bool BeginDraw(MgmChild *Child) { return false; }
+    virtual bool EndDraw(MgmChild *Child) { return false; }
+};
+
+typedef MgmReference<MgmDrawHandler> MgmDrawHandlerReference;
+class MgmDrawHandlerVector
+    : public std::vector<MgmDrawHandlerReference, MagmaAllocator<MgmDrawHandlerReference> > {};
+
 // Hears about the events of a widget. True means that it took the event. GetType is an index into
 // the library's name table 16, CLIENTDEFINED or ACTIONEVENTHANDLER. Vtable of the second base at
 // VA 0x10be0f10.

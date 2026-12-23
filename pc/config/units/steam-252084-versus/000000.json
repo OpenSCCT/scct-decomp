@@ -646,7 +646,7 @@
     "identification": "Read-only method pointer at RVA 0x30e918. Installs a read-only method table, optionally deallocates the receiver, and returns its address.",
     "match": {
       "bytes_sha256": "d6e32e0ccf2f0889bb8ec54d334a508a00d3687f091e7f31f03d63ded8683824",
-      "inputs_sha256": "0546efba6e4b580a47f23eb64c616d69abcaa6301f69d8809a980297c421d455"
+      "inputs_sha256": "a0207a9236fbd8b62dbd84dfbd385435b627f0aabcb06e24c16973e6a9ded30f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -882,7 +882,7 @@
     },
     "match": {
       "bytes_sha256": "258157ba0fa642b4e75877e7101ae42f8a29336414fffa72746f964e04d08131",
-      "inputs_sha256": "d69ff5a434b11dd05bbb966e6e752b5afb26f31552b0687d2826347d33c7564b"
+      "inputs_sha256": "9989b31323543f5326b15da6a488e0a71e6779977d0dd01aea3abb631723c650"
     }
   },
   {
@@ -964,7 +964,7 @@
     "identification": "Direct call at RVA 0x85f99 in the independently delineated function at RVA 0x85f30. Dispatches through the engine heap at its identified slot.",
     "match": {
       "bytes_sha256": "0afa5de0b49ee27fb487daa5f12d20b7c5269ee311564935d1bb05641f2f4188",
-      "inputs_sha256": "b70f2e61c40bd13957cc8fe5db3604b79332ba35ab493144745f4cedfe9aaa46"
+      "inputs_sha256": "cb4ecef1819164135e9f40a1c0430126b4290af0f6ec37acf3e98a806455c2cd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2324,7 +2324,7 @@
     },
     "match": {
       "bytes_sha256": "4de5ff2e98f96d07b70d505282d3c91827e68ddffad05ef31f183c777ec61cad",
-      "inputs_sha256": "cb312b0e373be7ff92cc1d0539090741d458e9831ed711256342a3cd222a17d7"
+      "inputs_sha256": "364ed659a13a564f327c7d92fb1bc9ef0dac5e14ba9d85737a7c356cbdfb0253"
     },
     "inputs": [
       "src/versus_vd3r_item_0030.cpp",
@@ -2337,7 +2337,8 @@
       "src/versus_windows_gdi_types.h",
       "src/windows_dispatch_types.h",
       "src/versus_window_delegate.h",
-      "src/versus_object_globals.h"
+      "src/versus_object_globals.h",
+      "src/versus_windows_bitmap.h"
     ],
     "rebuilt_symbol": "??1FWindowsBitmap@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_vd3r_item_0030_70lgx.obj src/versus_vd3r_item_0030.cpp",
@@ -2395,8 +2396,8 @@
         "__imp__wcscpy",
         "__imp__wcslen"
       ],
-      "rebuilt_offset": 2352,
-      "rebuilt_address": 268440880,
+      "rebuilt_offset": 1040,
+      "rebuilt_address": 268439568,
       "fields": [
         [
           17,
@@ -2685,33 +2686,8 @@
     "id": "versus-window-class-name-label",
     "offset": 19872,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WLabel@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1O@NMMJADMO@?$AAW?$AAL?$AAa?$AAb?$AAe?$AAl?$AA?$AA@": {
-        "va": 281086108,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2721,7 +2697,32 @@
     },
     "match": {
       "bytes_sha256": "b9b3a3a8f57ef1ad7391aa980e0d6942055a8d179e299ccee60af6d15c4fdf43",
-      "inputs_sha256": "0111dd3d1566ef39cfb76bc96d873d4043e2fc942b08340c56f49bea6d526f71"
+      "inputs_sha256": "078dcde1866040d7d25f5b27538b2bf093f47bdd1f0ec597ce575016a9b38b5d"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WLabel@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1O@NMMJADMO@?$AAW?$AAL?$AAa?$AAb?$AAe?$AAl?$AA?$AA@": {
+        "va": 281086108,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -2858,33 +2859,8 @@
     "id": "versus-window-class-name-button",
     "offset": 20048,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WButton@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1BA@MPDJMGDE@?$AAW?$AAB?$AAu?$AAt?$AAt?$AAo?$AAn?$AA?$AA@": {
-        "va": 281086092,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2894,7 +2870,32 @@
     },
     "match": {
       "bytes_sha256": "e29032a8e5ecdfef56501ed5a8f2e587849e95af115b1978f6a16aa942342719",
-      "inputs_sha256": "a999e862405c38c848db4c43a53f72439f510551c1293689201026c14eeb79cb"
+      "inputs_sha256": "8b3ab40329eb88f4e6688f7ecf631735a77c823fb6bce45e24ee9218919e11f8"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WButton@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1BA@MPDJMGDE@?$AAW?$AAB?$AAu?$AAt?$AAt?$AAo?$AAn?$AA?$AA@": {
+        "va": 281086092,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -3115,33 +3116,8 @@
     "id": "versus-window-class-name-cool-button",
     "offset": 20336,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WCoolButton@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1BI@PCDGPJGD@?$AAW?$AAC?$AAo?$AAo?$AAl?$AAB?$AAu?$AAt?$AAt?$AAo?$AAn?$AA?$AA@": {
-        "va": 281086068,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3151,7 +3127,32 @@
     },
     "match": {
       "bytes_sha256": "1856a4c04407bbdc126e9fdc5c9cb2557ba8a39d86b80a48173b7df345d035a6",
-      "inputs_sha256": "f2cda2e0af3e33f81bd9c18ba08ed3ea31794125bfa97f501c47fca5b2d3b8e3"
+      "inputs_sha256": "200057d831ad2a75d8a7206499286e873241610ec979509d0dbb36b05a7aba53"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WCoolButton@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1BI@PCDGPJGD@?$AAW?$AAC?$AAo?$AAo?$AAl?$AAB?$AAu?$AAt?$AAt?$AAo?$AAn?$AA?$AA@": {
+        "va": 281086068,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -3373,33 +3374,8 @@
     "id": "versus-window-class-name-edit",
     "offset": 20608,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WEdit@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1M@CLFNIBOP@?$AAW?$AAE?$AAd?$AAi?$AAt?$AA?$AA@": {
-        "va": 281086056,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3409,7 +3385,32 @@
     },
     "match": {
       "bytes_sha256": "3236dc2de6e954f090324e13a59a5d211d21bfc11532816dbcefb36483b5c798",
-      "inputs_sha256": "09872c34ab67b4a0121a8f1640f9a9f49885e6217b52467b3847660dd672c607"
+      "inputs_sha256": "440610d64ff852d17798c610403fbe667639030fe9ecfac6945e787825484850"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WEdit@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1M@CLFNIBOP@?$AAW?$AAE?$AAd?$AAi?$AAt?$AA?$AA@": {
+        "va": 281086056,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -3542,33 +3543,8 @@
     "id": "versus-window-class-name-terminal-base",
     "offset": 20784,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WTerminalBase@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1BM@BIHBJHDD@?$AAW?$AAT?$AAe?$AAr?$AAm?$AAi?$AAn?$AAa?$AAl?$AAB?$AAa?$AAs?$AAe?$AA?$AA@": {
-        "va": 281086028,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3578,7 +3554,32 @@
     },
     "match": {
       "bytes_sha256": "b0d3880d0f35e6ec9886fbe453f74365bce35c9e4370b52e370d3e66d9941b3f",
-      "inputs_sha256": "d94799790fab11e6cff252157cf5767e25c0018cacb5427f47943c281467f999"
+      "inputs_sha256": "9025f0794e7f686487e1f225f4911b5f02388f4e382ae8f6a4bffd655ab420d7"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WTerminalBase@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1BM@BIHBJHDD@?$AAW?$AAT?$AAe?$AAr?$AAm?$AAi?$AAn?$AAa?$AAl?$AAB?$AAa?$AAs?$AAe?$AA?$AA@": {
+        "va": 281086028,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -3711,33 +3712,8 @@
     "id": "versus-window-class-name-edit-terminal",
     "offset": 20960,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WEditTerminal@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1BM@ODMFNLBM@?$AAW?$AAE?$AAd?$AAi?$AAt?$AAT?$AAe?$AAr?$AAm?$AAi?$AAn?$AAa?$AAl?$AA?$AA@": {
-        "va": 281086000,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3747,7 +3723,32 @@
     },
     "match": {
       "bytes_sha256": "1e8350f8bd54f922e578580d6146a32dfc74caff58cd5e5c219ceef9d08d8af3",
-      "inputs_sha256": "0f69713345eb45b8e837efbf480c2a21a4bb529cd96920b17036406607bbaaa4"
+      "inputs_sha256": "966ee95e99bd435e3187c48172963a549565ae7b59519b38b4d4dafc952ba809"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WEditTerminal@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1BM@ODMFNLBM@?$AAW?$AAE?$AAd?$AAi?$AAt?$AAT?$AAe?$AAr?$AAm?$AAi?$AAn?$AAa?$AAl?$AA?$AA@": {
+        "va": 281086000,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -3882,33 +3883,8 @@
     "id": "versus-window-class-name-terminal",
     "offset": 21136,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WTerminal@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1BE@PPPJHBEE@?$AAW?$AAT?$AAe?$AAr?$AAm?$AAi?$AAn?$AAa?$AAl?$AA?$AA@": {
-        "va": 281085980,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3918,7 +3894,32 @@
     },
     "match": {
       "bytes_sha256": "5983f7455c5dfbf3c7c1c45365442252e73609147551522d164fddea6dc1ecf1",
-      "inputs_sha256": "5f7e7b65afac7b60f68a71418c6ac48b93bbdc8869af0bb18c08fed1e67eb3c9"
+      "inputs_sha256": "6dbfd87491e4dcd0218d107ebb78cb4e72e4fef12a442465e4342cfaefad9084"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WTerminal@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1BE@PPPJHBEE@?$AAW?$AAT?$AAe?$AAr?$AAm?$AAi?$AAn?$AAa?$AAl?$AA?$AA@": {
+        "va": 281085980,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -4275,33 +4276,8 @@
     "id": "versus-window-class-name-log",
     "offset": 21584,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WLog@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_19GGNMKPCP@?$AAW?$AAL?$AAo?$AAg?$AA?$AA@": {
-        "va": 281085964,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -4311,7 +4287,32 @@
     },
     "match": {
       "bytes_sha256": "eba67777a76617506ab52d1c4e0a94df3a0db24a33fbac75756aa7b410ee730e",
-      "inputs_sha256": "c26614b49ad222ffb0060e7af74b71e34d53295aa255b5bdc3416eeb49afb676"
+      "inputs_sha256": "d3edb173f8367025ea71a9359a3c71470e13cbac77030d210cfc11790e3c628d"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WLog@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_19GGNMKPCP@?$AAW?$AAL?$AAo?$AAg?$AA?$AA@": {
+        "va": 281085964,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -4694,33 +4695,8 @@
     "id": "versus-window-class-name-crash-box-dialog",
     "offset": 21936,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WCrashBoxDialog@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1CA@MIBMFFAC@?$AAW?$AAC?$AAr?$AAa?$AAs?$AAh?$AAB?$AAo?$AAx?$AAD?$AAi?$AAa?$AAl?$AAo?$AAg?$AA?$AA@": {
-        "va": 281085896,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -4730,7 +4706,32 @@
     },
     "match": {
       "bytes_sha256": "aa424b33993f5797366d56d2988dae1c8371ed5425ea84b67947f385c153b1d2",
-      "inputs_sha256": "c128d766e68d3a7debcd60231362b4de07510b4c2ae6c6c462f4266ec2d884ea"
+      "inputs_sha256": "9957340eebd303c858d9ad54609a8bc64e6ca00ed4f89bef5dcb5a77de4df8d2"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WCrashBoxDialog@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1CA@MIBMFFAC@?$AAW?$AAC?$AAr?$AAa?$AAs?$AAh?$AAB?$AAo?$AAx?$AAD?$AAi?$AAa?$AAl?$AAo?$AAg?$AA?$AA@": {
+        "va": 281085896,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -5211,33 +5212,8 @@
     "id": "versus-window-class-name-list-box",
     "offset": 22640,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WListBox@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1BC@NGNEMFHP@?$AAW?$AAL?$AAi?$AAs?$AAt?$AAB?$AAo?$AAx?$AA?$AA@": {
-        "va": 281085876,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -5247,7 +5223,32 @@
     },
     "match": {
       "bytes_sha256": "eb482b5aa5b69048965f8595af1b16af56087e862797f3fc350a4aa32baf95fb",
-      "inputs_sha256": "7f0894f1a8fc29cdab8c11ba9954e36d4402fd33dddfa5adc75b60d7ee40f25d"
+      "inputs_sha256": "e7793ed94a66bf921b2bb8f3847e4207786fcc666deccbf13c28a3529c2ef758"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WListBox@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1BC@NGNEMFHP@?$AAW?$AAL?$AAi?$AAs?$AAt?$AAB?$AAo?$AAx?$AA?$AA@": {
+        "va": 281085876,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -5295,7 +5296,7 @@
     },
     "match": {
       "bytes_sha256": "8e66e5624b1f060f2c60572bbc6e6940f8fea507a88e1176830d9c2a35daa051",
-      "inputs_sha256": "a60e9cf48f3039c5a7a424b45daa6cf25f0cddc89518a9ca6334a46e732b36ab"
+      "inputs_sha256": "e76594dc39e006d0ceccf3382465b9c7707b0f6c70cca4ef4d18b9e4f503f140"
     }
   },
   {
@@ -5337,33 +5338,8 @@
     "id": "versus-window-class-name-item-box",
     "offset": 22816,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WItemBox@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1BC@EFFLLGGA@?$AAW?$AAI?$AAt?$AAe?$AAm?$AAB?$AAo?$AAx?$AA?$AA@": {
-        "va": 281085856,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -5373,7 +5349,32 @@
     },
     "match": {
       "bytes_sha256": "d3fce25e4d28c557fbebe8ba7a5741c6d0719524bc5c3e7760b729c9b50fcef1",
-      "inputs_sha256": "ed4e5a73c169d5458e0f0c532261a16322ae6b408e0e4c971990497c43b373b1"
+      "inputs_sha256": "1b2072761f7507da3dff87b71b0c6925afd012eb84777478c451bcff22040d46"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WItemBox@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1BC@EFFLLGGA@?$AAW?$AAI?$AAt?$AAe?$AAm?$AAB?$AAo?$AAx?$AA?$AA@": {
+        "va": 281085856,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -6100,33 +6101,8 @@
     "id": "versus-window-class-name-properties",
     "offset": 23552,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WProperties@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1BI@ENEMONPF@?$AAW?$AAP?$AAr?$AAo?$AAp?$AAe?$AAr?$AAt?$AAi?$AAe?$AAs?$AA?$AA@": {
-        "va": 281085832,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -6136,7 +6112,32 @@
     },
     "match": {
       "bytes_sha256": "3fcc8f60c07662a1e192a08b03ab7b4a14a1cb4a3fbbd748921d593004425c94",
-      "inputs_sha256": "ce56d8c33fd5ac4dd2e28802000fd805ea99c351e274831b80ee327add215cb3"
+      "inputs_sha256": "56032f81a5c1bce28959a6756576847cadde62f0d56641e44d1c0c4059be7bfe"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WProperties@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1BI@ENEMONPF@?$AAW?$AAP?$AAr?$AAo?$AAp?$AAe?$AAr?$AAt?$AAi?$AAe?$AAs?$AA?$AA@": {
+        "va": 281085832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -7124,33 +7125,8 @@
     "id": "versus-window-class-name-object-properties",
     "offset": 24544,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WObjectProperties@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1CE@BBJHLCLG@?$AAW?$AAO?$AAb?$AAj?$AAe?$AAc?$AAt?$AAP?$AAr?$AAo?$AAp?$AAe?$AAr?$AAt?$AAi?$AAe?$AAs?$AA?$AA@": {
-        "va": 281085748,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -7160,7 +7136,32 @@
     },
     "match": {
       "bytes_sha256": "f3ef071c4e957817ab28d44a43f108e5018c537b72101e1c17d4ecad36a86e7e",
-      "inputs_sha256": "7a0d4be61ef893c0741ee6002caea203f38056005f68729ac8c0adcd38664349"
+      "inputs_sha256": "117378e4de8af5584c15705aad543cdb96aa163ed0c2d680423c86379c292255"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WObjectProperties@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1CE@BBJHLCLG@?$AAW?$AAO?$AAb?$AAj?$AAe?$AAc?$AAt?$AAP?$AAr?$AAo?$AAp?$AAe?$AAr?$AAt?$AAi?$AAe?$AAs?$AA?$AA@": {
+        "va": 281085748,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -7845,33 +7846,8 @@
     "id": "versus-window-class-name-config-properties",
     "offset": 25376,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WConfigProperties@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1CE@ILPCGJIK@?$AAW?$AAC?$AAo?$AAn?$AAf?$AAi?$AAg?$AAP?$AAr?$AAo?$AAp?$AAe?$AAr?$AAt?$AAi?$AAe?$AAs?$AA?$AA@": {
-        "va": 281085712,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -7881,7 +7857,32 @@
     },
     "match": {
       "bytes_sha256": "50d6c058194fd7f95231cff9c1ce12e529301d06ed17a33d022b3702b2a9060b",
-      "inputs_sha256": "0e744c767a1d41f99664227482c275c3e68d2b275c3033cd568366c6f62e5c72"
+      "inputs_sha256": "1de592cbd6f95d868764514b11f08dddc1b3f59cc7a04c3fa1680f6b2cd0a941"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WConfigProperties@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1CE@ILPCGJIK@?$AAW?$AAC?$AAo?$AAn?$AAf?$AAi?$AAg?$AAP?$AAr?$AAo?$AAp?$AAe?$AAr?$AAt?$AAi?$AAe?$AAs?$AA?$AA@": {
+        "va": 281085712,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -8169,33 +8170,8 @@
     "id": "versus-window-class-name-wizard-page",
     "offset": 25776,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WWizardPage@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1BI@DFIELOPP@?$AAW?$AAW?$AAi?$AAz?$AAa?$AAr?$AAd?$AAP?$AAa?$AAg?$AAe?$AA?$AA@": {
-        "va": 281085688,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -8205,7 +8181,32 @@
     },
     "match": {
       "bytes_sha256": "6d43a8f7812a1d57712cfc038e5f1fb04b125493b4d0be887da6c94589c15c61",
-      "inputs_sha256": "3bbbd1f13eb484c077423c4fe4985dff23d2ecdf57771b1d3cf612355fb93e52"
+      "inputs_sha256": "7b37dc5545fe1d8e3443e90f925d05ce459c080348b1389576a92898428b5660"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WWizardPage@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1BI@DFIELOPP@?$AAW?$AAW?$AAi?$AAz?$AAa?$AAr?$AAd?$AAP?$AAa?$AAg?$AAe?$AA?$AA@": {
+        "va": 281085688,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -8446,33 +8447,8 @@
     "id": "versus-window-class-name-wizard-dialog",
     "offset": 26048,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WWizardDialog@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1BM@CMIJJAFH@?$AAW?$AAW?$AAi?$AAz?$AAa?$AAr?$AAd?$AAD?$AAi?$AAa?$AAl?$AAo?$AAg?$AA?$AA@": {
-        "va": 281085660,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -8482,7 +8458,32 @@
     },
     "match": {
       "bytes_sha256": "0b5b5691d946c8f2cc6d37f9380e532b94351abd2ab61543c6ad0dd3636a7300",
-      "inputs_sha256": "7d527876ec4c53c9ad72eb3a34602c66516e69187d1686ff03c25c4124cd5afd"
+      "inputs_sha256": "fb890c68f22519a1a85f30093f1c6edf71f49549c07a0958789f4edbac36442e"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WWizardDialog@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1BM@CMIJJAFH@?$AAW?$AAW?$AAi?$AAz?$AAa?$AAr?$AAd?$AAD?$AAi?$AAa?$AAl?$AAo?$AAg?$AA?$AA@": {
+        "va": 281085660,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -8913,7 +8914,7 @@
     "identification": "Complete Versus function at RVA 0x68b0. Direct call at RVA 0xaa75 in the retail function at RVA 0xa730.",
     "match": {
       "bytes_sha256": "0ed5062dc545b885b8405082a44cfede83ef467a078ccc2dda199554c85a10f3",
-      "inputs_sha256": "a92dcea5fd6ec2f6c9a54e5ca01c859392f7a4604a07cc02472625fab2e54044"
+      "inputs_sha256": "813d4a2c66710f73b42b0f89c76388ea991f038d03f590e7d053388135f28bef"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -8935,7 +8936,8 @@
       "src/versus_windows_gdi_types.h",
       "src/windows_dispatch_types.h",
       "src/versus_window_delegate.h",
-      "src/versus_object_globals.h"
+      "src/versus_object_globals.h",
+      "src/versus_windows_bitmap.h"
     ],
     "rebuilt_symbol": "?InitSplash@@YAXPBG@Z",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_vd3r_item_0030_70lgx.obj src/versus_vd3r_item_0030.cpp",
@@ -9145,7 +9147,8 @@
       "src/versus_windows_gdi_types.h",
       "src/windows_dispatch_types.h",
       "src/versus_window_delegate.h",
-      "src/versus_object_globals.h"
+      "src/versus_object_globals.h",
+      "src/versus_windows_bitmap.h"
     ],
     "rebuilt_symbol": "?InitLauncherPaths@@YAXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9200,7 +9203,7 @@
     },
     "match": {
       "bytes_sha256": "6ffa08abe196ffd07b6ae0fa4be920e89ae5341fb3307f48de1a3de2186b4c01",
-      "inputs_sha256": "d2cd7c97b47bf63756a421db0edf4ca6b3571fcb906423dd6c4c46fd73b0fa37"
+      "inputs_sha256": "daa9fdc9a46bd50907fb8da7d69ed1ed494884807ae7a45e903877c99681884c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9214,33 +9217,8 @@
     "id": "versus-window-class-name-config-wizard",
     "offset": 27232,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WConfigWizard@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1BM@BLJCDCF@?$AAW?$AAC?$AAo?$AAn?$AAf?$AAi?$AAg?$AAW?$AAi?$AAz?$AAa?$AAr?$AAd?$AA?$AA@": {
-        "va": 281085608,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9250,7 +9228,32 @@
     },
     "match": {
       "bytes_sha256": "42581e8891e58faa57ba8e123fd9c5b8612964d25ab25a62a4840781d101fd62",
-      "inputs_sha256": "c6ca0a3607b6782bb37fdaafdf9decfac5631d03abff49fe0912acec6d4147b4"
+      "inputs_sha256": "c4573ca1d3caf6c90e263133e57d4c2b7b041dfd3657566a4fdf205abdf3f385"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WConfigWizard@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1BM@BLJCDCF@?$AAW?$AAC?$AAo?$AAn?$AAf?$AAi?$AAg?$AAW?$AAi?$AAz?$AAa?$AAr?$AAd?$AA?$AA@": {
+        "va": 281085608,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -9270,7 +9273,7 @@
     },
     "match": {
       "bytes_sha256": "05ca2fe4ae33d58aa2585fdb9cd6a0f8f673c1c967cc754c21a38eae2836b29b",
-      "inputs_sha256": "a521f4db90b47e29a7575fdb9a80105c9dbbc24bdd1e01b3b46a3b0eaba7be9b"
+      "inputs_sha256": "3185028c0a1ad7987dc90daece57d4489324adc007a0b3ad682fdbe94528f2ff"
     },
     "inputs": [
       "src/versus_vd3r_item_0030.cpp",
@@ -9283,7 +9286,8 @@
       "src/versus_windows_gdi_types.h",
       "src/windows_dispatch_types.h",
       "src/versus_window_delegate.h",
-      "src/versus_object_globals.h"
+      "src/versus_object_globals.h",
+      "src/versus_windows_bitmap.h"
     ],
     "rebuilt_symbol": "??1UnnamedDialog_6b20@@UAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_vd3r_item_0030_70lgx.obj src/versus_vd3r_item_0030.cpp",
@@ -9409,8 +9413,8 @@
         "??_7UnnamedDialog_6b20@@6B@+0x14": 268443764,
         "??1FString@@QAE@XZ": 268441841,
         "__imp__DeleteObject@4": 268441869,
-        "??1WLabel@@UAE@XZ": 268440784,
-        "??1UnnamedDialog_66b0@@UAE@XZ": 268440112
+        "??1WLabel@@UAE@XZ": 268440816,
+        "??1UnnamedDialog_66b0@@UAE@XZ": 268440144
       },
       "exported_vtables": [
         "??_7UnnamedDialog_6b20@@6B@"
@@ -9425,7 +9429,7 @@
     "identification": "Complete Versus function at RVA 0x6b20. Direct call at RVA 0xa9aa in the retail function at RVA 0xa730.",
     "match": {
       "bytes_sha256": "7ee2b3f055819a1d52ac40a35f47bb8eb7ce7fd8fb0942cc75683c04192b9883",
-      "inputs_sha256": "9e92fd66b9520750c5e26db37fdebefd8fbb0e94c7af734d9adc93c62972be77"
+      "inputs_sha256": "f00ef9fce5299ced95d39386194f9ccd43f4c93a0719672e3f5a65724f7d5237"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9447,7 +9451,8 @@
       "src/versus_windows_gdi_types.h",
       "src/windows_dispatch_types.h",
       "src/versus_window_delegate.h",
-      "src/versus_object_globals.h"
+      "src/versus_object_globals.h",
+      "src/versus_windows_bitmap.h"
     ],
     "rebuilt_symbol": "??0UnnamedDialog_6b20@@QAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/versus_vd3r_item_0030_70lgx.obj src/versus_vd3r_item_0030.cpp",
@@ -9570,9 +9575,9 @@
       ],
       "symbols": {
         "__ehhandler$??0UnnamedDialog_6b20@@QAE@XZ": 268442314,
-        "??0UnnamedDialog_66b0@@QAE@XZ": 268439648,
+        "??0UnnamedDialog_66b0@@QAE@XZ": 268439680,
         "?SuperProc@WLabel@@2P6GJPAUHWND__@@IIJ@ZA": 268441861,
-        "??0WControl@@QAE@PAVWWindow@@HP6GJPAUHWND__@@IIJ@Z@Z": 268440352,
+        "??0WControl@@QAE@PAVWWindow@@HP6GJPAUHWND__@@IIJ@Z@Z": 268440384,
         "?InitLauncherPaths@@YAXXZ": 268440912
       },
       "exported_vtables": [
@@ -9594,7 +9599,8 @@
       "src/versus_windows_gdi_types.h",
       "src/windows_dispatch_types.h",
       "src/versus_window_delegate.h",
-      "src/versus_object_globals.h"
+      "src/versus_object_globals.h",
+      "src/versus_windows_bitmap.h"
     ],
     "rebuilt_symbol": "?OnInitDialog@WFilerWizard@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9641,7 +9647,7 @@
     },
     "match": {
       "bytes_sha256": "106ad2c06bed8c60646c9c5de7de10f772423afa1761af5f350a32b593a0a16c",
-      "inputs_sha256": "5b0e5f444ed6af899a5bc8bded9e60dbe9fbc1b4bd4768c7a82c91c9bd7eecb1"
+      "inputs_sha256": "d65224b4e88999ed3d1bcb3534a5c5c37c31cc2d1057835d9e2d5693f81e6ca0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9690,33 +9696,8 @@
     "id": "versus-window-class-name-config-page-safe-options",
     "offset": 27840,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WConfigPageSafeOptions@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1CO@CIJDKLIK@?$AAW?$AAC?$AAo?$AAn?$AAf?$AAi?$AAg?$AAP?$AAa?$AAg?$AAe?$AAS?$AAa?$AAf?$AAe?$AAO?$AAp?$AAt?$AAi?$AAo@": {
-        "va": 281085508,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9726,7 +9707,32 @@
     },
     "match": {
       "bytes_sha256": "86018e8acaa008d3e4bc157089a3e49cd8135727537d0606a497112b05dcfddd",
-      "inputs_sha256": "5e63bd9bcfbdf94b3e88b6d5bb19eb51f392f6d7f7dcc62597a5700fed66690e"
+      "inputs_sha256": "30435e56633de905fd2e15e74618adcbef2dbed0a5610c06a4e27c475b119bc5"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WConfigPageSafeOptions@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1CO@CIJDKLIK@?$AAW?$AAC?$AAo?$AAn?$AAf?$AAi?$AAg?$AAP?$AAa?$AAg?$AAe?$AAS?$AAa?$AAf?$AAe?$AAO?$AAp?$AAt?$AAi?$AAo@": {
+        "va": 281085508,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -10860,33 +10866,8 @@
     "id": "versus-window-class-name-config-page-safe-mode",
     "offset": 28944,
     "size": 32,
-    "inputs": [
-      "src/versus_window_class_names.cpp",
-      "src/versus_build.h",
-      "src/unreal_types.h"
-    ],
-    "rebuilt_symbol": "?GetWindowClassName@WConfigPageSafeMode@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
     "identification": "GetWindowClassName of a window class (slot 1 of its vtable): the class's own name, which the text of the function gives, put into the package's window class name format. The method name is the engine's usual one, not shown by the binary.",
-    "link_bindings": {
-      "??_C@_1CI@BENLLOPE@?$AAW?$AAC?$AAo?$AAn?$AAf?$AAi?$AAg?$AAP?$AAa?$AAg?$AAe?$AAS?$AAa?$AAf?$AAe?$AAM?$AAo?$AAd?$AAe?$AA?$AA@": {
-        "va": 281085292,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appPackage@@YAPBGXZ": {
-        "va": 277931728,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?WindowClassFormat@@3QBGB": {
-        "va": 281086140,
-        "basis": "Retail operand at the same position of the complete function."
-      },
-      "?appSprintf@@YAHPAGPBGZZ": {
-        "va": 277935344,
-        "basis": "Retail operand at the same position of the complete function."
-      }
-    },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -10896,7 +10877,32 @@
     },
     "match": {
       "bytes_sha256": "4ff356edc0b773d4b38a972869ec45bba5b722687407678ff52406a18c8ecac2",
-      "inputs_sha256": "0d448c83db73b9f13821d3853c89de80f3375d03193f6ef48c8698ae6b2195fe"
+      "inputs_sha256": "167a4995e64881304f7266c7e225a859e9a8ff99eb3321bcebf63c06d0e0f3bd"
+    },
+    "inputs": [
+      "src/versus_window_class_names.cpp",
+      "src/versus_build.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?GetWindowClassName@WConfigPageSafeMode@@UAEXPAG@Z",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_window_class_names_70.obj src/versus_window_class_names.cpp",
+    "link_bindings": {
+      "??_C@_1CI@BENLLOPE@?$AAW?$AAC?$AAo?$AAn?$AAf?$AAi?$AAg?$AAP?$AAa?$AAg?$AAe?$AAS?$AAa?$AAf?$AAe?$AAM?$AAo?$AAd?$AAe?$AA?$AA@": {
+        "va": 281085292,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appPackage@@YAPBGXZ": {
+        "va": 277931728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 281086140,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 277935344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -14104,7 +14110,7 @@
     },
     "match": {
       "bytes_sha256": "f79c316162c68a5f6f0b2d830b8f628e4ce8700cba78f42531c32440a1381e82",
-      "inputs_sha256": "9480ced13b879478747233b174e56e0c0e5b9a7dab26a6bb842b8b4b66a17c7b"
+      "inputs_sha256": "4a30ac62bec69eead4b6af1dd95f1abbd081b165ca62fab48364159ef51b9adc"
     }
   },
   {
@@ -20818,18 +20824,18 @@
       ],
       "symbols": {
         "__ehhandler$?InitEngine@@YAPAVUGameEngine@@XZ": 268447848,
-        "__chkstk": 268446938,
-        "?appSeconds@@YANXZ": 268446931,
-        "??_R0PAG@8+0x60": 268456032,
-        "??_R0PAG@8+0x54": 268456020,
+        "__chkstk": 268446937,
+        "?appSeconds@@YANXZ": 268446930,
+        "??_R0PAG@8+0x60": 268456040,
+        "??_R0PAG@8+0x54": 268456028,
         "??_7FExecHook@@6BFExec@@@": 268452344,
-        "??_R0PAG@8+0x58": 268456024,
+        "??_R0PAG@8+0x58": 268456032,
         "??_7FExecHook@@6BFNotifyHook@@@": 268452328,
-        "??_R0PAG@8+0x5c": 268456028,
+        "??_R0PAG@8+0x5c": 268456036,
         "??_C@_1CA@OHKDFCOM@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAI?$AAs?$AAR?$AAu?$AAn?$AAn?$AAi?$AAn?$AAg?$AA?$AA@": 268452624,
         "?GExec@@3PAVFExec@@A": 268446877,
-        "__imp__CreateMutexW@12": 268446942,
-        "__imp__GetLastError@0": 268446946,
+        "__imp__CreateMutexW@12": 268446941,
+        "__imp__GetLastError@0": 268446945,
         "?GConfig@@3PAVFConfigCache@@A": 268446875,
         "??_C@_1BC@PIENJGPJ@?$AAF?$AAi?$AAr?$AAs?$AAt?$AAR?$AAu?$AAn?$AA?$AA@": 268452604,
         "?GCmdLine@@3PAGA": 268446874,
@@ -20837,17 +20843,17 @@
         "?GFileManager@@3PAVFFileManager@@A": 268446878,
         "??_C@_1BM@JGODPHLD@?$AA?4?$AA?4?$AA?2?$AAS?$AAa?$AAv?$AAe?$AA?2?$AA?$CK?$AA?4?$AAu?$AAs?$AAa?$AA?$AA@": 268452576,
         "??_C@_11LOCGONAA@?$AA?$AA@": 268452664,
-        "__imp___wtoi": 268446956,
+        "__imp___wtoi": 268446955,
         "??_C@_1DG@CEIHHAIC@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAS?$AAh?$AAa?$AAr?$AAe?$AA?4?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAS?$AAl@": 268452520,
         "??0FString@@QAE@PBG@Z": 268446848,
         "??_C@_1BM@BKJNGCCM@?$AAS?$AAl?$AAo?$AAt?$AAN?$AAa?$AAm?$AAe?$AAs?$AA?$FL?$AA?$CF?$AAi?$AA?$FN?$AA?$AA@": 268452492,
-        "?Printf@FString@@SA?AV1@PBGZZ": 268446908,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268446907,
         "??_C@_19LHMFLJNI@?$AAu?$AAs?$AAe?$AAr?$AA?$AA@": 268452480,
-        "__imp___wcsicmp": 268446954,
+        "__imp___wcsicmp": 268446953,
         "??_C@_1BG@NJNAEGIN@?$AAS?$AAa?$AAv?$AAe?$AAd?$AA?5?$AAg?$AAa?$AAm?$AAe?$AA?$AA@": 268452456,
         "??1FString@@QAE@XZ": 268446851,
         "??1?$TArray@VFString@@@@QAE@XZ": 268446849,
-        "?Text_Empty@@3QBGB": 268446925,
+        "?Text_Empty@@3QBGB": 268446924,
         "??_C@_1CA@JBFHGIFH@?$AAc?$AAo?$AAn?$AAs?$AAo?$AAl?$AAe?$AAc?$AAo?$AAm?$AAm?$AAa?$AAn?$AAd?$AA?$DN?$AA?$AA@": 268452424,
         "?Parse@@YAKPBG0PAGH@Z": 268441360,
         "??4FString@@QAEAAV0@PBG@Z": 268441584,
@@ -20861,18 +20867,18 @@
         "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": 268452656,
         "??0UnnamedDialog_71d0@@QAE@PAVUnnamedOwnerWindow@@@Z": 268445584,
         "??_C@_1DA@EHGLOOMI@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?5?$AAE?$AAn?$AAg?$AAi?$AAn?$AAe?$AA?5?$AAS?$AAa?$AAf?$AAe?$AA?5?$AAM@": 268452348,
-        "?hWndSplash@@3PAUHWND__@@A": 268446934,
-        "__imp__DestroyWindow@4": 268446944,
+        "?hWndSplash@@3PAUHWND__@@A": 268446933,
+        "__imp__DestroyWindow@4": 268446943,
         "?Advance@WWizardDialog@@UAEXPAVWWizardPage@@@Z": 268446860,
-        "?hInstanceWindow@@3PAUHINSTANCE__@@A": 268446933,
-        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z": 268446929,
+        "?hInstanceWindow@@3PAUHINSTANCE__@@A": 268446932,
+        "?VirtualSlot58@WDialog@@UAEHPAUHINSTANCE__@@@Z": 268446928,
         "??1UnnamedDialog_6b20@@UAE@XZ": 268443504,
         "?InitSplash@@YAXPBG@Z": 268443696,
-        "?PrivateStaticClass@UGameEngine@@2VUClass@@A": 268446910,
+        "?PrivateStaticClass@UGameEngine@@2VUClass@@A": 268446909,
         "?StaticLoadClass@UObject@@SAPAVUClass@@PAV2@PAV1@VFName@@22PBGKPAVUPackageMap@@@Z": 268446208,
         "?GError@@3PAVFOutputDevice@@A": 268446876,
         "?GObjTransientPkg@@3PAVUObject@@A": 268446886,
-        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": 268446921,
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": 268446920,
         "?CreatePersistentData@@YAXPAVUGameEngine@@@Z": 268446862,
         "?MakeProfileDirectory@@YAXXZ": 268446890
       },
@@ -20909,7 +20915,7 @@
     },
     "match": {
       "bytes_sha256": "d571393d0c941e369c0bcef59513c9acc8e9769fbf286fa637d2d9186158b09e",
-      "inputs_sha256": "fe7f12680ede7b6a61fd1e72a7c7d8dfc88b666998da070dce3bfc8f502c9f0c"
+      "inputs_sha256": "eaf8137e5d88b38496946fc9d2bab9d7920728932646af47877f98c16e067d35"
     }
   },
   {
@@ -20935,6 +20941,7 @@
       "src/versus_timing.h",
       "src/versus_windows_gdi_types.h",
       "src/windows_dispatch_types.h",
+      "src/versus_notify_icon.h",
       "src/versus_app_init.cpp",
       "src/versus_core_misc.h",
       "src/versus_core_name_table.h",
@@ -23238,7 +23245,8 @@
           "src/versus_window_globals.h",
           "src/versus_timing.h",
           "src/versus_windows_gdi_types.h",
-          "src/windows_dispatch_types.h"
+          "src/windows_dispatch_types.h",
+          "src/versus_notify_icon.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/versus_launch_win_main_link_ctx.obj src/versus_launch_win_main_link.cpp"
       },
@@ -23300,7 +23308,7 @@
     },
     "match": {
       "bytes_sha256": "6a882f1932aaf3838afb208a53e3a0f7a4be4fe457e16c8f3dbd0e247c2e21e4",
-      "inputs_sha256": "4233b59ab1faccff07b77ffe868ad59ccfdbd8b4c0d1288daef7174c4f383754"
+      "inputs_sha256": "e9744572f24495be2e3265ec499623b762a920ad0d873354986e79b976f95833"
     }
   },
   {
@@ -23317,7 +23325,10 @@
       "src/versus_core_config_cache.h",
       "src/versus_timing.h",
       "src/versus_windows_system_types.h",
-      "src/windows_dispatch_types.h"
+      "src/windows_dispatch_types.h",
+      "src/versus_directdraw.h",
+      "src/windows_iunknown.h",
+      "src/campaign_import_HRESULT.h"
     ],
     "rebuilt_symbol": "?WriteHardwareConfigDefaults_00b440@@YAXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -23551,7 +23562,7 @@
     },
     "match": {
       "bytes_sha256": "a0630dbaba220c4a0f5bcaa4ae0217902bb4d1dcd6f8c11da1e91e71ebc5a2e5",
-      "inputs_sha256": "6f4dbfa227e538d5490b5536193f3201ff32aca8c79e333871decbad2e9547f7"
+      "inputs_sha256": "70b1c2af11c25071f167de50102f6540cf1ece2337c233eb55f25df84ed7588d"
     }
   },
   {

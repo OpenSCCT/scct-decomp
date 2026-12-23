@@ -328,8 +328,8 @@ bool UbiGroupManager::Join( const char* Name, unsigned short A, unsigned short B
         clDataList Details;
         clDataList Data;
 
-        Details.AddNumber( Group );
-        Data.AddNumber( 2 );
+        Details.Add( Group );
+        Data.Add( 2 );
         Data.Add( Details );
         if ( !Connection->Send( 0xcc, 1, &Data ) ) {
             return false;
@@ -343,10 +343,10 @@ bool UbiGroupManager::Join( const char* Name, unsigned short A, unsigned short B
         clDataList Reply;
         clDataList Data;
 
-        Details.AddNumber( Group );
-        Reply.AddNumber( 0x4d );
+        Details.Add( Group );
+        Reply.Add( 0x4d );
         Reply.Add( Details );
-        Data.AddNumber( 0x26 );
+        Data.Add( 0x26 );
         Data.Add( Reply );
         Queue( 2, Group, 0xcc, Data );
     }
@@ -371,9 +371,9 @@ bool UbiGroupManager::QueueJoinRefused( const char* Name, unsigned short A, unsi
     clDataList Data;
 
     Details.Add( Name );
-    Details.AddNumber( A );
-    Details.AddNumber( B );
-    Data.AddNumber( 0xc8 );
+    Details.Add( A );
+    Details.Add( B );
+    Data.Add( 0xc8 );
     Data.Add( Details );
     Queue( 2, 0, 0xcc, Data );
     return true;
@@ -546,9 +546,9 @@ bool UbiGroupManager::RemoveMember( unsigned short Group, unsigned short Member,
                 clDataList Data;
 
                 Details.Add( ( *Entry ).second.Name );
-                Details.AddNumber( ( *Entry ).second.unk_24 );
-                Details.AddNumber( ( *Entry ).second.unk_26 );
-                Data.AddNumber( 0xc9 );
+                Details.Add( ( *Entry ).second.unk_24 );
+                Details.Add( ( *Entry ).second.unk_26 );
+                Data.Add( 0xc9 );
                 Data.Add( Details );
                 Queue( 2, Group, 0xcc, Data );
             }
@@ -576,9 +576,9 @@ bool UbiGroupManager::RemoveAllMembers( unsigned short Group, bool bNotify )
             clDataList Data;
 
             Details.Add( ( *Entry ).second.Name );
-            Details.AddNumber( ( *Entry ).second.unk_24 );
-            Details.AddNumber( ( *Entry ).second.unk_26 );
-            Data.AddNumber( 0xc9 );
+            Details.Add( ( *Entry ).second.unk_24 );
+            Details.Add( ( *Entry ).second.unk_26 );
+            Data.Add( 0xc9 );
             Data.Add( Details );
             Queue( 2, Group, 0xcc, Data );
         }

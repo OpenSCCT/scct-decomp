@@ -7,13 +7,7 @@
 #define VERSUS_UBI_SIMPLE_MESSAGE_H
 
 #include "versus_ubi_crypto.h"
-
-// clDataList: a list of data, which can be written as bytes and read back.
-class clDataList {
-public:
-    bool Serialize( char* Target, unsigned* Size ) const;
-    bool Deserialize( const char* Source, unsigned Size );
-};
+#include "versus_ubi_message_data.h"
 
 // clSimpleMessage: a list of data behind a type and a size, enciphered as a whole.
 class clSimpleMessage : public clExtalloc_Override_Baseclass {
@@ -41,7 +35,10 @@ class clCDKeyMessage : public clSimpleMessage {
 public:
     clCDKeyMessage( const clDataList* Values );
     clCDKeyMessage( const char* Bytes, unsigned BytesSize );
-    virtual ~clCDKeyMessage();
+
+    virtual ~clCDKeyMessage()
+    {
+    }
 
 private:
     enum { MessageType = 0xd3 };

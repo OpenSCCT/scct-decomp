@@ -9,6 +9,7 @@
 
 #include <math.h>
 #include "versus_d3d_shadow_globals.h"
+#include "d3dx_math_types.h"
 
 #define PI (3.1415926535897932f)
 
@@ -17,16 +18,6 @@
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 
 // The width and the height of the first blur texture.
-
-struct D3DXVECTOR2 {
-    FLOAT x, y;
-
-    D3DXVECTOR2(FLOAT InX, FLOAT InY) { x = InX; y = InY; }
-};
-
-struct D3DXVECTOR4 {
-    FLOAT x, y, z, w;
-};
 
 extern "C" D3DXVECTOR4 *__stdcall D3DXVec2Transform(D3DXVECTOR4 *Out, const D3DXVECTOR2 *V,
     const FMatrix *M);

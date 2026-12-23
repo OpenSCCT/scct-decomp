@@ -313,8 +313,6 @@ UBOOL FD3DTexture::Cache(FBaseTexture *source)
 #include "versus_viewport_types.h"
 #include "versus_d3d_render_interface.h"
 
-extern const TCHAR FD3DSetRenderTargetTextureTag[] = L"FD3DTexture";
-extern const TCHAR FD3DCacheTextureTag[] = L"FD3DTexture";
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);
@@ -329,7 +327,7 @@ UBOOL FD3DRenderInterface::SetRenderTarget(FRenderTarget *RenderTarget)
     QWORD CacheId = RenderTarget->GetCacheId();
     FD3DTexture *RenderTexture = static_cast<FD3DTexture *>(RenderDevice->GetCachedResource(CacheId));
     if (!RenderTexture)
-        RenderTexture = new(FD3DSetRenderTargetTextureTag) FD3DTexture(RenderDevice, CacheId);
+        RenderTexture = new(L"FD3DTexture") FD3DTexture(RenderDevice, CacheId);
 
     if (RenderTexture->CachedRevision != RenderTarget->GetRevision() &&
         RenderTexture->Cache(RenderTarget))
@@ -356,7 +354,7 @@ FD3DTexture *FD3DRenderInterface::CacheTexture(FBaseTexture *Texture)
     QWORD CacheId = Texture->GetCacheId();
     FD3DTexture *Cached = static_cast<FD3DTexture *>(RenderDevice->GetCachedResource(CacheId));
     if (!Cached)
-        Cached = new(FD3DCacheTextureTag) FD3DTexture(RenderDevice, CacheId);
+        Cached = new(L"FD3DTexture") FD3DTexture(RenderDevice, CacheId);
     if (Cached->CachedRevision != Texture->GetRevision())
         Cached->Cache(Texture);
     Cached->LastFrameUsed = RenderDevice->FrameCounter;

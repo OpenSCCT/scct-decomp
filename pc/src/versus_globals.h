@@ -1161,8 +1161,6 @@ extern const void *const methods_2e4f34[];
 extern struct StaticRecord static_install_37509c;
 extern struct ShortString static_short_string_3762c0;
 extern struct ShortString static_short_string_3762dc;
-extern const char *ui_names[][30];
-extern int ui_name_counts[];
 extern void* const UnnamedClass_5890_vftable[];
 extern float FloatZero_10c109f8; /* retail constant 0.0f at 0x10c109f8 */
 

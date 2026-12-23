@@ -6,7 +6,8 @@
 #ifndef VERSUS_UBI_GROUP_MANAGER_H
 #define VERSUS_UBI_GROUP_MANAGER_H
 
-#include "versus_ubi_group_data.h"
+#include "versus_stlport_tree.h"
+#include "versus_ubi_message_data.h"
 
 // clGSMessage: a message, its type and its data.
 struct clGSMessage : public virtual ExtAlloc::OverrideAllocOperators {

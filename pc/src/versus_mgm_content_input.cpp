@@ -39,7 +39,7 @@ bool MgmButtonContent::OnKeyUp(MgmWidget &Widget, const MgmKeyEvent &Event)
             return true;
         case MGMKEY_Escape:
         case MGMKEY_CancelButton:
-            Widget.Release();
+            Widget.Cancel();
             return true;
         }
         Widget.SetPressed(false);

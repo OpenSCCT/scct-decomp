@@ -1,11 +1,12 @@
 // versus_ubi_ladder_results.cpp -- the answer to a ladder request of the ubi.com service
 
 #include "versus_ubi_ladder_results.h"
+#include "versus_ubi_message_data.h"
 
 extern "C" long __cdecl strtol( const char* Text, char** End, int Base );
 
 // CLadderResults::CLadderEntry::AddProperty: gives an entry a named value.
-int CLadderResults::CLadderEntry::AddProperty( const clText& Name, const clText& Value )
+int CLadderResults::CLadderEntry::AddProperty( const clDataText& Name, const clDataText& Value )
 {
     if ( !Properties.insert( _STL::make_pair( Name, Value ) ).second ) {
         return NameTaken;
@@ -14,9 +15,9 @@ int CLadderResults::CLadderEntry::AddProperty( const clText& Name, const clText&
 }
 
 // CLadderResults::CLadderEntry::GetNumber: reads a named value as a number.
-int CLadderResults::CLadderEntry::GetNumber( const clText& Name, int* Value )
+int CLadderResults::CLadderEntry::GetNumber( const clDataText& Name, int* Value )
 {
-    ExtAlloc::map<clText, clText>::iterator Found = Properties.find( Name );
+    ExtAlloc::map<clDataText, clDataText>::iterator Found = Properties.find( Name );
 
     if ( Properties.end() == Found ) {
         return NoSuchName;
@@ -33,9 +34,9 @@ int CLadderResults::CLadderEntry::GetNumber( const clText& Name, int* Value )
 }
 
 // CLadderResults::CLadderEntry::GetText: reads a named value as text.
-int CLadderResults::CLadderEntry::GetText( const clText& Name, clText& Value )
+int CLadderResults::CLadderEntry::GetText( const clDataText& Name, clDataText& Value )
 {
-    ExtAlloc::map<clText, clText>::iterator Found = Properties.find( Name );
+    ExtAlloc::map<clDataText, clDataText>::iterator Found = Properties.find( Name );
 
     if ( Properties.end() == Found ) {
         return NoSuchName;
@@ -53,7 +54,7 @@ CLadderResults::CLadderResults( int In8, int InC )
 }
 
 // CLadderResults::AddProperty: gives the ladder itself a named value.
-int CLadderResults::AddProperty( const clText& Name, const clText& Value )
+int CLadderResults::AddProperty( const clDataText& Name, const clDataText& Value )
 {
     if ( !Properties.insert( _STL::make_pair( Name, Value ) ).second ) {
         return NameTaken;
@@ -63,7 +64,7 @@ int CLadderResults::AddProperty( const clText& Name, const clText& Value )
 }
 
 // CLadderResults::AddEntry: adds a line of the ladder with a value for every name.
-int CLadderResults::AddEntry( const ExtAlloc::vector<clText>& Values )
+int CLadderResults::AddEntry( const ExtAlloc::vector<clDataText>& Values )
 {
     if ( Values.size() != Names.size() ) {
         return WrongCount;
@@ -111,7 +112,7 @@ int CLadderResults::Next()
 }
 
 // CLadderResults::GetNumber: reads a named value of the current entry as a number.
-int CLadderResults::GetNumber( const clText& Name, int* Value )
+int CLadderResults::GetNumber( const clDataText& Name, int* Value )
 {
     if ( Entries.end() == Current ) {
         return NoEntry;
@@ -120,7 +121,7 @@ int CLadderResults::GetNumber( const clText& Name, int* Value )
 }
 
 // CLadderResults::GetText: reads a named value of the current entry as text.
-int CLadderResults::GetText( const clText& Name, clText& Value )
+int CLadderResults::GetText( const clDataText& Name, clDataText& Value )
 {
     if ( Entries.end() == Current ) {
         return NoEntry;
@@ -134,7 +135,7 @@ int CLadderResults::Create( clDataList& Message, CLadderResults** Results )
     unsigned char Status;
     clDataList Answer;
 
-    if ( !Message.GetByte( &Status, 0 ) || !Message.GetList( &Answer, 1 ) ) {
+    if ( !Message.GetNumber( &Status, 0 ) || !Message.GetList( &Answer, 1 ) ) {
         return BadMessage;
     }
     if ( Status != 1 ) {
@@ -165,15 +166,15 @@ int CLadderResults::Create( clDataList& Message, CLadderResults** Results )
             if ( Line.GetText( Text, 0, sizeof( Text ) ) ) {
                 Line.GetText( Value, 1, sizeof( Value ) );
             }
-            Result = Created->AddProperty( clText( Text ), clText( Value ) );
+            Result = Created->AddProperty( clDataText( Text ), clDataText( Value ) );
         }
         Index = 0;
         while ( Result == Done && Lines.GetList( &Line, Index++ ) ) {
-            ExtAlloc::vector<clText> Values;
+            ExtAlloc::vector<clDataText> Values;
             unsigned char Column = 0;
 
             while ( Line.GetText( Text, Column++, sizeof( Text ) ) ) {
-                Values.push_back( clText( Text ) );
+                Values.push_back( clDataText( Text ) );
             }
             Result = Created->AddEntry( Values );
         }

@@ -5,6 +5,7 @@
 #ifndef VERSUS_D3D_INTERFACE_H
 #define VERSUS_D3D_INTERFACE_H
 
+#include "d3d8_viewport.h"
 #include "unreal_types.h"
 #include "versus_malloc.h"
 #include "versus_d3d8_interfaces.h"
@@ -109,12 +110,6 @@ struct IDirect3DDevice8PixelShaders : public IDirect3DDevice8 {
     virtual HRESULT __stdcall DeletePixelShader(DWORD Handle) = 0;
     virtual HRESULT __stdcall SetPixelShaderConstant(DWORD Register, const void *ConstantData,
         DWORD ConstantCount) = 0;
-};
-
-struct _D3DVIEWPORT8 {
-    DWORD X, Y;
-    DWORD Width, Height;
-    FLOAT MinZ, MaxZ;
 };
 
 struct D3DCOLORVALUE {

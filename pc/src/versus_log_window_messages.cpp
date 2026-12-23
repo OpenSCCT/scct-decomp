@@ -3,6 +3,7 @@
 #include "versus_core_exec.h"
 #include "versus_core_globals.h"
 #include "versus_window_globals.h"
+#include "versus_notify_icon.h"
 
 #define WM_NULL 0x0000
 #define WM_LBUTTONDOWN 0x0201
@@ -23,7 +24,6 @@
 #define FILEWRITE_Append 0x08
 #define FILEWRITE_AllowRead 0x10
 
-struct NOTIFYICONDATAW;
 struct tagCOPYDATASTRUCT {
     DWORD dwData;
     DWORD cbData;
@@ -42,8 +42,6 @@ __declspec(dllimport) HMENU __stdcall LoadMenuX(void *Instance, const TCHAR *Nam
 __declspec(dllimport) INT __stdcall PostMessageX(HWND Window, UINT Message, UINT wParam,
     LONG lParam);
 
-extern INT (__stdcall *ShellNotifyIconW)(DWORD Message, NOTIFYICONDATAW *Data);
-extern NOTIFYICONDATAW NotifyIcon;
 
 UBOOL ParseToken(const TCHAR *&Stream, TCHAR *Result, INT MaxLen, UBOOL UseEscape);
 void LocalizeSubMenu(HMENU Menu, const TCHAR *Name, const TCHAR *Package);

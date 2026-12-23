@@ -4,7 +4,7 @@
 // members' code is shared by every map with a pointer or a number as its key.
 
 #include "versus_ubi_cd_key_client.h"
-#include "versus_ubi_cd_key_process_map.h"
+#include "versus_ubi_pointer_map.h"
 
 // clPointerMap::Erase: deletes one object, unlinks its element and gives the one behind it.
 _STL::_Rb_tree_iterator<_STL::pair<void* const, CCDKeyProcess*>,

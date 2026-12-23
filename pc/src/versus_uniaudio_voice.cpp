@@ -1,5 +1,6 @@
 // versus_uniaudio_voice.cpp -- the UNIAudio subsystem's list of voice chatters
 #include "versus_uniaudio_subsystem.h"
+#include "versus_ds_audio_voice.h"
 
 // FSArray::Remove, RVA 0x11aa0, which the link inlined into ChangeVoiceChatter.
 inline void FSArray::Remove(INT Index, INT Count, INT ElementSize)
@@ -16,18 +17,6 @@ inline void FSArray::Remove(INT Index, INT Count, INT ElementSize)
         }
     }
 }
-
-// The voice capture and mixing object. Its functions are in versus_ds_audio_voice.cpp and
-// versus_ds_audio_voice_link.cpp.
-class FVoiceChat {
-public:
-    void Start();                       // RVA 0x2098a0
-    INT OpenChannel(_WORD ChatterId);   // RVA 0x2094c0
-    INT CloseChannel(_WORD ChatterId);  // RVA 0x2095b0
-
-    BYTE unk_0[0xa08];
-    BYTE DeviceFlags;                   // +0xa08
-};
 
 // The script event calls, which the original has as inline functions.
 struct APlayerController_eventServerGetVoiceChatters_Parms {

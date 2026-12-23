@@ -7,7 +7,6 @@
 
 const TCHAR *appPackage();
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-extern const TCHAR WindowClassFormat[];     // "%sUnreal%s"
 
 class WWindow {
 public:
@@ -22,7 +21,7 @@ public:
 // WLabel::GetWindowClassName
 void WLabel::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WLabel");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WLabel");
 }
 
 class WButton : public WWindow {
@@ -33,7 +32,7 @@ public:
 // WButton::GetWindowClassName
 void WButton::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WButton");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WButton");
 }
 
 class WCoolButton : public WWindow {
@@ -44,7 +43,7 @@ public:
 // WCoolButton::GetWindowClassName
 void WCoolButton::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WCoolButton");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WCoolButton");
 }
 
 class WEdit : public WWindow {
@@ -55,7 +54,7 @@ public:
 // WEdit::GetWindowClassName
 void WEdit::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WEdit");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WEdit");
 }
 
 class WTerminalBase : public WWindow {
@@ -66,7 +65,7 @@ public:
 // WTerminalBase::GetWindowClassName
 void WTerminalBase::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WTerminalBase");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WTerminalBase");
 }
 
 class WEditTerminal : public WWindow {
@@ -77,7 +76,7 @@ public:
 // WEditTerminal::GetWindowClassName
 void WEditTerminal::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WEditTerminal");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WEditTerminal");
 }
 
 class WTerminal : public WWindow {
@@ -88,7 +87,7 @@ public:
 // WTerminal::GetWindowClassName
 void WTerminal::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WTerminal");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WTerminal");
 }
 
 class WLog : public WWindow {
@@ -99,7 +98,7 @@ public:
 // WLog::GetWindowClassName
 void WLog::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WLog");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WLog");
 }
 
 class WCrashBoxDialog : public WWindow {
@@ -110,7 +109,7 @@ public:
 // WCrashBoxDialog::GetWindowClassName
 void WCrashBoxDialog::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WCrashBoxDialog");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WCrashBoxDialog");
 }
 
 class WListBox : public WWindow {
@@ -121,7 +120,7 @@ public:
 // WListBox::GetWindowClassName
 void WListBox::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WListBox");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WListBox");
 }
 
 class WItemBox : public WWindow {
@@ -132,7 +131,7 @@ public:
 // WItemBox::GetWindowClassName
 void WItemBox::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WItemBox");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WItemBox");
 }
 
 class WProperties : public WWindow {
@@ -143,7 +142,7 @@ public:
 // WProperties::GetWindowClassName
 void WProperties::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WProperties");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WProperties");
 }
 
 class WObjectProperties : public WWindow {
@@ -154,7 +153,7 @@ public:
 // WObjectProperties::GetWindowClassName
 void WObjectProperties::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WObjectProperties");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WObjectProperties");
 }
 
 class WConfigProperties : public WWindow {
@@ -165,7 +164,7 @@ public:
 // WConfigProperties::GetWindowClassName
 void WConfigProperties::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WConfigProperties");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WConfigProperties");
 }
 
 class WWizardPage : public WWindow {
@@ -176,7 +175,7 @@ public:
 // WWizardPage::GetWindowClassName
 void WWizardPage::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WWizardPage");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WWizardPage");
 }
 
 class WWizardDialog : public WWindow {
@@ -187,7 +186,7 @@ public:
 // WWizardDialog::GetWindowClassName
 void WWizardDialog::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WWizardDialog");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WWizardDialog");
 }
 
 class WConfigWizard : public WWindow {
@@ -198,7 +197,7 @@ public:
 // WConfigWizard::GetWindowClassName
 void WConfigWizard::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WConfigWizard");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WConfigWizard");
 }
 
 class WConfigPageSafeOptions : public WWindow {
@@ -209,7 +208,7 @@ public:
 // WConfigPageSafeOptions::GetWindowClassName
 void WConfigPageSafeOptions::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WConfigPageSafeOptions");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WConfigPageSafeOptions");
 }
 
 class WConfigPageSafeMode : public WWindow {
@@ -220,5 +219,5 @@ public:
 // WConfigPageSafeMode::GetWindowClassName
 void WConfigPageSafeMode::GetWindowClassName(TCHAR *Result)
 {
-    appSprintf(Result, WindowClassFormat, appPackage(), L"WConfigPageSafeMode");
+    appSprintf(Result, L"%sUnreal%s", appPackage(), L"WConfigPageSafeMode");
 }

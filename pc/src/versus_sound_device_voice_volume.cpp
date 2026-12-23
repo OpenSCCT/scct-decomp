@@ -1,11 +1,6 @@
 // versus_sound_device_voice_volume.cpp -- the voice volume of the sound device
 #include "versus_uniaudio_subsystem.h"
-
-// The voice capture and mixing object, declared in full in versus_ds_audio_voice.h.
-class FVoiceChat {
-public:
-    void SetVolume(FLOAT Volume);           // RVA 0x20a1e0
-};
+#include "versus_ds_audio_voice.h"
 
 // The voice part of the sound device.
 class FSoundDeviceVoice : public FSoundDevice {

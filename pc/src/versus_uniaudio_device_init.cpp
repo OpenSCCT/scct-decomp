@@ -1,6 +1,7 @@
 // versus_uniaudio_device_init.cpp -- opening the DirectSound device of the UNIAudio subsystem
 #include "versus_uniaudio_subsystem.h"
 #include "versus_directsound_guids.h"
+#include "versus_wave_format.h"
 
 extern "C" void *memset(void *Dest, INT Value, size_t Count);
 extern "C" {
@@ -21,18 +22,6 @@ __declspec(dllimport) void *__stdcall CreateThread(void *Attributes, DWORD Stack
 #define DSSCL_PRIORITY 2
 #define DSBCAPS_PRIMARYBUFFER 0x1
 #define DSBCAPS_CTRL3D 0x10
-
-#pragma pack(push, 1)
-struct WAVEFORMATEX {
-    _WORD wFormatTag;
-    _WORD nChannels;
-    DWORD nSamplesPerSec;
-    DWORD nAvgBytesPerSec;
-    _WORD nBlockAlign;
-    _WORD wBitsPerSample;
-    _WORD cbSize;
-};
-#pragma pack(pop)
 
 struct DSBUFFERDESC {
     DWORD         dwSize;

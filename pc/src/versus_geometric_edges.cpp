@@ -3,14 +3,10 @@
 // The builder of a level's search tree sorts these to find the places it can split. Names are
 // invented.
 
+#include "versus_geometric_edge.h"
+
 typedef float FLOAT;
 typedef int INT;
-
-// Where an element begins or ends along the axis.
-struct FElementEdge {
-    FLOAT Position;
-    INT Kind;
-};
 
 // CompareElementEdges
 // Orders edges by position for qsort.

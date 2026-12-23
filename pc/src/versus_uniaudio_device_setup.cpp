@@ -2,6 +2,7 @@
 #include "versus_uniaudio_subsystem.h"
 #include "versus_stream_thread_globals.h"
 #include "versus_directsound_guids.h"
+#include "versus_ds_audio_voice.h"
 
 extern "C" double log(double Value);
 extern "C" {
@@ -27,11 +28,6 @@ struct EAXOCCLUSIONPROPERTIES {
 HRESULT ReportSoundError(HRESULT Result);               // RVA 0x20d170, invented name
 
 inline void operator delete(void *Object) { GMalloc->Free(Object); }
-
-class FVoiceChat {
-public:
-    ~FVoiceChat();                                      // RVA 0x208e80
-};
 
 // FSoundDevice::EnableEAX
 UBOOL FSoundDevice::EnableEAX(UBOOL bEnable)

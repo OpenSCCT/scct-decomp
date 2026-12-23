@@ -7,7 +7,6 @@
 
 extern "C" __declspec(dllimport) INT __cdecl _vsnwprintf(TCHAR *Buffer, unsigned int Count,
     const TCHAR *Format, va_list Args);
-extern const TCHAR ObjectAllocationTag[] = L"new";
 TCHAR NoFlushParameter[] = L"NOFLUSH";
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);
 
@@ -17,7 +16,7 @@ void FOutputDevice::Logf(EName Event, const TCHAR *Format, ...)
     const INT BufferChars = 32768;
     if (!FName::Initialized || !(FName::Names(Event)->Flags & RF_Suppress)) {
         TCHAR *Buffer = static_cast<TCHAR *>(GMalloc->Malloc(BufferChars * sizeof(TCHAR),
-            ObjectAllocationTag));
+            L"new"));
         va_list Args;
         va_start(Args, Format);
         _vsnwprintf(Buffer, BufferChars, Format, Args);

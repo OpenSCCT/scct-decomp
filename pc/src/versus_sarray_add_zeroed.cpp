@@ -3,9 +3,6 @@
 #include "versus_malloc.h"
 #include "versus_app_memzero.h"
 
-extern const TCHAR FSArrayAddTag[];     // "FSArray::Add"
-extern const TCHAR FSArrayTag[];        // "FSArray"
-
 // An array without a separate capacity: every change of the count reallocates it.
 class FSArray {
 public:
@@ -23,9 +20,9 @@ __declspec(noinline) INT FSArray::Add(INT Count, INT ElementSize)
     Num += Count;
     if (!Data)
         Data = Num * ElementSize > 0
-            ? (BYTE *)GMalloc->Malloc(Num * ElementSize, FSArrayAddTag) : 0;
+            ? (BYTE *)GMalloc->Malloc(Num * ElementSize, L"FSArray::Add") : 0;
     else
-        Data = (BYTE *)GMalloc->Realloc(Data, Num * ElementSize, FSArrayTag);
+        Data = (BYTE *)GMalloc->Realloc(Data, Num * ElementSize, L"FSArray");
     return Index;
 }
 

@@ -6,6 +6,9 @@ typedef float FLOAT;
 struct D3DXVECTOR2 {
     float x;
     float y;
+
+    D3DXVECTOR2() {}
+    D3DXVECTOR2(FLOAT InX, FLOAT InY) : x(InX), y(InY) {}
 };
 
 struct D3DXVECTOR3 {
@@ -19,6 +22,19 @@ struct D3DXVECTOR4 {
     float y;
     float z;
     float w;
+
+    D3DXVECTOR4() {}
+    D3DXVECTOR4(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW)
+    {
+        x = InX;
+        y = InY;
+        z = InZ;
+        w = InW;
+    }
+    D3DXVECTOR4 operator*(FLOAT Scale) const
+    {
+        return D3DXVECTOR4(x * Scale, y * Scale, z * Scale, w * Scale);
+    }
 };
 
 struct D3DXMATRIX {

@@ -4,6 +4,7 @@
 #include "versus_directsound_guids.h"
 #include "versus_engine_globals.h"
 #include "versus_wave_mod_info.h"
+#include "versus_wave_format.h"
 
 extern "C" void *memset(void *Dest, INT Value, size_t Count);
 
@@ -29,18 +30,6 @@ inline void *operator new(size_t Size) { return GMalloc->Malloc(Size, L"new"); }
     (DSBCAPS_MUTE3DATMAXDISTANCE | DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLFREQUENCY | DSBCAPS_CTRL3D \
         | DSBCAPS_STATIC)
 #define DS3DMODE_NORMAL 0
-
-#pragma pack(push, 1)
-struct WAVEFORMATEX {
-    _WORD wFormatTag;
-    _WORD nChannels;
-    DWORD nSamplesPerSec;
-    DWORD nAvgBytesPerSec;
-    _WORD nBlockAlign;
-    _WORD wBitsPerSample;
-    _WORD cbSize;
-};
-#pragma pack(pop)
 
 struct DSBUFFERDESC {
     DWORD         dwSize;

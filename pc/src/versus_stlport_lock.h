@@ -19,7 +19,7 @@ namespace _STL {
         static unsigned __max;
         static unsigned __last;
 
-        static void __cdecl _M_do_lock( volatile long* Lock );
+        static void __cdecl _M_do_lock( long* Lock );
         static void __cdecl _S_nsec_sleep( int LogNanoseconds );
     };
 
@@ -34,12 +34,12 @@ namespace _STL {
     }
 
     template <int Instance>
-    inline void __cdecl _STL_mutex_spin<Instance>::_M_do_lock( volatile long* Lock )
+    inline void __cdecl _STL_mutex_spin<Instance>::_M_do_lock( long* Lock )
     {
-        if ( InterlockedExchange( (long*)Lock, 1 ) ) {
+        if ( InterlockedExchange( Lock, 1 ) ) {
             unsigned SpinMax = _STL_mutex_spin<0>::__max;
             unsigned LastSpins = _STL_mutex_spin<0>::__last;
-            // The multiplications only pass the time; volatile keeps them.
+            // volatile: the image keeps all four multiplications, whose result nobody reads.
             volatile unsigned Junk = 17;
             unsigned i;
 
@@ -50,7 +50,7 @@ namespace _STL {
                     Junk *= Junk;
                     Junk *= Junk;
                 } else {
-                    if ( !InterlockedExchange( (long*)Lock, 1 ) ) {
+                    if ( !InterlockedExchange( Lock, 1 ) ) {
                         _STL_mutex_spin<0>::__last = i;
                         _STL_mutex_spin<0>::__max = _STL_mutex_spin<0>::__high_max;
                         return;
@@ -64,7 +64,7 @@ namespace _STL {
                 if ( LogNanoseconds > 27 ) {
                     LogNanoseconds = 27;
                 }
-                if ( !InterlockedExchange( (long*)Lock, 1 ) ) {
+                if ( !InterlockedExchange( Lock, 1 ) ) {
                     return;
                 }
                 _S_nsec_sleep( LogNanoseconds );
@@ -74,7 +74,7 @@ namespace _STL {
 
     // _STL_mutex_base: a lock word, held while it is not zero.
     struct _STL_mutex_base {
-        volatile long _M_lock;
+        long _M_lock;
 
         void _M_acquire_lock()
         {
@@ -83,9 +83,7 @@ namespace _STL {
 
         void _M_release_lock()
         {
-            volatile long* Lock = &_M_lock;
-
-            *Lock = 0;
+            _M_lock = 0;
         }
     };
 }

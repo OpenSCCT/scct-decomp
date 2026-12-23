@@ -2,18 +2,15 @@
 #include "versus_object_archives.h"
 #include "versus_object_globals.h"
 
-extern const TCHAR FullNameClassFormat[];       // "%s "
-extern const TCHAR FullNameNone[];              // "None"
-
 // UObject::GetFullName, expanded in place here; its own copy is another unit.
 inline const TCHAR *UObject::GetFullName(TCHAR *Text) const
 {
     TCHAR *Result = Text ? Text : PathResult;
     if (this) {
-        appSprintf(Result, FullNameClassFormat, GetClass()->GetName());
+        appSprintf(Result, L"%s ", GetClass()->GetName());
         GetPathName(0, Result + wcslen(Result));
     } else
-        wcscpy(Result, FullNameNone);
+        wcscpy(Result, L"None");
     return Result;
 }
 

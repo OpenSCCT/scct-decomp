@@ -25,6 +25,9 @@ enum EMgmContentType {
     MGMCONTENT_Slider
 };
 
+// Whether a type of content fills the rectangle of its own keyframe.
+bool HasRectKeyframe(INT Type);
+
 // What a child shows. It owns its keyframe. Vtable at VA 0x10bf0e60.
 class MgmContent : public MgmInterface {
 public:
@@ -319,6 +322,7 @@ public:
     void RefreshUp();
     void RefreshDown();
     void RefreshLine(INT Line, INT Place);
+    void RefreshPart(INT Part);
     void SetSelectionFlags(BYTE bInShowSelection, BYTE bInKeepSelection);
     void TickElement(INT Line, INT InColumn, INT Element);
     void DrawLine(INT Line, const MgmPositionKeyframe &Position);

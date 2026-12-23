@@ -6,32 +6,8 @@
 
 #include "versus_mgm_factory.h"
 #include "versus_markup.h"
+#include "versus_mgm_names.h"
 #include <string.h>
-
-// The library's name tables, one for each kind of enumerated attribute.
-enum EMgmNameTable {
-    MGMNAMES_Area = 0,
-    MGMNAMES_Interpolation = 1,
-    MGMNAMES_Element = 2,
-    MGMNAMES_Alignment = 3,
-    MGMNAMES_Direction = 4,
-    MGMNAMES_State = 5,
-    MGMNAMES_ToggleState = 6,
-    MGMNAMES_Action = 7,
-    MGMNAMES_Font = 8,
-    MGMNAMES_HeaderFooter = 9,
-    MGMNAMES_Orientation = 10,
-    MGMNAMES_Order = 11,
-    MGMNAMES_Timing = 12,
-    MGMNAMES_Blending = 13,
-    MGMNAMES_Mask = 14,
-    MGMNAMES_Format = 15,
-    MGMNAMES_Handler = 16,
-    MGMNAMES_Event = 17
-};
-
-const char *GetMgmName(INT Table, INT Index);
-INT FindMgmNameIndex(INT Table, const char *Name);
 
 MagmaWideString MgmWiden(const char *Text);
 

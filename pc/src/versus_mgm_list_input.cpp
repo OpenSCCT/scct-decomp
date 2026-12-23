@@ -83,7 +83,7 @@ bool MgmList::OnKeyUp(MgmWidget &Widget, const MgmKeyEvent &Event)
             break;
         case MGMKEY_Escape:
         case MGMKEY_CancelButton:
-            Widget.Release();
+            Widget.Cancel();
             SetPressed(MGMLIST_None);
             SetHovered(MGMLIST_None);
             bHandled = true;

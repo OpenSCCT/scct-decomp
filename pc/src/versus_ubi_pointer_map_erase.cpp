@@ -3,5 +3,5 @@
 
 class HashAlgorithm;
 
-// clPointerMap::EraseKey: the same code serves the maps of every kind of object.
+// clPointerMap::Erase: the same code serves the maps of every kind of object.
 template class clPointerMap<void*, HashAlgorithm*>;

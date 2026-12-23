@@ -1,6 +1,7 @@
 // versus_ubi_player_results_store.cpp -- writes the results of a player as a list of data
 
-#include "versus_ubi_result_data.h"
+#include "versus_stlport_tree.h"
+#include "versus_ubi_message_data.h"
 #include "versus_ubi_player_results.h"
 
 typedef ExtAlloc::map<unsigned int, int> ValueMap;

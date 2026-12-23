@@ -22,8 +22,6 @@ __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 }
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
-extern const TCHAR FArrayAddTag[];      // L"FArray::Add"
-
 class FArray {
 public:
     FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
@@ -40,7 +38,7 @@ public:
     }
     void Realloc(INT ElementSize)
     {
-        Data = !Data ? GMalloc->Malloc(ArrayMax * ElementSize, FArrayAddTag)
+        Data = !Data ? GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add")
                      : GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
     }
     void Empty(INT ElementSize, INT Slack);

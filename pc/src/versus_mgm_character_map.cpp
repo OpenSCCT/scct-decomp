@@ -21,6 +21,15 @@ MgmCharacterMap::~MgmCharacterMap()
     }
 }
 
+// MgmCharacterMap::GetGlyph
+_WORD MgmCharacterMap::GetGlyph(TCHAR Character)
+{
+    BYTE Page = Character >> 8;
+    if (!Pages[Page])
+        return 0;
+    return Pages[Page][Character % 256];
+}
+
 // MgmCharacterMap::AllocatePage
 void MgmCharacterMap::AllocatePage(BYTE Page)
 {

@@ -5,18 +5,15 @@ void appMemcpy(void *Dest, const void *Src, INT Count);
 static const DWORD CPF_CompactArray = 0x80000000;
 static const DWORD CPF_NeedCtorLink = 0x00400000;
 
-extern const TCHAR FSArrayAddTag[] = L"FSArray::Add";
-extern const TCHAR FSArrayTag[] = L"FSArray";
-
 INT FSArray::Add(INT Count, INT ElementSize)
 {
     INT Index = Num;
     Num += Count;
     if (!Data)
         Data = Num * ElementSize > 0
-            ? static_cast<BYTE *>(GMalloc->Malloc(Num * ElementSize, FSArrayAddTag)) : 0;
+            ? static_cast<BYTE *>(GMalloc->Malloc(Num * ElementSize, L"FSArray::Add")) : 0;
     else
-        Data = static_cast<BYTE *>(GMalloc->Realloc(Data, Num * ElementSize, FSArrayTag));
+        Data = static_cast<BYTE *>(GMalloc->Realloc(Data, Num * ElementSize, L"FSArray"));
     return Index;
 }
 

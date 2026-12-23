@@ -15,6 +15,7 @@
 #include "versus_windows_gdi_types.h"
 #include "versus_window_delegate.h"
 #include "versus_object_globals.h"
+#include "versus_windows_bitmap.h"
 
 typedef int BOOL, INT, INT_PTR;
 typedef unsigned short WORD;
@@ -185,32 +186,8 @@ WButton::WButton(WWindow *InOwner, INT InId, FDelegate InClicked, WNDPROC InSupe
 WCheckBox::~WCheckBox() { MaybeDestroy(); }
 __declspec(noinline) WLabel::~WLabel() { MaybeDestroy(); }
 
-extern "C" __declspec(dllimport) int __stdcall DeleteObject(HGDIOBJ ho);
 
 typedef struct HINSTANCE__ *HINSTANCE;
-HBITMAP LoadFileToBitmap(const TCHAR *Filename, INT &SizeX, INT &SizeY);
-
-// Unreal Window.h bitmap holder.
-class FWindowsBitmap
-{
-public:
-    INT SizeX, SizeY, Keep;
-    HBITMAP hBitmap;
-    FWindowsBitmap(UBOOL InKeep = 0) : SizeX(0), SizeY(0), Keep(InKeep), hBitmap(0) {}
-    ~FWindowsBitmap()
-    {
-        if (hBitmap && !Keep)
-            DeleteObject(hBitmap);
-    }
-    UBOOL LoadFile(const TCHAR *Filename)
-    {
-        if (hBitmap)
-            DeleteObject(hBitmap);
-        hBitmap = LoadFileToBitmap(Filename, SizeX, SizeY);
-        return hBitmap != 0;
-    }
-    HBITMAP GetBitmapHandle() { return hBitmap; }
-};
 
 class FString
 {

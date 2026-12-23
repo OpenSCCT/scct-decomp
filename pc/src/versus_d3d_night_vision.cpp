@@ -2,22 +2,13 @@
 #include "versus_build.h"
 #include "versus_d3d_screen_effects.h"
 #include "versus_d3d_shadow_globals.h"
+#include "d3dx_math_types.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand();
 extern "C" double __cdecl cos(double);
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(cos, sqrt, fabs)
-
-struct D3DXVECTOR2 {
-    FLOAT x, y;
-
-    D3DXVECTOR2(FLOAT InX, FLOAT InY) : x(InX), y(InY) {}
-};
-
-struct D3DXVECTOR4 {
-    FLOAT x, y, z, w;
-};
 
 extern "C" D3DXVECTOR4 *__stdcall D3DXVec2Transform(D3DXVECTOR4 *Out, const D3DXVECTOR2 *V,
     const FMatrix *M);

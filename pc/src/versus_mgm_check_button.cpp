@@ -23,7 +23,7 @@ bool MgmCheckButton::Press()
 {
     if (bEnabled) {
         SetChecked(!bChecked);
-        return MgmWidget::Press();
+        return Activate();
     }
     return false;
 }

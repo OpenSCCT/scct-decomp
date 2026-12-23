@@ -7,34 +7,28 @@ inline const TCHAR *appStrchr(const TCHAR *Text, INT Find)
     return wcschr(Text, Find);
 }
 
-// Texts this file refers to by address: retail keeps a copy for each use.
-extern TCHAR GIniPattern[];             // L"*.ini"
-extern TCHAR GPathSeparator[];          // L"\\"
-extern TCHAR GProfileSuffix[];          // L"_prf.ini"
-extern TCHAR GProfileSuffixCut[];       // L"_prf.ini"
-extern TCHAR GProfileNameCharacters[];  // digits, lower and upper case letters, L"_-"
-
 // UPCSaveGameDevice::GetProfileList
 void UPCSaveGameDevice::GetProfileList()
 {
     TCHAR Pattern[256];
-    appSprintf(Pattern, GIniPattern);
+    appSprintf(Pattern, L"*.ini");
     Profiles.Empty();
 
     TCHAR Name[400] = L"";
     wcscat(Name, GProfileDirectory);
-    wcscat(Name, GPathSeparator);
+    wcscat(Name, L"\\");
     wcscat(Name, Pattern);
     TArray<FString> Files = GFileManager->FindFiles(Name, 1, 0);
     for (INT i = 0; i < Files.Num(); i++) {
         wcscpy(Name, *Files(i));
-        if (wcsstr(Name, GProfileSuffix)) {
+        if (wcsstr(Name, L"_prf.ini")) {
             bool bValid = true;
-            *wcsstr(Name, GProfileSuffixCut) = 0;
+            *wcsstr(Name, L"_prf.ini") = 0;
             if ((INT)wcslen(Name) > 15)
                 bValid = false;
             for (INT j = 0; j < (INT)wcslen(Name) && bValid; j++)
-                if (!appStrchr(GProfileNameCharacters, Name[j]))
+                if (!appStrchr(L"1234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-",
+                    Name[j]))
                     bValid = false;
             if (bValid)
                 new (Profiles) FString(Name);

@@ -12,8 +12,7 @@ class clLadderQueryCB;
 class CLadderRequest;
 class CLadderResults;
 
-// LadderClient: the questions about the ladders. It follows versus_ubi_service_client.h, whose map
-// takes the key by reference; the slot this function calls (0x264400) takes it by value. Only the
+// LadderClient: the questions about the ladders. It follows versus_ubi_service_client.h. Only the
 // members up to the map are declared.
 class LadderClient : public virtual ExtAlloc::OverrideAllocOperators {
 public:
@@ -36,5 +35,5 @@ public:
 // LadderClient::DropResults
 void LadderClient::DropResults( unsigned int RequestId )
 {
-    Results.EraseKey( RequestId );
+    Results.Erase( RequestId );
 }

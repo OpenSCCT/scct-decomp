@@ -194,7 +194,7 @@ D3DXVECTOR2 *__stdcall c_D3DXVec2Normalize(D3DXVECTOR2 *out, const D3DXVECTOR2 *
             *out = *v;
     } else if (lengthSq > FLT_MIN) {
         FLOAT scale = 1.0f / static_cast<FLOAT>(sqrt(lengthSq));
-        D3DXVECTOR2 scaled = { v->x * scale, v->y * scale };
+        D3DXVECTOR2 scaled(v->x * scale, v->y * scale);
         *out = scaled;
     } else {
         out->x = 0.0f;
@@ -229,7 +229,7 @@ D3DXVECTOR4 *__stdcall c_D3DXVec4Normalize(D3DXVECTOR4 *out, const D3DXVECTOR4 *
             *out = *v;
     } else if (lengthSq > FLT_MIN) {
         FLOAT scale = 1.0f / static_cast<FLOAT>(sqrt(lengthSq));
-        D3DXVECTOR4 scaled = { v->x * scale, v->y * scale, v->z * scale, v->w * scale };
+        D3DXVECTOR4 scaled(v->x * scale, v->y * scale, v->z * scale, v->w * scale);
         *out = scaled;
     } else {
         out->x = 0.0f;

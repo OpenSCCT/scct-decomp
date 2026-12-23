@@ -350,8 +350,6 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-extern const TCHAR FullNameNone[]; // L"None" at 0x10c6f900, a second copy of the text
-
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
     const UClass *Base = SomeBase;
@@ -383,7 +381,7 @@ inline const TCHAR *UObject::GetFullName(TCHAR *Buffer) const
         appSprintf(Result, L"%s ", GetClass()->GetName());
         GetPathName(0, Result + wcslen(Result));
     } else
-        appStrcpy(Result, FullNameNone);
+        appStrcpy(Result, L"None");
     return Result;
 }
 

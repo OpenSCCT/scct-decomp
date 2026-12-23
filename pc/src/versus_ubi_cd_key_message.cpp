@@ -9,10 +9,10 @@
 // CCDKeyProcess::SendDisconnection: tells a server that a user it knows has left.
 // Its own record is AnswerStatus in versus_ubi_cd_key_requests.cpp. It stands here too because the
 // first function that makes a clDataList decides how the compiler builds the ones after it.
-unsigned long CCDKeyProcess::SendDisconnection(
-    const UbiAddress* To, unsigned char* AuthorizationId, unsigned long Reason )
+int CCDKeyProcess::SendDisconnection(
+    const UbiAddress* To, unsigned char* AuthorizationId, int Reason )
 {
-    unsigned long User = 0;
+    int User = 0;
 
     User = TakeUser( AuthorizationId );
     if ( User == 0 ) {
@@ -23,13 +23,13 @@ unsigned long CCDKeyProcess::SendDisconnection(
     clDataList Status;
     clDataList Message;
 
-    Message.AddNumber( User );
-    Message.AddNumber( RequestStatus );
-    Message.AddNumber( 1 );
-    Status.AddNumber( Reason );
-    Fields.AddNumber( 38 );
-    Fields.AddList( Status );
-    Message.AddList( Fields );
+    Message.Add( User );
+    Message.Add( RequestStatus );
+    Message.Add( 1 );
+    Status.Add( Reason );
+    Fields.Add( 38 );
+    Fields.Add( Status );
+    Message.Add( Fields );
     Socket->Post( To->Host, To->Port, Message );
     return User;
 }
@@ -42,8 +42,8 @@ bool CCDKeyProcess::HandleMessage( const char* Host, unsigned short InPort, clDa
     clDataList Fields;
     unsigned char Step = 0;
 
-    if ( !Message.GetLong( Request, 0 ) || !Message.GetShort( Kind, 1 )
-        || !Message.GetByte( Step, 2 ) || !Message.GetList( Fields, 3 ) ) {
+    if ( !Message.GetNumber( (int*)&Request, 0 ) || !Message.GetNumber( &Kind, 1 )
+        || !Message.GetNumber( &Step, 2 ) || !Message.GetList( &Fields, 3 ) ) {
         return false;
     }
     if ( Kind != RequestStatus ) {

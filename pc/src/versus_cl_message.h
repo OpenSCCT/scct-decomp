@@ -8,6 +8,7 @@
 #define VERSUS_CL_MESSAGE_H
 
 #include "versus_ubi_message_data.h"
+#include "versus_ubi_data_serialize.h"
 
 // UbiMessageHeader: what every message starts with on the wire. A message to the services has
 // two four-bit addresses after the type, a message of a game the number of its receiver.
@@ -43,16 +44,6 @@ enum {
 
 // UbiMessageKeys: the keys a connection enciphers its messages with, at file offset 0x261b90.
 class UbiMessageKeys;
-
-// clDataSerialize: writes a list of data as bytes and reads it back.
-class clDataSerialize : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    clDataSerialize();
-    virtual ~clDataSerialize();
-
-    void Save( const clDataList* List, clDataBin* Bytes );
-    bool Load( clDataBin* Bytes, clDataList* List );
-};
 
 // clMessage: the base of every message.
 class clMessage : public virtual ExtAlloc::OverrideAllocOperators {

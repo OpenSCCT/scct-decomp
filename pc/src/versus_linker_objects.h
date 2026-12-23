@@ -315,19 +315,15 @@ INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 void appThrowf(const TCHAR *Format, ...);
 void SafeLoadError(DWORD LoadFlags, const TCHAR *Error, const TCHAR *Format, ...);
 
-// The names' shared result buffer, and the literals the inlined copies of GetFullName share.
-extern TCHAR FullNameClassFormat[];     // "%s "
-extern TCHAR FullNameNone[];            // "None"
-
 // The object's class name, a space and its path.
 inline const TCHAR *UObject::GetFullName(TCHAR *Buffer) const
 {
     TCHAR *Result = Buffer ? Buffer : PathResult;
     if (this) {
-        appSprintf(Result, FullNameClassFormat, GetClass()->GetName());
+        appSprintf(Result, L"%s ", GetClass()->GetName());
         GetPathName(0, Result + wcslen(Result));
     } else
-        wcscpy(Result, FullNameNone);
+        wcscpy(Result, L"None");
     return Result;
 }
 

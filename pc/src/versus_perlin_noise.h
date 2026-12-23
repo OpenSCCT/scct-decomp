@@ -2,14 +2,10 @@
 #ifndef VERSUS_PERLIN_NOISE_H
 #define VERSUS_PERLIN_NOISE_H
 
-#include <math.h>
+#include "unreal_types.h"
 
-typedef int   INT;
-typedef float FLOAT;
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
-
-inline FLOAT appSqrt(FLOAT Value) { return ((FLOAT)sqrt(Value)); }
 
 enum { NOISE_SIZE = 256 };
 
@@ -22,20 +18,10 @@ public:
     FLOAT Gradient1[NOISE_SIZE + NOISE_SIZE + 2];       // +0x3034
 
     void Init();
+    FLOAT Noise2(const FLOAT *Point);
 
-    static void Normalize2(FLOAT *V)
-    {
-        FLOAT Scale = 1.f / appSqrt(V[0] * V[0] + V[1] * V[1]);
-        V[0] *= Scale;
-        V[1] *= Scale;
-    }
-    static void Normalize3(FLOAT *V)
-    {
-        FLOAT Scale = 1.f / appSqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]);
-        V[0] *= Scale;
-        V[1] *= Scale;
-        V[2] *= Scale;
-    }
+    static void Normalize2(FLOAT *V);
+    static void Normalize3(FLOAT *V);
 };
 
 #endif

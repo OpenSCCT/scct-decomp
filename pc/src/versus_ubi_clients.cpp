@@ -666,6 +666,16 @@ bool UbiClients::SendLobbyRequest1f( int RoomId, int ServerId, signed char unk_a
         Block, BlockSize, SecondBlock, SecondBlockSize );
 }
 
+// UbiClients::OpenResults: starts to collect the results of a match.
+bool UbiClients::OpenResults( int Id )
+{
+    if ( MatchResults != 0 ) {
+        return false;
+    }
+    MatchResults = new clMatchResults( Id );
+    return true;
+}
+
 // UbiClients::SetResult: keeps one result of a player.
 bool UbiClients::SetResult( const char* InName, int Key, int Value )
 {
@@ -688,7 +698,7 @@ bool UbiClients::SendResults( int RoomId, int ServerId )
     if ( Data == 0 ) {
         return false;
     }
-    MatchResults->Write( Data );
+    MatchResults->Store( Data );
 
     bool bSent = Lobby->SendRequest1e( RoomId, ServerId, Data );
 

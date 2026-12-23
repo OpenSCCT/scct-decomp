@@ -66,13 +66,11 @@ template<class T> TArray<T>::~TArray()
     Remove(0, ArrayNum);
 }
 
-extern const TCHAR GEmptyString[];       // 0x10c10928
-
 class FString : public FArray
 {
 public:
     ~FString();                          // 0x109048b0
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : GEmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
 };
 
 // ---- RVA 0x135820: TMapBase<FString, 4-byte value>::Remove(const TCHAR *InKey) ----

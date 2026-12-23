@@ -9,7 +9,7 @@ bool MgmRadioButton::Press()
 {
     if (bEnabled && !bChecked) {
         SetChecked(true);
-        return MgmWidget::Press();
+        return Activate();
     }
     return false;
 }

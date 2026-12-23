@@ -1,6 +1,25 @@
 // versus_perlin_noise_init.cpp -- fills the tables of the noise generator in ULevel
 #include "versus_perlin_noise.h"
 
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
+
+inline void FPerlinNoise::Normalize2(FLOAT *V)
+{
+    FLOAT Scale = 1.f / appSqrt(V[0] * V[0] + V[1] * V[1]);
+    V[0] *= Scale;
+    V[1] *= Scale;
+}
+
+inline void FPerlinNoise::Normalize3(FLOAT *V)
+{
+    FLOAT Scale = 1.f / appSqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]);
+    V[0] *= Scale;
+    V[1] *= Scale;
+    V[2] *= Scale;
+}
+
 // FPerlinNoise::Init. The class name is invented; the tables are those of Perlin's noise.
 void FPerlinNoise::Init()
 {

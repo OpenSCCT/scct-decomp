@@ -3,13 +3,6 @@
 
 extern "C" int __cdecl sprintf( char* Text, const char* Format, ... );
 
-// guess: a chain of texts is what the order of the temporaries in Format shows.
-inline clDataText& operator<<( clDataText& Output, const char* Text )
-{
-    Output.append( Text );
-    return Output;
-}
-
 enum {
     UBI_MESSAGE_ACCEPTED = 0x26,            // guess: both answer another message, whose type is
     UBI_MESSAGE_REFUSED = 0x27,             // the first of their data

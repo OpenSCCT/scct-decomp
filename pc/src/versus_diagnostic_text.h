@@ -1,129 +1,54 @@
-// versus_diagnostic_text.h -- the strings the ubi.com online library builds its log lines in
-//
-// The template names come from the type information of the library's data classes.
+// versus_diagnostic_text.h -- the text the ubi.com online library builds its log lines in
 
 #ifndef VERSUS_DIAGNOSTIC_TEXT_H
 #define VERSUS_DIAGNOSTIC_TEXT_H
 
-#include <string.h>
+#include <stdio.h>
 
-namespace ExtAlloc {
-    template <class T>
-    class Allocator;
-}
+#include "versus_ubi_data_list.h"
 
-namespace _STL {
-    template <class T>
-    struct char_traits;
+// DiagnosticText: the library's text with members that add to its end. The name is invented.
+// guess: its constructor and destructor stand in another file. The program calls them where it
+// expands those of clDataText.
+class DiagnosticText : public clDataText {
+public:
+    DiagnosticText();
+    ~DiagnosticText();
 
-    struct input_iterator_tag {
-    };
-
-    struct forward_iterator_tag : public input_iterator_tag {
-    };
-
-    struct bidirectional_iterator_tag : public forward_iterator_tag {
-    };
-
-    struct random_access_iterator_tag : public bidirectional_iterator_tag {
-    };
-
-    struct false_type {
-    };
-
-    template <class T>
-    inline const T& max( const T& First, const T& Second )
+    DiagnosticText& operator<<( const char* Text )
     {
-        return First < Second ? Second : First;
+        append( Text );
+        return *this;
     }
 
-    template <class T>
-    inline random_access_iterator_tag iterator_category( const T* )
+    DiagnosticText& operator<<( char Value )
     {
-        return random_access_iterator_tag();
+        push_back( Value );
+        return *this;
     }
 
-    // basic_string: a string kept as first, end and end of storage, always closed by a zero.
-    template <class T, class Traits, class A>
-    class basic_string {
-    public:
-        basic_string();
-        ~basic_string();
+    DiagnosticText& operator<<( short Value )
+    {
+        return *this << (int)Value;
+    }
 
-        void reserve( size_t Count );
+    DiagnosticText& operator<<( int Value )
+    {
+        char Digits[32];
 
-        basic_string& _M_append( const T* First, const T* Last, const forward_iterator_tag& );
+        sprintf( Digits, "%d", Value );
+        append( Digits );
+        return *this;
+    }
 
-        basic_string& _M_append_dispatch( const T* First, const T* Last, const false_type& )
-        {
-            return _M_append( First, Last, iterator_category( First ) );
-        }
+    DiagnosticText& operator<<( unsigned int Value )
+    {
+        char Digits[32];
 
-        basic_string& append( const T* First, const T* Last )
-        {
-            return _M_append_dispatch( First, Last, false_type() );
-        }
-
-        basic_string& append( const T* Text )
-        {
-            return append( Text, Text + Traits::length( Text ) );
-        }
-
-        // operator<<: adds a text and gives the string back for the next one.
-        basic_string& operator<<( const T* Text )
-        {
-            append( Text );
-            return *this;
-        }
-
-        // operator<<: adds one character.
-        basic_string& operator<<( T Value )
-        {
-            push_back( Value );
-            return *this;
-        }
-
-        size_t size() const
-        {
-            return Finish - Start;
-        }
-
-        const T* c_str() const
-        {
-            return Start;
-        }
-
-        // push_back: adds one character, doubling the storage when it is full.
-        void push_back( T Value )
-        {
-            if ( Finish + 1 == EndOfStorage ) {
-                reserve( size() + max( size(), (size_t)1 ) );
-            }
-            Traits::assign( Finish[1], T() );
-            Traits::assign( *Finish, Value );
-            ++Finish;
-        }
-
-    private:
-        T* Start;
-        T* Finish;
-        T* EndOfStorage;
-    };
-
-    template <>
-    struct char_traits<char> {
-        static unsigned int length( const char* Text )
-        {
-            return strlen( Text );
-        }
-
-        static void assign( char& To, const char& From )
-        {
-            To = From;
-        }
-    };
-}
-
-typedef _STL::basic_string<char, _STL::char_traits<char>, ExtAlloc::Allocator<char> > clDataText;
+        sprintf( Digits, "%u", Value );
+        append( Digits );
+        return *this;
+    }
+};
 
 #endif

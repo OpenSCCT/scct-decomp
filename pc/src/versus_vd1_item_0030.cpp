@@ -5,6 +5,7 @@
 #include "versus_windows_gdi_types.h"
 #include "versus_window_delegate.h"
 #include "versus_object_globals.h"
+#include "versus_windows_bitmap.h"
 
 typedef int BOOL, INT, INT_PTR;
 typedef unsigned int UINT, WPARAM;
@@ -23,7 +24,6 @@ extern "C" __declspec(dllimport) INT __stdcall GetSystemMetrics(INT nIndex);
 extern "C" __declspec(dllimport) BOOL __stdcall SetWindowPos(HWND hWnd, HWND hWndInsertAfter, INT X, INT Y, INT cx, INT cy, UINT uFlags);
 extern "C" __declspec(dllimport) BOOL __stdcall UpdateWindow(HWND hWnd);
 extern "C" __declspec(dllimport) BOOL __stdcall SetForegroundWindow(HWND hWnd);
-extern "C" __declspec(dllimport) BOOL __stdcall DeleteObject(HGDIOBJ ho);
 
 #define SM_CXSCREEN      0
 #define SM_CYSCREEN      1
@@ -46,40 +46,11 @@ __declspec(dllimport) LONG __stdcall SendMessageX(HWND hWnd, UINT Msg, WPARAM wP
 __declspec(dllimport) HICON __stdcall LoadIconX(HINSTANCE hInstance, const TCHAR* IconName);
 
 INT __stdcall SplashDialogProc(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam);
-HBITMAP LoadFileToBitmap(const TCHAR* Filename, INT& SizeX, INT& SizeY);
 
 #define MAKEINTRESOURCEW(i) ((const TCHAR*)((DWORD)((unsigned short)(i))))
 #define IDDIALOG_Splash 119
 #define IDC_Logo        1024
 #define IDICON_Setup    128
-
-// Unreal Window.h bitmap holder.
-class FWindowsBitmap
-{
-public:
-	INT SizeX, SizeY, Keep;
-	FWindowsBitmap(UBOOL InKeep = 0)
-	: SizeX(0), SizeY(0), Keep(InKeep), hBitmap(0)
-	{}
-	~FWindowsBitmap()
-	{
-		if (hBitmap && !Keep)
-			DeleteObject(hBitmap);
-	}
-	UBOOL LoadFile(const TCHAR* Filename)
-	{
-		if (hBitmap)
-			DeleteObject(hBitmap);
-		hBitmap = LoadFileToBitmap(Filename, SizeX, SizeY);
-		return hBitmap != 0;
-	}
-	HBITMAP GetBitmapHandle()
-	{
-		return hBitmap;
-	}
-private:
-	HBITMAP hBitmap;
-};
 
 // RVA 0x68b0: Unreal's InitSplash. Near match (vc71 /O2 /Gy /GX): only the load of
 // Filename is scheduled later than retail. The retail build keeps the bitmap's size and

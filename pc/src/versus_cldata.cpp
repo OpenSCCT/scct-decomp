@@ -1,71 +1,66 @@
 // versus_cldata.cpp -- ubi.com data printing, sizing and reference dispatch
-#include "versus_cldata.h"
+#include "versus_ubi_data_serialize.h"
 #include <stdio.h>
 #include <string.h>
 
 // clDataLong::ByteSize
 unsigned clDataLong::ByteSize() const
 {
-    return sizeof(hostValue);
-}
-
-// clData::clData
-clData::clData(Type dataType) : type(dataType)
-{
+    return sizeof( HostValue );
 }
 
 // clDataLong::FormatAll
-void clDataLong::FormatAll(clDataText &output, unsigned indent) const
+void clDataLong::FormatAll( clDataText& Output, unsigned Indent ) const
 {
-    Format(output, indent);
+    Format( Output, Indent );
 }
 
 // clDataStrRef::Print
 void clDataStrRef::Print() const
 {
-    printf("\"%s\" ", text);
+    printf( "\"%s\" ", Text );
 }
 
 // clDataStrRef::ByteSize
 unsigned clDataStrRef::ByteSize() const
 {
-    return strlen(text);
+    return strlen( Text );
 }
 
 // clDataLong::Print
 void clDataLong::Print() const
 {
-    printf(" L%d ", hostValue);
+    printf( " L%d ", HostValue );
 }
 
 // clDataRef::Format
-void clDataRef::Format(clDataText &output, unsigned indent) const
+void clDataRef::Format( clDataText& Output, unsigned Indent ) const
 {
-    target->Format(output, indent);
+    Target->Format( Output, Indent );
 }
 
 // clDataRef::FormatAll
-void clDataRef::FormatAll(clDataText &output, unsigned indent) const
+void clDataRef::FormatAll( clDataText& Output, unsigned Indent ) const
 {
-    target->FormatAll(output, indent);
+    Target->FormatAll( Output, Indent );
 }
 
 // clDataRef::Print
 void clDataRef::Print() const
 {
-    target->Print();
+    Target->Print();
 }
 
 // clDataRef::AppendText
-void clDataRef::AppendText(clDataText &output) const
+void clDataRef::AppendText( clDataText& Output ) const
 {
-    target->AppendText(output);
+    Target->AppendText( Output );
 }
 
 // clDataRef::ByteSize
 unsigned clDataRef::ByteSize() const
 {
-    return target->ByteSize();
+    return Target->ByteSize();
 }
 
 // clDataSerialize::clDataSerialize

@@ -9,7 +9,6 @@ extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Dest, unsigned i
                                                          const TCHAR *Format, char *Args);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
 
-extern TCHAR PathSeparator[];           // "."
 extern TCHAR PathNone[];                // "None"
 
 // appSprintf
@@ -26,7 +25,7 @@ const TCHAR *UObject::GetPathName(UObject *StopOuter, TCHAR *Buffer) const
         *Result = 0;
         if (Outer != StopOuter) {
             Outer->GetPathName(StopOuter, Result);
-            wcscat(Result, PathSeparator);
+            wcscat(Result, L".");
         }
         wcscat(Result, GetName());
     } else

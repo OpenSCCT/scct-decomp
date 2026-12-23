@@ -1,6 +1,7 @@
 // versus_ubi_match_players.cpp -- the results of a match by player in the ubi.com library
 
-#include "versus_ubi_result_data.h"
+#include "versus_stlport_tree.h"
+#include "versus_ubi_message_data.h"
 #include "versus_ubi_match_players.h"
 
 template class ExtAlloc::Allocator<_STL::pair<const unsigned int, int> >;

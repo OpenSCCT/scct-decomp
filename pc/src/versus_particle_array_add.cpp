@@ -2,8 +2,6 @@
 #include "versus_build.h"
 #include "versus_malloc.h"
 
-extern const TCHAR FSArrayAddTag[];     // "FSArray::Add"
-
 // One particle: 200 bytes. No member is needed here.
 struct FParticle {
     BYTE unk_0[0xc8];
@@ -25,7 +23,7 @@ template<class T> __declspec(noinline) INT TSArray<T>::Add(INT Count)
     Num += Count;
     INT Bytes = Num * sizeof(T);
     if (!Data)
-        Data = Bytes > 0 ? (T *)GMalloc->Malloc(Bytes, FSArrayAddTag) : 0;
+        Data = Bytes > 0 ? (T *)GMalloc->Malloc(Bytes, L"FSArray::Add") : 0;
     else
         Data = (T *)GMalloc->Realloc(Data, Bytes, L"FSArray");
     return Index;

@@ -9,6 +9,7 @@
 #include "versus_ubi_account_client.h"
 #include "versus_ubi_lobby_client.h"
 #include "versus_ubi_query_client.h"
+#include "versus_ubi_match_players.h"
 
 // GetElapsedTime: the milliseconds since the last call.
 unsigned int GetElapsedTime();
@@ -78,51 +79,6 @@ public:
     unsigned char unk_0c[0xb8 - 0xc];
 };
 
-// clPlayerResults: the results of one player, each under its number.
-class clPlayerResults : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    clPlayerResults()
-    {
-    }
-
-    virtual ~clPlayerResults()
-    {
-    }
-
-    ExtAlloc::map<int, int, _STL::less<int> > Values;
-    char Name[0x10];
-    int unk_28;
-    int unk_2c;
-    int unk_30;
-};
-
-// clMatchResults: the results of a match, player by player.
-class clMatchResults : public virtual ExtAlloc::OverrideAllocOperators {
-public:
-    clMatchResults( int InId )
-        : Id( InId )
-        , unk_1c( 0 )
-    {
-    }
-
-    virtual ~clMatchResults()
-    {
-    }
-
-    // Set: keeps one value of a player.
-    void Set( const char* Name, int Key, int Value );
-    void Write( clDataList* Data );
-
-    void Clear()
-    {
-        Players.clear();
-    }
-
-    ExtAlloc::map<_STL::string, clPlayerResults, _STL::less<_STL::string> > Players;
-    int Id;
-    int unk_1c;
-};
-
 // UbiClients: owns the connection to the router and the clients that share it.
 class UbiClients : public virtual ExtAlloc::OverrideAllocOperators {
 public:
@@ -166,6 +122,7 @@ public:
     int SendQueryRequest4f( const char* InName );
     int SendQueryRequest50( const char* InName );
     bool AskPlayers( const char** Names, unsigned Count, bool bInfo );
+    bool OpenResults( int Id );
     bool SetResult( const char* InName, int Key, int Value );
     bool SendResults( int RoomId, int ServerId );
     bool CloseResults();

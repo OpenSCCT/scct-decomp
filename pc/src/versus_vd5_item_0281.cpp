@@ -151,12 +151,11 @@ __declspec(noinline) INT ExtractNumberMarker_11960(TCHAR *Str)
 }
 
 // FString from Unreal Engine 2 (only what the compile helpers below use).
-extern TCHAR GEmptyString[];            // 0x10c10928, TEXT("") in writable data
 class FString : public FArray
 {
 public:
     INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : GEmptyString; }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
     void Empty()
     {
         ArrayNum = 0;

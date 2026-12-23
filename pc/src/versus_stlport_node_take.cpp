@@ -6,7 +6,7 @@ namespace _STL {
     // FAKEMATCH: the original is a _M_allocate that has no local of its own for the block. This forced
     // inline helper (invented) gives its callers that shape: the unwind code finds their lock one
     // local nearer than it does with the block pointer beside the lock.
-    __forceinline void* __cdecl TakeBlock( _Node_alloc_obj* volatile* List, size_t Size )
+    __forceinline void* __cdecl TakeBlock( _Node_alloc_obj* * List, size_t Size )
     {
         void* Result = *List;
 
@@ -22,7 +22,7 @@ namespace _STL {
     template <>
     inline void* __cdecl __node_alloc<true, 0>::_M_allocate( size_t Size )
     {
-        _Node_alloc_obj* volatile* List = _S_free_list + ( Size - 1 ) / (size_t)_ALIGN;
+        _Node_alloc_obj* * List = _S_free_list + ( Size - 1 ) / (size_t)_ALIGN;
         _Node_Alloc_Lock<true, 0> Lock;
 
         return TakeBlock( List, Size );

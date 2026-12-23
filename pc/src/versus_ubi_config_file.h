@@ -5,60 +5,11 @@
 
 #include "versus_ubi_config_stl.h"
 #include "versus_ubi_empty_text.h"
+#include "versus_ubi_pointer_map.h"
 
 // The class names and their bases come from the type information of the image. The names of
 // their members, and of what the functions do, are invented.
-typedef _STL::basic_string<char, _STL::char_traits<char>, ExtAlloc::Allocator<char> > clDataText;
-
 void* __stdcall UbiReallocate( void* Memory, size_t Size ) throw();
-
-// clPointerMap: a map from a key to an object it owns.
-template <class K, class T>
-class clPointerMap : public ExtAlloc::map<K, T> {
-public:
-    typedef typename _STL::map<K, T, _STL::less<K>,
-        ExtAlloc::Allocator<_STL::pair<const K, T> > >::iterator iterator;
-
-    clPointerMap()
-    {
-    }
-
-    virtual ~clPointerMap()
-    {
-        RemoveAll();
-    }
-
-    virtual void RemoveAll();
-    virtual iterator Erase( iterator Position );
-    virtual int Erase( iterator First, iterator Last );
-    virtual void Erase( K Key );
-};
-
-// clPointerMap::RemoveAll: deletes every object and empties the map.
-template <class K, class T>
-void clPointerMap<K, T>::RemoveAll()
-{
-    Erase( begin(), end() );
-}
-
-// clPointerMap::Erase: deletes one object, unlinks its element and gives the one behind it.
-template <class K, class T>
-clPointerMap<K, T>::iterator clPointerMap<K, T>::Erase( iterator Position )
-{
-    if ( Position != end() ) {
-        delete ( *Position ).second;
-        ( *Position ).second = 0;
-        erase( Position++ );
-    }
-    return Position;
-}
-
-// clPointerMap::Erase: the same for the element with a key.
-template <class K, class T>
-void clPointerMap<K, T>::Erase( K Key )
-{
-    Erase( find( Key ) );
-}
 
 // clElement: a value, and where it stood among the values of its section.
 class clElement : public virtual ExtAlloc::OverrideAllocOperators {

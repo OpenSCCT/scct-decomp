@@ -1,5 +1,6 @@
 // versus_soft_body_wind.cpp -- the wind on a soft body
 #include "versus_soft_body_layout.h"
+#include "versus_perlin_noise.h"
 
 extern "C" double __cdecl fmod(double, double);
 #pragma intrinsic(fmod)
@@ -8,12 +9,6 @@ inline FLOAT appFmod(FLOAT X, FLOAT Y)
     FLOAT Remainder = (FLOAT)fmod(X, Y);
     return Remainder;
 }
-
-// The name is the one its own unit uses. Gradient noise that repeats every 256 units on each axis.
-class FPerlinNoise_9e1f0 {
-public:
-    FLOAT Noise2(const FLOAT *Point);
-};
 
 // A point of the noise plane.
 struct FNoisePoint {
@@ -30,7 +25,7 @@ struct FNoisePoint {
 class ULevel : public UObject {
 public:
     BYTE unk_28[0x1ac - 0x28];
-    FPerlinNoise_9e1f0 Noise;               // +0x1ac
+    FPerlinNoise Noise;               // +0x1ac
 };
 
 // UESoftBody::UpdateWind: gives each free particle a wind between the least and the greatest one,

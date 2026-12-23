@@ -1,55 +1,6 @@
-struct Material;
-struct History {
-    struct Material **items;
-    int count, capacity;
-};
-struct HistoryArg { struct History *history; };
+#include "versus_material_methods.h"
+
 struct IntArg { int value; };
-struct Methods {
-    void *before_cycle[22];
-    int (__fastcall *check_cycle)(struct Material *, struct HistoryArg);
-};
-struct Material {
-    const struct Methods *methods;
-    unsigned char unknown[0x38];
-    struct Material *fallback;
-    unsigned char before_layers[0x0c];
-};
-struct Shader {
-    struct Material base;
-    struct Material *diffuse, *opacity, *specular, *specularity_mask;
-    struct Material *self_illumination, *illumination_mask, *detail;
-};
-struct LitSpecular {
-    struct Material base;
-    struct Material *diffuse, *specular, *specularity_mask;
-};
-struct Combiner {
-    struct Material base;
-    unsigned char operations[4];
-    struct Material *material1, *material2, *mask;
-};
-struct Modifier {
-    struct Material base;
-    struct Material *material;
-};
-struct SequenceItem { struct Material *material; float time; int action; };
-struct Sequence {
-    struct Modifier base;
-    struct SequenceItem *items;
-    int count;
-};
-struct Switch {
-    struct Modifier base;
-    int current;
-    struct Material **items;
-    int count;
-};
-struct EMFChannels {
-    struct Material base;
-    struct Material **items;
-    int count;
-};
 extern int __fastcall versus_history_add(struct History *, __int64 count_and_size);
 extern void __fastcall versus_history_remove(struct History *, struct IntArg index, __int64 count_and_size);
 /* Explicit adjacent 32-bit stack arguments occupy one 64-bit argument slot. */
@@ -193,7 +144,7 @@ __declspec(noinline) int __fastcall versus_modifier_check_cycle(struct Modifier 
     return 1;
 }
 
-__declspec(noinline) int __fastcall versus_emf_check_cycle(struct EMFChannels *self, struct HistoryArg arg) {
+__declspec(noinline) int __fastcall versus_emf_check_cycle(struct EMFChannelTextures *self, struct HistoryArg arg) {
     struct History *history = arg.history;
     int mark;
     int i;
@@ -202,7 +153,7 @@ __declspec(noinline) int __fastcall versus_emf_check_cycle(struct EMFChannels *s
     }
     mark = append_material(history, (struct Material *)self);
     for (i = 0; i < self->count; ++i) {
-        if (!child_is_acyclic(self->items[i], history)) {
+        if (!child_is_acyclic(self->channels[i], history)) {
             return 0;
         }
     }
@@ -210,7 +161,7 @@ __declspec(noinline) int __fastcall versus_emf_check_cycle(struct EMFChannels *s
     return 1;
 }
 
-__declspec(noinline) int __fastcall versus_switch_check_cycle(struct Switch *self, struct HistoryArg arg) {
+__declspec(noinline) int __fastcall versus_switch_check_cycle(struct MaterialSwitch *self, struct HistoryArg arg) {
     struct History *history = arg.history;
     int mark;
     int i;
@@ -219,7 +170,7 @@ __declspec(noinline) int __fastcall versus_switch_check_cycle(struct Switch *sel
     }
     mark = append_material(history, (struct Material *)self);
     for (i = 0; i < self->count; ++i) {
-        if (!child_is_acyclic(self->items[i], history)) {
+        if (!child_is_acyclic(self->materials[i], history)) {
             return 0;
         }
     }
@@ -227,7 +178,7 @@ __declspec(noinline) int __fastcall versus_switch_check_cycle(struct Switch *sel
     return 1;
 }
 
-__declspec(noinline) int __fastcall versus_sequence_check_cycle(struct Sequence *self, struct HistoryArg arg) {
+__declspec(noinline) int __fastcall versus_sequence_check_cycle(struct MaterialSequence *self, struct HistoryArg arg) {
     struct History *history = arg.history;
     int mark;
     int i;

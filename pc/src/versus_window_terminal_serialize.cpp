@@ -45,8 +45,6 @@ inline void appStrncat(TCHAR *Dest, const TCHAR *Source, INT MaxLen)
 
 // Retail keeps each use of these texts in its own writable copy.
 extern TCHAR EmptySelection[];          // L""
-extern TCHAR NameSeparator[];           // L": "
-extern TCHAR LineEnd[];                 // L"\r\n"
 
 // WTerminal::Serialize: adds a line above the one being typed and drops the oldest lines.
 void WTerminal::Serialize(const TCHAR *Text, EName Event)
@@ -69,9 +67,9 @@ void WTerminal::Serialize(const TCHAR *Text, EName Event)
         }
         TCHAR Line[1024] = L"";
         appStrncat(Line, *FName(Event), 1024);
-        appStrncat(Line, NameSeparator, 1024);
+        appStrncat(Line, L": ", 1024);
         appStrncat(Line, Text, 1024);
-        appStrncat(Line, LineEnd, 1024);
+        appStrncat(Line, L"\r\n", 1024);
         appStrncat(Line, Typing, 1024);
         Line[1023] = 0;
         SelectTyping();

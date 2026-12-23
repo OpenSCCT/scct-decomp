@@ -5,11 +5,7 @@
 #include "versus_mgm_children.h"
 #include <algorithm>
 
-
 typedef std::list<MgmArea *, MagmaAllocator<MgmArea *> > MgmAreaList;
-
-extern "C" unsigned char __cdecl eligible_type(const MgmChild *Child);
-
 
 // FindAreaOfChild
 MgmArea *FindAreaOfChild(MgmAreaList &Areas, MgmArea *First, MgmChild *Child)
@@ -50,7 +46,7 @@ MgmPackage *FindPackageOfMaterial(MgmPackageList &Packages, MgmPackage *First,
 void LinkNeighbors(MgmPage *Page)
 {
     for (INT i = 0; i < (INT)Page->Children.size(); i++) {
-        if (eligible_type(Page->GetElement(i))) {
+        if (IsWidget(Page->GetElement(i))) {
             MgmWidget *Widget = (MgmWidget *)Page->GetElement(i);
             for (INT j = 0; j < MGMDIR_Count; j++)
                 Widget->Neighbors[j] = (MgmWidget *)FindMgmChild(Page,
@@ -68,7 +64,7 @@ void SelectDefaultWidget(MgmPage *Page)
     INT i;
     Page->Focused = 0;
     for (i = 0; i < (INT)Page->Children.size(); i++) {
-        if (eligible_type(Page->GetElement(i))) {
+        if (IsWidget(Page->GetElement(i))) {
             MgmWidget *Widget = (MgmWidget *)Page->GetElement(i);
             if (Widget->bDefault && !bFound && Widget->bEnabled) {
                 Page->Focused = Widget;
@@ -82,7 +78,7 @@ void SelectDefaultWidget(MgmPage *Page)
         Page->Focused = FirstEnabled;
     if (Page->Focused) {
         for (i = 0; i < (INT)Page->Children.size(); i++) {
-            if (eligible_type(Page->GetElement(i))) {
+            if (IsWidget(Page->GetElement(i))) {
                 MgmWidget *Widget = (MgmWidget *)Page->GetElement(i);
                 if (Widget != Page->Focused && Widget->bFocused && Widget->bEnabled)
                     Widget->EndFocus();

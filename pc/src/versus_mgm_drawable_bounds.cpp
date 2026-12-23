@@ -4,8 +4,6 @@
 #include "unreal_types.h"
 #include "versus_mgm_contents.h"
 
-extern "C" unsigned char __cdecl is_ui_type(int Type);
-
 // MgmContent::~MgmContent
 MgmContent::~MgmContent()
 {
@@ -15,7 +13,7 @@ MgmContent::~MgmContent()
 // MgmContent::GetBounds
 MgmImageRegion &MgmContent::GetBounds(MgmImageRegion &Bounds)
 {
-    if (is_ui_type(GetType())) {
+    if (HasRectKeyframe(GetType())) {
         const MgmRectKeyframe *Rect = (const MgmRectKeyframe *)Keyframe;
         Bounds.Left = Rect->Region.Left;
         Bounds.Top = Rect->Region.Top;

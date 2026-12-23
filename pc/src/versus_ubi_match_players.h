@@ -13,10 +13,23 @@ class clMatchResults : public virtual ExtAlloc::OverrideAllocOperators {
 public:
     typedef ExtAlloc::map<clDataText, clPlayerResults, _STL::less<clDataText> > PlayerMap;
 
-    virtual ~clMatchResults();
+    clMatchResults( int InMatchId )
+        : MatchId( InMatchId )
+        , unk_1c( 0 )
+    {
+    }
+
+    virtual ~clMatchResults()
+    {
+    }
 
     void Set( const char* Player, unsigned int ValueId, int Value );
     clDataList* Store( clDataList* Output );
+
+    void Clear()
+    {
+        Players.clear();
+    }
 
     PlayerMap Players;
     int MatchId;

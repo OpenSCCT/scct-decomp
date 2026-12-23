@@ -7,8 +7,6 @@
 #include "versus_malloc.h"
 
 
-extern const TCHAR FArrayAddTag[];      // L"FArray::Add"
-
 class FArray {
 public:
     INT Num() const { return ArrayNum; }
@@ -18,7 +16,7 @@ public:
         if ((ArrayNum += Count) > ArrayMax) {
             ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
             if (!Data)
-                Data = GMalloc->Malloc(ArrayMax * ElementSize, FArrayAddTag);
+                Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
             else
                 Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
         }

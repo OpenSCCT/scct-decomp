@@ -80,10 +80,10 @@ extern const unsigned char AnswerKinds[];
 // CCDKeyProcess::SendDisconnection: tells a server that a user it knows has left.
 // Its own record is AnswerStatus in versus_ubi_cd_key_requests.cpp. It stands here too because the
 // first function that makes a clDataList decides how the compiler builds the ones after it.
-unsigned long CCDKeyProcess::SendDisconnection(
-    const UbiAddress* To, unsigned char* AuthorizationId, unsigned long Reason )
+int CCDKeyProcess::SendDisconnection(
+    const UbiAddress* To, unsigned char* AuthorizationId, int Reason )
 {
-    unsigned long User = 0;
+    int User = 0;
 
     User = TakeUser( AuthorizationId );
     if ( User == 0 ) {
@@ -94,13 +94,13 @@ unsigned long CCDKeyProcess::SendDisconnection(
     clDataList Status;
     clDataList Message;
 
-    Message.AddNumber( User );
-    Message.AddNumber( RequestStatus );
-    Message.AddNumber( 1 );
-    Status.AddNumber( Reason );
-    Fields.AddNumber( 38 );
-    Fields.AddList( Status );
-    Message.AddList( Fields );
+    Message.Add( User );
+    Message.Add( RequestStatus );
+    Message.Add( 1 );
+    Status.Add( Reason );
+    Fields.Add( 38 );
+    Fields.Add( Status );
+    Message.Add( Fields );
     Socket->Post( To->Host, To->Port, Message );
     return User;
 }
@@ -113,8 +113,8 @@ bool CCDKeyProcess::HandleMessage( const char* Host, unsigned short InPort, clDa
     clDataList Fields;
     unsigned char Step = 0;
 
-    if ( !Message.GetLong( Request, 0 ) || !Message.GetShort( Kind, 1 )
-        || !Message.GetByte( Step, 2 ) || !Message.GetList( Fields, 3 ) ) {
+    if ( !Message.GetNumber( (int*)&Request, 0 ) || !Message.GetNumber( &Kind, 1 )
+        || !Message.GetNumber( &Step, 2 ) || !Message.GetList( &Fields, 3 ) ) {
         return false;
     }
     if ( Kind != RequestStatus && Requests.find( Request ) == Requests.end() ) {
@@ -152,7 +152,7 @@ bool CCDKeyProcess::HandleMessage( const char* Host, unsigned short InPort, clDa
 
 // CCDKeyProcess::HandleActivation: passes the answer to an activation request on.
 void CCDKeyProcess::HandleActivation(
-    unsigned long Request, const UbiAddress* From, clDataList& Message )
+    int Request, const UbiAddress* From, clDataList& Message )
 {
     unsigned char Answer = 0;
     unsigned short Error = 0;
@@ -165,12 +165,12 @@ void CCDKeyProcess::HandleActivation(
     Result.Error = 0;
     memset( First, 0, sizeof( First ) );
     memset( Second, 0, sizeof( Second ) );
-    if ( !Message.GetByte( Answer, 0 ) || !Message.GetList( Fields, 1 ) ) {
+    if ( !Message.GetNumber( &Answer, 0 ) || !Message.GetList( &Fields, 1 ) ) {
         return;
     }
     if ( Answer == AnswerFailure ) {
         Result.bSuccess = false;
-        Fields.GetShort( Error, 0 );
+        Fields.GetNumber( &Error, 0 );
         Result.Error = Error;
         OnActivation( Result, From, First, Second );
     } else {
@@ -188,7 +188,7 @@ void CCDKeyProcess::HandleActivation(
 
 // CCDKeyProcess::HandleAuthorization: passes the answer to an authorization request on.
 void CCDKeyProcess::HandleAuthorization(
-    unsigned long Request, const UbiAddress* From, clDataList& Message )
+    int Request, const UbiAddress* From, clDataList& Message )
 {
     unsigned char Answer = 0;
     unsigned short Error = 0;
@@ -199,12 +199,12 @@ void CCDKeyProcess::HandleAuthorization(
     Result.Request = Request;
     memset( AuthorizationId, 0, sizeof( AuthorizationId ) );
     Result.Error = 0;
-    if ( !Message.GetByte( Answer, 0 ) || !Message.GetList( Fields, 1 ) ) {
+    if ( !Message.GetNumber( &Answer, 0 ) || !Message.GetList( &Fields, 1 ) ) {
         return;
     }
     if ( Answer == AnswerFailure ) {
         Result.bSuccess = false;
-        Fields.GetShort( Error, 0 );
+        Fields.GetNumber( &Error, 0 );
         Result.Error = Error;
         OnAuthorization( Result, From, AuthorizationId );
     } else {
@@ -221,7 +221,7 @@ void CCDKeyProcess::HandleAuthorization(
 
 // CCDKeyProcess::HandleValidation: remembers the server to keep alive and passes the answer on.
 void CCDKeyProcess::HandleValidation(
-    unsigned long Request, const UbiAddress* From, clDataList& Message )
+    int Request, const UbiAddress* From, clDataList& Message )
 {
     unsigned char Answer = 0;
     unsigned short Error = 0;
@@ -239,7 +239,7 @@ void CCDKeyProcess::HandleValidation(
         Result.Error = ErrorBadAnswer;
         OnValidation( Result, From, AuthorizationId, 0, Digest );
     }
-    if ( !Message.GetByte( Answer, 0 ) || !Message.GetList( Fields, 1 ) ) {
+    if ( !Message.GetNumber( &Answer, 0 ) || !Message.GetList( &Fields, 1 ) ) {
         Result.bSuccess = false;
         Result.Error = ErrorBadAnswer;
         OnValidation( Result, From, AuthorizationId, 0, Digest );
@@ -249,13 +249,13 @@ void CCDKeyProcess::HandleValidation(
     bKeepAlive = true;
     if ( Answer == AnswerFailure ) {
         Result.bSuccess = false;
-        Fields.GetShort( Error, 0 );
+        Fields.GetNumber( &Error, 0 );
         Result.Error = Error;
         OnValidation( Result, From, AuthorizationId, 0, Digest );
     } else {
-        unsigned long User = 0;
+        int User = 0;
 
-        if ( !Fields.GetLong( User, 0 ) || !Fields.GetBytes( Digest, sizeof( Digest ), 1 ) ) {
+        if ( !Fields.GetNumber( &User, 0 ) || !Fields.GetBytes( Digest, sizeof( Digest ), 1 ) ) {
             Result.bSuccess = false;
             Result.Error = ErrorBadAnswer;
             OnValidation( Result, From, AuthorizationId, 0, Digest );
@@ -267,7 +267,7 @@ void CCDKeyProcess::HandleValidation(
 
 // CCDKeyProcess::HandleDisconnection: a server asks whether a player has gone.
 void CCDKeyProcess::HandleDisconnection(
-    unsigned long Request, const UbiAddress* From, clDataList& Message )
+    int Request, const UbiAddress* From, clDataList& Message )
 {
     clDataList Fields;
     unsigned char AuthorizationId[AuthorizationIdSize];
@@ -283,55 +283,55 @@ void CCDKeyProcess::HandleDisconnection(
 
 // CCDKeyProcess::SendChallenge: asks the server for a challenge.
 void CCDKeyProcess::SendChallenge(
-    unsigned long Request, const UbiAddress* To, unsigned short Kind, unsigned short Timeout )
+    int Request, const UbiAddress* To, unsigned short Kind, unsigned short Timeout )
 {
     clDataList Fields;
     clDataList Message;
 
-    Message.AddNumber( Request );
-    Message.AddNumber( RequestChallenge );
-    Message.AddNumber( RequestChallenge );
-    Message.AddList( Fields );
+    Message.Add( Request );
+    Message.Add( RequestChallenge );
+    Message.Add( RequestChallenge );
+    Message.Add( Fields );
     AddRequest( Request, Kind, Timeout, To->Host, To->Port );
     Socket->Post( To->Host, To->Port, Message );
 }
 
 // CCDKeyProcess::SendActivation: asks the server to activate the key.
-void CCDKeyProcess::SendActivation( unsigned long Request, const UbiAddress* To,
+void CCDKeyProcess::SendActivation( int Request, const UbiAddress* To,
     const unsigned char* unk_arg3, const unsigned char* unk_arg4 )
 {
     clDataList Fields;
     clDataList Message;
 
-    Message.AddNumber( Request );
-    Message.AddNumber( RequestActivation );
-    Message.AddNumber( 2 );
-    Fields.AddBytes( unk_arg3, 20 );
-    Fields.AddBytes( unk_arg4, 20 );
-    Message.AddList( Fields );
+    Message.Add( Request );
+    Message.Add( RequestActivation );
+    Message.Add( 2 );
+    Fields.Add( (const char*)unk_arg3, 20 );
+    Fields.Add( (const char*)unk_arg4, 20 );
+    Message.Add( Fields );
     OnSent( Request );
     Socket->Post( To->Host, To->Port, Message );
 }
 
 // CCDKeyProcess::SendAuthorization: asks the server for an authorization id.
-void CCDKeyProcess::SendAuthorization( unsigned long Request, const UbiAddress* To,
+void CCDKeyProcess::SendAuthorization( int Request, const UbiAddress* To,
     const unsigned char* ActivationId, const unsigned char* unk_arg4 )
 {
     clDataList Fields;
     clDataList Message;
 
-    Message.AddNumber( Request );
-    Message.AddNumber( RequestAuthorization );
-    Message.AddNumber( 1 );
-    Fields.AddBytes( ActivationId, ActivationIdSize );
-    Fields.AddBytes( unk_arg4, 20 );
-    Message.AddList( Fields );
+    Message.Add( Request );
+    Message.Add( RequestAuthorization );
+    Message.Add( 1 );
+    Fields.Add( (const char*)ActivationId, ActivationIdSize );
+    Fields.Add( (const char*)unk_arg4, 20 );
+    Message.Add( Fields );
     OnSent( Request );
     Socket->Post( To->Host, To->Port, Message );
 }
 
 // CCDKeyProcess::AddRequest: starts the clock for a request.
-void CCDKeyProcess::AddRequest( unsigned long Request, unsigned short Kind, unsigned short Timeout,
+void CCDKeyProcess::AddRequest( int Request, unsigned short Kind, unsigned short Timeout,
     const char* Host, unsigned short Port )
 {
     CdKeyRequest Entry;
@@ -362,9 +362,9 @@ void CCDKeyProcess::CheckTimeouts()
     clDataList Answer;
     clDataList Fields;
 
-    Fields.AddNumber( 1 );
-    Answer.AddNumber( AnswerFailure );
-    Answer.AddList( Fields );
+    Fields.Add( 1 );
+    Answer.Add( AnswerFailure );
+    Answer.Add( Fields );
 
     UbiAddress From;
 
@@ -416,8 +416,8 @@ void CCDKeyProcess::SendKeepAlives()
 
         clDataList Message;
 
-        Message.AddNumber( 0 );
-        Message.AddNumber( RequestKeepAlive );
+        Message.Add( 0 );
+        Message.Add( RequestKeepAlive );
         while ( Current != Servers.end() ) {
             char Host[128];
 
@@ -445,7 +445,7 @@ unsigned short CCDKeyProcess::TakeChallengeKind( unsigned long Request )
 }
 
 // CCDKeyProcess::AddChallengeKind: remembers what a challenge is asked for.
-void CCDKeyProcess::AddChallengeKind( unsigned long Request, unsigned short Kind )
+void CCDKeyProcess::AddChallengeKind( int Request, unsigned short Kind )
 {
     ChallengeKinds.insert( _STL::pair<const unsigned long, unsigned short>( Request, Kind ) );
 }
@@ -467,7 +467,7 @@ bool CCDKeyProcess::TakeAuthorizationId( unsigned long Request, unsigned char* A
 
 // CCDKeyProcess::AddAuthorizationId: remembers the authorization id a request carries.
 void CCDKeyProcess::AddAuthorizationId(
-    unsigned long Request, const unsigned char* AuthorizationId )
+    int Request, const unsigned char* AuthorizationId )
 {
     unsigned char* Copy = (unsigned char*)UbiAllocate( AuthorizationIdSize );
 
@@ -481,9 +481,9 @@ void CCDKeyProcess::AddAuthorizationId(
 }
 
 // CCDKeyProcess::TakeUser: the request that asked about an authorization id; forgets it.
-unsigned long CCDKeyProcess::TakeUser( unsigned char* AuthorizationId )
+int CCDKeyProcess::TakeUser( unsigned char* AuthorizationId )
 {
-    unsigned long User = 0;
+    int User = 0;
     ExtAlloc::map<unsigned char*, unsigned long, AuthorizationIdLess>::iterator Found =
         Users.find( AuthorizationId );
 
@@ -498,7 +498,7 @@ unsigned long CCDKeyProcess::TakeUser( unsigned char* AuthorizationId )
 }
 
 // CCDKeyProcess::AddUser: remembers which request asked about an authorization id.
-void CCDKeyProcess::AddUser( unsigned long User, const unsigned char* AuthorizationId )
+void CCDKeyProcess::AddUser( int User, const unsigned char* AuthorizationId )
 {
     unsigned char* Copy = (unsigned char*)UbiAllocate( AuthorizationIdSize );
 
@@ -510,19 +510,19 @@ void CCDKeyProcess::AddUser( unsigned long User, const unsigned char* Authorizat
 
 // CCDKeyProcess::SendFailure: refuses a request that came in.
 void CCDKeyProcess::SendFailure(
-    const UbiAddress* To, unsigned long Request, unsigned short Kind, unsigned short Error )
+    const UbiAddress* To, int Request, unsigned short Kind, unsigned short Error )
 {
     clDataList Answer;
     clDataList Fields;
     clDataList Message;
 
-    Message.AddNumber( Request );
-    Message.AddNumber( Kind );
-    Message.AddNumber( AnswerKinds[Kind] );
-    Fields.AddNumber( Error );
-    Answer.AddNumber( AnswerFailure );
-    Answer.AddList( Fields );
-    Message.AddList( Answer );
+    Message.Add( Request );
+    Message.Add( Kind );
+    Message.Add( AnswerKinds[Kind] );
+    Fields.Add( Error );
+    Answer.Add( AnswerFailure );
+    Answer.Add( Fields );
+    Message.Add( Answer );
     Socket->Post( To->Host, To->Port, Message );
 }
 
@@ -559,7 +559,7 @@ void CCDKeyProcess::OnAuthorization(
 }
 
 void CCDKeyProcess::OnValidation( const CdKeyResult& Result, const UbiAddress* From,
-    const unsigned char* AuthorizationId, unsigned long User, const unsigned char* unk_arg5 )
+    const unsigned char* AuthorizationId, int User, const unsigned char* unk_arg5 )
 {
     if ( Validated ) {
         Validated( Result, From, AuthorizationId, User, unk_arg5 );

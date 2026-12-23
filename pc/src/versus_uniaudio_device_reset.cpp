@@ -1,6 +1,8 @@
 // versus_uniaudio_device_reset.cpp -- reopening the DirectSound device of the UNIAudio subsystem
 #include "versus_uniaudio_subsystem.h"
 #include "versus_directsound_guids.h"
+#include "versus_wave_format.h"
+#include "versus_ds_audio_voice.h"
 
 extern "C" void *memset(void *Dest, INT Value, size_t Count);
 extern "C" {
@@ -19,18 +21,6 @@ __declspec(dllimport) HRESULT __stdcall EAXDirectSoundCreate(const GUID *Device,
 #define DSBCAPS_PRIMARYBUFFER 0x1
 #define DSBCAPS_CTRL3D 0x10
 
-#pragma pack(push, 1)
-struct WAVEFORMATEX {
-    _WORD wFormatTag;
-    _WORD nChannels;
-    DWORD nSamplesPerSec;
-    DWORD nAvgBytesPerSec;
-    _WORD nBlockAlign;
-    _WORD wBitsPerSample;
-    _WORD cbSize;
-};
-#pragma pack(pop)
-
 struct DSBUFFERDESC {
     DWORD         dwSize;
     DWORD         dwFlags;
@@ -45,11 +35,6 @@ struct DSBUFFERDESC {
 HRESULT ReportSoundError(HRESULT Result);               // RVA 0x20d170, invented name
 
 inline void operator delete(void *Object) { GMalloc->Free(Object); }
-
-class FVoiceChat {
-public:
-    ~FVoiceChat();                                      // RVA 0x208e80
-};
 
 // FSoundDevice::Reset
 UBOOL FSoundDevice::Reset(UBOOL bInHardware, void *InWindow, INT Channels, UBOOL *bUseEAX)

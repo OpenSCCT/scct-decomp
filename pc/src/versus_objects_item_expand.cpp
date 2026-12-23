@@ -14,9 +14,6 @@ public:
     ~FCategoryNames();
 };
 
-// The core pools its literals and the window code does not, so the pooled ones are named here.
-extern const TCHAR FArrayAddTag[];
-
 // FAKEMATCH: the original is TArray::AddItem. The link expands FArray::Add here and calls it in
 // the last loop of Expand; this inline stands for the expanded copies.
 inline void AddChild(TArray<FTreeItem *> &A, FTreeItem *Item)
@@ -25,7 +22,7 @@ inline void AddChild(TArray<FTreeItem *> &A, FTreeItem *Item)
     if ((A.ArrayNum += 1) > A.ArrayMax) {
         A.ArrayMax = A.ArrayNum + 3 * A.ArrayNum / 8 + 32;
         if (!A.Data)
-            A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(FTreeItem *), FArrayAddTag);
+            A.Data = GMalloc->Malloc(A.ArrayMax * sizeof(FTreeItem *), L"FArray::Add");
         else
             A.Data = GMalloc->Realloc(A.Data, A.ArrayMax * sizeof(FTreeItem *), L"FArray");
     }

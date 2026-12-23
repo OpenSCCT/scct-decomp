@@ -5,34 +5,12 @@
 #include "versus_build.h"
 #include "unreal_types.h"
 
-typedef long HRESULT;
 
 #include "campaign_import_GUID.h"
+#include "versus_directdraw.h"
+#include "windows_iunknown.h"
 
-struct DDSCAPS2 { DWORD dwCaps, dwCaps2, dwCaps3, dwCaps4; };
-#define DDSCAPS_TEXTURE      0x00001000
-#define DDSCAPS_VIDEOMEMORY  0x00004000
-#define DDSCAPS_LOCALVIDMEM  0x10000000
 
-struct IDirectDraw7 {
-    virtual HRESULT __stdcall QueryInterface(const GUID &, void **);
-    virtual DWORD __stdcall AddRef();
-    virtual DWORD __stdcall Release();
-    virtual void __stdcall Unused03(); virtual void __stdcall Unused04();
-    virtual void __stdcall Unused05(); virtual void __stdcall Unused06();
-    virtual void __stdcall Unused07(); virtual void __stdcall Unused08();
-    virtual void __stdcall Unused09(); virtual void __stdcall Unused10();
-    virtual void __stdcall Unused11(); virtual void __stdcall Unused12();
-    virtual void __stdcall Unused13(); virtual void __stdcall Unused14();
-    virtual void __stdcall Unused15(); virtual void __stdcall Unused16();
-    virtual void __stdcall Unused17(); virtual void __stdcall Unused18();
-    virtual void __stdcall Unused19(); virtual void __stdcall Unused20();
-    virtual void __stdcall Unused21(); virtual void __stdcall Unused22();
-    virtual HRESULT __stdcall GetAvailableVidMem(DDSCAPS2 *Caps, DWORD *Total, DWORD *Free); // +0x5c
-};
-
-extern "C" HRESULT __stdcall DirectDrawCreateEx(GUID *lpGuid, void **lplpDD, const GUID &iid, void *pUnkOuter);
-extern "C" const GUID IID_IDirectDraw7;
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -42,12 +20,6 @@ extern INT GD3D_8b68;
 extern INT GD3D_8bac;
 extern INT GD3D_8b84;
 extern INT GD3D_8b74;
-
-struct IUnknownLike {
-    virtual HRESULT __stdcall QueryInterface(const GUID &, void **) = 0;
-    virtual DWORD __stdcall AddRef() = 0;
-    virtual DWORD __stdcall Release() = 0;
-};
 
 class UViewport;
 
@@ -73,8 +45,8 @@ struct UD3DRenderDevice {
     DWORD VendorId;   // +0x4618 (0x1002 ATI, 0x10de NVIDIA)
     DWORD DeviceId;   // +0x461c
     char unk_4620[0x46a0 - 0x4620];
-    IUnknownLike *Direct3D;        // +0x46a0
-    IUnknownLike *Direct3DDevice;  // +0x46a4
+    IUnknown *Direct3D;        // +0x46a0
+    IUnknown *Direct3DDevice;  // +0x46a4
 
     static DWORD __stdcall GetVideoMemoryMB(UD3DRenderDevice *Device);
     void ReleaseStateBlocks();     // 0x5f9c0 (LTCG: this in ESI)
@@ -206,7 +178,7 @@ void UD3DRenderDevice::SetResolutionMode(INT Unused, INT Mode)
 // matched here.
 typedef HRESULT (__stdcall *DeleteFn_Scaffold)(void *Device, DWORD Handle);
 #define HANDLE_AT(Off) (*(DWORD *)((char *)this + (Off)))
-#define IFACE_AT(Off) (*(IUnknownLike **)((char *)this + (Off)))
+#define IFACE_AT(Off) (*(IUnknown **)((char *)this + (Off)))
 #define DELETE_HANDLE(Off, Slot)     if (HANDLE_AT(Off) && HANDLE_AT(Off) != 0xffffffff) {         (*(DeleteFn_Scaffold *)(*(char **)Direct3DDevice + (Slot)))(Direct3DDevice, HANDLE_AT(Off));         HANDLE_AT(Off) = 0xffffffff; }
 #define SAFE_RELEASE_AT(Off)     if (IFACE_AT(Off)) { IFACE_AT(Off)->Release(); IFACE_AT(Off) = 0; }
 

@@ -6,21 +6,10 @@
 #include "unreal_types.h"
 #include "windows_iunknown.h"
 #include "versus_directsound_guids.h"
+#include "versus_wave_format.h"
+#include "versus_directsound_buffer.h"
 
 extern "C" void *memset(void *Dest, int Value, unsigned int Count);
-
-// mmreg.h declares WAVEFORMATEX with one-byte packing: it is 18 bytes.
-#pragma pack(push, 1)
-struct WAVEFORMATEX {
-    _WORD wFormatTag;
-    _WORD nChannels;
-    DWORD nSamplesPerSec;
-    DWORD nAvgBytesPerSec;
-    _WORD nBlockAlign;
-    _WORD wBitsPerSample;
-    _WORD cbSize;
-};
-#pragma pack(pop)
 
 struct DSBUFFERDESC {
     DWORD         dwSize;
@@ -29,9 +18,6 @@ struct DSBUFFERDESC {
     DWORD         dwReserved;
     WAVEFORMATEX *lpwfxFormat;
     GUID          guid3DAlgorithm;
-};
-
-struct IDirectSoundBuffer : public IUnknown {
 };
 
 struct IDirectSound : public IUnknown {

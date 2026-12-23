@@ -2,13 +2,13 @@
 
 #include "versus_ubi_ladder_results.h"
 
-template class ExtAlloc::map<clText, clText>;
+template class ExtAlloc::map<clDataText, clDataText>;
 
 // CopyWithProperty: a use of the map's copy constructor and of its insertion, which makes the
 // compiler emit both.
-int CopyWithProperty( const ExtAlloc::map<clText, clText>& Properties, const clText& Name )
+int CopyWithProperty( const ExtAlloc::map<clDataText, clDataText>& Properties, const clDataText& Name )
 {
-    ExtAlloc::map<clText, clText> Copy( Properties );
+    ExtAlloc::map<clDataText, clDataText> Copy( Properties );
 
     Copy.insert( _STL::make_pair( Name, Name ) );
     return Copy.empty();

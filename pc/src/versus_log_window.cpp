@@ -3,6 +3,7 @@
 #include "versus_core_globals.h"
 #include "versus_object_globals.h"
 #include "versus_window_globals.h"
+#include "versus_notify_icon.h"
 
 #define WS_EX_MDICHILD 0x0040
 #define WS_LOG_WINDOW 0x00cc0000    // caption, system menu, sizing border
@@ -14,21 +15,6 @@
 #define NIF_TIP 4
 #define IDICON_MAINFRAME ((const TCHAR *)128)
 
-struct NOTIFYICONDATAW {
-    DWORD cbSize;
-    HWND hWnd;
-    UINT uID;
-    UINT uFlags;
-    UINT uCallbackMessage;
-    HANDLE hIcon;
-    TCHAR szTip[128];
-    DWORD dwState;
-    DWORD dwStateMask;
-    TCHAR szInfo[256];
-    UINT uTimeout;
-    TCHAR szInfoTitle[64];
-    DWORD dwInfoFlags;
-};
 struct NOTIFYICONDATAA;
 
 __declspec(dllimport) HANDLE __stdcall LoadIconX(void *Instance, const TCHAR *Name);
@@ -38,7 +24,6 @@ extern "C" __declspec(dllimport) ANSICHAR *__cdecl strncpy(ANSICHAR *Dest, const
     unsigned int Count);
 extern "C" int __cdecl atexit(void (__cdecl *Function)());
 extern "C" INT __stdcall Shell_NotifyIconA(DWORD Message, NOTIFYICONDATAA *Data);
-extern INT (__stdcall *ShellNotifyIconW)(DWORD Message, NOTIFYICONDATAW *Data);
 
 inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
 {
@@ -49,7 +34,6 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Src, INT MaxLen)
 
 // The icon in the notification area, whether it is there, and what takes it away at the end. The
 // names are ours.
-extern NOTIFYICONDATAW NotifyIcon;
 extern ANSICHAR NotifyIconTipAnsi[64];
 void __cdecl RemoveNotifyIcon();
 
@@ -107,7 +91,7 @@ __declspec(noinline) void WLog::OpenWindow(UBOOL bShow, UBOOL bMdi)
         NotifyIcon.uID = 0;
         NotifyIcon.uFlags = NIF_ICON | NIF_TIP | NIF_MESSAGE;
         NotifyIcon.uCallbackMessage = NotifyMessage;
-        NotifyIcon.hIcon = LoadIconX(hInstanceWindow, IDICON_MAINFRAME);
+        NotifyIcon.hIcon = (HICON)LoadIconX(hInstanceWindow, IDICON_MAINFRAME);
         NotifyIcon.szTip[0] = 0;
         ShellNotifyIconW(NIM_ADD, &NotifyIcon);
         bNotifyIconShown = 1;

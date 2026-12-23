@@ -21,7 +21,7 @@ bool MgmTextEntry::OnKeyDown(MgmWidget &Widget, const MgmKeyEvent &Event)
         return true;
     case MGMKEY_Escape:
     case MGMKEY_CancelButton:
-        Widget.Release();
+        Widget.Cancel();
         EndEdit(true);
         CaretIndex = Text.length();
         return true;

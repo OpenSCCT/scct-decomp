@@ -10,6 +10,7 @@
 #include "versus_app_instance.h"
 #include "versus_timing.h"
 #include "versus_windows_gdi_types.h"
+#include "versus_notify_icon.h"
 
 typedef unsigned int UINT;
 typedef struct HWND__ *HWND;
@@ -101,17 +102,7 @@ void MainLoop(UEngine *Engine)
 typedef struct HINSTANCE__ *HINSTANCE;
 typedef struct HMENU__ *HMENU;
 
-struct NOTIFYICONDATAW {
-    DWORD cbSize;
-    HWND hWnd;
-    UINT uID;
-    UINT uFlags;
-    UINT uCallbackMessage;
-    HICON hIcon;
-    TCHAR szTip[64];
-};
 __declspec(dllimport) HICON __stdcall LoadIconX(HINSTANCE Instance, const TCHAR *Name);
-extern INT (__stdcall *ShellNotifyIconW)(DWORD Message, NOTIFYICONDATAW *Data);
 extern "C" int __cdecl atexit(void (__cdecl *Function)());
 void __cdecl RemoveIcon();
 

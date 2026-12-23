@@ -12,6 +12,7 @@
 #include <math.h>
 #include "versus_clipping_planes.h"
 #include "versus_d3d_shadow_globals.h"
+#include "d3dx_math_types.h"
 
 #define PI (3.1415926535897932f)
 
@@ -22,30 +23,6 @@
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 
 // The size of the smallest blur textures. Names invented.
-
-struct D3DXVECTOR2 {
-    FLOAT x, y;
-
-    D3DXVECTOR2() {}
-    D3DXVECTOR2(FLOAT InX, FLOAT InY) { x = InX; y = InY; }
-};
-
-struct D3DXVECTOR4 {
-    FLOAT x, y, z, w;
-
-    D3DXVECTOR4() {}
-    D3DXVECTOR4(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW)
-    {
-        x = InX;
-        y = InY;
-        z = InZ;
-        w = InW;
-    }
-    D3DXVECTOR4 operator*(FLOAT Scale) const
-    {
-        return D3DXVECTOR4(x * Scale, y * Scale, z * Scale, w * Scale);
-    }
-};
 
 extern "C" D3DXVECTOR4 *__stdcall D3DXVec2Transform(D3DXVECTOR4 *Out, const D3DXVECTOR2 *V,
     const FMatrix *M);

@@ -12,6 +12,8 @@
 #include "versus_speex_bits.h"
 #include "versus_integer_types.h"
 #include "windows_iunknown.h"
+#include "versus_wave_format.h"
+#include "versus_directsound_buffer.h"
 
 typedef void *HANDLE;
 
@@ -38,19 +40,6 @@ __declspec(dllimport) void __stdcall Sleep(DWORD Milliseconds);
 extern "C" HANDLE(__stdcall *slot_CreateEventW)(void *Attributes, int ManualReset,
                                                 int InitialState, const TCHAR *Name);
 
-// mmreg.h declares WAVEFORMATEX with one-byte packing: it is 18 bytes.
-#pragma pack(push, 1)
-struct WAVEFORMATEX {
-    _WORD wFormatTag;
-    _WORD nChannels;
-    DWORD nSamplesPerSec;
-    DWORD nAvgBytesPerSec;
-    _WORD nBlockAlign;
-    _WORD wBitsPerSample;
-    _WORD cbSize;
-};
-#pragma pack(pop)
-
 struct DSCBUFFERDESC {
     DWORD         dwSize;
     DWORD         dwFlags;
@@ -64,28 +53,6 @@ struct DSCBUFFERDESC {
 struct DSBPOSITIONNOTIFY {
     DWORD  dwOffset;
     HANDLE hEventNotify;
-};
-
-struct IDirectSoundBuffer : public IUnknown {
-    virtual HRESULT __stdcall GetCaps(void *Caps) = 0;
-    virtual HRESULT __stdcall GetCurrentPosition(DWORD *Play, DWORD *Write) = 0;
-    virtual HRESULT __stdcall GetFormat(WAVEFORMATEX *Format, DWORD Size, DWORD *Written) = 0;
-    virtual HRESULT __stdcall GetVolume(long *Volume) = 0;
-    virtual HRESULT __stdcall GetPan(long *Pan) = 0;
-    virtual HRESULT __stdcall GetFrequency(DWORD *Frequency) = 0;
-    virtual HRESULT __stdcall GetStatus(DWORD *Status) = 0;
-    virtual HRESULT __stdcall Initialize(void *DirectSound, const void *Desc) = 0;
-    virtual HRESULT __stdcall Lock(DWORD Offset, DWORD Bytes, void **Part1, DWORD *Bytes1,
-                                   void **Part2, DWORD *Bytes2, DWORD Flags) = 0;
-    virtual HRESULT __stdcall Play(DWORD Reserved, DWORD Priority, DWORD Flags) = 0;
-    virtual HRESULT __stdcall SetCurrentPosition(DWORD Position) = 0;
-    virtual HRESULT __stdcall SetFormat(const WAVEFORMATEX *Format) = 0;
-    virtual HRESULT __stdcall SetVolume(long Volume) = 0;
-    virtual HRESULT __stdcall SetPan(long Pan) = 0;
-    virtual HRESULT __stdcall SetFrequency(DWORD Frequency) = 0;
-    virtual HRESULT __stdcall Stop() = 0;
-    virtual HRESULT __stdcall Unlock(void *Part1, DWORD Bytes1, void *Part2, DWORD Bytes2) = 0;
-    virtual HRESULT __stdcall Restore() = 0;
 };
 
 struct IDirectSoundCaptureBuffer : public IUnknown {

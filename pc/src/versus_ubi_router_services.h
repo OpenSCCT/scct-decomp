@@ -8,24 +8,7 @@
 
 #include "versus_ubi_callbacks.h"
 #include "versus_ubi_message_data.h"
-
-// clPointerMap: a map from a key to an object it deletes. The overloads of Erase stand here in
-// the opposite order to the slots of the image: the compiler numbers a group of them backwards.
-template <class K, class T>
-class clPointerMap : public ExtAlloc::map<K, T, _STL::less<K> > {
-public:
-    typedef typename ExtAlloc::map<K, T, _STL::less<K> >::iterator iterator;
-
-    clPointerMap()
-    {
-    }
-
-    virtual ~clPointerMap();
-    virtual void RemoveAll();
-    virtual iterator Erase( iterator Position );
-    virtual int Erase( iterator First, iterator Last );
-    virtual void Erase( const K& Key );
-};
+#include "versus_ubi_pointer_map.h"
 
 // clGSMessage: a received message, its type and its data.
 struct clGSMessage {

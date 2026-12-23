@@ -146,10 +146,6 @@ public:
 
 extern UBOOL GChatCommandsOnly;         // 0x10c922e8
 
-// Four separate empty texts, L"" in zero-filled data.
-extern const TCHAR NoHeightText[], NoColorDepthText[];
-extern const TCHAR NoTemporaryHeightText[], NoTemporaryColorDepthText[];
-
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 UBOOL __stdcall UnkFunc_10b0f530(void *unk_0, const TCHAR *Cmd);
 

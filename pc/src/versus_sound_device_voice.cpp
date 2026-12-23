@@ -1,22 +1,11 @@
 // versus_sound_device_voice.cpp -- starting and leaving voice chat on the sound device
 #include "versus_uniaudio_subsystem.h"
+#include "versus_ds_audio_voice.h"
 
 struct FVoiceSubsystem;
 
 // The voice capture and mixing object. Its functions are in versus_ds_audio_voice.cpp,
 // versus_ds_audio_voice_objects.cpp and versus_ds_audio_voice_link.cpp.
-class FVoiceChat {
-public:
-    FVoiceChat(FVoiceSubsystem *InDevice);  // RVA 0x208a40
-    ~FVoiceChat();                          // RVA 0x208e80
-    void Start();                           // RVA 0x2098a0
-    void Stop();                            // RVA 0x209a20
-
-    BYTE unk_0[0xa08];
-    BYTE DeviceFlags;                       // +0xa08
-    BYTE unk_a09[0x1780 - 0xa09];
-};
-
 inline void *operator new(size_t Size) { return GMalloc->Malloc(Size, L"new"); }
 inline void operator delete(void *Object) { GMalloc->Free(Object); }
 

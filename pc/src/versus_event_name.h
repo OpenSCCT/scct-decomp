@@ -5,7 +5,7 @@
 #ifndef VERSUS_EVENT_NAME_H
 #define VERSUS_EVENT_NAME_H
 
-class EventText;
+class DiagnosticText;
 
 class UnkType_10b614e0
 {
@@ -13,7 +13,7 @@ public:
     void CopyTargetName(unsigned char Target, char *Buffer);
     void CopyEventName(char *Buffer);
     void Print();
-    void Write(EventText &Text);
+    void Write(DiagnosticText &Text);
 
     unsigned char unk_00[0xd];
     unsigned char unk_0d;               // selects the name CopyTargetName prints

@@ -9,8 +9,6 @@ extern "C" __declspec(dllimport) double __cdecl atof(const char *Text);
 char *appToAnsi(const TCHAR *Text, char *Dest = 0);
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
-extern const TCHAR IntegerValueFormat[] = L"%i";
-extern const TCHAR FloatValueFormat[] = L"%f";
 extern const TCHAR QualifiedObjectFormat[] = L"%s\xa7(%i)'%s\xa7(%i).%s\xa7(%i)'";
 extern const TCHAR ObjectFormat[] = L"%s\xa7(%i)'%s\xa7(%i)'";
 extern const TCHAR NoneObjectFormat[] = L"None\xa7(%i)";
@@ -83,12 +81,12 @@ UBOOL UFloatProperty::NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Dat
 
 void UIntProperty::ExportTextItem(TCHAR *Text, BYTE *Value, BYTE *Default, INT PortFlags) const
 {
-    appSprintf(Text, IntegerValueFormat, *reinterpret_cast<INT *>(Value));
+    appSprintf(Text, L"%i", *reinterpret_cast<INT *>(Value));
 }
 
 void UFloatProperty::ExportTextItem(TCHAR *Text, BYTE *Value, BYTE *Default, INT PortFlags) const
 {
-    appSprintf(Text, FloatValueFormat, *reinterpret_cast<FLOAT *>(Value));
+    appSprintf(Text, L"%f", *reinterpret_cast<FLOAT *>(Value));
 }
 
 const TCHAR *UIntProperty::ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags) const
