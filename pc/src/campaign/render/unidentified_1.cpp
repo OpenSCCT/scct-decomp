@@ -1,4 +1,7 @@
-// variant 2 of 14bcc0: one compound condition
+// unidentified_1.cpp -- method at VA 0x10a4bcc0: returns 1 when the argument's first dword and
+// its floats at offsets 0x04, 0x08, 0x0c, 0x40 and 0x44 equal those of this object, and 0
+// otherwise. The class and method names are invented; the offsets are the binary's.
+
 class UnkType_10a4bcc0
 {
 public:

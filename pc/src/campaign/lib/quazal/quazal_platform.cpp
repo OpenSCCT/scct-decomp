@@ -19,8 +19,8 @@ void Unk_10d98190(const unsigned char* Source, unsigned char* Dest)
     Dest[7] = Source[0];
 }
 
-// quazal_platform.cpp -- free function at VA 0x10d98200: passes its argument to the method
-// at VA 0x10dc73d0 of the global object at VA 0x1131a730. All names are invented.
+// Free function at VA 0x10d98200: passes its argument to the method at VA 0x10dc73d0 of the
+// global object at VA 0x1131a730. All names are invented.
 
 // Unk_10d98200
 void Unk_10d98200(int Value)
@@ -28,8 +28,8 @@ void Unk_10d98200(int Value)
     GUnk_1131a730.Unk_10dc73d0(Value);
 }
 
-// quazal_platform.cpp -- free function at VA 0x10d98210: passes its argument to the method
-// at VA 0x10dc74f0 of the global object at VA 0x1131a730. All names are invented.
+// Free function at VA 0x10d98210: passes its argument to the method at VA 0x10dc74f0 of the
+// global object at VA 0x1131a730. All names are invented.
 
 // Unk_10d98210
 void Unk_10d98210(int Value)

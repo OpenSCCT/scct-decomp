@@ -112,8 +112,8 @@ UnkType_10d7d980_Key Unk_10d7d980(UnkType_10d7d980_Key Id)
     return Key;
 }
 
-// station.cpp -- free function at VA 0x10d7db50: passes its argument to the method
-// at VA 0x10d7cfe0 of the global object at VA 0x1131a5f4. All names are invented.
+// Free function at VA 0x10d7db50: passes its argument to the method at VA 0x10d7cfe0 of the
+// global object at VA 0x1131a5f4. All names are invented.
 
 // Unk_10d7db50
 void Unk_10d7db50(int Value)
@@ -294,9 +294,9 @@ void* UnkType_10d7e3b0::Unk_10d7e3b0()
     return unk_00;
 }
 
-// station.cpp -- free function at VA 0x10d7eb70: calls the method at VA 0x10961930
-// of the global object at VA 0x1131b110 with 6 and the result of the free function at
-// VA 0x10d98f30. All names are invented.
+// Free function at VA 0x10d7eb70: calls the method at VA 0x10961930 of the global object at VA
+// 0x1131b110 with 6 and the result of the free function at VA 0x10d98f30. All names are
+// invented.
 int Unk_10d98f30();
 
 // Unk_10d7eb70

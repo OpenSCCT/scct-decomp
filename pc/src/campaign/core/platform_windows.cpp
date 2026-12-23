@@ -1,4 +1,4 @@
-// platform_windows_msgf.cpp -- one function at file offset 0x3d1a40, preferred VA 0x10cd1a40. It
+// platform_windows.cpp -- one function at file offset 0x3d1a40, preferred VA 0x10cd1a40. It
 // reads the local time with GetLocalTime and stores its eight fields, widened, through the eight
 // parameters in SYSTEMTIME order. The function and parameter names are invented; the import is
 // named by the retail import table, and the bytes are the binary's.

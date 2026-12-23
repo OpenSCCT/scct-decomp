@@ -97,9 +97,9 @@ UnkType_10dbc1c0_Item* Unk_10dbc1c0(int Value)
     return Item;
 }
 
-// do_operations.cpp -- free function at VA 0x10dbd420: calls the method at VA 0x10961930
-// of the global object at VA 0x1131b110 with 5 and the result of the free function at
-// VA 0x10d98f30. All names are invented.
+// Free function at VA 0x10dbd420: calls the method at VA 0x10961930 of the global object at VA
+// 0x1131b110 with 5 and the result of the free function at VA 0x10d98f30. All names are
+// invented.
 int Unk_10d98f30();
 
 // Unk_10dbd420
