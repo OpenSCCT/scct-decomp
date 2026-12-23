@@ -25,23 +25,23 @@ public:
 class UObject : public FUnknown {
 public:
     virtual ~UObject();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
+    virtual void ProcessEvent();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
     virtual void Destroy();
-    virtual void VirtualSlot10();
+    virtual void Serialize();
     virtual UBOOL IsPendingKill();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
 
     INT          Index;
@@ -49,7 +49,7 @@ public:
     FStateFrame *StateFrame;
     BYTE         unk_10[0xc];
     DWORD        ObjectFlags;
-    BYTE         unk_20[0x4];
+    BYTE         Name[0x4];
     UClass      *Class;
 };
 
@@ -74,7 +74,7 @@ class UGUI : public UObject {
 public:
     virtual ~UGUI();
 
-    BYTE unk_28[0x4];
+    BYTE Controller[0x4];
 };
 
 // GUI.GUIComponent (0x190 bytes, 44 virtual functions).
@@ -83,8 +83,8 @@ public:
 class UGUIComponent : public UGUI {
 public:
     virtual ~UGUIComponent();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void PreDraw();
+    virtual void Draw();
     virtual UBOOL PerformInBounds(INT MouseX, INT MouseY);
 
     UGUIComponent  *MenuOwner;
@@ -92,7 +92,7 @@ public:
     BYTE            unk_31[0x2b];
     BITFIELD        bBoundToParent : 1;
     BITFIELD        bScaleToParent : 1;
-    BITFIELD        unk_5c_2       : 1;
+    BITFIELD        bHasFocus       : 1;
     BITFIELD        bVisible       : 1;
     BITFIELD        bAcceptsInput  : 1;
     BYTE            unk_60[0x40];

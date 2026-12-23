@@ -125,7 +125,7 @@ class UClass;
 // Core.Object: 0x28 bytes
 class UObject {
 public:
-    virtual void VirtualSlot0();
+    virtual void QueryInterface();
 
     INT      Index;
     BYTE     unk_8[0x24 - 0x8];

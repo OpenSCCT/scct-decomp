@@ -69,30 +69,30 @@ enum EDrawType {
 class AActor : public UObject {
 public:
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void GetOptimizedRepList();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
+    virtual void IsBlockedBy();
+    virtual void GetNetPriority();
+    virtual void WorldLightRadius();
+    virtual void Tick();
+    virtual void PostEditMove();
     virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
+    virtual void PreRaytrace();
+    virtual void PostRaytrace();
     virtual void VirtualSlot34();
     virtual void PreNetReceive(FActorStateRecord *Saved);
     virtual void PostNetReceive(FActorStateRecord *Saved);
     virtual void MoveTo(const FVector &NewLocation);
-    virtual void VirtualSlot38();
+    virtual void GetSkin();
     virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
+    virtual void ToLocal();
+    virtual void ToWorld();
+    virtual void PostScriptDestroyed();
+    virtual void ShouldTrace();
+    virtual void GetPrimitive();
+    virtual void IsOverlapping();
+    virtual void NotifyBump();
     virtual void SetBase(AActor *NewBase, const FVector &NewFloor, UBOOL bNotifyActor = 1);
 
     ULevel *GetLevel() const { return XLevel; }

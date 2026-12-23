@@ -106,7 +106,7 @@ public:
 class UGUIStyles : public UGUI
 {
 public:
-    BYTE unk_2c[0x0c];
+    BYTE KeyName[0x0c];
     BYTE RStyles[5];      // 0x38
     BYTE unk_3d[3];
     UMaterial *Images[5]; // 0x40
@@ -154,7 +154,7 @@ public:
 
     BYTE unk_190[0x2c];
     FColor BackColor; // 0x1bc
-    BYTE unk_1c0[0x4];
+    BYTE DecalY[0x4];
 };
 
 class UGUILabelPad : public UGUILabel

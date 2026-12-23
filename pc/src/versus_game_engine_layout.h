@@ -254,7 +254,7 @@ class FNetworkNotify;               // who hears about new connections
 
 class UChannel : public UObject {
 public:
-    virtual void VirtualSlot22(); virtual void VirtualSlot23();
+    virtual void Init(); virtual void SetClosingFlag();
     virtual void Close();           // +0x60
 };
 
@@ -288,10 +288,10 @@ struct FNetSpeedLimits {
 
 class UNetDriver : public UObject {
 public:
-    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
+    virtual void VirtualSlot22(); virtual void LowLevelDestroy(); virtual void LowLevelGetNetworkNumber();
     virtual UBOOL InitConnect(FNetworkNotify *InNotify, FURL &URL, FString &Error);     // +0x64
     virtual UBOOL InitListen(FNetworkNotify *InNotify, FURL &URL, FString &Error);      // +0x68
-    virtual void VirtualSlot27();
+    virtual void TickFlush();
     virtual void TickDispatch(FLOAT DeltaTime);     // +0x70
     virtual void NotifyActorDestroyed(AActor *Actor);   // +0x74, name inferred
 
@@ -355,16 +355,16 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
-    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
-    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
-    virtual void VirtualSlot28(); virtual void VirtualSlot29(); virtual void VirtualSlot30();
-    virtual void VirtualSlot31(); virtual void VirtualSlot32(); virtual void VirtualSlot33();
-    virtual void VirtualSlot34(); virtual void VirtualSlot35(); virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
+    virtual void ReadInput(); virtual void VirtualSlot23(); virtual void RumblePadStart();
+    virtual void RumblePadStop(); virtual void RumblePadUpdate(); virtual void RumblePadTime();
+    virtual void RumbleEnable(); virtual void RumblePadTest(); virtual void VirtualSlot30();
+    virtual void VirtualSlot31(); virtual void GetLockedPad(); virtual void VirtualSlot33();
+    virtual void Lock(); virtual void Unlock(); virtual void Present();
+    virtual void SetDrag();
     virtual UBOOL IsFullscreen();                   // +0x98, name inferred
-    virtual void VirtualSlot39(); virtual void VirtualSlot40(); virtual void VirtualSlot41();
-    virtual void VirtualSlot42(); virtual void VirtualSlot43(); virtual void VirtualSlot44();
-    virtual void VirtualSlot45(); virtual void VirtualSlot46();
+    virtual void ResizeViewport(); virtual void SetModeCursor(); virtual void UpdateWindowFrame();
+    virtual void OpenWindow(); virtual void CloseWindow(); virtual void UpdateInput();
+    virtual void GetWindow(); virtual void VirtualSlot46();
     // Name inferred: takes the mouse from the desktop or gives it back.
     virtual void SetMouseCapture(UBOOL unk_1, UBOOL unk_2, UBOOL unk_3);    // +0xbc
 
@@ -389,8 +389,8 @@ public:
 
 class UClient : public UObject, public FExec {
 public:
-    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
-    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
+    virtual void VirtualSlot22(); virtual void Flush(); virtual void UpdateGamma();
+    virtual void RestoreGamma(); virtual void ShowViewportWindows(); virtual void EnableViewportWindows();
     virtual void Tick();                // +0x70
 
     TArray<UViewport *> Viewports;      // +0x2c
@@ -403,26 +403,26 @@ public:
 // Engine.AudioSubsystem: 49 virtual functions, then its viewport's accessor.
 class UAudioSubsystem : public UObject, public FExec {
 public:
-    virtual void VirtualSlot22(); virtual void VirtualSlot23();
+    virtual void VirtualSlot22(); virtual void Init();
     virtual void SetViewport(UViewport *Viewport);  // +0x60
-    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
-    virtual void VirtualSlot28(); virtual void VirtualSlot29(); virtual void VirtualSlot30();
-    virtual void VirtualSlot31(); virtual void VirtualSlot32(); virtual void VirtualSlot33();
-    virtual void VirtualSlot34(); virtual void VirtualSlot35(); virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
+    virtual void Update(); virtual void RegisterSound(); virtual void UnregisterSound();
+    virtual void PlaySound(); virtual void StopSound(); virtual void SetSwitch();
+    virtual void PlayMusic(); virtual void StopMusic(); virtual void StopAllMusic();
+    virtual void GetCurrentMusic(); virtual void SetVoiceChatterId(); virtual void ChangeVoiceChatter();
+    virtual void EnterVoiceChat();
     virtual void unk_98();                          // +0x98: called when the engine browses
-    virtual void VirtualSlot39(); virtual void VirtualSlot40(); virtual void VirtualSlot41();
-    virtual void VirtualSlot42(); virtual void VirtualSlot43(); virtual void VirtualSlot44();
-    virtual void VirtualSlot45(); virtual void VirtualSlot46(); virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
+    virtual void MuteVoiceChatter(); virtual void IsVoiceChatter(); virtual void SetVoiceLoopBack();
+    virtual void SetVoiceMask(); virtual void GetVoiceMask(); virtual void OutputVoiceToSpeakers();
+    virtual void GetVoiceToSpeakersState(); virtual void VirtualSlot46(); virtual void VirtualSlot47();
+    virtual void NoteDestroy();
     virtual UViewport *GetViewport();               // +0xc4
-    virtual void VirtualSlot50(); virtual void VirtualSlot51(); virtual void VirtualSlot52();
-    virtual void VirtualSlot53(); virtual void VirtualSlot54(); virtual void VirtualSlot55();
-    virtual void VirtualSlot56(); virtual void VirtualSlot57(); virtual void VirtualSlot58();
-    virtual void VirtualSlot59(); virtual void VirtualSlot60(); virtual void VirtualSlot61();
-    virtual void VirtualSlot62(); virtual void VirtualSlot63(); virtual void VirtualSlot64();
+    virtual void CleanUp(); virtual void GetAllPlayingSounds(); virtual void GetSoundVolume();
+    virtual void SetSoundVolume(); virtual void GetMusicVolume(); virtual void SetMusicVolume();
+    virtual void GetAmbientVolume(); virtual void SetAmbientVolume(); virtual void GetVoiceChatVolume();
+    virtual void SetVoiceChatVolume(); virtual void isEAXEnabled(); virtual void UpdateRadius();
+    virtual void SetZoom(); virtual void SetWeirdEffect(); virtual void SetMap();
     virtual void VirtualSlot65(); virtual void VirtualSlot66(); virtual void VirtualSlot67();
-    virtual void VirtualSlot68();
+    virtual void Mute();
     virtual void unk_114();                         // +0x114: called when travel begins
 };
 
@@ -437,13 +437,13 @@ class UEngine : public UObject, public FExec {
 public:
     virtual void Tick(FLOAT DeltaSeconds);          // +0x58
     virtual void Init();                            // +0x5c
-    virtual void VirtualSlot24(); virtual void VirtualSlot25(); virtual void VirtualSlot26();
-    virtual void VirtualSlot27(); virtual void VirtualSlot28(); virtual void VirtualSlot29();
-    virtual void VirtualSlot30(); virtual void VirtualSlot31();
+    virtual void BrowseInitialMap(); virtual void Exit(); virtual void VirtualSlot26();
+    virtual void Flush(); virtual void UpdateGamma(); virtual void RestoreGamma();
+    virtual void Key(); virtual void InputEvent();
     virtual void Draw(UViewport *Viewport, UBOOL bBlit, BYTE *HitData, INT *HitSize);   // +0x80
-    virtual void VirtualSlot33(); virtual void VirtualSlot34(); virtual void VirtualSlot35();
-    virtual void VirtualSlot36(); virtual void VirtualSlot37(); virtual void VirtualSlot38();
-    virtual void VirtualSlot39(); virtual void VirtualSlot40();
+    virtual void MouseDelta(); virtual void VirtualSlot34(); virtual void VirtualSlot35();
+    virtual void VirtualSlot36(); virtual void VirtualSlot37(); virtual void SetClientTravel();
+    virtual void ChallengeResponse(); virtual void GetMaxTickRate();
     virtual void SetProgress(const TCHAR *Title, const TCHAR *Text, FLOAT Seconds);     // +0xa4
     virtual void VirtualSlot42(); virtual void VirtualSlot43(); virtual void VirtualSlot44();
     virtual void VirtualSlot45(); virtual void VirtualSlot46(); virtual void VirtualSlot47();

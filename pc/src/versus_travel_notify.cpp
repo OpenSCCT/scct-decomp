@@ -9,10 +9,10 @@ class UNetConnection;
 
 class FNetworkNotify {
 public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
+    virtual void NotifyAcceptingConnection();
+    virtual void NotifyAcceptedConnection();
+    virtual void NotifyAcceptingChannel();
+    virtual void NotifyGetLevel();
     virtual void NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text);
 };
 

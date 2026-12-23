@@ -20,14 +20,14 @@ public:
 // The second base of a level: one vtable pointer and no destructor. The name is invented.
 class FLevelNotify {
 public:
-    virtual void VirtualSlot0();
+    virtual void RainVolumeCheck();
 };
 
 // The parent of both level classes; its destructor is at RVA 0xa7df0.
 class ULevelBase : public UObject, public FLevelNotify {
 public:
     virtual ~ULevelBase();
-    virtual void VirtualSlot0();
+    virtual void RainVolumeCheck();
     BYTE unk_2c[0x148 - 0x2c];
 };
 
@@ -35,7 +35,7 @@ public:
 class ULevelBase_c09238 : public ULevelBase {
 public:
     virtual ~ULevelBase_c09238();
-    virtual void VirtualSlot0();
+    virtual void RainVolumeCheck();
 
     FString unk_148;
 };
@@ -104,7 +104,7 @@ struct FLevelRecord_c {
 class ULevel : public ULevelBase {
 public:
     virtual ~ULevel();
-    virtual void VirtualSlot0();
+    virtual void RainVolumeCheck();
 
     BYTE unk_148[0x198 - 0x148];
     FLevelMap unk_198;

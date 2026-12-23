@@ -128,7 +128,7 @@ public:
     FStateFrame *StateFrame;
     BYTE         unk_10[0xc];
     DWORD        ObjectFlags;
-    BYTE         unk_20[0x4];
+    BYTE         Name[0x4];
     UClass      *Class;
 };
 
@@ -167,7 +167,7 @@ class UGUI : public UObject {
 public:
     virtual ~UGUI();
 
-    BYTE unk_28[0x4];
+    BYTE Controller[0x4];
 };
 
 class UGUIFont : public UGUI {
@@ -177,7 +177,7 @@ public:
 
 class UGUIStyles : public UGUI {
 public:
-    BYTE            unk_2c[0x0c];
+    BYTE            KeyName[0x0c];
     BYTE            RStyles[6];
     BYTE            unk_3e[0x2];
     UMaterial      *Images[5];
@@ -227,18 +227,18 @@ public:
     virtual void VirtualSlot42();
     virtual void VirtualSlot43();
 
-    BYTE        unk_2c[0x4];
+    BYTE        MenuOwner[0x4];
     BYTE        MenuState;
     BYTE        unk_31[0x3];
-    FString     unk_34;
-    FString     unk_40;
+    FString     IniDefault;
+    FString     StyleName;
     BYTE        unk_4c[0x10];
     BITFIELD    bBoundToParent : 1;
     BITFIELD    bScaleToParent : 1;
-    BITFIELD    unk_5c_2 : 1;
+    BITFIELD    bHasFocus : 1;
     BITFIELD    bVisible : 1;
-    BYTE        unk_60[0x4];
-    FString     unk_64;
+    BYTE        FocusInstead[0x4];
+    FString     Hint;
     FLOAT       WinTop;
     FLOAT       WinLeft;
     FLOAT       WinWidth;
@@ -264,7 +264,7 @@ public:
     virtual void Draw(UCanvas *Canvas);
 
     TArray<UGUIComponent *> Controls;
-    BYTE                    unk_19c[0x4];
+    BYTE                    FocusedControl[0x4];
 };
 
 class UGUIPanel : public UGUIMultiComponent {

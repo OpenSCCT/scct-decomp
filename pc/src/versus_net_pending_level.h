@@ -91,14 +91,14 @@ class UPackageMap;
 // The root of the object classes: 0x28 bytes, 22 virtual functions.
 class UObject {
 public:
-    virtual void VirtualSlot00(); virtual void VirtualSlot01(); virtual void VirtualSlot02();
+    virtual void VirtualSlot00(); virtual void AddRef(); virtual void Release();
     virtual ~UObject();             // +0x0c
-    virtual void VirtualSlot04(); virtual void VirtualSlot05(); virtual void VirtualSlot06();
-    virtual void VirtualSlot07(); virtual void VirtualSlot08(); virtual void VirtualSlot09();
-    virtual void VirtualSlot10(); virtual void VirtualSlot11(); virtual void VirtualSlot12();
-    virtual void VirtualSlot13(); virtual void VirtualSlot14(); virtual void VirtualSlot15();
-    virtual void VirtualSlot16(); virtual void VirtualSlot17(); virtual void VirtualSlot18();
-    virtual void VirtualSlot19(); virtual void VirtualSlot20(); virtual void VirtualSlot21();
+    virtual void ProcessEvent(); virtual void ProcessDelegate(); virtual void ProcessState();
+    virtual void ProcessRemoteFunction(); virtual void PostLoad(); virtual void Destroy();
+    virtual void Serialize(); virtual void VirtualSlot11(); virtual void GotoState();
+    virtual void GotoLabel(); virtual void InitExecution(); virtual void ShutdownAfterError();
+    virtual void PostEditChange(); virtual void CallFunction(); virtual void ScriptConsoleExec();
+    virtual void Register(); virtual void LanguageChange(); virtual void VirtualSlot21();
 
     BYTE unk_4[0x24];
 
@@ -131,8 +131,8 @@ class UNetDriver;
 // Engine.NetConnection.
 class UNetConnection : public UObject, public FOutputDevice {
 public:
-    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
-    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
+    virtual void ReadInput(); virtual void VirtualSlot23(); virtual void LowLevelGetRemoteAddress();
+    virtual void LowLevelSend(); virtual void InitOut(); virtual void SendAck();
     virtual void FlushNet();        // +0x70
 
     BYTE        unk_2c[0x68 - 0x2c];
@@ -142,7 +142,7 @@ public:
 // Who hears about new connections.
 class FNetworkNotify {
 public:
-    virtual void VirtualSlot0();
+    virtual void NotifyAcceptingConnection();
 };
 
 // Engine.NetDriver.
@@ -151,7 +151,7 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
-    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
+    virtual void VirtualSlot22(); virtual void LowLevelDestroy(); virtual void LowLevelGetNetworkNumber();
     virtual UBOOL InitConnect(FNetworkNotify *InNotify, FURL &URL, FString &Error);     // +0x64
 
     BYTE            unk_28[0x38 - 0x28];
@@ -187,7 +187,7 @@ class ULevelBase : public UObject, public FNetworkNotify {
 public:
     ULevelBase(UEngine *InEngine, const FURL &InURL);       // 0xf4e30
     virtual ~ULevelBase();
-    virtual void VirtualSlot0();
+    virtual void NotifyAcceptingConnection();
 
     BYTE        unk_2c[0xec - 0x2c];
     UNetDriver *NetDriver;          // +0xec
@@ -207,7 +207,7 @@ class UNetPendingLevel : public UPendingLevel {
 public:
     UNetPendingLevel(UEngine *InEngine, const FURL &InURL);
     virtual ~UNetPendingLevel();
-    virtual void VirtualSlot0();
+    virtual void NotifyAcceptingConnection();
 };
 
 #endif // VERSUS_NET_PENDING_LEVEL_H

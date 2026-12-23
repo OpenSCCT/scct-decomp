@@ -80,18 +80,18 @@ public:
 // Engine.NetConnection, as far as travelling uses it.
 class UNetConnection {
 public:
-    virtual void VirtualSlot00(); virtual void VirtualSlot01(); virtual void VirtualSlot02();
+    virtual void VirtualSlot00(); virtual void AddRef(); virtual void Release();
     virtual ~UNetConnection();      // +0x0c
-    virtual void VirtualSlot04(); virtual void VirtualSlot05(); virtual void VirtualSlot06();
-    virtual void VirtualSlot07(); virtual void VirtualSlot08();
+    virtual void ProcessEvent(); virtual void ProcessDelegate(); virtual void ProcessState();
+    virtual void ProcessRemoteFunction(); virtual void PostLoad();
     virtual void Destroy();         // +0x24
-    virtual void VirtualSlot10(); virtual void VirtualSlot11(); virtual void VirtualSlot12();
-    virtual void VirtualSlot13(); virtual void VirtualSlot14(); virtual void VirtualSlot15();
-    virtual void VirtualSlot16(); virtual void VirtualSlot17(); virtual void VirtualSlot18();
-    virtual void VirtualSlot19(); virtual void VirtualSlot20(); virtual void VirtualSlot21();
-    virtual void VirtualSlot22(); virtual void VirtualSlot23();
+    virtual void Serialize(); virtual void VirtualSlot11(); virtual void GotoState();
+    virtual void GotoLabel(); virtual void InitExecution(); virtual void ShutdownAfterError();
+    virtual void PostEditChange(); virtual void CallFunction(); virtual void ScriptConsoleExec();
+    virtual void Register(); virtual void LanguageChange(); virtual void NetDirty();
+    virtual void ReadInput(); virtual void VirtualSlot23();
     virtual FString LowLevelGetRemoteAddress();     // +0x60
-    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
+    virtual void LowLevelSend(); virtual void InitOut(); virtual void SendAck();
     virtual void FlushNet();        // +0x70
     virtual void Tick();            // +0x74
 
@@ -111,17 +111,17 @@ class FNetworkNotify;
 // Engine.NetDriver, as far as travelling uses it.
 class UNetDriver {
 public:
-    virtual void VirtualSlot00(); virtual void VirtualSlot01(); virtual void VirtualSlot02();
+    virtual void VirtualSlot00(); virtual void AddRef(); virtual void Release();
     virtual ~UNetDriver();          // +0x0c
-    virtual void VirtualSlot04(); virtual void VirtualSlot05(); virtual void VirtualSlot06();
-    virtual void VirtualSlot07(); virtual void VirtualSlot08(); virtual void VirtualSlot09();
-    virtual void VirtualSlot10(); virtual void VirtualSlot11(); virtual void VirtualSlot12();
-    virtual void VirtualSlot13(); virtual void VirtualSlot14(); virtual void VirtualSlot15();
-    virtual void VirtualSlot16(); virtual void VirtualSlot17(); virtual void VirtualSlot18();
-    virtual void VirtualSlot19(); virtual void VirtualSlot20(); virtual void VirtualSlot21();
-    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
+    virtual void ProcessEvent(); virtual void ProcessDelegate(); virtual void ProcessState();
+    virtual void ProcessRemoteFunction(); virtual void PostLoad(); virtual void Destroy();
+    virtual void Serialize(); virtual void VirtualSlot11(); virtual void GotoState();
+    virtual void GotoLabel(); virtual void InitExecution(); virtual void ShutdownAfterError();
+    virtual void PostEditChange(); virtual void CallFunction(); virtual void ScriptConsoleExec();
+    virtual void Register(); virtual void LanguageChange(); virtual void NetDirty();
+    virtual void VirtualSlot22(); virtual void LowLevelDestroy(); virtual void LowLevelGetNetworkNumber();
     virtual UBOOL InitConnect(FNetworkNotify *InNotify, struct FURL &URL, FString &Error); // +0x64
-    virtual void VirtualSlot26(); virtual void VirtualSlot27();
+    virtual void InitListen(); virtual void TickFlush();
     virtual void TickDispatch(FLOAT DeltaTime);     // +0x70
 
     BYTE                     unk_4[0x28];
@@ -165,10 +165,10 @@ public:
 
 class UEngine : public UObject {
 public:
-    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
-    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
-    virtual void VirtualSlot28(); virtual void VirtualSlot29(); virtual void VirtualSlot30();
-    virtual void VirtualSlot31(); virtual void VirtualSlot32(); virtual void VirtualSlot33();
+    virtual void Tick(); virtual void Init(); virtual void BrowseInitialMap();
+    virtual void Exit(); virtual void VirtualSlot26(); virtual void Flush();
+    virtual void UpdateGamma(); virtual void RestoreGamma(); virtual void Key();
+    virtual void InputEvent(); virtual void Draw(); virtual void MouseDelta();
     virtual void VirtualSlot34(); virtual void VirtualSlot35(); virtual void VirtualSlot36();
     virtual void VirtualSlot37();
     virtual void SetClientTravel(UPlayer *Player, const TCHAR *NextURL, UBOOL bItems,

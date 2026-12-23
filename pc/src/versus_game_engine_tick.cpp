@@ -39,7 +39,7 @@ class UFunction;
 // What the two sides tell the script about.
 class UTravelNotify {
 public:
-    virtual void VirtualSlot0(); virtual void VirtualSlot1(); virtual void VirtualSlot2();
+    virtual void VirtualSlot0(); virtual void AddRef(); virtual void Release();
     virtual void VirtualSlot3();
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result);  // +0x10
 

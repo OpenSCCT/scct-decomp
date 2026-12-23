@@ -971,12 +971,12 @@ public:
     SLOT(32) SLOT(33) SLOT(34) SLOT(35) SLOT(36) SLOT(37) SLOT(38) SLOT(39) SLOT(40) SLOT(41)
     SLOT(42) SLOT(43) SLOT(44) SLOT(45) SLOT(46) SLOT(47) SLOT(48)
     virtual UViewport *GetViewport();                           // +0xc4
-    virtual void VirtualSlot50();                               // +0xc8: called around a load
+    virtual void CleanUp();                                     // +0xc8: called around a load
     SLOT(51) SLOT(52) SLOT(53) SLOT(54) SLOT(55) SLOT(56) SLOT(57) SLOT(58) SLOT(59) SLOT(60)
     SLOT(61) SLOT(62) SLOT(63)
     virtual void SetMap(FString Map);                           // +0x100, name inferred
     SLOT(65) SLOT(66) SLOT(67)
-    virtual void VirtualSlot68();                               // +0x110: called when it is ready
+    virtual void Mute();                                        // +0x110: called when it is ready
 };
 
 // What the engine keeps at +0x44.

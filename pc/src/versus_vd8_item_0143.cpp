@@ -55,22 +55,22 @@ class UObject : public FUnknown {
 public:
     virtual ~UObject();
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result = 0);
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
     virtual void Destroy();
-    virtual void VirtualSlot10();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
 
     BYTE unk_4[0x24];
@@ -165,7 +165,7 @@ class UGUI : public UObject {
 public:
     virtual ~UGUI();
 
-    BYTE unk_28[0x4];
+    BYTE Controller[0x4];
 };
 
 struct UGUIFont_eventGetFont_Parms {
@@ -196,36 +196,36 @@ public:
 class UGUIComponent : public UGUI {
 public:
     virtual ~UGUIComponent();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
+    virtual void PreDraw();
+    virtual void Draw();
+    virtual void PerformHitTest();
+    virtual void UpdateBounds();
+    virtual void ActualWidth();
+    virtual void ActualHeight();
+    virtual void ActualLeft();
+    virtual void ActualTop();
+    virtual void SaveCanvasState();
+    virtual void RestoreCanvasState();
+    virtual void UnderCursor();
     virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
+    virtual void MousePressed();
+    virtual void MouseReleased();
     virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual INT  VirtualSlot43(UCanvas *Canvas);
+    virtual void NativeKeyType();
+    virtual void NativeKeyEvent();
+    virtual void SetDims();
+    virtual void CloneDims();
+    virtual void SpecialHit();
+    virtual void NativeInvalidate();
+    virtual INT  MyTextLength(UCanvas *Canvas);
 
-    BYTE        unk_2c[0x4];
+    BYTE        MenuOwner[0x4];
     BYTE        MenuState;  // 0x30
     BYTE        unk_31[0x3];
-    FString     unk_34;
-    FString     unk_40;
+    FString     IniDefault;
+    FString     StyleName;
     BYTE        unk_4c[0x18];
-    FString     unk_64;
+    FString     Hint;
     BYTE        unk_70[0x2c];
     UGUIStyles *Style;      // 0x9c
     BYTE        unk_a0[0xf0];
@@ -235,8 +235,8 @@ class UGUIButton : public UGUIComponent {
 public:
     virtual ~UGUIButton();
 
-    BYTE    unk_190[0x4];
-    FString unk_194;
+    BYTE    CaptionLeft[0x4];
+    FString Caption;
     BYTE    unk_1a0[0x10];
 };
 
@@ -244,15 +244,15 @@ class UGUIEditBox : public UGUIButton {
 public:
     UGUIEditBox() {}
     virtual ~UGUIEditBox();
-    virtual INT VirtualSlot43(UCanvas *Canvas);
+    virtual INT MyTextLength(UCanvas *Canvas);
 
     FString TextStr;        // 0x1b0
-    FString unk_1bc;
+    FString AllowedCharSet;
     BYTE    unk_1c8[0x40];
 };
 
-// RVA 0x15ca90: UGUIEditBox::VirtualSlot43
-INT UGUIEditBox::VirtualSlot43(UCanvas *Canvas)
+// RVA 0x15ca90: UGUIEditBox::MyTextLength
+INT UGUIEditBox::MyTextLength(UCanvas *Canvas)
 {
     if (!Style)
         return 0;
@@ -273,5 +273,5 @@ INT Driver_15ca90(void *Mem, UGUIEditBox *Box, UCanvas *Canvas, UFont *Font, con
     Canvas->ClippedStrLen(Font, 1.0f, 1.0f, XL, YL, Text);
     Escape(&XL);
     Escape(&YL);
-    return Box->VirtualSlot43(Canvas);
+    return Box->MyTextLength(Canvas);
 }

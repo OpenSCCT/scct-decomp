@@ -25,8 +25,8 @@ class UObject
 {
 public:
     virtual void VirtualSlot00();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot08();
+    virtual void ProcessEvent();
+    virtual void PostLoad();
     virtual ~UObject(); // 0x0c, scalar deleting destructor slot
 };
 
@@ -40,25 +40,25 @@ public:
 class UAudioSubsystem : public UObject
 {
 public:
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot18();
+    virtual void Serialize();
+    virtual void InitExecution();
+    virtual void ScriptConsoleExec();
     virtual void VirtualSlot1C();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot28();
+    virtual void LanguageChange();
+    virtual void SetViewport();
+    virtual void PlaySound();
     virtual void VirtualSlot2C();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot38();
+    virtual void SetSwitch();
+    virtual void GetCurrentMusic();
+    virtual void LeaveVoiceChat();
     virtual void VirtualSlot3C();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot48();
+    virtual void IsVoiceChatter();
+    virtual void OutputVoiceToSpeakers();
+    virtual void NoteDestroy();
     virtual void VirtualSlot4C();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot58();
+    virtual void CleanUp();
+    virtual void GetMusicVolume();
+    virtual void GetVoiceChatVolume();
     virtual UBOOL Init(); // 0x5c
 };
 

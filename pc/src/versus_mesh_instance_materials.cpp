@@ -16,20 +16,20 @@ public:
 class AActor : public UObject {
 public:
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void GetOptimizedRepList();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
     virtual void VirtualSlot26();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
+    virtual void Tick();
     virtual void VirtualSlot30();
     virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
+    virtual void PreRaytrace();
+    virtual void PostRaytrace();
     virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
+    virtual void PreNetReceive();
+    virtual void PostNetReceive();
     virtual void VirtualSlot37();
     virtual UMaterial *GetSkin(INT Index);                  // slot 38, vtable offset +0x98
 
@@ -45,11 +45,11 @@ public:
 
 class UMeshInstance : public UObject {
 public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void PointCheck();
+    virtual void LineCheck();
     virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
+    virtual void GetRenderBoundingSphere();
+    virtual void GetCollisionBoundingBox();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();

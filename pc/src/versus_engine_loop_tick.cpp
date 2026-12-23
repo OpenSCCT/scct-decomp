@@ -94,23 +94,23 @@ public:
 
 class UEngine : public USubsystem {
 public:
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
+    virtual void Init();
+    virtual void BrowseInitialMap();
+    virtual void Exit();
     virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
+    virtual void Flush();
+    virtual void UpdateGamma();
+    virtual void RestoreGamma();
+    virtual void Key();
+    virtual void InputEvent();
+    virtual void Draw();
+    virtual void MouseDelta();
     virtual void VirtualSlot34();
     virtual void VirtualSlot35();
     virtual void VirtualSlot36();
     virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
+    virtual void SetClientTravel();
+    virtual void ChallengeResponse();
     virtual FLOAT GetMaxTickRate();         // +0xa0
 
     BYTE     unk_28[0x30 - 0x28];

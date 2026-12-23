@@ -84,22 +84,22 @@ class UObject : public FUnknown {
 public:
     virtual ~UObject();
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result = 0);
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
     virtual void Destroy();
-    virtual void VirtualSlot10();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
 
     INT          Index;
@@ -143,31 +143,31 @@ class AActor : public UObject {
 public:
     virtual ~AActor();
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void GetOptimizedRepList();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
     virtual void VirtualSlot26();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
+    virtual void Tick();
     virtual void VirtualSlot30();
     virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
+    virtual void PreRaytrace();
+    virtual void PostRaytrace();
     virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
+    virtual void PreNetReceive();
+    virtual void PostNetReceive();
     virtual void VirtualSlot37();
     virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
+    virtual void ShouldTickInEntry();
     virtual void VirtualSlot40();
     virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
+    virtual void PostScriptDestroyed();
+    virtual void ShouldTrace();
+    virtual void GetPrimitive();
     virtual void VirtualSlot45();
     virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
+    virtual void SetBase();
     virtual void VirtualSlot48();
     virtual void VirtualSlot49();
     virtual void VirtualSlot50();
@@ -177,12 +177,12 @@ public:
     virtual void VirtualSlot54();
     virtual void VirtualSlot55();
     virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
+    virtual void IsNetRelevantFor();
     virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
+    virtual void SetZone();
+    virtual void SetVolumes();
     virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
+    virtual void PostBeginPlay();
     virtual void setPhysics(BYTE NewPhysics, AActor *NewFloor, INT UnknownArg);
     virtual void performPhysics(FLOAT DeltaSeconds);
 
@@ -203,8 +203,8 @@ class ASLogManager : public AActor {
 public:
     virtual ~ASLogManager();
 
-    FString   unk_2f8;
-    FString   unk_304;
+    FString   LogFileName;
+    FString   EventFileName;
     FArchive *LogAr;        // 0x310
     BITFIELD  bEnabled : 1; // 0x314
 

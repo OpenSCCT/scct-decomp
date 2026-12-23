@@ -147,7 +147,7 @@ public:
     UGUIController* Controller;
     BYTE unk_2c[0x498 - 0x2c];
     FString Alias[45];
-    BYTE unk_6b4[0x6c0 - 0x6b4];
+    BYTE bSection[0x6c0 - 0x6b4];
     INT Key[45];
 
     void execNativeSaveAllkey( FFrame& Stack, void* const Result );

@@ -118,10 +118,10 @@ void AActor::SetCollision(UBOOL NewCollideActors, UBOOL NewBlockActors, UBOOL Ne
 void Escape(void *);
 class UPrimitive : public UObject {
 public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
+    virtual void PointCheck();
+    virtual void LineCheck();
+    virtual void GetRenderBoundingBox();
+    virtual void GetRenderBoundingSphere();
     virtual FBox GetCollisionBoundingBox(const AActor *Owner) const;
 };
 struct FOctreeNodeBounds {

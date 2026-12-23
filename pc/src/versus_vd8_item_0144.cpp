@@ -73,7 +73,7 @@ public:
     FStateFrame *StateFrame;
     BYTE         unk_10[0xc];
     DWORD        ObjectFlags;
-    BYTE         unk_20[0x4];
+    BYTE         Name[0x4];
     UClass      *Class;
 };
 
@@ -105,12 +105,12 @@ class UGUI : public UObject {
 public:
     virtual ~UGUI();
 
-    BYTE unk_28[0x4];
+    BYTE Controller[0x4];
 };
 
 class UGUIStyles : public UGUI {
 public:
-    BYTE       unk_2c[0xc];
+    BYTE       KeyName[0xc];
     BYTE       RStyles[5];
     BYTE       unk_3d[0x3];
     UMaterial *Images[5];
@@ -148,7 +148,7 @@ public:
     virtual void VirtualSlot42();
     virtual void VirtualSlot43();
 
-    BYTE        unk_2c[0x4];
+    BYTE        MenuOwner[0x4];
     BYTE        MenuState;
     BYTE        unk_31[0x1b];
     FLOAT       Bounds[4];
@@ -169,7 +169,7 @@ public:
     virtual void Draw(UCanvas *Canvas);
 
     TArray<UGUIComponent *> Controls;
-    BYTE                    unk_19c[0x4];
+    BYTE                    FocusedControl[0x4];
 };
 
 class UGUIListBase : public UGUIComponent {
@@ -198,7 +198,7 @@ public:
     virtual ~UGUIVertScrollZone();
     virtual void Draw(UCanvas *Canvas);
 
-    BYTE unk_190[0x8];
+    BYTE __OnScrollZoneClick__Delegate[0x8];
 };
 
 class UGUIVertScrollBar : public UGUIScrollBarBase {
@@ -210,7 +210,7 @@ public:
 
     FLOAT GripPos;
     FLOAT GripSize;
-    BYTE  unk_1ac[0x4];
+    BYTE  GrabOffset[0x4];
 };
 
 class UGUIListBoxBase : public UGUIMultiComponent {
@@ -228,7 +228,7 @@ public:
     virtual void PreDraw(UCanvas *Canvas);
     virtual void Draw(UCanvas *Canvas);
 
-    BYTE unk_1a8[0x4];
+    BYTE List[0x4];
 };
 
 // UGUIVertScrollZone::Draw (RVA 0x15ce70)

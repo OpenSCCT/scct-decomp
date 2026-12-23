@@ -76,23 +76,23 @@ class UObject : public FUnknown
 {
 public:
     virtual ~UObject();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
+    virtual void ProcessEvent();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
     virtual void Destroy();
-    virtual void VirtualSlot10();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
 
     INT Index;
@@ -100,7 +100,7 @@ public:
     FStateFrame *StateFrame;
     BYTE unk_10[0xc];
     DWORD ObjectFlags;
-    BYTE unk_20[0x4];
+    BYTE Name[0x4];
     UClass *Class;
 };
 
@@ -108,7 +108,7 @@ class USubsystem : public UObject
 {
 public:
     virtual ~USubsystem();
-    virtual void VirtualSlot22();
+    virtual void Tick();
 };
 
 class UMatchmakingSubsystem : public USubsystem
@@ -200,10 +200,10 @@ class UInteraction : public UInteractions
 public:
     virtual ~UInteraction();
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void NativeKeyType();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
+    virtual void NativePreRender();
     virtual void VirtualSlot27();
 
     DWORD bActive : 1;

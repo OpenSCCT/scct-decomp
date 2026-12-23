@@ -77,7 +77,7 @@ public:
     FStateFrame *StateFrame;
     BYTE         unk_10[0x0c];
     DWORD        ObjectFlags;
-    BYTE         unk_20[0x04];
+    BYTE         Name[0x04];
     UClass      *Class;
 
     UFunction *FindFunctionChecked(FName InName, UBOOL Global = 0);
@@ -125,7 +125,7 @@ class UGUI : public UObject {
 public:
     virtual ~UGUI();
 
-    BYTE unk_28[0x04];
+    BYTE Controller[0x04];
 };
 
 class UGUIComponent : public UGUI {

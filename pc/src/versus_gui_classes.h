@@ -24,7 +24,7 @@ public:
     virtual ~UGUIMultiComponent();
 
     TArrayLtcg<UnkType_4> unk_190;
-    BYTE                  unk_19c[0x4];
+    BYTE                  FocusedControl[0x4];
 };
 
 // GUI.GUIPage: 0x2e0 bytes, 44 virtual functions
@@ -33,14 +33,14 @@ public:
     virtual ~UGUIPage();
 
     BYTE                  unk_1a0[0x18];
-    FString               unk_1b8;
-    FString               unk_1c4;
-    FString               unk_1d0;
-    FString               unk_1dc;
+    FString               ButtonA;
+    FString               ButtonB;
+    FString               ButtonY;
+    FString               ButtonX;
     BYTE                  unk_1e8[0x14];
     TArrayLtcg<UnkType_4> unk_1fc;
     BYTE                  unk_208[0x78];
-    FString               unk_280;
+    FString               TitlePage;
     BYTE                  unk_28c[0x54];
 };
 
@@ -49,11 +49,11 @@ class UGUIFont : public UGUI {
 public:
     virtual ~UGUIFont();
 
-    FString               unk_2c;
-    BYTE                  unk_38[0x4];
-    TArray<UnkType_4>     unk_3c;
+    FString               KeyName;
+    BYTE                  bFixedSize[0x4];
+    TArray<UnkType_4>     FontArrayNames;
     TArrayLtcg<UnkType_4> unk_48;
-    BYTE                  unk_54[0x4];
+    BYTE                  FontPackage[0x4];
 };
 
 // GUI.GUILabel: 0x1c4 bytes, 44 virtual functions
@@ -61,9 +61,9 @@ class UGUILabel : public UGUIComponent {
 public:
     virtual ~UGUILabel();
 
-    FString unk_190;
+    FString Caption;
     BYTE    unk_19c[0x10];
-    FString unk_1ac;
+    FString TextFont;
     BYTE    unk_1b8[0xc];
 };
 
@@ -80,8 +80,8 @@ class UGUIButton : public UGUIComponent {
 public:
     virtual ~UGUIButton();
 
-    BYTE    unk_190[0x4];
-    FString unk_194;
+    BYTE    CaptionLeft[0x4];
+    FString Caption;
     BYTE    unk_1a0[0x10];
 };
 
@@ -98,7 +98,7 @@ class UGUISpinnerButton : public UGUIGFXButton {
 public:
     virtual ~UGUISpinnerButton();
 
-    BYTE unk_1cc[0x4];
+    BYTE PlusButton[0x4];
 };
 
 // GUI.GUICheckBoxButton: 0x1cc bytes, 44 virtual functions
@@ -113,7 +113,7 @@ public:
     virtual ~UGUICheckBox();
 
     BYTE    unk_190[0x8];
-    FString unk_198;
+    FString Caption;
     BYTE    unk_1a4[0x10];
 };
 
@@ -122,8 +122,8 @@ class UGUIEditBox : public UGUIButton {
 public:
     virtual ~UGUIEditBox();
 
-    FString unk_1b0;
-    FString unk_1bc;
+    FString TextStr;
+    FString AllowedCharSet;
     BYTE    unk_1c8[0x40];
 };
 
@@ -132,7 +132,7 @@ class UGUINumericEdit : public UGUIMultiComponent {
 public:
     virtual ~UGUINumericEdit();
 
-    FString unk_1a0;
+    FString Value;
     BYTE    unk_1ac[0x18];
 };
 
@@ -141,7 +141,7 @@ class UGUIScrollBarBase : public UGUIMultiComponent {
 public:
     virtual ~UGUIScrollBarBase();
 
-    BYTE unk_1a0[0x4];
+    BYTE MyList[0x4];
 };
 
 // GUI.GUIVertScrollZone: 0x198 bytes, 44 virtual functions
@@ -149,7 +149,7 @@ class UGUIVertScrollZone : public UGUIComponent {
 public:
     virtual ~UGUIVertScrollZone();
 
-    BYTE unk_190[0x8];
+    BYTE __OnScrollZoneClick__Delegate[0x8];
 };
 
 // GUI.GUIVertScrollButton: 0x1d0 bytes, 44 virtual functions
@@ -157,7 +157,7 @@ class UGUIVertScrollButton : public UGUIGFXButton {
 public:
     virtual ~UGUIVertScrollButton();
 
-    BYTE unk_1cc[0x4];
+    BYTE UpButton[0x4];
 };
 
 // GUI.GUIVertGripButton: 0x1cc bytes, 44 virtual functions
@@ -179,7 +179,7 @@ class UGUIHorzScrollZone : public UGUIComponent {
 public:
     virtual ~UGUIHorzScrollZone();
 
-    BYTE unk_190[0x8];
+    BYTE __OnScrollZoneClick__Delegate[0x8];
 };
 
 // GUI.GUIHorzScrollButton: 0x1d0 bytes, 44 virtual functions
@@ -187,7 +187,7 @@ class UGUIHorzScrollButton : public UGUIGFXButton {
 public:
     virtual ~UGUIHorzScrollButton();
 
-    BYTE unk_1cc[0x4];
+    BYTE LeftButton[0x4];
 };
 
 // GUI.GUIHorzGripButton: 0x1cc bytes, 44 virtual functions
@@ -217,7 +217,7 @@ class UGUIListBox : public UGUIListBoxBase {
 public:
     virtual ~UGUIListBox();
 
-    BYTE unk_1a8[0x4];
+    BYTE List[0x4];
 };
 
 // GUI.GUIMultiColumnListBox: 0x1b0 bytes, 44 virtual functions
@@ -267,10 +267,10 @@ class UGUITabControl : public UGUIMultiComponent {
 public:
     virtual ~UGUITabControl();
 
-    BYTE                  unk_1a0[0x4];
+    BYTE                  bDockPanels[0x4];
     TArrayLtcg<UnkType_4> unk_1a4;
-    BYTE                  unk_1b0[0x4];
-    FString               unk_1b4;
+    BYTE                  ActiveTab[0x4];
+    FString               BackgroundStyleName;
     BYTE                  unk_1c0[0x10];
 };
 
@@ -296,7 +296,7 @@ public:
     virtual ~UGUIComboBox();
 
     BYTE    unk_1a0[0xc];
-    FString unk_1ac;
+    FString TextStr;
     BYTE    unk_1b8[0x10];
 };
 
@@ -306,10 +306,10 @@ public:
     virtual ~UGUIMenuOption();
 
     BYTE    unk_1a0[0xc];
-    FString unk_1ac;
-    FString unk_1b8;
-    BYTE    unk_1c4[0x4];
-    FString unk_1c8;
+    FString Caption;
+    FString LabelFont;
+    BYTE    LabelColor[0x4];
+    FString LabelStyle;
     BYTE    unk_1d4[0x10];
 };
 
@@ -318,7 +318,7 @@ class UGUITitleBar : public UGUIComponent {
 public:
     virtual ~UGUITitleBar();
 
-    FString unk_190;
+    FString Caption;
     BYTE    unk_19c[0xc];
 };
 
@@ -337,7 +337,7 @@ public:
     virtual ~UGUISlider();
 
     BYTE    unk_190[0x8];
-    FString unk_198;
+    FString CaptionStyleName;
     BYTE    unk_1a4[0x14];
 };
 
@@ -360,10 +360,10 @@ class UGUIScrollText : public UGUIList {
 public:
     virtual ~UGUIScrollText();
 
-    FString unk_1ec;
-    FString unk_1f8;
+    FString Content;
+    FString Separator;
     BYTE    unk_204[0x18];
-    FString unk_21c;
+    FString NewText;
     BYTE    unk_228[0x1c];
 };
 
@@ -381,9 +381,9 @@ public:
     virtual ~UGUIProgressBar();
 
     BYTE    unk_190[0x20];
-    FString unk_1b0;
-    FString unk_1bc;
-    FString unk_1c8;
+    FString Caption;
+    FString FontName;
+    FString ValueFontName;
     BYTE    unk_1d4[0x10];
 };
 
@@ -440,8 +440,8 @@ class UGUIMultiPageLabel : public UGUIComponent {
 public:
     virtual ~UGUIMultiPageLabel();
 
-    FString         unk_190;
-    TArray<FString> unk_19c;
+    FString         Caption;
+    TArray<FString> MsgArray;
     BYTE            unk_1a8[0x24];
 };
 
@@ -451,11 +451,11 @@ public:
     virtual ~UGUIChatBox();
 
     BYTE    unk_1a0[0x14];
-    FString unk_1b4;
-    FString unk_1c0;
-    FString unk_1cc;
-    FString unk_1d8;
-    FString unk_1e4;
+    FString txtSay;
+    FString txtTeamSay;
+    FString txtTeam;
+    FString txtAntiSpam;
+    FString StToParse;
 };
 
 // GUI.GUIPageWaitLaunch: 0x2f0 bytes, 44 virtual functions
@@ -463,7 +463,7 @@ class UGUIPageWaitLaunch : public UGUIPage {
 public:
     virtual ~UGUIPageWaitLaunch();
 
-    FString unk_2e0;
+    FString GameStart;
     BYTE    unk_2ec[0x4];
 };
 

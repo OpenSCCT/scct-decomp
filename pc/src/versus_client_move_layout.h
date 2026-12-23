@@ -51,9 +51,9 @@ struct FVector {
 
 class UObject {
 public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
     virtual void VirtualSlot3();
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result);
 

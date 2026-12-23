@@ -109,31 +109,31 @@ class AActor : public UObject {
 public:
     virtual ~AActor();
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void GetOptimizedRepList();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
     virtual void VirtualSlot26();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
+    virtual void Tick();
     virtual void VirtualSlot30();
     virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
+    virtual void PreRaytrace();
+    virtual void PostRaytrace();
     virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
+    virtual void PreNetReceive();
+    virtual void PostNetReceive();
     virtual void VirtualSlot37();
     virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
+    virtual void ShouldTickInEntry();
     virtual void VirtualSlot40();
     virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
+    virtual void PostScriptDestroyed();
+    virtual void ShouldTrace();
+    virtual void GetPrimitive();
     virtual void VirtualSlot45();
     virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
+    virtual void SetBase();
     virtual void VirtualSlot48();
     virtual void VirtualSlot49();
     virtual void VirtualSlot50();
@@ -143,26 +143,26 @@ public:
     virtual void VirtualSlot54();
     virtual void VirtualSlot55();
     virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
+    virtual void IsNetRelevantFor();
     virtual FLOAT GetAmbientVolume(FLOAT Volume, FLOAT Radius);     // slot 58, invented name
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
+    virtual void SetZone();
+    virtual void SetVolumes();
     virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
-    virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
-    virtual void VirtualSlot68();
-    virtual void VirtualSlot69();
+    virtual void PostBeginPlay();
+    virtual void setPhysics();
+    virtual void performPhysics();
+    virtual void BoundProjectileVelocity();
+    virtual void processHitWall();
+    virtual void processLanded();
+    virtual void physFalling();
+    virtual void FindSlopeRotation();
     virtual void VirtualSlot70();
-    virtual void VirtualSlot71();
+    virtual void stepUp();
     virtual void VirtualSlot72();
-    virtual void VirtualSlot73();
-    virtual void VirtualSlot74();
+    virtual void PlayAnim();
+    virtual void PlayAnimAfter();
     virtual void VirtualSlot75();
-    virtual void VirtualSlot76();
+    virtual void EndRootMotion();
     virtual void VirtualSlot77();
 
     BYTE      unk_28[0x58];
@@ -172,7 +172,7 @@ public:
     FRotator  Rotation;                 // +0xe0
     BYTE      unk_ec[0xac];
     USound   *AmbientSound;             // +0x198
-    BYTE      unk_19c[0x4];
+    BYTE      m_AmbientSoundRequest[0x4];
     AActor   *Level;                    // +0x1a0, the level's LevelInfo
     ULevel   *XLevel;                   // +0x1a4
     BYTE      unk_1a8[0x14];
@@ -193,7 +193,7 @@ public:
     virtual void VirtualSlot78();
     virtual AActor *GetViewTarget();    // slot 79, invented name
     virtual UBOOL IsLocal();            // slot 80, invented name
-    virtual void VirtualSlot81();
+    virtual void WantsLedgeCheck();
     virtual void VirtualSlot82();
     // Slot 83, invented name: the actor and place the player sees the level from.
     virtual void GetPlayerView(AActor *&ViewActor, FVector &ViewLocation, FRotator &ViewRotation,
@@ -213,7 +213,7 @@ public:
 class UViewport : public UObject {
 public:
     virtual ~UViewport();
-    virtual void VirtualSlot22();
+    virtual void ReadInput();
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
@@ -225,17 +225,17 @@ public:
     virtual void VirtualSlot31();
     virtual void VirtualSlot32();
     virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
+    virtual void Lock();
+    virtual void Unlock();
     virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
+    virtual void SetDrag();
     virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
+    virtual void ResizeViewport();
     virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
+    virtual void UpdateWindowFrame();
+    virtual void OpenWindow();
     virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
+    virtual void UpdateInput();
     virtual void *GetWindow();          // slot 45, invented name
 
     BYTE               unk_28[0x8];
@@ -645,7 +645,7 @@ extern UUNIAudioSubsystem *GVoiceEngine;    // RVA 0x386bd8
 class USubsystem : public UObject {
 public:
     virtual ~USubsystem();
-    virtual void VirtualSlot22();
+    virtual void Tick();
 };
 
 class FExec {
@@ -700,7 +700,7 @@ public:
     virtual void UpdateRadius(FSceneNode *SceneNode);              // slot 61, invented name
     virtual void SetZoom(FLOAT Zoom);                               // slot 62, invented name
     virtual void SetWeirdSounds(FLOAT Amount);                      // slot 63, invented name
-    virtual void VirtualSlot64();
+    virtual void SetMap();
     virtual void VirtualSlot65();
     virtual void VirtualSlot66();
     virtual void VirtualSlot67();

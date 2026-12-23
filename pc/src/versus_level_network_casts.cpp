@@ -25,8 +25,8 @@ public:
 
 class UChannel : public UObject {
 public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void Init();
+    virtual void SetClosingFlag();
     virtual void Close();
 };
 

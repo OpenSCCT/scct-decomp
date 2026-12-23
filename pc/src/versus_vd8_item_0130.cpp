@@ -183,7 +183,7 @@ UFont *UGUIFont::eventGetFont(INT XRes)
 class UGUIStyles : public UGUI
 {
 public:
-    BYTE unk_2c[0x0c];
+    BYTE KeyName[0x0c];
     BYTE RStyles[6];            // +0x38
     BYTE unk_3e[0x5c - 0x3e];
     FColor FontColors[6];       // +0x5c
@@ -192,7 +192,7 @@ public:
     BYTE unk_9c[0xe4 - 0x9c];
     UBOOL unk_e4_bit0 : 1;      // +0xe4 bit 0
     UBOOL unk_e4_bit1 : 1;      // +0xe4 bit 1
-    BYTE unk_e8[0xf0 - 0xe8];
+    BYTE __OnDraw__Delegate[0xf0 - 0xe8];
     FScriptDelegate __OnDrawText__Delegate; // +0xf0
 
     UBOOL delegateOnDrawText(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height, BYTE Align, const FString &Text);

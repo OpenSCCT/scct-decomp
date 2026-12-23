@@ -12,8 +12,8 @@ public:
 
 class UChannel : public UObject {
 public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void Init();
+    virtual void SetClosingFlag();
     virtual void Close();
 };
 
@@ -31,12 +31,12 @@ public:
 class UNetDriver : public UObject {
 public:
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
+    virtual void LowLevelDestroy();
+    virtual void LowLevelGetNetworkNumber();
+    virtual void InitConnect();
+    virtual void InitListen();
+    virtual void TickFlush();
+    virtual void TickDispatch();
     virtual void NotifyActorDestroyed(AActor *Actor);
 };
 

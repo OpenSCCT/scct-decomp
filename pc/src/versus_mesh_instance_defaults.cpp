@@ -17,26 +17,26 @@ public:
     virtual void VirtualSlot1();
     virtual void VirtualSlot2();
     virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
+    virtual void ProcessEvent();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
+    virtual void Destroy();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
-    virtual INT VirtualSlot22();
-    virtual INT VirtualSlot23();
+    virtual INT PointCheck();
+    virtual INT LineCheck();
 };
 
 class UMeshInstance {
@@ -45,29 +45,29 @@ public:
     virtual void VirtualSlot1();
     virtual void VirtualSlot2();
     virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
+    virtual void ProcessEvent();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
+    virtual void Destroy();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void PointCheck();
+    virtual void LineCheck();
     virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
+    virtual void GetRenderBoundingSphere();
+    virtual void GetCollisionBoundingBox();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();
@@ -123,13 +123,13 @@ public:
 // UMeshInstance::UnkFunc_109a3810 (slot 22) asks the mesh, where it is slot 22 too.
 INT UMeshInstance::UnkFunc_109a3810()
 {
-    return GetMesh()->VirtualSlot22();
+    return GetMesh()->PointCheck();
 }
 
 // UMeshInstance::UnkFunc_109a3820 (slot 23) asks the mesh, where it is slot 23 too.
 INT UMeshInstance::UnkFunc_109a3820()
 {
-    return GetMesh()->VirtualSlot23();
+    return GetMesh()->LineCheck();
 }
 
 // UMeshInstance::UnkFunc_109a3870 (slot 37)

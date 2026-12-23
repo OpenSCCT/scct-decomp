@@ -23,7 +23,7 @@ struct FStateFrame {
 
 class UObject {
 public:
-    virtual void VirtualSlot00();
+    virtual void QueryInterface();
 
     BYTE         unk_4[0xc - 0x4];
     FStateFrame *StateFrame;        // +0x0c: set while the object runs state code

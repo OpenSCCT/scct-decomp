@@ -19,12 +19,12 @@ extern UProperty *GProperty;
 class UObject {
 public:
     virtual void VirtualSlot00(); virtual void VirtualSlot01(); virtual void VirtualSlot02();
-    virtual void VirtualSlot03(); virtual void VirtualSlot04(); virtual void VirtualSlot05();
-    virtual void VirtualSlot06(); virtual void VirtualSlot07(); virtual void VirtualSlot08();
-    virtual void VirtualSlot09(); virtual void VirtualSlot10(); virtual void VirtualSlot11();
-    virtual void VirtualSlot12(); virtual void VirtualSlot13(); virtual void VirtualSlot14();
-    virtual void VirtualSlot15(); virtual void VirtualSlot16(); virtual void VirtualSlot17();
-    virtual void VirtualSlot18(); virtual void VirtualSlot19(); virtual void VirtualSlot20();
+    virtual void VirtualSlot03(); virtual void ProcessEvent(); virtual void ProcessDelegate();
+    virtual void ProcessState(); virtual void ProcessRemoteFunction(); virtual void PostLoad();
+    virtual void Destroy(); virtual void Serialize(); virtual void VirtualSlot11();
+    virtual void GotoState(); virtual void GotoLabel(); virtual void InitExecution();
+    virtual void ShutdownAfterError(); virtual void PostEditChange(); virtual void VirtualSlot17();
+    virtual void ScriptConsoleExec(); virtual void Register(); virtual void LanguageChange();
     virtual void NetDirty(UProperty *Property);     // +0x54
 
     void execPSX2McCheckPort(FFrame &Stack, RESULT_DECL);

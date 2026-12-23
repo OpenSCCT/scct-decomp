@@ -26,12 +26,12 @@ public:
 
 class UMaterial : public UObject {
 public:
-    virtual void VirtualSlot22();
+    virtual void CheckCircularReferences();
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
+    virtual void MaterialUSize();
+    virtual void MaterialVSize();
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();
     virtual void VirtualSlot30();
@@ -53,20 +53,20 @@ class AActor;
 
 class UPrimitive : public UObject {
 public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void PointCheck();
+    virtual void LineCheck();
     virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
+    virtual void GetRenderBoundingSphere();
     virtual FBox GetRenderBoundingBox(const AActor *Owner); // slot 26, vtable offset +0x68
 };
 
 class UMeshInstance : public UObject {
 public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void PointCheck();
+    virtual void LineCheck();
     virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
+    virtual void GetRenderBoundingSphere();
+    virtual void GetCollisionBoundingBox();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();

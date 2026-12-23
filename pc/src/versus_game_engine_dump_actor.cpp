@@ -29,8 +29,8 @@ inline void Log(FOutputDevice &Ar, const TCHAR *Text)
 
 class UPropertyBase : public UField {
 public:
-    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
-    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
+    virtual void AddCppProperty(); virtual void VirtualSlot23(); virtual void Bind();
+    virtual void VirtualSlot25(); virtual void GetPropertiesSize(); virtual void VirtualSlot27();
     virtual void VirtualSlot28(); virtual void VirtualSlot29(); virtual void VirtualSlot30();
     virtual void VirtualSlot31(); virtual void VirtualSlot32(); virtual void VirtualSlot33();
     virtual UBOOL ExportText(INT ArrayElement, TCHAR *ValueText, BYTE *Data, BYTE *Delta,

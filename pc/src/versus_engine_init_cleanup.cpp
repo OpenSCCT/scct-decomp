@@ -239,7 +239,7 @@ public:
 
 class UEngine : public UObject, public FExec {
 public:
-    virtual void VirtualSlot22();
+    virtual void Tick();
     virtual void Init();
     virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
 

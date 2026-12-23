@@ -5,11 +5,11 @@
 
 class UPrimitive : public UObject {
 public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void PointCheck();
+    virtual void LineCheck();
     virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
+    virtual void GetRenderBoundingSphere();
+    virtual void GetCollisionBoundingBox();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();
@@ -40,7 +40,7 @@ public:
     virtual void VirtualSlot35();
     virtual void VirtualSlot36();
     virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
+    virtual void PlayAnimAfter();
     virtual INT GetAnimCount();
     virtual FMeshAnimSeq *GetAnimIndexed(INT Index);
     virtual FMeshAnimSeq *GetAnimNamed(FName Name);

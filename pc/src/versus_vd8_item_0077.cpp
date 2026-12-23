@@ -112,7 +112,7 @@ public:
     BYTE unk_8c[0xb0 - 0x8c];
     FVector DrawScale3D;        // 0xb0
     FVector PrePivot;           // 0xbc
-    BYTE unk_c8[0xe0 - 0xc8];
+    BYTE OctreeBox[0xe0 - 0xc8];
     FRotator Rotation;          // 0xe0
     BYTE unk_ec[0x23c - 0xec];
     FLOAT DrawScale;            // 0x23c

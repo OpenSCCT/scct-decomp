@@ -157,9 +157,9 @@ public:
 
 class ATeamInfo : public AActor {
 public:
-    BYTE unk_2f8[0x304 - 0x2f8];
+    BYTE TeamName[0x304 - 0x2f8];
     INT Size;
-    BYTE unk_308[4];
+    BYTE Score[4];
     INT TeamIndex;
     BYTE unk_310[0x324 - 0x310];
 };
@@ -224,13 +224,13 @@ public:
 
 class ASGadGasMask : public ASGadget {
 public:
-    BYTE unk_350[0x35c - 0x350];
+    BYTE TextCanUseGasMask[0x35c - 0x350];
     FLOAT MaskDuration;
 };
 
 class ASGadHeartBeatSensor : public ASGadget {
 public:
-    BYTE unk_350[4];
+    BYTE Snd_Activation[4];
     USound *Snd_Check;
     USound *Snd_DetectedPawn;
     BYTE unk_35c[0x368 - 0x35c];
@@ -312,7 +312,7 @@ class UViewport : public UPlayer {
 
 class AController : public AActor {
 public:
-    BYTE unk_2f8[0x2fc - 0x2f8];
+    BYTE PreviousState[0x2fc - 0x2f8];
     APawn *Pawn;
     BYTE unk_300[0x388 - 0x300];
     APlayerReplicationInfo *PlayerReplicationInfo;

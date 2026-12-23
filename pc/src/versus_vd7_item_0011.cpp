@@ -133,12 +133,12 @@ public:
     FVector Location;               // 0x80
     BYTE unk_8c[0xb0 - 0x8c];
     FVector DrawScale3D;            // 0xb0
-    BYTE unk_bc[0xc8 - 0xbc];
+    BYTE PrePivot[0xc8 - 0xbc];
     FBox Box;                       // 0xc8
     BYTE unk_e0[0x100 - 0xe0];
     UStaticMesh *StaticMesh;        // 0x100
     BYTE unk_104[0x134 - 0x104];
-    INT unk_134;                    // 0x134
+    INT RenderRevision;             // 0x134
     BYTE unk_138[0x1a0 - 0x138];
     ALevelInfo *Level;              // 0x1a0
     ULevel *XLevel;                 // 0x1a4
@@ -146,7 +146,7 @@ public:
     INT *unk_1c4;                   // 0x1c4
     INT unk_1c8;                    // 0x1c8
     BYTE unk_1cc[0x250 - 0x1cc];
-    DWORD unk_250;                  // 0x250
+    DWORD AntiPortal;               // 0x250
     BYTE unk_254[0x2d9 - 0x254];
     BYTE DrawType;                  // 0x2d9
     BYTE unk_2da[0x2e5 - 0x2da];
@@ -233,7 +233,7 @@ __declspec(noinline) void FCollisionHash::AddActor(AActor *Actor)
     FBox Tmp, Tmp2;
     if (!Actor || (Actor->unk_2f0 & 0x40))
         return;
-    if (Actor->unk_134 > 0)
+    if (Actor->RenderRevision > 0)
         FCollisionHash_RemoveActor(this, Actor);
     Actor->Box = *UnnamedBox(Actor, &Tmp);
     Actor->Box = *UnnamedExpand(&Actor->Box, &Tmp2, 4.2f);
@@ -243,8 +243,8 @@ __declspec(noinline) void FCollisionHash::AddActor(AActor *Actor)
 
 __declspec(noinline) void AActor::Refresh_90de0()
 {
-    unk_134++;
-    if (unk_250)
+    RenderRevision++;
+    if (AntiPortal)
         for (INT i = 0; i < unk_1c8; i++)
             UnnamedUse(this, unk_1c4[i]);
 }

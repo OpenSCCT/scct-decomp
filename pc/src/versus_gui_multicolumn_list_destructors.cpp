@@ -88,9 +88,9 @@ public:
     BYTE                  unk_dc8[0xb4];
     FStringNoInit         unk_e7c[45];
     BYTE                  unk_1098[0xb4];
-    TArray<BYTE>          unk_114c;
+    TArray<BYTE>          RemoveKey;
     BYTE                  unk_1158[0x10];
-    FString               unk_1168;
+    FString               SectionStyleName;
 };
 
 // UGUIMultiColumnList::~UGUIMultiColumnList

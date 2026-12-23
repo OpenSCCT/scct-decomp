@@ -30,14 +30,14 @@ public:
     BYTE unk_d8[0x10c - 0xd8];
     FActorLink unk_10c[4];
     BYTE unk_12c[0x2e8 - 0x12c];
-    BITFIELD unk_2e8 : 1;
+    BITFIELD bMustInitNetChannels : 1;
     BYTE unk_2ec[0x2f8 - 0x2ec];
 };
 
 // AActor::AActor
 AActor::AActor() : unk_c8(1.f), unk_d4(0)
 {
-    unk_2e8 = 0;
+    bMustInitNetChannels = 0;
 }
 
 // Engine.PersistentData
@@ -71,7 +71,7 @@ public:
     virtual ~ASZoneTips();
     static void InternalConstructor(void *Storage);
 
-    BYTE          unk_2f8[0x4];
+    BYTE          TargetController[0x4];
     FStringNoInit sMessage_ATT[2];
     FStringNoInit sMessage_DEF[2];
 };

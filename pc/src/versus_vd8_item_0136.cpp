@@ -70,21 +70,21 @@ public:
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result = 0);
     virtual void ProcessDelegate(FName DelegateName, FScriptDelegate *Delegate,
                                  void *Parms, void *Result = 0);
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
     virtual void Destroy();
-    virtual void VirtualSlot10();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
 
     INT          Index;
@@ -92,7 +92,7 @@ public:
     FStateFrame *StateFrame;
     BYTE         unk_10[0xc];
     DWORD        ObjectFlags;
-    BYTE         unk_20[0x4];
+    BYTE         Name[0x4];
     UClass      *Class;
 };
 
@@ -100,7 +100,7 @@ class UGUI : public UObject {
 public:
     virtual ~UGUI();
 
-    BYTE unk_28[0x4];
+    BYTE Controller[0x4];
 };
 
 enum EMenuState {
@@ -114,39 +114,39 @@ enum EMenuState {
 class UGUIComponent : public UGUI {
 public:
     virtual ~UGUIComponent();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void PreDraw();
+    virtual void Draw();
     virtual UBOOL PerformHitTest(INT MouseX, INT MouseY);
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
+    virtual void UpdateBounds();
+    virtual void ActualWidth();
+    virtual void ActualHeight();
+    virtual void ActualLeft();
+    virtual void ActualTop();
+    virtual void SaveCanvasState();
+    virtual void RestoreCanvasState();
     virtual UGUIComponent *UnderCursor(FLOAT MouseX, FLOAT MouseY);
     virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
+    virtual void MousePressed();
+    virtual void MouseReleased();
     virtual void VirtualSlot36();
     virtual UBOOL NativeKeyType(BYTE &iKey, TCHAR Unicode);
     virtual UBOOL NativeKeyEvent(BYTE &iKey, BYTE &State, FLOAT Delta);
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
+    virtual void SetDims();
+    virtual void CloneDims();
     virtual UBOOL SpecialHit();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
+    virtual void NativeInvalidate();
+    virtual void MyTextLength();
 
-    BYTE            unk_2c[0x4];
+    BYTE            MenuOwner[0x4];
     BYTE            MenuState;
     BYTE            unk_31[0x3];
-    FString         unk_34;
-    FString         unk_40;
+    FString         IniDefault;
+    FString         StyleName;
     BYTE            unk_4c[0x10];
     BITFIELD        unk_5c_0 : 3;
     BITFIELD        bVisible : 1;
-    BYTE            unk_60[0x4];
-    FString         unk_64;
+    BYTE            FocusInstead[0x4];
+    FString         Hint;
     BYTE            unk_70[0xb8];
     FScriptDelegate Delegate_128;
     BYTE            unk_130[0x60];
@@ -164,7 +164,7 @@ public:
     virtual UBOOL NativeKeyType(BYTE &iKey, TCHAR Unicode);
     virtual UBOOL NativeKeyEvent(BYTE &iKey, BYTE &State, FLOAT Delta);
     virtual UBOOL SpecialHit();
-    virtual void VirtualSlot42();
+    virtual void NativeInvalidate();
 
     TArray<UGUIComponent *> Controls;
     UGUIComponent          *FocusedControl;
@@ -225,12 +225,12 @@ UGUIComponent *UGUIMultiComponent::UnderCursor(FLOAT MouseX, FLOAT MouseY)
     return UGUIComponent::UnderCursor(MouseX, MouseY);
 }
 
-// UGUIMultiComponent::VirtualSlot42 (RVA 0x159cc0)
-void UGUIMultiComponent::VirtualSlot42()
+// UGUIMultiComponent::NativeInvalidate (RVA 0x159cc0)
+void UGUIMultiComponent::NativeInvalidate()
 {
     delegateSlot42();
     if (FocusedControl)
-        FocusedControl->VirtualSlot42();
+        FocusedControl->NativeInvalidate();
 }
 
 // UGUIMultiComponent::SpecialHit (RVA 0x159d00)

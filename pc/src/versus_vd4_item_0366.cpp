@@ -14,14 +14,14 @@ enum EObjectFlags { RF_Destroyed = 0x00800000, RF_DebugDestroy = 0x80000000 };
 class UObject {
 public:
     virtual ~UObject();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
+    virtual void AddRef();
+    virtual void Release();
     virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
+    virtual void ProcessEvent();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
     virtual void Destroy();
     int Index;
     unsigned Reserved[5];

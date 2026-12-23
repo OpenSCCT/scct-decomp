@@ -139,39 +139,39 @@ public:
     virtual void VirtualSlot1();
     virtual void VirtualSlot2();
     virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
+    virtual void ProcessEvent();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
+    virtual void Destroy();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void GetOptimizedRepList();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
     virtual void VirtualSlot26();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
+    virtual void Tick();
     virtual void VirtualSlot30();
     virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
+    virtual void PreRaytrace();
+    virtual void PostRaytrace();
     virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
+    virtual void PreNetReceive();
+    virtual void PostNetReceive();
     virtual void VirtualSlot37();
     virtual UMaterial *GetSkin(INT Index);    // slot 38
 
@@ -179,7 +179,7 @@ public:
     UStaticMesh *StaticMesh;                  // 0x100
     BYTE unk_104[0x12c - 0x104];
     FDynamicActor *ActorRenderData;           // 0x12c
-    BYTE unk_130[4];
+    BYTE LightRenderData[4];
     INT RenderRevision;                       // 0x134
     TArray<FBatchReference> StaticSectionBatches; // 0x138
     BYTE unk_144[0x1c4 - 0x144];

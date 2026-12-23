@@ -155,22 +155,22 @@ class UObject : public FUnknown {
 public:
     virtual ~UObject();
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *UnusedResult = 0);
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
     virtual void Destroy();
-    virtual void VirtualSlot10();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
 
     INT     Index;
@@ -288,7 +288,7 @@ public:
 
 class UNetConnection : public UPlayer {
 public:
-    virtual void VirtualSlot22();
+    virtual void ReadInput();
     virtual void VirtualSlot23();
     virtual FString LowLevelGetRemoteAddress(); // slot 24 (+0x60)
 
@@ -616,8 +616,8 @@ __declspec(noinline) FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString
     Field04 = 0;
     while (InPlayer)
     {
-        InPlayer->VirtualSlot5();
-        InPlayer->VirtualSlot6();
+        InPlayer->ProcessDelegate();
+        InPlayer->ProcessState();
         InPlayer = (UPlayer *)InPlayer->Actor;
     }
     ExternalTravelInit(this, 0, *InURL, (INT *)&bInItems, (INT *)&InEngine);

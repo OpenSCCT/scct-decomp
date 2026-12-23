@@ -71,7 +71,7 @@ public:
     FStateFrame *StateFrame;
     BYTE         unk_10[0xc];
     DWORD        ObjectFlags;
-    BYTE         unk_20[0x4];
+    BYTE         Name[0x4];
     UClass      *Class;
 };
 
@@ -79,7 +79,7 @@ class UGUI : public UObject {
 public:
     virtual ~UGUI();
 
-    BYTE unk_28[0x4];
+    BYTE Controller[0x4];
 };
 
 class UGUIComponent : public UGUI {
@@ -110,16 +110,16 @@ public:
     virtual void VirtualSlot43();
 
     BYTE     unk_2c[0x8];
-    FString  unk_34;
-    FString  unk_40;
+    FString  IniDefault;
+    FString  StyleName;
     BYTE     unk_4c[0x10];
     // Bit 3 of flags at 0x5c; exact UnrealScript property name not yet verified.
-    BITFIELD unk_5c_0 : 1;
-    BITFIELD unk_5c_1 : 1;
-    BITFIELD unk_5c_2 : 1;
+    BITFIELD bBoundToParent : 1;
+    BITFIELD bScaleToParent : 1;
+    BITFIELD bHasFocus : 1;
     BITFIELD unk_5c_bit3 : 1;
-    BYTE     unk_60[0x4];
-    FString  unk_64;
+    BYTE     FocusInstead[0x4];
+    FString  Hint;
     BYTE     unk_70[0x120];
 };
 
@@ -128,7 +128,7 @@ public:
     virtual ~UGUIMultiComponent();
 
     TArray<UGUIComponent *> Controls;
-    BYTE                    unk_19c[0x4];
+    BYTE                    FocusedControl[0x4];
 };
 
 class UGUIPanel : public UGUIMultiComponent {

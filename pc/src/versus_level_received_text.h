@@ -119,15 +119,15 @@ public:
 // The root of the object classes: 0x28 bytes, 22 virtual functions.
 class UObject {
 public:
-    virtual void VirtualSlot00(); virtual void VirtualSlot01(); virtual void VirtualSlot02();
+    virtual void VirtualSlot00(); virtual void AddRef(); virtual void Release();
     virtual void VirtualSlot03();
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result = 0);  // +0x10
-    virtual void VirtualSlot05(); virtual void VirtualSlot06(); virtual void VirtualSlot07();
-    virtual void VirtualSlot08(); virtual void VirtualSlot09(); virtual void VirtualSlot10();
-    virtual void VirtualSlot11(); virtual void VirtualSlot12(); virtual void VirtualSlot13();
-    virtual void VirtualSlot14(); virtual void VirtualSlot15(); virtual void VirtualSlot16();
-    virtual void VirtualSlot17(); virtual void VirtualSlot18(); virtual void VirtualSlot19();
-    virtual void VirtualSlot20(); virtual void VirtualSlot21();
+    virtual void ProcessDelegate(); virtual void ProcessState(); virtual void ProcessRemoteFunction();
+    virtual void PostLoad(); virtual void Destroy(); virtual void Serialize();
+    virtual void VirtualSlot11(); virtual void GotoState(); virtual void GotoLabel();
+    virtual void InitExecution(); virtual void ShutdownAfterError(); virtual void PostEditChange();
+    virtual void CallFunction(); virtual void ScriptConsoleExec(); virtual void Register();
+    virtual void LanguageChange(); virtual void VirtualSlot21();
 
     UFunction *FindFunctionChecked(FName InName, INT Global = 0);
     FName GetFName() const { return Name; }
@@ -277,9 +277,9 @@ enum EConnectionState { USOCK_Invalid, USOCK_Closed, USOCK_Pending, USOCK_Open }
 
 class UNetConnection : public UPlayer {
 public:
-    virtual void VirtualSlot22(); virtual void VirtualSlot23();
+    virtual void ReadInput(); virtual void VirtualSlot23();
     virtual FString LowLevelGetRemoteAddress();     // +0x60
-    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
+    virtual void LowLevelSend(); virtual void InitOut(); virtual void SendAck();
     virtual void FlushNet();        // +0x70
 
     void SendPackageMap();          // name invented, RVA 0x10d0b0
@@ -326,10 +326,10 @@ public:
 
 class UEngine : public UObject {
 public:
-    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
-    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
-    virtual void VirtualSlot28(); virtual void VirtualSlot29(); virtual void VirtualSlot30();
-    virtual void VirtualSlot31(); virtual void VirtualSlot32(); virtual void VirtualSlot33();
+    virtual void Tick(); virtual void Init(); virtual void BrowseInitialMap();
+    virtual void Exit(); virtual void VirtualSlot26(); virtual void Flush();
+    virtual void UpdateGamma(); virtual void RestoreGamma(); virtual void Key();
+    virtual void InputEvent(); virtual void Draw(); virtual void MouseDelta();
     virtual void VirtualSlot34(); virtual void VirtualSlot35(); virtual void VirtualSlot36();
     virtual void VirtualSlot37();
     virtual void SetClientTravel(UPlayer *Player, const TCHAR *NextURL, UBOOL bItems,

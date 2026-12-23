@@ -69,23 +69,23 @@ public:
 class UObject : public FUnknown {
 public:
     virtual ~UObject();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
+    virtual void ProcessEvent();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
     virtual void Destroy();
-    virtual void VirtualSlot10();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
 
     INT     Index;
@@ -115,17 +115,17 @@ struct FFrame : public FOutputDevice {
 class USubsystem : public UObject, public FExec {
 public:
     virtual ~USubsystem();
-    virtual void VirtualSlot22();
+    virtual void Tick();
 };
 
 class UAudioSubsystem : public USubsystem {
 public:
     virtual ~UAudioSubsystem();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
+    virtual void Init();
+    virtual void SetViewport();
     virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
+    virtual void RegisterSound();
+    virtual void UnregisterSound();
     virtual UBOOL PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,
                             FLOAT Volume, FLOAT Radius, FLOAT Pitch, INT Flags,
                             FLOAT FadeDuration, FLOAT Priority, INT Unknown);
@@ -163,34 +163,34 @@ class UGUI : public UObject {
 public:
     virtual ~UGUI();
 
-    BYTE unk_28[0x4];
+    BYTE Controller[0x4];
 };
 
 class UGUIComponent : public UGUI {
 public:
     virtual ~UGUIComponent();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
+    virtual void PreDraw();
+    virtual void Draw();
+    virtual void PerformHitTest();
+    virtual void UpdateBounds();
+    virtual void ActualWidth();
+    virtual void ActualHeight();
+    virtual void ActualLeft();
+    virtual void ActualTop();
+    virtual void SaveCanvasState();
+    virtual void RestoreCanvasState();
+    virtual void UnderCursor();
     virtual void VirtualSlot33();
     virtual UBOOL MousePressed(UBOOL IsRepeat); // slot 34 (+0x88)
     virtual UBOOL MouseReleased();              // slot 35 (+0x8c)
     virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();               // slot 42 (+0xa8)
-    virtual void VirtualSlot43();
+    virtual void NativeKeyType();
+    virtual void NativeKeyEvent();
+    virtual void SetDims();
+    virtual void CloneDims();
+    virtual void SpecialHit();
+    virtual void NativeInvalidate();            // slot 42 (+0xa8)
+    virtual void MyTextLength();
 };
 
 class UGUIPage : public UGUIComponent {
@@ -207,10 +207,10 @@ class UInteraction : public UInteractions {
 public:
     virtual ~UInteraction();
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void NativeKeyType();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
+    virtual void NativePreRender();
     virtual void VirtualSlot27();
 
     UInteractionMaster *Master;        // 0x28
@@ -234,8 +234,8 @@ public:
     USound        *EditSound;             // 0xd40
     USound        *UpSound;               // 0xd44
     USound        *DownSound;             // 0xd48
-    BYTE           unk_d4c[0x4];
-    DWORD          unk_d50 : 1;           // 0xd50 bit 0
+    BYTE           TicSound[0x4];
+    DWORD          bForceMouseCheck : 1;  // 0xd50 bit 0
     DWORD          bIgnoreUntilPress : 1; // 0xd50 bit 1
 
     // Retail kept PlayInterfaceSound out of line across 5 callers.
@@ -263,7 +263,7 @@ UBOOL UGUIController::MousePressed(UBOOL IsRepeat)
         return FocusedControl->MousePressed(IsRepeat);
 
     if (ActivePage)
-        ActivePage->VirtualSlot42();
+        ActivePage->NativeInvalidate();
 
     return 0;
 }

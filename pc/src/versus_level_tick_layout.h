@@ -236,22 +236,22 @@ public:
     virtual DWORD __stdcall Release();
     virtual ~UObject();
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result);
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
     virtual void Destroy();
     virtual void Serialize(FArchive &Ar);
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
+    virtual void CallFunction();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void NetDirty(UProperty *Property);
 
     INT          Index;
@@ -278,7 +278,7 @@ class UField : public UObject {
 public:
     virtual void AddCppProperty(UProperty *Property);
     virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
+    virtual void Bind();
     virtual void VirtualSlot25();
     virtual INT GetPropertiesSize();
 
@@ -300,9 +300,9 @@ struct FFieldHash {
 class UStruct : public UField {
 public:
     virtual UStruct *GetInheritanceSuper();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
+    virtual void Link();
+    virtual void SerializeBin();
+    virtual void SerializeTaggedProperties();
     virtual void CleanupDestroyed(BYTE *Data);
 
     UField *Children;
@@ -643,58 +643,58 @@ public:
                                      UPackageMap *Map, UActorChannel *Channel);
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
+    virtual void IsBlockedBy();
+    virtual void GetNetPriority();
+    virtual void WorldLightRadius();
     virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
-    virtual void VirtualSlot30();
+    virtual void PostEditMove();
     virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
+    virtual void PreRaytrace();
+    virtual void PostRaytrace();
     virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
+    virtual void PreNetReceive();
+    virtual void PostNetReceive();
+    virtual void MoveTo();
+    virtual void GetSkin();
     virtual void NotifyAnimEnd(INT Channel);        // name invented
-    virtual void VirtualSlot40();
+    virtual void ToLocal();
     virtual FCoords ToWorld() const;
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
+    virtual void PostScriptDestroyed();
+    virtual void ShouldTrace();
     virtual UPrimitive *GetPrimitive();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
+    virtual void IsOverlapping();
+    virtual void NotifyBump();
+    virtual void SetBase();
     virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
+    virtual void UpdateAnimation();
+    virtual void FinishAnim();
+    virtual void AnimationFinished();
     virtual UBOOL CheckOwnerUpdated();              // name invented
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
+    virtual void TickAuthoritative();
+    virtual void TickSimulated();
     virtual void performPhysics(FLOAT DeltaTime);
     virtual void VirtualSlot56();
     virtual UBOOL IsNetRelevantFor(APlayerController *RealViewer, AActor *Viewer,
                                    const FVector &SrcLocation);
-    virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
+    virtual void GetAmbientVolume();
+    virtual void SetZone();
     virtual void VirtualSlot60();
     virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
+    virtual void PostBeginPlay();
+    virtual void setPhysics();
     virtual void VirtualSlot64();
     virtual void BoundProjectileVelocity();
     virtual void processHitWall(FVector &HitNormal, AActor *HitActor);
     virtual void processLanded(const FVector &HitNormal, AActor *HitActor, FLOAT RemainingTime,
                                INT Iterations);
     virtual void physFalling(FLOAT DeltaTime, INT Iterations);
-    virtual void VirtualSlot69();
+    virtual void FindSlopeRotation();
     virtual void VirtualSlot70();
     virtual void stepUp(const FVector &GravDir, const FVector &DesiredDir, FVector Delta,
                         FCheckResult &Hit);
     virtual UBOOL ShrinkHitActor(AActor *HitActor);
-    virtual void VirtualSlot73();
-    virtual void VirtualSlot74();
+    virtual void PlayAnim();
+    virtual void PlayAnimAfter();
     virtual void VirtualSlot75();
     virtual void VirtualSlot76();
     virtual void VirtualSlot77();
@@ -958,10 +958,10 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
-    virtual void VirtualSlot78();
+    virtual void physWalking();
     virtual void startNewPhysics(FLOAT DeltaTime, INT Iterations);
     virtual void physicsRotation(FLOAT DeltaTime, const FVector &OldVelocity);
-    virtual void VirtualSlot81();
+    virtual void Crouch();
     virtual void VirtualSlot82();
     virtual void VirtualSlot83();
 
@@ -1239,10 +1239,10 @@ public:
 class AController : public AActor {
 public:
     UBOOL eventNotifyHitWall(FVector HitNormal, AActor *HitActor);
-    virtual void VirtualSlot78();
+    virtual void CheckHearSound();
     virtual AActor *GetViewTarget();                // name invented
-    virtual void VirtualSlot80();
-    virtual void VirtualSlot81();
+    virtual void IsLocalPlayerController();
+    virtual void WantsLedgeCheck();
     virtual void VirtualSlot82();
 
     FName PreviousState;
@@ -1499,9 +1499,9 @@ private:
 
 class UPrimitive : public UObject {
 public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
+    virtual void PointCheck();
+    virtual void LineCheck();
+    virtual void GetRenderBoundingBox();
     virtual FSphere GetRenderBoundingSphere(const AActor *Owner);
 };
 
@@ -1537,8 +1537,8 @@ public:
 class UPackageMap : public UObject {
 public:
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
+    virtual void SerializeObject();
+    virtual void SerializeName();
     virtual INT ObjectToIndex(UObject *Object);
 };
 
@@ -1563,7 +1563,7 @@ enum EChannelType { CHTYPE_None, CHTYPE_Control, CHTYPE_Actor };
 class UChannel : public UObject {
 public:
     virtual void Init(UNetConnection *InConnection, INT InChannelIndex, UBOOL InOpenedLocally);
-    virtual void VirtualSlot23();
+    virtual void SetClosingFlag();
     virtual void Close();
     UBOOL IsNetReady(UBOOL Saturate);
 
@@ -1592,10 +1592,10 @@ public:
 class UNetDriver : public UObject {
 public:
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
+    virtual void LowLevelDestroy();
+    virtual void LowLevelGetNetworkNumber();
+    virtual void InitConnect();
+    virtual void InitListen();
     virtual void TickFlush();
     virtual void TickDispatch(FLOAT DeltaTime);
 
@@ -1656,24 +1656,24 @@ public:
 
 class UEngine : public UObject {
 public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
+    virtual void Tick();
+    virtual void Init();
+    virtual void BrowseInitialMap();
+    virtual void Exit();
     virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
+    virtual void Flush();
+    virtual void UpdateGamma();
+    virtual void RestoreGamma();
+    virtual void Key();
+    virtual void InputEvent();
+    virtual void Draw();
+    virtual void MouseDelta();
     virtual void VirtualSlot34();
     virtual void VirtualSlot35();
     virtual void VirtualSlot36();
     virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
+    virtual void SetClientTravel();
+    virtual void ChallengeResponse();
     virtual FLOAT GetMaxTickRate();
 
     BYTE  unk_28[0x94 - 0x28];

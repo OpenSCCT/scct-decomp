@@ -27,7 +27,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
 
         INT HubLevel = GLevel ? GLevel->GetLevelInfo()->HubStackLevel : 0;
         if (Audio)
-            Audio->VirtualSlot50();
+            Audio->CleanUp();
 
         UPackageMap *PackageMap = 0;
         if (Pending)
@@ -115,7 +115,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
         }
 
         if (Audio)
-            Audio->VirtualSlot50();
+            Audio->CleanUp();
 
         // Load the new level.
         GLevel = LoadObject<ULevel>(0, NAME_None, NAME_None, NAME_MyLevel, *URL.Map, 1, 0);
@@ -518,7 +518,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
                 GLevel->NetDriver->ConnectionTimeout = 15;
         }
         if (Audio)
-            Audio->VirtualSlot68();
+            Audio->Mute();
         unk_94 = 0;
         GTravelStartTime = 0.0;
         if (Client && Client->Viewports.Num())

@@ -48,23 +48,23 @@ public:
 class UObject : public FUnknown {
 public:
     virtual ~UObject();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
+    virtual void ProcessEvent();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
     virtual void Destroy();
-    virtual void VirtualSlot10();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
 
     INT          Index;
@@ -72,7 +72,7 @@ public:
     FStateFrame *StateFrame;
     BYTE         unk_10[0xc];
     DWORD        ObjectFlags;
-    BYTE         unk_20[0x4];
+    BYTE         Name[0x4];
     UClass      *Class;
 };
 
@@ -110,38 +110,38 @@ public:
 class UGUIComponent : public UGUI {
 public:
     virtual ~UGUIComponent();
-    virtual void  VirtualSlot22();
-    virtual void  VirtualSlot23();
-    virtual void  VirtualSlot24();
-    virtual void  VirtualSlot25();
+    virtual void  PreDraw();
+    virtual void  Draw();
+    virtual void  PerformHitTest();
+    virtual void  UpdateBounds();
     virtual FLOAT ActualWidth();
     virtual FLOAT ActualHeight();
     virtual FLOAT ActualLeft();
     virtual FLOAT ActualTop();
-    virtual void  VirtualSlot30();
-    virtual void  VirtualSlot31();
-    virtual void  VirtualSlot32();
+    virtual void  SaveCanvasState();
+    virtual void  RestoreCanvasState();
+    virtual void  UnderCursor();
     virtual void  VirtualSlot33();
-    virtual void  VirtualSlot34();
-    virtual void  VirtualSlot35();
+    virtual void  MousePressed();
+    virtual void  MouseReleased();
     virtual void  VirtualSlot36();
-    virtual void  VirtualSlot37();
-    virtual void  VirtualSlot38();
-    virtual void  VirtualSlot39();
-    virtual void  VirtualSlot40();
-    virtual void  VirtualSlot41();
-    virtual void  VirtualSlot42();
-    virtual void  VirtualSlot43();
+    virtual void  NativeKeyType();
+    virtual void  NativeKeyEvent();
+    virtual void  SetDims();
+    virtual void  CloneDims();
+    virtual void  SpecialHit();
+    virtual void  NativeInvalidate();
+    virtual void  MyTextLength();
 
     UGUIComponent *MenuOwner;
     BYTE           unk_30[0x4];
-    FString        unk_34;
-    FString        unk_40;
+    FString        IniDefault;
+    FString        StyleName;
     BYTE           unk_4c[0x10];
     BITFIELD       bBoundToParent : 1;
     BITFIELD       bScaleToParent : 1;
-    BYTE           unk_60[0x4];
-    FString        unk_64;
+    BYTE           FocusInstead[0x4];
+    FString        Hint;
     FLOAT          WinTop;
     FLOAT          WinLeft;
     FLOAT          WinWidth;

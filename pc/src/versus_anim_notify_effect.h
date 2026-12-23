@@ -76,7 +76,7 @@ class UClass;
 
 class UObject {
 public:
-    virtual void VirtualSlot0();
+    virtual void QueryInterface();
 
     BYTE unk_4[0x24 - 0x4];
     UClass *Class;                                          // 0x24

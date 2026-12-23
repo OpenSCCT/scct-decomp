@@ -39,23 +39,23 @@ public:
 class UObject : public FUnknown {
 public:
     virtual ~UObject();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
+    virtual void ProcessEvent();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
     virtual void Destroy();
-    virtual void VirtualSlot10();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
 
     INT     Index;
@@ -101,31 +101,31 @@ class AActor : public UObject {
 public:
     virtual ~AActor();
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void GetOptimizedRepList();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
     virtual void VirtualSlot26();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
+    virtual void Tick();
     virtual void VirtualSlot30();
     virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
+    virtual void PreRaytrace();
+    virtual void PostRaytrace();
     virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
+    virtual void PreNetReceive();
+    virtual void PostNetReceive();
     virtual void VirtualSlot37();
     virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
+    virtual void ShouldTickInEntry();
     virtual void VirtualSlot40();
     virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
+    virtual void PostScriptDestroyed();
+    virtual void ShouldTrace();
+    virtual void GetPrimitive();
     virtual void VirtualSlot45();
     virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
+    virtual void SetBase();
     virtual void VirtualSlot48();
     virtual void VirtualSlot49();
     virtual void VirtualSlot50();
@@ -135,26 +135,26 @@ public:
     virtual void VirtualSlot54();
     virtual void VirtualSlot55();
     virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
+    virtual void IsNetRelevantFor();
     virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
+    virtual void SetZone();
+    virtual void SetVolumes();
     virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
-    virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
-    virtual void VirtualSlot68();
-    virtual void VirtualSlot69();
+    virtual void PostBeginPlay();
+    virtual void setPhysics();
+    virtual void performPhysics();
+    virtual void BoundProjectileVelocity();
+    virtual void processHitWall();
+    virtual void processLanded();
+    virtual void physFalling();
+    virtual void FindSlopeRotation();
     virtual void VirtualSlot70();
-    virtual void VirtualSlot71();
+    virtual void stepUp();
     virtual void VirtualSlot72();
-    virtual void VirtualSlot73();
-    virtual void VirtualSlot74();
+    virtual void PlayAnim();
+    virtual void PlayAnimAfter();
     virtual void VirtualSlot75();
-    virtual void VirtualSlot76();
+    virtual void EndRootMotion();
     virtual void VirtualSlot77();
 
     BYTE     unk_28[0x58];
@@ -164,7 +164,7 @@ public:
     BITFIELD unk_2f0_0 : 14;    // +0x2f0
     BITFIELD bBlockActors : 1;  // 0x4000
     BITFIELD bBlockPlayers : 1; // 0x8000
-    BITFIELD unk_2f0_16 : 1;    // 0x10000
+    BITFIELD bTryToMoveEncroachedActor : 1;  // 0x10000
     BITFIELD bProjTarget : 1;   // 0x20000
     BITFIELD unk_2f0_18 : 14;
     DWORD    unk_2f4;

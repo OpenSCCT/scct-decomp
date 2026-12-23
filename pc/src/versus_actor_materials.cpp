@@ -10,14 +10,14 @@ enum EDrawType {
 
 class UMaterial : public UObject {
 public:
-    virtual void VirtualSlot22();
+    virtual void CheckCircularReferences();
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
+    virtual void MaterialUSize();
+    virtual void MaterialVSize();
     virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
+    virtual void IsTransparent();
     virtual void VirtualSlot30();
     virtual void VirtualSlot31();
     virtual UBOOL VirtualSlot32();

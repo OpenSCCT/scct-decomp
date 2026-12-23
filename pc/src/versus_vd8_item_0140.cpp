@@ -132,7 +132,7 @@ public:
     INT ImageWidth;             // 0x1c0
     INT ImageHeight;            // 0x1c4
     BITFIELD bCheckBox : 1;     // 0x1c8 bit 0 (0x01)
-    BITFIELD unk_1c8_1 : 1;     // 0x1c8 bit 1 (0x02)
+    BITFIELD bPassCode : 1;     // 0x1c8 bit 1 (0x02)
     BITFIELD bClientBound : 1;  // 0x1c8 bit 2 (0x04)
     BITFIELD bChecked : 1;      // 0x1c8 bit 3 (0x08)
 };

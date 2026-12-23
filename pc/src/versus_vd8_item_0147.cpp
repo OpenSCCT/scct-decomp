@@ -100,7 +100,7 @@ public:
     BYTE    unk_2c[0x10];
     FLOAT   CurX;           // 0x3c
     FLOAT   CurY;           // 0x40
-    BYTE    unk_44[0x4];
+    BYTE    Z[0x4];
     BYTE    Style;          // 0x48
     BYTE    unk_49[0x7];
     FColor  Color;          // 0x50
@@ -118,7 +118,7 @@ class UGUI : public UObject {
 public:
     virtual ~UGUI();
 
-    BYTE unk_28[0x4];
+    BYTE Controller[0x4];
 };
 
 struct UGUIFont_eventGetFont_Parms {
@@ -153,7 +153,7 @@ class UGUIStyles : public UGUI {
 public:
     virtual ~UGUIStyles();
 
-    BYTE       unk_2c[0xc];
+    BYTE       KeyName[0xc];
     BYTE       RStyles[6];      // 0x38
     BYTE       unk_3e[0x1e];
     FColor     FontColors[6];   // 0x5c
@@ -195,13 +195,13 @@ public:
     virtual void VirtualSlot42();
     virtual void VirtualSlot43();
 
-    BYTE        unk_2c[0x4];
+    BYTE        MenuOwner[0x4];
     BYTE        MenuState;      // 0x30
     BYTE        unk_31[0x3];
-    FString     unk_34;
-    FString     unk_40;
+    FString     IniDefault;
+    FString     StyleName;
     BYTE        unk_4c[0x18];
-    FString     unk_64;
+    FString     Hint;
     BYTE        unk_70[0x2c];
     UGUIStyles *Style;          // 0x9c
     BYTE        unk_a0[0xf0];

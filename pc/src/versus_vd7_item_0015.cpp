@@ -30,23 +30,23 @@ public:
 class UObject : public FUnknown {
 public:
     virtual ~UObject();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
+    virtual void ProcessEvent();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
     virtual void Destroy();
-    virtual void VirtualSlot10();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
 
     INT           Index;
@@ -54,30 +54,30 @@ public:
     FStateFrame  *StateFrame;
     BYTE          unk_10[0xc];
     DWORD         ObjectFlags;
-    BYTE          unk_20[0x4];
+    BYTE          Name[0x4];
     UClass       *Class;
 };
 
 class USubsystem : public UObject {
 public:
     virtual ~USubsystem();
-    virtual void VirtualSlot22();
+    virtual void Tick();
 };
 
 class UAudioSubsystem : public USubsystem {
 public:
     virtual ~UAudioSubsystem();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
+    virtual void Init();
+    virtual void SetViewport();
     virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
+    virtual void RegisterSound();
+    virtual void UnregisterSound();
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();
     virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
+    virtual void PlayMusic();
+    virtual void StopMusic();
+    virtual void StopAllMusic();
     virtual void VirtualSlot34();
     virtual void VirtualSlot35();
     virtual void VirtualSlot36();
@@ -92,9 +92,9 @@ public:
     virtual void VirtualSlot45();
     virtual void VirtualSlot46();
     virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
+    virtual void NoteDestroy();
     virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
+    virtual void CleanUp();
     virtual void VirtualSlot51();
     virtual void VirtualSlot52();
     virtual void VirtualSlot53();

@@ -153,49 +153,49 @@ public:
 class AActor : public UObject
 {
 public:
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
+    virtual void Destroy();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void GetOptimizedRepList();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
     virtual void VirtualSlot26();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
+    virtual void Tick();
     virtual void VirtualSlot30();
     virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
+    virtual void PreRaytrace();
+    virtual void PostRaytrace();
     virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
+    virtual void PreNetReceive();
+    virtual void PostNetReceive();
     virtual void VirtualSlot37();
     virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
+    virtual void ShouldTickInEntry();
     virtual void VirtualSlot40();
     virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
+    virtual void PostScriptDestroyed();
+    virtual void ShouldTrace();
+    virtual void GetPrimitive();
     virtual void VirtualSlot45();
     virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
+    virtual void SetBase();
     virtual void VirtualSlot48();
     virtual void VirtualSlot49();
     virtual void VirtualSlot50();
@@ -205,17 +205,17 @@ public:
     virtual void VirtualSlot54();
     virtual void VirtualSlot55();
     virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
+    virtual void IsNetRelevantFor();
     virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
+    virtual void SetZone();
+    virtual void SetVolumes();
     virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
+    virtual void PostBeginPlay();
+    virtual void setPhysics();
     virtual void performPhysics(FLOAT DeltaSeconds);                                       // slot 64 (+0x100)
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
+    virtual void BoundProjectileVelocity();
+    virtual void processHitWall();
+    virtual void processLanded();
     virtual void physFalling(FLOAT DeltaTime, INT Iterations);                             // slot 68 (+0x110)
     virtual FRotator FindSlopeRotation(const FVector &FloorNormal, FRotator &NewRotation); // slot 69 (+0x114)
 
@@ -225,15 +225,15 @@ public:
     FLOAT       LastRenderTime;        // +0x1c0
     BYTE        unk_1c4[0x280 - 0x1c4];
     FRotator    RotationRate;          // +0x280
-    BYTE        unk_28c[0x298 - 0x28c];
+    BYTE        DesiredRotation[0x298 - 0x28c];
     AActor     *PendingTouch;          // +0x298
     BYTE        unk_29c[0x2d8 - 0x29c];
     BYTE        Physics;               // +0x2d8
     BYTE        unk_2d9[0x2ec - 0x2d9];
     BITFIELD    unk_2ec_0 : 2;         // +0x2ec
-    BITFIELD    unk_2ec_2 : 1;         // +0x2ec bit 2 (0x4)
+    BITFIELD    bNetDirty : 1;         // +0x2ec bit 2 (0x4)
     BITFIELD    unk_2ec_3 : 6;
-    BITFIELD    unk_2ec_9 : 1;         // +0x2ec bit 9 (0x200)
+    BITFIELD    bOnlyDirtyReplication : 1;  // +0x2ec bit 9 (0x200)
     BITFIELD    unk_2ec_10 : 22;
     BITFIELD    unk_2f0_0 : 27;        // +0x2f0
     BITFIELD    bFixedRotationDir : 1; // +0x2f0 bit 27 (0x08000000)
@@ -261,7 +261,7 @@ class AMover : public AActor
 public:
     BYTE     unk_2f8[0x4e4 - 0x2f8];
     BITFIELD unk_4e4_0 : 15; // +0x4e4
-    BITFIELD unk_4e4_15 : 1; // +0x4e4 bit 15 (0x8000)
+    BITFIELD bNoAIRelevance : 1; // +0x4e4 bit 15 (0x8000)
     BITFIELD unk_4e4_16 : 16;
 
     virtual void performPhysics(FLOAT DeltaSeconds);
@@ -307,12 +307,12 @@ void AMover::performPhysics(FLOAT DeltaSeconds)
         break;
     }
 
-    if (unk_2ec_9 && Physics != PHYS_Rotating && Physics != PHYS_MovingBrush && Physics != PHYS_None)
-        unk_2ec_2 = 1;
+    if (bOnlyDirtyReplication && Physics != PHYS_Rotating && Physics != PHYS_MovingBrush && Physics != PHYS_None)
+        bNetDirty = 1;
 
     if (!RotationRate.IsZero() && !bInterpolating)
     {
-        if (Physics != PHYS_Rotating || !unk_4e4_15 || Level->TimeSeconds - LastRenderTime < 2.f)
+        if (Physics != PHYS_Rotating || !bNoAIRelevance || Level->TimeSeconds - LastRenderTime < 2.f)
             physicsRotation(DeltaSeconds);
     }
 

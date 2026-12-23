@@ -102,10 +102,10 @@ public:
     BYTE                    unk_108[0x1a4 - 0x108];
     UnkType_10abd0e0_List  *unk_1a4;
     BYTE                    unk_1a8[0x35c - 0x1a8];
-    FLOAT                   unk_35c;
-    FLOAT                   unk_360;
-    BYTE                    unk_364[0x368 - 0x364];
-    INT                     unk_368;
+    FLOAT                   fDetectionDistance;
+    FLOAT                   fDemiAngle;
+    BYTE                    fDateActivation[0x368 - 0x364];
+    INT                     StateOfDetect;
 
     void execCheckForPawn(FFrame &Stack, void *const Result);
 };
@@ -132,22 +132,22 @@ void ASGadHeartBeatSensor::execCheckForPawn(FFrame &Stack, void *const Result)
     Stack.Code++;
 
     if (unk_104 && unk_104->unk_a90 == this && unk_104->unk_ab4) {
-        unk_368 = 0;
+        StateOfDetect = 0;
         for (INT i = 0; i < unk_1a4->unk_5c.Num(); i++) {
             UnkType_10abd0e0_Actor *Other = unk_1a4->unk_5c(i);
             if (Other && Other != unk_104) {
-                if ((Other->unk_80 - unk_104->unk_80).SizeSquared() < Square(unk_35c)
+                if ((Other->unk_80 - unk_104->unk_80).SizeSquared() < Square(fDetectionDistance)
                     && ((Other->unk_80 - unk_104->unk_80).SafeNormalInPlace()
-                        | unk_104->unk_38c->unk_e0.Vector()) > unk_360) {
-                    unk_368 = 1;
+                        | unk_104->unk_38c->unk_e0.Vector()) > fDemiAngle) {
+                    StateOfDetect = 1;
                     Other->unk_af4_1 = 1;
                 } else {
                     Other->unk_af4_1 = 0;
                 }
             }
         }
-        if (unk_368 != 1)
-            unk_368 = 2;
+        if (StateOfDetect != 1)
+            StateOfDetect = 2;
         *(DWORD *)Result = 1;
     }
 }

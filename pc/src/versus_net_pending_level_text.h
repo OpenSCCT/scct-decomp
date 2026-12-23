@@ -139,15 +139,15 @@ class UFunction;
 // The root of the object classes: 0x28 bytes, 22 virtual functions.
 class UObject {
 public:
-    virtual void VirtualSlot00(); virtual void VirtualSlot01(); virtual void VirtualSlot02();
+    virtual void VirtualSlot00(); virtual void AddRef(); virtual void Release();
     virtual ~UObject();             // +0x0c
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result = 0);  // +0x10
-    virtual void VirtualSlot05(); virtual void VirtualSlot06(); virtual void VirtualSlot07();
-    virtual void VirtualSlot08(); virtual void VirtualSlot09(); virtual void VirtualSlot10();
-    virtual void VirtualSlot11(); virtual void VirtualSlot12(); virtual void VirtualSlot13();
-    virtual void VirtualSlot14(); virtual void VirtualSlot15(); virtual void VirtualSlot16();
-    virtual void VirtualSlot17(); virtual void VirtualSlot18(); virtual void VirtualSlot19();
-    virtual void VirtualSlot20(); virtual void VirtualSlot21();
+    virtual void ProcessDelegate(); virtual void ProcessState(); virtual void ProcessRemoteFunction();
+    virtual void PostLoad(); virtual void Destroy(); virtual void Serialize();
+    virtual void VirtualSlot11(); virtual void GotoState(); virtual void GotoLabel();
+    virtual void InitExecution(); virtual void ShutdownAfterError(); virtual void PostEditChange();
+    virtual void CallFunction(); virtual void ScriptConsoleExec(); virtual void Register();
+    virtual void LanguageChange(); virtual void VirtualSlot21();
 
     BYTE    unk_4[0x20 - 0x4];
     FName   Name;                   // +0x20
@@ -253,8 +253,8 @@ enum EConnectionState { USOCK_Invalid, USOCK_Closed, USOCK_Pending, USOCK_Open }
 // Engine.NetConnection.
 class UNetConnection : public UObject, public FOutputDevice {
 public:
-    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
-    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
+    virtual void ReadInput(); virtual void VirtualSlot23(); virtual void LowLevelGetRemoteAddress();
+    virtual void LowLevelSend(); virtual void InitOut(); virtual void SendAck();
     virtual void FlushNet();        // +0x70
 
     BYTE             unk_2c[0x44 - 0x2c];
@@ -279,14 +279,14 @@ public:
 // Engine.Engine. The slot names follow what the callers do with them.
 class UEngine : public UObject {
 public:
-    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
-    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
-    virtual void VirtualSlot28(); virtual void VirtualSlot29(); virtual void VirtualSlot30();
-    virtual void VirtualSlot31(); virtual void VirtualSlot32(); virtual void VirtualSlot33();
+    virtual void Tick(); virtual void Init(); virtual void BrowseInitialMap();
+    virtual void Exit(); virtual void VirtualSlot26(); virtual void Flush();
+    virtual void UpdateGamma(); virtual void RestoreGamma(); virtual void Key();
+    virtual void InputEvent(); virtual void Draw(); virtual void MouseDelta();
     virtual void VirtualSlot34(); virtual void VirtualSlot35(); virtual void VirtualSlot36();
-    virtual void VirtualSlot37(); virtual void VirtualSlot38();
+    virtual void VirtualSlot37(); virtual void SetClientTravel();
     virtual INT ChallengeResponse(INT Challenge);   // +0x9c
-    virtual void VirtualSlot40();
+    virtual void GetMaxTickRate();
     virtual void SetProgress(const TCHAR *Title, const TCHAR *Text, FLOAT Seconds);     // +0xa4
 };
 

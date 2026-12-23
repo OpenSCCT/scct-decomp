@@ -34,26 +34,26 @@ class USound;
 class UObject {
 public:
     virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
+    virtual void AddRef();
+    virtual void Release();
     virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
+    virtual void ProcessEvent();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
+    virtual void Destroy();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
+    virtual void CallFunction();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
 
     BYTE unk_4[0x28 - 0x4];
@@ -62,9 +62,9 @@ public:
 // Engine.Primitive; only the slot used here is named.
 class UPrimitive : public UObject {
 public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
+    virtual void PointCheck();
+    virtual void LineCheck();
+    virtual void GetRenderBoundingBox();
     virtual FSphere GetRenderBoundingSphere(const AActor *Owner);
 };
 
@@ -92,38 +92,38 @@ public:
     }
 
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void GetOptimizedRepList();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
+    virtual void IsBlockedBy();
+    virtual void GetNetPriority();
+    virtual void WorldLightRadius();
+    virtual void Tick();
+    virtual void PostEditMove();
     virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
+    virtual void PreRaytrace();
+    virtual void PostRaytrace();
     virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
+    virtual void PreNetReceive();
+    virtual void PostNetReceive();
+    virtual void MoveTo();
+    virtual void GetSkin();
     virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
+    virtual void ToLocal();
+    virtual void ToWorld();
+    virtual void PostScriptDestroyed();
+    virtual void ShouldTrace();
     virtual UPrimitive *GetPrimitive();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
+    virtual void IsOverlapping();
+    virtual void NotifyBump();
+    virtual void SetBase();
     virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
+    virtual void UpdateAnimation();
+    virtual void FinishAnim();
+    virtual void AnimationFinished();
+    virtual void CheckOwnerUpdated();
+    virtual void TickAuthoritative();
+    virtual void TickSimulated();
     virtual void VirtualSlot55();
     virtual void VirtualSlot56();
     virtual UBOOL IsNetRelevantFor(APlayerController *RealViewer, AActor *Viewer,

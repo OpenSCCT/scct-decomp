@@ -21,8 +21,8 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const {
 
 class AController : public AActor {
 public:
-    virtual void VirtualSlot78();
-    virtual void VirtualSlot79();
+    virtual void CheckHearSound();
+    virtual void GetViewTarget();
     virtual UBOOL UsesViewport();   // +0x140, PlayerController implementation at 0xefa90.
 };
 

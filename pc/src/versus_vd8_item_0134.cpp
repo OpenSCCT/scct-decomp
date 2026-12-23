@@ -218,7 +218,7 @@ public:
     BITFIELD AltPressed : 1;   // +0xcdc bit 1
     BITFIELD CtrlPressed : 1;  // +0xcdc bit 2
     FLOAT DblClickWindow;      // +0xce0
-    BYTE unk_ce4[0x04];
+    BYTE LastClickTime[0x04];
     INT LastClickX;            // +0xce8
     INT LastClickY;            // +0xcec
     BYTE unk_cf0[0x4c];
@@ -397,10 +397,10 @@ public:
     BYTE unk_118[0x18];
     FScriptDelegate __OnClick__Delegate;              // +0x130
     FScriptDelegate __OnDblClick__Delegate;           // +0x138
-    BYTE unk_140[0x08];
+    BYTE __OnRightClick__Delegate[0x08];
     FScriptDelegate __OnMousePressed__Delegate;       // +0x148
     FScriptDelegate __OnMouseRelease__Delegate;       // +0x150
-    BYTE unk_158[0x08];
+    BYTE __OnChange__Delegate[0x08];
     FScriptDelegate __OnKeyType__Delegate;            // +0x160
     FScriptDelegate __OnKeyEvent__Delegate;           // +0x168
     FScriptDelegate __OnCapturedMouseMove__Delegate;  // +0x170

@@ -99,26 +99,26 @@ public:
 class UObject {
 public:
     virtual ~UObject();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
+    virtual void AddRef();
+    virtual void Release();
     virtual void VirtualSlot3();
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result = 0);
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
     virtual UBOOL ProcessRemoteFunction(UFunction *Function, void *Parms, FFrame *Stack);
-    virtual void VirtualSlot8();
+    virtual void PostLoad();
     virtual void Destroy();
-    virtual void VirtualSlot10();
+    virtual void Serialize();
     virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
+    virtual void CallFunction();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
     virtual void VirtualSlot21();
 
     INT     Index;
@@ -130,9 +130,9 @@ public:
 
 class UField : public UObject {
 public:
-    virtual void VirtualSlot22();
+    virtual void AddCppProperty();
     virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
+    virtual void Bind();
     virtual UClass *GetOwnerClass();
     virtual INT GetPropertiesSize();
 
@@ -144,10 +144,10 @@ enum { CPF_Param = 0x80, CPF_ReturnParam = 0x400 };
 
 class UProperty : public UField {
 public:
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
+    virtual void CleanupDestroyed();
+    virtual void Link();
     virtual UBOOL Identical(const void *A, const void *B) const;
-    virtual void VirtualSlot30();
+    virtual void SerializeItem();
     virtual void NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Data) const;
 
     BYTE  unk_30[0x34 - 0x30];
@@ -293,12 +293,12 @@ public:
 class UPackageMap : public UObject {
 public:
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
+    virtual void SerializeObject();
+    virtual void SerializeName();
     virtual INT ObjectToIndex(UObject *Object);
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
+    virtual void PairToObject();
+    virtual void AddLinker();
+    virtual void Compute();
     virtual void VirtualSlot29();
     virtual FClassNetCache *GetClassNetCache(UClass *Class);
 };

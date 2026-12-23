@@ -167,12 +167,12 @@ __declspec(noinline) FClassObjectIterator &FClassObjectIterator::First()
 // Core.Factory: 0x68 bytes, 25 virtual functions.
 class UFactory : public UObject {
 public:
-    virtual void VirtualSlot4(); virtual void VirtualSlot5(); virtual void VirtualSlot6();
-    virtual void VirtualSlot7(); virtual void VirtualSlot8(); virtual void VirtualSlot9();
-    virtual void VirtualSlot10(); virtual void VirtualSlot11(); virtual void VirtualSlot12();
-    virtual void VirtualSlot13(); virtual void VirtualSlot14(); virtual void VirtualSlot15();
-    virtual void VirtualSlot16(); virtual void VirtualSlot17(); virtual void VirtualSlot18();
-    virtual void VirtualSlot19(); virtual void VirtualSlot20(); virtual void VirtualSlot21();
+    virtual void ProcessEvent(); virtual void ProcessDelegate(); virtual void ProcessState();
+    virtual void ProcessRemoteFunction(); virtual void PostLoad(); virtual void Destroy();
+    virtual void Serialize(); virtual void VirtualSlot11(); virtual void GotoState();
+    virtual void GotoLabel(); virtual void InitExecution(); virtual void ShutdownAfterError();
+    virtual void PostEditChange(); virtual void VirtualSlot17(); virtual void ScriptConsoleExec();
+    virtual void Register(); virtual void LanguageChange(); virtual void VirtualSlot21();
     virtual UObject *FactoryCreateText(ULevel *InLevel, UClass *Class, UObject *InOuter,
         FName InName, DWORD InFlags, UObject *Context, const TCHAR *Type, const TCHAR *&Buffer,
         const TCHAR *BufferEnd, FFeedbackContext *Warn);

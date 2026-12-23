@@ -84,28 +84,28 @@ class UFunction;
 
 class UObject {
 public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
     virtual void VirtualSlot3();
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result);
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
+    virtual void ProcessDelegate();
+    virtual void ProcessState();
+    virtual void ProcessRemoteFunction();
+    virtual void PostLoad();
+    virtual void Destroy();
+    virtual void Serialize();
+    virtual void IsPendingKill();
+    virtual void GotoState();
+    virtual void GotoLabel();
+    virtual void InitExecution();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
+    virtual void CallFunction();
+    virtual void ScriptConsoleExec();
+    virtual void Register();
+    virtual void LanguageChange();
+    virtual void NetDirty();
 
     BYTE         unk_4[0xc - 0x4];
     FStateFrame *StateFrame;                // +0x0c, set while the object runs state code

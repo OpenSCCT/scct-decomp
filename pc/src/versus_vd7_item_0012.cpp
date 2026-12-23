@@ -104,11 +104,11 @@ public:
     virtual void Slot02();
     virtual void Slot03();
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *UnusedResult = 0); // +0x10
-    virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
-    virtual void Slot08(); virtual void Slot09(); virtual void Slot10(); virtual void Slot11();
-    virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15();
-    virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19();
-    virtual void Slot20();
+    virtual void ProcessDelegate(); virtual void ProcessState(); virtual void ProcessRemoteFunction();
+    virtual void PostLoad(); virtual void Destroy(); virtual void Serialize(); virtual void Slot11();
+    virtual void GotoState(); virtual void GotoLabel(); virtual void InitExecution(); virtual void ShutdownAfterError();
+    virtual void PostEditChange(); virtual void Slot17(); virtual void ScriptConsoleExec(); virtual void Register();
+    virtual void LanguageChange();
     virtual void NetDirty(UProperty *Property); // +0x54
 
     BYTE unk_04[0x20];
@@ -132,8 +132,8 @@ template <class T> inline T *Cast(UObject *Src)
 
 class UPrimitive : public UObject {
 public:
-    virtual void Slot22();
-    virtual void Slot23();
+    virtual void PointCheck();
+    virtual void LineCheck();
     virtual FRainBounds GetRainBounds(AActor *Owner); // slot 24
 };
 
@@ -218,21 +218,21 @@ public:
 
 class AActor : public UObject {
 public:
-    virtual void Slot22(); virtual void Slot23(); virtual void Slot24(); virtual void Slot25();
-    virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Slot29();
-    virtual void Slot30(); virtual void Slot31(); virtual void Slot32(); virtual void Slot33();
-    virtual void Slot34(); virtual void Slot35(); virtual void Slot36(); virtual void Slot37();
-    virtual void Slot38(); virtual void Slot39(); virtual void Slot40(); virtual void Slot41();
-    virtual void Slot42(); virtual void Slot43();
+    virtual void Slot22(); virtual void GetOptimizedRepList(); virtual void Slot24(); virtual void Slot25();
+    virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Tick();
+    virtual void Slot30(); virtual void Slot31(); virtual void PreRaytrace(); virtual void PostRaytrace();
+    virtual void Slot34(); virtual void PreNetReceive(); virtual void PostNetReceive(); virtual void Slot37();
+    virtual void Slot38(); virtual void ShouldTickInEntry(); virtual void Slot40(); virtual void Slot41();
+    virtual void PostScriptDestroyed(); virtual void ShouldTrace();
     virtual UPrimitive *GetPrimitive(); // slot 44 (+0xb0)
-    virtual void Slot45(); virtual void Slot46(); virtual void Slot47(); virtual void Slot48();
+    virtual void Slot45(); virtual void Slot46(); virtual void SetBase(); virtual void Slot48();
     virtual void Slot49(); virtual void Slot50(); virtual void Slot51(); virtual void Slot52();
     virtual void Slot53(); virtual void Slot54(); virtual void Slot55(); virtual void Slot56();
-    virtual void Slot57(); virtual void Slot58(); virtual void Slot59(); virtual void Slot60();
-    virtual void Slot61(); virtual void Slot62(); virtual void Slot63(); virtual void Slot64();
-    virtual void Slot65(); virtual void Slot66(); virtual void Slot67(); virtual void Slot68();
-    virtual void Slot69(); virtual void Slot70(); virtual void Slot71(); virtual void Slot72();
-    virtual void Slot73(); virtual void Slot74(); virtual void Slot75(); virtual void Slot76();
+    virtual void IsNetRelevantFor(); virtual void Slot58(); virtual void SetZone(); virtual void SetVolumes();
+    virtual void Slot61(); virtual void PostBeginPlay(); virtual void setPhysics(); virtual void performPhysics();
+    virtual void BoundProjectileVelocity(); virtual void processHitWall(); virtual void processLanded(); virtual void physFalling();
+    virtual void FindSlopeRotation(); virtual void Slot70(); virtual void stepUp(); virtual void Slot72();
+    virtual void PlayAnim(); virtual void PlayAnimAfter(); virtual void Slot75(); virtual void EndRootMotion();
     virtual void Slot77();
 
     BYTE unk_28[0x58];

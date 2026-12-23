@@ -69,11 +69,11 @@ class UObject
 public:
     virtual ~UObject();
     // Slots 1-24 are not used here.
-    virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20();
-    virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30();
-    virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40();
-    virtual void v44(); virtual void v48(); virtual void v4c(); virtual void v50();
+    virtual void v04(); virtual void v08(); virtual void v0c(); virtual void ProcessEvent();
+    virtual void ProcessDelegate(); virtual void ProcessState(); virtual void ProcessRemoteFunction(); virtual void PostLoad();
+    virtual void Destroy(); virtual void v28(); virtual void v2c(); virtual void GotoState();
+    virtual void GotoLabel(); virtual void InitExecution(); virtual void ShutdownAfterError(); virtual void PostEditChange();
+    virtual void v44(); virtual void ScriptConsoleExec(); virtual void Register(); virtual void LanguageChange();
     virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60();
     virtual UClass *GetOwnerClass();              // slot 0x64 (UField::GetOwnerClass, by use)
     virtual void v68();

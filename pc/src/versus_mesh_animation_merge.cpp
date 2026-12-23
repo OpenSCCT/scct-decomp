@@ -199,11 +199,11 @@ class UMeshInstance : public UObject {
 public:
     static UClass PrivateStaticClass;
 
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void PointCheck();
+    virtual void LineCheck();
     virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
+    virtual void GetRenderBoundingSphere();
+    virtual void GetCollisionBoundingBox();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();
@@ -237,11 +237,11 @@ public:
 
 class UMesh : public UObject {
 public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
+    virtual void PointCheck();
+    virtual void LineCheck();
+    virtual void GetRenderBoundingBox();
+    virtual void GetRenderBoundingSphere();
+    virtual void GetCollisionBoundingBox();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();

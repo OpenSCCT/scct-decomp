@@ -83,7 +83,7 @@ public:
 class UCanvas : public UObject
 {
 public:
-    BYTE unk_28[0x4];
+    BYTE Font[0x4];
     FLOAT OrgX;       // 0x2c
     FLOAT OrgY;       // 0x30
     FLOAT ClipX;      // 0x34
@@ -121,7 +121,7 @@ public:
 class UGUIStyles : public UGUI
 {
 public:
-    BYTE unk_2c[0x38 - 0x2c];
+    BYTE KeyName[0x38 - 0x2c];
     BYTE RStyles[5];          // 0x38
     BYTE unk_3d[3];
     UMaterial *Images[5];     // 0x40
@@ -183,14 +183,14 @@ class UGUILabel : public UGUIComponent
 public:
     FString Caption;          // 0x190
     BYTE unk_19c[0x10];       // 0x19c
-    FString unk_1ac;          // 0x1ac
+    FString TextFont;         // 0x1ac
     BYTE unk_1b8[0xc];        // 0x1b8
 };
 
 class UGUIButton : public UGUIComponent
 {
 public:
-    BYTE unk_190[0x4];        // 0x190
+    BYTE CaptionLeft[0x4];    // 0x190
     FString Caption;          // 0x194
     BYTE unk_1a0[0x10];       // 0x1a0
 };
@@ -232,7 +232,7 @@ public:
     virtual void Draw(UCanvas *Canvas);
     virtual UGUIComponent *UnderCursor(FLOAT MouseX, FLOAT MouseY);
 
-    BYTE unk_1a0[0x4];              // 0x1a0
+    BYTE bDockPanels[0x4];          // 0x1a0
     TArray<UGUITabButton *> TabStack; // 0x1a4
     UGUITabButton *ActiveTab;       // 0x1b0
     FString BackgroundStyleName;    // 0x1b4
@@ -253,18 +253,18 @@ public:
     BYTE unk_1a8[0x4];               // 0x1a8
     FString ComponentClassName;      // 0x1ac
     FString Caption;                 // 0x1b8
-    BYTE unk_1c4[0x4];               // 0x1c4
+    BYTE LabelColor[0x4];            // 0x1c4
     FString LabelFont;               // 0x1c8
     BYTE LabelJustification;         // 0x1d4
     BYTE ComponentJustification;     // 0x1d5
     FLOAT CaptionWidth;              // 0x1d8
     FLOAT ComponentWidth;            // 0x1dc
     BITFIELD bAutoSizeCaption:1;     // 0x1e0 bit 0 (0x01)
-    BITFIELD unk_1e0_1:1;            // 0x1e0 bit 1 (0x02)
+    BITFIELD bHeightToComponent:1;   // 0x1e0 bit 1 (0x02)
     BITFIELD bFlipped:1;             // 0x1e0 bit 2 (0x04)
     BITFIELD bSquare:1;              // 0x1e0 bit 3 (0x08)
     BITFIELD bVerticalLayout:1;      // 0x1e0 bit 4 (0x10)
-    BITFIELD unk_1e0_5:1;            // 0x1e0 bit 5 (0x20)
+    BITFIELD bLabelMultiline:1;      // 0x1e0 bit 5 (0x20)
     BITFIELD bCaptionBelow:1;        // 0x1e0 bit 6 (0x40), guess
 };
 
