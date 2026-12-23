@@ -32,7 +32,6 @@ void FStats::Clear()
 #include "../core/config_cache.h"
 #include "../core/output_device.h"
 
-extern UObject* GObjTransientPkg;
 
 DOUBLE appSeconds();
 extern "C" __declspec(dllimport) void __stdcall Sleep(DWORD dwMilliseconds);
@@ -74,7 +73,7 @@ public:
 };
 
 template<class T>
-T *ConstructObject(UClass *Class, UObject *Outer = GObjTransientPkg, FName Name = NAME_None,
+T *ConstructObject(UClass *Class, UObject *Outer = UObject::GObjTransientPkg, FName Name = NAME_None,
                    DWORD Flags = 0, UObject *Template = 0, FOutputDevice *Error = GError,
                    UObject *Ptr = 0, UObject *SubobjectRoot = 0)
 {

@@ -165,15 +165,7 @@ struct FColor {
 #include "../math/core_convex_volume.h"
 #include "../object/object.h"
 
-// The same structure as in math/view_frustum.h.
-struct FViewFrustum {
-    FVector Vertices[8]; // 0x00
-    FPlane Planes[6];    // 0x60
-    FPlane Bounds;       // 0xc0
-
-    void Set(const FMatrix &Matrix);
-    UBOOL Intersects(const FViewFrustum &Other) const;
-};
+#include "../math/core_view_frustum.h"
 
 class FRenderInterface;
 class FSceneNode;
@@ -184,7 +176,7 @@ class ULevel;
 class UModel;
 class UViewport;
 struct FLevelRenderState;
-class FDynamicActor;
+struct FDynamicActor;
 
 class FRenderTransformTarget {
 public:
@@ -326,8 +318,7 @@ public:
     void SetupMatrices(FSceneNode *SceneNode);
 };
 
-class FDynamicActor {
-public:
+struct FDynamicActor {
     AActor *Actor;
     INT Revision;
     FLOAT Determinant;
@@ -476,7 +467,8 @@ struct FZoneProperties {
     BYTE unk_04[0x10 - 0x04];
 };
 
-struct FLightMap {
+class FLightMap {
+public:
     BYTE unk_00[0x08];
     INT iTexture;                 // 0x08
     BYTE unk_0c[0x24 - 0x0c];

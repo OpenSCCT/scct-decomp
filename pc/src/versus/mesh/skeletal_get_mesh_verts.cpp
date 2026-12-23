@@ -25,8 +25,7 @@ struct FSkinVertex {
 };
 typedef char FSkinVertex_size[sizeof(FSkinVertex) == 0x20 ? 1 : -1];
 
-class FStaticLODModel {
-public:
+struct FStaticLODModel {
     BYTE Unknown00[0x18];
     INT NumVerts;
     BYTE Unknown1c[0xf4];

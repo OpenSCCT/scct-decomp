@@ -18,7 +18,7 @@ void UModel::AttachProjector(INT iNode, FProjectorRenderInfo *RenderInfo, FPlane
     }
 
     FStaticProjectorInfo *Info = new(L"BSP FStaticProjectorInfo") FStaticProjectorInfo;
-    FVector Direction;
+    FVector Direction(0.f, 0.f, 0.f);
     Direction = RenderInfo->Projector->Rotation.Vector();
     FLOAT InvTraceDistance = 1.0f / RenderInfo->Projector->MaxTraceDistance;
 
@@ -60,13 +60,13 @@ void UModel::AttachProjector(INT iNode, FProjectorRenderInfo *RenderInfo, FPlane
     if (Info->BaseMaterial) {
         FVector Base = Points(Surf.pBase);
         // Declared here and set below: the order of the terms in the first product needs it.
-        FVector TextureU;
+        FVector TextureU(0.f, 0.f, 0.f);
         const FVector &AxisU = Vectors(Surf.vTextureU);
         FLOAT ScaleU = 1.0f / Info->BaseMaterial->MaterialUSize();
         TextureU = FVector(AxisU.X * ScaleU, AxisU.Y * ScaleU, AxisU.Z * ScaleU);
         const FVector &AxisV = Vectors(Surf.vTextureV);
         FLOAT ScaleV = 1.0f / Info->BaseMaterial->MaterialVSize();
-        FVector TextureV(AxisV.X * ScaleV, AxisV.Y * ScaleV, AxisV.Z * ScaleV);
+        FVector TextureV = AxisV * ScaleV;
         Info->BaseUVs.Add(Info->Vertices.Num());
         for (INT i = 0; i < Info->Vertices.Num(); i++) {
             Info->BaseUVs(i).U = (Info->Vertices(i).Position - Base) | TextureU;

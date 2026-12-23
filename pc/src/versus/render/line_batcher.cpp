@@ -19,6 +19,7 @@
 #include "../core/array_destroy.h"
 #include "../core/array_remove.h"
 #include "../core/array_add_item.h"
+#include "../object/object.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -42,7 +43,6 @@ struct FLineVertex
 
 class FVertexStream;
 class FRenderInterface;
-class UObject;
 
 // Interface reached through FRenderInterface+0x14; its calls take the outer
 // render interface as their first argument. Neutral names.
@@ -143,13 +143,12 @@ extern UClass UProxyBitmapMaterial_PrivateStaticClass;   // 0x10cc2a30
 extern UClass UFinalBlend_PrivateStaticClass;            // 0x10cc4470
 UObject *StaticConstructObject(UClass *Class, UObject *Outer, FName Name, DWORD SetFlags,
                                UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot, void *Extra);
-extern UObject *GObjTransientPkg;                        // 0x10c925b4
 template <class T> T *ConstructObject(UClass *Class, UObject *Outer = (UObject *)-1, FName Name = NAME_None,
                                       DWORD SetFlags = 0, UObject *Template = 0, FOutputDevice *Error = GError,
                                       UObject *SubobjectRoot = 0)
 {
     if (Outer == (UObject *)-1)
-        Outer = GObjTransientPkg;
+        Outer = UObject::GObjTransientPkg;
     UObject *Result = StaticConstructObject(Class, Outer, Name, SetFlags, Template, Error, SubobjectRoot, 0);
     if (Result)
         Class->ClassConstructor(Result);

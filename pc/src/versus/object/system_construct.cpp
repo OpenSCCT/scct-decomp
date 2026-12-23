@@ -31,8 +31,7 @@ void *USystem::operator new(unsigned int Size, UObject *Outer, FName Name, DWORD
 }
 
 // Scaffolding for the link, not part of the unit.
-extern UObject *GObjTransientPkg;
 USystem *Driver_cb60()
 {
-    return new (GObjTransientPkg, NAME_None, 0) USystem;
+    return new (UObject::GObjTransientPkg, NAME_None, 0) USystem;
 }

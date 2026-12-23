@@ -15,8 +15,6 @@ inline void *operator new(unsigned, void *Where) { return Where; }
 
 // Engine globals holding pointers to the default vectors copied by
 // ULodMeshInstance (names unknown).
-extern FVector *GUnnamedVector_10ccacc4;
-extern FVector *GUnnamedVector_10ccacc0;
 
 // Running counter behind MakeCacheID (a local static in the original).
 extern QWORD MakeCacheID_Counter;
@@ -43,7 +41,7 @@ class ULodMeshInstance : public UMeshInstance
 {
 public:
     ULodMeshInstance()
-        : Vector28(*GUnnamedVector_10ccacc4), Vector34(*GUnnamedVector_10ccacc0)
+        : Vector28(GMath_UnitX), Vector34(GMath_Zero)
     {
     }
     virtual ~ULodMeshInstance();
@@ -134,8 +132,8 @@ USkeletalMeshInstance::USkeletalMeshInstance()
 void Escape(void *);
 void Driver_a4dc0(void *Mem)
 {
-    Escape(&GUnnamedVector_10ccacc4);
-    Escape(&GUnnamedVector_10ccacc0);
+    Escape((void *)&GMath_UnitX);
+    Escape((void *)&GMath_Zero);
     Escape(&MakeCacheID_Counter);
     new (Mem) USkeletalMeshInstance;
 }

@@ -47,7 +47,7 @@ template<class TK, class TV> TMap<TK, TV>::~TMap()
     HashCount = 0;
 }
 
-struct FClassNetCache;
+class FClassNetCache;
 class ULinkerLoad;
 
 class UPackageMap : public UObject {

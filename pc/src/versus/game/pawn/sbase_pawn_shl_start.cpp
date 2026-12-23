@@ -1,12 +1,13 @@
 // sbase_pawn_shl_start.cpp -- finds where a pawn can stand to hoist itself on to one ledge
-#define VERSUS_VECTOR_CALLS
-#include "../objects/ledge_types.h"
+#define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_DIVIDE_BY_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_PLUS_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SIZE_SQUARED_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
+#include "../../math/core_math.h"
 
-// The square root of a single-precision number.
-inline FLOAT appSqrt(FLOAT Value)
-{
-    return (FLOAT)sqrt(Value);
-}
+#include "../objects/ledge_types.h"
 
 // FAKEMATCH: the originals are operator+ and operator-, which the link inlined at these places.
 inline FVector Add(const FVector &A, const FVector &B)

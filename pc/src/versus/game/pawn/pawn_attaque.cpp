@@ -1,4 +1,6 @@
 // pawn_attaque.cpp -- the glass effect of the spy pawn's stealth suit
+#include "../../math/core_math.h"
+
 #include "../gadgets/items_helpers.h"
 
 extern "C" double __cdecl sqrt(double);
@@ -6,7 +8,6 @@ extern "C" double __cdecl cos(double);
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 #pragma intrinsic(sqrt, cos)
 
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 inline FLOAT appCos(FLOAT Value) { return (FLOAT)cos(Value); }
 inline INT appRand() { return rand(); }
 

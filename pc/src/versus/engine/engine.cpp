@@ -21,7 +21,6 @@ public:
     void (*ClassConstructor)(void *); // 0x104
 };
 
-extern UObject *GTransientPackage;  // inlined UObject::GetTransientPackage()
 
 extern UClass UClass_PrivateStaticClass; // UClass::StaticClass()
 // Retail 0x1afe0: SCCT's object loader (neutral parameter names).
@@ -92,7 +91,7 @@ void UEngine::InitAudio()
     if (UseSound && GIsClient && !ParseParam(appCmdLine(), L"nosound"))
     {
         UClass *AudioClass = StaticLoadClass(&UAudioSubsystem_PrivateStaticClass, 0, NAME_UNIAudio, NAME_None, NAME_UNIAudioSubsystem, 0, 1, 0);
-        Audio = ConstructObject<UAudioSubsystem>(AudioClass, GTransientPackage);
+        Audio = ConstructObject<UAudioSubsystem>(AudioClass, UObject::GetTransientPackage());
         if (!Audio->Init())
         {
             delete Audio;
@@ -103,4 +102,4 @@ void UEngine::InitAudio()
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_96830(UEngine *E) { Escape(&GIsClient); Escape(&GTransientPackage); Escape(&GError); E->InitAudio(); }
+void Driver_96830(UEngine *E) { Escape(&GIsClient); Escape(&UObject::GObjTransientPkg); Escape(&GError); E->InitAudio(); }

@@ -1,8 +1,8 @@
 // level_drop_to_floor.cpp -- drops an actor to the ground below it
 #include "level_drop_to_floor.h"
 #include "../math/core_math.h"
+#include "../math/down_vector.h"
 
-__declspec(dllimport) extern const FVector GDownVector;
 
 enum { WORLD_MAX = 524288 };
 enum { DT_StaticMesh = 8 };

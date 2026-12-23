@@ -1,8 +1,11 @@
-// skeletal_mesh_bounds_link.cpp -- the array routines the bounds builder calls
+// skeletal_mesh_bounds_link.cpp -- bodies that the link-time code generation has to see
 //
-// Context for the link, never a unit of its own. Each body is the one recorded, byte for byte, at
-// the address its comment gives.
+// Link context, never a unit: the callers of these functions take the register conventions the link gives
+// them from these bodies. Each function has its own unit in the file of its class.
 #include "skeletal_mesh_bounds.h"
+#include "../level/primitive_construction.h"
+#include "../core/archive.h"
+#include "../core/lazy_array.h"
 
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, size_t Count);
 
@@ -63,3 +66,17 @@ void FArray::Remove(INT Index, INT Count, INT ElementSize)
 INT (FArray::*GLinkAdd)(INT, INT) = &FArray::Add;
 void (FArray::*GLinkRemove)(INT, INT, INT) = &FArray::Remove;
 void (FArray::*GLinkEmpty)(INT, INT) = &FArray::Empty;
+
+// TLazyArray::~TLazyArray: the package file forgets the array.
+template<class T> TLazyArray<T>::~TLazyArray()
+{
+    if (SavedAr)
+        SavedAr->DetachLazyLoader(this);
+}
+
+template TLazyArray<FVector>::~TLazyArray();
+template TLazyArray<FElement_4>::~TLazyArray();
+template TLazyArray<FElement_c>::~TLazyArray();
+template TLazyArray<FElement_a>::~TLazyArray();
+template TLazyArray<FElement_8>::~TLazyArray();
+template TLazyArray<_WORD>::~TLazyArray();

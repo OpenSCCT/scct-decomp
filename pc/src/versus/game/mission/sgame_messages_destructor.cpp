@@ -1,4 +1,4 @@
-// sgame_messages_destructor.cpp -- the SGameMessages destructor of the Versus executable
+// sgame_messages_destructor.cpp -- ASGameMessages' destructor
 #include "../../build.h"
 #include "sgame_messages.h"
 #include "../../core/memory_operators.h"

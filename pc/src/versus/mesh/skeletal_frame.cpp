@@ -5,6 +5,51 @@
 #include "../render/render_globals.h"
 #include "../core/array_add_zeroed.h"
 
+// FAKEMATCH: the originals are operators of FVector in versus/math/core_math.h, which give retail's bytes
+// elsewhere. These bodies only bring the x87 terms of this function into its order. The names are invented.
+// FAKEMATCH: the original reads GMath_UnitZ of core_math.h, at 0x10ccacbc. As a variable of its own it swaps
+// two operands in the cross product; as a part of one object that starts at GMath (0x10ccac00) it
+// does not. versus/math/mirror_matrix.cpp shows the same.
+struct FUnitVectors {
+    BYTE unk_0[0xb8];
+    FConstantVector UnitY;
+    FConstantVector UnitZ;
+    FConstantVector Zero;
+    FConstantVector UnitX;
+};
+extern FUnitVectors GUnitVectors;
+
+inline FVector Cross(const FVector &A, const FVector &B)
+{
+    const FLOAT &Part = B.Y;
+    FVector Out(A.Y * B.Z - A.Z * Part, A.Z * B.X - A.X * B.Z, A.X * B.Y - A.Y * B.X);
+    return Out;
+}
+
+inline FVector &AddTo(FVector &V, const FVector &Other)
+{
+    V.X += Other.X;
+    V.Y += Other.Y;
+    V.Z += Other.Z;
+    return V;
+}
+
+inline FVector &AddOnto(const FVector &Other, FVector &V)
+{
+    V.X += Other.X;
+    V.Y += Other.Y;
+    V.Z += Other.Z;
+    return V;
+}
+
+inline FVector &ScaleBy(FVector &V, FLOAT Scale)
+{
+    V.X *= Scale;
+    V.Y *= Scale;
+    V.Z *= Scale;
+    return V;
+}
+
 FQuat RotatorToQuat(const FRotator &Rotation);              // 0x52df0
 FQuat FMatrixToQuat(const FMatrix &Matrix);                 // 0x530c0
 FQuat SlerpQuat(const FQuat &From, const FQuat &To, FLOAT Fraction); // 0x4fa70
@@ -125,7 +170,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
     } else {
         MeshCoords = GMath.UnitCoords * (Owner->Location + Owner->PrePivot) * Rotation
                    * Mesh->RotOrigin * MeshScale;
-        MeshCoords.Origin += Mesh->Origin;
+        AddOnto(Mesh->Origin, MeshCoords.Origin);
     }
 
     if (Mesh->InverseReferencePose.Num() == 0) {
@@ -535,7 +580,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
                         FRotator Delta(0, unk_250.OrthoRotation().Yaw - Yaw, 0);
                         FCoords Turn = GMath.UnitCoords / Delta;
                         Turn = GMath.UnitCoords * Turn;
-                        Turn.Origin = GMath.Zero;
+                        Turn.Origin = GMath_Zero;
                         Root = Turn * Root.Transpose();
                         Root.Origin = (Position - unk_250.Origin).TransformPointBy(Turn);
                         CachedOrientations(0) = RotatorToQuat(Root.OrthoRotation());
@@ -563,7 +608,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
                         }
                         FCoords Turn = GMath.UnitCoords / Delta;
                         Turn = GMath.UnitCoords * Turn;
-                        Turn.Origin = GMath.Zero;
+                        Turn.Origin = GMath_Zero;
                         Root = Turn * Root.Transpose();
                         Root.Origin = (Position + unk_1f0.Origin - unk_250.Origin)
                                           .TransformPointBy(Turn);
@@ -590,9 +635,9 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
         if (Bone >= 0) {
             FLOAT Scale = Scalers(i).ScaleUniform;
             if (CountOf(CachedCoords) > Bone) {
-                CachedCoords(Bone).XAxis *= Scale;
-                CachedCoords(Bone).YAxis *= Scale;
-                CachedCoords(Bone).ZAxis *= Scale;
+                ScaleBy(CachedCoords(Bone).XAxis, Scale);
+                ScaleBy(CachedCoords(Bone).YAxis, Scale);
+                ScaleBy(CachedCoords(Bone).ZAxis, Scale);
             }
         }
     }
@@ -648,7 +693,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
     }
 
     FCoords WorldToMesh = MeshCoords.Transpose();
-    unk_338 = (GMath.UnitZ ^ unk_32c).TransformVectorBy(WorldToMesh);
+    unk_338 = Cross(GUnitVectors.UnitZ, unk_32c).TransformVectorBy(WorldToMesh);
     unk_344 = unk_32c.TransformVectorBy(WorldToMesh);
 
     for (INT i = 1; i < CountOf(CachedCoords) && i < CountOf(Mesh->RefSkeleton); i++) {
@@ -713,7 +758,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
                     FVector Offset = BoneDirections(j).Trans;
                     FCoords Inverse = MeshCoords.Inverse();
                     Offset = Offset.TransformVectorBy(Inverse);
-                    CachedCoords(i).Origin += Offset * BoneDirections(j).TranslationAlpha;
+                    AddTo(CachedCoords(i).Origin, Offset * BoneDirections(j).TranslationAlpha);
                 }
             }
         }

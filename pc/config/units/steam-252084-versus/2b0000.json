@@ -9460,15 +9460,29 @@
     "size": 11,
     "rebuilt_symbol": "??1MgmText@@UAE@XZ",
     "inputs": [
-      "src/versus/classes/derived_destructors.cpp",
-      "src/versus/ubi/allocation.h",
-      "src/versus/core/memory_operators.h",
-      "src/versus/core/memory_allocator.h",
-      "src/unreal_types.h"
+      "src/versus/magma/text.cpp",
+      "src/versus/magma/heap.h",
+      "src/versus/build.h",
+      "src/versus/magma/interface/allocator.h",
+      "src/versus/magma/magma_allocator.h",
+      "src/versus/magma/magma_memory.h",
+      "src/unreal_types.h",
+      "src/versus/magma/contents.h",
+      "src/versus/magma/children.h",
+      "src/versus/magma/areas.h",
+      "src/versus/magma/handlers.h",
+      "src/versus/magma/visitor.h",
+      "src/versus/magma/magma_geometry.h",
+      "src/versus/magma/counted.h",
+      "src/versus/magma/key_states.h",
+      "src/versus/magma/interpolator.h",
+      "src/versus/magma/draw_state.h",
+      "src/versus/magma/interface/color.h",
+      "src/versus/magma/fonts.h"
     ],
-    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/derived_destructors.obj src/versus/classes/derived_destructors.cpp",
-    "identification": "Complete Versus function at file offset 0x2b5d40 (VA 0x10bb5d40), 11 bytes: it stores the table at VA 0x10bf1bf0 in the receiver and tail-jumps to the function at VA 0x10ba4220. Reading it as a derived class's destructor is a guess from this shape alone; the class names are placeholders.",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/text.obj src/versus/magma/text.cpp",
+    "identification": "Versus function at file offset 0x2b5d40, 11 bytes: the destructor of the text content of the Magma menu library. It installs the vtable at VA 0x10bf1bf0 and goes on with the destructor of MgmContent. The class name MgmText is invented.",
     "link_bindings": {
       "??_7MgmText@@6B@": {
         "va": 280959984,
@@ -9480,17 +9494,68 @@
       }
     },
     "recipe_evidence": {
-      "basis": "evidence/versus-recorded-recipe.md",
-      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "basis": "evidence/versus-vc70-switches.md",
+      "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2"
-      ],
-      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86"
+      ]
     },
     "match": {
       "bytes_sha256": "584e00df9fc2ce615589445d1d48b1aaf4df94c9d3df60906afcbd7f4e0cd3d6",
-      "inputs_sha256": "eed33259695979be5ca099e7f35b79e2cbb40d321fea6145decc81a8ac3fdf65"
-    }
+      "inputs_sha256": "42f3fdae88480afa85e8ce9af8dd2a822666395282aa6fd29de7c1d50fb6a512"
+    },
+    "system_headers": {
+      "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
+      "climits": "a6d447b8a181f8beb2f8a6dd399e098c05bd731e2402319ed62b81578de77c85",
+      "cstddef": "722e3d3335f6e27d626619fc4f9d615183a3ce1855d09456bfb7c4dce873ef15",
+      "cstdio": "51538f99e8a71a633864b489ca09aeb984c766bd059ac2321ff066b23a22f777",
+      "cstdlib": "c0062ab8b3ab7c826ddbf3b8f16a511bca43b352eda7ace6172efe52606e92f5",
+      "cstring": "1b00a4914f43e8efc066963e3774502692a95071ae595943f2b9a8c6b7c0203b",
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "cwchar": "3c13ae17ffd74417e9d366a282b71ed6ec070d197a7d0940d5b53e6fc9853fb6",
+      "eh.h": "86878f01daac2a2a31b3dc72bf5a0bdbde51b65829a8ed14bc5f825314e4409b",
+      "errno.h": "791bc1d1a278b9340440cbbf557e300ce4de416537c1e67bfd3e793bb2fb309b",
+      "exception": "82f4c86792773a40cd60de81a696ba32b734524193d619fa58820aaa3c837b6c",
+      "functional": "be2724000e034e4d79d3732f0a13dd42448247fe81ae8376a2972c171d4d8283",
+      "ios": "38d60fe8c1c6dff3492e0c51fb34817d6b1d5bf2b11cca8802635b9bbfec7dfa",
+      "iosfwd": "b0f9053256288e238fb5de21072733558b17d1d78e285d30105ed543082edbed",
+      "istream": "6001873d6fba8f43de7d0a3ec42cf05cd98f12577b538daa956e7aeff585f0c9",
+      "iterator": "5eee72597c50ec871b6770d1b450de632257a763e2c46520bd895070e5e0149f",
+      "limits.h": "60dc528cc8ece0e6b0160bb4bd41dbfe852b425fc93b67d0547a5c704dc65807",
+      "list": "9480794868078a58bb90e3ede616ea8f27a86c2e60c4d9a1b908e1eb4592bf7a",
+      "locale.h": "ffa6ee98848ea9515c134d18c97f335bf1750bc274faa5912b43fa4014e09e45",
+      "map": "a543b8fa8ffb1c0633dc49af8b70136c0541adce4ca9d7f46a3c1dd69107a4c5",
+      "memory": "3f2a4e181b85e01230fe1a13ef2e02688e6f58056a9912d6034d575276d00c55",
+      "new": "5dd1219c86436850cb488cca3d7d4cd3b12710b73b61c272f4267f0a24da1f80",
+      "ostream": "6524cbaa348a169d0ff3fe3c636879eb029220583b834cd705b7e8e83024a6e5",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdexcept": "45d443b943fbdfab59d25e7d2207dc71b71b7a4ba7365aee42cefbd0617db569",
+      "stdexcpt.h": "cef441e86a353bb6f05582281527458f2f061f93c94ca881d29974ccb248ade0",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "streambuf": "adeff7bdcc6817b50b2a1e6a73c1a7ad649c06125e4ff3411c124253efb453c4",
+      "string": "1504fa94d6bce38c72293894c9d6b0d1a59568ec58cb078f7d0ddbd4a268dc12",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1",
+      "typeinfo": "f55f6c6ef42999128ed64d3575be05fabb8e504e2f53140bdf3f9e0cf15c4777",
+      "typeinfo.h": "3efbdf35dffb5f3d669f12db2f2c4be9f058d746ff1048928757bf2b32af0add",
+      "use_ansi.h": "9d8444558e0d82470eae3feaeb91ebb2d1b49c6d5004b10343061c4447bf8f99",
+      "utility": "71e2550d96999ace122ce9acabadb445b7a3c2c0a176ef783bc0f0fb932a3ea0",
+      "vector": "70f3d2bb902a2773535f9c9a57073b05903d826b3a4a0d3d8a5be031b1da159e",
+      "wchar.h": "1b9d636a58e261845930eaebf826db4ed549f64c7617d94faedfb3b3a52b5f81",
+      "xdebug": "b8a0c1f4ed3f2b473302c545320ea40c55784cfc20e10944a69445195da740ad",
+      "xiosbase": "b28fbeb86464faec91e938ecded9d090322008b788b0880375544f68fb232ef1",
+      "xlocale": "e05c4d97e7d24005a89891ba45cf74b65ea5749885ee22182cdca7d6ac9d4696",
+      "xlocinfo": "b3096a67f5591f5f7c27815e7d105b397378781161208ee620eea92213d610fa",
+      "xlocinfo.h": "3345107a6ea8fa1c49d3eefbd2466cbe9abdde599949716f64eb962a1166e923",
+      "xlocnum": "6dcb94c5f90101b51e8fe53c6c075aeda3cb532e178626aa626ef590d0da5f72",
+      "xmemory": "5a3cea988935e7c898075a3425dd0cfdfb90e763c5f5407c06afaac5ee3694af",
+      "xstddef": "646929526e4c2fb0f656c9b23d6357665299600db8b8ebdd9242a4f16ed83ed1",
+      "xstring": "50023393a3875fad1efffbe2eff9631b31dd9148a4ef6a903ed506c157b7783f",
+      "xtree": "1c79680b5f72d80ab91cdf6786057f4b8d94b624d062befb73439ea9e47aa788",
+      "xutility": "c5f6b8752c63861007a2e02b65cf33e03643b8217c53883a1516a05a9004cc43",
+      "yvals.h": "a044c998d4f926ca0b61916a01d4eb28b25dc72a51c7bd821ad31e85d28a2a8f"
+    },
+    "coff_alignment": 16
   },
   {
     "id": "versus-mgm-text-get-type",
@@ -9788,7 +9853,7 @@
     },
     "match": {
       "bytes_sha256": "7a1da590d0ff899ac85ac1ea7fda9b96511a795b261bd75ab0c9eb68e4d1a010",
-      "inputs_sha256": "9bf4374016052519d6274d99412e7b41bff43c1ff24c8f6b2750c01da7c9b7f7"
+      "inputs_sha256": "359ec7f4c9ad0bdcc569a1b56b87a5c6c5b41b46c74dd8c8c6e2ad00fb1545a9"
     }
   },
   {
@@ -9901,7 +9966,7 @@
     },
     "match": {
       "bytes_sha256": "72ae1238be7b231e036ab119b80bbcfd1500f85d06081e5895d7c43669a92efb",
-      "inputs_sha256": "a32db3290fb128c389b53be79403c0286f3b06535034720381ed8d32e92dbbdc"
+      "inputs_sha256": "400f12980cd153c175d18111313e4ccca2b1ad33f8c42a51890ccd9233366a3a"
     }
   },
   {
@@ -10018,7 +10083,7 @@
     },
     "match": {
       "bytes_sha256": "6d39053457425bbfafcfa3f5de620a6d2a4b020998cd40922716ed6124624cda",
-      "inputs_sha256": "9925bcf4231759b4aa38961695a2ff1f55a114aab122747d35ac0825d4f5a629"
+      "inputs_sha256": "00592cad8a0973de943086c3ba071f1cf57f4f748890df22d609081ba19d372e"
     }
   },
   {
@@ -10052,7 +10117,7 @@
     "identification": "MgmText::ClearText: drops the text unless a name in the menu file gave it. The names are invented.",
     "match": {
       "bytes_sha256": "acbbadde204bdf5ffe4906467a5b23b461601304e30c435debe8c7e4e5b42de0",
-      "inputs_sha256": "45f6a2aefc1fab56f9364a745ae52262e0147a91250d80adc51ebcea4addb38a"
+      "inputs_sha256": "c9a942148a1e4c4d861c74d5c8288ae0af7952e68e2427e22360b0a90c824ab4"
     },
     "coff_alignment": 16,
     "recipe_evidence": {
@@ -10196,7 +10261,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L29916": {
+      "$L29929": {
         "va": 280801907,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -10232,7 +10297,7 @@
     },
     "match": {
       "bytes_sha256": "345349f53ad5e7c183ee2ba91ea82d1a0464b4a0a1f3b8ee9480bb7e6c2a00f3",
-      "inputs_sha256": "b6f1c353d4b67ce9ebbdcf7a53c99a5037cee6ca3688ed06ccf3252753547b01"
+      "inputs_sha256": "aa85088c27c2d71d15e3aefc94308701c56588bf003774948442d7b47bbdd983"
     }
   },
   {
@@ -10243,7 +10308,7 @@
     "identification": "Method table references RVA 0x2b5f90, which calls the destructor at RVA 0x2b5d40 and, when deletion flag 1 is set, releases the same pointer through RVA 0x150880.",
     "match": {
       "bytes_sha256": "448bcc27ef6b055a88a3a8325d8ea4219c313d85308b65ba59ce414867d1dedf",
-      "inputs_sha256": "a5bbaba3257bd0d6bd58a4da650a2044672fefc8bc32439efd1f395e94cca427"
+      "inputs_sha256": "23550bc48099a1c3094bb4d096dccb3bfcab8116cbd2ead24e25c82e0b7f4fe6"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -10440,7 +10505,7 @@
     },
     "match": {
       "bytes_sha256": "f23e355989215330950a7a53453d75d028fdda206f358a3d07f74ae4f996c62a",
-      "inputs_sha256": "d27d9f79bf31dbed12ba94567b620fc928431cc765e6ffbd38e9512e54cdfa18"
+      "inputs_sha256": "c976f4927dcd3a715276cc0dea7fe112a8253b22ea2ae2f0cd8f5060283d3f2d"
     }
   },
   {
@@ -10552,7 +10617,7 @@
     },
     "match": {
       "bytes_sha256": "3a92b97260fa54ee161ad6b7dfe43a146414651746f352e1bdc345feb1a601b8",
-      "inputs_sha256": "07ed302113051d40a9b486c2e339235416b06ea28221a9abf9d2394164fcc030"
+      "inputs_sha256": "270ded4fea6ea2ce0450f1b7925fed13c3dc55c3932b54c82240cbe417261e8a"
     }
   },
   {
@@ -11093,7 +11158,7 @@
     },
     "match": {
       "bytes_sha256": "6c0976bcbb986175fd59f8cc7910eebf7d6d020dc1dafa76a5aa63a2d9b27985",
-      "inputs_sha256": "2d71752c380b0d91645858cb7a50702baea93a4cb45060741cf58301ebb81994"
+      "inputs_sha256": "f4bea62d8fc183575aaa4807befee56429d750a343ca10db6a5cdbea9fb22a8b"
     }
   },
   {
@@ -11202,7 +11267,7 @@
     },
     "match": {
       "bytes_sha256": "52fa911df6cd79550102c8e17a7d364014cb76f44ca7ecb34387af679ca49250",
-      "inputs_sha256": "b0f1164d58fb490c489c5ffd1fea90803a71447ee02d0e184b22356c97edf2ba"
+      "inputs_sha256": "e0a610b6543ac9b92d7db2cc31105e336a9998f80e7eb844c3f07344796a53c7"
     }
   },
   {
@@ -11318,7 +11383,7 @@
     },
     "match": {
       "bytes_sha256": "a6907350d0b5f1c71cdb255af850205aa7f7c952ab7e8ba10948d5907e7b94fc",
-      "inputs_sha256": "861ae45e47ed149ebe27f99c0c9a6a28a0b3fb0897ef1a3b15f6b5ce8bc2bedc"
+      "inputs_sha256": "cb8caec128e67a7a26175f5e22955ce9a8d49a0decee2e803e7f363cd43a9d13"
     }
   },
   {
@@ -11352,7 +11417,7 @@
     "identification": "Grows a region to hold the text, line by line. MgmText::GetBounds calls it for a text that sizes itself. Class and function names are invented.",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L37751": {
+      "$L37758": {
         "va": 280801928,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -11420,7 +11485,7 @@
     },
     "match": {
       "bytes_sha256": "0af2d87de5aef75cafaf77e24f853771ecd03c3c18258a6af1ae86cf126f6f55",
-      "inputs_sha256": "d853654d521351724f713460bed2d60a4c5e8ff2425776405af204dce2f18201"
+      "inputs_sha256": "5d3accf962c969c6fa11ae0c5be41d23bd23c9a363409b9511ccdc171d8be754"
     },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -11556,7 +11621,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L38307": {
+      "$L38314": {
         "va": 280801971,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -11672,7 +11737,7 @@
     },
     "match": {
       "bytes_sha256": "dc42bda53c1049afee5a359d74d048c65cf88112703b56e5c167a0edc1a706dd",
-      "inputs_sha256": "d54b6614ff27ed2232552ff4fc51b220ecd9d8b710d96abc23ddd57f80d10800"
+      "inputs_sha256": "2ccf667eb4106f32f2b8ac66118c4b2f7ccd767b3dae6d98df3da3a9b08ebec1"
     }
   },
   {
@@ -11777,7 +11842,7 @@
     },
     "match": {
       "bytes_sha256": "97342dc8424ab055448b84782bf4e6e7806c41cfb4cf9b4cf823e23e199ca715",
-      "inputs_sha256": "8bebb73051837ab49867c7bef66fdc6f191670563d6d0067587bd840e10ae758"
+      "inputs_sha256": "a096352aba6a771b55ee319494e87fe87256d0f747c33ace04dfda937a695952"
     }
   },
   {
@@ -15155,7 +15220,7 @@
     },
     "match": {
       "bytes_sha256": "3ecaa7041e388aa780e22a8f026bab5c346dc4a7127119ef0d44d70f477849ec",
-      "inputs_sha256": "5543899c7b71a26b2ff1f803274233505291188586076500d402e959fd8f6102"
+      "inputs_sha256": "5eb2cba2bc39395941d86a44baf22b3b7142b32b3973ba1a22f93311fc3713ba"
     },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -15341,7 +15406,7 @@
     "identification": "Wide text helpers of the Magma menu library: the callers are its text content (0x2b5df0) and its package reader; the string type is the recorded MagmaWideString. MgmWiden is the name its recorded caller declares; GetLineLength is invented.",
     "coff_alignment": 16,
     "link_bindings": {
-      "$L38751": {
+      "$L38758": {
         "va": 280802143,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -15388,7 +15453,7 @@
     },
     "match": {
       "bytes_sha256": "4ee12f574f1635059bfd6ba1204111e0279716ba3226f3658d56fd230e81eec2",
-      "inputs_sha256": "7e73e5f06de16624cbdf0fc304d8e223083b9f727680b0ca4b15f66252459e0d"
+      "inputs_sha256": "b03b283ead0b77231ad99750ec0c9046e42b1df3ca02091031d194fdb404d4b9"
     },
     "system_headers": {
       "cerrno": "156f2a4d7df464880d383d9fed7d082434b0441a678c2c13239ed223ab8b3a51",
@@ -16387,16 +16452,21 @@
     "size": 46,
     "offset": 2850784,
     "inputs": [
-      "src/versus/classes/record_copy.c",
+      "src/versus/classes/small_methods.c",
+      "src/record_deletion.h",
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h",
+      "src/set_object_methods.h",
+      "src/versus/core/global_context.h",
       "src/record_copy.h"
     ],
-    "rebuilt_symbol": "_construct_copies_r2b7fe0",
+    "rebuilt_symbol": "_construct_copies_Record32",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_copy.obj src/versus/classes/record_copy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/small_methods.obj src/versus/classes/small_methods.c",
     "identification": "Direct call at retail VA 0x10bb81b7 in the separately decoded function at RVA 0x2b81a0. Independent automatic analysis agrees with the exact extent. The complete routine operates on fixed-width 32-byte records.",
     "match": {
       "bytes_sha256": "314819b05ab66085218acaf95402b8a45c003bc283175d0e48751448b31cf026",
-      "inputs_sha256": "2d27f8c451ec5c3f7eeaeb59fcd824803ae8d051f9076b8a77dcf16d734c8fe0"
+      "inputs_sha256": "361b1e421486a7f0f288cdac365c5e8ab52111d90963a5422ffe17fb6a83029b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16412,12 +16482,17 @@
     "size": 48,
     "offset": 2850832,
     "inputs": [
-      "src/versus/classes/record_copy.c",
+      "src/versus/classes/small_methods.c",
+      "src/record_deletion.h",
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h",
+      "src/set_object_methods.h",
+      "src/versus/core/global_context.h",
       "src/record_copy.h"
     ],
-    "rebuilt_symbol": "_construct_range_r2b8010",
+    "rebuilt_symbol": "_construct_range_Record32",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/record_copy.obj src/versus/classes/record_copy.c",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/small_methods.obj src/versus/classes/small_methods.c",
     "identification": "Direct call at retail VA 0x10bb81ed in the separately decoded function at RVA 0x2b81d0. Independent automatic analysis agrees with the exact extent. The complete routine operates on fixed-width 32-byte records.",
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -16429,7 +16504,7 @@
     },
     "match": {
       "bytes_sha256": "26c6a16f9aa9111f357059e5129cbcc31d1bccdb76f54f4f247bacae571c81b0",
-      "inputs_sha256": "224eb37f2fbcaf64345f8d6b4338e087caca4c588014c9d8f043d11d574e9340"
+      "inputs_sha256": "3bffe8dda8a027ee3571fef052ad34bf3b4f53284d6cb0ec8ee810276298404b"
     }
   },
   {

@@ -105,12 +105,12 @@ UBOOL ASTazerEmitter::Tick(FLOAT DeltaTime, ELevelTick TickType)
                       * Root((Coords.Origin
                               - (PawnTarget->bLyingOnGround
                                      ? PawnTarget->Location
-                                           - PawnTarget->CollisionHeight * *GMath_UnitZ
+                                           - PawnTarget->CollisionHeight * GMath_UnitZ
                                      : PawnTarget->Location))
                                  .SizeSquared())
                   + FVector(0.0f, BEAM_WIDTH, BEAM_WIDTH));
             Rotation = ((PawnTarget->bLyingOnGround
-                             ? PawnTarget->Location - PawnTarget->CollisionHeight * *GMath_UnitZ
+                             ? PawnTarget->Location - PawnTarget->CollisionHeight * GMath_UnitZ
                              : PawnTarget->Location)
                         - Coords.Origin)
                            .Rotation();

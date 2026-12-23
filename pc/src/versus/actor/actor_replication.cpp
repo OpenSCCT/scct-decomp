@@ -175,7 +175,7 @@ void AActor::PostNetReceive(FActorStateRecord *Saved)
         MoveTo(Saved->Location);
     if (Rotation != Saved->Rotation) {
         FCheckResult Hit;
-        GetLevel()->MoveActor(this, *GMath_Zero, Saved->Rotation, Hit, 0, 0, 0, 1);
+        GetLevel()->MoveActor(this, GMath_Zero, Saved->Rotation, Hit, 0, 0, 0, 1);
     }
     if (DrawScale != Saved->DrawScale)
         SetDrawScale(Saved->DrawScale);
@@ -191,7 +191,7 @@ void AActor::PostNetReceive(FActorStateRecord *Saved)
         }
         UBOOL bLocationChanged = Saved->RelativeLocation != RelativeLocation;
         UBOOL bRotationChanged = Saved->RelativeRotation != RelativeRotation;
-        SetBase(Saved->Base, *GMath_UnitZ, 1);
+        SetBase(Saved->Base, GMath_UnitZ, 1);
         if (!bLocationChanged)
             Saved->RelativeLocation = RelativeLocation;
         if (!bRotationChanged)
@@ -199,7 +199,7 @@ void AActor::PostNetReceive(FActorStateRecord *Saved)
     }
     if (Base && !Base->bWorldGeometry) {
         if (bAlwaysZeroBoneOffset && Base->Mesh && Base->Mesh->IsA(USkeletalMesh::StaticClass()))
-            Saved->RelativeLocation = *GMath_Zero;
+            Saved->RelativeLocation = GMath_Zero;
         if (AttachmentBone != NAME_None) {
             RelativeLocation = Saved->RelativeLocation;
             RelativeRotation = Saved->RelativeRotation;
@@ -214,7 +214,7 @@ void AActor::PostNetReceive(FActorStateRecord *Saved)
                 FCoords Coords = GMath.UnitCoords / Saved->RelativeRotation;
                 Coords = Coords * BaseCoords.Transpose();
                 FRotator NewRotation = Coords.OrthoRotation();
-                GetLevel()->MoveActor(this, *GMath_Zero, NewRotation, Hit, 0, 0, 0, 1);
+                GetLevel()->MoveActor(this, GMath_Zero, NewRotation, Hit, 0, 0, 0, 1);
             }
         }
     }
@@ -270,6 +270,6 @@ inline void *operator new(unsigned int Size, void *Where) { return Where; }
 void Driver_NetReceive(void *Where)
 {
     Escape(new (Where) AActor);
-    Escape(&GMath_Zero);
-    Escape(&GMath_UnitZ);
+    Escape((void *)&GMath_Zero);
+    Escape((void *)&GMath_UnitZ);
 }

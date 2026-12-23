@@ -8,109 +8,39 @@
 #include "../core/integer_types.h"
 #include "../render/render_globals.h"
 #include "../core/containers.h"
+#include "../math/core_math.h"
 
 #define NULL 0
 #define INDEX_NONE (-1)
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 
 template<class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 template<class T> inline T Square(const T A) { return A * A; }
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-struct FVector
+inline FVector FVector::UnsafeNormal() const
 {
-    FLOAT X, Y, Z;
+    FLOAT Scale = 1.f / appSqrt(X * X + Y * Y + Z * Z);
+    return FVector(X * Scale, Y * Scale, Z * Scale);
+}
 
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-
-    friend FVector operator^(const FVector &A, const FVector &B)
-    {
-        return FVector(A.Y * B.Z - A.Z * B.Y, A.Z * B.X - A.X * B.Z, A.X * B.Y - A.Y * B.X);
-    }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-
-    FLOAT Component(INT Index) const { return (&X)[Index]; }
-    FLOAT &operator[](INT Index) { return (&X)[Index]; }
-    const FLOAT &operator[](INT Index) const { return (&X)[Index]; }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FLOAT SizeSquared2D() const { return X * X + Y * Y; }
-    UBOOL Normalize();
-    FVector SafeNormal() const;
-    // FAKEMATCH: the original is UnsafeNormal; this out-of-line twin marks the calls retail did not expand.
-    FVector UnsafeNormalCall() const;
-    FVector UnsafeNormal() const
-    {
-        FLOAT Scale = 1.f / appSqrt(X * X + Y * Y + Z * Z);
-        return FVector(X * Scale, Y * Scale, Z * Scale);
-    }
-};
-
-struct FPlane : public FVector
+// An empty box, of which IsValid looks at these two members only. The name is invented.
+inline void MakeEmpty(FBox &Box)
 {
-    FLOAT W;
+    Box.Min.X = 1.f;
+    Box.Max.X = 0.f;
+}
 
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &InNormal, FLOAT InW) : FVector(InNormal), W(InW) {}
-    // Defined inline by each source file: the order of the three products follows the compiler's
-    // temporary numbering, which differs between the checks.
-    FPlane(const FVector &InBase, const FVector &InNormal);
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-    FPlane operator*(FLOAT Scale) const { return FPlane(X * Scale, Y * Scale, Z * Scale, W * Scale); }
-    FPlane Flip() const { return FPlane(-X, -Y, -Z, -W); }
-};
-
-// The engine's constant vectors are reached through the pointers at 0x10ccacb8..0x10ccacc4.
-extern const FVector &GMath_UnitY;
-extern const FVector &GMath_UnitZ;
-extern const FVector &GMath_Zero;
-extern const FVector &GMath_UnitX;
-
-struct FMatrix
+inline FBox::FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax)
 {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FPlane TransformFPlane(const FPlane &P) const;          // 0x4fe60, inline assembly in retail
-    FVector TransformFVector(const FVector &V) const        // 0x4ff40
-    {
-        return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f));
-    }
-    FPlane TransformNormal(const FVector &V) const;         // 0x9e330
-};
-
-// An empty box has Min.X = 1 and Max.X = 0; there is no validity flag.
-struct FBox
-{
-    FVector Min, Max;
-
-    FBox() {}
-    FBox(INT) { Min.X = 1.f; Max.X = 0.f; }
-    FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax)
-    {
-        Min = GMath_UnitX;
-        Max = GMath_Zero;
-        *this += InMin;
-        *this += InMax;
-    }
-    FBox &operator+=(const FVector &Other);
-    UBOOL IsInside(const FVector &P) const
-    {
-        return P.X >= Min.X && P.X <= Max.X && P.Y >= Min.Y && P.Y <= Max.Y
-            && P.Z >= Min.Z && P.Z <= Max.Z;
-    }
-    FVector GetCenter() const { return (Min + Max) * 0.5f; }
-};
+    Min = GMath_UnitX;
+    Max = GMath_Zero;
+    *this += InMin;
+    *this += InMax;
+}
 
 class UMaterial;
 

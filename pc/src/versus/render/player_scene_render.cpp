@@ -17,7 +17,6 @@
 #include "../object/object_factory.h"
 #include "../core/core_globals.h"
 #include "../engine/engine_globals.h"
-extern UObject *GObjTransientPkg;
 extern const FVector &GMath_One;
 extern const FVector &GMath_Zero;
 void UpdateVertexPools(UViewport *Viewport);
@@ -78,12 +77,12 @@ void FPlayerSceneNode::Render(FRenderInterface *RI, UBOOL Clear)
         static UFinalBlend *Blend;
         if (!Proxy) {
             Proxy = static_cast<UProxyBitmapMaterial *>(ConstructObject(&UProxyBitmapMaterial::PrivateStaticClass,
-                                                                        GObjTransientPkg));
+                                                                        UObject::GObjTransientPkg));
             GGlobalTempObjects->AddReference((UObject **)&Proxy);
             Proxy->SetTextureInterface(&Texture);
         }
         if (!Blend) {
-            Blend = static_cast<UFinalBlend *>(ConstructObject(&UFinalBlend::PrivateStaticClass, GObjTransientPkg));
+            Blend = static_cast<UFinalBlend *>(ConstructObject(&UFinalBlend::PrivateStaticClass, UObject::GObjTransientPkg));
             GGlobalTempObjects->AddReference((UObject **)&Blend);
             Blend->FrameBufferBlending = 2;
             Blend->Material = Proxy;

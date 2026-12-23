@@ -1,15 +1,15 @@
 // level_index.cpp -- a level's geometric index
 //
-// Creating and destroying the index, loading and saving it with the level, choosing the elements
-// of one platform, and gathering what a box touches.
+// Creating and destroying the index, building its search tree, loading and saving it with the
+// level, and choosing the elements of one platform.
 
-#include "../math/core_math.h"
-
-#include "index.h"
+#include "builder.h"
 #include "../core/array_remove.h"
 
 extern "C" __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Count,
     unsigned int Width, int (__cdecl *Compare)(const void *, const void *));
+
+extern "C" void *__cdecl _alloca(unsigned int Size);
 
 int __cdecl CompareInts(const void *A, const void *B);
 
@@ -98,6 +98,23 @@ void FGeometricIndex::Empty()
     Elements.Empty();
 }
 
+// FGeometricIndex::Build
+void FGeometricIndex::Build()
+{
+    DeleteTree();
+    List.Empty();
+    RemoveDuplicates();
+    INT Bytes = 0;
+    INT i;
+    for (i = 0; i < Elements.Num(); i++)
+        Bytes += sizeof(FGeometricElement);
+    FGeometricBuilder Builder(this);
+    Builder.Build((INT)(Bytes * 3.0), 100, 2, 0, 0, 0, 100.f, 1.f, 1.f, 1.f);
+    if (Root)
+        Root->Sort();
+    NumberElements();
+}
+
 // FGeometricIndex::SelectForPlatform
 // Keeps every element aside and leaves the index those that the platform uses.
 void FGeometricIndex::SelectForPlatform(INT Platform)
@@ -135,6 +152,91 @@ void FGeometricIndex::RestoreAll()
         Elements.AddItem(AllElements(i));
     AllElements.Empty();
     DeleteTree();
+}
+
+// FGeometricIndex::AddFound
+// Merges a leaf's elements into those found so far: an element that crosses a split sits in
+// several leaves. Both runs are in address order.
+void FGeometricIndex::AddFound(FGeometricElement **First, FGeometricElement **Last)
+{
+    INT Size = ((Found.Last - Found.First) + (Last - First)) * sizeof(FGeometricElement *);
+    FGeometricElement **Merged = Size == 0 ? 0 : (FGeometricElement **)_alloca((Size + 7) & ~7);
+    FGeometricElement **Old = Found.First;
+    FGeometricElement **Out = Merged;
+    while (First != Last && Old != Found.Last) {
+        FGeometricElement *New = *First;
+        FGeometricElement *Known = *Old;
+        if (New < Known) {
+            *Out = New;
+            First++;
+        } else if (New > Known) {
+            *Out = Known;
+            Old++;
+        } else {
+            *Out = Known;
+            Old++;
+            First++;
+        }
+        Out++;
+    }
+    if (First != Last) {
+        appMemcpy(Out, First, (Last - First) * sizeof(FGeometricElement *));
+        Out += Last - First;
+    } else {
+        appMemcpy(Out, Old, (Found.Last - Old) * sizeof(FGeometricElement *));
+        Out += Found.Last - Old;
+    }
+    FGeometricElement **Items = Found.First;
+    INT Count = Out - Merged;
+    if (Count > Found.End - Items) {
+        Found.First = (FGeometricElement **)GMalloc->Realloc(Items,
+            Count * sizeof(FGeometricElement *), L"geo");
+        Found.End = Found.First + Count;
+    }
+    appMemcpy(Found.First, Merged, Count * sizeof(FGeometricElement *));
+    Found.Last = Found.First + Count;
+}
+
+// Saving. The leaves of the tree point into the shared list, and the list points at the elements.
+// Both are saved as places, relative to the index that is being serialized.
+
+// FGeometricIndex::SaveElement
+void FGeometricIndex::SaveElement(FArchive &Ar, FGeometricElement *Element)
+{
+    INT Index;
+    for (Index = 0; Index < Elements.Num(); Index++)
+        if (Elements(Index) == Element)
+            goto Found;
+    Index = -1;
+Found:
+    Ar << Index;
+}
+
+// Reads or writes one entry of the shared list.
+FArchive &operator<<(FArchive &Ar, FGeometricListEntry &Entry)
+{
+    if (Ar.ArIsLoading)
+        Entry.Element = GSerializedGeometry->LoadElement(Ar);
+    else
+        GSerializedGeometry->SaveElement(Ar, Entry.Element);
+    return Ar;
+}
+
+// Reads or writes a pointer into the shared list.
+FArchive &operator<<(FArchive &Ar, FGeometricElement **&Place)
+{
+    if (Ar.ArIsLoading)
+        Place = GSerializedGeometry->LoadPlace(Ar);
+    else
+        GSerializedGeometry->SavePlace(Ar, Place);
+    return Ar;
+}
+
+// FGeometricLeaf::Serialize
+void FGeometricLeaf::Serialize(FArchive &Ar)
+{
+    Ar << First;
+    Ar << Last;
 }
 
 // Reads or writes the index of a level.
@@ -264,4 +366,30 @@ void Driver_GeometricIndex(FArchive &Ar, FGeometricIndex *Indices)
     Escape((void *)&GMath_Zero);
     Escape(&GMalloc);
     Escape(&GPlatformInfo);
+}
+
+void Driver_GeometricIndexBuild(FGeometricIndex *Indices)
+{
+    Indices[0].Build();
+    Indices[1].Build();
+    Escape((void *)&GMath_Zero);
+    Escape(&GMalloc);
+}
+
+void Driver_GeometricIndexFound(FGeometricIndex *Indices)
+{
+    Indices[0].AddFound(Indices[1].Found.First, Indices[1].Found.Last);
+    Indices[1].AddFound(Indices[2].Found.First, Indices[2].Found.Last);
+    Escape(&GMalloc);
+}
+
+void Driver_GeometricIndex(FArchive &Ar, FGeometricIndex *Indices, FGeometricNode **Nodes)
+{
+    for (INT i = 0; i < 2; i++) {
+        Ar << Indices[i].Elements;
+        Ar << Indices[i].List;
+    }
+    Ar << Indices[2].Elements;
+    Ar << Indices[2].List;
+    Nodes[0] = new FGeometricLeaf;
 }

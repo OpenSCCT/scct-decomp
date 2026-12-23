@@ -59,6 +59,7 @@ template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 #include "../core/name_table.h"
 #include "../core/output_device.h"
 #include "../math/core_math.h"
+#include "script_delegate.h"
 
 FVector VRand();
 
@@ -70,12 +71,6 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     ASMTransformVector(Coords, *this, Temp);
     return Temp;
 }
-
-// A script delegate: a function name and the object it is called on.
-struct FScriptDelegate {
-    UObject *Object;
-    FName    FunctionName;
-};
 
 class UStruct;
 

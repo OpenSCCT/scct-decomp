@@ -1,5 +1,5 @@
 // sbase_pawn_hoist_climb.cpp -- how an SBasePawn could climb a ledge from a place below it
-#define VERSUS_VECTOR_SCALE_CALLED
+#define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
 #include "../objects/ledge_types.h"
 #include "../gadgets/items_layout.h"
 

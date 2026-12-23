@@ -40,9 +40,8 @@ class UnnamedOwner_90c90;
 extern FVector *GCacheVecA;             // retail 0x10ccacc4
 extern FVector *GCacheVecB;             // retail 0x10ccacc0
 
-class UnnamedCache_12c
+struct UnnamedCache_12c
 {
-public:
     UnnamedOwner_90c90 *Owner;          // +0x00
     INT Revision;                       // +0x04
     INT unk_8;

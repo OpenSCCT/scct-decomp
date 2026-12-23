@@ -1,3 +1,4 @@
+// commandlet_polys_placement.cpp -- placement construction of commandlets and polygon lists
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"

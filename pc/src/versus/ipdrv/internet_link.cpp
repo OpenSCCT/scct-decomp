@@ -1,5 +1,7 @@
 // internet_link.cpp -- the script natives of IpDrv.InternetLink
+
 #include "ipdrv_links.h"
+#include "../engine/url.h"
 
 // AInternetLink::Tick: reports the host name lookup once its thread is done.
 INT AInternetLink::Tick(FLOAT DeltaTime, ELevelTick TickType)
@@ -88,6 +90,33 @@ void AInternetLink::execGetLocalIP(FFrame &Stack, RESULT_DECL)
     Arg->Port = 0;
 }
 
+// AInternetLink::execIsDataPending
+void AInternetLink::execIsDataPending(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+    *(UBOOL *)Result = DataPending != 0;
+}
+
+#define P_GET_STR_REF(Var) FString Var##T; P_GET_REF(FString, Var)
+
+// AInternetLink::execParseURL
+void AInternetLink::execParseURL(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_STR(URL);
+    P_GET_STR_REF(Addr);
+    P_GET_INT_REF(PortNum);
+    P_GET_STR_REF(LevelName);
+    P_GET_STR_REF(EntryName);
+    P_FINISH;
+
+    FURL TheURL(0, *URL, TRAVEL_Absolute);
+    *Addr = TheURL.Host;
+    *PortNum = TheURL.Port;
+    *LevelName = TheURL.Map;
+    *EntryName = TheURL.Portal;
+    *(UBOOL *)Result = 1;
+}
+
 // Scaffolding for the link, not part of the unit.
 void Driver_internet_link(Native *Out)
 {
@@ -99,11 +128,5 @@ void Driver_internet_link(Native *Out)
     *Out++ = (Native)&AInternetLink::execStringToIpAddr;
     *Out++ = (Native)&AInternetLink::execGetLastError;
     *Out++ = (Native)&AInternetLink::execGetLocalIP;
-}
-
-// AInternetLink::execIsDataPending
-void AInternetLink::execIsDataPending(FFrame &Stack, RESULT_DECL)
-{
-    P_FINISH;
-    *(UBOOL *)Result = DataPending != 0;
+    *Out++ = (Native)&AInternetLink::execParseURL;
 }

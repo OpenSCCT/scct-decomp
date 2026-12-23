@@ -199,7 +199,8 @@ public:
         const sockaddr_in *Sender);
 };
 
-struct UGameServiceSubsystem {
+class UGameServiceSubsystem {
+public:
     BYTE        unk_0[0x30];
     FUbiClient *Client;
 };

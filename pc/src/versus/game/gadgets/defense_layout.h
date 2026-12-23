@@ -20,6 +20,7 @@
 #include "../../core/array_empty_all.h"
 #include "../../core/array_insert.h"
 #include "../../core/array_remove.h"
+#include "../../math/core_math.h"
 
 extern "C" double __cdecl sqrt(double Value);
 
@@ -33,7 +34,6 @@ enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
 class FArchive;
 struct FFrame;
 struct FStateFrame;
-struct FRotator;
 struct FPropertyRetirement;
 
 #define RESULT_DECL void *const Result
@@ -57,119 +57,7 @@ template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 #define VERSUS_VECTOR_CALL
 #endif
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-#ifndef VERSUS_VECTOR_PLAIN_COPY   // set where retail copies vectors with integer moves
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-#endif
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-#ifdef VERSUS_VECTOR_CALLS   // set where retail calls the out-of-line copies
-    FVector operator+(const FVector &V) const;
-    FVector operator-(const FVector &V) const;
-    FVector operator/=(FLOAT Scale);
-    friend FVector operator*(FLOAT Scale, const FVector &V);
-    FLOAT Size() const;
-    FLOAT SizeSquared() const;
-#else
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    VERSUS_VECTOR_CALL
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator/=(FLOAT Scale)
-    {
-        FLOAT Inverse = 1.0f / Scale;
-        X *= Inverse;
-        Y *= Inverse;
-        Z *= Inverse;
-        return *this;
-    }
-#ifdef VERSUS_VECTOR_SCALE_CALLED   // set where retail calls the out-of-line copy
-    friend FVector operator*(FLOAT Scale, const FVector &V);
-#else
-    friend FVector operator*(FLOAT Scale, const FVector &V)
-    {
-        return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
-    }
-#endif
-    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-#endif
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator-=(const FVector &V)
-    {
-        X -= V.X;
-        Y -= V.Y;
-        Z -= V.Z;
-        return *this;
-    }
-#ifdef VERSUS_VECTOR_ADD_CALLED   // set where retail calls the out-of-line copy
-    FVector operator+=(const FVector &V);
-#else
-    FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-#endif
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT Size2D() const { return (FLOAT)sqrt(X * X + Y * Y); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    UBOOL Normalize();
-    UBOOL IsZero() const;
-    FVector SafeNormal() const;
-    FVector SafeNormalInPlace();
-    FRotator Rotation();
-    FVector TransformPointBy(const struct FCoords &Coords) const;
-};
-
-// Angles in units of 1/65536 of a turn.
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    FVector Vector();
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords &operator*=(const FCoords &Coords);
-    FCoords &operator/=(const FRotator &R);
-    FCoords operator*(const FCoords &Coords) const;
-    FCoords operator*(const FRotator &R) const;
-    FCoords operator/(const FRotator &R) const;
-    FRotator OrthoRotation() const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;
-extern const FVector *GMath_UnitZ;  // (0, 0, 1)
-extern const FVector *GMath_Zero;   // the zero vector
-
 #ifndef VERSUS_ROTATOR_VECTOR_CALLED   // set where retail calls the out-of-line copy
-inline FVector FRotator::Vector() { return (GMath.UnitCoords / *this).XAxis; }
 #endif
 
 // A dynamic array of T that belongs to an object. Name invented.
@@ -403,17 +291,6 @@ struct FSnapCameraFloorStruct {
     UTexture *FloorMapTexture;
 };
 
-struct FRange {
-    FLOAT Min;
-    FLOAT Max;
-};
-
-struct FRangeVector {
-    FRange X;
-    FRange Y;
-    FRange Z;
-};
-
 struct FProjectorRenderInfoPtr {
     INT Ptr;
 };
@@ -455,11 +332,6 @@ struct FCompressedPosition {
     FVector Location;
     FRotator Rotation;
     FVector Velocity;
-};
-
-struct FBox {
-    FVector Min;
-    FVector Max;
 };
 
 struct FBigServerMoveStruct {

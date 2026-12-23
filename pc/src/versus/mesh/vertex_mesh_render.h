@@ -107,7 +107,7 @@ class UMaterial : public UObject {
 };
 
 class FRenderInterface;
-struct FDynamicLight;
+class FDynamicLight;
 
 class FRenderInterfaceTarget {
 public:

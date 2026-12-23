@@ -1,5 +1,14 @@
 // rain_volume_render.cpp -- drawing the rain planes of a rain volume
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
+#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "rain_volume_render.h"
+
+// FAKEMATCH: the original is FSphere(const FVector &, FLOAT). Retail copies the center once more here, as
+// a parameter that is passed by value does. The name is invented.
+inline FSphere SphereAt(FVector Center, FLOAT Radius)
+{
+    return FSphere(Center, Radius);
+}
 
 // FAKEMATCH: the original indexes the arrays themselves. The bytes need one more inline call between
 // the source and the element here.
@@ -35,7 +44,7 @@ void __stdcall RenderRainVolume(AERainVolume *Volume, FLevelSceneNode *SceneNode
     if (Volume->m_weatherProperties.m_RainThickness == 0.0)
         Volume->m_weatherProperties.m_RainThickness = 80.f;
 
-    RI->TransformTarget->EnableLighting(RI, 0, 1, 0, 0, FSphere(GMath_Zero, 0.f));
+    RI->TransformTarget->EnableLighting(RI, 0, 1, 0, 0, SphereAt(GMath_Zero, 0.f));
     RI->TransformTarget->SetMaterial(RI, Volume->m_weatherProperties.m_RainMaterial, 0);
     RI->SetCullMode(2);
     Volume->m_pPrimitive->VertexStream.Vertices.Empty();

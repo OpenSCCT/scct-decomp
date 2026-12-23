@@ -25,105 +25,7 @@ public:
 };
 
 #include "../canvas/canvas.h"
-
-class UGUIController : public UObject
-{
-public:
-    BYTE unk_28[0xc0c];
-    UMaterial *PadBackgroundMat; // 0xc34
-    BYTE unk_c38[0x1d4];
-    UMaterial *PadBorderMat;     // 0xe0c
-};
-
-class UGUI : public UObject
-{
-public:
-    UGUIController *Controller; // 0x28
-};
-
-class UGUIStyles : public UGUI
-{
-public:
-    BYTE KeyName[0x0c];
-    BYTE RStyles[5];      // 0x38
-    BYTE unk_3d[3];
-    UMaterial *Images[5]; // 0x40
-    BYTE ImgStyle[5];     // 0x54
-    BYTE unk_59[0x17];
-    FColor ImgColors[5];  // 0x70
-
-    UBOOL eventOnDraw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height);
-    void Draw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height);
-};
-
-class UGUIComponent : public UGUI
-{
-public:
-    virtual void PreDraw(UCanvas *Canvas); // slot 22 (+0x58)
-    virtual void Draw(UCanvas *Canvas);    // slot 23 (+0x5c)
-    virtual void V24();                    // slot 24 (+0x60)
-    virtual void V25();                    // slot 25 (+0x64)
-    virtual FLOAT ActualWidth();           // slot 26 (+0x68)
-    virtual FLOAT ActualHeight();          // slot 27 (+0x6c)
-    virtual FLOAT ActualLeft();            // slot 28 (+0x70)
-    virtual FLOAT ActualTop();             // slot 29 (+0x74)
-
-    UGUIComponent *MenuOwner; // 0x2c
-    BYTE MenuState;           // 0x30
-    BYTE unk_31[0x2b];
-    BITFIELD unk_5c_0 : 3;    // 0x5c bits 0..2
-    BITFIELD bVisible : 1;    // 0x5c bit 3 (0x08)
-    BYTE unk_60[0x10];
-    FLOAT WinTop;             // 0x70
-    FLOAT WinLeft;            // 0x74
-    FLOAT WinWidth;           // 0x78
-    FLOAT WinHeight;          // 0x7c
-    BYTE unk_80[0x1c];
-    UGUIStyles *Style;        // 0x9c
-    FLOAT Bounds[4];          // 0xa0
-    FLOAT ClientBounds[4];    // 0xb0
-    BYTE unk_c0[0xd0];
-};
-
-class UGUILabel : public UGUIComponent
-{
-public:
-    virtual void Draw(UCanvas *Canvas);
-
-    BYTE unk_190[0x2c];
-    FColor BackColor; // 0x1bc
-    BYTE DecalY[0x4];
-};
-
-class UGUILabelPad : public UGUILabel
-{
-public:
-    virtual void Draw(UCanvas *Canvas);
-
-    BITFIELD bPadBorder : 1;     // 0x1c4 bit 0 (0x01)
-    BITFIELD bPadBackground : 1; // 0x1c4 bit 1 (0x02)
-};
-
-class UGUICadre : public UGUIComponent
-{
-public:
-    virtual void Draw(UCanvas *Canvas);
-};
-
-class UGUIMultiComponent : public UGUIComponent
-{
-public:
-    virtual void PreDraw(UCanvas *Canvas);
-
-    TArray<UGUIComponent *> Controls; // 0x190
-    UGUIComponent *FocusedControl;    // 0x19c
-};
-
-class UGUISearchFilterBox : public UGUIMultiComponent
-{
-public:
-    virtual void PreDraw(UCanvas *Canvas);
-};
+#include "gui_controls.h"
 
 // RVA 0x15b170
 void UGUILabelPad::Draw(UCanvas *Canvas)
@@ -131,11 +33,11 @@ void UGUILabelPad::Draw(UCanvas *Canvas)
     if (!bVisible)
         return;
 
-    if (bPadBackground) {
+    if (bFond) {
         BYTE OldStyle = Canvas->Style;
         Canvas->Style = 5;
         Canvas->DrawTile(
-            Controller->PadBackgroundMat,
+            Controller->DefaultPens[0],
             ClientBounds[0] - 4.f,
             ClientBounds[1] - 2.f,
             ClientBounds[2] - ClientBounds[0] + 8.f,
@@ -146,9 +48,9 @@ void UGUILabelPad::Draw(UCanvas *Canvas)
         Canvas->Style = OldStyle;
     }
 
-    if (bPadBorder) {
+    if (bCadre) {
         Canvas->DrawTileStretched(
-            Controller->PadBorderMat,
+            Controller->WhiteBorder,
             ClientBounds[0] - 4.f,
             ClientBounds[1] - 2.f,
             ClientBounds[2] - ClientBounds[0] + 8.f,
@@ -292,7 +194,7 @@ void UGUIStyles::Draw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FL
 {
     if (MenuState > 5)
         return;
-    if (eventOnDraw(Canvas, MenuState, Left, Top, Width, Height))
+    if (delegateOnDraw(Canvas, MenuState, Left, Top, Width, Height))
         return;
     UMaterial *Mat = Images[MenuState];
     if (!Mat)

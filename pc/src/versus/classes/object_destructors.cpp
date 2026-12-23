@@ -1,7 +1,4 @@
-// object_destructors.cpp -- Versus class destructors that destroy no member
-//
-// Each destructor runs UObject::ConditionalDestroy before the members and the parent class
-// are destroyed.
+// object_destructors.cpp -- destructors of object and actor classes without members to destroy
 #include "../build.h"
 #include "../object/field_unmerged.h"
 #include "../object/function.h"

@@ -31,8 +31,8 @@ FPlane FGetHSV(BYTE H, BYTE S, BYTE V);
 
 class AActor;
 class UMaterial;
-class FDynamicActor;
-class FStaticMeshBatch;
+struct FDynamicActor;
+struct FStaticMeshBatch;
 
 class UStaticMesh {
 public:
@@ -236,8 +236,7 @@ public:
     virtual void GetContents(void *Data);
 };
 
-class FStaticMeshBatch {
-public:
+struct FStaticMeshBatch {
     UMaterial *Material;
     UBOOL Sorted;
     TArray<FStaticMeshBatchElement> Elements;

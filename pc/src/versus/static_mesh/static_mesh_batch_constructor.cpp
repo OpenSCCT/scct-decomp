@@ -26,7 +26,7 @@ public:
     UStaticMesh *StaticMesh;
 };
 
-class FStaticMeshBatch;
+struct FStaticMeshBatch;
 
 class FStaticMeshBatchVertexStream : public FVertexStream {
 public:
@@ -68,8 +68,7 @@ public:
     virtual void  GetContents(void *Data);
 };
 
-class FStaticMeshBatch {
-public:
+struct FStaticMeshBatch {
     UMaterial                      *Material;
     UBOOL                           Sorted;
     TArray<FStaticMeshBatchElement> Elements;

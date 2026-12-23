@@ -36,12 +36,11 @@ class UModel;
 class UViewport;
 class FRenderInterface;
 class FLevelSceneNode;
-struct FDynamicLight;
-struct FProjectorRenderInfo;
+class FDynamicLight;
+class FProjectorRenderInfo;
 
 // The drawing record of one actor.
-class FDynamicActor {
-public:
+struct FDynamicActor {
     AActor *Actor;
     INT Revision;
     FLOAT Determinant;

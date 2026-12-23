@@ -5,6 +5,7 @@
 
 #include "../build.h"
 #include "../object/object_unmerged.h"
+#include "../math/core_math.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 extern "C" __declspec(dllimport) double __cdecl floor(double);
@@ -34,89 +35,6 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
     return X < Min ? Min : X < Max ? X : Max;
 }
 
-struct FCoords;
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
-    __forceinline FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-    FVector operator-=(const FVector &V)
-    {
-        X -= V.X;
-        Y -= V.Y;
-        Z -= V.Z;
-        return *this;
-    }
-    FVector operator*=(const FVector &V)
-    {
-        X *= V.X;
-        Y *= V.Y;
-        Z *= V.Z;
-        return *this;
-    }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    // The vector reflected by a plane with this normal; the name is invented.
-    __forceinline FVector MirrorBy(const FVector &Normal) const
-    {
-        return *this - Normal * ((*this | Normal) * 2.0f);
-    }
-    FVector SafeNormal() const;                             // RVA 0x50d30
-    FVector RotateAngleAxis(const INT Angle, const FVector &Axis) const;    // RVA 0x40ba0
-    FVector TransformPointBy(const FCoords &Coords) const;
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : B(InB), G(InG), R(InR), A(InA) {}
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords &operator*=(const FCoords &Other);              // RVA 0x40ca0
-    FCoords &operator*=(const FRotator &Rot);
-    FCoords operator*(const FRotator &Rot) const;           // RVA 0x40f40
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;
-
 #include "../math/asm_transform_point.h"
 #include "../core/containers.h"
 #include "../sound/audio_subsystem.h"
@@ -136,10 +54,6 @@ inline INT MinInt(INT A, INT B) { return A < B ? A : B; }
 
 // Constant vectors the engine reaches through pointers. The one to zero is a pointer here, and not
 // a reference as in other units, because its address escapes from the driver.
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_UnitY;
-extern const FVector &GMath_UnitZ;
-extern FVector *GMath_ZeroPtr;
 extern FVector *GHSVWhite;
 
 // An array without its capacity.
@@ -152,48 +66,22 @@ public:
     T &operator()(INT Index) { return Data[Index]; }
 };
 
-// A box between two corners. An empty box has the unit vector X for its lower corner and zero for
-// its upper one, which no real box can have.
-struct FBox {
-    FVector Min;
-    FVector Max;
-
-    void Init()
-    {
-        Min = GMath_UnitX;
-        Max = *GMath_ZeroPtr;
-    }
-    UBOOL IsValid() const { return Min.X - Max.X != 1.0f; }
-    FBox &operator+=(const FVector &Other);                 // RVA 0x4f820
-};
-
 // A random range. This build stores the upper bound first.
 // Retail expands these members in place in the particle update although Size and GetRand also exist
 // out of line, at 0xb2a00 and 0xaf020. The compiler left alone expands fewer of them here, so the
 // expansion is asked for. The same goes for += and MirrorBy above. That the original asked for it
 // is not known.
-struct FRange {
-    FLOAT Max;
-    FLOAT Min;
+__forceinline FLOAT FRange::GetMax() const { return ::Max(Min, Max); }
 
-    __forceinline FLOAT GetMax() const { return ::Max(Max, Min); }
-    __forceinline FLOAT GetMin() const { return ::Min(Max, Min); }
-    FLOAT GetCenter() const { return (Max + Min) * 0.5f; }
-    FLOAT Size() const { return GetMax() - GetMin(); }      // RVA 0xb2a00
-    __forceinline FLOAT GetRand() const
-    {
-        FLOAT Alpha = appFrand();
-        return (Max - Min) * Alpha + Min;
-    }
-};
+__forceinline FLOAT FRange::GetMin() const { return ::Min(Min, Max); }
 
-struct FRangeVector {
-    FRange X;
-    FRange Y;
-    FRange Z;
+inline FLOAT FRange::Size() const { return GetMax() - GetMin(); }
 
-    FVector GetRand() const;                                // RVA 0xaf050
-};
+__forceinline FLOAT FRange::GetRand() const
+{
+    FLOAT Alpha = appFrand();
+    return (Min - Max) * Alpha + Max;
+}
 
 struct FParticle {
     FVector Location;

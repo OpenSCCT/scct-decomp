@@ -4,22 +4,11 @@
 
 #include "../build.h"
 #include "../../unreal_types.h"
-#include "../../unreal_math.h"
+#include "../math/core_math.h"
 #include "../core/containers.h"
 #include "../core/unknown.h"
 #include "../core/name.h"
 #include "field.h"
-
-struct FBox {
-    FVector Min;
-    FVector Max;
-};
-
-struct FMatrix {
-    FMatrix operator*(const FMatrix &Other) const;
-
-    FLOAT M[4][4];
-};
 
 struct FPointRegion {
     class AZoneInfo *Zone;

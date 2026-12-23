@@ -19,6 +19,7 @@
 #include "sound_request.h"
 #include "../core/lazy_array.h"
 #include "sound.h"
+#include "../math/core_math.h"
 
 extern "C" double sqrt(double X);
 
@@ -30,57 +31,6 @@ struct FTimeValue {
     DOUBLE Seconds;
     DOUBLE operator-(const FTimeValue &T) const { return Seconds - T.Seconds; }
     UBOOL operator<(const FTimeValue &T) const { return Seconds < T.Seconds; }
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    // cross product
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator/(FLOAT Scale) const
-    {
-        FLOAT RScale = 1.f / Scale;
-        return FVector(X * RScale, Y * RScale, Z * RScale);
-    }
-    FLOAT Size() const { return SquareRoot(X * X + Y * Y + Z * Z); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    UBOOL Normalize();                  // RVA 0x4f7a0
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FPlane TransformFPlane(const FPlane &Plane) const;      // RVA 0x4fe60
-    FPlane TransformAxis(const FVector &Normal) const
-    {
-        return TransformFPlane(FPlane(Normal, 0.f));
-    }
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
 };
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
@@ -697,8 +647,6 @@ enum ESourceFade {
     SOURCEFADE_In = 1,
     SOURCEFADE_Out = 2
 };
-
-extern const FVector &GMath_Zero;           // the zero vector
 
 class UUNIAudioSubsystem;
 // The subsystem that plays the sounds, 0 while there is none.

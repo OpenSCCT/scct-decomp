@@ -325,7 +325,7 @@ public:
 #include "material_state.h"
 
 class UD3DRenderDevice;
-struct FRenderState;
+class FRenderState;
 
 // The names of the member functions but CacheTexture are invented.
 class FD3DRenderInterface {

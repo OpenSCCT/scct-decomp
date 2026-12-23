@@ -11,6 +11,7 @@
 #include "../../unreal_types.h"
 #include "../object/property_globals.h"
 #include "../object/object.h"
+#include "gui_core.h"
 
 #define RESULT_DECL void *const Result
 
@@ -95,16 +96,6 @@ public:
 };
 
 #define GObjectView_10c924e8_0116 (*((FObjectView_10c924e8_0116 **)&GObject_10c924e8))
-
-class UGUIController : public UObject {
-public:
-    void execIsSavingMediaAvailable(FFrame &Stack, RESULT_DECL);
-    void execIsMemoryCardReady(FFrame &Stack, RESULT_DECL);
-    void execSetMemoryCardActivation(FFrame &Stack, RESULT_DECL);
-    void execHasMemoryCardBeenChanged(FFrame &Stack, RESULT_DECL);
-    void execRequestGetProfileList(FFrame &Stack, RESULT_DECL);
-    void execIsGetProfileListFinished(FFrame &Stack, RESULT_DECL);
-};
 
 // UGUIController::execIsSavingMediaAvailable (RVA 0x155480)
 void UGUIController::execIsSavingMediaAvailable(FFrame &Stack, RESULT_DECL)

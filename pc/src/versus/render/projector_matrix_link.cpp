@@ -1,5 +1,8 @@
 // projector_matrix_link.cpp -- link context for render/projector_matrix.cpp: the functions
 // it calls, with bodies that give them the retail register conventions
+#define VERSUS_COORDS_AXES_CALLED   // retail calls the copy out of line
+#include "../math/core_math.h"
+
 #include "projector_matrix.h"
 
 #pragma auto_inline(off)
@@ -9,7 +12,7 @@ FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return *GMath_Zero;
+        return GMath_Zero;
     FLOAT Scale = 1.f / appSqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }

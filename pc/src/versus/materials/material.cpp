@@ -4,10 +4,10 @@
 // the destructor is the folded empty `ret 4` at RVA 0x4a550 (this on stack).
 #include "../build.h"
 #include "../../unreal_types.h"
-#include "../object/object.h"
 #include "../core/containers.h"
-
-class UClass;
+#include "../object/object.h"
+#include "../object/object_unmerged.h"
+#include "../math/core_math.h"
 
 class UClass : public UObject
 {
@@ -73,6 +73,15 @@ template<class T> __declspec(noinline) TObjectIterator<T>::TObjectIterator()
 // RVA 0x4a550: empty in retail. The stand-in body only keeps the link from
 // discarding the call; the bytes compared are ClearFallbacks'.
 void DestroyIteratorStandIn(INT);
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void *);
+
+class UConstantMaterial : public UObject {
+public:
+    FColor GetColor(FLOAT TimeSeconds);
+};
+
 __declspec(noinline) __stdcall FObjectIterator::~FObjectIterator()
 {
     DestroyIteratorStandIn(0);
@@ -88,11 +97,15 @@ void UMaterial::ClearFallbacks()
     }
 }
 
-// Scaffolding for the link, not part of the unit.
-void Escape(void *);
-void Driver_97520()
+void Driver_UMaterial_ClearFallbacks()
 {
     Escape(&GObjObjects);
     Escape(&UMaterial::PrivateStaticClass);
     UMaterial::ClearFallbacks();
+}
+
+// UConstantMaterial::GetColor
+FColor UConstantMaterial::GetColor(FLOAT TimeSeconds)
+{
+    return FColor(0, 0, 0, 0);
 }

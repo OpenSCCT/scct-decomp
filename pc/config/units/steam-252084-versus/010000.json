@@ -343,7 +343,7 @@
     },
     "match": {
       "bytes_sha256": "e1afb58ba207dc9fca54c619d2a0751ac744859f1f93cbf845bf29c589298165",
-      "inputs_sha256": "eb6824ace9cca495ced102e6e9a4e7112c6792619c7816deef2623f1bbf60043"
+      "inputs_sha256": "a26c9bc9f72b0e19714e2601f527d7d62acf92edb386388a313dfe9e31e5275d"
     }
   },
   {
@@ -3564,27 +3564,27 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?GetFloat@FConfigCacheIni@@UAEXPAD00@Z": 268441390,
+        "__ehhandler$?GetFloat@FConfigCacheIni@@UAEXPAD00@Z": 268441454,
         "?LinkBssBase@@3HA+0x20": 268447780,
-        "_$E2": 268441424,
+        "_$E2": 268441488,
         "?LinkBssBase@@3HA+0x14": 268447768,
         "?LinkBssBase@@3HA+0x18": 268447772,
         "?LinkBssBase@@3HA+0x1c": 268447776,
-        "_atexit": 268441370,
-        "__imp__MultiByteToWideChar@24": 268441364,
-        "__alloca_probe": 268441362,
+        "_atexit": 268441369,
+        "__imp__MultiByteToWideChar@24": 268441363,
+        "__alloca_probe": 268441361,
         "??0FString@@QAE@PBG@Z": 268441347,
         "?Find@?$TMapBase@VFString@@VFConfigSection@@@@QAEPAVFConfigSection@@ABVFString@@@Z": 268441200,
         "?LinkBssBase@@3HA+0x10": 268447764,
-        "??1FArray@@QAE@XZ": 268441373,
-        "_$E3": 268441408,
+        "??1FArray@@QAE@XZ": 268441371,
+        "_$E3": 268441472,
         "?LinkBssBase@@3HA+0x4": 268447752,
         "?LinkBssBase@@3HA+0x8": 268447756,
         "?LinkBssBase@@3HA+0xc": 268447760,
         "?EmptyText@@3QBGB": 268447748,
-        "?appToAnsi@@YAPADPBGPAD@Z": 268441360,
+        "?appToAnsi@@YAPADPBGPAD@Z": 268441359,
         "?appStrfindAnsi@@YAPADPADPBD@Z": 268440736,
-        "?SpaceText@@3QBDB": 268441358
+        "?SpaceText@@3QBDB": 268441357
       }
     },
     "ltcg_callees": [
@@ -3612,7 +3612,7 @@
     },
     "match": {
       "bytes_sha256": "bc5fe7488ecc0c7d6d6f6234ee953acd19387e1c4a5db66ed48b1eaaef9f5a98",
-      "inputs_sha256": "c61111a3092e119f37f7ffec042db3e29f7d66b3d5e6352be11a53c922d7eb54"
+      "inputs_sha256": "a63bbfc7777c4ed80b9da37cbf6242cdae7eca01b0edb2e2f0b185f31df3b64f"
     }
   },
   {
@@ -5774,6 +5774,7 @@
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
+      "src/versus/engine/engine_stats_data.h",
       "src/versus/engine/stats_data.h"
     ],
     "rebuilt_symbol": "?Printf@FString@@SA?AV1@PBGZZ",
@@ -5808,7 +5809,7 @@
     },
     "match": {
       "bytes_sha256": "9365aa46c0831a8151305d00b915c0a453533e3bde10b7eebb201402582420e8",
-      "inputs_sha256": "e1f3b2dbe9d21b1d80ee84dcc9cfb008bf7de90a46a0c32c8e31af7f9e7ac9f7"
+      "inputs_sha256": "49d0088b4379150973d0f78a8453b8f405b5e057f32c9bc9af9df98bcc70c9e7"
     }
   },
   {
@@ -6220,14 +6221,35 @@
     "offset": 73808,
     "size": 74,
     "inputs": [
-      "src/versus/core/platform_windows_more.cpp",
+      "src/versus/core/platform_windows.cpp",
       "src/versus/build.h",
+      "src/versus/lib/unicows/thunks.h",
+      "src/versus/lib/unicows/windows_dispatch_types.h",
+      "src/versus/lib/unicows/resolve.h",
       "src/unreal_types.h",
+      "src/versus/core/memory_allocator.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/array_free.h",
+      "src/versus/core/array_construct.h",
+      "src/versus/core/timing.h",
+      "src/versus/core/windows_system_types.h",
+      "src/versus/core/app_memzero.h",
+      "src/versus/core/windows_file_manager.h",
+      "src/versus/core/file_manager.h",
+      "src/versus/core/output_device.h",
+      "src/versus/core/name.h",
+      "src/versus/object/hardcoded_names.inl",
+      "src/versus/window/message_box.h",
+      "src/versus/lib/crt/kept_text.h",
+      "src/versus/core/app_instance.h",
+      "src/versus/window/window_globals.h",
+      "src/versus/launch/machine_info.h",
+      "src/versus/core/core_globals.h",
       "src/versus/math/fast_math_tables.h"
     ],
     "rebuilt_symbol": "?CeilLog2_12050@@YIEKK@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/platform_windows_more_vc70_o2gygx.obj src/versus/core/platform_windows_more.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/platform_windows_vc70_o2gygx.obj src/versus/core/platform_windows.cpp",
     "identification": "Complete Versus function at RVA 0x12050. Direct call at RVA 0x54481 in the retail function at RVA 0x54470.",
     "coff_alignment": 16,
     "link_bindings": {
@@ -6238,7 +6260,7 @@
     },
     "match": {
       "bytes_sha256": "d35bcc3901a8f79cfa39e22ab775ff6a893c2cdb3f3b43f73d0ab38fb86fd2f9",
-      "inputs_sha256": "aead45909569dbaba11675347a4a5ef0532513e0c4d47bc0a279de1351684b2e"
+      "inputs_sha256": "6e68e1486f0445f1ea51b89afd0a74fed8f99b67cf2e10902fb1fbd1526e309c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -8338,26 +8360,29 @@
     "offset": 76432,
     "size": 125,
     "inputs": [
-      "src/versus/core/app_load_file_to_array.cpp",
-      "src/versus/core/misc.h",
+      "src/versus/core/file_helpers.cpp",
       "src/versus/build.h",
       "src/unreal_types.h",
       "src/versus/core/memory_allocator.h",
-      "src/versus/core/config_cache.h",
-      "src/versus/core/core_globals.h",
+      "src/versus/core/archive.h",
+      "src/versus/classes/object_globals.h",
+      "src/versus/core/file_manager.h",
+      "src/versus/core/output_device.h",
       "src/versus/core/name.h",
       "src/versus/object/hardcoded_names.inl",
       "src/versus/core/containers.h",
+      "src/versus/core/array_construct.h",
+      "src/versus/core/array_free.h",
+      "src/versus/core/misc.h",
+      "src/versus/core/config_cache.h",
+      "src/versus/core/core_globals.h",
       "src/versus/core/array_empty_all_call.h",
       "src/versus/core/name_table.h",
-      "src/versus/core/output_device.h",
-      "src/versus/core/archive.h",
-      "src/versus/core/file_manager.h",
       "src/versus/core/array_empty.h"
     ],
     "rebuilt_symbol": "?appLoadFileToArray@@YAKAAV?$TArray@E@@PBGPAVFFileManager@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/app_load_file_to_array_70lx.obj src/versus/core/app_load_file_to_array.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/file_helpers_70lx.obj src/versus/core/file_helpers.cpp",
     "identification": "Reads a whole file through FFileManager::CreateFileReader into a byte array; the engine's usual name for this role, the string sibling appLoadFileToString follows it.",
     "link_bindings": {
       "?GNull@@3PAVFOutputDevice@@A": {
@@ -8379,8 +8404,13 @@
       ],
       "stubs": [
         "?Add@FArray@@QAEHHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GForceUnicodeSave@@3KA",
         "?GMalloc@@3PAVFMalloc@@A",
-        "?GNull@@3PAVFOutputDevice@@A"
+        "?GNull@@3PAVFOutputDevice@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "___CxxFrameHandler",
+        "__except_list"
       ],
       "rebuilt_offset": 1024,
       "rebuilt_address": 268439552,
@@ -8402,8 +8432,8 @@
         ]
       ],
       "symbols": {
-        "?GNull@@3PAVFOutputDevice@@A": 268439762,
-        "?GMalloc@@3PAVFMalloc@@A": 268439761,
+        "?GNull@@3PAVFOutputDevice@@A": 268439764,
+        "?GMalloc@@3PAVFMalloc@@A": 268439763,
         "?Add@FArray@@QAEHHH@Z": 268439760
       }
     },
@@ -8418,7 +8448,7 @@
     },
     "match": {
       "bytes_sha256": "97e76a81d21cefd01f6ed9d6551b87a38a2e1a6bbe0b2f28a7136256414992b1",
-      "inputs_sha256": "3f4c1bb4709e7952c3948ae945fe4ec07d53e105164bd0775b9920e4a8409c70"
+      "inputs_sha256": "db8da68260aaf6afff8b8e87e94e1f97ec2a9fed8ce8fc1ca86948b61c7e9f98"
     }
   },
   {
@@ -8594,7 +8624,13 @@
       "src/versus/object/hardcoded_names.inl",
       "src/versus/core/containers.h",
       "src/versus/core/array_construct.h",
-      "src/versus/core/array_free.h"
+      "src/versus/core/array_free.h",
+      "src/versus/core/misc.h",
+      "src/versus/core/config_cache.h",
+      "src/versus/core/core_globals.h",
+      "src/versus/core/array_empty_all_call.h",
+      "src/versus/core/name_table.h",
+      "src/versus/core/array_empty.h"
     ],
     "rebuilt_symbol": "?appSaveStringToFile@@YAKABVFString@@PBGPAVFFileManager@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -8635,6 +8671,7 @@
         "?Driver_12cf0@@YAXPBVFString@@PBGPAVFFileManager@@@Z"
       ],
       "stubs": [
+        "?Add@FArray@@QAEHHH@Z",
         "?Escape@@YAXPAX@Z",
         "?GForceUnicodeSave@@3KA",
         "?GMalloc@@3PAVFMalloc@@A",
@@ -8701,17 +8738,17 @@
       ],
       "symbols": {
         "__ehhandler$?appSaveStringToFile@@YAKABVFString@@PBGPAVFFileManager@@@Z": 268440298,
-        "?GNull@@3PAVFOutputDevice@@A": 268440243,
-        "?GForceUnicodeSave@@3KA": 268440241,
+        "?GNull@@3PAVFOutputDevice@@A": 268440244,
+        "?GForceUnicodeSave@@3KA": 268440242,
         "?Text_Empty@@3QBGB": 268443696,
-        "?GMalloc@@3PAVFMalloc@@A": 268440242,
+        "?GMalloc@@3PAVFMalloc@@A": 268440243,
         "?Text_FArrayCstor@@3QBGB": 268443648,
         "??1?$TArray@D@@QAE@XZ": 268440128
       }
     },
     "match": {
       "bytes_sha256": "70dd300f5cd5e4f5515bca1c27576bdf583d4c3cf184e7a733a31b0761f3dd3e",
-      "inputs_sha256": "572b8559f06fe55a29ed7cdfaa4412947ab00341479d89ad4eb14d59956a479a"
+      "inputs_sha256": "4069269ffa97cf033ce91abb928c423e4860bf8a22d524ef73bec5610c0cb1af"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -10171,7 +10208,7 @@
     },
     "match": {
       "bytes_sha256": "8d1f45977115add8f2f8a6df4eb56435039c932418c1e8c6c81c0a208d10e988",
-      "inputs_sha256": "92658bff5dc4c72a9ddf42dba592c42a2cf43f467ee2365bd4e777cd34ec2dd7"
+      "inputs_sha256": "e99f1c3d63bd3e3a27bfef25d7ed84809f888629288d42f1eeb9bcaa031df122"
     },
     "inputs": [
       "src/versus/core/app_platform_init.cpp",
@@ -10947,7 +10984,7 @@
     },
     "match": {
       "bytes_sha256": "8c198ce0e33a157ad39902329daab832acb13207b89d4e908c9942ace5201f75",
-      "inputs_sha256": "c5780d2159c79b769428cf787090ce22c4d8d2ee6fb715306b4cb42de63664f6"
+      "inputs_sha256": "eda27dfc379315cfab57c58bbceab9703b43710bcbdc1ca18acb90ea06a434a3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -10993,7 +11030,7 @@
     },
     "match": {
       "bytes_sha256": "e41aa3334d66246e8cc69afcd07c335a7a5e009efb9ac6bc99514864c49cf1d7",
-      "inputs_sha256": "1d35da9e224c6b61f12422a7bc22bca97fbd19b6a912c6a03319e184fe46fe51"
+      "inputs_sha256": "5073874a89e3193237c2ba44bec5a8298475cf04a791b9bd5a699650aa2c99f9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11043,15 +11080,17 @@
       "stubs": [
         "??1FArray@@QAE@XZ",
         "?Escape@@YAXPAX@Z",
+        "?ExitNames@@YAXXZ",
+        "?ExitSharedStrings@@YAXXZ",
         "?GCRCTable@@3PAKA",
+        "?GConfig@@3PAVFConfigCache@@A",
+        "?GFileManager@@3PAVFFileManager@@A",
+        "?GIsRequestingExit@@3KA",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
-        "?GFileManager@@3PAVFFileManager@@A",
-        "?GConfig@@3PAVFConfigCache@@A",
-        "?ExitSharedStrings@@YAXXZ",
-        "?ExitNames@@YAXXZ",
         "?appToUpper@@YAGG@Z",
+        "__imp__PostQuitMessage@4",
         "__imp___wcsicmp"
       ],
       "rebuilt_offset": 1024,
@@ -11074,13 +11113,13 @@
         ]
       ],
       "symbols": {
-        "?GStaticStringIndex@@3KA": 268439700,
-        "?GStaticStrings@@3PAY0EAA@GA": 268439701
+        "?GStaticStringIndex@@3KA": 268439705,
+        "?GStaticStrings@@3PAY0EAA@GA": 268439706
       }
     },
     "match": {
       "bytes_sha256": "a5f8ebb000835c388fe163572a35104ed9094c8f110a94230a32ef8043066131",
-      "inputs_sha256": "94c595548c8b065c4c6301711ebd51ff6f299e53ce7c87dbe739d22a7fb2ad36"
+      "inputs_sha256": "18eee5896277ee5c3b04ebe60e18e6c71fd3fe39ff3e35b7522f06e607b8b92d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11131,17 +11170,19 @@
       "stubs": [
         "??1FArray@@QAE@XZ",
         "?Escape@@YAXPAX@Z",
+        "?ExitNames@@YAXXZ",
+        "?ExitSharedStrings@@YAXXZ",
         "?GCRCTable@@3PAKA",
+        "?GConfig@@3PAVFConfigCache@@A",
+        "?GFileManager@@3PAVFFileManager@@A",
+        "?GIsRequestingExit@@3KA",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
-        "?GFileManager@@3PAVFFileManager@@A",
-        "?GConfig@@3PAVFConfigCache@@A",
-        "?ExitSharedStrings@@YAXXZ",
-        "?ExitNames@@YAXXZ",
         "?appToUpper@@YAGG@Z",
         "___CxxFrameHandler",
         "__except_list",
+        "__imp__PostQuitMessage@4",
         "__imp___wcsicmp"
       ],
       "rebuilt_offset": 1024,
@@ -11165,7 +11206,7 @@
     },
     "match": {
       "bytes_sha256": "d1b439c6b0f80e5f8c78a4fac91fc46f4488ceed8a8bb6ca56106a24289c0fb5",
-      "inputs_sha256": "1d388608f6d6d337455888b86e3ca430b3c1e2b9256bb8ae7e7846c0215adde6"
+      "inputs_sha256": "d4a041a934296e1620453f9756e759dc9d5439bce40515b588797d9852cbfb4a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11221,15 +11262,17 @@
       "stubs": [
         "??1FArray@@QAE@XZ",
         "?Escape@@YAXPAX@Z",
+        "?ExitNames@@YAXXZ",
+        "?ExitSharedStrings@@YAXXZ",
         "?GCRCTable@@3PAKA",
+        "?GConfig@@3PAVFConfigCache@@A",
+        "?GFileManager@@3PAVFFileManager@@A",
+        "?GIsRequestingExit@@3KA",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
-        "?GFileManager@@3PAVFFileManager@@A",
-        "?GConfig@@3PAVFConfigCache@@A",
-        "?ExitSharedStrings@@YAXXZ",
-        "?ExitNames@@YAXXZ",
         "?appToUpper@@YAGG@Z",
+        "__imp__PostQuitMessage@4",
         "__imp___wcsicmp"
       ],
       "rebuilt_offset": 1024,
@@ -11252,7 +11295,7 @@
         ]
       ],
       "symbols": {
-        "?GMalloc@@3PAVFMalloc@@A": 268439955,
+        "?GMalloc@@3PAVFMalloc@@A": 268439960,
         "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": 268443672,
         "?Rehash@FStringMap@@QAEXXZ": 268439744
       },
@@ -11262,7 +11305,7 @@
     },
     "match": {
       "bytes_sha256": "9d8758de5546aaa60645fe3660c0a7db2eb50829e86f23c57822e0684777a590",
-      "inputs_sha256": "b4f2286f5fc5a6b0937c5cf5aca6ecd47f4638582fa0ac5e3d9553eacba4bed2"
+      "inputs_sha256": "3e93d409361156b093caeb00700420998968d8522e56797d705862c5364440f2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11317,15 +11360,17 @@
       "stubs": [
         "??1FArray@@QAE@XZ",
         "?Escape@@YAXPAX@Z",
+        "?ExitNames@@YAXXZ",
+        "?ExitSharedStrings@@YAXXZ",
         "?GCRCTable@@3PAKA",
+        "?GConfig@@3PAVFConfigCache@@A",
+        "?GFileManager@@3PAVFFileManager@@A",
+        "?GIsRequestingExit@@3KA",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GStaticStringIndex@@3KA",
         "?GStaticStrings@@3PAY0EAA@GA",
-        "?GFileManager@@3PAVFFileManager@@A",
-        "?GConfig@@3PAVFConfigCache@@A",
-        "?ExitSharedStrings@@YAXXZ",
-        "?ExitNames@@YAXXZ",
         "?appToUpper@@YAGG@Z",
+        "__imp__PostQuitMessage@4",
         "__imp___wcsicmp"
       ],
       "rebuilt_offset": 1024,
@@ -11360,7 +11405,7 @@
       "symbols": {
         "??_C@_11LOCGONAA@?$AA?$AA@": 268443648,
         "?appStrihash@@YAKPBG@Z": 268439696,
-        "__imp___wcsicmp": 268439835
+        "__imp___wcsicmp": 268439837
       },
       "constants": {
         "??_C@_11LOCGONAA@?$AA?$AA@": 2
@@ -11368,7 +11413,7 @@
     },
     "match": {
       "bytes_sha256": "e7a90179f753228d9d9464a5ac130c42a907c74ee687bc4e3f57a4609887878b",
-      "inputs_sha256": "75d75a54794dc528762faf6c3ee32d916c4a03e6cd0e35a92db5674de4bc9514"
+      "inputs_sha256": "4ed35a1333d868270dcc01d6c97c5ed34d832de569b15d4bdbe87f34cf61d4be"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -15495,7 +15540,7 @@
     },
     "match": {
       "bytes_sha256": "ca2ea3e80b832f3626447437eb788b16980d4ba2637b4b7ca460275887e8dfcc",
-      "inputs_sha256": "05e97b77a42d5448a1cb47a9feeac879e2addb6006591494096787d887c02d54"
+      "inputs_sha256": "fbcb1e786c960601546a7dcfb7bd2541c55542dd916a7a5883b737892c9efcf7"
     }
   },
   {
@@ -15989,6 +16034,7 @@
       "src/versus/game/mission/persistent_data_types.h",
       "src/versus/gui/gui_classes.h",
       "src/versus/gui/list_types.h",
+      "src/versus/gui/multi_column_sort_data.h",
       "src/versus/game/sbase_classes.h",
       "src/versus/ipdrv/ipdrv_classes.h",
       "src/versus/game/objects/objects_interaction_types.h",
@@ -16023,7 +16069,7 @@
     "identification": "UPackage::~UPackage at RVA 0x155b0 of the Versus executable. It installs the vtable at RVA 0x30d1f0 (22 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the UObject destructor at RVA 0x15ee0. Name: the UClass registration at RVA 0x3f940 registers Core.Package (hardcoded name table), 0x34 bytes, with the placement constructor at RVA 0x3e380, which installs this vtable.",
     "match": {
       "bytes_sha256": "6122b5f11a24191f45af2618c17a1e5d02f7879793d04987edd404984c64f1d8",
-      "inputs_sha256": "4d26580dd35ea07fc14723a14ec20915198f322938a64e7eaebafd19a8e1c2fb"
+      "inputs_sha256": "774bd091e99b23c975c42f56ec10b8659d29a9422af8582d8ded3be0a2013193"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16098,6 +16144,7 @@
       "src/versus/game/mission/persistent_data_types.h",
       "src/versus/gui/gui_classes.h",
       "src/versus/gui/list_types.h",
+      "src/versus/gui/multi_column_sort_data.h",
       "src/versus/game/sbase_classes.h",
       "src/versus/ipdrv/ipdrv_classes.h",
       "src/versus/game/objects/objects_interaction_types.h",
@@ -16133,7 +16180,7 @@
     },
     "match": {
       "bytes_sha256": "4976713081c3203033d6cf5011bf33466cf7bb2c34492a6d61a234a11b4530fc",
-      "inputs_sha256": "f6407765feabffa32d488fc0880fc92168a86a38f929e0652141491b70aff402"
+      "inputs_sha256": "a41e3d4b6d82bd2001e739d4c0a5c12786e4f420279c7df92163c2179e2dd4e4"
     }
   },
   {
@@ -16910,15 +16957,17 @@
     "size": 5,
     "offset": 88832,
     "inputs": [
-      "src/versus/classes/virtual_methods.c"
+      "src/versus/classes/folded_methods.cpp",
+      "src/versus/build.h",
+      "src/unreal_types.h"
     ],
-    "rebuilt_symbol": "@UTextBufferFactory_slot_23_r015b00@40",
+    "rebuilt_symbol": "?ReturnZero9@FSharedMethods@@QAEHKKKKKKKKK@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/virtual_methods.obj src/versus/classes/virtual_methods.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/folded_methods.obj src/versus/classes/folded_methods.cpp",
     "identification": "Virtual entry at RVA 0x15b00. The registered placement callback RVA 0x3f500 from class registration RVA 0x3f995 identifies the UTextBufferFactory table stored at RVA 0x3f525. Slot 23 in that table (RVA 0x30d128) contains the entry address. Returns zero in EAX.",
     "match": {
       "bytes_sha256": "da7ebd12e9ab7d16927dce56ffa7104307477925d4350ce4d29d5f0b23399cb9",
-      "inputs_sha256": "a76f60b2885c1976dba7123f587e036148befbf35032788db404c54ddbafe402"
+      "inputs_sha256": "caa16dd545b2b5ba5dbf72ae813fb543888683f872ae0000ad7e2c24e1a007ae"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16934,15 +16983,17 @@
     "size": 5,
     "offset": 88848,
     "inputs": [
-      "src/versus/classes/virtual_methods.c"
+      "src/versus/classes/folded_methods.cpp",
+      "src/versus/build.h",
+      "src/unreal_types.h"
     ],
-    "rebuilt_symbol": "@UTextBufferFactory_slot_24_r015b10@28",
+    "rebuilt_symbol": "?ReturnZero6@FSharedMethods@@QAEHKKKKKK@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/virtual_methods.obj src/versus/classes/virtual_methods.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/folded_methods.obj src/versus/classes/folded_methods.cpp",
     "identification": "Virtual entry at RVA 0x15b10. The registered placement callback RVA 0x3f500 from class registration RVA 0x3f995 identifies the UTextBufferFactory table stored at RVA 0x3f525. Slot 24 in that table (RVA 0x30d128) contains the entry address. Returns zero in EAX.",
     "match": {
       "bytes_sha256": "6fe8ecb84220ebaa231802dfcd815b40c70f020bf4a33ae758816b6b6b7156dd",
-      "inputs_sha256": "97c5d77a6d42729e4edfc4ec30f5533061270284238335d7cfe830552f083688"
+      "inputs_sha256": "4437e49b8012895a77972bc4e8dcfe13d4a1ee29f42b546e76a60ac388a0e941"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -17185,7 +17236,7 @@
       "src/versus/game/mission/player_profile.h",
       "src/versus/game/mission/player_profile_class.h",
       "src/versus/softbody/softbody_classes.h",
-      "src/versus/window/window_classes.h",
+      "src/versus/window/manager.h",
       "src/versus/core/memory_operators.h",
       "src/versus/object/object_destroy.h"
     ],
@@ -17222,7 +17273,7 @@
     },
     "match": {
       "bytes_sha256": "7bcfaa71a618f9ad10f1e3d6f799f797222c733866fa613635feb45f42ee0751",
-      "inputs_sha256": "20006eeaae200da306731a04ea1b122971d635f157f5012542bac31ab223eaaf"
+      "inputs_sha256": "e5c513e7af5ad6f40f081d7043ced0ccfd908cae20a6702148b19a9dd3b0eab3"
     }
   },
   {
@@ -17294,7 +17345,7 @@
       "src/versus/game/mission/player_profile.h",
       "src/versus/game/mission/player_profile_class.h",
       "src/versus/softbody/softbody_classes.h",
-      "src/versus/window/window_classes.h",
+      "src/versus/window/manager.h",
       "src/versus/core/memory_operators.h",
       "src/versus/object/object_destroy.h"
     ],
@@ -17323,7 +17374,7 @@
     },
     "match": {
       "bytes_sha256": "4976713081c3203033d6cf5011bf33466cf7bb2c34492a6d61a234a11b4530fc",
-      "inputs_sha256": "d116514506536073260336231e441d7dd869ac353ab0496640236faeb558b91f"
+      "inputs_sha256": "be2426202d3fb2705f262bc6c5d3b680d38752450d77d704d0d6822e17ebd5ed"
     }
   },
   {
@@ -18669,13 +18720,13 @@
         ]
       ],
       "symbols": {
-        "__chkstk": 268443347,
+        "__chkstk": 268443346,
         "?IterateToNext@?$TFieldIterator@VUProperty@@$0IAAA@@@QAEXXZ": 268441232,
-        "?PrivateStaticClass@UArrayProperty@@2VUClass@@A": 268443336,
-        "?PrivateStaticClass@UObjectProperty@@2VUClass@@A": 268443339,
-        "?SpaceCount@@3HA": 268443341,
-        "?SpaceRow@@3PAGA": 268443342,
-        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268443334,
+        "?PrivateStaticClass@UArrayProperty@@2VUClass@@A": 268443335,
+        "?PrivateStaticClass@UObjectProperty@@2VUClass@@A": 268443338,
+        "?SpaceCount@@3HA": 268443340,
+        "?SpaceRow@@3PAGA": 268443341,
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268443333,
         "?ValueFormat@@3PAGA": 268447792,
         "?Logf@FOutputDevice@@QAAXPBGZZ": 268441440,
         "?ElementFileType@@3PAGA": 268447744,
@@ -18699,7 +18750,7 @@
     },
     "match": {
       "bytes_sha256": "a3ba11aaf3d10abc1a986326c901248fd038862319e19245193a9dc40c4404be",
-      "inputs_sha256": "675e5a3c528a4e225b2134ec025bf5e86d1a08698c3f3ec6ed08e0ce7118a7fa"
+      "inputs_sha256": "1b440b35b9e0a33fcac50cadcdf5227bf9849a836238658eaf5e3a735b3bba29"
     }
   },
   {
@@ -19748,7 +19799,7 @@
     },
     "match": {
       "bytes_sha256": "52d5898faa0e1266b384979a8b04809baf99475dfdd0a346367444386b5390f5",
-      "inputs_sha256": "2f61fec03b9d00f9e1f1ba60066ff553a18d446c8832b8b6a442c38465732b15"
+      "inputs_sha256": "6624f2a11e9b7429428af0612e2558a42ecd5ad34afff9c6f159dafed67bd3a0"
     }
   },
   {
@@ -20216,7 +20267,7 @@
       "stubs": [
         "?GError@@3PAVFOutputDevice@@A",
         "?GLocalizedPackageRemaps@@3PAUFLocalizedPackageRemap@@A",
-        "?GObjTransientPkg@@3PAVUObject@@A",
+        "?GObjTransientPkg@UObject@@2PAV1@A",
         "?LoadLocalizedStruct@@YAXPAVUStruct@@PBGVFName@@22PAE@Z",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
         "?PrivateStaticClass@UAnimNotify_Script@@2VUClass@@A",
@@ -20257,7 +20308,7 @@
     },
     "match": {
       "bytes_sha256": "ec399908ecd5d9d7e330f6203d6a7a56490bb4d40de35cf9830a1c5b7090aebe",
-      "inputs_sha256": "3411c261be88b18e87a97b77dccb276969a9ad6bc12fec1b384012adbeb6eef7"
+      "inputs_sha256": "551c954dde63cc81e9c5e0c2e8be832fc1191a7de40816a269a06ed56623e492"
     }
   },
   {
@@ -20960,7 +21011,7 @@
     },
     "match": {
       "bytes_sha256": "f7c6d74474f879c1d4392935ab2e52204e3cd897418134ef06c2e541c52e9cc1",
-      "inputs_sha256": "7fa516ad643976f17d96ac1bf791f6a94be78b591b4617f742528bcea08d8b0c"
+      "inputs_sha256": "0ad8c812834bec66c67f9ef39b88d0214fb5e1f283b8dd797058a1d3dab378b2"
     }
   },
   {
@@ -21607,7 +21658,7 @@
     },
     "match": {
       "bytes_sha256": "e80c6a83a075c9c139d56d5ce9b457a5caeff623164ef895fb21410d95fdc82e",
-      "inputs_sha256": "5a5686bcfda6db35c827fc5da2ac98a1f41be3e9938368a7b0b82bf6583ba43d"
+      "inputs_sha256": "fae3d7a9058a66cf9d5259221a517ea3c6517345eab8a081025e14459dbda4f2"
     },
     "inputs": [
       "src/versus/object/object_language_change.cpp",
@@ -28602,7 +28653,7 @@
     },
     "match": {
       "bytes_sha256": "f6dc2a74b0052bf4969118a65d00065400c104649f7757bb7109740609ed8550",
-      "inputs_sha256": "3bbba0faf01f8840f981e1d756801661c42774c9e8431d30417b8215033b70e1"
+      "inputs_sha256": "f3d63f92efaf0af5a3958bd2fcb988b49da8242f7e1b28bb7e3adb8fdb370e1d"
     }
   },
   {
@@ -33779,7 +33830,7 @@
         "?GObjTransientPkg@@3PAVUObject@@A": 268453166,
         "?PrivateStaticClass@ULinkerSave@@2VUClass@@A": 268453200,
         "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": 268453221,
-        "??0ULinkerSave@@QAE@PAVUObject@@PBGK@Z": 268450576,
+        "??0ULinkerSave@@QAE@PAVUObject@@PBGK@Z": 268450192,
         "??_C@_17GMPJMPF@?$AA?$CF?$AAs?$AA?5?$AA?$AA@": 268460528,
         "?PathResult@@3PAGA": 268453194,
         "?appSprintf@@YAHPAGPBGZZ": 268453088,
@@ -33787,7 +33838,7 @@
         "??_C@_13JOFGPIOO@?$AA?4?$AA?$AA@": 268460548,
         "?NoFlushParameter@@3PAGA+0x68": 268460220,
         "?Logf@FOutputDevice@@QAAXPBGZZ": 268446880,
-        "??0FReferenceCountArchive@@QAE@PAVUObject@@0@Z": 268449552,
+        "??0FReferenceCountArchive@@QAE@PAVUObject@@0@Z": 268449168,
         "?FullNameNone@@3QBGB": 268460536,
         "__imp__wcscpy": 268453247,
         "?NoFlushParameter@@3PAGA+0x90": 268460260,
@@ -33798,7 +33849,7 @@
         "?GMalloc@@3PAVFMalloc@@A": 268453162,
         "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": 268460596,
         "__imp__CoCreateGuid@4": 268453234,
-        "?Remove@FArray@@QAEXHHH@Z": 268449280,
+        "?Remove@FArray@@QAEXHHH@Z": 268448896,
         "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": 268460580,
         "??6@YAAAVFArchive@@AAV0@AAUFPackageFileSummary@@@Z": 268452240,
         "?GTempSave@@3PAVULinkerSave@@A": 268453170,
@@ -33807,12 +33858,12 @@
         "??6@YAAAVFArchive@@AAV0@AAUFNameEntry@@@Z": 268451968,
         "?GImportCount@@3HA": 268453161,
         "?LinkerImportSort@@YAHPBX0@Z": 268453183,
-        "??0?$TArray@UFObjectExport@@@@QAE@ABV0@@Z": 268450128,
-        "?Rehash@?$TMapBase@VFString@@H@@QAEXXZ": 268449952,
-        "?Set@?$TMapBase@VFString@@H@@QAEAAHPBGABH@Z": 268449696,
+        "??0?$TArray@UFObjectExport@@@@QAE@ABV0@@Z": 268449744,
+        "?Rehash@?$TMapBase@VFString@@H@@QAEXXZ": 268449568,
+        "?Set@?$TMapBase@VFString@@H@@QAEAAHPBGABH@Z": 268449312,
         "??_C@_19KLMLHLJG@?$AAN?$AAo?$AAn?$AAe?$AA?$AA@": 268460536,
         "?GetEntryPath@ULinker@@QAE?AVFString@@HPBG@Z": 268453173,
-        "?Find@?$TMapBase@VFString@@H@@QAEPAHABVFString@@@Z": 268449808,
+        "?Find@?$TMapBase@VFString@@H@@QAEPAHABVFString@@@Z": 268449424,
         "?Remove@?$TArray@G@@QAEXHH@Z": 268446608,
         "??1FArray@@QAE@XZ": 268439712,
         "?LinkerExportSort@@YAHPBX0@Z": 268453182,
@@ -34027,7 +34078,7 @@
     },
     "match": {
       "bytes_sha256": "ffa8ba50477951f64d318ad101cf0818bc91bdc89d867a23e97e62c9d9fa2e47",
-      "inputs_sha256": "83ce24e040dc704254fc39348aeba051bf863c9d49ba677bbe0b56b338f88c84"
+      "inputs_sha256": "3fecacbe300c5d1b7d78fc4c61bd960d40e6594c38d0df21eb2fee434a31a8da"
     }
   },
   {
@@ -34611,7 +34662,7 @@
     },
     "match": {
       "bytes_sha256": "338e65098a253d4e86d957db634d691d50ad6b9bcd9a3d0a9bd8e0233c9a688c",
-      "inputs_sha256": "b07cddc1b6b0059dda57ae62d01be5ef7dc0cc5707d97d25b36e9b27cfd0571a"
+      "inputs_sha256": "8ac30951fccc74e8deb72fca061588fa421210fa03298e9dd48beb62ba72475a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -34752,7 +34803,7 @@
     },
     "match": {
       "bytes_sha256": "a54a0a6e302ed338d5acd52324515ee7a5cc0aeb877253f186a77740d15b55b4",
-      "inputs_sha256": "be1ff55ea3667bb3babfd9f7984caab1eb88cdb300afbaa4991dccf2d035abb2"
+      "inputs_sha256": "bb8d0b6ad4792ce56e348ba4f1fbe3ae5498eff78129e2abc3c45b3d8338c979"
     }
   },
   {
@@ -35138,28 +35189,28 @@
         ]
       ],
       "symbols": {
-        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268443719,
+        "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268443718,
         "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x4": 268452004,
         "?Logf@FOutputDevice@@QAAXPBGZZ": 268440960,
-        "?GRegistrationDepth@@3HA": 268443711,
+        "?GRegistrationDepth@@3HA": 268443710,
         "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x38": 268452056,
         "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x6c": 268452112,
-        "?PrivateStaticClass@UPackage@@2VUClass@@A": 268443724,
+        "?PrivateStaticClass@UPackage@@2VUClass@@A": 268443723,
         "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0xc8": 268452204,
-        "?IsKindOfClass@UObject@@QBEKPAVUClass@@@Z": 268443715,
+        "?IsKindOfClass@UObject@@QBEKPAVUClass@@@Z": 268443714,
         "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x104": 268452264,
         "?MakeUniqueObjectName@@YA?AVFName@@PAVUObject@@PAVUClass@@@Z": 268443360,
         "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268441888,
-        "?GShowConflicts@@3KA": 268443712,
+        "?GShowConflicts@@3KA": 268443711,
         "?GObjHash@UObject@@2PAPAV1@A": 268443708,
-        "?PrivateStaticClass@UClass@@2V1@A": 268443723,
+        "?PrivateStaticClass@UClass@@2V1@A": 268443722,
         "?GMalloc@@3PAVFMalloc@@A": 268443705,
         "?GObjAvailable@UObject@@2V?$TArray@H@@A+0x4": 268443711,
         "?GObjAvailable@UObject@@2V?$TArray@H@@A": 268443707,
         "?Remove@FArray@@QAEXHHH@Z": 268442640,
         "?InitProperties@UObject@@SAXPAEHPAVUClass@@0HPAV1@2@Z": 268442816,
         "?AddObject@UObject@@QAEXH@Z": 268443600,
-        "?LoadConfig@UObject@@QAEXKPAVUClass@@PBG@Z": 268443716,
+        "?LoadConfig@UObject@@QAEXKPAVUClass@@PBG@Z": 268443715,
         "?LoadLocalized@UObject@@QAEXXZ": 268440576
       }
     },
@@ -35305,7 +35356,7 @@
     },
     "match": {
       "bytes_sha256": "72cda12682174b26c6c358affe3fb7fe6f9c757c055f2257b7fb17dcfe79b468",
-      "inputs_sha256": "65c4435024a482d08bc1e78023c51c742f11cd3eace652f591d30d4d228261c8"
+      "inputs_sha256": "bae9657483d5fccfc99f9973d5c0f59627c774cf4e8ba218115b028e947721ce"
     }
   },
   {
@@ -36580,6 +36631,7 @@
         "?GMalloc@@3PAVFMalloc@@A",
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A",
         "?Parse@@YAKPBG0AAVFString@@@Z",
+        "?PrivateStaticClass@UObject@@2VUClass@@A",
         "?UObject_PrivateStaticClass@@3VUClass@@A",
         "?appMemcpy@@YAXPAXPBXH@Z",
         "___CxxFrameHandler",
@@ -36752,7 +36804,7 @@
     },
     "match": {
       "bytes_sha256": "0ad7b04df8a0385bee14aedbad2c2091ca11e8b792fac2e1c5cca08f41aa3b3f",
-      "inputs_sha256": "810227c0a12acfbcdc077bb7ed331d7009ff39967621f7b249c69305ae527571"
+      "inputs_sha256": "515554dd890ed3f4beecf2c0077de801bd4dd887a179e15d2bb9fd967831f33b"
     }
   },
   {

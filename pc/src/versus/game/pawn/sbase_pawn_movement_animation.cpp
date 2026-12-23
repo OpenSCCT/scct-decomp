@@ -1,4 +1,5 @@
 // sbase_pawn_movement_animation.cpp -- the animation blend of a pawn that moves
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "sbase_pawn_movement_layout.h"
 
 extern "C" double __cdecl fabs(double);

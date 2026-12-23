@@ -6,6 +6,13 @@ extern "C" double log(double X);
 
 #include "sound_device_source_levels.inl"
 
+// FAKEMATCH: the original is FMatrix::TransformNormal of versus/math/core_math.h, which gives retail's bytes
+// elsewhere. The plane made from a vector and a number gives this function's addresses. The name is invented.
+inline FPlane TransformAxis(const FMatrix &M, const FVector &Normal)
+{
+    return M.TransformFPlane(FPlane(Normal, 0.f));
+}
+
 template<class T> void Sort(T *First, INT Num);
 
 // UUNIAudioSubsystem::Update: moves the listener with the view, advances fades and sources,
@@ -15,8 +22,8 @@ void UUNIAudioSubsystem::Update(FSceneNode *Scene)
     if (!Viewport)
         return;
     FVector Location = Viewport->Actor->Location;
-    FVector Up = Scene->CameraToWorld.TransformAxis(FVector(0.f, 1000.f, 0.f));
-    FVector Right = Scene->CameraToWorld.TransformAxis(
+    FVector Up = TransformAxis(Scene->CameraToWorld, FVector(0.f, 1000.f, 0.f));
+    FVector Right = TransformAxis(Scene->CameraToWorld,
         FVector(ReverseStereo ? -1000 : 1000, 0.f, 0.f));
     FVector Front = Right ^ Up;
     Up.Normalize();

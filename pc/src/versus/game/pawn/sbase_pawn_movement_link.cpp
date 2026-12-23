@@ -3,6 +3,9 @@
 //
 // Never a unit of its own. The bodies follow the recorded units at 0x15400 to 0xc0340, and the link
 // takes the register conventions of the calls from them.
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
+#include "../../math/core_math.h"
+
 #include "sbase_pawn_movement_layout.h"
 #include "../../core/app_memzero.h"
 #include "../../core/memory_allocator.h"
@@ -11,7 +14,7 @@ extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
 // FRotator::Vector (0x41330)
-__declspec(noinline) FVector FRotator::Vector() const
+__declspec(noinline) inline FVector FRotator::Vector()
 {
     return (GMath.UnitCoords / *this).XAxis;
 }
@@ -164,3 +167,6 @@ __declspec(noinline) void AActor::UnkFunc_109b04d0(INT First, INT Last, FLOAT St
         }
     }
 }
+
+// Scaffolding for the link: emits the copy of FRotator::Vector that the callers use.
+FVector (FRotator::*GKeepRotatorVector)() = &FRotator::Vector;

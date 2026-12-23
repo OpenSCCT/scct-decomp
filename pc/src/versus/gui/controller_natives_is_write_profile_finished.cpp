@@ -13,6 +13,7 @@
 #include "../object/property_globals.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "gui_core.h"
 
 #define RESULT_DECL void *const Result
 
@@ -88,16 +89,6 @@ public:
 };
 
 #define GObjectView_10c924e8_0119 (*((FObjectView_10c924e8_0119 **)&GObject_10c924e8))
-
-class UGUIController : public UObject {
-public:
-    void execIsWriteProfileFinished(FFrame &Stack, RESULT_DECL);
-    void execRequestGetAccountList(FFrame &Stack, RESULT_DECL);
-    void execIsGetAccountListFinished(FFrame &Stack, RESULT_DECL);
-    void execRequestWriteAccountList(FFrame &Stack, RESULT_DECL);
-    void execIsWriteAccountListFinished(FFrame &Stack, RESULT_DECL);
-    void execLaunchNewImage(FFrame &Stack, RESULT_DECL);
-};
 
 // RVA 0x155b10
 void UGUIController::execIsWriteProfileFinished(FFrame &Stack, RESULT_DECL)

@@ -1940,7 +1940,7 @@
         "va": 281086456,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GMath_UnitZ@@3ABUFVector@@B": {
+      "?GMath_UnitZ@@3UFConstantVector@@A": {
         "va": 281849020,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2054,7 +2054,7 @@
         "?Escape@@YAXPAX@Z",
         "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
-        "?GMath_UnitZ@@3ABUFVector@@B",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3UFConstantVector@@A",
         "?LastDelta@@3PBUFVector@@B",
         "?MoveActorBy@@YAKPAVULevel@@PAVAActor@@ABUFVector@@ABUFRotator@@PAUFCheckResult@@K@Z",
@@ -2085,7 +2085,7 @@
         [
           279,
           "abs",
-          "?GMath_UnitZ@@3ABUFVector@@B"
+          "?GMath_UnitZ@@3UFConstantVector@@A"
         ],
         [
           453,
@@ -2332,7 +2332,7 @@
         "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z": 268442816,
         "?PointDistToLine@@YAMAAUFVector@@ABU1@11@Z": 268442592,
         "__real@00000000": 268443652,
-        "?GMath_UnitZ@@3ABUFVector@@B": 268442820,
+        "?GMath_UnitZ@@3UFConstantVector@@A": 268442820,
         "__real@40000000": 268443668,
         "__real@43fa0000": 268443716,
         "?SafeNormal@FVector@@QBE?AU1@XZ": 268441968,
@@ -2405,6 +2405,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/array_insert.h",
           "src/versus/core/array_remove.h",
+          "src/versus/math/core_math.h",
           "src/versus/geometric/geometric_base.h",
           "src/versus/geometric/ledge.h"
         ],
@@ -2509,7 +2510,7 @@
     },
     "match": {
       "bytes_sha256": "135d51c9bccb43e259a2d90b070bf6878150c6a6d4b65929523e34ae79866afe",
-      "inputs_sha256": "e2c3c5a65ee6280afa3184f2bd5b0df9eaf4367f3034a1c19619160cb40aa5d4"
+      "inputs_sha256": "d658a077abddbb3cefda2f56ddc514225b15d161a265e51481f5c01c9c4d5bf8"
     }
   },
   {
@@ -2888,9 +2889,9 @@
         "?SetDrawType@AActor@@QAEXW4EDrawType@@@Z": 268444720,
         "?eventBump@AActor@@QAEXPAV1@@Z": 268444816,
         "?GMath_UnitZ@@3UFConstantVector@@A": 268445408,
-        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": 268445414,
-        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c": 268445682,
-        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A": 268445415,
+        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": 268445413,
+        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c": 268445681,
+        "?PrivateStaticClass@USkeletalMesh@@2VUClass@@A": 268445414,
         "?IsA@UObject@@QBEKPAVUClass@@@Z": 268443904,
         "?GMath_Zero@@3UFConstantVector@@A": 268445409,
         "??9FVector@@QBEKABU0@@Z": 268439552,
@@ -3022,7 +3023,7 @@
     },
     "match": {
       "bytes_sha256": "98ffe67fe319460bb1e4781d558a7c9671c05bfa901b33a41cabdfa5961679a5",
-      "inputs_sha256": "7c1917338136ed7c643b037bda9bdfc3f32ba3b0eb5dbf17f983ea202ef7dfc4"
+      "inputs_sha256": "45e2d445b9e54b80661e4c62b1833a6af49423ecde43cf614ab29b279a2155ae"
     }
   },
   {
@@ -5352,7 +5353,8 @@
       "src/versus/core/core_globals.h",
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
-      "src/versus/core/name_table.h"
+      "src/versus/core/name_table.h",
+      "src/versus/script/script_delegate.h"
     ],
     "rebuilt_symbol": "?ExecuteAction@ASBasePawn@@QAEXH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9182,7 +9184,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -9198,7 +9201,7 @@
     },
     "match": {
       "bytes_sha256": "f9bd1954f21bb1ee240e2b540139a544c4520307cee918628733003982d9be46",
-      "inputs_sha256": "cd34f03a648588b240b97c92ddd5c121ecbc3f7ba128a08f9dfc9dc196fbee8e"
+      "inputs_sha256": "36101365f0357b5f813a512621c1efda56a9a6d2a836c7549386ee4ac7628cf3"
     }
   },
   {
@@ -9427,7 +9430,7 @@
     },
     "match": {
       "bytes_sha256": "47a116f0a552012496212130ba2b446b93cf8af45f2a7be839825d8a58f072d1",
-      "inputs_sha256": "8d3ec90c1469c7def689d2946967c5f6147bbae3d5f8702a8f6820632e3583ba"
+      "inputs_sha256": "55d7a3de95da17337cf0f964cb4b5120432b78dad5c00db1d180461d612d3df5"
     }
   },
   {
@@ -9651,7 +9654,7 @@
     },
     "match": {
       "bytes_sha256": "7f3cbbdc6dc0c16355965319f9e397d2263eaac91a320f66d6303b61a30946a8",
-      "inputs_sha256": "b833a5da6c0fdd346f2965fbf8a375ff08aa8292bc39923f8ad2b171fa9b0e94"
+      "inputs_sha256": "7971f4af793b0ceae4362299078eeda1cbafbadf691385fcadf810080fc1bc20"
     }
   },
   {
@@ -9734,7 +9737,7 @@
     },
     "match": {
       "bytes_sha256": "3fa8c88fd9dd8561fc7350972312e026772f30af90bbce40a437486aa639edd1",
-      "inputs_sha256": "6052cbaef0f67d00b54fd4e063e8bc752fab18fc84599b3ca2716b6c358705f1"
+      "inputs_sha256": "da5848e833d1737f0c07db09f3a7e84ff430effa95c7128a341dcd7ec83cf99d"
     }
   },
   {
@@ -9936,7 +9939,7 @@
     },
     "match": {
       "bytes_sha256": "12e3df191dcf66ce28f026ac51b2c249a515e09d6a8658195f9d239bb9d2ffb5",
-      "inputs_sha256": "29838fdeae068e8d089f2454f43abd71b5cc280d73739ec17fb192d11ba26ccd"
+      "inputs_sha256": "1f05ab27547afacdf9263d311106724d0cb330ac56092280501659479b2a230b"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",
@@ -10027,7 +10030,7 @@
     },
     "match": {
       "bytes_sha256": "d6fedd32a5efbacdd35b0364c4e8bac34c7c09c118d4c2b1b779e2b7bede82da",
-      "inputs_sha256": "ded3c7162d9b0f72658615e430fa10606d39462aae3a669b30b6ec439247ce6d"
+      "inputs_sha256": "afe45db674c943083aa2c4aaa3845573d37eb898601d8acb75c795486a648a10"
     },
     "recipe_evidence": {
       "basis": "evidence/versus-vc70-switches.md",

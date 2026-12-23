@@ -85,7 +85,6 @@ public:
 class UMaterial : public UObject {};
 
 class FOutputDevice;
-extern UObject *GTransientPackage;                                 // 0x10c925b4 (neutral name)
 UObject *StaticAllocateObject(UClass *Class, UObject *InOuter, FName Name, DWORD SetFlags,
                               UObject *Template, FOutputDevice *Error, UObject *Ptr, UObject *SubobjectRoot); // 0x1d380
 __forceinline UObject *UObject::StaticConstructObject(UClass *Class, UObject *InOuter, FName Name, DWORD SetFlags,
@@ -266,12 +265,12 @@ void FCanvasUtil::DrawLine(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FColor Color)
         new (&DrawLine_WhiteTexture) FSolidColorTexture(FColor(255, 255, 255, 255));
     }
     if (!DrawLine_LineTexture) {
-        DrawLine_LineTexture = ConstructObject<UProxyBitmapMaterial>(&UProxyBitmapMaterial::PrivateStaticClass, GTransientPackage);
+        DrawLine_LineTexture = ConstructObject<UProxyBitmapMaterial>(&UProxyBitmapMaterial::PrivateStaticClass, UObject::GetTransientPackage());
         GUnnamedRefHolder_1a50->AddRef(&DrawLine_LineTexture);
         DrawLine_LineTexture->SetTextureInterface(&DrawLine_WhiteTexture);
     }
     if (!DrawLine_LineMaterial) {
-        DrawLine_LineMaterial = ConstructObject<UFinalBlend>(&UFinalBlend::PrivateStaticClass, GTransientPackage);
+        DrawLine_LineMaterial = ConstructObject<UFinalBlend>(&UFinalBlend::PrivateStaticClass, UObject::GetTransientPackage());
         GUnnamedRefHolder_1a50->AddRef(&DrawLine_LineMaterial);
         DrawLine_LineMaterial->Material = DrawLine_LineTexture;
     }
@@ -356,7 +355,7 @@ __declspec(noinline) void FCanvasUtil::Init(FRenderInterface *InRI, FLOAT Width,
 void Driver_111ad0(FRenderTarget *RT, FRenderInterface *RI, FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FColor C)
 {
     Escape(&GMalloc); Escape(&DrawLine_LineTexture); Escape(&DrawLine_LineMaterial);
-    Escape(&GUnnamedRefHolder_1a50); Escape(&GTransientPackage); Escape(&GError); Escape(&GAmbientLight);
+    Escape(&GUnnamedRefHolder_1a50); Escape(&UObject::GObjTransientPkg); Escape(&GError); Escape(&GAmbientLight);
     FCanvasUtil U(RT, RI);
     U.DrawLine(X1, Y1, X2, Y2, C);
     U.DrawLine(Y1, X1, Y2, X2, C);

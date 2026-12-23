@@ -81,8 +81,7 @@ public:
 };
 
 // One projector on one primitive.
-class FStaticProjectorInfo {
-public:
+struct FStaticProjectorInfo {
     ~FStaticProjectorInfo();                                // RVA 0x8ffe0
 
     FProjectorRenderInfo *RenderInfo;

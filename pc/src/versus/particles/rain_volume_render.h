@@ -11,6 +11,7 @@
 #include "../render/render_globals.h"
 #include "../core/containers.h"
 #include "../core/array_empty_all.h"
+#include "../math/core_math.h"
 
 typedef unsigned __int64 QWORD;
 
@@ -27,74 +28,7 @@ template <class T> inline T Clamp(const T X, const T Min, const T Max)
     return X < Min ? Min : X < Max ? X : Max;
 }
 
-class FVector {
-public:
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-extern const FVector &GMath_Zero;
-__declspec(dllimport) extern const FVector GMath_UnitX;
-
-class FPlane : public FVector {
-public:
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-struct FSphere : public FPlane {
-    FSphere(FVector V, FLOAT InW) : FPlane(V, InW) {}
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW);
-    FMatrix operator*(const FMatrix &Other) const;
-    FMatrix Inverse() const;
-    FLOAT Determinant() const;
-    FPlane TransformFPlane(const FPlane &P) const;
-    FPlane TransformNormal(const FVector &V) const
-    {
-        return TransformFPlane(FPlane(V.X, V.Y, V.Z, 0.f));
-    }
-    FVector TransformFVector(const FVector &V) const;
-};
 extern FMatrix GIdentityMatrix;
-
-struct FTranslationMatrix : public FMatrix {
-    FTranslationMatrix(const FVector &Delta);
-};
-
-struct FRotationMatrix : public FMatrix {
-    FRotationMatrix(const FRotator &Rot);
-};
-
-// An empty box has Min.X - Max.X == 1.
-struct FBox {
-    FVector Min, Max;
-
-    FBox() {}
-    FBox(const FVector &InMin, const FVector &InMax);
-    FBox &operator+=(const FVector &Other);
-};
 
 class UMaterial;
 class UViewport;

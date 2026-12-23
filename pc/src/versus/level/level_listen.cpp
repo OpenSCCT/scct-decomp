@@ -14,7 +14,6 @@
 class UClass;
 class UPackageMap;
 
-extern UObject *GObjTransientPkg;
 
 class UClass : public UObject {
 public:
@@ -106,7 +105,7 @@ UBOOL ULevel::Listen(FString &Error)
 
     UClass *DriverClass = StaticLoadClass(UNetDriver::StaticClass(), 0, NAME_IpDrv,
                                           NAME_None, NAME_TcpNetDriver, 0, 1, 0);
-    NetDriver = ConstructObject<UNetDriver>(DriverClass, GObjTransientPkg);
+    NetDriver = ConstructObject<UNetDriver>(DriverClass, UObject::GObjTransientPkg);
     if (!NetDriver->InitListen(this, URL, Error)) {
         delete NetDriver;
         NetDriver = 0;

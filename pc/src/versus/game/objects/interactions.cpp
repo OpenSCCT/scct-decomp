@@ -254,7 +254,7 @@ void ASInteractionManager::MarkAimedMine()
     if (!Owner || !((APlayerController *)Owner)->Pawn)
         return;
     ASBasePawn *Pawn = (ASBasePawn *)((APlayerController *)Owner)->Pawn;
-    FVector Eye = Pawn->Location + Pawn->EyeHeight * *GMath_UnitZ + Pawn->WalkBob;
+    FVector Eye = Pawn->Location + Pawn->EyeHeight * GMath_UnitZ + Pawn->WalkBob;
     FVector ViewDirection = (GMath.UnitCoords / Owner->Rotation).XAxis;
     if (Pawn->SPawnType != SPAWNDEFENSE)
         ViewDirection = ((APlayerController *)Owner)->Pawn->Rotation.Vector();

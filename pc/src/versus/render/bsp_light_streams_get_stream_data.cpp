@@ -9,6 +9,7 @@
 #include "../core/integer_types.h"
 #include "../object/cache_ids.h"
 #include "../core/containers.h"
+#include "../math/core_math.h"
 
 typedef unsigned short WORD;
 typedef unsigned __int64 QWORD;
@@ -18,11 +19,6 @@ extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 extern "C" __declspec(dllimport) double __cdecl floor(double);
-
-inline FLOAT appSqrt(FLOAT Value)
-{
-    return (FLOAT)sqrt(Value);
-}
 
 inline FLOAT Square(FLOAT A)
 {
@@ -56,37 +52,6 @@ inline QWORD MakeCacheID(ECacheIDBase Base)
     return GCacheIdCounter++ * 0x100 + Base;
 }
 
-struct FVector
-{
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-
-    FVector operator-(const FVector &V) const
-    {
-        return FVector(X - V.X, Y - V.Y, Z - V.Z);
-    }
-
-    FVector operator*(FLOAT Scale) const
-    {
-        return FVector(X * Scale, Y * Scale, Z * Scale);
-    }
-
-    FLOAT operator|(const FVector &V) const
-    {
-        return X * V.X + Y * V.Y + Z * V.Z;
-    }
-
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-
-    FVector SafeNormal() const;
-    void FindBestAxisVectors(FVector &Axis1, FVector &Axis2) const;
-};
-
 extern FVector *GUnitX; // 0x10ccacc4
 extern FVector *GUnitZ; // 0x10ccacbc
 
@@ -105,28 +70,6 @@ __declspec(noinline) void FVector::FindBestAxisVectors(FVector &Axis1, FVector &
     Axis1 = (Axis1 - *this * (Axis1 | *this)).SafeNormal();
     Axis2 = Axis1 ^ *this;
 }
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FVector V, FLOAT InW) : FVector(V.X, V.Y, V.Z), W(InW) {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-
-    FLOAT PlaneDot(const FVector &P) const
-    {
-        return X * P.X + Y * P.Y + Z * P.Z - W;
-    }
-};
-
-struct FColor
-{
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(const FPlane &P);
-};
 
 // RVA 0xf8870 (not part of this item; defined so LTCG gives it its retail register convention).
 __declspec(noinline) FColor::FColor(const FPlane &P)
@@ -182,22 +125,25 @@ struct FBspSection
     BYTE unk_08[0x30];     // +0x08
 };
 
-struct UModel
+class UModel
 {
+public:
     BYTE unk_00[0x54];          // +0x00
     TArray<FBspNode> Nodes;     // +0x54
     BYTE unk_60[0x74];          // +0x60
     TArray<FBspSection> Sections; // +0xd4
 };
 
-struct AActor
+class AActor
 {
+public:
     BYTE unk_00[0x2d2];    // +0x00
     BYTE LightEffect;      // +0x2d2
 };
 
-struct FDynamicLight
+class FDynamicLight
 {
+public:
     AActor *Actor;         // +0x00
     INT unk_04;            // +0x04
     FPlane Color;          // +0x08
@@ -299,14 +245,14 @@ void UnnamedBspPointLightStream_14fae0::GetStreamData(void *Dest)
         {
             Color = FColor(
                 FPlane(
-                    Light->Color * (2.0f * appSqrt(1.0f - PlaneDistSquared / LightRadiusSquared)),
+                    (const FVector &)Light->Color * (2.0f * appSqrt(1.0f - PlaneDistSquared / LightRadiusSquared)),
                     0.0f));
         }
         else
         {
             Color = FColor(
                 FPlane(
-                    Light->Color * (2.0f * appSqrt(1.0f - Abs(PlaneDist) / Light->Radius)),
+                    (const FVector &)Light->Color * (2.0f * appSqrt(1.0f - Abs(PlaneDist) / Light->Radius)),
                     0.0f));
         }
         Color.A = 255;

@@ -8,6 +8,19 @@
 #include "core_globals.h"
 #include "containers.h"
 #include "array_shrink.h"
+#include "../../unreal_types.h"
+
+extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(INT ExitCode);
+
+// guess: asks the program to quit, once, when its console is closed
+INT __stdcall ConsoleControlHandler(DWORD Type)
+{
+    if (!GIsRequestingExit) {
+        PostQuitMessage(0);
+        GIsRequestingExit = 1;
+    }
+    return 1;
+}
 
 void ExitSharedStrings();
 void ExitNames();

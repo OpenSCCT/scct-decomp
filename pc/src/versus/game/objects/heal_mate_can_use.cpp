@@ -30,7 +30,7 @@ UBOOL ASHealMateInteraction::CanUse(ASPlayerController *TheController)
             && Dot(Direction, TheController->Pawn->Rotation.Vector()) > 0.75
             && -Dot(OtherDirection, TheController->Pawn->Rotation.Vector()) > 0.75
             && GetLevel()->SingleLineCheck(Hit, this, Other->Location,
-                                           TheController->Pawn->Location, 0x86, *GMath_Zero)) {
+                                           TheController->Pawn->Location, 0x86, GMath_Zero)) {
             if (Mate != Other) {
                 Mate = Other;
                 eventReplicateMate(Other);

@@ -1,21 +1,10 @@
 // vector_link.cpp -- Core vector operators that retail also holds out of line, linked
 // in as context for the interactions with a teammate. Never a unit of its own.
-#define VERSUS_VECTOR_CALLS
+#include "../../math/core_math.h"
+
 #define VERSUS_ROTATOR_VECTOR_CALLED
 #include "../gadgets/defense_layout.h"
 #pragma intrinsic(sqrt)
-
-// FVector::operator- (0x405d0)
-inline FVector FVector::operator-(const FVector &V) const
-{
-    return FVector(X - V.X, Y - V.Y, Z - V.Z);
-}
-
-// FVector::Size (0x40750)
-inline FLOAT FVector::Size() const
-{
-    return (FLOAT)sqrt(X * X + Y * Y + Z * Z);
-}
 
 // FVector::Normalize (0x4f7a0)
 inline UBOOL FVector::Normalize()

@@ -7,6 +7,7 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "gui_controls.h"
 
 // The name of the style's OnDrawText delegate; the retail table has no text at this index.
 static const EName NAME_unk_ce75 = (EName)0xce75;
@@ -44,11 +45,6 @@ enum EGUISplitterType {
     SPLIT_Horizontal = 1
 };
 
-struct FScriptDelegate {
-    UObject *Object;
-    FName    FunctionName;
-};
-
 class UMaterial : public UObject {
 public:
     virtual void VirtualSlot22();
@@ -60,130 +56,6 @@ public:
 };
 
 #include "../canvas/canvas.h"
-
-class UGUI : public UObject {
-public:
-    virtual ~UGUI();
-
-    BYTE Controller[0x4];
-};
-
-class UGUIFont : public UGUI {
-public:
-    UFont *eventGetFont(INT XRes);
-};
-
-class UGUIStyles : public UGUI {
-public:
-    BYTE            KeyName[0x0c];
-    BYTE            RStyles[6];
-    BYTE            unk_3e[0x2];
-    UMaterial      *Images[5];
-    BYTE            ImgStyle[5];
-    BYTE            unk_59[0x3];
-    FColor          FontColors[5];
-    FColor          ImgColors[5];
-    UGUIFont       *Fonts[5];
-    INT             BorderOffsets[4];
-    BYTE            unk_a8[0x3c];
-    BITFIELD        bFlag0 : 1;
-    BITFIELD        bStyleFlag1 : 1;
-    FScriptDelegate __OnDraw__Delegate;
-    FScriptDelegate __OnDrawText__Delegate;
-
-    UBOOL delegateOnDraw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height);
-    UBOOL delegateOnDrawText(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height,
-                             BYTE Align, const FString &Text);
-    void Draw(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height);
-    void DrawText(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height,
-                  BYTE Just, const TCHAR *Text);
-};
-
-class UGUIComponent : public UGUI {
-public:
-    virtual ~UGUIComponent();
-    virtual void PreDraw(UCanvas *Canvas);
-    virtual void Draw(UCanvas *Canvas);
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual FLOAT ActualWidth();
-    virtual FLOAT ActualHeight();
-    virtual FLOAT ActualLeft();
-    virtual FLOAT ActualTop();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-
-    BYTE        MenuOwner[0x4];
-    BYTE        MenuState;
-    BYTE        unk_31[0x3];
-    FString     IniDefault;
-    FString     StyleName;
-    BYTE        unk_4c[0x10];
-    BITFIELD    bBoundToParent : 1;
-    BITFIELD    bScaleToParent : 1;
-    BITFIELD    bHasFocus : 1;
-    BITFIELD    bVisible : 1;
-    BYTE        FocusInstead[0x4];
-    FString     Hint;
-    FLOAT       WinTop;
-    FLOAT       WinLeft;
-    FLOAT       WinWidth;
-    FLOAT       WinHeight;
-    BYTE        unk_80[0x1c];
-    UGUIStyles *Style;
-    BYTE        unk_a0[0xf0];
-};
-
-class UGUITitleBar : public UGUIComponent {
-public:
-    virtual ~UGUITitleBar();
-    virtual void Draw(UCanvas *Canvas);
-
-    FString Caption;
-    BYTE    Justification;
-    BYTE    unk_19d[0xb];
-};
-
-class UGUIMultiComponent : public UGUIComponent {
-public:
-    virtual ~UGUIMultiComponent();
-    virtual void Draw(UCanvas *Canvas);
-
-    TArray<UGUIComponent *> Controls;
-    BYTE                    FocusedControl[0x4];
-};
-
-class UGUIPanel : public UGUIMultiComponent {
-public:
-    virtual ~UGUIPanel();
-
-    BYTE unk_1a0[0x8];
-};
-
-class UGUISplitter : public UGUIPanel {
-public:
-    virtual ~UGUISplitter();
-    virtual void Draw(UCanvas *Canvas);
-
-    BYTE     SplitOrientation;
-    BYTE     unk_1a9[0x3];
-    FLOAT    SplitPosition;
-    BITFIELD bFixedSplitter : 1;
-    BITFIELD bDrawSplitter : 1;
-    FLOAT    SplitAreaSize;
-};
 
 // UGUITitleBar::Draw (RVA 0x15f160)
 void UGUITitleBar::Draw(UCanvas *Canvas)
@@ -237,28 +109,6 @@ void ExtTile(UCanvas *, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, 
 struct UGUIFont_eventGetFont_Parms {
     INT    XRes;
     UFont *ReturnValue;
-};
-
-struct UGUIStyles_eventOnDraw_Parms {
-    UCanvas *Canvas;
-    BYTE     MenuState;
-    FLOAT    Left;
-    FLOAT    Top;
-    FLOAT    Width;
-    FLOAT    Height;
-    UBOOL    ReturnValue;
-};
-
-struct UGUIStyles_eventOnDrawText_Parms {
-    UCanvas *Canvas;
-    BYTE     MenuState;
-    FLOAT    Left;
-    FLOAT    Top;
-    FLOAT    Width;
-    FLOAT    Height;
-    BYTE     Align;
-    FString  Text;
-    UBOOL    ReturnValue;
 };
 
 #pragma auto_inline(off)
@@ -425,7 +275,7 @@ void UGUIStyles::DrawText(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top, FL
     Canvas->DrawColor = FontColors[State];
     Canvas->Font = Fonts[State]->eventGetFont(Canvas->SizeX);
 
-    if (bStyleFlag1)
+    if (CheckTRCButton)
         Just += 10;
 
     if (Canvas->Font)

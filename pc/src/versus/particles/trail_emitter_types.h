@@ -29,7 +29,7 @@ public:
     void SpawnParticle(INT Index, FLOAT SpawnTime, INT Flags, INT SpawnFlags,
                        const FVector &LocalLocationOffset);
     void UpdateTrail(FLOAT DeltaTime, INT Index);           // slot 30, name invented
-    INT RenderParticles(class FDynamicActor *DynamicActor, class FLevelSceneNode *SceneNode,
+    INT RenderParticles(struct FDynamicActor *DynamicActor, class FLevelSceneNode *SceneNode,
                         void *Lights, class FRenderInterface *RI);
 
     INT MaxPointsPerTrail;

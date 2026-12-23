@@ -14,108 +14,15 @@ extern "C" DOUBLE __cdecl fabs(DOUBLE X);
 #pragma intrinsic(sqrt, cos, fabs)
 
 #include "../core/app_memzero.h"
+#include "../math/core_math.h"
 
 #define PI (3.1415926535897932f)
 
-inline FLOAT appSqrt(FLOAT X) { return (FLOAT)sqrt(X); }
 inline FLOAT appCos(FLOAT X) { return (FLOAT)cos(X); }
 inline FLOAT Abs(FLOAT X) { return (FLOAT)fabs(X); }
 __forceinline FLOAT Sgn(FLOAT X) { return X < 0.f ? -1.f : (X > 0.f ? 1.f : 0.f); }
 
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator/(const FLOAT &Scale) const
-    {
-        FLOAT RScale = 1.f / Scale;
-        return FVector(X * RScale, Y * RScale, Z * RScale);
-    }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-    FVector SafeNormal() const;
-};
-
-inline FVector operator*(FLOAT Scale, const FVector &V)
-{
-    return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
-}
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &InBase, const FVector &InNormal)
-    {
-        FLOAT Distance = InBase | InNormal;
-        X = InNormal.X;
-        Y = InNormal.Y;
-        Z = InNormal.Z;
-        W = Distance;
-    }
-    FPlane(const FVector &A, const FVector &B, const FVector &C);
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix operator*(const FMatrix &Other) const;
-    FLOAT Determinant() const;
-    FMatrix Inverse() const;
-};
-
 extern FMatrix GIdentityMatrix;
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ);
-
-    FCoords &operator/=(const FRotator &Rot);
-    FCoords operator/(const FRotator &Rot) const;
-    FMatrix Matrix() const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-
-extern FGlobalMath GMath;
-extern const FVector *GMath_Zero;
-extern const FVector *GMath_UnitX;
-
-// An empty box is marked by Min.X - Max.X == 1.
-struct FBox {
-    FVector Min;
-    FVector Max;
-
-    // The name is a guess.
-    void Init()
-    {
-        Min = *GMath_UnitX;
-        Max = *GMath_Zero;
-    }
-    FBox &operator+=(const FVector &Other);
-};
 
 class UMaterial {
 public:

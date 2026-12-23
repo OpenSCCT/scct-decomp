@@ -1,53 +1,27 @@
 // mirror_matrix.cpp -- the matrix that mirrors a scene by a plane
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
 #include "../build.h"
 #include "../../unreal_types.h"
-
+#include "core_math.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-};
-
-struct FPlane : public FVector
-{
-    FLOAT W;
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane operator*(FLOAT Scale) const
-    {
-        return FPlane(X * Scale, Y * Scale, Z * Scale, W * Scale);
-    }
-};
-
-struct FMatrix
-{
-    FLOAT M[4][4];
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW); // 0x4fbc0
-};
 
 struct FMirrorMatrix : public FMatrix
 {
     FMirrorMatrix(const FPlane &Plane);
 };
 
-// The object at 0x10ccac00; only its references to the constant vectors are declared.
-struct FGlobalMath
-{
+// FAKEMATCH: the original reads the variables GMath_UnitX, GMath_UnitY and GMath_UnitZ of core_math.h, at
+// 0x10ccacb8 to 0x10ccacc4. As three variables they swap the operands of one product at 0x117a73;
+// as parts of one object that starts at GMath (0x10ccac00) they do not. The names are invented.
+struct FUnitVectors {
     BYTE unk_0[0xb8];
-    const FVector &UnitY; // 0xb8
-    const FVector &UnitZ; // 0xbc
-    const FVector &Zero;  // 0xc0
-    const FVector &UnitX; // 0xc4
+    FConstantVector UnitY;
+    FConstantVector UnitZ;
+    FConstantVector Zero;
+    FConstantVector UnitX;
 };
-extern FGlobalMath GMath;
+extern FUnitVectors GUnitVectors;
 
 // MirrorByVector: a vector mirrored by the plane through the origin with the given normal.
 // The name is invented.
@@ -63,10 +37,11 @@ inline FVector MirrorByVector(const FVector &V, const FPlane &Normal)
 // MirrorByPlane: the unit coordinate system mirrored by a plane, as a matrix. The name is invented.
 __forceinline FMatrix MirrorByPlane(const FPlane &Plane)
 {
-    FVector Origin = Plane * (2.f * Plane.W);
-    FVector XAxis = MirrorByVector(GMath.UnitX, Plane);
-    FVector YAxis = MirrorByVector(GMath.UnitY, Plane);
-    FVector ZAxis = MirrorByVector(GMath.UnitZ, Plane);
+    FVector Origin;
+    Origin = Plane * (2.f * Plane.W);
+    FVector XAxis = MirrorByVector(GUnitVectors.UnitX, Plane);
+    FVector YAxis = MirrorByVector(GUnitVectors.UnitY, Plane);
+    FVector ZAxis = MirrorByVector(GUnitVectors.UnitZ, Plane);
     FVector Translation;
     Translation = -Origin;
     FMatrix Result(FPlane(XAxis.X, YAxis.X, ZAxis.X, 0.f),

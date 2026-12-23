@@ -8,36 +8,14 @@
 #include "../core/name.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "gui_core.h"
 
 class UFunction;
 class UGUIFont;
 
-struct FScriptDelegate {
-    UObject *Object;
-    INT      FunctionName;
-};
-
-// GUI.GUIComponent
-class UGUIComponent;
-struct UGUIComponent_eventOnClick_Parms {
-    UGUIComponent *Sender;
-    BITFIELD       ReturnValue;
-};
-class UGUIComponent : public UObject {
-public:
-    BYTE            unk_28[0x130 - 0x28];
-    FScriptDelegate __OnClick__Delegate;
-
-    BITFIELD delegateOnClick(UGUIComponent *Sender);
-};
-
 // GUI.GUIPage
 struct UGUIPage_eventChangeHint_Parms {
     FString NewHint;
-};
-class UGUIPage : public UGUIComponent {
-public:
-    void eventChangeHint(const FString &NewHint);
 };
 
 // GUI.GUIController
@@ -49,19 +27,11 @@ struct UGUIController_eventGetMenuFont_Parms {
     FString   FontName;
     UGUIFont *ReturnValue;
 };
-class UGUIController : public UObject {
-public:
-    BYTE            unk_28[0xe8c - 0x28];
-    FScriptDelegate __OnNeedRawKeyPress__Delegate;
-
-    BITFIELD delegateOnNeedRawKeyPress(BYTE NewKey);
-    UGUIFont *eventGetMenuFont(const FString &FontName);
-};
 
 // UGUIComponent::delegateOnClick
 BITFIELD UGUIComponent::delegateOnClick(UGUIComponent *Sender)
 {
-    UGUIComponent_eventOnClick_Parms Parms;
+    FGUIComponent_OnClick_Parms Parms;
     Parms.Sender = Sender;
     Parms.ReturnValue = 0;
     ProcessDelegate(NAME_OnClick, &__OnClick__Delegate, &Parms);
@@ -83,16 +53,6 @@ BITFIELD UGUIController::delegateOnNeedRawKeyPress(BYTE NewKey)
     Parms.NewKey = NewKey;
     Parms.ReturnValue = 0;
     ProcessDelegate(NAME_OnNeedRawKeyPress, &__OnNeedRawKeyPress__Delegate, &Parms);
-    return Parms.ReturnValue;
-}
-
-// UGUIController::eventGetMenuFont
-UGUIFont *UGUIController::eventGetMenuFont(const FString &FontName)
-{
-    UGUIController_eventGetMenuFont_Parms Parms;
-    Parms.ReturnValue = 0;
-    Parms.FontName = FontName;
-    ProcessEvent(FindFunctionChecked(NAME_GetMenuFont), &Parms);
     return Parms.ReturnValue;
 }
 

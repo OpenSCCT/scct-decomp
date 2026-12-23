@@ -1,6 +1,14 @@
 // pawn_walking_step.cpp -- walks an SBasePawn over the floor
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SIZE_CALLED   // defined below
+#define VERSUS_VECTOR_SIZE_SQUARED_CALLED   // defined below
 #include "pawn_walking_step_layout.h"
 #include "../../render/render_globals.h"
+
+// FAKEMATCH: the originals are the members of FVector in versus/math/core_math.h, which give retail's bytes
+// elsewhere. The calls of Square only bring the x87 products of this function into its order.
+inline FLOAT FVector::Size() const { return appSqrt(Square(X) + Square(Y) + Square(Z)); }
+inline FLOAT FVector::SizeSquared() const { return (Square(X) + Square(Y) + Square(Z)); }
 
 // How far a wall is felt for beyond the pawn and how much its sides are drawn in. Name invented.
 extern const FVector &GDownVector;
@@ -393,6 +401,6 @@ void ASBasePawn::physWalking(FLOAT DeltaTime, INT Iterations)
 void Escape(const void *);
 void Driver_PhysWalking(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
-    Escape(&GMath_ZeroPtr);
+    Escape((void *)&GMath_Zero);
     Pawn->ASBasePawn::physWalking(DeltaTime, 0);
 }

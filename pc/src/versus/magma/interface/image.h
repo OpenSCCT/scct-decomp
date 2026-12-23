@@ -27,6 +27,7 @@ public:
 // An image on a page. 0x10 bytes; vtable at VA 0x10c03218.
 class FMagmaImageItem : public MgmImage {
 public:
+    virtual ~FMagmaImageItem() {}
     virtual void Draw();
 
     FMagmaImage *GetImage() const { return static_cast<FMagmaImage *>(Material); }

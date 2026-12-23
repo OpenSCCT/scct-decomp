@@ -7,6 +7,7 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../core/array_remove.h"
+#include "gui_core.h"
 
 typedef unsigned __int64   QWORD;
 
@@ -30,40 +31,12 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
 }
 #pragma pack(pop)
 
-class UGUI : public UObject {
-public:
-    BYTE unk_28[0x4];
-};
-
-class UGUIComponent : public UGUI {
-public:
-    BYTE     unk_2c[0x98];
-    INT      TimerIndex;
-    BITFIELD bTimerRepeat : 1;
-    FLOAT    TimerCountdown;
-    FLOAT    TimerInterval;
-    BYTE     unk_d4[0xbc];
-
-    void eventTimer()
-    {
-        if (IsProbing(NAME_Timer))
-            ProcessEvent(FindFunctionChecked(NAME_Timer), 0);
-    }
-};
-
-class UGUIMultiComponent : public UGUIComponent {
-public:
-    BYTE unk_190[0x10];
-};
-
-class UGUIPage : public UGUIMultiComponent {
-public:
-    BYTE                   unk_1a0[0x5c];
-    TArray<UGUIComponent *> Timers;
-    BYTE                   unk_208[0xd8];
-
-    void UpdateTimers(FLOAT DeltaTime);
-};
+// UGUIComponent::eventTimer
+inline void UGUIComponent::eventTimer()
+{
+    if (IsProbing(NAME_Timer))
+        ProcessEvent(FindFunctionChecked(NAME_Timer), 0);
+}
 
 // UGUIPage::UpdateTimers (RVA 0x15a3b0)
 void UGUIPage::UpdateTimers(FLOAT DeltaTime)

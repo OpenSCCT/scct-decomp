@@ -151,7 +151,6 @@ template<class T, class U> inline T Lerp(const T &A, const T &B, const U &Alpha)
     return A + (B - A) * Alpha;
 }
 
-extern FVector *GHSVWhite;   // 0x10ccabf8, neutral name
 
 // RVA 0xf22d0
 FPlane FGetHSV(BYTE H, BYTE S, BYTE V)
@@ -164,7 +163,7 @@ FPlane FGetHSV(BYTE H, BYTE S, BYTE V)
     FVector Hue = (FH < 86.f) ? FVector((85.f - FH) * (1.f / 85.f), FH * (1.f / 85.f), 0.f)
                 : (FH < 171.f) ? FVector(0.f, (170.f - FH) * (1.f / 85.f), (FH - 85.f) * (1.f / 85.f))
                 : FVector((FH - 170.f) * (1.f / 85.f), 0.f, (255.f - FH) * (1.f / 84.f));
-    return FPlane(Lerp(Hue, *GHSVWhite, FS * (1.f / 255.f)) * Brightness, 1.f);
+    return FPlane(Lerp(Hue, *GMath_One.Vector, FS * (1.f / 255.f)) * Brightness, 1.f);
 }
 
 // Scaffolding for the link, not part of the unit.
@@ -172,4 +171,4 @@ void Escape(void *);
 extern Native GExecTable[2];
 void Driver_f21d0() { GExecTable[0] = (Native)&AGameStats::execGetMapFileName; }
 void Driver_f21f0() { Escape(GNatives); Escape(&GMalloc); GExecTable[1] = (Native)&AGameStats::execGetStatsIdentifier; }
-void Driver_f22d0(FPlane *Out, BYTE H, BYTE S, BYTE V) { Escape(&GHSVWhite); *Out = FGetHSV(H, S, V); }
+void Driver_f22d0(FPlane *Out, BYTE H, BYTE S, BYTE V) { Escape((void *)&GMath_One); *Out = FGetHSV(H, S, V); }

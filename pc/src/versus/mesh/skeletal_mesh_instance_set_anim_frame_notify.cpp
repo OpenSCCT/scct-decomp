@@ -37,7 +37,8 @@ struct MeshAnimLinkup {                           /* 0x18 bytes */
     DWORD unk_8[4];
 };
 
-struct UMesh {
+class UMesh {
+public:
     unsigned char unk_0[0x1dc];
     UMeshAnimation *DefaultAnim;                  /* 0x1dc */
     DWORD DefaultRefs;                            /* 0x1e0 */
@@ -46,8 +47,7 @@ struct UMesh {
 extern const TCHAR ChannelArrayTag[];             /* retail 0x10c10974 */
 
 /* TArray<MeshAnimChannel> */
-class FChannelArray : public FArray {
-public:
+struct FChannelArray : public FArray {
     __declspec(noinline) void Shrink();           /* retail 0x109c0d50 */
 };
 

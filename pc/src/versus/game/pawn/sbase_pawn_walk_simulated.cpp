@@ -1,8 +1,8 @@
 // sbase_pawn_walk_simulated.cpp -- the walk of a pawn that nobody controls here
 #include "../gadgets/mine_types.h"
+#include "../../math/down_vector.h"
 #pragma intrinsic(sqrt)
 
-extern const FVector &GDownVector;
 
 // The distances a pawn keeps from the floor it walks on. Names invented.
 static const FLOAT MinFloorDistance = 1.39f;

@@ -1,19 +1,9 @@
 // interface_projector.cpp -- choosing the light that the Direct3D interface projects
-//
-// The structure names are those of d3d/projector_setup.cpp, where the projector is updated.
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "../math/core_math.h"
 
-struct UnnamedProjectorSource;
-
-struct UnnamedRenderInterface2 {
-    virtual void Slot9c(UnnamedProjectorSource *Source);
-
-    BYTE unk_04[0x7c - 0x04];
-    struct UnnamedProjector {
-        void SetSource(UnnamedProjectorSource *NewSource, UnnamedRenderInterface2 *Owner);
-    } Projector;                        // 0x7c
-};
+#include "unnamed_render_interface.h"
 
 // The interface's function at 0x9c of the vtable 0x10c0bfb0
 void UnnamedRenderInterface2::Slot9c(UnnamedProjectorSource *Source)

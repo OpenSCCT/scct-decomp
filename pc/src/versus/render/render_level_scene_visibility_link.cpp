@@ -2,7 +2,7 @@
 //
 // Never a unit. The defines keep its types apart from those of render/render_level_scene.h.
 class AActor;
-class FDynamicActor;
+struct FDynamicActor;
 class FVector;
 #define FMemStack FMemStack_135b00
 

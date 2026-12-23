@@ -31,73 +31,7 @@ public:
 };
 
 #include "../canvas/canvas.h"
-
-class UGUIStyles
-{
-public:
-    BYTE unk_00[0x70];
-    FColor ImgColors[5]; // 0x70
-};
-
-class UGUIComponent
-{
-public:
-    virtual void Vf00(); virtual void Vf04(); virtual void Vf08(); virtual void Vf0c();
-    virtual void Vf10(); virtual void Vf14(); virtual void Vf18(); virtual void Vf1c();
-    virtual void Vf20(); virtual void Vf24(); virtual void Vf28(); virtual void Vf2c();
-    virtual void Vf30(); virtual void Vf34(); virtual void Vf38(); virtual void Vf3c();
-    virtual void Vf40(); virtual void Vf44(); virtual void Vf48(); virtual void Vf4c();
-    virtual void Vf50(); virtual void Vf54(); virtual void Vf58();
-    virtual void Draw(UCanvas *Canvas); // 0x5c (slot 23)
-    virtual void Vf60(); virtual void Vf64();
-    virtual FLOAT ActualWidth();        // 0x68 (slot 26)
-    virtual FLOAT ActualHeight();       // 0x6c (slot 27)
-    virtual FLOAT ActualLeft();         // 0x70 (slot 28)
-    virtual FLOAT ActualTop();          // 0x74 (slot 29)
-
-    BYTE unk_04[0x2c];
-    BYTE MenuState;       // 0x30
-    BYTE unk_31[0x2b];
-    DWORD : 3;            // 0x5c
-    DWORD bVisible : 1;
-    BYTE unk_60[0x3c];
-    UGUIStyles *Style;    // 0x9c
-    FLOAT Bounds[4];      // 0xa0
-    FLOAT ClientBounds[4];// 0xb0
-    BYTE unk_c0[0xd0];
-};
-
-class UGUIButton : public UGUIComponent
-{
-public:
-    virtual void Draw(UCanvas *Canvas); // 0x10a5b930
-
-    BYTE unk_190[0x20];
-};
-
-class UGUIGFXButton : public UGUIButton
-{
-public:
-    UMaterial *Graphic;      // 0x1b0
-    BYTE Position;           // 0x1b4
-    BYTE unk_1b5[0x3];
-    INT GraphicX;            // 0x1b8
-    INT GraphicY;            // 0x1bc
-    INT GraphicWidth;        // 0x1c0
-    INT GraphicHeight;       // 0x1c4
-    DWORD bCheckBox : 1;     // 0x1c8 bit 0
-    DWORD : 1;               // bit 1
-    DWORD bClientBound : 1;  // bit 2
-    DWORD bChecked : 1;      // bit 3
-};
-
-class UGUIVertScrollButton : public UGUIGFXButton
-{
-public:
-    virtual void Draw(UCanvas *Canvas); // 0x15bda0
-
-    DWORD bIncreaseButton : 1; // 0x1cc bit 0
-};
+#include "gui_controls.h"
 
 // UGUIVertScrollButton::Draw (Versus RVA 0x15bda0)
 void UGUIVertScrollButton::Draw(UCanvas *Canvas)
@@ -114,10 +48,10 @@ void UGUIVertScrollButton::Draw(UCanvas *Canvas)
         return;
 
     FLOAT UL, VL;
-    if (GraphicWidth && GraphicHeight)
+    if (TexWidth && TexHeight)
     {
-        UL = (FLOAT)GraphicWidth;
-        VL = (FLOAT)GraphicHeight;
+        UL = (FLOAT)TexWidth;
+        VL = (FLOAT)TexHeight;
     }
     else
     {
@@ -148,15 +82,15 @@ void UGUIVertScrollButton::Draw(UCanvas *Canvas)
 
     if (Position == 1)
     {
-        if (!bIncreaseButton)
+        if (!UpButton)
         {
             Canvas->DrawTile(Graphic, Left + (W - DrawW) * 0.5f, Top + (H - DrawH) * 0.5f,
-                             DrawW, DrawH, (FLOAT)GraphicX, (FLOAT)GraphicY, UL, VL, 0.f, Canvas->DrawColor);
+                             DrawW, DrawH, (FLOAT)TexLeft, (FLOAT)TexTop, UL, VL, 0.f, Canvas->DrawColor);
         }
         else
         {
             Canvas->DrawTile(Graphic, Left + (W - DrawW) * 0.5f, Top + (H - DrawH) * 0.5f,
-                             DrawW, DrawH, (FLOAT)GraphicX, VL - (FLOAT)GraphicY, UL, -VL, 0.f, Canvas->DrawColor);
+                             DrawW, DrawH, (FLOAT)TexLeft, VL - (FLOAT)TexTop, UL, -VL, 0.f, Canvas->DrawColor);
         }
     }
     else if (Position == 3)
@@ -165,7 +99,7 @@ void UGUIVertScrollButton::Draw(UCanvas *Canvas)
     }
     else if (Position == 2)
     {
-        if (!bIncreaseButton)
+        if (!UpButton)
         {
             Canvas->DrawTileScaleBound(Graphic, Left, Top, W, H);
         }

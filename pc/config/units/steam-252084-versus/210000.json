@@ -2441,6 +2441,7 @@
         "?GIsRunning@@3KA",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GObjObjects_f56d0@@3V?$TArray@PAVAActor_f5660@@@@A",
+        "?GObjTransientPkg@UObject@@2PAV1@A",
         "?GTransientPackage@@3PAVUObject@@A",
         "?GUnnamedGlobal_f5660@@3UFUnnamedGlobal_f5660@@A",
         "?GUnnamedSettings_90b00@@3PAUFUnnamedSettings_90b00@@A",
@@ -2644,7 +2645,7 @@
     },
     "match": {
       "bytes_sha256": "76ce2c05c382c68587590c5b07a2faf3c3f6fa9328c1519fb25a2400c85a8f7e",
-      "inputs_sha256": "5c660d6d6e394c1585bb17d13b82c1fe93c105f510330882a841c0f366bf528c"
+      "inputs_sha256": "d891e93d4fd3fded2508d67722a2a2a35109428921d63c5de82456668343667e"
     }
   },
   {
@@ -5819,7 +5820,7 @@
     },
     "match": {
       "bytes_sha256": "edcf56e254ab25a57a6b0583a69622afc232399dfa42adb7c08587cbd764d097",
-      "inputs_sha256": "343d6e4c1e18859516b1b0a7e48d709df3c196a021436c10422d047a3b067dbe"
+      "inputs_sha256": "46497f3636750e9489f3edb21c38c7d11ae3644219fd522947c0329ab84c8081"
     },
     "inputs": [
       "src/versus/classes/commandlet_polys_placement.cpp",
@@ -6120,6 +6121,7 @@
       "src/versus/core/notify_hook.h",
       "src/versus/window/geometry.h",
       "src/versus/core/exec.h",
+      "src/versus/window/manager.h",
       "src/versus/object/subsystem_construct.h",
       "src/versus/window/procedures.inl",
       "src/versus/window/controls.inl"
@@ -6157,6 +6159,8 @@
         "?Destroy@UWindowManager@@UAEXXZ",
         "?GError@@3PAVFOutputDevice@@A",
         "?GObjRoot@@3V?$TArray@PAVUObject@@@@A",
+        "?GObjRoot@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?GObjTransientPkg@UObject@@2PAV1@A",
         "?GTransientPackage@@3PAVUObject@@A",
         "?GWindowManager@@3PAVUWindowManager@@A",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
@@ -6256,7 +6260,7 @@
     "identification": "The Window package registrar binds this placement callback for its stock WindowManager UClass object. It initializes the supplied storage with UWindowManager::UWindowManager, whose compiler-produced vtable also appears in the published destructor.",
     "match": {
       "bytes_sha256": "3dd3fdee7dfca4c79dd020635f72604785a0bec1e5dfb23e7cd04cdfe33534ef",
-      "inputs_sha256": "988b29fe359e4aa1d28272abadd28a0cc27cbc02dac7499058c8f13845f057e9"
+      "inputs_sha256": "505cf9a11771a0572e6f59ce66db13b9d91dbd7990fb1534ce5c89ffa33cf74b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -7903,7 +7907,7 @@
       "src/versus/game/mission/player_profile.h",
       "src/versus/game/mission/player_profile_class.h",
       "src/versus/softbody/softbody_classes.h",
-      "src/versus/window/window_classes.h",
+      "src/versus/window/manager.h",
       "src/versus/core/memory_operators.h",
       "src/versus/object/object_destroy.h"
     ],
@@ -7940,7 +7944,7 @@
     },
     "match": {
       "bytes_sha256": "10d3c824edfad99dee3a076dae5b57fb7185daba39d389c6ef528a1cde72b04b",
-      "inputs_sha256": "e02a699e1fb3b3d7b53e2d8a71b92434d438da441ce0b6015b08983e1e5eac88"
+      "inputs_sha256": "f16a4ad2b596cf3cee1bd97c68734af1529db3ca20093258484325412c78c90f"
     }
   },
   {
@@ -7982,7 +7986,8 @@
       "src/versus/window/window.h",
       "src/versus/core/notify_hook.h",
       "src/versus/window/geometry.h",
-      "src/versus/core/exec.h"
+      "src/versus/core/exec.h",
+      "src/versus/window/manager.h"
     ],
     "rebuilt_symbol": "?Serialize@UWindowManager@@UAEXAAVFArchive@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -8012,7 +8017,7 @@
     },
     "match": {
       "bytes_sha256": "02fa6903c669fcbc23acb99094a7bbf1f35e4a5d1289e76f86eeef8097a89009",
-      "inputs_sha256": "a23cfaf3c5f0201291fc175d63f71c21610fba8acde2e18d8effb07664c03b0a"
+      "inputs_sha256": "29aa7ccbe35b8298044f2cb71be3686d31c769dedd109848686db7f2d7ff9bba"
     }
   },
   {
@@ -8054,7 +8059,8 @@
       "src/versus/window/window.h",
       "src/versus/core/notify_hook.h",
       "src/versus/window/geometry.h",
-      "src/versus/core/exec.h"
+      "src/versus/core/exec.h",
+      "src/versus/window/manager.h"
     ],
     "rebuilt_symbol": "?Tick@UWindowManager@@UAEXM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -8077,7 +8083,7 @@
     },
     "match": {
       "bytes_sha256": "9034278709cc79f5ee0e5bc6eded7a756c58f5343b19e5beaa77aaa5e655d95b",
-      "inputs_sha256": "12155c664f3621a5eabdd9879e6bfd3fc86944edb97ea6121f212aaae529911b"
+      "inputs_sha256": "110d63fb4fe79c0f7940cab1becc34fe8d4b5306b291a28ec7510ea1a167f175"
     }
   },
   {
@@ -8149,7 +8155,7 @@
       "src/versus/game/mission/player_profile.h",
       "src/versus/game/mission/player_profile_class.h",
       "src/versus/softbody/softbody_classes.h",
-      "src/versus/window/window_classes.h",
+      "src/versus/window/manager.h",
       "src/versus/core/memory_operators.h",
       "src/versus/object/object_destroy.h"
     ],
@@ -8178,7 +8184,7 @@
     },
     "match": {
       "bytes_sha256": "badf59430ff99380ccbf7480943f152cdfaf1aaa1b9b2dfac4c6f8f5454ecafd",
-      "inputs_sha256": "5a3e5a0c2549cc3d77ce4d20536a7c924857bf8d136aaf56d00dcd7b945da7df"
+      "inputs_sha256": "9eb6f5a37422e4eeccbcbf666cbd151cc12717057f205536a4138b46d5858207"
     }
   },
   {
@@ -8221,6 +8227,7 @@
       "src/versus/core/notify_hook.h",
       "src/versus/window/geometry.h",
       "src/versus/core/exec.h",
+      "src/versus/window/manager.h",
       "src/versus/object/subsystem_construct.h",
       "src/versus/window/procedures.inl",
       "src/versus/window/controls.inl"
@@ -8258,6 +8265,8 @@
         "?Destroy@UWindowManager@@UAEXXZ",
         "?GError@@3PAVFOutputDevice@@A",
         "?GObjRoot@@3V?$TArray@PAVUObject@@@@A",
+        "?GObjRoot@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?GObjTransientPkg@UObject@@2PAV1@A",
         "?GTransientPackage@@3PAVUObject@@A",
         "?GWindowManager@@3PAVUWindowManager@@A",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
@@ -9816,91 +9825,91 @@
       ],
       "symbols": {
         "??_7UWindowManager@@6B@": 268443648,
-        "__imp__InitCommonControls@0": 268442460,
+        "__imp__InitCommonControls@0": 268442462,
         "??_C@_1BI@GFHOFLPL@?$AAS?$AAH?$AAE?$AAL?$AAL?$AA3?$AA2?$AA?4?$AAD?$AAL?$AAL?$AA?$AA@": 268444928,
-        "__imp__GetModuleHandleW@4": 268442456,
-        "__imp__GetProcAddress@8": 268442457,
+        "__imp__GetModuleHandleW@4": 268442458,
+        "__imp__GetProcAddress@8": 268442459,
         "??_C@_0BC@OHODCNPC@Shell_NotifyIconW?$AA@": 268444908,
         "??_C@_0BI@EAFCACGO@SHGetSpecialFolderPathW?$AA@": 268444884,
-        "?ShellNotifyIconW@@3P6GHKPAUNOTIFYICONDATAW@@@ZA": 268442414,
+        "?ShellNotifyIconW@@3P6GHKPAUNOTIFYICONDATAW@@@ZA": 268442416,
         "??_C@_1BK@NLLGNNBO@?$AAR?$AAI?$AAC?$AAH?$AAE?$AAD?$AA3?$AA2?$AA?4?$AAD?$AAL?$AAL?$AA?$AA@": 268444856,
-        "?ShellGetSpecialFolderPathW@@3P6GHPAUHWND__@@PAGHH@ZA": 268442413,
-        "__imp__LoadLibraryW@4": 268442462,
+        "?ShellGetSpecialFolderPathW@@3P6GHPAUHWND__@@PAGHH@ZA": 268442415,
+        "__imp__LoadLibraryW@4": 268442464,
         "??_C@_1BC@NGNEMFHP@?$AAW?$AAL?$AAi?$AAs?$AAt?$AAB?$AAo?$AAx?$AA?$AA@": 268444836,
-        "?appPackage@@YAPBGXZ": 268442447,
+        "?appPackage@@YAPBGXZ": 268442449,
         "?WindowClassFormat@@3QBGB": 268444952,
-        "?appSprintf@@YAHPAGPBGZZ": 268442448,
+        "?appSprintf@@YAHPAGPBGZZ": 268442450,
         "?WListBoxBaseNameText@@3PAGA": 268447744,
         "?RegisterWindowClass@WControl@@SAP6GJPAUHWND__@@IIJ@ZPBG1@Z": 268439680,
         "??_C@_1BC@EFFLLGGA@?$AAW?$AAI?$AAt?$AAe?$AAm?$AAB?$AAo?$AAx?$AA?$AA@": 268444816,
-        "?SuperProc@WListBox@@2P6GJPAUHWND__@@IIJ@ZA": 268442429,
+        "?SuperProc@WListBox@@2P6GJPAUHWND__@@IIJ@ZA": 268442431,
         "?WItemBoxBaseNameText@@3PAGA": 268447760,
         "??_C@_1BM@JJPFMMID@?$AAW?$AAC?$AAh?$AAe?$AAc?$AAk?$AAL?$AAi?$AAs?$AAt?$AAB?$AAo?$AAx?$AA?$AA@": 268444788,
         "?WCheckListBoxBaseNameText@@3PAGA": 268447776,
         "??_C@_1BM@EHOEINBN@?$AAW?$AAB?$AAi?$AAt?$AAm?$AAa?$AAp?$AAB?$AAu?$AAt?$AAt?$AAo?$AAn?$AA?$AA@": 268444760,
-        "?SuperProc@WCheckListBox@@2P6GJPAUHWND__@@IIJ@ZA": 268442421,
+        "?SuperProc@WCheckListBox@@2P6GJPAUHWND__@@IIJ@ZA": 268442423,
         "?WBitmapButtonBaseNameText@@3PAGA": 268447792,
         "??_C@_1BK@FKEMIJFC@?$AAW?$AAC?$AAo?$AAl?$AAo?$AAr?$AAB?$AAu?$AAt?$AAt?$AAo?$AAn?$AA?$AA@": 268444732,
-        "?SuperProc@WBitmapButton@@2P6GJPAUHWND__@@IIJ@ZA": 268442418,
+        "?SuperProc@WBitmapButton@@2P6GJPAUHWND__@@IIJ@ZA": 268442420,
         "?WColorButtonBaseNameText@@3PAGA": 268447808,
         "??_C@_1BI@CGOMJFNE@?$AAW?$AAT?$AAa?$AAb?$AAC?$AAo?$AAn?$AAt?$AAr?$AAo?$AAl?$AA?$AA@": 268444708,
-        "?SuperProc@WColorButton@@2P6GJPAUHWND__@@IIJ@ZA": 268442422,
+        "?SuperProc@WColorButton@@2P6GJPAUHWND__@@IIJ@ZA": 268442424,
         "?WTabControlBaseNameText@@3PAGA": 268447824,
         "??_C@_1O@NMMJADMO@?$AAW?$AAL?$AAa?$AAb?$AAe?$AAl?$AA?$AA@": 268444692,
-        "?SuperProc@WTabControl@@2P6GJPAUHWND__@@IIJ@ZA": 268442435,
+        "?SuperProc@WTabControl@@2P6GJPAUHWND__@@IIJ@ZA": 268442437,
         "?WLabelBaseNameText@@3PAGA": 268447856,
         "??_C@_1BE@GLENJNGD@?$AAW?$AAG?$AAr?$AAo?$AAu?$AAp?$AAB?$AAo?$AAx?$AA?$AA@": 268444672,
-        "?SuperProc@WLabel@@2P6GJPAUHWND__@@IIJ@ZA": 268442428,
+        "?SuperProc@WLabel@@2P6GJPAUHWND__@@IIJ@ZA": 268442430,
         "?WGroupBoxBaseNameText@@3PAGA": 268447872,
         "??_C@_1BK@KGFJPNHA@?$AAW?$AAC?$AAu?$AAs?$AAt?$AAo?$AAm?$AAL?$AAa?$AAb?$AAe?$AAl?$AA?$AA@": 268444644,
-        "?SuperProc@WGroupBox@@2P6GJPAUHWND__@@IIJ@ZA": 268442427,
+        "?SuperProc@WGroupBox@@2P6GJPAUHWND__@@IIJ@ZA": 268442429,
         "?WCustomLabelBaseNameText@@3PAGA": 268447888,
         "??_C@_1BE@OCCDCEKH@?$AAW?$AAL?$AAi?$AAs?$AAt?$AAV?$AAi?$AAe?$AAw?$AA?$AA@": 268444624,
-        "?SuperProc@WCustomLabel@@2P6GJPAUHWND__@@IIJ@ZA": 268442425,
+        "?SuperProc@WCustomLabel@@2P6GJPAUHWND__@@IIJ@ZA": 268442427,
         "?WListViewBaseNameText@@3PAGA": 268447904,
         "??_C@_1M@CLFNIBOP@?$AAW?$AAE?$AAd?$AAi?$AAt?$AA?$AA@": 268444612,
-        "?SuperProc@WListView@@2P6GJPAUHWND__@@IIJ@ZA": 268442430,
+        "?SuperProc@WListView@@2P6GJPAUHWND__@@IIJ@ZA": 268442432,
         "?WEditBaseNameText@@3PAGA": 268447932,
-        "?SuperProc@WEdit@@2P6GJPAUHWND__@@IIJ@ZA": 268442426,
+        "?SuperProc@WEdit@@2P6GJPAUHWND__@@IIJ@ZA": 268442428,
         "??_C@_1BE@IIOGLGII@?$AAW?$AAR?$AAi?$AAc?$AAh?$AAE?$AAd?$AAi?$AAt?$AA?$AA@": 268444592,
         "?WRichEditBaseNameText@@3PAGA": 268447944,
         "??_C@_1BE@MAMDCMBJ@?$AAW?$AAC?$AAo?$AAm?$AAb?$AAo?$AAB?$AAo?$AAx?$AA?$AA@": 268444572,
-        "?SuperProc@WRichEdit@@2P6GJPAUHWND__@@IIJ@ZA": 268442433,
+        "?SuperProc@WRichEdit@@2P6GJPAUHWND__@@IIJ@ZA": 268442435,
         "?WComboBoxBaseNameText@@3PAGA": 268447964,
         "??_C@_1BM@ODMFNLBM@?$AAW?$AAE?$AAd?$AAi?$AAt?$AAT?$AAe?$AAr?$AAm?$AAi?$AAn?$AAa?$AAl?$AA?$AA@": 268444544,
-        "?SuperProc@WComboBox@@2P6GJPAUHWND__@@IIJ@ZA": 268442423,
+        "?SuperProc@WComboBox@@2P6GJPAUHWND__@@IIJ@ZA": 268442425,
         "?WEditTerminalBaseNameText@@3PAGA": 268447984,
         "??_C@_1BA@MPDJMGDE@?$AAW?$AAB?$AAu?$AAt?$AAt?$AAo?$AAn?$AA?$AA@": 268444528,
         "?WButtonBaseNameText@@3PAGA": 268447996,
         "??_C@_1BO@FKBMKALI@?$AAW?$AAP?$AAr?$AAo?$AAp?$AAe?$AAr?$AAt?$AAy?$AAS?$AAh?$AAe?$AAe?$AAt?$AA?$AA@": 268444496,
-        "?SuperProc@WButton@@2P6GJPAUHWND__@@IIJ@ZA": 268442419,
+        "?SuperProc@WButton@@2P6GJPAUHWND__@@IIJ@ZA": 268442421,
         "?WPropertySheetBaseNameText@@3PAGA": 268448012,
         "??_C@_1BC@CPHALNCH@?$AAW?$AAT?$AAo?$AAo?$AAl?$AAT?$AAi?$AAp?$AA?$AA@": 268444476,
-        "?SuperProc@WPropertySheet@@2P6GJPAUHWND__@@IIJ@ZA": 268442432,
+        "?SuperProc@WPropertySheet@@2P6GJPAUHWND__@@IIJ@ZA": 268442434,
         "?WToolTipBaseNameText@@3PAGA": 268448028,
         "??_C@_1BI@PCDGPJGD@?$AAW?$AAC?$AAo?$AAo?$AAl?$AAB?$AAu?$AAt?$AAt?$AAo?$AAn?$AA?$AA@": 268444452,
-        "?SuperProc@WToolTip@@2P6GJPAUHWND__@@IIJ@ZA": 268442436,
+        "?SuperProc@WToolTip@@2P6GJPAUHWND__@@IIJ@ZA": 268442438,
         "?WCoolButtonBaseNameText@@3PAGA": 268448064,
         "??_C@_1BG@BEAACBPO@?$AAW?$AAU?$AAr?$AAl?$AAB?$AAu?$AAt?$AAt?$AAo?$AAn?$AA?$AA@": 268444428,
-        "?SuperProc@WCoolButton@@2P6GJPAUHWND__@@IIJ@ZA": 268442424,
+        "?SuperProc@WCoolButton@@2P6GJPAUHWND__@@IIJ@ZA": 268442426,
         "?WUrlButtonBaseNameText@@3PAGA": 268448080,
         "??_C@_1BE@JMCNCGEP@?$AAW?$AAC?$AAh?$AAe?$AAc?$AAk?$AAB?$AAo?$AAx?$AA?$AA@": 268444408,
-        "?SuperProc@WUrlButton@@2P6GJPAUHWND__@@IIJ@ZA": 268442439,
+        "?SuperProc@WUrlButton@@2P6GJPAUHWND__@@IIJ@ZA": 268442441,
         "?WCheckBoxBaseNameText@@3PAGA": 268448096,
         "??_C@_1BG@CLEGFDLI@?$AAW?$AAS?$AAc?$AAr?$AAo?$AAl?$AAl?$AAB?$AAa?$AAr?$AA?$AA@": 268444384,
-        "?SuperProc@WCheckBox@@2P6GJPAUHWND__@@IIJ@ZA": 268442420,
+        "?SuperProc@WCheckBox@@2P6GJPAUHWND__@@IIJ@ZA": 268442422,
         "?WScrollBarBaseNameText@@3PAGA": 268448112,
         "??_C@_1BE@GOOABFNJ@?$AAW?$AAT?$AAr?$AAe?$AAe?$AAV?$AAi?$AAe?$AAw?$AA?$AA@": 268444364,
-        "?SuperProc@WScrollBar@@2P6GJPAUHWND__@@IIJ@ZA": 268442434,
+        "?SuperProc@WScrollBar@@2P6GJPAUHWND__@@IIJ@ZA": 268442436,
         "?WTreeViewBaseNameText@@3PAGA": 268448132,
         "??_C@_1BE@NCPPKIO@?$AAW?$AAT?$AAr?$AAa?$AAc?$AAk?$AAB?$AAa?$AAr?$AA?$AA@": 268444344,
-        "?SuperProc@WTreeView@@2P6GJPAUHWND__@@IIJ@ZA": 268442438,
+        "?SuperProc@WTreeView@@2P6GJPAUHWND__@@IIJ@ZA": 268442440,
         "?WTrackBarBaseNameText@@3PAGA": 268448160,
         "??_C@_1BK@FINDJICM@?$AAW?$AAP?$AAr?$AAo?$AAg?$AAr?$AAe?$AAs?$AAs?$AAB?$AAa?$AAr?$AA?$AA@": 268444316,
-        "?SuperProc@WTrackBar@@2P6GJPAUHWND__@@IIJ@ZA": 268442437,
+        "?SuperProc@WTrackBar@@2P6GJPAUHWND__@@IIJ@ZA": 268442439,
         "?WProgressBarBaseNameText@@3PAGA": 268448196,
         "??_C@_1BE@PPPJHBEE@?$AAW?$AAT?$AAe?$AAr?$AAm?$AAi?$AAn?$AAa?$AAl?$AA?$AA@": 268444296,
-        "?SuperProc@WProgressBar@@2P6GJPAUHWND__@@IIJ@ZA": 268442431,
+        "?SuperProc@WProgressBar@@2P6GJPAUHWND__@@IIJ@ZA": 268442433,
         "?RegisterWindowClass@WWindow@@SAP6GJPAUHWND__@@IIJ@ZPBGI@Z": 268439552,
         "??_C@_19GGNMKPCP@?$AAW?$AAL?$AAo?$AAg?$AA?$AA@": 268444284,
         "??_C@_1CA@MIBMFFAC@?$AAW?$AAC?$AAr?$AAa?$AAs?$AAh?$AAB?$AAo?$AAx?$AAD?$AAi?$AAa?$AAl?$AAo?$AAg?$AA?$AA@": 268444252,
@@ -9919,7 +9928,7 @@
         "??_C@_1BE@DIPKIPDK@?$AAW?$AAS?$AAp?$AAl?$AAi?$AAt?$AAt?$AAe?$AAr?$AA?$AA@": 268443864,
         "??_C@_1BM@NEFIFDOA@?$AAW?$AAS?$AAp?$AAl?$AAi?$AAt?$AAt?$AAe?$AAr?$AAP?$AAa?$AAn?$AAe?$AA?$AA@": 268443836,
         "??_C@_1CG@MKOGNNDB@?$AAW?$AAS?$AAp?$AAl?$AAi?$AAt?$AAt?$AAe?$AAr?$AAC?$AAo?$AAn?$AAt?$AAa?$AAi?$AAn?$AAe?$AAr?$AA?$AA@": 268443796,
-        "__imp__CreateSolidBrush@4": 268442452,
+        "__imp__CreateSolidBrush@4": 268442454,
         "?BrushBlack@@3PAUHBRUSH__@@A": 268442374,
         "?BrushWhite@@3PAUHBRUSH__@@A": 268442386,
         "?BrushGrayE0@@3PAUHBRUSH__@@A": 268442385,
@@ -9927,24 +9936,24 @@
         "?BrushGrayA0@@3PAUHBRUSH__@@A": 268442380,
         "?BrushGray40@@3PAUHBRUSH__@@A": 268442378,
         "?BrushGray80@@3PAUHBRUSH__@@A": 268442379,
-        "__imp__GetSysColor@4": 268442459,
+        "__imp__GetSysColor@4": 268442461,
         "?BrushButtonFace@@3PAUHBRUSH__@@A": 268442375,
         "?BrushGrayA0Alternate@@3PAUHBRUSH__@@A": 268442381,
         "?BrushGrayB4@@3PAUHBRUSH__@@A": 268442382,
         "?BrushGrayC5@@3PAUHBRUSH__@@A": 268442383,
         "?BrushCyanC8@@3PAUHBRUSH__@@A": 268442377,
         "?BrushCyan8C@@3PAUHBRUSH__@@A": 268442376,
-        "__imp__GetDC@4": 268442455,
-        "__imp__GetStockObject@4": 268442458,
-        "?WindowDefaultFont@@3PAXA": 268442442,
-        "?WindowTextFont@@3PAXA": 268442446,
-        "?WindowSmallFont@@3PAXA": 268442445,
-        "__imp__ReleaseDC@8": 268442467,
-        "__imp__RegisterWindowMessageW@4": 268442466,
+        "__imp__GetDC@4": 268442457,
+        "__imp__GetStockObject@4": 268442460,
+        "?WindowDefaultFont@@3PAXA": 268442444,
+        "?WindowTextFont@@3PAXA": 268442448,
+        "?WindowSmallFont@@3PAXA": 268442447,
+        "__imp__ReleaseDC@8": 268442469,
+        "__imp__RegisterWindowMessageW@4": 268442468,
         "??_C@_1BG@LKBFFIML@?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AAO?$AAp?$AAe?$AAn?$AA?$AA@": 268443772,
         "??_C@_1CA@CDFPEELE@?$AAM?$AAS?$AAW?$AAH?$AAE?$AAE?$AAL?$AA_?$AAR?$AAO?$AAL?$AAL?$AAM?$AAS?$AAG?$AA?$AA@": 268443740,
-        "?WindowMessageUnrealOpen@@3IA": 268442444,
-        "?WindowMessageMouseWheel@@3IA": 268442443
+        "?WindowMessageUnrealOpen@@3IA": 268442446,
+        "?WindowMessageMouseWheel@@3IA": 268442445
       },
       "writable_strings": {
         "??_C@_1BI@GFHOFLPL@?$AAS?$AAH?$AAE?$AAL?$AAL?$AA3?$AA2?$AA?4?$AAD?$AAL?$AAL?$AA?$AA@": 24,
@@ -10553,7 +10562,7 @@
     "identification": "UWindowManager::UWindowManager. Its placement callback at 0x212d50 is named by the Window package registrar. The constructor installs the known 23-slot vtable, registers 24 control classes and 18 window classes, creates the shared brushes and fonts, then registers the two Windows messages. The editor guard names UWindowManager::UWindowManager at 0x10f85e45.",
     "match": {
       "bytes_sha256": "ae7e938fa99263de3c81f714c8c3c9e51b6cd8d071c3f1b7b44a119e13a3c4ae",
-      "inputs_sha256": "84e67ef1f71e23e2fba64dde4147c7c3e71f867e5c8dcf056492cb94d1813a88"
+      "inputs_sha256": "2efd732a89e080c63ffaeaa304018228b67e2ad9fd6aab36628bdd55111c333b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -10604,6 +10613,7 @@
       "src/versus/core/notify_hook.h",
       "src/versus/window/geometry.h",
       "src/versus/core/exec.h",
+      "src/versus/window/manager.h",
       "src/versus/core/core_globals.h"
     ],
     "rebuilt_symbol": "?Destroy@UWindowManager@@UAEXXZ",
@@ -10706,7 +10716,7 @@
     },
     "match": {
       "bytes_sha256": "e86005d44747c030457e0407b08eaf8923ebed329fd80e888eeb7a36066f0584",
-      "inputs_sha256": "92924948a1ce5a2b76471037a7cb058318ed8ff1ec600ac40e468c33416b0409"
+      "inputs_sha256": "a1006eed3cfac1febfe6633d1be794da5192ee59afa0edb4036c48c944db06a1"
     }
   },
   {
@@ -10828,11 +10838,11 @@
       ],
       "symbols": {
         "__ehhandler$?LoadFileToBitmap@@YAPAUHBITMAP__@@PBGAAH1@Z": 268440008,
-        "?GFileManager@@3PAVFFileManager@@A": 268439987,
+        "?GFileManager@@3PAVFFileManager@@A": 268439986,
         "?appLoadFileToArray@@YAKAAV?$TArray@E@@PBGPAVFFileManager@@@Z": 268439776,
-        "__imp__GetDC@4": 268439993,
-        "__imp__CreateDIBitmap@24": 268439992,
-        "__imp__ReleaseDC@8": 268439994,
+        "__imp__GetDC@4": 268439992,
+        "__imp__CreateDIBitmap@24": 268439991,
+        "__imp__ReleaseDC@8": 268439993,
         "??1?$TArray@E@@QAE@XZ": 268439984
       }
     },
@@ -10850,7 +10860,7 @@
     },
     "match": {
       "bytes_sha256": "ed908cd6a6219fbded1041efa0f1391e42f89764a45125cc10852c2916cdb162",
-      "inputs_sha256": "d2513ea8f5aa348c1e779d155eccd6e37554ac941a035fba0257bb5302be2d5d"
+      "inputs_sha256": "f240b5a9e0bbb1dfef490a5166ad3e8a2abec9ff7c8456eeed1b0aefd49f4464"
     }
   },
   {
@@ -10893,6 +10903,7 @@
       "src/versus/core/notify_hook.h",
       "src/versus/window/geometry.h",
       "src/versus/core/exec.h",
+      "src/versus/window/manager.h",
       "src/versus/object/subsystem_construct.h",
       "src/versus/window/procedures.inl",
       "src/versus/window/controls.inl"
@@ -10930,6 +10941,8 @@
         "?Destroy@UWindowManager@@UAEXXZ",
         "?GError@@3PAVFOutputDevice@@A",
         "?GObjRoot@@3V?$TArray@PAVUObject@@@@A",
+        "?GObjRoot@UObject@@2V?$TArray@PAVUObject@@@@A",
+        "?GObjTransientPkg@UObject@@2PAV1@A",
         "?GTransientPackage@@3PAVUObject@@A",
         "?GWindowManager@@3PAVUWindowManager@@A",
         "?GotoLabel@UObject@@UAEKVFName@@@Z",
@@ -11058,12 +11071,12 @@
       ],
       "symbols": {
         "?GError@@3PAVFOutputDevice@@A": 268442390,
-        "?GTransientPackage@@3PAVUObject@@A": 268442392,
-        "?PrivateStaticClass@UWindowManager@@2VUClass@@A": 268442402,
-        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": 268442416,
+        "?GTransientPackage@@3PAVUObject@@A": 268442393,
+        "?PrivateStaticClass@UWindowManager@@2VUClass@@A": 268442404,
+        "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": 268442418,
         "??0UWindowManager@@QAE@XZ": 268439792,
-        "?GObjRoot@@3V?$TArray@PAVUObject@@@@A": 268442391,
-        "?GWindowManager@@3PAVUWindowManager@@A": 268442393,
+        "?GObjRoot@@3V?$TArray@PAVUObject@@@@A": 268442392,
+        "?GWindowManager@@3PAVUWindowManager@@A": 268442395,
         "?Add@FArray@@QAEHHH@Z": 268442372
       }
     },
@@ -11104,7 +11117,7 @@
     "identification": "InitWindowing, named by its shipped editor guard. It allocates the registered UWindowManager class from the transient package, invokes its constructor, stores the result in GWindowManager, and adds it to the UObject root set through FArray::Add.",
     "match": {
       "bytes_sha256": "e1e44aa574d454be1eed6d889af24b4562c3c241f9fb72e3330044b4299d0187",
-      "inputs_sha256": "2dd25ecda4f76ef92bca5c24d5d004be2112f5e8ff4fef567ccf1348ad93db09"
+      "inputs_sha256": "f182dfd2d9d37124d12a1aaa8b7f32b723191878d61a0af881f244c07179f52c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -11527,6 +11540,7 @@
       "src/versus/core/notify_hook.h",
       "src/versus/window/geometry.h",
       "src/versus/core/exec.h",
+      "src/versus/window/manager.h",
       "src/versus/core/app_memzero.h"
     ],
     "rebuilt_symbol": "?RegisterWindowClass@WWindow@@SAP6GJPAUHWND__@@IIJ@ZPBGI@Z",
@@ -11612,7 +11626,7 @@
     },
     "match": {
       "bytes_sha256": "d5e3cc09d65cb47b29d0fa0916e1bb33a7f915d84b50b1d72a07962f15611702",
-      "inputs_sha256": "b13b9e555a4b69386b59d819609dd3becc8d4bf5cde97819b9f0af0e02c01b01"
+      "inputs_sha256": "9b76309f6990f13de0832e608c05a41f808cd972633ee8094d81c9b2cc882998"
     }
   },
   {
@@ -14534,6 +14548,7 @@
       "src/versus/core/notify_hook.h",
       "src/versus/window/geometry.h",
       "src/versus/core/exec.h",
+      "src/versus/window/manager.h",
       "src/versus/core/app_memzero.h"
     ],
     "rebuilt_symbol": "?RegisterWindowClass@WControl@@SAP6GJPAUHWND__@@IIJ@ZPBG1@Z",
@@ -14614,7 +14629,7 @@
     },
     "match": {
       "bytes_sha256": "e1a4a61490244aec9389222206951fd76ac5e587e256902ef6247c2b0ba8bf0d",
-      "inputs_sha256": "ac969ceae22fcd75f666d34e7c39ab94a673e2ad0274aa84022c626967237eb0"
+      "inputs_sha256": "d186210c41431026bd96b73596de19a4078d3feb7f5be3ee621b749042e07067"
     }
   },
   {
@@ -27048,7 +27063,7 @@
     },
     "match": {
       "bytes_sha256": "dade8690eb66545d5560528664e4b438fbddaa5185690922796e8661f61ae9ec",
-      "inputs_sha256": "ad4d3137cafaa41c66e488d0fc044b9a95a7f81a7a88ff5cabaa1724e4d54c34"
+      "inputs_sha256": "06f8eb852ef358e02370192154d7d811286dd6b6e0ac917b34ee9bfee4a8ffcf"
     }
   },
   {
@@ -28715,7 +28730,7 @@
       ],
       "stubs": [
         "?Escape@@YAXPAX@Z",
-        "?GHSVWhite@@3PAUFVector@@A",
+        "?GMath_One@@3UFConstantVector@@A",
         "__fltused",
         "__ftol2"
       ],
@@ -28864,7 +28879,7 @@
     },
     "match": {
       "bytes_sha256": "0c5b05443b4a9efb91fc0085dbd4653a88b18c3affcec23fb422093992b1b503",
-      "inputs_sha256": "672e8ba5200b80cbcd93d1a9d68f69779f1d994d687b3f94413f3352b64133d1"
+      "inputs_sha256": "76edae24650d78c86ae2f8eae51dd7cf01ccf59aa1ec7cca5b075d852a8a3cfa"
     }
   },
   {
@@ -28945,7 +28960,7 @@
         "va": 281086856,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GHSVWhite@@3PAUFVector@@A": {
+      "?GMath_One@@3UFConstantVector@@A": {
         "va": 281848824,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -28964,7 +28979,7 @@
       ],
       "stubs": [
         "?Escape@@YAXPAX@Z",
-        "?GHSVWhite@@3PAUFVector@@A",
+        "?GMath_One@@3UFConstantVector@@A",
         "__fltused",
         "__ftol2"
       ],
@@ -29039,7 +29054,7 @@
         [
           283,
           "abs",
-          "?GHSVWhite@@3PAUFVector@@A"
+          "?GMath_One@@3UFConstantVector@@A"
         ],
         [
           315,
@@ -29070,7 +29085,7 @@
         "__real@3f800000": 268443664,
         "__real@3c40c0c1": 268443660,
         "__real@3c430c31": 268443656,
-        "?GHSVWhite@@3PAUFVector@@A": 268440769,
+        "?GMath_One@@3UFConstantVector@@A": 268440769,
         "__real@3b808081": 268443652,
         "__real@437f0000": 268443648
       },
@@ -29097,7 +29112,7 @@
     },
     "match": {
       "bytes_sha256": "0b24d1426cfae0ab3e316c539784d859423b9096a9fe35573fac687c846433c3",
-      "inputs_sha256": "0a4d79097566d60b3b6a73679a1bcf0b4b6843b1571a37b4068c294eabeca7d7"
+      "inputs_sha256": "85d086b3882f55ad082dbb3cd68d4ace4c8838dc4a97a960cee7b92a61b4f1e6"
     }
   },
   {
@@ -29256,8 +29271,8 @@
         "?CustomColors@@3PAKA",
         "?EmptyFStringText@@3QBGB",
         "?Escape@@YAXPAX@Z",
-        "?GHSVWhite@@3PAUFVector@@A",
         "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath_One@@3UFConstantVector@@A",
         "?GetPropertyText@FPropertyItem@@QAEXPAG@Z",
         "?Printf@FString@@SA?AV1@PBGZZ",
         "___CxxFrameHandler",
@@ -29649,7 +29664,7 @@
     },
     "match": {
       "bytes_sha256": "8949ba442c68e263fd5cb39ce9c1f4b46c26fbe5c1f9acd3da2863b630d65300",
-      "inputs_sha256": "f6d724b5c0121732dc2378575a6e1cb15d715672eedd711416d38c448448fea0"
+      "inputs_sha256": "4f23dfd696faa135554ec92379bfc5f91cf8b43d16571734efc36bcbea6d2322"
     }
   },
   {
@@ -29816,8 +29831,8 @@
         "?CustomColors@@3PAKA",
         "?EmptyFStringText@@3QBGB",
         "?Escape@@YAXPAX@Z",
-        "?GHSVWhite@@3PAUFVector@@A",
         "?GMalloc@@3PAVFMalloc@@A",
+        "?GMath_One@@3UFConstantVector@@A",
         "?GetPropertyText@FPropertyItem@@QAEXPAG@Z",
         "?Printf@FString@@SA?AV1@PBGZZ",
         "___CxxFrameHandler",
@@ -30221,7 +30236,7 @@
     },
     "match": {
       "bytes_sha256": "1b57e63aef6e21f157f1ce8b7cfee7bc6c7d8571630737f482266597d19d1de5",
-      "inputs_sha256": "f22790de845a7d6c4ff00092b5ea3b0867cc998c16ee0a53f83d27c3641d7bac"
+      "inputs_sha256": "fe3c83dbfae4ea08ed2ef82d434d1f87fab11c6c8ab82cc59a36dcea808c8b06"
     }
   },
   {
@@ -43333,27 +43348,11 @@
     "id": "delete-record-21ea30",
     "offset": 2222640,
     "size": 34,
-    "inputs": [
-      "src/versus/classes/small_methods.c",
-      "src/record_deletion.h"
-    ],
-    "rebuilt_symbol": "@delete_record_21ea30@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/small_methods.obj src/versus/classes/small_methods.c",
-    "link_bindings": {
-      "_destroy_21ea60@4": {
-        "va": 280095328,
-        "basis": "Unconditional cleanup of the receiver before testing the deletion flag."
-      },
-      "_engine_heap": {
-        "va": 281492464,
-        "basis": "Engine heap used by the independently reconstructed release routine."
-      }
-    },
     "identification": "The read-only pointer at RVA 0x2f25a4 resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
     "match": {
       "bytes_sha256": "38eba6a6d40ed7833d238fa52f24448c0ff337eb159f94ac36fbc7c91fcfee5f",
-      "inputs_sha256": "68c48929202d4eb7617a149762abacfc06fcda39f02ddba90354788f40e05c17"
+      "inputs_sha256": "3a3968f6f21b55a9ff0145493fdc0ce424b2ec1ea5b89b0d6f050139ac5c8bef"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -43362,6 +43361,27 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    },
+    "inputs": [
+      "src/versus/classes/small_methods.c",
+      "src/record_deletion.h",
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h",
+      "src/set_object_methods.h",
+      "src/versus/core/global_context.h",
+      "src/record_copy.h"
+    ],
+    "rebuilt_symbol": "@delete_WTerminal@8",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/small_methods_71.obj src/versus/classes/small_methods.c",
+    "link_bindings": {
+      "_destroy_WTerminal@4": {
+        "va": 280095328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_engine_heap": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -45670,27 +45690,11 @@
     "id": "delete-record-21f140",
     "offset": 2224448,
     "size": 34,
-    "inputs": [
-      "src/versus/classes/small_methods.c",
-      "src/record_deletion.h"
-    ],
-    "rebuilt_symbol": "@delete_record_21f140@8",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/small_methods.obj src/versus/classes/small_methods.c",
-    "link_bindings": {
-      "_destroy_21f170@4": {
-        "va": 280097136,
-        "basis": "Unconditional cleanup of the receiver before testing the deletion flag."
-      },
-      "_engine_heap": {
-        "va": 281492464,
-        "basis": "Engine heap used by the independently reconstructed release routine."
-      }
-    },
     "identification": "The read-only pointer at RVA 0x2f22ac resolves to this complete deleting destructor. The receiver is cleaned unconditionally and released only when flag bit zero is set. Its class identity is unknown.",
     "match": {
       "bytes_sha256": "38eba6a6d40ed7833d238fa52f24448c0ff337eb159f94ac36fbc7c91fcfee5f",
-      "inputs_sha256": "f1aef063cccaef236ee86e70998bfbc79142e05cdcd00b80abec424e6c84bc81"
+      "inputs_sha256": "8d8eaa8331ade4102b23f93f2d6e4aacc8a58e73e30187ea0021374d850df653"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -45699,6 +45703,27 @@
         "/O2"
       ],
       "basis": "evidence/versus-vc71-o2.md"
+    },
+    "inputs": [
+      "src/versus/classes/small_methods.c",
+      "src/record_deletion.h",
+      "src/versus/object/object_records.h",
+      "src/versus/object/object_tables.h",
+      "src/set_object_methods.h",
+      "src/versus/core/global_context.h",
+      "src/record_copy.h"
+    ],
+    "rebuilt_symbol": "@delete_WTerminal@8",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/small_methods_71.obj src/versus/classes/small_methods.c",
+    "link_bindings": {
+      "_destroy_WTerminal@4": {
+        "va": 280097136,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_engine_heap": {
+        "va": 281492464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
     }
   },
   {
@@ -47872,7 +47897,7 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?VirtualSlot37@WCrashBoxDialog@@UAEXXZ": 268442072,
+        "__ehhandler$?VirtualSlot37@WCrashBoxDialog@@UAEXXZ": 268442104,
         "?OnInitDialog@WDialog@@QAEXXZ": 268440384,
         "__imp__GetDC@4": 268441919,
         "__imp__ReleaseDC@8": 268441926,
@@ -47931,7 +47956,7 @@
     },
     "match": {
       "bytes_sha256": "8c7cc19d589281fe81b6917069b571e8ca377409aa5f4d47fc1f8252e6f36cb5",
-      "inputs_sha256": "13c99d3ab0195afd7e1e85e3424778f3f8b9139009c8eddc45e5fc1772a028f4"
+      "inputs_sha256": "4ab77cd37feb9e8d917665d00b3987212552c94117aa28f802f04872ebd83cfe"
     }
   },
   {
@@ -48108,7 +48133,7 @@
     },
     "match": {
       "bytes_sha256": "06851e39678d9d5f7a0714dc394f6b6ba7edd1025f96db3f9a1316a6e90a8d7d",
-      "inputs_sha256": "9911cfaef5717de56fdce1adaf1468c0c409ab95e7bb64ca36d72c2e81fbbb52"
+      "inputs_sha256": "4c5c0d6cf33efd4e2175e287191055fae4dddc9617603f873ac0d86bd2303f63"
     }
   },
   {
@@ -48550,7 +48575,7 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?EndDialogFalse@WCrashBoxDialog@@QAEXXZ": 268442048,
+        "__ehhandler$?EndDialogFalse@WCrashBoxDialog@@QAEXXZ": 268442080,
         "?EmptyFStringText@@3QBGB": 268448040,
         "?UrlEncode@@YA?AVFString@@PBG@Z": 268441360,
         "?LocalizeFallbackLanguage@@3PAGA+0xb0": 268447948,
@@ -48589,7 +48614,7 @@
     },
     "match": {
       "bytes_sha256": "20d0d6ed96d3f482480e3f987f3413ab9ecef53a14ab972fbba7ed47eb48dada",
-      "inputs_sha256": "ee9565be4f58081dc206bcc062ad91f55d4f694f8e2ea6205010f0ef69990739"
+      "inputs_sha256": "45fc69ea946b069886993da22b7ceeebb83bdde2f46ebe83d85c30a0fcb2bc2b"
     }
   },
   {

@@ -17,6 +17,7 @@
 #include "../../core/containers.h"
 #include "../../core/array_insert.h"
 #include "../../core/array_remove.h"
+#include "../../math/core_math.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl atan2(double Y, double X);
@@ -33,7 +34,6 @@ enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
 class FArchive;
 struct FFrame;
 struct FStateFrame;
-struct FRotator;
 struct FPropertyRetirement;
 
 typedef unsigned __int64 QWORD;
@@ -49,133 +49,6 @@ extern Native GNatives[];       // indexed by bytecode token
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
-
-inline FLOAT appSqrt(FLOAT Value)
-{
-    FLOAT Result = (FLOAT)sqrt(Value);
-    return Result;
-}
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    friend FVector operator^(const FVector &A, const FVector &B)
-    {
-        return FVector(A.Y * B.Z - A.Z * B.Y, A.Z * B.X - A.X * B.Z, A.X * B.Y - A.Y * B.X);
-    }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    friend FVector operator*(FLOAT Scale, const FVector &V)
-    {
-        return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
-    }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator/(FLOAT Scale) const
-    {
-        FLOAT RScale = 1.f / Scale;
-        return FVector(X * RScale, Y * RScale, Z * RScale);
-    }
-    FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
-    UBOOL operator==(const FVector &V) const { return X == V.X && Y == V.Y && Z == V.Z; }
-    UBOOL operator!=(const FVector &V) const { return X != V.X || Y != V.Y || Z != V.Z; }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-    FVector operator-=(const FVector &V)
-    {
-        X -= V.X;
-        Y -= V.Y;
-        Z -= V.Z;
-        return *this;
-    }
-    FVector operator*=(FLOAT Scale)
-    {
-        X *= Scale;
-        Y *= Scale;
-        Z *= Scale;
-        return *this;
-    }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FLOAT Size2D() const { return appSqrt(X * X + Y * Y); }
-    FLOAT SizeSquared2D() const { return X * X + Y * Y; }
-    UBOOL IsNearlyZero() const;
-    FVector UnsafeNormal() const;
-    UBOOL IsZero() const { return X == 0.f && Y == 0.f && Z == 0.f; }
-    UBOOL Normalize();
-    FVector SafeNormal() const;
-    FRotator Rotation();
-    FVector TransformPointBy(const struct FCoords &Coords) const;
-    FVector TransformVectorBy(const struct FCoords &Coords) const;
-};
-
-// Angles in units of 1/65536 of a turn.
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    FVector Vector();
-    UBOOL operator!=(const FRotator &R) const
-    {
-        return Pitch != R.Pitch || Yaw != R.Yaw || Roll != R.Roll;
-    }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords &operator*=(const FCoords &Coords);
-    FCoords operator*(const FCoords &Coords) const;
-    FCoords operator*(const FRotator &R) const;
-    FCoords operator/(const FRotator &R) const;
-    FRotator OrthoRotation() const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;
-// A constant vector that is made at startup from one of GMath's
-struct FConstantVector {
-    const FVector *Vector;
-
-    FConstantVector(const FVector &V) : Vector(&V) {}
-    operator const FVector &() const { return *Vector; }
-};
-extern FConstantVector GMath_Zero;
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_UnitY;
-extern const FVector &GMath_UnitZ;
-
-inline FVector FRotator::Vector() { return (GMath.UnitCoords / *this).XAxis; }
 
 struct FFieldHashEntry {
     UObject *Field;
@@ -435,11 +308,6 @@ struct FCompressedPosition {
     FVector Location;
     FRotator Rotation;
     FVector Velocity;
-};
-
-struct FBox {
-    FVector Min;
-    FVector Max;
 };
 
 struct FBigServerMoveStruct {

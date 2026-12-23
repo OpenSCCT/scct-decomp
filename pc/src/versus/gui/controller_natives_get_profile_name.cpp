@@ -12,6 +12,7 @@
 #include "../object/property_globals.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "gui_core.h"
 
 #define RESULT_DECL void *const Result
 
@@ -154,16 +155,6 @@ UBOOL UPCSaveGameDevice::QueueOp3(FString Name)
     Push(3, 3);
     return 1;
 }
-
-class UGUIController : public UObject {
-public:
-    void execGetProfileName(FFrame &Stack, RESULT_DECL);
-    void execRequestUseProfile(FFrame &Stack, RESULT_DECL);
-    void execIsUseProfileFinished(FFrame &Stack, RESULT_DECL);
-    void execRequestWriteProfile(FFrame &Stack, RESULT_DECL);
-    void execIsRemoveProfileFinished(FFrame &Stack, RESULT_DECL);
-    void execRequestRemoveProfile(FFrame &Stack, RESULT_DECL);
-};
 
 #define P_GET_INT(var) INT var = 0; Stack.Step(Stack.Object, &var);
 #define P_GET_STR(var) FString var; Stack.Step(Stack.Object, &var);

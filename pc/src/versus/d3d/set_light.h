@@ -85,7 +85,8 @@ public:
     FD3DDeferredState DeferredState;    // 0x2fb58
 };
 
-struct FRenderState {
+class FRenderState {
+public:
     BYTE unk_0[0x1a4];
     FSphere LitSphere;                  // 0x1a4
     DWORD AmbientColor;                 // 0x1b4

@@ -1,5 +1,6 @@
 // material_sequence_update.cpp -- UMaterialSequence chooses the material of the moment
 #include "../object/script_object_types.h"
+#include "../math/core_math_functions.h"
 #include "../core/output_device.h"
 #include "../engine/engine_globals.h"
 
@@ -9,7 +10,6 @@ inline INT appTrunc(FLOAT F) { return (INT)F; }
 inline INT appFloor(FLOAT F) { return appTrunc((FLOAT)floor(F)); }
 inline INT appRound(FLOAT F) { return appFloor(F + 0.5f); }
 
-extern UObject *GObjTransientPkg;
 
 // The element of an array whose storage unreal_containers.h leaves untyped.
 template<class T> inline T &Item(const TArray<T> &Array, INT Index)
@@ -27,7 +27,7 @@ __forceinline UObject *UObject::StaticConstructObject(UClass *Class, UObject *In
     return Result;
 }
 
-template<class T> __forceinline T *ConstructObject(UClass *Class, UObject *InOuter = GObjTransientPkg,
+template<class T> __forceinline T *ConstructObject(UClass *Class, UObject *InOuter = UObject::GObjTransientPkg,
                                             FName InName = NAME_None, DWORD SetFlags = 0)
 {
     return (T *)UObject::StaticConstructObject(Class, InOuter, InName, SetFlags, 0, GError, 0);

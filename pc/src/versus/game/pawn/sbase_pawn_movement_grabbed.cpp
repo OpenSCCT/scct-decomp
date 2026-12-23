@@ -1,15 +1,9 @@
 // sbase_pawn_movement_grabbed.cpp -- the animation blend of a pawn that another one holds
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "sbase_pawn_movement_layout.h"
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
-
-// guess: the comparison takes its second vector by value. Retail adds the products of
-// Right | Heading below in the order this gives.
-inline UBOOL operator==(const FVector &A, const FVector B)
-{
-    return A.X == B.X && A.Y == B.Y && A.Z == B.Z;
-}
 
 // ASBasePawn::AnimateGrabbed: blends the steps of a pawn that is dragged along by the direction it
 // is dragged in, in time with the pawn that holds it. The name is invented.
@@ -39,7 +33,7 @@ void ASBasePawn::AnimateGrabbed(FLOAT DeltaTime)
 
     FLOAT BlendStep = DeltaTime / BlendChangeTime;
     FVector Still(0.0f, 0.0f, 0.0f);
-    if (!(Velocity == Still)
+    if (!(Velocity == FVector(Still))
         && Instance->GetActiveSequence(0) != NAME_GrbdStAlBg0) {
         FVector Forward = Rotation.Vector();
         Forward.Z = 0.0f;

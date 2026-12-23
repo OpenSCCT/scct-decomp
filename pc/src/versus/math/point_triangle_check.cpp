@@ -6,69 +6,36 @@
 // around the quotient in the vector helpers count: this compiler keeps a bracketed float expression
 // as a node of its own, and the numbering of the nodes decides the order of every x87 sum.
 
+#define VERSUS_PLANE_POINT_NORMAL_CALLED   // defined below, with PlaneCheck
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "core_math.h"
+
+// FAKEMATCH: the original is the constructor in versus/math/core_math.h, with the plain product. The brackets
+// round it are an extra step, which gives retail's order of the x87 loads in this function.
+inline FLOAT Dot(const FVector &A, const FVector &B)
+{
+    return (A.X * B.X + A.Y * B.Y + A.Z * B.Z);
+}
+
+inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
+    : FVector(InNormal), W((Dot(InBase, InNormal)))
+{
+}
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 template<class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 template<class T> inline T Square(const T &A) { return A * A; }
 
-struct FVector
+inline FVector FVector::UnsafeNormal() const
 {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-
-    FLOAT operator|(const FVector &V) const { return (X * V.X + Y * V.Y + Z * V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FLOAT SizeSquared2D() const { return X * X + Y * Y; }
-
-    // FVector::UnsafeNormal (0x407e0).
-    FVector UnsafeNormal() const
-    {
-        FLOAT Scale = (1.f / appSqrt((X * X + Y * Y + Z * Z)));
-        return FVector(X * Scale, Y * Scale, Z * Scale);
-    }
-};
-
-// operator^ (0x40540) -- the cross product.
-inline FVector operator^(const FVector &A, const FVector &B)
-{
-    return FVector(A.Y * B.Z - A.Z * B.Y, A.Z * B.X - A.X * B.Z, A.X * B.Y - A.Y * B.X);
+    FLOAT Scale = (1.f / appSqrt((X * X + Y * Y + Z * Z)));
+    return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
-struct FPlane : public FVector
-{
-    FLOAT W;
-
-    FPlane() {}
-    // FPlane::FPlane (0xc9d30) -- the plane through InBase.
-    FPlane(const FVector &InBase, const FVector &InNormal)
-        : FVector(InNormal), W((InBase | InNormal))
-    {
-    }
-
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-};
-
-// The part of the engine's math object that holds the axis vectors.
-struct FGlobalMath
-{
-    BYTE unk_00[0xb8];
-    const FVector &UnitY;                       // +0xb8
-    const FVector &UnitZ;                       // +0xbc
-    const FVector &unk_c0;                      // +0xc0
-    const FVector &UnitX;                       // +0xc4
-
-    FGlobalMath();
-};
-extern FGlobalMath GMath;                       // 0x10ccac00
+// operator^ (0x40540) -- the cross product.
 
 // FCylinderPushOut (0x14a0b0) -- half size of an upright cylinder along Normal.
 inline FLOAT FCylinderPushOut(const FVector &Normal, FLOAT Radius, FLOAT HalfHeight)
@@ -102,7 +69,7 @@ inline FPlane ExpandPlaneByCylinder(const FPlane &Plane, const FVector &Extent)
 #define TEST_AXIS(Vertex, Edge, Side, Axis)                                              \
     {                                                                                    \
         Normal = (Axis ^ Edge).UnsafeNormal();                                           \
-        if ((Normal | Side) > 0.f)                                                       \
+        if (((Normal | Side)) > 0.f)                                                       \
         {                                                                                \
             FVector Flipped = -Normal;                                                   \
             Normal = Flipped;                                                            \
@@ -115,9 +82,9 @@ inline FPlane ExpandPlaneByCylinder(const FPlane &Plane, const FVector &Extent)
 #define TEST_EDGE(Vertex, Edge, Side)                                                    \
     if (Edge.SizeSquared2D() > 0.001f)                                                   \
     {                                                                                    \
-        TEST_AXIS(Vertex, Edge, Side, GMath.UnitZ)                                       \
-        TEST_AXIS(Vertex, Edge, Side, GMath.UnitX)                                       \
-        TEST_AXIS(Vertex, Edge, Side, GMath.UnitY)                                       \
+        TEST_AXIS(Vertex, Edge, Side, GMath_UnitZ)                                       \
+        TEST_AXIS(Vertex, Edge, Side, GMath_UnitX)                                       \
+        TEST_AXIS(Vertex, Edge, Side, GMath_UnitY)                                       \
     }                                                                                    \
     Normal = Center - Vertex;                                                            \
     Normal.Z = 0.f;                                                                      \

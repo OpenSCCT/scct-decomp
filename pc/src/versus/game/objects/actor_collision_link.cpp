@@ -28,7 +28,7 @@ struct FTaggedMemory;
 // The collision hash with the members the overlap test fills in.
 class FCollisionOctree : public FCollisionHash {
 public:
-    struct FOctreeNode *RootNode;
+    class FOctreeNode *RootNode;
     INT           OctreeTag;
     FCheckResult *Result;
     FMemStack    *ResultStack;
@@ -47,7 +47,7 @@ public:
 
 UBOOL AreActorsJoined(AActor *Actor, AActor *Other);
 void TouchPair(AActor *Actor, AActor *Other, const FVector &HitLocation, const FVector &HitNormal);
-void FindEncroached(struct FOctreeNode *Node, FCollisionOctree *Octree);
+void FindEncroached(class FOctreeNode *Node, FCollisionOctree *Octree);
 FBox GetActorBox(AActor *Actor);
 
 template<class T> inline void Swap(T &A, T &B)

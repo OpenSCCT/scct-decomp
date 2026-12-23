@@ -6,7 +6,7 @@
 #include "../math/core_math.h"
 #include "../level/primitive.h"
 
-// The root's Serialize, which every class calls first (RVA 0x15f50).
+// The root's Serialize, which every class calls first.
 class USerializedObject : public UObject {
 public:
     void SerializeObject(FArchive &Ar);

@@ -1,4 +1,4 @@
-// sgame_info_destructor.cpp -- the SGameInfo destructor of the Versus executable
+// sgame_info_destructor.cpp -- ASGameInfo's destructor
 #include "../../build.h"
 #include "sgame_info.h"
 #include "../../core/memory_operators.h"

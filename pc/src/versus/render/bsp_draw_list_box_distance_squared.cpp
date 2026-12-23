@@ -133,9 +133,8 @@ public:
     FLOAT CullDistance;
 };
 
-class FDynamicActor
+struct FDynamicActor
 {
-public:
     AActor *Actor;
     BYTE unk_04[0x90 - 0x04];
     FBox BoundingBox;

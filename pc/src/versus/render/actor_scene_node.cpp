@@ -58,7 +58,7 @@ public:
     void Touch();
 };
 class FSceneNode;
-class FDynamicActor;
+struct FDynamicActor;
 class AActor;
 
 struct FDynamicActorNode
@@ -67,9 +67,8 @@ struct FDynamicActorNode
     FDynamicActorNode *Next;
 };
 
-class FDynamicActor
+struct FDynamicActor
 {
-public:
     AActor *Actor;
     INT Revision;
     BYTE unk_8[0xf8 - 0x08];

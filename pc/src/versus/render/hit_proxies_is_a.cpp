@@ -11,6 +11,7 @@
 #include "../lib/crt/kept_text.h"
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
+#include "../object/object.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -61,7 +62,6 @@ public:
 };
 #pragma pack(pop)
 
-class UObject;
 struct UClass
 {
     BYTE unk_0[0x104];
@@ -72,7 +72,6 @@ extern UClass UFinalBlend_PrivateStaticClass;
 
 UObject *StaticConstructObject(UClass *Class, UObject *Outer, FName Name, DWORD SetFlags,
                                UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot, void *Extra);
-extern UObject *GObjTransientPkg;
 
 template <class T> __forceinline T *ConstructObject(UClass *Class, UObject *Outer = (UObject *)-1,
                                                     FName Name = NAME_None, DWORD SetFlags = 0,
@@ -80,7 +79,7 @@ template <class T> __forceinline T *ConstructObject(UClass *Class, UObject *Oute
                                                     UObject *SubobjectRoot = 0)
 {
     if (Outer == (UObject *)-1)
-        Outer = GObjTransientPkg;
+        Outer = UObject::GObjTransientPkg;
     UObject *Result = StaticConstructObject(Class, Outer, Name, SetFlags, Template, Error, SubobjectRoot, 0);
     if (Result)
         Class->ClassConstructor(Result);
@@ -332,7 +331,7 @@ void Driver_1505e0(FBspStencilListNode *Head, FLevelSceneNode *SceneNode, FRende
 {
     Escape(&GStaticRefs);
     Escape((void *)&GMath_Zero);
-    Escape(&GObjTransientPkg);
+    Escape(&UObject::GObjTransientPkg);
     Escape(&GError);
     Escape(&GCacheIdCounter);
     Escape(&RenderBspStencil_GreyTexture_Init);

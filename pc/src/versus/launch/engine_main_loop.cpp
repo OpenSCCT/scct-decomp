@@ -134,17 +134,8 @@ public:
 extern WLog *GLogWindow;                              // 0x10c91c88
 extern UEngine *GWindowManager;                     // 0x10c966d8 (UE2 MainLoop ticks it too)
 
-struct FStats
-{
-    char unk_0[0x24];
-    TArray<INT> DWORDStats;                           // +0x24
-    char unk_30[0x134 - 0x30];
-    INT STATS_Frame_TotalCycles;                      // +0x134
-};
-extern FStats GStats;                                 // 0x10cbf650
-// FAKEMATCH: the original is an ordinary member function; the link passes its
-// object on the stack, which __stdcall imitates here.
-void __stdcall FStats_Clear(FStats *Stats);           // 0x1ce190 (unidentified, this on stack)
+#include "../engine/engine_stats_data.h"
+
 
 double appSeconds();                                  // 0x4030
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);   // 0x11f90
@@ -233,7 +224,7 @@ void FEngineLoop::Tick()
     if (!GIsRunning || GIsRequestingExit)
         return;
     unk_10ccb43c++;
-    FStats_Clear(&GStats);
+    GStats.Clear();
     DOUBLE Now = appSeconds();
     FLOAT DeltaTime = Now - LastTime;
     if (RecordMovie)
@@ -281,7 +272,7 @@ void FEngineLoop::Tick()
     }
     if (RecordMovie)
         Engine->Client->Viewports(0)->Exec(L"shot", *GLog);
-    GStats.DWORDStats(GStats.STATS_Frame_TotalCycles) = appCycles() - LastCycles;
+    GStats.Integers.Current(GEngineStats.FrameTime) = appCycles() - LastCycles;
     LastCycles = appCycles();
 }
 

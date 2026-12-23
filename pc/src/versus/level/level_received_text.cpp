@@ -65,7 +65,7 @@ void ULevel::NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text)
     } else if (ParseCommand(&Text, L"HAVE")) {
         FGuid Guid(0, 0, 0, 0);
         Parse(Text, L"GUID=", Guid);
-        for (TArrayIterator<FPackageInfo> It(Connection->PackageMap->List); It.IsValid(); It.Next())
+        for (TArrayIterator<FPackageInfo> It(Connection->PackageMap->List); It; ++It)
             if (GuidsEqual(It->Guid, Guid))
                 Parse(Text, L"GEN=", It->RemoteGeneration);
     } else if (ParseCommand(&Text, L"SKIP")) {

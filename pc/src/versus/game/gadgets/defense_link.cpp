@@ -1,6 +1,8 @@
 // defense_link.cpp -- Core vector math, linked in as context for the functions of
 // game/objects/interactions.cpp and the guards' files. Never a unit of its own.
-#define VERSUS_ROTATOR_VECTOR_CALLED
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
+#include "../../math/core_math.h"
+
 #include "defense_layout.h"
 #pragma intrinsic(sqrt)
 
@@ -15,7 +17,7 @@ __declspec(noinline) FVector FVector::SafeNormalInPlace()
         Z *= Scale;
         return *this;
     }
-    return *GMath_Zero;
+    return GMath_Zero;
 }
 
 // FRotator::Vector (0x41330)

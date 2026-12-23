@@ -15,7 +15,6 @@ static UBOOL IsChildOf(const UClass *Type, const UClass *Base) {
 }
 
 #include "../object/construct_object.h"
-extern UObject *GObjTransientPkg;
 
 enum EFrameBufferBlending {
     FB_Overwrite = 0, FB_Modulate = 1, FB_AlphaBlend = 2,
@@ -49,7 +48,7 @@ UMaterial *UCanvas::GetStyleMaterial(UMaterial *Material) {
             && !Material->IsA(&UFinalBlend::PrivateStaticClass)) {
             if (!FinalBlend) {
                 UFinalBlend *Blend = static_cast<UFinalBlend *>(ConstructObject(
-                    &UFinalBlend::PrivateStaticClass, GObjTransientPkg));
+                    &UFinalBlend::PrivateStaticClass, UObject::GObjTransientPkg));
                 FinalBlend = Blend;
                 GGlobalTempObjects->AddReference(reinterpret_cast<UObject **>(&FinalBlend));
                 GGlobalTempObjects->AddReference(reinterpret_cast<UObject **>(&LastMaterial));

@@ -1,4 +1,6 @@
 // chaff_grenade_burst.cpp -- the burst of the guards' chaff grenade
+#include "../../math/core_math.h"
+
 #include "defense_layout.h"
 
 extern "C" double __cdecl atan2(double, double);
@@ -8,7 +10,6 @@ extern "C" double __cdecl atan2(double, double);
 
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 inline FLOAT Square(FLOAT Value) { return Value * Value; }
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 
 UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
 
@@ -93,5 +94,5 @@ void ASProjChaffe::Burst(const FVector &HitLocation)
 // Scaffolding for the link, not part of the unit.
 void Driver_ChaffGrenadeBurst(ASProjChaffe *Chaff)
 {
-    Chaff->ASProjChaffe::Burst(*GMath_Zero);
+    Chaff->ASProjChaffe::Burst(GMath_Zero);
 }

@@ -1,17 +1,6 @@
 // esb_line_check_link.cpp -- the functions the soft body line checks call, for their link
 #include "../math/engine_math.h"
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FPlane TransformFPlane(const FPlane &P) const;
-};
-
-struct FBox {
-    FVector Min;
-    FVector Max;
-};
+#include "../math/core_math.h"
 
 class AActor {
 public:
@@ -27,8 +16,6 @@ public:
     BYTE unk_ec[0x23c - 0xec];
     FLOAT DrawScale;
 };
-
-__declspec(dllimport) extern const FVector GMath_Zero;
 
 inline const FLOAT &Component(const FVector &V, INT i) { return (&V.X)[i]; }
 inline FLOAT Abs(FLOAT A) { return A >= 0.f ? A : -A; }

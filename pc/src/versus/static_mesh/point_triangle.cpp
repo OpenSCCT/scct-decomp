@@ -1,13 +1,10 @@
 // point_triangle.cpp -- cylinder against one triangle of a static mesh
 // (Versus 0x146aa0).
 
-#include "collision_checks.h"
+#define VERSUS_MATRIX_TRANSFORM_NORMAL_CALLED   // retail calls the copy out of line
+#include "../math/core_math.h"
 
-// FPlane::FPlane(const FVector &, const FVector &) (0xc9d30).
-inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
-    : FVector(InNormal), W(InBase | InNormal)
-{
-}
+#include "collision_checks.h"
 
 // PointTriangleCheck -- does a cylinder at Center touch the triangle? Separating planes through each
 // edge, then a radius test at each corner. Name invented.

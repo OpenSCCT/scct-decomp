@@ -9,7 +9,6 @@ extern "C" double __cdecl atan(double);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(sqrt, cos, tan, atan, fabs)
 
-static inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 static inline FLOAT appCos(FLOAT Angle) { return (FLOAT)cos(Angle); }
 static inline FLOAT appTan(FLOAT Angle) { return (FLOAT)tan(Angle); }
 static inline FLOAT appAtan(FLOAT Value) { return (FLOAT)atan(Value); }

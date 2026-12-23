@@ -2,13 +2,11 @@
 //
 // Link context: these bodies give the calls their register conventions. Each one is recorded in a
 // unit of its own at the RVA given above it.
+#define VERSUS_MATRIX_PLANES_CALLED   // retail calls the copy out of line
+#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "rain_volume_render.h"
 #include "../core/app_memzero.h"
-
-struct FGlobalMath {
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;
+#include "../math/core_math.h"
 
 #pragma auto_inline(off)
 

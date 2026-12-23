@@ -127,7 +127,7 @@ struct FD3DDeviceState
     FD3DPass *Passes[8];            // 0x534
 };
 
-struct UClass;
+class UClass;
 class UMaterial
 {
 public:
@@ -193,8 +193,9 @@ struct UnnamedViewport_10c
     INT Y;                  // 0x134
 };
 
-struct FD3DRenderInterface
+class FD3DRenderInterface
 {
+public:
     BYTE unk_0[0x108];
     UnnamedClient_108 *Client;      // 0x108
     UnnamedViewport_10c *Viewport;  // 0x10c

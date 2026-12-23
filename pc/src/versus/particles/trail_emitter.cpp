@@ -159,11 +159,10 @@ void Driver_c52d0(UObject **Out, UObject *Obj)
 // The material layout matches UE2's UMaterial (FallbackMaterial, UseFallback)
 // but the classes are unlabelled, so names are neutral.
 class FOutputDevice;
-extern UObject *GTransientPackage_Unnamed;  // UObject::GetTransientPackage() inlined
 
 UObject *StaticConstructObject_Unnamed(UClass *Class, UObject *InOuter, FName Name, DWORD SetFlags,
     UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot, INT Extra);
-template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer = GTransientPackage_Unnamed,
+template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer = UObject::GetTransientPackage(),
     FName Name = 0, DWORD SetFlags = 0, UObject *Template = 0, FOutputDevice *Error = GError,
     UObject *SubobjectRoot = 0, INT Extra = 0)
 {

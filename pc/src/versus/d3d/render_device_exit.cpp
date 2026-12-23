@@ -23,7 +23,8 @@ extern INT GD3D_8b74;
 
 class UViewport;
 
-struct UD3DRenderDevice {
+class UD3DRenderDevice {
+public:
     // Vtable slots as recovered from the reflected vtable at 0x30c1f0.
     virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
     virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();

@@ -6,6 +6,7 @@
 #define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "volume_decorations.h"
 #include "../math/core_math.h"
+#include "../math/down_vector.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
@@ -45,7 +46,6 @@ __declspec(noinline) void AActor::SetDrawScale(FLOAT NewScale)
     unk_2ec |= 4;
 }
 
-__declspec(dllimport) extern const FVector GDownVector;
 
 enum { WORLD_MAX = 524288 };
 enum { DT_StaticMesh = 8 };

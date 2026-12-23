@@ -3,6 +3,8 @@
 // The instance picks a level of detail once per frame, updates its bones and vertices, sets up
 // the lights and view modes, then draws the smoothly skinned and the rigid sections. Projectors
 // are drawn over each section. The name Render and its slot are those of the other primitives.
+#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #include "skeletal_render_types.h"
 
 extern "C" double __cdecl tan(double);
@@ -74,7 +76,7 @@ void USkeletalMeshInstance::Render(FDynamicActor *DynamicActor, FLevelSceneNode 
             FPlane Offset(LocalToWorld.TransformFVector(CachedCoords(0).Origin)
                               - DynamicActor->Actor->Location, 0.f);
             RI->EnableLighting(1, 0, 0, 0, 0,
-                               FSphere(Offset + DynamicActor->BoundingSphere,
+                               FSphere((const FVector &)Offset + DynamicActor->BoundingSphere,
                                        DynamicActor->BoundingSphere.W));
             for (TList<FDynamicLight *> *Light = Lights; Light && NumLights < MaxLights;
                  Light = Light->Next)

@@ -16,16 +16,6 @@ public:
 enum { ROLE_Authority = 4 };
 enum { NM_Client = 3 };
 
-struct FTranslationMatrix : public FMatrix {
-    FTranslationMatrix(const FVector &Delta);
-};
-struct FRotationMatrix : public FMatrix {
-    FRotationMatrix(const FRotator &Rot);
-};
-struct FInverseRotationMatrix : public FMatrix {
-    FInverseRotationMatrix(const FRotator &Rot);
-};
-
 struct AActor_eventAttach_Parms {
     AActor *Other;
 };

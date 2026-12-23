@@ -49,7 +49,8 @@ struct FBspModel {
 };
 
 // The nodes one draw list renders.
-struct FBspNodeList {
+class FBspNodeList {
+public:
     FBspModel *Model;
     INT        SectionIndex;
     INT        NumNodes;

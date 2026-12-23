@@ -6,7 +6,7 @@ void AnyMemory(FCheckResult Hit);
 
 // FCheckResult::FCheckResult (0x927b0, recorded from collision/check_result.cpp)
 __declspec(noinline) FCheckResult::FCheckResult(FLOAT InTime, FCheckResult *InNext)
-    : Next(InNext), Actor(0), Location(*GMath_Zero), Normal(*GMath_Zero), Primitive(0),
+    : Next(InNext), Actor(0), Location(GMath_Zero), Normal(GMath_Zero), Primitive(0),
       Time(InTime), Item(-1), Material(0)
 {
     *(UBOOL *)unk_34 = 0;

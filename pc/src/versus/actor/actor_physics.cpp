@@ -13,6 +13,7 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../math/down_vector.h"
 
 typedef unsigned int UINT;
 typedef unsigned __int64 QWORD;
@@ -43,10 +44,6 @@ enum ETraceFlags
 
 // Imported static vectors (read through pointer indirection in retail):
 //   0x10ccacc0 = GZeroVector (0, 0, 0)
-//   0x10ccabf4 = GDownVector (0, 0, -1)
-//   0x10ccacbc = GUpVector   (0, 0, 1)
-__declspec(dllimport) extern const FVector GDownVector;
-__declspec(dllimport) extern const FVector GUpVector;
 
 class __single_inheritance UObject;
 class UClass;
@@ -362,7 +359,7 @@ void AActor::setPhysics(BYTE NewPhysics, AActor *NewFloor, const FVector &NewFlo
     }
     else if (Base != 0)
     {
-        SetBase(0, GUpVector, 1);
+        SetBase(0, GMath_UnitZ, 1);
     }
 
     if (Physics == PHYS_None || Physics == PHYS_Rotating)

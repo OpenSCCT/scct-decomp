@@ -2,7 +2,7 @@
 //
 // Never a unit. The defines keep its types apart from those of render/render_level_scene.h.
 class FLevelSceneNode;
-class FDynamicActor;
+struct FDynamicActor;
 class FDynamicLight;
 class FProjectorRenderInfo;
 #define FArray FArray_14b900

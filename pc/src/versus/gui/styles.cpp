@@ -9,6 +9,7 @@
 #include "../core/containers.h"
 #include "../engine/interactions.h"
 #include "../canvas/font.h"
+#include "gui_controls.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -19,9 +20,6 @@ inline INT appRound(FLOAT F)
 
 class UFunction;
 class UCanvas;
-class UGUIController;
-class UGUIStyles;
-class UGUIFont;
 
 class UViewport
 {
@@ -38,31 +36,12 @@ public:
     TArray<UViewport *> Viewports;
 };
 
-class UGUIController
-{
-public:
-    BYTE unk_00[0x30];
-    UInteractionMaster *Master;
-};
-
 #include "../canvas/canvas.h"
-
-class UGUI : public UObject
-{
-public:
-    UGUIController *Controller; // +0x28
-};
 
 struct UGUIFont_eventGetFont_Parms
 {
     INT XRes;
     UFont *ReturnValue;
-};
-
-class UGUIFont : public UGUI
-{
-public:
-    UFont *eventGetFont(INT XRes);
 };
 
 // Real body of UGUIFont::eventGetFont (RVA 0x1644d0) so LTCG sees its custom
@@ -76,70 +55,10 @@ UFont *UGUIFont::eventGetFont(INT XRes)
     return Parms.ReturnValue;
 }
 
-class UGUIStyles : public UGUI
-{
-public:
-    BYTE KeyName[0x0c];
-    BYTE RStyles[6];            // +0x38
-    BYTE unk_3e[0x5c - 0x3e];
-    FColor FontColors[6];       // +0x5c
-    BYTE unk_74[0x84 - 0x74];
-    UGUIFont *Fonts[6];         // +0x84
-    BYTE unk_9c[0xe4 - 0x9c];
-    UBOOL unk_e4_bit0 : 1;      // +0xe4 bit 0
-    UBOOL unk_e4_bit1 : 1;      // +0xe4 bit 1
-    BYTE __OnDraw__Delegate[0xf0 - 0xe8];
-    FScriptDelegate __OnDrawText__Delegate; // +0xf0
-
-    UBOOL delegateOnDrawText(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height, BYTE Align, const FString &Text);
-    void DrawText(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height, BYTE Just, const TCHAR *Text);
-    void TextSize(UCanvas *Canvas, BYTE State, const TCHAR *Test, INT &XL, INT &YL);
-};
-
 struct UGUIComponent_eventOnPreDraw_Parms
 {
     UCanvas *Canvas;
     UBOOL ReturnValue;
-};
-
-class UGUIComponent : public UGUI
-{
-public:
-    virtual void PreDraw(UCanvas *Canvas);   // slot 22 (+0x58)
-    virtual void Draw(UCanvas *Canvas);      // slot 23 (+0x5c)
-    virtual void VSlot24();                  // slot 24 (+0x60)
-    virtual void UpdateBounds();             // slot 25 (+0x64)
-    virtual FLOAT ActualWidth();             // slot 26 (+0x68)
-    virtual FLOAT ActualHeight();            // slot 27 (+0x6c)
-    virtual FLOAT ActualLeft();              // slot 28 (+0x70)
-    virtual FLOAT ActualTop();               // slot 29 (+0x74)
-
-    UGUIComponent *MenuOwner;                // +0x2c
-    BYTE MenuState;                          // +0x30
-    BYTE unk_31[0x5c - 0x31];
-    UBOOL bBoundToParent : 1;                // +0x5c bit 0
-    UBOOL bScaleToParent : 1;                // +0x5c bit 1
-    UBOOL unk_5c_bit2 : 1;                   // +0x5c bit 2
-    UBOOL bVisible : 1;                      // +0x5c bit 3
-    BYTE unk_60[0x9c - 0x60];
-    UGUIStyles *Style;                       // +0x9c
-    BYTE unk_a0[0xe8 - 0xa0];
-    FScriptDelegate __OnPreDraw__Delegate;   // +0xe8
-
-    UBOOL delegateOnPreDraw(UCanvas *Canvas)
-    {
-        UGUIComponent_eventOnPreDraw_Parms Parms;
-        Parms.ReturnValue = 0;
-        Parms.Canvas = Canvas;
-        ProcessDelegate(NAME_OnPreDraw, &__OnPreDraw__Delegate, &Parms, 0);
-        return Parms.ReturnValue;
-    }
-};
-
-class UGUIMultiPageLabel : public UGUIComponent
-{
-public:
-    virtual void Draw(UCanvas *Canvas);
 };
 
 // 0x158b50: UGUIStyles::DrawText
@@ -164,7 +83,7 @@ void UGUIStyles::DrawText(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top, FL
     Canvas->DrawColor = FontColors[State];
     Canvas->Font = Fonts[State]->eventGetFont(Canvas->SizeX);
 
-    if (unk_e4_bit1)
+    if (CheckTRCButton)
         Just += 10;
 
     if (Canvas->Font)
@@ -205,8 +124,8 @@ void UGUIComponent::PreDraw(UCanvas *Canvas)
     }
 }
 
-// 0x158e10: UGUIMultiPageLabel::Draw
-void UGUIMultiPageLabel::Draw(UCanvas *Canvas)
+// 0x158e10: UGUIComponent::Draw
+void UGUIComponent::Draw(UCanvas *Canvas)
 {
     if (!bVisible)
         return;
@@ -287,19 +206,6 @@ void Driver_158d20(UGUIStyles *S, UCanvas *C, BYTE St, const TCHAR *T, INT *XL, 
     C2->StrLen(C2->Font, 1.0f, 1.0f, *XL2, *YL2, T + 2);
     C2->StrLen(0, 1.0f, 1.0f, *XL2, *YL2, T + 3);
 }
-
-struct UGUIStyles_eventOnDrawText_Parms
-{
-    UCanvas *Canvas;
-    BYTE MenuState;
-    FLOAT Left;
-    FLOAT Top;
-    FLOAT Width;
-    FLOAT Height;
-    BYTE Align;
-    FString Text;
-    UBOOL ReturnValue;
-};
 
 UBOOL UGUIStyles::delegateOnDrawText(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height, BYTE Align, const FString &Text)
 {

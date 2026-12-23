@@ -31,7 +31,7 @@ template <class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 
 class AActor;
 class FLevelSceneNode;
-class FDynamicActor;
+struct FDynamicActor;
 class FDynamicLight;
 class FRenderInterface;
 

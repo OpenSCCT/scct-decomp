@@ -1,7 +1,6 @@
 // stat_graph_remove_line.cpp -- taking a line out of the statistics graph
 #include "stat_graph.h"
 
-extern FVector *GHSVWhite;
 
 // FGetHSV, 0xf22d0: the colour of a hue, a saturation and a brightness
 __declspec(noinline) FPlane FGetHSV(BYTE H, BYTE S, BYTE V)
@@ -16,7 +15,7 @@ __declspec(noinline) FPlane FGetHSV(BYTE H, BYTE S, BYTE V)
         : (FH < 171.f)
         ? FVector(0.f, (170.f - FH) * (1.f / 85.f), (FH - 85.f) * (1.f / 85.f))
         : FVector((FH - 170.f) * (1.f / 85.f), 0.f, (255.f - FH) * (1.f / 84.f));
-    return FPlane(Lerp(Hue, *GHSVWhite, FS * (1.f / 255.f)) * Brightness, 1.f);
+    return FPlane(Lerp(Hue, *GMath_One.Vector, FS * (1.f / 255.f)) * Brightness, 1.f);
 }
 
 // FColor::FColor, 0xf8870: a colour from its floating point channels
@@ -28,19 +27,7 @@ __declspec(noinline) FColor::FColor(const FPlane &P)
 {
 }
 
-// An iterator over an array. The function keeps the array and the position side by side in one
-// object on its stack; the names of the class and its members are invented.
-template <class T> class TArrayIterator {
-public:
-    TArrayIterator(TArray<T> &InArray) : Array(InArray), Index(0) {}
-    void operator++() { ++Index; }
-    operator UBOOL() const { return Index < Array.Num(); }
-    T *operator->() const { return &Array(Index); }
-
-private:
-    TArray<T> &Array;
-    INT Index;
-};
+#include "../core/array_iterator.h"
 
 // FStatGraph::RemoveLine, 0x134800
 // Takes the named line out of the graph. The lines behind it move up by one, which gives every line
@@ -70,6 +57,6 @@ void Driver_134800(FStatGraph *Graph, FString Name)
 {
     Escape(&GMalloc);
     Escape(&GCRCTable);
-    Escape(&GHSVWhite);
+    Escape((void *)&GMath_One);
     Graph->RemoveLine(Name);
 }

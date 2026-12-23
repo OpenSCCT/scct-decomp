@@ -15,7 +15,8 @@ struct USkeletalMesh_Partial {
     TArray<FMeshAnimEntry_110> Entries;
 };
 
-struct USkeletalMeshInstance {
+class USkeletalMeshInstance {
+public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
     virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
     virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();

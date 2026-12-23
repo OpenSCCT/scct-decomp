@@ -128,8 +128,7 @@ class FD3DDynamicStream;
 class UD3DRenderDevice;
 
 // The device's record of the render states it has set and those it wants.
-class FD3DDeferredState {
-public:
+struct FD3DDeferredState {
     void Init(UD3DRenderDevice *InRenDev);
 
     BYTE unk_00[0x11c8];

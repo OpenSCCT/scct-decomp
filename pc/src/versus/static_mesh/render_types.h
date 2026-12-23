@@ -11,7 +11,7 @@
 #include "../render/scene_list.h"
 #include "../math/core_math.h"
 
-struct FLevelSceneNode;
+class FLevelSceneNode;
 
 typedef unsigned __int64 QWORD;
 
@@ -313,7 +313,7 @@ BYTE unk_28[0x4a74 - 0x28];
     TArray<FStaticMeshBatch> StaticMeshBatches;                 // 0x4a74
 };
 
-struct FLevelSceneNode {
+class FLevelSceneNode {
 public:
     virtual void VirtualSlot0();
 

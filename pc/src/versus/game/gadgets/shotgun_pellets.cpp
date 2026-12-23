@@ -1,5 +1,12 @@
 // shotgun_pellets.cpp -- one shot of the shotgun: nine pellets in a fixed pattern
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // defined below
+#include "../../math/core_math.h"
+
 #include "defense_layout.h"
+
+// FAKEMATCH: the original is the plain inline member of versus/math/core_math.h. Retail expands it here
+// although the inliner's budget is spent, which __forceinline stands for.
+__forceinline UBOOL FVector::IsZero() const { return X == 0.0f && Y == 0.0f && Z == 0.0f; }
 #include "../../core/core_globals.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
@@ -69,9 +76,6 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-__forceinline UBOOL FVector::IsZero() const { return X == 0.0f && Y == 0.0f && Z == 0.0f; }
-
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 inline FLOAT GetDistance(const FVector &A, const FVector &B)
 {
     return appSqrt((A - B).SizeSquared());
@@ -153,12 +157,12 @@ void ASWeaponDefense_Shotgun::execTraceFire(FFrame &Stack, void *const Result)
     if (Base && Base->IsA(AMover::StaticClass()) && Base->Velocity.IsZero()) {
         bOnStillMover = 1;
         if (Shooter->bIsCrouched)
-            Eyes = Shooter->Location + *GMath_UnitZ * 48.0f;
+            Eyes = Shooter->Location + *GMath_UnitZ.Vector * 48.0f;
         else
-            Eyes = Shooter->Location + *GMath_UnitZ * 55.0f;
+            Eyes = Shooter->Location + *GMath_UnitZ.Vector * 55.0f;
     } else {
         bOnStillMover = 0;
-        Eyes = Shooter->Location + Shooter->EyeHeight * *GMath_UnitZ + Shooter->WalkBob;
+        Eyes = Shooter->Location + Shooter->EyeHeight * *GMath_UnitZ.Vector + Shooter->WalkBob;
     }
     FVector End;
     End = Eyes + Coords.YAxis * ((appFrand() - 0.5) * Accuracy) * ShootingRange * 0.067f

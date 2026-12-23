@@ -104,7 +104,7 @@ public:
     virtual void VFunc7(INT Mode);
 };
 struct UnnamedViewport_104d30 { char unk_0[0x154]; INT Flag_154; };
-struct FLevelSceneNode { INT Field0; UnnamedViewport_104d30 *Viewport; };
+class FLevelSceneNode { public: INT Field0; UnnamedViewport_104d30 *Viewport; };
 
 void __stdcall RenderRainVolume_104d70(AActor *Actor, FLevelSceneNode *Frame, FRenderInterface *RI);
 

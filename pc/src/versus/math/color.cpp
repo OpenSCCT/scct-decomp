@@ -17,7 +17,6 @@ template <class T, class U> inline T Lerp(const T &A, const T &B, const U &Alpha
     return A + (B - A) * Alpha;
 }
 
-extern FVector *GHSVWhite;
 
 // FTreeItem::RGBToHSV (the name is ours): the hue, saturation and lightness of a colour, each
 // from 0 to 255.
@@ -64,14 +63,14 @@ __declspec(noinline) FVector FTreeItem::HSVToRGB(BYTE Hue, BYTE Saturation, BYTE
     FVector Tint = Hue < 86 ? FVector((85 - Hue) / 85.f, Hue / 85.f, 0.f)
         : Hue < 171 ? FVector(0.f, (170 - Hue) / 85.f, (Hue - 85) / 85.f)
         : FVector((Hue - 170) / 85.f, 0.f, (255 - Hue) / 84.f);
-    return Lerp(Tint, *GHSVWhite, Saturation / 255.f) * Scale * 255.f;
+    return Lerp(Tint, *GMath_One.Vector, Saturation / 255.f) * Scale * 255.f;
 }
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
 void Driver_Color(FTreeItem *Item, FVector *Results, BYTE *Bytes)
 {
-    Escape(&GHSVWhite);
+    Escape((void *)&GMath_One);
     Results[0] = Item->RGBToHSV(Results[4]);
     Results[1] = Item->RGBToHSV(Results[5]);
     Results[2] = Item->HSVToRGB(Bytes[0], Bytes[1], Bytes[2]);

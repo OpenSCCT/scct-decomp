@@ -1,6 +1,10 @@
 // extent_line_triangle_check.cpp -- swept cylinder against one triangle of a static mesh
 // (Versus 0x148be0).
 
+#define VERSUS_MATRIX_TRANSFORM_NORMAL_CALLED   // retail calls the copy out of line
+#define VERSUS_PLANE_POINT_NORMAL_CALLED   // defined below, with PlaneCheck
+#include "core_math.h"
+
 #include "../static_mesh/collision_checks.h"
 
 // FAKEMATCH: something the original FPlane(Base, Normal) constructor expands inline reaches a function

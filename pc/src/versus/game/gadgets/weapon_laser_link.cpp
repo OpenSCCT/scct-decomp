@@ -76,7 +76,8 @@ struct UClientView {
 };
 extern UClientView *GClient;
 
-struct FProjectorRenderInfo {
+class FProjectorRenderInfo {
+public:
     void *VTable;
     INT   RefCount;
     BYTE  unk_8[0x160 - 8];

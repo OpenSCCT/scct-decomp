@@ -8,6 +8,7 @@
 #include "../engine/engine_globals.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "gui_controls.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *String1, const TCHAR *String2);
 extern "C" __declspec(dllimport) void __cdecl qsort(
@@ -18,83 +19,11 @@ extern "C" __declspec(dllimport) void __cdecl qsort(
 
 struct FGuid;
 
-struct FScriptDelegate {
-    UObject *Object;
-    FName FunctionName;
-};
-
 struct FFrame : public FOutputDevice {
     void *Node;
     UObject *Object;
     BYTE *Code;
     BYTE *Locals;
-};
-
-struct FGUIListElem {
-    FString Item;
-    UObject *ExtraData;
-    FString ExtraStrData;
-};
-
-class UGUI : public UObject {
-public:
-    virtual ~UGUI();
-    BYTE Controller[0x4];
-};
-
-class UGUIComponent : public UGUI {
-public:
-    virtual ~UGUIComponent();
-    virtual void PreDraw();
-    virtual void Draw();
-    virtual void PerformHitTest();
-    virtual void UpdateBounds();
-    virtual void ActualWidth();
-    virtual void ActualHeight();
-    virtual void ActualLeft();
-    virtual void ActualTop();
-    virtual void SaveCanvasState();
-    virtual void RestoreCanvasState();
-    virtual void UnderCursor();
-    virtual void VirtualSlot33();
-    virtual void MousePressed();
-    virtual void MouseReleased();
-    virtual void VirtualSlot36();
-    virtual void NativeKeyType();
-    virtual void NativeKeyEvent();
-    virtual void SetDims();
-    virtual void CloneDims();
-    virtual void SpecialHit();
-    virtual void NativeInvalidate();
-    virtual void MyTextLength();
-
-    BYTE unk_2c[0x164];
-};
-
-class UGUIListBase : public UGUIComponent {
-public:
-    virtual ~UGUIListBase();
-    virtual void DrawItem();
-
-    BYTE unk_190[0x40];
-};
-
-class UGUIVertList : public UGUIListBase {
-public:
-    virtual ~UGUIVertList();
-};
-
-class UGUIList : public UGUIVertList {
-public:
-    virtual ~UGUIList();
-
-    BYTE unk_1d0[0x4];
-    TArray<FGUIListElem> Elements;
-    BYTE bInComboBox[0x4];
-    FScriptDelegate __CompareItem__Delegate;
-
-    INT delegateCompareItem(FGUIListElem ElemA, FGUIListElem ElemB);
-    void execSortList(FFrame &Stack, void *const Result);
 };
 
 // File-scope pointer holding the list currently being sorted by qsort (originally static).

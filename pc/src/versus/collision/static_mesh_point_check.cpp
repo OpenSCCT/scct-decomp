@@ -203,9 +203,8 @@ public:
     void *unk_134;
 };
 
-class FStaticMeshCollisionCheck
+struct FStaticMeshCollisionCheck
 {
-public:
     FCheckResult *Result;    // +0x00
     AActor *Owner;           // +0x04
     UStaticMesh *StaticMesh; // +0x08
@@ -239,9 +238,8 @@ __declspec(noinline) FStaticMeshCollisionCheck::FStaticMeshCollisionCheck(
     GCollisionCheckTag++;
 }
 
-class FStaticMeshPointCheck : public FStaticMeshCollisionCheck
+struct FStaticMeshPointCheck : public FStaticMeshCollisionCheck
 {
-public:
     FVector LocalLocation; // +0x1c
     FVector LocalExtent;   // +0x28
     FMatrix LocalToWorld;  // +0x34

@@ -125,7 +125,7 @@ enum EBeamEndPointType {
 };
 
 class AActor;
-class FDynamicActor;
+struct FDynamicActor;
 class FLevelSceneNode;
 class FRenderInterface;
 

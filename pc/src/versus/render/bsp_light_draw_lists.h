@@ -236,7 +236,8 @@ public:
     BYTE LightEffect; // 0x2d2
 };
 
-struct FDynamicLight {
+class FDynamicLight {
+public:
     AActor *Actor;
 };
 
@@ -344,7 +345,8 @@ public:
     DWORD StencilRef; // 0x1d0
 };
 
-struct FBspVertexStream : public FVertexStream {
+class FBspVertexStream : public FVertexStream {
+public:
     BYTE unk_4[0x20 - 0x4];
 };
 

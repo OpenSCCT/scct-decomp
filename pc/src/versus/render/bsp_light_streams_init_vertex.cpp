@@ -36,8 +36,9 @@ struct FBspLightVertex
     FLOAT V2;           // +0x1c
 };
 
-struct FDynamicLight
+class FDynamicLight
 {
+public:
     BYTE unk_00[0x18];
     FVector Position;   // +0x18
 };

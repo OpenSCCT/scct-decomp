@@ -8,6 +8,7 @@
 #include "../core/config_cache.h"
 #include "../core/windows_sockets.h"
 #include "../ubi/ubi_globals.h"
+#include "gui_core.h"
 
 #define AF_INET 2
 #define SOCK_DGRAM 2
@@ -73,14 +74,6 @@ inline int winGetSizeANSI(const TCHAR *Src)
     winToANSI((char *)appAlloca(winGetSizeANSI(Text)), Text, winGetSizeANSI(Text))
 
 inline void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
-
-class UGUIController : public UObject {
-public:
-    void execLANParty_MatchStarted(FFrame &Stack, void *const Result);
-    void execLANParty_DumpPlayerInfo(FFrame &Stack, void *const Result);
-    void execLANParty_DumpTeamInfo(FFrame &Stack, void *const Result);
-    void execLANParty_MatchFinished(FFrame &Stack, void *const Result);
-};
 
 // One team of the report.
 struct FLANPartyTeam {

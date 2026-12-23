@@ -41,7 +41,8 @@ public:
 };
 
 // The part of the current render state that the material code reads.
-struct FRenderState {
+class FRenderState {
+public:
     BYTE unk_0[0x78];
     FMatrix WorldToCamera;              // 0x78
     BYTE unk_b8[0x18c - 0xb8];

@@ -23,7 +23,8 @@ struct UInputTable {
     BYTE       unk_00[0x64];
     UKeyTable *Keys;            // 0x64
 };
-struct UPlayer {
+class UPlayer {
+public:
     INT FindKeyForAlias(UCanvas *Canvas, const TCHAR *Alias);
 
     BYTE         unk_000[0x4a4];

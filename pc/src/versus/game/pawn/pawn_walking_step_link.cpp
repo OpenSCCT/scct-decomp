@@ -2,14 +2,12 @@
 //
 // Never a unit of its own. The functions have their units elsewhere; the copies here are written on
 // this header's classes, so that the link gives the caller the registers retail uses.
+#include "../../math/core_math.h"
+
 #include "pawn_walking_step_layout.h"
 
 
 // 0x407a0
-inline UBOOL FVector::IsZero() const
-{
-    return X == 0.f && Y == 0.f && Z == 0.f;
-}
 
 // 0x11dcd0
 inline UBOOL FVector::IsNearlyZero() const

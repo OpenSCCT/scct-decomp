@@ -8,6 +8,7 @@
 #include "model_leaf_nodes.h"
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
+#include "../math/core_math.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -24,24 +25,9 @@ inline FLOAT appFabs(FLOAT Value)
     return Value;
 }
 
-class FVector {
-public:
-    FLOAT X, Y, Z;
+inline FLOAT FVector::GetMin() const { return Min(Min(X, Y), Z); }
 
-    FLOAT GetMin() const { return Min(Min(X, Y), Z); }
-    FLOAT GetMax() const { return Max(Max(X, Y), Z); }
-    FLOAT Size() const { return ((FLOAT)sqrt((X * X) + (Y * Y) + (Z * Z))); }
-};
-
-class FPlane : public FVector {
-public:
-    FLOAT W;
-
-    FLOAT PlaneDot(const FVector &Point) const
-    {
-        return X * Point.X + Y * Point.Y + Z * Point.Z - W;
-    }
-};
+inline FLOAT FVector::GetMax() const { return Max(Max(X, Y), Z); }
 
 struct FBspNode {
     FPlane Plane;        // 0x00
@@ -72,7 +58,8 @@ void GatherLeaves(UModel *Model, INT iRoot, const FVector &Extent, const FVector
     Stack[0] = iRoot;
     INT Top = 0;
     if (Extent.GetMin() * 2.f > Extent.GetMax()) {
-        FLOAT Radius = Extent.Size();
+        FLOAT Radius = ((FLOAT)sqrt((Extent.X * Extent.X) + (Extent.Y * Extent.Y)
+                                    + (Extent.Z * Extent.Z)));
         do {
             INT iNode = Stack[Top--];
             FBspNode &Node = Model->Nodes(iNode);

@@ -1,5 +1,5 @@
 // sbase_pawn_hoist_type.cpp -- how a pawn can get up on a ledge it hangs from
-#define VERSUS_VECTOR_ADD_CALLED
+#define VERSUS_VECTOR_ADD_TO_CALLED   // retail calls the copy out of line
 #include "../objects/ledge_types.h"
 
 extern "C" double fabs(double);

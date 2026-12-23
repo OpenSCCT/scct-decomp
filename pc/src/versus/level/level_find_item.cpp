@@ -5,8 +5,9 @@
 
 typedef int INT;
 
-struct ULevel
+class ULevel
 {
+public:
     char unk_0[0x2c];
     INT *Data;
     INT  Num;

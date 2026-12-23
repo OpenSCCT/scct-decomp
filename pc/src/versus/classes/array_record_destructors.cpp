@@ -27,7 +27,8 @@ public:
 };
 
 // Its destructor is at 0x861f0. The name follows render/render_data_destructors.cpp.
-struct FMeshVertexStream {
+class FMeshVertexStream {
+public:
     BYTE unk_0[0x8];
     TArray<FElement_20> unk_8;
     BYTE unk_14[0x14];

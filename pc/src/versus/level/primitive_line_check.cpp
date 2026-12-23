@@ -6,6 +6,7 @@
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 #include "../core/containers.h"
+#include "../math/down_vector.h"
 #include "primitive.h"
 
 extern "C" double __cdecl sqrt(double);
@@ -16,7 +17,6 @@ template<class T> T Min(const T A, const T B);              // 0xc880
 template<class T> T Max(const T A, const T B);              // 0xc860
 template<class T> T Clamp(const T X, const T Low, const T High); // 0x4f040
 
-__declspec(dllimport) extern const FVector GDownVector;     // (0, 0, -1)
 
 class UMaterial;
 

@@ -143,13 +143,12 @@ UMeshInstance *UMesh::MeshGetInstance(const AActor *InOwner)
 }
 
 extern UClass UAnimNotify_Script_PrivateStaticClass;    // 0x10cc1220
-extern UObject *GObjTransientPkg;                      // 0x10c925b4
 
 template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer = (UObject *)-1, FName Name = NAME_None,
                                              DWORD SetFlags = 0, UObject *Template = 0)
 {
     if (Outer == (UObject *)-1)
-        Outer = GObjTransientPkg;
+        Outer = UObject::GObjTransientPkg;
     return (T *)UObject::StaticConstructObject(Class, Outer, Name, SetFlags, Template, GError, 0);
 }
 
@@ -243,7 +242,7 @@ void Driver_df4e0(UMesh *M, const AActor *A)
 void Driver_df5e0(FMeshAnimSeq *S, UObject *O)
 {
     Escape(&GError);
-    Escape(&GObjTransientPkg);
+    Escape(&UObject::GObjTransientPkg);
     S->UpdateOldNotifies(O);
 }
 void Driver_df670(FArchive *Ar, FMeshAnimSeq *S)

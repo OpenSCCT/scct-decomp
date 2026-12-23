@@ -1,6 +1,21 @@
 // particle_emitter_update.cpp -- the per-frame update of a particle emitter
 #include "particle_update_types.h"
 
+// FAKEMATCH: the originals are members of FVector in versus/math/core_math.h. Retail expands them in this
+// function although the inliner's budget is spent, which __forceinline stands for. The names are invented.
+__forceinline FVector Reflect(const FVector &V, const FVector &Normal)
+{
+    return V - Normal * ((V | Normal) * 2.0f);
+}
+
+__forceinline FVector AddTo(FVector &V, const FVector &Other)
+{
+    V.X += Other.X;
+    V.Y += Other.Y;
+    V.Z += Other.Z;
+    return V;
+}
+
 // UParticleEmitter::UpdateParticles
 // Spawns the particles that are due, moves the live ones, bounces them off the level and gives
 // each its size, velocity and color for its age. Returns the number of live particles.
@@ -35,7 +50,7 @@ INT UParticleEmitter::UpdateParticles(FLOAT DeltaTime)
         if (!KillPending) {
             INT Count = Clamp(DeferredParticles, 0, MaxActiveParticles);
             for (INT i = 0; i < Count; i++) {
-                SpawnParticle(ParticleIndex, 0.0f, 0, 0, *GMath_ZeroPtr);
+                SpawnParticle(ParticleIndex, 0.0f, 0, 0, GMath_Zero);
                 ActiveParticles = Max(ActiveParticles, ParticleIndex + 1);
                 ParticleIndex++;
                 ParticleIndex = ParticleIndex % MaxActiveParticles;
@@ -71,11 +86,11 @@ INT UParticleEmitter::UpdateParticles(FLOAT DeltaTime)
                     SpawnTime = fmod(Overtime, Particle.MaxLifetime);
                 else
                     SpawnTime = 0.0f;
-                SpawnParticle(Index, SpawnTime, 0, 0, *GMath_ZeroPtr);
+                SpawnParticle(Index, SpawnTime, 0, 0, GMath_Zero);
             } else if (bMoves) {
-                Particle.Velocity += Acceleration * DeltaTime;
+                AddTo(Particle.Velocity, Acceleration * DeltaTime);
                 Particle.OldLocation = Particle.Location;
-                Particle.Location += Particle.Velocity * Particle.VelocityMultiplier * DeltaTime;
+                AddTo(Particle.Location, Particle.Velocity * Particle.VelocityMultiplier * DeltaTime);
                 if (UseRevolution) {
                     FVector Arm = Particle.Location - Particle.RevolutionCenter;
                     Arm = Arm.RotateAngleAxis(appTrunc(Particle.RevolutionsMultiplier.X *
@@ -92,7 +107,7 @@ INT UParticleEmitter::UpdateParticles(FLOAT DeltaTime)
             }
 
             UBOOL bCollided = 0;
-            FVector HitLocation = *GMath_ZeroPtr;
+            FVector HitLocation = GMath_Zero;
             if (bMoves && CoordinateSystem != PTCS_Relative && UseCollision) {
                 FVector Extent = (Particle.Location - Particle.OldLocation).SafeNormal() *
                                  RealExtentMultiplier * Particle.Size;
@@ -100,7 +115,7 @@ INT UParticleEmitter::UpdateParticles(FLOAT DeltaTime)
                 if (!Owner->GetLevel()->SingleLineCheck(Hit, Owner,
                                                         Particle.Location + Extent,
                                                         Particle.OldLocation, 0x84,
-                                                        *GMath_ZeroPtr)) {
+                                                        GMath_Zero)) {
                     HitLocation = Hit.Location - Extent;
                     bCollided = 1;
 
@@ -122,7 +137,7 @@ INT UParticleEmitter::UpdateParticles(FLOAT DeltaTime)
                         SoundIndex = SoundIndex % appTrunc(Range != 0.0f ?
                                                            CollisionSoundIndex.Size() + 1.0f :
                                                            Sounds.Num());
-                        SoundIndex += appTrunc(CollisionSoundIndex.Max);
+                        SoundIndex += appTrunc(CollisionSoundIndex.Min);
                         SoundIndex = Clamp(SoundIndex, 0, Sounds.Num() - 1);
                         FLOAT SoundProbability = Sounds(SoundIndex).Probability.GetRand();
                         FLOAT Probability = CollisionSoundProbability.GetRand();
@@ -137,7 +152,7 @@ INT UParticleEmitter::UpdateParticles(FLOAT DeltaTime)
                     if (UseMaxCollisions &&
                         Particle.HitCount + 1 >= appFloor(MaxCollisions.GetRand())) {
                         if (RespawnDeadParticles) {
-                            SpawnParticle(Index, DeltaTime * 0.5, 0, 0, *GMath_ZeroPtr);
+                            SpawnParticle(Index, DeltaTime * 0.5, 0, 0, GMath_Zero);
                         } else {
                             Particle.Flags &= ~ParticleFlag_Active;
                             DeadParticles++;
@@ -145,7 +160,7 @@ INT UParticleEmitter::UpdateParticles(FLOAT DeltaTime)
                         }
                     } else {
                         Particle.Velocity -= Acceleration * DeltaTime * 0.5f;
-                        Particle.Velocity = Particle.Velocity.MirrorBy(Hit.Normal);
+                        Particle.Velocity = Reflect(Particle.Velocity, Hit.Normal);
                         Particle.Velocity *= DampingFactorRange.GetRand();
                         if (DampRotation)
                             Particle.SpinsPerSecond *= RotationDampingFactorRange.GetRand();
@@ -162,8 +177,7 @@ INT UParticleEmitter::UpdateParticles(FLOAT DeltaTime)
                                                      Hit.Normal * 0.01f + HitLocation);
                                 if (UseSpawnedVelocityScale) {
                                     FParticle &Spawned = Other->Particles(Other->ParticleIndex);
-                                    Spawned.Velocity += Hit.Normal *
-                                                        SpawnedVelocityScaleRange.GetRand();
+                                    AddTo(Spawned.Velocity, Hit.Normal * SpawnedVelocityScaleRange.GetRand());
                                 }
                                 Other->ActiveParticles = Max(Other->ActiveParticles,
                                                              Other->ParticleIndex + 1);
@@ -383,6 +397,6 @@ void Escape(const void *);
 INT Driver_UpdateParticles(UParticleEmitter *Emitter, FLOAT DeltaTime)
 {
     Escape(&GHSVWhite);
-    Escape(&GMath_ZeroPtr);
+    Escape((void *)&GMath_Zero);
     return Emitter->UParticleEmitter::UpdateParticles(DeltaTime);
 }

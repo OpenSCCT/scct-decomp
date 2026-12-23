@@ -44,7 +44,7 @@ FVector ASWeaponDefense_Shotgun::GetMuzzleLocation()
         INT Bone = ((USkeletalMeshInstance *)MeshInstance)->FindAnimIndex(NAME_FX);
         return ((USkeletalMeshInstance *)MeshInstance)->GetBoneCoords(Bone < 0 ? 0 : Bone, 1).Origin;
     }
-    return Instigator->Location + Instigator->EyeHeight * *GMath_UnitZ + Instigator->WalkBob;
+    return Instigator->Location + Instigator->EyeHeight * GMath_UnitZ + Instigator->WalkBob;
 }
 
 // Scaffolding for the link, not part of the unit.

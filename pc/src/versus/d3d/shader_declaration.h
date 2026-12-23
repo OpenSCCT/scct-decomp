@@ -6,12 +6,7 @@
 
 class FVertexStream;
 
-struct FVertexComponent {
-    DWORD Type;
-    DWORD Function;
-    FVertexComponent() {}
-};
-
+#include "../render/vertex_component.h"
 struct FStreamDeclaration {
     FVertexComponent Components[8];
     INT NumComponents;
@@ -24,8 +19,12 @@ struct FShaderDeclaration {
     FStreamDeclaration Streams[16];
     INT NumStreams;
 
-    __declspec(noinline) FShaderDeclaration() : NumStreams(0) {}
+    FShaderDeclaration();
     ~FShaderDeclaration() {}
+    UBOOL operator==(const FShaderDeclaration &Other) const;
 };
+
+// Stays a call where it is used.
+inline __declspec(noinline) FShaderDeclaration::FShaderDeclaration() : NumStreams(0) {}
 
 #endif

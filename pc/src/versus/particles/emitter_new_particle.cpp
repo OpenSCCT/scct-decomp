@@ -82,7 +82,7 @@ public:
 void UParticleEmitter::SpawnParticle(INT Index, FLOAT SpawnTime, INT Flags, INT SpawnFlags,
                                      const FVector &LocalLocationOffset)
 {
-    if (!MaxParticles || !Owner || KillPending || LifetimeRange.Min <= 0.0f)
+    if (!MaxParticles || !Owner || KillPending || LifetimeRange.Max <= 0.0f)
         return;
 
     FParticle &Particle = Particles(Index);

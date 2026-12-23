@@ -14,8 +14,9 @@ extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 
 // The actor fields used below. Offsets from retail; names are guesses.
-struct AActor
+class AActor
 {
+public:
     BYTE unk_0[0x80];
     FVector Location;           // 0x80
     FVector Velocity;           // 0x8c

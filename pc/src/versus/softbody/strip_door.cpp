@@ -3,13 +3,20 @@
 #include "../core/memory_allocator.h"
 #include "../core/containers.h"
 #include "../core/array_empty_all_plain.h"
+#include "../math/core_math.h"
+
+// FAKEMATCH: the original is operator^ of versus/math/core_math.h, a free function. As a member it gives
+// retail's order of the x87 loads in this function. The type and its method are invented for that.
+struct FCrossVector : public FVector {
+    FVector Cross(const FVector &V) const
+    {
+        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
+    }
+};
 
 // FAKEMATCH: the original indexes the arrays themselves. The bytes need one more inline call between
 // the source and the element here.
 template<class T> inline T &ItemAt(TArray<T> &Array, INT Index) { return Array(Index); }
-
-// The engine's constant GMath_Zero, reached through a reference as retail does.
-extern const FVector &GMath_Zero;
 
 // FVector::SafeNormal: the unit vector, or zero for a vector too short to have a direction.
 inline FVector FVector::SafeNormal() const
@@ -17,7 +24,7 @@ inline FVector FVector::SafeNormal() const
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
         return GMath_Zero;
-    FLOAT Scale = 1.f / appSqrt(SquareSum);
+    FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
@@ -127,7 +134,7 @@ void UESBStripDoor::BuildMesh()
                 GetParticle(Index + RingSize - 1).GetLocation() - Particle.GetLocation();
             FVector ToNext = GetParticle(Index + 1).GetLocation() - Particle.GetLocation();
             Vertex.Position = Particle.GetLocation();
-            FVector Normal = ToPrev ^ ToNext;
+            FVector Normal = ((const FCrossVector &)ToPrev).Cross(ToNext);
             Vertex.Normal = Normal.SafeNormal();
             Vertex.U = LeftU * scaleU;
             Vertex.V = Particle.GetV() * scaleV;
@@ -140,7 +147,7 @@ void UESBStripDoor::BuildMesh()
             FVector ToNext =
                 GetParticle(Index - RingSize + 1).GetLocation() - Particle.GetLocation();
             Vertex.Position = Particle.GetLocation();
-            FVector Normal = ToPrev ^ ToNext;
+            FVector Normal = ((const FCrossVector &)ToPrev).Cross(ToNext);
             Vertex.Normal = Normal.SafeNormal();
             Vertex.U = RightU * scaleU;
             Vertex.V = Particle.GetV() * scaleV;
@@ -155,7 +162,8 @@ void UESBStripDoor::BuildMesh()
                 FVector ToPrev = GetParticle(Index - 1).GetLocation() - Particle.GetLocation();
                 FVector ToSide = GetParticle(Index + Across).GetLocation() - Particle.GetLocation();
                 FVector ToNext = GetParticle(Index + 1).GetLocation() - Particle.GetLocation();
-                FVector Normal = (ToPrev ^ ToSide).SafeNormal() + (ToSide ^ ToNext).SafeNormal();
+                FVector Normal = ((const FCrossVector &)ToPrev).Cross(ToSide).SafeNormal()
+                    + ((const FCrossVector &)ToSide).Cross(ToNext).SafeNormal();
                 Vertex.Position = Particle.GetLocation();
                 Vertex.Normal = Normal.SafeNormal();
                 Vertex.U = LeftU * scaleU;
@@ -168,7 +176,8 @@ void UESBStripDoor::BuildMesh()
                 FVector ToPrev = GetParticle(Index - 1).GetLocation() - Particle.GetLocation();
                 FVector ToSide = GetParticle(Index - Across).GetLocation() - Particle.GetLocation();
                 FVector ToNext = GetParticle(Index + 1).GetLocation() - Particle.GetLocation();
-                FVector Normal = (ToPrev ^ ToSide).SafeNormal() + (ToSide ^ ToNext).SafeNormal();
+                FVector Normal = ((const FCrossVector &)ToPrev).Cross(ToSide).SafeNormal()
+                    + ((const FCrossVector &)ToSide).Cross(ToNext).SafeNormal();
                 Vertex.Position = Particle.GetLocation();
                 Vertex.Normal = Normal.SafeNormal();
                 Vertex.U = RightU * scaleU;
@@ -183,7 +192,7 @@ void UESBStripDoor::BuildMesh()
             FVector ToPrev = GetParticle(Index - 1).GetLocation() - Particle.GetLocation();
             FVector ToNext = GetParticle(Index + 1).GetLocation() - Particle.GetLocation();
             Vertex.Position = Particle.GetLocation();
-            FVector Normal = ToPrev ^ ToNext;
+            FVector Normal = ((const FCrossVector &)ToPrev).Cross(ToNext);
             Vertex.Normal = Normal.SafeNormal();
             Vertex.U = LeftU * scaleU;
             Vertex.V = Particle.GetV() * scaleV;
@@ -195,7 +204,7 @@ void UESBStripDoor::BuildMesh()
             FVector ToPrev = GetParticle(Index - 1).GetLocation() - Particle.GetLocation();
             FVector ToNext = GetParticle(Index + 1).GetLocation() - Particle.GetLocation();
             Vertex.Position = Particle.GetLocation();
-            FVector Normal = ToPrev ^ ToNext;
+            FVector Normal = ((const FCrossVector &)ToPrev).Cross(ToNext);
             Vertex.Normal = Normal.SafeNormal();
             Vertex.U = RightU * scaleU;
             Vertex.V = Particle.GetV() * scaleV;

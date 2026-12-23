@@ -485,13 +485,7 @@ class UD3DRenderDevice;
 
 #pragma pack(push, 4)
 
-struct FVertexComponent {
-    DWORD Type;
-    DWORD Function;
-
-    FVertexComponent() {}
-};
-
+#include "shader_declaration.h"
 class FVertexStream {
 public:
     virtual QWORD GetCacheId();
@@ -504,22 +498,8 @@ public:
     virtual void GetStreamData(void *Dest);
 };
 
-struct FStreamDeclaration {
-    FVertexComponent Components[8];
-    INT NumComponents;                  // 0x40
-
-    FStreamDeclaration() : NumComponents(0) {}
-    FStreamDeclaration(FVertexStream *Stream)
-        : NumComponents(Stream->GetComponents(Components)) {}
-};
-
-struct FShaderDeclaration {
-    FStreamDeclaration Streams[16];
-    INT NumStreams;                     // 0x440
-
-    FShaderDeclaration();
-    UBOOL operator==(const FShaderDeclaration &Other) const;
-};
+inline FStreamDeclaration::FStreamDeclaration(FVertexStream *Stream)
+    : NumComponents(Stream->GetComponents(Components)) {}
 
 // A vertex shader made for one vertex declaration.
 struct FD3DVertexShader {
@@ -742,7 +722,8 @@ public:
 };
 
 // The state that PushState and PopState save, from the vertex data to the passes of the material.
-struct FRenderState {
+class FRenderState {
+public:
     BYTE unk_0[0x38];
     FMatrix LocalToWorld;               // 0x38
     FMatrix WorldToCamera;              // 0x78

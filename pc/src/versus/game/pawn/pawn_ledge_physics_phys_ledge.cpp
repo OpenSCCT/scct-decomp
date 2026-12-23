@@ -1,5 +1,14 @@
 // pawn_ledge_physics_phys_ledge.cpp -- moves a pawn along the ledge it hangs from or stands on
+#define VERSUS_SQRT_CALLED   // defined below
 #include "pawn_ledge_layout.h"
+
+// FAKEMATCH: the original is appSqrt of versus/math/core_math.h, which returns the root directly. The local
+// is an extra step, which gives retail's order of two x87 stores in this function.
+inline FLOAT appSqrt(FLOAT Value)
+{
+    FLOAT Result = (FLOAT)sqrt(Value);
+    return Result;
+}
 
 FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point, const FVector &Origin,
                       const FVector &LinePoint);
@@ -363,10 +372,10 @@ Done:
 }
 
 // Scaffolding for the link, not part of the unit. Another object holds the pointer's address.
-void Escape(void *);
+void Escape(const void *);
 
 void Driver_PhysLedge(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
-    Escape(&GMath_Zero);
+    Escape(GMath_Zero.Vector);
     Pawn->physLedge(DeltaTime, 0);
 }

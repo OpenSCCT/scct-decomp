@@ -92,8 +92,7 @@ public:
     UViewport *Viewport;
 };
 
-class FDynamicActor {
-public:
+struct FDynamicActor {
     BYTE unk_0[0xb8];
     FColor AmbientColor;
 };

@@ -74,9 +74,8 @@ public:
 
 class AActor;
 
-class FDynamicActor
+struct FDynamicActor
 {
-public:
     AActor *Actor;                      // 0x00
     INT Revision;                       // 0x04
     INT unk_08;                         // 0x08

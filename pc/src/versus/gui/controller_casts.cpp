@@ -6,6 +6,7 @@
 #include "../../unreal_types.h"
 #include "../object/object.h"
 #include "../engine/interactions.h"
+#include "gui_core.h"
 
 
 class UClass;
@@ -22,12 +23,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
             return 1;
     return 0;
 }
-
-class UGUIController : public UBaseGUIController {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 // Cast: the object as a T, or 0 when it is not one.
 template <class T> __declspec(noinline) T *Cast(UObject *Src)

@@ -6,51 +6,12 @@
 #include "../../../unreal_types.h"
 #include "../../core/name.h"
 #include "../../object/object.h"
+#include "../../math/core_math.h"
 
 typedef unsigned __int64 QWORD;
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    friend FVector operator*(FLOAT Scale, const FVector &V)
-    {
-        return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
-    }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator/(FLOAT Scale) const
-    {
-        return *this * (1.f / Scale);
-    }
-    FVector &operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-    FVector operator*=(FLOAT Scale)
-    {
-        X *= Scale;
-        Y *= Scale;
-        Z *= Scale;
-        return *this;
-    }
-    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
-    FLOAT SizeSquared() const { return *this | *this; }
-    UBOOL operator==(const FVector &V) const { return X == V.X && Y == V.Y && Z == V.Z; }
-    FVector SafeNormal() const;
-};
-
-extern const FVector *GMath_Zero;
 
 #pragma pack(push, 4)
 struct FStateFrame {

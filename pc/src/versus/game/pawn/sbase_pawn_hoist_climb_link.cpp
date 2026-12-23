@@ -1,5 +1,6 @@
 // sbase_pawn_hoist_climb_link.cpp -- what ASBasePawn::FindHoistClimbType calls and
 // game/pawn/sbase_pawn_hoist_type_link.cpp does not hold, linked in as context
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "../objects/ledge_types.h"
 
 extern "C" double atan2(double, double);

@@ -8,6 +8,7 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
+#include "gui_core.h"
 
 #define RESULT_DECL void *const Result
 
@@ -17,13 +18,6 @@ struct FStateFrame;
 class UClass;
 class UProperty;
 class UStruct;
-class UGUIController;
-class UGUIComponent;
-
-struct FScriptDelegate {
-    UObject *Object;
-    FName    FunctionName;
-};
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];
@@ -54,111 +48,20 @@ enum eMenuState {
     MSAT_Disabled = 4
 };
 
-class UGUIController : public UObject {
-public:
-    BYTE           unk_28[0xc58];
-    UGUIComponent *FocusedControl;
-    BYTE           unk_c84[0x48];
-    INT            MouseX;
-    INT            MouseY;
-    BYTE           unk_cd4[0x48];
-    UGUIComponent *HoverControl;
-};
-
-class UGUI : public UObject {
-public:
-    virtual ~UGUI();
-
-    UGUIController *Controller;
-};
-
-class UGUIComponent : public UGUI {
-public:
-    virtual ~UGUIComponent();
-    virtual void PreDraw();
-    virtual void Draw();
-    virtual UBOOL PerformHitTest(INT MouseX, INT MouseY);
-    virtual void UpdateBounds();
-    virtual void ActualWidth();
-    virtual void ActualHeight();
-    virtual void ActualLeft();
-    virtual void ActualTop();
-    virtual void SaveCanvasState();
-    virtual void RestoreCanvasState();
-    virtual UGUIComponent *UnderCursor(FLOAT MouseX, FLOAT MouseY);
-    virtual void VirtualSlot33();
-    virtual void MousePressed();
-    virtual void MouseReleased();
-    virtual void VirtualSlot36();
-    virtual void NativeKeyType();
-    virtual void NativeKeyEvent();
-    virtual void SetDims();
-    virtual void CloneDims();
-    virtual UBOOL MouseHover();
-    virtual void Timer();
-    virtual void MyTextLength();
-
-    void execSetTimer(FFrame &Stack, RESULT_DECL);
-
-    UGUIComponent  *MenuOwner;          // 0x2c
-    BYTE            MenuState;          // 0x30
-    BYTE            unk_31[0x3];
-    FString         IniDefault;         // 0x34
-    FString         StyleName;          // 0x40
-    BYTE            unk_4c[0x10];
-    DWORD           bFlag0 : 1;         // 0x5c
-    DWORD           bFlag1 : 1;
-    DWORD           bFlag2 : 1;
-    DWORD           bVisible : 1;
-    BYTE            FocusInstead[0x4];
-    FString         Hint;               // 0x64
-    FLOAT           WinTop;             // 0x70
-    FLOAT           WinLeft;            // 0x74
-    FLOAT           WinWidth;           // 0x78
-    FLOAT           WinHeight;          // 0x7c
-    BYTE            unk_80[0x20];
-    FLOAT           Bounds[4];          // 0xa0
-    FLOAT           ClientBounds[4];    // 0xb0
-    BYTE            bPendingFocus[0x4];
-    INT             TimerIndex;         // 0xc4
-    DWORD           bTimerRepeat : 1;   // 0xc8
-    FLOAT           TimerCountdown;     // 0xcc
-    FLOAT           TimerInterval;      // 0xd0
-    BYTE            unk_d4[0x54];
-    FScriptDelegate __OnTimer__Delegate; // 0x128
-    BYTE            unk_130[0x60];
-};
-
-class UGUIMultiComponent : public UGUIComponent {
-public:
-    virtual ~UGUIMultiComponent();
-
-    TArray<UGUIComponent *> Controls;
-    BYTE                    FocusedControl[0x4];
-};
-
-class UGUIPage : public UGUIMultiComponent {
-public:
-    virtual ~UGUIPage();
-
-    BYTE                    unk_1a0[0x5c];
-    TArray<UGUIComponent *> Timers;     // 0x1fc
-};
-
 // UGUIComponent::MouseHover (RVA 0x159800, vtable slot 41; exact method name open)
-UBOOL UGUIComponent::MouseHover()
+UBOOL UGUIComponent::SpecialHit()
 {
-    if (bVisible && Controller && this != Controller->FocusedControl) {
+    if (bVisible && Controller && this != Controller->ActivePage) {
         FLOAT X = (FLOAT)Controller->MouseX;
         if (X >= Bounds[0] && X <= Bounds[2]) {
             FLOAT Y = (FLOAT)Controller->MouseY;
             if (Y >= Bounds[1] && Y <= Bounds[3]) {
-                if (Controller->HoverControl == this) {
-                    Controller->HoverControl = 0;
+                if (Controller->MoveControl == this) {
+                    Controller->MoveControl = 0;
                     return 0;
                 }
-                if (Controller->HoverControl == 0) {
-                    Controller->HoverControl = this;
+                if (Controller->MoveControl == 0) {
+                    Controller->MoveControl = this;
                     return 1;
                 }
             }
@@ -179,9 +82,9 @@ UGUIComponent *UGUIComponent::UnderCursor(FLOAT MouseX, FLOAT MouseY)
 }
 
 // UGUIComponent::Timer (RVA 0x1598d0, vtable slot 42)
-void UGUIComponent::Timer()
+void UGUIComponent::NativeInvalidate()
 {
-    ProcessDelegate(NAME_OnInvalidate, &__OnTimer__Delegate, 0);
+    ProcessDelegate(NAME_OnInvalidate, &__OnInvalidate__Delegate, 0);
 }
 
 // UGUIComponent::execSetTimer (RVA 0x1598f0)

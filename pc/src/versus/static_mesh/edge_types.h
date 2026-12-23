@@ -12,8 +12,8 @@
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
 #include "../render/projector_uv.h"
+#include "../math/down_vector.h"
 
-__declspec(dllimport) extern const FVector GDownVector;
 
 template <class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &Item)
 {
@@ -23,7 +23,8 @@ template <class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &It
     return AddItem(Item);
 }
 
-struct FStaticMeshUVStream {
+class FStaticMeshUVStream {
+public:
     BYTE unk_00[4];
     TArray<FProjectorUV> UVs;
     BYTE unk_10[0x20 - 0x10];

@@ -259,7 +259,8 @@ public:
 };
 
 // The state that the render interface saves and restores as a whole.
-struct FRenderState {
+class FRenderState {
+public:
     BYTE unk_0[0x198];
     UBOOL LightingModulate2X;           // 0x198
     BYTE unk_19c[0x51c - 0x19c];

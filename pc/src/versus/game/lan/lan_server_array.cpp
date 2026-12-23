@@ -7,11 +7,7 @@
 #include "../../core/array_free.h"
 #include "../../core/array_destroy.h"
 #include "../../core/array_remove.h"
-
-// One server a client link has heard of; game/lan/lan_links.h names its members.
-struct FLanServer {
-    BYTE unk_0[0xa8];
-};
+#include "lan_server.h"
 
 // The servers the client links of this process have found.
 TArray<FLanServer> GLanServers;

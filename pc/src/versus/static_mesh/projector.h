@@ -125,7 +125,8 @@ public:
 };
 extern UEngine *GEngine;
 
-struct FStaticMeshUVStream {
+class FStaticMeshUVStream {
+public:
     BYTE unk_00[4];
     TArray<FProjectorUV> UVs;
     BYTE unk_10[0x20 - 0x10];

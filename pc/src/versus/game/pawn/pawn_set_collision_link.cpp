@@ -10,7 +10,7 @@ enum { TRACE_AllColliding = 0x9f };
 // The octree with the members the encroachment check uses.
 class FCollisionOctree : public FCollisionOctreeA {
 public:
-    struct FOctreeNode *RootNode;
+    class FOctreeNode *RootNode;
     INT OctreeTag;
     FCheckResult *Result;
     FMemStack *ResultStack;
@@ -93,7 +93,8 @@ struct FOctreeNodeBounds {
     FLOAT HalfExtent;
 };
 extern FOctreeNodeBounds RootNodeBounds;
-struct FOctreeNode {
+class FOctreeNode {
+public:
     void ActorEncroachmentCheck(FCollisionOctree *Octree, FOctreeNodeBounds *Bounds);
 };
 template<class T> inline void Swap(T &A, T &B)

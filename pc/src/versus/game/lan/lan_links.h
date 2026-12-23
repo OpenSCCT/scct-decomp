@@ -18,6 +18,7 @@
 #include "../../ubi/ubi_globals.h"
 #include "../../object/object.h"
 #include "../../core/containers.h"
+#include "lan_server.h"
 #include "../../core/array_insert.h"
 #include "../../core/array_remove.h"
 
@@ -252,27 +253,6 @@ struct FLanServerInfo {
     INT    GamePort;
 };
 #pragma pack(pop)
-
-// One server a client link has heard of.
-struct FLanServer {
-    INT   MaxPlayers;
-    INT   NbPlayers;
-    INT   TimeLimit;
-    INT   bMatchHasBegun;
-    INT   bGamesInARowPlaying;
-    TCHAR LevelName[8];
-    TCHAR LevelPublicName[32];
-    TCHAR PlayerName[16];
-    INT   Addr;
-    INT   GamePort;
-    INT   Port;
-    INT   EngineVersion;
-    INT   PingSum;
-    INT   PingCount;
-    INT   AveragePing;
-    FLOAT LastSeenTime;
-    INT   PBEnabled;
-};
 
 struct SLANClientLink_eventEventSLANClientLink_Parms {
     BYTE EventType;

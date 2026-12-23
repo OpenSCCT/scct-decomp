@@ -361,7 +361,6 @@ struct FManager
 };
 
 extern FManager *GManager;                   // 0x10c75e94
-extern UObject *GTransientPackage;           // 0x10c925b4
 extern UGameEngine *GEngine;                 // 0x10c923c4
 
 extern UClass UClass_PrivateStaticClass;
@@ -510,7 +509,7 @@ void UEngine::InitAudio()
     if (UseSound && GIsClient && !ParseParam(appCmdLine(), L"nosound"))
     {
         UClass *AudioClass = StaticLoadClass(&UAudioSubsystem_PrivateStaticClass, 0, NAME_UNIAudio, NAME_None, NAME_UNIAudioSubsystem, 0, 1, 0);
-        Audio = ConstructObject<UAudioSubsystem>(AudioClass, GTransientPackage);
+        Audio = ConstructObject<UAudioSubsystem>(AudioClass, UObject::GetTransientPackage());
         if (!Audio->Init())
         {
             delete Audio;
@@ -545,27 +544,27 @@ void UGameEngine::Init()
     if (GIsClient)
     {
         UClass *ClientClass = StaticLoadClass(&UClient_PrivateStaticClass, 0, NAME_WinDrv, NAME_None, NAME_WindowsClient, 0, 1, 0);
-        Client = ConstructObject<UClient>(ClientClass, GTransientPackage);
+        Client = ConstructObject<UClient>(ClientClass, UObject::GetTransientPackage());
         Client->Init(this);
 
         UClass *RenDevClass = StaticLoadClass(&URenderDevice_PrivateStaticClass, 0, NAME_D3DDrv, NAME_None, NAME_D3DRenderDevice, 0, 1, 0);
-        GRenDev = ConstructObject<URenderDevice>(RenDevClass, GTransientPackage);
+        GRenDev = ConstructObject<URenderDevice>(RenDevClass, UObject::GetTransientPackage());
         GRenDev->Init();
     }
 
     UClass *Class40 = StaticLoadClass(&UMatchmakingSubsystem_PrivateStaticClass, 0, NAME_GameService, NAME_None, NAME_GameServiceSubsystem, 0, 1, 0);
-    Field40 = ConstructObject<UObject40>(Class40, GTransientPackage);
+    Field40 = ConstructObject<UObject40>(Class40, UObject::GetTransientPackage());
     Field40->Init(this);
 
     UClass *Class44 = StaticLoadClass(&UMenuManagerSubsystem_PrivateStaticClass, 0, NAME_Menus, NAME_None, NAME_MenuManager, 0, 0x40, 0);
-    Field44 = ConstructObject<UObject44>(Class44, GTransientPackage);
+    Field44 = ConstructObject<UObject44>(Class44, UObject::GetTransientPackage());
 
     GEngine = this;
 
     UClass *Class3C = StaticLoadClass(&USaveGameDevice_PrivateStaticClass, 0, NAME_WinDrv, NAME_None, NAME_PCSaveGameDevice, 0, 0, 0);
     if (Class3C)
     {
-        Field3C = ConstructObject<UObject3C>(Class3C, GTransientPackage);
+        Field3C = ConstructObject<UObject3C>(Class3C, UObject::GetTransientPackage());
         Field3C->Init(this);
     }
     else
@@ -604,7 +603,7 @@ void UGameEngine::Init()
         InitInteractionPre();
 
         UClass *IMClass = StaticLoadClass(&UInteractionMaster_PrivateStaticClass, 0, NAME_Engine, NAME_None, NAME_InteractionMaster, 0, 1, 0);
-        Client->InteractionMaster = ConstructObject<UInteractionMaster>(IMClass, GTransientPackage);
+        Client->InteractionMaster = ConstructObject<UInteractionMaster>(IMClass, UObject::GetTransientPackage());
         Client->InteractionMaster->Client = Client;
 
         UViewport *Viewport = Client->NewViewport(NAME_None);
@@ -667,7 +666,7 @@ void Driver_e7b00(void *Buf, ULevel *L, UViewport **V, INT Count, const FURL *U,
     Escape(&GMalloc);
     Escape(&GManager);
     Escape(&GIsClient);
-    Escape(&GTransientPackage);
+    Escape(&UObject::GObjTransientPkg);
     Escape(&GError);
     Escape(&GEngine);
     Escape(&GMagmaInteraction);

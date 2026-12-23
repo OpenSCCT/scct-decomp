@@ -2588,7 +2588,7 @@ public:
 
     BYTE   unk_2f8[0x460 - 0x2f8];
     INT    MaxTraceDistance;
-    struct FProjectorRenderInfo *RenderInfo;
+    class FProjectorRenderInfo *RenderInfo;
     UTexture  *GradientTexture;
     UMaterial *ProjTexture;
     FName  ProjectTag;

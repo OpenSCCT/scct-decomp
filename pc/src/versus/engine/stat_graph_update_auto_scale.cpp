@@ -84,7 +84,6 @@ template<class T, class U> inline T Lerp(const T &A, const T &B, const U &Alpha)
     return A + (B - A) * Alpha;
 }
 
-extern FVector *GHSVWhite;
 
 // 0x109f22d0: outside this item, defined so the link gives it its retail convention.
 __declspec(noinline) FPlane FGetHSV(BYTE H, BYTE S, BYTE V)
@@ -97,7 +96,7 @@ __declspec(noinline) FPlane FGetHSV(BYTE H, BYTE S, BYTE V)
     FVector Hue = (FH < 86.f) ? FVector((85.f - FH) * (1.f / 85.f), FH * (1.f / 85.f), 0.f)
                 : (FH < 171.f) ? FVector(0.f, (170.f - FH) * (1.f / 85.f), (FH - 85.f) * (1.f / 85.f))
                 : FVector((FH - 170.f) * (1.f / 85.f), 0.f, (255.f - FH) * (1.f / 84.f));
-    return FPlane(Lerp(Hue, *GHSVWhite, FS * (1.f / 255.f)) * Brightness, 1.f);
+    return FPlane(Lerp(Hue, *GMath_One.Vector, FS * (1.f / 255.f)) * Brightness, 1.f);
 }
 
 // 0x109f8870: outside this item, defined so the link gives it its retail convention.
@@ -221,7 +220,7 @@ void Driver_134940(FStatGraph *G, FString S, FColor C)
 void Driver_1349d0(FStatGraph *G, FString S, FLOAT D, UBOOL B)
 {
     Escape(&GCRCTable);
-    Escape(&GHSVWhite);
+    Escape((void *)&GMath_One);
     G->AddDataPoint(S, D, B);
 }
 void Driver_134b80(FStatGraph *G)

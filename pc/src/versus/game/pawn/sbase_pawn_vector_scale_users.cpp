@@ -3,7 +3,7 @@
 //
 // Compiled without /GL. Retail has such callers too: one holds the function to the ordinary
 // convention when everything else is generated at link time.
-#define VERSUS_VECTOR_SCALE_CALLED
+#define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
 #include "../objects/ledge_types.h"
 
 void UseVectorScale(FVector &Out, FLOAT Scale, const FVector &V)

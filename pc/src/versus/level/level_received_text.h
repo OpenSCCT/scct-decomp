@@ -42,19 +42,7 @@ class UNetDriver;
 class UNetConnection;
 class ULevel;
 
-// A loop over the items of an array. The compiled code shows the object: the array's address is
-// read once, the item's address is worked out from the index on every pass. Names are ours.
-template <class T> class TArrayIterator {
-public:
-    TArrayIterator(TArray<T> &InArray) : Array(InArray), Index(0) {}
-    bool IsValid() const { return Index < Array.Num(); }
-    void Next() { Index++; }
-    T *operator->() const { return &Array(Index); }
-
-private:
-    TArray<T> &Array;
-    INT        Index;
-};
+#include "../core/array_iterator.h"
 
 UBOOL GuidsEqual(const FGuid &First, const FGuid &Second);      // name recorded with 0xf8810
 

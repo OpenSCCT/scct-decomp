@@ -67,23 +67,8 @@ ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);
 
 #include "terminal.h"
 
-extern UObject *GTransientPackage;
-class UWindowManager : public USubsystem {
-public:
-    UWindowManager();
-    void *operator new(unsigned int, UObject *Outer = GTransientPackage,
-                       FName Name = NAME_None, DWORD Flags = 0)
-    {
-        return StaticAllocateObject(&PrivateStaticClass, Outer, Name, Flags);
-    }
-    virtual ~UWindowManager();
-    virtual void Destroy();
-    virtual void Serialize(FArchive &Ar);
-    virtual void Tick(FLOAT DeltaTime);
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-};
-extern TArray<UObject *> GObjRoot;
+#include "manager.h"
+
 const TCHAR *appPackage();
 INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
 typedef BOOL (__stdcall *SpecialFolderPathProc)(HWND Owner, LPWSTR Path, INT Folder, BOOL Create);

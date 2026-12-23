@@ -9,14 +9,13 @@ public:
     BYTE unk_28[0x104 - 0x28];
     void (*ClassConstructor)(void *);
 };
-extern UObject *GTransientPackage;
 
 // ConstructObject: a new object of the class, constructed in place.
 __declspec(noinline) UObject *ConstructObject(UClass *Class, UObject *Outer, FName Name,
     DWORD SetFlags)
 {
     if (Outer == (UObject *)-1)
-        Outer = GTransientPackage;
+        Outer = UObject::GetTransientPackage();
     UObject *Result = UObject::StaticAllocateObject(Class, Outer, Name, SetFlags, 0, GError, 0, 0);
     if (Result)
         (*Class->ClassConstructor)(Result);

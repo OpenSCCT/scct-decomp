@@ -41,78 +41,7 @@ public:
 };
 
 #include "../canvas/canvas.h"
-
-class UGUIStyles
-{
-public:
-    BYTE unk_00[0x70];
-    FColor ImgColors[5]; // 0x70
-};
-
-class UGUIComponent
-{
-public:
-    virtual ~UGUIComponent();
-    virtual void VirtualSlot01(); virtual void VirtualSlot02(); virtual void VirtualSlot03();
-    virtual void VirtualSlot04(); virtual void VirtualSlot05(); virtual void VirtualSlot06();
-    virtual void VirtualSlot07(); virtual void VirtualSlot08(); virtual void VirtualSlot09();
-    virtual void VirtualSlot10(); virtual void VirtualSlot11(); virtual void VirtualSlot12();
-    virtual void VirtualSlot13(); virtual void VirtualSlot14(); virtual void VirtualSlot15();
-    virtual void VirtualSlot16(); virtual void VirtualSlot17(); virtual void VirtualSlot18();
-    virtual void VirtualSlot19(); virtual void VirtualSlot20(); virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void Draw(UCanvas *Canvas); // slot 23 (0x5c)
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual FLOAT ActualWidth();        // slot 26 (0x68)
-    virtual FLOAT ActualHeight();       // slot 27 (0x6c)
-    virtual FLOAT ActualLeft();         // slot 28 (0x70)
-    virtual FLOAT ActualTop();          // slot 29 (0x74)
-
-    BYTE unk_04[0x2c];
-    BYTE MenuState;           // 0x30
-    BYTE unk_31[0x2b];
-    BITFIELD bUnk5c_0 : 1;    // 0x5c bit 0
-    BITFIELD bUnk5c_1 : 1;    // 0x5c bit 1
-    BITFIELD bUnk5c_2 : 1;    // 0x5c bit 2
-    BITFIELD bVisible : 1;    // 0x5c bit 3 (0x08)
-    BYTE unk_60[0x3c];
-    UGUIStyles *Style;        // 0x9c
-    FLOAT Bounds[4];          // 0xa0
-    FLOAT ClientBounds[4];    // 0xb0
-    BYTE unk_c0[0xd0];
-};
-
-class UGUIButton : public UGUIComponent
-{
-public:
-    virtual void Draw(UCanvas *Canvas);
-
-    BYTE unk_190[0x20];
-};
-
-class UGUIGFXButton : public UGUIButton
-{
-public:
-    UMaterial *Graphic;       // 0x1b0
-    BYTE Position;            // 0x1b4
-    INT ImageX;               // 0x1b8
-    INT ImageY;               // 0x1bc
-    INT ImageXL;              // 0x1c0
-    INT ImageYL;              // 0x1c4
-    BITFIELD bCheckBox : 1;   // 0x1c8 bit 0 (0x01)
-    BITFIELD bUnk1c8_1 : 1;   // 0x1c8 bit 1 (0x02)
-    BITFIELD bClientBound : 1;// 0x1c8 bit 2 (0x04)
-    BITFIELD bChecked : 1;    // 0x1c8 bit 3 (0x08)
-};
-
-class UGUIHorzScrollButton : public UGUIGFXButton
-{
-public:
-    virtual void Draw(UCanvas *Canvas);
-
-    BITFIELD LeftButton : 1;  // 0x1cc bit 0 (0x01)
-};
+#include "gui_controls.h"
 
 // UGUIHorzScrollButton::Draw (RVA 0x15c0c0)
 void UGUIHorzScrollButton::Draw(UCanvas *Canvas)
@@ -129,10 +58,10 @@ void UGUIHorzScrollButton::Draw(UCanvas *Canvas)
         return;
 
     FLOAT MatW, MatH;
-    if (ImageXL && ImageYL)
+    if (TexWidth && TexHeight)
     {
-        MatW = (FLOAT)ImageXL;
-        MatH = (FLOAT)ImageYL;
+        MatW = (FLOAT)TexWidth;
+        MatH = (FLOAT)TexHeight;
     }
     else
     {
@@ -165,10 +94,10 @@ void UGUIHorzScrollButton::Draw(UCanvas *Canvas)
     {
         if (LeftButton)
             Canvas->DrawTile(Graphic, L + (W - XL) * 0.5f, T + (H - YL) * 0.5f, XL, YL,
-                             (FLOAT)ImageX, (FLOAT)ImageY, MatW, MatH, 0.0f, Canvas->DrawColor);
+                             (FLOAT)TexLeft, (FLOAT)TexTop, MatW, MatH, 0.0f, Canvas->DrawColor);
         else
             Canvas->DrawTile(Graphic, L + (W - XL) * 0.5f, T + (H - YL) * 0.5f, XL, YL,
-                             MatW - (FLOAT)ImageX, (FLOAT)ImageY, -MatW, MatH, 0.0f,
+                             MatW - (FLOAT)TexLeft, (FLOAT)TexTop, -MatW, MatH, 0.0f,
                              Canvas->DrawColor);
     }
     else if (Position == ICP_Stretched)

@@ -1,4 +1,4 @@
-// slan_server_link_destructor.cpp -- the SLANServerLink destructor of the Versus executable
+// slan_server_link_destructor.cpp -- ASLANServerLink's destructor
 #include "../../build.h"
 #include "slan_server_link.h"
 #include "../../core/memory_operators.h"

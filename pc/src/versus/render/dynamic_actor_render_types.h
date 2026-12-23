@@ -28,7 +28,7 @@ typedef TList<FDynamicLight *> FDynamicLightList;
 typedef TList<FProjectorRenderInfo *> FProjectorList;
 struct FDynamicActor;
 class FSceneNode;
-struct FLevelSceneNode;
+class FLevelSceneNode;
 
 class UClass : public UObject {
 public:
@@ -344,7 +344,8 @@ public:
     virtual UBOOL unk_v2c(AActor *Actor);
 };
 
-struct FLevelSceneNode : public FSceneNode {
+class FLevelSceneNode : public FSceneNode {
+public:
 };
 
 void *operator new(unsigned int Size, FMemStack &Mem, INT Count, INT Align);

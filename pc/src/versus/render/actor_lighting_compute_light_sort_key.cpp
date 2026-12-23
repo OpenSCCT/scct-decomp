@@ -47,8 +47,9 @@ public:
 
 struct FDynamicActor;
 
-struct FDynamicLight
+class FDynamicLight
 {
+public:
     AActor *Actor;                  // 0x00
     BYTE unk_04[0x14];
     FVector Position;               // 0x18

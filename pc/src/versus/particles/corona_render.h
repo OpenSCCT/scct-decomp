@@ -16,6 +16,7 @@
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
 #include "../core/array_pop.h"
+#include "../math/core_math.h"
 
 typedef unsigned int size_t;
 typedef unsigned __int64 QWORD;
@@ -33,7 +34,6 @@ template <class T> inline T Clamp(const T X, const T Low, const T High)
 {
     return X < Low ? Low : X < High ? X : High;
 }
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt((double)Value); }
 inline FLOAT appFabs(FLOAT Value) { return (FLOAT)fabs(Value); }
 inline FLOAT Abs(FLOAT Value) { return appFabs(Value); }
 
@@ -42,80 +42,18 @@ template <class T, class U> inline T Lerp(const T &A, const T &B, const U Alpha)
     return A + (B - A) * Alpha;
 }
 
-struct FCoords;
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
+inline UBOOL FVector::Normalize()
+{
+    FLOAT SquareSum = SizeSquared();
+    if (SquareSum >= SMALL_NUMBER) {
+        FLOAT Scale = 1.f / appSqrt(SquareSum);
+        *this *= Scale;
+        return 1;
     }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator*=(FLOAT Scale)
-    {
-        X *= Scale;
-        Y *= Scale;
-        Z *= Scale;
-        return *this;
-    }
-    FLOAT Size() const { return appSqrt(X * X + (Y * Y + Z * Z)); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    UBOOL Normalize()
-    {
-        FLOAT SquareSum = SizeSquared();
-        if (SquareSum >= SMALL_NUMBER) {
-            FLOAT Scale = 1.f / appSqrt(SquareSum);
-            *this *= Scale;
-            return 1;
-        }
-        return 0;
-    }
-    FVector RotateAngleAxis(const INT Angle, const FVector &Axis) const; // 0x40ba0
-    FVector TransformVectorBy(const FCoords &Coords) const;
-};
+    return 0;
+}
 
-extern const FVector *GMath_UnitX;
-extern const FVector *GMath_UnitY;
-extern const FVector *GMath_Zero;
 extern FVector *GHSVWhite;
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane operator*=(FLOAT Scale)
-    {
-        X *= Scale;
-        Y *= Scale;
-        Z *= Scale;
-        W *= Scale;
-        return *this;
-    }
-};
-
-struct FSphere : public FPlane {
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FCoords {
-    FVector Origin, XAxis, YAxis, ZAxis;
-
-    FCoords() {}
-    FCoords operator*(const FRotator &Rot) const; // 0x40f40
-};
 
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
@@ -126,30 +64,7 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     return Temp;
 }
 
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FPlane TransformFPlane(const FPlane &P) const; // 0x4fe60
-    FVector TransformFVector(const FVector &V) const
-    {
-        return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.f));
-    }
-};
 extern FMatrix GIdentityMatrix;
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(DWORD InColor) { DWColor() = InColor; }
-    FColor(const FPlane &P); // 0xf8870
-    DWORD &DWColor() { return *(DWORD *)this; }
-};
 
 class UClass;
 class FOutputDevice;

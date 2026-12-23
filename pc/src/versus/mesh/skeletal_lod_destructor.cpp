@@ -34,8 +34,7 @@ public:
     TArray<FElement_20> Vertices;
 };
 
-class FStaticLODModel {
-public:
+struct FStaticLODModel {
     ~FStaticLODModel();
 
     TArray<FElement_4> unk_0;

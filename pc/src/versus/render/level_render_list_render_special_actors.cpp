@@ -33,8 +33,9 @@ struct UViewport_13bc40
     INT Field154;                                 // 0x154
 };
 
-struct FSceneNode
+class FSceneNode
 {
+public:
     BYTE unk_0[0x04];
     UViewport_13bc40 *Viewport;                   // 0x04
     BYTE unk_8[0x04];

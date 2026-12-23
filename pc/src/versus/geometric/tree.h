@@ -6,7 +6,6 @@
 #ifndef VERSUS_GEOMETRIC_TREE_H
 #define VERSUS_GEOMETRIC_TREE_H
 
-#define GEOMETRIC_ELEMENT_FROM_POINTS
 #include "element.h"
 #include "../core/memory_allocator.h"
 

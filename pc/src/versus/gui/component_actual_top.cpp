@@ -6,6 +6,7 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../engine/interactions.h"
+#include "gui_core.h"
 
 struct FGuid;
 
@@ -24,40 +25,6 @@ class UClient : public UObject
 public:
     UEngine *Engine;
     TArray<UViewport *> Viewports;
-};
-
-class UGUIController : public UInteraction
-{
-public:
-};
-
-class UGUI : public UObject
-{
-public:
-    UGUIController *Controller;
-};
-
-class UGUIComponent : public UGUI
-{
-public:
-    virtual void PreDraw();
-    virtual void Draw();
-    virtual void PerformHitTest();
-    virtual void UpdateBounds();
-    virtual FLOAT ActualWidth();
-    virtual FLOAT ActualHeight();
-    virtual FLOAT ActualLeft();
-    virtual FLOAT ActualTop();
-
-    UGUIComponent *MenuOwner;
-    BYTE unk_30[0x2c];
-    BITFIELD bBoundToParent : 1;
-    BITFIELD bScaleToParent : 1;
-    BYTE unk_60[0x10];
-    FLOAT WinTop;
-    FLOAT WinLeft;
-    FLOAT WinWidth;
-    FLOAT WinHeight;
 };
 
 // UGUIComponent::ActualTop -- returns the component's top coordinate in viewport pixels.

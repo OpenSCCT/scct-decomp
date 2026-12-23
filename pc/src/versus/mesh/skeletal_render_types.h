@@ -14,6 +14,7 @@
 #include "../core/containers.h"
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
+#include "../math/core_math.h"
 
 typedef __int64 SQWORD;
 typedef unsigned __int64 QWORD;
@@ -22,60 +23,6 @@ extern "C" int __cdecl abs(int);
 #pragma intrinsic(abs)
 
 template <class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator-(const FVector &V) const;              // 0x405d0
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-struct FSphere : public FPlane {
-    FSphere() {}
-    FSphere(const FVector &Center, FLOAT Radius) : FPlane(Center, Radius) {}
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
-    {
-        M[0][0] = InX.X; M[0][1] = InX.Y; M[0][2] = InX.Z; M[0][3] = InX.W;
-        M[1][0] = InY.X; M[1][1] = InY.Y; M[1][2] = InY.Z; M[1][3] = InY.W;
-        M[2][0] = InZ.X; M[2][1] = InZ.Y; M[2][2] = InZ.Z; M[2][3] = InZ.W;
-        M[3][0] = InW.X; M[3][1] = InW.Y; M[3][2] = InW.Z; M[3][3] = InW.W;
-    }
-    FMatrix operator*(const FMatrix &Other) const;          // 0x7b110
-    FPlane TransformFPlane(const FPlane &P) const;          // 0x4fe60
-    FVector TransformFVector(const FVector &V) const;       // 0x4ff40
-};
-
-struct FCoords {
-    FVector Origin, XAxis, YAxis, ZAxis;
-};
-
-struct FColor {
-    BYTE R, G, B, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA) : R(InR), G(InG), B(InB), A(InA) {}
-};
-
-extern const FVector &GMath_Zero;
 
 template<class T> inline void TArray<T>::Remove(INT Index, INT Count) { FArray::Remove(Index, Count, sizeof(T)); }
 
@@ -150,7 +97,7 @@ public:
 
 class FRenderInterface;
 class FLevelSceneNode;
-struct FDynamicLight;
+class FDynamicLight;
 
 class FRenderInterfaceTarget {
 public:
@@ -401,8 +348,7 @@ struct FMeshMaterial {
 };
 
 // One level of detail: 0x110 bytes.
-class FStaticLODModel {
-public:
+struct FStaticLODModel {
     BYTE unk_0[0x18];
     INT NumVertices;                                        // 0x18
     TArray<FSkelMeshSection> SmoothSections;                // 0x1c

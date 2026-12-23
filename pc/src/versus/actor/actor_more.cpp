@@ -25,8 +25,9 @@ struct FActorStateRecord
     DWORD   D8C;        // 0x8c
 };
 
-struct ULevel
+class ULevel
 {
+public:
     BYTE  unk_0[0x3a48];
     void *Obj3A48;
 };

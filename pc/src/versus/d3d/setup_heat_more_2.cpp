@@ -41,8 +41,9 @@ struct FD3DRenderState
     FUnnamedMaterialState_75ce0 *MaterialState; // +0x534
 };
 
-struct FD3DTexture
+class FD3DTexture
 {
+public:
     BYTE unk_0[0x30];
     INT Flag30;                             // +0x30
 };
@@ -90,16 +91,18 @@ public:
     INT Time1;                              // +0x134
 };
 
-struct UD3DRenderDevice
+class UD3DRenderDevice
 {
+public:
     BYTE unk_0[0x4658];
     INT DefaultAddressMode;                 // +0x4658
     BYTE unk_465c[0x46a4 - 0x465c];
     IDirect3DDevice8 *Direct3DDevice8;      // +0x46a4
 };
 
-struct FD3DRenderInterface
+class FD3DRenderInterface
 {
+public:
     BYTE unk_0[0x108];
     UD3DRenderDevice *RenderDevice;         // +0x108
     UViewport *Viewport;                    // +0x10c

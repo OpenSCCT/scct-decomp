@@ -80,7 +80,8 @@ public:
 };
 
 // Elements with a destructor of their own.
-struct FStaticMeshUVStream {
+class FStaticMeshUVStream {
+public:
     ~FStaticMeshUVStream();                                 // 0xcd430
     BYTE unk_0[0x20];
 };

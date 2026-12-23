@@ -4,12 +4,11 @@
 #include "../core/memory_allocator.h"
 #include "../core/containers.h"
 #include "../core/array_empty_all.h"
+#include "../math/core_math.h"
 
 // FAKEMATCH: the original indexes the arrays themselves. The bytes need one more inline call between
 // the source and the element here.
 template<class T> inline T &ItemAt(TArray<T> &Array, INT Index) { return Array(Index); }
-
-extern const FVector &GMath_Zero;                           // a member of GMath, 0x10ccacc0
 
 // 0x50d30, a function of its own that retail expands here. The brackets in the last line are
 // inferred from the operand order of the expanded copies.
@@ -18,7 +17,7 @@ inline FVector FVector::SafeNormal() const
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
         return GMath_Zero;
-    FLOAT Scale = 1.f / appSqrt(SquareSum);
+    FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector((X * Scale), (Y * Scale), (Z * Scale));
 }
 

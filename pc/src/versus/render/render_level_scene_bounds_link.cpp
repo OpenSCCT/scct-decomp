@@ -2,7 +2,7 @@
 //
 // Never a unit. The defines keep its types apart from those of render/render_level_scene.h.
 class FVector;
-class FDynamicActor;
+struct FDynamicActor;
 #define UnnamedBounds_138fb0 FDynamicActor
 #define CompareBounds_138fb0 CompareBounds
 

@@ -35,7 +35,8 @@ __declspec(noinline) FFieldNetCacheMap::FFieldNetCacheMap() : Hash(0), HashCount
 }
 
 // The numbered fields of a class; those of its super class come first.
-struct FClassNetCache {
+class FClassNetCache {
+public:
     _WORD FieldsBase;
     FClassNetCache *Super;
     UClass *Class;

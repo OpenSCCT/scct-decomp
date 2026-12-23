@@ -2,13 +2,15 @@
 //
 // Compiled with /GL: the link knows what each does to its arguments, and gives the ones that only
 // such code calls a register convention of their own.
-#define VERSUS_VECTOR_CALLS
-#include "ledge_types.h"
+#define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_DIVIDE_BY_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_PLUS_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SIZE_SQUARED_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
+#include "../../math/core_math.h"
 
-inline FLOAT appSqrt(FLOAT Value)
-{
-    return (FLOAT)sqrt(Value);
-}
+#include "ledge_types.h"
 
 // FVector::Size
 __declspec(noinline) FLOAT FVector::Size() const

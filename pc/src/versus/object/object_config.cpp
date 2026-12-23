@@ -11,7 +11,6 @@
 
 class UClass;
 class FOutputDevice;
-extern UObject *GObjTransientPkg;
 enum { CLASS_Localized = 0x20 };
 
 class UStruct : public UField {
@@ -33,7 +32,7 @@ public:
 
 inline UObject *ConstructObject(UClass *Class, UObject *Outer, FName Name, DWORD Flags) {
     if (Outer == (UObject *)-1)
-        Outer = GObjTransientPkg;
+        Outer = UObject::GObjTransientPkg;
     UObject *Result = UObject::StaticAllocateObject(Class, Outer, Name, Flags, 0, GError, 0, 0);
     if (Result)
         Class->ClassConstructor(Result);

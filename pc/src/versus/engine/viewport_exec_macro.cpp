@@ -35,7 +35,6 @@ class ULevel;
 class FFeedbackContext;
 class AActor { public: BYTE unk_0[0x1a4]; ULevel* XLevel; };
 
-extern UObject* GObjTransientPkg;                      // UObject::GObjTransientPkg, 0x10c925b4
 
 class UFactory;
 class UPackage;
@@ -43,7 +42,6 @@ class UPackage;
 UObject* StaticImportObject(ULevel* InLevel, UClass* Class, UObject* InOuter, FName Name, DWORD Flags,
                             const TCHAR* Filename, UObject* Context, UFactory* Factory,
                             const TCHAR* Parms, FFeedbackContext* Warn);
-inline UObject* GetTransientPackage() { return GObjTransientPkg; }
 template<class T> inline T* ImportObject(ULevel* InLevel, UObject* Outer, FName Name, DWORD Flags,
                                          const TCHAR* Filename, UObject* Context = 0,
                                          FFeedbackContext* Warn = GWarn)
@@ -62,7 +60,7 @@ public:
 
 void UViewport::ExecMacro(const TCHAR* Filename, FOutputDevice& Ar)
 {
-    UTextBuffer* Text = ImportObject<UTextBuffer>(Actor->XLevel, GetTransientPackage(), NAME_None, 0, Filename);
+    UTextBuffer* Text = ImportObject<UTextBuffer>(Actor->XLevel, UObject::GetTransientPackage(), NAME_None, 0, Filename);
     if (Text)
     {
         ((UObjectArray&)GObjRoot).AddItem(Text);
@@ -151,7 +149,7 @@ __declspec(noinline) UBOOL ParseToken(const TCHAR *&Str, TCHAR *Result, INT MaxL
 // Scaffolding: the EXEC branch of UViewport::Exec (0x10b3b0), the retail caller.
 UBOOL Driver_10bb40(UViewport* V, const TCHAR* Cmd, FOutputDevice* Ar)
 {
-    Escape(&GWarn); Escape(&UObject::GObjRoot); Escape(&GObjTransientPkg); Escape(&GMalloc);
+    Escape(&GWarn); Escape(&UObject::GObjRoot); Escape(&UObject::GObjTransientPkg); Escape(&GMalloc);
     TCHAR Filename[1024];
     if (ParseToken(Cmd, Filename, 1024, 0))
         V->ExecMacro(Filename, *Ar);

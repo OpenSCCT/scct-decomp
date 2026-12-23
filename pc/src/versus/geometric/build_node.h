@@ -19,23 +19,7 @@
 inline void *__cdecl operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 inline void __cdecl operator delete(void *Data) { GMalloc->Free(Data); }
 
-// Walks an array from its first item to its last. The compiled code shows the object: the index
-// and the array's address lie together in the frame. An item's address is worked out from the
-// index on every pass.
-template<class T> class TArrayIterator {
-public:
-    TArray<T> &Array;
-    INT Index;
-
-    TArrayIterator(TArray<T> &InArray) : Array(InArray), Index(0) {}
-    void operator++() { Index++; }
-    operator UBOOL() const { return Index < Array.Num(); }
-    T &operator*() const { return Array(Index); }
-    T *operator->() const { return &Array(Index); }
-    UBOOL IsLast() const { return Index == Array.Num() - 1; }
-    // The item after this one, or the first item after the last.
-    T &GetNext() const { return Array(Index < Array.Num() - 1 ? Index + 1 : 0); }
-};
+#include "../core/array_iterator.h"
 
 #include "geometric_base.h"
 #include "ledge.h"

@@ -87,8 +87,7 @@ public:
     FLOAT    CurrentTickRate;               // +0xa8
 };
 
-class UWindowManager : public USubsystem {
-};
+#include "../window/manager.h"
 
 DOUBLE appSeconds();
 

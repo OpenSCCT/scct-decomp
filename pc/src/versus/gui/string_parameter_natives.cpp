@@ -6,15 +6,11 @@
 #include "../script/script_frame.h"
 #include "../engine/interaction.h"
 #include "../engine/interactions.h"
+#include "gui_core.h"
 
 // GUI.GUIController. Only the natives defined here are declared; the members are declared
 // in gui/controller_types.h. The linker folded identical natives of other classes
 // into these two addresses.
-class UGUIController : public UBaseGUIController {
-public:
-    void execUpdateDedicatedServerTitle(FFrame &Stack, void *const Result);
-    void execLaunchNewImage(FFrame &Stack, void *const Result);
-};
 
 // UGUIController::execUpdateDedicatedServerTitle
 // Reads one string parameter and ignores it.

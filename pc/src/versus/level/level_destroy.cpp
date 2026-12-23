@@ -11,12 +11,13 @@
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 
 class ULevel;
-struct FProjectorPrimitive;
+class FProjectorPrimitive;
 
 // Reference-counted projector render info (UnProjector.cpp).
 struct ALevelInfo_Stub { BYTE unk_0[0x3b0]; FLOAT TimeSeconds; };
 struct AProjector_Stub { BYTE unk_0[0x1a0]; ALevelInfo_Stub *Level; };
-struct FProjectorRenderInfo {
+class FProjectorRenderInfo {
+public:
     AProjector_Stub *Projector;
     INT ReferenceCount;
     DWORD Field_08;
@@ -30,13 +31,15 @@ struct FProjectorRenderInfo {
 };
 
 // Octree node (0x10 bytes) released recursively by retail 0x118440 / 0x1183c0.
-struct FOctreeNode {
+class FOctreeNode {
+public:
     TArray<void *> Items;
     FOctreeNode *Children;
     void RemoveAllActors(void *Tree);   // 0x118440
     ~FOctreeNode();                     // 0x1183c0
 };
-struct FCollisionOctree {
+class FCollisionOctree {
+public:
     FOctreeNode *RootNode;
     ~FCollisionOctree()
     {
@@ -104,7 +107,7 @@ void ULevel::Destroy()
 // the projector detach helper (retail 0xc9830, UnProjector.cpp) so the linker
 // gives it its register convention (render info in EBX, bClear in EAX).
 void RemoveItem(void *Array, INT Index, INT Count, INT ElementSize);
-struct FProjectorPrimitive { FProjectorRenderInfo *Info; ~FProjectorPrimitive(); };
+class FProjectorPrimitive { public: FProjectorRenderInfo *Info; ~FProjectorPrimitive(); };
 void RemoveFromSet(void *Set, FProjectorRenderInfo **Key);
 __declspec(noinline) void __stdcall DetachProjector(FProjectorRenderInfo *Info, ULevel *Level, UBOOL bClear, UBOOL bStatic)
 {

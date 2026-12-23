@@ -3,6 +3,10 @@
 // Never a unit of its own. Link-time code generation passes these functions their arguments in
 // registers. The bodies are as large as their register use requires; noinline stands for the
 // callers this link does not have.
+#define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
+#define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
+#include "../math/core_math.h"
+
 #include "skeletal_render_types.h"
 #include "../engine/engine_globals.h"
 

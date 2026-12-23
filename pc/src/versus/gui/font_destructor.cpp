@@ -5,26 +5,9 @@
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
 #include "../core/string_no_init.h"
-
-// The base of UGUIFont.
-class UGUI : public UObject {
-public:
-    virtual ~UGUI();
-    BYTE unk_28[0x4];
-};
+#include "gui_core.h"
 
 class UFont;
-
-class UGUIFont : public UGUI {
-public:
-    virtual ~UGUIFont();
-
-    FStringNoInit         KeyName;
-    DWORD                 bFixedSize : 1;
-    TArrayNoInit<FName>   FontArrayNames;
-    TArrayNoInit<UFont *> FontArrayFonts;
-    FName                 FontPackage;
-};
 
 // UGUIFont::~UGUIFont
 UGUIFont::~UGUIFont()

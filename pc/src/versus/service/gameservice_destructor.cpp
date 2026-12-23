@@ -5,6 +5,7 @@
 // is known by its offset only. Of the element types only the size and the destructor matter here.
 #include "../core/member_array_types.h"
 #include "../core/memory_operators.h"
+#include "gameservice_result.h"
 
 struct FGameServiceAccount {
     FString Name;
@@ -12,7 +13,6 @@ struct FGameServiceAccount {
     _WORD   Flags;
 };
 struct FGameServiceMatch { BYTE unk_0[0x414]; };
-struct FGameServiceResult { BYTE unk_0[0x44]; };
 
 #include "matchmaking_subsystem.h"
 #include "../object/object_destroy.h"

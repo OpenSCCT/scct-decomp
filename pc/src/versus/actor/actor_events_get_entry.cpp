@@ -39,7 +39,7 @@ inline FCoords FCoords::operator/(const FVector &Point) const { return FCoords(*
 inline FCoords FCoords::operator*(const FRotator &Rot) const { return FCoords(*this) *= Rot; }
 
 
-struct UFunction;
+class UFunction;
 #pragma pack(push, 4)
 struct FStateFrame
 {
@@ -56,8 +56,9 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
         || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
 }
 #pragma pack(pop)
-struct AActor : UObject
+class AActor : public UObject
 {
+public:
     BYTE unk_28[0x80 - 0x28];
     FVector Location;          // 0x80
     unsigned char unk_8c[0x54];

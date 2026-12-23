@@ -3,14 +3,7 @@
 
 struct FActorStateRecord;
 
-extern const FVector &GMath_UnitZ;
-
 inline INT appTrunc(FLOAT F) { return (INT)F; }
-
-inline UBOOL operator!=(const FVector &A, const FVector &B)
-{
-    return A.X != B.X || A.Y != B.Y || A.Z != B.Z;
-}
 
 // Engine.Actor: 0x2f8 bytes. SaveState and RestoreState are invented names.
 class AActor : public UObject {

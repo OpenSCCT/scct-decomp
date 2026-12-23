@@ -11,8 +11,9 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
     return X < Min ? Min : X < Max ? X : Max;
 }
 
-struct ULevel
+class ULevel
 {
+public:
     BYTE  unk_0[0x3a48];
     void *Hash;         // 0x3a48
 };

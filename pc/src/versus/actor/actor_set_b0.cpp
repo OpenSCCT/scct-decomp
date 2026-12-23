@@ -21,8 +21,9 @@ public:
 // object on the stack, which __stdcall imitates here.
 void __stdcall FCollisionHash_RemoveActor(FCollisionHash *Hash, AActor *Actor);
 
-struct ULevel
+class ULevel
 {
+public:
     BYTE unk_0[0x3a48];
     FCollisionHash *Hash;               // 0x3a48
 };

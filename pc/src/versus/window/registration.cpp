@@ -101,5 +101,5 @@ void UWindowManager::InternalConstructor(void *Storage)
 void InitWindowing()
 {
     GWindowManager = new UWindowManager;
-    GObjRoot.AddItem(GWindowManager);
+    UObject::GObjRoot.AddItem(GWindowManager);
 }

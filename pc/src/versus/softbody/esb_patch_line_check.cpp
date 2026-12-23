@@ -1,26 +1,7 @@
 // esb_patch_line_check.cpp -- a line against the triangles of a soft body patch
 #include "../math/engine_math.h"
 #include "../core/containers.h"
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-    FPlane TransformFPlane(const FPlane &Plane) const;      // 0x4fe60
-    FVector TransformFVector(const FVector &Point) const
-    {
-        return TransformFPlane(FPlane(Point.X, Point.Y, Point.Z, 1.f));
-    }
-    FPlane TransformNormal(const FVector &Normal) const
-    {
-        return TransformFPlane(FPlane(Normal.X, Normal.Y, Normal.Z, 0.f));
-    }
-};
-
-struct FBox {
-    FVector Min;
-    FVector Max;
-};
+#include "../math/core_math.h"
 
 class AActor {
 public:
@@ -98,7 +79,7 @@ UBOOL UESBPatch::LineCheck(FCheckResult &Result, AActor *Owner, const FVector &E
     FVector LocalEnd = WorldToLocal.TransformFVector(End);
     FVector Direction = LocalEnd - LocalStart;
     // The parentheses decide where the compiler schedules the first division below.
-    FLOAT Length = (Direction.Size());
+    FLOAT Length = Direction.Size();
     FVector Normal = Direction.SafeNormal();
     FVector OneOverDirection(1.f / Direction.X, 1.f / Direction.Y, 1.f / Direction.Z);
     if (!FLineBoxIntersection(BoundingBox, LocalStart, LocalEnd, Direction, OneOverDirection))

@@ -8,7 +8,8 @@
 
 // Hands the skinned vertices of an instance to the renderer (mesh/skeletal_render_types.h). The
 // compiler writes its destructor.
-struct FSkinVertexStream {
+class FSkinVertexStream {
+public:
     BYTE unk_0[0x20];
     TArray<FElement_20> unk_20;
 };

@@ -1,6 +1,10 @@
 // line_check.cpp -- zero-extent line check against a static mesh's collision tree
 // (Versus 0x148090).
 
+#define VERSUS_MATRIX_TRANSFORM_NORMAL_CALLED   // retail calls the copy out of line
+#define VERSUS_PLANE_POINT_NORMAL_CALLED   // defined below, with PlaneCheck
+#include "../math/core_math.h"
+
 #include "../static_mesh/collision_checks.h"
 
 // FAKEMATCH: something the original FPlane(Base, Normal) constructor expands inline reaches a function
@@ -24,7 +28,8 @@ inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
 // first triangle the line crosses.
 UBOOL FStaticMeshLineCheck::CheckNode(INT NodeIndex, const FBox *Box)
 {
-    FBox NodeBox(0);
+    FBox NodeBox;
+    MakeEmpty(NodeBox);
 
     while (NodeIndex != INDEX_NONE)
     {

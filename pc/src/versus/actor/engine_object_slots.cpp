@@ -6,7 +6,7 @@
 #include "../engine/engine_globals.h"
 #include "../render/render_globals.h"
 
-class FDynamicActor;
+struct FDynamicActor;
 class FLevelSceneNode;
 class FRenderInterface;
 

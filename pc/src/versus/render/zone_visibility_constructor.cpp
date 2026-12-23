@@ -4,7 +4,7 @@
 #include "../../unreal_types.h"
 #include "scene_list.h"
 
-struct FConvexVolume;
+class FConvexVolume;
 
 // What the view sees of one zone: the volumes that lead into it and the ones that hide it. The
 // structure name is invented (render/zone_visibility.h).

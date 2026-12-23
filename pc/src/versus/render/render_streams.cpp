@@ -12,13 +12,9 @@
 
 typedef unsigned __int64 QWORD;
 
-struct FVertexComponent {
-    INT Type;
-    INT Function;
-};
-
+#include "vertex_component.h"
 class UStaticMesh;
-class FStaticMeshBatch;
+struct FStaticMeshBatch;
 class FRenderInterface;
 class UMaterial;
 class UModel;
@@ -166,7 +162,8 @@ struct FTriangleIndices {
 };
 
 // The surfaces an index buffer or a light's vertex stream is made for.
-struct FBspNodeList {
+class FBspNodeList {
+public:
     UModel *Model;
     INT SectionIndex;
     INT NumNodes;

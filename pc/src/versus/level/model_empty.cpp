@@ -85,7 +85,8 @@ public:
 };
 
 // Projected geometry that several surfaces share.
-struct FProjectorRenderInfo {
+class FProjectorRenderInfo {
+public:
     void RemoveRef()
     {
         RefCount--;

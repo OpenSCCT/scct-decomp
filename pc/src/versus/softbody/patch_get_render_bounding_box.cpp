@@ -45,8 +45,6 @@ public:
 };
 
 // Globals read through pointers by the base constructor.
-extern FVector *GVector_ccacc4;
-extern FVector *GVector_ccacc0;
 extern DWORD GGlobal_c4da0c;
 
 // ---------------------------------------------------------------------------
@@ -61,7 +59,7 @@ public:
     FPlane Plane40;            // 0x40
 
     UnnamedPrimitive_c0bae8()
-        : Vector28(*GVector_ccacc4), Vector34(*GVector_ccacc0),
+        : Vector28(GMath_UnitX), Vector34(GMath_Zero),
           Plane40(0, 0, 0, 0)
     {
     }
@@ -241,7 +239,7 @@ FMatrix AActor::LocalToWorld() const
 }
 FBox FBox::TransformBy(const FMatrix &M) const
 {
-    FBox NewBox(*GVector_ccacc4, *GVector_ccacc0);
+    FBox NewBox(GMath_UnitX, GMath_Zero);
     for (INT i = 0; i < 2; i++)
         for (INT j = 0; j < 2; j++)
             for (INT k = 0; k < 2; k++)
@@ -271,15 +269,15 @@ FBox &FBox::operator+=(const FVector &V)
 void Escape(void *);
 void Driver_999d0(void *Mem)
 {
-    Escape(&GVector_ccacc4);
-    Escape(&GVector_ccacc0);
+    Escape((void *)&GMath_UnitX);
+    Escape((void *)&GMath_Zero);
     if (Mem)
         new(Mem) UnnamedPrimitive_c0b8a0;
 }
 void Driver_99b10(void *Mem, AActor *A)
 {
-    Escape(&GVector_ccacc4);
-    Escape(&GVector_ccacc0);
+    Escape((void *)&GMath_UnitX);
+    Escape((void *)&GMath_Zero);
     new(Mem) UnnamedPrimitive_c0b8a0(A);
 }
 void Driver_99cb0(void *Mem, const AActor *A, FBox *Out)

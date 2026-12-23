@@ -1,5 +1,12 @@
 // corona_render.cpp -- draws the coronas of the lights and actors in view (Versus)
 #include "corona_render.h"
+
+// FAKEMATCH: the original uses the plain members of versus/math/core_math.h here. These stand-ins do the
+// same work and make their temporaries in the order that retail's x87 code shows. The names are invented.
+inline FLOAT Length(const FVector &V)
+{
+    return appSqrt(V.X * V.X + (V.Y * V.Y + V.Z * V.Z));
+}
 #include "../core/array_remove.h"
 
 // The colour of a light at full brightness, from its hue.
@@ -65,13 +72,13 @@ void FCoronaRenderer::Render(FSceneNode *SceneNode, FRenderInterface *RI)
             FVector BaseColor = Lerp(Tint, *GHSVWhite, Actor->LightSaturation / 255.f)
                 * (GetEntry(k).Brightness * 0.5f);
             FPlane Color(BaseColor, 0.f);
-            FLOAT Distance = Clamp((Actor->Location - SceneNode->ViewOrigin).Size() * 0.001f,
+            FLOAT Distance = Clamp(Length(Actor->Location - SceneNode->ViewOrigin) * 0.001f,
                                    0.01f, 10.f);
             FCoords Coords = GMath.UnitCoords * Actor->Rotation;
             FVector Right, Up;
             if (Actor->DrawScale3D.X != Actor->DrawScale3D.Y && Actor->DrawScale3D.Z > 0.f) {
-                FVector XAxis = GMath_UnitX->TransformVectorBy(Coords);
-                FVector YAxis = GMath_UnitY->TransformVectorBy(Coords);
+                FVector XAxis = GMath_UnitX.Vector->TransformVectorBy(Coords);
+                FVector YAxis = GMath_UnitY.Vector->TransformVectorBy(Coords);
                 Right = XAxis;
                 FLOAT Fade = appSqrt((1.f - Abs(XAxis | ViewDirection))
                                      * (1.f - Abs(YAxis | ViewDirection)));
@@ -128,7 +135,7 @@ void FCoronaRenderer::Render(FSceneNode *SceneNode, FRenderInterface *RI)
             FinalBlend->AlphaTest = bAlphaTest;
             FinalBlend->AlphaRef = 0;
 
-            RI->EnableLighting(0, 1, 0, 0, FSphere(*GMath_Zero, 0.f));
+            RI->EnableLighting(0, 1, 0, 0, FSphere(GMath_Zero, 0.f));
             RI->SetMaterial(Light && Light->UseOwnFinalBlend ? Actor->GetSkin(0) : FinalBlend);
             RI->SetIndexBuffer(0, 0);
             RI->DrawPrimitive(PT_TriangleFan, FirstIndex, 2);
@@ -145,9 +152,9 @@ void FCoronaRenderer::Render(FSceneNode *SceneNode, FRenderInterface *RI)
 void Escape(void *);
 void Driver_Corona(FCoronaRenderer *Renderer, FSceneNode *SceneNode, FRenderInterface *RI)
 {
-    Escape(&GMath_Zero);
-    Escape(&GMath_UnitX);
-    Escape(&GMath_UnitY);
+    Escape((void *)&GMath_Zero);
+    Escape((void *)&GMath_UnitX);
+    Escape((void *)&GMath_UnitY);
     Renderer->FCoronaRenderer::Render(SceneNode, RI);
     Renderer->FCoronaRenderer::Render(SceneNode, RI);
 }

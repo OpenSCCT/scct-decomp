@@ -5,32 +5,9 @@
 #include "../script/script_frame.h"
 #include "../engine/interaction.h"
 #include "../engine/interactions.h"
+#include "gui_core.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *String1, const TCHAR *String2);
-
-class UGUIController;
-
-// GUI.GUI: 0x2c bytes
-class UGUI : public UObject {
-public:
-    UGUIController *Controller;
-};
-
-// GUI.GUIFont. Only the key name is used here.
-class UGUIFont : public UGUI {
-public:
-    FString KeyName;
-};
-
-// GUI.GUIController. Only what this native uses is declared; the other members are declared
-// in gui/controller_types.h.
-class UGUIController : public UBaseGUIController {
-public:
-    BYTE               unk_c50[0xc84 - 0xc50];
-    TArray<UGUIFont *> FontStack;
-
-    void execGetMenuFont(FFrame &Stack, void *const Result);
-};
 
 // UGUIController::execGetMenuFont
 // Returns the registered font whose key name matches, ignoring case, or none.

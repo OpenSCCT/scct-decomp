@@ -60,7 +60,6 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
 
-extern UObject *GObjTransientPkg;
 
 class UClass : public UObject {
 public:
@@ -91,7 +90,7 @@ inline UBOOL UObject::IsA(UClass *Base) const
     return 0;
 }
 
-inline UObject *ConstructObject(UClass *Type, UObject *Outer = GObjTransientPkg,
+inline UObject *ConstructObject(UClass *Type, UObject *Outer = UObject::GObjTransientPkg,
                                 FName InName = NAME_None, DWORD Flags = 0, UObject *Template = 0,
                                 FOutputDevice *Error = GError, UObject *SubobjectRoot = 0)
 {

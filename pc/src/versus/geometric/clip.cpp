@@ -38,8 +38,8 @@ UBOOL ClipToPlane(FVector &Start, FVector &End, INT Axis, FLOAT Sign, FLOAT Plan
 
 // ClipToBox
 // Gives the part of a segment inside a box: 0 for none, 1 for the whole segment, 2 for a part.
-INT ClipToBox(const FVector &Start, const FVector &End, FVector &OutStart, FVector &OutEnd,
-    const FVector &Min, const FVector &Max)
+INT ClipToBox(FVector &OutStart, FVector &OutEnd, const FVector &Min, const FVector &Max,
+    const FVector &Start, const FVector &End)
 {
     INT BelowX = 0;
     INT AboveX = 0;
@@ -95,6 +95,6 @@ INT ClipToBox(const FVector &Start, const FVector &End, FVector &OutStart, FVect
 // Scaffolding for the link, not part of the unit.
 void Driver_GeometricClip(FVector *V, INT *Results)
 {
-    Results[0] = ClipToBox(V[0], V[1], V[2], V[3], V[4], V[5]);
-    Results[1] = ClipToBox(V[6], V[7], V[8], V[9], V[10], V[11]);
+    Results[0] = ClipToBox(V[2], V[3], V[4], V[5], V[0], V[1]);
+    Results[1] = ClipToBox(V[8], V[9], V[10], V[11], V[6], V[7]);
 }

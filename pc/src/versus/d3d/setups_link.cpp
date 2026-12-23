@@ -199,6 +199,3 @@ FD3DVertexShader *UD3DRenderDevice::GetVertexShader(DWORD Type,
     }
     return 0;
 }
-
-// 0x6ac30
-__declspec(noinline) FShaderDeclaration::FShaderDeclaration() : NumStreams(0) {}

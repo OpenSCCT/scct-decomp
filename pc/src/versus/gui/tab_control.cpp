@@ -40,173 +40,7 @@ public:
 };
 
 #include "../canvas/canvas.h"
-
-class UGUIComponent;
-
-class UGUIController : public UObject
-{
-public:
-    BYTE unk_28[0xd14 - 0x28];
-    UGUIComponent *ActiveControl; // 0xd14
-};
-
-class UGUI : public UObject
-{
-public:
-    virtual ~UGUI();
-
-    UGUIController *Controller; // 0x28
-};
-
-class UGUIStyles : public UGUI
-{
-public:
-    BYTE KeyName[0x38 - 0x2c];
-    BYTE RStyles[5];          // 0x38
-    BYTE unk_3d[3];
-    UMaterial *Images[5];     // 0x40
-    BYTE ImgStyle[5];         // 0x54
-    BYTE unk_59[0x70 - 0x59];
-    FColor ImgColors[5];      // 0x70
-
-    UBOOL OnDraw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height);
-    void Draw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height);
-};
-
-class UGUIComponent : public UGUI
-{
-public:
-    virtual ~UGUIComponent();
-    virtual void PreDraw(UCanvas *Canvas);                          // 0x58 (22)
-    virtual void Draw(UCanvas *Canvas);                             // 0x5c (23)
-    virtual void Vf60();                                            // 0x60 (24)
-    virtual void Vf64();                                            // 0x64 (25)
-    virtual FLOAT ActualWidth();                                    // 0x68 (26)
-    virtual FLOAT ActualHeight();                                   // 0x6c (27)
-    virtual FLOAT ActualLeft();                                     // 0x70 (28)
-    virtual FLOAT ActualTop();                                      // 0x74 (29)
-    virtual void SaveCanvasState(UCanvas *Canvas);                  // 0x78 (30)
-    virtual void RestoreCanvasState(UCanvas *Canvas);               // 0x7c (31)
-    virtual UGUIComponent *UnderCursor(FLOAT MouseX, FLOAT MouseY); // 0x80 (32)
-    virtual void Vf84();                                            // 0x84 (33)
-    virtual void Vf88();                                            // 0x88 (34)
-    virtual void Vf8c();                                            // 0x8c (35)
-    virtual void Vf90();                                            // 0x90 (36)
-    virtual void Vf94();                                            // 0x94 (37)
-    virtual void Vf98();                                            // 0x98 (38)
-    virtual void Vf9c();                                            // 0x9c (39)
-    virtual void Vfa0();                                            // 0xa0 (40)
-    virtual void Vfa4();                                            // 0xa4 (41)
-    virtual void Vfa8();                                            // 0xa8 (42)
-    virtual INT GetTextWidth(UCanvas *Canvas);                      // 0xac (43), guess
-
-    UGUIComponent *MenuOwner; // 0x2c
-    BYTE MenuState;           // 0x30
-    FString StyleName;        // 0x34
-    FString Hint;             // 0x40
-    BYTE unk_4c[0x10];        // 0x4c
-    BITFIELD bFocusOnWatch:1; // 0x5c bit 0
-    BITFIELD bNeverFocus:1;   // 0x5c bit 1
-    BITFIELD bRepeatClick:1;  // 0x5c bit 2
-    BITFIELD bVisible:1;      // 0x5c bit 3
-    BYTE unk_60[0x10];        // 0x60
-    FLOAT WinTop;             // 0x70
-    FLOAT WinLeft;            // 0x74
-    FLOAT WinWidth;           // 0x78
-    FLOAT WinHeight;          // 0x7c
-    FLOAT CenterOffsetX;      // 0x80, guess
-    BYTE unk_84[0x10c];       // 0x84
-};
-
-class UGUILabel : public UGUIComponent
-{
-public:
-    FString Caption;          // 0x190
-    BYTE unk_19c[0x10];       // 0x19c
-    FString TextFont;         // 0x1ac
-    BYTE unk_1b8[0xc];        // 0x1b8
-};
-
-class UGUIButton : public UGUIComponent
-{
-public:
-    BYTE CaptionLeft[0x4];    // 0x190
-    FString Caption;          // 0x194
-    BYTE unk_1a0[0x10];       // 0x1a0
-};
-
-class UGUIMultiComponent : public UGUIComponent
-{
-public:
-    virtual void PreDraw(UCanvas *Canvas);
-    virtual UGUIComponent *UnderCursor(FLOAT MouseX, FLOAT MouseY);
-
-    TArray<UGUIComponent *> Controls; // 0x190
-    UGUIComponent *FocusedControl;    // 0x19c
-};
-
-class UGUIPanel : public UGUIMultiComponent
-{
-public:
-    BYTE unk_1a0[0x8];
-};
-
-class UGUITabPanel : public UGUIPanel
-{
-public:
-    BYTE unk_1a8[0x8];
-};
-
-class UGUITabButton : public UGUIButton
-{
-public:
-    BYTE unk_1b0[0x4];        // 0x1b0
-    UGUITabPanel *MyPanel;    // 0x1b4
-};
-
-class UGUITabControl : public UGUIMultiComponent
-{
-public:
-    typedef UGUIMultiComponent Super;
-
-    virtual void Draw(UCanvas *Canvas);
-    virtual UGUIComponent *UnderCursor(FLOAT MouseX, FLOAT MouseY);
-
-    BYTE bDockPanels[0x4];          // 0x1a0
-    TArray<UGUITabButton *> TabStack; // 0x1a4
-    UGUITabButton *ActiveTab;       // 0x1b0
-    FString BackgroundStyleName;    // 0x1b4
-    UGUIStyles *BackgroundStyle;    // 0x1c0
-    UMaterial *BackgroundImage;     // 0x1c4
-    BYTE unk_1c8[0x8];              // 0x1c8
-};
-
-class UGUIMenuOption : public UGUIMultiComponent
-{
-public:
-    typedef UGUIMultiComponent Super;
-
-    virtual void PreDraw(UCanvas *Canvas);
-
-    UGUILabel *MyLabel;              // 0x1a0
-    UGUIComponent *MyComponent;      // 0x1a4
-    BYTE unk_1a8[0x4];               // 0x1a8
-    FString ComponentClassName;      // 0x1ac
-    FString Caption;                 // 0x1b8
-    BYTE LabelColor[0x4];            // 0x1c4
-    FString LabelFont;               // 0x1c8
-    BYTE LabelJustification;         // 0x1d4
-    BYTE ComponentJustification;     // 0x1d5
-    FLOAT CaptionWidth;              // 0x1d8
-    FLOAT ComponentWidth;            // 0x1dc
-    BITFIELD bAutoSizeCaption:1;     // 0x1e0 bit 0 (0x01)
-    BITFIELD bHeightToComponent:1;   // 0x1e0 bit 1 (0x02)
-    BITFIELD bFlipped:1;             // 0x1e0 bit 2 (0x04)
-    BITFIELD bSquare:1;              // 0x1e0 bit 3 (0x08)
-    BITFIELD bVerticalLayout:1;      // 0x1e0 bit 4 (0x10)
-    BITFIELD bLabelMultiline:1;      // 0x1e0 bit 5 (0x20)
-    BITFIELD bCaptionBelow:1;        // 0x1e0 bit 6 (0x40), guess
-};
+#include "gui_controls.h"
 
 // UGUITabControl::Draw (RVA 0x15e9f0)
 void UGUITabControl::Draw(UCanvas *Canvas)
@@ -272,13 +106,13 @@ UGUIComponent *UGUITabControl::UnderCursor(FLOAT MouseX, FLOAT MouseY)
             return tComp;
     }
 
-    return Super::UnderCursor(MouseX, MouseY);
+    return UGUIMultiComponent::UnderCursor(MouseX, MouseY);
 }
 
 // UGUIMenuOption::PreDraw (RVA 0x15ec50)
 void UGUIMenuOption::PreDraw(UCanvas *Canvas)
 {
-    Super::PreDraw(Canvas);
+    UGUIMultiComponent::PreDraw(Canvas);
 
     if (!MyLabel || !MyComponent)
         return;
@@ -307,7 +141,7 @@ void UGUIMenuOption::PreDraw(UCanvas *Canvas)
         MyLabel->WinWidth = CaptionWidth;
 
     MyLabel->WinHeight = ActualHeight();
-    if (bCaptionBelow)
+    if (bLabelOnBottom)
         MyLabel->WinTop = ActualTop() + ActualHeight();
     else
         MyLabel->WinTop = ActualTop();
@@ -334,8 +168,8 @@ void UGUIMenuOption::PreDraw(UCanvas *Canvas)
         if (ComponentJustification == TXTA_Center)
         {
             MyComponent->WinLeft = ActualLeft();
-            INT TextWidth = MyComponent->GetTextWidth(Canvas);
-            MyComponent->CenterOffsetX = (MyComponent->WinWidth - TextWidth) * 0.5f;
+            INT TextWidth = MyComponent->MyTextLength(Canvas);
+            MyComponent->ComponentLeft = (MyComponent->WinWidth - TextWidth) * 0.5f;
         }
     }
     else
@@ -349,8 +183,8 @@ void UGUIMenuOption::PreDraw(UCanvas *Canvas)
         if (ComponentJustification == TXTA_Center)
         {
             MyComponent->WinLeft = ActualLeft() + MyLabel->WinWidth;
-            INT TextWidth = MyComponent->GetTextWidth(Canvas);
-            MyComponent->CenterOffsetX = (MyComponent->WinWidth - TextWidth) * 0.5f;
+            INT TextWidth = MyComponent->MyTextLength(Canvas);
+            MyComponent->ComponentLeft = (MyComponent->WinWidth - TextWidth) * 0.5f;
         }
     }
 }
@@ -383,7 +217,7 @@ void UGUIStyles::Draw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FL
 {
     if (MenuState > 5)
         return;
-    if (OnDraw(Canvas, MenuState, Left, Top, Width, Height))
+    if (delegateOnDraw(Canvas, MenuState, Left, Top, Width, Height))
         return;
     if (!Images[MenuState])
         return;

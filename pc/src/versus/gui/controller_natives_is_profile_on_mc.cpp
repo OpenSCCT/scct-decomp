@@ -8,6 +8,7 @@
 #include "../core/output_device.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "gui_core.h"
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *, const TCHAR *);
 
@@ -50,13 +51,6 @@ public:
 
 // Consumer-specific view of the object-pointer slot at VA 0x10c924e8.
 #define GObjectView_10c924e8_0117 (*((FObjectView_10c924e8_0117 **)&GObject_10c924e8))
-
-class UGUIController : public UObject
-{
-public:
-    void execIsProfileOnMC(FFrame &Stack, RESULT_DECL);
-    void execGetProfileCount(FFrame &Stack, RESULT_DECL);
-};
 
 // RVA 0x155660: UGUIController::execIsProfileOnMC
 void UGUIController::execIsProfileOnMC(FFrame &Stack, RESULT_DECL)

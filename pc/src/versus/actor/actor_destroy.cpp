@@ -19,7 +19,8 @@ template<class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item)
 }
 
 // What a projector draws on the things it touches. Counted by its users.
-struct FProjectorRenderInfo {
+class FProjectorRenderInfo {
+public:
     void operator delete(void *Memory) { appFree(Memory); }
     void RemoveReference()
     {

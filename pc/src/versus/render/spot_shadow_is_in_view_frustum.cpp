@@ -19,8 +19,9 @@ public:
     INT Flag_14c;
 };
 
-struct FSceneNode
+class FSceneNode
 {
+public:
     BYTE unk_00[0x04];
     UViewport *Viewport;
 };

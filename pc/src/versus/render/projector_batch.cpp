@@ -26,7 +26,6 @@ inline INT FRenderInterface::SetDynamicStream(INT Index, FVertexStream *Stream)
     return TransformTarget->SetDynamicStream(this, Index, Stream);
 }
 
-extern UObject *GObjTransientPkg;
 extern FVector *GZeroVector;
 // The CRT constructs this object at 0x2d9bb0. The Engine registrar initializes its class metadata later.
 UClass UProjectorMaterial::PrivateStaticClass(0);
@@ -74,7 +73,7 @@ void FProjectorRenderBatch::Render(FLevelSceneNode *SceneNode, FRenderInterface 
 
     if (!Material) {
         Material = static_cast<UProjectorMaterial *>(ConstructObject(
-            &UProjectorMaterial::PrivateStaticClass, GObjTransientPkg));
+            &UProjectorMaterial::PrivateStaticClass, UObject::GObjTransientPkg));
         GGlobalTempObjects->GlobalObjectPtrs.AddItem(reinterpret_cast<UObject **>(&Material));
         Material->bStaticProjector = 1;
     }

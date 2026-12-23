@@ -56,7 +56,7 @@ public:
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();
     virtual void VirtualSlot30();
-    virtual void RenderParticles(class FDynamicActor *DynamicActor, class FSceneNode *SceneNode,
+    virtual void RenderParticles(struct FDynamicActor *DynamicActor, class FSceneNode *SceneNode,
         void *Projectors, FRenderInterface *RI);
 
     BYTE unk_28[0x1e0 - 0x28];

@@ -22,7 +22,6 @@ class FIndexBuffer;
 
 class FOutputDevice;
 
-extern UObject *GObjTransientPkg;
 
 class UClass;
 
@@ -54,7 +53,7 @@ inline UObject *UObject::StaticConstructObject(UClass *Class, UObject *InOuter, 
 
 template <class T> inline T *ConstructObject()
 {
-    return (T *)UObject::StaticConstructObject(&T::PrivateStaticClass, GObjTransientPkg, NAME_None);
+    return (T *)UObject::StaticConstructObject(&T::PrivateStaticClass, UObject::GObjTransientPkg, NAME_None);
 }
 
 template <class T> inline T *Cast(UObject *Src)

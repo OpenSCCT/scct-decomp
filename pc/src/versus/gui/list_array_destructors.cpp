@@ -7,8 +7,10 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/containers.h"
+#include "multi_column_sort_data.h"
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
+#include "gui_controls.h"
 
 // TArray::Remove
 template<class T> void TArray<T>::Remove(INT Index, INT Count)
@@ -17,19 +19,6 @@ template<class T> void TArray<T>::Remove(INT Index, INT Count)
         ((T *)Data)[i].~T();
     FArray::Remove(Index, Count, sizeof(T));
 }
-
-// GUI.GUI.GUIListElem
-struct FGUIListElem {
-    FString        Item;
-    class UObject *ExtraData;   // 0x0c
-    FString        ExtraStrData;
-};
-
-// GUI.GUIMultiColumnList.MultiColumnSortData
-struct FMultiColumnSortData {
-    FString SortString;
-    INT     SortItem;           // 0x0c
-};
 
 // Scaffolding for the link, not part of the units.
 void Driver_ListArrays(TArrayNoInit<FGUIListElem> *Elements,

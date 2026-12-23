@@ -1,19 +1,17 @@
 // extent_check.cpp -- line check with an extent against a static mesh's collision
 // tree (Versus 0x1494b0).
 
-#include "../static_mesh/collision_checks.h"
+#define VERSUS_MATRIX_TRANSFORM_NORMAL_CALLED   // retail calls the copy out of line
+#include "../math/core_math.h"
 
-// FPlane::FPlane(const FVector &, const FVector &) (0xc9d30).
-inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
-    : FVector(InNormal), W(InBase | InNormal)
-{
-}
+#include "../static_mesh/collision_checks.h"
 
 // FStaticMeshExtentLineCheck::CheckNode -- walks the tree from NodeIndex, near side first, sweeping
 // the cylinder against every triangle whose node box it can reach. Returns whether anything was hit.
 UBOOL FStaticMeshExtentLineCheck::CheckNode(INT NodeIndex, const FBox *Box)
 {
-    FBox NodeBox(0);
+    FBox NodeBox;
+    MakeEmpty(NodeBox);
     UBOOL Hit = 0;
 
     while (NodeIndex != INDEX_NONE)

@@ -1,5 +1,6 @@
 // actor.cpp -- short AActor virtual functions with their plain calling convention
 #include "actor_members.h"
+#include "../math/core_math_functions.h"
 
 class AZoneInfo : public AActor {
 public:

@@ -6,11 +6,11 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../engine/interactions.h"
+#include "gui_core.h"
 
 struct FGuid;
 struct FStateFrame;
 class UClass;
-class UGUIController;
 class UClient;
 class UViewport;
 
@@ -25,60 +25,6 @@ class UClient : public UObject {
 public:
     BYTE                unk_28[0x4];
     TArray<UViewport *> Viewports;
-};
-
-class UGUIController : public UObject {
-public:
-    BYTE                unk_28[0x8];
-    UInteractionMaster *Master;
-};
-
-class UGUI : public UObject {
-public:
-    virtual ~UGUI();
-
-    UGUIController *Controller;
-};
-
-class UGUIComponent : public UGUI {
-public:
-    virtual ~UGUIComponent();
-    virtual void  PreDraw();
-    virtual void  Draw();
-    virtual void  PerformHitTest();
-    virtual void  UpdateBounds();
-    virtual FLOAT ActualWidth();
-    virtual FLOAT ActualHeight();
-    virtual FLOAT ActualLeft();
-    virtual FLOAT ActualTop();
-    virtual void  SaveCanvasState();
-    virtual void  RestoreCanvasState();
-    virtual void  UnderCursor();
-    virtual void  VirtualSlot33();
-    virtual void  MousePressed();
-    virtual void  MouseReleased();
-    virtual void  VirtualSlot36();
-    virtual void  NativeKeyType();
-    virtual void  NativeKeyEvent();
-    virtual void  SetDims();
-    virtual void  CloneDims();
-    virtual void  SpecialHit();
-    virtual void  NativeInvalidate();
-    virtual void  MyTextLength();
-
-    UGUIComponent *MenuOwner;
-    BYTE           unk_30[0x4];
-    FString        IniDefault;
-    FString        StyleName;
-    BYTE           unk_4c[0x10];
-    BITFIELD       bBoundToParent : 1;
-    BITFIELD       bScaleToParent : 1;
-    BYTE           FocusInstead[0x4];
-    FString        Hint;
-    FLOAT          WinTop;
-    FLOAT          WinLeft;
-    FLOAT          WinWidth;
-    FLOAT          WinHeight;
 };
 
 // UGUIComponent::ActualLeft

@@ -1,5 +1,25 @@
 // projector_matrix.cpp -- the frustum and texture matrix of a projector (Versus)
+#define VERSUS_COORDS_AXES_CALLED   // retail calls the copy out of line
+#define VERSUS_PLANE_POINT_NORMAL_CALLED   // defined below
 #include "projector_matrix.h"
+
+// FAKEMATCH: the originals are the constructor and the operator in versus/math/core_math.h, with the product in
+// the initializer and without the reference. The assignments and the reference to the divisor give
+// retail's order of the x87 stores in this function.
+inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
+{
+    FLOAT Distance = InBase | InNormal;
+    X = InNormal.X;
+    Y = InNormal.Y;
+    Z = InNormal.Z;
+    W = Distance;
+}
+
+inline FVector DividedBy(const FVector &V, const FLOAT &Scale)
+{
+    FLOAT RScale = 1.f / Scale;
+    return FVector(V.X * RScale, V.Y * RScale, V.Z * RScale);
+}
 
 // AProjector::CalcMatrix
 void AProjector::CalcMatrix()
@@ -54,13 +74,13 @@ void AProjector::CalcMatrix()
         FVector Eye = Location - Forward * (USize * 0.5 / Tan);
 
         FrustumVertices[4] = FrustumVertices[0]
-            + MaxTraceDistance * (FrustumVertices[0] - Eye).SafeNormal() / Cos;
+            + DividedBy(MaxTraceDistance * (FrustumVertices[0] - Eye).SafeNormal(), Cos);
         FrustumVertices[5] = FrustumVertices[1]
-            + MaxTraceDistance * (FrustumVertices[1] - Eye).SafeNormal() / Cos;
+            + DividedBy(MaxTraceDistance * (FrustumVertices[1] - Eye).SafeNormal(), Cos);
         FrustumVertices[6] = FrustumVertices[2]
-            + MaxTraceDistance * (FrustumVertices[2] - Eye).SafeNormal() / Cos;
+            + DividedBy(MaxTraceDistance * (FrustumVertices[2] - Eye).SafeNormal(), Cos);
         FrustumVertices[7] = FrustumVertices[3]
-            + MaxTraceDistance * (FrustumVertices[3] - Eye).SafeNormal() / Cos;
+            + DividedBy(MaxTraceDistance * (FrustumVertices[3] - Eye).SafeNormal(), Cos);
 
         FrustumPlanes[1] = FPlane(Eye, FrustumVertices[1], FrustumVertices[0]);
         FrustumPlanes[2] = FPlane(Eye, FrustumVertices[2], FrustumVertices[1]);
@@ -86,7 +106,7 @@ void AProjector::CalcMatrix()
         FLOAT Near = MaxTraceDistance / GradientTexture->VSize;
         FLOAT Texels = GradientTexture->VSize - 2;
         FLOAT Far = MaxTraceDistance * GradientTexture->VSize / Texels;
-        FCoords GradientCoords(Location - Forward * Near, *GMath_Zero, Forward / Far, *GMath_Zero);
+        FCoords GradientCoords(Location - Forward * Near, GMath_Zero, Forward / Far, GMath_Zero);
         GradientMatrix = GradientCoords.Matrix();
     }
 
@@ -104,8 +124,8 @@ void AProjector::CalcMatrix()
 void Escape(void *);
 void Driver_ProjectorMatrix(AProjector *Projector)
 {
-    Escape(&GMath_Zero);
-    Escape(&GMath_UnitX);
+    Escape((void *)&GMath_Zero);
+    Escape((void *)&GMath_UnitX);
     Projector->AProjector::CalcMatrix();
     Projector->AProjector::CalcMatrix();
 }

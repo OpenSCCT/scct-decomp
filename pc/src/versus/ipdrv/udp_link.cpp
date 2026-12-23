@@ -1,5 +1,7 @@
 // udp_link.cpp -- the script class IpDrv.UdpLink: datagrams for script
+
 #include "udp_link.h"
+#include "../core/config_cache.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -203,7 +205,77 @@ void AUdpLink::execGetPlateForm(FFrame &Stack, RESULT_DECL)
         *(INT *)Result = 1;
 }
 
+// AUdpLink::AUdpLink
+AUdpLink::AUdpLink()
+{
+    UBOOL bAnonymous;
+    GConfig->GetBool(L"URL", 0, L"debugUseAnonymousPlateform", bAnonymous);
+    debugUseAnonymousPlateform = bAnonymous;
+}
+
+// The level an actor is in.
+inline ALevelInfo *GetLevel(AActor *Actor) { return Actor->Level; }
+
+// AUdpLink::Tick: measures the frame time and hands over a datagram that has arrived.
+INT AUdpLink::Tick(FLOAT DeltaTime, ELevelTick TickType)
+{
+    INT Result = AInternetLink::Tick(DeltaTime, TickType);
+
+    FLOAT Time = GetLevel(this)->TimeSeconds;
+    nbFrameTimes++;
+    cumFrameTime += Time - lastFrameTime;
+    if (nbFrameTimes > 30) {
+        currentFrameTime = cumFrameTime / nbFrameTimes;
+        cumFrameTime = 0.0f;
+        nbFrameTimes = 1;
+    }
+    lastFrameTime = Time;
+
+    if (GetSocket() != INVALID_SOCKET) {
+        if (ReceiveMode == RMODE_Event) {
+            BYTE Buffer[0x1000];
+            sockaddr_in From;
+            INT FromLength = sizeof(From);
+            INT Count = recvfrom(GetSocket(), (char *)Buffer, sizeof(Buffer) - 1, 0,
+                (sockaddr *)&From, &FromLength);
+            if (Count != SOCKET_ERROR) {
+                FIpAddr Addr;
+                Addr.Addr = ntohl(From.sin_addr.S_un.S_addr);
+                Addr.Port = ntohs(From.sin_port);
+                if (LinkMode == MODE_Text) {
+                    Buffer[Count] = 0;
+                    eventReceivedText(Addr, appFromAnsi((char *)Buffer));
+                } else if (LinkMode == MODE_Line) {
+                    Buffer[Count] = 0;
+                    eventReceivedLine(Addr, appFromAnsi((char *)Buffer));
+                } else if (LinkMode == MODE_Binary)
+                    eventReceivedBinary(Addr, Count, Buffer);
+            }
+        } else if (ReceiveMode == RMODE_Manual) {
+            fd_set Sockets;
+            timeval NoWait = {0, 0};
+            Sockets.fd_count = 1;
+            Sockets.fd_array[0] = GetSocket();
+            INT Ready = select(GetSocket() + 1, &Sockets, 0, 0, &NoWait);
+            if (Ready != 0 && Ready != SOCKET_ERROR)
+                DataPending = 1;
+            else
+                DataPending = 0;
+        }
+    }
+    return Result;
+}
+
 // Scaffolding for the link, not part of the unit.
+void *operator new(unsigned int Size);
+void Escape(void *Address);
+
+void Driver_UdpLinkTick(AUdpLink *Link, FLOAT *DeltaTime)
+{
+    Link->AUdpLink::Tick(DeltaTime[0], LEVELTICK_All);
+    Link[1].AUdpLink::Tick(DeltaTime[1], LEVELTICK_All);
+}
+
 void Driver_UdpLink(AUdpLink *Link, Native *Natives, DWORD *Data, const FString &Text)
 {
     FIpAddr Addr;
@@ -222,4 +294,10 @@ void Driver_UdpLink(AUdpLink *Link, Native *Natives, DWORD *Data, const FString 
     Natives[4] = (Native)&AUdpLink::execReadBinary;
     Link->sendData(Data, Data[1], Data[2], Data[3]);
     Link[1].sendData(Data + 4, Data[5], Data[6], Data[7]);
+}
+
+void Driver_UdpLinkConstructor()
+{
+    Escape(new AUdpLink);
+    Escape(new AUdpLink);
 }

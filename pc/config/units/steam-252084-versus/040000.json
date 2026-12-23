@@ -1452,7 +1452,7 @@
     "identification": "Complete Versus function at RVA 0x40830. Direct call at RVA 0xc75c7 in the retail function at RVA 0xc6a20.",
     "match": {
       "bytes_sha256": "5c065259c5ddafc59abe775a49cb811c3a760ae4560200bb2496366853848ba7",
-      "inputs_sha256": "e083ace2644f5fbba0a5ab21e5144a62903904e2fa021f692dd2d3994317656b"
+      "inputs_sha256": "d5bd6ade62ea9a57fdd35e652e04c5d1bf0a76dc6db9c199e77f8efeb7cd1008"
     },
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "recipe_evidence": {
@@ -1470,6 +1470,7 @@
       "src/versus/build.h",
       "src/unreal_types.h",
       "src/versus/core/app_memzero.h",
+      "src/versus/math/core_math.h",
       "src/versus/render/projector_matrix_link.cpp",
       "src/versus/math/matrix_product.inl",
       "src/versus/math/matrix_determinant.inl",
@@ -1488,8 +1489,8 @@
         "?Escape@@YAXPAX@Z",
         "?GIdentityMatrix@@3UFMatrix@@A",
         "?GMath@@3UFGlobalMath@@A",
-        "?GMath_UnitX@@3PBUFVector@@B",
-        "?GMath_Zero@@3PBUFVector@@B",
+        "?GMath_UnitX@@3UFConstantVector@@A",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "__ftol2"
       ],
       "rebuilt_offset": 6528,
@@ -1502,9 +1503,10 @@
         "id": "ctx-render-projector-matrix-link",
         "inputs": [
           "src/versus/render/projector_matrix_link.cpp",
-          "src/versus/render/projector_matrix.h",
+          "src/versus/math/core_math.h",
           "src/versus/build.h",
           "src/unreal_types.h",
+          "src/versus/render/projector_matrix.h",
           "src/versus/core/app_memzero.h",
           "src/versus/math/matrix_product.inl",
           "src/versus/math/matrix_determinant.inl",
@@ -1519,7 +1521,8 @@
           "src/versus/render/projector_matrix.h",
           "src/versus/build.h",
           "src/unreal_types.h",
-          "src/versus/core/app_memzero.h"
+          "src/versus/core/app_memzero.h",
+          "src/versus/math/core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/projector_matrix_users_ctx.obj src/versus/render/projector_matrix_users.cpp"
       }
@@ -1532,7 +1535,7 @@
     "identification": "Complete Versus function at RVA 0x40890. Direct call at RVA 0xb7c1c in the retail function at RVA 0xb7b50.",
     "match": {
       "bytes_sha256": "f79f99a523362270605669085a8f4e0c5051962f928adf77ec2971f029f44069",
-      "inputs_sha256": "600c76c82b71b14b07b20537b9e4a9ff3dedec79ab25de5bd22d2956db4a70ea"
+      "inputs_sha256": "54b331e6e225bdeb58392bf85a9b235e7cf482194c2a2fa0cd8e3c80c1605eaf"
     },
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "recipe_evidence": {
@@ -1575,7 +1578,7 @@
       "src/versus/math/coords_copy_link.cpp",
       "src/versus/mesh/skeletal_math_link.cpp",
       "src/versus/math/quat_coords.h",
-      "src/versus/mesh/skeletal_pose_users.cpp"
+      "src/versus/mesh/outside_callers.cpp"
     ],
     "rebuilt_symbol": "??0FCoords@@QAE@ABU0@@Z",
     "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/skeletal_bone_coords_70lob1.obj src/versus/mesh/skeletal_bone_coords.cpp",
@@ -1585,6 +1588,8 @@
         "?Driver_BoneCoords@@YAXPAVUSkeletalMeshInstance@@PAVUSkeletalMesh@@HH@Z"
       ],
       "stubs": [
+        "??1FRawIndexBuffer@@QAE@XZ",
+        "??3@YAXPAX@Z",
         "??XFCoords@@QAEAAU0@ABU0@@Z",
         "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?ASMTransformVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
@@ -1598,6 +1603,7 @@
         "?GMath_UnitY@@3UFConstantVector@@A",
         "?GMath_UnitZ@@3UFConstantVector@@A",
         "?GMath_Zero@@3UFConstantVector@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
         "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z"
       ],
@@ -1675,22 +1681,22 @@
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/skeletal_math_link_ctx.obj src/versus/mesh/skeletal_math_link.cpp"
       },
       {
-        "id": "ctx-mesh-skeletal-pose-users",
+        "id": "ctx-mesh-outside-callers",
         "inputs": [
-          "src/versus/mesh/skeletal_pose_users.cpp",
-          "src/versus/mesh/skeletal_pose_types.h",
+          "src/versus/mesh/outside_callers.cpp",
+          "src/versus/core/containers.h",
           "src/versus/build.h",
-          "src/versus/object/object_unmerged.h",
           "src/unreal_types.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/mesh/skeletal_pose_types.h",
+          "src/versus/object/object_unmerged.h",
           "src/versus/core/name.h",
           "src/versus/object/hardcoded_names.inl",
           "src/versus/object/object.h",
           "src/versus/core/unknown.h",
           "src/versus/object/object_flags.h",
           "src/versus/core/output_device.h",
-          "src/versus/core/memory_allocator.h",
           "src/versus/core/timing.h",
-          "src/versus/core/containers.h",
           "src/versus/core/array_free.h",
           "src/versus/core/array_empty_all.h",
           "src/versus/core/array_destroy.h",
@@ -1705,7 +1711,7 @@
           "src/versus/mesh/skeletal_mesh_records.h",
           "src/versus/mesh/animation_channel.h"
         ],
-        "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/skeletal_pose_users_ctx.obj src/versus/mesh/skeletal_pose_users.cpp"
+        "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/outside_callers_ctx.obj src/versus/mesh/outside_callers.cpp"
       }
     ]
   },
@@ -2865,6 +2871,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/object/field_iterator.h",
       "src/versus/object/goto_state.h",
       "src/versus/core/vm_link.cpp",
@@ -3013,6 +3020,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -3028,7 +3036,7 @@
     },
     "match": {
       "bytes_sha256": "ac59d3eefd8060d61c3f121b68b0b5c623855a95da0227208fa0f307b9bc30df",
-      "inputs_sha256": "942e43e544df6da3070b3385ce0982e6c0b7e9a410adab010c9098640ba27aab"
+      "inputs_sha256": "b1d72ca10bad9c5aa5030c28cdfd3c42609310648dc47046f1a27f0c71d809cd"
     }
   },
   {
@@ -3198,6 +3206,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execLocalVariable@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -3327,6 +3336,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -3356,7 +3366,7 @@
     },
     "match": {
       "bytes_sha256": "d3edf865f28ade3404f17b15c4cfc41971598b8923f7c3c7c474fbcd25981448",
-      "inputs_sha256": "004b34ff610a171fc734f01f3b3feb0ce87832ba0a72d39f72dd25c214caa461"
+      "inputs_sha256": "525021572d0d7fd53ba96eafd42fb10de6fb043057913d86fd3bcdb5f547f44a"
     }
   },
   {
@@ -3385,6 +3395,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -3516,6 +3527,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -3533,7 +3545,7 @@
     },
     "match": {
       "bytes_sha256": "95557c400e9ee28a6c55d87bb294f57df1d4a3ac0a1bf577e6730010a839d8d4",
-      "inputs_sha256": "6ac749c94ed7d10f424fc1d232903284a8d0e2d6ac6f234f07e4316b917b8a90"
+      "inputs_sha256": "706aa7f4e71ed8d3271c66db674799832fd85bb7c2afcc42d8f3a9217a6fb565"
     }
   },
   {
@@ -3562,6 +3574,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -3693,6 +3706,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -3710,7 +3724,7 @@
     },
     "match": {
       "bytes_sha256": "8770c53b9c67b8966d9f61bbde8deefaa722f80a76766e259b4aa3832af4ceda",
-      "inputs_sha256": "ab030d6a8a500c159335130fa3d0a1a5178ca09e708991e43f8c12fa5757807e"
+      "inputs_sha256": "c3a80f41a1ef048254878b87e04b5ac0a628367a8278f5d4af3a57ebc1d1b684"
     }
   },
   {
@@ -3739,6 +3753,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -3905,6 +3920,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -3922,7 +3938,7 @@
     },
     "match": {
       "bytes_sha256": "cdb94b486ec0e81417a41952a99e5c39f138307500a4a64cdde114439b62c44a",
-      "inputs_sha256": "9af4702624cae077901a13ef34ebeafc8d8899fd93010d125cc43b23989c163f"
+      "inputs_sha256": "f2eac6b212b471ac4254f8770bad3be5f058bfd46b19550855d61da27cb5313b"
     }
   },
   {
@@ -3951,6 +3967,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -4127,6 +4144,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -4144,7 +4162,7 @@
     },
     "match": {
       "bytes_sha256": "7c8a98ca9bba1e4d929fff040b3e2c68d7ea07c582da6e788c5f88b2bf54baf1",
-      "inputs_sha256": "e530e4837c970f1cc2840ccd1098b0729e20d4f0eb32725770e43218834f6f7e"
+      "inputs_sha256": "7074147a2739457644a74cef6a3b0e17e706e899c81368682181486fa04b48e8"
     }
   },
   {
@@ -4180,6 +4198,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execDynArrayElement@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -4387,6 +4406,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -4416,7 +4436,7 @@
     },
     "match": {
       "bytes_sha256": "5a831f607069973213852b483a25aeec287d2abbd9034a38678e22355b127026",
-      "inputs_sha256": "9e9e947b9b6504d5e1f49f977d6b8282955ee23b304d2afbcb33bcc437c3e033"
+      "inputs_sha256": "dcdc059fd86c1ec989297fc694387ffeb6023eefc16ec3695d4d6039bbe08670"
     }
   },
   {
@@ -4452,6 +4472,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execDynArrayLength@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -4601,6 +4622,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -4630,7 +4652,7 @@
     },
     "match": {
       "bytes_sha256": "99eb2d02ed2fee4a3724b2be838eb5e4d976a391d090af67c5c7953046c65b59",
-      "inputs_sha256": "31475163c2ff55bb1dc39784e458d134749a97563e1c30af38011938d8defc51"
+      "inputs_sha256": "e41bdb76ba3a16e6c62bad0754ae8200115b6e83ab5e0e15b192b585e7b8cbd2"
     }
   },
   {
@@ -4666,6 +4688,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execDynArrayInsert@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -4879,6 +4902,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -4908,7 +4932,7 @@
     },
     "match": {
       "bytes_sha256": "953cd8e28a31e72d04564cfeb5d903c4b8025b86d666df051f3f60bf3365fcc2",
-      "inputs_sha256": "8847dfb6af14655c30e7f0f12d0899d0c7bd01e8545110173daf7f12d966610f"
+      "inputs_sha256": "a3c3492c99690efb6aca917a00516dceb188bce2121579f7bc7ede27a29c7cd4"
     }
   },
   {
@@ -4944,6 +4968,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execDynArrayRemove@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -5173,6 +5198,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -5202,7 +5228,7 @@
     },
     "match": {
       "bytes_sha256": "2b7bdc62d4789d6c58d038cfeeb4f28c1581bd1bd64dfe420e0a502ce2aafc0d",
-      "inputs_sha256": "596cc37e7ad7f74940986bcc5523b2f8ecfbe4998235efddee6e8de7fef8afa5"
+      "inputs_sha256": "ff4a7f0c4cfe51aea439ea184260bcf724528064065b2274c80c561b98e9f22a"
     }
   },
   {
@@ -5238,6 +5264,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execBoolVariable@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -5377,6 +5404,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -5406,7 +5434,7 @@
     },
     "match": {
       "bytes_sha256": "8b3fefa1fee90341717c8b1db730f9ca5d13e92589d3f9d69b61976f39b494ed",
-      "inputs_sha256": "c2ad51d1da79e032b347005aa08b20f3809fe6b7e77615bf92db57bb2145479a"
+      "inputs_sha256": "c2d36da6f2cedae05c94e06fa06207b5fedf949aa7db15fbbdac19c1fa66a434"
     }
   },
   {
@@ -5584,6 +5612,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execEndFunctionParms@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -5693,6 +5722,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -5722,7 +5752,7 @@
     },
     "match": {
       "bytes_sha256": "30a78106a167f0b2a56d2ffc2ecb39bab9c9c4f8817b317dbacf5a3171d80fcf",
-      "inputs_sha256": "dcfcedb73aaadd0fc9ac8c5d96b99e5efe1400bb31c35528a1c68d44ed46e3c5"
+      "inputs_sha256": "0484163918d474d4e409a765ef8e5e80513527e46e48c7a3882e43889f272269"
     }
   },
   {
@@ -5785,6 +5815,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execSwitch@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -5939,6 +5970,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -5968,7 +6000,7 @@
     },
     "match": {
       "bytes_sha256": "f729d1515eb8c0c0045d5b5eb0d0e221a529b31ae566f8af10a497a9658587b1",
-      "inputs_sha256": "2ff016b909c63855427e084fce7198bff84d9951ba162ef92a7627f3739352f5"
+      "inputs_sha256": "acea3b3127b11f07b920b28f5894e307fe46ae66ec3572eb4ec60499870d74a1"
     }
   },
   {
@@ -6004,6 +6036,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execCase@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -6113,6 +6146,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -6142,7 +6176,7 @@
     },
     "match": {
       "bytes_sha256": "035ee6dcff47671af774f516d42f5fe6a016dfd843f3b0900f3034a54a595f4e",
-      "inputs_sha256": "47f30c3164d9880a66f9cdace9a83ffa637c29a23bd4e53eb61814cb53fb1c37"
+      "inputs_sha256": "ae23dd00bb6fce8c0ee448ffa7ca28904fc1c397e9ca71c6c8ffa38bd1f71410"
     }
   },
   {
@@ -6225,6 +6259,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -6356,6 +6391,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -6373,7 +6409,7 @@
     },
     "match": {
       "bytes_sha256": "a4a9276b7d2fdadffbaa93b45e98d7d449df68d5176ad0e5ecd97fedc3fdd858",
-      "inputs_sha256": "82e7a291487da9fa7e27f077a7bb8e959636134dad55c79db47c1c20fe60c4e7"
+      "inputs_sha256": "da40894ec176e7914945c5ea20cd6a380da68c57ad647d83d681c1292ca3a2a2"
     }
   },
   {
@@ -6409,6 +6445,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execGotoLabel@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -6551,6 +6588,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -6580,7 +6618,7 @@
     },
     "match": {
       "bytes_sha256": "2db286962b93a8db3804907dedf4f15cb119806550932671fffedb22d47d041c",
-      "inputs_sha256": "133c8900f0bf10b1be1c5e18ae1c996e804ecf1f0f1f6bc99a432657dff1eb7b"
+      "inputs_sha256": "45c4b3ed1587fc2936fc870a5e8ef7ad43f8810d71a2ef105c0c117d6cb922ec"
     }
   },
   {
@@ -6609,6 +6647,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -6855,6 +6894,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -6872,7 +6912,7 @@
     },
     "match": {
       "bytes_sha256": "e8fe19d29d79c571f64d073cd134978f1ae5c93455322c7d5fad4bb6322a1b12",
-      "inputs_sha256": "9529798fc695c8e68b41938e45e45ea45b236f1133956f6febdaf58f89b065bb"
+      "inputs_sha256": "cc1c2cc9401dc4e37f956099e83955662cf0ebc41897afcfcefa69a4e71e9cf8"
     }
   },
   {
@@ -6901,6 +6941,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -7062,6 +7103,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -7079,7 +7121,7 @@
     },
     "match": {
       "bytes_sha256": "93614b753850a416e2b054ac454176356909ae8fc7fd15bc78e653bc2801da80",
-      "inputs_sha256": "9e633fcddab70f1ec6692d3450cc7311f6119caddb16a850bf23c67b9aa4f011"
+      "inputs_sha256": "b00f8feed93337d48cd01f8bbc43c5bba1a57d2ca15c72db68e8993c36514cad"
     }
   },
   {
@@ -7142,6 +7184,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execContext@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -7309,6 +7352,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -7338,7 +7382,7 @@
     },
     "match": {
       "bytes_sha256": "07ca3e18baab29024c4eca212b19cebed5327af01212fd8fa98b25522516c0d5",
-      "inputs_sha256": "15afbc6a732b78de61d44f1d2d2a386eb7a44928d39e9d7f57bcf29a84e268e1"
+      "inputs_sha256": "3ab39cf5a65b836f9f2e2ecbedac52c1486a007a68d2800f478c910383170162"
     }
   },
   {
@@ -7367,6 +7411,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -7493,6 +7538,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -7510,7 +7556,7 @@
     },
     "match": {
       "bytes_sha256": "7777bb8988e4954b3abb0096ac2d41590ad51d7528a94dd621066011c5dbcc27",
-      "inputs_sha256": "8354334e7a60978937d3a76c25ae3a32a479e8e23bb2930312bec372c773fa7a"
+      "inputs_sha256": "3986d3c9aafce29a5e1fe04890aa785790169e7d11499b58bb7213b1e03a5f54"
     }
   },
   {
@@ -7546,6 +7592,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execFinalFunction@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -7642,6 +7689,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -7671,7 +7719,7 @@
     },
     "match": {
       "bytes_sha256": "60549c107de1c9e7b403779bf2c0512113a58dc6f31909eb140cdb64096eaf52",
-      "inputs_sha256": "59fabdbd89753b49274ee14e07430f0486e9a897454ba5190b731302e9fc9419"
+      "inputs_sha256": "8cb59fe359ae2e261ab3e9d8adf64703d0c4124a1dc11e7367eb22c1bb30145a"
     }
   },
   {
@@ -7707,6 +7755,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execGlobalFunction@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -7826,6 +7875,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -7855,7 +7905,7 @@
     },
     "match": {
       "bytes_sha256": "7b90f79e1aa50b95f713f7633fdf4247bcc3d7634419edfc68e718ea0333b3da",
-      "inputs_sha256": "04659f2d670e796446320f80fb6cea7409407050f81098d4b5cee642b7f931ff"
+      "inputs_sha256": "c40b32f136c441af01f5c2980923362f4127eb8dfb77d523681f3e0599dfc09b"
     }
   },
   {
@@ -7884,6 +7934,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -8025,6 +8076,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -8042,7 +8094,7 @@
     },
     "match": {
       "bytes_sha256": "1831eabb82fd09056174bb71758c0a9193513bf07ec7a457fd64b06e50582cb3",
-      "inputs_sha256": "74fc212ec9066613038df32069234670157e4dd87274bbc18c2d5a403919bb97"
+      "inputs_sha256": "e22e5c4ebf484643df813c57596ed07ed46c0796471c82fc750cddf8bd608467"
     }
   },
   {
@@ -8071,6 +8123,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -8169,6 +8222,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -8186,7 +8240,7 @@
     },
     "match": {
       "bytes_sha256": "16f154f2a9933113b069746f73c26f517d289ef00ef0ef3dbd9fea0009d53586",
-      "inputs_sha256": "a1ec0f3fe204cd15c1e968a97173241623e6f8559cdff1c523b90fc31b186dbd"
+      "inputs_sha256": "98ce3bd89853f59602c5ac96382cb1a035a5abe36a95ee94890fb0028028662a"
     }
   },
   {
@@ -8215,6 +8269,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -8366,6 +8421,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -8383,7 +8439,7 @@
     },
     "match": {
       "bytes_sha256": "39af19d4982e3b646078e3d506ace4fd24efd339157d09d106dc6899d5d4b071",
-      "inputs_sha256": "449d52ff8a42aa7f8eeefa61f0a3bcb74b826320a88622584f3a583866fe53d0"
+      "inputs_sha256": "d9e4d0f06e42844194d4ac8f8a17a90f3a2ff88a64f91fe67941eba5bca372e9"
     }
   },
   {
@@ -8412,6 +8468,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -8553,6 +8610,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -8570,7 +8628,7 @@
     },
     "match": {
       "bytes_sha256": "b14d31b98bbc4560da4621bf73ad6a4a43bd038ffd770739958ba7159dd2ab40",
-      "inputs_sha256": "3266a4cf580abd2415f99cb176cc3da263e891d62956e32ca1ce4d72132c04b6"
+      "inputs_sha256": "3a590d48272c410aa3769bed63cf519af7bf825f8935c34bb3c4929eaa865645"
     }
   },
   {
@@ -8599,6 +8657,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -8740,6 +8799,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -8757,7 +8817,7 @@
     },
     "match": {
       "bytes_sha256": "d063bd2e5f25f0602a0882e62f53acda96b3532efd1a3981964838d6dc018e71",
-      "inputs_sha256": "229abb0886f6b093c0a2abb38617fb90c701af88b6bef491f263523f733b51d1"
+      "inputs_sha256": "a7d7aeef0cc956c9c84e7aa633a48e07bdac1feeee7d22d4c271a7950236e822"
     }
   },
   {
@@ -8840,6 +8900,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -8961,6 +9022,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -8978,7 +9040,7 @@
     },
     "match": {
       "bytes_sha256": "b7bb6b22fbc2e4399a66907f2f8a879a2730dc281b848bc5b79c8fc273724a9b",
-      "inputs_sha256": "f29b66a6238c67ab2675dd43cc2d54f34082c44eaecd1c6a2c3d045c51415b8a"
+      "inputs_sha256": "8695acea5b7ce6a2e9458058ba2c7b21b6ebded3c029ad6b28fec2189c33210e"
     }
   },
   {
@@ -9122,6 +9184,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execDynamicCast@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -9231,6 +9294,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -9260,7 +9324,7 @@
     },
     "match": {
       "bytes_sha256": "97b062756a4103e10cab7b2e0ee2772149a73a844ff7b85d6346cad4750fb55e",
-      "inputs_sha256": "d6add2617b7c3d39494b28052103fd9e6a5f7b1acd55a9dad5b472b483bf7372"
+      "inputs_sha256": "ce26b529c0853dd7d1a95938a07e861d470749ad3eadf9fb7f3fef1c74868e3d"
     }
   },
   {
@@ -9296,6 +9360,7 @@
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_insert_zeroed.cpp"
     ],
     "rebuilt_symbol": "?execMetaCast@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -9415,6 +9480,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /GX /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -9444,7 +9510,7 @@
     },
     "match": {
       "bytes_sha256": "82c7dc91f66458a56a0a5bbb16d1689eafbd30d43818980b2fe332b5cecf66df",
-      "inputs_sha256": "8acbe65b08adb2dacc132c6b00310217ccf69ceffe08aab54eb9984e31999d99"
+      "inputs_sha256": "08e4c37d3dfd25ed88ac5a4cfa5090dda5e04027077e741943a23848064865aa"
     }
   },
   {
@@ -9581,6 +9647,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -9736,7 +9803,7 @@
     },
     "match": {
       "bytes_sha256": "8cf504c34a6608909db23e0285888b23208b9fb824bc88f2eec62dc2553b8d1a",
-      "inputs_sha256": "a2c6a84f539bd8818355704a7854bb3572cef10683650e4963171ee9c8abda24"
+      "inputs_sha256": "f1912d839768f54fe793367ee9bcfd6ab7f012a3a67f7a275fb781063d88cb44"
     }
   },
   {
@@ -9765,6 +9832,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -9870,7 +9938,7 @@
     },
     "match": {
       "bytes_sha256": "d1718a718c6372930f67d383132be9e8a2fd4fbcd73727bfb338302e5f660ac4",
-      "inputs_sha256": "30c1255f96894e60eeb5914ac437f77945d1997c50c93b56fcb38ab93684171d"
+      "inputs_sha256": "f4191a99d3af35296101b01cda545f49471bf5d289be737f29352bf788a438dd"
     }
   },
   {
@@ -9899,6 +9967,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -10004,7 +10073,7 @@
     },
     "match": {
       "bytes_sha256": "05b6b976c4e659a4fefec5f7a504ccc88f871c7671f7baa80ffcfd8da3b83c45",
-      "inputs_sha256": "79bd6e036ae800028b848363dbd1ea81db1948c0c90e56229841395ed1f88265"
+      "inputs_sha256": "2371875aef559ef6f41332a061b59e13f9ee04e141176ab82f6d71b860cb03dc"
     }
   },
   {
@@ -10033,6 +10102,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -10188,7 +10258,7 @@
     },
     "match": {
       "bytes_sha256": "e675244877581c895b0f4513ffd0ab652e260f829945ae1d0aecbc5d21f998f3",
-      "inputs_sha256": "cb8554e5dc7e79a0a3b9f62f638ad2a35db4594767a7ed794f01b327b57c1ae2"
+      "inputs_sha256": "2ac5e78068196a9f66d7bd495559e5369430ba4457b39947706f6603a59b8631"
     }
   },
   {
@@ -10217,6 +10287,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -10322,7 +10393,7 @@
     },
     "match": {
       "bytes_sha256": "3c36cdd30e5675242ad313ae185b47fbcb3626e326b2f65ef76042d265575351",
-      "inputs_sha256": "33ca8ea5cad9879be149977c5701fcc33b1be2a726bd034eb58e5a1482b5eb9b"
+      "inputs_sha256": "22da690bb351afb1ad9887d50315e5f51d9936feb17c6b9362489d415122fb94"
     }
   },
   {
@@ -10351,6 +10422,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -10456,7 +10528,7 @@
     },
     "match": {
       "bytes_sha256": "cb01bfb78d8614e8e90a712e85b66cbfc3c9fda2a7ac85aaf1cf4ddd2e63a1de",
-      "inputs_sha256": "fd02534cc9a16fc37f35974acb05cb97d3ebb99c71b3ccbc6ab7b84ad9d9a46f"
+      "inputs_sha256": "5cb91fa02be43a48309fdad6152c2a0729b8564e500bd3784a23f28c4b275675"
     }
   },
   {
@@ -10510,6 +10582,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -10645,7 +10718,7 @@
     },
     "match": {
       "bytes_sha256": "0e26c679c671821a782ba3fdc1dac52e520c6d6e2c2b9bac21ed0e712878d1c6",
-      "inputs_sha256": "5c1f25691f60695e55dc51bb9e0b08df4d61d0afcd75ba0ba683a0a5b052f7a1"
+      "inputs_sha256": "45a0eaae4a8c38c3fbc3c36dfefdfcaf298bb7fda788532b0efd22242697d08d"
     }
   },
   {
@@ -10674,6 +10747,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -10789,7 +10863,7 @@
     },
     "match": {
       "bytes_sha256": "4efcf9c9c55e692148b4cff4c58e949bd8a3cad7d5b84cba40b7c6cb97320cfa",
-      "inputs_sha256": "b499203ec449609ffae6b887128c40d410294d12b0907dfa5154a1f90deae1a2"
+      "inputs_sha256": "dee655a531e2a247db3feab47a5e73bc848bbdb71467f1b9042cea0edf40d5c9"
     }
   },
   {
@@ -10818,6 +10892,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -10933,7 +11008,7 @@
     },
     "match": {
       "bytes_sha256": "bb9debca97eaf360880e9905708de3a4124e79fd6592ec94d837a236fb51edd5",
-      "inputs_sha256": "2d90564672877b5817c32ca808c8183719e884d911133a18d53724eeaf78d82c"
+      "inputs_sha256": "46cd6226ab6cf92937016b962a5c564ded1ede2c958f65689efadd3eb95fb52e"
     }
   },
   {
@@ -10995,6 +11070,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -11150,7 +11226,7 @@
     },
     "match": {
       "bytes_sha256": "8cb922c5a2127d98cfc0f3d582808ea973b08e662a2696894c6c6116eb994fa2",
-      "inputs_sha256": "04efaec44866fd05c939249828a2084c14b7dbb1ff1dcad3118cc12f19d7c82b"
+      "inputs_sha256": "82aedd1f2d9e26f018227acf36a050b4b9ab14547cddc0b8a11271afccdd8182"
     }
   },
   {
@@ -11179,6 +11255,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -11319,7 +11396,7 @@
     },
     "match": {
       "bytes_sha256": "f58773a27b33b354ae0a5f34524618272c9e675a3ed801569d3a3617b80afb8a",
-      "inputs_sha256": "7d0bd005379c9ecaf76b8262e263b2fe3c01894e845c29527df5a70d7db9759b"
+      "inputs_sha256": "13130817c7c3928b1492ebf000e5e28e820f50d314fada4cf706400610237dfc"
     }
   },
   {
@@ -11348,6 +11425,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -11453,7 +11531,7 @@
     },
     "match": {
       "bytes_sha256": "305ee3973cd708a459e02da7f7938cb93b5eb4d3f754ab0f618b9f3e2b51c207",
-      "inputs_sha256": "6131eee3efa39d2b6645157884882009024bedfcfb5aa6e9543375e9e7a9fb0d"
+      "inputs_sha256": "032ab6ac700657ea8d3232923d3c726229149c3503d9da090b42b277f21eed36"
     }
   },
   {
@@ -11482,6 +11560,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -11613,6 +11692,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -11630,7 +11710,7 @@
     },
     "match": {
       "bytes_sha256": "51db3e28297b74290053a9543d4765d8d6bb735fd7a5ff96b97a4fad3d8f0df9",
-      "inputs_sha256": "360b8ef4e62c6d8cd2cc89e5776e15a02f40451ecf146d18c19b9bff960e48d4"
+      "inputs_sha256": "111e73b7e2fd273c4e5a30671745360f3ea32b7637a050055267fe133b854ef9"
     }
   },
   {
@@ -11659,6 +11739,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -11804,7 +11885,7 @@
     },
     "match": {
       "bytes_sha256": "caf9af79212b301f0e56946fca51a2bd8622dc6d550488a251f1d32ed860b21f",
-      "inputs_sha256": "137a4134b211f7b8699b85880c7d1df1b4f63947afce9a90ee523ddcadb9ae4e"
+      "inputs_sha256": "45c60d2bd047ab2ad00bdb57d436e3d111f352d4a5ff3968669def2a59579803"
     }
   },
   {
@@ -11833,6 +11914,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -11978,7 +12060,7 @@
     },
     "match": {
       "bytes_sha256": "4b37eb1dd1b944caaac3d28993ae656bca41a8f25a185c3c49de6df60fb6c9ac",
-      "inputs_sha256": "ffd975bcb7cca2256009fdc5f7907681c771fbce65faf7aacf3a79a794ba4f69"
+      "inputs_sha256": "314fbca2f4faa3fe5e823b219be0c37a0555456c3b3d28041dc3ca7a3b0e1c74"
     }
   },
   {
@@ -12007,6 +12089,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -12222,7 +12305,7 @@
     },
     "match": {
       "bytes_sha256": "f27fbd4e59bb19b04a7f2e09cad78ac1226702565d22d05582504d63f996aa13",
-      "inputs_sha256": "8e5461337878262cd506a2630e1acc96ed87e5495512083c3158a5886bd323b9"
+      "inputs_sha256": "41c2837623225c3d9c2d92e71684107e09ccdf7df7f1aa0ab8c715cd158e20bd"
     }
   },
   {
@@ -12251,6 +12334,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -12406,7 +12490,7 @@
     },
     "match": {
       "bytes_sha256": "12dd7b99b01ac0b48df35cc6a3d25a398384696cb2dd19a18d2068efebf51ef3",
-      "inputs_sha256": "fb5786bb9b35307be08cd2be2cbe8dd40fbadd6e9454a98a9ec95346928c1af9"
+      "inputs_sha256": "1eb3ddf563159559c8289aec4dd6a044e3408a15afc5a0246f9bbb7f6868d85f"
     }
   },
   {
@@ -12685,6 +12769,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -12824,7 +12909,7 @@
     },
     "match": {
       "bytes_sha256": "2248f7d1235e8fab32d3f92cf3a87a4acbff4b2519082fed604049ab2ce157cb",
-      "inputs_sha256": "8957e818087128f9447989a99831f7a5a219571ab56b5049a8e2bedfd11f9760"
+      "inputs_sha256": "9d024b45006e986ed38df1f2340d1b2359f771d1424bc5abc0bb3280eccfc566"
     }
   },
   {
@@ -12853,6 +12938,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -12992,7 +13078,7 @@
     },
     "match": {
       "bytes_sha256": "82084a4dc45ed4d38fdc3952b70b6233a18529526f42abe785396e84cb8f7c7e",
-      "inputs_sha256": "130c3aca4b83d56c0bb53493bc761153341ad03a287e95e6e4d2a90eb2d4ce2d"
+      "inputs_sha256": "5ad43eafece5763682a0b5af35aac076a6d38e4f611157388c25bc5c5c6c065e"
     }
   },
   {
@@ -13599,6 +13685,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -13748,7 +13835,7 @@
     },
     "match": {
       "bytes_sha256": "16a99915c8104ac53c72189c4fba0e8da6b8029657a1da424b5f227499d16e54",
-      "inputs_sha256": "d3e81aa287f64a48ad48f5968cdf4840dcad27af0bd2cd8ea8d35b294ee1ceb5"
+      "inputs_sha256": "b298387adefee695739bbc76c6ec4cac41eebc5438700454b68e7af0018eb416"
     }
   },
   {
@@ -13777,6 +13864,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -13949,7 +14037,7 @@
     },
     "match": {
       "bytes_sha256": "60d81f0b72f4e0619832c7daf75c746762f7b2232976276d2fdf1c019ea6f635",
-      "inputs_sha256": "1d4f4ce2411da29a7c62472c49fb3db289169d327471ed3c5965a21505956898"
+      "inputs_sha256": "98c4d88d0210aae06d78ff2ab483b39c7e6021fa664d5a4f3b840d9eca9b4421"
     }
   },
   {
@@ -14082,6 +14170,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -14221,7 +14310,7 @@
     },
     "match": {
       "bytes_sha256": "c1bf4ce23f7bbab2ba431e4e42cb7752d639c4cd2be96523827438fe475ad6ce",
-      "inputs_sha256": "b115cef29a2164b7b869256ba811876f9b6c49f0153969e446635e8ad403561f"
+      "inputs_sha256": "46a7c76a2e316d6ab5302e7cfd4183fe874aec6be2d1a8fee0a630d1332655c7"
     }
   },
   {
@@ -14844,6 +14933,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -14983,7 +15073,7 @@
     },
     "match": {
       "bytes_sha256": "55a2e3f60a6a0ae9e58fff18335f6faa2612da004198eb2f200258246a3f18a9",
-      "inputs_sha256": "82d1876147bfa984ee97ea78a23ed0d1f85ca8e89f7544c20df352beeafba817"
+      "inputs_sha256": "6cbeb3269fb1c06e02f7d0ecacd81262ff5a07e72838a7b5a26dfcbdad8e843f"
     }
   },
   {
@@ -15012,6 +15102,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -15151,7 +15242,7 @@
     },
     "match": {
       "bytes_sha256": "2d09698ee0b16ca02705c5458c00e0b12b6b5df7bbebdb14d14564f7e007ed19",
-      "inputs_sha256": "eb3f006b380d48ed3e2eedfa846d3cd7b5c4e30f5770768f3a8473ac0dea9d5e"
+      "inputs_sha256": "8214f65ebaaf903f63fa4acafeb5304c54ce8f38fe18d8ad4698227538c992ea"
     }
   },
   {
@@ -15284,6 +15375,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -15423,7 +15515,7 @@
     },
     "match": {
       "bytes_sha256": "0b9ad2cf8574f6a9126cb0ae8d793d1c370aa8dd8ab36aa038d44187be868aee",
-      "inputs_sha256": "6642a3e82f87756d6001b989c3f28a1e1c244abba0f38bbf57bb44278cead445"
+      "inputs_sha256": "c7ad5e5c8075cb1bd72dd2abb9656195fd27aa87c27343e17bae860f7bf6cfae"
     }
   },
   {
@@ -15452,6 +15544,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -15564,7 +15657,7 @@
     },
     "match": {
       "bytes_sha256": "aca4bcb8229f3b12098c1368d87aee42ba997912cbcd277808431715c9e15b5f",
-      "inputs_sha256": "a8bd7faed286b58f2af6c13000785906e0ec3019a671506ac978da5798729dd9"
+      "inputs_sha256": "eeb0ce713dbb8cf7a13864d5e647c6f3b0986d79b619ef6a5ed906a817f3ec04"
     }
   },
   {
@@ -15906,6 +15999,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -16010,7 +16104,7 @@
     },
     "match": {
       "bytes_sha256": "86ad7b3fcd477aaa94f33c3b910420d81dba6edc5f18e0ba275cf56d19ecb3a7",
-      "inputs_sha256": "72b9caca89d141d4ee9b17c7207f70af195e6ccabf5ffb9dc9408860c7c5db6a"
+      "inputs_sha256": "7132088c7e081b1a57988a5cb5fec3899dc6e0b357d4d1e2298428131cf5a123"
     }
   },
   {
@@ -16259,6 +16353,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -16464,7 +16559,7 @@
     },
     "match": {
       "bytes_sha256": "a812f5c4a96891c45914f85b0903cecabfc5320eb65e1f6c5477b19b58598702",
-      "inputs_sha256": "2839d9ca9a3b3a0f7892962a8010786eb54cdacb3c3f503a105d96c2c3a45bbd"
+      "inputs_sha256": "9a3bc981bc62877e7f435681d1f48fc0af9a766e01e33eb449d281a48ffdeae9"
     }
   },
   {
@@ -16493,6 +16588,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -16668,7 +16764,7 @@
     },
     "match": {
       "bytes_sha256": "c86dde8b6f10d95229359de079dc765c9a48f1501afd5896b3cabc6cbdb782ba",
-      "inputs_sha256": "47b52db3ba296ab3d615d0d177976ce619fdebc5cd33d372a46ac417e212a8bf"
+      "inputs_sha256": "2bc8d764d54f0456564b106a064900444b5c9c91b740b4f7902b13b2087c2bf7"
     }
   },
   {
@@ -16700,6 +16796,7 @@
       "src/versus/script/core_natives.h",
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
       "src/versus/core/string_users.cpp",
@@ -16821,7 +16918,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       },
@@ -16872,6 +16970,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -16889,7 +16988,7 @@
     },
     "match": {
       "bytes_sha256": "3cac10f1a2e9b07e55cf1543d194ce8a36e4329d116a3cc3e498b3408b43953c",
-      "inputs_sha256": "729b166eeb744cd73301c71b57a0118ac47015e32151b89eef6c1f106642f2ad"
+      "inputs_sha256": "4afc2adc397a7bde83d0aa4d71d8f1a3bc8779591b927fa03c0709bd0c735912"
     }
   },
   {
@@ -16918,6 +17017,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -17073,7 +17173,7 @@
     },
     "match": {
       "bytes_sha256": "51c67537462dbae09c9e451fef5d5979c55095c28b48ede4e3f50059ebd381de",
-      "inputs_sha256": "146519010089a5421193cd938a925e32b9be73b706531282036fce819482d395"
+      "inputs_sha256": "f8991a036fbcb5efb16766989be5202cdf4f3a576f4ee15e92372798108f1a4b"
     }
   },
   {
@@ -17105,6 +17205,7 @@
       "src/versus/script/core_natives.h",
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
       "src/versus/core/string_users.cpp",
@@ -17236,7 +17337,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       },
@@ -17287,6 +17389,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -17304,7 +17407,7 @@
     },
     "match": {
       "bytes_sha256": "25b99f0c9406a750843e7b12292639d69c9453d2e0788032cf5d3153be15fa1c",
-      "inputs_sha256": "2721e3fee1a3b049be7d610eb0255489fc53e30f4749706db105b0c8eb380452"
+      "inputs_sha256": "2b0e55dbd075c711b0a97d34471ee572e4a4d796d4005ab9783e1886944841af"
     }
   },
   {
@@ -17336,6 +17439,7 @@
       "src/versus/script/core_natives.h",
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
       "src/versus/core/string_users.cpp",
@@ -17434,7 +17538,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       },
@@ -17485,6 +17590,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -17502,7 +17608,7 @@
     },
     "match": {
       "bytes_sha256": "e1e03cf6b9281ba94d1f2d18d1b7874e8ddba56ee06c0ded5d0f10a1b74306ab",
-      "inputs_sha256": "93d8865ec028e182ddba341efb0baa22b1bbee3d7e3136e5df0f321186e0c002"
+      "inputs_sha256": "07c50c5cc3b060d66344d37aa4fa1a5ecd734d132266b3c3791d00c1065c23b7"
     }
   },
   {
@@ -17534,6 +17640,7 @@
       "src/versus/script/core_natives.h",
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
       "src/versus/core/string_users.cpp",
@@ -17652,7 +17759,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       },
@@ -17703,6 +17811,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -17720,7 +17829,7 @@
     },
     "match": {
       "bytes_sha256": "221f8d96fbce8ca4573c74195d3218fdfe0b55e14a4774dfaff96d604a9043f9",
-      "inputs_sha256": "ad39053cb97675ac2cfb4de2ddcef0a74ab16a16725d47666a0893f9111cc382"
+      "inputs_sha256": "9886aecebe9405cf5ddbdbd27262087b74f5e20f91e22fe4f8ac95fab0866729"
     }
   },
   {
@@ -17749,6 +17858,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -17904,7 +18014,7 @@
     },
     "match": {
       "bytes_sha256": "672d5a4c1817b2ec3caa89486eb6f2863fcf1883217077091320f2cd7cdd1ee6",
-      "inputs_sha256": "64ea56b52ef8c9af5917ab42b35ff54e57c98aff059ab97c50f965a0e77ef62d"
+      "inputs_sha256": "b944260225564daeafe82f84a8a1eb9bc94e7a04f11e945195e093906130da24"
     }
   },
   {
@@ -18183,6 +18293,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -18312,7 +18423,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -18329,7 +18441,7 @@
     },
     "match": {
       "bytes_sha256": "7e497eac56938a40e04efd646551cfca15d8b779e9682b166ef4313e41f66b57",
-      "inputs_sha256": "6d0b06735d38c33da0172b6093309a2a88035b5583f2bb4e8406a3ac3ef0a46c"
+      "inputs_sha256": "d2d491a13fd279da37afef062810f2300a27b780ba684d4e1529a6fc36ab1326"
     }
   },
   {
@@ -18358,6 +18470,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -18517,7 +18630,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -18534,7 +18648,7 @@
     },
     "match": {
       "bytes_sha256": "c03d09d6ec789eabbb4971a94168b4bbdc8ada2580d44093234e55dd358eae9d",
-      "inputs_sha256": "3af65bf204c22785525ebc672c0b3891d7fbb2a7ba74e7400e28562843888a84"
+      "inputs_sha256": "d94e79c7b37bbff77adb7b1cf2f0f2f72bee55b2e558b5435fb6fc8d6269b759"
     }
   },
   {
@@ -18563,6 +18677,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -18722,7 +18837,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -18739,7 +18855,7 @@
     },
     "match": {
       "bytes_sha256": "8648dce588f6b8bff02879106bd7fd00b16aea4919f8e6d6ed18bb18305a19a0",
-      "inputs_sha256": "542b491f9369059e0c77d0d45131683f9a07dd942a821f36ee921a650a54ec2a"
+      "inputs_sha256": "2190dcc0789bc0a47fb91eab5df5c2586ff03a1ceca6637a400734c4ac12442c"
     }
   },
   {
@@ -18793,6 +18909,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -18922,7 +19039,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -18939,7 +19057,7 @@
     },
     "match": {
       "bytes_sha256": "7af56d520675690d7a4f5c017538092e8cb3b41eac0d20156a626c16764bdf1f",
-      "inputs_sha256": "8314e08ce43c842eafb27ec6a922ebb3f536106767a760aa0331c6099883f666"
+      "inputs_sha256": "be5d4e06aa5cfcfcba35931f5f917bbca2c1737ac8f4e8cc0661da549fd61f25"
     }
   },
   {
@@ -19144,6 +19262,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -19308,7 +19427,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -19325,7 +19445,7 @@
     },
     "match": {
       "bytes_sha256": "9354e38d69477c5f9cd7fc48d8867aaf9bcce0407ee743587c90adea2528fb5c",
-      "inputs_sha256": "6fc6c2988e493b42080e79e5a357c5c4ca8ab604c3f9cf02652e2308e0e6d6e0"
+      "inputs_sha256": "0f7f8a1a650bc08bb4e55f36f8175dc75d11bbf6b89507eab69b83e16c812ecc"
     }
   },
   {
@@ -19354,6 +19474,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -19531,7 +19652,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -19548,7 +19670,7 @@
     },
     "match": {
       "bytes_sha256": "4ed9f8c05ceaeadbea2d4a57c43edcc1b864affd23ed14ce5868f2c910c8db98",
-      "inputs_sha256": "fa627dbf4c0e97f85e1d8d1f8c47a35c21c2561e97da188be60933711ec9142f"
+      "inputs_sha256": "f94041bc53d3c613ab098c12dbfbf1f7888b3205672d05dda6bd5de98d83178d"
     }
   },
   {
@@ -19577,6 +19699,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -19741,7 +19864,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -19758,7 +19882,7 @@
     },
     "match": {
       "bytes_sha256": "4c61854b1a286d43719ab60cfb18e0caa7016d20cf62997550e3b324bb6dc147",
-      "inputs_sha256": "72d4f44ba81c44782f6424154d65c48bf67a2f5178ea6c5b4558a2e79f021ba6"
+      "inputs_sha256": "3fb34d8fb54a23d9939179611072572c6743b34e7d4132b46aebf0aa2d7a900f"
     }
   },
   {
@@ -19787,6 +19911,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -19951,7 +20076,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -19968,7 +20094,7 @@
     },
     "match": {
       "bytes_sha256": "4d91c199b958595ed2d9130b679af5e7e4a3cdde27e968cb3a9d61b2adabfbf8",
-      "inputs_sha256": "4b6176247dadd016fa04b4ce0e2e6ae1b8cc1b83c89f90e21c6f17c7978ca1b1"
+      "inputs_sha256": "4b2f4fae2d7cd295ea34f80cfcbc8162b3a702b1a11f445498c20d644d56c0fb"
     }
   },
   {
@@ -20029,6 +20155,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -20163,7 +20290,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -20180,7 +20308,7 @@
     },
     "match": {
       "bytes_sha256": "771a3afb10474c51ee7aa32995e0ff347621e97c63834e5b89d268fd2602ce19",
-      "inputs_sha256": "dd8d075ee17426ba630769013b8f4d82085f19d11db8d380ceff19ab8cbb2e15"
+      "inputs_sha256": "c206a95c11a8180cc897e8bf4dc358b21de301bf254f9fb57296fc4e05cf6563"
     }
   },
   {
@@ -20382,6 +20510,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -20506,7 +20635,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -20523,7 +20653,7 @@
     },
     "match": {
       "bytes_sha256": "c527f405598283f031233fc15c35472bd9aedb7836f14cfa0e648a1ef9b62860",
-      "inputs_sha256": "6c8e7631ae3dd455044406745d1f1dd9a26935094869caf826ccdbda2b3cc707"
+      "inputs_sha256": "ae413ea188eb964731f922a33d8faf4ab0835cbc88ab92f08c04f277ba64a3ea"
     }
   },
   {
@@ -20815,6 +20945,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -20999,7 +21130,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -21016,7 +21148,7 @@
     },
     "match": {
       "bytes_sha256": "b7c7882e56b3085789cf40648a3ec8b7d3c017a2490b3c5960343e7e1da196c1",
-      "inputs_sha256": "40b4780925a04f7729764504404af2a003aab25da015325363c3fdc56d91c3d9"
+      "inputs_sha256": "3ef36966b53dc94401c7ea25ac8e914b83f453e208aa248673951dd2423df000"
     }
   },
   {
@@ -21045,6 +21177,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -21242,7 +21375,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -21259,7 +21393,7 @@
     },
     "match": {
       "bytes_sha256": "80a0f4a420a75b04572ffcc252cf0d92c15ddf34ee6a0d1d418b914d9e4bce8c",
-      "inputs_sha256": "df1a06909952882678f9a063f997cf175c66aac6b9610b9ac653ebc9fe09d83c"
+      "inputs_sha256": "87de22bdc2308a295b1660cfbec84a1ab0397d3103420dc0ef3b228ee75ca519"
     }
   },
   {
@@ -21340,6 +21474,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -21504,7 +21639,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -21521,7 +21657,7 @@
     },
     "match": {
       "bytes_sha256": "09151bc74712a55d7444577da3f9436f73c81660d9581538628465543c7dab45",
-      "inputs_sha256": "3e701d51896efbdcc7e1e7fa96f905961671bff71288016a04f7c1d87f2ed82b"
+      "inputs_sha256": "25c4b2fe9941ba308eda0c3250216b7d435e086ccd3cab9b996b7bf9c5962e35"
     }
   },
   {
@@ -21550,6 +21686,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -21714,7 +21851,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -21731,7 +21869,7 @@
     },
     "match": {
       "bytes_sha256": "6a9df4c925f778355245f7d6068d46f3e1a69b6ba841df04480914364faeb9ab",
-      "inputs_sha256": "f9840aaea091a912cca78cbcf486c660237a25b3e9771d9a8beb5ba9d16da7a2"
+      "inputs_sha256": "9a5efaba9f621269f46edf69a2a02abd084651518709e1e018772821f9ddd6b0"
     }
   },
   {
@@ -21760,6 +21898,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -21994,7 +22133,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -22011,7 +22151,7 @@
     },
     "match": {
       "bytes_sha256": "8dc95132c815454d5168dff7d34b926109c048c8b2d72ce094e38d995e7870f3",
-      "inputs_sha256": "c58fbae9b8dc34d8727c4942264c7334bf65f8b6c0073f9fba4fd1330f764945"
+      "inputs_sha256": "6d970057cac6ac30026539282b344f8872ba71ba11c932344103e4bf8c241c1f"
     }
   },
   {
@@ -22040,6 +22180,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -22274,7 +22415,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -22291,7 +22433,7 @@
     },
     "match": {
       "bytes_sha256": "55830b340b961991ae5fbfedfc38a0595ae287e6c2cf12c18d284fe9d5f851be",
-      "inputs_sha256": "a8d21994286d724089e357b12da495d0d396c56d757d4d5523f190a389122824"
+      "inputs_sha256": "2256b93e463cce9c93a13088a85b563ac6a03eb712788b79b400505ff3e344d1"
     }
   },
   {
@@ -22320,6 +22462,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -22474,7 +22617,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -22491,7 +22635,7 @@
     },
     "match": {
       "bytes_sha256": "0b8e71972ef1d78d15c1c04fe625d2cd4c01d37d5e9bb1015aaf3272f02ea7d6",
-      "inputs_sha256": "302eb82ef9bd275ba62faa772d5ae068cf7336b75a97207974831699f45a37c6"
+      "inputs_sha256": "34c6745703affd9150f54985a62d6e9fdcf181f248fc2c218b3ec14e490b9eb3"
     }
   },
   {
@@ -22669,6 +22813,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -22808,7 +22953,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -22825,7 +22971,7 @@
     },
     "match": {
       "bytes_sha256": "93457716851fe2548bd0bf44208dfbbc55dbc9cf42011c40faddb19b0dbff061",
-      "inputs_sha256": "704d69fdb2fae4b5456af11e5122ad8487bfc50dc215dc82543e0dd70ea721b9"
+      "inputs_sha256": "166bb940688bae2986f229e7c887e75b8b1974e7d7fbc45ff3c01e6fd3480601"
     }
   },
   {
@@ -22893,6 +23039,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -23032,7 +23179,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -23049,7 +23197,7 @@
     },
     "match": {
       "bytes_sha256": "7d586aed10d8d81f5b1c058f8005aa833c2c174bf3d5247aa7ab657609b252ac",
-      "inputs_sha256": "9e6669347fa8db10e4f0bfc9b53475a298741ee62a17e03f7286f998a4f8a9b3"
+      "inputs_sha256": "329d834c06acff5ea2441438ca39ebca7ee5cda58fa869bee503358c04e9d84e"
     }
   },
   {
@@ -23296,6 +23444,7 @@
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/math/core_math_link.cpp"
     ],
     "rebuilt_symbol": "?execQuatFromAxisAndAngle@UObject@@QAEXAAUFFrame@@QAX@Z",
@@ -23507,7 +23656,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       }
@@ -23522,7 +23672,7 @@
     },
     "match": {
       "bytes_sha256": "b5b1127c006264affce3236239327effa484e6c5a74d20f492c4d893b829e29f",
-      "inputs_sha256": "29a1c7a4b488a2a8761a199ba4d5c7f599039d0afcb6efaacfb198558add2d44"
+      "inputs_sha256": "4c130b0433692440fe1333634e52de14c69cce9c788a01e03e1a40479a56ff9d"
     }
   },
   {
@@ -23551,6 +23701,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_destroy.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/core_link.cpp",
@@ -23682,6 +23833,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/array_construct.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/string_link_ctx.obj src/versus/core/string_link.cpp"
@@ -23699,7 +23851,7 @@
     },
     "match": {
       "bytes_sha256": "98184b7797337ab32c0ef1cf2af55ae7b5755001c74d3c931623a3ad71738fc3",
-      "inputs_sha256": "c7b72d3711df9ceb128136eb3822442a2555bb7ca217ef4b3989303b4cba8eac"
+      "inputs_sha256": "a8729d4a9c60e7469d6c53b054d077184079f0f64d8e42a83f6074f828839db1"
     }
   },
   {
@@ -23728,6 +23880,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_destroy.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/core_link.cpp",
@@ -23894,6 +24047,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/array_construct.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/string_link_ctx.obj src/versus/core/string_link.cpp"
@@ -23911,7 +24065,7 @@
     },
     "match": {
       "bytes_sha256": "d70f66aab33dc6a3086add1d9870951f87e1d90c04f1e8138f3d8b0a23817723",
-      "inputs_sha256": "388a52b3d384e8b411ae26b876e540f23dbe7489c7a3c083df573b6fd6cec873"
+      "inputs_sha256": "495243ee8f7ac2b07c9e32f03058f09a30adedf6e062ca0fe393831f22b7ed9b"
     }
   },
   {
@@ -23940,6 +24094,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_destroy.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/core_link.cpp",
@@ -24131,6 +24286,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/array_construct.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/string_link_ctx.obj src/versus/core/string_link.cpp"
@@ -24148,7 +24304,7 @@
     },
     "match": {
       "bytes_sha256": "1a6c7194b2fd59d6187acd3022d42366a69d1c8a89e84eb3798b485d5e2199ff",
-      "inputs_sha256": "584fc8d485f3b9c1cd74c2cbb07859c45ef132b672eb7c71fa030abbdee68b85"
+      "inputs_sha256": "e6b7a63ba86551f6fd6006b150c3c350029ef79f9158df876a5aa98c1c165068"
     }
   },
   {
@@ -24604,6 +24760,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_destroy.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/core_link.cpp",
@@ -24735,6 +24892,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/array_construct.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/string_link_ctx.obj src/versus/core/string_link.cpp"
@@ -24752,7 +24910,7 @@
     },
     "match": {
       "bytes_sha256": "a5373039f4a170bf2b0a28680db96d3d8f632fdfb1089aa406bf930a027561c8",
-      "inputs_sha256": "626e24556539b405414264d61968a51dd5a532542009a48d26b4bfe9095dd13e"
+      "inputs_sha256": "0467c0725cb861fa8350c1290b09554806b26413a9984061f9c9bf6603d1514e"
     }
   },
   {
@@ -24781,6 +24939,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_destroy.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/core_link.cpp",
@@ -24942,6 +25101,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/array_construct.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/string_link_ctx.obj src/versus/core/string_link.cpp"
@@ -24959,7 +25119,7 @@
     },
     "match": {
       "bytes_sha256": "bf1aa3485c4b16b1a8981db5aae16e72acad56dcb2323190378153ca5c4aef37",
-      "inputs_sha256": "67ed1b0b53079ea998bbde686077c043eb7b54f0963164414e8d1192a5082963"
+      "inputs_sha256": "49b8939e2eb2821db506832d1a331e9b02ac889c7d37d8da401021b84b43a847"
     }
   },
   {
@@ -24988,6 +25148,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_destroy.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/core_link.cpp",
@@ -25154,6 +25315,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/array_construct.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/string_link_ctx.obj src/versus/core/string_link.cpp"
@@ -25171,7 +25333,7 @@
     },
     "match": {
       "bytes_sha256": "4207026500455940c2d2fc5934ca4d6f4c451e89d93712620df4d04ba50519b8",
-      "inputs_sha256": "5ca97a128f630ee8713884c03ff5689caf8559792c30152a75b6782aa09e8eb6"
+      "inputs_sha256": "b60250d05e96ec120ba4e645517fe4e8ebb23c7597a3efa67dda88be94eda141"
     }
   },
   {
@@ -26718,6 +26880,7 @@
       "src/versus/script/core_natives.h",
       "src/versus/core/localize_globals.h",
       "src/versus/classes/object_globals.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
       "src/versus/core/string_users.cpp",
@@ -26874,7 +27037,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
-          "src/versus/math/core_math.h"
+          "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/core_math_link_ctx.obj src/versus/math/core_math_link.cpp"
       },
@@ -26925,6 +27089,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -26942,7 +27107,7 @@
     },
     "match": {
       "bytes_sha256": "a8d9ea6279d45543391a81334f3ab0f26a90345fccea7db948e78eea715e0f5b",
-      "inputs_sha256": "6fb7501cd80736ba3dce578fb0d159601cd8f584a21ca9aeb8833449a65bc797"
+      "inputs_sha256": "5756a7b67b1dff008387673740a9a4d0d7d5da65b98dd66e6a5ec52ab8d8359f"
     }
   },
   {
@@ -26998,6 +27163,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
       "src/versus/core/string_users.cpp",
@@ -27196,6 +27362,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -27213,7 +27380,7 @@
     },
     "match": {
       "bytes_sha256": "ea3efcae2468c6c1367bfe3c4ed1e01923960a6da63ddd197dfac07e138200a2",
-      "inputs_sha256": "1121398aff318cbe37afac7f2fd5dbd13111fc2198fae3f3c924b51e6f2b8fdc"
+      "inputs_sha256": "3025961df80d81364e2eb15f584c93f1fe782488b31b84f6e6a5a449e0a9fe77"
     }
   },
   {
@@ -27242,6 +27409,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
       "src/versus/core/string_users.cpp",
@@ -27420,6 +27588,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -27437,7 +27606,7 @@
     },
     "match": {
       "bytes_sha256": "032d5ce4a88ac6ce47adb9ccb6055953bc0bae277e18cfc1b94ec29248f10f37",
-      "inputs_sha256": "d6d9a28ba9cfb837e1cd69a0291c9123f1b5e741bc66dc1b127de3cb695627aa"
+      "inputs_sha256": "f270061f4ec97c5388174460c781d4d3823ada56208dc11668b28ab69c33c0b8"
     }
   },
   {
@@ -27466,6 +27635,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
       "src/versus/core/string_users.cpp",
@@ -27644,6 +27814,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -27661,7 +27832,7 @@
     },
     "match": {
       "bytes_sha256": "a7c842487e76fad8acd2f9c5e360e7b7044f54d903d133e12aac32ccd453112e",
-      "inputs_sha256": "b72b6d3757594266bf62a2eed9b8e60e5e756eabf7ecdd2932289f0d3c7f961b"
+      "inputs_sha256": "fff330a0e29afdda379102d64f1fff21cc2962d7926af1af0ebb10508d5e95bf"
     }
   },
   {
@@ -27690,6 +27861,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
       "src/versus/core/string_users.cpp",
@@ -27848,6 +28020,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -27865,7 +28038,7 @@
     },
     "match": {
       "bytes_sha256": "b151bf151f488d08bfb230b183fcd0acb8f441df57a859a4fedc2b89090adf36",
-      "inputs_sha256": "1ae1b7706300a494f4eb77379d676719d633d46f7c8e5f03b4858ad3545410e5"
+      "inputs_sha256": "a9dadcad8d67bbb212c9164dfc3edece538da3dcc7091bf5227079b026002443"
     }
   },
   {
@@ -27894,6 +28067,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
       "src/versus/core/string_users.cpp",
@@ -28102,6 +28276,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -28119,7 +28294,7 @@
     },
     "match": {
       "bytes_sha256": "a6e79603faad535e5205bca6716eeb8f208f3d2a6cd3d8632891d72d440bef45",
-      "inputs_sha256": "99a6755ac1bc5e62afa5fed58a6138c3b992e6a8629fb71ede23aa33a4e132ac"
+      "inputs_sha256": "c9724c1d4906e37943423a25d57f79faa887d3565d94e1f63d7453cbf3824974"
     }
   },
   {
@@ -28148,6 +28323,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
       "src/versus/core/string_users.cpp",
@@ -28286,6 +28462,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -28303,7 +28480,7 @@
     },
     "match": {
       "bytes_sha256": "90f2bc7bcbf9dede8d28086c38ac9aa529a23ad9a235bb3c5059f078e6d73007",
-      "inputs_sha256": "f9ed88a28d1e9ee7e404092571243ce6fec207abb957051b0983b93b6a491a28"
+      "inputs_sha256": "0bc7474b68a6b153f27a17ee1670db4e2cae25caa4ef4ca8da5a4e46d4a9b670"
     },
     "ltcg_callees": [
       "versus-vd-17010"
@@ -28335,6 +28512,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
       "src/versus/core/string_users.cpp",
@@ -28473,6 +28651,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -28490,7 +28669,7 @@
     },
     "match": {
       "bytes_sha256": "29f2d2906bb3d26e2ec782d50c8ac2d01bb97a24d44ad4947f74b1383cd5c1c3",
-      "inputs_sha256": "ed840e2a13bddfa30b1e17e1a5799c816a8397bfccbd554a53a47ea98a1660db"
+      "inputs_sha256": "3e80fce3e26dd2b98d6a328783f4c0fca9b5e181a8dc921776d9f211e176ad69"
     },
     "ltcg_callees": [
       "versus-vd-17010"
@@ -28679,6 +28858,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
       "src/versus/core/string_users.cpp",
@@ -28804,6 +28984,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -28821,7 +29002,7 @@
     },
     "match": {
       "bytes_sha256": "609dfebb57e418ab832c7d919c1bd324bcd4fefcbe9dffd1efaae8dff5c7d76c",
-      "inputs_sha256": "ad7898f0908d845dffb4274cd48712ae629707db6f9cea95e4ba6129eb31e1e9"
+      "inputs_sha256": "f46d2b7a5c7c1a8be7802cb328848cd80c3fc75e7844ea9d1393f27f72f1b608"
     }
   },
   {
@@ -28856,15 +29037,17 @@
     "size": 3,
     "offset": 303120,
     "inputs": [
-      "src/versus/classes/virtual_methods.c"
+      "src/versus/classes/folded_methods.cpp",
+      "src/versus/build.h",
+      "src/unreal_types.h"
     ],
-    "rebuilt_symbol": "@AInfo_slot_77_r04a010@12",
+    "rebuilt_symbol": "?DoNothing2@FSharedMethods@@QAEXKK@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/virtual_methods.obj src/versus/classes/virtual_methods.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/folded_methods.obj src/versus/classes/folded_methods.cpp",
     "identification": "Virtual entry at RVA 0x4a010. The registered placement callback RVA 0xad350 from class registration RVA 0x9f3ba identifies the AInfo table stored at RVA 0xad35d. Slot 77 in that table (RVA 0x309c30) contains the entry address. Returns directly without changing the receiver or writing a result.",
     "match": {
       "bytes_sha256": "1d10894625976bca9d8906f3ecf1e766b94e9219ec3bf1c30e02feea5e18e45a",
-      "inputs_sha256": "d12f3fb11dbd269cb886cc5bb59fdacd4a9b650fa514760d703ab3cd720136b3"
+      "inputs_sha256": "952ed90c5124033c7bd3cb6227ad30d0b18b816885d1aae2ff27002e21a52757"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -29077,6 +29260,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
       "src/versus/core/string_users.cpp",
@@ -29245,6 +29429,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -29262,7 +29447,7 @@
     },
     "match": {
       "bytes_sha256": "fedc83b5154c0c5a00e86ece5fc43809a9c7432c70cea6abcbeeab1b13760cc7",
-      "inputs_sha256": "471a9068e2e76f6284f9f634a0c0dcee4d4cef6abaf1341760c5a250167c1d9c"
+      "inputs_sha256": "65c41857d752aff087b54cfcd30fc627e59d8e87716c0b25a8a3c8b0256d00cd"
     }
   },
   {
@@ -29270,15 +29455,17 @@
     "size": 3,
     "offset": 304464,
     "inputs": [
-      "src/versus/classes/virtual_methods.c"
+      "src/versus/classes/folded_methods.cpp",
+      "src/versus/build.h",
+      "src/unreal_types.h"
     ],
-    "rebuilt_symbol": "@UObject_slot_6_r04a550@8",
+    "rebuilt_symbol": "?DoNothing1@FSharedMethods@@QAEXK@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/virtual_methods.obj src/versus/classes/virtual_methods.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/folded_methods.obj src/versus/classes/folded_methods.cpp",
     "identification": "Virtual entry at RVA 0x4a550. The registered placement callback RVA 0x3e370 from class registration RVA 0x3f687 identifies the UObject table stored at RVA 0x3e378. Slot 6 in that table (RVA 0x30d710) contains the entry address. Returns directly without changing the receiver or writing a result.",
     "match": {
       "bytes_sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
-      "inputs_sha256": "fe0880da33c3f877a0cd9c2435830b7346d08ac5b35a13b1820dc568d19fcf3c"
+      "inputs_sha256": "85c1a4bc5499f3bcf97419c9fc2768ff3307bb906b5d9d8f522bf1bfb7837ac0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -29294,15 +29481,17 @@
     "size": 5,
     "offset": 304480,
     "inputs": [
-      "src/versus/classes/virtual_methods.c"
+      "src/versus/classes/folded_methods.cpp",
+      "src/versus/build.h",
+      "src/unreal_types.h"
     ],
-    "rebuilt_symbol": "@UObject_slot_0_r04a560@16",
+    "rebuilt_symbol": "?ReturnZero3@FSharedMethods@@QAEHKKK@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/virtual_methods.obj src/versus/classes/virtual_methods.c",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/folded_methods.obj src/versus/classes/folded_methods.cpp",
     "identification": "Virtual entry at RVA 0x4a560. The registered placement callback RVA 0x3e370 from class registration RVA 0x3f687 identifies the UObject table stored at RVA 0x3e378. Slot 0 in that table (RVA 0x30d710) contains the entry address. Returns zero in EAX.",
     "match": {
       "bytes_sha256": "531db4852a682340f10d91199822e1a1aed030bae016ff1e2c9f32d13b9cc9a1",
-      "inputs_sha256": "83e696066881421eb217768fb943713c435e443af45cdef660f4dac61f48069e"
+      "inputs_sha256": "36b3c1a25d1afe52f29142fb82d9546cd1602a4b98b8394d30f35ece7eb08225"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -29464,6 +29653,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
@@ -29568,7 +29758,7 @@
     },
     "match": {
       "bytes_sha256": "ec4c728ad2fff39b1941756ca16ebfb6420de60814d0d25173061a1c6bffdb2c",
-      "inputs_sha256": "7194383d4bade3907f32e296dae8e3884c50a0537d5772e4f6b8b552ff541b0f"
+      "inputs_sha256": "341ac5820d0bbaefcf5950a09b2c109d9fbe75711bc3872533b67f21f64a1eb8"
     }
   },
   {
@@ -31961,6 +32151,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/name_table.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/array_destroy.h",
       "src/versus/core/array_remove.h",
       "src/versus/core/core_link.cpp",
@@ -32092,6 +32283,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/array_construct.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /GF- /c /Folocal/string_link_ctx.obj src/versus/core/string_link.cpp"
@@ -32109,7 +32301,7 @@
     },
     "match": {
       "bytes_sha256": "40ed8d494a146ca5f8213ef3209a1179cd6966ed05366727233088abbf61661c",
-      "inputs_sha256": "ea8d4e50f022712e5447964345f1accd71d65176f667383ce6a50efee1d1d5a5"
+      "inputs_sha256": "de70b3e091c525b64d3812cae0fb3ab074aea2ea35481dcb4744966310c90306"
     }
   },
   {
@@ -33153,7 +33345,7 @@
         "va": 281483944,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GObjTransientPkg@@3PAVUObject@@A": {
+      "?GObjTransientPkg@UObject@@2PAV1@A": {
         "va": 281617844,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -33171,7 +33363,7 @@
         "?GError@@3PAVFOutputDevice@@A",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
-        "?GObjTransientPkg@@3PAVUObject@@A",
+        "?GObjTransientPkg@UObject@@2PAV1@A",
         "?GWarn@@3PAVFFeedbackContext@@A",
         "?GetPathName@UObject@@QBEPBGPAV1@PAG@Z",
         "?Initialized@FName@@2KA",
@@ -33273,7 +33465,7 @@
         [
           663,
           "abs",
-          "?GObjTransientPkg@@3PAVUObject@@A"
+          "?GObjTransientPkg@UObject@@2PAV1@A"
         ],
         [
           680,
@@ -33310,7 +33502,7 @@
         "?GMalloc@@3PAVFMalloc@@A": 268441634,
         "?Remove@FArray@@QAEXHHH@Z": 268441645,
         "?GError@@3PAVFOutputDevice@@A": 268441633,
-        "?GObjTransientPkg@@3PAVUObject@@A": 268441636,
+        "?GObjTransientPkg@UObject@@2PAV1@A": 268441636,
         "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@K1PAVFOutputDevice@@11@Z": 268441646
       },
       "constants": {
@@ -33331,7 +33523,7 @@
     },
     "match": {
       "bytes_sha256": "0071f4a0cf5fa8d2ca0665063e1fd7f3d3265191417019636f3f2013132a4bd3",
-      "inputs_sha256": "b3ca0fb915fbe0d9ad03dd300645a15bd0fb44cb90d6c2a8b7f2b847961873e5"
+      "inputs_sha256": "e5144ba395bf6fdd3b1d41f6035940faab25b45815341cbd44a49e09df97590f"
     },
     "ltcg_context": [
       {
@@ -33432,7 +33624,7 @@
         "?GError@@3PAVFOutputDevice@@A",
         "?GMalloc@@3PAVFMalloc@@A",
         "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A",
-        "?GObjTransientPkg@@3PAVUObject@@A",
+        "?GObjTransientPkg@UObject@@2PAV1@A",
         "?GWarn@@3PAVFFeedbackContext@@A",
         "?GetPathName@UObject@@QBEPBGPAV1@PAG@Z",
         "?Initialized@FName@@2KA",
@@ -33572,7 +33764,7 @@
     },
     "match": {
       "bytes_sha256": "d856b4bcd0d00c514e58b6648c345583b68f23c417e5d2982936beba484d1ae9",
-      "inputs_sha256": "6006fdb55c179e84ed2b1bffe67210a0cb524bc8ce329d006bb1f97719b2e4fe"
+      "inputs_sha256": "483ba53a51822881137d9f44b5966652818fc3f97c21e1453f9ec550c610541c"
     }
   },
   {
@@ -33680,6 +33872,7 @@
       "src/versus/classes/object_globals.h",
       "src/versus/object/property_globals.h",
       "src/versus/math/core_math.h",
+      "src/versus/script/script_delegate.h",
       "src/versus/core/app_memzero.h"
     ],
     "rebuilt_symbol": "?ExportText@UObjectExporterT3D@@QAEKPAVUObject@@PBGAAVFOutputDevice@@PAV3@@Z",
@@ -33901,6 +34094,7 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/name_table.h",
           "src/versus/math/core_math.h",
+          "src/versus/script/script_delegate.h",
           "src/versus/core/app_memzero.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/vm_link_ctx.obj src/versus/core/vm_link.cpp"
@@ -33917,7 +34111,7 @@
     },
     "match": {
       "bytes_sha256": "f5fb56a926f84d92d2a2b0a03df681cba968aa647f581cfd39a7eeb7664fab61",
-      "inputs_sha256": "8a2f8e2941cf51a5f43e78e508253d67fe63787b62b94f41ac98f967bfd8d66d"
+      "inputs_sha256": "2db7376d597428d76a14a10683e3338887f84a2bba9c8fd5717f1a78250f21c2"
     }
   },
   {
@@ -34672,7 +34866,7 @@
     "identification": "Complete Versus function at RVA 0x4ff40. Direct call at RVA 0x9a98c in the retail function at RVA 0x9a850.",
     "match": {
       "bytes_sha256": "3d5fafb7938f5016a0ab8854cf0d081afb4219260694b2ecf1ac36460859394c",
-      "inputs_sha256": "f5e3973eb60b8c4078a094e9169359ace0a3954768b03a3c9286377c0b84a920"
+      "inputs_sha256": "ee65210b3f41aeaa0a3e6e1d3d26ea01af2df0148552b79d72fbbf7f547e2cbe"
     },
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "ltcg_callees": [

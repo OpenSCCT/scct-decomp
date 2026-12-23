@@ -22,19 +22,22 @@ struct FStaticMeshUV {
     FLOAT U, V;
 };
 
-struct FStaticMeshVertexStream {
+class FStaticMeshVertexStream {
+public:
     void *VTable;
     TArray<FStaticMeshVertex> Vertices;                         // 0x04
     BYTE unk_10[0x1c - 0x10];
 };
 
-struct FStaticMeshColorStream {
+class FStaticMeshColorStream {
+public:
     void *VTable;
     TArray<FColor> Colors;                                      // 0x04
     BYTE unk_10[0x1c - 0x10];
 };
 
-struct FStaticMeshUVStream {
+class FStaticMeshUVStream {
+public:
     void *VTable;
     TArray<FStaticMeshUV> UVs;                                  // 0x04
     BYTE unk_10[0x20 - 0x10];
@@ -96,7 +99,7 @@ public:
     BITFIELD unk_2ec_25 : 7;
 };
 
-class FStaticMeshBatch;
+struct FStaticMeshBatch;
 
 class FStaticMeshBatchVertexStream : public FVertexStream {
 public:
@@ -130,8 +133,7 @@ public:
     virtual void GetContents(void *Data);
 };
 
-class FStaticMeshBatch {
-public:
+struct FStaticMeshBatch {
     void *Material;                                             // 0x00
     UBOOL Sorted;                                               // 0x04
     TArray<FStaticMeshBatchElement> Elements;                   // 0x08

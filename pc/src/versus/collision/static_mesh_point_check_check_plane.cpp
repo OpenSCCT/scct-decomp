@@ -36,9 +36,8 @@ struct FCheckResult
     INT Item;
 };
 
-class FStaticMeshCollisionCheck
+struct FStaticMeshCollisionCheck
 {
-public:
     FCheckResult *Result;       // 0x000
     UStaticMesh *StaticMesh;    // 0x004
     AActor *Owner;              // 0x008
@@ -62,9 +61,8 @@ public:
     );
 };
 
-class FStaticMeshPointCheck : public FStaticMeshCollisionCheck
+struct FStaticMeshPointCheck : public FStaticMeshCollisionCheck
 {
-public:
     FVector Location;           // 0x5d0
     FLOAT BestDistance;         // 0x5dc
 

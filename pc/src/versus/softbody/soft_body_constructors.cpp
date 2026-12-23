@@ -11,9 +11,6 @@ inline FLOAT appFrand()
     return Fraction;
 }
 
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_Zero;
-
 // A box between two corners. An empty box has the unit vector X for its lower corner and zero for
 // its upper one, which no real box can have.
 struct FBoundingBox {
@@ -27,13 +24,6 @@ struct FBoundingBox {
         Min.X = 1.0f;
         Max.X = 0.0f;
     }
-};
-
-struct FSphere : public FVector {
-    FLOAT W;
-
-    FSphere() {}
-    FSphere(INT) : FVector(0, 0, 0), W(0) {}
 };
 
 struct FESBArray {

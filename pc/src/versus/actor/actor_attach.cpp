@@ -25,7 +25,6 @@ public:
 };
 
 // The pointer at 0x10ccacbc to (0, 0, 1). The name is invented.
-extern const FVector *GMath_UnitZ;
 
 // AActor::AttachToBone
 UBOOL AActor::AttachToBone(AActor *Attachment, FName BoneName)
@@ -34,7 +33,7 @@ UBOOL AActor::AttachToBone(AActor *Attachment, FName BoneName)
         if (Mesh->MeshGetInstance(this)->FindBoneIndex(BoneName) > -1 && Attachment
             && UObject::IsValid(Attachment)) {
             Attachment->AttachmentBone = BoneName;
-            Attachment->SetBase(this, *GMath_UnitZ, 1);
+            Attachment->SetBase(this, GMath_UnitZ, 1);
             return 1;
         }
     }
@@ -45,6 +44,6 @@ UBOOL AActor::AttachToBone(AActor *Attachment, FName BoneName)
 void Escape(void *);
 void Driver_AttachToBone(AActor *Actor, AActor *Attachment, FName BoneName)
 {
-    Escape(&GMath_UnitZ);
+    Escape((void *)&GMath_UnitZ);
     Actor->AttachToBone(Attachment, BoneName);
 }

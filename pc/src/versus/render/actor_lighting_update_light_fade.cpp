@@ -50,7 +50,7 @@ inline void *operator new(unsigned int Size, FMemStack &Mem)
 // ---------------------------------------------------------------------------
 // Engine / Rendering structures
 // ---------------------------------------------------------------------------
-class FDynamicActor;
+struct FDynamicActor;
 class FDynamicLight;
 class AActor;
 
@@ -109,8 +109,9 @@ struct FActorLightFadeCache
 };
 #pragma pack(pop)
 
-struct FRenderInterface
+class FRenderInterface
 {
+public:
     virtual void PushState();               // +0x00
     virtual void PopState();                // +0x04
     virtual void Slot08();                  // +0x08
@@ -130,8 +131,9 @@ public:
     INT bField14c;          // +0x14c
 };
 
-struct FLevelSceneNode
+class FLevelSceneNode
 {
+public:
     BYTE unk_0[0x04];
     UViewport *Viewport;    // +0x04
     BYTE unk_8[0x1b8 - 0x08];
@@ -162,9 +164,8 @@ struct FLevelRenderContext
 
 #include "dynamic_light.h"
 
-class FDynamicActor
+struct FDynamicActor
 {
-public:
     AActor *Actor;              // +0x00
     INT Revision;               // +0x04
     FLOAT Determinant;          // +0x08

@@ -18,6 +18,7 @@
 #include "../core/containers.h"
 #include "../core/array_insert.h"
 #include "../core/array_remove.h"
+#include "../math/down_vector.h"
 #include "actor_types.h"
 
 extern "C" double __cdecl sqrt(double);
@@ -49,7 +50,6 @@ template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 
-__declspec(dllimport) extern const FVector GDownVector;
 
 struct FFieldHashEntry {
     UObject *Field;

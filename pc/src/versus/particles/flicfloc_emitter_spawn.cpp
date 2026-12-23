@@ -24,7 +24,7 @@ void UFlicFlocEmitter::SpawnParticle(INT Index, FLOAT SpawnTime, INT Flags, INT 
     Particle.Location = StartLocationOffset;
     Particle.Velocity = StartVelocityRange.GetRand();
     Particle.Location += StartLocationRange.GetRand();
-    Particle.ColorMultiplier = GHSVWhite;
+    Particle.ColorMultiplier = *GMath_One.Vector;
 
     AActor *Wearer = Owner->Owner;
     TArray<FVector> BoneLines;
@@ -113,8 +113,8 @@ void UFlicFlocEmitter::SpawnParticle(INT Index, FLOAT SpawnTime, INT Flags, INT 
     }
     Particle.Size = Particle.StartSize;
     Particle.Velocity += Acceleration * SpawnTime;
-    Particle.VelocityMultiplier = GHSVWhite;
-    Particle.RevolutionsMultiplier = GHSVWhite;
+    Particle.VelocityMultiplier = *GMath_One.Vector;
+    Particle.RevolutionsMultiplier = *GMath_One.Vector;
 
     switch (UseRotationFrom) {
     case PTRS_Actor: {
@@ -222,7 +222,6 @@ void Driver_SpawnParticle(UFlicFlocEmitter *Emitter, INT Index, FLOAT SpawnTime,
     Escape(&GMalloc);
     Escape(&GMath);
     Escape((void *)&GMath_Zero);
-    Escape((void *)&GHSVWhite);
     Emitter->UFlicFlocEmitter::SpawnParticle(Index, SpawnTime, 0, 0, Offset);
     Emitter->UFlicFlocEmitter::SpawnParticle(Index + 1, SpawnTime, 0, 0, Offset);
 }

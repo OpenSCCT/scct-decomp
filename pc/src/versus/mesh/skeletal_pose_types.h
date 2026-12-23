@@ -113,7 +113,7 @@ public:
     BYTE unk_98[0xf4 - 0x98];
 };
 
-class FStaticLODModel;
+struct FStaticLODModel;
 
 class USkeletalMesh : public ULodMesh {
 public:

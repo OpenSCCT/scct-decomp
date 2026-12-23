@@ -12,7 +12,6 @@ inline FLOAT appFractional(FLOAT Value) { return Value - appFloor(Value); }
 inline FLOAT FRange::GetRand() const { return Max + (Min - Max) * appFrand(); }
 
 // The vector one, one, one, which the engine reaches through a pointer.
-extern const FVector *GHSVWhite;
 
 // How to place a new particle, besides its location offset. The names are invented.
 enum { SPAWN_NoGlobalOffset = 1, SPAWN_NoOwnerLocation = 2 };
@@ -156,7 +155,7 @@ void UBeamEmitter::SpawnParticle(INT Index, FLOAT SpawnTime, INT Flags, INT Spaw
                         Length1 = LFScaleFactors(j - 1).RelativeLength;
                     } else {
                         Length1 = 0.0f;
-                        Scale1 = *GHSVWhite;
+                        Scale1 = GMath_One;
                     }
                     FLOAT Alpha;
                     if (Length2 != 0.0f)
@@ -197,7 +196,7 @@ void UBeamEmitter::SpawnParticle(INT Index, FLOAT SpawnTime, INT Flags, INT Spaw
                         Length1 = HFScaleFactors(j - 1).RelativeLength;
                     } else {
                         Length1 = 0.0f;
-                        Scale1 = *GHSVWhite;
+                        Scale1 = GMath_One;
                     }
                     FLOAT Alpha;
                     if (Length2 != 0.0f)
@@ -260,6 +259,6 @@ void Driver_SpawnParticle(UBeamEmitter *Emitter, INT Index, FLOAT SpawnTime, con
 {
     Escape((void *)&GMath_Zero);
     EscapeM(&FVector::operator-);
-    Escape(&GHSVWhite);
+    Escape((void *)&GMath_One);
     Emitter->UBeamEmitter::SpawnParticle(Index, SpawnTime, 0, 0, Offset);
 }

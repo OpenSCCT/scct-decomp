@@ -1,15 +1,21 @@
 // point_check.cpp -- point (cylinder) check against a static mesh's collision tree
 // (Versus 0x147880).
 
+#define VERSUS_MATRIX_TRANSFORM_NORMAL_CALLED   // retail calls the copy out of line
+#define VERSUS_PLANE_POINT_NORMAL_CALLED   // defined below
+#include "../math/core_math.h"
+
 #include "../static_mesh/collision_checks.h"
+
+// FAKEMATCH: the original is FPlane(Base, Normal) of versus/math/core_math.h. This body gives retail's
+// order of the products in this function.
+inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
+    : FVector(InNormal), W(InNormal.Y * InBase.Y + (InNormal.Z * InBase.Z + InNormal.X * InBase.X))
+{
+}
 
 // FAKEMATCH: the original is FPlane::FPlane (0xc9d30), whose W is InBase | InNormal. Written out in
 // this order the inlined sum comes out as in retail.
-inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
-    : FVector(InNormal),
-      W(InNormal.Y * InBase.Y + (InNormal.Z * InBase.Z + InNormal.X * InBase.X))
-{
-}
 
 // FStaticMeshPointCheck::CheckNode -- walks the tree from NodeIndex, recursing into the near side.
 UBOOL FStaticMeshPointCheck::CheckNode(INT NodeIndex, const FBox *Box)
@@ -18,7 +24,8 @@ UBOOL FStaticMeshPointCheck::CheckNode(INT NodeIndex, const FBox *Box)
     // PlaneDot retail's operand order.
     const FVector &Location = LocalLocation;
     UBOOL Hit = 0;
-    FBox NodeBox(0);
+    FBox NodeBox;
+    MakeEmpty(NodeBox);
 
     while (NodeIndex != INDEX_NONE)
     {
@@ -91,10 +98,10 @@ void Escape(const void *);
 
 UBOOL Driver_147880(FStaticMeshPointCheck *Check, const FBox *Box)
 {
-    Escape(&GMath_UnitX);
-    Escape(&GMath_UnitY);
-    Escape(&GMath_UnitZ);
-    Escape(&GMath_Zero);
+    Escape(GMath_UnitX.Vector);
+    Escape(GMath_UnitY.Vector);
+    Escape(GMath_UnitZ.Vector);
+    Escape(GMath_Zero.Vector);
     Escape(&GCollisionCheckTag);
     Escape(&GEngine);
     return Check->CheckNode(0, Box);

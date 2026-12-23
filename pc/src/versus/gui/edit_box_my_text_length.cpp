@@ -22,6 +22,8 @@ struct FCharRemapPair {
 #include "../canvas/canvas.h"
 #include "../canvas/character_map_find.h"
 #include "../canvas/font_char_size.h"
+#include "gui_controls.h"
+#include "gui_font_get_font.h"
 
 // Out-of-line helper at retail 0x1009d0. Compiled with /GL so LTCG passes
 // InFont in ECX, Text in EAX, and (this, ScaleX, ScaleY, &XL, &YL) on the stack.
@@ -45,96 +47,6 @@ void UCanvas::StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL
             YL = ScaledH;
     }
 }
-
-class UGUI : public UObject {
-public:
-    virtual ~UGUI();
-
-    BYTE Controller[0x4];
-};
-
-struct UGUIFont_eventGetFont_Parms {
-    INT    XRes;
-    UFont *ReturnValue;
-};
-
-class UGUIFont : public UGUI {
-public:
-    virtual ~UGUIFont();
-
-    UFont *eventGetFont(INT XRes)
-    {
-        UGUIFont_eventGetFont_Parms Parms;
-        Parms.ReturnValue = 0;
-        Parms.XRes = XRes;
-        ProcessEvent(FindFunctionChecked(NAME_GetFont), &Parms);
-        return Parms.ReturnValue;
-    }
-};
-
-class UGUIStyles : public UGUI {
-public:
-    BYTE      unk_2c[0x58];
-    UGUIFont *Fonts[5];     // 0x84
-};
-
-class UGUIComponent : public UGUI {
-public:
-    virtual ~UGUIComponent();
-    virtual void PreDraw();
-    virtual void Draw();
-    virtual void PerformHitTest();
-    virtual void UpdateBounds();
-    virtual void ActualWidth();
-    virtual void ActualHeight();
-    virtual void ActualLeft();
-    virtual void ActualTop();
-    virtual void SaveCanvasState();
-    virtual void RestoreCanvasState();
-    virtual void UnderCursor();
-    virtual void VirtualSlot33();
-    virtual void MousePressed();
-    virtual void MouseReleased();
-    virtual void VirtualSlot36();
-    virtual void NativeKeyType();
-    virtual void NativeKeyEvent();
-    virtual void SetDims();
-    virtual void CloneDims();
-    virtual void SpecialHit();
-    virtual void NativeInvalidate();
-    virtual INT  MyTextLength(UCanvas *Canvas);
-
-    BYTE        MenuOwner[0x4];
-    BYTE        MenuState;  // 0x30
-    BYTE        unk_31[0x3];
-    FString     IniDefault;
-    FString     StyleName;
-    BYTE        unk_4c[0x18];
-    FString     Hint;
-    BYTE        unk_70[0x2c];
-    UGUIStyles *Style;      // 0x9c
-    BYTE        unk_a0[0xf0];
-};
-
-class UGUIButton : public UGUIComponent {
-public:
-    virtual ~UGUIButton();
-
-    BYTE    CaptionLeft[0x4];
-    FString Caption;
-    BYTE    unk_1a0[0x10];
-};
-
-class UGUIEditBox : public UGUIButton {
-public:
-    UGUIEditBox() {}
-    virtual ~UGUIEditBox();
-    virtual INT MyTextLength(UCanvas *Canvas);
-
-    FString TextStr;        // 0x1b0
-    FString AllowedCharSet;
-    BYTE    unk_1c8[0x40];
-};
 
 // RVA 0x15ca90: UGUIEditBox::MyTextLength
 INT UGUIEditBox::MyTextLength(UCanvas *Canvas)

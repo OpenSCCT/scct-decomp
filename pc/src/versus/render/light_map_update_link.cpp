@@ -40,7 +40,6 @@ BYTE *FMemCache::Get(QWORD Id, FCacheItem *&Item, INT Alignment)
     return 0;
 }
 
-extern FVector *GHSVWhite;                  // 0x10ccabf8; name invented
 
 // 0xf22d0 (math/color_f_get_hsv.cpp)
 FPlane FGetHSV(BYTE H, BYTE S, BYTE V)
@@ -53,7 +52,7 @@ FPlane FGetHSV(BYTE H, BYTE S, BYTE V)
     FVector Hue = (FH < 86.f) ? FVector((85.f - FH) * (1.f / 85.f), FH * (1.f / 85.f), 0.f)
                 : (FH < 171.f) ? FVector(0.f, (170.f - FH) * (1.f / 85.f), (FH - 85.f) * (1.f / 85.f))
                 : FVector((FH - 170.f) * (1.f / 85.f), 0.f, (255.f - FH) * (1.f / 84.f));
-    return FPlane(Lerp(Hue, *GHSVWhite, FS * (1.f / 255.f)) * Brightness, 1.f);
+    return FPlane(Lerp(Hue, *GMath_One.Vector, FS * (1.f / 255.f)) * Brightness, 1.f);
 }
 
 // 0xf8870 (level/level_connection.cpp)

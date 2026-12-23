@@ -4,17 +4,18 @@
 #include "trail_emitter_vertices.h"
 #include <math.h>
 
+// GMath_Zero of versus/math/core_math.h under a second name, see trail_emitter_vertices.cpp.
+extern const FVector &GMath_ZeroResult;
+
 // FVector::SafeNormal (0x50d30)
 FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1e-8f)
-        return GMath_Zero;
+        return GMath_ZeroResult;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
-
-// FVector::SafeNormal (0x50d30), where the link kept the call
 
 // FSceneNode::Deproject (0x112dd0)
 __declspec(noinline) FVector FSceneNode::Deproject(const FPlane &Screen)

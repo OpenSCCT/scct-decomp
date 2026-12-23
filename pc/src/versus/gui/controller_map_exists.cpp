@@ -5,6 +5,7 @@
 #include "../script/script_frame.h"
 #include "../engine/interaction.h"
 #include "../engine/interactions.h"
+#include "gui_core.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *String1, const TCHAR *String2);
 
@@ -24,13 +25,6 @@ struct UnkType_9923C4 {
 };
 
 extern UnkType_9923C4 *unk_9923c4;
-
-// GUI.GUIController. Only the native defined here is declared; the members are declared in
-// gui/controller_types.h.
-class UGUIController : public UBaseGUIController {
-public:
-    void execIsMapExists(FFrame &Stack, void *const Result);
-};
 
 // UGUIController::execIsMapExists
 // Returns whether the list of map names holds the given name, ignoring case.

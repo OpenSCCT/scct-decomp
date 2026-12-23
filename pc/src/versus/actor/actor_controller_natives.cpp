@@ -46,8 +46,8 @@ public:
     BYTE unk_28[0x80 - 0x28];
     FVector Location;
     BYTE unk_8c[0x1a0 - 0x8c];
-    struct ALevelInfo *Level;
-    struct ULevel *XLevel;
+    class ALevelInfo *Level;
+    class ULevel *XLevel;
     BYTE unk_1a8[0x268 - 0x1a8];
     FLOAT CollisionRadius;
     FLOAT CollisionHeight;
@@ -118,8 +118,8 @@ public:
     void execSuggestFallVelocity(FFrame &Stack, RESULT_DECL);
 };
 
-struct ULevel;
-struct ALevelInfo;
+class ULevel;
+class ALevelInfo;
 class APawn : public AActor
 {
 public:
@@ -191,13 +191,15 @@ struct FCheckResult
     BYTE unk_8[0x40];
     FCheckResult(FLOAT InTime, FCheckResult *InNext);
 };
-struct ULevel
+class ULevel
 {
+public:
     void SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
                          const FVector &Start, DWORD TraceFlags, DWORD Extra);
 };
-struct ALevelInfo
+class ALevelInfo
 {
+public:
     BYTE unk_0[0x3b0];
     FLOAT TimeSeconds;
 };

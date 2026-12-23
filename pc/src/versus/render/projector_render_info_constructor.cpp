@@ -200,20 +200,16 @@ FProjectorRenderInfo::FProjectorRenderInfo(AProjector *InProjector, FLOAT InExpi
 // Local static of the slot-44 function.
 extern UObject *GetSingleton_c65b0_Result;
 extern UClass Singleton_c65b0_Class;
-extern UObject *GSingletonOuter_c925b4;
 extern void (*GSingletonInit_cc03d4)(UObject *Obj);
 UObject *StaticConstructObject(UClass *Class, UObject *InOuter, INT Name, DWORD SetFlags,
                                UObject *Template, FOutputDevice *Error, UObject *Extra1, UObject *Extra2);
-
-// UObject::GetTransientPackage() returns GObjTransientPkg.
-inline UObject *GetTransientPackage() { return GSingletonOuter_c925b4; }
 
 template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer = (UObject *)-1, INT Name = NAME_None,
                                              DWORD SetFlags = 0, UObject *Template = NULL, FOutputDevice *Error = GError,
                                              UObject *SubobjectRoot = NULL, UObject *Extra = NULL)
 {
     if (Outer == (UObject *)-1)
-        Outer = GetTransientPackage();
+        Outer = UObject::GetTransientPackage();
     return (T *)StaticConstructObject(Class, Outer, Name, SetFlags, Template, Error, SubobjectRoot, Extra);
 }
 
@@ -323,7 +319,7 @@ void Driver_c66b0(AProjector *P, FFrame &Stack, void *R)
 UObject *Driver_c65b0(AProjector *P)
 {
     Escape(&GetSingleton_c65b0_Result);
-    Escape(&GSingletonOuter_c925b4);
+    Escape(&UObject::GObjTransientPkg);
     Escape(&GError);
     AProjector *Q = new(FProjectorRenderInfo_Tag) AProjector;
     Escape(Q);

@@ -8,72 +8,11 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/containers.h"
+#include "../math/core_math.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
 #pragma pack(push, 4)
-
-struct FCoords;
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator^(const FVector &V) const
-    {
-        return FVector(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-    }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator+=(const FVector &V) { X += V.X; Y += V.Y; Z += V.Z; return *this; }
-    UBOOL Normalize();                                          // 0x4f7a0
-    FVector SafeNormal() const;                                 // 0x50d30
-    const FVector &UnkFunc_109885b0() const;                    // 0x885b0
-    FVector RotateAngleAxis(const INT Angle, const FVector &Axis) const;    // 0x40ba0
-    FVector TransformPointBy(const FCoords &Coords) const;
-    FVector TransformVectorBy(const FCoords &Coords) const;
-};
-extern const FVector &GMath_Zero;
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords &operator*=(const FRotator &Rot);                   // 0x40d90
-    FCoords operator+(const FVector &Point) const;              // 0x7c470
-    FCoords operator*(const FRotator &Rot) const;               // 0x40f40
-    FCoords operator/(const FRotator &Rot) const;               // 0x411a0
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);       // 0x40950
-};
-extern FGlobalMath GMath;
 
 // 0x40a30 and 0x40ab0, hand-written x87 blocks
 void ASMTransformPoint(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
@@ -105,12 +44,6 @@ inline INT appTrunc(double F) { return (INT)F; }
 inline INT appFloorInline(FLOAT F) { return appTrunc(floor(F)); }
 inline INT appRound(FLOAT F) { return appFloorInline(F + 0.5f); }
 inline FLOAT appFractional(FLOAT Value) { return Value - appFloorInline(Value); }
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FPlane TransformFPlane(const FPlane &P) const;
-};
 
 class FSceneNode {
 public:

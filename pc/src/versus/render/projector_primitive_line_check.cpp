@@ -2,16 +2,18 @@
 //
 // Script class members are named from the retail packages and AProjector::CalcMatrix. The names of
 // the inline helpers and of the check result's members are invented from what they hold or do.
+#define VERSUS_PLANE_POINT_NORMAL_CALLED   // defined below, with PlaneCheck
+#define VERSUS_SCALE_VECTOR_CALLED   // defined below
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../object/object.h"
+#include "../math/core_math.h"
 
 #define NULL 0
 #define MAX_FLT (3.402823466e+38F)
 
 extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 #pragma intrinsic(sqrt)
-inline FLOAT appSqrt(FLOAT X) { return (FLOAT)sqrt(X); }
 
 inline FLOAT Abs(FLOAT X)
 {
@@ -19,53 +21,25 @@ inline FLOAT Abs(FLOAT X)
     return X;
 }
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const
-    {
-        FLOAT Dot = X * V.X + Y * V.Y + Z * V.Z;
-        return Dot;
-    }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
-    FVector SafeNormal() const;
-};
-
+// FAKEMATCH: the originals are the scale operator and the constructor of versus/math/core_math.h, which give
+// retail's bytes everywhere else. The locals only bring the products of this function into its order.
 inline FVector operator*(FLOAT Scale, const FVector &V)
 {
     FVector Result(V.X * Scale, V.Y * Scale, V.Z * Scale);
     return Result;
 }
 
-struct FPlane : public FVector {
-    FLOAT W;
+inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
+{
+    FLOAT Dot = InBase | InNormal;
+    FLOAT Distance = Dot;
+    X = InNormal.X;
+    Y = InNormal.Y;
+    Z = InNormal.Z;
+    W = Distance;
+}
 
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &InBase, const FVector &InNormal)
-    {
-        FLOAT Distance = InBase | InNormal;
-        X = InNormal.X;
-        Y = InNormal.Y;
-        Z = InNormal.Z;
-        W = Distance;
-    }
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-    FPlane Flip() const { return FPlane(-X, -Y, -Z, -W); }
-};
-
-struct FBox {
-    FVector Min, Max;
-
-    FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax) {}
-};
+inline FBox::FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax) {}
 
 // How far a box of half size Size reaches along a plane's normal.
 inline FLOAT BoxPushOut(const FVector &Normal, const FVector &Size)
@@ -230,7 +204,7 @@ UBOOL UProjectorPrimitive::LineCheck(
         Result.Location = Start + Delta * Result.Time;
         Result.Actor = Owner;
         Result.Primitive = NULL;
-        Result.Normal = Planes[HitPlane] * -1.f;
+        Result.Normal = (const FVector &)Planes[HitPlane] * -1.f;
     } else if (MaxTime < Size) {
         Result.Time = 0.f;
         Result.Location = Start;

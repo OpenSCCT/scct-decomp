@@ -23,8 +23,7 @@ __declspec(noinline) FColor::FColor(const FPlane &P)
 }
 
 // The drawing record of one actor.
-class FDynamicActor {
-public:
+struct FDynamicActor {
     AActor *Actor;
     INT Revision;
     BYTE unk_08[0xf8 - 0x08];

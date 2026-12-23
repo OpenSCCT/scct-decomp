@@ -89,8 +89,9 @@ struct FOctreeNodeBounds
 };
 extern FOctreeNodeBounds RootNodeBounds; // 0x373c9c
 
-struct FOctreeNode
+class FOctreeNode
 {
+public:
     void ActorPointCheck(FCollisionOctree *Octree, const FOctreeNodeBounds *Bounds); // 0x119360
 };
 

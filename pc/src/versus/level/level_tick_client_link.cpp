@@ -51,7 +51,6 @@ void FMemStack::FreeChunks(FTaggedMemory *NewTopChunk)
     }
 }
 
-extern UObject *GObjTransientPkg;
 
 inline UObject *UObject::StaticConstructObject(UClass *ObjectClass, UObject *Outer, FName Name, DWORD Flags,
     UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot)
@@ -77,7 +76,7 @@ __declspec(noinline) UChannel *UNetConnection::CreateChannel(EChannelType Type,
         if (ChannelIndex == MAX_CHANNELS)
             return 0;
     }
-    UChannel *Channel = (UChannel *)UObject::StaticConstructObject(ChannelClasses[Type], GObjTransientPkg);
+    UChannel *Channel = (UChannel *)UObject::StaticConstructObject(ChannelClasses[Type], UObject::GObjTransientPkg);
     Channel->Init(this, ChannelIndex, bOpenedLocally);
     Channels[ChannelIndex] = Channel;
     OpenChannels.AddItem(Channel);

@@ -64,9 +64,8 @@ struct FD3DInternalState
 
 inline INT Min(INT A, INT B) { return A < B ? A : B; }
 
-class FD3DDeferredState
+struct FD3DDeferredState
 {
-public:
     UD3DRenderDevice *RenDev;
     FD3DInternalState WantedState;
     FD3DInternalState HardwareState;

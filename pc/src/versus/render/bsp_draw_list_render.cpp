@@ -178,7 +178,8 @@ struct FBspNode {
     BYTE unk_5b;
 };
 
-struct FBspVertexStream : public FVertexStream {
+class FBspVertexStream : public FVertexStream {
+public:
     BYTE unk_00[0x20];
 };
 
@@ -214,7 +215,8 @@ public:
     BYTE unk_2d2;
 };
 
-struct FProjectorRenderInfo {
+class FProjectorRenderInfo {
+public:
     AProjector *Projector;
 };
 

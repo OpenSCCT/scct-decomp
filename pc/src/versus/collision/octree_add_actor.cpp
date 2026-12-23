@@ -13,7 +13,8 @@ inline void *operator new(unsigned int Size, const TCHAR *Tag)
 }
 
 // Octree node: 16 bytes, constructor is the published clear_4_words (0x1183b0).
-struct FOctreeNode {
+class FOctreeNode {
+public:
     FOctreeNode();
     void *Children;
     INT unk_4[3];

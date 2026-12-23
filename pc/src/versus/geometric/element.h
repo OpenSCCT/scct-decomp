@@ -15,28 +15,33 @@
 #include "ladder.h"
 #include "ledge.h"
 
-// The engine's zero vector is reached through a pointer. A source that needs that pointer reloaded
-// (the serializer, whose constructors read it twice) names it itself before including this header.
+// What GetKind answers: each kind of element has a bit. The names are ours.
+enum EGeometricElementKind {
+    GEO_Pole = 0x01,
+    GEO_Fence = 0x02,
+    GEO_HandOverHand = 0x04,
+    GEO_Ledge = 0x08,
+    GEO_Ladder = 0x10,
+    GEO_Pipe = 0x20,
+    GEO_ZipLine = 0x40
+};
 
 inline FLedgeElement::FLedgeElement()
 {
     Start = GMath_Zero;
     End = GMath_Zero;
 }
-#ifdef GEOMETRIC_ELEMENT_FROM_POINTS
 inline FLedgeElement::FLedgeElement(const FVector &InStart, const FVector &InEnd)
 {
     Start = InStart;
     End = InEnd;
 }
-#endif
 
 // "POLE"
 class FPoleElement : public FLedgeElement {
 public:
-#ifdef GEOMETRIC_ELEMENT_FROM_POINTS
+    FPoleElement() {}
     FPoleElement(const FVector &InStart, const FVector &InEnd) : FLedgeElement(InStart, InEnd) {}
-#endif
 
     virtual INT GetKind();
     virtual void Log(FOutputDevice *Out);
@@ -47,9 +52,8 @@ public:
 // "FENCE"
 class FFenceElement : public FLedgeElement {
 public:
-#ifdef GEOMETRIC_ELEMENT_FROM_POINTS
+    FFenceElement() {}
     FFenceElement(const FVector &InStart, const FVector &InEnd) : FLedgeElement(InStart, InEnd) {}
-#endif
 
     virtual INT GetKind();
     virtual void Log(FOutputDevice *Out);
@@ -59,10 +63,9 @@ public:
 // "HOH"
 class FHandOverHandElement : public FLedgeElement {
 public:
-#ifdef GEOMETRIC_ELEMENT_FROM_POINTS
+    FHandOverHandElement() {}
     FHandOverHandElement(const FVector &InStart, const FVector &InEnd)
         : FLedgeElement(InStart, InEnd) {}
-#endif
 
     virtual INT GetKind();
     virtual void Log(FOutputDevice *Out);
@@ -72,9 +75,8 @@ public:
 // "ZL"
 class FZipLineElement : public FLedgeElement {
 public:
-#ifdef GEOMETRIC_ELEMENT_FROM_POINTS
+    FZipLineElement() {}
     FZipLineElement(const FVector &InStart, const FVector &InEnd) : FLedgeElement(InStart, InEnd) {}
-#endif
 
     virtual INT GetKind();
     virtual void Log(FOutputDevice *Out);
@@ -82,7 +84,6 @@ public:
     virtual void FindClosest(FVector &OutPoint, FVector &OutNormal, const FVector &Point);
 };
 
-#ifdef GEOMETRIC_ELEMENT_FROM_POINTS
 inline FLadderElement::FLadderElement(const FVector &InStart, const FVector &InEnd,
     const FVector &InSide)
 {
@@ -90,28 +91,15 @@ inline FLadderElement::FLadderElement(const FVector &InStart, const FVector &InE
     End = InEnd;
     Side = InSide;
 }
-#endif
-
-// Not an inline constructor: retail calls it for ladders and for pipes. The tree's sources, which
-// only create elements from their points, leave it out.
-#ifndef GEOMETRIC_ELEMENT_FROM_POINTS
-FLadderElement::FLadderElement()
-{
-    Start = GMath_Zero;
-    End = GMath_Zero;
-    Side = GMath_Zero;
-}
-#endif
 
 // "PIPE"
 class FPipeElement : public FLadderElement {
 public:
-#ifdef GEOMETRIC_ELEMENT_FROM_POINTS
+    FPipeElement() {}
     FPipeElement(const FVector &InStart, const FVector &InEnd, const FVector &InSide)
         : FLadderElement(InStart, InEnd, InSide)
     {
     }
-#endif
 
     virtual INT GetKind();
     virtual void Log(FOutputDevice *Out);

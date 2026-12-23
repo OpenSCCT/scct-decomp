@@ -267,8 +267,8 @@ void FCollisionOctreeA::AddActor(AActor *Actor)
 void Escape(void *);
 void Driver_UpdateBounds(UESoftBody *Body, FBox *Boxes, FMatrix *M)
 {
-    Escape(&GMath_UnitX);
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_UnitX);
+    Escape((void *)&GMath_Zero);
     Body->UpdateBounds();
     Boxes[0] += Boxes[1];
     Boxes[2] += Boxes[3];

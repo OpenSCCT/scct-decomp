@@ -137,8 +137,7 @@ public:
     TArray<INT> StaticZones;          // 0x298
 };
 
-class FDynamicActor {
-public:
+struct FDynamicActor {
     AActor *Actor;
     INT Revision;            // 0x04
     FLOAT Determinant;       // 0x08

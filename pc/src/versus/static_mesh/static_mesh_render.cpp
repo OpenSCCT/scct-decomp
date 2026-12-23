@@ -26,8 +26,9 @@ __declspec(noinline) inline FVector FMatrix::TransformFVector(const FVector &V) 
     return TransformFPlane(FPlane(V.X, V.Y, V.Z, 1.0f));
 }
 
-struct FStaticMeshColorStream
+class FStaticMeshColorStream
 {
+public:
     void *Vtbl;                     // +0x00
     TArray<FColor> Colors;          // +0x04
     BYTE unk_10[0x08];              // +0x10
@@ -91,8 +92,9 @@ struct FDynamicActor
     FMatrix WorldToLocal;   // +0x50
 };
 
-struct FLevelSceneNode
+class FLevelSceneNode
 {
+public:
     BYTE unk_00[0x194];
     FVector ViewOrigin;     // +0x194
 };

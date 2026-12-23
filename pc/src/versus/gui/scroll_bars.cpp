@@ -20,7 +20,6 @@ struct FStateFrame;
 class UClass;
 class UCanvas;
 class UMaterial;
-class UGUIStyles;
 
 class UMaterial : public UObject {
 public:
@@ -34,136 +33,7 @@ public:
 };
 
 #include "../canvas/canvas.h"
-
-class UGUI : public UObject {
-public:
-    virtual ~UGUI();
-
-    BYTE Controller[0x4];
-};
-
-class UGUIStyles : public UGUI {
-public:
-    BYTE       KeyName[0xc];
-    BYTE       RStyles[5];
-    BYTE       unk_3d[0x3];
-    UMaterial *Images[5];
-    BYTE       ImgStyle[5];
-    BYTE       unk_59[0x17];
-    FColor     ImgColors[5];
-
-    UBOOL eventOnDraw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height);
-    void Draw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height);
-};
-
-class UGUIComponent : public UGUI {
-public:
-    virtual ~UGUIComponent();
-    virtual void PreDraw(UCanvas *Canvas);
-    virtual void Draw(UCanvas *Canvas);
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual FLOAT ActualWidth();
-    virtual FLOAT ActualHeight();
-    virtual FLOAT ActualLeft();
-    virtual FLOAT ActualTop();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void SetDims(FLOAT Width, FLOAT Height, FLOAT Left, FLOAT Top);
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-
-    BYTE        MenuOwner[0x4];
-    BYTE        MenuState;
-    BYTE        unk_31[0x1b];
-    FLOAT       Bounds[4];
-    BITFIELD    bBit0 : 1;
-    BITFIELD    bBit1 : 1;
-    BITFIELD    bBit2 : 1;
-    BITFIELD    bVisible : 1;
-    BYTE        unk_60[0x3c];
-    UGUIStyles *Style;
-    BYTE        unk_a0[0xf0];
-};
-
-class UGUIMultiComponent : public UGUIComponent {
-public:
-    typedef UGUIComponent Super;
-    virtual ~UGUIMultiComponent();
-    virtual void PreDraw(UCanvas *Canvas);
-    virtual void Draw(UCanvas *Canvas);
-
-    TArray<UGUIComponent *> Controls;
-    BYTE                    FocusedControl[0x4];
-};
-
-class UGUIListBase : public UGUIComponent {
-public:
-    virtual ~UGUIListBase();
-    virtual void VirtualSlot44();
-
-    BYTE unk_190[0x18];
-    INT  ItemsPerPage;
-    BYTE unk_1ac[0x8];
-    INT  ItemCount;
-    BYTE unk_1b8[0x18];
-};
-
-class UGUIScrollBarBase : public UGUIMultiComponent {
-public:
-    typedef UGUIMultiComponent Super;
-    virtual ~UGUIScrollBarBase();
-
-    UGUIListBase *MyList;
-};
-
-class UGUIVertScrollZone : public UGUIComponent {
-public:
-    typedef UGUIComponent Super;
-    virtual ~UGUIVertScrollZone();
-    virtual void Draw(UCanvas *Canvas);
-
-    BYTE __OnScrollZoneClick__Delegate[0x8];
-};
-
-class UGUIVertScrollBar : public UGUIScrollBarBase {
-public:
-    typedef UGUIScrollBarBase Super;
-    virtual ~UGUIVertScrollBar();
-    virtual void PreDraw(UCanvas *Canvas);
-    virtual void Draw(UCanvas *Canvas);
-
-    FLOAT GripPos;
-    FLOAT GripSize;
-    BYTE  GrabOffset[0x4];
-};
-
-class UGUIListBoxBase : public UGUIMultiComponent {
-public:
-    typedef UGUIMultiComponent Super;
-    virtual ~UGUIListBoxBase();
-
-    BYTE unk_1a0[0x8];
-};
-
-class UGUIListBox : public UGUIListBoxBase {
-public:
-    typedef UGUIListBoxBase Super;
-    virtual ~UGUIListBox();
-    virtual void PreDraw(UCanvas *Canvas);
-    virtual void Draw(UCanvas *Canvas);
-
-    BYTE List[0x4];
-};
+#include "gui_controls.h"
 
 // UGUIVertScrollZone::Draw (RVA 0x15ce70)
 void UGUIVertScrollZone::Draw(UCanvas *Canvas)
@@ -174,7 +44,7 @@ void UGUIVertScrollZone::Draw(UCanvas *Canvas)
     if (ActualWidth() <= 1.0f || ActualHeight() <= 1.0f)
         return;
 
-    Super::Draw(Canvas);
+    UGUIComponent::Draw(Canvas);
     Style->Draw(Canvas, MenuState, ActualLeft(), ActualTop() + 2.0f,
                 ActualWidth(), ActualHeight());
 }
@@ -182,7 +52,7 @@ void UGUIVertScrollZone::Draw(UCanvas *Canvas)
 // UGUIVertScrollBar::PreDraw (RVA 0x15cf10)
 void UGUIVertScrollBar::PreDraw(UCanvas *Canvas)
 {
-    Super::PreDraw(Canvas);
+    UGUIScrollBarBase::PreDraw(Canvas);
 
     if (!bVisible || !MyList || MyList->ItemCount == 0)
         return;
@@ -195,10 +65,10 @@ void UGUIVertScrollBar::PreDraw(UCanvas *Canvas)
     Controls(2)->SetDims(W, W, ActualLeft() + 1.0f, ActualTop() + H - W + 1.0f);
 
     FLOAT ZoneHeight = Controls(0)->ActualHeight();
-    GripSize = 20.0f;
-    FLOAT Y = Controls(0)->ActualTop() + (INT)floorf((ZoneHeight - GripSize) * GripPos);
+    GripHeight = 20.0f;
+    FLOAT Y = Controls(0)->ActualTop() + (INT)floorf((ZoneHeight - GripHeight) * GripTop);
 
-    Controls(3)->SetDims(W - 2.0f, GripSize, ActualLeft() + 2.0f, Y + 1.0f);
+    Controls(3)->SetDims(W - 2.0f, GripHeight, ActualLeft() + 2.0f, Y + 1.0f);
 }
 
 // UGUIVertScrollBar::Draw (RVA 0x15d0c0)
@@ -207,17 +77,17 @@ void UGUIVertScrollBar::Draw(UCanvas *Canvas)
     if (!bVisible || !MyList || MyList->ItemCount == 0)
         return;
 
-    Super::Draw(Canvas);
+    UGUIScrollBarBase::Draw(Canvas);
 
     if (Style)
         Style->Draw(Canvas, MenuState, ActualLeft(), ActualTop(),
                     ActualWidth(), ActualHeight());
 }
 
-// UGUIListBox::PreDraw (RVA 0x15d140)
-void UGUIListBox::PreDraw(UCanvas *Canvas)
+// UGUIListBoxBase::PreDraw (RVA 0x15d140)
+void UGUIListBoxBase::PreDraw(UCanvas *Canvas)
 {
-    Super::PreDraw(Canvas);
+    UGUIMultiComponent::PreDraw(Canvas);
 
     if (!bVisible)
         return;
@@ -235,14 +105,14 @@ void UGUIListBox::PreDraw(UCanvas *Canvas)
                          ActualTop());
 }
 
-// UGUIListBox::Draw (RVA 0x15d260)
-void UGUIListBox::Draw(UCanvas *Canvas)
+// UGUIListBoxBase::Draw (RVA 0x15d260)
+void UGUIListBoxBase::Draw(UCanvas *Canvas)
 {
-    Bounds[3] = Controls(0)->Bounds[3];
-    Bounds[2] = Controls(0)->Bounds[2];
-    Bounds[1] = Controls(0)->Bounds[1];
-    Bounds[0] = Controls(0)->Bounds[0];
-    Super::Draw(Canvas);
+    SelHeight = Controls(0)->SelHeight;
+    SelWidth = Controls(0)->SelWidth;
+    SelLeft = Controls(0)->SelLeft;
+    SelTop = Controls(0)->SelTop;
+    UGUIMultiComponent::Draw(Canvas);
 }
 
 // Scaffolding for the link, not part of the unit.
@@ -255,7 +125,7 @@ void UGUIStyles::Draw(UCanvas *Canvas, BYTE MenuState, FLOAT Left, FLOAT Top, FL
     if (MenuState > 5)
         return;
 
-    if (eventOnDraw(Canvas, MenuState, Left, Top, Width, Height))
+    if (delegateOnDraw(Canvas, MenuState, Left, Top, Width, Height))
         return;
 
     if (!Images[MenuState])

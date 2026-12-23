@@ -1,5 +1,153 @@
-// tcp_link.cpp -- the script natives of IpDrv.TcpLink that use no text
+// tcp_link.cpp -- the script class IpDrv.TcpLink: a TCP connection for script
+
 #include "tcp_link.h"
+
+enum { FIONREAD = 0x4004667f };
+
+extern "C" void *__cdecl _alloca(unsigned int Size);
+extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
+extern "C" unsigned int __cdecl strlen(const char *Text);
+#pragma intrinsic(memset, strlen)
+extern "C" __declspec(dllimport) INT __stdcall MultiByteToWideChar(unsigned int CodePage,
+    DWORD Flags, const ANSICHAR *Src, INT SrcLen, TCHAR *Dest, INT DestLen);
+extern "C" __declspec(dllimport) INT __stdcall WideCharToMultiByte(unsigned int CodePage,
+    DWORD Flags, const TCHAR *Src, INT SrcLen, ANSICHAR *Dest, INT DestLen,
+    const ANSICHAR *Default, INT *UsedDefault);
+
+// Text conversions into stack storage of the calling function.
+#define appAlloca(size) ((size == 0) ? 0 : _alloca((size + 7) & ~7))
+
+inline INT winGetSizeUNICODE(const ANSICHAR *Src)
+{
+    return MultiByteToWideChar(0, 0, Src, -1, 0, 0);
+}
+inline TCHAR *winToUNICODE(TCHAR *Dest, const ANSICHAR *Src, INT Count)
+{
+    MultiByteToWideChar(0, 0, Src, -1, Dest, Count);
+    return Dest;
+}
+#define ANSI_TO_TCHAR(str) \
+    winToUNICODE((TCHAR *)appAlloca(winGetSizeUNICODE(str) * sizeof(TCHAR)), str, \
+                 winGetSizeUNICODE(str))
+
+inline INT winGetSizeANSI(const TCHAR *Src)
+{
+    return WideCharToMultiByte(0, 0, Src, -1, 0, 0, 0, 0);
+}
+inline ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Src, INT Count)
+{
+    WideCharToMultiByte(0, 0, Src, -1, Dest, Count, 0, 0);
+    return Dest;
+}
+#define TCHAR_TO_ANSI(str) \
+    winToANSI((ANSICHAR *)appAlloca(winGetSizeANSI(str)), str, winGetSizeANSI(str))
+
+// ATcpLink::PollConnections: notes or delivers what has arrived (name inferred).
+void ATcpLink::PollConnections()
+{
+    if (ReceiveMode == RMODE_Manual) {
+        fd_set SocketSet;
+        timeval SelectTime = { 0, 0 };
+        SOCKET Reader;
+        FD_ZERO(&SocketSet);
+        if (RemoteSocket != INVALID_SOCKET) {
+            FD_SET(RemoteSocket, &SocketSet);
+            Reader = RemoteSocket;
+        } else {
+            FD_SET(Socket, &SocketSet);
+            Reader = Socket;
+        }
+        INT Status = select(Reader + 1, &SocketSet, 0, 0, &SelectTime);
+        if (Status == 0 || Status == SOCKET_ERROR)
+            DataPending = 0;
+        else
+            DataPending = 1;
+    } else if (ReceiveMode == RMODE_Event) {
+        INT BytesReceived;
+        if (LinkMode == MODE_Text) {
+            ANSICHAR Str[1000];
+            memset(Str, 0, sizeof(Str));
+            if (RemoteSocket != INVALID_SOCKET)
+                BytesReceived = recv(RemoteSocket, Str, sizeof(Str) - 1, 0);
+            else
+                BytesReceived = recv(Socket, Str, sizeof(Str) - 1, 0);
+            if (BytesReceived != SOCKET_ERROR) {
+                Str[BytesReceived] = 0;
+                FString Text(ANSI_TO_TCHAR(Str));
+                eventReceivedText(Text);
+            }
+        } else if (LinkMode == MODE_Line) {
+            ANSICHAR Str[1000];
+            memset(Str, 0, sizeof(Str));
+            if (RemoteSocket != INVALID_SOCKET)
+                BytesReceived = recv(RemoteSocket, Str, sizeof(Str) - 1, 0);
+            else
+                BytesReceived = recv(Socket, Str, sizeof(Str) - 1, 0);
+            if (BytesReceived != SOCKET_ERROR) {
+                Str[BytesReceived] = 0;
+                FString Line(ANSI_TO_TCHAR(Str));
+                eventReceivedLine(Line);
+            }
+        } else if (LinkMode == MODE_Binary) {
+            BYTE Bytes[1000];
+            memset(Bytes, 0, sizeof(Bytes));
+            if (RemoteSocket != INVALID_SOCKET)
+                BytesReceived = recv(RemoteSocket, (char *)Bytes, sizeof(Bytes) - 1, 0);
+            else
+                BytesReceived = recv(Socket, (char *)Bytes, sizeof(Bytes) - 1, 0);
+            if (BytesReceived != SOCKET_ERROR)
+                eventReceivedBinary(BytesReceived, Bytes);
+        }
+    }
+}
+
+// ATcpLink::execReadText
+void ATcpLink::execReadText(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_STR_REF(Str);
+    P_FINISH;
+
+    if (GInitialized && Socket != INVALID_SOCKET
+            && (LinkState == STATE_Listening || LinkState == STATE_Connected)) {
+        ANSICHAR Buffer[1024];
+        memset(Buffer, 0, sizeof(Buffer));
+        INT BytesReceived;
+        if (RemoteSocket != INVALID_SOCKET)
+            BytesReceived = recv(RemoteSocket, Buffer, sizeof(Buffer) - 1, 0);
+        else
+            BytesReceived = recv(Socket, Buffer, sizeof(Buffer) - 1, 0);
+        if (BytesReceived == SOCKET_ERROR) {
+            *(INT *)Result = 0;
+            WSAGetLastError();
+            return;
+        }
+        *Str = ANSI_TO_TCHAR(Buffer);
+        *(INT *)Result = BytesReceived;
+        return;
+    }
+    *(INT *)Result = 0;
+}
+
+// ATcpLink::execSendText
+void ATcpLink::execSendText(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_STR(Str);
+    P_FINISH;
+
+    *(INT *)Result = 0;
+    if (GInitialized && Socket != INVALID_SOCKET) {
+        if (LinkMode == MODE_Line)
+            Str += L"\r\n";
+        const ANSICHAR *Text = TCHAR_TO_ANSI(*Str);
+        INT Count = strlen(Text);
+        INT Index = SendFIFO.FArray::Add(Count, sizeof(BYTE));
+        appMemcpy(&SendFIFO(Index), Text, Count);
+        *(INT *)Result = Count;
+        FlushSendBuffer();
+        return;
+    }
+    *(INT *)Result = 0;
+}
 
 // The address to bind to; any address unless one was asked for.
 inline in_addr LocalBindAddress(FOutputDevice &Out)
@@ -230,11 +378,122 @@ void ATcpLink::execReadBinary(FFrame &Stack, RESULT_DECL)
     *(INT *)Result = 0;
 }
 
+// ATcpLink::execListen
+void ATcpLink::execListen(FFrame &Stack, RESULT_DECL)
+{
+    P_FINISH;
+
+    if (!GInitialized || Socket == INVALID_SOCKET) {
+        *(UBOOL *)Result = 1;
+        return;
+    }
+    if (LinkState != STATE_ListenClosing) {
+        if (LinkState != STATE_Ready) {
+            *(UBOOL *)Result = 0;
+            return;
+        }
+        if (listen(Socket, AcceptClass ? 10 : 1) == SOCKET_ERROR) {
+            Stack.Logf(L"Listen: listen failed");
+            *(UBOOL *)Result = 0;
+            return;
+        }
+    }
+    LinkState = STATE_Listening;
+    SendFIFO.Empty();
+    *(UBOOL *)Result = 1;
+}
+
+// ATcpLink::Tick: serves the connections, then notices when the other side has hung up.
+INT ATcpLink::Tick(FLOAT DeltaTime, ELevelTick TickType)
+{
+    INT Result = AInternetLink::Tick(DeltaTime, TickType);
+    if (Socket != INVALID_SOCKET) {
+        switch (LinkState) {
+        case STATE_Listening:
+            CheckConnectionQueue();
+            PollConnections();
+            FlushSendBuffer();
+            break;
+        case STATE_Connecting:
+            CheckConnectionAttempt();
+            PollConnections();
+            break;
+        case STATE_Connected:
+            PollConnections();
+            FlushSendBuffer();
+            break;
+        case STATE_ListenClosePending:
+        case STATE_ConnectClosePending:
+            PollConnections();
+            if (!FlushSendBuffer())
+                ShutdownConnection();
+            break;
+        }
+    }
+
+    SOCKET *CheckSocket;
+    switch (LinkState) {
+    case STATE_Connected:
+        CheckSocket = &Socket;
+        break;
+    case STATE_ConnectClosePending:
+    case STATE_ConnectClosing:
+        CheckSocket = &Socket;
+        break;
+    case STATE_Listening:
+        CheckSocket = &RemoteSocket;
+        break;
+    case STATE_ListenClosePending:
+    case STATE_ListenClosing:
+        CheckSocket = &RemoteSocket;
+        break;
+    default:
+        return Result;
+    }
+
+    if (*CheckSocket != INVALID_SOCKET) {
+        fd_set SocketSet;
+        timeval SelectTime = { 0, 0 };
+        SocketSet.fd_count = 0;
+        SocketSet.fd_array[SocketSet.fd_count++] = *CheckSocket;
+        INT Status = select(*CheckSocket + 1, &SocketSet, 0, 0, &SelectTime);
+        if (Status != SOCKET_ERROR && Status != 0) {
+            INT Count;
+            ioctlsocket(*CheckSocket, FIONREAD, (ULONG *)&Count);
+            if (Count == 0) {
+                if (LinkState != STATE_Listening)
+                    LinkState = STATE_Initialized;
+                closesocket(*CheckSocket);
+                *CheckSocket = INVALID_SOCKET;
+                eventClosed();
+            }
+            if (Count == SOCKET_ERROR && WSAGetLastError() != WSAEWOULDBLOCK) {
+                if (LinkState != STATE_Listening)
+                    LinkState = STATE_Initialized;
+                closesocket(*CheckSocket);
+                *CheckSocket = INVALID_SOCKET;
+                eventClosed();
+            }
+        }
+    }
+    return Result;
+}
+
 // Scaffolding for the link, not part of the unit.
+void Driver_tcp_text(Native *Out, ATcpLink *Link)
+{
+    Escape(GNatives);
+    *Out++ = (Native)&ATcpLink::execReadText;
+    *Out++ = (Native)&ATcpLink::execSendText;
+    Link->PollConnections();
+    (Link + 1)->PollConnections();
+}
+
 void Driver_tcp_link(Native *Out, ATcpLink *Link)
 {
     Escape(GNatives);
     *Out++ = (Native)&ATcpLink::execBindPort;
+    *Out++ = (Native)&ATcpLink::execListen;
     *Out++ = (Native)&ATcpLink::execIsConnected;
     *Out++ = (Native)&ATcpLink::execOpen;
     *Out++ = (Native)&ATcpLink::execClose;

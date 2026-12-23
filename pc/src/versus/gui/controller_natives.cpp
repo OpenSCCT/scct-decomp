@@ -8,23 +8,7 @@
 #include "globals.h"
 #include "../core/core_globals.h"
 #include "../engine/interactions.h"
-
-// GUI.GUIController. Only the natives defined here are declared; the members are declared
-// in gui/controller_types.h.
-class UGUIController : public UBaseGUIController {
-public:
-    void execGetProfileCount(FFrame &Stack, void *const Result);
-    void execGetVersion(FFrame &Stack, void *const Result);
-    void execGetMasterVersion(FFrame &Stack, void *const Result);
-    void execIsRequestJoinIp(FFrame &Stack, void *const Result);
-    void execIsCreateServer(FFrame &Stack, void *const Result);
-    void execIsAutoValidatePage(FFrame &Stack, void *const Result);
-    void execResetAutoValidatePage(FFrame &Stack, void *const Result);
-    void execResetJoinIpRequest(FFrame &Stack, void *const Result);
-    void execResetCreateServer(FFrame &Stack, void *const Result);
-    void execGetDefaultServerPort(FFrame &Stack, void *const Result);
-    void execShutdown(FFrame &Stack, void *const Result);
-};
+#include "gui_core.h"
 
 // UGUIController::execGetVersion
 // Returns the version string, "v 1.67".

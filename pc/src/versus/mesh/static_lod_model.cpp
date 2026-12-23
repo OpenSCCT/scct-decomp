@@ -91,7 +91,6 @@ template<class T> __declspec(noinline) TLazyArray<T>::~TLazyArray()
 
 class FStaticLODModel
 {
-public:
     TArray<UnnamedElem_a7bf30> Array00;           // +0x00
     TArray<UnnamedElem_afb4d0> Array0c;           // +0x0c
     INT Value18;

@@ -34,13 +34,15 @@ public:
     virtual void VirtualSlot0();
 };
 
-struct FStaticMeshVertexStream : public FVertexStream {
+class FStaticMeshVertexStream : public FVertexStream {
+public:
     BYTE unk_4[0x8 - 0x4];
     INT  Num;                               // +0x08
     BYTE unk_c[0x1c - 0xc];
 };
 
-struct FStaticMeshUVStream : public FVertexStream {
+class FStaticMeshUVStream : public FVertexStream {
+public:
     BYTE unk_4[0x20 - 0x4];
 };
 

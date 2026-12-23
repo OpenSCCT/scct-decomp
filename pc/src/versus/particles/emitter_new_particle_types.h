@@ -7,6 +7,7 @@
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../core/containers.h"
+#include "../math/core_math.h"
 
 // An array without its capacity.
 template<class T> class TCompactArray {
@@ -22,120 +23,12 @@ template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Max3(const T A, const T B, const T C) { return Max(Max(A, B), C); }
 
-struct FCoords;
-struct FRotator;
-
-struct FVector {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector operator*=(const FVector &V)
-    {
-        X *= V.X;
-        Y *= V.Y;
-        Z *= V.Z;
-        return *this;
-    }
-    friend FVector operator*(FLOAT Scale, const FVector &V)
-    {
-        return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
-    }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-    FVector operator*=(FLOAT Scale)
-    {
-        X *= Scale;
-        Y *= Scale;
-        Z *= Scale;
-        return *this;
-    }
-    FVector SafeNormal() const;                             // RVA 0x50d30
-    FRotator Rotation();                                    // RVA 0x500c0
-    FVector TransformVectorBy(const FCoords &Coords) const; // RVA 0x40b60
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-};
-
-struct FRotator {
-    INT Pitch;
-    INT Yaw;
-    INT Roll;
-};
-
-struct FColor {
-    BYTE B;
-    BYTE G;
-    BYTE R;
-    BYTE A;
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords &operator*=(const FCoords &Other);              // RVA 0x40ca0
-    FCoords &operator*=(const FRotator &Rot);               // RVA 0x40d90
-    FCoords operator*(const FRotator &Rot) const;           // RVA 0x40f40
-};
-
-// The engine's constants of vector math. Its first member is the unrotated frame.
-struct FGlobalMath {
-    FCoords UnitCoords;
-
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);   // RVA 0x40950
-};
-extern FGlobalMath GMath;
-
 // Constant vectors the engine reaches through references and pointers.
-extern const FVector &GMath_Zero;
 extern FVector *GHSVWhite;
 
-struct FBox {
-    FVector Min;
-    FVector Max;
-};
+inline FLOAT FRange::Size() const { return ::Max(Min, Max) - ::Min(Min, Max); }
 
-// A random range. This build stores the upper bound first.
-struct FRange {
-    FLOAT Max;
-    FLOAT Min;
-
-    FLOAT GetRand();                                        // RVA 0xaf020
-    // RVA 0xb2a00
-    FLOAT Size() { return ::Max(Max, Min) - ::Min(Max, Min); }
-    // RVA 0xb2a40
-    FLOAT GetMin() { return ::Min(Max, Min); }
-};
-
-struct FRangeVector {
-    FRange X;
-    FRange Y;
-    FRange Z;
-
-    FVector GetRand();                                      // RVA 0xaf050
-};
+inline FLOAT FRange::GetMin() const { return ::Min(Min, Max); }
 
 struct FParticle {
     FVector Location;
@@ -192,7 +85,7 @@ struct FParticleSound {
 };
 
 class AActor;
-class FDynamicActor;
+struct FDynamicActor;
 class FLevelSceneNode;
 class FRenderInterface;
 

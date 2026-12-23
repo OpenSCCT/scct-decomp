@@ -50,7 +50,7 @@ void ASProjChaffe::execNativeStateBrouillageTick(FFrame &Stack, void *const Resu
         if (!Pawn || Pawn->bHidden || !IsKindOf(Pawn, ASPAWNDEFENSE::StaticClass()))
             continue;
         if (Range == 0 || (Pawn->Location - Location).SizeSquared() < RangeSquared) {
-            GetLevel()->SingleLineCheck(Hit, this, Pawn->Location, Location, 0x286, *GMath_Zero);
+            GetLevel()->SingleLineCheck(Hit, this, Pawn->Location, Location, 0x286, GMath_Zero);
             if (!Hit.Actor || Hit.Actor == Pawn) {
                 AController *Controller = Pawn->Controller;
                 if (Controller) {
@@ -67,5 +67,5 @@ void RegisterChaffNative(void (ASProjChaffe::*Native)(FFrame &, void *const));
 void Driver_ChaffGrenade(ASProjChaffe *Chaff)
 {
     RegisterChaffNative(&ASProjChaffe::execNativeStateBrouillageTick);
-    Chaff->ASProjChaffe::Explode(*GMath_Zero, *GMath_Zero);
+    Chaff->ASProjChaffe::Explode(GMath_Zero, GMath_Zero);
 }

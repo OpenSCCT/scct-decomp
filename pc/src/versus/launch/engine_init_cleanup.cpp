@@ -18,7 +18,6 @@
 
 extern "C" __declspec(dllimport) void __cdecl srand(unsigned int Seed);
 
-extern UObject *GObjTransientPkg;
 // The array of all live objects, with the accessors the iterator uses.
 class FObjectArray : public TArray<UObject *> {
 public:
@@ -88,7 +87,7 @@ public:
 
 // An object made in a package: StaticAllocateObject gives the memory.
 template<class T> struct TNewObject {
-    static void *Allocate(UObject *Outer = GObjTransientPkg, FName Name = NAME_None,
+    static void *Allocate(UObject *Outer = UObject::GObjTransientPkg, FName Name = NAME_None,
                           DWORD SetFlags = 0)
     {
         return UObject::StaticAllocateObject(T::StaticClass(), Outer, Name, SetFlags, 0, GError,
@@ -97,23 +96,13 @@ template<class T> struct TNewObject {
 };
 inline void *operator new(unsigned int Size, void *Where) { return Where; }
 
-extern FVector *GMath_UnitX;
-extern FVector *GMath_Zero;
-
 // A box between two corners. An empty box has the unit vector X for its lower corner and zero for
 // its upper one, which no real box can have.
 struct FBoundingBox {
     FVector Min;
     FVector Max;
 
-    FBoundingBox() : Min(*GMath_UnitX), Max(*GMath_Zero) {}
-};
-
-struct FSphere : public FVector {
-    FLOAT W;
-
-    FSphere() {}
-    FSphere(INT) : FVector(0, 0, 0), W(0) {}
+    FBoundingBox() : Min(GMath_UnitX), Max(GMath_Zero) {}
 };
 
 class UPrimitive : public UObject {
@@ -198,5 +187,5 @@ void Escape(void *);
 void Driver_EngineInit(void *Where)
 {
     Escape(new (Where) UEngine);
-    Escape(&GMath_UnitX);
+    Escape((void *)&GMath_UnitX);
 }

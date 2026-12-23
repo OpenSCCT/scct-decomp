@@ -33,7 +33,7 @@ void FUbiClient::RoomRemoved(INT RoomId, INT LobbyId)
             }
         }
         if (!bInRoom) {
-            for (TArrayIterator<FUbiLobby> Lobby(*Lobbies); Lobby.IsValid(); Lobby.Next()) {
+            for (TArrayIterator<FUbiLobby> Lobby(*Lobbies); Lobby; ++Lobby) {
                 if (Lobby->GroupId == RoomId && Lobby->LobbyId == LobbyId) {
                     INT i = Lobby.GetIndex();
                     Pinger.RemoveRoom(RoomId, LobbyId);

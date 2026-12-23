@@ -4,7 +4,6 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
-#include "game_service_room.h"
 #include "../core/windows_sockets.h"
 #include "../core/containers.h"
 #include "../core/array_free.h"
@@ -52,36 +51,7 @@ struct FIcmpHeader {
 #define ICMP_ECHOREPLY 0
 #define PING_PACKET_SIZE 44
 
-struct FPingEntry {
-    INT SendTime;
-    INT Sequence;                  // -1 while no request is under way
-    INT unk_8;
-    INT NumTimeouts;
-    INT NumFailures;
-    INT NumReplies;
-    FRoomInfo *Room;
-};
-
-class FRoomPinger {
-public:
-    FRoomPinger(FRoomDirectory *InCache);
-    ~FRoomPinger();
-    void AddRoom(FRoomInfo *Room);
-    void RemoveRoom(FRoomInfo *Room);
-    void RemoveRoom(INT GroupId, INT ServerId);
-    FPingEntry *FindSequence(INT Sequence, INT &Index);
-    void Receive(SOCKET InSocket);
-    INT Tick();
-    void Send(SOCKET InSocket, INT Index);
-    void Restart();
-
-    TArray<FPingEntry> Entries;
-    INT Current;
-    INT bStopped;
-    SOCKET Socket;
-    INT unk_18;
-    FRoomDirectory *Cache;
-};
+#include "game_service_pinger.h"
 
 static INT GPingSequence;
 

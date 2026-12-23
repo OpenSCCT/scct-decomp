@@ -36,7 +36,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return *GMath_ZeroPtr;
+        return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
@@ -85,11 +85,11 @@ __declspec(noinline) FCoords &FCoords::operator*=(const FRotator &Rot)
 {
     FLOAT S, C;
     GMath.SinCos(Rot.Yaw, &S, &C);
-    *this *= FCoords(*GMath_ZeroPtr, FVector(+C, +S, 0.f), FVector(-S, +C, 0.f), GMath_UnitZ);
+    *this *= FCoords(GMath_Zero, FVector(+C, +S, 0.f), FVector(-S, +C, 0.f), GMath_UnitZ);
     GMath.SinCos(Rot.Pitch, &S, &C);
-    *this *= FCoords(*GMath_ZeroPtr, FVector(+C, 0.f, +S), GMath_UnitY, FVector(-S, 0.f, +C));
+    *this *= FCoords(GMath_Zero, FVector(+C, 0.f, +S), GMath_UnitY, FVector(-S, 0.f, +C));
     GMath.SinCos(Rot.Roll, &S, &C);
-    *this *= FCoords(*GMath_ZeroPtr, GMath_UnitX, FVector(0.f, +C, -S), FVector(0.f, +S, +C));
+    *this *= FCoords(GMath_Zero, GMath_UnitX, FVector(0.f, +C, -S), FVector(0.f, +S, +C));
     return *this;
 }
 

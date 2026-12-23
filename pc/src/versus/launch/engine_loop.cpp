@@ -40,7 +40,6 @@ UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen);
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 void InitSplash(const TCHAR *Filename);
 
-extern UObject *GObjTransientPkg;
 
 // Walks the strings of an array. The name is ours.
 class FStringArrayIterator {
@@ -108,7 +107,7 @@ inline UObject *UObject::StaticConstructObject(UClass *Class, UObject *InOuter, 
     return Result;
 }
 
-template<class T> inline T *ConstructObject(UClass *Class, UObject *InOuter = GObjTransientPkg,
+template<class T> inline T *ConstructObject(UClass *Class, UObject *InOuter = UObject::GObjTransientPkg,
                                             FName InName = NAME_None, DWORD SetFlags = 0)
 {
     return (T *)UObject::StaticConstructObject(Class, InOuter, InName, SetFlags, 0, GError, 0);

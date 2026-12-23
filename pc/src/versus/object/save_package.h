@@ -311,28 +311,22 @@ template <class T> inline T *Cast(UObject *Src)
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
 }
 
-// Walks the elements of an array that are set.
-template <class T> class TArrayIterator {
+// Walks every live object. The class and member names are invented.
+class FObjectWalker {
 public:
-    TArrayIterator(TArray<T> &InArray) : Array(InArray), Index(-1) { ++*this; }
+    FObjectWalker() : Objects(UObject::GObjObjects), Index(-1) { ++*this; }
     void operator++()
     {
-        while (++Index < Array.Num() && !Array(Index))
+        while (++Index < Objects.Num() && !Objects(Index))
             ;
     }
-    operator UBOOL() { return Index < Array.Num(); }
-    T &operator*() { return Array(Index); }
-    T &operator->() { return Array(Index); }
+    operator UBOOL() { return Index < Objects.Num(); }
+    UObject *&operator*() { return Objects(Index); }
+    UObject *&operator->() { return Objects(Index); }
 
 protected:
-    TArray<T> &Array;
+    TArray<UObject *> &Objects;
     INT Index;
-};
-
-// Walks every live object.
-class FObjectWalker : public TArrayIterator<UObject *> {
-public:
-    FObjectWalker() : TArrayIterator<UObject *>(UObject::GObjObjects) {}
 };
 
 // What one earlier save of the package held.

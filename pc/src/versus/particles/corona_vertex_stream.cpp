@@ -5,11 +5,7 @@
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
-struct FVertexComponent {
-    DWORD Type;
-    DWORD Function;
-};
-
+#include "../render/vertex_component.h"
 // FCoronaVertexStream::GetComponents
 INT FCoronaVertexStream::GetComponents(FVertexComponent *Components)
 {

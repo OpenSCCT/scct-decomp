@@ -19,6 +19,7 @@
 #include "../core/array_insert.h"
 #include "../core/array_remove.h"
 #include "../core/array_clear.h"
+#include "../math/core_math.h"
 
 #define NULL 0
 
@@ -33,48 +34,6 @@ inline void *operator new(unsigned int Size, const TCHAR *Tag)
     return GMalloc->Malloc(Size, Tag);
 }
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector(FLOAT InX = 0.0f, FLOAT InY = 0.0f, FLOAT InZ = 0.0f) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) { *this = V; }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FVector Vector() const;
-};
-
-struct FCoords {
-    FVector Origin, XAxis, YAxis, ZAxis;
-
-    FCoords operator/(const FRotator &Rotation) const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;
-
-inline FVector FRotator::Vector() const { return (GMath.UnitCoords / *this).XAxis; }
 
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src,
                                                        unsigned int Count);

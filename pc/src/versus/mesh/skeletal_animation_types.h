@@ -9,7 +9,7 @@ class AActor;
 class UMeshInstance;
 class UMeshAnimation;
 class USkeletalMesh;
-class FStaticLODModel;
+struct FStaticLODModel;
 
 class UMesh : public UPrimitive
 {

@@ -15,6 +15,7 @@
 #include "../math/core_math.h"
 #include "../object/field.h"
 #include "../core/containers.h"
+#include "multi_column_sort_data.h"
 #include "../core/array_insert.h"
 
 extern "C" {
@@ -204,11 +205,6 @@ class USound;
 class UTexture;
 class UViewport;
 class UmoNumericEdit;
-
-struct FMultiColumnSortData {
-    FString SortString;
-    INT SortItem;
-};
 
 struct FGUIListElem {
     FString Item;

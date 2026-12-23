@@ -1,15 +1,11 @@
 // collision_link.cpp -- bodies the static mesh checks call, for the link only.
 // Each one is matched in its own unit; linking them gives the callers retail's register use.
 
+#define VERSUS_MATRIX_TRANSFORM_NORMAL_CALLED   // retail calls the copy out of line
+#include "../math/core_math.h"
+
 #include "collision_checks.h"
 #include "../render/render_globals.h"
-
-// FPlane::FPlane(const FVector &, const FVector &) (0xc9d30).
-inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
-    : FVector(InNormal), W(InBase | InNormal)
-{
-}
-
 
 // FVector::Normalize (0x4f7a0).
 UBOOL FVector::Normalize()

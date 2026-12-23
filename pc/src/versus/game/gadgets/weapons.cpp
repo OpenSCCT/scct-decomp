@@ -49,7 +49,7 @@ void ASWeaponDefense::execNativeTickSWeaponDefense(FFrame &Stack, void *const Re
                 View.Yaw -= 0x10000;
             View.Roll = 0;
         }
-        GetLevel()->MoveActor(this, *GMath_Zero, View, Hit, 0, 0, 0, 0, 0);
+        GetLevel()->MoveActor(this, GMath_Zero, View, Hit, 0, 0, 0, 0, 0);
     }
     if (BulletInARow != oldBulletInARow) {
         TimeAccReset = Level->TimeSeconds + RateOfFire;

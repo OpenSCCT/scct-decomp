@@ -32,13 +32,12 @@ template<class T> inline T Clamp(const T X, const T Low, const T High)
 }
 
 // Constants the engine reaches through pointers.
-extern const FVector &GHSVWhite;                            // one, one, one
 
 FLOAT appFrand();                                           // RVA 0xf430
 FLOAT appSRand();                                           // RVA 0xf450
 
 class AActor;
-class FDynamicActor;
+struct FDynamicActor;
 class FLevelSceneNode;
 class FRenderInterface;
 class UMeshInstance;

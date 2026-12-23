@@ -17,6 +17,11 @@ template void std::vector<MgmTextLine, MagmaAllocator<MgmTextLine> >
 // std::basic_string<wchar_t> over the Magma allocator: every member, among them _Copy.
 template class std::basic_string<wchar_t, std::char_traits<wchar_t>, MagmaAllocator<wchar_t> >;
 
+// MgmText::~MgmText
+MgmText::~MgmText()
+{
+}
+
 // MgmText::GetScale
 FLOAT MgmText::GetScale() const
 {

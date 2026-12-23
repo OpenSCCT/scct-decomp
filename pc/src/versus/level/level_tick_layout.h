@@ -19,6 +19,7 @@
 #include "../core/array_add_item.h"
 #include "../core/array_insert.h"
 #include "../core/array_remove.h"
+#include "../math/down_vector.h"
 #include "../actor/actor_types.h"
 
 extern "C" double __cdecl sqrt(double);
@@ -56,7 +57,6 @@ template<class T> inline T Clamp(const T X, const T Low, const T High)
 }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 
-__declspec(dllimport) extern const FVector GDownVector;
 
 struct FFieldHashEntry {
     UObject *Field;
@@ -1226,7 +1226,8 @@ public:
 };
 
 // What a connection has collected for its next packet: a bit archive.
-struct FBitWriter {
+class FBitWriter {
+public:
     UBOOL IsError() const { return ArIsError; }
     _WORD GetNumBytes() const { return (Num + 7) >> 3; }
 

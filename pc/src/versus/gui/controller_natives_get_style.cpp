@@ -8,6 +8,7 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../core/string_compare.h"
+#include "gui_core.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 
@@ -43,27 +44,6 @@ struct FFrame : public FOutputDevice
 
 #define P_GET_STR(Var) FString Var; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
-
-class UGUI : public UObject
-{
-public:
-    BYTE unk_28[0x4];
-};
-
-class UGUIStyles : public UGUI
-{
-public:
-    FString KeyName;
-};
-
-class UGUIController : public UObject
-{
-public:
-    BYTE                 unk_28[0xc68];
-    TArray<UGUIStyles *> StyleStack;
-
-    void execGetStyle(FFrame &Stack, RESULT_DECL);
-};
 
 // UGUIController::execGetStyle (RVA 0x1564a0)
 void UGUIController::execGetStyle(FFrame &Stack, RESULT_DECL)

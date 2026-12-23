@@ -4,6 +4,7 @@
 // unit of its own at the RVA given above it.
 #include "emitter_new_particle_types.h"
 #include "../math/random.h"
+#include "../math/core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
@@ -15,9 +16,6 @@ extern "C" __declspec(dllimport) int __cdecl rand(void);
 
 inline INT appTrunc(FLOAT Value) { return (INT)Value; }
 
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_UnitY;
-extern const FVector &GMath_UnitZ;
 void ASMTransformPoint(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
@@ -48,19 +46,19 @@ __declspec(noinline) FLOAT appSRand()
 inline FLOAT InlineFrand() { return rand() * (1.0f / 32767.0f); }
 
 // RVA 0xaf020
-__declspec(noinline) FLOAT FRange::GetRand()
+__declspec(noinline) FLOAT FRange::GetRand() const
 {
-    return Min + (Max - Min) * InlineFrand();
+    return Max + (Min - Max) * InlineFrand();
 }
 
 // RVA 0xaf050
-__declspec(noinline) FVector FRangeVector::GetRand()
+__declspec(noinline) FVector FRangeVector::GetRand() const
 {
     FLOAT RandomZ = InlineFrand();
     FLOAT RandomY = InlineFrand();
     FLOAT RandomX = InlineFrand();
-    return FVector(X.Min + (X.Max - X.Min) * RandomX, Y.Min + (Y.Max - Y.Min) * RandomY,
-                   Z.Min + (Z.Max - Z.Min) * RandomZ);
+    return FVector(X.Max + (X.Min - X.Max) * RandomX, Y.Max + (Y.Min - Y.Max) * RandomY,
+                   Z.Max + (Z.Min - Z.Max) * RandomZ);
 }
 
 // RVA 0x40b60

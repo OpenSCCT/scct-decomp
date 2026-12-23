@@ -264,7 +264,8 @@ inline void FD3DDeferredState::SetTexture(INT Stage, void *Texture)
 }
 
 // The state that PushState and PopState save, from the vertex data to the passes of the material.
-struct FRenderState {
+class FRenderState {
+public:
     BYTE unk_0[0x38];
     FMatrix LocalToWorld;               // 0x38
     BYTE unk_78[0x534 - 0x78];

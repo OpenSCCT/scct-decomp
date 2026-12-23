@@ -14,12 +14,12 @@ class UFunction;
 class APlayerReplicationInfo;
 struct APlayerController_ { BYTE unk_0[0x388]; APlayerReplicationInfo *PlayerReplicationInfo; };
 class UViewport { public: BYTE unk_0[0x30]; APlayerController_ *Actor; };
-struct UClient { BYTE unk_0[0x2c]; TArray<UViewport *> Viewports; };
-struct UEngine { BYTE unk_0[0x30]; UClient *Client; };
-struct UNetConnection { BYTE unk_0[0x230]; double Latency; };  // field name guessed
-struct UNetDriver { BYTE unk_0[0x38]; UNetConnection *ServerConnection; };
-struct ULevel { BYTE unk_0[0xec]; UNetDriver *NetDriver; UEngine *Engine; };
-struct ALevelInfo { BYTE unk_0[0x4a8]; BYTE NetMode; };
+class UClient { public: BYTE unk_0[0x2c]; TArray<UViewport *> Viewports; };
+class UEngine { public: BYTE unk_0[0x30]; UClient *Client; };
+class UNetConnection { public: BYTE unk_0[0x230]; double Latency; };  // field name guessed
+class UNetDriver { public: BYTE unk_0[0x38]; UNetConnection *ServerConnection; };
+class ULevel { public: BYTE unk_0[0xec]; UNetDriver *NetDriver; UEngine *Engine; };
+class ALevelInfo { public: BYTE unk_0[0x4a8]; BYTE NetMode; };
 
 class AActor : public UObject {
 public:

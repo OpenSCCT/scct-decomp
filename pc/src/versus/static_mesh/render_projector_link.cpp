@@ -78,12 +78,11 @@ UObject *ResolveOwner_c52d0(UObject *Obj)
 // 0xc5360 (LTCG: this on the stack and unused, Info in EBX, Obj on the stack,
 // ret 8): build or refresh a chain of three cached projector materials.
 class FOutputDevice;
-extern UObject *GTransientPackage_Unnamed;  // UObject::GetTransientPackage() inlined
 
 UObject *StaticConstructObject_Unnamed(UClass *Class, UObject *InOuter, FName Name, DWORD SetFlags,
     UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot, INT Extra);
 template <class T> inline T *ConstructObject(
-    UClass *Class, UObject *Outer = GTransientPackage_Unnamed,
+    UClass *Class, UObject *Outer = UObject::GetTransientPackage(),
     FName Name = 0, DWORD SetFlags = 0, UObject *Template = 0, FOutputDevice *Error = GError,
     UObject *SubobjectRoot = 0, INT Extra = 0)
 {
@@ -187,7 +186,7 @@ inline void InitProjMaterial(UProjMaterial_Unnamed *&Material)
     }
 }
 
-struct FLevelSceneNode {
+class FLevelSceneNode {
 public:
     UMaterial *GetProjectorMaterial(FProjectorRenderInfo *Info, UMaterial *BaseMaterial);
 };

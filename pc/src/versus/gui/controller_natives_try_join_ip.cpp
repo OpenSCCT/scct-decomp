@@ -30,22 +30,13 @@ struct FFrame : public FOutputDevice
 
 #include "../service/matchmaking_subsystem.h"
 #include "../engine/interactions.h"
+#include "gui_core.h"
 
 class UClient : public UObject
 {
 public:
     DWORD unk_28;
     TArray<UViewport *> Viewports; // 0x2c
-};
-
-class UGUIController : public UBaseGUIController
-{
-public:
-    virtual ~UGUIController();
-
-    DECLARE_NATIVE(execTryJoinIp)
-    DECLARE_NATIVE(execGetJoinIpIp)
-    DECLARE_NATIVE(execGetJoinIpPort)
 };
 
 // UGUIController::execTryJoinIp (RVA 0x158320)

@@ -93,8 +93,7 @@ public:
 class UD3DRenderDevice;
 
 // What the device was last told and what it is to be told next.
-class FD3DDeferredState {
-public:
+struct FD3DDeferredState {
     void Init(UD3DRenderDevice *InRenDev);
 
     BYTE unk_0000[0x11c8];

@@ -4,11 +4,11 @@
 #include "../../unreal_types.h"
 #include "../core/unknown.h"
 #include "../object/object.h"
+#include "gui_controls.h"
 
 struct FGuid;
 struct FStateFrame;
 class UClass;
-class UGUIController;
 
 enum EMenuState {
     MSAT_Blurry   = 0,
@@ -24,90 +24,6 @@ enum EGUISplitterType {
 };
 
 FLOAT Clamp(FLOAT Value, FLOAT Min, FLOAT Max);
-
-class UGUI : public UObject {
-public:
-    virtual ~UGUI();
-
-    UGUIController *Controller;
-};
-
-class UGUIController : public UObject {
-public:
-    BYTE unk_28[0xca4];
-    INT  MouseX;
-    INT  MouseY;
-};
-
-class UGUIComponent : public UGUI {
-public:
-    virtual ~UGUIComponent();
-    virtual void  PreDraw();
-    virtual void  Draw();
-    virtual void  PerformHitTest();
-    virtual void  UpdateBounds();
-    virtual FLOAT ActualWidth();
-    virtual FLOAT ActualHeight();
-    virtual FLOAT ActualLeft();
-    virtual FLOAT ActualTop();
-    virtual void  SaveCanvasState();
-    virtual void  RestoreCanvasState();
-    virtual void  UnderCursor();
-    virtual void  VirtualSlot33();
-    virtual UBOOL MouseMove(INT XDelta, INT YDelta);
-    virtual void  MouseReleased();
-    virtual void  VirtualSlot36();
-    virtual void  NativeKeyType();
-    virtual void  NativeKeyEvent();
-    virtual void  SetDims();
-    virtual void  CloneDims();
-    virtual void  SpecialHit();
-    virtual void  NativeInvalidate();
-    virtual void  MyTextLength();
-
-    void delegateOnCapturedMouseMove(FLOAT XDelta, FLOAT YDelta);
-
-    UGUIComponent *MenuOwner;
-    BYTE           MenuState;
-    BYTE           unk_31[0x2b];
-    BITFIELD       bBoundToParent : 1;
-    BITFIELD       bScaleToParent : 1;
-    BITFIELD       bHasFocus : 1;
-    BITFIELD       bVisible : 1;
-    BITFIELD       bAcceptsInput : 1;
-    BITFIELD       bCaptureTabs : 1;
-    BITFIELD       bCaptureMouse : 1;
-    BYTE           unk_60[0x130];
-};
-
-class UGUIMultiComponent : public UGUIComponent {
-public:
-    virtual ~UGUIMultiComponent();
-
-    UGUIComponent **ControlsData;
-    INT             ControlsNum;
-    INT             ControlsMax;
-    BYTE            FocusedControl[0x4];
-};
-
-class UGUIPanel : public UGUIMultiComponent {
-public:
-    virtual ~UGUIPanel();
-
-    BYTE unk_1a0[0x8];
-};
-
-class UGUISplitter : public UGUIPanel {
-public:
-    virtual ~UGUISplitter();
-    virtual UBOOL MouseMove(INT XDelta, INT YDelta);
-
-    void SplitterUpdatePositions();
-
-    BYTE  SplitOrientation;
-    FLOAT SplitPosition;
-    BYTE  unk_1b0[0x8];
-};
 
 // UGUISplitter::MouseMove
 UBOOL UGUISplitter::MouseMove(INT XDelta, INT YDelta)
@@ -143,7 +59,7 @@ void Escape(void *);
 // UGUISplitter::SplitterUpdatePositions
 void UGUISplitter::SplitterUpdatePositions()
 {
-    if (bVisible && ControlsNum >= 2 && ControlsData[0] && ControlsData[1]) {
+    if (bVisible && Controls.Num() >= 2 && Controls(0) && Controls(1)) {
         ExternalSink(ActualWidth());
         ExternalSink(ActualHeight());
         ExternalSink(ActualLeft());

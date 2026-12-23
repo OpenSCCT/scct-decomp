@@ -11,7 +11,7 @@ void FUbiClient::JoinRoomAnswered(BYTE Result, INT Reason, INT C, INT RoomId, IN
 {
     if (Result == UBI_RESULT_Ok) {
         bInRoom = 1;
-        for (TArrayIterator<FUbiLobby> Lobby(*Lobbies); Lobby.IsValid(); Lobby.Next()) {
+        for (TArrayIterator<FUbiLobby> Lobby(*Lobbies); Lobby; ++Lobby) {
             if (Lobby->LobbyId != LobbyId)
                 ConfirmLobbyServer(Lobby->LobbyId);
         }

@@ -170,7 +170,7 @@
         "?EndTouch@AActor@@QAEXPAV1@K@Z",
         "?Escape@@YAXPAX@Z",
         "?FArray_ProtectedCstorTag@@3QBGB",
-        "?FindEncroached@@YAXPAUFOctreeNode@@PAVFCollisionOctree@@@Z",
+        "?FindEncroached@@YAXPAVFOctreeNode@@PAVFCollisionOctree@@@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?FreeChunks@FMemStack@@QAEXPAUFTaggedMemory@1@@Z",
         "?GActorListClassA_Standin@@3PAVUClass@@A",
@@ -763,7 +763,7 @@
     },
     "match": {
       "bytes_sha256": "6213775f09517a718879e564223d1af84d10552b19c447dc08a1697a9c77db0c",
-      "inputs_sha256": "ff6fb649e4bf01dcad59e7e1154942a2993952cbfdfe537ab04a8e2287566f13"
+      "inputs_sha256": "64b7598ec7671ce7a291cc737c8a379d6cb424b2fac4eb448fcdc815da0910f8"
     }
   },
   {
@@ -1284,10 +1284,10 @@
         "?GCollisionCheckTag@@3HA",
         "?GEngine@@3PAVUEngine@@A",
         "?GError@@3PAVFOutputDevice@@A",
-        "?GMath_UnitX@@3ABUFVector@@B",
-        "?GMath_UnitY@@3ABUFVector@@B",
-        "?GMath_UnitZ@@3ABUFVector@@B",
-        "?GMath_Zero@@3ABUFVector@@B",
+        "?GMath_UnitX@@3UFConstantVector@@A",
+        "?GMath_UnitY@@3UFConstantVector@@A",
+        "?GMath_UnitZ@@3UFConstantVector@@A",
+        "?GMath_Zero@@3UFConstantVector@@A",
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA",
         "?GTransientPackage@@3PAVUObject@@A",
         "?GTriangleCheckTags@@3PAHA",
@@ -1321,8 +1321,8 @@
         "__except_list",
         "__ftol2"
       ],
-      "rebuilt_offset": 4208,
-      "rebuilt_address": 268439664,
+      "rebuilt_offset": 4192,
+      "rebuilt_address": 268439648,
       "fields": [
         [
           3,
@@ -1800,13 +1800,13 @@
         "__real@424c0000": 268447884,
         "?ASObjective_PrivateStaticClass@@3VUClass@@A": 268445923,
         "?ASObjective_PrivateStaticClass@@3VUClass@@A+0x10c": 268446191,
-        "?PrivateStaticClass@ASObjectiveTrigger@@2VUClass@@A": 268445948,
-        "?PrivateStaticClass@ASObjectiveTrigger@@2VUClass@@A+0x10c": 268446216,
-        "?PrivateStaticClass@ASFlagDropZone@@2VUClass@@A": 268445947,
-        "?IsKindOfClass@UObject@@QBEKPAVUClass@@@Z": 268439600,
+        "?PrivateStaticClass@ASObjectiveTrigger@@2VUClass@@A": 268445947,
+        "?PrivateStaticClass@ASObjectiveTrigger@@2VUClass@@A+0x10c": 268446215,
+        "?PrivateStaticClass@ASFlagDropZone@@2VUClass@@A": 268445946,
+        "?IsKindOfClass@UObject@@QBEKPAVUClass@@@Z": 268439584,
         "__real@00000000": 268447804,
         "__real@42c60000": 268447880,
-        "__ftol2": 268445957,
+        "__ftol2": 268445956,
         "?Project@FSceneNode@@QAE?AUFPlane@@ABUFVector@@@Z": 268444112,
         "?TransformFVector@FMatrix@@QBE?AUFVector@@ABU2@@Z": 268444336,
         "__real@3f800000": 268447808,
@@ -1818,9 +1818,9 @@
         "??_C@_11LOCGONAA@?$AA?$AA@": 268447800,
         "?ClippedPrint@UCanvas@@QAEXPAVUFont@@MMKPBG@Z": 268443696,
         "__real@41400000": 268447860,
-        "?PrivateStaticClass@ASFlag@@2VUClass@@A": 268445946,
+        "?PrivateStaticClass@ASFlag@@2VUClass@@A": 268445945,
         "??_C@_1CA@JFANEHMP@?$AA?$CF?$AA?4?$AA0?$AAf?$AA?5?$AA?$CF?$AAs?$AA?5?$AA?1?$AA?5?$AA?$CF?$AAi?$AA?5?$AA?$CF?$AA?$CF?$AA?$AA@": 268447752,
-        "?Printf@FString@@SA?AV1@PBGZZ": 268445945,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268445944,
         "??_C@_1BA@GHJAIEAL@?$AA?$CF?$AA?4?$AA0?$AAf?$AA?5?$AA?$CF?$AAs?$AA?$AA@": 268447784,
         "??1FString@@QAE@XZ": 268445920,
         "__real@41700000": 268447856,
@@ -2029,9 +2029,10 @@
         "id": "ctx-collision-point-check",
         "inputs": [
           "src/versus/collision/point_check.cpp",
-          "src/versus/static_mesh/collision_checks.h",
+          "src/versus/math/core_math.h",
           "src/versus/build.h",
           "src/unreal_types.h",
+          "src/versus/static_mesh/collision_checks.h",
           "src/versus/core/integer_types.h",
           "src/versus/render/render_globals.h",
           "src/versus/core/containers.h",
@@ -2058,7 +2059,7 @@
     },
     "match": {
       "bytes_sha256": "fcd8427520082ba6416bd43c9b9317523290aa99a310409ae797711222260d6c",
-      "inputs_sha256": "ac6e2bdee756788644930e8d4fec5f49b5f3724f0153feb3e9bcadd3a9f5ee7b"
+      "inputs_sha256": "75191eaa5982ae1881355fe6ce92b8c984a92a7347f8ce5123059e719f44bd84"
     },
     "ltcg_callees": [
       "versus-canvas-draw-glyph-line"
@@ -3225,7 +3226,7 @@
         "__real@00000000": 268447764,
         "__real@3f800000": 268447772,
         "__real@437f0000": 268447796,
-        "__ftol2": 268444877,
+        "__ftol2": 268444876,
         "?DrawTile@UCanvas@@QAEXPAVUMaterial@@MMMMMMMMMUFColor@@@Z": 268443120,
         "__real@40c00000": 268447792,
         "__real@40a00000": 268447788,
@@ -3236,11 +3237,11 @@
         "__real@3f000000": 268447768,
         "??_C@_11LOCGONAA@?$AA?$AA@": 268447760,
         "??_C@_15GANGMFKL@?$AA?$CF?$AAs?$AA?$AA@": 268447752,
-        "?Printf@FString@@SA?AV1@PBGZZ": 268444873,
+        "?Printf@FString@@SA?AV1@PBGZZ": 268444872,
         "?ClippedPrint@UCanvas@@QAEXPAVUFont@@MMKPBG@Z": 268443280,
         "??1FString@@QAE@XZ": 268444864,
         "??_C@_15FPHCHCFA@?$AA?$CF?$AAi?$AA?$AA@": 268447744,
-        "?appSprintf@@YAHPAGPBGZZ": 268444874
+        "?appSprintf@@YAHPAGPBGZZ": 268444873
       },
       "constants": {
         "__real@00000000": 4,
@@ -3409,7 +3410,7 @@
     },
     "match": {
       "bytes_sha256": "c861efe3c7fcd70e51fd19a8b2da4bb0f214369e97fbe4d339b7c2f8a3a72a41",
-      "inputs_sha256": "b478b7d6fa1c24e84687df604b944541b40be4a31343530820eeea34fb594984"
+      "inputs_sha256": "0843732a6c09303fb10cbf8b67bbb4278c70ccb82f6c271176508ef18b9deff9"
     }
   },
   {
@@ -4591,10 +4592,9 @@
     "offset": 1651120,
     "size": 374,
     "inputs": [
-      "src/versus/game/replication/s_team_info_replication.cpp",
+      "src/versus/game/replication/game_replication.cpp",
       "src/versus/build.h",
-      "src/versus/game/replication/replist_steam_info.h",
-      "src/versus/actor/team_replication_info.h",
+      "src/versus/game/replication/objective_replication.h",
       "src/versus/actor/player_replication_info.h",
       "src/versus/game/pawn/pawn_action_events.h",
       "src/unreal_types.h",
@@ -4612,11 +4612,18 @@
       "src/versus/object/property_core.h",
       "src/versus/net/net_channel.h",
       "src/versus/object/object_unmerged.h",
-      "src/versus/actor/net_role.h"
+      "src/versus/actor/net_role.h",
+      "src/versus/game/replication/mission_replication.h",
+      "src/versus/game/replication/alarm_replication.h",
+      "src/versus/game/replication/s_team_info_replication.h",
+      "src/versus/actor/team_replication_info.h",
+      "src/versus/game/replication/interact_object_replication.h",
+      "src/versus/game/replication/weapon_attaque_replication.h",
+      "src/versus/game/replication/cam_network_replication.h"
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASTeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/s_team_info_replication.obj src/versus/game/replication/s_team_info_replication.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/game_replication.obj src/versus/game/replication/game_replication.cpp",
     "identification": "Complete 374-byte function at RVA 0x1931b0 of the GetOptimizedRepList shape. Each of its three property lookups passes the registered STeamInfo class object (retail 0x10ca18a0) as Outer, so the function is identified as that class's GetOptimizedRepList override; the class name is the one other units already bind to that object, and the vtable slot was not read. It first calls ATeamInfo::GetOptimizedRepList at RVA 0x8e2d0 directly, so that class is written as the base. Member names are the hardcoded property FNames the lookups pass; offsets and widths are the ones the function compares. Role gates the list. All three lookups are inlined, so the body does not by itself show link-time code generation; the unit uses the /GL link recipe that APlayerReplicationInfo::GetOptimizedRepList needs, because the members of this function family that call the out-of-line FindObjectFast<UProperty> use its link-time calling convention. The static cache and guard names are the compiler's names for the reconstructed source's function-local statics.",
     "link_bindings": {
       "__ehhandler$?GetOptimizedRepList@ASTeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
@@ -4661,10 +4668,20 @@
         "?GetOptimizedRepList@ASTeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
       ],
       "stubs": [
-        "?PrivateStaticClass@UProperty@@2VUClass@@A",
-        "?PrivateStaticClass@ASTeamInfo@@2VUClass@@A",
-        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z",
+        "?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+        "?GetOptimizedRepList@ASOrientableObject@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+        "?GetOptimizedRepList@ASWeapon@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
         "?GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+        "?PrivateStaticClass@ASAlarm@@2VUClass@@A",
+        "?PrivateStaticClass@ASCamNetwork@@2VUClass@@A",
+        "?PrivateStaticClass@ASInteractObject@@2VUClass@@A",
+        "?PrivateStaticClass@ASMission@@2VUClass@@A",
+        "?PrivateStaticClass@ASObjective@@2VUClass@@A",
+        "?PrivateStaticClass@ASStickyCam@@2VUClass@@A",
+        "?PrivateStaticClass@ASTeamInfo@@2VUClass@@A",
+        "?PrivateStaticClass@ASWeaponAttaque@@2VUClass@@A",
+        "?PrivateStaticClass@UProperty@@2VUClass@@A",
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z",
         "___CxxFrameHandler",
         "__except_list"
       ],
@@ -4791,9 +4808,9 @@
         "__ehhandler$?GetOptimizedRepList@ASTeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268439994,
         "?GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268439939,
         "?$S1@?7??GetOptimizedRepList@ASTeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": 268447756,
-        "?PrivateStaticClass@ASTeamInfo@@2VUClass@@A": 268439937,
-        "?PrivateStaticClass@UProperty@@2VUClass@@A": 268439936,
-        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268439938,
+        "?PrivateStaticClass@ASTeamInfo@@2VUClass@@A": 268439946,
+        "?PrivateStaticClass@UProperty@@2VUClass@@A": 268439948,
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268439949,
         "?Property_iNbObjectivesTaken@?7??GetOptimizedRepList@ASTeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447752,
         "?Property_iNBGadgets@?L@??GetOptimizedRepList@ASTeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447748,
         "?Property_bDisallowedInv@?O@??GetOptimizedRepList@ASTeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447744
@@ -4810,7 +4827,7 @@
     },
     "match": {
       "bytes_sha256": "171b184b086649cd7ee2db2f388bbbb28386690f121a5bbf3bf42142fb6a6a8b",
-      "inputs_sha256": "c1ff77e130c223a9224d0a6bdfbf297b352de70828714717fa7bdf786a21612f"
+      "inputs_sha256": "9b9ce856f96ed756e0712c435a9791e6c32a978da857203a82a1cd41c87dfadb"
     }
   },
   {
@@ -8499,7 +8516,8 @@
       "src/versus/core/containers.h",
       "src/versus/core/array_empty_all.h",
       "src/versus/core/array_insert.h",
-      "src/versus/core/array_remove.h"
+      "src/versus/core/array_remove.h",
+      "src/versus/math/core_math.h"
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASTazerEmitter@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -8707,7 +8725,7 @@
     },
     "match": {
       "bytes_sha256": "759d902c554768248c35a4418c7cf18ccf34f21fb3906456fa93923445aa405a",
-      "inputs_sha256": "357b57b226e0a8f9fe6c157bb155b47b4beb098a8feafe575a862ff21c5a5134"
+      "inputs_sha256": "e34529e0be35540d72bcafd1e554ac2a959aaebb6e4f643bd9be2fed5773ea6e"
     }
   },
   {
@@ -8734,6 +8752,7 @@
       "src/versus/core/array_empty_all.h",
       "src/versus/core/array_insert.h",
       "src/versus/core/array_remove.h",
+      "src/versus/math/core_math.h",
       "src/versus/game/gadgets/tazer_emitter_link.cpp",
       "src/versus/game/gadgets/tazer_emitter_users.cpp",
       "src/versus/mesh/skeletal_bone_coords.cpp",
@@ -8746,7 +8765,6 @@
       "src/versus/mesh/anim_notify.h",
       "src/versus/level/primitive.h",
       "src/versus/core/archive.h",
-      "src/versus/math/core_math.h",
       "src/versus/mesh/mesh_animation_data.h",
       "src/versus/mesh/animation_keys.h",
       "src/versus/mesh/skeletal_mesh_records.h",
@@ -8754,6 +8772,9 @@
       "src/versus/mesh/skeletal_bone_users.cpp",
       "src/versus/game/objects/actor_layout.h",
       "src/versus/actor/actor_types.h",
+      "src/versus/level/primitive_construction.h",
+      "src/versus/object/object_construction.h",
+      "src/versus/core/array_construct.h",
       "src/versus/collision/check_result_call_link.cpp",
       "src/versus/game/pawn/pawn_physics_layout.h",
       "src/versus/geometric/geometric_base.h",
@@ -8867,6 +8888,7 @@
         "?Driver_TazerEmitterTick@@YAXPAVASTazerEmitter@@PAUFVector@@@Z"
       ],
       "stubs": [
+        "??3@YAXPAX@Z",
         "??DFCoords@@QBE?AU0@ABU0@@Z",
         "??DFCoords@@QBE?AU0@ABUFRotator@@@Z",
         "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
@@ -8896,6 +8918,7 @@
         "?PrivateStaticClass@ASPAWNDEFENSE@@2VUClass@@A",
         "?PrivateStaticClass@ULodMesh@@2VUClass@@A",
         "?PrivateStaticClass@UViewport@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
         "?RemoveActor@FCollisionOctree@@QAGXPAVAActor@@@Z",
         "?RootNodeBounds@@3UFOctreeNodeBounds@@A",
         "?SinCos@FUnnamedSinCos@@QAEXHPAM0@Z",
@@ -9085,7 +9108,7 @@
         ]
       ],
       "symbols": {
-        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z": 268448176,
+        "?Tick@AActor@@UAEKMW4ELevelTick@@@Z": 268448177,
         "?Cast@?$@VUViewport@@@@YAPAVUViewport@@PAVUObject@@@Z": 268440976,
         "?PrivateStaticClass@ASPAWNDEFENSE@@2VUClass@@A": 268448170,
         "?IsA@UObject@@QBEKPAVUClass@@@Z": 268444640,
@@ -9101,7 +9124,7 @@
         "__real@00000000": 268451848,
         "?Size@FVector@@QBEMXZ": 268439648,
         "?SetB0@AActor@@QAEXUFVector@@@Z": 268441104,
-        "?GMath_UnitZ@@3PBUFVector@@B": 268448160,
+        "?GMath_UnitZ@@3PBUFVector@@B": 268448161,
         "??D@YA?AUFVector@@MABU0@@Z": 268439600,
         "??GFVector@@QBE?AU0@ABU0@@Z": 268439552,
         "__real@41700000": 268451868,
@@ -9142,7 +9165,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/array_empty_all.h",
           "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h"
+          "src/versus/core/array_remove.h",
+          "src/versus/math/core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/tazer_emitter_link_ctx.obj src/versus/game/gadgets/tazer_emitter_link.cpp"
       },
@@ -9167,7 +9191,8 @@
           "src/versus/core/containers.h",
           "src/versus/core/array_empty_all.h",
           "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h"
+          "src/versus/core/array_remove.h",
+          "src/versus/math/core_math.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/tazer_emitter_users_ctx.obj src/versus/game/gadgets/tazer_emitter_users.cpp"
       },
@@ -9226,7 +9251,15 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/array_insert.h",
           "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
+          "src/versus/actor/actor_types.h",
+          "src/versus/level/primitive_construction.h",
+          "src/versus/object/object_construction.h",
+          "src/versus/object/object_unmerged.h",
+          "src/versus/core/array_construct.h",
+          "src/versus/core/array_free.h",
+          "src/versus/core/array_destroy.h",
+          "src/versus/level/primitive.h",
+          "src/versus/core/archive.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/skeletal_bone_users_ctx.obj src/versus/mesh/skeletal_bone_users.cpp"
       },
@@ -9344,6 +9377,7 @@
           "src/versus/math/engine_math.h",
           "src/versus/build.h",
           "src/unreal_types.h",
+          "src/versus/math/core_math.h",
           "src/versus/object/objects.h",
           "src/versus/core/integer_types.h",
           "src/versus/core/memory_allocator.h",
@@ -9378,7 +9412,7 @@
     },
     "match": {
       "bytes_sha256": "5e4d8d866cd0f16cf45741e55cf585cff353bd6675099024a040756ef28304cc",
-      "inputs_sha256": "6725f6eec78c975d9efdafe85529446b9537efc9a923a8910c6bfcb6bed0650b"
+      "inputs_sha256": "de058a1a560f1d963078716d5b19385d602053a1950e0e113abc568c053e66c1"
     }
   },
   {
@@ -10569,7 +10603,7 @@
     },
     "match": {
       "bytes_sha256": "667ec02015f095bfdf18b65d893ca34c41fe87ab2b9758cb977cdb99e2b3ffe7",
-      "inputs_sha256": "728379d14703dbe1076135bd2178454087657a98a3f99a3f3f633768493eb91c"
+      "inputs_sha256": "ef67ae169939b35a962c34095914cdc8652fa3123ee4efb6222b1609ce60b0f3"
     }
   },
   {
@@ -10866,7 +10900,7 @@
     },
     "match": {
       "bytes_sha256": "61623937b8ae02fcdeaa5951848fe074f05f1e4a3b03492355108fd1da04fa27",
-      "inputs_sha256": "8a93d41c5aeef950407ca4b718bb13f25e4bdcce9daedc1d8e9d2120f4e053dc"
+      "inputs_sha256": "52fd420230f79287f294f5126b1c61d4c7e9c13f8aa11a9091e0e065cbe9b140"
     }
   },
   {
@@ -13953,7 +13987,7 @@
     },
     "match": {
       "bytes_sha256": "92717847fe16d8220c602e51af0825a813c448b6745139213453f5fa3d4072b3",
-      "inputs_sha256": "d624db6abc7def0eaaa2fe0b4dc6d1adfe6037d409b554a8caa5bccde44a3a00"
+      "inputs_sha256": "b5554f4974791bddf231117e76ae436369ac0c6781d489015a6f01648b57c7fe"
     }
   },
   {
@@ -13981,6 +14015,7 @@
       "src/versus/core/array_add_item.h",
       "src/versus/core/array_insert.h",
       "src/versus/core/array_remove.h",
+      "src/versus/math/down_vector.h",
       "src/versus/actor/actor_types.h"
     ],
     "rebuilt_symbol": "?IsNetRelevantFor@ASGadTorche@@UAEKPAVAPlayerController@@PAVAActor@@ABUFVector@@@Z",
@@ -13997,7 +14032,7 @@
     },
     "match": {
       "bytes_sha256": "c5023114324112665170d5314a7669f796a6f46e3e8cf965e6d1746b835844b0",
-      "inputs_sha256": "0a26dca6ef75a6e02d05e2026be0382cbed743fd9f2c392170753ab73f45d4b0"
+      "inputs_sha256": "e9ffc3599c0ee2558e1f1f1724f00169b758df7c0c8b1452321d48794020ccfd"
     }
   },
   {
@@ -14049,7 +14084,10 @@
       "src/versus/mesh/animation_keys.h",
       "src/versus/mesh/skeletal_mesh_records.h",
       "src/versus/mesh/animation_channel.h",
-      "src/versus/mesh/skeletal_bone_users.cpp"
+      "src/versus/mesh/skeletal_bone_users.cpp",
+      "src/versus/level/primitive_construction.h",
+      "src/versus/object/object_construction.h",
+      "src/versus/core/array_construct.h"
     ],
     "rebuilt_symbol": "?execNativeReplaceLaserLocal@ASGadTorcheLaser@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14066,6 +14104,7 @@
         "?Driver_ReplaceLaserLocal@@YAP8UObject@@AEXAAUFFrame@@QAX@ZXZ"
       ],
       "stubs": [
+        "??3@YAXPAX@Z",
         "??XFCoords@@QAEAAU0@ABU0@@Z",
         "?ASMTransformFVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
@@ -14086,6 +14125,7 @@
         "?PointSegmentDist_52270@@YAMABUFVector@@00@Z",
         "?PrivateStaticClass@ASBasePawn@@2VUClass@@A",
         "?PrivateStaticClass@ASCamNetwork@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
         "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
         "?Transpose@FCoords@@QBE?AU1@XZ",
@@ -14093,6 +14133,8 @@
         "?UnitY_Ref@@3ABUFVector@@B",
         "?UnitZ_Ref@@3ABUFVector@@B",
         "?ZeroVector_Ref@@3ABUFVector@@B",
+        "___CxxFrameHandler",
+        "__except_list",
         "__ftol2",
         "__imp_?GMath_UnitX@@3UFVector@@B",
         "__imp_?GMath_Zero@@3UFVector@@B",
@@ -14364,7 +14406,15 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/array_insert.h",
           "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
+          "src/versus/actor/actor_types.h",
+          "src/versus/level/primitive_construction.h",
+          "src/versus/object/object_construction.h",
+          "src/versus/object/object_unmerged.h",
+          "src/versus/core/array_construct.h",
+          "src/versus/core/array_free.h",
+          "src/versus/core/array_destroy.h",
+          "src/versus/level/primitive.h",
+          "src/versus/core/archive.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/skeletal_bone_users_ctx.obj src/versus/mesh/skeletal_bone_users.cpp"
       }
@@ -14380,7 +14430,7 @@
     },
     "match": {
       "bytes_sha256": "7c1a5a361d86124df391cdf0050c30969b92a70a9c432aa0d24593471d9ac0cf",
-      "inputs_sha256": "dcc97476df9427a9511002a9797980ab10149c07165bf33b2989219ed60d4d0d"
+      "inputs_sha256": "cbb3da243a017a5a8e5f854226048544b48a26519a3ccf3ddfb11c97da76cf03"
     }
   },
   {
@@ -14432,7 +14482,10 @@
       "src/versus/mesh/animation_keys.h",
       "src/versus/mesh/skeletal_mesh_records.h",
       "src/versus/mesh/animation_channel.h",
-      "src/versus/mesh/skeletal_bone_users.cpp"
+      "src/versus/mesh/skeletal_bone_users.cpp",
+      "src/versus/level/primitive_construction.h",
+      "src/versus/object/object_construction.h",
+      "src/versus/core/array_construct.h"
     ],
     "rebuilt_symbol": "?ReplaceLaserLocal@ASGadTorcheLaser@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -14545,6 +14598,7 @@
         "?Driver_ReplaceLaserLocal@@YAP8UObject@@AEXAAUFFrame@@QAX@ZXZ"
       ],
       "stubs": [
+        "??3@YAXPAX@Z",
         "??XFCoords@@QAEAAU0@ABU0@@Z",
         "?ASMTransformFVector@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
         "?ASMTransformPoint@@YAXABUFCoords@@ABUFVector@@AAU2@@Z",
@@ -14565,6 +14619,7 @@
         "?PointSegmentDist_52270@@YAMABUFVector@@00@Z",
         "?PrivateStaticClass@ASBasePawn@@2VUClass@@A",
         "?PrivateStaticClass@ASCamNetwork@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
         "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
         "?Transpose@FCoords@@QBE?AU1@XZ",
@@ -14572,6 +14627,8 @@
         "?UnitY_Ref@@3ABUFVector@@B",
         "?UnitZ_Ref@@3ABUFVector@@B",
         "?ZeroVector_Ref@@3ABUFVector@@B",
+        "___CxxFrameHandler",
+        "__except_list",
         "__ftol2",
         "__imp_?GMath_UnitX@@3UFVector@@B",
         "__imp_?GMath_Zero@@3UFVector@@B",
@@ -14813,16 +14870,16 @@
       ],
       "symbols": {
         "??0FCheckResult@@QAE@MPAU0@@Z": 268441232,
-        "?PrivateStaticClass@ASCamNetwork@@2VUClass@@A": 268444194,
+        "?PrivateStaticClass@ASCamNetwork@@2VUClass@@A": 268444195,
         "?IsA@UObject@@QBEKPAVUClass@@@Z": 268444112,
-        "?GMath@@3UFGlobalMath@@A": 268444184,
+        "?GMath@@3UFGlobalMath@@A": 268444185,
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268443584,
         "__real@41300000": 268447780,
         "__real@41a00000": 268447776,
         "??YFVector@@QAE?AU0@ABU0@@Z": 268439552,
         "__real@466a6000": 268447772,
-        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268444191,
-        "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z": 268444190,
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268444192,
+        "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z": 268444191,
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z": 268443776,
         "__real@42480000": 268447768,
         "?Rotation@FVector@@QAE?AUFRotator@@XZ": 268442880,
@@ -14830,13 +14887,13 @@
         "__real@425e0000": 268447760,
         "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z": 268442080,
         "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": 268441696,
-        "__imp_?GMath_Zero@@3UFVector@@B": 268444188,
+        "__imp_?GMath_Zero@@3UFVector@@B": 268444189,
         "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268441344,
-        "__imp_?GMath_UnitX@@3UFVector@@B": 268444185,
+        "__imp_?GMath_UnitX@@3UFVector@@B": 268444186,
         "__real@3f800000": 268447744,
         "?SetDrawScale3D@AActor@@QAEXUFVector@@@Z": 268442752,
-        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": 268444193,
-        "__ftol2": 268444198
+        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": 268444194,
+        "__ftol2": 268444202
       },
       "constants": {
         "__real@41300000": 4,
@@ -15101,7 +15158,15 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/array_insert.h",
           "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
+          "src/versus/actor/actor_types.h",
+          "src/versus/level/primitive_construction.h",
+          "src/versus/object/object_construction.h",
+          "src/versus/object/object_unmerged.h",
+          "src/versus/core/array_construct.h",
+          "src/versus/core/array_free.h",
+          "src/versus/core/array_destroy.h",
+          "src/versus/level/primitive.h",
+          "src/versus/core/archive.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/skeletal_bone_users_ctx.obj src/versus/mesh/skeletal_bone_users.cpp"
       }
@@ -15117,7 +15182,7 @@
     },
     "match": {
       "bytes_sha256": "9a84d8ff92ef8d8d3f6304b8b422710a8e90b34c54c6b9a20724349112dba661",
-      "inputs_sha256": "a69c2a773a99d9ec09cbe615d1cc40fc4069a36409a04648b2bcb2619e2d3b31"
+      "inputs_sha256": "62386e4e07d5e2c62464175b7e7aacba1193b4ba1054a2ab5fc52801d6c8b240"
     }
   },
   {
@@ -15171,6 +15236,9 @@
       "src/versus/mesh/skeletal_mesh_records.h",
       "src/versus/mesh/animation_channel.h",
       "src/versus/mesh/skeletal_bone_users.cpp",
+      "src/versus/level/primitive_construction.h",
+      "src/versus/object/object_construction.h",
+      "src/versus/core/array_construct.h",
       "src/versus/collision/actor_trace_link.cpp",
       "src/versus/actor/actor_iterators.h",
       "src/versus/core/mem_mark.h",
@@ -15295,6 +15363,7 @@
         "?Driver_ReplaceLaserDistant@@YAP8UObject@@AEXAAUFFrame@@QAX@ZXZ"
       ],
       "stubs": [
+        "??3@YAXPAX@Z",
         "??DFCoords@@QBE?AU0@ABU0@@Z",
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z",
         "??XFCoords@@QAEAAU0@ABU0@@Z",
@@ -15324,12 +15393,15 @@
         "?PointSegmentDist_52270@@YAMABUFVector@@00@Z",
         "?PrivateStaticClass@ASBasePawn@@2VUClass@@A",
         "?PrivateStaticClass@ASCamNetwork@@2VUClass@@A",
+        "?Remove@FArray@@QAEXHHH@Z",
         "?RemoveActor@FCollisionOctree@@QAGXPAVAActor@@@Z",
         "?SafeNormal@FVector@@QBE?AU1@XZ",
         "?SinCos@FGlobalMath@@QAEXHPAM0@Z",
         "?TransformPointBy@FVector@@QBE?AU1@ABUFCoords@@@Z",
         "?Transpose@FCoords@@QBE?AU1@XZ",
         "?eventBulletWentTru@AActor@@QAEXPAV1@UFVector@@11@Z",
+        "___CxxFrameHandler",
+        "__except_list",
         "__ftol2",
         "__imp__qsort",
         "__imp__rand"
@@ -15639,9 +15711,9 @@
         ]
       ],
       "symbols": {
-        "?PrivateStaticClass@ASCamNetwork@@2VUClass@@A": 268446472,
-        "?PrivateStaticClass@ASCamNetwork@@2VUClass@@A+0x10c": 268446740,
-        "?GMath@@3UFGlobalMath@@A": 268446461,
+        "?PrivateStaticClass@ASCamNetwork@@2VUClass@@A": 268446473,
+        "?PrivateStaticClass@ASCamNetwork@@2VUClass@@A+0x10c": 268446741,
+        "?GMath@@3UFGlobalMath@@A": 268446462,
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268443968,
         "__real@41300000": 268447784,
         "__real@41a00000": 268447780,
@@ -15650,16 +15722,16 @@
         "?TraceBone@AActor@@QAE?AUFCheckResult@@UFVector@@0_N1@Z": 268442208,
         "?FarMoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@KKK@Z": 268442096,
         "?Rotation@FVector@@QAE?AUFRotator@@XZ": 268443008,
-        "?GMath_Zero@@3UFConstantVector@@A": 268446465,
+        "?GMath_Zero@@3UFConstantVector@@A": 268446466,
         "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKPAU3@@Z": 268441744,
-        "?GMath_UnitX@@3UFConstantVector@@A": 268446462,
+        "?GMath_UnitX@@3UFConstantVector@@A": 268446463,
         "__real@3f800000": 268447744,
         "?SetDrawScale3D@AActor@@QAEXUFVector@@@Z": 268442880,
-        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": 268446471,
+        "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": 268446472,
         "?IsA@UObject@@QBEKPAVUClass@@@Z": 268443472,
-        "__ftol2": 268446479,
-        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268446469,
-        "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z": 268446468,
+        "__ftol2": 268446483,
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268446470,
+        "?MatchRefBone@USkeletalMeshInstance@@QAEHVFName@@@Z": 268446469,
         "?SetAttachmentLocation@USkeletalMesh@@QAEKPAVAActor@@0@Z": 268445584,
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z": 268444160,
         "__real@42400000": 268447772,
@@ -15954,7 +16026,15 @@
           "src/versus/core/memory_allocator.h",
           "src/versus/core/array_insert.h",
           "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h"
+          "src/versus/actor/actor_types.h",
+          "src/versus/level/primitive_construction.h",
+          "src/versus/object/object_construction.h",
+          "src/versus/object/object_unmerged.h",
+          "src/versus/core/array_construct.h",
+          "src/versus/core/array_free.h",
+          "src/versus/core/array_destroy.h",
+          "src/versus/level/primitive.h",
+          "src/versus/core/archive.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/skeletal_bone_users_ctx.obj src/versus/mesh/skeletal_bone_users.cpp"
       },
@@ -16011,7 +16091,7 @@
     },
     "match": {
       "bytes_sha256": "bc03c3d7f5a838602e71c0a8a16b19b5af019fc220b4cc24f8b0755f38fd7f21",
-      "inputs_sha256": "085cf08ffa1f184ba08d9b5b99785dd38ab482606ab254b432322ccc2011de76"
+      "inputs_sha256": "0b25f07a0b4806ee1f1e68f7dee3af97d2c9edfbbcce492b7b4199f77b1837d0"
     }
   },
   {
@@ -16733,7 +16813,7 @@
     },
     "match": {
       "bytes_sha256": "7040b3bd31d415792e0e520bf29d26e6d0a98a4410d41b1431328ece7f233fc0",
-      "inputs_sha256": "d9f025c727c8c33644f1f69f404e8b852ee1843fab2aa3b380371f09731c22ba"
+      "inputs_sha256": "9de3c639b614bbe0d327d0683542ac34da1db9b921ee85edc14a9bdd1bc43e67"
     }
   },
   {
@@ -16906,7 +16986,7 @@
     },
     "match": {
       "bytes_sha256": "11f0ef5ff373d3e55afad34c29e027e30619be0e4c11b70c76e064ce6332edd1",
-      "inputs_sha256": "00acede1a5e1b48dc72b890b8a31b1af386b3861379e1698a72e7bdceb7e6e22"
+      "inputs_sha256": "c123def6cfc44d78ca9d269761d4bd560cbb0b0c73324f88c762e55de90cbfef"
     }
   },
   {
@@ -34097,9 +34177,9 @@
     "offset": 1700096,
     "size": 380,
     "inputs": [
-      "src/versus/game/replication/objective_replication.cpp",
+      "src/versus/game/replication/game_replication.cpp",
       "src/versus/build.h",
-      "src/versus/game/replication/replist_objective.h",
+      "src/versus/game/replication/objective_replication.h",
       "src/versus/actor/player_replication_info.h",
       "src/versus/game/pawn/pawn_action_events.h",
       "src/unreal_types.h",
@@ -34117,11 +34197,18 @@
       "src/versus/object/property_core.h",
       "src/versus/net/net_channel.h",
       "src/versus/object/object_unmerged.h",
-      "src/versus/actor/net_role.h"
+      "src/versus/actor/net_role.h",
+      "src/versus/game/replication/mission_replication.h",
+      "src/versus/game/replication/alarm_replication.h",
+      "src/versus/game/replication/s_team_info_replication.h",
+      "src/versus/actor/team_replication_info.h",
+      "src/versus/game/replication/interact_object_replication.h",
+      "src/versus/game/replication/weapon_attaque_replication.h",
+      "src/versus/game/replication/cam_network_replication.h"
     ],
     "rebuilt_symbol": "?GetOptimizedRepList@ASObjective@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/objective_replication.obj src/versus/game/replication/objective_replication.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/game_replication.obj src/versus/game/replication/game_replication.cpp",
     "identification": "Complete 380-byte function at RVA 0x19f100 of the GetOptimizedRepList shape. Each of its three property lookups passes the registered SObjective class object (retail 0x10c9db60) as Outer, so the function is identified as that class's GetOptimizedRepList override; the class name is the one other units already bind to that object, and the vtable slot was not read. It calls no base implementation, so the base class is not established and AActor stands for it. Member names are the hardcoded property FNames the lookups pass; offsets and widths are the ones the function compares. Role gates the list. All three lookups are inlined, so the body does not by itself show link-time code generation; the unit uses the /GL link recipe that APlayerReplicationInfo::GetOptimizedRepList needs, because the members of this function family that call the out-of-line FindObjectFast<UProperty> use its link-time calling convention. The static cache and guard names are the compiler's names for the reconstructed source's function-local statics.",
     "link_bindings": {
       "__ehhandler$?GetOptimizedRepList@ASObjective@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": {
@@ -34162,8 +34249,19 @@
         "?GetOptimizedRepList@ASObjective@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z"
       ],
       "stubs": [
-        "?PrivateStaticClass@UProperty@@2VUClass@@A",
+        "?GetOptimizedRepList@AActor@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+        "?GetOptimizedRepList@ASOrientableObject@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+        "?GetOptimizedRepList@ASWeapon@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+        "?GetOptimizedRepList@ATeamInfo@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z",
+        "?PrivateStaticClass@ASAlarm@@2VUClass@@A",
+        "?PrivateStaticClass@ASCamNetwork@@2VUClass@@A",
+        "?PrivateStaticClass@ASInteractObject@@2VUClass@@A",
+        "?PrivateStaticClass@ASMission@@2VUClass@@A",
         "?PrivateStaticClass@ASObjective@@2VUClass@@A",
+        "?PrivateStaticClass@ASStickyCam@@2VUClass@@A",
+        "?PrivateStaticClass@ASTeamInfo@@2VUClass@@A",
+        "?PrivateStaticClass@ASWeaponAttaque@@2VUClass@@A",
+        "?PrivateStaticClass@UProperty@@2VUClass@@A",
         "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z",
         "___CxxFrameHandler",
         "__except_list"
@@ -34285,9 +34383,9 @@
       "symbols": {
         "__ehhandler$?GetOptimizedRepList@ASObjective@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z": 268439994,
         "?$S1@?7??GetOptimizedRepList@ASObjective@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4IA": 268447756,
-        "?PrivateStaticClass@ASObjective@@2VUClass@@A": 268439937,
-        "?PrivateStaticClass@UProperty@@2VUClass@@A": 268439936,
-        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268439938,
+        "?PrivateStaticClass@ASObjective@@2VUClass@@A": 268439944,
+        "?PrivateStaticClass@UProperty@@2VUClass@@A": 268439948,
+        "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@VFName@@22K@Z": 268439949,
         "?Property_ObjectiveTaken@?7??GetOptimizedRepList@ASObjective@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447752,
         "?Property_MinTriggerTime@?L@??GetOptimizedRepList@ASObjective@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447748,
         "?Property_iSimulatedObjectiveIsBeingTookUntil@?O@??GetOptimizedRepList@ASObjective@@UAEPAHPAEPAUFPropertyRetirement@@PAHPAVUPackageMap@@PAVUActorChannel@@@Z@4PAVUProperty@@A": 268447744
@@ -34304,7 +34402,7 @@
     },
     "match": {
       "bytes_sha256": "44cfa732620822deeda30732b3ad22021dc637697b67ba1cfad36ddbf47ad31a",
-      "inputs_sha256": "2587abfd2d3ff8b8a825d901abf9b0ac8991edfc14d40e4e2089cf9172571f93"
+      "inputs_sha256": "09670a9c0f7ba1b9911aa3582226836a97aabfb73e7953cca8afe5e106fddda2"
     }
   },
   {

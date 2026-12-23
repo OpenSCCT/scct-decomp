@@ -54,7 +54,7 @@ public:
     virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38();
     virtual void V39(); virtual void V40(); virtual void V41(); virtual void V42();
     virtual void V43(); virtual void V44(); virtual void V45(); virtual void V46();
-    virtual void Slot47(AActor *Other, FVector *Value, UBOOL Flag); // slot 47 (+0xbc)
+    virtual void Slot47(AActor *Other, const FVector &Value, UBOOL Flag); // slot 47 (+0xbc)
 
     DWORD   unk_4[(0x100 - 0x004) / 4];
     DWORD   F100;           // 0x100
@@ -144,7 +144,6 @@ public:
 };
 
 UnnamedList_df4e0 *__stdcall FUN_109df4e0(AController *C);
-extern FVector *GUnnamedVector_10ccacbc;
 
 // RVA 0x91840.
 UBOOL AController::AttachPawn_91840(APawn *P, FName Param)
@@ -152,7 +151,7 @@ UBOOL AController::AttachPawn_91840(APawn *P, FName Param)
     if (CastUnnamed(F1BC)) {
         if (FUN_109df4e0(this)->FindItem(Param) > -1 && P && P->Check15CB0()) {
             P->F2B8 = Param;
-            P->Slot47(this, GUnnamedVector_10ccacbc, 1);
+            P->Slot47(this, GMath_UnitZ, 1);
             return 1;
         }
     }
@@ -163,7 +162,7 @@ UBOOL AController::AttachPawn_91840(APawn *P, FName Param)
 UBOOL AController::DetachPawn_918b0(APawn *P)
 {
     if (F1BC && F1BC->IsA(&USkeletalMesh_PrivateStaticClass)) {
-        P->Slot47(0, GUnnamedVector_10ccacbc, 1);
+        P->Slot47(0, GMath_UnitZ, 1);
         P->F2B8.Index = 0;
         return 1;
     }
@@ -175,13 +174,13 @@ class ASPawnAttaque : public AActor
 {
 public:
     FVector F304;           // 0x304
-    virtual void Slot47(AActor *Other, FVector *Value, UBOOL Flag);
+    virtual void Slot47(AActor *Other, const FVector &Value, UBOOL Flag);
 };
 
 // RVA 0x91900, ASPawnAttaque vtable slot 47; the parent is AActor slot 47 (retail 0x913a0).
-void ASPawnAttaque::Slot47(AActor *Other, FVector *Value, UBOOL Flag)
+void ASPawnAttaque::Slot47(AActor *Other, const FVector &Value, UBOOL Flag)
 {
-    F304 = *Value;
+    F304 = Value;
     AActor::Slot47(Other, Value, Flag);
 }
 
@@ -192,7 +191,7 @@ INT Driver_91680(AActor *A, AActor *B) { return ActorsRelated_91680(A, B) + Acto
 void Driver_916c0() { IsBlockedByPtr P = &AActor::IsBlockedBy; Escape(&P); }
 INT Driver_91840(AController *C, APawn *P, FName Param)
 {
-    Escape(&GUnnamedVector_10ccacbc);
+    Escape((void *)&GMath_UnitZ);
     return C->AttachPawn_91840(P, Param);
 }
-INT Driver_918b0(AController *C, APawn *P) { Escape(&GUnnamedVector_10ccacbc); return C->DetachPawn_918b0(P); }
+INT Driver_918b0(AController *C, APawn *P) { Escape((void *)&GMath_UnitZ); return C->DetachPawn_918b0(P); }

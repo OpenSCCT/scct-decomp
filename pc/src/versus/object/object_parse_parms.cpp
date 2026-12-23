@@ -5,7 +5,6 @@
 
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FString &Value);
 
-extern UClass UObject_PrivateStaticClass;
 
 // UObject::ParseParms, written with its object as a plain argument: retail passes both on the
 // stack and the function removes them.
@@ -15,7 +14,7 @@ void __stdcall ParseParms(UObject *Object, const TCHAR *Parms)
         return;
     for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Object->GetClass()); It; ++It) {
         // Properties of the object class itself keep their values.
-        if (It->GetOuter() != &UObject_PrivateStaticClass) {
+        if (It->GetOuter() != &UObject::PrivateStaticClass) {
             FString Value;
             if (Parse(Parms, *(FString(It->GetName()) + L"="), Value))
                 It->ImportText(*Value, (BYTE *)Object + It->Offset, 1);

@@ -1,5 +1,12 @@
 // pawn_ladder_physics.cpp -- moves a pawn along the narrow ladder it climbs
+#define VERSUS_SQRT_CALLED   // defined below
+#define VERSUS_VECTOR_SIZE_CALLED   // defined below
 #include "pawn_ladder_layout.h"
+
+// FAKEMATCH: the originals are appSqrt and FVector::Size of versus/math/core_math.h. Here the brackets stand in
+// the inner function instead of the outer one, which gives retail's order of two stores in this function.
+inline FLOAT appSqrt(FLOAT Value) { return ((FLOAT)sqrt(Value)); }
+inline FLOAT FVector::Size() const { return appSqrt(X * X + Y * Y + Z * Z); }
 
 FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point, const FVector &Origin,
                       const FVector &LinePoint);
@@ -125,6 +132,6 @@ void Escape(void *);
 
 void Driver_PhysOnLadder(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_Zero);
     Pawn->physOnLadder(DeltaTime);
 }

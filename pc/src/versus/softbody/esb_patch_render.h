@@ -39,7 +39,7 @@ public:
 };
 
 class UMaterial;
-struct FDynamicLight;
+class FDynamicLight;
 class FRenderInterface;
 
 class FRenderInterfaceTarget {

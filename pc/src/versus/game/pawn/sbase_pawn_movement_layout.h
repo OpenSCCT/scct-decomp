@@ -16,6 +16,7 @@
 #include "../../core/array_add_item.h"
 #include "../../core/array_insert.h"
 #include "../../core/array_remove.h"
+#include "../../math/core_math.h"
 
 extern "C" double __cdecl sqrt(double Value);
 
@@ -29,7 +30,6 @@ enum ELevelTick { LEVELTICK_TimeOnly, LEVELTICK_ViewportsOnly, LEVELTICK_All };
 class FArchive;
 struct FFrame;
 struct FStateFrame;
-struct FRotator;
 struct FPropertyRetirement;
 
 #define RESULT_DECL void *const Result
@@ -43,95 +43,6 @@ extern Native GNatives[];       // indexed by bytecode token
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator+=(const FVector &V)
-    {
-        X += V.X;
-        Y += V.Y;
-        Z += V.Z;
-        return *this;
-    }
-    FVector operator-=(const FVector &V)
-    {
-        X -= V.X;
-        Y -= V.Y;
-        Z -= V.Z;
-        return *this;
-    }
-    friend FVector operator^(const FVector &A, const FVector &B)
-    {
-        return FVector(A.Y * B.Z - A.Z * B.Y, A.Z * B.X - A.X * B.Z, A.X * B.Y - A.Y * B.X);
-    }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT Size() const { return (FLOAT)sqrt(X * X + Y * Y + Z * Z); }
-    FLOAT Size2D() const { return (FLOAT)sqrt(X * X + Y * Y); }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    UBOOL IsZero() const { return X == 0.0f && Y == 0.0f && Z == 0.0f; }
-    UBOOL Normalize();
-    FVector SafeNormal() const;
-    FVector SafeNormalInPlace();
-    FRotator Rotation();
-    FVector TransformPointBy(const struct FCoords &Coords) const;
-};
-
-// Angles in units of 1/65536 of a turn.
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    FVector Vector() const;
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FPlane TransformFPlane(const FPlane &P) const;
-    FVector TransformFVector(const FVector &V) const;
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-};
-
-struct FCoords {
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-
-    FCoords() {}
-    FCoords &operator*=(const FCoords &Coords);
-    FCoords operator*(const FCoords &Coords) const;
-    FCoords operator*(const FRotator &R) const;
-    FCoords operator/(const FRotator &R) const;
-    FRotator OrthoRotation() const;
-};
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-};
-extern FGlobalMath GMath;
-extern const FVector &GMath_Zero;   // the zero vector
-extern const FVector &GMath_UnitZ;  // straight up
 
 struct FFieldHashEntry {
     UObject *Field;
@@ -374,11 +285,6 @@ struct FCompressedPosition {
     FVector Location;
     FRotator Rotation;
     FVector Velocity;
-};
-
-struct FBox {
-    FVector Min;
-    FVector Max;
 };
 
 struct FBigServerMoveStruct {

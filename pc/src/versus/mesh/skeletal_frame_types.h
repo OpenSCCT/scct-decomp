@@ -10,108 +10,12 @@
 #include "../object/object_unmerged.h"
 #include "../core/memory_allocator.h"
 #include "../core/timing.h"
+#include "../math/core_math.h"
 
 typedef __int64 SQWORD;
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
-
-struct FCoords;
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator+(const FVector &V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FVector operator*(FLOAT Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
-    FVector operator^(const FVector &V) const
-    {
-        FVector Out(Y * V.Z - Z * V.Y, Z * V.X - X * V.Z, X * V.Y - Y * V.X);
-        return Out;
-    }
-    FVector operator*(const FVector &V) const { return FVector(X * V.X, Y * V.Y, Z * V.Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FVector &operator+=(const FVector &V) { X += V.X; Y += V.Y; Z += V.Z; return *this; }
-    FVector &operator*=(FLOAT Scale) { X *= Scale; Y *= Scale; Z *= Scale; return *this; }
-    FVector &operator-=(const FVector &V) { X -= V.X; Y -= V.Y; Z -= V.Z; return *this; }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-    FLOAT Size() const { return appSqrt(X * X + Y * Y + Z * Z); } // 0x40750
-    UBOOL Normalize();                                      // 0x4f7a0
-    FVector SafeNormal() const;                             // 0x50d30
-    FVector TransformPointBy(const FCoords &Coords) const;  // 0x40b20
-    FVector TransformVectorBy(const FCoords &Coords) const;
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-    FRotator(INT InPitch, INT InYaw, INT InRoll) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) {}
-    FRotator operator*(FLOAT Scale) const
-    {
-        return FRotator((INT)(Pitch * Scale), (INT)(Yaw * Scale), (INT)(Roll * Scale));
-    }
-};
-
-enum ESheerAxis {
-    SHEER_None, SHEER_XY, SHEER_XZ, SHEER_YX, SHEER_YZ, SHEER_ZX, SHEER_ZY
-};
-
-struct FScale {
-    FVector Scale;
-    FLOAT SheerRate;
-    BYTE SheerAxis;
-
-    FScale(const FVector &InScale, FLOAT InSheerRate, ESheerAxis InSheerAxis)
-        : Scale(InScale), SheerRate(InSheerRate), SheerAxis(InSheerAxis) {}
-};
-
-struct FQuat {
-    FLOAT X, Y, Z, W;
-
-    FQuat() {}
-    FQuat(const FCoords &Coords);                           // 0xc3030
-    UBOOL Normalize();                                      // 0x4f940
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
-
-struct FCoords {
-    FVector Origin, XAxis, YAxis, ZAxis;
-
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-
-    FCoords(const FCoords &Other)                           // 0x40890
-        : Origin(Other.Origin), XAxis(Other.XAxis), YAxis(Other.YAxis), ZAxis(Other.ZAxis) {}
-    FCoords &operator*=(const FCoords &Coords);             // 0x40ca0
-    FCoords &operator*=(const FVector &Point) { Origin -= Point; return *this; }
-    FCoords &operator*=(const FRotator &Rot);               // 0x40d90
-    FCoords &operator/=(const FRotator &Rot);               // 0x40ff0
-    FCoords &operator*=(const FScale &Scale);               // 0x86410
-    FCoords operator*(const FCoords &Coords) const;         // 0x92d00
-    FCoords operator*(const FVector &Point) const;          // 0x862a0
-    FCoords operator*(const FRotator &Rot) const;           // 0x40f40
-    FCoords operator*(const FScale &Scale) const;           // 0x86360
-    FCoords operator/(const FRotator &Rot) const;           // 0x411a0
-    FCoords Transpose() const;                              // 0x92c40
-    FCoords ApplyPivot(const FCoords &CoordsB) const;       // 0x503c0
-    FCoords Inverse() const;                                // 0x50220
-    FLOAT Determinant() const;
-    FCoords GetInverse() const;                             // 0x50580
-    FCoords PivotInverse(const FCoords &Other) const;       // 0x50480
-    FMatrix Matrix() const;                                 // 0x50830
-    FRotator OrthoRotation() const;                         // 0x50770
-};
 
 // FAKEMATCH: the original calls Num on the array; this step only makes the expansion one deeper.
 template<class T> inline INT CountOf(const TArray<T> &Array)
@@ -187,17 +91,6 @@ __forceinline FCoords LocalBone(const FCoords &Bone, const FCoords &Parent)
     FCoords Local(AlongAxes(Offset, Parent), XAxis, YAxis, ZAxis);
     return Local;
 }
-
-struct FGlobalMath {
-    FCoords UnitCoords;
-    BYTE unk_30[0xb4 - 0x30];
-    const FVector &UnitX;
-    const FVector &UnitY;
-    const FVector &UnitZ;
-    const FVector &Zero;
-    void SinCos(INT Angle, FLOAT *OutSin, FLOAT *OutCos);
-};
-extern FGlobalMath GMath;
 
 template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
@@ -348,7 +241,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
     return SomeBase == 0;
 }
 
-struct FBox { FVector Min, Max; };
 struct FCheckResult;
 class AActor;
 class UMeshInstance;
@@ -410,7 +302,7 @@ public:
     BYTE unk_98[0xf4 - 0x98];
 };
 
-class FStaticLODModel;
+struct FStaticLODModel;
 
 class USkeletalMesh : public ULodMesh {
 public:

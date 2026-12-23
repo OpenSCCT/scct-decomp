@@ -3,6 +3,7 @@
 
 #include "../math/asm_transform_vector.h"
 #include "../core/containers.h"
+#include "../math/core_math.h"
 
 struct FESBParticle {            // 0x48 bytes
     BYTE bFixed : 1;             // +0x00
@@ -56,7 +57,6 @@ void UESBPatch::AddInertia()
 
 // Scaffolding for the link, not part of the unit. FCoords::operator*(FRotator) is recorded on its
 // own; its body is here so that the link gives the calls above the convention of the executable.
-extern const FVector &GMath_Zero, &GMath_UnitX, &GMath_UnitY, &GMath_UnitZ;
 struct FScaffoldCoords : public FCoords {
     FScaffoldCoords(const FCoords &Coords) : FCoords(Coords) {}
     FCoords &operator*=(const FCoords &Coords);

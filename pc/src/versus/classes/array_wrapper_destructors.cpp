@@ -1,8 +1,6 @@
 // array_wrapper_destructors.cpp -- destructors of array wrappers and of records with an array
 //
-// Each function here only destroys one TArray. The array's own destructor takes its object on the
-// stack and is recorded in a unit of its own, at the RVA given with the element type. Element
-// types keep the names those units use. TTransArray and TArrayOwner are invented names: the
+// Each function here only destroys one TArray. TTransArray and TArrayOwner are invented names: the
 // executable does not name the classes.
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -50,57 +48,56 @@ public:
     ~TArrayOwner() {}
 };
 
-// Array destructor at 0xa28e0
+// Array destructor
 struct UnnamedElement_a28e0 {
     BYTE unk_0[0x8];
 };
 
-// Array destructor at 0xa2960
+// Array destructor
 
-// Array destructor at 0xa32b0
+// Array destructor
 #include "../core/string_entry.h"
 
 template<> inline TArray<FUnnamedEntry_14>::~TArray() { Remove(0, ArrayNum); }
 
-// Array destructor at 0xa36e0
+// Array destructor
 struct Element_a36e0 {
     BYTE unk_0[0x24];
 };
 
-// Array destructor at 0xa8ae0
+// Array destructor
 struct FModelElement2C {
     BYTE unk_0[0x2c];
 };
 template<> inline TArray<FModelElement2C>::~TArray() { Remove(0, ArrayNum); }
 
-// Array destructor at 0xa8980
+// Array destructor
 struct FModelRecord_5c {
     BYTE unk_0[0x5c];
 };
 template<> inline TArray<FModelRecord_5c>::~TArray() { Remove(0, ArrayNum); }
 
-// Array destructor at 0xc0e20
+// Array destructor
 struct FElement_28 {
     BYTE unk_0[0x28];
 };
 
-// Array destructor at 0x1f20d0
+// Array destructor
 struct FElement_14 {
     BYTE unk_0[0x14];
 };
 
-// Array destructor at 0x179600
+// Array destructor
 struct FServiceRecord_1C {
     BYTE unk_0[0x1c];
 };
 
 #include "../particles/particle_data.h"
 
-// Array destructor at 0x17bf30
+// Array destructor
 class AActor;
 
 // Scaffolding for the link, not part of the unit.
-// An object on the stack, destroyed when an exception passes, is what calls each destructor.
 void MayThrow(void *);
 template<class T> void Destroy(T *)
 {

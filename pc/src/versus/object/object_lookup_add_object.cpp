@@ -12,7 +12,7 @@
 #include "../core/array_pop.h"
 
 class UClass;
-class FStateFrame;
+struct FStateFrame;
 class ULinkerLoad;
 
 enum { INDEX_NONE = -1 };

@@ -6,7 +6,7 @@
 #define VERSUS_MENUS_HUD_PAGE_ACTORS_H
 
 #include "../build.h"
-#include "../../unreal_math.h"
+#include "../math/core_math.h"
 #include "../core/memory_allocator.h"
 #include "../core/exec.h"
 #include "../core/unknown.h"
@@ -39,8 +39,6 @@ public:
     BYTE unk_68[0x190 - 0x68];
     DOUBLE TimeSeconds;
 };
-
-extern const FVector &GMath_Zero;
 
 struct FIteratorList {
     FIteratorList *Next;

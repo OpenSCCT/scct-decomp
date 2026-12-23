@@ -12,7 +12,6 @@ struct FPlatformInfo {
     INT Platform;
 };
 extern FPlatformInfo *GPlatformInfo;
-extern UObject *GObjTransientPkg;
 
 UBOOL appFindPackageFile(const TCHAR *Name, const FGuid *Guid, TCHAR *Filename);
 const TCHAR *GetLocalizedPackageName(FName Package);
@@ -119,7 +118,7 @@ ULinkerLoad *UObject::GetPackageLinker(UObject *InOuter, const TCHAR *InFilename
         if (Sandbox && !Sandbox->SupportsPackage(InOuter))
             appThrowf(L"Package '%s' is not accessible in this sandbox", InOuter->GetName());
         if (!Result)
-            Result = new(GObjTransientPkg) ULinkerLoad(InOuter, NewFilename, LoadFlags);
+            Result = new(UObject::GObjTransientPkg) ULinkerLoad(InOuter, NewFilename, LoadFlags);
 
         if (CompatibleGuid && Result->Guid != *CompatibleGuid) {
             if (VersionMismatch)

@@ -47,66 +47,7 @@ public:
 };
 
 #include "../canvas/canvas.h"
-
-class UGUIStyles
-{
-public:
-    BYTE unk_00[0x70];
-    FColor ImgColors[5];    // 0x70
-};
-
-class UGUIComponent
-{
-public:
-    virtual void Vf00(); virtual void Vf01(); virtual void Vf02(); virtual void Vf03();
-    virtual void Vf04(); virtual void Vf05(); virtual void Vf06(); virtual void Vf07();
-    virtual void Vf08(); virtual void Vf09(); virtual void Vf10(); virtual void Vf11();
-    virtual void Vf12(); virtual void Vf13(); virtual void Vf14(); virtual void Vf15();
-    virtual void Vf16(); virtual void Vf17(); virtual void Vf18(); virtual void Vf19();
-    virtual void Vf20(); virtual void Vf21(); virtual void Vf22();
-    virtual void Draw(UCanvas *Canvas);     // slot 23 (0x5c)
-    virtual void Vf24(); virtual void Vf25();
-    virtual FLOAT ActualWidth();            // slot 26 (0x68)
-    virtual FLOAT ActualHeight();           // slot 27 (0x6c)
-    virtual FLOAT ActualLeft();             // slot 28 (0x70)
-    virtual FLOAT ActualTop();              // slot 29 (0x74)
-
-    BYTE unk_04[0x2c];
-    BYTE MenuState;             // 0x30
-    BYTE unk_31[0x2b];
-    BITFIELD unk_5c_0 : 3;
-    BITFIELD bVisible : 1;      // 0x5c bit 3 (0x08)
-    BYTE unk_60[0x3c];
-    UGUIStyles *Style;          // 0x9c
-    FLOAT Bounds[4];            // 0xa0
-    FLOAT ClientBounds[4];      // 0xb0
-    BYTE unk_c0[0xd0];
-};
-
-class UGUIButton : public UGUIComponent
-{
-public:
-    virtual void Draw(UCanvas *Canvas);
-
-    BYTE unk_190[0x20];
-};
-
-class UGUIGFXButton : public UGUIButton
-{
-public:
-    virtual void Draw(UCanvas *Canvas);
-
-    UMaterial *Graphic;         // 0x1b0
-    BYTE Position;              // 0x1b4
-    INT ImageLeft;              // 0x1b8
-    INT ImageTop;               // 0x1bc
-    INT ImageWidth;             // 0x1c0
-    INT ImageHeight;            // 0x1c4
-    BITFIELD bCheckBox : 1;     // 0x1c8 bit 0 (0x01)
-    BITFIELD bPassCode : 1;     // 0x1c8 bit 1 (0x02)
-    BITFIELD bClientBound : 1;  // 0x1c8 bit 2 (0x04)
-    BITFIELD bChecked : 1;      // 0x1c8 bit 3 (0x08)
-};
+#include "gui_controls.h"
 
 // RVA 0x15ba30: UGUIGFXButton::Draw
 void UGUIGFXButton::Draw(UCanvas *Canvas)
@@ -115,10 +56,10 @@ void UGUIGFXButton::Draw(UCanvas *Canvas)
         return;
 
     bool bFlip = false;
-    if (ImageHeight < 0)
+    if (TexHeight < 0)
     {
         bFlip = true;
-        ImageHeight = -ImageHeight;
+        TexHeight = -TexHeight;
     }
 
     UGUIButton::Draw(Canvas);
@@ -130,10 +71,10 @@ void UGUIGFXButton::Draw(UCanvas *Canvas)
         return;
 
     FLOAT u, v;
-    if (ImageWidth && ImageHeight)
+    if (TexWidth && TexHeight)
     {
-        u = (FLOAT)ImageWidth;
-        v = (FLOAT)ImageHeight;
+        u = (FLOAT)TexWidth;
+        v = (FLOAT)TexHeight;
     }
     else
     {
@@ -169,10 +110,10 @@ void UGUIGFXButton::Draw(UCanvas *Canvas)
     {
         if (bFlip)
             Canvas->DrawTile(Graphic, l + (w - xl) * 0.5f, t + (h - yl) * 0.5f, xl, yl,
-                             (FLOAT)ImageLeft, v, u, (FLOAT)ImageTop - v, 0, Canvas->DrawColor);
+                             (FLOAT)TexLeft, v, u, (FLOAT)TexTop - v, 0, Canvas->DrawColor);
         else
             Canvas->DrawTile(Graphic, l + (w - xl) * 0.5f, t + (h - yl) * 0.5f, xl, yl,
-                             (FLOAT)ImageLeft, (FLOAT)ImageTop, u, v, 0, Canvas->DrawColor);
+                             (FLOAT)TexLeft, (FLOAT)TexTop, u, v, 0, Canvas->DrawColor);
     }
     else if (Position == ICP_Stretched)
     {
@@ -195,7 +136,7 @@ void UGUIGFXButton::Draw(UCanvas *Canvas)
     }
 
     if (bFlip)
-        ImageHeight = -ImageHeight;
+        TexHeight = -TexHeight;
 }
 
 // ---------------------------------------------------------------------------

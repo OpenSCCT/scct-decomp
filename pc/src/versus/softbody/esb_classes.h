@@ -255,12 +255,7 @@ public:
     virtual void Build(const TCHAR *Cmd);
 };
 
-// One component of a vertex: its type and its use.
-struct FVertexComponent {
-    INT Type;
-    INT Function;
-};
-
+#include "../render/vertex_component.h"
 class FRenderResource {
 public:
     virtual void VirtualSlot0();

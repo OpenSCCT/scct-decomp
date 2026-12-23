@@ -7,8 +7,8 @@
 // back, plus the dispatcher at 0xbe620 that picks which rotations to apply.
 // USkeletalMeshInstance::GetFrame calls the dispatcher once for each bone.
 // The helper names and the names of the two rotation axes describe their operations.
-typedef int INT;
-typedef float FLOAT;
+#include "../math/core_math.h"
+
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl cos(double);
@@ -17,40 +17,10 @@ extern "C" double __cdecl fabs(double);
 
 #define PI (3.1415926535897932f)
 
-inline FLOAT appSqrt(FLOAT F) { return (FLOAT)sqrt(F); }
 inline FLOAT appCos(FLOAT F) { return (FLOAT)cos(F); }
 inline FLOAT Abs(FLOAT F) { return (FLOAT)fabs(F); }
 inline FLOAT Square(FLOAT F) { return F * F; }
 inline FLOAT Sgn(FLOAT A) { return A < 0.f ? -1.f : (A > 0.f ? 1.f : 0.f); }
-
-struct FCoords;
-
-struct FVector
-{
-    FLOAT X, Y, Z;
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector TransformVectorBy(const FCoords &Coords) const;
-};
-
-struct FCoords
-{
-    FVector Origin;
-    FVector XAxis;
-    FVector YAxis;
-    FVector ZAxis;
-    FCoords() {}
-    FCoords(const FVector &InOrigin, const FVector &InX, const FVector &InY, const FVector &InZ)
-        : Origin(InOrigin), XAxis(InX), YAxis(InY), ZAxis(InZ) {}
-    FCoords &operator*=(const FCoords &TransformCoords);
-    FCoords Transpose() const;
-    FCoords &RotateAxis_50920(const FVector &Axis, FLOAT Angle);
-};
-
-extern const FVector &GMath_Zero;   // 0x10ccacc0
-extern const FVector &GMath_UnitZ;  // 0x10ccacbc
 
 // RVA 0x40ab0 (item 0154).
 void TransformVector_40ab0(const FCoords &Coords, const FVector &V, FVector &Result);
@@ -76,7 +46,7 @@ FCoords FCoords::Transpose() const
 
 // RVA 0x50920 (restated, item 0205). The callers here only match with Axis
 // before Angle in the parameter list (the argument evaluation order shows it).
-FCoords &FCoords::RotateAxis_50920(const FVector &Axis, FLOAT Angle)
+FCoords &FCoords::RotateAboutAxis(const FVector &Axis, FLOAT Angle)
 {
     FLOAT A = Angle - (INT)(Angle * (1.f / (2.f * PI))) * (2.f * PI);
     FLOAT C = appCos(Angle);
@@ -145,7 +115,7 @@ public:
 void USkeletalMeshInstance::RotateAboutFirstAxis(INT Index, FLOAT Angle)
 {
     FCoords C = BonePose[Index].Transpose();
-    C.RotateAxis_50920(Axis338, Angle);
+    C.RotateAboutAxis(Axis338, Angle);
     C = C.Transpose();
     BonePose[Index].XAxis = C.XAxis;
     BonePose[Index].YAxis = C.YAxis;
@@ -156,7 +126,7 @@ void USkeletalMeshInstance::RotateAboutFirstAxis(INT Index, FLOAT Angle)
 void USkeletalMeshInstance::RotateAboutUnitZ(INT Index, FLOAT Angle)
 {
     FCoords C = BonePose[Index].Transpose();
-    C.RotateAxis_50920(GMath_UnitZ, Angle);
+    C.RotateAboutAxis(GMath_UnitZ, Angle);
     C = C.Transpose();
     BonePose[Index].XAxis = C.XAxis;
     BonePose[Index].YAxis = C.YAxis;
@@ -167,8 +137,8 @@ void USkeletalMeshInstance::RotateAboutUnitZ(INT Index, FLOAT Angle)
 void USkeletalMeshInstance::RotateAboutAxisAndZ(INT Index, FLOAT AngleA, FLOAT AngleZ)
 {
     FCoords C = BonePose[Index].Transpose();
-    C.RotateAxis_50920(Axis338, AngleA);
-    C.RotateAxis_50920(GMath_UnitZ, AngleZ);
+    C.RotateAboutAxis(Axis338, AngleA);
+    C.RotateAboutAxis(GMath_UnitZ, AngleZ);
     C = C.Transpose();
     BonePose[Index].XAxis = C.XAxis;
     BonePose[Index].YAxis = C.YAxis;
@@ -179,7 +149,7 @@ void USkeletalMeshInstance::RotateAboutAxisAndZ(INT Index, FLOAT AngleA, FLOAT A
 void USkeletalMeshInstance::RotateAboutSecondAxis(INT Index, FLOAT Angle)
 {
     FCoords C = BonePose[Index].Transpose();
-    C.RotateAxis_50920(Axis344, Angle);
+    C.RotateAboutAxis(Axis344, Angle);
     C = C.Transpose();
     BonePose[Index].XAxis = C.XAxis;
     BonePose[Index].YAxis = C.YAxis;

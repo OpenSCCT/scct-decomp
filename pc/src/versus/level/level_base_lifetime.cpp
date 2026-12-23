@@ -13,29 +13,11 @@
 #include "../core/containers.h"
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
+#include "../core/array_remove.h"
+#include "../engine/url.h"
+#include "../net/network_notify.h"
 
-class TArray_FString
-{
-public:
-    void* Data;
-    int ArrayNum;
-    int ArrayMax;
-    ~TArray_FString();
-};
-
-// Member record destroyed by
-struct FURL
-{
-    FString Name;           // 0x00
-    FString Text;           // 0x0c
-    DWORD Value18;          // 0x18
-    FString Extra;          // 0x1c
-    TArray_FString List;    // 0x28
-    FString Tail;           // 0x34
-    ~FURL();
-};
-
-// FURL::~FURL:
+// FURL::~FURL
 FURL::~FURL()
 {
 }
@@ -54,12 +36,6 @@ struct FUnidentifiedListAndValues
 };
 
 enum { INDEX_NONE = -1 };
-
-class FNetworkNotify
-{
-public:
-    virtual void InterfaceSlot0();
-};
 
 class UNotifiedObject : public UObject, public FNetworkNotify
 {
@@ -92,5 +68,6 @@ ULevelBase::~ULevelBase()
 }
 
 // Scaffolding for the link, not part of the units.
+void Escape(void *);
 void Driver_a7df0(ULevelBase* P) { P->ULevelBase::~ULevelBase(); }
-void Driver_a7d70(FURL* P) { P->~FURL(); }
+void Driver_a7d70(FURL* P) { P->~FURL(); Escape(new TArray<FString>[2]); }

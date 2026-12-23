@@ -1,4 +1,5 @@
 // phospho_emitter.cpp -- the phosphorus cloud marks the pawns inside it
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "items_helpers.h"
 
 struct ASBasePawn_eventBeginPhosphoSkin_Parms {

@@ -19,7 +19,6 @@
 #include "../core/core_globals.h"
 #include "../engine/engine_globals.h"
 #include "render_proxy_materials.h"
-extern UObject *GObjTransientPkg;
 extern const FVector &GMath_One;
 extern const FVector &GMath_Zero;
 void UpdateVertexPools(UViewport *Viewport);
@@ -90,13 +89,13 @@ void FPlayerSceneNode::Render(FRenderInterface *RI, UBOOL Clear)
         static FSolidColorTexture Texture(FColor(128, 128, 128));
         if (!FlashProxy) {
             FlashProxy = static_cast<UProxyBitmapMaterial *>(
-                ConstructObject(&UProxyBitmapMaterial::PrivateStaticClass, GObjTransientPkg));
+                ConstructObject(&UProxyBitmapMaterial::PrivateStaticClass, UObject::GObjTransientPkg));
             GGlobalTempObjects->AddReference((UObject **)&FlashProxy);
             FlashProxy->SetTextureInterface(&Texture);
         }
         if (!FlashBlend) {
             FlashBlend = static_cast<UFinalBlend *>(
-                ConstructObject(&UFinalBlend::PrivateStaticClass, GObjTransientPkg));
+                ConstructObject(&UFinalBlend::PrivateStaticClass, UObject::GObjTransientPkg));
             GGlobalTempObjects->AddReference((UObject **)&FlashBlend);
             FlashBlend->FrameBufferBlending = 2;
             FlashBlend->Material = FlashProxy;

@@ -1,5 +1,6 @@
 // projector_matrix_users.cpp -- ordinary callers of two FCoords functions, linked in as
 // context and compiled without /GL, so the link keeps the convention their class declares
+#define VERSUS_COORDS_AXES_CALLED   // retail calls the copy out of line
 #include "projector_matrix.h"
 
 void UseCoordsRotate(FCoords *Coords, const FRotator &Rotation)

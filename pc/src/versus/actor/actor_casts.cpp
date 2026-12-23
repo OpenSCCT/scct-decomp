@@ -3,6 +3,7 @@
 //
 // Each cast is one instantiation of the engine's Cast template: it follows the super-class chain
 // of the object's class and returns the object, or 0 when it is not of the asked type.
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #include "../math/engine_math.h"
 #include "../object/objects.h"
 

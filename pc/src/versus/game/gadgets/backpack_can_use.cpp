@@ -64,7 +64,7 @@ UBOOL ASBackPackInteraction::CanUse(ASPlayerController *TheController)
             && Dot(Direction, TheController->Pawn->Rotation.Vector()) > 0.75
             && -Dot(OtherDirection, TheController->Pawn->Rotation.Vector()) > 0.75
             && GetLevel()->SingleLineCheck(Hit, this, Other->Location,
-                                           TheController->Pawn->Location, 0x86, *GMath_Zero)) {
+                                           TheController->Pawn->Location, 0x86, GMath_Zero)) {
             if ((((Other->aNbChargesGad_Mate_A0 > 0 && !bFull[0])
                   || (Other->aNbChargesGad_Mate_A1 > 0 && !bFull[1])
                   || (Other->aNbChargesGad_Mate_A2 > 0 && !bFull[2])

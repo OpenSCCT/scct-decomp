@@ -9,7 +9,7 @@ typedef unsigned int UINT;
 class FMemStack;
 struct FCheckResult;
 class AActor;
-struct FOctreeNode;
+class FOctreeNode;
 struct FOctreeNodeBounds;
 class FCollisionOctree;
 
@@ -77,8 +77,9 @@ struct FOctreeNodeBounds
 
 extern FOctreeNodeBounds RootNodeBounds;
 
-struct FOctreeNode
+class FOctreeNode
 {
+public:
     void ActorPointCheck(FCollisionOctree *Octree, FOctreeNodeBounds *Bounds);
     void ActorRadiusCheck(FCollisionOctree *Octree, FOctreeNodeBounds *Bounds);
     void ActorEncroachmentCheck(FCollisionOctree *Octree, FOctreeNodeBounds *Bounds);

@@ -41,8 +41,9 @@ public:
     BYTE LightCone;
 };
 
-struct FDynamicLight
+class FDynamicLight
 {
+public:
     AActor *Actor;
     BYTE unk_04[0x14];
     FVector Position;

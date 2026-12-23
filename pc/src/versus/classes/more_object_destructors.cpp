@@ -11,7 +11,8 @@
 #include "../ipdrv/ipdrv_classes.h"
 #include "../game/sbase_classes.h"
 #include "../softbody/softbody_classes.h"
-#include "../window/window_classes.h"
+#include "../object/subsystem_includes.h"
+#include "../window/manager.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
 

@@ -107,7 +107,8 @@ struct FBspSurf {
     BYTE unk_20[0x2c - 0x20];
 };
 
-struct FLightMap {
+class FLightMap {
+public:
     BYTE unk_0[0x8];
     INT iTexture;
     BYTE unk_c[0x4];

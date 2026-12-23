@@ -1,51 +1,15 @@
 // emitter_tick.cpp -- advancing an emitter actor and the particle emitters it holds
+#define VERSUS_BOX_INIT_CALLED   // retail calls the copy out of line
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../core/containers.h"
+#include "../math/core_math.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
-inline FLOAT appSqrt(FLOAT Value) { return ((FLOAT)sqrt(Value)); }
 inline FLOAT Abs(FLOAT Value) { return Value >= 0.0f ? Value : -Value; }
 inline FLOAT Max(FLOAT A, FLOAT B) { return A >= B ? A : B; }
-
-struct FVector {
-    FLOAT X;
-    FLOAT Y;
-    FLOAT Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-};
-
-// A random range. This build stores the upper bound first.
-struct FRange {
-    FLOAT Max;
-    FLOAT Min;
-
-    FLOAT GetCenter() const { return (Min + Max) * 0.5f; }
-    FLOAT GetRand() const;                                        // RVA 0xaf020
-};
-
-struct FRangeVector {
-    FRange X;
-    FRange Y;
-    FRange Z;
-
-    FVector GetRand() const;                                      // RVA 0xaf050
-};
-
-// A box whose corners span exactly one unit along X is empty.
-struct FBox {
-    FVector Min;
-    FVector Max;
-
-    UBOOL IsEmpty() const { return Min.X - Max.X == 1.0f; }
-    void Init();                                            // RVA 0x81b40
-    FBox &operator+=(const FBox &Other);        // RVA 0x86830
-};
 
 enum ELevelTick {
     LEVELTICK_TimeOnly = 0,
@@ -303,7 +267,7 @@ UBOOL AEmitter::Tick(FLOAT DeltaTime, ELevelTick TickType)
                 Emitters(i)->Disabled = 1;
             }
 
-            if (!Emitter->BoundingBox.IsEmpty())
+            if (Emitter->BoundingBox.IsValid())
                 BoundingBox += Emitter->BoundingBox;
         }
 
@@ -315,7 +279,7 @@ UBOOL AEmitter::Tick(FLOAT DeltaTime, ELevelTick TickType)
             FLOAT ExtentX = Max(Abs(Low.X), Abs(High.X));
             FLOAT ExtentY = Max(Abs(Low.Y), Abs(High.Y));
             FLOAT Height = Max(Abs(Low.Z), Abs(High.Z));
-            FLOAT Radius = appSqrt(ExtentX * ExtentX + ExtentY * ExtentY);
+            FLOAT Radius = (appSqrt(ExtentX * ExtentX + ExtentY * ExtentY));
             if (Radius > EmitterRadius || Height > EmitterHeight) {
                 if (Radius > EmitterRadius)
                     EmitterRadius = Radius * 1.2;
@@ -352,12 +316,10 @@ UBOOL AEmitter::Tick(FLOAT DeltaTime, ELevelTick TickType)
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-extern const FVector *GMath_UnitX;
-extern const FVector *GMath_Zero;
 __declspec(noinline) void FBox::Init()
 {
-    Min = *GMath_UnitX;
-    Max = *GMath_Zero;
+    Min = GMath_UnitX;
+    Max = GMath_Zero;
 }
 __declspec(noinline) void AActor::SetCollisionSize(FLOAT NewRadius, FLOAT NewHeight)
 {
@@ -371,8 +333,8 @@ __declspec(noinline) void AActor::SetCollisionSize(FLOAT NewRadius, FLOAT NewHei
 }
 void Driver_Init(FBox *Box, FBox *Other)
 {
-    Escape(&GMath_UnitX);
-    Escape(&GMath_Zero);
+    Escape((void *)&GMath_UnitX);
+    Escape((void *)&GMath_Zero);
     Box->Init();
     Escape(Box);
     Other->Init();

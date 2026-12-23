@@ -1,5 +1,5 @@
 // sbase_pawn_hoist_type_link.cpp -- what ASBasePawn::GetHoistType calls, linked in as context
-#define VERSUS_VECTOR_ADD_CALLED
+#define VERSUS_VECTOR_ADD_TO_CALLED   // retail calls the copy out of line
 #include "../objects/ledge_types.h"
 
 // The distance of a point to a segment; T is where on the segment the nearest point lies.

@@ -3,6 +3,7 @@
 
 #include "../../unreal_math.h"
 #include "../script/script_delegate.h"
+#include "multi_column_sort_data.h"
 
 class UCanvas;
 class UMaterial;
@@ -94,11 +95,6 @@ class UGUIVertList : public UGUIListBase {
 public:
     virtual ~UGUIVertList();
     virtual void Draw(UCanvas *Canvas);
-};
-
-struct FMultiColumnSortData {
-    FString SortString;
-    INT SortItem;
 };
 
 class UGUIMultiColumnList : public UGUIVertList {

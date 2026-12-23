@@ -19,12 +19,7 @@ inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 inline void *operator new[](unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 inline void operator delete[](void *Ptr) { GMalloc->Free(Ptr); }
 
-// One component of a vertex: its type and its use.
-struct FVertexComponent {
-    INT Type;
-    INT Function;
-};
-
+#include "vertex_component.h"
 class FRenderResource {
 public:
     virtual ~FRenderResource();

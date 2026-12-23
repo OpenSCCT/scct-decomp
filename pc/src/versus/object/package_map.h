@@ -244,7 +244,8 @@ struct FFieldNetCache {
 };
 
 // The numbered fields of a class; those of its super class come first.
-struct FClassNetCache {
+class FClassNetCache {
+public:
     SWORD FieldsBase;
     FClassNetCache *Super;
     UClass *Class;

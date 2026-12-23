@@ -41,13 +41,12 @@ UTcpipConnection::UTcpipConnection(SOCKET InSocket, UNetDriver *InDriver, sockad
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *Address);
-extern UObject *GObjTransientPkg;
 
 void Driver_TcpipConnection(UNetDriver *NetDriver, SOCKET *Sockets, sockaddr_in *Addrs, FURL *URLs)
 {
-    Escape(new (GObjTransientPkg) UTcpipConnection(Sockets[0], NetDriver, Addrs[0], USOCK_Pending,
+    Escape(new (UObject::GObjTransientPkg) UTcpipConnection(Sockets[0], NetDriver, Addrs[0], USOCK_Pending,
         1, URLs[0]));
-    Escape(new (GObjTransientPkg) UTcpipConnection(Sockets[1], NetDriver, Addrs[1], USOCK_Open,
+    Escape(new (UObject::GObjTransientPkg) UTcpipConnection(Sockets[1], NetDriver, Addrs[1], USOCK_Open,
         0, URLs[1]));
     Escape(&GMalloc);
 }

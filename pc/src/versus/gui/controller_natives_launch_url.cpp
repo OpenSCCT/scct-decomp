@@ -5,6 +5,7 @@
 #include "../core/output_device.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "gui_core.h"
 
 // Work item 0120 (vwork4): Versus RVA 0x155e30-0x155f17, 1 function, 231 bytes.
 //   0x155e30 UGUIController::execLaunchURL
@@ -90,12 +91,6 @@ __declspec(noinline) void *appCreateProc(const TCHAR *URL, const TCHAR *Parms)
         return 0;
     return ProcInfo.hProcess;
 }
-
-class UGUIController : public UObject
-{
-public:
-    void execLaunchURL(FFrame &Stack, RESULT_DECL);
-};
 
 // UGUIController::execLaunchURL (RVA 0x155e30)
 void UGUIController::execLaunchURL(FFrame &Stack, RESULT_DECL)

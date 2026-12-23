@@ -3,6 +3,7 @@
 // The name of the stream class is invented: its vtable is at 0x10c0492c.
 #include "trail_emitter_vertices.h"
 #include "trail_emitter_types.h"
+#include "../math/core_math.h"
 
 #pragma pack(push, 4)
 
@@ -27,15 +28,10 @@ public:
 
 #pragma pack(pop)
 
-extern const FVector &GMath_UnitZ;
-__declspec(dllimport) extern const FVector GZeroVector;
-
-inline FLOAT operator|(const FVector &A, const FVector &B)
-{
-    return A.X * B.X + A.Y * B.Y + A.Z * B.Z;
-}
-
 // Writes two vertices for each point of every live trail, turned to face the camera.
+// FAKEMATCH: the original has one GMath_Zero for this function and for FVector::SafeNormal. Here
+// SafeNormal reads it under a second name (trail_emitter_vertices_link.cpp); with one name the link
+// loads TrailIndex one instruction early at 0xc4d9b.
 void FTrailVertexStream::GetStreamData(void *Dest)
 {
     FVector CameraPosition = SceneNode->ViewOrigin;
@@ -63,7 +59,7 @@ void FTrailVertexStream::GetStreamData(void *Dest)
         FParticleTrailData *TrailData = &Emitter->TrailData(0);
         do {
             TrailIndex = Emitter->TrailInfo(i).TrailIndex;
-            FVector PreviousLocation = GZeroVector;
+            FVector PreviousLocation = GMath_Zero;
             FVector Location;
             Location.X = TrailData[FirstPoint + TrailIndex].Location.X;
             Location.Y = TrailData[FirstPoint + TrailIndex].Location.Y;
@@ -86,7 +82,7 @@ void FTrailVertexStream::GetStreamData(void *Dest)
                                     .SafeNormal();
 
                 FVector ViewDirection = (Location - CameraPosition).SafeNormal();
-                FVector Side = (GMath_UnitZ ^ Direction).SafeNormal();
+                FVector Side = (*GMath_UnitZ.Vector ^ Direction).SafeNormal();
                 FLOAT Angle = Emitter->UseCrossedSheets
                                   ? 16384.f
                                   : (ViewDirection | Side) * Emitter->MaxTrailTwistAngle;

@@ -9,10 +9,9 @@ void *UTcpipConnection::operator new(unsigned int, UObject *Outer, FName Name, D
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *Address);
-extern UObject *GObjTransientPkg;
 
 void Driver_TcpipConnectionNew()
 {
-    Escape(UTcpipConnection::operator new(0, GObjTransientPkg));
-    Escape(UTcpipConnection::operator new(0, GObjTransientPkg));
+    Escape(UTcpipConnection::operator new(0, UObject::GObjTransientPkg));
+    Escape(UTcpipConnection::operator new(0, UObject::GObjTransientPkg));
 }

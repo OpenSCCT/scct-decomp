@@ -23,18 +23,7 @@ inline TCHAR *appStrstr(const TCHAR *Text, const TCHAR *Find) { return wcsstr(Te
 #include "../core/output_device.h"
 #include "../object/object.h"
 
-// A loop over the items of an array.
-template <class T> class TArrayIterator {
-public:
-    TArrayIterator(TArray<T> &InArray) : Array(InArray), Index(0) {}
-    void operator++() { ++Index; }
-    operator UBOOL() const { return Index < Array.Num(); }
-    T *operator->() const { return &Array(Index); }
-
-private:
-    TArray<T> &Array;
-    INT Index;
-};
+#include "../core/array_iterator.h"
 
 // One package both ends agreed on: 0x44 bytes.
 struct FPackageInfo {
