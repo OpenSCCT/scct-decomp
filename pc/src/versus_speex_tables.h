@@ -11,11 +11,14 @@ typedef struct split_cb_params {
     int have_sign;
 } split_cb_params;
 
+/* Tables, bound to the retail data. */
 extern const float exc_gain_quant_scal3[8];
 extern const float exc_gain_quant_scal1[2];
 extern const float vbr_nb_thresh[9][11];
 extern const float exc_gain_quant_scal3_bound[7];
 extern const float exc_gain_quant_scal1_bound[1];
+
+/* Codebooks, bound to the retail tables. */
 extern const signed char cdbk_nb[];
 extern const signed char cdbk_nb_low1[];
 extern const signed char cdbk_nb_low2[];

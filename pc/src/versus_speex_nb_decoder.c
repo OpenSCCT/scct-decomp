@@ -14,6 +14,7 @@
 
 #define SUBMODE(x) st->submodes[st->submodeID]->x
 
+/* modes.c, misc.c, bits.c, speex_callbacks.c */
 int speex_mode_query(const SpeexMode *mode, int request, void *ptr);
 void speex_move(void *dest, void *src, int n);
 void speex_error(const char *str);
