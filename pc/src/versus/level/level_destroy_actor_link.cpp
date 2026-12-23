@@ -1,6 +1,4 @@
 // level_destroy_actor_link.cpp -- bodies ULevel::DestroyActor needs in the link
-//
-// Not a reconstruction and never a unit: the link takes register conventions from these bodies.
 #include "../collision/level_collision_layout.h"
 
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -8,7 +6,7 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
     return !StateFrame || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.Index - 300)));
 }
 
-// 0x118000
+// ULevel::GetActorIndex
 __declspec(noinline) INT ULevel::GetActorIndex(AActor *Actor)
 {
     for (INT i = 0; i < Actors.Num(); i++)
@@ -17,13 +15,13 @@ __declspec(noinline) INT ULevel::GetActorIndex(AActor *Actor)
     return -1;
 }
 
-// 0x40430
+// UObject::eventEndState
 __declspec(noinline) void UObject::eventEndState()
 {
     ProcessEvent(FindFunctionChecked(NAME_EndState, 0), 0, 0);
 }
 
-// 0x11de30
+// AActor::eventDestroyed
 __declspec(noinline) void AActor::eventDestroyed()
 {
     if (IsProbing(NAME_Destroyed))
@@ -34,7 +32,7 @@ struct AActor_eventLostChild_Parms {
     AActor *Other;
 };
 
-// 0x92810
+// AActor::eventLostChild
 __declspec(noinline) void AActor::eventLostChild(AActor *Other)
 {
     if (IsProbing(NAME_LostChild)) {
@@ -44,7 +42,7 @@ __declspec(noinline) void AActor::eventLostChild(AActor *Other)
     }
 }
 
-// 0x57660
+// template UBOOL TArray::FindItem
 template<> __declspec(noinline) UBOOL TArray<AActor *>::FindItem(AActor *const &Item,
                                                                  INT &Index) const
 {
@@ -105,7 +103,7 @@ __declspec(noinline) void ULevel::RemoveFromLists(AActor *Actor)
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_DestroyActorLink(ULevel *Level, AActor *Actor)
 {

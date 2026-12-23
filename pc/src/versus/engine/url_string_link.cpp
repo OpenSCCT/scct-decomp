@@ -106,7 +106,7 @@ FString &FString::operator+=(const TCHAR *Str)
     return *this;
 }
 
-// 0x92bf0
+// FString::operator!=
 DWORD FString::operator!=(const FString &Other) const
 {
     return _wcsicmp(**this, *Other) != 0;

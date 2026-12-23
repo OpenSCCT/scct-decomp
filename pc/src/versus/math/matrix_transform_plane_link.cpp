@@ -1,10 +1,9 @@
 // matrix_transform_plane_link.cpp -- FMatrix::TransformFPlane as link context
-//
-// Never a unit of its own: retail's 0x4fe60 is one block of assembly. Its callers take two things
-// from this body: which registers it changes, and that it throws nothing.
+// Its callers take two things from this body: which registers it changes, and that it throws
+// nothing.
 #include "core_math.h"
 
-// FMatrix::TransformFPlane (0x4fe60)
+// FMatrix::TransformFPlane
 FPlane FMatrix::TransformFPlane(const FPlane &P) const
 {
     FPlane Result;

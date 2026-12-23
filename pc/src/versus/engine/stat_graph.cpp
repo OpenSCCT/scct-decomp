@@ -1,7 +1,7 @@
-// Work item 0057: Versus RVA 0x134550-0x1347fe (FStatGraph methods).
-// Names of FStatGraph, FStatGraphLine, and their members follow UE2 FStatGraph
-// conventions (assumed from layout and behavior; no retail symbols for this class).
-// Every function in this item was compiled with VC7.0 /GL and linked with /LTCG.
+// stat_graph.cpp -- FStatGraph: the graph of counters on the screen
+//
+// Names of FStatGraph, FStatGraphLine, and their members follow UE2 FStatGraph conventions (assumed
+// from layout and behavior; no retail symbols for this class).
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -24,8 +24,7 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 inline INT appStrnicmp(const TCHAR *A, const TCHAR *B, INT Count) { return _wcsnicmp(A, B, Count); }
 inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 
-// 0x1090f6b0: outside this item, defined so the link gives it its retail
-// convention (Data in EAX).
+// Defined here so that the link gives it the convention of the executable.
 __declspec(noinline) DWORD appStrihash(const TCHAR *Data)
 {
     DWORD Hash = 0;
@@ -54,7 +53,7 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     return &Array(Index);
 }
 
-// 0x10915400: outside this item, defined so the link gives it its retail convention.
+// Defined here so that the link gives it the convention of the executable.
 __declspec(noinline) INT FArray::AddZeroed(INT ElementSize, INT Count)
 {
     INT Index = Add(Count, ElementSize);
@@ -62,7 +61,7 @@ __declspec(noinline) INT FArray::AddZeroed(INT ElementSize, INT Count)
     return Index;
 }
 
-// Explicit specialization so ~TArray<FString>() stays out of line (0x1091ef20, thiscall).
+// Explicit specialization so ~TArray<FString>() stays out of line (thiscall).
 
 template <class T> __declspec(noinline) TArray<T>::~TArray()
 {
@@ -170,7 +169,7 @@ public:
     FLOAT XPos;                             // +0x3c
     FLOAT YPos;                             // +0x40
     INT GraphSize;                          // +0x44
-    INT Field48;                            // +0x48
+    INT unk_48;                            // +0x48
     FLOAT ZeroYRatio;                       // +0x4c
     BYTE BackgroundAlpha;                   // +0x50
     FString FilterString;                   // +0x54
@@ -183,7 +182,7 @@ public:
                                       FLOAT YRangeMin, FLOAT YRangeMax);
 };
 
-// RVA 0x134550
+// FStatGraph::CheckFilter
 UBOOL FStatGraph::CheckFilter(const TCHAR *Name)
 {
     for (INT i = 0; i < Filter.Num(); i++)
@@ -194,7 +193,7 @@ UBOOL FStatGraph::CheckFilter(const TCHAR *Name)
     return 0;
 }
 
-// RVA 0x1345b0
+// FStatGraph::GetFilterValue
 const TCHAR *FStatGraph::GetFilterValue(const TCHAR *Prefix, const TCHAR *Default)
 {
     for (INT i = 0; i < Filter.Num(); i++)
@@ -205,7 +204,7 @@ const TCHAR *FStatGraph::GetFilterValue(const TCHAR *Prefix, const TCHAR *Defaul
     return Default;
 }
 
-// RVA 0x134640
+// FStatGraph::FStatGraph
 FStatGraph::FStatGraph()
 {
     bHideGraph = 1;
@@ -215,17 +214,17 @@ FStatGraph::FStatGraph()
     XPos = 100.0f;
     YPos = 200.0f;
     GraphSize = 100;
-    Field48 = 0;
+    unk_48 = 0;
     ZeroYRatio = 0.33f;
     BackgroundAlpha = 100;
 }
 
-// RVA 0x1346b0
+// FStatGraph::~FStatGraph
 FStatGraph::~FStatGraph()
 {
 }
 
-// RVA 0x134720
+// FStatGraph::AddLine
 void FStatGraph::AddLine(FString LineName, FColor Color, FLOAT YRangeMin, FLOAT YRangeMax)
 {
     FStatGraphLine *Line = new (Lines) FStatGraphLine;
@@ -241,7 +240,7 @@ void FStatGraph::AddLine(FString LineName, FColor Color, FLOAT YRangeMin, FLOAT 
     LineNameMap.Set(*Line->LineName, Lines.Num() - 1);
 }
 
-// ---- Scaffolding for the link, not part of the unit ----
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 UBOOL Driver_134550(FStatGraph *G, const TCHAR *Name)
 {

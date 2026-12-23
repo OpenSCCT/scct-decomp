@@ -48,7 +48,7 @@ __declspec(noinline) FCoords &FCoords::RotateAboutAxis(const FVector &Axis, FLOA
     return *this;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_RotateAboutAxis(FCoords *Coords, FLOAT Angle, const FVector *Axis)
 {
     Coords->RotateAboutAxis(*Axis, Angle);

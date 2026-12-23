@@ -2,6 +2,7 @@
 #pragma once
 #include "player_profile_natives.h"
 #include "../../core/config_cache.h"
+#include "../../input/input.h"
 
 typedef unsigned int UINT;
 
@@ -34,22 +35,6 @@ class UInputClass : public UStruct {
 public:
     BYTE  unk_88[0x8];
     FName ConfigName;           // +0x90: the file the class reads its settings from, name inferred
-};
-
-// Engine.Input
-class UInput : public UObject {
-public:
-    virtual void VirtualSlot22(); virtual void VirtualSlot23(); virtual void VirtualSlot24();
-    virtual void VirtualSlot25(); virtual void VirtualSlot26(); virtual void VirtualSlot27();
-    virtual void VirtualSlot28(); virtual void VirtualSlot29(); virtual void VirtualSlot30();
-    virtual void VirtualSlot31(); virtual void VirtualSlot32(); virtual void VirtualSlot33();
-    virtual void VirtualSlot34();                       // +0x88
-    virtual void VirtualSlot35();                       // +0x8c
-
-    void LoadConfig(DWORD Flags, UClass *InClass, const TCHAR *Filename);
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
 extern TArray<UObject *> GObjObjects;       // every live object

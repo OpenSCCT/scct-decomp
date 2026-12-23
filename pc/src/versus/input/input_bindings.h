@@ -11,10 +11,9 @@
 #include "../core/output_device.h"
 #include "input_keys.h"
 #include "../object/subsystem.h"
+#include "input.h"
 
 enum { CPF_Input = 0x4 };
-
-class UInput;
 
 class AActor : public UObject {
 public:
@@ -51,98 +50,12 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-// One step of a compiled binding.
-class FInputCommand {
-public:
-    virtual ~FInputCommand() {}
-    virtual void Execute(UInput *Input) = 0;
-    virtual void SetAxisValue(FLOAT Value) {}
-    virtual void Virtual3() = 0;
-    static void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
-};
-
-// The commands of one binding or alias. AddItem is the engine array's own; the core header that
-// this one builds on leaves it out.
-class FInputCommandArray : public TArray<FInputCommand *> {
-public:
-    INT AddItem(FInputCommand *const &Item)
-    {
-        INT Index = Add();
-        (*this)(Index) = Item;
-        return Index;
-    }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    void Shrink()
-    {
-        if (ArrayMax != ArrayNum) {
-            ArrayMax = ArrayNum;
-            Data = GMalloc->Realloc(Data, ArrayMax * sizeof(FInputCommand *), L"FArray");
-        }
-    }
-    void DeleteAll()
-    {
-        INT i = Num() - 1;
-        if (i >= 0) {
-            do {
-                if ((*this)(i))
-                    delete (*this)(i);
-            } while (--i >= 0);
-            Empty();
-        }
-    }
-};
-
 #include "input_alias.h"
+#include "../core/array_add_item.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_shrink.h"
+#include "../core/array_shrink_items.h"
 
-class UInput : public USubsystem, public FExec {
-public:
-    virtual void Init(UViewport *InViewport);
-    virtual UBOOL PreProcess(EInputKey Key, EInputAction State, FLOAT Delta);
-    virtual UBOOL Process(FOutputDevice &Ar, EInputKey Key, EInputAction State, FLOAT Delta);
-    virtual void DirectAxis(EInputKey Key, FLOAT Value, FLOAT DeltaSeconds);
-    virtual void ReadInput(FLOAT DeltaSeconds, FOutputDevice &Ar);
-    virtual void ResetInput();
-    virtual const TCHAR *GetKeyName(EInputKey Key) const;
-    virtual void GetLocalizedKeyName(EInputKey Key, FString &Result);
-    virtual UBOOL FindKeyName(const TCHAR *KeyName, EInputKey &Key) const;
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void CompileKeyBindings();
-    virtual void ClearBindings();
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-
-    UBOOL IsAxisLatched(INT Direction) const { return bAxisLatched[Direction]; }
-
-    void BuildKeyMaps();
-    void CompileAliases();
-    void DeleteCompiledAliases();
-    void DeleteCompiledBindings();
-    void CompileBindings();
-    void CompileCommand(const TCHAR *Text, FInputCommandArray *Commands, UBOOL bBinding);
-    UBOOL ParseFunctionName(const TCHAR *&Text, FName &Name);
-    UBOOL FindAliasIndex(FName Name, INT *Index);
-    UBOOL FindAlias(const TCHAR *Text, INT *Index);
-
-    FInputAlias Aliases[20];                        // 0x2c
-    FString Bindings[255];                          // 0x16c
-    UViewport *Viewport;                            // 0xd60
-    UEnum *InputKeys;                               // 0xd64
-    EInputAction InputAction;                       // 0xd68
-    FLOAT InputDelta;                               // 0xd6c
-    BYTE KeyDownTable[255];                         // 0xd70
-    BYTE bAxisLatched[4];                           // 0xe6f
-    FInputCommandArray CompiledBindings[255];       // 0xe74
-    FInputCommandArray CompiledAliases[20];         // 0x1a68
-    UBOOL bAliasesCompiled;                         // 0x1b58
-};
 typedef char UInputSizeCheck[sizeof(UInput) == 0x1b5c ? 1 : -1];
 
 #endif

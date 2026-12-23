@@ -1,7 +1,8 @@
-// Work item 0082: TMap<FString,FString> helpers (Unreal Engine 2 UnTemplate.h).
-// Pair layout (0x1c bytes): HashNext, FString Key, FString Value.
-// Map layout: TArray<TPair> Pairs (+0), INT* Hash (+0xc), INT HashCount (+0x10).
-// These functions come from an LTCG object (custom calling conventions).
+// config_maps.cpp -- the maps of keys and values behind a configuration section
+//
+// TMap<FString,FString> helpers (Unreal Engine 2 UnTemplate.h). Pair layout (0x1c bytes): HashNext,
+// FString Key, FString Value. Map layout: TArray<TPair> Pairs (+0), INT* Hash (+0xc), INT HashCount
+// (+0x10).
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -45,7 +46,7 @@ public:
     FString &Add(const TCHAR *InKey, const TCHAR *InValue);
 };
 
-// RVA 0x14900: TMap<FString,FString>::Add
+// TMap<FString,FString>::Add
 FString &TMapFString::Add(const TCHAR *InKey, const TCHAR *InValue)
 {
     TPair &Pair = *new(&((TPair *)Pairs.Data)[Pairs.FArray::Add(1, sizeof(TPair))]) TPair(InKey, InValue);
@@ -60,7 +61,7 @@ FString &TMapFString::Add(const TCHAR *InKey, const TCHAR *InValue)
     return Pair.Value;
 }
 
-// RVA 0x149f0: TArray<TPair>::Empty (noinline: retail kept it out of line)
+// TArray<TPair>::Empty (noinline: retail kept it out of line)
 __declspec(noinline) void TPairArray::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
@@ -68,8 +69,7 @@ __declspec(noinline) void TPairArray::Empty(INT Slack)
     FArray::Empty(sizeof(TPair), Slack);
 }
 
-// Scaffolding for the link, not part of the unit: callees given bodies so the
-// linker sees them inside the LTCG module, as retail did.
+// Scaffolding for the link, not part of the units.
 TCHAR appToUpper(TCHAR c);
 DWORD appStrihash(const TCHAR *Data)
 {

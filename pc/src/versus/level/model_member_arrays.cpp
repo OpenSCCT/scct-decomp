@@ -1,7 +1,8 @@
 // model_member_arrays.cpp -- the UModel constructor, with its members' element types
 //
-// The clean-up code destroys unk_74 and unk_84 as arrays of FVector, and unk_b0 and unk_f8 as arrays
-// of integers. The other record and element types are not identified; each is named after its size.
+// The clean-up code destroys unk_74 and unk_84 as arrays of FVector, and unk_b0 and unk_f8 as
+// arrays of integers. The other record and element types are not identified; each is named after
+// its size.
 #include "../object/object_construction.h"
 #include "primitive.h"
 
@@ -73,7 +74,7 @@ void UModel::InternalConstructor(void *Storage)
     new ((EInternal *)Storage) UModel;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_ModelConstructor(void *Storage)
 {

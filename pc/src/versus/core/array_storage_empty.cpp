@@ -1,4 +1,7 @@
-// FArray::Empty (Unreal Engine 2), RVA 0x4550.
+// array_storage_empty.cpp -- FArray::Empty
+//
+// FArray::Empty (Unreal Engine 2).
+
 #include "../build.h"
 #include "memory_allocator.h"
 #include "containers.h"

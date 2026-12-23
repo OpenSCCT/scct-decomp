@@ -1,35 +1,37 @@
+// stats_smoothing.cpp -- FStats::SmoothCounter
+
 #include "../build.h"
 #include "engine_stats.h"
 #include "../core/array_add_zeroed.h"
 #include "../core/array_add.h"
 
 // SmoothCounter is a descriptive name. The three mesh displays in FStats::Render
-// all apply this moving average to the current integer counters.
+// all apply this moving average to the Current integer counters.
 void FStats::SmoothCounter(INT Index, INT Window)
 {
     enum { WarmupFrames = 3 };
-    DWORD &value = GStats.Integers.Current(Index);
-    INT needed = Index + 1 - History.Num();
-    if (needed > 0)
-        History.AddZeroed(needed);
+    DWORD &Value = GStats.Integers.Current(Index);
+    INT Needed = Index + 1 - History.Num();
+    if (Needed > 0)
+        History.AddZeroed(Needed);
     if (History(Index).Window != Window) {
         History(Index).Window = Window;
         History(Index).Samples.Empty();
         History(Index).Samples.AddZeroed(Window);
         History(Index).Count = 0;
     }
-    INT count = History(Index).Count + 1;
-    INT limit = History(Index).Window + WarmupFrames;
-    History(Index).Count = limit > count ? count : limit;
-    INT current = History(Index).Count;
-    if (current > WarmupFrames) {
-        History(Index).Samples(History(Index).WriteIndex) = value;
-        INT used = current - WarmupFrames;
-        __int64 total = 0;
-        for (INT i = 0; i < used; ++i)
-            total += History(Index).Samples(i);
+    INT Count = History(Index).Count + 1;
+    INT Limit = History(Index).Window + WarmupFrames;
+    History(Index).Count = Limit > Count ? Count : Limit;
+    INT Current = History(Index).Count;
+    if (Current > WarmupFrames) {
+        History(Index).Samples(History(Index).WriteIndex) = Value;
+        INT Used = Current - WarmupFrames;
+        __int64 Total = 0;
+        for (INT i = 0; i < Used; ++i)
+            Total += History(Index).Samples(i);
         History(Index).WriteIndex = (History(Index).WriteIndex + 1) % History(Index).Window;
-        value = (DWORD)(total / used);
+        Value = (DWORD)(Total / Used);
     }
 }
 

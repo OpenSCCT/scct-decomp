@@ -61,7 +61,7 @@ __declspec(noinline) UBOOL FFileManagerGeneric::IsDrive(const TCHAR *Path)
         return 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 #include "file_manager_scaffold.h"
 inline void *operator new(unsigned int, void *Memory) { return Memory; }
 void Escape(void *);

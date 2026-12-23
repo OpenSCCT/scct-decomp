@@ -1,5 +1,7 @@
-// RVA 0xe1e50: operator= of an unidentified struct (neutral name) holding a
-// TArray<BYTE> at 0x40 and two WORD fields at 0x4c/0x4e. LTCG: this in EBX.
+// bit_archives_assign.cpp -- FBitWriter::Assign
+//
+// TArray<BYTE> at 0x40 and two WORD fields at 0x4c/0x4e.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "containers.h"
@@ -22,17 +24,17 @@ public:
     }
 };
 
-class UnnamedClass_e1e50
+class FBitWriter
 {
 public:
     BYTE unk_0[0x40];
     FByteArray Bytes;
     WORD A;
     WORD B;
-    __declspec(noinline) UnnamedClass_e1e50 &Assign(const UnnamedClass_e1e50 &Other);
+    __declspec(noinline) FBitWriter &Assign(const FBitWriter &Other);
 };
 
-UnnamedClass_e1e50 &UnnamedClass_e1e50::Assign(const UnnamedClass_e1e50 &Other)
+FBitWriter &FBitWriter::Assign(const FBitWriter &Other)
 {
     Bytes = Other.Bytes;
     A = Other.A;
@@ -40,5 +42,5 @@ UnnamedClass_e1e50 &UnnamedClass_e1e50::Assign(const UnnamedClass_e1e50 &Other)
     return *this;
 }
 
-// Scaffolding for the link, not part of the unit.
-void Driver_e1e50(UnnamedClass_e1e50 *D, const UnnamedClass_e1e50 *S, UnnamedClass_e1e50 *E, const UnnamedClass_e1e50 *F) { D->Assign(*S); E->Assign(*F); D->Assign(*F); E->Assign(*S); }
+// Scaffolding for the link, not part of the units.
+void Driver_e1e50(FBitWriter *D, const FBitWriter *S, FBitWriter *E, const FBitWriter *F) { D->Assign(*S); E->Assign(*F); D->Assign(*F); E->Assign(*S); }

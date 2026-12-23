@@ -188,7 +188,7 @@ FURL::FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type)
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_133560(FURL *Base, const TCHAR *Text)
 {

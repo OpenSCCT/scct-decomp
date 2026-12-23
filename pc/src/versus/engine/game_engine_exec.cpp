@@ -118,7 +118,7 @@ UBOOL UGameEngine::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_Exec(UGameEngine *Engine, const TCHAR *Cmd, FOutputDevice &Ar)
 {
     Engine->UGameEngine::Exec(Cmd, Ar);

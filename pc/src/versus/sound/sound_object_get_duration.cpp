@@ -2,28 +2,13 @@
 // small buffer object (0xac280).
 #include "../build.h"
 #include "../core/memory_allocator.h"
+#include "sound.h"
 
-
-// USound::Data (FSoundData) at +0x28.
-class FSoundData {
-public:
-    FLOAT GetPeriod();
-    char unk_0[0x30];
-};
-
-class USound {
-public:
-    virtual ~USound();
-    FLOAT GetDuration();
-    char UObjectData[0x24];
-    FSoundData Data;   // +0x28
-    FLOAT Duration;    // +0x58
-};
 
 FLOAT USound::GetDuration()
 {
     if (Duration < 0.f)
-        Duration = Data.GetPeriod();
+        Duration = RawData.GetPeriod();
     return Duration;
 }
 

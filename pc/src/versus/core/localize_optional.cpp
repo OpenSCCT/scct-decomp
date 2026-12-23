@@ -1,4 +1,7 @@
+// localize_optional.cpp -- Localize
+//
 // core/localize.cpp -- look a text up in the localization files without a stand-in
+
 #include "misc.h"
 #include "core_globals.h"
 
@@ -29,7 +32,7 @@ __declspec(noinline) const TCHAR *Localize(const TCHAR *Section, const TCHAR *Ke
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 const TCHAR *Driver_Localize(const TCHAR *A, const TCHAR *B, const TCHAR *C)
 {
     return Localize(A, B, C) == Localize(A + 1, B, C) ? A : B;

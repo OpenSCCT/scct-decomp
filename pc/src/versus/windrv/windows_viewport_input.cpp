@@ -80,8 +80,6 @@ enum {
     SC_MONITORPOWER = 0xf170
 };
 enum { MOD_ALT = 1, MOD_CONTROL = 2, VK_TAB = 9, VK_RETURN = 0x0d, VK_ESCAPE = 0x1b };
-enum { IK_Alt = 0x12, IK_Unicode = 0xb9 };
-enum { IST_Press = 1, IST_Release = 3 };
 enum { BLIT_Fullscreen = 0x01, BLIT_NoWindowChange = 0x20 };
 enum { LAST_Cursor = 6 };
 

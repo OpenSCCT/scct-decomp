@@ -8,8 +8,8 @@
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src,
                                                        unsigned int Count);
 
-// FArray::Insert (0x4450), defined here so that the link gives it the convention of the
-// executable. It is compared on its own elsewhere.
+// Defined here so that the link gives it the convention of the executable. It is compared on its
+// own elsewhere.
 __declspec(noinline) void FArray::Insert(INT Index, INT Count, INT ElementSize)
 {
     INT OldNum = ArrayNum;
@@ -31,7 +31,7 @@ __declspec(noinline) void FArray::InsertZeroed(INT Index, INT Count, INT Element
     appMemzero((BYTE *)Data + Index * ElementSize, Count * ElementSize);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_InsertZeroed(FArray *Array, INT Index, INT Count)
 {
     Array->InsertZeroed(Index, Count, 4);

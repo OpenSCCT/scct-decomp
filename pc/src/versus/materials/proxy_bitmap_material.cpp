@@ -11,6 +11,7 @@
 #include "../core/containers.h"
 #include "../core/lazy_array.h"
 #include "../sound/audio_subsystem.h"
+#include "../sound/sound.h"
 
 /* 0xe4750: three-way double clamp (name unknown, UnnamedClamp_e4750). */
 double UnnamedClamp_e4750(double X, double Min, double Max)
@@ -87,24 +88,6 @@ void Driver_e4780(UnnamedClass_e4780 *O, UnnamedClass_e4780 *P, UnnamedInterface
 void *appMemcpy(void *Dest, const void *Src, INT Count);
 
 class FArchive;
-
-class USound
-{
-public:
-	BYTE unk_0[0x44];
-	FName FileType;      // 0x44
-	BYTE unk_48[0xc];
-	INT OriginalSize;    // 0x54
-	FLOAT Duration;      // 0x58
-};
-
-class FSoundData : public TLazyArray<BYTE>
-{
-public:
-	USound *Owner;   // 0x18
-	void Load();
-	FLOAT GetPeriod();
-};
 
 // RVA 0xe47e0: UE2 FSoundData::Load.
 void FSoundData::Load()

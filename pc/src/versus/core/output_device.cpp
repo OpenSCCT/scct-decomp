@@ -28,7 +28,7 @@ __declspec(noinline) void FOutputDevice::Log(const FString &Text)
         Flush();
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_Log(FOutputDevice *Out, EName Event, const TCHAR *Text, const FString &String)
 {
     Out->Log(Event, Text);

@@ -1063,7 +1063,7 @@
     },
     "match": {
       "bytes_sha256": "02b7ba29e04fca223c9f78a425a5a206d5d5b46644bd6159724b5a09568758dd",
-      "inputs_sha256": "0b8978eb61c8a9056e290f780cd6da3d9ae19182b4a88f0c6e0027c8d148c81d"
+      "inputs_sha256": "a9b4284823bb0ab1d162bb9198b6731522aa87673c65a3a3dfcfa0f8368635e1"
     }
   },
   {
@@ -1497,7 +1497,7 @@
     },
     "match": {
       "bytes_sha256": "b8b563d13c81d8a911140b01da1031a7d99d710ac1943fb1bdf9c4edef69e24d",
-      "inputs_sha256": "35436451c37378b61f96947178a22bdf6112975ae8388705c617cd3ae1e00157"
+      "inputs_sha256": "aa75fd14768917d43f8ec545a0743ecab5a3b756b06d542e6b2cd7d878f162a0"
     }
   },
   {
@@ -2184,7 +2184,7 @@
     },
     "match": {
       "bytes_sha256": "dd5114a22e90111ed845f069b73a4a0d2709f66c6eba77d4d1ed922ae82d1120",
-      "inputs_sha256": "61b255fcedc3f03583d1eccb6d52ebe6f581cb3d577c36f0c4f83ac2651cfbda"
+      "inputs_sha256": "914c51aed3b905150ecf63495c13dad9659e5d3e17732e6e8c0569d6a8fae896"
     }
   },
   {
@@ -2702,13 +2702,13 @@
     "offset": 732448,
     "size": 1345,
     "inputs": [
-      "src/versus/mesh/motion_chunk_sample_root.cpp",
+      "src/versus/mesh/motion_chunk.cpp",
+      "src/versus/mesh/mesh_animation_data.h",
+      "src/versus/core/containers.h",
       "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus/math/core_math.h",
-      "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
-      "src/versus/mesh/mesh_animation_data.h",
+      "src/versus/math/core_math.h",
       "src/versus/mesh/animation_keys.h",
       "src/versus/mesh/skeletal_mesh_records.h",
       "src/versus/core/name.h",
@@ -2716,11 +2716,23 @@
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/versus/core/output_device.h"
+      "src/versus/core/output_device.h",
+      "src/versus/math/app_floor.h",
+      "src/versus/math/core_math_functions.h",
+      "src/versus/math/min_max.h",
+      "src/versus/core/array_construct.h",
+      "src/versus/core/array_free.h",
+      "src/versus/core/array_destroy.h",
+      "src/versus/core/array_remove.h",
+      "src/versus/core/array_assign_plain.h",
+      "src/versus/core/array_clear.h",
+      "src/versus/core/array_copy_plain.h",
+      "src/versus/core/array_empty_all.h",
+      "src/versus/core/array_new.h"
     ],
     "rebuilt_symbol": "?SampleRootTrack@MotionChunk@@UAEXMAAUFQuat@@AAUFVector@@PAVUSkeletalMeshInstance@@HKK@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/motion_chunk_sample_root_70lob1.obj src/versus/mesh/motion_chunk_sample_root.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/motion_chunk_70lx.obj src/versus/mesh/motion_chunk.cpp",
     "identification": "Vtable slot 2 of the analog animation track set: finds the key at or before a time and interpolates the root rotation and position; its helper unpacks a rotation of four 16-bit fractions. Class, method and member names are descriptive (invented)",
     "link_bindings": {
       "__real@00000000": {
@@ -2731,7 +2743,7 @@
         "va": 281086728,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?Unpack@FPackedQuat@@QBE?AUFQuat@@XZ": {
+      "?Unpack@FCompressedQuatKey@@QBE?AUFQuat@@XZ": {
         "va": 278675936,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -2754,13 +2766,27 @@
     },
     "ltcg_link": {
       "roots": [
-        "?SampleRootTrack@MotionChunk@@UAEXMAAUFQuat@@AAUFVector@@PAVUSkeletalMeshInstance@@HKK@Z"
+        "?Driver_MotionChunk@@YAXPAUMotionChunk@@@Z"
       ],
       "stubs": [
-        "__CIacos"
+        "??2@YAPAXI@Z",
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?IsReady@MotionChunk@@UAEKXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "__CIacos",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__ftol2",
+        "__imp__floor",
+        "__purecall"
       ],
-      "rebuilt_offset": 1296,
-      "rebuilt_address": 268439824,
+      "rebuilt_offset": 1600,
+      "rebuilt_address": 268440128,
       "fields": [
         [
           39,
@@ -2780,17 +2806,17 @@
         [
           473,
           "rel32",
-          "?Unpack@FPackedQuat@@QBE?AUFQuat@@XZ"
+          "?Unpack@FCompressedQuatKey@@QBE?AUFQuat@@XZ"
         ],
         [
           528,
           "rel32",
-          "?Unpack@FPackedQuat@@QBE?AUFQuat@@XZ"
+          "?Unpack@FCompressedQuatKey@@QBE?AUFQuat@@XZ"
         ],
         [
           540,
           "rel32",
-          "?Unpack@FPackedQuat@@QBE?AUFQuat@@XZ"
+          "?Unpack@FCompressedQuatKey@@QBE?AUFQuat@@XZ"
         ],
         [
           557,
@@ -2914,13 +2940,13 @@
         ]
       ],
       "symbols": {
-        "__real@00000000": 268443676,
-        "__real@38d1b717": 268443672,
-        "?Unpack@FPackedQuat@@QBE?AUFQuat@@XZ": 268439552,
-        "?AlignFQuatWith@@YAXAAUFQuat@@ABU1@@Z": 268439648,
-        "?SlerpQuat@@YAXABUFQuat@@0AAU1@M@Z": 268441184,
-        "__real@3d000000": 268443648,
-        "__real@38000100": 268443660
+        "__real@00000000": 268447872,
+        "__real@38d1b717": 268447868,
+        "?Unpack@FCompressedQuatKey@@QBE?AUFQuat@@XZ": 268443984,
+        "?AlignFQuatWith@@YAXAAUFQuat@@ABU1@@Z": 268444080,
+        "?SlerpQuat@@YAXABUFQuat@@0AAU1@M@Z": 268446480,
+        "__real@3d000000": 268447840,
+        "__real@38000100": 268447852
       },
       "constants": {
         "__real@00000000": 4,
@@ -2937,13 +2963,13 @@
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
-        "/GL",
-        "/Ob1"
+        "/GX",
+        "/GL"
       ]
     },
     "match": {
       "bytes_sha256": "630858fcf4f90ac59e6b08efe4c61245f57345a7903a23aa5a3e93d18a2cc3ec",
-      "inputs_sha256": "3d5c630cee2a0f144ea8a23f788fb67e581d35a1990e3a9eb71c07d73734dfde"
+      "inputs_sha256": "5bb6278ecad8414ea0cb70fd3c2d4d4d2991c38da329048f1cd4433bc4ba958a"
     }
   },
   {
@@ -2951,13 +2977,13 @@
     "offset": 733808,
     "size": 1264,
     "inputs": [
-      "src/versus/mesh/motion_chunk_sample_track.cpp",
+      "src/versus/mesh/motion_chunk.cpp",
+      "src/versus/mesh/mesh_animation_data.h",
+      "src/versus/core/containers.h",
       "src/versus/build.h",
       "src/unreal_types.h",
-      "src/versus/math/core_math.h",
-      "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
-      "src/versus/mesh/mesh_animation_data.h",
+      "src/versus/math/core_math.h",
       "src/versus/mesh/animation_keys.h",
       "src/versus/mesh/skeletal_mesh_records.h",
       "src/versus/core/name.h",
@@ -2965,11 +2991,23 @@
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/versus/core/output_device.h"
+      "src/versus/core/output_device.h",
+      "src/versus/math/app_floor.h",
+      "src/versus/math/core_math_functions.h",
+      "src/versus/math/min_max.h",
+      "src/versus/core/array_construct.h",
+      "src/versus/core/array_free.h",
+      "src/versus/core/array_destroy.h",
+      "src/versus/core/array_remove.h",
+      "src/versus/core/array_assign_plain.h",
+      "src/versus/core/array_clear.h",
+      "src/versus/core/array_copy_plain.h",
+      "src/versus/core/array_empty_all.h",
+      "src/versus/core/array_new.h"
     ],
     "rebuilt_symbol": "?SampleTrack@MotionChunk@@UAEXHMAAUFQuat@@AAUFVector@@PAVUSkeletalMeshInstance@@HKK@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/motion_chunk_sample_track_70l.obj src/versus/mesh/motion_chunk_sample_track.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/motion_chunk_70lx.obj src/versus/mesh/motion_chunk.cpp",
     "identification": "MotionChunk::SampleTrack, vtable slot 1 of the class whose slot 2 (0xb2d20) is recorded as SampleRootTrack: rotation and position of one bone between two keys. FindKey, Min and the parameter names of the last two flags are invented; the class and method names follow the recorded root version.",
     "link_bindings": {
       "__real@00000000": {
@@ -2980,7 +3018,7 @@
         "va": 281086728,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?Unpack@FPackedQuat@@QBE?AUFQuat@@XZ": {
+      "?Unpack@FCompressedQuatKey@@QBE?AUFQuat@@XZ": {
         "va": 278675936,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -3003,13 +3041,27 @@
     },
     "ltcg_link": {
       "roots": [
-        "?SampleTrack@MotionChunk@@UAEXHMAAUFQuat@@AAUFVector@@PAVUSkeletalMeshInstance@@HKK@Z"
+        "?Driver_MotionChunk@@YAXPAUMotionChunk@@@Z"
       ],
       "stubs": [
-        "__CIacos"
+        "??2@YAPAXI@Z",
+        "??3@YAXPAX@Z",
+        "?Add@FArray@@QAEHHH@Z",
+        "?Empty@FArray@@QAEXHH@Z",
+        "?Escape@@YAXPAX@Z",
+        "?GMalloc@@3PAVFMalloc@@A",
+        "?IsReady@MotionChunk@@UAEKXZ",
+        "?Remove@FArray@@QAEXHHH@Z",
+        "?appMemcpy@@YAPAXPAXPBXH@Z",
+        "__CIacos",
+        "___CxxFrameHandler",
+        "__except_list",
+        "__ftol2",
+        "__imp__floor",
+        "__purecall"
       ],
-      "rebuilt_offset": 1296,
-      "rebuilt_address": 268439824,
+      "rebuilt_offset": 2960,
+      "rebuilt_address": 268441488,
       "fields": [
         [
           54,
@@ -3029,12 +3081,12 @@
         [
           510,
           "rel32",
-          "?Unpack@FPackedQuat@@QBE?AUFQuat@@XZ"
+          "?Unpack@FCompressedQuatKey@@QBE?AUFQuat@@XZ"
         ],
         [
           522,
           "rel32",
-          "?Unpack@FPackedQuat@@QBE?AUFQuat@@XZ"
+          "?Unpack@FCompressedQuatKey@@QBE?AUFQuat@@XZ"
         ],
         [
           543,
@@ -3143,13 +3195,13 @@
         ]
       ],
       "symbols": {
-        "__real@00000000": 268443676,
-        "__real@38d1b717": 268443672,
-        "?Unpack@FPackedQuat@@QBE?AUFQuat@@XZ": 268439552,
-        "?AlignFQuatWith@@YAXAAUFQuat@@ABU1@@Z": 268439648,
-        "?SlerpQuat@@YAXABUFQuat@@0AAU1@M@Z": 268441088,
-        "__real@3d000000": 268443648,
-        "__real@38000100": 268443660
+        "__real@00000000": 268447872,
+        "__real@38d1b717": 268447868,
+        "?Unpack@FCompressedQuatKey@@QBE?AUFQuat@@XZ": 268443984,
+        "?AlignFQuatWith@@YAXAAUFQuat@@ABU1@@Z": 268444080,
+        "?SlerpQuat@@YAXABUFQuat@@0AAU1@M@Z": 268446480,
+        "__real@3d000000": 268447840,
+        "__real@38000100": 268447852
       },
       "constants": {
         "__real@00000000": 4,
@@ -3166,12 +3218,13 @@
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
         "/O2",
+        "/GX",
         "/GL"
       ]
     },
     "match": {
       "bytes_sha256": "904f445c8a63914dcac21f8cb5e61bc06eaedcca2b50a75c780a901b95a4566f",
-      "inputs_sha256": "a4215fdb7a2b41fdcb75913b212195831abcfb9fc5d955f3530e2f1da726c3d0"
+      "inputs_sha256": "c5431c03ceb52f1cfc1b45e54d3238bd2567481c51915b7c3e6c08b36692a331"
     }
   },
   {
@@ -3179,50 +3232,56 @@
     "offset": 735072,
     "size": 159,
     "inputs": [
-      "src/versus/mesh/motion_chunk_keys.cpp",
+      "src/versus/mesh/motion_chunk.cpp",
+      "src/versus/mesh/mesh_animation_data.h",
+      "src/versus/core/containers.h",
       "src/versus/build.h",
-      "src/versus/mesh/mesh_animation.h",
-      "src/versus/core/name.h",
       "src/unreal_types.h",
+      "src/versus/core/memory_allocator.h",
+      "src/versus/math/core_math.h",
+      "src/versus/mesh/animation_keys.h",
+      "src/versus/mesh/skeletal_mesh_records.h",
+      "src/versus/core/name.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/object/object_unmerged.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/math/core_math.h",
-      "src/versus/mesh/animation_sequence.h",
-      "src/versus/static_mesh/static_mesh_arrays.h",
-      "src/versus/core/array_storage.h",
-      "src/versus/core/memory_allocator.h",
-      "src/versus/core/containers.h",
+      "src/versus/math/app_floor.h",
+      "src/versus/math/core_math_functions.h",
+      "src/versus/math/min_max.h",
+      "src/versus/core/array_construct.h",
       "src/versus/core/array_free.h",
       "src/versus/core/array_destroy.h",
-      "src/versus/mesh/mesh_animation_data.h",
-      "src/versus/mesh/animation_keys.h",
-      "src/versus/mesh/skeletal_mesh_records.h"
+      "src/versus/core/array_remove.h",
+      "src/versus/core/array_assign_plain.h",
+      "src/versus/core/array_clear.h",
+      "src/versus/core/array_copy_plain.h",
+      "src/versus/core/array_empty_all.h",
+      "src/versus/core/array_new.h"
     ],
     "rebuilt_symbol": "?GetOrientationKey@MotionChunk@@UAEXHHAAUFQuat@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_motion_chunk_get_track_orientation.obj src/versus/mesh/motion_chunk_keys.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/motion_chunk_70x.obj src/versus/mesh/motion_chunk.cpp",
     "identification": "MotionChunk vtable slot 4 at retail 0x10c049e4, whose deleting destructor calls the independently matched MotionChunk destructor. USkeletalMeshInstance::GetFrame passes the mapped track and key zero or -1 when tweening. The function indexes the 40-byte AnalogTrack, converts a negative key index to its final key and scales four signed quaternion key components by 1/32767. The vtable pointer fixes the entry, and RET 0x0c precedes alignment up to the neighboring function. The method spelling is descriptive.",
+    "coff_alignment": 16,
     "link_bindings": {
       "__real@38000100": {
         "va": 281086740,
-        "basis": "Read-only single-precision reciprocal of 32767 for four signed quaternion key components."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "d6fb377a5959863fcf1438de4d7972885b2fe74a1bcf09b3d7a6bd3746f675ea",
-      "inputs_sha256": "ea4c13bba15e132fd4aa090faec8823ff7a0a40449b5fdab96968e678a4d7286"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "d6fb377a5959863fcf1438de4d7972885b2fe74a1bcf09b3d7a6bd3746f675ea",
+      "inputs_sha256": "47bc1cc8da23dae8fe81f3f16442d1e10cd789807d8e76dbe63f4581f3c069be"
     }
   },
   {
@@ -3230,50 +3289,56 @@
     "offset": 735232,
     "size": 133,
     "inputs": [
-      "src/versus/mesh/motion_chunk_keys.cpp",
+      "src/versus/mesh/motion_chunk.cpp",
+      "src/versus/mesh/mesh_animation_data.h",
+      "src/versus/core/containers.h",
       "src/versus/build.h",
-      "src/versus/mesh/mesh_animation.h",
-      "src/versus/core/name.h",
       "src/unreal_types.h",
+      "src/versus/core/memory_allocator.h",
+      "src/versus/math/core_math.h",
+      "src/versus/mesh/animation_keys.h",
+      "src/versus/mesh/skeletal_mesh_records.h",
+      "src/versus/core/name.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/object/object_unmerged.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/math/core_math.h",
-      "src/versus/mesh/animation_sequence.h",
-      "src/versus/static_mesh/static_mesh_arrays.h",
-      "src/versus/core/array_storage.h",
-      "src/versus/core/memory_allocator.h",
-      "src/versus/core/containers.h",
+      "src/versus/math/app_floor.h",
+      "src/versus/math/core_math_functions.h",
+      "src/versus/math/min_max.h",
+      "src/versus/core/array_construct.h",
       "src/versus/core/array_free.h",
       "src/versus/core/array_destroy.h",
-      "src/versus/mesh/mesh_animation_data.h",
-      "src/versus/mesh/animation_keys.h",
-      "src/versus/mesh/skeletal_mesh_records.h"
+      "src/versus/core/array_remove.h",
+      "src/versus/core/array_assign_plain.h",
+      "src/versus/core/array_clear.h",
+      "src/versus/core/array_copy_plain.h",
+      "src/versus/core/array_empty_all.h",
+      "src/versus/core/array_new.h"
     ],
     "rebuilt_symbol": "?GetPositionKey@MotionChunk@@UAEXHHAAUFVector@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /c /Folocal/versus_motion_chunk_get_track_position.obj src/versus/mesh/motion_chunk_keys.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/motion_chunk_70x.obj src/versus/mesh/motion_chunk.cpp",
     "identification": "MotionChunk vtable slot 5 at retail 0x10c049e4, whose deleting destructor calls the independently matched MotionChunk destructor. USkeletalMeshInstance::GetFrame passes the mapped track and key zero or -1 when tweening. The function indexes the 40-byte AnalogTrack, converts a negative key index to its final key and scales three signed position key components by 1/32. The vtable pointer fixes the entry, and RET 0x0c precedes alignment up to the neighboring function. The method spelling is descriptive.",
+    "coff_alignment": 16,
     "link_bindings": {
       "__real@3d000000": {
         "va": 281086744,
-        "basis": "Read-only single-precision reciprocal of 32 for three signed position key components."
+        "basis": "Retail operand at the same position of the complete function."
       }
-    },
-    "coff_alignment": 16,
-    "match": {
-      "bytes_sha256": "f41cd0dc006fb98e5ddb9f2892b778e0a960e6d4c14cf4345eb6804011502213",
-      "inputs_sha256": "769b94a26891bf4916324018b05a384e3020ed6660cb2eb555fdd1ce9ca79c9a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
       "flags": [
-        "/O2"
+        "/O2",
+        "/GX"
       ],
       "basis": "evidence/versus-vc70-switches.md"
+    },
+    "match": {
+      "bytes_sha256": "f41cd0dc006fb98e5ddb9f2892b778e0a960e6d4c14cf4345eb6804011502213",
+      "inputs_sha256": "3310743920b2ec44fdccd483f80559fbe6bbe0d86adc2ccdfec53b340239cb4f"
     }
   },
   {
@@ -8192,7 +8257,7 @@
     },
     "match": {
       "bytes_sha256": "d15d474b7e60b1485d4057ba1eafa0f7376f6bb9dde30ebc1bdafde83a9965ca",
-      "inputs_sha256": "4955896ae745c501900be98fdfe497da6a0301a4d44319bc545944d95fce0111"
+      "inputs_sha256": "9089b09d70c4efd33c7141e7eb3f51436e7e627dd868321c9c5f48f3fd634486"
     }
   },
   {
@@ -14537,7 +14602,7 @@
     },
     "match": {
       "bytes_sha256": "7e6464796800424c16c8c4754adca747cf7ec4d5909e3822a9c9075cb267edc8",
-      "inputs_sha256": "a2187f4758c6415018a9f3cbce4f17d68e58131cc7a3014a2b390ac7baf58048"
+      "inputs_sha256": "a6157a30e8932cef8288e6907bfbf89c5bde7df634c5b08a42d5aabd452cd715"
     }
   },
   {
@@ -16745,7 +16810,7 @@
     },
     "match": {
       "bytes_sha256": "ccfa718b8bf2223b18074b089df91318dd15b64ad6d2e7ff25bc296c3eb2db5a",
-      "inputs_sha256": "bc020597f8ca1955079d1e3423c95f2aba6c7afe1f23978759475017813d924d"
+      "inputs_sha256": "56c974e6d41e3214fd867b19de68d0b2344995c0b79c24782f0c5a56fa5153e2"
     }
   }
 ]

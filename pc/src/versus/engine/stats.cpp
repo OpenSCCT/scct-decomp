@@ -1,3 +1,5 @@
+// stats.cpp -- FStats: counters and their moving averages
+
 #include "../build.h"
 #include "stats_arrays.h"
 #include "../core/name.h"

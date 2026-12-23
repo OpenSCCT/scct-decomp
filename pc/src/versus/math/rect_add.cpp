@@ -7,7 +7,7 @@ __declspec(noinline) FRect FRect::operator+(const FRect &R) const
     return FRect(Min + R.Min, Max + R.Max);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_1f3e0(FRect *Rects)
 {
     Rects[0] = Rects[1] + Rects[2];

@@ -1,7 +1,7 @@
 // name_from_text_link.cpp -- FName's constructor from text, linked in as context
 //
-// Never a unit of its own: the body follows the unit versus-vd-1ff70, so that the link gives it
-// the convention it has in retail (this in EBX, the text in EAX).
+// Never a unit of its own: the body follows the unit versus-vd-1ff70, so that the link gives it the
+// convention it has in retail.
 #include "../game/mission/player_profile_keyboard.h"
 #include "memory_allocator.h"
 #include "name_table.h"

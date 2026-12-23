@@ -4,6 +4,7 @@
 // sounds (0xe51f0). Both keep a frame pointer and spill this.
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "sound.h"
 
 // Visits every live sound. Its destructor hands the class name, the number of objects and the last
 // index to a log call that is empty in this build. The method name is invented.
@@ -14,11 +15,6 @@ public:
 
     TArray<UObject *> *Objects;
     INT                Index;
-};
-
-class USound : public UObject {
-public:
-    virtual void PostLoad();
 };
 
 // FSoundIterator::~FSoundIterator

@@ -46,7 +46,7 @@ void FSharedTable::Exit()
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *Value);
 void Driver_Create(INT Count)
 {

@@ -1,3 +1,5 @@
+// static_short_string.c -- an empty string in static memory
+
 #include "../../static_short_string_cleanup.h"
 #include "global_context.h"
 

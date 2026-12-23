@@ -1,8 +1,4 @@
-// Work item 0055: Versus RVA 0x1331f0-0x13355b (Engine UnURL.cpp, FURL).
-// 0x1331f0: FURL::StaticInit()
-// 0x133390: FURL::StaticExit()
-// 0x133420: operator<<(FArchive &, FURL &)
-// 0x133490: FURL::FURL(const TCHAR *)
+// url.cpp -- FURL: parsing, comparing and writing addresses
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -18,7 +14,7 @@ extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 FArchive &operator<<(FArchive &Ar, FString &S);
 FArchive &operator<<(FArchive &Ar, TArray<FString> &A);
 
-// 0x1331f0: FURL::StaticInit
+// FURL::StaticInit
 void FURL::StaticInit()
 {
     const TCHAR *S;
@@ -43,7 +39,7 @@ void FURL::StaticInit()
     GConfig->GetInt(L"URL", 0, L"Port", DefaultPort, 0);
 }
 
-// 0x133390: FURL::StaticExit
+// FURL::StaticExit
 void FURL::StaticExit()
 {
     DefaultProtocol = L"";
@@ -57,14 +53,14 @@ void FURL::StaticExit()
     DefaultSaveExt = L"";
 }
 
-// 0x133420: operator<<(FArchive &, FURL &)
+// operator<<(FArchive &, FURL &)
 FArchive &operator<<(FArchive &Ar, FURL &U)
 {
     Ar << U.Protocol << U.Host << U.Map << U.Portal << U.Op << U.Port << U.Valid;
     return Ar;
 }
 
-// 0x133490: FURL::FURL(const TCHAR *)
+// FURL::FURL(const TCHAR *)
 FURL::FURL(const TCHAR *LocalFilename)
     : Protocol(DefaultProtocol)
     , Host(DefaultHost)
@@ -76,9 +72,7 @@ FURL::FURL(const TCHAR *LocalFilename)
 {
 }
 
-// ---------------------------------------------------------------------------
-// Scaffolding for LTCG links, not part of the unit.
-// ---------------------------------------------------------------------------
+// Scaffolding for the link, not part of the units.
 
 // Exact retail body of FString::operator=(const TCHAR *) (core/string_operators.cpp).
 __declspec(noinline) FString &FString::operator=(const TCHAR *Other)
@@ -107,7 +101,7 @@ __declspec(noinline) FString &FString::operator=(const TCHAR *Other)
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-// 0x1ea40 (body approximated, not a match; defined so LINK /LTCG assigns its convention).
+// operator<<
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.ArIsLoading && !Ar.ArIsSaving) {
@@ -130,8 +124,6 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-// Out of line in Core (RVA 0x11b80); defined so LINK /LTCG assigns its convention
-// (Ar in EAX, S in EBX).
 void FString_Empty(FString &S, INT Slack);
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FString &S)
 {

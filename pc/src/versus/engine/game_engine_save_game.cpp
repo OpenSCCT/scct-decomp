@@ -40,5 +40,5 @@ void UGameEngine::SaveGame(INT Position)
     GCache.Flush();
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_SaveGame(UGameEngine *Engine) { Engine->UGameEngine::SaveGame(1); }

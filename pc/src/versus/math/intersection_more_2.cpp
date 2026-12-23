@@ -1,11 +1,10 @@
-// RVA 0x51dc0: plane vs. eight box corners. Returns 1 when the corners lie on
-// both sides of the plane, 0 when they are all on one side.
-// Names are neutral guesses (FPlane/FVector layout from Unreal Engine 2).
-// Compiled with VC7.0 /GL and linked /LTCG (this in ECX, corners in EDX).
+// intersection_more_2.cpp -- FPlane::StraddlesBox_51dc0
+// Both sides of the plane, 0 when they are all on one side.
+// Earlier notes cite Unreal Engine 2.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "core_math.h"
-
 
 UBOOL FPlane::StraddlesBox_51dc0(const FVector *Corners) const
 {
@@ -32,7 +31,7 @@ UBOOL FPlane::StraddlesBox_51dc0(const FVector *Corners) const
     return 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_51dc0(const FPlane *Plane, const FVector *Corners, UBOOL *Out)
 {
     *Out = Plane->StraddlesBox_51dc0(Corners);

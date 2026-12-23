@@ -1,8 +1,6 @@
-/* Work item w3 0073: two TArray<T>::~TArray / TArray<T>::Remove pairs and their element
-   destructors (Unreal Engine 2 UnTemplate.h shapes), LTCG copies (this on the stack,
-   Remove's Index in EDI). FArray::Remove is the published remove_array (0x119c0).
-   The element types have no recovered names: Element_a8c70, Element_a8d90, Inner_c0e20
-   and Pair_a8df0 are neutral. */
+// model_array_destructors_arrays.cpp -- TArray<FBspSection>::~TArray<FBspSection>, TArray<FLightMapTexture>::~TArray<FLightMapTexture>
+//
+// Earlier notes cite Unreal Engine 2, UnTemplate.h.
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -19,7 +17,7 @@ template<class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Cou
     FArray::Remove(Index, Count, sizeof(T));
 }
 
-/* Versus array without a capacity field (published at 0xf2c0 for BYTE). */
+// Versus array without a capacity field.
 class FSimpleArray
 {
 public:
@@ -32,48 +30,45 @@ public:
     ~TSimpleArray();
 };
 
-/* 0x1ef20 is the published TArray<UObject*>::~TArray (ordinary thiscall copy). */
+struct FBspVertexArray { INT Fields[4]; ~FBspVertexArray(); };
 
-/* 0xc0e20: an LTCG array destructor (this on the stack); element type unknown. */
-struct Inner_c0e20 { INT Fields[4]; ~Inner_c0e20(); };
-
-struct Element_a8c70
+struct FBspSection
 {
-    INT Field0;
-    TArray<Inner_c0e20> Items;      /* +0x04 */
+    INT unk_0;
+    TArray<FBspVertexArray> Items;      /* +0x04 */
     INT Fields10[8];                /* +0x10 */
     TSimpleArray<BYTE> Bytes;       /* +0x30 */
 };
 
-struct Pair_a8df0
+struct FLightMapMip
 {
     INT Fields[6];
-    ~Pair_a8df0();
+    ~FLightMapMip();
 };
 
-struct Element_a8d90
+struct FLightMapTexture
 {
     INT Fields0[2];
     TArray<UObject *> Objects;      /* +0x08 */
-    INT Field14;
-    Pair_a8df0 Pairs[2];            /* +0x18 */
+    INT unk_14;
+    FLightMapMip Pairs[2];            /* +0x18 */
     INT Fields48[10];
 };
 
-template class TArray<Element_a8c70>;
-template class TArray<Element_a8d90>;
+template class TArray<FBspSection>;
+template class TArray<FLightMapTexture>;
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
-void Driver_a8bb0(TArray<Element_a8c70> *A, TArray<Element_a8c70> *B)
+void Driver_a8bb0(TArray<FBspSection> *A, TArray<FBspSection> *B)
 {
     Escape(&GMalloc);
-    A->~TArray<Element_a8c70>();
-    B->~TArray<Element_a8c70>();
+    A->~TArray<FBspSection>();
+    B->~TArray<FBspSection>();
 }
-void Driver_a8cd0(TArray<Element_a8d90> *A, TArray<Element_a8d90> *B)
+void Driver_a8cd0(TArray<FLightMapTexture> *A, TArray<FLightMapTexture> *B)
 {
     Escape(&GMalloc);
-    A->~TArray<Element_a8d90>();
-    B->~TArray<Element_a8d90>();
+    A->~TArray<FLightMapTexture>();
+    B->~TArray<FLightMapTexture>();
 }

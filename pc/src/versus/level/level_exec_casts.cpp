@@ -13,13 +13,13 @@
 
 DECLARE_CAST_TARGET(UProperty)
 DECLARE_CAST_TARGET(UFunction)
-DECLARE_CAST_TARGET(UnnamedProperty_10cc8958)
+DECLARE_CAST_TARGET(UObjectProperty)
 
 template UProperty *Cast<UProperty>(UObject *Src);
-template UnnamedProperty_10cc8958 *Cast<UnnamedProperty_10cc8958>(UObject *Src);
+template UObjectProperty *Cast<UObjectProperty>(UObject *Src);
 template UFunction *Cast<UFunction>(UObject *Src);
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_Casts(UObject **Objects)
 {
@@ -29,6 +29,6 @@ void Driver_Casts(UObject **Objects)
     Escape(Cast<T>(Objects[2]));  \
     Escape(Cast<T>(Objects[3]));
     USE_CAST(UProperty)
-    USE_CAST(UnnamedProperty_10cc8958)
+    USE_CAST(UObjectProperty)
     USE_CAST(UFunction)
 }

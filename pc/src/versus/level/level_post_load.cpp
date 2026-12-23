@@ -20,7 +20,7 @@ void ULevel::PostLoad()
     unk_39e8 = (BYTE *)Actors(0) + 0x480;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_f56d0(ULevel *Level)
 {

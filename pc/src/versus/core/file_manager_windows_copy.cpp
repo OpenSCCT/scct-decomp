@@ -1,11 +1,14 @@
+// file_manager_windows_copy.cpp -- FFileManagerWindows::FileSize, FFileManagerWindows::Copy,
+// FFileManagerWindows::Delete and more
+
 #include "../lib/unicows/thunks.h"
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "windows_file_manager.h"
 
-// Work item 0042: FFileManagerWindows (UnFile / FFileManagerWindows.h), RVA 0xa170-0xa4a9.
-// Bodies follow the Unreal Engine 2 FFileManagerWindows; the Win32 wide calls go through
-// the unicows-style dispatch slots (see lib/unicows/windows_dispatch.c).
+// FFileManagerWindows (UnFile / FFileManagerWindows.h), Bodies follow the Unreal Engine 2
+// FFileManagerWindows; the Win32 wide calls go through the unicows-style dispatch slots (see
+// lib/unicows/windows_dispatch.c).
 
 #define NULL 0
 #define GENERIC_READ 0x80000000
@@ -28,8 +31,6 @@ __declspec(dllimport) BOOL __stdcall CopyFileA(const ANSICHAR *, const ANSICHAR 
 void *__cdecl _alloca(unsigned int);
 }
 
-// Dispatch slots for the wide Win32 entry points.
-
 // The Versus build is Unicode-only, so the ANSI half of TCHAR_CALL_OS is dead code,
 // but its appAlloca still forces the frame-pointer epilogue.
 #define GUnicodeOS 1
@@ -41,7 +42,7 @@ ANSICHAR *winToANSI(ANSICHAR *ACh, const TCHAR *InUCh, INT Count);
 class FOutputDevice;
 class FCopyProgress;
 
-// RVA 0xa320
+// FFileManagerWindows::FileSize
 INT FFileManagerWindows::FileSize(const TCHAR *Filename)
 {
     HANDLE Handle = TCHAR_CALL_OS(
@@ -54,7 +55,7 @@ INT FFileManagerWindows::FileSize(const TCHAR *Filename)
     return Result;
 }
 
-// RVA 0xa370
+// FFileManagerWindows::Copy
 DWORD FFileManagerWindows::Copy(const TCHAR *Dest, const TCHAR *Src, UBOOL Replace, UBOOL EvenIfReadOnly, UBOOL Attributes, UBOOL Unknown, FCopyProgress *Progress)
 {
     if (EvenIfReadOnly)
@@ -74,7 +75,7 @@ DWORD FFileManagerWindows::Copy(const TCHAR *Dest, const TCHAR *Src, UBOOL Repla
     return Result;
 }
 
-// RVA 0xa400
+// FFileManagerWindows::Delete
 UBOOL FFileManagerWindows::Delete(const TCHAR *Filename, UBOOL RequireExists, UBOOL EvenReadOnly)
 {
     if (EvenReadOnly)
@@ -88,7 +89,7 @@ UBOOL FFileManagerWindows::Delete(const TCHAR *Filename, UBOOL RequireExists, UB
     return Result != 0;
 }
 
-// RVA 0xa470
+// FFileManagerWindows::Move
 UBOOL FFileManagerWindows::Move(const TCHAR *Dest, const TCHAR *Src, UBOOL Replace, UBOOL EvenReadOnly, UBOOL Attributes)
 {
     Delete(Dest, 0, EvenReadOnly);
@@ -99,8 +100,3 @@ UBOOL FFileManagerWindows::Move(const TCHAR *Dest, const TCHAR *Src, UBOOL Repla
     }
     return Result != 0;
 }
-
-// RVA 0xa170 FFileManagerWindows::CreateFileReader and RVA 0xa230 CreateFileWriter are not
-// written yet: they call the FArchiveFileReader/Writer and buffered-archive constructors
-// (0x9640, 0x9be0, 0x9970, 0x9ee0) with link-time custom register conventions (this in eax
-// or esi, arguments in ebx/edx/edi), which a standalone compile cannot reproduce.

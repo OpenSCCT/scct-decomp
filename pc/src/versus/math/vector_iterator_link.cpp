@@ -1,10 +1,9 @@
 // vector_iterator_link.cpp -- the array constructor helper as retail keeps it
 //
-// The compiler emits one copy of its array constructor helper (0x4bf0) per object, and the link
-// uses the first. Retail functions call that copy where a copy from an ordinary object would go
-// inline, so the first retail object was compiled without automatic inlining. This file stands in
-// for that object. math/vector_iterator_users.cpp holds the helper to its ordinary convention.
-// Never a unit.
+// The compiler emits one copy of its array constructor helper per object, and the link uses the
+// first. Retail functions call that copy where a copy from an ordinary object would go inline, so
+// the first retail object was compiled without automatic inlining. This file stands in for that
+// object. math/vector_iterator_users.cpp holds the helper to its ordinary convention. Never a unit.
 
 struct FIteratorElement {
     int First;

@@ -46,7 +46,8 @@ void ULevel::ServerTickClients(FLOAT DeltaTime)
         ServerTickClient(*ConnectionPtr, DeltaTime);
 }
 
-// Closes the gaps that null and deleted actors left in a list from Out on, 0x11aa20. Name invented.
+// CompactActorList: closes the gaps that null and deleted actors left in a list from Out on. Name
+// invented.
 UBOOL CompactActorList(TArray<AActor *> &List, INT Out)
 {
     for (INT i = Out; i < List.Num(); i++) {
@@ -123,7 +124,7 @@ void ULevel::CleanupDestroyed(UBOOL bForce)
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_130cc0_callees(ULevel *Level, ULevel *Other)
 {
     Level->CleanupDestroyed(Level->IsPaused());

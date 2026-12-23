@@ -9,7 +9,7 @@ void FMemMark::Pop()
     Mem->Top = Top;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_Pop(FMemMark *Marks)
 {
     Marks[0].Pop();

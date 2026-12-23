@@ -136,18 +136,6 @@ __declspec(noinline) INT ExtractNumberMarker_11960(TCHAR *Str)
     return Result;
 }
 
-template<class T> class TShrinkArray : public TArray<T>
-{
-public:
-    void Shrink()
-    {
-        if (this->ArrayMax != this->ArrayNum) {
-            this->ArrayMax = this->ArrayNum;
-            this->Data = GMalloc->Realloc(this->Data, this->ArrayMax * sizeof(T), L"FArray");
-        }
-    }
-};
-
 // Retail walks a linked list of objects reachable from the viewport's actor.
 struct FUnnamedNode_fd0c0
 {
@@ -171,34 +159,9 @@ public:
 #include "input_alias.h"
 #include "../core/exec.h"
 #include "../object/subsystem_construct.h"
-
-struct FInputCommand;                   // compiled command (opaque here)
-
-class UInput : public USubsystem, public FExec
-{
-public:
-    virtual void Init(UViewport *InViewport);   // slot 23
-    virtual void VSlot24(); virtual void VSlot25(); virtual void VSlot26(); virtual void VSlot27();
-    virtual void ResetInput();                  // slot 28
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-    FInputAlias Aliases[20];                                // +0x2c
-    FString Bindings[255];                                  // +0x16c, one per key
-    UViewport *Viewport;                                    // +0xd60
-    UObject *InputKeys;                                     // +0xd64, a UEnum
-    char unk_d68[0xe74 - 0xd68];
-    TShrinkArray<FInputCommand *> CompiledBindings[255];    // +0xe74
-    TShrinkArray<FInputCommand *> CompiledAliases[20];      // +0x1a68
-    UBOOL AliasesCompiled;                                  // +0x1b58
-
-    UInput() {}
-    UBOOL FindAliasIndex(FName Name, INT *Index);
-    void Serialize(FArchive &Ar);
-    UBOOL FindAlias(const TCHAR *Str, INT *Index);
-    void BuildKeyMaps();                                    // retail 0x109fd0c0
-    void CompileAliases();                                  // retail 0x109fd2f0
-    void CompileBindings();                                 // retail 0x109fd3b0
-    void CompileCommand(const TCHAR *Text, TShrinkArray<FInputCommand *> &Out, UBOOL IsBinding);  // retail 0x109fd500
-};
+#include "input.h"
+#include "../core/array_shrink.h"
+#include "../core/array_shrink_items.h"
 
 // RVA 0xfe0c0
 UBOOL UInput::FindAliasIndex(FName Name, INT *Index)
@@ -218,7 +181,7 @@ UBOOL UInput::FindAliasIndex(FName Name, INT *Index)
 void UInput::Serialize(FArchive &Ar)
 {
     USubsystem::Serialize(Ar);
-    Ar << InputKeys;
+    Ar << *(UObject **)&InputKeys;
 }
 
 // RVA 0xfe020 (LTCG: this on the stack, ret 0xc)
@@ -286,7 +249,7 @@ void AddKeyMapEntry(FUnnamedNode_fd0c0 *Node);    // stands in for retail 0x109f
 
 // Retail 0x109fd0c0 (LTCG, this on the stack); simplified, defined only for
 // its link convention.
-__declspec(noinline) void UInput::BuildKeyMaps()
+__declspec(noinline) void UInput::GetButtonAndAxisOffsets()
 {
     if (!GUnnamedMap_c92400)
         GUnnamedMap_c92400 = (TMap<FName, INT> *)GMalloc->Malloc(sizeof(TMap<FName, INT>), L"FArray");
@@ -298,26 +261,26 @@ __declspec(noinline) void UInput::BuildKeyMaps()
 }
 
 // Retail 0x109fd2f0 (LTCG, this on the stack).
-__declspec(noinline) void UInput::CompileAliases()
+__declspec(noinline) void UInput::OptimizeAliases()
 {
-    if (AliasesCompiled)
+    if (bAliasesCompiled)
         return;
     for (INT i = 0; i < 20; i++) {
         if (Aliases[i].Alias != 0) {
-            CompileCommand(*Aliases[i].Command, CompiledAliases[i], 0);
+            CompileCommand(*Aliases[i].Command, &CompiledAliases[i], 0);
             Aliases[i].Command.Empty();
             CompiledAliases[i].Shrink();
         }
     }
-    AliasesCompiled = 1;
+    bAliasesCompiled = 1;
 }
 
 // Retail 0x109fd3b0 (LTCG, this in EBX).
-__declspec(noinline) void UInput::CompileBindings()
+__declspec(noinline) void UInput::OptimizeBindings()
 {
     for (INT i = 0; i < 255; i++) {
         if (Bindings[i].Len()) {
-            CompileCommand(*Bindings[i], CompiledBindings[i], 1);
+            CompileCommand(*Bindings[i], &CompiledBindings[i], 1);
             CompiledBindings[i].Shrink();
         }
     }
@@ -329,13 +292,13 @@ void UInput::Init(UViewport *InViewport)
     Viewport = InViewport;
     if (InViewport && InViewport->Actor) {
         if (!UInput_KeyMapsBuilt) {
-            BuildKeyMaps();
+            GetButtonAndAxisOffsets();
             UInput_KeyMapsBuilt = 1;
         }
         ResetInput();
-        if (!AliasesCompiled)
-            CompileAliases();
-        CompileBindings();
+        if (!bAliasesCompiled)
+            OptimizeAliases();
+        OptimizeBindings();
     }
 }
 
@@ -357,10 +320,11 @@ void Driver_fe120(INT *Out, FName A, FName B)
     Out[1] = UnnamedLookupB_fe140(B);
 }
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
+class UDriverInput : public UInput {};    // its table of virtual functions names Init
 void Driver_fe160(void *Mem, UViewport *V)
 {
     Escape(&UInput_KeyMapsBuilt); Escape(&GUnnamedMap_c92400); Escape(&GUnnamedMap_c92404); Escape(&GMalloc);
-    UInput *Input = new(Mem) UInput;
+    UInput *Input = new(Mem) UDriverInput;
     Escape(Input);
     Input->Init(V);
 }

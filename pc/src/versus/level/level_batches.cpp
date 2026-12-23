@@ -63,7 +63,7 @@ void ULevel::InitRenderData()
     bRenderDataReady = 1;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_LevelBatches(ULevel *Level, ULevel *Other)
 {

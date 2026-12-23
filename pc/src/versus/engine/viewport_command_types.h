@@ -36,6 +36,7 @@ template <class T> inline T Min(const T A, const T B) { return (A < B) ? A : B; 
 #include "url.h"
 #include "../net/network_notify.h"
 #include "interactions.h"
+#include "../input/input.h"
 void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT Align = 8);
 
 class FFileManager;
@@ -152,10 +153,6 @@ public:
 };
 
 class UViewport;
-
-// The object that turns key states into script input.
-class UInput : public UObject, public FExec {
-};
 
 class URenderDevice : public UObject, public FExec {
 public:

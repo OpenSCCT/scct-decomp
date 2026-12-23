@@ -1,47 +1,16 @@
-// Work item 0211: segment / line / sphere geometry helpers (UE2 UnMath style).
-// All three come from an LTCG object (VC7.0 /GL): arguments arrive in
-// registers and the results through ESI / EBX. Names are descriptive guesses;
-// no symbol evidence names these functions.
+// intersection_line_sphere_intersection.cpp -- LineSphereIntersection
+//
+// Segment / line / sphere geometry helpers (UE2 UnMath style).
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "core_math.h"
-
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 inline double appSqrt(double Value) { return sqrt(Value); }
 
-// 0x52b10: closest point to Point on the segment Start-End.
-void ClosestPointOnSegment(FVector &OutClosest, const FVector &Point, const FVector &Start, const FVector &End)
-{
-    FVector StartToPoint = Point - Start;
-    FVector Segment = End - Start;
-    FLOAT Dot = Segment | StartToPoint;
-    if (Dot > 0.f)
-    {
-        FLOAT LengthSquared = Segment.SizeSquared();
-        if (Dot >= LengthSquared)
-            OutClosest = End;
-        else
-            OutClosest = Segment * (Dot / LengthSquared) + Start;
-    }
-    else
-        OutClosest = Start;
-}
-
-// 0x52c20: distance from Point to the line through Origin and LinePoint;
-// the closest point on the line is written to OutClosest.
-FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point, const FVector &LinePoint, const FVector &Origin)
-{
-    FVector Offset = Point - Origin;
-    FVector Line = LinePoint - Origin;
-    FVector Projected = Line * ((Line | Offset) / Line.SizeSquared());
-    OutClosest = Projected + Origin;
-    Offset -= Projected;
-    return Offset.Size();
-}
-
-// 0x52d00: ray / sphere intersection; writes the hit distance along the ray.
+// LineSphereIntersection: ray / sphere intersection; writes the hit distance along the ray.
 UBOOL LineSphereIntersection(const FVector &Origin, const FVector &Center, const FVector &Direction, FLOAT Radius, FLOAT &OutTime)
 {
     FVector Dir = Direction;
@@ -64,8 +33,4 @@ UBOOL LineSphereIntersection(const FVector &Origin, const FVector &Center, const
     return 1;
 }
 
-// Scaffolding for the LTCG link, not part of the unit.
-void Escape(void *);
-void Driver_52b10(FVector *R, const FVector *P, const FVector *A, const FVector *B) { ClosestPointOnSegment(*R, *P, *A, *B); }
-void Driver_52c20(FLOAT *D, const FVector *P, const FVector *A, const FVector *B, FVector *C) { *D = PointDistToLine(*C, *P, *A, *B); }
 void Driver_52d00(UBOOL *R, const FVector *C, const FVector *O, const FVector *D, FLOAT Rad, FLOAT *T) { *R = LineSphereIntersection(*O, *C, *D, Rad, *T); }

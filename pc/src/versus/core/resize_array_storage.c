@@ -1,3 +1,5 @@
+// resize_array_storage.c -- resize_array_r004600
+
 #include "../../campaign_array_resize_abi.h"
 #include "global_context.h"
 

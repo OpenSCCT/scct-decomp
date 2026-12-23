@@ -79,7 +79,7 @@ const TCHAR *ReadToken(const TCHAR *Buffer, TCHAR *String, INT MaxLen, UBOOL Dot
     return Buffer;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_ReadToken(const TCHAR *Buffer, TCHAR *String, INT MaxLen, UBOOL DottedNames)
 {

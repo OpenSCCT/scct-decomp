@@ -1,4 +1,4 @@
-// ulevel_destructor.cpp -- the ULevel destructor and that of the member at 0x39e8
+// ulevel_destructor.cpp -- the ULevel destructor and that of the member
 //
 // The ULevel destructor is the one its class declares in level/level_class_members.h.
 #include "level_class_members.h"

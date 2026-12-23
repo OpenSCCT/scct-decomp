@@ -1,3 +1,5 @@
+// level_queries_2.c -- versus_entry_level_actor, versus_gui_online_available
+
 #include "../script/c_script_frame.h"
 #include "../magma/magma_viewport.h"
 

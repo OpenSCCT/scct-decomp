@@ -1,14 +1,13 @@
-// Work item 0086: Versus RVA 0x14f90-0x1518c.
-// TMap pair constructors and copy helpers for the config cache maps
-// (Unreal Engine 2 UnTemplate.h / FConfigCache.h), from an LTCG object
-// (this on the stack, Other in ECX/EDI, TArray::operator= with this in EAX).
+// config_maps_t_pair_string_file_constructor.cpp -- TPairStringString::TPairStringString,
+// TPairStringSection::TPairStringSection, TPairStringFile::TPairStringFile and more
 // Built with /O2 /Ob1 /Gy /GX: retail never inlines these out-of-line members.
-//   0x14f90 TMap<FString,FString>::TPair::TPair(const TCHAR*, const TCHAR*)
-//   0x14fe0 TMap<FString,FConfigSection>::TPair::TPair(const TCHAR*, const FConfigSection&)
-//   0x15030 TMap<FString,FConfigFile>::TPair::TPair(const TCHAR*, const FConfigFile&)
-//   0x150a0 TMapBase<FString,FString>::TMapBase(const TMapBase&)
-//   0x150f0 TArray<TMap<FString,FString>::TPair>::operator=
-//   0x15140 TMapBase<FString,FConfigSection>::TMapBase(const TMapBase&)
+// TMap<FString,FString>::TPair::TPair(const TCHAR*, const TCHAR*)
+// TMap<FString,FConfigSection>::TPair::TPair(const TCHAR*, const FConfigSection&)
+// TMap<FString,FConfigFile>::TPair::TPair(const TCHAR*, const FConfigFile&)
+// TMapBase<FString,FString>::TMapBase(const TMapBase&)
+// TArray<TMap<FString,FString>::TPair>::operator=
+// TMapBase<FString,FConfigSection>::TMapBase(const TMapBase&)
+// Earlier notes cite Unreal Engine 2, UnTemplate.h, FConfigCache.h.
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -28,18 +27,18 @@ struct TPairStringString
     FString Key;
     FString Value;
     TPairStringString(const TCHAR *InKey, const TCHAR *InValue);
-    TPairStringString(const TPairStringString &Other);   // RVA 0x151f0
-    ~TPairStringString();                                // RVA 0x14e00
+    TPairStringString(const TPairStringString &Other);
+    ~TPairStringString();
 };
 
 // TArray<TMap<FString,FString>::TPair>
 class TPairStringStringArray : public FArray
 {
 public:
-    TPairStringStringArray(const TPairStringStringArray &Other);   // RVA 0x152b0
+    TPairStringStringArray(const TPairStringStringArray &Other);
     ~TPairStringStringArray();
     TPairStringString &operator()(INT i) const { return ((TPairStringString *)Data)[i]; }
-    void Empty(INT Slack);                                         // RVA 0x149f0
+    void Empty(INT Slack);
     TPairStringStringArray &operator=(const TPairStringStringArray &Other);
 };
 
@@ -57,7 +56,7 @@ public:
     INT *Hash;
     INT HashCount;
     TMapBaseStringString(const TMapBaseStringString &Other);
-    void Rehash();                                       // RVA 0x14850
+    void Rehash();
 };
 // TMap<FString,FString>
 class TMapStringString : public TMapBaseStringString
@@ -78,14 +77,14 @@ struct TPairStringSection
     FString Key;
     FConfigSection Value;
     TPairStringSection(const TCHAR *InKey, const FConfigSection &InValue);
-    TPairStringSection(const TPairStringSection &Other); // RVA 0x15250
+    TPairStringSection(const TPairStringSection &Other);
     ~TPairStringSection();
 };
 
 class TPairStringSectionArray : public FArray
 {
 public:
-    TPairStringSectionArray(const TPairStringSectionArray &Other); // RVA 0x15340
+    TPairStringSectionArray(const TPairStringSectionArray &Other);
     ~TPairStringSectionArray();
     TPairStringSection &operator()(INT i) const { return ((TPairStringSection *)Data)[i]; }
 };
@@ -104,7 +103,7 @@ public:
     INT *Hash;
     INT HashCount;
     TMapBaseStringSection(const TMapBaseStringSection &Other);
-    void Rehash();                                       // RVA 0x14a30
+    void Rehash();
 };
 // TMap<FString,FConfigSection>
 class TMapStringSection : public TMapBaseStringSection
@@ -128,32 +127,32 @@ struct TPairStringFile
     TPairStringFile(const TCHAR *InKey, const FConfigFile &InValue);
 };
 
-// RVA 0x14f90
+// TPairStringString::TPairStringString
 TPairStringString::TPairStringString(const TCHAR *InKey, const TCHAR *InValue)
     : Key(InKey), Value(InValue)
 {
 }
 
-// RVA 0x14fe0
+// TPairStringSection::TPairStringSection
 TPairStringSection::TPairStringSection(const TCHAR *InKey, const FConfigSection &InValue)
     : Key(InKey), Value(InValue)
 {
 }
 
-// RVA 0x15030
+// TPairStringFile::TPairStringFile
 TPairStringFile::TPairStringFile(const TCHAR *InKey, const FConfigFile &InValue)
     : Key(InKey), Value(InValue)
 {
 }
 
-// RVA 0x150a0
+// TMapBaseStringString::TMapBaseStringString
 TMapBaseStringString::TMapBaseStringString(const TMapBaseStringString &Other)
     : Pairs(Other.Pairs), Hash(0), HashCount(Other.HashCount)
 {
     Rehash();
 }
 
-// RVA 0x150f0
+// TPairStringStringArray::operator=
 TPairStringStringArray &TPairStringStringArray::operator=(const TPairStringStringArray &Other)
 {
     if (this != &Other)
@@ -165,15 +164,14 @@ TPairStringStringArray &TPairStringStringArray::operator=(const TPairStringStrin
     return *this;
 }
 
-// RVA 0x15140
+// TMapBaseStringSection::TMapBaseStringSection
 TMapBaseStringSection::TMapBaseStringSection(const TMapBaseStringSection &Other)
     : Pairs(Other.Pairs), Hash(0), HashCount(Other.HashCount)
 {
     Rehash();
 }
 
-// Scaffolding for the link, not part of the unit: callees retail compiled into
-// the same LTCG module, given bodies so the linker picks their conventions.
+// Scaffolding for the link, not part of the units.
 TPairStringString::TPairStringString(const TPairStringString &Other)
     : HashNext(Other.HashNext), Key(Other.Key), Value(Other.Value)
 {

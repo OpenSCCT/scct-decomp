@@ -1,3 +1,6 @@
+// file_manager_windows.cpp -- FFileManagerWindows: files and directories through the Windows
+// functions
+
 #include "../lib/unicows/thunks.h"
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -10,20 +13,16 @@
 #include "array_destroy.h"
 #include "array_assign.h"
 
-// Work item 0043 (LTCG retry): Versus RVA 0xa4f0-0xa725.
 // FFileManagerWindows directory helpers (UE2 FFileManagerWindows.h):
-//   0xa4f0 MakeDirectory, 0xa540 DeleteDirectory, 0xa5a0 FindFiles,
-//   0xa6b0 SetDefaultDirectory, 0xa6d0 GetDefaultDirectory.
-// Retail built this unit with /GL and linked with /LTCG. The Win32 calls go
-// through TCHAR_CALL_OS; Versus is Unicode-only, so the ANSI half is dead code,
-// but its appAlloca still forces the EBP frame every function here has.
-// Identification: GetLastError checks against ERROR_ALREADY_EXISTS (0xb7) and
+// MakeDirectory, DeleteDirectory, FindFiles,
+// SetDefaultDirectory, GetDefaultDirectory. The Win32 calls go through TCHAR_CALL_OS; Versus is
+// Unicode-only, so the ANSI half is dead code, but its appAlloca still forces the EBP frame every
+// function here has. Identification: GetLastError checks against ERROR_ALREADY_EXISTS (0xb7) and
 // ERROR_FILE_NOT_FOUND (2), "." / ".." skip and FILE_ATTRIBUTE_DIRECTORY.
 
 #define NULL 0
 #define INVALID_HANDLE_VALUE ((HANDLE)-1)
 #define ERROR_FILE_NOT_FOUND 2
-#define ERROR_ALREADY_EXISTS 183
 #define FILE_ATTRIBUTE_DIRECTORY 0x10
 #define ARRAY_COUNT(a) (sizeof(a) / sizeof((a)[0]))
 
@@ -44,7 +43,6 @@ struct WIN32_FIND_DATAA
 extern "C" {
 __declspec(dllimport) DWORD __stdcall GetLastError();
 __declspec(dllimport) BOOL __stdcall FindClose(HANDLE hFindFile);
-__declspec(dllimport) BOOL __stdcall CreateDirectoryA(const ANSICHAR *, void *);
 __declspec(dllimport) BOOL __stdcall RemoveDirectoryA(const ANSICHAR *);
 __declspec(dllimport) HANDLE __stdcall FindFirstFileA(const ANSICHAR *, WIN32_FIND_DATAA *);
 __declspec(dllimport) BOOL __stdcall FindNextFileA(HANDLE, WIN32_FIND_DATAA *);
@@ -56,7 +54,7 @@ void *__cdecl _alloca(unsigned int);
 }
 #define appStricmp _wcsicmp
 
-// Wide Win32 entry points held in writable data (0x10c74b60...).
+// Wide Win32 entry points held in writable data.
 
 #define GUnicodeOS 1
 INT winGetSizeANSI(const TCHAR *Str);
@@ -64,22 +62,8 @@ ANSICHAR *winToANSI(ANSICHAR *ACh, const TCHAR *InUCh, INT Count);
 #define TCHAR_TO_ANSI(str) winToANSI((ANSICHAR *)_alloca(winGetSizeANSI(str)), str, winGetSizeANSI(str))
 #define TCHAR_CALL_OS(funcW, funcA) (GUnicodeOS ? (funcW) : (funcA))
 
-extern const TCHAR FString_AssignTag[];        // L"FString::=" 0x10c1092c
+extern const TCHAR FString_AssignTag[];        // L"FString::="
 void *appMemcpy(void *Dest, const void *Src, INT Count);
-
-template <class T> void TArray<T>::Remove(INT Index, INT Count)
-{
-    for (INT i = Index; i < Index + Count; i++)
-        (&(*this)(i))->~T();
-    FArray::Remove(Index, Count, sizeof(T));
-}
-
-template <class T> void TArray<T>::Empty(INT Slack)
-{
-    for (INT i = 0; i < ArrayNum; i++)
-        (&(*this)(i))->~T();
-    FArray::Empty(sizeof(T), Slack);
-}
 
 // No matching placement delete: retail sets no EH state around new(Result).
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
@@ -88,8 +72,7 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     return &Array(Index);
 }
 
-// RVA 0x4750, defined so the link gives it its register convention (matched
-// separately; see the brief's worked example).
+// Defined here so that the link gives it the convention of the executable.
 FString &FString::operator=(const TCHAR *Other)
 {
     if (Other != (TCHAR *)Data) {
@@ -111,16 +94,7 @@ FString &FString::operator=(const TCHAR *Other)
 
 FString appFromAnsi(const ANSICHAR *In);
 
-// RVA 0xa4f0
-UBOOL FFileManagerWindows::MakeDirectory(const TCHAR *Path, UBOOL Tree)
-{
-    if (Tree)
-        return FFileManagerGeneric::MakeDirectory(Path, Tree);
-    return TCHAR_CALL_OS(slot_CreateDirectoryW(Path, NULL), CreateDirectoryA(TCHAR_TO_ANSI(Path), NULL)) != 0
-        || GetLastError() == ERROR_ALREADY_EXISTS;
-}
-
-// RVA 0xa540
+// FFileManagerWindows::DeleteDirectory
 UBOOL FFileManagerWindows::DeleteDirectory(const TCHAR *Path, UBOOL RequireExists, UBOOL Tree)
 {
     if (Tree)
@@ -129,7 +103,7 @@ UBOOL FFileManagerWindows::DeleteDirectory(const TCHAR *Path, UBOOL RequireExist
         || (!RequireExists && GetLastError() == ERROR_FILE_NOT_FOUND);
 }
 
-// RVA 0xa5a0
+// FFileManagerWindows::FindFiles
 TArray<FString> FFileManagerWindows::FindFiles(const TCHAR *Filename, UBOOL Files, UBOOL Directories)
 {
     TArray<FString> Result;
@@ -161,15 +135,15 @@ TArray<FString> FFileManagerWindows::FindFiles(const TCHAR *Filename, UBOOL File
     return Result;
 }
 
-// RVA 0xa6b0
+// FFileManagerWindows::SetDefaultDirectory
 UBOOL FFileManagerWindows::SetDefaultDirectory(const TCHAR *Filename)
 {
     return TCHAR_CALL_OS(slot_SetCurrentDirectoryW(Filename), SetCurrentDirectoryA(TCHAR_TO_ANSI(Filename))) != 0;
 }
 
-// RVA 0xa6d0. UE2 returns FString by value; Versus assigns the buffer into the
-// caller's string with FString::operator= (0x4750) and returns it, with no
-// construction of the result, so it is written here as an out parameter.
+// FFileManagerWindows::GetDefaultDirectory: UE2 returns FString by value; Versus assigns the buffer
+// into the caller's string with FString::operator= and returns it, with no construction of the
+// result, so it is written here as an out parameter.
 FString &FFileManagerWindows::GetDefaultDirectory(FString &Result)
 {
     TCHAR Buffer[1024] = { 0 };
@@ -179,10 +153,9 @@ FString &FFileManagerWindows::GetDefaultDirectory(FString &Result)
     return Result;
 }
 
-// Scaffolding for the link, not part of the unit. Driver_a4f0 is the only
-// root. The TArray<FString> uses reproduce the retail callers that fix the
-// conventions of the array helpers FindFiles calls: the copy constructor
-// (0xc550, this on the stack, Other in EDI) and the destructor (0xc5f0, a
+// Scaffolding for the link, not part of the units.
+// Driver_a4f0 is the only root. The TArray<FString> uses reproduce the retail callers that fix the
+// conventions of the array helpers FindFiles calls: the copy constructor and the destructor (a
 // plain thiscall, kept so by the vector destructor iterator taking its address).
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 inline void operator delete(void *, void *) {}

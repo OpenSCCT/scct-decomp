@@ -1,16 +1,10 @@
-// Work item 0399: Versus RVA 0xa7d70 and 0xa7df0.
+// level_base_lifetime.cpp -- ULevelBase::`scalar deleting destructor',
+// FURL::~FURL, ULevelBase::~ULevelBase
 //
-// Both functions come from a link-time code generation (LTCG) object: the
-// member destructors 0xa7d70 and 0x10a7bf30 (TArray<DWORD>::~TArray) take
-// `this` on the stack. Check with try_ltcg.py, rooted at the two drivers at
-// the end of the file.
-//
-// Names are neutral where no vtable label identifies a class: UnnamedClass_a7df0
-// (vtables at retail 0x10c092b0 / 0x10c0929c) derives from the UObject-based
-// class destroyed by RVA 0x115ee0, which has a second vtable at +0x28.
-// The destructor's call to Destroy() binds to the vtable slot the retail code
-// reads ([vftable + 0x24]); it is written as a qualified call through a
-// dllimport declaration so the verifier binds that address by name.
+// The destructor's call to Destroy() binds to the vtable slot the retail code reads ([vftable +
+// 0x24]); it is written as a qualified call through a dllimport declaration so the verifier binds
+// that address by name.
+
 #include "../build.h"
 #include "../core/memory_allocator.h"
 #include "../core/memory_operators.h"
@@ -26,11 +20,11 @@ public:
     void* Data;
     int ArrayNum;
     int ArrayMax;
-    ~TArray_FString();                          // RVA 0xc5f0
+    ~TArray_FString();
 };
 
-// Member record destroyed by RVA 0xa7d70.
-struct UnnamedRecord_a7d70
+// Member record destroyed by
+struct FURL
 {
     FString Name;           // 0x00
     FString Text;           // 0x0c
@@ -38,22 +32,22 @@ struct UnnamedRecord_a7d70
     FString Extra;          // 0x1c
     TArray_FString List;    // 0x28
     FString Tail;           // 0x34
-    ~UnnamedRecord_a7d70();
+    ~FURL();
 };
 
-// Retail RVA 0xa7d70 (LTCG: `this` on the stack, ret 4).
-UnnamedRecord_a7d70::~UnnamedRecord_a7d70()
+// FURL::~FURL:
+FURL::~FURL()
 {
 }
 
-// TArray<DWORD>::~TArray is retail 0x10a7bf30 (this on the stack).
-struct UnnamedEntry_10
+// TArray<DWORD>::~TArray is.
+struct FUnidentifiedList
 {
     TArray<DWORD> List;
     DWORD Value;
 };
 
-struct UnnamedEntry_18
+struct FUnidentifiedListAndValues
 {
     TArray<DWORD> List;
     DWORD Values[3];
@@ -61,43 +55,42 @@ struct UnnamedEntry_18
 
 enum { INDEX_NONE = -1 };
 
-class UnnamedInterface_a7df0
+class FNetworkNotify
 {
 public:
     virtual void InterfaceSlot0();
 };
 
-class UnnamedBase_115ee0 : public UObject, public UnnamedInterface_a7df0
+class UNotifiedObject : public UObject, public FNetworkNotify
 {
 public:
-    virtual ~UnnamedBase_115ee0();
+    virtual ~UNotifiedObject();
 };
 
-class UnnamedClass_a7df0 : public UnnamedBase_115ee0
+class ULevelBase : public UNotifiedObject
 {
 public:
-    UnnamedEntry_10 Array2C;
-    UnnamedEntry_10 Array3C;
-    UnnamedEntry_10 Array4C;
-    UnnamedEntry_10 Array5C;
-    UnnamedEntry_10 Array6C;
-    UnnamedEntry_10 Array7C;
-    UnnamedEntry_10 Array8C;
-    UnnamedEntry_10 Array9C;
-    UnnamedEntry_10 ArrayAC;
-    UnnamedEntry_10 ArrayBC;
-    UnnamedEntry_10 ArrayCC;
-    UnnamedEntry_18 ArrayDC;
-    UnnamedRecord_a7d70 Record;     // 0xf4
-    virtual ~UnnamedClass_a7df0();
+    FUnidentifiedList unk_2c;
+    FUnidentifiedList unk_3c;
+    FUnidentifiedList unk_4c;
+    FUnidentifiedList unk_5c;
+    FUnidentifiedList unk_6c;
+    FUnidentifiedList unk_7c;
+    FUnidentifiedList unk_8c;
+    FUnidentifiedList unk_9c;
+    FUnidentifiedList unk_ac;
+    FUnidentifiedList unk_bc;
+    FUnidentifiedList unk_cc;
+    FUnidentifiedListAndValues unk_dc;
+    FURL Record;     // 0xf4
+    virtual ~ULevelBase();
 };
 
-// Retail RVA 0xa7df0.
-UnnamedClass_a7df0::~UnnamedClass_a7df0()
+ULevelBase::~ULevelBase()
 {
     ConditionalDestroy();
 }
 
-// Scaffolding for the link, not part of the unit.
-void Driver_a7df0(UnnamedClass_a7df0* P) { P->UnnamedClass_a7df0::~UnnamedClass_a7df0(); }
-void Driver_a7d70(UnnamedRecord_a7d70* P) { P->~UnnamedRecord_a7d70(); }
+// Scaffolding for the link, not part of the units.
+void Driver_a7df0(ULevelBase* P) { P->ULevelBase::~ULevelBase(); }
+void Driver_a7d70(FURL* P) { P->~FURL(); }

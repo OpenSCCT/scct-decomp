@@ -122,7 +122,7 @@ template class TPairArray<FStringMap::TPair>;
 // TPairArray<TMapBase<FString, FConfigSection>::TPair>::TPairArray
 template class TPairArray<TMapBase<FString, FConfigSection>::TPair>;
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *Value);
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 void Driver_Copy(const FStringMap &A, const TMapBase<FString, FConfigSection> &B)

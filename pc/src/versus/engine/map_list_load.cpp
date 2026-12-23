@@ -20,11 +20,11 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 template<class T> __forceinline TArray<T>::~TArray() { Remove(0, ArrayNum); }
 
 // The part of the platform's settings that says where packages live.
-struct FPlatformInfo_46cc {
+struct FPlatformInfo {
     BYTE            unk_0[0x5c];
     TArray<FString> Paths;
 };
-extern FPlatformInfo_46cc *GPlatformInfo;
+extern FPlatformInfo *GPlatformInfo;
 
 // The maps found on disk. The member and method names are invented.
 class FMapListManager {
@@ -106,7 +106,7 @@ void FMapListManager::LoadMaps()
     MoveMatchToFront(Next, 12);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_LoadMaps(FMapListManager *List, FMapListManager *Other)
 {
     List->LoadMaps();

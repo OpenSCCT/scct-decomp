@@ -9,6 +9,7 @@
 #include "../core/containers.h"
 #include "../core/lazy_array.h"
 #include "audio_subsystem.h"
+#include "sound.h"
 
 // This file is not optimised, and retail has the access in line.
 template<> __forceinline BYTE &TArray<BYTE>::operator()(INT Index)
@@ -32,26 +33,9 @@ template <class T> inline void TLazyArray<T>::Load()
     }
 }
 
-class USound {
-public:
-    BYTE  unk_00[0x44];
-    FName FileType;     // 0x44
-    BYTE  unk_48[0xc];
-    INT   OriginalSize; // 0x54
-    FLOAT Duration;     // 0x58
-};
-
 #define SLOT(n) virtual void VirtualSlot##n();
 
 #undef SLOT
-
-class FSoundData : public TLazyArray<BYTE> {
-public:
-    void Load();
-    FLOAT GetPeriod();
-
-    USound *Owner; // 0x18
-};
 
 #pragma optimize("", off)
 

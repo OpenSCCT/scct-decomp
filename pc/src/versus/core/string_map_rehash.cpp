@@ -1,7 +1,7 @@
 // string_map_rehash.cpp -- the hash rebuild of a map from strings to 4-byte values
 //
 // A pair is 0x14 bytes: the hash link, the FString key and the value. The hash table is allocated
-// with the tag L"HashMapHash" (retail code at 0x1f9c0).
+// with the tag L"HashMapHash" (retail code).
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -67,7 +67,7 @@ template<class TK, class TI> void TMapBase<TK, TI>::Rehash()
 
 template class TMapBase<FString, DWORD>;
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_Rehash(TMapBase<FString, DWORD> *M, TMapBase<FString, DWORD> *N, const TCHAR *S)
 {

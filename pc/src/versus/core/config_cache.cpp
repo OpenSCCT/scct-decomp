@@ -2,8 +2,6 @@
 #include "config_cache_sections.h"
 #include "array_free.h"
 
-// The slots are named from what they do; the vtable is the one of the recorded cache class.
-
 // FConfigCacheIni::GetSection: every value of a section as a list of texts, ended by an empty one
 UBOOL FConfigCacheIni::GetSection(const TCHAR *Section, UBOOL bUnknown, TCHAR *Result, INT Size,
     const TCHAR *Filename)
@@ -76,7 +74,7 @@ void FConfigCacheIni::Init(const TCHAR *InSystem, const TCHAR *InUser, UBOOL bUn
     UserIni = InUser;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 inline void *operator new(unsigned int, void *Storage) { return Storage; }
 inline FConfigCacheIni::FConfigCacheIni(const TCHAR *InSystem, const TCHAR *InUser)
     : SystemIni(InSystem), UserIni(InUser) {}

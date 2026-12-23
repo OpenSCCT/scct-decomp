@@ -12,6 +12,7 @@ inline UNameProperty::UNameProperty(ECppProperty, INT InOffset, FName InCategory
 
 #include "input_alias.h"
 #include "../object/object_flags.h"
+#include "input.h"
 
 // RegisterEngineClasses initializes this stock UClass in place. The Core class
 // record gives its 0x114-byte extent, and the shutdown table uses this C symbol.
@@ -23,17 +24,6 @@ template <class T> union FNativeClassStorage {
 extern "C" { FNativeClassStorage<UClass> class_object_UInput; }
 typedef char UClassStorageSizeCheck[sizeof(class_object_UInput) == 0x114 ? 1 : -1];
 typedef char UClassStorageAlignmentCheck[__alignof(FNativeClassStorage<UClass>) == __alignof(UClass) ? 1 : -1];
-
-class UInput : public USubsystem, public FExec {
-public:
-    enum { AliasCount = 20, KeyCount = 255 };
-    FInputAlias Aliases[AliasCount];
-    FString Bindings[KeyCount];
-    BYTE unk_d60[0x1b5c - 0xd60];
-
-    static UClass *StaticClass() { return reinterpret_cast<UClass *>(&class_object_UInput); }
-    static void StaticInitInput();
-};
 
 typedef char UInputSizeCheck[sizeof(UInput) == 0x1b5c ? 1 : -1];
 
@@ -61,11 +51,11 @@ void UInput::StaticInitInput()
     UStructProperty *AliasesProperty = new(StaticClass(), NAME_Aliases, RF_Public)
         UStructProperty(EC_CppProperty, STRUCT_OFFSET(UInput, Aliases), NAME_Aliases,
                         CPF_Config, AliasStruct);
-    AliasesProperty->ArrayDim = AliasCount;
+    AliasesProperty->ArrayDim = 20;
 
     UEnum *InputKeys = FindObject<UEnum>(&UInteractions::PrivateStaticClass, NAME_None,
         NAME_None, NAME_EInputKey, 0);
-    for (INT Index = 0; Index < KeyCount; ++Index)
+    for (INT Index = 0; Index < 255; ++Index)
         if (InputKeys->Names(Index) != NAME_None)
             new(StaticClass(), (EName)(NAME_IK_None + Index), RF_Public)
                 UStrProperty(EC_CppProperty, STRUCT_OFFSET(UInput, Bindings[Index]),

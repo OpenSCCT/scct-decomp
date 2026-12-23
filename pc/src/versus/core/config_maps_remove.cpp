@@ -1,9 +1,9 @@
-// Work item 0081: TMap<FString,FConfigFile> helpers (Unreal Engine 2
-// UnTemplate.h / FConfigCache.h), RVA 0x14520-0x14844.
-// Pair layout (0x30 bytes): HashNext, FString Key, FConfigFile Value.
-// FConfigFile is TMap<FString,FConfigSection> (0x14) + Dirty, NoSave, Quotes.
-// Map layout: TArray<TPair> Pairs (+0), INT* Hash (+0xc), INT HashCount (+0x10).
-// These functions come from an LTCG object (custom calling conventions).
+// config_maps_remove.cpp -- TMapFConfigFile::TMapFConfigFile, TMapFConfigFile::Set,
+// TMapFConfigFile::Remove and more
+// TMap<FString,FConfigFile> helpers (Unreal Engine 2 UnTemplate.h / FConfigCache.h), Pair layout
+// (0x30 bytes): HashNext, FString Key, FConfigFile Value. FConfigFile is
+// TMap<FString,FConfigSection> (0x14) + Dirty, NoSave, Quotes. Map layout: TArray<TPair> Pairs
+// (+0), INT* Hash (+0xc), INT HashCount (+0x10).
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -18,11 +18,9 @@
 #include "app_stricmp.h"
 #include "string_free.h"
 
-extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 TCHAR appToUpper(TCHAR c);
 
-// appStrihash (RVA 0xf6b0; defined so the link gives it its retail register
-// convention: Data in EAX).
+// appStrihash.
 DWORD appStrihash(const TCHAR *Data)
 {
     DWORD Hash = 0;
@@ -36,9 +34,6 @@ DWORD appStrihash(const TCHAR *Data)
     }
     return Hash;
 }
-
-typedef char *va_list;
-extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *, unsigned int, const TCHAR *, va_list);
 
 inline DWORD GetTypeHash(const TCHAR *S) { return appStrihash(S); }
 inline DWORD GetTypeHash(const FString &S) { return appStrihash(*S); }
@@ -71,7 +66,7 @@ public:
     ~FSubPairArray();
 };
 
-// RVA 0x152b0 (defined for its register convention).
+// FSubPairArray::FSubPairArray
 __declspec(noinline) FSubPairArray::FSubPairArray(const FSubPairArray &Other)
     : FArray(Other.ArrayNum, sizeof(FSubPair))
 {
@@ -91,7 +86,7 @@ public:
     ~FConfigSection();
 };
 
-// RVA 0x150a0 (defined for its register convention).
+// FConfigSection::FConfigSection
 __declspec(noinline) FConfigSection::FConfigSection(const FConfigSection &Other)
     : Pairs(Other.Pairs), Hash(0), HashCount(Other.HashCount)
 {
@@ -103,7 +98,6 @@ struct FSectionPair
     INT HashNext;
     FString Key;
     FConfigSection Value;
-    // RVA 0x15250 (defined for its register convention: Other in EDI).
     FSectionPair(const FSectionPair &Other)
         : HashNext(Other.HashNext), Key(Other.Key), Value(Other.Value) {}
     ~FSectionPair() {}
@@ -116,7 +110,6 @@ public:
     FSectionPairArray(const FSectionPairArray &Other);
     FSectionPair &operator()(INT i) const { return ((FSectionPair *)Data)[i]; }
     void Empty(INT Slack);
-    // TArray<TPair>::operator= (RVA 0x15190; defined for its register convention).
     FSectionPairArray &operator=(const FSectionPairArray &Other)
     {
         if (this != &Other)
@@ -130,7 +123,7 @@ public:
     ~FSectionPairArray();
 };
 
-// TArray<TPair>::Empty (RVA 0x14bd0; defined for its register convention).
+// TArray<TPair>::Empty.
 __declspec(noinline) void FSectionPairArray::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
@@ -219,8 +212,7 @@ public:
     void Dump(FOutputDevice &Ar);
 };
 
-// TMap<FString,FConfigFile>::Rehash (RVA 0x14c10; defined so the link gives
-// it its retail register convention).
+// TMap<FString,FConfigFile>::Rehash.
 void TMapFConfigFile::Rehash()
 {
     INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), L"HashMapHash");
@@ -239,8 +231,7 @@ void TMapFConfigFile::Rehash()
     Hash = NewHash;
 }
 
-// TMap<FString,FConfigSection>::Rehash (RVA 0x14a30; defined for its
-// register convention).
+// TMap<FString,FConfigSection>::Rehash.
 void FConfigFile::Rehash()
 {
     INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), L"HashMapHash");
@@ -259,8 +250,7 @@ void FConfigFile::Rehash()
     Hash = NewHash;
 }
 
-// TMap<FString,FConfigFile>::Add (RVA 0x14cc0; defined for its register
-// convention).
+// TMap<FString,FConfigFile>::Add.
 __declspec(noinline) FConfigFile &TMapFConfigFile::Add(const TCHAR *InKey, const FConfigFile &InValue)
 {
     TPair &Pair = *new(&Pairs(Pairs.FArray::Add(1, sizeof(TPair)))) TPair(InKey, InValue);
@@ -275,46 +265,14 @@ __declspec(noinline) FConfigFile &TMapFConfigFile::Add(const TCHAR *InKey, const
     return Pair.Value;
 }
 
-const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
-extern const TCHAR Logf_LogFlushParam[];    // 0x10c71070
-
-// ParseParam (RVA 0x121c0; defined so the link gives it its retail register
-// convention: Stream in EDI, Param in ESI).
-UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
-{
-    const TCHAR *Start = Stream;
-    if (*Stream)
-    {
-        while ((Start = appStrfind(Start + 1, Param)) != 0)
-        {
-            if (Start > Stream && (Start[-1] == '-' || Start[-1] == '/'))
-                return 1;
-        }
-    }
-    return 0;
-}
-
-// FOutputDevice::Logf (RVA 0x118d0; defined so the link gives it its retail
-// register convention: this in EBX). The body is simplified.
-void FOutputDevice::Logf(const TCHAR *Fmt, ...)
-{
-    TCHAR *Buffer = (TCHAR *)GMalloc->Malloc(0x10000, L"Logf");
-    va_list ArgPtr = (va_list)&Fmt + sizeof(Fmt);
-    _vsnwprintf(Buffer, 0x8000, Fmt, ArgPtr);
-    Serialize(Buffer, NAME_Log);
-    GMalloc->Free(Buffer);
-    if (!ParseParam(GCmdLine, Logf_LogFlushParam))
-        Flush();
-}
-
-// RVA 0x14520: TMap<FString,FConfigFile>::TMap()
+// TMapFConfigFile::TMapFConfigFile: TMap<FString,FConfigFile>::TMap()
 TMapFConfigFile::TMapFConfigFile()
     : Hash(0), HashCount(8)
 {
     Rehash();
 }
 
-// RVA 0x14570: TMap<FString,FConfigFile>::Set
+// TMap<FString,FConfigFile>::Set
 FConfigFile &TMapFConfigFile::Set(const TCHAR *InKey, const FConfigFile &InValue)
 {
     for (INT i = Hash[GetTypeHash(InKey) & (HashCount - 1)]; i != -1; )
@@ -330,7 +288,7 @@ FConfigFile &TMapFConfigFile::Set(const TCHAR *InKey, const FConfigFile &InValue
     return Add(InKey, InValue);
 }
 
-// RVA 0x14610: TMap<FString,FConfigFile>::Remove
+// TMap<FString,FConfigFile>::Remove
 INT TMapFConfigFile::Remove(const TCHAR *InKey)
 {
     INT Count = 0;
@@ -345,7 +303,7 @@ INT TMapFConfigFile::Remove(const TCHAR *InKey)
     return Count;
 }
 
-// RVA 0x146f0: TMap<FString,FConfigFile>::Find
+// TMap<FString,FConfigFile>::Find
 FConfigFile *TMapFConfigFile::Find(const FString &Key)
 {
     for (INT i = Hash[GetTypeHash(Key) & (HashCount - 1)]; i != -1; i = Pairs(i).HashNext)
@@ -354,22 +312,7 @@ FConfigFile *TMapFConfigFile::Find(const FString &Key)
     return 0;
 }
 
-// RVA 0x14780: TMap<FString,FConfigFile>::Dump
-void TMapFConfigFile::Dump(FOutputDevice &Ar)
-{
-    Ar.Logf(L"TMapBase: %i items, %i hash slots", Pairs.Num(), HashCount);
-    for (INT i = 0; i < HashCount; i++)
-    {
-        INT c = 0;
-        for (INT j = Hash[i]; j != -1; j = Pairs(j).HashNext)
-            c++;
-        Ar.Logf(L"   Hash[%i] = %i", i, c);
-    }
-}
-
-// RVA 0x147e0: TArray<BYTE>::~TArray (out of line; defined in the class above)
-
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_14520(void *Mem) { Escape(new(Mem) TMapFConfigFile); }
 void Driver_14570(TMapFConfigFile *M, const TCHAR *K, INT *Out)
@@ -384,6 +327,5 @@ void Driver_14570(TMapFConfigFile *M, const TCHAR *K, INT *Out)
 }
 void Driver_14610(TMapFConfigFile *M, const TCHAR *K) { Escape((void *)M->Remove(K)); }
 void Driver_146f0(TMapFConfigFile *M, const FString *K) { Escape(M->Find(*K)); }
-void Driver_14780(TMapFConfigFile *M, FOutputDevice *Ar) { M->Dump(*Ar); }
 void Driver_147e0(TByteArray *A) { Escape(&GMalloc); A->~TByteArray(); }
 void Driver_14cc0(TMapFConfigFile *M, const TCHAR *K, const FConfigFile *V) { Escape(&M->Add(K, *V)); }

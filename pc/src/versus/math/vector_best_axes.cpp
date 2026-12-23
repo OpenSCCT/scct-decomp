@@ -11,8 +11,8 @@ extern "C" double __cdecl fabs(double X);
 
 inline FLOAT Abs(FLOAT Value) { return ((FLOAT)fabs(Value)); }
 
-// FVector::SafeNormal (0x50d30), defined here so that the link gives it the convention of the
-// executable. It is compared on its own elsewhere.
+// Defined here so that the link gives it the convention of the executable. It is compared on its
+// own elsewhere.
 __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
@@ -39,7 +39,7 @@ __declspec(noinline) void FVector::FindBestAxisVectors(FVector &Axis1, FVector &
     Axis2 = Axis1 ^ *this;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_FindBestAxisVectors(const FVector *V, FVector *Axis1, FVector *Axis2)
 {
     V->FindBestAxisVectors(*Axis1, *Axis2);

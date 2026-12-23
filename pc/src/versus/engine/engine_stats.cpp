@@ -1,4 +1,7 @@
+// engine_stats.cpp -- FString::operator*, FEngineStats::Init
+//
 // FEngineStats::Init. The editor retains its guard and renders the same grouped stats.
+
 #include "../build.h"
 #include "engine_stats.h"
 

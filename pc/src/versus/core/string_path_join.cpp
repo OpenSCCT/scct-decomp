@@ -26,7 +26,7 @@ FString FString::operator*(const FString &Str) const
     return operator*(*Str);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_4ab0(FString *Out, const FString &A, const FString &B)
 {
     Out[0] += *(A * B);

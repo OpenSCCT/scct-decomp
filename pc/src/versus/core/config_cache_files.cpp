@@ -17,7 +17,7 @@ void FConfigCacheIni::Detach(const TCHAR *Filename)
         File->NoSave = 1;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 inline void *operator new(unsigned int, void *Storage) { return Storage; }
 inline FConfigCacheIni::FConfigCacheIni(const TCHAR *InSystem, const TCHAR *InUser)
     : SystemIni(InSystem), UserIni(InUser) {}

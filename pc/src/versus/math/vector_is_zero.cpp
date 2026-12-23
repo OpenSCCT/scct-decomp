@@ -5,7 +5,7 @@
 #include "../../unreal_types.h"
 #include "core_math.h"
 
-// Scaffolding, not part of the unit: a caller that needs the copy.
+// Scaffolding for the link, not part of the units.
 #pragma inline_depth(0)
 UBOOL Driver_IsZero(const FVector *V) { return V->IsZero(); }
 #pragma inline_depth()

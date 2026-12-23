@@ -36,7 +36,7 @@ __declspec(noinline) FLOAT FDist(const FVector &V1, const FVector &V2)
     return sqrt(Delta.X * Delta.X + Delta.Y * Delta.Y + Delta.Z * Delta.Z);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_c9d0(const TCHAR *Text, INT *Out, const FVector *V, FLOAT *Dist)
 {
     Out[0] = appIsAlnum(Text[0]);

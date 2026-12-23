@@ -1,7 +1,6 @@
 // config_section_find_link.cpp -- looking up a section or a key, linked in as context
 //
-// Both callees take `this` in ebx, as link-time code generation chose; noinline stands for the
-// callers this link does not have. They are units of their own (0x14480 and 0x142b0).
+// They are units of their own.
 #include "config_maps.h"
 
 // TMapBase<FString, FConfigSection>::Find

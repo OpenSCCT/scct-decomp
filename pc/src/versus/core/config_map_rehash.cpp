@@ -8,7 +8,7 @@ template void TMapBase<FString, FConfigSection>::Rehash();
 // TMapBase<FString, FConfigFile>::Rehash
 template void FConfigFileMap::Rehash();
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_Rehash(FStringMap *A, FConfigFile *B, FConfigFileMap *C)
 {
     A->Rehash();

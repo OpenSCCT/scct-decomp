@@ -51,10 +51,12 @@ public:
 };
 
 // Reads the whole of another archive at once and unpacks it.
-class FArchiveCompressedReader_9be0 : public FArchive {
+class FArchiveCompressedReader : public FArchive {
 public:
-    FArchiveCompressedReader_9be0(FArchive *InInner);
-    ~FArchiveCompressedReader_9be0();
+    FArchiveCompressedReader(FArchive *InInner);
+    ~FArchiveCompressedReader();
+    void Seek(INT Position);
+    void Serialize(void *Data, INT Num);
     void CloseInner()
     {
         if (Inner) {
@@ -75,10 +77,11 @@ public:
 };
 
 // Collects 15 megabytes at a time and writes them packed to another archive.
-class FArchiveCompressedWriter_9ee0 : public FArchive {
+class FArchiveCompressedWriter : public FArchive {
 public:
-    FArchiveCompressedWriter_9ee0(FArchive *InInner);
-    ~FArchiveCompressedWriter_9ee0();
+    FArchiveCompressedWriter(FArchive *InInner);
+    ~FArchiveCompressedWriter();
+    void Seek(INT Position);
     void Serialize(void *Data, INT Num);
     void Flush();
     UBOOL Close()

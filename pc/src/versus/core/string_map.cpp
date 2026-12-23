@@ -1,9 +1,8 @@
-// Work item 0080: Versus RVA 0x14340-0x1450d.
-// TMap<FString,FConfigSection> members from UE2 Core (UnTemplate.h), the map
-// FConfigFile derives from (UnIni / FConfigCache.h). A pair is 0x24 bytes:
-// HashNext, FString Key, FConfigSection Value (itself a
-// TMultiMap<FString,FString>, pair 0x1c bytes). LTCG object: the linker gave
-// these members register calling conventions (this in EBX/EAX/ESI).
+// string_map.cpp -- the map from a name to its configuration section
+//
+// TMap<FString,FConfigSection> members from UE2 Core (UnTemplate.h), the map FConfigFile derives
+// from (UnIni / FConfigCache.h). A pair is 0x24 bytes: HashNext, FString Key, FConfigSection Value
+// (itself a TMultiMap<FString,FString>, pair 0x1c bytes).
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -26,7 +25,7 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
 
-// RVA 0xf6b0 (another unit; defined here so the link gives it its register convention).
+// appStrihash
 DWORD appStrihash(const TCHAR *Data)
 {
     DWORD Hash = 0;
@@ -160,13 +159,11 @@ class FConfigSection : public TMultiMap<FString, FString>
 
 typedef TMap<FString, FConfigSection> FConfigSectionMap;
 
-// RVA 0x14340: TMapBase<FString,FConfigSection>::TMapBase()
-// RVA 0x14390: TMapBase<FString,FConfigSection>::Shrink()
-// RVA 0x143f0: TMapBase<FString,FConfigSection>::Set() (near: LTCG register choice differs)
-// RVA 0x14480: TMapBase<FString,FConfigSection>::Find()
+// TMapBase<FString,FConfigSection>::TMapBase() TMapBase<FString,FConfigSection>::Shrink()
+// TMapBase<FString,FConfigSection>::Set() TMapBase<FString,FConfigSection>::Find()
 template class TMapBase<FString, FConfigSection>;
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_14340(void *Mem) { Escape(new (Mem) FConfigSectionMap); }
 void Driver_14390(FConfigSectionMap *M) { Escape(&GMalloc); M->Shrink(); }

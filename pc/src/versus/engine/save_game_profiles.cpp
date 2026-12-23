@@ -32,8 +32,8 @@ void UPCSaveGameDevice::Tick(FLOAT DeltaTime)
     }
 }
 
-// UPCSaveGameDevice::UseProfile. The member LogFile (+0x138) holds the path of the profile's .pro
-// file here, not of a log. No evidence supports that name and it does not fit.
+// UPCSaveGameDevice::UseProfile. The member LogFile (+0x138) holds the path of the profile's.pro
+// file here, not of a log.
 void UPCSaveGameDevice::UseProfile()
 {
     LogFile = GPlatformInfo->unk_34;
@@ -83,7 +83,7 @@ void UPCSaveGameDevice::RemoveProfile()
     FinishOperation(CurrentOperation());
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void USaveGameDevice::FinishOperation(INT Operation)
 {
     if (Depth) {

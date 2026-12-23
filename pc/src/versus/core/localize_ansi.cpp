@@ -12,7 +12,7 @@ __declspec(noinline) const TCHAR *Localize(const ANSICHAR *Section, const ANSICH
     return Localize(appFromAnsi(Section, 0), appFromAnsi(Key, 0), Package, LangExt, bOptional);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 const TCHAR *Driver_LocalizeAnsi(const ANSICHAR *A, const ANSICHAR *B, const TCHAR *C,
     const TCHAR *D, UBOOL E)
 {

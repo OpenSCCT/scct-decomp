@@ -21,9 +21,9 @@ UBOOL FSoundDevice::LoadSound(USound *Sound)
                 Streams(Sound->Handle - 1).bReserved = 1;
         }
     } else {
-        Sound->Data.Load();
+        Sound->RawData.Load();
         FWaveModInfo WaveInfo;
-        WaveInfo.ReadWaveInfo(*(TArray<BYTE> *)&Sound->Data);
+        WaveInfo.ReadWaveInfo(*(TArray<BYTE> *)&Sound->RawData);
         INT i;
         for (i = 0; i < Samples.Num(); i++) {
             if (!Samples(i).Sound)
@@ -54,8 +54,8 @@ void FSoundDevice::UnloadSound(USound *Sound)
     INT Index = Sound->Handle - 1;
     if (Sound->Flags & SOURCE_Stream) {
         CloseUnusedStreams();
-    } else if (Sound->Data.ArrayNum > 0) {
-        Sound->Data.Unload();
+    } else if (Sound->RawData.ArrayNum > 0) {
+        Sound->RawData.Unload();
         appMemzero(&Samples(Index), sizeof(FSoundSample));
     }
     Sound->Handle = 0;

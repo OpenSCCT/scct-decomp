@@ -16,7 +16,7 @@ extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Buffer, unsigned
 
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 
-// 0x121c0
+// ParseParam
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
 {
     const TCHAR *Start = Stream;
@@ -29,8 +29,7 @@ UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
     return 0;
 }
 
-
-// 0x118d0
+// FOutputDevice::Logf
 void FOutputDevice::Logf(const TCHAR *Format, ...)
 {
     if (!FName::Initialized || !(FName::Names(NAME_Log)->Flags & NameFlag_Suppressed)) {

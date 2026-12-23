@@ -11,7 +11,7 @@ void SpawnViewportActors(UClient *Client, ULevel *Level, const FURL &URL)
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_SpawnActors(UClient *Client, ULevel *Level, const FURL &URL)
 {
     SpawnViewportActors(Client, Level, URL);

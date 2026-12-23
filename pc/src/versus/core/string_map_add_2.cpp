@@ -1,9 +1,7 @@
-// Work item 0122: Versus RVA 0x1fa70.
-// TMapBase<FString,INT>::Add from UE2 Core (UnTemplate.h). A pair is 0x14
-// bytes: HashNext, FString Key, a 4-byte value (INT used here; the value type
-// is not pinned down by this function). LTCG object: the linker gave the
-// members register calling conventions (this in EDI for Add, ESI for Rehash
-// and the TPair constructor).
+// string_map_add_2.cpp -- TMapBase<FString,int>::Add, TMapBase<FString,int>::TPair::TPair
+//
+// TMapBase<FString,INT>::Add from UE2 Core (UnTemplate.h). A pair is 0x14 bytes: HashNext, FString
+// Key, a 4-byte value (INT used here; the value type is not pinned down by this function).
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -20,7 +18,7 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
 
-// RVA 0xf6b0 (another unit; defined here so the link gives it its register convention).
+// appStrihash
 DWORD appStrihash(const TCHAR *Data)
 {
     DWORD Hash = 0;
@@ -47,7 +45,6 @@ public:
         INT HashNext;
         TK Key;
         TI Value;
-        // RVA 0x1faf0
         TPair(const TCHAR *InKey, const TI &InValue)
             : Key(InKey), Value(InValue)
         {
@@ -58,7 +55,6 @@ public:
     INT *Hash;
     INT HashCount;
 
-    // RVA 0x1f9c0
     void Rehash()
     {
         INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), L"HashMapHash");
@@ -75,7 +71,6 @@ public:
             GMalloc->Free(Hash);
         Hash = NewHash;
     }
-    // RVA 0x1fa70
     TI &Add(const TCHAR *InKey, const TI &InValue)
     {
         TPair &Pair = *new ((TPair *)Pairs.Data + Pairs.FArray::Add(1, sizeof(TPair))) TPair(InKey, InValue);
@@ -89,7 +84,6 @@ public:
         }
         return Pair.Value;
     }
-    // RVA 0x1f620
     TI &Set(const TCHAR *InKey, const TI &InValue)
     {
         for (INT i = Hash[(GetTypeHash(InKey) & (HashCount - 1))]; i != INDEX_NONE;)
@@ -108,8 +102,7 @@ public:
 
 template class TMapBase<FString, INT>;
 
-// Scaffolding for the link, not part of the unit. Retail Set (0x1f620) has
-// three callers.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_1fa70(TMapBase<FString, INT> *M, TMapBase<FString, INT> *N, const TCHAR *K, const INT *V, INT W)
 {

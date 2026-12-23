@@ -20,8 +20,8 @@ template<class T> inline void EmptyArray(TArray<T> &Array)
     }
 }
 
-// FName::StaticExit, name invented for the function at 0x3b3b0
-void UnnamedExit_3b3b0()
+// ExitNames: FName::StaticExit, name invented for the function
+void ExitNames()
 {
     if (GUnknown_96910 == 1 || GUnknown_96910 == 6)
         SaveNamesToFile();
@@ -47,9 +47,9 @@ void LogNameHashStatistics(FOutputDevice &Ar)
     Ar.Logf(L"Hash: %i names, %i/%i hash bins", NameCount, UsedBins, 4096);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_NameExit(FOutputDevice &Ar)
 {
-    UnnamedExit_3b3b0();
+    ExitNames();
     LogNameHashStatistics(Ar);
 }

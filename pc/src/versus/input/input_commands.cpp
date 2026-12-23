@@ -112,7 +112,7 @@ void FConsoleCommand::Execute(UInput *Input)
 // FAliasCommand::Execute
 void FAliasCommand::Execute(UInput *Input)
 {
-    FInputCommandArray &Commands = Input->CompiledAliases[Index];
+    TArray<FInputCommand *> &Commands = Input->CompiledAliases[Index];
     for (INT i = 0; i < Commands.Num(); i++)
         Commands(i)->Execute(Input);
 }

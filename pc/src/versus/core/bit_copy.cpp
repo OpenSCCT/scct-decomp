@@ -1,4 +1,7 @@
+// bit_copy.cpp -- appBitsCpy, FBitWriter::SerializeBits, FBitWriter::Serialize and more
+//
 // appBitsCpy -- copy a bit field while preserving the neighboring destination bits.
+
 #include "bit_archives.h"
 #include "app_memzero.h"
 #include "../math/min_max.h"

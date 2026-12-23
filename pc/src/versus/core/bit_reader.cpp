@@ -1,4 +1,7 @@
+// bit_reader.cpp -- FBitReader::SerializeInt, FBitReader::Serialize
+//
 // FBitReader's byte and bounded-integer serialization.
+
 #include "bit_archives.h"
 
 // FBitReader::Serialize

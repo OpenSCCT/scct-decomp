@@ -6,7 +6,6 @@
 #include "../../unreal_types.h"
 #include "../classes/object_globals.h"
 
-
 inline TCHAR appToUpper(TCHAR Ch) { return Ch < 'a' || Ch > 'z' ? Ch : TCHAR(Ch + 'A' - 'a'); }
 
 // appStrihash

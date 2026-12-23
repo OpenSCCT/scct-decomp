@@ -23,7 +23,7 @@ UBOOL FConfigFile::Write(const TCHAR *Filename)
     return appSaveStringToFile(Text, Filename, GFileManager);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 FConfigFile *GetFile();
 const TCHAR *GetName();
 UBOOL Driver_100e0() { return GetFile()->Write(GetName()); }

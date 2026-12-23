@@ -8,7 +8,7 @@
 #define NAME_AddInteraction ((EName)0x13f4)
 #define NAME_Process_Message ((EName)0x1404)
 
-// UInteractionMaster::eventAddInteraction (0xee1c0)
+// UInteractionMaster::eventAddInteraction
 __declspec(noinline) UInteraction *UInteractionMaster::eventAddInteraction(FName PackageName, FName InteractionName,
                                                       UPlayer *AttachTo)
 {
@@ -27,7 +27,7 @@ __declspec(noinline) UInteraction *UInteractionMaster::eventAddInteraction(FName
     return Parms.ReturnValue;
 }
 
-// 0x10ff00
+// template  TArray::TArray
 template <> __declspec(noinline) TArray<UInteraction *>::TArray(const TArray &Other)
 {
     ArrayNum = ArrayMax = Other.ArrayNum;
@@ -40,7 +40,7 @@ template <> __declspec(noinline) TArray<UInteraction *>::TArray(const TArray &Ot
         new (*this) UInteraction *(((UInteraction **)Other.Data)[i]);
 }
 
-// 0x1100b0
+// template  TArray &TArray::operator=
 template <> __declspec(noinline)
 TArray<UInteraction *> &TArray<UInteraction *>::operator=(const TArray &Other)
 {
@@ -52,7 +52,7 @@ TArray<UInteraction *> &TArray<UInteraction *>::operator=(const TArray &Other)
     return *this;
 }
 
-// UInteractionMaster::eventProcess_Message (0x10ffa0)
+// UInteractionMaster::eventProcess_Message
 void UInteractionMaster::eventProcess_Message(const FString &Msg, FLOAT MsgLife,
                                               TArray<UInteraction *> InteractionArray)
 {
@@ -69,7 +69,7 @@ void UInteractionMaster::eventProcess_Message(const FString &Msg, FLOAT MsgLife,
     ProcessEvent(FindFunctionChecked(NAME_Process_Message), &Parms);
 }
 
-// UInteractionMaster::MasterProcessMessage (0x10fe50)
+// UInteractionMaster::MasterProcessMessage
 void UInteractionMaster::MasterProcessMessage(const FString &Msg, FLOAT MsgLife)
 {
     eventProcess_Message(Msg, MsgLife, GlobalInteractions);
@@ -80,7 +80,7 @@ void UInteractionMaster::MasterProcessMessage(const FString &Msg, FLOAT MsgLife)
             GlobalInteractions(j)->NativeMessage(Msg, MsgLife);
 }
 
-// 0x17bf30 and 0x1fb4d0: retail folds these with the arrays of other elements of their size.
+// Retail folds these with the arrays of other elements of their size.
 template <> __declspec(noinline) TArray<UInteraction *>::~TArray()
 {
     FArray::Remove(0, ArrayNum, sizeof(UInteraction *));
@@ -90,7 +90,7 @@ template <> __declspec(noinline) TArray<FViewportRecord>::~TArray()
     FArray::Remove(0, ArrayNum, sizeof(FViewportRecord));
 }
 
-// FViewportRecords::FViewportRecords (0x10bda0)
+// FViewportRecords::FViewportRecords
 __declspec(noinline) FViewportRecords::FViewportRecords() : TArray<FViewportRecord>(4)
 {
     Data = GMalloc->Malloc(ArrayMax * sizeof(FViewportRecord), L"operator<<(TArray)");

@@ -1,11 +1,10 @@
 // primitive_line_check_link.cpp -- FVector::SafeNormal for the link of UPrimitive::LineCheck
 #include "../math/core_math.h"
 
-
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
-// 0x50d30
+// FVector::SafeNormal
 FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;

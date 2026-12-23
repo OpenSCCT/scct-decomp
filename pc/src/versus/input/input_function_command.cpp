@@ -1,6 +1,7 @@
 // input_function_command.cpp -- a key binding that calls a script function
 #include "input_bindings.h"
 #include "../core/app_memzero.h"
+#include "input_command_types.h"
 
 extern "C" void *__cdecl _alloca(unsigned int Size);
 
@@ -18,16 +19,6 @@ __forceinline UObject *FindFieldByName(UObject *Object, FName Name)
     UState *Class = reinterpret_cast<UState *>(Object->GetClass());
     return FindFieldInHash(Class, &Class->FieldHash, Name);
 }
-
-// The "Function" binding: a script function's name and the text of its arguments.
-class FFunctionCommand : public FInputCommand {
-public:
-    virtual void Execute(UInput *Input);
-    virtual void Virtual3();
-
-    FName FunctionName;
-    FString Arguments;
-};
 
 // FFunctionCommand::Execute: on a key press, reads the arguments and calls the function.
 void FFunctionCommand::Execute(UInput *Input)
@@ -85,7 +76,7 @@ void Escape(const void *Value);
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_FunctionCommand(void *Mem, UStruct *Struct, const TCHAR *Text, UObject *Object)
 {
-    Escape(::new(Mem) FFunctionCommand);
+    static_cast<FFunctionCommand *>(Mem)->FFunctionCommand::Execute(static_cast<UInput *>(Object));
     TFieldIterator<UProperty, CLASS_IsAUProperty> It(Struct);
     TFieldIterator<UProperty, CLASS_IsAUProperty> ItNext(Struct + 1);
     Escape(&It);

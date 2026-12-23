@@ -90,7 +90,7 @@ __declspec(noinline) UBOOL appCreateBitmap(const TCHAR *Pattern, INT Width, INT 
     return 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 UBOOL Driver_Bitmap(const TCHAR *Pattern, DWORD *Data, FFileManager *Files, TCHAR *Name)
 {
     return appCreateBitmap(Pattern, Data[0], Data[1], Data, Files, Name)

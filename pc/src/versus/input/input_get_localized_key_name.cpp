@@ -14,6 +14,7 @@ extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 #include "../core/name_table.h"
 #include "../object/field.h"
 #include "input_keys.h"
+#include "input.h"
 
 inline INT appStrlen(const TCHAR *String) { return (INT)wcslen(String); }
 
@@ -109,30 +110,6 @@ AActor *Actor;          // +0x30
     virtual void Slot49();
     // +0xc8: fills Result with the display text for Key (neutral name).
     virtual void GetKeyText_c8(EInputKey Key, FString &Result);
-};
-
-class UInput
-{
-public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
-    virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
-    virtual void Slot08(); virtual void Slot09(); virtual void Slot10(); virtual void Slot11();
-    virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15();
-    virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19();
-    virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23();
-    virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27();
-    virtual void ResetInput();                                               // slot 28
-    virtual const TCHAR *GetKeyName(EInputKey Key) const;                    // slot 29
-    virtual void GetLocalizedKeyName(EInputKey Key, FString &Result);      // slot 30 (neutral name)
-    virtual UBOOL FindKeyName(const TCHAR *KeyName, EInputKey &iKey) const;  // slot 31
-    BYTE unk_4[0xd60 - 4];
-    UViewport *Viewport;       // 0xd60
-    UEnum *InputKeys;          // 0xd64
-    EInputAction Action;       // 0xd68
-    FLOAT Delta;               // 0xd6c
-    BYTE KeyDownTable[IK_MAX]; // 0xd70
-    void SetInputAction(EInputAction NewAction) { Action = NewAction; }
-    void SetInputDelta(FLOAT NewDelta) { Delta = NewDelta; }
 };
 
 // SCCT's appMemzero is a byte loop (as in item 0150); the compiler turns it into rep stos.

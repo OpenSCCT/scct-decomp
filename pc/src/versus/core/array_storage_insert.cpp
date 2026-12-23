@@ -1,8 +1,6 @@
-/* RVA 0x4450: FArray::Insert(Index, Count, ElementSize) specialised by link-time
-   code generation: this arrives in EAX and ElementSize in EBX (a custom register
-   convention only /GL whole-program optimisation produces), Index and Count on
-   the stack, ret 8. Written as the UE2 FArray::Insert body; the custom convention
-   is reproduced by try_ltcg.py with the driver below. */
+// array_storage_insert.cpp -- FArray::Insert
+//
+// Earlier notes cite UE2.
 #include "../build.h"
 #include "memory_allocator.h"
 #include "containers.h"
@@ -25,7 +23,7 @@ void FArray::Insert(INT Index, INT Count, INT ElementSize)
             (OldNum - Index) * ElementSize);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_4450(FArray *A, INT Index, INT Count, INT ElementSize)
 {

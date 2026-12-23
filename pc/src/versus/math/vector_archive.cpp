@@ -6,7 +6,7 @@
 #include "../core/archive.h"
 #include "vector_pair.h"
 
-       // RVA 0x1ea40
+       // operator<<
 inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
     return Ar << V.X << V.Y << V.Z;
@@ -16,8 +16,8 @@ template<class T> class TArchiveArray : public FArray {
 public:
     T &operator()(INT Index) { return ((T *)Data)[Index]; }
     INT Num() const { return ArrayNum; }
-    INT Add(INT Count, INT ElementSize);                    // RVA 0x44e0
-    void Empty(INT ElementSize, INT Slack);                 // RVA 0x4550
+    INT Add(INT Count, INT ElementSize);
+    void Empty(INT ElementSize, INT Slack);
     INT AddItem(const T &Item);
     void CountBytes(FArchive &Ar)
     {
@@ -92,7 +92,7 @@ template FArchive &operator<<(FArchive &Ar, TArchiveArray<FCoordinatePair> &Arra
 template FArchive &operator<<(FArchive &Ar, TArchiveArray<FObjectVector> &Array);
 template FArchive &operator<<(FArchive &Ar, TArchiveArray<FUnnamedPair_860d0> &Array);
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 FArchive &Driver_VectorArrays(FArchive &Ar, char *Object, const FElement_1c &Item)
 {
     FArchive &Result = Ar << *(TArchiveArray<FCoordinatePair> *)Object

@@ -1,4 +1,4 @@
-// load_map_spawn_link.cpp -- ULevel::SpawnActor (0x11a3d0) as link context of LoadMap
+// load_map_spawn_link.cpp -- ULevel::SpawnActor as link context of LoadMap
 //
 // The recorded source as it is. The actor's functions it defines beside SpawnActor get names of
 // their own here, because LoadMap's file and its context have those functions too.

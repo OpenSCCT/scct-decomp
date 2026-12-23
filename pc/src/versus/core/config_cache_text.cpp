@@ -1,8 +1,6 @@
 // config_cache_text.cpp -- a file of the configuration cache read from and written to a text
 #include "config_cache_sections.h"
 
-// The slots are named from what they do; the vtable is the one of the recorded cache class.
-
 // FConfigCacheIni slot 19: replaces a file's values with those of a text
 void FConfigCacheIni::ReadText(const TCHAR *Filename, UBOOL CreateIfNotFound, FString &Text)
 {
@@ -15,7 +13,7 @@ void FConfigCacheIni::WriteText(const TCHAR *Filename, UBOOL CreateIfNotFound, F
     Find(Filename, CreateIfNotFound)->WriteToText(Text);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 inline void *operator new(unsigned int, void *Storage) { return Storage; }
 inline FConfigCacheIni::FConfigCacheIni(const TCHAR *InSystem, const TCHAR *InUser)
     : SystemIni(InSystem), UserIni(InUser) {}

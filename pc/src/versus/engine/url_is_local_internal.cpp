@@ -1,4 +1,6 @@
-// Work item 0056: FURL::String, FURL::IsInternal, FURL::IsLocalInternal.
+// url_is_local_internal.cpp -- FURL::IsInternal, FURL::IsLocalInternal
+//
+// FURL::String, FURL::IsInternal, FURL::IsLocalInternal.
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -6,108 +8,25 @@
 #include "../core/string_compare.h"
 #include "url.h"
 
-extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
-extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 
-inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
-inline TCHAR *appStrcpy(TCHAR *D, const TCHAR *S) { return wcscpy(D, S); }
 inline INT appStricmp(const TCHAR *S1, const TCHAR *S2) { return _wcsicmp(S1, S2); }
 
-FString &FString::operator+=(const TCHAR *Str)
-{
-    if (*Str)
-    {
-        if (ArrayNum)
-        {
-            INT Index = ArrayNum - 1;
-            Add(appStrlen(Str));
-            appStrcpy(&(*this)(Index), Str);
-        }
-        else
-        {
-            Add(appStrlen(Str) + 1);
-            appStrcpy(&(*this)(0), Str);
-        }
-    }
-    return *this;
-}
-
-extern const TCHAR UrlColon1[];
-extern const TCHAR UrlSlashes[];
-extern const TCHAR UrlColon2[];
-extern const TCHAR UrlFmtInt[];
-extern const TCHAR UrlSlash[];
-extern const TCHAR UrlQuestion[];
-extern const TCHAR UrlHash[];
-
-// FURL::String (RVA 0x134050)
-FString FURL::String(UBOOL FullyQualified) const
-{
-    FString Result;
-
-    if (Protocol != DefaultProtocol || FullyQualified)
-    {
-        Result += *Protocol;
-        Result += UrlColon1;
-        if (Host != DefaultHost)
-            Result += UrlSlashes;
-    }
-
-    if (Host != DefaultHost || Port != DefaultPort)
-    {
-        Result += *Host;
-        if (Port != DefaultPort)
-        {
-            Result += UrlColon2;
-            Result += *FString::Printf(UrlFmtInt, Port);
-        }
-        Result += UrlSlash;
-    }
-
-    if (Map.Num())
-        Result += *Map;
-
-    for (INT i = 0; i < Op.Num(); i++)
-    {
-        Result += UrlQuestion;
-        Result += *Op(i);
-    }
-
-    if (Portal.Num())
-    {
-        Result += UrlHash;
-        Result += *Portal;
-    }
-
-    return Result;
-}
-
-// FURL::IsInternal (RVA 0x1343a0)
+// FURL::IsInternal
 UBOOL FURL::IsInternal() const
 {
     return appStricmp(*Protocol, *DefaultProtocol) == 0;
 }
 
-// FURL::IsLocalInternal (RVA 0x1343f0)
+// FURL::IsLocalInternal
 UBOOL FURL::IsLocalInternal() const
 {
     return IsInternal() && Host.Len() == 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
-void SinkStr(const FString &);
 void SinkBool(UBOOL);
-
-void Driver_134050(const FURL *U1, const FURL *U2, UBOOL FQ)
-{
-    Escape(&FURL::DefaultProtocol);
-    Escape(&FURL::DefaultHost);
-    Escape(&FURL::DefaultPort);
-    SinkStr(U1->String(FQ));
-    SinkStr(U2->String(0));
-}
 
 #pragma inline_depth(0)
 void Driver_1343a0(const FURL *U1, const FURL *U2)

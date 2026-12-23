@@ -1,7 +1,7 @@
 // config_find_link.cpp -- finding a key in a configuration section, linked in as context
 //
-// Its caller passes `this` in ebx, as link-time code generation chose. The function is a unit of
-// core/platform_init.cpp; noinline stands for the callers this link does not have.
+// The function is a unit of core/platform_init.cpp; noinline stands for the callers this link does
+// not have.
 #include "config_maps.h"
 
 // TMapBase<FString, FString>::Find

@@ -1,14 +1,14 @@
 // throw_text.cpp -- a slot that throws its text
 typedef unsigned short TCHAR;
 
-// Neutral name: the class is known only by its vtable at 0x10c0d8e4.
-class FUnknown_10c0d8e4 {
+// FThrowingOutput
+class FThrowingOutput {
 public:
-    virtual void UnkFunc_1090c950(const TCHAR *Text);
+    virtual void ThrowText(const TCHAR *Text);
 };
 
 // guess: throws the text it is given
-void FUnknown_10c0d8e4::UnkFunc_1090c950(const TCHAR *Text)
+void FThrowingOutput::ThrowText(const TCHAR *Text)
 {
     throw Text;
 }

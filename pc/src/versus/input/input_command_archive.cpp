@@ -1,60 +1,12 @@
 // input_command_archive.cpp -- how a key binding's commands count their memory, and the axis
 // command's speed
 //
-// The classes are those of input/input_commands.h, whose names are invented. That header declares
-// slot 3 without its archive parameter, so the commands are declared again here. CountBytes is
-// named after the archive call it makes.
+// CountBytes is named after the archive call it makes.
 #include "../materials/texture_layout.h"
 #include "../core/containers.h"
+#include "input_command_types.h"
 
 class UInput;
-
-class FInputCommand {
-public:
-    virtual ~FInputCommand();
-    virtual void Execute(UInput *Input) = 0;
-    virtual void SetAxisValue(FLOAT Value) {}
-    virtual void CountBytes(FArchive &Ar) = 0;
-};
-
-// "BUTTON" and "TOGGLE", which has the same members.
-class FButtonCommand : public FInputCommand {
-public:
-    virtual void CountBytes(FArchive &Ar);
-
-    INT Offset;
-    UBOOL bInvert;
-};
-
-// "PULSE"; "COUNT" and "Alias" are as large.
-class FPulseCommand : public FInputCommand {
-public:
-    virtual void CountBytes(FArchive &Ar);
-
-    INT Offset;
-};
-
-// "AXIS". The axis buttons command is as large and has its speed at the same place.
-class FAxisCommand : public FInputCommand {
-public:
-    virtual void SetAxisValue(FLOAT Value);
-    virtual void CountBytes(FArchive &Ar);
-
-    INT Offset;
-    FLOAT Speed;                        // +0x08
-    FLOAT SpeedBase;
-    FLOAT DeadZone;
-    INT Invert;
-};
-
-// "Function".
-class FFunctionCommand : public FInputCommand {
-public:
-    virtual void CountBytes(FArchive &Ar);
-
-    FName FunctionName;
-    FString Arguments;
-};
 
 // FButtonCommand::CountBytes
 void FButtonCommand::CountBytes(FArchive &Ar)

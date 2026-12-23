@@ -1,3 +1,5 @@
+// float_defaults.c -- initialize_2d85c0, initialize_2d9c50, initialize_2dae70 and more
+
 #include "../core/global_context.h"
 
 #define INITIALIZE(Entry, Out, A, B, V1, V2, V3, V4) \

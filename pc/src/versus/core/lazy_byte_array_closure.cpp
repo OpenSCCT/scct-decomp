@@ -13,7 +13,7 @@ struct FLightMapMips {
     TLazyArray<BYTE> Mips[2];
 };
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_Mips(void *Mem)

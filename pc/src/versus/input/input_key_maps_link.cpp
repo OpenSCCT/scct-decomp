@@ -60,14 +60,22 @@ __declspec(noinline) INT &FKeyMapBase::Set(const FName &Key, const INT &Value)
 }
 
 // UInput::DeleteCompiledBindings (0xfd290)
-__declspec(noinline) void UInput::DeleteCompiledBindings()
+__declspec(noinline) void UInput::FreeOptimizedBindingCommands()
 {
-    for (INT i = 0; i < 255; i++)
-        CompiledBindings[i].DeleteAll();
+    for (INT i = 0; i < 255; i++) {
+        INT Index = CompiledBindings[i].Num() - 1;
+        if (Index >= 0) {
+            do {
+                if (CompiledBindings[i](Index))
+                    delete CompiledBindings[i](Index);
+            } while (--Index >= 0);
+            CompiledBindings[i].Empty();
+        }
+    }
 }
 
 // UInput::CompileBindings (0xfd3b0)
-__declspec(noinline) void UInput::CompileBindings()
+__declspec(noinline) void UInput::OptimizeBindings()
 {
     for (INT i = 0; i < 255; i++) {
         if (Bindings[i].Len()) {

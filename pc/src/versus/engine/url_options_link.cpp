@@ -1,7 +1,6 @@
 // url_options_link.cpp -- FURL's queries, linked in as context
 //
-// The bodies of the units at 0xa7d70 and 0x1343a0 to 0x1345b0 under the names the game
-// engine calls them by. They give callers retail's register conventions. Never a unit of its own.
+// The bodies of the units under the names the game engine calls them by. Never a unit of its own.
 #include "game_engine_layout.h"
 
 UBOOL FURL::HasOption(const TCHAR *Test) const
@@ -22,7 +21,7 @@ const TCHAR *FURL::GetOption(const TCHAR *Match, const TCHAR *Default) const
     return Default;
 }
 
-// The functions the assignment at 0xe97d0 calls.
+// The functions the assignment calls.
 template <> __declspec(noinline) void TArray<FString>::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
@@ -43,7 +42,7 @@ TArray<FString> &TArray<FString>::operator=(const TArray &Other)
     return *this;
 }
 
-// The function of the unit at 0xc550.
+// The function of the unit.
 template <> __declspec(noinline) TArray<FString>::TArray(const TArray &Other)
 {
     ArrayNum = ArrayMax = Other.ArrayNum;
@@ -89,7 +88,7 @@ FURL::~FURL()
 extern "C" __declspec(dllimport) void *__stdcall ShellExecuteW(void *Window, const TCHAR *Verb,
     const TCHAR *File, const TCHAR *Parms, const TCHAR *Directory, INT Show);
 
-// The function of the unit at 0xdf20, without its branch for ANSI systems.
+// appLaunchURL: the function of the unit, without its branch for ANSI systems.
 void appLaunchURL(const TCHAR *URL, const TCHAR *Parms, FString *Error)
 {
     INT Code = (INT)ShellExecuteW(0, L"open", URL, Parms ? Parms : L"", L"", 1);
@@ -97,7 +96,7 @@ void appLaunchURL(const TCHAR *URL, const TCHAR *Parms, FString *Error)
         *Error = Code <= 32 ? L"failed" : L"";
 }
 
-// Scaffolding for the link, not part of a unit.
+// Scaffolding for the link, not part of the units.
 void Driver_URL(const TCHAR *Text, INT *Values)
 {
     FURL A(0, Text, TRAVEL_Absolute);

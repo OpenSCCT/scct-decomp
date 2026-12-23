@@ -1,10 +1,7 @@
 // wide_char_array_destructor_users.cpp -- ordinary callers for the character array destructor
-//
-// Compiled without link-time code generation, as other retail objects that destroy these arrays
-// are, so both destructors keep their ordinary convention.
 #include "containers.h"
 
-// Scaffolding for the link, not part of any unit.
+// Scaffolding for the link, not part of the units.
 void DestroyCharArrays(FArray *Array, TArray<unsigned short> *Characters)
 {
     Array->~FArray();

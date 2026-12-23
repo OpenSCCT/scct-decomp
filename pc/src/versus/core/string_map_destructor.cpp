@@ -1,8 +1,8 @@
-// Work item 0104: Versus RVA 0x18620-0x18683.
-// TMapBase destructor for a string map (TMap<FString,FString>-style layout:
-// Pairs TArray at +0, Hash at +0xc, HashCount at +0x10). LTCG: this on the
-// stack, ret 4. The Pairs array destructor (retail 0x1afb4d0, also LTCG with
-// this on the stack) is called out of line.
+// string_map_destructor.cpp -- FStringMap::~FStringMap
+//
+// TMapBase destructor for a string map (TMap<FString,FString>-style layout: Pairs TArray at +0,
+// Hash at +0xc, HashCount at +0x10). The Pairs array destructor is called out of line.
+
 #include "../build.h"
 #include "memory_allocator.h"
 #include "containers.h"
@@ -33,7 +33,7 @@ public:
     ~FStringMap();
 };
 
-// RVA 0x18620
+// FStringMap::~FStringMap
 FStringMap::~FStringMap()
 {
     if (Hash)
@@ -42,9 +42,7 @@ FStringMap::~FStringMap()
     HashCount = 0;
 }
 
-// Scaffolding for the link, not part of the unit: retail 0x1afb4d0
-// (TArray<TPair>::~TArray) defined here, unverified, only so the LTCG
-// linker gives it its retail convention (this on the stack, ret 4).
+// Scaffolding for the link, not part of the units.
 TPairArray::~TPairArray()
 {
     for (INT i = 0; i < ArrayNum; i++) {

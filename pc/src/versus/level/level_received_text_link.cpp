@@ -20,7 +20,7 @@ extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Buffer, UINT Cou
 
 const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 
-// 0x121c0
+// ParseParam
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
 {
     const TCHAR *Start = Stream;
@@ -33,8 +33,7 @@ UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
     return 0;
 }
 
-
-// 0x118d0
+// FOutputDevice::Logf
 void FOutputDevice::Logf(const TCHAR *Format, ...)
 {
     if (!FName::Initialized || !(FName::Names(NAME_Log)->Flags & NameFlag_Suppressed)) {
@@ -49,13 +48,13 @@ void FOutputDevice::Logf(const TCHAR *Format, ...)
         Flush();
 }
 
-// 0xf8810
+// GuidsEqual
 UBOOL GuidsEqual(const FGuid &First, const FGuid &Second)
 {
     return First.A == Second.A && First.B == Second.B && First.C == Second.C && First.D == Second.D;
 }
 
-// 0x40220
+// template  void TArray::Remove
 template <> void TArray<FPackageInfo>::Remove(INT Index, INT Count)
 {
     for (INT i = Index; i < Index + Count; i++)
@@ -72,7 +71,7 @@ struct AGameInfo_eventPreLogin_Parms {
 };
 __declspec(noinline) AGameInfo_eventPreLogin_Parms::~AGameInfo_eventPreLogin_Parms() {}
 
-// 0xf8750
+// AGameInfo::eventPreLogin
 void AGameInfo::eventPreLogin(const FString &Options, const FString &Address, FString &Error)
 {
     AGameInfo_eventPreLogin_Parms Parms;
@@ -83,7 +82,6 @@ void AGameInfo::eventPreLogin(const FString &Options, const FString &Address, FS
     Error = Parms.Error;
 }
 
-// FURL::~FURL, 0xa7d70
 __declspec(noinline) FURL::~FURL()
 {
 }

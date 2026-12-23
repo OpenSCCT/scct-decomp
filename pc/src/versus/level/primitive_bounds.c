@@ -1,3 +1,5 @@
+// primitive_bounds.c -- primitive_box_bounds, primitive_sphere_bounds, mesh_owner_location
+
 struct vector3 { float x, y, z; };
 struct box { struct vector3 minimum, maximum; };
 struct sphere { struct vector3 center; float radius; };

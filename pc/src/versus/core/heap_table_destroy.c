@@ -1,3 +1,5 @@
+// heap_table_destroy.c -- destroy_004420, destroy_011720, destroy_0ab140 and more
+
 #include "../../record_deletion.h"
 #include "global_context.h"
 

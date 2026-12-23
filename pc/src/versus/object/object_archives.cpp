@@ -34,7 +34,6 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
 class UClass;
 class UPackageMap;
-class USound;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
@@ -135,6 +134,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 
 #include "../core/name_table.h"
 #include "../core/lazy_array.h"
+#include "../sound/sound.h"
 
 template<> __forceinline INT TArray<USound *>::Add(INT Count)
 {
@@ -298,14 +298,6 @@ template<class T> inline FArchive &operator<<(FArchive &Ar, TLazyArray<T> &This)
     return Ar;
 }
 
-class USound;
-
-// The wave file of a sound, which is read when it is first needed.
-class FSoundData : public TLazyArray<BYTE> {
-public:
-    USound *Owner;
-};
-
 class UClass;
 
 class UStruct : public UField {};
@@ -390,33 +382,11 @@ template<class T> inline T *Cast(UObject *Src)
 
 void __stdcall UnnamedListAdd_1d1a0(USound *Sound);
 
-class USound : public UObject
-{
-public:
-    typedef UObject Super;
-
-    FSoundData Data;                // +0x28 (0x1c bytes)
-    FName FileType;                 // +0x44
-    FString FileName;               // +0x48 (0x0c bytes)
-    INT OriginalSize;               // +0x54
-    FLOAT Duration;                 // +0x58
-    void *Handle;                   // +0x5c
-    DWORD Flags;                    // +0x60
-    DWORD Field64;                  // +0x64
-    DWORD Field68;                  // +0x68
-    TArray<USound *> SubSounds;     // +0x6c (0x0c bytes)
-    TArray<FLOAT> Field78;          // +0x78 (0x0c bytes)
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-    virtual void Serialize(FArchive &Ar);
-};
-
 // RVA 0xe4b20
 #pragma optimize("", off)
 void USound::Serialize(FArchive &Ar)
 {
-    Super::Serialize(Ar);
+    UObject::Serialize(Ar);
     if (!(Flags & 0x1000))
         Ar << FileType;
     if (Ar.IsLoading() || Ar.IsSaving())
@@ -424,22 +394,22 @@ void USound::Serialize(FArchive &Ar)
         Ar << FileName;
         Ar << Flags;
         if (Flags & 0x400)
-            Ar << Field64;
+            Ar << Volume;
         if (Ar.Ver() >= 0xad)
-            Ar << Field68;
+            Ar << Radius;
         else
-            Field68 = 0;
+            Radius = 0;
 
         if ((Flags & 0x100) || (Flags & 0x80) || (Flags & 0x800))
         {
             INT Count;
             if (Ar.IsSaving())
-                Count = SubSounds.Num();
+                Count = Sounds.Num();
             Ar << Count;
             if (Ar.IsLoading())
             {
-                SubSounds.Add(Count);
-                Field78.Add(Count);
+                Sounds.Add(Count);
+                Choices.Add(Count);
             }
             for (INT i = 0; i < Count; i++)
             {
@@ -447,12 +417,12 @@ void USound::Serialize(FArchive &Ar)
                 {
                     if (Ar.Ver() >= 0xa7)
                     {
-                        FName Name = SubSounds(i)->GetFName();
+                        FName Name = Sounds(i)->GetFName();
                         Ar << Name;
                     }
                     else
                     {
-                        FString Name(SubSounds(i)->GetName());
+                        FString Name(Sounds(i)->GetName());
                         Ar << Name;
                     }
                 }
@@ -476,20 +446,20 @@ void USound::Serialize(FArchive &Ar)
                             S = Cast<USound>(StaticLoadObject(USound::StaticClass(), GetOuter(), *Name, 0, LOAD_Quiet | LOAD_NoWarn, 0));
                     }
                     UnnamedListAdd_1d1a0(S);
-                    SubSounds(i) = S;
+                    Sounds(i) = S;
                 }
-                Ar << Field78(i);
+                Ar << Choices(i);
             }
         }
         else if (Flags & 0x2000)
         {
             if (Ar.IsLoading())
-                Field78.Add(1);
-            Ar << Field78(0);
+                Choices.Add(1);
+            Ar << Choices(0);
         }
         else if (!(Flags & 0x4))
         {
-            Ar << Data;
+            Ar << RawData;
         }
     }
     else
@@ -526,7 +496,7 @@ void Driver_e4b20(USound *S, FArchive *Ar, UObject *O, const TCHAR *N, const TCH
     UObject::StaticFindObject(0, O, M, 0);
     for (INT i = 0; i < 4; i++)
     {
-        *Ar << S[i].Data;
+        *Ar << S[i].RawData;
         *Ar << Strs[i];
     }
     S->USound::Serialize(*Ar);

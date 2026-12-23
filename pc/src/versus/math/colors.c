@@ -1,3 +1,5 @@
+// colors.c -- versus_set_draw_color, versus_make_color, versus_add_colors and more
+
 #include "../script/vm_argument.h"
 
 struct Color {

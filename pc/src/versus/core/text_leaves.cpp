@@ -25,7 +25,7 @@ __declspec(noinline) UBOOL FString::operator==(const TCHAR *Other) const
     return appStricmp(**this, Other) == 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 FString *MakeString();
 void Escape(void *);
 extern const TCHAR SomeText[];

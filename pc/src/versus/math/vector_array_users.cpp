@@ -1,7 +1,4 @@
 // vector_array_users.cpp -- an ordinary caller of the vector array's destructor
-//
-// Compiled without /GL. Retail destroys these arrays from ordinary code too, which leaves the
-// object in ecx where unwind code passes it.
 #include "../core/containers.h"
 
 struct FVector;

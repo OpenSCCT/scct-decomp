@@ -23,7 +23,7 @@ __declspec(noinline) INT ExtractNumberMarker_11960(TCHAR *Text)
     return Value;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 INT Driver_Extract(TCHAR *Text)
 {
     return ExtractNumberMarker_11960(Text) + ExtractNumberMarker_11960(Text + 1);

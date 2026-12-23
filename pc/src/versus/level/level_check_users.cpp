@@ -1,6 +1,4 @@
 // level_check_users.cpp -- calls that hold the level's checks to the ordinary convention
-//
-// Compiled without /GL and linked in as context: never a unit.
 #include "../collision/level_collision_layout.h"
 
 void Escape(void *);

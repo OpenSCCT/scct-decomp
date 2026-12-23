@@ -36,7 +36,7 @@ FInputPropertyList *GetInputProperties(UClass *Class, FMemCache::FCacheItem *&It
 // UInput::DirectAxis: gives an axis value to the commands bound to it, then runs them.
 void UInput::DirectAxis(EInputKey Key, FLOAT Value, FLOAT DeltaSeconds)
 {
-    FInputCommandArray &Commands = CompiledBindings[Key];
+    TArray<FInputCommand *> &Commands = CompiledBindings[Key];
     if (Commands.Num() > 0) {
         InputAction = IST_Hold;
         InputDelta = DeltaSeconds;

@@ -3,8 +3,6 @@
 // Never a unit. noinline stands for the callers this link does not have.
 #include "level_post_load_layout.h"
 
-// 0xf8950 is the unit versus-perlin-noise-init, compiled beside this file.
-
 // FArray::Add, inlined into its callers.
 inline INT AddOne(FArray *Array, INT ElementSize)
 {
@@ -19,7 +17,7 @@ inline INT AddOne(FArray *Array, INT ElementSize)
     return Index;
 }
 
-// 0xc9bb0
+// FRainVolumeArray::AddUniqueItem
 __declspec(noinline) INT FRainVolumeArray::AddUniqueItem(AERainVolume *const &Item)
 {
     for (INT Index = 0; Index < ArrayNum; Index++)
@@ -48,7 +46,7 @@ __declspec(noinline) void UObject::LoadLocalized()
     }
 }
 
-// 0xc750
+// TObjectIterator::TObjectIterator
 __declspec(noinline) TObjectIterator<AActor>::TObjectIterator()
     : FObjectIterator(-1)
 {

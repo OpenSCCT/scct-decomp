@@ -1,7 +1,8 @@
-// Work item 0085: Versus RVA 0x14e00-0x14f36.
+// config_maps_t_pair_string_map_destructor.cpp -- TPairStringString::~TPairStringString,
+// TPairStringMap::~TPairStringMap, TPairStringSection::~TPairStringSection and more
+//
 // TMap pair destructors and TArray<TMap<FString,FString>::TPair>::Remove.
-// The object was built with /GL and linked with /LTCG: the destructors take
-// `this` on the stack (ret 4) and Remove takes Index in EDI.
+
 #include "../build.h"
 #include "memory_allocator.h"
 #include "containers.h"
@@ -20,15 +21,15 @@ struct TPairStringString
 class TPairStringStringArray : public FArray
 {
 public:
-    ~TPairStringStringArray();                           // RVA 0x14980
+    ~TPairStringStringArray();
     void Remove(INT Index, INT Count);
 };
 
-// Pair array of the other nested map; its pair type is unknown.
-class UnnamedPairArray_14b60 : public FArray
+// The pairs of a configuration section.
+class FConfigPairArray : public FArray
 {
 public:
-    ~UnnamedPairArray_14b60();                           // RVA 0x14b60
+    ~FConfigPairArray();
 };
 
 // TMap<FString,FString> (TMapBase layout: Pairs, Hash, HashCount).
@@ -38,17 +39,17 @@ public:
     TPairStringStringArray Pairs;
     INT *Hash;
     INT HashCount;
-    ~TMapStringString();                                 // RVA 0xab0d0
+    ~TMapStringString();
 };
 
-// Another nested TMap<FString,?> (neutral name).
-class UnnamedMap_103a0
+// Another nested TMap<FString,?>.
+class FConfigSectionMap
 {
 public:
-    UnnamedPairArray_14b60 Pairs;
+    FConfigPairArray Pairs;
     INT *Hash;
     INT HashCount;
-    ~UnnamedMap_103a0();                                 // RVA 0x103a0
+    ~FConfigSectionMap();
 };
 
 // TMap<FString,TMap<FString,FString>>::TPair
@@ -60,31 +61,31 @@ struct TPairStringMap
     ~TPairStringMap();
 };
 
-// TMap<FString,UnnamedMap_103a0>::TPair
-struct TPairStringUnnamedMap
+// TMap<FString,FConfigSectionMap>::TPair
+struct TPairStringSection
 {
     INT HashNext;
     FString Key;
-    UnnamedMap_103a0 Value;
-    ~TPairStringUnnamedMap();
+    FConfigSectionMap Value;
+    ~TPairStringSection();
 };
 
-// RVA 0x14e00
+// TPairStringString::~TPairStringString
 TPairStringString::~TPairStringString()
 {
 }
 
-// RVA 0x14e50
+// TPairStringMap::~TPairStringMap
 TPairStringMap::~TPairStringMap()
 {
 }
 
-// RVA 0x14ea0
-TPairStringUnnamedMap::~TPairStringUnnamedMap()
+// TPairStringSection::~TPairStringSection
+TPairStringSection::~TPairStringSection()
 {
 }
 
-// RVA 0x14ef0
+// TPairStringStringArray::Remove
 void TPairStringStringArray::Remove(INT Index, INT Count)
 {
     for (INT i = Index; i < Index + Count; i++)
@@ -92,17 +93,13 @@ void TPairStringStringArray::Remove(INT Index, INT Count)
     FArray::Remove(Index, Count, sizeof(TPairStringString));
 }
 
-// The callers below are defined so the LTCG link sees retail's call graph
-// (and gives the functions above their retail conventions); they belong to
-// neighbouring items.
-
-// RVA 0x14980
+// TPairStringStringArray::~TPairStringStringArray
 TPairStringStringArray::~TPairStringStringArray()
 {
     Remove(0, ArrayNum);
 }
 
-// RVA 0xab0d0
+// TMapStringString::~TMapStringString
 TMapStringString::~TMapStringString()
 {
     if (Hash)
@@ -111,8 +108,8 @@ TMapStringString::~TMapStringString()
     HashCount = 0;
 }
 
-// RVA 0x103a0
-UnnamedMap_103a0::~UnnamedMap_103a0()
+// FConfigSectionMap::~FConfigSectionMap
+FConfigSectionMap::~FConfigSectionMap()
 {
     if (Hash)
         GMalloc->Free(Hash);
@@ -120,9 +117,9 @@ UnnamedMap_103a0::~UnnamedMap_103a0()
     HashCount = 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_14e00(TPairStringString *P) { P->~TPairStringString(); }
 void Driver_14e50(TPairStringMap *P) { P->~TPairStringMap(); }
-void Driver_14ea0(TPairStringUnnamedMap *P) { P->~TPairStringUnnamedMap(); }
+void Driver_14ea0(TPairStringSection *P) { P->~TPairStringSection(); }
 void Driver_14ef0(TPairStringMap *P) { Escape(&GMalloc); P->~TPairStringMap(); }

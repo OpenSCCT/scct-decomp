@@ -13,7 +13,7 @@ void FConfigFile::WriteToText(FString &Text)
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 FString &GetText();
 FConfigFile *GetFile();
 void Escape(void *);

@@ -18,10 +18,10 @@
 #include "../actor/chatter_state.h"
 #include "../lib/directx/directsound_3d.h"
 #include "audio_subsystem.h"
+#include "sound.h"
 
 typedef long LONG;
 
-class USound;
 class UModel;
 class ULevel;
 class FOutputDevice;
@@ -216,22 +216,6 @@ public:
 };
 
 struct FSoundSequence;
-
-class USound : public UObject {
-public:
-    virtual ~USound();
-    virtual FLOAT GetDuration();        // slot 22
-
-    TLazyArray<BYTE> Data;              // +0x28, the wave file
-    BYTE  unk_40[0x18];
-    FLOAT Duration;                     // +0x58, seconds
-    INT   Handle;                       // +0x5c, 1 + the sample or stream index
-    DWORD Flags;                        // +0x60, SOUND_ values
-    FLOAT Volume;                       // +0x64
-    FLOAT Radius;                       // +0x68
-    TArrayNoInit<USound *> Sounds;      // +0x6c, what a multiple sound chooses from
-    TArray<INT>            Choices;     // +0x78, a rate, surface type or repeat count for each
-};
 
 // A list of sounds played one after the other: 0x34 bytes.
 #pragma pack(push, 4)

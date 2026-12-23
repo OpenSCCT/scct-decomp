@@ -1,7 +1,7 @@
 // convex_volume_teardown.cpp -- the destructor of UConvexVolume
 //
 // The destructor runs UObject::ConditionalDestroy before the arrays and the parent class are
-// destroyed. The constructor at RVA 0x10bee0 installs the same vtable. Member names are those of
+// destroyed. The constructor installs the same vtable. Member names are those of
 // math/convex_volume_archive.cpp, which serializes the class; they are invented.
 #include "../build.h"
 #include "../object/object_unmerged.h"

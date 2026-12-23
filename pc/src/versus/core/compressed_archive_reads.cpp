@@ -1,27 +1,8 @@
 // compressed_archive_reads.cpp -- reading from the compressing archives
-//
-// The constructors, destructors and the writer are units of
-// core/compressed_archives_archive_compressed_reader_9be0_constructor.cpp,
-// core/compressed_archives.cpp and core/compressed_archives_compress_block.cpp; the class names are
-// neutral.
 #include "file_archives.h"
 
 extern "C" INT __cdecl uncompress(BYTE *Dest, DWORD *DestLen, const BYTE *Source,
     DWORD SourceLen);
-
-class FArchiveCompressedReader : public FArchive {
-public:
-    void Seek(INT Position);
-    void Serialize(void *Data, INT Num);
-
-    FArchive *Inner;
-    INT Pos;
-    INT BufferBase;
-    INT Size;
-    INT Total;
-    BYTE *Buffer;
-    BYTE *CompressedBuffer;
-};
 
 // FArchiveCompressedReader::Seek
 void FArchiveCompressedReader::Seek(INT Position)
@@ -58,16 +39,6 @@ void FArchiveCompressedReader::Serialize(void *Data, INT Num)
         }
     }
 }
-
-class FArchiveCompressedWriter : public FArchive {
-public:
-    void Seek(INT Position);
-
-    FArchive *Inner;
-    INT TotalWritten;
-    INT Count;
-    INT Extra;
-};
 
 // FArchiveCompressedWriter::Seek
 void FArchiveCompressedWriter::Seek(INT Position)

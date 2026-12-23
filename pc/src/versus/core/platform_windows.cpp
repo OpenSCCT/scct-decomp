@@ -1,3 +1,6 @@
+// platform_windows.cpp -- what the core asks of Windows: clipboard, processes, messages, clock and
+// memory
+
 #include "../lib/unicows/thunks.h"
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -6,11 +9,8 @@
 #include "array_free.h"
 #include "array_construct.h"
 
-// Work item 0055 (LTCG retry): Core Windows platform helpers (UnVcWin32.cpp in UE2).
-// appClipboardCopy (0xdc40), appClipboardPaste (0xdc90), appLaunchURL (0xdf20),
-// appCreateProc (0xdf70). These objects were compiled /GL and linked /LTCG, so the
-// linker gave them register calling conventions (Str in EDI; Parms in EAX, Error/URL in ECX).
-// __declspec(noinline) stands in for retail call sites the LTCG inliner declined.
+// Core Windows platform helpers (UnVcWin32.cpp in UE2). appClipboardCopy, appClipboardPaste,
+// appLaunchURL, appCreateProc.
 
 typedef void *HGLOBAL;
 
@@ -97,8 +97,8 @@ __declspec(noinline) FString appClipboardPaste()
     return Result;
 }
 
-// Versus is Unicode-only; the ANSI half of TCHAR_CALL_OS is dead code but its
-// appAlloca still forces the frame-pointer epilogue (lea esp, [ebp-N]).
+// Versus is Unicode-only; the ANSI half of TCHAR_CALL_OS is dead code but its appAlloca still
+// forces the frame-pointer epilogue.
 #define GUnicodeOS 1
 extern "C" void *__cdecl _alloca(unsigned int);
 INT winGetSizeANSI(const TCHAR *Str);
@@ -141,8 +141,7 @@ __declspec(noinline) void *appCreateProc(const TCHAR *URL, const TCHAR *Parms)
     return ProcInfo.hProcess;
 }
 
-// Scaffolding for the link, not part of the unit (several call sites keep
-// the functions out of line, as in retail).
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_dc40(const TCHAR *A, const TCHAR *B, const TCHAR *C) { appClipboardCopy(A); appClipboardCopy(B); appClipboardCopy(C); }
 void Driver_dc90(FString *A, FString *B, FString *C)

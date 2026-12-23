@@ -1,78 +1,16 @@
-// Work item 0279 (w3): Versus RVA 0xfd230-0xfd4f2.
-// LTCG functions on one owner object holding two fixed tables of pointer
-// arrays (255 at +0xe74, 20 at +0x1a68) and twenty name records at +0x2c.
-// Class names are neutral: no vtable labels or strings identify these types.
+// input_load_names.cpp -- UInput: compiling its bindings and freeing what they were compiled into
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../object/field_hash.h"
 #include "../core/name.h"
 #include "../object/object.h"
-
-
-// Element owned by the pointer arrays; slot 0 is the deleting destructor.
-class UnnamedItem_fd230 {
-public:
-    virtual ~UnnamedItem_fd230();
-};
-
-// TArray<UnnamedItem_fd230*> with the owner's inline clean-up helpers.
-struct UnnamedItemArray_fd230 {
-    UnnamedItem_fd230 **Data;
-    INT ArrayNum;
-    INT ArrayMax;
-
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-    void Shrink()
-    {
-        if (ArrayMax != ArrayNum) {
-            ArrayMax = ArrayNum;
-            Data = (UnnamedItem_fd230 **)GMalloc->Realloc(Data, ArrayMax * sizeof(void *), L"FArray");
-        }
-    }
-    void DeleteAll()
-    {
-        INT i = ArrayNum - 1;
-        if (i >= 0) {
-            do {
-                if (Data[i])
-                    delete Data[i];
-            } while (--i >= 0);
-            Empty();
-        }
-    }
-};
-
-// FString-like storage.
-struct UnnamedString_fd230 {
-    TCHAR *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    const TCHAR *operator*() const { return ArrayNum ? Data : L""; }
-    INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-            ArrayMax = 0;
-        }
-    }
-};
-
-struct UnnamedNameRecord_fd230 {      // 16 bytes, at +0x2c
-    INT Used;
-    UnnamedString_fd230 Name;
-};
+#include "input.h"
+#include "../core/memory_operators.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_shrink.h"
+#include "../core/array_shrink_items.h"
+#include "../core/string_empty.h"
 
 
 // ---- Types for 0xfd420 ----
@@ -98,68 +36,68 @@ UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InNa
 UBOOL ParseToken(const TCHAR *&Str, TCHAR *Result, INT MaxLen, UBOOL UseQuotes);     // 0x126c0
 INT ExtractNumberMarker_11960(TCHAR *Str);                                               // 0x11960
 
-struct UnnamedContext_fd420 {
-    INT Reserved[12];
-    UObject *Object;                // +0x30
-};
-
-class UnnamedOwner_fd230;
-void __stdcall LoadItems_fd500(UnnamedOwner_fd230 *Owner, const TCHAR *Key, UnnamedItemArray_fd230 *Out, INT Mode);
-
-class UnnamedOwner_fd230 {
+class UViewport : public UObject {
 public:
-    INT Header[11];
-    UnnamedNameRecord_fd230 Names[20];      // +0x2c
-    UnnamedString_fd230 Slots[255];        // +0x16c
-    UnnamedContext_fd420 *Context;          // +0xd60
-    INT unk_d64[68];
-    UnnamedItemArray_fd230 SlotItems[255];  // +0xe74
-    UnnamedItemArray_fd230 NameItems[20];   // +0x1a68
-    INT Loaded;                             // +0x1b58
-
-    void DeleteNameItems();
-    void DeleteSlotItems();
-    void LoadNames();
-    void LoadSlots();
-    UBOOL ParseFunctionName(const TCHAR *&Str, FName &OutName);
+    INT unk_28[2];
+    UObject *Actor;                 // +0x30
 };
+
+void __stdcall LoadItems_fd500(UInput *Owner, const TCHAR *Key, TArray<FInputCommand *> *Out, INT Mode);
 
 // 0xfd230
-void UnnamedOwner_fd230::DeleteNameItems()
+void UInput::FreeOptimizedAliasCommands()
 {
     for (INT i = 0; i < 20; i++)
-        NameItems[i].DeleteAll();
+    {
+        INT Index = CompiledAliases[i].Num() - 1;
+        if (Index >= 0) {
+            do {
+                if (CompiledAliases[i](Index))
+                    delete CompiledAliases[i](Index);
+            } while (--Index >= 0);
+            CompiledAliases[i].Empty();
+        }
+    }
 }
 
 // 0xfd290
-void UnnamedOwner_fd230::DeleteSlotItems()
+void UInput::FreeOptimizedBindingCommands()
 {
     for (INT i = 0; i < 255; i++)
-        SlotItems[i].DeleteAll();
+    {
+        INT Index = CompiledBindings[i].Num() - 1;
+        if (Index >= 0) {
+            do {
+                if (CompiledBindings[i](Index))
+                    delete CompiledBindings[i](Index);
+            } while (--Index >= 0);
+            CompiledBindings[i].Empty();
+        }
+    }
 }
 
 // 0xfd2f0
-void UnnamedOwner_fd230::LoadNames()
+void UInput::OptimizeAliases()
 {
-    if (Loaded)
+    if (bAliasesCompiled)
         return;
     for (INT i = 0; i < 20; i++) {
-        if (Names[i].Used) {
-            LoadItems_fd500(this, *Names[i].Name, &NameItems[i], 0);
-            Names[i].Name.Empty();
-            NameItems[i].Shrink();
+        if (Aliases[i].Alias != NAME_None) {
+            LoadItems_fd500(this, *Aliases[i].Command, &CompiledAliases[i], 0);
+            Aliases[i].Command.Empty();
+            CompiledAliases[i].Shrink();
         }
     }
-    Loaded = 1;
+    bAliasesCompiled = 1;
 }
 
 // 0xfd3b0
-void UnnamedOwner_fd230::LoadSlots()
+void UInput::OptimizeBindings()
 {
     for (INT i = 0; i < 255; i++) {
-        if (Slots[i].Len()) {
-            LoadItems_fd500(this, *Slots[i], &SlotItems[i], 1);
-            SlotItems[i].Shrink();
+        if (Bindings[i].Len()) {
+            LoadItems_fd500(this, *Bindings[i], &CompiledBindings[i], 1);
+            CompiledBindings[i].Shrink();
         }
     }
 }
@@ -167,10 +105,10 @@ void UnnamedOwner_fd230::LoadSlots()
 // 0xfd420 (near: retail tests Object in ECX and copies it to EDI after the
 // prologue; this source loads EDI directly, 2 bytes shorter). Parses a name token and accept it when it names a field of the
 // context object's current state or class whose class has flag 0x80000.
-UBOOL UnnamedOwner_fd230::ParseFunctionName(const TCHAR *&Str, FName &OutName)
+UBOOL UInput::ParseFunctionName(const TCHAR *&Str, FName &OutName)
 {
     const TCHAR *Original = Str;
-    UObject *Object = Context->Object;
+    UObject *Object = Viewport->Actor;
     if (Object) {
         TCHAR Token[NAME_SIZE];
         if (ParseToken(Str, Token, NAME_SIZE, 1)) {
@@ -194,10 +132,10 @@ UBOOL UnnamedOwner_fd230::ParseFunctionName(const TCHAR *&Str, FName &OutName)
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_fd230(UnnamedOwner_fd230 *O) { Escape(&GMalloc); O->DeleteNameItems(); }
-void Driver_fd290(UnnamedOwner_fd230 *O) { Escape(&GMalloc); O->DeleteSlotItems(); }
-void Driver_fd2f0(UnnamedOwner_fd230 *O) { Escape(&GMalloc); O->LoadNames(); }
-void Driver_fd3b0(UnnamedOwner_fd230 *O) { Escape(&GMalloc); O->LoadSlots(); }
+void Driver_fd230(UInput *O) { Escape(&GMalloc); O->FreeOptimizedAliasCommands(); }
+void Driver_fd290(UInput *O) { Escape(&GMalloc); O->FreeOptimizedBindingCommands(); }
+void Driver_fd2f0(UInput *O) { Escape(&GMalloc); O->OptimizeAliases(); }
+void Driver_fd3b0(UInput *O) { Escape(&GMalloc); O->OptimizeBindings(); }
 
 
 // Scaffolding for the LTCG link of 0xfd420, not part of the unit.
@@ -258,10 +196,10 @@ __declspec(noinline) UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldH
         Hash = &Struct->FieldHash;
     }
 }
-typedef UBOOL (UnnamedOwner_fd230::*ParseFn)(const TCHAR *&, FName &);
-void Driver_fd420(UnnamedOwner_fd230 *O, const TCHAR *&S, FName &N, UStruct *T, FName M, TCHAR *B, INT L, UBOOL Q)
+typedef UBOOL (UInput::*ParseFn)(const TCHAR *&, FName &);
+void Driver_fd420(UInput *O, const TCHAR *&S, FName &N, UStruct *T, FName M, TCHAR *B, INT L, UBOOL Q)
 {
-    ParseFn F = &UnnamedOwner_fd230::ParseFunctionName;
+    ParseFn F = &UInput::ParseFunctionName;
     Escape(&F);
     Escape(&FName::NameHash);
     Escape((void *)(O->*F)(S, N));

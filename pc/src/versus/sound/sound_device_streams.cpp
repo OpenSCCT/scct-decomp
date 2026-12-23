@@ -3,14 +3,10 @@
 #include "../core/app_memzero.h"
 #include "../core/windows_iunknown.h"
 #include "../lib/directx/directsound_3d.h"
+#include "sound.h"
 
-class USoundWithHandle : public USound {
-public:
-    BYTE unk_28[0x5c - 0x28];
-    INT Handle;                 // 1 + the sample or stream index
-};
 struct FSoundSource {
-    USoundWithHandle *Sound;
+    USound *Sound;
     BYTE unk_4[0x68 - 0x4];
 };
 struct FSoundStream {

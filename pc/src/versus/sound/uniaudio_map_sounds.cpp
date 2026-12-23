@@ -1,21 +1,12 @@
 // uniaudio_map_sounds.cpp -- finding the streamed sounds of a map in the package files
 #include "../object/class_core.h"
 #include "../engine/engine_globals.h"
+#include "sound.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 
 // The original wrote L"". The literal has an address of its own in the executable and no name the
 // link tool could use, so it is declared by address here.
-
-// The sound object, as far as this function reads it.
-class USound : public UObject {
-public:
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-BYTE  unk_28[0x38];
-    DWORD Flags;                                        // +0x60, SOUND_ values
-};
 
 class UUNIAudioSubsystem {
 public:
@@ -37,8 +28,6 @@ public:
     TArray<USound *> *Sounds;
     INT               Index;
 };
-
-enum { SOUND_Streamed = 4 };
 
 // UUNIAudioSubsystem::LoadMapSounds
 void UUNIAudioSubsystem::LoadMapSounds(FString Map)

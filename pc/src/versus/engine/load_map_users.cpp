@@ -1,16 +1,13 @@
 // load_map_users.cpp -- callers of ~FString and UObject::IsProbing, built without /GL
 //
-// Retail calls both functions from objects that link-time code generation does not see as well.
-// They keep the ordinary convention that way. Context for the link of LoadMap,
-// never a unit.
+// They keep the ordinary convention that way. Context for the link of LoadMap, never a unit.
 #include "load_map_layout.h"
 
-// Scaffolding: the first data behind the cache of engine/load_map_storage.cpp.
+// Scaffolding for the link, not part of the units.
 INT GAfterCache;
 
 void Escape(const void *);
 
-// Scaffolding for the link, not part of a unit.
 UBOOL Driver_LoadMapUsers(UObject *Object, const FName &Name)
 {
     FString Text;

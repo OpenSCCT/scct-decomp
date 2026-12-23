@@ -16,7 +16,7 @@ UBOOL FString::Split(const FString &Separator, FString *LeftPart, FString *Right
     return 1;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_Split(FString &A, FString &B, FString *C, FString *D)
 {
     A.Split(B, C, D, 0);

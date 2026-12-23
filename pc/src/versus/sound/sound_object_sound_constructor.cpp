@@ -11,6 +11,7 @@
 #include "../core/containers.h"
 #include "../core/array_construct.h"
 #include "../core/lazy_array.h"
+#include "sound.h"
 
 typedef unsigned int size_t;
 
@@ -20,42 +21,20 @@ inline void operator delete(void* Object, EInternal* Mem) {}
 
 class FArchive;
 
-class USound;
-class FSoundData : public TLazyArray<BYTE>
-{
-public:
-    USound* Owner;
-    FSoundData(USound* InOwner) : Owner(InOwner) {}
-    void Load();
-};
-
-class USound : public UObject
-{
-public:
-    FSoundData Data;            // 0x28
-    FName FileType;             // 0x44
-    TArray<BYTE> Field48;       // 0x48
-    INT Field54;                // 0x54
-    FLOAT Field58;              // 0x58
-    INT Field5C;                // 0x5c
-    INT Field60;                // 0x60
-    FLOAT Field64;              // 0x64
-    INT Field68;                // 0x68
-    TArray<BYTE> Field6C;       // 0x6c
-    TArray<BYTE> Field78;       // 0x78
-    __declspec(noinline) USound();
-    virtual ~USound();
-    static void InternalConstructor(void* X) { new((EInternal*)X) USound; }
-};
-
 // UObject.h: the base constructor is defined out of line in Core.
 // RVA 0xac0f0
-USound::USound()
-    : Data(this)
+__declspec(noinline) USound::USound()
+    : RawData(this)
 {
-    Field5C = 0;
-    Field58 = -1.f;
-    Field64 = 1.f;
+    Handle = 0;
+    Duration = -1.f;
+    Volume = 1.f;
+}
+
+// InternalConstructor constructs the registered class in storage supplied by the object system.
+void USound::InternalConstructor(void *Mem)
+{
+    new((EInternal *)Mem) USound;
 }
 
 // Scaffolding for the link, not part of the unit.

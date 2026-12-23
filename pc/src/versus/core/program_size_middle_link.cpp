@@ -1,5 +1,6 @@
 // program_size_middle_link.cpp -- stands for part of the rest of the program at a link
 //
+//
 // Context for the link, never a unit of its own: core/program_size_link.cpp with half its size,
 // for functions that match at a middle step of the inliner's limit. The functions have no meaning
 // and nothing calls them.

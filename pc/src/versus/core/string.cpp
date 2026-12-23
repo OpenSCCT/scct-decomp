@@ -1,3 +1,5 @@
+// string.cpp -- FString: construction, comparison, search and conversion
+
 #include "../build.h"
 #include "memory_allocator.h"
 #include "containers.h"

@@ -1,7 +1,6 @@
 // name_hardcode_link.cpp -- FName::Hardcode, linked in as context
 //
-// The body follows the unit versus-name-hardcode, so that the link gives it retail's register
-// convention. noinline stands for the callers this link does not have. Never a unit of its own.
+// Never a unit of its own.
 
 #include "../object/name_registry.h"
 #include "name_table.h"

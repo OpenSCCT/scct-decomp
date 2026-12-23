@@ -4,7 +4,7 @@
 // TMapBase<FString, FConfigFile>::Dump
 template void FConfigFileMap::Dump(FOutputDevice &Out);
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_Dump(FConfigFileMap *Map, FOutputDevice &Out)
 {
     Map->Dump(Out);

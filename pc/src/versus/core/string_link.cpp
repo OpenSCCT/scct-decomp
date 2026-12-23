@@ -24,7 +24,6 @@ __declspec(noinline) FString::FString(INT InCount, const TCHAR *InSrc)
         appStrncpy(static_cast<TCHAR *>(Data), InSrc, InCount + 1);
 }
 
-
 // FString::Mid
 __declspec(noinline) FString FString::Mid(INT Start, INT Count) const
 {

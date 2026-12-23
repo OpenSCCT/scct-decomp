@@ -5,10 +5,7 @@
 // (0xfd230, 0xfd290) or EBX (0xfd3b0), and FString::operator=(const TCHAR*)
 // takes "this" in ESI and the string in EDI. Those helpers are defined here
 // (0xfd230/0xfd290/0xfd3b0 are the real neighbours from item 0279) so the
-// linker gives them the same conventions. Slot names other than Destroy are
-// unknown and named by vtable slot. UInput derives from UObject and FExec
-// directly here: with a USubsystem base in between, the FExec vtable store
-// is scheduled differently from retail.
+// linker gives them the same conventions.
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -123,49 +120,15 @@ public:
 };
 
 #include "input_alias.h"
+#include "input.h"
+#include "../object/subsystem_construct.h"
+#include "../core/memory_operators.h"
 
-class UInput : public UObject, public FExec {
+// The viewport, as far as these functions read it.
+class UViewport : public UObject {
 public:
-    FInputAlias Aliases[20];          // 0x02c
-    FString Bindings[255];            // 0x16c
-    UEnum *InputKeys;                 // 0xd60
-    UEnum *InputKeysLoaded;           // 0xd64
-    BYTE unk_d68[0xe6f - 0xd68];
-    BYTE Flag_e6f;                    // 0xe6f
-    BYTE Flag_e70;                    // 0xe70
-    BYTE Flag_e71;                    // 0xe71
-    BYTE Flag_e72;                    // 0xe72
-    TArray<UObject *> BindingObjects[255];  // 0xe74
-    TArray<UObject *> AliasObjects[20];     // 0x1a68
-    UBOOL AliasesBuilt;               // 0x1b58
-
-    static void InternalConstructor(void *Storage);
-    UInput();
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-    static UClass PrivateStaticClass;     // 0x10cbd468
-    static void StaticInitInput();
-
-    virtual void Destroy();           // 9
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();            // 28 (0x70)
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();            // 32 (0x80)
-    virtual void Slot33();            // 33
-    virtual void Slot34();
-    virtual void ClearBindings();     // 35
-
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-
-    void DestroyAliasObjects();       // 0xfd230
-    void DestroyBindingObjects();     // 0xfd290
-    void BuildBindingObjects();       // 0xfd3b0
+    BYTE unk_28[8];
+    class AActor *Actor;            // +0x30
 };
 
 template<class T> inline T *FindObject(UObject *Outer, FName A, FName B, FName Name, UBOOL ExactClass)
@@ -174,9 +137,8 @@ template<class T> inline T *FindObject(UObject *Outer, FName A, FName B, FName N
 }
 
 void __stdcall UInput_InitStatics_fd0c0(UInput *Input);
-void __stdcall UInput_BuildAliasObjects_fd2f0(UInput *Input);
-void __stdcall UInput_ParseCommands_fd500(UInput *Input, const TCHAR *Cmd, TArray<UObject *> *Out, UBOOL Binding);
-// Was a function-local static flag in Slot32.
+void __stdcall UInput_BuildCompiledAliases_fd2f0(UInput *Input);
+void __stdcall UInput_ParseCommands_fd500(UInput *Input, const TCHAR *Cmd, TArray<FInputCommand *> *Out, UBOOL Binding);
 
 FString &FString::operator=(const TCHAR *Other)
 {
@@ -246,43 +208,43 @@ void UInput::StaticInitInput()
 // RVA 0xfce40
 UInput::UInput()
 {
-    InputKeysLoaded = FindObject<UEnum>(&UInteractions_PrivateStaticClass, NAME_None, NAME_None, NAME_EInputKey, 0);
-    AliasesBuilt = 0;
-    Flag_e6f = 0;
-    Flag_e70 = 0;
-    Flag_e71 = 0;
-    Flag_e72 = 0;
+    InputKeys = FindObject<UEnum>(&UInteractions_PrivateStaticClass, NAME_None, NAME_None, NAME_EInputKey, 0);
+    bAliasesCompiled = 0;
+    bAxisLatched[0] = 0;
+    bAxisLatched[1] = 0;
+    bAxisLatched[2] = 0;
+    bAxisLatched[3] = 0;
 }
 
 // RVA 0xfd230 (item 0279)
-void UInput::DestroyAliasObjects()
+void UInput::FreeOptimizedAliasCommands()
 {
     for (INT i = 0; i < 20; i++) {
-        for (INT j = AliasObjects[i].Num() - 1; j >= 0; j--)
-            if (AliasObjects[i](j))
-                delete AliasObjects[i](j);
-        AliasObjects[i].Empty();
+        for (INT j = CompiledAliases[i].Num() - 1; j >= 0; j--)
+            if (CompiledAliases[i](j))
+                delete CompiledAliases[i](j);
+        CompiledAliases[i].Empty();
     }
 }
 
 // RVA 0xfd290 (item 0279)
-void UInput::DestroyBindingObjects()
+void UInput::FreeOptimizedBindingCommands()
 {
     for (INT i = 0; i < 255; i++) {
-        for (INT j = BindingObjects[i].Num() - 1; j >= 0; j--)
-            if (BindingObjects[i](j))
-                delete BindingObjects[i](j);
-        BindingObjects[i].Empty();
+        for (INT j = CompiledBindings[i].Num() - 1; j >= 0; j--)
+            if (CompiledBindings[i](j))
+                delete CompiledBindings[i](j);
+        CompiledBindings[i].Empty();
     }
 }
 
 // RVA 0xfd3b0 (item 0279)
-void UInput::BuildBindingObjects()
+void UInput::OptimizeBindings()
 {
     for (INT i = 0; i < 255; i++) {
         if (Bindings[i].Len()) {
-            UInput_ParseCommands_fd500(this, *Bindings[i], &BindingObjects[i], 1);
-            BindingObjects[i].Shrink();
+            UInput_ParseCommands_fd500(this, *Bindings[i], &CompiledBindings[i], 1);
+            CompiledBindings[i].Shrink();
         }
     }
 }
@@ -290,29 +252,29 @@ void UInput::BuildBindingObjects()
 // RVA 0xfcf50
 void UInput::Destroy()
 {
-    DestroyAliasObjects();
-    DestroyBindingObjects();
+    FreeOptimizedAliasCommands();
+    FreeOptimizedBindingCommands();
     UObject::Destroy();
 }
 
 // RVA 0xfcf70
-void UInput::Slot32()
+void UInput::OptimizeInputBindings()
 {
-    if (InputKeys && InputKeys->Names.Data) {
+    if (Viewport && Viewport->Actor) {
         if (!UInput_KeyMapsBuilt) {
             UInput_InitStatics_fd0c0(this);
             UInput_KeyMapsBuilt = 1;
         }
-        if (!AliasesBuilt)
-            UInput_BuildAliasObjects_fd2f0(this);
-        DestroyBindingObjects();
-        BuildBindingObjects();
-        Slot28();
+        if (!bAliasesCompiled)
+            UInput_BuildCompiledAliases_fd2f0(this);
+        FreeOptimizedBindingCommands();
+        OptimizeBindings();
+        ResetInput();
     }
 }
 
 // RVA 0xfcfd0
-void UInput::Slot33()
+void UInput::RefreshAliasesAndBindingsFromDefaultObject()
 {
     UInput *Defaults = (UInput *)Class->GetDefaults();
     for (INT i = 0; i < 20; i++) {
@@ -320,30 +282,29 @@ void UInput::Slot33()
     }
     for (INT i = 0; i < 255; i++)
         Bindings[i] = Defaults->Bindings[i];
-    DestroyAliasObjects();
-    DestroyBindingObjects();
-    AliasesBuilt = 0;
-    Slot32();
+    FreeOptimizedAliasCommands();
+    FreeOptimizedBindingCommands();
+    bAliasesCompiled = 0;
+    OptimizeInputBindings();
 }
 
 // RVA 0xfd080
-void UInput::ClearBindings()
+void UInput::FreeBindings()
 {
     for (INT i = 0; i < 255; i++)
         if (Bindings[i].Len())
             Bindings[i] = L"";
 }
 
-// Scaffolding for the link, not part of the unit. Destroy and Slot32 are
-// reached through the vtable (Driver_fce40 must be a root too); Driver_fcf70
-// reaches Slot32 through Slot33's tail call.
+// Scaffolding for the link, not part of the unit. Destroy and OptimizeInputBindings
+// are reached through the vtable (Driver_fce40 must be a root too).
 void Escape(void *);
 void Driver_fcbd0() { Escape(&GError); UInput::StaticInitInput(); }
 void Driver_fce40(void *Mem) { Escape(&GMalloc); new (Mem) UInput; }
 void Driver_fcf50(UObject *I) { Escape(&GMalloc); I->Destroy(); }
-void Driver_fcf70(UInput *I) { Escape(&GMalloc); Escape(&UInput_KeyMapsBuilt); I->Slot33(); }
-void Driver_fcfd0(UInput *I) { Escape(&GMalloc); I->UInput::Slot33(); }
-void Driver_fd080(UInput *I) { Escape(&GMalloc); I->UInput::ClearBindings(); }
+void Driver_fcf70(UInput *I) { Escape(&GMalloc); Escape(&UInput_KeyMapsBuilt); I->RefreshAliasesAndBindingsFromDefaultObject(); }
+void Driver_fcfd0(UInput *I) { Escape(&GMalloc); I->UInput::RefreshAliasesAndBindingsFromDefaultObject(); }
+void Driver_fd080(UInput *I) { Escape(&GMalloc); I->UInput::FreeBindings(); }
 
 inline void operator delete(void *, void *) {}
 

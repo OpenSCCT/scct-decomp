@@ -5,7 +5,6 @@
 
 typedef unsigned long DWORD;
 
-// RoundUpToPowerOfTwo, name invented: the next power of two, up to 0x10000 (0 beyond).
 __declspec(noinline) DWORD RoundUpToPowerOfTwo(DWORD Value)
 {
     if (Value <= 0) return 0;

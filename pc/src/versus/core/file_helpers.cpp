@@ -1,6 +1,6 @@
-// Work item 0077 (LTCG retry): appSaveStringToFile (Versus RVA 0x12cf0), UnMisc.cpp.
-// Retail built this unit with /GL and linked with /LTCG: String arrives in EDI,
-// FileManager in ECX, Filename on the stack.
+// file_helpers.cpp -- reading and writing a whole file at once
+//
+// appSaveStringToFile, UnMisc.cpp.
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -24,8 +24,6 @@ template <class T> __declspec(noinline) TArray<T>::~TArray()
 
 inline ANSICHAR ToAnsi(TCHAR In) { return (_WORD)In < 0x100 ? In : 0x7f; }
 inline TCHAR FromAnsi(ANSICHAR In) { return (BYTE)In; }
-
-// Neutral name: a global flag that forces the byte-order-marked UTF-16 save path.
 
 UBOOL appSaveStringToFile(const FString &String, const TCHAR *Filename, FFileManager *FileManager)
 {
@@ -69,7 +67,7 @@ UBOOL appSaveStringToFile(const FString &String, const TCHAR *Filename, FFileMan
     return 1;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_12cf0(const FString *S, const TCHAR *F, FFileManager *M)
 {

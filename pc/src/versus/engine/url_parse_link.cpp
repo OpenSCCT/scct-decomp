@@ -49,7 +49,7 @@ void FURL::AddOption(const TCHAR *Str)
         Op(i) = Str;
 }
 
-// Scaffolding for the link, not part of any unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_URLParts(FURL *URL, const TCHAR *Text)
 {

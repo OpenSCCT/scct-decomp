@@ -10,7 +10,7 @@ __declspec(noinline) BYTE *NewZeroed(FMemStack &Mem, INT Count, INT Align)
     return Result;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_NewZeroedBytes(FMemStack *Mem, INT Count, INT Align)
 {

@@ -22,7 +22,7 @@ __declspec(noinline) UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FGuid 
     return 1;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 UBOOL Driver_ParseGuid(const TCHAR *Stream, FGuid &Guid)
 {
     return Parse(Stream, L"GUID=", Guid) && Parse(Stream + 1, L"PACKAGE=", Guid);

@@ -5,7 +5,7 @@
 #include "../object/object_destroy.h"
 #include "url.h"
 
-// Engine.Engine; its destructor is at RVA 0x1835a0.
+// Engine.Engine; its destructor is.
 class UEngine : public UObject, public FExec {
 public:
     virtual ~UEngine();
@@ -14,7 +14,7 @@ public:
     BYTE unk_2c[0x13c - 0x2c];
 };
 
-// The address the engine last travelled to; its destructor is at RVA 0xa7d70.
+// The address the engine last travelled to; its destructor is.
 
 class UGameEngine : public UEngine {
 public:

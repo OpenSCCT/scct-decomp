@@ -55,20 +55,7 @@ class UPlayer;
 class UViewport;
 
 #include "../canvas/canvas.h"
-
-// Turns keys into commands; only the slot the viewport calls is named.
-class UInput : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void ReadInput(FLOAT DeltaSeconds, FOutputDevice &Ar);
-};
+#include "../input/input.h"
 
 // The driver's client, which owns the viewports.
 class UClient : public UObject {

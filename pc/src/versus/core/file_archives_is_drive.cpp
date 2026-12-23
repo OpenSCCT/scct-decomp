@@ -1,7 +1,8 @@
-// Work item 0037 (LTCG retry): Versus RVA 0x9550-0x9775.
-// FFileManagerGeneric::IsDrive and the FArchiveFileReader buffered reader
-// (UE2 FFileManagerWindows.h). These objects were built with /GL and linked
-// with /LTCG, which gave them custom register conventions.
+// file_archives_is_drive.cpp -- FFileManagerGeneric::IsDrive,
+// FArchiveFileReader::FArchiveFileReader, FArchiveFileReader::~FArchiveFileReader and more
+//
+// FFileManagerGeneric::IsDrive and the FArchiveFileReader buffered reader (UE2
+// FFileManagerWindows.h).
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -34,9 +35,6 @@ extern "C" __declspec(dllimport) DWORD __stdcall GetLastError();
 extern "C" __declspec(dllimport) DWORD __stdcall FormatMessageW(DWORD dwFlags, const void *lpSource, DWORD dwMessageId, DWORD dwLanguageId, TCHAR *lpBuffer, DWORD nSize, va_list *Arguments);
 INT appGetVarArgs(TCHAR *Dest, INT Count, const TCHAR *&Fmt, va_list ArgPtr);
 
-// Callees from other units, defined here (they were /GL objects too) so the
-// link gives them the same register conventions as retail: the error number
-// in EAX for appGetSystemErrorMessage and `this` in EBX for Logf.
 extern TCHAR appGetSystemErrorMessage_Msg[1024]; // local static in appGetSystemErrorMessage
 
 #pragma auto_inline(off)
@@ -56,7 +54,6 @@ const TCHAR *appGetSystemErrorMessage(INT Error)
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Dest, size_t Count, const TCHAR *Fmt, va_list Args);
 extern const TCHAR Text_Logf[]; // allocation tag
 
-// Neutral stand-ins for the SCCT log filter state Logf reads.
 struct FLogFilter { INT unk_0[1]; DWORD Flags; };
 struct FLogOwner { unsigned char unk_0[0x930]; FLogFilter *Filter; };
 extern UBOOL GLogFilterActive;
@@ -65,7 +62,7 @@ extern TCHAR GCmdLine[];               // the command line buffer
 extern const TCHAR Text_LogFlushParam[]; // the switch Logf tests
 const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find);
 
-// UE2 ParseParam (retail 0x121c0: Stream in EDI, Param in ESI).
+// UE2 ParseParam.
 UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
 {
     const TCHAR *Start = Stream;
@@ -80,8 +77,7 @@ UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
     return 0;
 }
 
-// Approximation of retail 0x118d0 (SCCT's Logf with a heap buffer); only its
-// register use matters here.
+// Approximation (SCCT's Logf with a heap buffer); only its register use matters here.
 void FOutputDevice::Logf(const TCHAR *Fmt, ...)
 {
     if (!GLogFilterActive || !(GLogOwner->Filter->Flags & 0x1000))
@@ -96,7 +92,7 @@ void FOutputDevice::Logf(const TCHAR *Fmt, ...)
 }
 #pragma auto_inline(on)
 
-// 0x9550
+// FFileManagerGeneric::IsDrive
 UBOOL FFileManagerGeneric::IsDrive(const TCHAR *Path)
 {
     if (appStricmp(Path, L"") == 0)
@@ -115,7 +111,7 @@ UBOOL FFileManagerGeneric::IsDrive(const TCHAR *Path)
         return 0;
 }
 
-// 0x9640
+// FArchiveFileReader::FArchiveFileReader
 FArchiveFileReader::FArchiveFileReader(HANDLE InHandle, FOutputDevice *InError, INT InSize)
 : Handle(InHandle), Error(InError), Size(InSize), Pos(0), BufferBase(0), BufferCount(0)
 {
@@ -123,7 +119,6 @@ FArchiveFileReader::FArchiveFileReader(HANDLE InHandle, FOutputDevice *InError, 
     Buffer = Handle ? (unsigned char *)VirtualAlloc(0, Size, 0x1000 /*MEM_COMMIT*/, 4 /*PAGE_READWRITE*/) : 0;
 }
 
-// 0x96c0
 #pragma auto_inline(off)
 FArchiveFileReader::~FArchiveFileReader()
 {
@@ -134,7 +129,7 @@ FArchiveFileReader::~FArchiveFileReader()
 }
 #pragma auto_inline(on)
 
-// 0x96f0
+// FArchiveFileReader::Precache
 void FArchiveFileReader::Precache(INT HintCount)
 {
     BufferBase = Pos;
@@ -153,7 +148,7 @@ void FArchiveFileReader::Precache(INT HintCount)
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 UBOOL Driver_9550(FFileManagerGeneric *F, const TCHAR *P) { return F->IsDrive(P); }
 void Driver_9640(void *Mem, HANDLE H, FOutputDevice *E, INT S) { new(Mem) FArchiveFileReader(H, E, S); }

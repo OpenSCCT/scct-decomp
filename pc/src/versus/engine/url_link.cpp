@@ -1,5 +1,6 @@
 // url_link.cpp -- a URL's constructor and destructor, linked in as context
 //
+//
 // The destructor is the function of the unit versus-vd-a7d70, which names no class. The
 // constructor is a FAKEMATCH: it only stands for retail's at RVA 0x133560: both take every argument on the stack.
 // Never a unit of its own.
@@ -23,7 +24,7 @@ __declspec(noinline) FURL::~FURL()
 {
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_URL(const TCHAR *Text, INT *Values)
 {
     FURL A(0, Text, TRAVEL_Absolute);

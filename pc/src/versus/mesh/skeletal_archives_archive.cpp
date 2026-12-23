@@ -13,8 +13,6 @@
 
 #pragma pack(push, 4)
 
-class UObject;
-
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
@@ -190,8 +188,6 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-void Scaffold_Use(void *);
-
 __declspec(noinline) FUnnamedRecord_c1060::FUnnamedRecord_c1060()
 {
     Unk1C.Data = 0; Unk1C.ArrayNum = 0; Unk1C.ArrayMax = 0;
@@ -233,16 +229,6 @@ void Escape(void *);
 FArchive &Driver_c0f50(FArchive &Ar, char *Owner)
 {
     return Ar << *(TArray<FUnnamedRecord_c0f50> *)(Owner + 0x30);
-}
-struct FDriverOwner_c1060
-{
-    BYTE unk_0[0x30];
-    TArray<FUnnamedRecord_c1060> Records;
-    void Serialize(FArchive &Ar) { Ar << Records; Ar << Records; }
-};
-void Driver_c1060(FDriverOwner_c1060 *Owner, FArchive &Ar)
-{
-    Owner->Serialize(Ar);
 }
 FArchive &Driver_c1140(FArchive &Ar, char *Owner)
 {

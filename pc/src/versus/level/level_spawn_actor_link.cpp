@@ -1,7 +1,7 @@
-// level_spawn_actor_link.cpp -- ULevel::SpawnActor (0x11a3d0) as link context
+// level_spawn_actor_link.cpp -- ULevel::SpawnActor as link context
 //
-// The recorded source as it is. The two scaffolding functions it shares with other context files
-// get names of their own here so that both can take part in one link.
+// Scaffolding for the link, not part of the units.
+// The recorded source as it is.
 #define IsChildOf              IsChildOf_SpawnActor
 #define eventPostNetBeginPlay  eventPostNetBeginPlay_SpawnActor
 #include "level_actors_spawn_actor.cpp"

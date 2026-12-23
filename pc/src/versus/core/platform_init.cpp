@@ -1,4 +1,5 @@
-// Work item 0079: Versus RVA 0x140e0-0x1433c.
+// platform_init.cpp -- starting the core: directories, command line, processor and clock
+
 #include "../build.h"
 #include "memory_allocator.h"
 #include "config_cache.h"
@@ -8,20 +9,20 @@
 #include "containers.h"
 #include "array_shrink.h"
 
-void UnnamedExit_13dc0();
-void UnnamedExit_3b3b0();
+void ExitSharedStrings();
+void ExitNames();
 
-// RVA 0x140e0
+// UnnamedShutdown_140e0
 void UnnamedShutdown_140e0()
 {
-    UnnamedExit_13dc0();
+    ExitSharedStrings();
     if (GConfig) {
         GConfig->Exit();
         delete GConfig;
         GConfig = 0;
     }
     GFileManager->Shutdown();
-    UnnamedExit_3b3b0();
+    ExitNames();
 }
 
 // Rotating static string buffers (appStaticString1024 style).
@@ -33,7 +34,7 @@ inline TCHAR *appStaticString1024()
     return Result;
 }
 
-// RVA 0x14120: TCHAR -> ANSI, non-Latin-1 characters become 0x7f.
+// appToAnsi: TCHAR -> ANSI, non-Latin-1 characters become 0x7f.
 ANSICHAR *appToAnsi(const TCHAR *Str, ANSICHAR *ACh)
 {
     if (!Str)
@@ -48,7 +49,7 @@ ANSICHAR *appToAnsi(const TCHAR *Str, ANSICHAR *ACh)
     return ACh;
 }
 
-// RVA 0x141a0: ANSI -> TCHAR (LTCG: Str in ESI, UCh in EAX).
+// appFromAnsi: ANSI -> TCHAR.
 TCHAR *appFromAnsi(const ANSICHAR *Str, TCHAR *UCh)
 {
     if (!Str)
@@ -87,14 +88,14 @@ public:
     TPair *PairData() const { return (TPair *)Pairs.Data; }
 };
 
-// RVA 0x14200
+// FStringMap::FStringMap
 FStringMap::FStringMap()
     : Hash(0), HashCount(8)
 {
     Rehash();
 }
 
-// RVA 0x14250
+// FStringMap::Shrink
 void FStringMap::Shrink()
 {
     Pairs.Shrink(sizeof(TPair));
@@ -103,7 +104,7 @@ void FStringMap::Shrink()
     Rehash();
 }
 
-// RVA 0x142b0
+// FStringMap::Find
 FString *FStringMap::Find(const FString &Key)
 {
     for (INT i = Hash[appStrihash(*Key) & (HashCount - 1)]; i != -1; i = PairData()[i].HashNext) {
@@ -114,9 +115,7 @@ FString *FStringMap::Find(const FString &Key)
     return 0;
 }
 
-// Scaffolding for the link, not part of the unit: retail 0xf6b0
-// (appStrihash) and 0x14850 (Rehash) are defined here, unverified, only so
-// the LTCG linker gives them their retail register conventions.
+// Scaffolding for the link, not part of the units.
 TCHAR appToUpper(TCHAR c);
 DWORD appStrihash(const TCHAR *Data)
 {

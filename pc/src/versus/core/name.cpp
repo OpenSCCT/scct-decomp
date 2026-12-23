@@ -95,7 +95,7 @@ void SaveNamesToFile()
     delete Ar;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_NameFile()
 {
     LoadNamesFromFile();

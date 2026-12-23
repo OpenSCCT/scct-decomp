@@ -172,6 +172,7 @@ public:
 };
 
 #include "../actor/game_replication_info.h"
+#include "../sound/sound.h"
 
 // Engine.InternetInfo: 0x2f8 bytes, 78 virtual functions
 class AInternetInfo : public AInfo {
@@ -241,20 +242,6 @@ class UnkType_308B00 {
 public:
     ~UnkType_308B00();
     BYTE unk_0[0x18];
-};
-
-// Engine.Sound: 0x84 bytes, 23 virtual functions
-class USound : public UObject {
-public:
-    virtual ~USound();
-    virtual void VirtualSlot22();
-
-    UnkType_308B00        unk_28;
-    BYTE                  unk_40[0x8];
-    FString               unk_48;
-    BYTE                  unk_54[0x18];
-    TArray<class USound *> SubSounds;
-    TArray<INT> unk_78;
 };
 
 // Engine.I3DL2Listener: 0x9c bytes, 22 virtual functions

@@ -5,7 +5,7 @@
 template FConfigSection &TMapBase<FString, FConfigSection>::Set(const TCHAR *InKey,
     const FConfigSection &InValue);
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_Set(FConfigFile *File, const TCHAR *Key, const FConfigSection &Value)
 {
     File->Set(Key, Value);

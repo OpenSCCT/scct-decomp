@@ -74,11 +74,11 @@ BYTE FBitReader::ReadBit()
     return Bit;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 INT Driver_bit_archives(BYTE *Data, INT Count, FBitWriterMark &Mark)
 {
-    Escape(new TArray<BYTE>[2]);  // keeps the calling convention of the destructor
+    Escape(new TArray<BYTE>[2]);
     FBitWriter Out(Count);
     FBitWriter Other(1024);
     Out.WriteInt(Count, 1024);

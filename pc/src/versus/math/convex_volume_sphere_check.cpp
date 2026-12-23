@@ -26,7 +26,7 @@ inline void LoadPlanes(const FPlane *Plane, __m128 &Xs, __m128 &Ys, __m128 &Zs, 
     Ws = _mm_shuffle_ps(Low, High, _MM_SHUFFLE(3, 1, 3, 1));
 }
 
-// 0x110e00: FConvexVolume::SphereCheck
+// FConvexVolume::SphereCheck
 __declspec(noinline) BYTE FConvexVolume::SphereCheck(const FSphere &Sphere) const
 {
     BYTE Result = CF_Inside;
@@ -79,7 +79,7 @@ __declspec(noinline) BYTE FConvexVolume::SphereCheck(const FSphere &Sphere) cons
     return Result;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 INT Driver_convex_volume_sphere_check(const FConvexVolume *Volume, const FSphere *Sphere)
 {
     return Volume->SphereCheck(Sphere[0]) + Volume[1].SphereCheck(Sphere[2]);

@@ -1,3 +1,5 @@
+// global_temp_objects.cpp -- UGlobalTempObjects: the pool of short-lived script objects
+
 #include "../build.h"
 #include "owning_arrays.h"
 #include "global_temp_objects.h"

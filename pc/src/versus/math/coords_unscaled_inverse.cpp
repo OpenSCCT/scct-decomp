@@ -17,8 +17,8 @@ inline FLOAT FCoords::Determinant() const { return FTriple(XAxis, YAxis, ZAxis);
 
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
-// FCoords::GetInverse: unlike FCoords::Inverse (0x50220) it moves the origin by the new axes and
-// does not test for a zero determinant. The name is invented.
+// FCoords::GetInverse: unlike FCoords::Inverse it moves the origin by the new axes and does not
+// test for a zero determinant. The name is invented.
 __declspec(noinline) FCoords FCoords::GetInverse() const
 {
     FLOAT RDet = 1.0f / (Determinant());
@@ -37,7 +37,7 @@ __declspec(noinline) FCoords FCoords::GetInverse() const
     return FCoords(NewOrigin, Temp.XAxis, Temp.YAxis, Temp.ZAxis);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_GetInverse(FCoords *Out, const FCoords *In)
 {
     *Out = In->GetInverse();

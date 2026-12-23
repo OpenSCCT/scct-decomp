@@ -6,8 +6,7 @@
 #include "../core/archive.h"
 #include "../math/core_math.h"
 
-
-// 0x86060
+// operator<<
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FSphere &Sphere)
 {
     if (Ar.Ver() <= 61)
@@ -16,7 +15,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FSphere &Sphere)
         return Ar << Sphere.X << Sphere.Y << Sphere.Z << Sphere.W;
 }
 
-// 0x860d0
+// operator<<
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FBox &Box)
 {
     BYTE IsValid = (Box.Min[0] - Box.Max[0] != 1.f);

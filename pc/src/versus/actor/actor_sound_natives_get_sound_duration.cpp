@@ -6,6 +6,7 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "../sound/sound.h"
 
 struct FGuid;
 struct FFrame;
@@ -30,12 +31,6 @@ struct FFrame : public FOutputDevice {
 
 #define P_GET_OBJECT(Cls, Var) Cls *Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
-
-class USound : public UObject {
-public:
-    virtual ~USound();
-    virtual FLOAT GetDuration();
-};
 
 class AActor : public UObject {
 public:

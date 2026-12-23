@@ -61,7 +61,7 @@ void appCleanFileCache()
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void MayThrow(void *);
 TArray<FString> MakeList();

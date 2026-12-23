@@ -1,13 +1,13 @@
 // level_received_text_string_link.cpp -- FString's assignment from text, linked as context
 //
-// The body follows the retail function at 0x4750. Never a unit of its own.
+// The body follows the retail function. Never a unit of its own.
 #include "level_received_text.h"
 #include "../core/memory_allocator.h"
 
 extern "C" __declspec(dllimport) UINT __cdecl wcslen(const TCHAR *Text);
 void __cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
-// 0x4750
+// FString::operator=
 __declspec(noinline) FString &FString::operator=(const TCHAR *Other)
 {
     if ((const void *)Other != (const TCHAR *)Data) {

@@ -1,8 +1,7 @@
-// Versus RVA 0xe020: FFileManagerWindows-style GetFileAgeDays (UE2 FileManagerWindows.h).
-// Link-time generated: the linker passes Filename in ECX. The ANSI fallback of
-// TCHAR_CALL_OS is dead (GUnicodeOS is 1 in this build) but its _alloca still
-// gives the function the EBP frame and `lea esp, [ebp-0x2c]` epilogue retail has.
-// Written as a free function; no symbol evidence ties it to a class here.
+// platform_windows_get_file_age_days.cpp -- GetFileAgeDays
+//
+// FFileManagerWindows-style GetFileAgeDays (UE2 FileManagerWindows.h).
+
 typedef unsigned short TCHAR;
 typedef char ANSICHAR;
 typedef int INT;
@@ -50,5 +49,5 @@ INT GetFileAgeDays(const TCHAR *Filename)
     return 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 INT Driver_e020(const TCHAR *A, const TCHAR *B) { return GetFileAgeDays(A) + GetFileAgeDays(B); }

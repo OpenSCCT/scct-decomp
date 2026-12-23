@@ -2,7 +2,7 @@
 #include "level_exec_layout.h"
 #include "../service/travel_globals.h"
 
-// The two attackers and the two defenders that FKM SP places, at VA 0x10c9243c. Names invented.
+// The two attackers and the two defenders that FKM SP places. Names invented.
 
 // ULevel::Exec
 UBOOL ULevel::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
@@ -242,7 +242,7 @@ UBOOL ULevel::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
     return 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_LevelExecCasts(UObject **Objects)
 {

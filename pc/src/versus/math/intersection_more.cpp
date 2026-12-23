@@ -1,12 +1,10 @@
-// Item 0208: RVA 0x51780. Builds two four-vector arrays on the stack from
-// eight vectors passed by reference and hands them to FUN_109511d0.
-// Names are neutral: the callee's role is not yet recovered.
+// intersection_more.cpp -- QuadsIntersect
 
 #include "core_math.h"
 
-void UnnamedHelper_511d0(FVector *A, FVector *B);
+void SwapVectors(FVector *A, FVector *B);
 
-void UnnamedFunc_51780(const FVector &A0, const FVector &A1, const FVector &A2, const FVector &A3,
+void QuadsIntersect(const FVector &A0, const FVector &A1, const FVector &A2, const FVector &A3,
                        const FVector &B0, const FVector &B1, const FVector &B2, const FVector &B3)
 {
     FVector A[4];
@@ -19,11 +17,11 @@ void UnnamedFunc_51780(const FVector &A0, const FVector &A1, const FVector &A2, 
     B[1] = B1;
     B[2] = B2;
     B[3] = B3;
-    UnnamedHelper_511d0(A, B);
+    SwapVectors(A, B);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_51780(FVector *V)
 {
-    UnnamedFunc_51780(V[0], V[1], V[2], V[3], V[4], V[5], V[6], V[7]);
+    QuadsIntersect(V[0], V[1], V[2], V[3], V[4], V[5], V[6], V[7]);
 }

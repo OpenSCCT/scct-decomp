@@ -1,11 +1,12 @@
-// Work item 0041: Versus RVA 0x9ee0-0xa12e.
-// A buffered, compressing archive writer: data is gathered into a 15 MB
-// buffer, compressed in blocks and handed to an inner archive.
-// Names are neutral (UnnamedClass_9ee0); field roles inferred from use.
+// compressed_archives_compress_block.cpp -- FArchiveCompressedWriter::Close, FArchiveCompressedWriter::Serialize,
+// FArchiveCompressedWriter::CompressBlock
+//
+// A buffered, compressing archive writer: data is gathered into a 15 MB buffer, compressed in
+// blocks and handed to an inner archive.
 
-void* __cdecl appMemcpy_409040a0(void* Dest, const void* Src, int Count);   // FUN_109040a0
+void* __cdecl appMemcpy_409040a0(void* Dest, const void* Src, int Count);
 int __cdecl compress_10b21c99(unsigned char* Dest, unsigned long* DestLen,
-                              const unsigned char* Src, unsigned long SrcLen); // FUN_10b21c99 (zlib compress)
+                              const unsigned char* Src, unsigned long SrcLen);
 
 enum { BUFFER_SIZE = 0xf00000, COMPRESSED_SIZE = 0xf01000 };
 
@@ -23,7 +24,7 @@ public:
     virtual int  Close();                               // slot 20 (+0x50)
 };
 
-class UnnamedClass_9ee0
+class FArchiveCompressedWriter
 {
 public:
     virtual void Slot0(); virtual void Slot1(); virtual void Slot2();
@@ -43,10 +44,10 @@ public:
     int Count;              // 0x48
     int Extra;              // 0x4c
     unsigned char Buffer[BUFFER_SIZE];          // 0x50
-    int BlockHeader[2];                          // 0xf00050
-    unsigned char Compressed[0xf00ff8];          // 0xf00058
-    int TotalUncompressed;                       // 0x1e01050
-    int TotalCompressed;                         // 0x1e01054
+    int BlockHeader[2];
+    unsigned char Compressed[0xf00ff8];
+    int TotalUncompressed;
+    int TotalCompressed;
 
     int Pending() const { return Count + Extra; }
 
@@ -55,7 +56,7 @@ public:
     void CompressBlock();
 };
 
-int UnnamedClass_9ee0::Close()
+int FArchiveCompressedWriter::Close()
 {
     if (Inner)
     {
@@ -67,7 +68,7 @@ int UnnamedClass_9ee0::Close()
     return !ArIsError;
 }
 
-void UnnamedClass_9ee0::Serialize(void* Data, int Length)
+void FArchiveCompressedWriter::Serialize(void* Data, int Length)
 {
     TotalWritten += Length;
     int Avail;
@@ -86,7 +87,7 @@ void UnnamedClass_9ee0::Serialize(void* Data, int Length)
     }
 }
 
-void UnnamedClass_9ee0::CompressBlock()
+void FArchiveCompressedWriter::CompressBlock()
 {
     if (Pending())
     {
@@ -102,10 +103,6 @@ void UnnamedClass_9ee0::CompressBlock()
     Extra = 0;
 }
 
-// Not reproduced here (link-time-generated code with custom conventions):
-//  0x9ee0 constructor: this in EAX, inner archive in ESI; FArchive base init
-//         (ArVer 0xaf, ArNetVer 2000, ArIsSaving 1, ArIsPersistent 1,
-//         ArMaxSerializeSize -1, ...) then vtable 0x10c0e388.
-//  0x9f50 destructor: this on the stack, ret 4, EH frame; inlined Close()
-//         with Flush called through vtable slot 0x10c0e3d4, then FArchive
-//         vtable 0x10c0e918.
+// FArchive base init
+// (ArVer 0xaf, ArNetVer 2000, ArIsSaving 1, ArIsPersistent 1,
+// 0x9f50 destructor:, EH frame; inlined Close()

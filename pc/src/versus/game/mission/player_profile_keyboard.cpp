@@ -16,7 +16,7 @@ void USPlayerProfile::LoadKeyboard(const TCHAR *ProfileName, BYTE ConfigNumber)
         appSprintf(Filename, L"Default_kbd_%u", ConfigNumber);
 
     for (TObjectIterator<UInput> It; It; ++It) {
-        It->VirtualSlot35();
+        It->FreeBindings();
         GConfig->SetString(ANSI_TO_TCHAR("Engine.Input"), 0, ANSI_TO_TCHAR("IK_MouseX"),
                            ANSI_TO_TCHAR("Axis aMouseX Speed=6.0"), Filename);
         GConfig->SetString(ANSI_TO_TCHAR("Engine.Input"), 0, ANSI_TO_TCHAR("IK_MouseY"),
@@ -34,7 +34,7 @@ void USPlayerProfile::LoadKeyboard(const TCHAR *ProfileName, BYTE ConfigNumber)
         It->LoadConfig(0, It->Class, Filename);
         FName ConfigName(Filename, FNAME_Add);
         ((UInputClass *)It->Class)->ConfigName = ConfigName;
-        It->VirtualSlot34();
+        It->RefreshBindings();
     }
 }
 

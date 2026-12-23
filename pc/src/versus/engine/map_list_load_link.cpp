@@ -13,7 +13,6 @@ __declspec(dllimport) TCHAR *__cdecl wcsncpy(TCHAR *Dest, const TCHAR *Source, u
 __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Source, unsigned int Count);
 }
 
-// FArray::AddZeroed, 0x15400
 __declspec(noinline) INT FArray::AddZeroed(INT ElementSize, INT Count)
 {
     INT Index = Add(Count, ElementSize);
@@ -21,7 +20,6 @@ __declspec(noinline) INT FArray::AddZeroed(INT ElementSize, INT Count)
     return Index;
 }
 
-// FArray::Remove, 0x119c0
 void FArray::Remove(INT Index, INT Count, INT ElementSize)
 {
     if (Count) {
@@ -41,8 +39,7 @@ void FArray::Remove(INT Index, INT Count, INT ElementSize)
     }
 }
 
-// Objects built without link-time code generation call this one too, which holds it to the
-// ordinary member convention. Taking its address has the same effect here.
+// Taking its address has the same effect here.
 void (FArray::*GMapListLinkRemove)(INT, INT, INT) = &FArray::Remove;
 
 template<class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
@@ -61,7 +58,7 @@ public:
     TArray<FString> Maps;               // 0x28
 };
 
-// 0xe3130: compares two names of one length; a star matches any character
+// FMapListManager::NamesMatch: compares two names of one length; a star matches any character
 __declspec(noinline) bool FMapListManager::NamesMatch(const TCHAR *Name, const TCHAR *Pattern)
 {
     INT Len = (INT)wcslen(Name);
@@ -82,7 +79,8 @@ __declspec(noinline) bool FMapListManager::NamesMatch(const TCHAR *Name, const T
     return true;
 }
 
-// 0xe3610: moves the map with a number to Start and returns the place after it
+// FMapListManager::MoveMatchToFront: moves the map with a number to Start and returns the place
+// after it
 __declspec(noinline) INT FMapListManager::MoveMatchToFront(INT Start, INT Number)
 {
     FString Suffix = FString::Printf(L"%02i", Number);

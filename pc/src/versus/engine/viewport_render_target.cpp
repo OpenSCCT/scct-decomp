@@ -1,3 +1,6 @@
+// viewport_render_target.cpp -- FViewportRenderTarget::GetCacheId, FViewportRenderTarget::GetWidth,
+// FViewportRenderTarget::GetHeight and more
+
 #include "../object/native_class_types.h"
 #include "../core/output_device_includes.h"
 #include "viewport_types.h"

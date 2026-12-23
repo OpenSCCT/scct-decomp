@@ -1,7 +1,6 @@
 // vector_least_axis.cpp -- an axis that a direction is not close to
 #include "core_math.h"
 
-
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 inline FLOAT Abs(FLOAT F) { return (FLOAT)fabs(F); }

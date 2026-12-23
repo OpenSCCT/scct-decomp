@@ -22,32 +22,7 @@ enum { VK_SHIFT = 0x10, VK_CONTROL = 0x11, VK_MENU = 0x12, VK_CAPITAL = 0x14, VK
 enum { DIMOFS_X = 0, DIMOFS_Y = 4, DIMOFS_Z = 8, DIMOFS_BUTTON0 = 12, DIMOFS_BUTTON1,
     DIMOFS_BUTTON2, DIMOFS_BUTTON3, DIMOFS_BUTTON4 };
 
-// What happened to a key, and the keys the viewport tells apart.
-enum { IST_Press = 1, IST_Hold = 2, IST_Release = 3, IST_Axis = 4 };
 enum {
-    IK_LeftMouse = 0x01,
-    IK_RightMouse = 0x02,
-    IK_MiddleMouse = 0x04,
-    IK_ExtraMouse1 = 0x05,
-    IK_ExtraMouse2 = 0x06,
-    IK_Joy1 = 0xc8,
-    IK_JoyPovUp = 0xd4,
-    IK_JoyPovRight = 0xd5,
-    IK_JoyPovDown = 0xd6,
-    IK_JoyPovLeft = 0xd7,
-    IK_MouseX = 0xe4,
-    IK_MouseY = 0xe5,
-    IK_MouseW = 0xe7,
-    IK_JoyU = 0xe8,
-    IK_JoyV = 0xe9,
-    IK_JoySlider1 = 0xea,
-    IK_JoySlider2 = 0xeb,
-    IK_MouseWheelUp = 0xec,
-    IK_MouseWheelDown = 0xed,
-    IK_JoyX = 0xf0,
-    IK_JoyY = 0xf1,
-    IK_JoyZ = 0xf2,
-    IK_JoyR = 0xf3
 };
 enum { NUM_JoystickButtons = 16 };
 
@@ -107,15 +82,15 @@ void UWindowsViewport::UpdateInput(UBOOL bReset, FLOAT DeltaSeconds)
             if (LOWORD(State.Pov[0]) == 0xffff)
                 NewPovKey = 0;
             else if (State.Pov[0] < 4500)
-                NewPovKey = IK_JoyPovUp;
+                NewPovKey = IK_Joy13;
             else if (State.Pov[0] < 13500)
-                NewPovKey = IK_JoyPovRight;
+                NewPovKey = IK_Joy14;
             else if (State.Pov[0] < 22500)
-                NewPovKey = IK_JoyPovDown;
+                NewPovKey = IK_Joy15;
             else if (State.Pov[0] < 31500)
-                NewPovKey = IK_JoyPovLeft;
+                NewPovKey = IK_Joy16;
             else
-                NewPovKey = IK_JoyPovUp;
+                NewPovKey = IK_Joy13;
             if (PovKey != NewPovKey) {
                 if (PovKey)
                     GetOuterUClient()->Engine->InputEvent(this, PovKey, IST_Release, 0.f);
@@ -123,10 +98,10 @@ void UWindowsViewport::UpdateInput(UBOOL bReset, FLOAT DeltaSeconds)
                     GetOuterUClient()->Engine->InputEvent(this, NewPovKey, IST_Press, 0.f);
                 PovKey = NewPovKey;
             }
-            ProcessedKeys[IK_JoyPovUp] = 1;
-            ProcessedKeys[IK_JoyPovRight] = 1;
-            ProcessedKeys[IK_JoyPovDown] = 1;
-            ProcessedKeys[IK_JoyPovLeft] = 1;
+            ProcessedKeys[IK_Joy13] = 1;
+            ProcessedKeys[IK_Joy14] = 1;
+            ProcessedKeys[IK_Joy15] = 1;
+            ProcessedKeys[IK_Joy16] = 1;
 
             Input->DirectAxis(IK_JoyX, (State.X - 32768.f) * (1.f / 65535.f), DeltaSeconds);
             Input->DirectAxis(IK_JoyY, (State.Y - 32768.f) * (1.f / 65535.f), DeltaSeconds);
@@ -199,15 +174,15 @@ void UWindowsViewport::UpdateInput(UBOOL bReset, FLOAT DeltaSeconds)
                 break;
             case DIMOFS_BUTTON3:
                 if (Data.Data & 0x80)
-                    GetOuterUClient()->Engine->InputEvent(this, IK_ExtraMouse1, IST_Press, 0.f);
+                    GetOuterUClient()->Engine->InputEvent(this, IK_MouseX1, IST_Press, 0.f);
                 else
-                    GetOuterUClient()->Engine->InputEvent(this, IK_ExtraMouse1, IST_Release, 0.f);
+                    GetOuterUClient()->Engine->InputEvent(this, IK_MouseX1, IST_Release, 0.f);
                 break;
             case DIMOFS_BUTTON4:
                 if (Data.Data & 0x80)
-                    GetOuterUClient()->Engine->InputEvent(this, IK_ExtraMouse2, IST_Press, 0.f);
+                    GetOuterUClient()->Engine->InputEvent(this, IK_MouseX2, IST_Press, 0.f);
                 else
-                    GetOuterUClient()->Engine->InputEvent(this, IK_ExtraMouse2, IST_Release, 0.f);
+                    GetOuterUClient()->Engine->InputEvent(this, IK_MouseX2, IST_Release, 0.f);
                 break;
             }
         }
@@ -215,7 +190,7 @@ void UWindowsViewport::UpdateInput(UBOOL bReset, FLOAT DeltaSeconds)
     ProcessedKeys[IK_LeftMouse] = 1;
     ProcessedKeys[IK_RightMouse] = 1;
     ProcessedKeys[IK_MiddleMouse] = 1;
-    ProcessedKeys[IK_ExtraMouse1] = 1;
+    ProcessedKeys[IK_MouseX1] = 1;
 
     UBOOL bFocused = bReset && GetFocus() == Window->hWnd;
     for (INT i = 0; i < 256; i++) {

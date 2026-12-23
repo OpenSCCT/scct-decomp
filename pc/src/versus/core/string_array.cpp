@@ -1,12 +1,11 @@
-// Work item 0044 (LTCG retry): Versus RVA 0xc4e0-0xc6f2.
+// string_array.cpp -- arrays of characters and of strings
 // UE2 dynamic arrays (UnTemplate.h) instantiated for TCHAR and FString:
-//   0xc4e0 TArray<TCHAR>::~TArray
-//   0xc550 TArray<FString>::TArray(const TArray&)   (Other in EDI, this on stack)
-//   0xc5f0 TArray<FString>::~TArray
-//   0xc660 TArray<FString>::Empty(Slack)            (this in ESI)
-//   0xc6a0 TArray<FString>::operator=               (this in EAX, Other in EDI)
-// 0xc7d0 is TArray<FString>::Remove (Index in EDI); it is defined here so the
-// link gives it the same register convention.
+// TArray<TCHAR>::~TArray
+// TArray<FString>::TArray(const TArray&)
+// TArray<FString>::~TArray
+// TArray<FString>::Empty(Slack)
+// TArray<FString>::operator=
+
 #include "../build.h"
 #include "memory_allocator.h"
 #include "containers.h"
@@ -40,7 +39,7 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
 template class TArray<TCHAR>;
 template class TArray<FString>;
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 TArray<FString> MakeList();
 TArray<FString> Driver_c550(TArray<FString> &Local)

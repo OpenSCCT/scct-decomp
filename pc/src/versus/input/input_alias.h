@@ -1,13 +1,15 @@
-// input_alias.h -- a named command of the input system (Versus)
+// input/input_alias.h -- a named command of the input system
 #ifndef VERSUS_INPUT_INPUT_ALIAS_H
 #define VERSUS_INPUT_INPUT_ALIAS_H
 
-// Engine.Input.InputAlias. The includer brings FName and FString.
+#include "../core/string_no_init.h"
+#include "../core/name.h"
 
-// One 0x10-byte alias slot: the alias name and its command text.
+// Engine.Input.InputAlias: the name and its command text. The constructor of UInput leaves both
+// alone, since the configuration has filled them in.
 struct FInputAlias {
     FName Alias;
-    FString Command;
+    FStringNoInit Command;
 };
 
-#endif
+#endif // VERSUS_INPUT_INPUT_ALIAS_H

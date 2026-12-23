@@ -1,7 +1,7 @@
 // string_pair_map_link.cpp -- the string map's rehash and its pairs' destructor, as context
 //
-// The bodies follow the units at 0x14850 and 0x14e00. Never a unit of its own; noinline stands for
-// the callers this link does not have.
+// The bodies follow the units. Never a unit of its own; noinline stands for the callers this link
+// does not have.
 
 #include "string_pair_map.h"
 

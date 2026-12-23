@@ -1,8 +1,7 @@
-// Work item 0084 (RVA 0x14cc0-0x14da4): TMap<FString,FConfigFile> internals
-// from UE2 Core (UnTemplate.h / FConfigCache.h), compiled with /GL and linked
-// with /LTCG (custom calling conventions).
-//   0x14cc0  TMap<FString,FConfigFile>::Add (this in EAX, ret 8)
-//   0x14d40  TArray<TMap<FString,FConfigFile>::TPair>::~TArray (this on stack, ret 4)
+// string_map_add.cpp -- TMap<FString,FConfigFile>::Add,
+// TArray<TMap<FString,FConfigFile>::TPair>::~TArray<TMap<FString,FConfigFile>::TPair>,
+// TArray<TMap<FString,FConfigFile>::TPair>::Remove
+// Earlier notes cite UE2, UnTemplate.h, FConfigCache.h.
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -14,7 +13,7 @@
 
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c - ('a' - 'A')); }
 
-// 0xf6b0, appStrihash (string in EAX under LTCG).
+// appStrihash.
 DWORD appStrihash(const TCHAR *Data)
 {
     DWORD Hash = 0;
@@ -29,7 +28,7 @@ DWORD appStrihash(const TCHAR *Data)
     return Hash;
 }
 
-// 0x14db0 (Index in EDI, this on stack under LTCG); not inlined in retail.
+// Not inlined in retail.
 template <class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Count)
 {
     for (INT i = Index; i < Index + Count; i++)
@@ -51,7 +50,7 @@ class FConfigSectionMap
 {
 public:
     char unk_0[0x14];
-    FConfigSectionMap(const FConfigSectionMap &Other);  // 0x15140
+    FConfigSectionMap(const FConfigSectionMap &Other);
     ~FConfigSectionMap();
 };
 
@@ -80,7 +79,6 @@ public:
     INT *Hash;
     INT HashCount;
 
-    // 0x14c10 (this in ESI under LTCG).
     void Rehash()
     {
         INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), L"HashMapHash");
@@ -100,7 +98,6 @@ public:
         Hash = NewHash;
     }
 
-    // 0x14cc0
     TI &Add(const TK &InKey, const TI &InValue)
     {
         TPair &Pair = *new (Pairs) TPair(InKey, InValue);
@@ -118,7 +115,7 @@ public:
 
 typedef TMap<FString, FConfigFile> FConfigFileMap;
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 FConfigFile *Driver_14cc0(FConfigFileMap *Map, const FString &Key, const FConfigFile &Value)
 {

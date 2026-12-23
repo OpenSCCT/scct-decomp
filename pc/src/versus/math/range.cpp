@@ -1,16 +1,8 @@
-// Work item w3 0100 (RVA 0xaf020-0xaf4d5), Engine, built /GL and linked /LTCG.
-//  0xaf020 FRange::GetRand, this in ESI.
-//  0xaf050 FRangeVector::GetRand, this in ESI, result FVector in EDI.
-//  0xaf0d0 Serialize of a UPrimitive subclass (neutral name UnnamedPrimitive_af0d0),
-//          UPrimitive::Serialize inlined; `this` in ECX, ret 4.
-//  0xaf360 UPrimitive::Serialize: UObject::Serialize, BoundingBox, BoundingSphere
-//          (reflected vtable slot 10 of UPrimitive / UProjectorPrimitive).
-//  0xaf390 operator<<(FArchive&, TArray<FUnnamedRecord_af440>&), archive in EAX,
-//          array in EBX (the standard TArray serializer template).
-//  0xaf440 operator<<(FArchive&, FUnnamedRecord_af440&), archive in ESI, value EAX.
-// The bounding box/sphere serializers (0x860d0, 0x86060) and the compact index
-// serializer (0x1ea40) are published elsewhere; they are restated here so the
-// LTCG link gives them their retail register forms.
+// range.cpp -- FRange and FRangeVector: random values between two limits
+// Serialize of a UPrimitive subclass,
+// UPrimitive::Serialize: UObject::Serialize, BoundingBox, BoundingSphere
+// (reflected vtable slot 10 of UPrimitive / UProjectorPrimitive).
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -57,19 +49,18 @@ inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y 
 // keeping an out-of-line FRange::GetRand.
 inline FLOAT RangeRand(const FRange &R) { return R.Max + (R.Min - R.Max) * appFrand(); }
 
-// RVA 0xaf020.
+// FRange::GetRand
 __declspec(noinline) FLOAT FRange::GetRand() const
 {
     return RangeRand(*this);
 }
 
-// RVA 0xaf050.
+// FRangeVector::GetRand
 FVector FRangeVector::GetRand() const
 {
     return FVector(RangeRand(X), RangeRand(Y), RangeRand(Z));
 }
 
-// Restated from published RVA 0x860d0.
 FArchive &operator<<(FArchive &Ar, FBox &Box)
 {
     BYTE bValid = (Box.Min.X - Box.Max.X != 1.f);
@@ -81,7 +72,6 @@ FArchive &operator<<(FArchive &Ar, FBox &Box)
     return Ar;
 }
 
-// Restated from published RVA 0x86060.
 FArchive &operator<<(FArchive &Ar, FSphere &V)
 {
     if (Ar.Ver() <= 61)
@@ -90,7 +80,6 @@ FArchive &operator<<(FArchive &Ar, FSphere &V)
         return Ar << V.X << V.Y << V.Z << V.W;
 }
 
-// Restated from published RVA 0x1ea40.
 inline __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.IsSaving()) {
@@ -132,9 +121,9 @@ inline __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-// RVA 0xaf360: UPrimitive::Serialize, the copy of the inline function.
+// UPrimitive::Serialize, the copy of the inline function.
 
-// 0x28-byte record: three words then eight dwords. Neutral name.
+// 0x28-byte record: three words then eight dwords.
 inline FArchive &operator<<(FArchive &Ar, FRange &R) { return Ar << R.Min << R.Max; }
 
 struct FUnnamedRecord_af440
@@ -144,16 +133,13 @@ struct FUnnamedRecord_af440
     INT G, H;
 };
 
-// RVA 0xaf440.
+// operator<<
 FArchive &operator<<(FArchive &Ar, FUnnamedRecord_af440 &R)
 {
     return Ar << R.A << R.B << R.C << R.D << R.E << R.F << R.G << R.H;
 }
 
-// RVA 0xaf390: the TArray<FUnnamedRecord_af440> instance of the serializer above.
-
-// RVA 0x99710 (not part of this item): bulk serializer for word arrays,
-// restated so the LTCG link gives it its EAX/EBX form.
+// Scaffolding for the link, not part of the units.
 template <> inline FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
 {
     A.CountBytes(Ar);
@@ -181,7 +167,6 @@ template <> inline FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
     return Ar;
 }
 
-// Element types of the arrays below; neutral names.
 struct FUnnamedQuad_a6230 { _WORD A, B, C, D; };
 inline FArchive &operator<<(FArchive &Ar, FUnnamedQuad_a6230 &Q) { return Ar << Q.A << Q.B << Q.C << Q.D; }
 struct FUnnamedTriple_a5a80 { _WORD A; INT B, C; };
@@ -191,7 +176,6 @@ inline FArchive &operator<<(FArchive &Ar, FUnnamedPair_a7400 &P) { return Ar << 
 
 inline FArchive &operator<<(FArchive &Ar, FColor &C) { return Ar << C.R << C.G << C.B << C.A; }
 
-// 0x38-byte entry serialized by 0xaf4e0 (not part of this item).
 struct FUnnamedEntry_af4e0
 {
     UObject *Object;
@@ -206,21 +190,18 @@ struct FUnnamedEntry_af4e0
     }
 };
 
-// TArray<FUnnamedRecord_af440>::~TArray, RVA 0xc0e20 (not part of this item;
-// retail takes `this` on the stack). TArray<_WORD>::~TArray (0xc4e0) stays
-// external.
+// TArray<FUnnamedRecord_af440>::~TArray. TArray<_WORD>::~TArray stays external.
 template <> TArray<FUnnamedRecord_af440>::~TArray()
 {
     Remove(0, ArrayNum);
 }
 
-// A UPrimitive subclass; neutral name, layout from the serializer.
-class UnnamedPrimitive_af0d0 : public UPrimitive
+class ULodMesh : public UPrimitive
 {
 public:
     UObject *Object50;                          // 0x50
     INT Version;                                // 0x54
-    INT Field58;                                // 0x58
+    INT unk_58;                                // 0x58
     TArray<INT> Ints5c;                         // 0x5c
     TArray<UObject *> Objects68;                // 0x68
     FVector Vector74, Vector80, Vector8c;       // 0x74
@@ -230,12 +211,12 @@ public:
     TArray<FUnnamedTriple_a5a80> Triplesbc;     // 0xbc
     TArray<FUnnamedPair_a7400> Pairsc8;         // 0xc8
     FLOAT Fd4, Fd8, Fdc, Fe0, Fe4, Fe8;         // 0xd4
-    INT Fieldec;                                // 0xec
+    INT unk_ec;                                // 0xec
     void Serialize(FArchive &Ar);
 };
 
-// RVA 0xaf0d0.
-void UnnamedPrimitive_af0d0::Serialize(FArchive &Ar)
+// ULodMesh::Serialize
+void ULodMesh::Serialize(FArchive &Ar)
 {
     UPrimitive::Serialize(Ar);
     if (!Ar.IsPersistent())
@@ -243,7 +224,7 @@ void UnnamedPrimitive_af0d0::Serialize(FArchive &Ar)
     if (Ar.IsSaving())
         Version = 4;
     Ar << Version;
-    Ar << Field58;
+    Ar << unk_58;
     Ar << Ints5c;
     if (Version < 2) {
         TArray<FUnnamedRecord_af440> Dummy;
@@ -267,18 +248,16 @@ void UnnamedPrimitive_af0d0::Serialize(FArchive &Ar)
         Ar << DummyInt << DummyEntry;
     }
     if (Version >= 4)
-        Ar << Fieldec;
+        Ar << unk_ec;
 }
 
 #pragma pack(pop)
 
-// Scaffolding for the link, not part of the unit. Link roots: all Driver_* below.
-// Build: try_ltcg.py --flags "/O2 /Gy /GX".
 void Escape(void *);
 typedef void (UPrimitive::*SerializeFn)(FArchive &);
-typedef void (UnnamedPrimitive_af0d0::*SerializeFn2)(FArchive &);
+typedef void (ULodMesh::*SerializeFn2)(FArchive &);
 FLOAT Driver_af020(FRange *R) { return R->GetRand(); }
 void Driver_af050(FRangeVector *R, FVector *Out) { *Out = R->GetRand(); }
 void Driver_af360(UPrimitive *P, FArchive *Ar) { UPrimitive Primitive; Escape(&Primitive); }
 FArchive &Driver_af390(FArchive &Ar, char *Owner) { return Ar << *(TArray<FUnnamedRecord_af440> *)(Owner + 8); }
-void Driver_af0d0(UnnamedPrimitive_af0d0 *P, FArchive *Ar) { Escape(&GMalloc); UnnamedPrimitive_af0d0 Primitive; Escape(&Primitive); }
+void Driver_af0d0(ULodMesh *P, FArchive *Ar) { Escape(&GMalloc); ULodMesh Primitive; Escape(&Primitive); }

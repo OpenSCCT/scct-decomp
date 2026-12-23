@@ -20,6 +20,7 @@
 #include "interactions.h"
 #include "../sound/audio_subsystem.h"
 #include "../magma/interface/interface_interaction.h"
+#include "../input/input.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -159,13 +160,6 @@ UInteraction *UInteractionMaster::eventAddInteraction(FName PackageName, FName I
     return Parms.ReturnValue;
 }
 #pragma auto_inline(on)
-
-class UInput : public UObject
-{
-public:
-    virtual void Slot58();
-    virtual void Init(UViewport *Viewport);  // 0x5c
-};
 
 class URenderDevice : public UObject
 {

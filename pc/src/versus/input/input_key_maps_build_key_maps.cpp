@@ -39,7 +39,7 @@ protected:
 };
 
 // UInput::BuildKeyMaps: records the offset of every input property of the player's class.
-void UInput::BuildKeyMaps()
+void UInput::GetButtonAndAxisOffsets()
 {
     if (!GButtonOffsets)
         GButtonOffsets = new FKeyMap;
@@ -56,10 +56,10 @@ void UInput::BuildKeyMaps()
 }
 
 // UInput::CompileKeyBindings: compiles every binding again. Name invented from its role.
-void UInput::CompileKeyBindings()
+void UInput::RefreshBindings()
 {
-    DeleteCompiledBindings();
-    CompileBindings();
+    FreeOptimizedBindingCommands();
+    OptimizeBindings();
     ResetInput();
 }
 
@@ -72,7 +72,7 @@ void Driver_InputKeyMaps(UInput *Input, UStruct *Struct)
     Escape(&GAxisOffsets);
     FPropertyWalker It(Struct);
     Escape(&It);
-    Input->BuildKeyMaps();
-    Input[1].BuildKeyMaps();
-    Input->UInput::CompileKeyBindings();
+    Input->GetButtonAndAxisOffsets();
+    Input[1].GetButtonAndAxisOffsets();
+    Input->UInput::RefreshBindings();
 }

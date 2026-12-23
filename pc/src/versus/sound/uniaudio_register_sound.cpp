@@ -1,24 +1,7 @@
 // uniaudio_register_sound.cpp -- loading a sound into the UNIAudio subsystem
 #include "../object/class_core.h"
 #include "../engine/engine_globals.h"
-
-// The sound object, as far as this function reads it.
-class USound : public UObject {
-public:
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-BYTE  unk_28[0x34];
-    INT   Handle;                                       // +0x5c, 1 + the sample or stream index
-    DWORD Flags;                                        // +0x60, SOUND_ values
-};
-
-enum {
-    SOUND_Streamed = 0x4,
-    SOUND_BySurface = 0x80,
-    SOUND_AtRandom = 0x100,
-    SOUND_Sequence = 0x800
-};
+#include "sound.h"
 
 #include "sound_packages.h"
 

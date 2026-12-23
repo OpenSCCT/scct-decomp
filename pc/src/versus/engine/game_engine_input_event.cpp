@@ -12,6 +12,7 @@
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
 #include "interactions.h"
+#include "../input/input.h"
 
 extern TArray<UObject*> GObjRoot;
 
@@ -40,15 +41,6 @@ UGlobalTempObjects::UGlobalTempObjects()
 // (LTCG). The flag at InteractionMaster+0x40 bit 0 is unnamed.
 
 class FOutputDevice;
-
-class UInput : public UObject
-{
-public:
-	virtual void Slot22();
-	virtual void Slot23();
-	virtual UBOOL PreProcess(EInputKey iKey, EInputAction State, FLOAT Delta);           // 0x60
-	virtual UBOOL Process(FOutputDevice& Ar, EInputKey iKey, EInputAction State, FLOAT Delta); // 0x64
-};
 
 class UViewport : public UObject
 {

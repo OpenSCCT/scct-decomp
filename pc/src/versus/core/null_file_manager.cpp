@@ -1,8 +1,8 @@
 // null_file_manager.cpp -- the file manager in place until the program installs its own
 //
 // GFileManager points at the one object of this class when the program starts. Every request fails.
-// The class name is invented. Its virtual functions are the table at 0x10c0d948; the ones that
-// are not here share their code with functions of other classes.
+// The class name is invented. Its virtual functions are the table; the ones that are not here share
+// their code with functions of other classes.
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../canvas/canvas_string_array.h"

@@ -1,6 +1,4 @@
 // level_check_link.cpp -- bodies the level's line and point checks need in the link
-//
-// Not a reconstruction and never a unit: the link takes register conventions from these bodies.
 #include "../collision/level_collision_layout.h"
 
 extern "C" double sqrt(double);
@@ -15,7 +13,7 @@ struct AActor_eventBulletWentTru_Parms {
 
 extern FName ENGINE_BulletWentTru;
 
-// 0x50d30
+// FVector::SafeNormal
 __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
@@ -25,7 +23,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
-// 0x11db70
+// AActor::eventBulletWentTru
 __declspec(noinline) void AActor::eventBulletWentTru(AActor *Instigator, FVector HitLocation,
                                                      FVector HitNormal, FVector Momentum)
 {
@@ -37,7 +35,7 @@ __declspec(noinline) void AActor::eventBulletWentTru(AActor *Instigator, FVector
     ProcessEvent(FindFunctionChecked(ENGINE_BulletWentTru, 0), &Parms, 0);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_LevelCheckLink(AActor *Actor, const FVector *V, FVector *Out)
 {

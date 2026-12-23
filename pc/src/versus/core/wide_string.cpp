@@ -262,7 +262,7 @@ void FWideStringBase::Reallocate(INT Length)
     Attach(New);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_WebRequest(FUbiStats *Requests, const ANSICHAR **Addresses, FWebAddress *Out,
     UBOOL *Results)
 {

@@ -1,13 +1,13 @@
 // array_add_link.cpp -- FArray::Add as link context, free for the linker to inline
 //
-// core/core_link.cpp keeps FArray::Add out of line everywhere. Some functions hold one inlined
-// copy beside a call. This copy of the recorded body (0x44e0, versus-array-add) has no noinline,
-// and its address is taken once, so that the linker decides at each call as it did for retail.
+// Core/core_link.cpp keeps FArray::Add out of line everywhere. Some functions hold one inlined copy
+// beside a call. This copy of the recorded body (versus-array-add) has no noinline, and its address
+// is taken once, so that the linker decides at each call as it did for retail.
 #include "../build.h"
 #include "memory_allocator.h"
 #include "containers.h"
 
-// FArray::Add (0x44e0)
+// FArray::Add
 INT FArray::Add(INT Count, INT ElementSize)
 {
     INT Index = ArrayNum;
@@ -21,7 +21,7 @@ INT FArray::Add(INT Count, INT ElementSize)
     return Index;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_ArrayAddEscape()
 {

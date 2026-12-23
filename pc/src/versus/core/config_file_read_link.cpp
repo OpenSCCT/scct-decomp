@@ -1,8 +1,7 @@
 // config_file_read_link.cpp -- the configuration maps' members, linked in as context
 //
 // The bodies of units recorded elsewhere, at the offsets given, under the names that
-// core/config_file_read.h gives them. The link reads them for their register conventions;
-// noinline stands for the callers this link does not have. Never a unit of its own.
+// core/config_file_read.h gives them. Never a unit of its own.
 #include "config_file_read.h"
 #include "app_stricmp.h"
 #include "string_compare.h"
@@ -16,7 +15,7 @@ inline void *operator new[](unsigned int Size, const TCHAR *Tag)
 inline void *operator new(unsigned int, void *Storage) { return Storage; }
 DWORD appStrihash(const TCHAR *Text);
 
-// 0x14bd0
+// template  void TArray::Empty
 template <class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
@@ -24,7 +23,7 @@ template <class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
     FArray::Empty(sizeof(T), Slack);
 }
 
-// 0x14980
+// template  TArray::~TArray
 template <class T> __declspec(noinline) TArray<T>::~TArray()
 {
     Remove(0, ArrayNum);
@@ -45,7 +44,7 @@ template <class T> inline void TArray<T>::Shrink()
     }
 }
 
-// 0xab0d0
+// template  TMapBase::~TMapBase
 template <class TK, class TI> __declspec(noinline) TMapBase<TK, TI>::~TMapBase()
 {
     if (Hash)
@@ -54,7 +53,7 @@ template <class TK, class TI> __declspec(noinline) TMapBase<TK, TI>::~TMapBase()
     HashCount = 0;
 }
 
-// 0x14850, 0x14a30
+// template  void TMapBase::Rehash
 template <class TK, class TI> __declspec(noinline) void TMapBase<TK, TI>::Rehash()
 {
     INT *NewHash = new (L"HashMapHash") INT[HashCount];
@@ -72,7 +71,7 @@ template <class TK, class TI> __declspec(noinline) void TMapBase<TK, TI>::Rehash
     Hash = NewHash;
 }
 
-// 0x14250, 0x14390
+// template  void TMapBase::Shrink
 template <class TK, class TI> __declspec(noinline) void TMapBase<TK, TI>::Shrink()
 {
     Pairs.Shrink();
@@ -81,7 +80,7 @@ template <class TK, class TI> __declspec(noinline) void TMapBase<TK, TI>::Shrink
     Rehash();
 }
 
-// 0x14480
+// template  TI *TMapBase::Find
 template <class TK, class TI> __declspec(noinline) TI *TMapBase<TK, TI>::Find(const TK &Key)
 {
     for (INT i = Hash[appStrihash(*Key) & (HashCount - 1)]; i != -1; i = Pairs(i).HashNext)
@@ -90,7 +89,7 @@ template <class TK, class TI> __declspec(noinline) TI *TMapBase<TK, TI>::Find(co
     return 0;
 }
 
-// 0x14900
+// FConfigSection::Add
 __declspec(noinline) FString &FConfigSection::Add(const TCHAR *InKey, const TCHAR *InValue)
 {
     TPair &Pair = *new (&Pairs(Pairs.FArray::Add(1, sizeof(TPair)))) TPair(InKey, InValue);

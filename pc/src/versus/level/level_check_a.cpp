@@ -1,66 +1,65 @@
-// Work item 0268: two LTCG helpers at RVA 0xf8d10 / 0xf8d50.
-// Neutral names: no symbol evidence. Each tests whether an object's
-// referenced record (+0x24) is the global record, or its counter (+0x110)
-// is a multiple of the global record's period (+0x10c).
+// level_check_a.cpp -- ULevel::IsControllerActor, ULevel::IsPawnActor
+//
+// Each tests whether an object's referenced record (+0x24) is the global record, or its counter
+// (+0x110) is a multiple of the global record's period (+0x10c).
+
 #include "../build.h"
 #include "../../unreal_types.h"
 
-
-struct UnnamedRecord_f8d10
+struct UClass
 {
     char unk_0[0x10c];
     DWORD Period;     // 0x10c
     DWORD Counter;    // 0x110
 };
 
-struct UnnamedObject_f8d10
+struct AActor
 {
     char unk_0[0x24];
-    UnnamedRecord_f8d10 *Record; // 0x24
+    UClass *Record; // 0x24
 };
 
-struct UnnamedClass_f8d10
+struct ULevel
 {
-    __declspec(noinline) UBOOL CheckA(UnnamedObject_f8d10 *Obj);
-    __declspec(noinline) UBOOL CheckB(UnnamedObject_f8d10 *Obj);
+    __declspec(noinline) UBOOL IsControllerActor(AActor *Obj);
+    __declspec(noinline) UBOOL IsPawnActor(AActor *Obj);
 };
 
-extern UnnamedRecord_f8d10 *GRecord_c92420;
-extern UnnamedRecord_f8d10 *GRecord_c9241c;
+extern UClass *GPlayerControllerClass;
+extern UClass *GPawnClass;
 
-UBOOL UnnamedClass_f8d10::CheckA(UnnamedObject_f8d10 *Obj)
+UBOOL ULevel::IsControllerActor(AActor *Obj)
 {
-    if (GRecord_c92420)
+    if (GPlayerControllerClass)
     {
-        if (Obj->Record != GRecord_c92420)
-            return Obj->Record->Counter % GRecord_c92420->Period == 0;
+        if (Obj->Record != GPlayerControllerClass)
+            return Obj->Record->Counter % GPlayerControllerClass->Period == 0;
         return 1;
     }
     return 0;
 }
 
-UBOOL UnnamedClass_f8d10::CheckB(UnnamedObject_f8d10 *Obj)
+UBOOL ULevel::IsPawnActor(AActor *Obj)
 {
-    if (GRecord_c9241c)
+    if (GPawnClass)
     {
-        if (Obj->Record != GRecord_c9241c)
-            return Obj->Record->Counter % GRecord_c9241c->Period == 0;
+        if (Obj->Record != GPawnClass)
+            return Obj->Record->Counter % GPawnClass->Period == 0;
         return 1;
     }
     return 0;
 }
 
-// Scaffolding for the link, not part of the unit (several callers keep the
-// helpers out of line, as in retail).
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Use(UBOOL);
-void Driver_f8d10(UnnamedClass_f8d10 *C, UnnamedObject_f8d10 *O, UnnamedObject_f8d10 *P, UnnamedObject_f8d10 *Q)
+void Driver_f8d10(ULevel *C, AActor *O, AActor *P, AActor *Q)
 {
-    Escape(&GRecord_c92420);
-    Use(C->CheckA(O)); Use(C->CheckA(P)); Use(C->CheckA(Q));
+    Escape(&GPlayerControllerClass);
+    Use(C->IsControllerActor(O)); Use(C->IsControllerActor(P)); Use(C->IsControllerActor(Q));
 }
-void Driver_f8d50(UnnamedClass_f8d10 *C, UnnamedObject_f8d10 *O, UnnamedObject_f8d10 *P, UnnamedObject_f8d10 *Q)
+void Driver_f8d50(ULevel *C, AActor *O, AActor *P, AActor *Q)
 {
-    Escape(&GRecord_c9241c);
-    Use(C->CheckB(O)); Use(C->CheckB(P)); Use(C->CheckB(Q));
+    Escape(&GPawnClass);
+    Use(C->IsPawnActor(O)); Use(C->IsPawnActor(P)); Use(C->IsPawnActor(Q));
 }

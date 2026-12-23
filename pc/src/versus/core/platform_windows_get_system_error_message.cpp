@@ -1,13 +1,12 @@
+// platform_windows_get_system_error_message.cpp -- appGetSystemErrorMessage
+
 #include "../lib/unicows/thunks.h"
 
-// RVA 0xd4d0: appGetSystemErrorMessage (Core, UnVcWin32.cpp), LTCG build:
-// the error code arrives in EAX.
+// Earlier notes cite UnVcWin32.cpp.
 typedef unsigned short TCHAR;
 
 extern "C" __declspec(dllimport) DWORD __stdcall GetLastError(void);
 extern "C" __declspec(dllimport) TCHAR *wcschr(const TCHAR *, TCHAR);
-
-// Unicode-layer slot for FormatMessageW (see lib/unicows/windows_dispatch.c).
 
 // Was a function-local static: static TCHAR Msg[1024].
 extern TCHAR appGetSystemErrorMessage_Msg[1024];
@@ -28,7 +27,7 @@ const TCHAR *appGetSystemErrorMessage(INT Error)
     return Msg;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 const TCHAR *Driver_d4d0(INT Error)
 {

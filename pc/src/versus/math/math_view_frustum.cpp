@@ -59,7 +59,7 @@ void FViewFrustum::Set(const FMatrix &Matrix)
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_ViewFrustum(FViewFrustum *Frustum, const FMatrix *Matrix)
 {
     Frustum[0].Set(Matrix[0]);

@@ -1,3 +1,5 @@
+// color_scale.c -- versus_multiply_color_float, versus_multiply_float_color
+
 #include "../script/vm_argument.h"
 
 struct Color {

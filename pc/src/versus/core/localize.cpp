@@ -31,7 +31,7 @@ __declspec(noinline) const TCHAR *Localize(const TCHAR *Section, const TCHAR *Ke
     return bOptional ? L"" : Key;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 const TCHAR *Driver_Localize(const TCHAR *A, const TCHAR *B, const TCHAR *C, const TCHAR *D,
     UBOOL E)
 {

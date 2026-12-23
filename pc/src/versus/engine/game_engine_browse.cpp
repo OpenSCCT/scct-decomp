@@ -92,7 +92,7 @@ UBOOL UGameEngine::Browse(FURL URL, const FTravelInfo *TravelInfo, FString &Erro
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_Browse(UGameEngine *Engine, FURL *URL, FString &Error)
 {
     Engine->UGameEngine::Browse(*URL, 0, Error);

@@ -32,8 +32,6 @@ __declspec(noinline) ANSICHAR *__cdecl appToAnsi(const TCHAR *Str, ANSICHAR *ACh
     return ACh;
 }
 
-// Retail's appToAnsi has the ordinary convention: something takes its address or calls it from
-// code compiled without link-time code generation.
 extern void *GToAnsiAddress;
 void Driver_ToAnsi()
 {

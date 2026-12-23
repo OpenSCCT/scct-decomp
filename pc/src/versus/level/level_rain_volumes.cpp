@@ -4,11 +4,10 @@
 // The shape rain falls in. Only what this file calls.
 class UERainPrimitive : public UPrimitive {
 public:
-    bool PointInside(const FVector &Point);     // 0x104ba0
+    bool PointInside(const FVector &Point);
 };
 
-// ULevel: the slots of its vtable (0x10c078cc) up to 13 and the list of the rain volumes. Names
-// invented.
+// ULevel: the slots of its vtable up to 13 and the list of the rain volumes. Names invented.
 class ULevelRain {
 public:
     virtual void VirtualSlot0();

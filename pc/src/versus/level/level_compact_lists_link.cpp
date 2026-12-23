@@ -1,7 +1,6 @@
 // level_compact_lists_link.cpp -- ULevel's actor lists, linked in as context
 //
-// The two functions of the units at 0x11aa20 and 0x11aa80, under the class the callers know them
-// by. They give ULevel::CompactLists retail's convention, the level in esi. Never a unit of its
+// The two functions of the units, under the class the callers know them by. Never a unit of its
 // own.
 #include "../object/objects.h"
 
@@ -9,7 +8,7 @@ class AActor;
 
 struct FMarkedActor {
     BYTE  unk_0[0x2e8];
-    DWORD Flags;                    // 0x8000: about to go
+    DWORD Flags;                    // about to go
 };
 
 // An actor list with a word that no recovered code reads.
@@ -27,7 +26,7 @@ public:
     BYTE       unk_ec[0x138 - 0xec];
     DWORD      DirtyLists;          // +0x138
     BYTE       unk_13c[0x3a5c - 0x13c];
-    INT        FirstDynamicActor;   // +0x3a5c
+    INT        FirstDynamicActor;
 
     void CompactLists();
 };

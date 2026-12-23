@@ -113,7 +113,7 @@ FConfigFile *FConfigCacheIni::Find(const TCHAR *InFilename, UBOOL CreateIfNotFou
     return Result;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 FConfigCacheIni *GetCache();
 const TCHAR *GetName();
 FConfigFile *Driver_10540() { return GetCache()->Find(GetName(), 1); }

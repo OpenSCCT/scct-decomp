@@ -9,7 +9,7 @@
 #include "containers.h"
 #include "array_free.h"
 
-// 0x147e0
+// template TArray::~TArray
 template<> __declspec(noinline) TArray<BYTE>::~TArray()
 {
     FArray::Remove(0, ArrayNum, sizeof(BYTE));

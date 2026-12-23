@@ -5,7 +5,7 @@
 
 FLOAT UnnamedDeadZone_86560(FLOAT Sheer);
 
-// FCoords::operator*= (0x86410): shears the axes, then scales them and divides the origin.
+// FCoords::operator*=: shears the axes, then scales them and divides the origin.
 FCoords &FCoords::operator*=(const FScale &Scale)
 {
     // Apply sheering.
@@ -33,6 +33,6 @@ FCoords &FCoords::operator*=(const FScale &Scale)
     return *this;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_Scale(FCoords *C, const FScale *S) { Escape(&GMath); *C *= *S; }

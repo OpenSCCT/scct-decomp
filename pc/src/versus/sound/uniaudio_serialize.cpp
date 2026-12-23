@@ -2,9 +2,8 @@
 #include "../build.h"
 #include "../core/archive_bytes.h"
 #include "../object/object.h"
+#include "sound.h"
 
-class USound : public UObject {
-};
 class AActor : public UObject {
 };
 

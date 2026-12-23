@@ -1,13 +1,7 @@
 // input_iterator.cpp -- the iterator over the live input objects: its constructor, which
 // stops at the first, and its step to the next
 #include "../hud/hud_layout.h"
-
-// Engine.Input; none of its members is used here.
-class UInput : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
+#include "../../input/input.h"
 
 extern TArray<UObject *> GObjObjects;       // every live object
 

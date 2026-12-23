@@ -26,7 +26,7 @@ FSphere FSphere::TransformBy(const FMatrix &M) const
     return FSphere(Center, Scale * W);
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_117db0(FSphere *Out, const FSphere *Sphere, const FMatrix *M)
 {
     Out[0] = Sphere[0].TransformBy(M[0]);

@@ -1,7 +1,7 @@
 // level_serialize_link.cpp -- the string map of ULevel::Serialize, linked in as context
 //
-// The bodies are those of the units at 0x4750, 0x14850, 0x14900, 0x149f0, 0x150f0, 0xab0d0 and
-// 0xedbc0 under the names ULevel::Serialize calls them by. Never a unit of its own.
+// The bodies are those of the units under the names ULevel::Serialize calls them by. Never a unit
+// of its own.
 #include "level_serialize_layout.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -18,7 +18,7 @@ inline void *operator new[](unsigned int Size, const TCHAR *Tag)
     return GMalloc->Malloc(Size, Tag);
 }
 
-// The function of the unit at 0x4750.
+// FString::operator=: the function of the unit.
 __declspec(noinline) FString &FString::operator=(const TCHAR *Other)
 {
     if (Other != (const TCHAR *)Data) {
@@ -43,7 +43,7 @@ __declspec(noinline) FString &FString::operator=(const TCHAR *Other)
     return *this;
 }
 
-// The function of the unit at 0x149f0.
+// The function of the unit.
 template <class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
@@ -51,7 +51,7 @@ template <class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
     FArray::Empty(sizeof(T), Slack);
 }
 
-// The function of the unit at 0x150f0.
+// The function of the unit.
 template <class T> __declspec(noinline) TArray<T> &TArray<T>::operator=(const TArray &Other)
 {
     if (this != &Other) {
@@ -62,7 +62,7 @@ template <class T> __declspec(noinline) TArray<T> &TArray<T>::operator=(const TA
     return *this;
 }
 
-// The function of the unit at 0xab0d0.
+// The function of the unit.
 template <class TK, class TI> __declspec(noinline) TMapBase<TK, TI>::~TMapBase()
 {
     if (Hash)
@@ -71,7 +71,7 @@ template <class TK, class TI> __declspec(noinline) TMapBase<TK, TI>::~TMapBase()
     HashCount = 0;
 }
 
-// The function of the unit at 0x14850.
+// The function of the unit.
 template <class TK, class TI> __declspec(noinline) void TMapBase<TK, TI>::Rehash()
 {
     INT *NewHash = new (L"HashMapHash") INT[HashCount];
@@ -89,7 +89,7 @@ template <class TK, class TI> __declspec(noinline) void TMapBase<TK, TI>::Rehash
     Hash = NewHash;
 }
 
-// The function of the unit at 0x14900.
+// The function of the unit.
 template <class TK, class TI> __declspec(noinline)
 TI &TMapBase<TK, TI>::Add(const TCHAR *InKey, const TCHAR *InValue)
 {
@@ -104,7 +104,7 @@ TI &TMapBase<TK, TI>::Add(const TCHAR *InKey, const TCHAR *InValue)
     return Pair.Value;
 }
 
-// The function of the unit at 0xedbc0.
+// The function of the unit.
 template <class TK, class TI> __declspec(noinline)
 TI &TMapBase<TK, TI>::Set(const TCHAR *InKey, const TCHAR *InValue)
 {

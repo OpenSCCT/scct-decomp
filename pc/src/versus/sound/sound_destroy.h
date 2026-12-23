@@ -10,6 +10,7 @@
 #include "../core/containers.h"
 #include "../object/object.h"
 #include "audio_subsystem.h"
+#include "sound.h"
 
 class UClass;
 
@@ -42,13 +43,13 @@ template <class T> __forceinline void EmptySounds(TArray<T> &Array)
 
 // FAKEMATCH: the original is SubSoundWeights.Empty(), 0x1ef90. Retail links the copy another,
 // optimised source file made of it. A function ahead of the unoptimised code stands in for that copy.
-inline void EmptyWeights(TArray<FLOAT> &Array, INT Slack)
+inline void EmptyWeights(TArray<INT> &Array, INT Slack)
 {
     INT UnusedA;
     INT UnusedB;
     for (INT i = 0; i < Array.ArrayNum; i++)
         ;
-    Array.FArray::Empty(sizeof(FLOAT), Slack);
+    Array.FArray::Empty(sizeof(INT), Slack);
 }
 
 class UClass : public UObject {
@@ -66,18 +67,6 @@ inline UBOOL UObject::IsA(UClass *Base) const
             return 1;
     return 0;
 }
-
-class USound : public UObject {
-public:
-    virtual void Destroy();
-    static UClass *StaticClass();
-
-    DWORD            unk_28[14];
-    DWORD            Flags;           // 0x60
-    DWORD            unk_64[2];
-    TArray<USound *> SubSounds;       // 0x6c
-    TArray<FLOAT>    SubSoundWeights; // 0x78
-};
 
 TArray<UObject *> *GetObjectArray();
 extern TArray<UObject *> GObjObjects;

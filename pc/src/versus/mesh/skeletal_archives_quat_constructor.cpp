@@ -97,20 +97,6 @@ template <class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
     FArray::Empty(sizeof(T), Slack);
 }
 
-// One bone's animation track: flags and three arrays, each with a destructor of its own.
-struct UnnamedMember_a7f6a0 { FArray A; ~UnnamedMember_a7f6a0(); };
-struct UnnamedMember_c3a30 { FArray A; ~UnnamedMember_c3a30(); };
-struct UnnamedMember_a8a60 { FArray A; ~UnnamedMember_a8a60(); };
-struct UnnamedElement_c39d0
-{
-    DWORD Field0;
-    UnnamedMember_a7f6a0 M04;
-    UnnamedMember_c3a30 M10;
-    UnnamedMember_a8a60 M1C;
-};
-
-template class TArray<UnnamedElement_c39d0>;
-
 // The compact index of an archive. The link settles its calls from this body.
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
@@ -254,7 +240,6 @@ FArchive &operator<<(FArchive &Ar, TLazyArray<UnnamedLazyElement> &This)
 void Escape(void *);
 void Driver_c3030(FQuat *Out, const FCoords *C) { new(Out) FQuat(*C); }
 void Driver_c31a0(FCoords *Out, const FQuat *Q) { new(Out) FCoords(*Q); }
-void Driver_c2ff0(TArray<UnnamedElement_c39d0> *A, INT Slack, UnnamedElement_c39d0 *E) { A->Empty(Slack); E->~UnnamedElement_c39d0(); }
 void Driver_c3280(FArchive *Ar, TArray<DWORD> *A) { Escape(&GMalloc); *Ar << *A; }
 void Driver_c3320(FArchive *Ar, TLazyArray<UnnamedLazyElement> *L, TArray<UnnamedLazyElement> *T)
 {

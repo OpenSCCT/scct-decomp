@@ -11,7 +11,7 @@ template <class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
 }
 template void TArray<FLOAT>::Empty(INT Slack);
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_Empty(TArray<FLOAT> *First, TArray<FLOAT> *Second, INT Slack)
 {
     First->Empty(Slack);

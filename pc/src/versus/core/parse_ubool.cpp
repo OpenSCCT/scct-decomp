@@ -1,6 +1,6 @@
-// Work item 0074 (LTCG retry): Core Parse() overloads from UnMisc.cpp.
-// Compiled with VC7.0 /GL and linked /LTCG: Stream arrives in EAX, Match in
-// EDI, the out-value on the stack (caller cleans).
+// parse_ubool.cpp -- Parse, ParseUBOOL
+//
+// Core Parse() overloads from UnMisc.cpp.
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -14,7 +14,7 @@ extern "C" __declspec(dllimport) int __cdecl _wcsnicmp(const TCHAR*, const TCHAR
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsncpy(TCHAR*, const TCHAR*, unsigned int);
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsstr(const TCHAR*, const TCHAR*);
 
-char* appToAnsi(const TCHAR* Str, char* Buffer);               // 0x14120
+char* appToAnsi(const TCHAR* Str, char* Buffer);
 // Literals retail keeps in writable .data.
 extern const TCHAR TEXT_Quote[];
 extern const TCHAR TEXT_Space[];
@@ -24,7 +24,7 @@ extern const TCHAR TEXT_Tab[];
 extern const TCHAR TEXT_Pipe[];
 extern const TCHAR TEXT_Comma[];
 
-// RVA 0x11f90 (defined here so the linker gives it its register convention).
+// appStrfind
 const TCHAR* appStrfind(const TCHAR* Str, const TCHAR* Find)
 {
     UBOOL Alnum  = 0;
@@ -43,7 +43,7 @@ const TCHAR* appStrfind(const TCHAR* Str, const TCHAR* Find)
     return 0;
 }
 
-// RVA 0x120e0 (defined here for its register convention).
+// Parse
 UBOOL Parse(const TCHAR* Stream, const TCHAR* Match, TCHAR* Value, INT MaxLen)
 {
     const TCHAR* Found = appStrfind(Stream, Match);
@@ -74,7 +74,7 @@ UBOOL Parse(const TCHAR* Stream, const TCHAR* Match, TCHAR* Value, INT MaxLen)
 
 // Retail keeps these two small overloads out of line at every call site.
 #pragma auto_inline(off)
-// RVA 0x12400
+// Parse
 UBOOL Parse(const TCHAR* Stream, const TCHAR* Match, FLOAT& Value)
 {
     const TCHAR* Temp = appStrfind(Stream, Match);
@@ -85,7 +85,7 @@ UBOOL Parse(const TCHAR* Stream, const TCHAR* Match, FLOAT& Value)
     return 1;
 }
 
-// RVA 0x12440
+// Parse
 UBOOL Parse(const TCHAR* Stream, const TCHAR* Match, INT& Value)
 {
     const TCHAR* Temp = appStrfind(Stream, Match);
@@ -97,7 +97,7 @@ UBOOL Parse(const TCHAR* Stream, const TCHAR* Match, INT& Value)
 }
 
 #pragma auto_inline(on)
-// RVA 0x12480
+// ParseUBOOL
 UBOOL ParseUBOOL(const TCHAR* Stream, const TCHAR* Match, UBOOL& OnOff)
 {
     TCHAR TempStr[16];
@@ -112,7 +112,7 @@ UBOOL ParseUBOOL(const TCHAR* Stream, const TCHAR* Match, UBOOL& OnOff)
     return 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 extern "C" void Driver_12400(const TCHAR* S0, const TCHAR* S1, const TCHAR* S2, const TCHAR* M, FLOAT* X) { Parse(S0, M, X[0]); Parse(S1, M, X[1]); Parse(S2, M, X[2]); Parse(S0, M, X[3]); Parse(S1, M, X[4]); Parse(S2, M, X[5]); Parse(S0, M, X[6]); Parse(S1, M, X[7]); Parse(S2, M, X[8]); Parse(S0, M, X[9]); Parse(S1, M, X[10]); Parse(S2, M, X[11]); Parse(S0, M, X[12]); Parse(S1, M, X[13]); Parse(S2, M, X[14]); Parse(S0, M, X[15]); }
 extern "C" void Driver_12440(const TCHAR* S0, const TCHAR* S1, const TCHAR* S2, const TCHAR* M, INT* X) { Parse(S0, M, X[0]); Parse(S1, M, X[1]); Parse(S2, M, X[2]); Parse(S0, M, X[3]); Parse(S1, M, X[4]); Parse(S2, M, X[5]); Parse(S0, M, X[6]); Parse(S1, M, X[7]); Parse(S2, M, X[8]); Parse(S0, M, X[9]); Parse(S1, M, X[10]); Parse(S2, M, X[11]); Parse(S0, M, X[12]); Parse(S1, M, X[13]); Parse(S2, M, X[14]); Parse(S0, M, X[15]); }
 extern "C" void Driver_12480(const TCHAR* S, const TCHAR* M, UBOOL* B) { ParseUBOOL(S, M, B[0]); ParseUBOOL(M, S, B[1]); ParseUBOOL(S, S, B[2]); }

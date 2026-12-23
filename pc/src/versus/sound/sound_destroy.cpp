@@ -12,12 +12,12 @@ void USound::Destroy()
     if (GAudio)
         GAudio->UnregisterSound(this);
 
-    for (INT i = 0; i < SubSounds.Num(); i++) {
+    for (INT i = 0; i < Sounds.Num(); i++) {
         UBOOL bReferenced = 0;
         for (TObjectIterator<USound> It; It; ++It) {
             if ((It->Flags & 0x100) || (It->Flags & 0x80) || (It->Flags & 0x800)) {
-                for (INT j = 0; j < It->SubSounds.Num(); j++) {
-                    if (ElementOf(It->SubSounds, j) == ElementOf(SubSounds, i) && *It != this) {
+                for (INT j = 0; j < It->Sounds.Num(); j++) {
+                    if (ElementOf(It->Sounds, j) == ElementOf(Sounds, i) && *It != this) {
                         bReferenced = 1;
                         break;
                     }
@@ -27,10 +27,10 @@ void USound::Destroy()
                 break;
         }
         if (!bReferenced)
-            RemoveListedSound(ElementOf(SubSounds, i));
+            RemoveListedSound(ElementOf(Sounds, i));
     }
-    EmptySounds(SubSounds);
-    EmptyWeights(SubSoundWeights, 0);
+    EmptySounds(Sounds);
+    EmptyWeights(Choices, 0);
     UObject::Destroy();
 }
 

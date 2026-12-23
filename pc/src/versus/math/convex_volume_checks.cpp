@@ -8,7 +8,7 @@
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 
-// Clears the sign of four values at once. The data at 0x10c03850 is 0x7fffffff four times.
+// Clears the sign of four values at once. The data is 0x7fffffff four times.
 
 inline FLOAT Abs(FLOAT Value) { return (FLOAT)fabs(Value); }
 
@@ -30,7 +30,7 @@ inline void LoadPlanes(const FPlane *Plane, __m128 &Xs, __m128 &Ys, __m128 &Zs, 
     Ws = _mm_shuffle_ps(Low, High, _MM_SHUFFLE(3, 1, 3, 1));
 }
 
-// 0x111050: FConvexVolume::BoxCheck
+// FConvexVolume::BoxCheck
 __declspec(noinline) BYTE FConvexVolume::BoxCheck(const FVector &Origin, const FVector &Extent) const
 {
     BYTE Result = CF_Inside;
@@ -95,7 +95,7 @@ __declspec(noinline) BYTE FConvexVolume::BoxCheck(const FVector &Origin, const F
     return Result;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 INT Driver_convex_volume_box_check(const FConvexVolume *Volume, const FVector *Boxes)
 {
     return Volume->BoxCheck(Boxes[0], Boxes[1]) + Volume[1].BoxCheck(Boxes[2], Boxes[3]);

@@ -1,3 +1,6 @@
+// file_manager_windows_create_file_writer.cpp -- FFileManagerWindows::CreateFileReader,
+// FFileManagerWindows::CreateFileWriter
+
 #include "../lib/unicows/thunks.h"
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -6,13 +9,8 @@
 #include "file_archives.h"
 #include "windows_file_manager.h"
 
-// Work item 0042 (LTCG retry): FFileManagerWindows::CreateFileReader (RVA 0xa170)
-// and CreateFileWriter (RVA 0xa230), UE2 FFileManagerWindows.h with the SCCT
-// Versus addition of a compressed wrapper archive (fourth argument).
-// Retail built this unit with /GL and linked with /LTCG, so the archive
-// constructors they call have link-time register conventions; those
-// constructors are defined below (shapes from items 0037, 0039, 0040, 0041)
-// so the link assigns them the same conventions.
+// FFileManagerWindows::CreateFileReader and CreateFileWriter, UE2 FFileManagerWindows.h with the
+// SCCT Versus addition of a compressed wrapper archive (fourth argument).
 
 typedef long LONG;
 
@@ -47,8 +45,6 @@ __declspec(dllimport) void *__stdcall VirtualAlloc(void *, DWORD, DWORD, DWORD);
 void *__cdecl _alloca(unsigned int);
 }
 
-// Dispatch slots for the wide Win32 entry points.
-
 // Versus is Unicode-only; the ANSI half of TCHAR_CALL_OS is dead code but its
 // appAlloca still forces the frame-pointer epilogue.
 #define GUnicodeOS 1
@@ -77,7 +73,7 @@ FArchiveFileWriter::FArchiveFileWriter(HANDLE InHandle, FOutputDevice *InError, 
     ArIsSaving = ArIsPersistent = 1;
 }
 
-FArchiveCompressedReader_9be0::FArchiveCompressedReader_9be0(FArchive *InInner)
+FArchiveCompressedReader::FArchiveCompressedReader(FArchive *InInner)
 :   Inner(InInner), Pos(0), BufferBase(0), Size(0)
 {
     ArIsLoading = ArIsPersistent = 1;
@@ -90,7 +86,7 @@ FArchiveCompressedReader_9be0::FArchiveCompressedReader_9be0(FArchive *InInner)
     GMalloc->Free(CompressedBuffer);
 }
 
-FArchiveCompressedWriter_9ee0::FArchiveCompressedWriter_9ee0(FArchive *InInner)
+FArchiveCompressedWriter::FArchiveCompressedWriter(FArchive *InInner)
 :   Inner(InInner), TotalWritten(0), Count(0), Extra(0), TotalUncompressed(0), TotalCompressed(0)
 {
     ArIsSaving = ArIsPersistent = 1;
@@ -98,7 +94,7 @@ FArchiveCompressedWriter_9ee0::FArchiveCompressedWriter_9ee0(FArchive *InInner)
 
 #pragma auto_inline(on)
 
-// RVA 0xa170
+// FFileManagerWindows::CreateFileReader
 FArchive *FFileManagerWindows::CreateFileReader(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error, UBOOL Compressed)
 {
     HANDLE Handle = TCHAR_CALL_OS(
@@ -109,11 +105,11 @@ FArchive *FFileManagerWindows::CreateFileReader(const TCHAR *Filename, DWORD Fla
     FArchive *Reader = new(L"WindowsFileReader") FArchiveFileReader(Handle, Error,
         GetFileSize(Handle, NULL));
     if (Compressed)
-        return new(L"new") FArchiveCompressedReader_9be0(Reader);
+        return new(L"new") FArchiveCompressedReader(Reader);
     return Reader;
 }
 
-// RVA 0xa230
+// FFileManagerWindows::CreateFileWriter
 FArchive *FFileManagerWindows::CreateFileWriter(const TCHAR *Filename, DWORD Flags, FOutputDevice *Error, UBOOL Compressed)
 {
     if (GFileManager->FileSize(Filename) >= 0 && (Flags & FILEWRITE_EvenIfReadOnly))
@@ -131,11 +127,11 @@ FArchive *FFileManagerWindows::CreateFileWriter(const TCHAR *Filename, DWORD Fla
         Pos = SetFilePointer(Handle, 0, 0, FILE_END);
     FArchive *Writer = new(L"WindowsFileWriter") FArchiveFileWriter(Handle, Error, Pos);
     if (Compressed)
-        return new(L"new") FArchiveCompressedWriter_9ee0(Writer);
+        return new(L"new") FArchiveCompressedWriter(Writer);
     return Writer;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Escape(void *);
 FFileManager *Driver_a170(void *Mem, const TCHAR *F, DWORD Flags, FOutputDevice *E, UBOOL C)

@@ -3,7 +3,7 @@
 
 template void Exchange<FVector>(FVector &A, FVector &B);
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_Exchange(FVector *V)
 {
     Exchange(V[0], V[1]);

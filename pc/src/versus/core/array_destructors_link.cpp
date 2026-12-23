@@ -1,8 +1,9 @@
 // array_destructors_link.cpp -- array destructors with their bodies, linked in as context
 //
-// Never a unit of its own. The body follows the recorded unit versus-array-actor-pointer-destructor
-// (0x17bf30), which retail shares among all arrays of four-byte elements. With the body in the link
-// the clean-up of a constructor passes the array on the stack, as retail does.
+// Never a unit of its own. The body follows the recorded unit
+// versus-array-actor-pointer-destructor, which retail shares among all arrays of four-byte
+// elements. With the body in the link the clean-up of a constructor passes the array on the stack,
+// as retail does.
 #include "containers.h"
 
 typedef int INT;
@@ -17,7 +18,7 @@ template<class T> TArray<T>::~TArray()
 template class TArray<INT>;
 template class TArray<UObject **>;
 
-// Scaffolding for the link, not part of any unit.
+// Scaffolding for the link, not part of the units.
 void Driver_DestroyArrays(TArray<INT> *Integers, TArray<UObject **> *Pointers)
 {
     Integers->~TArray();

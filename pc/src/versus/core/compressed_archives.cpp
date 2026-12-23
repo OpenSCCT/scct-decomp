@@ -1,11 +1,6 @@
-// Work item 0041 (LTCG retry): Versus RVA 0x9ee0 and 0x9f50.
-// A buffered, compressing archive writer derived from FArchive (ArVer 0xaf
-// = 175, ArNetVer 2000): data is gathered into a 15 MB buffer, compressed in
-// blocks and handed to an inner archive. The derived class name is not
-// recovered: FArchiveCompressedWriter_9ee0 is neutral.
-// Retail compiled this unit with /GL and linked with /LTCG: the constructor
-// takes the object in EAX and the inner archive in ESI; the destructor takes
-// the object on the stack (ret 4).
+// compressed_archives.cpp -- archives that compress what they write and expand what they read
+// A buffered, compressing archive writer derived from FArchive (ArVer 0xaf = 175, ArNetVer 2000):
+// data is gathered into a 15 MB buffer, compressed in blocks and handed to an inner archive.
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -13,32 +8,32 @@
 #include "archive.h"
 #include "file_archives.h"
 
-// RVA 0x9ee0
-FArchiveCompressedWriter_9ee0::FArchiveCompressedWriter_9ee0( FArchive* InInner )
-:	Inner( InInner )
-,	TotalWritten( 0 )
-,	Count( 0 )
-,	Extra( 0 )
-,	TotalUncompressed( 0 )
-,	TotalCompressed( 0 )
+// FArchiveCompressedWriter::FArchiveCompressedWriter
+FArchiveCompressedWriter::FArchiveCompressedWriter( FArchive* InInner )
+:   Inner( InInner )
+,   TotalWritten( 0 )
+,   Count( 0 )
+,   Extra( 0 )
+,   TotalUncompressed( 0 )
+,   TotalCompressed( 0 )
 {
-	ArIsSaving = ArIsPersistent = 1;
+    ArIsSaving = ArIsPersistent = 1;
 }
 
-// RVA 0x9f50
-FArchiveCompressedWriter_9ee0::~FArchiveCompressedWriter_9ee0()
+// FArchiveCompressedWriter::~FArchiveCompressedWriter
+FArchiveCompressedWriter::~FArchiveCompressedWriter()
 {
-	Close();
+    Close();
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 inline void* operator new( unsigned int, void* Mem ) { return Mem; }
 void Driver_9ee0( void* Mem, FArchive* Inner )
 {
-	new( Mem ) FArchiveCompressedWriter_9ee0( Inner );
+    new( Mem ) FArchiveCompressedWriter( Inner );
 }
-void Driver_9f50( FArchiveCompressedWriter_9ee0* A, FArchiveCompressedWriter_9ee0* B )
+void Driver_9f50( FArchiveCompressedWriter* A, FArchiveCompressedWriter* B )
 {
-	A->FArchiveCompressedWriter_9ee0::~FArchiveCompressedWriter_9ee0();
-	B->FArchiveCompressedWriter_9ee0::~FArchiveCompressedWriter_9ee0();
+    A->FArchiveCompressedWriter::~FArchiveCompressedWriter();
+    B->FArchiveCompressedWriter::~FArchiveCompressedWriter();
 }

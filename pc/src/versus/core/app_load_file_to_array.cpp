@@ -4,7 +4,6 @@
 #include "file_manager.h"
 #include "array_empty.h"
 
-
 // appLoadFileToArray
 __declspec(noinline) UBOOL appLoadFileToArray(TArray<BYTE> &Result, const TCHAR *Filename,
     FFileManager *FileManager)
@@ -20,7 +19,7 @@ __declspec(noinline) UBOOL appLoadFileToArray(TArray<BYTE> &Result, const TCHAR 
     return bSuccess;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 UBOOL Driver_Load(TArray<BYTE> &Result, const TCHAR *Filename, FFileManager *FileManager)
 {
     return appLoadFileToArray(Result, Filename, FileManager)

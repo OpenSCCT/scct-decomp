@@ -10,7 +10,7 @@ template <class T> T *NewZeroed(FMemStack &Mem, INT Count, INT Align)
     return (T *)Result;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_NewZeroed(FMemStack *Mem, INT Count, INT Align)
 {

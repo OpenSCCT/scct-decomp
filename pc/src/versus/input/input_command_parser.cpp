@@ -45,7 +45,7 @@ UBOOL UInput::ParseFunctionName(const TCHAR *&Text, FName &Name)
 }
 
 // UInput::CompileCommand: turns each line of a binding into a command.
-void UInput::CompileCommand(const TCHAR *Text, FInputCommandArray *Commands, UBOOL bBinding)
+void UInput::CompileCommand(const TCHAR *Text, TArray<FInputCommand *> *Commands, UBOOL bBinding)
 {
     TCHAR Line[256];
     FName Name;

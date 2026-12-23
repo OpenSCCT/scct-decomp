@@ -1,11 +1,10 @@
-// Work item 0301: Versus RVA 0x7c470.
+// coords_operators_2.cpp -- FCoords::operator+
+//
 // FCoords::operator+(const FVector&): translate the origin, keep the axes.
-// Built with VC7.0 /GL and linked /LTCG: `this` in ECX, the point in EDX and
-// the hidden return pointer in EAX.
 
 #include "core_math.h"
 
-// RVA 0x7c470
+// FCoords::operator+
 __declspec(noinline) FCoords FCoords::operator+(const FVector &Point) const
 {
     FCoords Result(*this);
@@ -13,5 +12,5 @@ __declspec(noinline) FCoords FCoords::operator+(const FVector &Point) const
     return Result;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_7c470(const FCoords *C, const FVector *P, FCoords *Out) { *Out = *C + *P; }

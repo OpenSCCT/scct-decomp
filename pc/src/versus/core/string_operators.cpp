@@ -1,3 +1,5 @@
+// string_operators.cpp -- FString::operator=
+
 #include "../build.h"
 #include "memory_allocator.h"
 #include "containers.h"
@@ -30,6 +32,6 @@ FString &FString::operator=(const TCHAR *Other)
     return *this;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_4750(FString *S, const TCHAR *T) { Escape(&GMalloc); *S = T; }

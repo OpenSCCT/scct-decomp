@@ -5,7 +5,7 @@
 #include "../../unreal_types.h"
 #include "core_math.h"
 
-// Scaffolding, not part of the unit: a caller that needs the copy.
+// Scaffolding for the link, not part of the units.
 #pragma inline_depth(0)
 void Driver_FRotator_Subtract(FRotator *A, FRotator *B, FRotator *Out)
 {

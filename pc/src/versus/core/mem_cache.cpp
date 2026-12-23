@@ -189,7 +189,7 @@ UBOOL FMemCache::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
     return 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_mem_cache(FMemCache *Cache, FMemCache *Other, QWORD Id, INT Size, void *Start, FOutputDevice &Ar,
                       const TCHAR *Cmd)
 {

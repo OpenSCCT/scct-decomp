@@ -48,7 +48,7 @@ INT FStats::RegisterStats(EStatsType Type, EStatsDataType DataType, FString Desc
     return Index;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 INT Driver_RegisterStats(FStats *Stats, const FString &A, const FString &B)
 {
     return Stats->RegisterStats(STATSTYPE_Game, STATSDATATYPE_Integer, A, B, STATSUNIT_MSec)

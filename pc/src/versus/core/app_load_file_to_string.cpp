@@ -48,7 +48,7 @@ __declspec(noinline) UBOOL appLoadFileToString(FString &Result, const TCHAR *Fil
     return bSuccess;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 UBOOL Driver_Load(FString &Result, const TCHAR *Filename, FFileManager *Files)
 {
     return appLoadFileToString(Result, Filename, Files)

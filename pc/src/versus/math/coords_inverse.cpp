@@ -42,7 +42,7 @@ __declspec(noinline) FCoords FCoords::Inverse() const
                                   (XAxis.X * YAxis.Y - XAxis.Y * YAxis.X)));
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_Inverse(FCoords *Out, const FCoords *In)
 {
     *Out = In->Inverse();

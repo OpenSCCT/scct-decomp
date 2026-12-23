@@ -14,7 +14,7 @@ FCacheTickGuard::~FCacheTickGuard()
     GCache.Tick();
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 INT Driver_Load(INT Step);
 INT Driver_Guard(INT Step)

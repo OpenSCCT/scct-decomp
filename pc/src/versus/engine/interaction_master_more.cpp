@@ -1,20 +1,19 @@
-// Work item 0221: script event thunk at RVA 0xee1c0 (LTCG: this in ESI).
-// The class and event are unnamed: the event name is FName index 0x13f4,
-// two FLOAT parameters and a DWORD parameter and a DWORD return value.
+// interaction_master_more.cpp -- UInteractionMaster::eventAddInteraction
+//
+// Script event thunk.
+
 #include "../core/name.h"
 #include "../object/object.h"
 
-
 class UFunction;
 
-// Unnamed class owning the event (neutral name).
-class UnnamedClass_ee1c0 : public UObject
+class UInteractionMaster : public UObject
 {
 public:
-    __declspec(noinline) DWORD eventUnnamed_13f4(FLOAT A, FLOAT B, DWORD C);
+    __declspec(noinline) DWORD eventAddInteraction(FLOAT A, FLOAT B, DWORD C);
 };
 
-DWORD UnnamedClass_ee1c0::eventUnnamed_13f4(FLOAT A, FLOAT B, DWORD C)
+DWORD UInteractionMaster::eventAddInteraction(FLOAT A, FLOAT B, DWORD C)
 {
     struct
     {
@@ -31,5 +30,5 @@ DWORD UnnamedClass_ee1c0::eventUnnamed_13f4(FLOAT A, FLOAT B, DWORD C)
     return Parms.ReturnValue;
 }
 
-// Scaffolding for the link, not part of the unit.
-DWORD Driver_ee1c0(UnnamedClass_ee1c0 *P, FLOAT A, FLOAT B, DWORD C) { return P->eventUnnamed_13f4(A, B, C); }
+// Scaffolding for the link, not part of the units.
+DWORD Driver_ee1c0(UInteractionMaster *P, FLOAT A, FLOAT B, DWORD C) { return P->eventAddInteraction(A, B, C); }

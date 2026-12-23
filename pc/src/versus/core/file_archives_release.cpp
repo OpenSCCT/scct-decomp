@@ -1,6 +1,5 @@
-// Work item 0038: Versus RVA 0x97e0.
-// Releases a handle and a VirtualAlloc'd block owned by an unnamed class
-// (UnnamedClass_97e0: no vtable label or string evidence for a real name).
+// file_archives_release.cpp -- FArchiveFileReader::Release
+
 typedef void *HANDLE;
 typedef void *LPVOID;
 typedef unsigned long DWORD;
@@ -12,7 +11,7 @@ extern "C" __declspec(dllimport) BOOL __stdcall VirtualFree(LPVOID lpAddress, SI
 
 #define MEM_RELEASE 0x8000
 
-class UnnamedClass_97e0
+class FArchiveFileReader
 {
 public:
     char unk_0[0x2c];
@@ -25,7 +24,7 @@ public:
     bool Release();
 };
 
-bool UnnamedClass_97e0::Release()
+bool FArchiveFileReader::Release()
 {
     if (Handle)
         CloseHandle(Handle);

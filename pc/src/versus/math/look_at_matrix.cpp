@@ -29,7 +29,6 @@ __declspec(noinline) inline UBOOL FVector::Normalize()
 
 #pragma auto_inline(off)
 
-
 // MakeLookAtMatrix (name invented): the world-to-view matrix of a viewer at Eye that looks at
 // Target.
 void MakeLookAtMatrix(FMatrix &Result, const FPlane &Target, const FPlane &Eye, const FVector &Up)
@@ -49,7 +48,7 @@ void MakeLookAtMatrix(FMatrix &Result, const FPlane &Target, const FPlane &Eye, 
 
 #pragma auto_inline(on)
 
-// Link scaffolding, not part of any unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 
 void Driver_Vectors(FVector *V)

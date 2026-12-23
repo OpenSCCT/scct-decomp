@@ -131,6 +131,7 @@ inline void Append(FString &String, const FString &Other)
 
 #include "../core/name_table.h"
 #include "../object/object.h"
+#include "sound.h"
 inline void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 inline void *operator new(unsigned int Size, FArray *Array)
 {
@@ -140,11 +141,6 @@ inline void *operator new(unsigned int Size, FArray *Array)
 
 // The object classes, as far as these functions use them.
 class UClass;
-class USound : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 #define ANY_PACKAGE ((UObject *)-1)
 class UClass : public UObject {
 };

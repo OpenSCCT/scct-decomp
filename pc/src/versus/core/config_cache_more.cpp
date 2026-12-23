@@ -1,8 +1,5 @@
-// Work item 0067 (LTCG retry): RVA 0x11610.
-// Allocates and constructs a 0x30-byte object through GMalloc. The class is
-// not identified yet (vtable 0x10c0d2a0, constructor at RVA 0x10420), so it
-// carries a neutral name. The constructor was link-time compiled and takes
-// `this` on the stack (ret 4).
+// config_cache_more.cpp -- ConstructConfigCache
+// Allocates and constructs a 0x30-byte object through GMalloc.
 
 #include "../build.h"
 #include "memory_allocator.h"
@@ -20,13 +17,13 @@ inline void operator delete(void* Ptr, const TCHAR* Tag)
     GMalloc->Free(Ptr);
 }
 
-// Member at +4: a TMap-shaped hash map (Pairs, Hash, HashCount = 8, then
-// Rehash), constructor at RVA 0x14520, Rehash at RVA 0x14c10.
-class TMapBase_14520
+// Member at +4: a TMap-shaped hash map (Pairs, Hash, HashCount = 8, then Rehash), constructor,
+// Rehash.
+class TMapFConfigFile
 {
 public:
-    TMapBase_14520() : Hash(0), HashCount(8) { Rehash(); }
-    ~TMapBase_14520();
+    TMapFConfigFile() : Hash(0), HashCount(8) { Rehash(); }
+    ~TMapFConfigFile();
     void Rehash();
 protected:
     FArray Pairs;
@@ -34,35 +31,35 @@ protected:
     int HashCount;
 };
 
-// Base class with vtable 0x10c0d248.
+// Base class.
 class UnnamedBase_d248
 {
 public:
     virtual ~UnnamedBase_d248();
 };
 
-// Derived class with vtable 0x10c0d2a0.
-class UnnamedClass_10420 : public UnnamedBase_d248
+// Derived class.
+class FConfigCacheIni : public UnnamedBase_d248
 {
 public:
-    UnnamedClass_10420();
-    virtual ~UnnamedClass_10420();
-    TMapBase_14520 Map;
-    int Field18, Field1C, Field20, Field24, Field28, Field2C;
+    FConfigCacheIni();
+    virtual ~FConfigCacheIni();
+    TMapFConfigFile Map;
+    int unk_18, unk_1c, unk_20, unk_24, unk_28, unk_2c;
 };
 
 #pragma auto_inline(off)
-UnnamedClass_10420::UnnamedClass_10420()
-    : Field18(0), Field1C(0), Field20(0), Field24(0), Field28(0), Field2C(0)
+FConfigCacheIni::FConfigCacheIni()
+    : unk_18(0), unk_1c(0), unk_20(0), unk_24(0), unk_28(0), unk_2c(0)
 {
 }
 #pragma auto_inline(on)
 
-UnnamedClass_10420* CreateUnnamedClass_10420()
+FConfigCacheIni* ConstructConfigCache()
 {
-    return new(L"new") UnnamedClass_10420;
+    return new(L"new") FConfigCacheIni;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
-void Driver_11610() { Escape(&GMalloc); Escape(CreateUnnamedClass_10420()); }
+void Driver_11610() { Escape(&GMalloc); Escape(ConstructConfigCache()); }

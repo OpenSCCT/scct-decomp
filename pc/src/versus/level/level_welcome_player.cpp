@@ -1,7 +1,7 @@
 // level_welcome_player.cpp -- what a server sends to a player it lets in
 #include "level_received_text.h"
 
-const TCHAR *GetLocalizedPackageName(FName PackageName);    // 0x20080
+const TCHAR *GetLocalizedPackageName(FName PackageName);
 
 // ULevel::WelcomePlayer: the packages both ends need, then the level and whether the player is
 // alone in it.
@@ -18,7 +18,7 @@ void ULevel::WelcomePlayer(UNetConnection *Connection, const TCHAR *Optional)
     Connection->FlushNet();
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 extern const TCHAR GReason[];
 void Driver_f78e0(ULevel *A, UNetConnection *B, ULevel *C, UNetConnection *D)
 {

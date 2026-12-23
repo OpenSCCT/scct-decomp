@@ -27,6 +27,5 @@ __declspec(noinline) void FArray::Empty(INT ElementSize, INT Slack)
     }
 }
 
-// Retail also calls it from objects built without link-time code generation, which holds it to the
-// ordinary member convention. Taking its address has the same effect here.
+// Taking its address has the same effect here.
 void (FArray::*GArrayLinkEmpty)(INT, INT) = &FArray::Empty;

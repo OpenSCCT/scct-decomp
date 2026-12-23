@@ -1,8 +1,7 @@
 // localized_prop_link.cpp -- LoadLocalizedProp, linked in as context
 //
-// Its callers pass three arguments in registers, as link-time code generation chose. The function
-// is a unit of object/object_config_load_localized_prop.cpp; noinline stands for the callers this
-// link does not have.
+// The function is a unit of object/object_config_load_localized_prop.cpp; noinline stands for the
+// callers this link does not have.
 #include "../object/class_core.h"
 
 const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package,

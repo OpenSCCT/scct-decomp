@@ -53,18 +53,18 @@ void Driver_SoundDestroyCallees(USound *Sound, USound *Other, FObjectIteratorBas
 {
     RemoveListedSound(Sound);
     RemoveListedSound(Other);
-    EmptyWeights(Sound->SubSoundWeights, 0);
-    EmptyWeights(Other->SubSoundWeights, 3);
+    EmptyWeights(Sound->Choices, 0);
+    EmptyWeights(Other->Choices, 3);
     TArray<UObject *> *Objects = GetObjectArray();
     FObjectIteratorBase It;
     It.Init(Objects, 0);
     Escape(&It);
     if (It)
         Escape(0);
-    It.Init((TArray<UObject *> *)&Other->SubSounds, 5);
+    It.Init((TArray<UObject *> *)&Other->Sounds, 5);
     Escape(&It);
     Escape((*Objects)(It.Index));
-    Escape(&Other->SubSounds(It.Index + 1));
+    Escape(&Other->Sounds(It.Index + 1));
     if (*Place)
         Escape(GetObjectArray());
 }

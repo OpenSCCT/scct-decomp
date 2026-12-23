@@ -37,7 +37,7 @@ void UPCSaveGameDevice::GetProfileList()
     FinishOperation(CurrentOperation());
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *Place);
 void Driver_Empty(TArray<FString> &A, TArray<FString> &B)
 {

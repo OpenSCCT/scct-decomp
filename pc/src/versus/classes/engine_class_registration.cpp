@@ -5,6 +5,7 @@
 #include "../core/registration_array_add.inl"
 #include "../engine/engine_globals.h"
 #include "../object/subsystem.h"
+#include "../input/input.h"
 
 // The Core registrar initializes all 256 entries before Engine selects the first key.
 BYTE GByteTable_10c814d8[256];
@@ -112,11 +113,6 @@ DECLARE_ENGINE_CLASS(UESoftBody, UPrimitive, 0x26856);
 DECLARE_ENGINE_CLASS(UEchelonLightingMaterial, UMaterial, 0x462);
 DECLARE_ABSTRACT_ENGINE_CLASS(UEngine, USubsystem, 0x15);
 DECLARE_ENGINE_CLASS(UIndexBuffer, URenderResource, 0x2688a);
-class UInput : public USubsystem {
-public:
-    NATIVE_CLASS_MEMBERS(0x289);
-    static FName StaticConfigName() { return NAME_PC_input; }
-};
 DECLARE_ENGINE_CLASS(UInteraction, UInteractions, 0x7d3);
 DECLARE_ENGINE_CLASS(UInteractionMaster, UInteractions, 0x469);
 DECLARE_ENGINE_CLASS(ULevel, ULevelBase, 0x26899);
@@ -314,7 +310,10 @@ void RegisterEngineClasses()
     REGISTER_ENGINE_CLASS(UFont, 0x5c, 0x0, UObject, UObject, Package, UObject);
     REGISTER_ENGINE_CLASS(UPolys, 0x38, 0x80, UObject, UObject, Package, UObject);
     REGISTER_ENGINE_CLASS(UGameEngine, 0x188, 0xc, UEngine, UObject, Package, UObject);
-    REGISTER_ENGINE_CLASS(UInput, 0x1b5c, 0xc, USubsystem, UObject, Package, UObject);
+    UInput::PrivateStaticClass.InitNative(EC_NativeConstructor, sizeof(UInput), 0xc,
+        &USubsystem::PrivateStaticClass, &UObject::PrivateStaticClass, FGuid(0, 0, 0, 0),
+        (EName)0x289, Package, UInput::StaticConfigName(), NativeClassObjectFlags,
+        UInput::InternalConstructor, (StaticConstructorType)&UObject::StaticConstructor);
     REGISTER_ENGINE_CLASS(UInteraction, 0x34, 0x0, UInteractions, UObject, Package, UObject);
     REGISTER_ENGINE_CLASS(UConsole, 0x1ec, 0x0, UInteraction, UObject, Package, UObject);
     REGISTER_ENGINE_CLASS(UBaseGUIController, 0xc50, 0x0, UInteraction, UObject, Package, UObject);

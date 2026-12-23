@@ -3,30 +3,10 @@
 #include "../../unreal_types.h"
 #include "../core/containers.h"
 #include "input_keys.h"
+#include "input.h"
 
 class FOutputDevice;
 class UInput;
-
-// Element of a per-key binding list; slot 1 executes the binding.
-class FInputBindingHandler
-{
-public:
-    virtual void Unknown0();
-    virtual void Execute(UInput *Input);
-};
-
-class UInput
-{
-public:
-    BYTE unk_4[0xd68 - 4];
-    INT CurrentAction;                          // 0xd68
-    FLOAT CurrentDelta;                         // 0xd6c
-    BYTE KeyDownTable[0xe74 - 0xd70];           // 0xd70
-    TArray<FInputBindingHandler *> Bindings[1]; // 0xe74, one per key
-
-    virtual UBOOL PreProcess(EInputKey iKey, EInputAction State, FLOAT Delta);
-    virtual UBOOL Process(FOutputDevice &Ar, EInputKey iKey, EInputAction State, FLOAT Delta);
-};
 
 // UInput::PreProcess
 UBOOL UInput::PreProcess(EInputKey iKey, EInputAction State, FLOAT Delta)
@@ -52,15 +32,15 @@ UBOOL UInput::PreProcess(EInputKey iKey, EInputAction State, FLOAT Delta)
 // UInput::Process
 UBOOL UInput::Process(FOutputDevice &Ar, EInputKey iKey, EInputAction State, FLOAT Delta)
 {
-    TArray<FInputBindingHandler *> &List = Bindings[iKey];
+    TArray<FInputCommand *> &List = CompiledBindings[iKey];
     if (List.Num() > 0)
     {
-        CurrentAction = State;
-        CurrentDelta = Delta;
+        InputAction = State;
+        InputDelta = Delta;
         for (INT i = 0; i < List.Num(); i++)
             List(i)->Execute(this);
-        CurrentAction = IST_None;
-        CurrentDelta = 0;
+        InputAction = IST_None;
+        InputDelta = 0;
         return 1;
     }
     return 0;

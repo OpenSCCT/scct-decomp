@@ -22,7 +22,7 @@ __declspec(noinline) void FOutputDevice::Logf(const TCHAR *Format, ...)
         Flush();
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_Logf(FOutputDevice *Out, INT Value)
 {
     Out->Logf(L"%i", Value);

@@ -1,7 +1,4 @@
 // text_users.cpp -- ordinary callers of the string's destructors
-//
-// Compiled without /GL. Retail destroys strings from ordinary code too, which leaves the object in
-// ecx where unwind code passes it.
 #include "containers.h"
 
 void DestroyString(FString *Text) { Text->~FString(); }

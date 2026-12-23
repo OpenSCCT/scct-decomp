@@ -1,11 +1,10 @@
-// Work item 0083 (RVA 0x14ae0-0x14c08): TMap<FString,FConfigSection> helpers,
-// the per-file section map of FConfigFile (UE2 Core FConfigCache.h).
-// TPair is 0x24 bytes: HashNext, FString Key (+4), FConfigSection Value (+0x10,
-// itself a TMultiMap<FString,FString>, 0x14 bytes).
-// All three are LTCG code (this in EAX/ESI or on the stack).
-//   0x14ae0 TMapBase<FString,FConfigSection>::Add
-//   0x14b60 TArray<TPair>::~TArray
-//   0x14bd0 TArray<TPair>::Empty
+// config_maps_add.cpp -- TMapBase::Add, TArray<TPair>::~TArray<TPair>, TArray<TPair>::Empty and
+// More
+// The per-file section map of FConfigFile (UE2 Core FConfigCache.h). TPair is 0x24 bytes: HashNext,
+// FString Key (+4), FConfigSection Value (+0x10, itself a TMultiMap<FString,FString>, 0x14 bytes).
+// TMapBase<FString,FConfigSection>::Add
+// TArray<TPair>::~TArray
+// TArray<TPair>::Empty
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -19,7 +18,7 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 TCHAR appToUpper(TCHAR c);
 
-// Core UnMisc.cpp; defined here so the link gives it its LTCG convention.
+// Earlier notes cite UnMisc.cpp.
 DWORD appStrihash(const TCHAR *Data)
 {
     DWORD Hash = 0;
@@ -127,7 +126,7 @@ void TMapBase::Rehash()
     Hash = NewHash;
 }
 
-// Scaffolding for the link, not part of the unit (link with /O2 /Ob1 /Gy /GX).
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 FConfigSection &Driver_14ae0(TMapBase *M, const FString &K, const FConfigSection &V) { return M->Add(K, V); }
 void Driver_14b60(TArray<TPair> *A) { A->~TArray<TPair>(); }

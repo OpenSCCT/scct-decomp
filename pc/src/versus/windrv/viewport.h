@@ -27,6 +27,7 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../sound/audio_subsystem.h"
+#include "../input/input.h"
 
 struct FGuid;
 class UClass;
@@ -117,25 +118,6 @@ public:
     BYTE unk_28[0x34 - 0x28];
     class UAudioSubsystem *Audio;
     class URenderDevice *RenDev;
-};
-
-// The object that turns key states into script input.
-class UInput : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void DirectAxis(INT Key, FLOAT Value, FLOAT DeltaSeconds);
-    virtual void ReadInput(FLOAT DeltaSeconds, FOutputDevice &Ar);
-    virtual void ResetInput();
-
-    BYTE unk_28[0xd70 - 0x28];
-    BYTE KeyDownTable[255];
-    BYTE &KeyDown(INT Key)
-    {
-        return KeyDownTable[Key < 0 ? 0 : Key < 254 ? Key : 254];
-    }
 };
 
 class URenderDevice : public UObject {

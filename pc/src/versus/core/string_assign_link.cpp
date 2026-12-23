@@ -1,8 +1,7 @@
 // string_assign_link.cpp -- the assignment of text to a string, linked in as context
 //
-// The function of the unit at 0x4750. It alone of the string class takes registers of its own
-// choosing. The class's other functions stay with the ordinary convention here, as they do in
-// retail, where their object was compiled without /GL. Never a unit of its own.
+// The function of the unit. It alone of the string class takes registers of its own choosing. Never
+// a unit of its own.
 #include "../object/objects.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);

@@ -1,7 +1,6 @@
 // game_engine_exec_link.cpp -- what the console commands of the game engine call
 //
-// Linked in as context: the bodies are those of the units at the addresses given, and they give
-// UGameEngine::Exec retail's register conventions. Never a unit of its own.
+// Never a unit of its own.
 #include "game_engine_exec_layout.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -18,7 +17,6 @@ inline INT appStrnicmp(const TCHAR *A, const TCHAR *B, INT Count)
     return _wcsnicmp(A, B, Count);
 }
 
-// ParseCommand, 0x125e0
 __declspec(noinline) UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match)
 {
     while (**Stream == ' ' || **Stream == '\t')
@@ -35,7 +33,6 @@ __declspec(noinline) UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match
     return 0;
 }
 
-// ParseToken, 0x126c0
 __declspec(noinline) UBOOL ParseToken(const TCHAR *&Stream, TCHAR *Result, INT MaxLen,
                                       UBOOL UseEscape)
 {
@@ -64,7 +61,6 @@ __declspec(noinline) UBOOL ParseToken(const TCHAR *&Stream, TCHAR *Result, INT M
     return Len != 0;
 }
 
-// ALevelInfo::eventServerTravel, 0xedf80
 __declspec(noinline) void ALevelInfo::eventServerTravel(const FString &URL, UBOOL bItems)
 {
     struct FServerTravelParms {
@@ -76,7 +72,6 @@ __declspec(noinline) void ALevelInfo::eventServerTravel(const FString &URL, UBOO
     ProcessEvent(FindFunctionChecked(NAME_ServerTravel), &Parms);
 }
 
-// AGameInfo::eventBroadcast, 0xedef0
 __declspec(noinline) void AGameInfo::eventBroadcast(AActor *Sender, const FString &Msg, FName Type)
 {
     struct FBroadcastParms {

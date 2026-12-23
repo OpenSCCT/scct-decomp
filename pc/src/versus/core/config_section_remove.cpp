@@ -22,7 +22,7 @@ INT TStringMap::Remove(const TCHAR *InKey)
     return Count;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_SectionRemove(TStringMap *Maps, const TCHAR *Key)
 {
     Maps[0].Remove(Key);

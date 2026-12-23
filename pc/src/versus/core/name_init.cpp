@@ -1,5 +1,8 @@
+// name_init.cpp -- FName::StaticInit
+//
 // Core name table initialization for Steam Versus. The shipped editor retains
 // the FName::StaticInit guard. Its Hardcode callee handles repeated indices.
+
 #include "../build.h"
 #include "../object/object_flags.h"
 #include "../object/name_registry.h"

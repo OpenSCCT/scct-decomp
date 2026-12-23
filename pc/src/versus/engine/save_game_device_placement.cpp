@@ -10,13 +10,13 @@ public:
     static void InternalConstructor(void *Storage);
 };
 
-// 0x212b70: UPCSaveGameDevice::InternalConstructor
+// UPCSaveGameDevice::InternalConstructor
 void UPCSaveGameDevice::InternalConstructor(void *Storage)
 {
     new(Storage) UPCSaveGameDevice;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void (*Function)(void *));
 void Driver_PCSaveGameDevicePlacement()
 {

@@ -1,9 +1,7 @@
 // core_math_link.cpp -- Core vector math, linked in as context
 //
-// Never a unit of its own, only ltcg_context: the natives that call these take the register
-// conventions the link gives them from these bodies. They follow the recorded units in
-// math/coords_operators.cpp, math/coords.cpp, math/coords_matrix.cpp and
-// math/box_sphere_constructor.cpp.
+// They follow the recorded units in math/coords_operators.cpp, math/coords.cpp,
+// math/coords_matrix.cpp and math/box_sphere_constructor.cpp.
 #include "../script/core_natives.h"
 #include "core_math.h"
 

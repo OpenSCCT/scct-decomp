@@ -14,6 +14,7 @@
 #include "../core/lazy_array.h"
 #include "../actor/actor_types.h"
 #include "../engine/interactions.h"
+#include "../sound/sound.h"
 
 // An array without a capacity field; its allocation tag is "FSArray".
 class FSArray {
@@ -39,25 +40,6 @@ public:
 template<class T> class TSArrayNoInit : public TSArray<T> {
 public:
     TSArrayNoInit() {}
-};
-
-// The sound data. The class is named by the sibling symbol lists.
-class FSoundData : public TLazyArray<BYTE> {
-public:
-    class USound *Owner;
-};
-
-// Engine.Sound
-class USound : public UObject {
-public:
-    virtual ~USound();
-
-    FSoundData       RawData;
-    BYTE             unk_44[0x48 - 0x44];
-    FString          unk_48;
-    BYTE             unk_54[0x6c - 0x54];
-    TArray<USound *> SubSounds;
-    TArray<INT>      unk_78;            // four-byte elements; an integer array is a guess
 };
 
 // Engine.EMFChannelTextures

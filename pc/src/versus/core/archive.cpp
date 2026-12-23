@@ -24,8 +24,7 @@ UBOOL FArchive::Close()
     return !ArIsError;
 }
 
-// The archive that compresses what it writes. The class name is neutral, as in
-// core/compressed_archives.cpp.
+// The archive that compresses what it writes.
 class FArchiveCompressedWriter : public FArchive {
 public:
     virtual INT Tell();

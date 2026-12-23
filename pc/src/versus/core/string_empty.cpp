@@ -1,16 +1,18 @@
-// Work item 0047: Versus RVA 0xc970-0xca74.
+// string_empty.cpp -- InitArchive, FString::operator+, FString::Empty
+//
 // FString / FArray helpers from Unreal Engine 2 (Core/UnTemplate.h).
+
 #include "../build.h"
 #include "memory_allocator.h"
 #include "containers.h"
 
-// RVA 0xca00
+// FString::operator+
 FString FString::operator+(const FString& Str) const
 {
     return operator+(*Str);
 }
 
-// RVA 0xca50: TArray::Empty() with no slack (ArrayMax left untouched).
+// TArray::Empty() with no slack (ArrayMax left untouched).
 void FString::Empty()
 {
     if (Data)
@@ -21,57 +23,46 @@ void FString::Empty()
     ArrayNum = 0;
 }
 
-// RVA 0xc9d0: alphanumeric test; the character arrives in AX
-// (link-time custom calling convention).
-static __declspec(noinline) INT appIsAlnum(TCHAR c)
-{
-    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
-}
+// Default initializer for a 0x40-byte record with a vtable.
+extern const void* const FArchive_vtable[];
 
-INT CallIsAlnum(TCHAR c) { return appIsAlnum(c); }
-
-// RVA 0xc970: default initializer for a 0x40-byte record with a vtable
-// (vtable at 0x10c0d9a0; class unidentified, hence the neutral name). The
-// object arrives in EAX (link-time custom calling convention).
-extern const void* const vtable_UnnamedClass_c970[];
-
-struct UnnamedClass_c970 {
+struct FArchiveState {
     const void* const* Methods;
-    INT Field04;
-    INT Field08;
-    INT Field0C;
-    INT Field10;
-    INT Field14;
-    INT Field18;
-    INT Field1C;
-    INT Field20;
-    INT Field24;
-    INT Field28;
-    INT Field2C;
-    INT Field30;
-    INT Field34;
-    INT Field38;
-    INT Field3C;
+    INT unk_4;
+    INT unk_8;
+    INT unk_c;
+    INT unk_10;
+    INT unk_14;
+    INT unk_18;
+    INT unk_1c;
+    INT unk_20;
+    INT unk_24;
+    INT unk_28;
+    INT unk_2c;
+    INT unk_30;
+    INT unk_34;
+    INT unk_38;
+    INT unk_3c;
 };
 
-static __declspec(noinline) void InitUnnamedClass_c970(UnnamedClass_c970* Obj)
+static __declspec(noinline) void InitArchive(FArchiveState* Obj)
 {
-    Obj->Field04 = 0xaf;
-    Obj->Field08 = 2000;
-    Obj->Field0C = 0;
-    Obj->Field10 = 0;
-    Obj->Field18 = 0;
-    Obj->Field1C = 0;
-    Obj->Field20 = 1;
-    Obj->Field24 = 1;
-    Obj->Field28 = 1;
-    Obj->Field2C = 0;
-    Obj->Field30 = 0;
-    Obj->Field34 = 3;
-    Obj->Field38 = 0;
-    Obj->Field3C = -1;
-    Obj->Methods = vtable_UnnamedClass_c970;
-    Obj->Field14 = 1;
+    Obj->unk_4 = 0xaf;
+    Obj->unk_8 = 2000;
+    Obj->unk_c = 0;
+    Obj->unk_10 = 0;
+    Obj->unk_18 = 0;
+    Obj->unk_1c = 0;
+    Obj->unk_20 = 1;
+    Obj->unk_24 = 1;
+    Obj->unk_28 = 1;
+    Obj->unk_2c = 0;
+    Obj->unk_30 = 0;
+    Obj->unk_34 = 3;
+    Obj->unk_38 = 0;
+    Obj->unk_3c = -1;
+    Obj->Methods = FArchive_vtable;
+    Obj->unk_14 = 1;
 }
 
-void CallInitUnnamedClass_c970(UnnamedClass_c970* Obj) { InitUnnamedClass_c970(Obj); }
+void CallInitArchive(FArchiveState* Obj) { InitArchive(Obj); }

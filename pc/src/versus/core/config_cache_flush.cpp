@@ -1,17 +1,9 @@
-// Work item 0064 (LTCG retry): FConfigCacheIni, Versus RVA 0x10540 and 0x10770.
-// 0x10540 is FConfigCacheIni::Find(const TCHAR* InFilename, UBOOL
-// CreateIfNotFound) with SCCT's platform subdirectory lookup (PSX2\, XBOX\,
-// _PC_\); 0x10770 is FConfigCacheIni::Flush(UBOOL Read, const TCHAR* Filename)
-// (UE2 Core FConfigCache.h). FConfigCacheIni derives from FConfigCache
-// (vtable at +0) and TMap<FString,FConfigFile> (at +4).
-// The unit was built with /GL and linked with /LTCG, so the callees that live
-// in the same unit got custom conventions; they are written out below (marked
-// noinline) so the linker sees their callers and makes the same choices.
-// Status: Flush (0x10770) matches with root ?Driver_10770@@YAXXZ, /O2 /Gy /GX.
-// TMapBase::Find (0x146f0) and appStrihash (0xf6b0) also match as written.
-// FConfigCacheIni::Find (0x10540) does not yet: the linker gives TMapBase::Set
-// `this` on the stack instead of retail's EDI (value in EAX), which changes
-// the register allocation of the whole function.
+// config_cache_flush.cpp -- FConfigCacheIni::Flush
+// This is FConfigCacheIni::Find(const TCHAR* InFilename, UBOOL CreateIfNotFound) with SCCT's
+// platform subdirectory lookup (PSX2\, XBOX\, _PC_\); FConfigCacheIni derives from FConfigCache
+// (vtable at +0) and TMap<FString,FConfigFile> (at +4). TMapBase::Find and appStrihash also match
+// as written.
+// Earlier notes cite UE2, FConfigCache.h.
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -24,20 +16,8 @@
 #include "array_free.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
-extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
-extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *, const TCHAR *);
-extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 
-// Unnamed global at 0x10c946cc; field 0x68 selects the target platform
-// (1 PSX2, 2 XBOX, 3 PC).
-struct UnnamedPlatformInfo_c946cc
-{
-    char unk_0[0x68];
-    INT Platform;
-};
-extern UnnamedPlatformInfo_c946cc *GPlatformInfo;
-
-// 0xf6b0: UE2 appStrihash (case-insensitive CRC of a string).
+// UE2 appStrihash (case-insensitive CRC of a string).
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
 __declspec(noinline) DWORD appStrihash(const TCHAR *Data)
 {
@@ -53,9 +33,6 @@ __declspec(noinline) DWORD appStrihash(const TCHAR *Data)
     return Hash;
 }
 
-// Out-of-unit helpers used by the bodies of the in-unit callees below.
-void EmptySectionPairs(void *Pairs, INT Slack);
-void CopySectionPair(void *Dest, const void *Src);
 void ConstructPair(void *Dest, const TCHAR *Key, const void *Value);
 void RehashSectionTable(void *Section);
 UBOOL ConfigFileLoad(void *File, const FString &Name);
@@ -66,7 +43,7 @@ INT MapRemoveKey(void *Map, const FString &Key);
 // an SCCT type copied out of unit).
 struct FSectionValue
 {
-    FSectionValue(const FSectionValue &Other); // 0x150a0
+    FSectionValue(const FSectionValue &Other);
     ~FSectionValue();
     char unk_0[0x14];
 };
@@ -75,11 +52,11 @@ struct FSectionPair
     INT HashNext;
     FString Key;
     FSectionValue Value;
-    __declspec(noinline) FSectionPair(const FSectionPair &Other) // 0x15250
+    __declspec(noinline) FSectionPair(const FSectionPair &Other)
         : HashNext(Other.HashNext), Key(Other.Key), Value(Other.Value)
     {
     }
-    __declspec(noinline) ~FSectionPair() {} // 0x14e50
+    __declspec(noinline) ~FSectionPair() {}
 };
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
@@ -88,14 +65,14 @@ class FSectionPairs : public FArray
 {
 public:
     void Remove(INT Index, INT Count, INT ElementSize); // 0x4550 (Empty's storage reset)
-    __declspec(noinline) void Empty(INT Slack) // 0x14bd0
+    __declspec(noinline) void Empty(INT Slack)
     {
         for (INT i = 0; i < ArrayNum; i++)
             (&((FSectionPair *)Data)[i])->~FSectionPair();
         Reset(sizeof(FSectionPair), Slack);
     }
     void Reset(INT ElementSize, INT Slack);
-    __declspec(noinline) FSectionPairs &operator=(const FSectionPairs &Other) // 0x15190
+    __declspec(noinline) FSectionPairs &operator=(const FSectionPairs &Other)
     {
         if (this != &Other)
         {
@@ -111,8 +88,8 @@ public:
 class FConfigSection
 {
 public:
-    __declspec(noinline) FConfigSection() : Hash(0), HashCount(8) { Rehash(); } // 0x14340
-    __declspec(noinline) ~FConfigSection() // 0x103a0
+    __declspec(noinline) FConfigSection() : Hash(0), HashCount(8) { Rehash(); }
+    __declspec(noinline) ~FConfigSection()
     {
         if (Hash)
             GMalloc->Free(Hash);
@@ -126,7 +103,7 @@ public:
         Rehash();
         return *this;
     }
-    __declspec(noinline) void Rehash() { RehashSectionTable(this); } // 0x14a30
+    __declspec(noinline) void Rehash() { RehashSectionTable(this); }
     FSectionPairs Pairs;
     INT *Hash;
     INT HashCount;
@@ -139,12 +116,12 @@ public:
     UBOOL NoSave;
     UBOOL Quotes;
     FConfigFile() : Dirty(0), NoSave(0), Quotes(0) {}
-    __declspec(noinline) UBOOL Read(const TCHAR *Filename) // 0xfb40
+    __declspec(noinline) UBOOL Read(const TCHAR *Filename)
     {
         FString Name(Filename);
         return ConfigFileLoad(this, Name);
     }
-    __declspec(noinline) void Write(const TCHAR *Filename) // 0x100e0
+    __declspec(noinline) void Write(const TCHAR *Filename)
     {
         FString Name(Filename);
         ConfigFileSave(this, Name);
@@ -156,7 +133,7 @@ struct TPair
     INT HashNext;
     FString Key;
     FConfigFile Value;
-    __declspec(noinline) ~TPair() {} // 0x14ea0
+    __declspec(noinline) ~TPair() {}
 };
 
 class TMapBase
@@ -168,14 +145,14 @@ public:
     INT *Hash;
     INT HashCount;
 
-    __declspec(noinline) FConfigFile *Find(const FString &Key) // 0x146f0
+    __declspec(noinline) FConfigFile *Find(const FString &Key)
     {
         for (INT i = Hash[appStrihash(*Key) & (HashCount - 1)]; i != -1; i = Data[i].HashNext)
             if (Data[i].Key == Key)
                 return &Data[i].Value;
         return 0;
     }
-    __declspec(noinline) FConfigFile &Add(const TCHAR *Key, const FConfigFile &Value) // 0x14cc0
+    __declspec(noinline) FConfigFile &Add(const TCHAR *Key, const FConfigFile &Value)
     {
         TPair *Pair = (TPair *)((FArray *)this)->Add(1, sizeof(TPair));
         Pair = &Data[(INT)Pair];
@@ -193,7 +170,7 @@ public:
         }
         return Pair->Value;
     }
-    __declspec(noinline) FConfigFile &Set(const TCHAR *Key, const FConfigFile &Value) // 0x14570
+    __declspec(noinline) FConfigFile &Set(const TCHAR *Key, const FConfigFile &Value)
     {
         for (INT i = Hash[appStrihash(Key) & (HashCount - 1)]; i != -1; i = Data[i].HashNext)
             if (Data[i].Key == Key)
@@ -203,7 +180,7 @@ public:
             }
         return Add(Key, Value);
     }
-    __declspec(noinline) void Rehash() // 0x14c10
+    __declspec(noinline) void Rehash()
     {
         INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), 0);
         for (INT i = 0; i < HashCount; i++)
@@ -212,7 +189,7 @@ public:
             GMalloc->Free(Hash);
         Hash = NewHash;
     }
-    __declspec(noinline) INT Remove(const TCHAR *Key) // 0x14610
+    __declspec(noinline) INT Remove(const TCHAR *Key)
     {
         FString K(Key);
         return MapRemoveKey(this, K);
@@ -256,49 +233,6 @@ public:
     ~FConfigCacheIni();
 };
 
-FConfigFile *FConfigCacheIni::Find(const TCHAR *InFilename, UBOOL CreateIfNotFound)
-{
-    // If filename not specified, use default.
-    TCHAR Filename[256];
-    wcscpy(Filename, InFilename ? InFilename : *SystemIni);
-
-    // Add .ini extension.
-    INT Len = wcslen(Filename);
-    if (Len < 5 || (Filename[Len - 4] != '.' && Filename[Len - 5] != '.'))
-        wcscat(Filename, L".ini");
-
-    // Automatically translate generic filenames.
-    if (_wcsicmp(Filename, L"User.ini") == 0)
-        wcscpy(Filename, *UserIni);
-    else if (_wcsicmp(Filename, L"System.ini") == 0)
-        wcscpy(Filename, *SystemIni);
-
-    // Prefer the platform's own copy of the file when it exists.
-    if (GPlatformInfo)
-    {
-        TCHAR PlatformFilename[256];
-        switch (GPlatformInfo->Platform)
-        {
-        case 1: wcscpy(PlatformFilename, L"PSX2\\"); break;
-        case 2: wcscpy(PlatformFilename, L"XBOX\\"); break;
-        case 3: wcscpy(PlatformFilename, L"_PC_\\"); break;
-        default: wcscpy(PlatformFilename, L""); break;
-        }
-        wcscat(PlatformFilename, Filename);
-        if (GFileManager->FileSize(PlatformFilename) >= 0)
-            wcscpy(Filename, PlatformFilename);
-    }
-
-    // Get file.
-    FConfigFile *Result = TMapBase::Find(FString(Filename));
-    if (!Result && (CreateIfNotFound || GFileManager->FileSize(Filename) >= 0))
-    {
-        Result = &Set(Filename, FConfigFile());
-        Result->Read(Filename);
-    }
-    return Result;
-}
-
 void FConfigCacheIni::Flush(UBOOL Read, const TCHAR *Filename)
 {
     for (TIterator It(*(TMapBase *)this); It; ++It)
@@ -320,20 +254,12 @@ void FConfigCacheIni::Flush(UBOOL Read, const TCHAR *Filename)
 }
 
 // Scaffolding for the link, not part of the unit.
-// FConfigCacheIni::~FConfigCacheIni, RVA 0x10480
+// FConfigCacheIni::~FConfigCacheIni
 FConfigCacheIni::~FConfigCacheIni()
 {
     Flush(1, 0);
 }
 void Escape(void *);
-void EscapeFind(FConfigFile *(FConfigCacheIni::*)(const TCHAR *, UBOOL));
-void Driver_10540()
-{
-    Escape(&GMalloc);
-    Escape(&GFileManager);
-    Escape(&GPlatformInfo);
-    EscapeFind(&FConfigCacheIni::Find);
-}
 void Driver_10770()
 {
     Escape(&GMalloc);

@@ -1,16 +1,9 @@
-// Work item 0207: Versus RVA 0x50ed0-0x511d0.
-// Core math (UnMath.h), compiled with /GL and linked with /LTCG:
-// an inverse rotation matrix built from a rotator, and the projection
-// range of four points onto an axis.
+// projection.cpp -- projecting points; the inverse of a rotation matrix
+// Earlier notes cite UnMath.h.
 
 #include "core_math.h"
 
-// FGlobalMath at 0x10ccac00; its sine/cosine helper is RVA 0x40950.
-
-// Constant vectors reached through references (0x10ccacb8..0x10ccacc4).
-
-
-// RVA 0x4fc30 (item 0202, copied so LTCG gives it its retail convention).
+// FMatrix::operator*=
 __declspec(noinline) void FMatrix::operator*=(const FMatrix &Other)
 {
     FMatrix Result;
@@ -36,8 +29,8 @@ __declspec(noinline) void FMatrix::operator*=(const FMatrix &Other)
     *this = Result;
 }
 
-// RVA 0x50ed0 (LTCG: this in EBX, Rot on the stack). The W plane is one
-// local shared by the three matrices, as the retail code builds it once.
+// FInverseRotationMatrix::FInverseRotationMatrix: the W plane is one local shared by the three
+// matrices, as the retail code builds it once.
 __declspec(noinline) FInverseRotationMatrix::FInverseRotationMatrix(const FRotator &Rot)
 {
     FLOAT S, C;
@@ -50,10 +43,8 @@ __declspec(noinline) FInverseRotationMatrix::FInverseRotationMatrix(const FRotat
     *this *= FMatrix(FPlane(GMath_UnitX, 0.f), FPlane(0.f, +C, -S, 0.f), FPlane(0.f, +S, +C, 0.f), W);
 }
 
-// RVA 0x510f0 (LTCG: Axis in ECX, Points in EAX, Min in EDX, Max in ESI).
-// Neutral name: the range of four points projected onto an axis. The mixed
-// dot-product spellings reproduce retail's x87 operand order.
-__declspec(noinline) void ProjectPoints_510f0(const FVector &Axis, const FVector *Points, FLOAT &Min, FLOAT &Max)
+// ProjectPoints
+__declspec(noinline) void ProjectPoints(const FVector &Axis, const FVector *Points, FLOAT &Min, FLOAT &Max)
 {
     FLOAT Dots[4];
     Dots[0] = Points[0] | Axis;
@@ -70,7 +61,7 @@ __declspec(noinline) void ProjectPoints_510f0(const FVector &Axis, const FVector
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Escape(void *);
 void Driver_50ed0(FMatrix *Out, const FRotator *R)
@@ -80,5 +71,5 @@ void Driver_50ed0(FMatrix *Out, const FRotator *R)
 }
 void Driver_510f0(const FVector *P, const FVector *A, FLOAT *Mn, FLOAT *Mx)
 {
-    ProjectPoints_510f0(*A, P, *Mn, *Mx);
+    ProjectPoints(*A, P, *Mn, *Mx);
 }

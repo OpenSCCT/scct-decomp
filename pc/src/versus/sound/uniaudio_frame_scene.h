@@ -18,6 +18,7 @@
 #include "ds_audio_voice.h"
 #include "sound_request.h"
 #include "../core/lazy_array.h"
+#include "sound.h"
 
 extern "C" double sqrt(double X);
 
@@ -103,7 +104,6 @@ inline FLOAT DistanceSquared(const FVector &A, const FVector &B)
 
 typedef long LONG;
 
-class USound;
 class AActor;
 class AZoneInfo;
 class ALevelInfo;
@@ -411,22 +411,6 @@ public:
 
 struct FSoundSequence;
 
-class USound : public UObject {
-public:
-    virtual ~USound();
-    virtual FLOAT GetDuration();        // slot 22
-
-    TLazyArray<BYTE> Data;              // +0x28, the wave file
-    BYTE  unk_40[0x18];
-    FLOAT Duration;                     // +0x58, seconds
-    INT   Handle;                       // +0x5c, 1 + the sample or stream index
-    DWORD Flags;                        // +0x60, SOUND_ values
-    FLOAT Volume;                       // +0x64
-    FLOAT Radius;                       // +0x68
-    TArrayNoInit<USound *> Sounds;      // +0x6c, what a multiple sound chooses from
-    TArray<INT>            Choices;     // +0x78, a rate, surface type or repeat count for each
-};
-
 // A list of sounds played one after the other: 0x34 bytes.
 #pragma pack(push, 4)
 struct FSoundSequence {
@@ -705,13 +689,6 @@ public:
     FLOAT                    VoiceVolume;   // +0x58
 
     BYTE                     ForcedSurface; // +0x5c, 0xff for none
-};
-
-// USound::Flags: sounds that stand for a choice or a list of others.
-enum ESoundFlags {
-    SOUND_BySurface = 0x80,
-    SOUND_AtRandom = 0x100,
-    SOUND_Sequence = 0x800
 };
 
 // FSoundSource::State, invented names.

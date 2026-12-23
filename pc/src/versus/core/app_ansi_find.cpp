@@ -54,7 +54,7 @@ __declspec(noinline) ANSICHAR *appStrfindAnsi(ANSICHAR *Str, const ANSICHAR *Fin
     return Found;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_f570(ANSICHAR **Text)
 {
     Text[1] = appStrfindAnsi(Text[0], Text[2]);
