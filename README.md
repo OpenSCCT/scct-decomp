@@ -12,7 +12,7 @@ This project is rebuilding the source code of *Splinter Cell: Chaos Theory* (200
 >
 > **Matched** code rebuilds into exactly the same bytes as the original game.
 > **Cleaned up** code also passes the project's checks for proper, readable source code.
-> The Versus total leaves out the filler bytes between functions, because they aren't code. It also leaves out [111 routines](pc/assembly_maps/steam-252084-versus.tsv) that were originally written in assembly. In 26 of them a few lines of C++ may surround the assembly.
+> The Versus total leaves out the filler bytes between functions, because they aren't code. It also leaves out [112 routines](pc/assembly_maps/steam-252084-versus.tsv) that were originally written in assembly. In 26 of them a few lines of C++ may surround the assembly.
 > It leaves out [48 functions of Microsoft's D3DX8 maths library](pc/library_maps/steam-252084-versus.tsv) too, about 10 KB. Microsoft built those with old Intel compilers that we can't find a clean copy of, so we can't rebuild them.
 > Leaving them out on 23 December 2026 moved the matched figure from 99.27% to 99.62% without any new matches. Leaving out the last 26 assembly routines that day added another 0.15 points. The 48 functions go back in if the compilers turn up. The library's other compiled code stays in the total, and most of it already matches.
 >

@@ -401,6 +401,8 @@ Versus total.
   included the Intel C++ code in the Direct3D math library. The first ruling of 2026-12-23 reversed that for a
   named list.
 - Of 125 candidates, 85 qualified (28,995 bytes). The other 40 stayed in the total or are not routines.
+- One more qualified on 2026-12-23: `__security_check_cookie` of the C runtime (`0x2c3501`, 14 bytes). Two reviewers
+  found assembly separately.
 
 ### Ruling, 2026-12-23: D3DX8 functions built with Intel C++
 
